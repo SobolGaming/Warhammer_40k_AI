@@ -1749,6 +1749,8 @@ def test_shroud_transition_rejects_drift_in_the_current_manifest(tmp_path: Path)
 
 
 def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) -> None:
+    from scripts import congruent_ellipse_los_test_admission as ellipse
+
     predecessor = _record(shroud.RECEIPT)
     parameters = {
         "predecessor_manifest": predecessor["runtime_manifest"]["after"],
@@ -1772,6 +1774,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
         terrain_cover.RECEIPT,
         terrain_cover.OWNER,
         *terrain_cover.SOURCES,
+        ellipse.RECEIPT,
+        ellipse.OWNER,
+        *ellipse.SOURCES,
         sharding.CUTOVER_PATH,
         *sorted(
             fortification.SOURCES
@@ -1817,9 +1822,13 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     assert receipt["added_cases"][45:] == subgroups["added_cases"]
     assert len(receipt["added_cases"]) == len(set(receipt["added_cases"])) == 46
     successor = _record(terrain_cover.RECEIPT)
-    assert receipt["runtime_manifest"]["after"] == successor["runtime_manifest"]["after"]
-    assert receipt["runtime_fingerprint"]["after"] == successor["runtime_fingerprint"]["after"]
+    geometry = _record(ellipse.RECEIPT)
+    assert successor["runtime_manifest"]["after"] == geometry["runtime_manifest"]["before"]
+    assert successor["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["before"]
+    assert receipt["runtime_manifest"]["after"] == geometry["runtime_manifest"]["after"]
+    assert receipt["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["after"]
     assert terrain_cover.OWNER in selected.active_files
+    assert ellipse.OWNER in selected.active_files
 
     for name in members:
         path = tmp_path / name

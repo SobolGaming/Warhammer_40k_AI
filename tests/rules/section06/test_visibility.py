@@ -715,6 +715,65 @@ def _axis_aligned_ellipse_prism(
     )
 
 
+def test_congruent_ellipse_wall_preserves_full_visibility_authority(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from fractions import Fraction as F
+
+    from warhammer40k_core.geometry import continuous_visibility
+    from warhammer40k_core.geometry.visibility_algebra import VisibilityComputationError
+    from warhammer40k_core.geometry.visibility_formulas import (
+        ModelDomain,
+        decide_target_part_visible,
+    )
+    from warhammer40k_core.geometry.visibility_witnesses import point_has_self_visible_origin
+
+    observer = _axis_aligned_ellipse_prism((5, 10), (2, 1), 2)
+    target = _axis_aligned_ellipse_prism((15, 15), (2, 1), 2)
+    origin, destination = ModelDomain.from_prism(observer), ModelDomain.from_prism(target)
+
+    def wall(near_edge: F) -> VisibilityPrism:
+        # Axial and lateral coordinates in the ellipses' unit-disk frame.
+        vertices = tuple(
+            (5 + axial - lateral, 10 + (axial + lateral) / 2)
+            for axial, lateral in ((F(4), near_edge), (F(6), near_edge), (F(6), F(2)), (F(4), F(2)))
+        )
+        xs, ys = zip(*vertices, strict=True)
+        return VisibilityPrism(vertices, F(0), F(2), (min(xs), min(ys), max(xs), max(ys)))
+
+    blocker = wall(F(281, 200))
+    shifted = wall(F(3, 2))
+    parameter = F(413, 1000)
+    denominator = 1 + parameter**2
+    point = (
+        15 - 2 * (1 - parameter**2) / denominator,
+        15 + 2 * parameter / denominator,
+        F(1),
+    )
+    assert point_has_self_visible_origin(origin, destination, point)
+    assert not decide_target_part_visible(origin, destination, point, (blocker,))
+    assert decide_target_part_visible(origin, destination, point, (shifted,))
+
+    def reached_full_solver(*_args: object) -> bool:
+        raise VisibilityComputationError("Complete full visibility solver reached.")
+
+    monkeypatch.setattr(continuous_visibility, "decide_full", reached_full_solver)
+    resolve = continuous_visibility.resolve_visibility_pair_uncached
+
+    partial = resolve(observer, target, (blocker,), (blocker,))
+    assert partial.model_visible
+    assert not partial.model_fully_visible
+    assert partial.full_visibility_proof == "real_algebraic_target_parts"
+    assert partial.hidden_target_part is None
+
+    clear = resolve(observer, target, (shifted,), (shifted,))
+    assert clear.model_visible
+    assert clear.model_fully_visible
+    raised = (replace(blocker, lower=F(1, 100)),)
+    with pytest.raises(VisibilityComputationError, match="Complete full visibility solver reached"):
+        resolve(observer, target, raised, raised)
+
+
 def test_ellipse_facing_search_checks_base_edge_behind_low_models() -> None:
     from warhammer40k_core.geometry.continuous_visibility import resolve_visibility_pair_uncached
     from warhammer40k_core.geometry.visibility_formulas import ModelDomain
