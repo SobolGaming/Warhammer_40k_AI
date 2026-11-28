@@ -1296,20 +1296,18 @@ def _prepare_focused_profile(output_dir: Path, evidence: Path, shard_count: int)
     )
     result[FOCUSED_OBSERVATION] = record
     summary_case_seconds(result)
-    staged = path.with_suffix(".json.tmp")
-    with staged.open("x", encoding="utf-8", newline="\n") as stream:
-        try:
+    staging = path.with_suffix(".json.stage")
+    staging.mkdir()
+    staged = staging / path.name
+    try:
+        with staged.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
-            stream.close()
-            if path.read_bytes() == previous:
-                staged.replace(path)
-                return
-        except BaseException:
-            stream.close()
-            staged.unlink(missing_ok=True)
-            raise
-    staged.unlink()
-    raise SystemExit("The retained profile changed during preparation.")
+        if path.read_bytes() != previous:
+            raise SystemExit("The retained profile changed during preparation.")
+        staged.replace(path)
+    finally:
+        staged.unlink(missing_ok=True)
+        staging.rmdir()
 
 
 def _allocation_cohorts(directory: Path, cases: dict[str, float] | None) -> tuple[Cohort, ...]:

@@ -112,15 +112,11 @@ def read_observation(root: Path, record: dict[str, object]) -> Observation:
         raise SystemExit("Focused scheduling observation does not match its reviewed admission.")
 
     snapshot = object_value(record["source_before"])
-    if (
-        snapshot.keys() != {"head", "tree", "input_digest"}
-        or not all(
-            isinstance(snapshot[key], str) and re.fullmatch("[0-9a-f]{40}", str(snapshot[key]))
-            for key in ("head", "tree")
-        )
-        or snapshot["input_digest"] != source_digest(root)
+    if snapshot.keys() != {"head", "tree", "input_digest"} or not all(
+        isinstance(value := snapshot[key], str) and re.fullmatch(rf"[0-9a-f]{{{width}}}", value)
+        for key, width in (("head", 40), ("tree", 40), ("input_digest", 64))
     ):
-        raise SystemExit("Focused scheduling observation does not match the current source bytes.")
+        raise SystemExit("Malformed focused scheduling producer identity.")
 
     junit = _raw_artifact(record["junit"])
     report = ET.fromstring(junit)
@@ -158,6 +154,8 @@ def require_local_producer(root: Path, record: dict[str, object]) -> None:
         ["git", "status", "--porcelain"], cwd=root
     ):
         raise SystemExit("Prepare focused scheduling from the exact recorded producer checkout.")
+    if snapshot["input_digest"] != source_digest(root):
+        raise SystemExit("Focused scheduling producer inputs differ from the recorded snapshots.")
 
 
 def _raw_artifact(value: object) -> bytes:
