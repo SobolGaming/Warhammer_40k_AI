@@ -679,18 +679,20 @@ def fortification_test_addition(
     if ellipse is not None and cover is None:
         raise SystemExit("Congruent ellipse LOS tests require the exact terrain cover runtime.")
     if cover is not None:
-        successor, _ = cover
+        terrain_receipt, _ = cover
         predecessor = raw.rsplit(b"\0", 1)[-1]
         if (
-            successor["retained_fortification_sha256"] != hashlib.sha256(predecessor).hexdigest()
-            or successor["runtime_manifest"]["before"] != receipt["runtime_manifest"]["after"]
-            or successor["runtime_fingerprint"]["before"] != receipt["runtime_fingerprint"]["after"]
+            terrain_receipt["retained_fortification_sha256"]
+            != hashlib.sha256(predecessor).hexdigest()
+            or terrain_receipt["runtime_manifest"]["before"] != receipt["runtime_manifest"]["after"]
+            or terrain_receipt["runtime_fingerprint"]["before"]
+            != receipt["runtime_fingerprint"]["after"]
         ):
             raise SystemExit(
                 "Exact terrain cover tests require the admitted Fortification runtime."
             )
-        manifest_after = successor["runtime_manifest"]["after"]
-        fingerprint_after = successor["runtime_fingerprint"]["after"]
+        manifest_after = terrain_receipt["runtime_manifest"]["after"]
+        fingerprint_after = terrain_receipt["runtime_fingerprint"]["after"]
         if ellipse is not None:
             geometry, _ = ellipse
             if (
@@ -726,7 +728,7 @@ def fortification_test_addition(
         _retained_source,  # pyright: ignore[reportPrivateUsage]
     )
 
-    successor = berzerkers_source_test_addition(
+    berzerkers_addition = berzerkers_source_test_addition(
         root,
         predecessor_receipt=hashlib.sha256(raw.rsplit(b"\0", 1)[-1]).hexdigest(),
         predecessor_manifest=receipt["runtime_manifest"]["after"],
@@ -734,13 +736,13 @@ def fortification_test_addition(
     )
     successor_tests: dict[str, dict[str, object]] = {}
     historical_successors: dict[str, dict[str, str]] = {}
-    if successor is not None:
+    if berzerkers_addition is not None:
         historical_successors = berzerkers_retained_source_successors(
             root,
             predecessor_sha256=RETRY_RECEIPT_SHA256,
             previous_sources=receipt["sources"],
         )
-        source_receipt, successor_tests, source_raw = successor
+        source_receipt, successor_tests, source_raw = berzerkers_addition
         updated_receipt: FortificationTestReceipt = {
             **receipt,
             "runtime_manifest": {
