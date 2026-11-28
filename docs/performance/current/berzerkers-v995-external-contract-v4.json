@@ -3,11 +3,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "42b432a9362a97807a1573aec705ed3f0dce2e4d49bc874524d39745328bb396",
+    "fixture_sha256": "af752d37f8b6d0a59469c1a99fe655f40651329b20af08a02afa854e3c277b41",
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:20d38cafef1650336daa55a42a675eb986a51f25b644207f634584685d2be2e5",
     "samples": {
       "orphan-write-independent-check": [
-        95.028,
-        94.74,
-        94.637
+        94.692,
+        94.603,
+        94.696
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -1140,11 +1140,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "42b432a9362a97807a1573aec705ed3f0dce2e4d49bc874524d39745328bb396",
+    "fixture_sha256": "af752d37f8b6d0a59469c1a99fe655f40651329b20af08a02afa854e3c277b41",
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -1153,14 +1153,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460",
     "samples": {
       "orphan-write-independent-check": [
-        95.542,
-        95.251,
-        95.084
+        94.864,
+        94.896,
+        94.772
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "b2532d69e7e2d8ddb62896a7b17bf13cd4089ab2f4a9e5b33b590014fbd8cea5",
+  "head_input_digest": "ec32549d8ec011bb9a39d05ba6f352a1903515f3d3cd315f71c3bd2cce561d6c",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460",
   "historical_failures": [],
   "input_binding": {
@@ -5994,7 +5994,6 @@
       "tests/code_quality/test_canonical_deployment_costs.py": "897f2c209ca82130761942ff55be211e711563b8ae01575a84b73c6e69578ddc",
       "tests/code_quality/test_ci_history_input.py": "204350bb9b037839d42c60975a35055d54aefbb0222f718b8937860464c18833",
       "tests/code_quality/test_ci_lookup_history.py": "2e3b3f8901aed5d55f0113b021f917da9f2fd14571579057291db7e1160e7379",
-      "tests/code_quality/test_ci_performance_gates.py": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
       "tests/code_quality/test_ci_resource_diagnostics.py": "a61c958b4b863eef33c61ebad9ada1224dd3d3742b4bb96f3def63adb45b0076",
       "tests/code_quality/test_ci_runtime_successor.py": "e90ce2f38ae81cf82a7de6648d1482e0d6d23a81c449506fa2f3326633399f79",
       "tests/code_quality/test_command_point_invariants.py": "ee4fd86c081ecd74863a618a85745b026eb5e9635947f0cb9254642909c6dec4",
@@ -7665,7 +7664,7 @@
       "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
       "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
     },
-    "common_sha256": "42b432a9362a97807a1573aec705ed3f0dce2e4d49bc874524d39745328bb396",
+    "common_sha256": "af752d37f8b6d0a59469c1a99fe655f40651329b20af08a02afa854e3c277b41",
     "family": "external_contract_source_reuse",
     "harness": {
       "base": {
@@ -7688,8 +7687,8 @@
       },
       "sha256": "e97c2a680c270c05ce91b2cf61349e5a225c8b6aa9acf6cecfd402b32475f60e"
     },
-    "head_input_digest": "b2532d69e7e2d8ddb62896a7b17bf13cd4089ab2f4a9e5b33b590014fbd8cea5",
-    "role_spec_sha256": "aeb0f17e438cf855427e5da2fdf5c34d5ffadae482e1a5e923902168410475d1",
+    "head_input_digest": "ec32549d8ec011bb9a39d05ba6f352a1903515f3d3cd315f71c3bd2cce561d6c",
+    "role_spec_sha256": "d5838d6f14fd713af86e765da95740b334136f817a552105c668b01567b15235",
     "schema": "tool-input-roles-v4",
     "sides": {
       "base": {
@@ -7703,6 +7702,7 @@
           "scripts/engine_numerical_identity_test_admission.py": "ab8ea4c4400238e20119180d152910315374dce203e7fbb4f8c91dbaa7565aa3",
           "scripts/fortification_engagement_test_admission.py": "628db1daa76723cd75442cf1aa42099da11755076973ead10cd5c65d0406f6b7",
           "tests/code_quality/test_category_migration_preservation.py": "6adfc3c245ee6625444fec58c638cac4382c6637ec91765cf8ec64d4a00d4863",
+          "tests/code_quality/test_ci_performance_gates.py": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
           "tests/code_quality/test_engine_numerical_identity_admission.py": "c12dbcfa807fdf742161ef61fff0947aae8b20751f6eb9063c9711b02477ef41",
           "tests/code_quality/test_order96_reroll_authority.py": "12c07c7f9f2b2e95293dfb4280790eaae8ad77885645c9c29c06e5a43b5db720",
           "tests/code_quality/test_registered_source_scopes.py": "981f0d9aa305a6bd95d3596568853bc8dd2073d730e01a06f5376f68dbdd7525",
@@ -14429,22 +14429,23 @@
         "control_plane": {
           "data/source_audits/ci64_provenance_v1/berzerkers-v995-source-intake-v1.json": "d2da96dd19c641323a6665b48a75306d681d488fb68f5520626b48f470a56b7b",
           "data/source_manifests/aeldari_ability_semantic_description_text_v2.json": "86febf559a15fbc49da8989f4d59186034de537a2bf6d14bc5a3e138e4410a58",
-          "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json": "d049f1f404d7705b14655b5572cbd36ce586e9f085213815545085db1c08b1e0",
+          "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json": "dc33d868c107b207affb8bf400c599c6a26b21f8774a72906e27ca062c686b08",
           "docs/performance/policy-v3/operation-map.json": "41ea5e0d327813d063a00f20fbe720fb48b38aeda4673e4cbba3a53ac308a90e",
           "scripts/berzerkers_source_test_admission.py": "ade4dab94549f6218803d58bfa10a12c7fc10d43a129b0ae32edd6104d604fea",
           "scripts/dark_pact_test_admission.py": "072dddffeedd966a5afc96f7f23986343c3d9f3ec32bd11db3ba5d5116878c09",
           "scripts/engine_numerical_identity_test_admission.py": "77f8abe11eeb37bd9e75c5b3d62399f4bfdc29c0201b56ee38305105da01bcf3",
-          "scripts/fortification_engagement_test_admission.py": "2e2fe199febc2ad7ab39460b7369047dbdcefec520ed5b9210619d420a8dbf47",
+          "scripts/fortification_engagement_test_admission.py": "c613549b97bae269c2834d9b45291ca682bf0b9e2adfd330537fe5be66d67651",
           "tests/code_quality/test_category_migration_preservation.py": "815674dc7766829bcd898f14c13601ac65d0e75e3fd35ed93fe00607a24fd78c",
+          "tests/code_quality/test_ci_performance_gates.py": "91c2693743e3e4e9728d929414eddf1dd4de6d08a376a2d16878d5addace6f16",
           "tests/code_quality/test_engine_numerical_identity_admission.py": "cb62425dc90a39d8c610c38e74f7c879de49c0e3c5f43f099cc7b4a8978317b2",
           "tests/code_quality/test_order96_reroll_authority.py": "2aa672859fa8a06d8e63c19492211ba009397431379ae5d3bbebd46db440bad9",
-          "tests/code_quality/test_registered_source_scopes.py": "e23b1c2fd80d24e7763808a31231d140ecd87dfee447e32c74358b6e9adc366e",
+          "tests/code_quality/test_registered_source_scopes.py": "796b827584a01b524526ba7b05e3ca71f7150f9aea6dc6ced8dcb706fb657d46",
           "tests/code_quality/test_unit_model_semantics.py": "98443fa6d130f86cf3a68a4713a4b1195ee5515613250e761ecb83926beebe16",
           "tests/daemons_native_source_preservation.py": "128dcb0697376d60c4f781fc3c18d472eacbcbd2b66e03e7f4f9e2620f5a6d06",
           "tests/factions/aeldari/unit/test_unit_abilities.py": "d3f0a717c516ed54107c66bb15c175f65c54a7d07a69247e3083e7173da81139",
           "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": "f99929a832255d382e09f4b61346b4af1fe419887b2fd9fc87e80a76dbac8209",
           "tools/generate_faction_content_scaffold.py": "03bff143da8da90bb8159b8af1923baa62273775f1fee2a9aad66dff20eb5501",
-          "tools/performance_tool_inputs_v4.py": "5a66b7997b6be8c902d15577ae605a7eaf7d5d79b44c3843d9b7992c464ed470",
+          "tools/performance_tool_inputs_v4.py": "c3d3d9fa45de49454143afa8c91e7247db22e9f7ca24454f86c9495d65770c33",
           "tools/source_scope_provenance.py": "d5349c1057297d6e4c0f24f4ef0b837bd233c73bb0b2175a8c7e9df48ac0003f"
         },
         "derived_outputs": {
@@ -15973,7 +15974,7 @@
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/source_package_manifest.json": "cb2f1c5c7f658c428faffe8bc599fc4739ec0cd95534b1ba256d238288770f32",
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/raw/source_snapshot.json": "19a1a84df2a31224604db2dfb2fb22d9af7636a18ac7cce5560c0ee99fe798dc",
           "docs/DECISION_SUBMISSION_CATALOG.md": "147b4fec222d2e667496a65a6556da3b815c0555a97bb4a2e21be48e7b405b02",
-          "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json": "d049f1f404d7705b14655b5572cbd36ce586e9f085213815545085db1c08b1e0",
+          "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json": "dc33d868c107b207affb8bf400c599c6a26b21f8774a72906e27ca062c686b08",
           "docs/performance/policy-v3/operation-map.json": "41ea5e0d327813d063a00f20fbe720fb48b38aeda4673e4cbba3a53ac308a90e",
           "docs/source_rules/faq-warhammer-open-tacoma-2026-dtb3ingprd-cvcl2agtfd.pdf": "5beadb2c29e100a31bb7ee54f429498555e07430997063111aa4694556568f97",
           "docs/source_rules/tacoma-open-2026-source-package.json": "6723634f13a3ccb0239c1238fef7847163550a532fb9ff0dc7578ada0ea14e38",
@@ -16033,7 +16034,7 @@
           "scripts/fixtures/cavalcade_full_game_v1.json": "930e74087ff77de425873dfec5f397c7b3cc7b3837b5971983cc463552fd8593",
           "scripts/focused_shard_observation.py": "3b8d5597fbeb531511cab6f90b46df145a15b78ca78e238ead125a37a40d7594",
           "scripts/fools_flight_test_admission.py": "f0f563fd7962a1bbd18233ae3327ef207901d96e09cd46614ab06cb239064902",
-          "scripts/fortification_engagement_test_admission.py": "2e2fe199febc2ad7ab39460b7369047dbdcefec520ed5b9210619d420a8dbf47",
+          "scripts/fortification_engagement_test_admission.py": "c613549b97bae269c2834d9b45291ca682bf0b9e2adfd330537fe5be66d67651",
           "scripts/historical_shard_snapshot.py": "5dd28f56343554ea17ac748d0d27cf6e832bd18872788e9df7488f22cba9576b",
           "scripts/hosted_timing_calibration.py": "ae5c14f5adc44f618c45d40dd5bb801a40ea48c60e567f5b28dd6f86c4572a15",
           "scripts/linux_authority_shard_admission.py": "5aa151f47cd6d80c87f6f8e5762ef5f1df369fb46e3695cc088015948a684d9d",
@@ -19497,7 +19498,7 @@
           "tests/code_quality/test_category_migration_preservation.py": "815674dc7766829bcd898f14c13601ac65d0e75e3fd35ed93fe00607a24fd78c",
           "tests/code_quality/test_ci_history_input.py": "204350bb9b037839d42c60975a35055d54aefbb0222f718b8937860464c18833",
           "tests/code_quality/test_ci_lookup_history.py": "2e3b3f8901aed5d55f0113b021f917da9f2fd14571579057291db7e1160e7379",
-          "tests/code_quality/test_ci_performance_gates.py": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
+          "tests/code_quality/test_ci_performance_gates.py": "91c2693743e3e4e9728d929414eddf1dd4de6d08a376a2d16878d5addace6f16",
           "tests/code_quality/test_ci_resource_diagnostics.py": "a61c958b4b863eef33c61ebad9ada1224dd3d3742b4bb96f3def63adb45b0076",
           "tests/code_quality/test_ci_runtime_successor.py": "e90ce2f38ae81cf82a7de6648d1482e0d6d23a81c449506fa2f3326633399f79",
           "tests/code_quality/test_command_point_invariants.py": "ee4fd86c081ecd74863a618a85745b026eb5e9635947f0cb9254642909c6dec4",
@@ -19643,7 +19644,7 @@
           "tests/code_quality/test_quality_runtime.py": "d5ecc9072ddeb63687562ed6ee9e37401df79c21270bd1f1da302b49bbb2c771",
           "tests/code_quality/test_quality_runtime_process.py": "85983adf995327d62d50680f9c68beaf6834987b9795bf42b4fc684346f1be9b",
           "tests/code_quality/test_random_profile_attack_authority.py": "c1dc055261e3936bbc37f17c9b2aeee25f2c7a8418ed8a16adf5415a4c49ba6f",
-          "tests/code_quality/test_registered_source_scopes.py": "e23b1c2fd80d24e7763808a31231d140ecd87dfee447e32c74358b6e9adc366e",
+          "tests/code_quality/test_registered_source_scopes.py": "796b827584a01b524526ba7b05e3ca71f7150f9aea6dc6ced8dcb706fb657d46",
           "tests/code_quality/test_reserve_transport_authority.py": "df918db3f57b4f2393e357ed7208bd49251148d7f8379c62408d36fbf501c5b5",
           "tests/code_quality/test_rule_text_boundary.py": "16c79922c05c067b0f61be221e1c41e10bbd671adba7993d0d9f6bc3f2104fac",
           "tests/code_quality/test_runtime_manifest_reuse.py": "122cb79b2f6d72990919d415b3dea078707ad9bc7e2fd16f72b1057dd16cc53d",
@@ -21167,7 +21168,7 @@
           "tools/performance_tool_inputs.py": "680831bb5fab213eeca71df99ebc6a7800beeb6492a5691fc592fe21ad970255",
           "tools/performance_tool_inputs_v2.py": "e32fbfcd15747522f64bfefde20318defe397e2c152a2d80743ada8ff68568b0",
           "tools/performance_tool_inputs_v3.py": "5572c99bec3b6002dfb9922faec51f0948a3a893425ae3bfa01609d648c686cf",
-          "tools/performance_tool_inputs_v4.py": "5a66b7997b6be8c902d15577ae605a7eaf7d5d79b44c3843d9b7992c464ed470",
+          "tools/performance_tool_inputs_v4.py": "c3d3d9fa45de49454143afa8c91e7247db22e9f7ca24454f86c9495d65770c33",
           "tools/performance_wave_frame.py": "8e5c6daec312da5b8982e015df90a9785d3a54545355a629313d4d9e3ac0fd0c",
           "tools/promote_july_faction_packs.py": "d864a6e5df27a4f3be9714838e3109ff36189140664109ff5365eac5a58062d6",
           "tools/quality_runtime_successor.py": "de0d1a9ed29b0efe9dffa15667c03854204fe390588f81a55817acea841f2c80",
@@ -21179,8 +21180,8 @@
           "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
           "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
         },
-        "inventory_sha256": "d92c3ca15d295eddd45f8dbd41dd489d0e5de0edf18f4326b987601be769c994",
-        "revision": "d69da26aed85ab272ab52b3a9798096b0be623ba"
+        "inventory_sha256": "6b6ff2d8a427d8c21eac5e80c02f4574e8ebb9e6a2d1dcddffeb3ced6314fb0f",
+        "revision": "65af20d094e1aa14d1509057b660f6f54ba2af95"
       }
     }
   },
