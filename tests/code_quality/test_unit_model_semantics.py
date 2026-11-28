@@ -517,6 +517,32 @@ def test_p19_semantic_consumers_use_central_living_component_authority() -> None
         assert "living_components" in attribute_names
         assert "components" not in attribute_names
 
+    deep_strike_authority = _function_node(
+        path=TRANSPORTS.with_name("while_leading_rule_effects.py"),
+        function_name="rules_unit_has_deep_strike",
+    )
+    authority_attributes = {
+        node.attr for node in ast.walk(deep_strike_authority) if isinstance(node, ast.Attribute)
+    }
+    assert "living_components" in authority_attributes
+    assert "components" not in authority_attributes
+    for path, function_name in (
+        (MOVEMENT_REINFORCEMENTS, "_reserve_placement_kinds_for_unit"),
+        (STRATAGEMS_GEOMETRY, "_reserve_placement_kinds_for_unit"),
+        (RESERVES, "append_reserve_state_violations"),
+    ):
+        consumer = _function_node(path=path, function_name=function_name)
+        assert not any(
+            isinstance(node, ast.Attribute) and node.attr == "components"
+            for node in ast.walk(consumer)
+        )
+        assert any(
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "rules_unit_has_deep_strike"
+            for node in ast.walk(consumer)
+        )
+
     for path, function_names in (
         (TRANSPORTS.with_name("transport_embark_validation.py"), ("resolve_embark",)),
         (
@@ -548,15 +574,8 @@ def test_p19_semantic_consumers_use_central_living_component_authority() -> None
             DAEMONIC_INCURSION_RULE,
             ("_god_keywords_for_rules_unit", "_rules_unit_has_faction_keyword"),
         ),
-        (
-            MOVEMENT_REINFORCEMENTS,
-            ("_request_reinforcement_placement", "_reserve_placement_kinds_for_unit"),
-        ),
-        (
-            RESERVES,
-            ("append_reserve_state_violations", "append_unit_placement_drift_violations"),
-        ),
-        (STRATAGEMS_GEOMETRY, ("_reserve_placement_kinds_for_unit",)),
+        (MOVEMENT_REINFORCEMENTS, ("_request_reinforcement_placement",)),
+        (RESERVES, ("append_unit_placement_drift_violations",)),
         (
             STRATAGEMS_CORE_HANDLERS,
             ("_apply_rapid_ingress_handler", "_apply_ingress_move_handler"),

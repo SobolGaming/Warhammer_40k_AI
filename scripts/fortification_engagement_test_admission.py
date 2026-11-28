@@ -12,6 +12,7 @@ from scripts.behavioral_selection_members import (
     _selection_no_links,  # pyright: ignore[reportPrivateUsage]
     _selection_object,  # pyright: ignore[reportPrivateUsage]
 )
+from scripts.berzerkers_source_test_admission import RECEIPT as BERZERKERS_RECEIPT
 from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
 from scripts.milli_inch_test_admission import MANIFEST
 from scripts.terrain_cover_test_admission import terrain_cover_test_successor
@@ -711,6 +712,48 @@ def fortification_test_addition(
             },
         }
         receipt = current
+        raw += b"\0" + cover[1]
+        if ellipse is not None:
+            raw += b"\0" + ellipse[1]
+    if (root / BERZERKERS_RECEIPT).exists() and ellipse is None:
+        raise SystemExit("Berzerkers tests require the exact congruent ellipse LOS runtime.")
+
+    from scripts.berzerkers_source_test_admission import (
+        berzerkers_retained_source_successors,
+        berzerkers_source_test_addition,
+    )
+    from scripts.engine_numerical_identity_test_admission import (
+        _retained_source,  # pyright: ignore[reportPrivateUsage]
+    )
+
+    successor = berzerkers_source_test_addition(
+        root,
+        predecessor_receipt=hashlib.sha256(raw.rsplit(b"\0", 1)[-1]).hexdigest(),
+        predecessor_manifest=receipt["runtime_manifest"]["after"],
+        predecessor_fingerprint=receipt["runtime_fingerprint"]["after"],
+    )
+    successor_tests: dict[str, dict[str, object]] = {}
+    historical_successors: dict[str, dict[str, str]] = {}
+    if successor is not None:
+        historical_successors = berzerkers_retained_source_successors(
+            root,
+            predecessor_sha256=RETRY_RECEIPT_SHA256,
+            previous_sources=receipt["sources"],
+        )
+        source_receipt, successor_tests, source_raw = successor
+        updated_receipt: FortificationTestReceipt = {
+            **receipt,
+            "runtime_manifest": {
+                **receipt["runtime_manifest"],
+                "after": source_receipt["runtime_manifest"]["after"],
+            },
+            "runtime_fingerprint": {
+                **receipt["runtime_fingerprint"],
+                "after": source_receipt["runtime_fingerprint"]["after"],
+            },
+        }
+        receipt = updated_receipt
+        raw += b"\0" + source_raw
     manifest = _checked_bytes(root, MANIFEST, receipt["runtime_manifest"]["after"])
     if (
         json.loads(manifest, object_pairs_hook=_selection_object)["fingerprint"]
@@ -718,5 +761,8 @@ def fortification_test_addition(
     ):
         raise SystemExit("Fortification runtime fingerprint differs from its manifest.")
     for name, digest in receipt["sources"].items():
-        _checked_bytes(root, name, digest)
-    return receipt, _selection_members(receipt["added_files"], root), raw
+        _retained_source(root, name, digest, historical_successors)
+    tests = _selection_members(receipt["added_files"], root)
+    if successor_tests.keys() & tests.keys():
+        raise SystemExit("Berzerkers tests overlap the retained Fortification selection.")
+    return receipt, {**tests, **successor_tests}, raw

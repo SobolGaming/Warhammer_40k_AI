@@ -25,11 +25,19 @@ ORIGINAL = "tests/unit/test_phase11e_mission_scoring_cleanup.py"
 def test_private_seed_inactive_api_maintenance_preserves_native_source(tmp_path: Path) -> None:
     import subprocess
 
+    from scripts.berzerkers_source_test_admission import (
+        BASE as BERZERKERS_BASE,
+    )
+    from scripts.berzerkers_source_test_admission import (
+        RANGERS_OWNER,
+        berzerkers_rangers_test_successor,
+    )
     from scripts.build_test_shards import validate_private_rng_inactive_source
     from scripts.engine_numerical_identity_test_admission import (
         ROUND4_BATTLE_SHOCK_BASE,
         ROUND4_BATTLE_SHOCK_OWNER,
     )
+    from scripts.milli_inch_test_admission import RETAINED_CUTOVER_SHA256
 
     native = b"native_test_body = 1\r\n"
     added = b'        private_rng_seed="f0" * 32,\r\n        draw_id="fixture-draw",\r\n'
@@ -58,6 +66,14 @@ def test_private_seed_inactive_api_maintenance_preserves_native_source(tmp_path:
             # The Round 4 test-inventory audit binds the live successor separately.
             current = subprocess.check_output(
                 ["git", "show", f"{ROUND4_BATTLE_SHOCK_BASE}:{relative}"], cwd=ROOT
+            )
+        elif relative == RANGERS_OWNER:
+            # The live Rangers test has its own exact admission receipt.
+            assert relative in berzerkers_rangers_test_successor(
+                ROOT, retained_cutover_sha256=RETAINED_CUTOVER_SHA256
+            )
+            current = subprocess.check_output(
+                ["git", "show", f"{BERZERKERS_BASE}:{relative}"], cwd=ROOT
             )
         else:
             current = (ROOT / relative).read_bytes()

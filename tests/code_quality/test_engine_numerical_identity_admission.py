@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
+from scripts import berzerkers_source_test_admission as berzerkers
 from scripts import build_test_shards as sharding
 from scripts import engine_numerical_identity_test_admission as selection
 from scripts import fools_flight_test_admission as fools
@@ -633,6 +634,16 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
             for node, seconds in flight_base_weights[weights].items()
         )
     assert set(fools_record["replaced_sources"]) == fools.REPLACED_SOURCES
+    berzerkers_sources = berzerkers.berzerkers_retained_source_successors(
+        ROOT,
+        predecessor_sha256=selection.SKULLS_BEGET_BLOOD_TRANSITION_SHA256,
+        previous_sources={
+            **shooting_skulls["new_sources"],
+            **{
+                name: binding["after"] for name, binding in fools_record["replaced_sources"].items()
+            },
+        },
+    )
     for name, binding in fools_record["replaced_sources"].items():
         assert (
             binding["before"]
@@ -640,7 +651,12 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
                 subprocess.check_output(["git", "show", fools.BASE + ":" + name], cwd=ROOT)
             ).hexdigest()
         )
-        assert binding["after"] == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        successor = berzerkers_sources.get(name)
+        expected_after = binding["after"]
+        if successor is not None:
+            assert successor["before"] == expected_after
+            expected_after = successor["after"]
+        assert expected_after == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     assert fools_record["new_sources"] == {
         fools.NEW_SOURCE: hashlib.sha256((ROOT / fools.NEW_SOURCE).read_bytes()).hexdigest(),
     }
@@ -778,6 +794,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         assert binding["before"] == predecessor_sources[source]
         predecessor_sources[source] = binding["after"]
     assert fools_record["new_sources"].keys().isdisjoint(predecessor_sources)
+    for source, successor in berzerkers_sources.items():
+        assert predecessor_sources[source] == successor["before"]
+        predecessor_sources[source] = successor["after"]
     for source, digest in (predecessor_sources | fools_record["new_sources"]).items():
         assert digest == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
     wrath_owner = selection.WRATH_UNDENIABLE_OWNER
@@ -992,6 +1011,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         if receipt_path.is_file()
         else None
     )
+    counter_source_successors: dict[str, dict[str, str]] = {}
     if counter is not None:
         assert counter["runtime_manifest"]["before"] == manifest_after
         assert counter["retained_runtime_fingerprint"] == runtime_after
@@ -1002,12 +1022,19 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         counter_owner = selection.COUNTEROFFENSIVE_FIGHT_TYPE_OWNER
         assert counter_owner in active_files
         assert sum(counter_owner in group for group in groups) == 1
+        counter_source_successors = berzerkers.berzerkers_retained_source_successors(
+            ROOT,
+            predecessor_sha256=selection.COUNTEROFFENSIVE_FIGHT_TYPE_SHA256,
+            previous_sources={name: change["after"] for name, change in counter["sources"].items()},
+        )
         for name, source in counter["sources"].items():
             before = subprocess.check_output(
                 ["git", "show", counter["base"] + ":" + name], cwd=ROOT
             )
             assert source["before"] == hashlib.sha256(before).hexdigest()
-            assert source["after"] == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            successor = counter_source_successors.get(name)
+            expected = source["after"] if successor is None else successor["after"]
+            assert expected == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     from scripts import stage3_ranged_profile_test_admission as ranged
 
     ranged_record = _record(ranged.RECEIPT)
@@ -1180,6 +1207,13 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         previous_sha256=selection.DAEMONIC_TERROR_TRANSITION_SHA256,
         previous_sources=terror["source"],
     )
+    terror_successors.update(
+        berzerkers.berzerkers_retained_source_successors(
+            ROOT,
+            predecessor_sha256=selection.DAEMONIC_TERROR_TRANSITION_SHA256,
+            previous_sources={name: change["after"] for name, change in terror["source"].items()},
+        )
+    )
     for name, change in terror["source"].items():
         original = subprocess.check_output(["git", "show", terror["base"] + ":" + name], cwd=ROOT)
         assert change["before"] == hashlib.sha256(original).hexdigest()
@@ -1306,6 +1340,10 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         if successor is not None:
             assert successor["before"] == expected
             expected = successor["after"]
+        berzerkers_source = counter_source_successors.get(source)
+        if berzerkers_source is not None:
+            assert berzerkers_source["before"] == expected
+            expected = berzerkers_source["after"]
         assert expected == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
     shooting_reroll_owner, fight_reroll_owner = selection.MONSTER_MASH_ATTACK_REROLL_OWNERS
     for attack_reroll_owner in selection.MONSTER_MASH_ATTACK_REROLL_OWNERS:
@@ -1783,6 +1821,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
         ellipse.RECEIPT,
         ellipse.OWNER,
         *ellipse.SOURCES,
+        berzerkers.RECEIPT,
+        berzerkers.OWNER,
+        *sorted(berzerkers.SOURCES),
         sharding.CUTOVER_PATH,
         *sorted(
             fortification.SOURCES
@@ -1796,7 +1837,7 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
             | fortification.SAVE_SUBGROUP_PREIMAGES.keys()
         ),
     )
-    for name in members:
+    for name in dict.fromkeys(members):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((ROOT / name).read_bytes())
@@ -1804,7 +1845,7 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     addition = fortification.fortification_test_addition(tmp_path, **parameters)
     assert addition is not None
     receipt, suites, _ = addition
-    assert suites.keys() == {fortification.OWNER}
+    assert suites.keys() == {fortification.OWNER, berzerkers.OWNER}
     selected = sharding.behavioral_selection(ROOT)
     assert fortification.OWNER in selected.active_files
     assert fortification.TYPING_INACTIVE_OWNER in selected.inactive_files
@@ -1827,16 +1868,19 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     subgroups = _record(fortification.SAVE_SUBGROUP_RECEIPT)
     assert receipt["added_cases"][45:] == subgroups["added_cases"]
     assert len(receipt["added_cases"]) == len(set(receipt["added_cases"])) == 46
-    successor = _record(terrain_cover.RECEIPT)
+    cover = _record(terrain_cover.RECEIPT)
     geometry = _record(ellipse.RECEIPT)
-    assert successor["runtime_manifest"]["after"] == geometry["runtime_manifest"]["before"]
-    assert successor["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["before"]
-    assert receipt["runtime_manifest"]["after"] == geometry["runtime_manifest"]["after"]
-    assert receipt["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["after"]
-    assert terrain_cover.OWNER in selected.active_files
-    assert ellipse.OWNER in selected.active_files
+    successor = _record(berzerkers.RECEIPT)
+    assert cover["runtime_manifest"]["after"] == geometry["runtime_manifest"]["before"]
+    assert cover["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["before"]
+    assert successor["retained_congruent_ellipse_los_sha256"] == ellipse.RECEIPT_SHA256
+    assert successor["runtime_manifest"]["before"] == geometry["runtime_manifest"]["after"]
+    assert successor["runtime_fingerprint"]["before"] == geometry["runtime_fingerprint"]["after"]
+    assert receipt["runtime_manifest"]["after"] == successor["runtime_manifest"]["after"]
+    assert receipt["runtime_fingerprint"]["after"] == successor["runtime_fingerprint"]["after"]
+    assert {terrain_cover.OWNER, ellipse.OWNER, berzerkers.OWNER} <= set(selected.active_files)
 
-    for name in members:
+    for name in dict.fromkeys(members):
         path = tmp_path / name
         original = path.read_bytes()
         path.write_bytes(original + b"\n")
