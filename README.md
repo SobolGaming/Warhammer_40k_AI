@@ -258,21 +258,20 @@ Allowed migration path:
 
 ## 8. First implementation milestone
 
-Milestone A is complete only when these commands pass:
+Milestone A requires the focused local checks, static checks and hosted gates
+described in [Test commands](#test-commands). Static checks include:
 
 ```bash
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy src tests
 uv run pyright
-PATH="${HOME}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:${PATH}" uv run python -B -m scripts.run_complete_covered_profile --output ../covered-final-run
-PYTEST_XDIST_AUTO_NUM_WORKERS=32 timeout --signal=TERM --kill-after=30 600 uv run pytest tests/code_quality -q -n auto --dist=worksteal --no-cov @ci/quality_shards/prototype-comparison-deferred.args
 uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
 uv run lint-imports
 uv run pre-commit run --all-files
 ```
 
-and these invariants are enforced by tests:
+Tests enforce these invariants:
 
 - broad exceptions fail the gate;
 - raw model access in physical modules fails the gate;
@@ -384,9 +383,18 @@ Architecture and source-shape audits run independently without behavioral covera
 PYTEST_XDIST_AUTO_NUM_WORKERS=32 timeout --signal=TERM --kill-after=30 600 uv run pytest tests/code_quality -q -n auto --dist=worksteal --no-cov @ci/quality_shards/prototype-comparison-deferred.args
 ```
 
-For final validation, run the behavioral suite once with coverage and the code-quality
-suite above once without coverage. A second no-coverage behavioral run is unnecessary.
-Focused subsets and `--lf` are for iteration, never replacements for this final gate:
+Before opening a draft, run the affected regressions, both type checkers, the
+applicable static checks and any required matched performance comparisons. Record
+the exact head and base and the actual outcomes. Follow the
+[active review policy](docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md) for independent
+review and the single ready PR slot.
+
+GitHub runs the full behavioral suite with coverage when the draft is marked ready.
+Merge requires successful completion of every shard, combined full-package branch
+coverage of at least 68%, the hosted quality lanes and every other required check.
+Use the complete local covered profile for diagnosis or to produce scheduling
+evidence when needed. This optional profile requires POSIX process groups; on
+Windows, run it in WSL:
 
 ```bash
 PATH="${HOME}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:${PATH}" \
@@ -397,7 +405,7 @@ PATH="${HOME}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:
 Choose a new output path for each qualification; the controller refuses to overwrite
 an earlier run. It performs cold source-history/index checks, the isolated mirror,
 all remaining cases on 32 workers, combined branch-enabled coverage and the
-unchanged 1,620/1,800-second supervisor. Run the quality command above once afterward.
+1,620/1,800-second supervisor.
 
 The `PATH` prefix exposes the Node.js runtime bundled with Codex desktop to the executable
 viewer-renderer regressions. It is safe when that directory is absent: an independently installed
@@ -405,9 +413,10 @@ viewer-renderer regressions. It is safe when that directory is absent: an indepe
 tests do not fail only because the desktop shell omitted the bundled runtime.
 
 CI shards this same behavioral suite, combines branch coverage, and applies the temporary 68%
-gate after every shard succeeds. Full type checking and architecture checks also remain required
-in CI and run on the `pre-push` pre-commit stage; commit-time hooks are limited to Ruff check and
-format for a shorter edit/commit loop.
+gate after every shard succeeds. Hosted quality remains required. Full type checking
+and architecture checks also run in the configured `pre-push` hook, alongside a
+local code-quality check, when that hook is installed and triggered. Commit-time
+hooks run Ruff check and format.
 
 Each covered behavioral shard must finish successfully within 27 minutes
 (1,620 seconds, inclusive) for approval. Timing alone does not terminate it then:
@@ -476,9 +485,10 @@ approval/execution supervisor.
 Every supplied JUnit profile must cover the complete current behavioral inventory
 with unique cases and passing setup, call and teardown. Missing, failed, skipped,
 incomplete or invalid-duration cases fail admission. New or changed cases require
-a fresh complete profile. Preserve raw report hashes, source labels, environments,
-worker counts and original failed timing outcomes. Planning weights never establish
-hosted approval; every exact-head shard and combined coverage gate must pass.
+a fresh complete scheduling profile under the current generator. This can block
+making a draft ready even when the per-file manifest check passes. Preserve raw
+report hashes, source labels, environments, worker counts and original timing
+outcomes. Every exact-head shard and combined coverage gate must pass in GitHub.
 
 Download the `behavior-report-*` artifacts from each chosen complete behavioral
 run into a separate directory outside the checkout, then regenerate (repeat both
