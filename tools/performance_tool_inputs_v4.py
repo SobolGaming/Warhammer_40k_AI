@@ -128,8 +128,8 @@ _SCOPES = (
     ReviewedScope(
         BERZERKERS_BASE,
         BERZERKERS_SPEC_PATH,
-        "d049f1f404d7705b14655b5572cbd36ce586e9f085213815545085db1c08b1e0",
-        "aeb0f17e438cf855427e5da2fdf5c34d5ffadae482e1a5e923902168410475d1",
+        "dc33d868c107b207affb8bf400c599c6a26b21f8774a72906e27ca062c686b08",
+        "d5838d6f14fd713af86e765da95740b334136f817a552105c668b01567b15235",
         BERZERKERS_REPORT_PATH,
         frozenset(
             {
@@ -278,6 +278,7 @@ _SCOPES = (
                 "scripts/engine_numerical_identity_test_admission.py",
                 "scripts/fortification_engagement_test_admission.py",
                 "tests/code_quality/test_category_migration_preservation.py",
+                "tests/code_quality/test_ci_performance_gates.py",
                 "tests/code_quality/test_engine_numerical_identity_admission.py",
                 "tests/code_quality/test_order96_reroll_authority.py",
                 "tests/code_quality/test_registered_source_scopes.py",

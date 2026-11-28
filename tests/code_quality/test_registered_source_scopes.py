@@ -965,7 +965,8 @@ def test_berzerkers_scope_authenticates_treatment_and_rejects_common_input_drift
     assert scope.base == "a258f5f80684a3423eccc00ed01e9efc19ff54a1"
     spec = scopes.read_role_spec(ROOT, scope_base=scope.base)
     assert scopes.scope_for_specification(scope.spec_path) is scope
-    assert (len(scope.treatment), len(scope.derived), len(scope.control)) == (90, 14, 19)
+    assert (len(scope.treatment), len(scope.derived), len(scope.control)) == (90, 14, 20)
+    assert "tests/code_quality/test_ci_performance_gates.py" in scope.control
     assert len(scope.new_treatment) == 20
     decision_catalog = "docs/DECISION_SUBMISSION_CATALOG.md"
     assert decision_catalog in scope.required & scope.treatment

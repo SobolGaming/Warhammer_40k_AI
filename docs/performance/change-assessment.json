@@ -502,11 +502,11 @@
       }
     },
     "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json": {
-      "after_sha256": "d049f1f404d7705b14655b5572cbd36ce586e9f085213815545085db1c08b1e0",
+      "after_sha256": "dc33d868c107b207affb8bf400c599c6a26b21f8774a72906e27ca062c686b08",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "d049f1f404d7705b14655b5572cbd36ce586e9f085213815545085db1c08b1e0",
+          "after": "dc33d868c107b207affb8bf400c599c6a26b21f8774a72906e27ca062c686b08",
           "before": null
         }
       }
@@ -596,7 +596,7 @@
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "2e2fe199febc2ad7ab39460b7369047dbdcefec520ed5b9210619d420a8dbf47",
+      "after_sha256": "c613549b97bae269c2834d9b45291ca682bf0b9e2adfd330537fe5be66d67651",
       "before_sha256": "628db1daa76723cd75442cf1aa42099da11755076973ead10cd5c65d0406f6b7",
       "owners": {
         "@module": {
@@ -604,7 +604,7 @@
           "before": "ea3e339567a864d618504bb9cb2957806b7f12b17345588bc1a8ebb6c0f2e19e"
         },
         "fortification_test_addition": {
-          "after": "2204744d97ed17e61e93a82c3ed3c8ced461b73e71ee71b2db2c83a2c0f7f3a7",
+          "after": "6fc5e97cccdf36bbcbcd34b8140c1cc3247904adb07a4be40686b7cc8f699a01",
           "before": "27d3b9166a3931320b6145550ad38326ae3c0bbe71f5c0c74f7a68f76efd2ccf"
         }
       }
@@ -2365,6 +2365,20 @@
         }
       }
     },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "after_sha256": "91c2693743e3e4e9728d929414eddf1dd4de6d08a376a2d16878d5addace6f16",
+      "before_sha256": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
+      "owners": {
+        "test_cutover_real_cli_rejects_naming_override": {
+          "after": "8d1d103e9d511d807f840eb93a2a18ead6d832e2d4404a0e5f9bfe6023dd51af",
+          "before": "527a40897b89cdcfdf39e4a5782f58f30b8b645f7545423ccea59b504854cf72"
+        },
+        "test_cutover_real_pytest_cli_does_not_bypass_explicit_file_guard": {
+          "after": "f2e9a669eba8d78736ab238865f8ac74a7161f060f8c86ad824c82e94dcdd1d7",
+          "before": "f12ffd2b440e1813927139e962c16a97800fd1851acbcfd4b3eb3e8e366dba2a"
+        }
+      }
+    },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
       "after_sha256": "cb62425dc90a39d8c610c38e74f7c879de49c0e3c5f43f099cc7b4a8978317b2",
       "before_sha256": "c12dbcfa807fdf742161ef61fff0947aae8b20751f6eb9063c9711b02477ef41",
@@ -2394,11 +2408,11 @@
       }
     },
     "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "e23b1c2fd80d24e7763808a31231d140ecd87dfee447e32c74358b6e9adc366e",
+      "after_sha256": "796b827584a01b524526ba7b05e3ca71f7150f9aea6dc6ced8dcb706fb657d46",
       "before_sha256": "981f0d9aa305a6bd95d3596568853bc8dd2073d730e01a06f5376f68dbdd7525",
       "owners": {
         "test_berzerkers_scope_authenticates_treatment_and_rejects_common_input_drift": {
-          "after": "a4c213822682e267e23b4418e267259c57efa970a3da594f4f4d565986142bef",
+          "after": "556705b80080a7f288a1695ad5047930640777b2bcde17bee3b193948052b58f",
           "before": null
         },
         "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
@@ -2628,11 +2642,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "5a66b7997b6be8c902d15577ae605a7eaf7d5d79b44c3843d9b7992c464ed470",
+      "after_sha256": "c3d3d9fa45de49454143afa8c91e7247db22e9f7ca24454f86c9495d65770c33",
       "before_sha256": "70fd2fb15923789f71eb0d746b3bac916ad3854afd9c33918686fe9aa55b6a3e",
       "owners": {
         "@module": {
-          "after": "7afb1caf6745fc28fdaaa4313a2b23ca062d1020f0882c202b42ace7548cd3b8",
+          "after": "4f13d1c8741f820c6071ea4fa3c1822da707447f3955147564d6a0168d016f33",
           "before": "5a00a874d59b3ae9842b146f48749027725b031503d1ceeaa81dfefcc38df9dd"
         }
       }
@@ -4248,6 +4262,19 @@
       ],
       "rationale": "Keep the original private RNG byte audit on the landed Rangers fixture and independently authenticate the exact live behavioral successor.",
       "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "category": "measured_workload",
+      "operations": [
+        "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
+        "milli-inch-test-admission"
+      ],
+      "rationale": "Two selector-guard tests copy the canonical Berzerkers admission helper into their standalone CLI scratch fixtures. The existing external-contract family remains selected by the registered cutover owners, while the two fixture copy lists are V4 controls outside its testcase.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
       "source_obligation": null,
       "unchanged_work": null
     },
