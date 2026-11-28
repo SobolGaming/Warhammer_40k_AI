@@ -124,8 +124,8 @@ _SCOPES = (
     ReviewedScope(
         FORGEFIEND_LOS_BASE,
         FORGEFIEND_LOS_SPEC_PATH,
-        "f1884fde2e9de5181a98e71899fe4d0ebe45dddf4eca667b7f4e927bd6809208",
-        "928b0c91f1fbc75fc1c8ceb6f7563442cdbcb25ca548e59b78c7b43170f7288d",
+        "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
+        "78c16369d0e38832334d523234b5f9ecf2a33ab4781406077791644beaf9cde0",
         FORGEFIEND_LOS_REPORT_PATH,
         frozenset(),
         frozenset(
@@ -152,8 +152,10 @@ _SCOPES = (
                 "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json",
                 "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json",
                 "docs/performance/policy-v3/operation-map.json",
+                "scripts/build_test_shards.py",
                 "scripts/congruent_ellipse_los_test_admission.py",
                 "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/focused_shard_observation.py",
                 "scripts/fortification_engagement_test_admission.py",
                 "tests/code_quality/test_ci_performance_gates.py",
                 "tests/code_quality/test_engine_numerical_identity_admission.py",

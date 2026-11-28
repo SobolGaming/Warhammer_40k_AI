@@ -34669,6 +34669,33 @@
       "sensitive": false,
       "mandatory": true
     },
+    "focused-shard-observation": {
+      "paths": [
+        "scripts/build_test_shards.py",
+        "scripts/focused_shard_observation.py"
+      ],
+      "owners": [
+        "@module",
+        "Observation",
+        "Observation.owner",
+        "_check_manifests",
+        "_parse_junit_profiles",
+        "_prepare_focused_profile",
+        "_raw_artifact",
+        "_validate_timing",
+        "baseline_inputs",
+        "load_record",
+        "main",
+        "read_observation",
+        "require_local_producer",
+        "source_digest",
+        "validate_composite",
+        "verify_baseline"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "behavioral-worksteal-dispatch-tests": {
       "paths": [
         "tests/code_quality/test_ci_performance_gates.py"
