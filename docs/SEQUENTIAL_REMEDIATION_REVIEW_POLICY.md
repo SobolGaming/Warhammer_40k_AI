@@ -51,7 +51,7 @@ so, bring the PR onto current main and verify the committed behavioral selectors
 and measured scheduling inventory. The fresh parent Astra audit can run alongside
 hosted CI. Merge requires both clean independent reviews and all required GitHub
 checks for the final head and actual base, including the complete twelve-shard
-behavioral suite and combined full-package branch coverage of at least 68%.
+behavioral suite and combined full-package branch coverage of at least 69%.
 The complete local covered profile is available for scheduling evidence and
 diagnosis. Local focused results and scheduling evidence are recorded separately
 from hosted coverage and complete-suite outcomes.
@@ -334,3 +334,10 @@ enforce 68% with branch measurement and two-decimal reporting. The measured
 package, selected behavioral cases, exclusions, twelve shards and existing
 timing limits remain in force. The earlier 67% threshold and its recorded
 results retain their original meaning.
+
+
+## Combined coverage floor amendment - 28 November 2026
+
+The required combined full-package branch coverage is 69%. The ready pull-request
+coverage gate and the complete local covered profile enforce it with two-decimal
+reporting. The November 22 amendment and its results retain their original meaning.

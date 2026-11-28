@@ -48,3 +48,4 @@ tests/code_quality/test_thousand_sons_perils_preservation.py
 tests/code_quality/test_unit_model_semantics.py
 tests/code_quality/test_ws14_named_handler_budget.py
 tests/code_quality/test_ws6_decision_dispatch_registry.py
+tests/code_quality/test_casualty_coherency_policy.py

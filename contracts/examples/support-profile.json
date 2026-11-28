@@ -1153,8 +1153,8 @@
         "identity_id": "https://warhammer40k-core.local/contracts/v5/capability-manifest.schema.json"
       },
       "engine_build": {
-        "identity_hash": "a7e94353c37bc013251b5fb4a303fa3861218a89613d82f7cb273a52c36ce1e8",
-        "identity_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460"
+        "identity_hash": "295999dc19d3927edd54570b05e78c37ce3f626dc13bd50cfca0bb35facd4cb1",
+        "identity_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:637601ef69f4c378dfb50888df54a4b52a2785d035c68ddebd4ba5a8902a22a7"
       },
       "mission_pack": {
         "identity_hash": "9117008793f0e1db3924e9d42088440dbe81753420abcb2f4ece4662260e2109",

@@ -1505,6 +1505,29 @@
       "sensitive": false,
       "mandatory": true
     },
+    "bounded-casualty-policy": {
+      "paths": [
+        "contracts/examples/persistence/session-persistence.json",
+        "contracts/examples/sessions/session-command-outcome.json",
+        "contracts/examples/sessions/session-command-started.json",
+        "contracts/examples/sessions/session-metadata-created.json",
+        "contracts/examples/support-profile-player-a-redacted.json",
+        "contracts/examples/support-profile-player-b-redacted.json",
+        "contracts/examples/support-profile.json",
+        "contracts/manifest.json",
+        "scripts/casualty_policy_admission.py",
+        "scripts/engine_numerical_identity_test_admission.py",
+        "scripts/fortification_engagement_test_admission.py",
+        "src/warhammer40k_core/ai/casualty_coherency.py",
+        "tests/code_quality/test_casualty_coherency_policy.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "stage3-defender-coherency-policy": {
       "paths": [
         "src/warhammer40k_core/ai/allocation_coherency.py",

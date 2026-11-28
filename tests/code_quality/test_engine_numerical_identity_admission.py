@@ -1840,7 +1840,15 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in dict.fromkeys(members):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((ROOT / name).read_bytes())
+        if name == MANIFEST:
+            path.write_bytes(
+                subprocess.check_output(
+                    ["git", "show", f"93a315b4ba54d3961626ac5ee23e60f16d0ea5f0:{name}"],
+                    cwd=ROOT,
+                )
+            )
+        else:
+            path.write_bytes((ROOT / name).read_bytes())
 
     addition = fortification.fortification_test_addition(tmp_path, **parameters)
     assert addition is not None
@@ -1891,3 +1899,31 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
         fortification.fortification_test_addition(
             tmp_path, **{**parameters, "predecessor_fingerprint": "0" * 64}
         )
+
+    # Strip only the opt-in runner branch to authenticate the retained runway.
+    policy_source = "src/warhammer40k_core/ai/casualty_coherency.py"
+    policy_path = tmp_path / policy_source
+    policy_path.parent.mkdir(parents=True)
+    policy_path.write_bytes((ROOT / policy_source).read_bytes())
+    runner_source = "src/warhammer40k_core/ai/runner.py"
+    runner_path = tmp_path / runner_source
+    runner_path.write_bytes((ROOT / runner_source).read_bytes())
+    live_manifest = (ROOT / MANIFEST).read_bytes()
+    (tmp_path / MANIFEST).write_bytes(live_manifest)
+    current = fortification.fortification_test_addition(tmp_path, **parameters)
+    assert current is not None
+    current_receipt, current_suites, _ = current
+    assert current_suites == suites
+    assert current_receipt["runtime_manifest"]["after"] == hashlib.sha256(live_manifest).hexdigest()
+    assert (
+        current_receipt["runtime_fingerprint"]["after"] == json.loads(live_manifest)["fingerprint"]
+    )
+
+    policy_path.write_bytes(policy_path.read_bytes() + b"\n")
+    with pytest.raises(SystemExit, match="outside its scope"):
+        fortification.fortification_test_addition(tmp_path, **parameters)
+
+    policy_path.write_bytes((ROOT / policy_source).read_bytes())
+    runner_path.write_bytes(runner_path.read_bytes() + b"\n")
+    with pytest.raises(SystemExit, match="outside its scope"):
+        fortification.fortification_test_addition(tmp_path, **parameters)
