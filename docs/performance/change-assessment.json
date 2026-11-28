@@ -1,16 +1,6 @@
 {
   "base": "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99",
   "changes": {
-    "README.md": {
-      "after_sha256": "1313de5d38fd30ba7eb4a0cb0f38d84173967601193c3dcf66456140d9ed0acd",
-      "before_sha256": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17",
-      "owners": {
-        "@document": {
-          "after": "1313de5d38fd30ba7eb4a0cb0f38d84173967601193c3dcf66456140d9ed0acd",
-          "before": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17"
-        }
-      }
-    },
     "ci/test_shards/durations.json": {
       "after_sha256": "cb882672f168a3f51bfdf033793dace7e55da531b8a240c7b6903f32ef301852",
       "before_sha256": "49b0344332d7954e2a702f604eaa8210a7c6b594d888506a55ee4bf1d4dc58b6",
@@ -460,14 +450,6 @@
   "operation_map_sha256": "418338a5e628b4f8324dcaa1272de98f11df42d3ba7b383b0f319b73590c98ab",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "README.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
     "ci/test_shards/durations.json": {
       "category": "measured_workload",
       "operations": [

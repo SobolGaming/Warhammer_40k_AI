@@ -980,15 +980,6 @@ behavioral profile to provide their exact case weights. Preserve previous measur
 Git history and retained source artifacts; never invent missing weights or
 substitute file averages for CI dispatch.
 
-An owner-approved focused observation may add one source-bound passing node to a
-reviewed ordinary selector. Use `scripts/build_test_shards.py --focused-observation`
-from the exact producer checkout. The retained profile and its original JUnit
-hashes, node weights, and twelve assignments stay fixed. The addendum carries
-the exact Windows serial-uncovered JUnit and completed pytest timing bytes with
-raw SHA-256 identities. Their base64 framing preserves original CRLF across
-checkouts. The combined weights are only used for scheduling. The hosted full
-suite and branch-coverage gate remain required for qualification.
-
 The bounded Boolean LOS transition admits its exact runtime and two enhanced
 visibility test sources through a fresh complete covered profile. The required
 32-worker run and ordered one-worker legacy-mirror/native stage supply the
