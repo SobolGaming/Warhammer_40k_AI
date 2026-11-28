@@ -421,6 +421,86 @@
         }
       }
     },
+    "docs/performance/current/berzerkers-v995-dice-sustained.json": {
+      "after_sha256": "f8e387940f0c0b75cfc7f75c44013422262502f911d04b637acb0096fcd807cd",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "f8e387940f0c0b75cfc7f75c44013422262502f911d04b637acb0096fcd807cd",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-dice.json": {
+      "after_sha256": "590d3a33b7a1bc8bed8aee953e7b1defcab38dfda88b4861d6e1dfb1088d4d62",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "590d3a33b7a1bc8bed8aee953e7b1defcab38dfda88b4861d6e1dfb1088d4d62",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-external-contract-v4.json": {
+      "after_sha256": "fba797fadc70549a1386099481a82212370bd0ed19b951b810389ac2be5f6c2b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fba797fadc70549a1386099481a82212370bd0ed19b951b810389ac2be5f6c2b",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-fight.json": {
+      "after_sha256": "01234e978e6bae71574981d47a84a574a64afa85b067fc721eaf71247c85111d",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "01234e978e6bae71574981d47a84a574a64afa85b067fc721eaf71247c85111d",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-movement.json": {
+      "after_sha256": "f393db13c01f0a05ac1566357648e8936a1f82cc5cbaf23306ba0c67e3736861",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "f393db13c01f0a05ac1566357648e8936a1f82cc5cbaf23306ba0c67e3736861",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-reconstruction.json": {
+      "after_sha256": "2adac417956214462ed96e40999044aff22981e34e772bef0f6b2527c3b2a479",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2adac417956214462ed96e40999044aff22981e34e772bef0f6b2527c3b2a479",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-setup.json": {
+      "after_sha256": "a65b99d670fe958c97227a0973b1e8eba56063e3d208d1736e8ed45faac91f97",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a65b99d670fe958c97227a0973b1e8eba56063e3d208d1736e8ed45faac91f97",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerkers-v995-visibility.json": {
+      "after_sha256": "da418ee54f747281966b67c84f2ac9a84be9d9d0655601300868c9323fa2afd4",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "da418ee54f747281966b67c84f2ac9a84be9d9d0655601300868c9323fa2afd4",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json": {
       "after_sha256": "d049f1f404d7705b14655b5572cbd36ce586e9f085213815545085db1c08b1e0",
       "before_sha256": null,
@@ -2979,6 +3059,70 @@
       "category": "governance",
       "operations": [],
       "rationale": "Keep the exact quality and documentation evidence aligned with the repaired native rule boundaries.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-dice-sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-external-contract-v4.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerkers-v995-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the validated same-host matched comparison for the exact reviewed runtime and source inputs.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
