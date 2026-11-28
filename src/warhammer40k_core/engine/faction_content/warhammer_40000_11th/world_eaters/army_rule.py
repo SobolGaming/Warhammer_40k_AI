@@ -52,6 +52,7 @@ from warhammer40k_core.engine.rules_units import (
     rules_unit_views_from_armies,
 )
 from warhammer40k_core.engine.runtime_modifiers import (
+    AttackRerollPermissionBinding,
     ChargeRollModifierBinding,
     ChargeRollModifierContext,
     WeaponProfileModifierBinding,
@@ -174,6 +175,12 @@ _DEFINITIONS_BY_BLESSING = {definition.blessing: definition for definition in BL
 
 
 def runtime_contribution() -> RuntimeContentContribution:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_faction_pack_2026_09 as wrathful_source,
+    )
+
+    from . import wrathful_presence
+
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
         battle_round_start_hook_bindings=(
@@ -183,6 +190,13 @@ def runtime_contribution() -> RuntimeContentContribution:
                 request_handler=blessings_selection_request,
                 candidate_handler=round_sequencing_candidates,
                 result_handler=apply_blessings_selection_result,
+            ),
+        ),
+        attack_reroll_permission_bindings=(
+            AttackRerollPermissionBinding(
+                modifier_id=f"{wrathful_source.WRATHFUL_PRESENCE_SOURCE_ID}:driven-reroll",
+                source_id=wrathful_source.WRATHFUL_PRESENCE_SOURCE_ID,
+                handler=wrathful_presence.driven_reroll,
             ),
         ),
         charge_roll_modifier_bindings=(
@@ -236,6 +250,14 @@ def apply_blessings_selection_result(context: BattleRoundStartResultContext) -> 
     army = _world_eaters_army_for_player(context.state, player_id=player_id)
     if army is None:
         raise GameLifecycleError("Blessings of Khorne actor does not own World Eaters.")
+    from . import blessings_reroll, wrathful_presence
+
+    if request_payload.get("submission_kind") == wrathful_presence.MODE_SUBMISSION:
+        wrathful_presence.apply_mode(context, army=army)
+        return True
+    if request_payload.get("submission_kind") == blessings_reroll.SUBMISSION_KIND:
+        blessings_reroll.apply_result(context)
+        return True
     if blessings_selection_recorded_for_player(context.state, player_id=player_id):
         raise GameLifecycleError("Blessings of Khorne is already recorded for this round.")
     payload = _payload_object(result.payload)
@@ -243,7 +265,7 @@ def apply_blessings_selection_result(context: BattleRoundStartResultContext) -> 
         _blessing_from_token(token)
         for token in _payload_string_list(payload, key="selected_blessing_ids")
     )
-    target_unit_ids = eligible_blessings_unit_ids_for_army(army)
+    target_unit_ids = round_selection_unit_ids(context.state, army=army)
     if not target_unit_ids:
         raise GameLifecycleError("Blessings of Khorne selection has no eligible units.")
     effect = PersistingEffect(
@@ -286,6 +308,10 @@ def apply_blessings_selection_result(context: BattleRoundStartResultContext) -> 
             }
         ),
     )
+    from .reborn_in_blood import OPTION_ID, apply_selection
+
+    if result.selected_option_id == OPTION_ID:
+        apply_selection(context, army=army)
     context.state.record_persisting_effect(effect)
     if BlessingOfKhorne.RAGE_FUELLED_INVIGORATION in blessings:
         # The round blessing must exist before the initial Pile In step.
@@ -780,6 +806,17 @@ def _matching_allocations(
                 continue
             allocations.append(indices)
     return tuple(sorted(set(allocations), key=lambda item: (len(item), item)))
+
+
+def round_selection_unit_ids(state: GameState, *, army: ArmyDefinition) -> tuple[str, ...]:
+    """Keep the round roll available when only a destroyed return source remains."""
+    from .reborn_in_blood import destroyed_source_unit
+
+    living = eligible_blessings_unit_ids_for_army(army)
+    if living:
+        return living
+    source = destroyed_source_unit(state=state, army=army)
+    return () if source is None else (source.unit_instance_id,)
 
 
 def eligible_blessings_unit_ids_for_army(army: ArmyDefinition) -> tuple[str, ...]:

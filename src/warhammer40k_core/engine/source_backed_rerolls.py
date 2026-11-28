@@ -230,7 +230,7 @@ def select_source_backed_reroll_permission_context(
 
 def _reroll_permission_candidate_sort_key(
     context: SourceBackedRerollPermissionContext,
-) -> tuple[int, int, str, str]:
+) -> tuple[bool, int, int, str, str]:
     permission = context.permission
     if permission.component_selection_policy is RerollComponentSelectionPolicy.WHOLE_ROLL:
         policy_rank = 0
@@ -242,6 +242,7 @@ def _reroll_permission_candidate_sort_key(
             raise GameLifecycleError("Component reroll permission selections are missing.")
         selection_rank = -len(selections)
     return (
+        not permission.mandatory,
         policy_rank,
         selection_rank,
         permission.source_id,

@@ -56,6 +56,7 @@ from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
     defensive_strength_toughness_wound_handler,
     half_range_weapon_ability_handler,
     passive_self_defensive_hit_handler,
+    rules_unit_charged_this_turn,
 )
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
     rules_units_within as _rules_units_within,
@@ -65,6 +66,11 @@ from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
 )
 from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
     source_currently_leading_rules_unit as _source_currently_leading_rules_unit,
+)
+from warhammer40k_core.engine.catalog_attack_roll_auras import (
+    attack_roll_aura,
+    hit_roll_aura_bindings,
+    wound_roll_aura_bindings,
 )
 from warhammer40k_core.engine.catalog_datasheet_rule_descriptors import (
     CatalogAllocatedAttackDamageModifierDescriptor,
@@ -93,7 +99,9 @@ from warhammer40k_core.engine.catalog_datasheet_rule_support import (
     CATALOG_IR_FIGHT_ON_DEATH_SOURCE_CONSUMER_ID,
     CATALOG_IR_FIGHT_SELECTED_WEAPON_ABILITY_CHOICE_CONSUMER_ID,
     CATALOG_IR_PASSIVE_SELF_DEFENSIVE_HIT_MODIFIER_CONSUMER_ID,
+    attack_target_keyword_weapon_damage_keywords,
     clause_is_charge_end_leading_unit_weapon_ability_grant,
+    clause_is_completed_charge_weapon_characteristic_modifier,
     clause_is_conditional_lone_operative,
     clause_is_consolidation_move_distance_modifier,
     clause_is_defensive_strength_toughness_wound_modifier,
@@ -123,6 +131,10 @@ from warhammer40k_core.engine.catalog_rule_consumption import (
     catalog_rule_record_current_wargear_bearer_model_ids,
     catalog_rule_record_source_matches_unit,
 )
+from warhammer40k_core.engine.catalog_scoped_attack_rerolls import (
+    scoped_attack_reroll,
+    scoped_attack_reroll_bindings,
+)
 from warhammer40k_core.engine.catalog_weapon_characteristic_aura_runtime import (
     charged_melee_weapon_characteristic_aura_binding,
 )
@@ -140,7 +152,6 @@ from warhammer40k_core.engine.fight_activation_abilities import (
     FightActivationAbilityHookBinding,
     FightActivationAbilityOption,
 )
-from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_timed_effects import end_phase_rule_effect
 from warhammer40k_core.engine.fight_unit_selected_hooks import (
     FightUnitSelectedContext,
@@ -452,7 +463,12 @@ class CatalogDatasheetRuleRuntime:
             )
             for source in self._sources(nested_attack_reroll_clause_is_supported)
         )
-        return (*passive, *conditional, *nested)
+        scoped = scoped_attack_reroll_bindings(
+            self._described_sources(scoped_attack_reroll),
+            shooting_target_restriction_hooks,
+            army_catalog,
+        )
+        return (*passive, *conditional, *nested, *scoped)
 
     def failed_save_damage_replacement_bindings(
         self,
@@ -479,6 +495,14 @@ class CatalogDatasheetRuleRuntime:
             )
             for source in self._sources(clause_is_passive_characteristic_modifier)
             if _source_characteristic(source) in {Characteristic.ATTACKS, Characteristic.STRENGTH}
+        )
+        bindings.extend(
+            WeaponProfileModifierBinding(
+                modifier_id=source.binding_id,
+                source_id=source.rule_ir.source_id,
+                handler=self._weapon_characteristic_handler(source, requires_completed_charge=True),
+            )
+            for source in self._sources(clause_is_completed_charge_weapon_characteristic_modifier)
         )
         bindings.extend(
             WeaponProfileModifierBinding(
@@ -511,6 +535,18 @@ class CatalogDatasheetRuleRuntime:
             random_movement_attack_boost_weapon_binding(source, descriptor)
             for source, descriptor in self._described_sources(
                 random_movement_attack_boost_descriptor_for_clause
+            )
+        )
+        bindings.extend(
+            WeaponProfileModifierBinding(
+                modifier_id=source.binding_id,
+                source_id=source.rule_ir.source_id,
+                handler=self._weapon_characteristic_handler(
+                    source, attack_target_keywords=keywords
+                ),
+            )
+            for source, keywords in self._described_sources(
+                lambda clause: attack_target_keyword_weapon_damage_keywords(clause) or None
             )
         )
         bindings.extend(
@@ -578,6 +614,7 @@ class CatalogDatasheetRuleRuntime:
             )
             if descriptor.hit_roll_delta is not None
         )
+        bindings.extend(hit_roll_aura_bindings(self._described_sources(attack_roll_aura)))
         return tuple(bindings)
 
     def wound_roll_modifier_bindings(self) -> tuple[WoundRollModifierBinding, ...]:
@@ -600,7 +637,8 @@ class CatalogDatasheetRuleRuntime:
             )
             for source in self._sources(clause_is_defensive_strength_toughness_wound_modifier)
         )
-        return (*leading, *defensive)
+        auras = wound_roll_aura_bindings(self._described_sources(attack_roll_aura))
+        return (*leading, *defensive, *auras)
 
     def shooting_target_restriction_bindings(
         self,
@@ -1011,7 +1049,11 @@ class CatalogDatasheetRuleRuntime:
         return handler
 
     def _weapon_characteristic_handler(
-        self, source: _CatalogClauseSource
+        self,
+        source: _CatalogClauseSource,
+        *,
+        requires_completed_charge: bool = False,
+        attack_target_keywords: tuple[str, ...] = (),
     ) -> Callable[[WeaponProfileModifierContext], WeaponProfile]:
         def handler(context: WeaponProfileModifierContext) -> WeaponProfile:
             if not _source_applies_to_rules_unit(
@@ -1022,7 +1064,21 @@ class CatalogDatasheetRuleRuntime:
                 return context.weapon_profile
             if context.attacker_model_instance_id not in _current_effect_target_model_ids(
                 state=context.state, source=source
-            ) or not _source_keyword_gate_applies(source):
+            ):
+                return context.weapon_profile
+            if not attack_target_keywords and not _source_keyword_gate_applies(source):
+                return context.weapon_profile
+            if requires_completed_charge and not rules_unit_charged_this_turn(
+                state=context.state, unit_instance_id=context.attacking_unit_instance_id
+            ):
+                return context.weapon_profile
+            if attack_target_keywords and not _rules_unit_has_any_keyword(
+                rules_unit_view_by_id(
+                    state=context.state,
+                    unit_instance_id=context.target_unit_instance_id,
+                ),
+                attack_target_keywords,
+            ):
                 return context.weapon_profile
             return rule_ir_modified_weapon_profile(
                 parameters=parameter_payload(source.clause.effects[0].parameters),
@@ -1049,7 +1105,7 @@ class CatalogDatasheetRuleRuntime:
                     state=context.state,
                 )
                 or not _source_keyword_gate_applies(source)
-                or not _rules_unit_charged_this_turn(
+                or not rules_unit_charged_this_turn(
                     state=context.state,
                     unit_instance_id=context.attacking_unit_instance_id,
                 )
@@ -1253,20 +1309,6 @@ def _source_keyword_gate_applies(source: _CatalogClauseSource) -> bool:
     }
     keywords = {*source.unit.keywords, *source.unit.faction_keywords}
     return required.issubset(keywords)
-
-
-def _rules_unit_charged_this_turn(*, state: object, unit_instance_id: str) -> bool:
-    from warhammer40k_core.engine.game_state import GameState
-
-    if type(state) is not GameState:
-        raise GameLifecycleError("Catalog datasheet charge query requires GameState.")
-    for effect in state.persisting_effects_for_unit(unit_instance_id):
-        payload = effect.effect_payload
-        if not isinstance(payload, dict):
-            continue
-        if payload.get("effect_kind") == CHARGE_FIGHTS_FIRST_EFFECT_KIND:
-            return True
-    return False
 
 
 def _alive_source_model_id(state: object, source: _CatalogClauseSource) -> str:

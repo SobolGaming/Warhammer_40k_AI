@@ -48,6 +48,7 @@ from warhammer40k_core.engine.primary_historical_events import (
     primary_destruction_recorded_state_payload,
 )
 from warhammer40k_core.engine.primary_reserve_entry_provider import (
+    RESERVE_RESTORATION_EVENT_TYPE,
     PrimaryReserveEntryProvider,
 )
 from warhammer40k_core.engine.return_on_death import (
@@ -751,6 +752,20 @@ def _restoration_mutations(
                 source=_HEALING_STEP_EVENT,
             ),
         )
+    if event.event_type == RESERVE_RESTORATION_EVENT_TYPE:
+        return tuple(
+            _AuthorityMutation(
+                model_instance_id=model_id,
+                after_exists=True,
+                after_living=True,
+                after_placed=False,
+                before_exists=True,
+                before_living=False,
+                before_placed=False,
+                source=event.event_type,
+            )
+            for model_id in authenticated_model_ids
+        )
     if event.event_type != RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE:
         raise GameLifecycleError("Authenticated restoration event type is unsupported.")
     placement = _unit_placement(payload.get("placement"), "Return-on-death restoration")
@@ -918,7 +933,12 @@ def _authenticated_restoration_model_ids_by_index(
     decision_records: tuple[DecisionRecord, ...],
 ) -> dict[int, tuple[str, ...]]:
     if not any(
-        event.event_type in {_HEALING_STEP_EVENT, RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE}
+        event.event_type
+        in {
+            _HEALING_STEP_EVENT,
+            RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE,
+            RESERVE_RESTORATION_EVENT_TYPE,
+        }
         for event in event_records
     ):
         return {}

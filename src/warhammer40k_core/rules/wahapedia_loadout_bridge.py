@@ -61,6 +61,7 @@ def parse_loadout_assignments(
     loadout: str,
     model_profile_by_name: dict[str, str],
     all_model_profile_ids: tuple[str, ...],
+    known_wargear_names: tuple[str, ...],
     error_type: type[ValueError],
 ) -> LoadoutAssignments | None:
     stripped = " ".join(loadout.strip().split())
@@ -72,6 +73,7 @@ def parse_loadout_assignments(
     profile_ids_by_wargear_name: dict[str, set[str]] = {}
     wargear_count_by_name_and_profile_id: dict[tuple[str, str], int] = {}
     nothing_seen = False
+    known_wargear_keys = {_name_key(name) for name in known_wargear_names}
     for match in matches:
         profile_ids = _profile_ids_for_subjects(
             subjects=match.group("subjects"),
@@ -79,8 +81,9 @@ def parse_loadout_assignments(
             all_model_profile_ids=all_model_profile_ids,
             error_type=error_type,
         )
-        for item in match.group("items").split(";"):
-            wargear_name, count = _loadout_wargear_name(item, error_type=error_type)
+        for wargear_name, count in _loadout_wargear_items(
+            match.group("items"), known_wargear_keys=known_wargear_keys, error_type=error_type
+        ):
             key = _name_key(wargear_name)
             if key == _name_key("nothing"):
                 nothing_seen = True
@@ -125,12 +128,12 @@ def _profile_ids_for_subjects(
         return all_model_profile_ids
     if normalized.casefold() in {"every model", "every model in this unit"}:
         return all_model_profile_ids
-    for article in ("Every ", "The ", "An ", "A "):
-        if normalized.casefold().startswith(article.casefold()):
-            normalized = normalized[len(article) :]
-            break
     profile_ids: list[str] = []
     for model_name in normalized.split(" and "):
+        for article in ("Every ", "The ", "An ", "A "):
+            if model_name.casefold().startswith(article.casefold()):
+                model_name = model_name[len(article) :]
+                break
         key = _name_key(model_name)
         profile_id = model_profile_by_name.get(key)
         if profile_id is None and key.endswith("s"):
@@ -143,6 +146,27 @@ def _profile_ids_for_subjects(
     if not profile_ids:
         raise error_type("Datasheet loadout contains no model subjects.")
     return tuple(dict.fromkeys(profile_ids))
+
+
+def _loadout_wargear_items(
+    items: str, *, known_wargear_keys: set[str], error_type: type[ValueError]
+) -> tuple[tuple[str, int], ...]:
+    result: list[tuple[str, int]] = []
+    for group in items.split(";"):
+        item = _loadout_wargear_name(group, error_type=error_type)
+        if "," in group and _name_key(item[0]) not in known_wargear_keys:
+            parts = tuple(
+                _loadout_wargear_name(part, error_type=error_type) for part in group.split(",")
+            )
+            if all(
+                _name_key(name) in known_wargear_keys
+                or _name_key(name).removesuffix("s") in known_wargear_keys
+                for name, _ in parts
+            ):
+                result.extend(parts)
+                continue
+        result.append(item)
+    return tuple(result)
 
 
 def _loadout_wargear_name(item_name: str, *, error_type: type[ValueError]) -> tuple[str, int]:

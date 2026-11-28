@@ -40,6 +40,7 @@ from warhammer40k_core.engine.rules_units import (
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.triggered_movement import TriggeredMovementKind
+from warhammer40k_core.engine.unit_move_completed_hooks import is_active_player_movement
 from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.geometry.volume import Model as GeometryModel
 from warhammer40k_core.rules.rule_ir import RuleClause
@@ -86,8 +87,8 @@ class CatalogMovementEndReactiveNormalMoveRuntime:
     def grants(self, context: MovementEndSurgeContext) -> tuple[MovementEndSurgeGrant, ...]:
         if type(context) is not MovementEndSurgeContext:
             raise GameLifecycleError("Catalog movement-end reaction requires hook context.")
-        if context.state.current_battle_phase is not BattlePhase.MOVEMENT:
-            raise GameLifecycleError("Catalog movement-end reaction requires Movement phase.")
+        if not is_active_player_movement(context.state, context.triggering_player_id):
+            return ()
         if context.state.battlefield_state is None:
             raise GameLifecycleError("Catalog movement-end reaction requires battlefield_state.")
         triggering_rules_unit = rules_unit_view_by_id(
@@ -155,6 +156,13 @@ class CatalogMovementEndReactiveNormalMoveRuntime:
             if rules_unit.owner_player_id != context.reacting_player_id:
                 continue
             if not rules_unit.alive_models():
+                continue
+            if context.state.normal_move_states_for_unit_phase(
+                player_id=context.reacting_player_id,
+                battle_round=context.state.battle_round,
+                phase=BattlePhase.MOVEMENT,
+                unit_instance_id=rules_unit.unit_instance_id,
+            ):
                 continue
             if unit_is_currently_engaged(
                 state=context.state,

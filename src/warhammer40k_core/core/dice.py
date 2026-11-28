@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Literal, Self, TypedDict, cast
+from typing import Literal, NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core import dice_validation as _dice_validation
 from warhammer40k_core.core.attributes import Characteristic, characteristic_from_token
@@ -109,6 +109,7 @@ class RerollPermissionPayload(TypedDict):
     eligible_roll_type: str
     component_selection_policy: str
     allowed_component_selections: list[list[int]] | None
+    mandatory: NotRequired[bool]
 
 
 class RerollSelectionPayload(TypedDict):
@@ -844,8 +845,11 @@ class RerollPermission:
     eligible_roll_type: str
     component_selection_policy: RerollComponentSelectionPolicy
     allowed_component_selections: tuple[tuple[int, ...], ...] | None = None
+    mandatory: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.mandatory) is not bool:
+            raise DiceRollSpecError("RerollPermission mandatory must be a boolean.")
         object.__setattr__(
             self,
             "source_id",
@@ -938,7 +942,7 @@ class RerollPermission:
         selections = None
         if self.allowed_component_selections is not None:
             selections = [list(selection) for selection in self.allowed_component_selections]
-        return {
+        payload: RerollPermissionPayload = {
             "source_id": self.source_id,
             "timing_window": self.timing_window,
             "owning_player_id": self.owning_player_id,
@@ -946,6 +950,9 @@ class RerollPermission:
             "component_selection_policy": self.component_selection_policy.value,
             "allowed_component_selections": selections,
         }
+        if self.mandatory:
+            payload["mandatory"] = True
+        return payload
 
     @classmethod
     def from_payload(cls, payload: RerollPermissionPayload) -> Self:
@@ -955,6 +962,7 @@ class RerollPermission:
             timing_window=payload["timing_window"],
             owning_player_id=payload["owning_player_id"],
             eligible_roll_type=payload["eligible_roll_type"],
+            mandatory=payload.get("mandatory", False),
             component_selection_policy=reroll_component_selection_policy_from_token(
                 payload["component_selection_policy"]
             ),

@@ -1,7 +1,7 @@
 {
   "coverage_schema_version": "aeldari-datasheet-semantic-coverage-v4",
-  "coverage_sha256": "fa38fcbc81eaceda7b128b28806e4bf02e5df50f59cb85ccd999d3e01692340f",
-  "description_text_sha256": "07ea3ea051c9e5858138d25fbf83acab21a52e05a9d270b90aff859851db9b72",
+  "coverage_sha256": "5d81dc5efdd394f7ba5f5c423691134998624c5ece3e54029aff6963e7755f29",
+  "description_text_sha256": "67c043fde024d99574a7e3899f4b33b4579b03539fcd595e4708504301755fa9",
   "descriptions": [
     {
       "ability_id": "000000568:diviner-of-futures",
@@ -998,25 +998,33 @@
     {
       "ability_id": "000000590:stormblades",
       "ability_name": "Stormblades",
-      "catalog_support": "unsupported",
+      "catalog_support": "generic_rule_ir",
       "datasheet_id": "000000590",
       "datasheet_name": "Storm Guardians",
-      "description": "Sticky objective control while this unit or its Transport is in range is still needed.",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "documentation_bucket": "still_needed",
-      "evidence_sha256": "7f7b3c6ba26f7104cab011b39c90a64cf298c0f7567a6bc732778a21dcbaf7b5",
+      "description": "The retained Command-end clause keeps a controlled marker within range of this unit under its owner's control until the opponent has a greater Level of Control at a phase end.",
+      "diagnostic_reasons": [],
+      "documentation_bucket": "supported",
+      "evidence_sha256": "2e787eed6f16992109c45c3c04063641ddbc962dca5bad7b2198cf8218983d7e",
       "normalized_text_sha256": "39388fff1412b450acbc8496290358669a2198a41ca9cf399f48a9a1a0b39def",
       "raw_text_sha256": "39388fff1412b450acbc8496290358669a2198a41ca9cf399f48a9a1a0b39def",
-      "runtime_consumer_ids": [],
-      "semantic_consumers": [],
+      "runtime_consumer_ids": [
+        "catalog-ir:command-end-sticky-objective-control"
+      ],
+      "semantic_consumers": [
+        {
+          "runtime_consumer_ids": [
+            "catalog-ir:command-end-sticky-objective-control"
+          ],
+          "semantic_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000590:2:description:clause:1:effect:0",
+          "semantic_kind": "set_contextual_status"
+        }
+      ],
       "source_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000000590:2"
       ],
       "source_kind": "datasheet",
       "source_row_id": "000000590:2",
-      "support_stage": "ir_compiled_unsupported"
+      "support_stage": "engine_consumed"
     },
     {
       "ability_id": "000000590:serpent-shield",

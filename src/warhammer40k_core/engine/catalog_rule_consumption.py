@@ -188,6 +188,7 @@ from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.engine.unit_move_completed_hooks import (
+    MoveCompletedDamageTiers,
     UnitMoveCompletedContext,
 )
 from warhammer40k_core.rules.rule_ir import (
@@ -827,7 +828,7 @@ class CatalogUnitMoveCompletedMortalWoundsGroup:
     clause: RuleClause
     effect_index: int
     roll_threshold: int
-    mortal_wounds_expression: DiceExpression | int
+    mortal_wounds_expression: DiceExpression | int | MoveCompletedDamageTiers
     maximum_mortal_wounds: int | None
     optional: bool
     forbidden_stratagem_handler_ids: tuple[str, ...]
@@ -837,6 +838,8 @@ class CatalogUnitMoveCompletedMortalWoundsGroup:
     trigger_event_id: str
     movement_action: str
     options: tuple[CatalogUnitMoveCompletedMortalWoundsTargetOption, ...]
+    engagement_range_source_model_id: str | None = None
+    once_per_turn: bool = True
 
     def __post_init__(self) -> None:
         if type(self.record) is not AbilityCatalogRecord:
@@ -865,9 +868,11 @@ class CatalogUnitMoveCompletedMortalWoundsGroup:
             raise GameLifecycleError(
                 "Catalog move-completed mortal wounds roll_threshold must be 2-6."
             )
-        if type(self.mortal_wounds_expression) not in {DiceExpression, int} or (
-            type(self.mortal_wounds_expression) is int and self.mortal_wounds_expression <= 0
-        ):
+        if type(self.mortal_wounds_expression) not in {
+            DiceExpression,
+            int,
+            MoveCompletedDamageTiers,
+        } or (type(self.mortal_wounds_expression) is int and self.mortal_wounds_expression <= 0):
             raise GameLifecycleError(
                 "Catalog move-completed mortal wounds requires a positive fixed or dice value."
             )
@@ -1780,12 +1785,15 @@ def _available_catalog_unit_move_completed_mortal_wounds_groups(
                     roll_model_instance_ids=source_roll_model_ids,
                     clause=clause,
                 )
-                if group is not None and not _catalog_move_completed_rule_used_this_turn(
-                    decisions=_unit_move_completed_decisions(context),
-                    state=context.state,
-                    source_rule_id=group.record.definition.source_id,
-                    source_rules_unit_instance_id=group.source_rules_unit_instance_id,
-                    current_trigger_event_id=group.trigger_event_id,
+                if group is not None and (
+                    not group.once_per_turn
+                    or not _catalog_move_completed_rule_used_this_turn(
+                        decisions=_unit_move_completed_decisions(context),
+                        state=context.state,
+                        source_rule_id=group.record.definition.source_id,
+                        source_rules_unit_instance_id=group.source_rules_unit_instance_id,
+                        current_trigger_event_id=group.trigger_event_id,
+                    )
                 ):
                     groups.append(group)
     return tuple(sorted(groups, key=lambda group: group.sort_key))
@@ -1839,6 +1847,16 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
         current_roll_model_instance_ids=roll_model_ids,
         effect_parameters=parameters,
     )
+    source_model_id = None
+    if parameters.get("roll_count_scope") == "source_model":
+        scoped_roll_model_ids = tuple(
+            model.model_instance_id
+            for model in source_unit.alive_own_models()
+            if model.model_instance_id in scoped_roll_model_ids
+        )
+        if len(scoped_roll_model_ids) != 1:
+            return None
+        (source_model_id,) = scoped_roll_model_ids
     if not scoped_roll_model_ids:
         return None
     target_candidates = _unit_move_completed_mortal_wounds_target_candidates_for_clause(
@@ -1846,6 +1864,7 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
         ruleset_descriptor=context.ruleset_descriptor,
         source_rules_unit_instance_id=source_rules_unit_id,
         clause=clause,
+        source_model_id=source_model_id,
     )
     if not target_candidates:
         return None
@@ -1875,9 +1894,17 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
         clause=clause,
         effect_index=effect_index,
         roll_threshold=_int_parameter(parameters, key="success_threshold"),
-        mortal_wounds_expression=_catalog_mortal_wounds_dice_expression(
-            _string_parameter(parameters, key="mortal_wounds_expression")
+        mortal_wounds_expression=(
+            MoveCompletedDamageTiers(
+                tuple(_catalog_mortal_wounds_dice_expression(token) for token in tiers)
+            )
+            if (tiers := _move_completed_damage_tier_tokens(parameters)) is not None
+            else _catalog_mortal_wounds_dice_expression(
+                _string_parameter(parameters, key="mortal_wounds_expression")
+            )
         ),
+        engagement_range_source_model_id=source_model_id,
+        once_per_turn=parameters.get("usage_limit") != "each_charge_move",
         maximum_mortal_wounds=_optional_positive_int_parameter(
             parameters, key="maximum_mortal_wounds"
         ),
@@ -2092,7 +2119,12 @@ def _unit_move_completed_mortal_wounds_target_candidates(
     state: GameState,
     ruleset_descriptor: RulesetDescriptor,
     source_rules_unit_instance_id: str,
+    source_model_id: str | None = None,
 ) -> tuple[tuple[str, str], ...]:
+    from warhammer40k_core.engine.physical_engagement import (
+        geometry_models_are_physically_engaged,
+    )
+
     _validate_game_state(state)
     if type(ruleset_descriptor) is not RulesetDescriptor:
         raise GameLifecycleError("Catalog move-completed mortal wounds requires ruleset.")
@@ -2107,6 +2139,19 @@ def _unit_move_completed_mortal_wounds_target_candidates(
     if not rules_unit_has_present_model(state=state, rules_unit=source_rules_unit):
         return ()
     scenario = battlefield_scenario_for_state(state=state)
+    source_models = (
+        tuple(
+            model
+            for model in present_geometry_models_for_rules_unit(
+                state=state, unit_instance_id=source_rules_unit.unit_instance_id
+            )
+            if model.model_id == source_model_id
+        )
+        if source_model_id is not None
+        else ()
+    )
+    if source_model_id is not None and not source_models:
+        return ()
     candidates: list[tuple[str, str]] = []
     for target_rules_unit in _rules_unit_views_for_other_players(
         state=state,
@@ -2114,12 +2159,22 @@ def _unit_move_completed_mortal_wounds_target_candidates(
     ):
         if not rules_unit_has_present_model(state=state, rules_unit=target_rules_unit):
             continue
-        if scenario_rules_units_are_physically_engaged(
-            scenario=scenario,
-            ruleset_descriptor=ruleset_descriptor,
-            first_unit_instance_id=source_rules_unit.unit_instance_id,
-            second_unit_instance_id=target_rules_unit.unit_instance_id,
-        ):
+        if source_model_id is not None:
+            engaged = geometry_models_are_physically_engaged(
+                first_models=source_models,
+                second_models=present_geometry_models_for_rules_unit(
+                    state=state, unit_instance_id=target_rules_unit.unit_instance_id
+                ),
+                ruleset_descriptor=ruleset_descriptor,
+            )
+        else:
+            engaged = scenario_rules_units_are_physically_engaged(
+                scenario=scenario,
+                ruleset_descriptor=ruleset_descriptor,
+                first_unit_instance_id=source_rules_unit.unit_instance_id,
+                second_unit_instance_id=target_rules_unit.unit_instance_id,
+            )
+        if engaged:
             candidates.append(
                 (
                     target_rules_unit.unit_instance_id,
@@ -2135,6 +2190,7 @@ def _unit_move_completed_mortal_wounds_target_candidates_for_clause(
     ruleset_descriptor: RulesetDescriptor,
     source_rules_unit_instance_id: str,
     clause: RuleClause,
+    source_model_id: str | None,
 ) -> tuple[tuple[str, str], ...]:
     range_inches = _unit_move_completed_target_range_inches(clause)
     if range_inches is None:
@@ -2142,6 +2198,7 @@ def _unit_move_completed_mortal_wounds_target_candidates_for_clause(
             state=state,
             ruleset_descriptor=ruleset_descriptor,
             source_rules_unit_instance_id=source_rules_unit_instance_id,
+            source_model_id=source_model_id,
         )
     source_rules_unit = rules_unit_view_by_id(
         state=state,
@@ -2258,6 +2315,7 @@ def _unit_move_completed_mortal_wounds_target_is_eligible(
     target_player_id: str,
     target_range_inches: int | None = None,
     target_requires_visibility: bool = False,
+    source_model_id: str | None = None,
 ) -> bool:
     target_unit_id = _validate_identifier("target_unit_instance_id", target_unit_instance_id)
     target_player = _validate_identifier("target_player_id", target_player_id)
@@ -2283,6 +2341,7 @@ def _unit_move_completed_mortal_wounds_target_is_eligible(
         state=state,
         ruleset_descriptor=ruleset_descriptor,
         source_rules_unit_instance_id=source_rules_unit_instance_id,
+        source_model_id=source_model_id,
     )
 
 
@@ -2686,7 +2745,14 @@ def _unit_move_completed_mortal_wounds_target_base_payload(
         "effect_index": group.effect_index,
         "roll_threshold": group.roll_threshold,
         "roll_expression": "D6",
-        "roll_count_scope": "each_model_in_this_unit",
+        "roll_count_scope": "each_model_in_this_unit"
+        if group.engagement_range_source_model_id is None
+        else "source_model",
+        **(
+            {"engagement_range_source_model_id": group.engagement_range_source_model_id}
+            if group.engagement_range_source_model_id is not None
+            else {}
+        ),
         "mortal_wounds_expression": _mortal_wounds_expression_token(group.mortal_wounds_expression),
         "maximum_mortal_wounds": group.maximum_mortal_wounds,
         "optional": group.optional,
@@ -4846,8 +4912,14 @@ def _clause_is_supported_unit_move_completed_mortal_wounds(clause: RuleClause) -
     charge_shape = (
         trigger_parameters.get("phase") == BattlePhase.CHARGE.value
         and trigger_parameters.get("timing_window") == "charge_move_end"
-        and _clause_has_selected_enemy_unit_engagement_range_target(clause)
         and len(clause.effects) == 1
+        and _clause_has_selected_enemy_unit_engagement_range_target(
+            clause,
+            source_scope="model"
+            if parameter_payload(clause.effects[0].parameters).get("roll_count_scope")
+            == "source_model"
+            else "unit",
+        )
     )
     movement_shape = (
         trigger_parameters.get("phase") == BattlePhase.MOVEMENT.value
@@ -4914,7 +4986,9 @@ def _effect_is_stratagem_target_restriction(effect: RuleEffectSpec) -> bool:
     )
 
 
-def _clause_has_selected_enemy_unit_engagement_range_target(clause: RuleClause) -> bool:
+def _clause_has_selected_enemy_unit_engagement_range_target(
+    clause: RuleClause, *, source_scope: str = "unit"
+) -> bool:
     if type(clause) is not RuleClause:
         raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
     for condition in clause.conditions:
@@ -4925,7 +4999,7 @@ def _clause_has_selected_enemy_unit_engagement_range_target(clause: RuleClause) 
             parameters.get("predicate") == "within_engagement_range"
             and parameters.get("range_kind") == "engagement_range"
             and parameters.get("negated") is False
-            and parameters.get("object_kind") == "unit"
+            and parameters.get("object_kind") == source_scope
             and parameters.get("object_reference") == "this"
         ):
             return True
@@ -4959,7 +5033,28 @@ def _effect_is_supported_unit_move_completed_mortal_wounds(effect: RuleEffectSpe
         and parameters.get("success_threshold") == 4
         and parameters.get("target_scope") == "selected_enemy_unit"
     )
-    return charge_shape or movement_shape
+    model_tier_shape = (
+        parameters.get("damage_kind") == "mortal_wounds"
+        and parameters.get("roll_count") == 1
+        and parameters.get("roll_count_scope") == "source_model"
+        and parameters.get("roll_expression") == "D6"
+        and parameters.get("target_scope") == "selected_enemy_unit"
+        and _move_completed_damage_tier_tokens(parameters) is not None
+    )
+    return charge_shape or movement_shape or model_tier_shape
+
+
+def _move_completed_damage_tier_tokens(parameters: Mapping[str, object]) -> tuple[str, ...] | None:
+    minimum = parameters.get("success_threshold")
+    raw = parameters.get("mortal_wounds_by_successful_result")
+    if type(minimum) is not int or not 2 <= minimum <= 6 or not isinstance(raw, tuple):
+        return None
+    values = cast(tuple[object, ...], raw)
+    if len(values) != 7 - minimum or not all(
+        type(value) is str and value in {"1", "D3", "D3+3"} for value in values
+    ):
+        return None
+    return cast(tuple[str, ...], values)
 
 
 def _effect_is_roll_reroll_permission(effect: RuleEffectSpec, *, roll_type: str) -> bool:
@@ -5473,12 +5568,21 @@ def _catalog_mortal_wounds_dice_expression(token: str) -> DiceExpression | int:
     normalized = _string_identifier("mortal_wounds_expression", token).upper()
     if normalized == "D3":
         return DiceExpression(quantity=1, sides=3)
+    if normalized == "D3+3":
+        return DiceExpression(quantity=1, sides=3, modifier=3)
     if normalized == "1":
         return 1
     raise GameLifecycleError("Unsupported catalog move-completed mortal wounds expression.")
 
 
-def _mortal_wounds_expression_token(expression: DiceExpression | int) -> str:
+def _mortal_wounds_expression_token(
+    expression: DiceExpression | int | MoveCompletedDamageTiers,
+) -> str | list[str]:
+    if isinstance(expression, MoveCompletedDamageTiers):
+        return [
+            str(value) if isinstance(value, int) else value.canonical()
+            for value in expression.expressions
+        ]
     if isinstance(expression, int):
         return str(expression)
     return expression.canonical()

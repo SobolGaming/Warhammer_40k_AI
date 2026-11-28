@@ -38,11 +38,11 @@ def validate_wargear_bearer_assignments(
                 )
             continue
         limit = option.selection_limit
+        per_model_limit = limit if limit is not None and limit.models_per_increment == 1 else None
         assignment_is_required = (
             bool(option.effects)
-            and limit is not None
-            and limit.models_per_increment == 1
-            and limit.max_option_selections_per_increment > 1
+            and per_model_limit is not None
+            and per_model_limit.max_option_selections_per_increment > 1
             and (
                 model_count > 1
                 or selection.resolved_selection_count > 1
@@ -58,31 +58,31 @@ def validate_wargear_bearer_assignments(
                 raise ListValidationError(
                     "WargearSelection bearer assignment references a missing model ordinal."
                 )
-            if limit is not None and limit.models_per_increment != 1:
-                raise ListValidationError(
-                    "WargearSelection bearer assignment requires a per-model selection limit."
-                )
             option_key = (
                 selection.model_profile_id,
                 selection.option_id,
                 assignment.model_ordinal,
             )
             option_count = option_counts_by_bearer.get(option_key, 0) + assignment.selection_count
-            max_option_count = 1 if limit is None else limit.max_option_selections_per_increment
+            max_option_count = (
+                1
+                if per_model_limit is None
+                else per_model_limit.max_option_selections_per_increment
+            )
             if option_count > max_option_count:
                 raise ListValidationError(
                     "WargearSelection bearer assignment exceeds the per-model option limit."
                 )
             option_counts_by_bearer[option_key] = option_count
-            if limit is None:
+            if per_model_limit is None:
                 continue
             group_key = (
                 selection.model_profile_id,
-                limit.selection_group_id,
+                per_model_limit.selection_group_id,
                 assignment.model_ordinal,
             )
             group_count = group_counts_by_bearer.get(group_key, 0) + assignment.selection_count
-            if group_count > limit.max_group_selections_per_increment:
+            if group_count > per_model_limit.max_group_selections_per_increment:
                 raise ListValidationError(
                     "WargearSelection bearer assignments exceed the per-model group limit."
                 )

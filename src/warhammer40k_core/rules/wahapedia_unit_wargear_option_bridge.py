@@ -9,6 +9,7 @@ from warhammer40k_core.core.datasheet import (
 from warhammer40k_core.rules.wahapedia_counted_wargear_option_bridge import (
     append_counted_wargear_option_rows,
 )
+from warhammer40k_core.rules.wahapedia_equipment_choice_bridge import append_add_or_replace_rows
 from warhammer40k_core.rules.wahapedia_generic_model_wargear_option_bridge import (
     append_generic_model_replacement_rows,
 )
@@ -50,7 +51,7 @@ NAMED_REPLACEMENT_WITH_REQUIRED_CHOICES_RE = re.compile(
     re.IGNORECASE,
 )
 NAMED_MULTIPLE_SINGLE_REPLACEMENT_RE = re.compile(
-    r"^The (?P<model>.+?)(?: model)?'s (?P<replaced>.+?) can be replaced with "
+    r"^(?:The |1 )(?P<model>.+?)(?: model)?'s (?P<replaced>.+?) can be replaced with "
     r"1 (?P<replacement>.+?)\.$",
     re.IGNORECASE,
 )
@@ -65,7 +66,7 @@ ANY_NUMBER_REPLACEMENT_CHOICES_RE = re.compile(
     re.IGNORECASE,
 )
 ANY_NUMBER_SINGLE_REPLACEMENT_RE = re.compile(
-    r"^Any number of (?P<model>.+?)(?: in this unit)? can each have their "
+    r"^Any number of (?P<model>.+?)(?: models?)?(?: in this unit)? can each have their "
     r"(?P<replaced>.+?) replaced with 1 (?P<replacement>.+?)\.$",
     re.IGNORECASE,
 )
@@ -194,6 +195,15 @@ def append_unit_wargear_option_rows(
             bridged_rows=bridged_rows,
             error_type=error_type,
         )
+        return True
+    if append_add_or_replace_rows(
+        row=row,
+        datasheet_id=datasheet_id,
+        model_profile_ids=tuple(sorted(set(model_profile_by_name.values()))),
+        wargear_ids_by_name=wargear_ids_by_name,
+        bridged_rows=bridged_rows,
+        error_type=error_type,
+    ):
         return True
     single_additive = THIS_MODEL_SINGLE_ADDITIVE_RE.fullmatch(description)
     if single_additive is not None:

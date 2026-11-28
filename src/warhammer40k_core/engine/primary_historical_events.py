@@ -79,13 +79,11 @@ def reserve_entry_evidence_payload(reserve_state: ReserveState) -> dict[str, Jso
     if type(reserve_state) is not ReserveState:
         raise GameLifecycleError("Reserve-entry evidence requires typed ReserveState.")
     if (
-        reserve_state.reserve_kind is not ReserveKind.STRATEGIC_RESERVES
+        reserve_state.reserve_kind not in {ReserveKind.STRATEGIC_RESERVES, ReserveKind.DEEP_STRIKE}
         or reserve_state.entered_reserves_battle_round is None
         or reserve_state.entered_reserves_phase is None
     ):
-        raise GameLifecycleError(
-            "Reserve-entry evidence requires a during-battle Strategic Reserves state."
-        )
+        raise GameLifecycleError("Reserve-entry evidence requires a during-battle reserve state.")
     return {
         "player_id": reserve_state.player_id,
         "unit_instance_id": reserve_state.unit_instance_id,

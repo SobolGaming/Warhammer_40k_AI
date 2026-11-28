@@ -628,7 +628,9 @@ class DiceRollManager:
             decision_type=DICE_REROLL_DECISION_TYPE,
             actor_id=state.original_result.spec.actor_id if actor_id is None else actor_id,
             payload=payload,
-            options=_reroll_options(selections),
+            options=_reroll_options(
+                selections, allow_decline=permission is None or not permission.mandatory
+            ),
         )
 
     def resolve_reroll(
@@ -833,10 +835,14 @@ class DiceRollManager:
         if selected_indices and selected_indices not in allowed_selections:
             raise DecisionError("Reroll selected_indices must match an allowed selection.")
         permission_payload = _extract_optional_object(request.payload, key="permission")
-        if permission_payload is not None and selected_indices:
+        if permission_payload is not None:
             permission = RerollPermission.from_payload(
                 _reroll_permission_payload(permission_payload)
             )
+            if not selected_indices:
+                if permission.mandatory:
+                    raise DecisionError("A mandatory reroll cannot be declined.")
+                return
             try:
                 permission.validate_selection(state, RerollSelection(indices=selected_indices))
             except DiceRollSpecError as exc:
@@ -885,14 +891,18 @@ def _random_characteristic_spec(
     )
 
 
-def _reroll_options(selections: tuple[tuple[int, ...], ...]) -> tuple[DecisionOption, ...]:
-    options: list[DecisionOption] = [
-        DecisionOption(
-            option_id="decline",
-            label="Decline reroll",
-            payload={"selected_indices": []},
+def _reroll_options(
+    selections: tuple[tuple[int, ...], ...], *, allow_decline: bool
+) -> tuple[DecisionOption, ...]:
+    options: list[DecisionOption] = []
+    if allow_decline:
+        options.append(
+            DecisionOption(
+                option_id="decline",
+                label="Decline reroll",
+                payload={"selected_indices": []},
+            )
         )
-    ]
     for selection in selections:
         selected_label = ",".join(str(index) for index in selection)
         options.append(
@@ -945,7 +955,7 @@ def _extract_index_selections(payload: JsonValue, *, key: str) -> tuple[tuple[in
 
 
 def _reroll_permission_payload(payload: dict[str, JsonValue]) -> RerollPermissionPayload:
-    return {
+    parsed: RerollPermissionPayload = {
         "source_id": _extract_string(payload, key="source_id"),
         "timing_window": _extract_string(payload, key="timing_window"),
         "owning_player_id": _extract_string(payload, key="owning_player_id"),
@@ -956,6 +966,12 @@ def _reroll_permission_payload(payload: dict[str, JsonValue]) -> RerollPermissio
             key="allowed_component_selections",
         ),
     }
+    if "mandatory" in payload:
+        mandatory = payload["mandatory"]
+        if type(mandatory) is not bool:
+            raise DecisionError("Reroll permission mandatory must be a boolean.")
+        parsed["mandatory"] = mandatory
+    return parsed
 
 
 def _optional_index_selection_payload(

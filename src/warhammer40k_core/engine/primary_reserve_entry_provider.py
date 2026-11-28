@@ -170,6 +170,10 @@ class PrimaryReserveEntryLifecycleOccurrence:
     historical_unit_instance_id: str
     reserve_entry_state: dict[str, JsonValue]
     creates_unit: bool = False
+    restored_model_ids: tuple[str, ...] = ()
+
+
+RESERVE_RESTORATION_EVENT_TYPE = "battle_round_reserve_restoration_resolved"
 
 
 class PrimaryReserveEntryOccurrenceValidator(Protocol):

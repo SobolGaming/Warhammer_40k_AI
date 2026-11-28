@@ -59,7 +59,7 @@ from warhammer40k_core.engine.stratagems_selection import (
     stratagem_selection_from_decision_result,
     stratagem_selection_from_target_proposal_result,
 )
-from warhammer40k_core.engine.unit_abilities import unit_has_deep_strike
+from warhammer40k_core.engine.while_leading_rule_effects import components_have_deep_strike
 from warhammer40k_core.rules.rule_ir import RuleIRError
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     core_movement_phase_2026_08,
@@ -801,10 +801,22 @@ def validate_primary_reserve_placement_request_authority(
         for component_id in context_component_ids
         if component_id in lineage_component_ids
     }
+    formation = next(
+        (
+            item
+            for item in state.starting_attached_unit_records
+            if item.attached_unit_instance_id == proposal_request.unit_instance_id
+        ),
+        None,
+    )
     expected_placement_kinds = placement_kinds_for_reserve_state(
         reserve_state,
-        all_components_have_deep_strike=all(
-            unit_has_deep_strike(unit) for unit in request_components.values()
+        all_components_have_deep_strike=components_have_deep_strike(
+            units=tuple(request_components.values()),
+            leader_ids=() if formation is None else formation.leader_unit_instance_ids,
+            has_bodyguard=(
+                formation is not None and formation.bodyguard_unit_instance_id in request_components
+            ),
         ),
     )
     expected_proposal_kind = proposal_kind_for_reserve_state(reserve_state)

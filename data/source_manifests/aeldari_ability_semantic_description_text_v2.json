@@ -167,8 +167,8 @@
     },
     {
       "ability_id": "000000590:stormblades",
-      "description": "Sticky objective control while this unit or its Transport is in range is still needed.",
-      "evidence_sha256": "7f7b3c6ba26f7104cab011b39c90a64cf298c0f7567a6bc732778a21dcbaf7b5"
+      "description": "The retained Command-end clause keeps a controlled marker within range of this unit under its owner's control until the opponent has a greater Level of Control at a phase end.",
+      "evidence_sha256": "2e787eed6f16992109c45c3c04063641ddbc962dca5bad7b2198cf8218983d7e"
     },
     {
       "ability_id": "000000590:serpent-shield",

@@ -203,13 +203,10 @@ def test_rangers_native_enemy_move_reaction_restores_moves_once_and_replays(
             p.pose.position.x - 0.25 for p in starts.model_placements
         ]
         request(status, "select_movement_unit")
-        second = request(translate(branch, "foe:other", 0.25), "select_triggered_movement")
-        assert {o.option_id for o in second.options} == {"decline_triggered_movement"}
-        current.submit_option(
-            request_id=second.request_id,
-            option_id="decline_triggered_movement",
-            result_id="rangers:already-moved",
-        )
+        rolls = events(current, "dice_rolled")
+        request(translate(branch, "foe:other", 0.25), "select_shooting_unit")
+        assert events(current, "dice_rolled") == rolls
+        assert len(events(current, "movement_end_surge_triggered")) == 1
         assert len(events(current, "triggered_movement_resolved")) == 1
         assert (
             ReplayRunner.from_payload(current.replay_artifact(artifact_id="rangers-reactive"))

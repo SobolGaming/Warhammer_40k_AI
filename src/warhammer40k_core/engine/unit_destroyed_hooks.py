@@ -560,10 +560,37 @@ def model_restoration_events_for_event_log_interval(
         raise GameLifecycleError("Model-restoration lookup requires EventLog.")
     if type(start_order_exclusive) is not int or start_order_exclusive < -1:
         raise GameLifecycleError("Model-restoration event boundary is invalid.")
+    from warhammer40k_core.engine.primary_reserve_entry_provider import (
+        RESERVE_RESTORATION_EVENT_TYPE,
+    )
+    from warhammer40k_core.engine.primary_reserve_entry_provider_defaults import (
+        default_primary_reserve_entry_occurrence_validators,
+    )
+
     authoritative_records = _validate_optional_restoration_decision_records(decision_records)
     decision_events_by_result_id = _decision_events_by_result_id(event_log)
     used_result_ids: set[str] = set()
     events: list[ModelRestorationEvent] = []
+    reserve_restorations: dict[int, tuple[str, ...]] = {}
+    if any(record.event_type == RESERVE_RESTORATION_EVENT_TYPE for record in event_log.records):
+        records = authoritative_records
+        if records is None:
+            records = tuple(
+                entry.record for group in decision_events_by_result_id.values() for entry in group
+            )
+        index_by_id = {record.event_id: index for index, record in enumerate(event_log.records)}
+        for validate in default_primary_reserve_entry_occurrence_validators():
+            for occurrence in validate(
+                state=state,
+                event_records=event_log.records,
+                decision_records=records,
+                event_index_by_id=index_by_id,
+            ):
+                if not occurrence.restored_model_ids:
+                    continue
+                if occurrence.event_order in reserve_restorations:
+                    raise GameLifecycleError("Reserve restoration has duplicate entry authority.")
+                reserve_restorations[occurrence.event_order] = occurrence.restored_model_ids
     for event_order, record in enumerate(event_log.records):
         if event_order <= start_order_exclusive:
             continue
@@ -572,6 +599,7 @@ def model_restoration_events_for_event_log_interval(
             if record.event_type in {
                 "healing_step_resolved",
                 "return_on_death_set_back_up_completed",
+                RESERVE_RESTORATION_EVENT_TYPE,
             }:
                 raise GameLifecycleError("Model-restoration event payload must be an object.")
             continue
@@ -598,6 +626,12 @@ def model_restoration_events_for_event_log_interval(
                 decision_events_by_result_id=decision_events_by_result_id,
                 authoritative_records=authoritative_records,
             )
+            _claim_restoration_result_id(result_id, used_result_ids=used_result_ids)
+        elif record.event_type == RESERVE_RESTORATION_EVENT_TYPE:
+            model_ids = reserve_restorations.get(event_order, ())
+            if not model_ids:
+                raise GameLifecycleError("Reserve restoration lacks source authority.")
+            result_id = _validate_identifier("restoration_result_id", payload.get("result_id"))
             _claim_restoration_result_id(result_id, used_result_ids=used_result_ids)
         else:
             continue

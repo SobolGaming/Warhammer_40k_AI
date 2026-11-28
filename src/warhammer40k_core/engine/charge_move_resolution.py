@@ -209,6 +209,12 @@ def resolve_charge_move(
     if not set(target_ids) <= set(enemy_ids):
         raise GameLifecycleError("Charge targets require canonical battlefield enemy identities.")
     charging_unit = aircraft_rules_unit(scenario, unit_id)
+    from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+    from warhammer40k_core.engine.while_leading_rule_effects import leading_movement_permissions
+
+    unit_persisting_effects += leading_movement_permissions(
+        charging_unit, phase=BattlePhaseKind.CHARGE
+    )
     if "AIRCRAFT" in charging_unit.keywords:
         raise GameLifecycleError(AIRCRAFT_INGRESS_ONLY)
     if any(

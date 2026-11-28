@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 
 from warhammer40k_core.core.attributes import Characteristic
+from warhammer40k_core.core.validation import canonical_keyword_token
 from warhammer40k_core.core.weapon_profiles import WeaponProfileError, weapon_keyword_from_token
 from warhammer40k_core.engine.catalog_cover_support import (
     LEADING_COVER_CONSUMER_ID,
@@ -81,6 +82,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleTriggerKind,
     parameter_payload,
 )
+from warhammer40k_core.rules.rule_template_ids import CHARACTERISTIC_MODIFIER_TEMPLATE_ID
 
 CATALOG_IR_MUSTERING_SELECTION_CONSUMER_ID = "army-mustering:required-datasheet-option"
 CATALOG_IR_CONDITIONAL_LONE_OPERATIVE_CONSUMER_ID = "catalog-ir:conditional-ability:lone-operative"
@@ -221,6 +223,22 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
     consumer_ids.update(sticky_objective_consumer_ids_for_clause(clause))
     if retained_attack_descriptor_for_clause(clause) is not None:
         consumer_ids.add(RETAINED_ATTACK_CONSUMER_ID)
+    from warhammer40k_core.engine.catalog_attack_roll_auras import attack_roll_aura
+
+    aura = attack_roll_aura(clause)
+    if aura is not None:
+        consumer_ids.add(f"catalog-ir:aura-{aura.roll_type}-roll-modifier")
+    from warhammer40k_core.engine.formation_core_ability_grants import (
+        formation_core_ability_grant,
+    )
+
+    if formation_core_ability_grant(clause) is not None:
+        consumer_ids.add("catalog-ir:formation-core-ability-grant")
+    from warhammer40k_core.engine.while_leading_rule_effects import while_leading_effect_kind
+
+    leading_effect = while_leading_effect_kind(clause)
+    if leading_effect is not None:
+        consumer_ids.add(f"catalog-ir:while-leading:{leading_effect.value}")
     if clause_is_mustering_selection(clause):
         consumer_ids.add(CATALOG_IR_MUSTERING_SELECTION_CONSUMER_ID)
     if clause_is_conditional_lone_operative(clause):
@@ -236,11 +254,20 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
             _required_string(parameter_payload(clause.effects[0].parameters), "characteristic")
         )
         consumer_ids.add(f"catalog-ir:{characteristic.value}-characteristic-modifier")
+    if clause_is_completed_charge_weapon_characteristic_modifier(clause):
+        weapon_characteristic = _required_string(
+            parameter_payload(clause.effects[0].parameters), "characteristic"
+        )
+        consumer_ids.add(f"catalog-ir:{weapon_characteristic}-characteristic-modifier")
     if clause_is_passive_invulnerable_save_set(clause):
         consumer_ids.add(CATALOG_IR_INVULNERABLE_SAVE_CHARACTERISTIC_QUERY_CONSUMER_ID)
     if allocated_attack_damage_modifier_descriptor_for_clause(clause) is not None:
         consumer_ids.add(CATALOG_IR_ALLOCATED_ATTACK_DAMAGE_MODIFIER_CONSUMER_ID)
-    passive_attack_reroll = passive_hit_reroll_descriptor_for_clause(clause)
+    from warhammer40k_core.engine.catalog_scoped_attack_rerolls import scoped_attack_reroll
+
+    passive_attack_reroll = passive_hit_reroll_descriptor_for_clause(
+        clause
+    ) or scoped_attack_reroll(clause)
     if passive_attack_reroll is not None:
         consumer_ids.add(
             CATALOG_IR_PASSIVE_HIT_REROLL_CONSUMER_ID
@@ -350,6 +377,8 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
         consumer_ids.add(CATALOG_IR_LEADING_UNIT_WOUND_ROLL_MODIFIER_CONSUMER_ID)
     if clause_is_leading_unit_hit_roll_modifier(clause):
         consumer_ids.add(CATALOG_IR_LEADING_UNIT_HIT_ROLL_MODIFIER_CONSUMER_ID)
+    if attack_target_keyword_weapon_damage_keywords(clause):
+        consumer_ids.add(CATALOG_IR_ALLOCATED_ATTACK_DAMAGE_MODIFIER_CONSUMER_ID)
     if clause_is_consolidation_move_distance_modifier(clause):
         consumer_ids.add(CATALOG_IR_FIGHT_ACTIVATION_MOVEMENT_DISTANCE_CONSUMER_ID)
     return tuple(sorted(consumer_ids))
@@ -371,6 +400,9 @@ def registered_consumer_ids() -> tuple[str, ...]:
                 CATALOG_IR_WEAPON_KEYWORD_GRANT_CONSUMER_ID,
                 CATALOG_IR_LEADING_UNIT_WOUND_ROLL_MODIFIER_CONSUMER_ID,
                 CATALOG_IR_LEADING_UNIT_HIT_ROLL_MODIFIER_CONSUMER_ID,
+                "catalog-ir:formation-core-ability-grant",
+                "catalog-ir:aura-hit-roll-modifier",
+                "catalog-ir:aura-wound-roll-modifier",
                 CATALOG_IR_FIGHT_ACTIVATION_MOVEMENT_DISTANCE_CONSUMER_ID,
                 CATALOG_IR_INVULNERABLE_SAVE_CHARACTERISTIC_QUERY_CONSUMER_ID,
                 CATALOG_IR_ALLOCATED_ATTACK_DAMAGE_MODIFIER_CONSUMER_ID,
@@ -456,6 +488,87 @@ def clause_is_passive_characteristic_modifier(clause: RuleClause) -> bool:
         condition.kind is RuleConditionKind.KEYWORD_GATE
         and type(parameter_payload(condition.parameters).get("required_keyword")) is str
         for condition in clause.conditions
+    )
+
+
+def attack_target_keyword_weapon_damage_keywords(clause: RuleClause) -> tuple[str, ...]:
+    """Recognize a source-unit damage modifier gated by the attacked unit's keywords."""
+    if (
+        not clause.is_supported
+        or clause.template_id != CHARACTERISTIC_MODIFIER_TEMPLATE_ID
+        or clause.trigger is None
+        or clause.trigger.kind is not RuleTriggerKind.TIMING_WINDOW
+        or parameter_payload(clause.trigger.parameters)
+        != {"subject": "this_unit", "timing_window": "attack_sequence"}
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.THIS_UNIT
+        or clause.target.parameters
+        or clause.duration is None
+        or clause.duration.kind is not RuleDurationKind.UNTIL_TIMING_ENDPOINT
+        or parameter_payload(clause.duration.parameters) != {"end": "phase_end"}
+        or len(clause.conditions) != 1
+        or len(clause.effects) != 1
+    ):
+        return ()
+    (condition,) = clause.conditions
+    (effect,) = clause.effects
+    gate = parameter_payload(condition.parameters)
+    parameters = parameter_payload(effect.parameters)
+    keywords = gate.get("required_keyword_any")
+    if (
+        condition.kind is not RuleConditionKind.KEYWORD_GATE
+        or set(gate) != {"gate_subject", "required_keyword_any"}
+        or gate.get("gate_subject") != "attack_target"
+        or type(keywords) is not tuple
+        or not all(type(keyword) is str and keyword for keyword in keywords)
+        or effect.kind is not RuleEffectKind.MODIFY_CHARACTERISTIC
+        or set(parameters) != {"characteristic", "delta", "weapon_scope"}
+        or parameters.get("characteristic") != Characteristic.DAMAGE.value
+        or type(parameters.get("delta")) is not int
+        or parameters.get("weapon_scope") not in {"melee", "ranged", "all"}
+    ):
+        return ()
+    return tuple(canonical_keyword_token(keyword) for keyword in keywords)
+
+
+def clause_is_completed_charge_weapon_characteristic_modifier(clause: RuleClause) -> bool:
+    if (
+        not clause.is_supported
+        or clause.template_id != CHARACTERISTIC_MODIFIER_TEMPLATE_ID
+        or clause.trigger is None
+        or clause.trigger.kind is not RuleTriggerKind.TIMING_WINDOW
+        or parameter_payload(clause.trigger.parameters)
+        != {
+            "edge": "after",
+            "phase": "charge",
+            "subject": "this_unit",
+            "timing_window": "charge_move_end",
+        }
+        or clause.target is None
+        or clause.target.kind is not RuleTargetKind.THIS_UNIT
+        or clause.target.parameters
+        or clause.duration is None
+        or clause.duration.kind is not RuleDurationKind.UNTIL_TIMING_ENDPOINT
+        or parameter_payload(clause.duration.parameters) != {"endpoint": "turn", "boundary": "end"}
+        or clause.conditions
+        or len(clause.effects) != 1
+    ):
+        return False
+    effect = clause.effects[0]
+    parameters = parameter_payload(effect.parameters)
+    return (
+        effect.kind is RuleEffectKind.MODIFY_CHARACTERISTIC
+        and set(parameters) == {"characteristic", "delta", "weapon_scope"}
+        and parameters["weapon_scope"] == "melee"
+        and parameters["characteristic"]
+        in {
+            Characteristic.ATTACKS.value,
+            Characteristic.STRENGTH.value,
+            Characteristic.DAMAGE.value,
+            Characteristic.ARMOR_PENETRATION.value,
+        }
+        and type(parameters["delta"]) is int
+        and parameters["delta"] != 0
     )
 
 

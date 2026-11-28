@@ -45,6 +45,7 @@ from warhammer40k_core.engine.unit_coherency import (
     UnitCoherencyResultPayload,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.while_leading_rule_effects import rules_unit_has_deep_strike
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.physical_model import models_overlap_physically
 from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
@@ -1743,8 +1744,8 @@ def append_reserve_state_violations(
                     message="Strategic Reserves cannot arrive in battle round 1.",
                 )
             )
-    if placement_kind is BattlefieldPlacementKind.DEEP_STRIKE and not all(
-        unit_has_deep_strike(component.unit) for component in view.living_components
+    if placement_kind is BattlefieldPlacementKind.DEEP_STRIKE and not rules_unit_has_deep_strike(
+        view
     ):
         violations.append(
             ReservePlacementViolation(

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Self, TypedDict
 
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.rules.objective_retention_source import command_end_objective_retention_ir
 from warhammer40k_core.rules.parsed_tokens import (
     ParsedRuleText,
     ParsedRuleTextPayload,
@@ -88,12 +89,11 @@ def compile_rule_source_text(
         raise RuleCompilerError("Rule compiler requires RuleSourceText.")
     return CompiledRuleSource(
         source_text=source_text,
-        rule_ir=bind_psychic_level_at_source_boundary(
-            parse_rule_ir(
-                source_id=source_text.source_id,
-                parsed_text=source_text.parsed_tokens,
-                source_keyword_sequence_parts=source_keyword_sequence_parts,
-            )
+        rule_ir=compile_normalized_rule_text(
+            source_id=source_text.source_id,
+            normalized_text=source_text.normalized_text,
+            parsed_tokens=source_text.parsed_tokens,
+            source_keyword_sequence_parts=source_keyword_sequence_parts,
         ),
     )
 
@@ -133,13 +133,15 @@ def compile_normalized_rule_text(
         )
     if parsed_tokens.normalized_text != normalized_text:
         raise RuleCompilerError("compile_normalized_rule_text parsed tokens are stale.")
-    return bind_psychic_level_at_source_boundary(
-        parse_rule_ir(
-            source_id=source_id,
-            parsed_text=parsed_tokens,
-            source_keyword_sequence_parts=source_keyword_sequence_parts,
-        )
+    parsed_rule = parse_rule_ir(
+        source_id=source_id,
+        parsed_text=parsed_tokens,
+        source_keyword_sequence_parts=source_keyword_sequence_parts,
     )
+    objective_retention = command_end_objective_retention_ir(
+        source_id=parsed_rule.source_id, normalized_text=normalized_text
+    )
+    return bind_psychic_level_at_source_boundary(objective_retention or parsed_rule)
 
 
 def compile_normalized_rule_text_payload(

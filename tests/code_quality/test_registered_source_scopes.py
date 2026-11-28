@@ -913,7 +913,7 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     current = json.loads((ROOT / inputs.MAP_PATH).read_bytes())["families"][inputs.FAMILY]
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": forgefiend.spec_path,
+        "role_specification": scopes.BERZERKERS_SPEC_PATH,
     }
     assert scopes.read_role_spec(ROOT, scope_base=active.base)["base"] == active.base
     assert active.required == scope.required
@@ -960,6 +960,57 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     assert provenance.registered_provenance_context(scope.spec_path) is not None
 
 
+def test_berzerkers_scope_authenticates_treatment_and_rejects_common_input_drift() -> None:
+    scope = scopes.registered_scope(scopes.BERZERKERS_BASE)
+    assert scope.base == "a258f5f80684a3423eccc00ed01e9efc19ff54a1"
+    spec = scopes.read_role_spec(ROOT, scope_base=scope.base)
+    assert scopes.scope_for_specification(scope.spec_path) is scope
+    assert (len(scope.treatment), len(scope.derived), len(scope.control)) == (90, 14, 20)
+    assert "tests/code_quality/test_ci_performance_gates.py" in scope.control
+    assert len(scope.new_treatment) == 20
+    decision_catalog = "docs/DECISION_SUBMISSION_CATALOG.md"
+    assert decision_catalog in scope.required & scope.treatment
+    assert scopes.selected(decision_catalog, scope_base=scope.base)
+    operations = json.loads((ROOT / inputs.MAP_PATH).read_bytes())["operations"]
+    command_start = operations["berzerkers-v995-rage-eternal-command-start-registration"]
+    assert command_start["owners"] == ["command_start"]
+    assert command_start["families"] == []
+    movement = operations["berzerkers-v995-leading-formation-permissions"]
+    assert {"_leader_effects", "while_leading_effect_kind"} <= set(movement["owners"])
+    assert movement["families"] == ["movement"]
+    restoration = operations["berzerkers-v995-reborn-in-blood-persisted-restoration-authentication"]
+    assert {"_roll_from_request", "_selection_payload", "_target_ids"} <= set(restoration["owners"])
+    assert restoration["families"] == ["reconstruction"]
+    assert {
+        "data/source_audits/berzerkers_v995/geometry-development.json",
+        "tools/generate_berzerkers_development_catalog.py",
+    } <= scope.new_treatment
+    assert provenance.registered_provenance_context(scope.spec_path) is not None
+    assert provenance.registered_provenance_context(scope.report_path) is not None
+
+    common = dict.fromkeys(scope.required | scope.harness, "a" * 64)
+    before = common | dict.fromkeys(
+        scope.derived | (scope.treatment - scope.new_treatment), "b" * 64
+    )
+    after = common | dict.fromkeys(scope.derived | scope.treatment | scope.control, "c" * 64)
+    harness = {name: common[name] for name in scope.harness}
+    arguments: dict[str, Any] = {
+        "spec": spec,
+        "base": before,
+        "head": after,
+        "base_revision": scope.base,
+        "head_revision": "d" * 40,
+        "head_input_digest": "e" * 64,
+        "harness_base": harness,
+        "harness_head": harness,
+    }
+    binding = scopes.classify_inputs(**arguments)
+    assert scopes.validate_scope_binding(scope.base, binding) is scope
+    arguments["head"] = after | {"data/scope-drift.json": "f" * 64}
+    with pytest.raises(ValueError, match="True common"):
+        scopes.classify_inputs(**arguments)
+
+
 def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source() -> None:
     from tests.daemons_native_source_preservation import before_pr2_comparison_provenance
 
@@ -970,6 +1021,7 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
         raw.replace(b"scopes.NUMERICAL_IDENTITY_BASE", b"scopes.PR2_BASE"),
         raw.replace(b"    scopes.TERRAIN_COVER_BASE,\n", b"    scopes.TERRAIN_COVER_BASE,\n" * 2),
         raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),
+        raw.replace(b"    scopes.BERZERKERS_BASE,\n", b"    scopes.BERZERKERS_BASE,\n" * 2),
         raw.replace(
             b"    scopes.NUMERICAL_IDENTITY_BASE,\n", b"    scopes.NUMERICAL_IDENTITY_BASE,\n" * 2
         ),

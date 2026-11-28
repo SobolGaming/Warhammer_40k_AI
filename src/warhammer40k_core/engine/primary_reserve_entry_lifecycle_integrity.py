@@ -48,6 +48,7 @@ from warhammer40k_core.engine.primary_reserve_arrival_integrity import (
 from warhammer40k_core.engine.primary_reserve_entry_provider import (
     GENERIC_STRATAGEM_RESERVE_REMOVAL_RESOLVED_EVENT,
     PRIMARY_RESERVE_ENTRY_PROVIDER_RESOLVED_EVENT,
+    RESERVE_RESTORATION_EVENT_TYPE,
     PrimaryReserveEntryAbilityAuthorityKind,
     PrimaryReserveEntryLifecycleOccurrence,
     PrimaryReserveEntryProvider,
@@ -286,6 +287,16 @@ def validate_primary_reserve_entry_lifecycle_integrity(
             event_index_by_id=event_index_by_id,
         )
     )
+    if {
+        occurrence.event_order
+        for occurrence in registered_occurrences
+        if occurrence.restored_model_ids
+    } != {
+        index
+        for index, event in enumerate(event_records)
+        if event.event_type == RESERVE_RESTORATION_EVENT_TYPE
+    }:
+        raise GameLifecycleError("Reserve restoration event lacks registered entry authority.")
     all_entry_occurrences = (
         *provider_occurrences,
         *aircraft_occurrences,

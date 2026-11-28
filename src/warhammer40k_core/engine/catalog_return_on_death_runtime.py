@@ -142,8 +142,9 @@ class CatalogReturnOnDeathRuntime:
         captures: list[tuple[str, PendingReturnOnDeath]] = []
         consumed_keys = set(state.return_on_death_consumed_keys)
         for event_id, payload in events:
-            destroyed_unit_id = _payload_string(payload, key="target_unit_instance_id")
             destroyed_model_id = _payload_string(payload, key="model_instance_id")
+            # Attack targets can be attached rules units. Return the physical casualty.
+            destroyed_unit_id = state.unit_instance_id_for_model(destroyed_model_id)
             army, unit = _army_and_unit_for_unit_id(
                 armies=self.armies,
                 unit_instance_id=destroyed_unit_id,

@@ -147,7 +147,11 @@ def build_wahapedia_canonical_bridge_artifacts(
     pdf_corrections: tuple[PdfDatasheetCorrection, ...] | None = None,
     height_overrides: tuple[ModelHeightOverride, ...] | None = None,
     attachment_wargear_requirements: tuple[AttachmentWargearRequirement, ...] = (),
+    report_missing_height: bool = False,
 ) -> tuple[WahapediaJsonArtifact, ...]:
+    """Bridge source rows, optionally carrying missing heights to a blocking build report."""
+    if type(report_missing_height) is not bool:
+        raise WahapediaBridgeError("report_missing_height must be boolean.")
     if type(bridge_package_id) is not DataPackageId:
         raise WahapediaBridgeError("bridge_package_id must be DataPackageId.")
     selected_datasheet_ids = _validate_identifier_tuple("datasheet_ids", datasheet_ids)
@@ -178,6 +182,7 @@ def build_wahapedia_canonical_bridge_artifacts(
         event_companion_base_sizes_by_key=event_companion_base_sizes_by_key(
             error_type=WahapediaBridgeError
         ),
+        report_missing_height=report_missing_height,
     )
     bridged_rows = _empty_bridge_rows()
     for datasheet_id in selected_datasheet_ids:
@@ -200,6 +205,7 @@ class _BridgeContext:
     height_by_datasheet_and_model: dict[tuple[str, str], ModelHeightOverride]
     attachment_wargear_requirements_by_target: dict[tuple[str, str], AttachmentWargearRequirement]
     event_companion_base_sizes_by_key: EventCompanionBaseSizesByKey
+    report_missing_height: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -275,6 +281,12 @@ def _bridge_datasheet(
         ),
         model_profile_by_name=_model_profiles_by_name(composition_entries),
         all_model_profile_ids=tuple(entry.model_profile_id for entry in composition_entries),
+        known_wargear_names=tuple(
+            _required_field(row, "name")
+            for row in _rows_matching(
+                context.rows_by_table, "Datasheets_wargear", "datasheet_id", datasheet_id
+            )
+        ),
         error_type=WahapediaBridgeError,
     )
     cost_rows = _rows_matching(
@@ -338,10 +350,10 @@ def _bridge_datasheet(
     for entry in composition_entries:
         model_source_row = model_source_rows_by_profile_id[entry.model_profile_id]
         model_source_ids = _source_ids(model_source_row, *cost_rows)
-        height = _required_height_override(
-            context=context,
-            datasheet_id=datasheet_id,
-            model_name=entry.model_name,
+        height_fields = _model_profiles.bridge_height_fields(
+            context.height_by_datasheet_and_model.get((datasheet_id, _name_key(entry.model_name))),
+            report_missing_height=context.report_missing_height,
+            error_type=WahapediaBridgeError,
         )
         base_size_datasheet_row = datasheet_row
         if entry.base_size_datasheet_id is not None:
@@ -398,12 +410,7 @@ def _bridge_datasheet(
                 "base_size": base_size.base_size_text,
                 "base_size_source_id": base_size.source_id,
                 "base_size_document_reference": base_size.document_reference,
-                "height": str(height.height),
-                "height_units": height.height_units.value,
-                "height_source_id": height.height_source_id,
-                "height_document_reference": height.height_document_reference,
-                "height_reviewer_status": height.reviewer_status.value,
-                "height_evidence_kind": height.evidence_kind.value,
+                **height_fields,
                 "source_ids": _joined(
                     tuple(
                         _deduplicated(
@@ -1604,8 +1611,7 @@ def _artifacts_from_bridge_rows(
             table_name,
             error_type=WahapediaBridgeError,
         )
-        if any("model_keyword_assignments" in row for row in rows):
-            columns = (*columns, "model_keyword_assignments")
+        columns = _bridge_columns.with_optional_bridge_columns(columns, rows)
         csv_text = _csv_text(columns=columns, rows=tuple(rows))
         artifacts.append(
             WahapediaJsonArtifact.from_csv_table(
@@ -1867,18 +1873,6 @@ def _validate_active_attachment_wargear_requirements(
             raise WahapediaBridgeError(
                 "Attachment wargear requirement references unknown bridged wargear."
             )
-
-
-def _required_height_override(
-    *,
-    context: _BridgeContext,
-    datasheet_id: str,
-    model_name: str,
-) -> ModelHeightOverride:
-    override = context.height_by_datasheet_and_model.get((datasheet_id, _name_key(model_name)))
-    if override is None:
-        raise WahapediaBridgeError("Representative model height override is required.")
-    return override
 
 
 def _skill_characteristic(row: NormalizedSourceRow) -> str:

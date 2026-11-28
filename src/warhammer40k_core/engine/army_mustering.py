@@ -58,6 +58,7 @@ from warhammer40k_core.engine.roster_points import (
     RosterUnitPointValuePayload,
 )
 from warhammer40k_core.engine.roster_unit_limits import datasheet_unit_limit
+from warhammer40k_core.engine.transport_keyword_eligibility import transport_keywords_allow
 from warhammer40k_core.engine.unit_factory import (
     UnitFactory,
     UnitFactoryError,
@@ -266,6 +267,7 @@ class DedicatedTransportCapacityProfilePayload(TypedDict):
     allowed_keywords: list[str]
     excluded_keywords: list[str]
     source_id: str
+    required_keywords: NotRequired[list[str]]
 
 
 class RosterLegalityViolationPayload(TypedDict):
@@ -409,6 +411,8 @@ class DedicatedTransportCapacityProfile:
     excluded_keywords: tuple[str, ...] = ()
     source_id: str = "phase16d:dedicated-transport-capacity"
 
+    required_keywords: tuple[str, ...] = ()
+
     def __post_init__(self) -> None:
         object.__setattr__(
             self,
@@ -447,18 +451,30 @@ class DedicatedTransportCapacityProfile:
         )
         object.__setattr__(
             self,
+            "required_keywords",
+            _validate_identifier_tuple(
+                "DedicatedTransportCapacityProfile required_keywords",
+                self.required_keywords,
+                min_length=0,
+            ),
+        )
+        object.__setattr__(
+            self,
             "source_id",
             _validate_identifier("DedicatedTransportCapacityProfile source_id", self.source_id),
         )
 
     def to_payload(self) -> DedicatedTransportCapacityProfilePayload:
-        return {
+        payload: DedicatedTransportCapacityProfilePayload = {
             "transport_datasheet_id": self.transport_datasheet_id,
             "max_model_count": self.max_model_count,
             "allowed_keywords": list(self.allowed_keywords),
             "excluded_keywords": list(self.excluded_keywords),
             "source_id": self.source_id,
         }
+        if self.required_keywords:
+            payload["required_keywords"] = list(self.required_keywords)
+        return payload
 
     @classmethod
     def from_payload(cls, payload: DedicatedTransportCapacityProfilePayload) -> Self:
@@ -468,6 +484,7 @@ class DedicatedTransportCapacityProfile:
             allowed_keywords=tuple(payload["allowed_keywords"]),
             excluded_keywords=tuple(payload["excluded_keywords"]),
             source_id=payload["source_id"],
+            required_keywords=tuple(payload.get("required_keywords", ())),
         )
 
 
@@ -1189,6 +1206,13 @@ def muster_army(
     resolved_units = _apply_shadow_legion_keyword_grants(
         request=request,
         units=resolved_units,
+    )
+    from warhammer40k_core.engine.formation_core_ability_grants import (
+        apply_formation_core_ability_grants,
+    )
+
+    resolved_units = apply_formation_core_ability_grants(
+        units=resolved_units, formations=attached_units
     )
     return ArmyDefinition(
         army_id=request.army_id,
@@ -2589,11 +2613,16 @@ def _transport_capacity_allows_datasheet(
     if type(datasheet) is not DatasheetDefinition:
         raise ArmyMusteringError("Transport capacity check requires DatasheetDefinition.")
     unit_keywords = {_canonical_keyword(keyword) for keyword in datasheet.effective_keywords}
-    allowed = {_canonical_keyword(keyword) for keyword in capacity_profile.allowed_keywords}
-    excluded = {_canonical_keyword(keyword) for keyword in capacity_profile.excluded_keywords}
-    if allowed and not unit_keywords.intersection(allowed):
-        return False
-    return not unit_keywords.intersection(excluded)
+    faction_keywords = {
+        _canonical_keyword(keyword) for keyword in datasheet.keywords.faction_keywords
+    }
+    return transport_keywords_allow(
+        has_keyword=lambda keyword: _canonical_keyword(keyword) in unit_keywords,
+        has_faction_keyword=lambda keyword: _canonical_keyword(keyword) in faction_keywords,
+        allowed_keywords=capacity_profile.allowed_keywords,
+        required_keywords=capacity_profile.required_keywords,
+        excluded_keywords=capacity_profile.excluded_keywords,
+    )
 
 
 def _unit_selection_model_count(selection: UnitMusterSelection) -> int:

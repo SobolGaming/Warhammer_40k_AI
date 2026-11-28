@@ -39,8 +39,8 @@ from warhammer40k_core.engine.reserves import (
     reserve_origin_from_token,
 )
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
-from warhammer40k_core.engine.unit_abilities import unit_has_deep_strike
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.while_leading_rule_effects import rules_unit_has_deep_strike
 
 SELECT_RESERVE_DECLARATION_DECISION_TYPE = "select_reserve_declaration"
 COMPLETE_RESERVE_DECLARATIONS_OPTION_ID = "complete_reserve_declarations"
@@ -860,9 +860,7 @@ def apply_reserve_declaration_decision(
             unit_instance_id=rules_unit.unit_instance_id,
             reserve_origin=ReserveOrigin.DECLARE_BATTLE_FORMATIONS,
             declared_during_step=SetupStep.DECLARE_BATTLE_FORMATIONS.value,
-            has_deep_strike_keyword=all(
-                unit_has_deep_strike(component.unit) for component in rules_unit.components
-            ),
+            has_deep_strike_keyword=rules_unit_has_deep_strike(rules_unit),
             points_contribution=selection.points_contribution,
             source_rule_id=_require_source_rule_id(selection),
         )
@@ -999,7 +997,7 @@ def _deep_strike_option_for_unit(
     context: ReserveLegalityContext,
     unit: RulesUnitView,
 ) -> DecisionOption | None:
-    if not all(unit_has_deep_strike(component.unit) for component in unit.components):
+    if not rules_unit_has_deep_strike(unit):
         return None
     component_points = _points_for_rules_unit(context=context, view=unit)
     source_ids = tuple(

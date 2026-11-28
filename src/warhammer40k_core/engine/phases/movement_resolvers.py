@@ -369,6 +369,12 @@ def _resolve_unit_move(
         armies=scenario.armies,
         unit_instance_id=movement_unit_id,
     )
+    from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+    from warhammer40k_core.engine.while_leading_rule_effects import leading_movement_permissions
+
+    unit_persisting_effects += leading_movement_permissions(
+        rules_unit, phase=BattlePhaseKind.MOVEMENT
+    )
     ability_keywords = movement_ability_keywords(rules_unit)
     effective_movement_keywords = _effective_movement_keywords(
         tuple(sorted({*aircraft_policy.effective_keywords, *ability_keywords})),

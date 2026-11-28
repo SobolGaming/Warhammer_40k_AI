@@ -57,6 +57,7 @@ if TYPE_CHECKING:
 
 
 RULES_UNIT_COMBAT_DISEMBARK_PAYLOAD_KIND = "rules_unit_combat_disembark"
+REACTIVE_DISEMBARK_AUTHORITY_KEY = "reactive_transport_disembark"
 
 
 @dataclass(frozen=True, slots=True)
@@ -471,6 +472,53 @@ def resolve_rules_unit_combat_disembark(
     dice_manager: DiceRollManager,
     objective_markers: tuple[ObjectiveMarker, ...] = (),
 ) -> RulesUnitCombatDisembarkResolution:
+    if type(dice_manager) is not DiceRollManager:
+        raise GameLifecycleError("Rules-unit Combat Disembark requires DiceRollManager.")
+    validation_placement, tactical_resolution = validate_rules_unit_combat_disembark(
+        scenario=scenario,
+        ruleset_descriptor=ruleset_descriptor,
+        cargo_state=cargo_state,
+        selection=selection,
+        rules_unit=rules_unit,
+        transport_placement=transport_placement,
+        objective_markers=objective_markers,
+    )
+    if not validation_placement.is_valid:
+        return RulesUnitCombatDisembarkResolution(
+            placement=validation_placement,
+            tactical_resolution=tactical_resolution,
+            model_rolls=(),
+        )
+    placement, model_rolls = _resolve_rules_unit_combat_components(
+        scenario=scenario,
+        ruleset_descriptor=ruleset_descriptor,
+        cargo_state=cargo_state,
+        selection=selection,
+        rules_unit=rules_unit,
+        transport_placement=transport_placement,
+        dice_manager=dice_manager,
+        objective_markers=objective_markers,
+    )
+    if not placement.is_valid:
+        raise GameLifecycleError("Rules-unit Combat Disembark validation drifted.")
+    return RulesUnitCombatDisembarkResolution(
+        placement=placement,
+        tactical_resolution=tactical_resolution,
+        model_rolls=model_rolls,
+    )
+
+
+def validate_rules_unit_combat_disembark(
+    *,
+    scenario: BattlefieldScenario,
+    ruleset_descriptor: RulesetDescriptor,
+    cargo_state: TransportCargoState,
+    selection: RulesUnitDisembarkSelection,
+    rules_unit: RulesUnitView,
+    transport_placement: object,
+    objective_markers: tuple[ObjectiveMarker, ...] = (),
+) -> tuple[RulesUnitDisembarkResolution, RulesUnitDisembarkResolution]:
+    """Validate priority and placement before the accepted setup consumes any hazard dice."""
     from warhammer40k_core.engine.battlefield_state import UnitPlacement
     from warhammer40k_core.engine.tactical_setup_feasibility import (
         TacticalSetupOutcome,
@@ -479,8 +527,6 @@ def resolve_rules_unit_combat_disembark(
 
     if selection.disembark_mode is not DisembarkModeKind.COMBAT_DISEMBARK:
         raise GameLifecycleError("Rules-unit Combat Disembark requires Combat mode.")
-    if type(dice_manager) is not DiceRollManager:
-        raise GameLifecycleError("Rules-unit Combat Disembark requires DiceRollManager.")
     if type(transport_placement) is not UnitPlacement:
         raise GameLifecycleError("Rules-unit Combat Disembark requires Transport placement.")
     feasibility = tactical_setup_feasibility(
@@ -532,29 +578,7 @@ def resolve_rules_unit_combat_disembark(
         )
     elif tactical_resolution.is_valid:
         raise GameLifecycleError("Tactical impossibility proof contradicts a validated witness.")
-    if not validation_placement.is_valid:
-        return RulesUnitCombatDisembarkResolution(
-            placement=validation_placement,
-            tactical_resolution=tactical_resolution,
-            model_rolls=(),
-        )
-    placement, model_rolls = _resolve_rules_unit_combat_components(
-        scenario=scenario,
-        ruleset_descriptor=ruleset_descriptor,
-        cargo_state=cargo_state,
-        selection=selection,
-        rules_unit=rules_unit,
-        transport_placement=transport_placement,
-        dice_manager=dice_manager,
-        objective_markers=objective_markers,
-    )
-    if not placement.is_valid:
-        raise GameLifecycleError("Rules-unit Combat Disembark validation drifted.")
-    return RulesUnitCombatDisembarkResolution(
-        placement=placement,
-        tactical_resolution=tactical_resolution,
-        model_rolls=model_rolls,
-    )
+    return validation_placement, tactical_resolution
 
 
 def _resolve_rules_unit_combat_components(
@@ -725,6 +749,7 @@ def apply_rules_unit_combat_disembark_to_state(
     combat_disembark: RulesUnitCombatDisembarkResolution,
     result: DecisionResult,
     dice_manager: DiceRollManager,
+    reaction_authority: dict[str, JsonValue] | None = None,
 ) -> DecisionRequest | None:
     from warhammer40k_core.engine.damage_allocation import continue_mortal_wound_application
     from warhammer40k_core.engine.game_state import GameState
@@ -753,25 +778,48 @@ def apply_rules_unit_combat_disembark_to_state(
         raise GameLifecycleError(
             "Valid rules-unit Combat Disembark requires complete state records."
         )
+    disembarked_state = disembark.disembarked_unit_state
+    updated_cargo = disembark.updated_cargo_state
+    movement_state = state.movement_phase_state
+    turn_player_id = state.active_player_id
+    if reaction_authority is None:
+        if (
+            movement_state is None
+            or movement_state.active_selection is None
+            or movement_state.active_selection.unit_instance_id
+            != disembark.selection.unit_instance_id
+        ):
+            raise GameLifecycleError("Rules-unit Combat Disembark requires its movement selection.")
+    else:
+        if (
+            turn_player_id is None
+            or turn_player_id == disembark.selection.player_id
+            or state.current_battle_phase is not BattlePhase.MOVEMENT
+        ):
+            raise GameLifecycleError("Reactive Combat Disembark requires opponent Movement.")
+        # The hazard receipt retains the intrinsic mode resolution. Only the
+        # accepted occurrence and turn-scoped unit state use the opposing turn.
+        disembarked_state = replace(disembarked_state, turn_player_id=turn_player_id)
     state.replace_battlefield_state(
         apply_rules_unit_disembark_to_battlefield(
-            battlefield_state=battlefield_state,
-            disembark=disembark,
+            battlefield_state=battlefield_state, disembark=disembark
         )
     )
-    state.replace_transport_cargo_state(disembark.updated_cargo_state)
-    state.record_disembarked_unit_state(disembark.disembarked_unit_state)
-    movement_state = state.movement_phase_state
-    if movement_state is None or movement_state.active_selection is None:
-        raise GameLifecycleError("Rules-unit Combat Disembark requires active movement selection.")
-    if movement_state.active_selection.unit_instance_id != disembark.selection.unit_instance_id:
-        raise GameLifecycleError("Rules-unit Combat Disembark active movement selection drift.")
-    state.replace_movement_phase_state(
-        movement_state.with_activation_complete(
-            disembark.selection.unit_instance_id,
-            maximum_model_distance_inches=0.0,
-            maximum_model_horizontal_distance_inches=0.0,
+    state.replace_transport_cargo_state(updated_cargo)
+    state.record_disembarked_unit_state(disembarked_state)
+    if reaction_authority is None:
+        assert movement_state is not None
+        state.replace_movement_phase_state(
+            movement_state.with_activation_complete(
+                disembark.selection.unit_instance_id,
+                maximum_model_distance_inches=0.0,
+                maximum_model_horizontal_distance_inches=0.0,
+            )
         )
+    reaction = (
+        {}
+        if reaction_authority is None
+        else {REACTIVE_DISEMBARK_AUTHORITY_KEY: validate_json_value(reaction_authority)}
     )
     record_move_completion_event(
         state=state,
@@ -780,7 +828,7 @@ def apply_rules_unit_combat_disembark_to_state(
         payload={
             "game_id": state.game_id,
             "battle_round": state.battle_round,
-            "active_player_id": disembark.disembarked_unit_state.turn_player_id,
+            "active_player_id": disembarked_state.turn_player_id,
             "phase": BattlePhase.MOVEMENT.value,
             "unit_instance_id": disembark.selection.unit_instance_id,
             "transport_unit_instance_id": (disembark.selection.transport_unit_instance_id),
@@ -793,10 +841,8 @@ def apply_rules_unit_combat_disembark_to_state(
             "request_id": result.request_id,
             "result_id": result.result_id,
             "phase_body_status": "unit_disembarked",
-            "updated_cargo_state": validate_json_value(disembark.updated_cargo_state.to_payload()),
-            "disembarked_unit_state": validate_json_value(
-                disembark.disembarked_unit_state.to_payload()
-            ),
+            "updated_cargo_state": validate_json_value(updated_cargo.to_payload()),
+            "disembarked_unit_state": validate_json_value(disembarked_state.to_payload()),
             "transition_batch": validate_json_value(disembark.transition_batch.to_payload())
             if disembark.transition_batch is not None
             else None,
@@ -804,6 +850,7 @@ def apply_rules_unit_combat_disembark_to_state(
                 validate_json_value(violation.to_payload())
                 for violation in combat_disembark.tactical_resolution.violations
             ],
+            **reaction,
         },
     )
     mortal_wounds = combat_disembark.mortal_wounds
@@ -829,6 +876,7 @@ def apply_rules_unit_combat_disembark_to_state(
             "disembark_mode": DisembarkModeKind.COMBAT_DISEMBARK.value,
             "mortal_wounds": mortal_wounds,
             "disembark": combat_payload,
+            **reaction,
         }
     )
     progress = start_hazardous_mortal_wound_application(

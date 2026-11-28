@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -265,6 +265,1246 @@
     }
   },
   "operations": {
+    "berzerkers-v995-angron-mode-and-activation-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/wrathful_presence.py"
+      ],
+      "owners": [
+        "@module",
+        "active_effect",
+        "apply_mode",
+        "available_source",
+        "driven_reroll",
+        "mode_request",
+        "placed_mode_source"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-blessings-native-trigger-registration": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py"
+      ],
+      "owners": [
+        "round_selection_unit_ids",
+        "runtime_contribution"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-blessings-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py"
+      ],
+      "owners": [
+        "@module",
+        "_selection",
+        "apply_result",
+        "blessings_roll",
+        "request"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-blessings-round-sequence": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py"
+      ],
+      "owners": [
+        "@module",
+        "candidates"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-catalog-attack-rule-binding": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime._weapon_characteristic_handler",
+        "CatalogDatasheetRuleRuntime.hit_roll_modifier_bindings",
+        "CatalogDatasheetRuleRuntime.weapon_profile_modifier_bindings",
+        "_rules_unit_charged_this_turn"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-catalog-wargear-row-validation": {
+      "paths": [
+        "src/warhammer40k_core/rules/catalog_generation.py"
+      ],
+      "owners": [
+        "_validate_grouped_option_rows",
+        "_wargear_selection_limit_from_row"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-charge-end-liability": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/the_betrayer.py"
+      ],
+      "owners": [
+        "@module",
+        "_Liability",
+        "_activate",
+        "_apply",
+        "_candidates",
+        "_effect_id",
+        "_has_rule",
+        "_liabilities",
+        "_request_template",
+        "bindings"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-charge-end-target-shape": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "owners": [
+        "_unit_move_completed_mortal_wounds_target_candidates",
+        "_unit_move_completed_mortal_wounds_target_candidates_for_clause",
+        "_unit_move_completed_mortal_wounds_target_is_eligible"
+      ],
+      "families": [
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-charge-end-mortal-wounds-source-shape": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "owners": [
+        "CatalogUnitMoveCompletedMortalWoundsGroup",
+        "CatalogUnitMoveCompletedMortalWoundsGroup.__post_init__",
+        "_catalog_mortal_wounds_dice_expression",
+        "_clause_has_selected_enemy_unit_engagement_range_target",
+        "_clause_is_supported_unit_move_completed_mortal_wounds",
+        "_effect_is_supported_unit_move_completed_mortal_wounds",
+        "_mortal_wounds_expression_token",
+        "_move_completed_damage_tier_tokens"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-rage-eternal-command-start-registration": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/catalog_generic_hooks.py"
+      ],
+      "owners": [
+        "command_start"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-completed-charge-mortal-wounds": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_unit_move_completed_mortal_wounds_runtime.py"
+      ],
+      "owners": [
+        "CatalogUnitMoveCompletedMortalWoundsRuntime.effects_for_group",
+        "_catalog_unit_move_completed_mortal_wounds_target_drift_reason"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-counted-loadout-source-rows": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py"
+      ],
+      "owners": [
+        "@module",
+        "_append_counted_additive",
+        "append_counted_wargear_option_rows"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-damaged-model-attack-and-control-modifiers": {
+      "paths": [
+        "src/warhammer40k_core/engine/damaged_effects.py"
+      ],
+      "owners": [
+        "@module",
+        "CatalogDamagedEffectRuntime.hit_roll_modifier",
+        "CatalogDamagedEffectRuntime.weapon_profile_modifier",
+        "_unit_by_id",
+        "_validate_game_state"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-damaged-model-objective-control": {
+      "paths": [
+        "src/warhammer40k_core/engine/damaged_effects.py"
+      ],
+      "owners": [
+        "CatalogDamagedEffectRuntime.objective_control_modifier"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-datasheet-rule-normalization": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_support.py"
+      ],
+      "owners": [
+        "attack_target_keyword_weapon_damage_keywords",
+        "clause_is_completed_charge_weapon_characteristic_modifier"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-dedicated-transport-roster-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_mustering.py"
+      ],
+      "owners": [
+        "DedicatedTransportCapacityProfile",
+        "DedicatedTransportCapacityProfile.__post_init__",
+        "DedicatedTransportCapacityProfile.from_payload",
+        "DedicatedTransportCapacityProfile.to_payload",
+        "DedicatedTransportCapacityProfilePayload"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-destruction-return-flow": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/rage_eternal.py"
+      ],
+      "owners": [
+        "@module",
+        "_Revival",
+        "_apply",
+        "_available",
+        "_candidates",
+        "_next_request",
+        "_template",
+        "bindings"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-reborn-in-blood-persisted-restoration-authentication": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/reborn_in_blood.py"
+      ],
+      "owners": [
+        "_authenticate_restoration_event",
+        "_event_payload",
+        "_has_return_source",
+        "_latest_death_event_id",
+        "_reserve_for",
+        "_roll_from_request",
+        "_selection_payload",
+        "_spent_dice",
+        "_target_ids",
+        "apply_selection",
+        "validated_primary_reserve_entry_occurrences"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-reborn-in-blood-live-option-availability": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/reborn_in_blood.py"
+      ],
+      "owners": [
+        "@module",
+        "destroyed_source_unit",
+        "selection_option"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-detachment-source-configuration": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-detachment-stratagem-menu-source": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-detachment-weapon-statistic": {
+      "paths": [
+        "src/warhammer40k_core/engine/detachment_weapon_characteristic.py"
+      ],
+      "owners": [
+        "@module",
+        "detachment_weapon_characteristic_binding"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-during-battle-reserve-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_historical_events.py"
+      ],
+      "owners": [
+        "reserve_entry_evidence_payload"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-equipment-choice-source-rows": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_equipment_choice_bridge.py"
+      ],
+      "owners": [
+        "@module",
+        "_equipment_choices",
+        "append_add_or_replace_rows"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-faction-catalog-generator": {
+      "paths": [
+        "tools/generate_berzerkers_development_catalog.py"
+      ],
+      "owners": [
+        "@module",
+        "_september_datasheet_updates",
+        "build_catalog_package",
+        "main",
+        "retained_source_rows"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-faction-catalog-source-bridge": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_bridge.py"
+      ],
+      "owners": [
+        "_BridgeContext",
+        "_artifacts_from_bridge_rows",
+        "_bridge_datasheet",
+        "_required_height_override"
+      ],
+      "families": [
+        "external_contract_source_reuse",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-faction-keyword-selector": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_keyword_queries.py"
+      ],
+      "owners": [
+        "unit_has_faction_keyword"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-fight-activation-effect": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "owners": [
+        "_generic_effect_fight_activation_applies"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-finite-scope-control-berzerkers-v995-input-roles-v4": {
+      "paths": [
+        "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-finite-scope-control-daemons-native-source-preservation": {
+      "paths": [
+        "tests/daemons_native_source_preservation.py"
+      ],
+      "owners": [
+        "before_pr2_comparison_provenance"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-finite-scope-control-operation-map": {
+      "paths": [
+        "docs/performance/policy-v3/operation-map.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4": {
+      "paths": [
+        "tools/performance_tool_inputs_v4.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-finite-scope-control-source-scope-provenance": {
+      "paths": [
+        "tools/source_scope_provenance.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-finite-scope-control-test-registered-source-scopes": {
+      "paths": [
+        "tests/code_quality/test_registered_source_scopes.py"
+      ],
+      "owners": [
+        "test_berzerkers_scope_authenticates_treatment_and_rejects_common_input_drift",
+        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source",
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-formation-deep-strike-declaration": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserve_declarations.py"
+      ],
+      "owners": [
+        "@module",
+        "_deep_strike_option_for_unit",
+        "apply_reserve_declaration_decision"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-leading-formation-permissions": {
+      "paths": [
+        "src/warhammer40k_core/engine/while_leading_rule_effects.py"
+      ],
+      "owners": [
+        "_leader_effects",
+        "leading_movement_permissions",
+        "while_leading_effect_kind"
+      ],
+      "families": [
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-leading-deep-strike-source-and-legality": {
+      "paths": [
+        "src/warhammer40k_core/engine/while_leading_rule_effects.py"
+      ],
+      "owners": [
+        "@module",
+        "components_have_deep_strike",
+        "rules_unit_has_deep_strike"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-melee-attack-roll-aura": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_attack_roll_auras.py"
+      ],
+      "owners": [
+        "@module",
+        "AttackRollAura",
+        "attack_roll_aura",
+        "attack_roll_aura_handler",
+        "grouped_attack_roll_auras"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-model-count-wargear-limit": {
+      "paths": [
+        "src/warhammer40k_core/engine/scaled_wargear_limits.py"
+      ],
+      "owners": [
+        "ScaledWargearSelection",
+        "_validate_scaled_wargear_selection"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-model-loadout-source-rows": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_loadout_bridge.py"
+      ],
+      "owners": [
+        "_loadout_wargear_items",
+        "_profile_ids_for_subjects",
+        "parse_loadout_assignments"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-model-restoration-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py"
+      ],
+      "owners": [
+        "_apply_reserve_restoration",
+        "_physical_authority_by_model",
+        "_validate_model_restoration_event_decision_authority"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-move-completed-damage-effects": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_move_completed_hooks.py"
+      ],
+      "owners": [
+        "MoveCompletedDamageTiers",
+        "MoveCompletedDamageTiers.__post_init__",
+        "MoveCompletedDamageTiers.expression_for_success",
+        "UnitMoveCompletedMortalWoundEffect",
+        "UnitMoveCompletedMortalWoundEffect.__post_init__"
+      ],
+      "families": [
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-mustered-formation-ability": {
+      "paths": [
+        "src/warhammer40k_core/engine/formation_core_ability_grants.py"
+      ],
+      "owners": [
+        "@module",
+        "FormationCoreAbilityGrant",
+        "_grants_for_bodyguard",
+        "apply_formation_core_ability_grants",
+        "formation_core_ability_grant"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-nearest-eligible-target-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_nested_attack_reroll_runtime.py"
+      ],
+      "owners": [
+        "target_is_closest_eligible"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-objective-retention-source": {
+      "paths": [
+        "src/warhammer40k_core/rules/objective_retention_source.py"
+      ],
+      "owners": [
+        "@module",
+        "command_end_objective_retention_ir"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-optional-source-columns": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_bridge_columns.py"
+      ],
+      "owners": [
+        "with_optional_bridge_columns"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-ordered-shooting-end-surge-candidates": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_surge_candidates.py"
+      ],
+      "owners": [
+        "_attack_casualty_target_ids",
+        "_surge_source_requested",
+        "surge_candidates"
+      ],
+      "families": [
+        "dice",
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-persisted-reroll-permission": {
+      "paths": [
+        "src/warhammer40k_core/core/dice.py"
+      ],
+      "owners": [
+        "@module",
+        "RerollPermission",
+        "RerollPermission.__post_init__",
+        "RerollPermission.from_payload",
+        "RerollPermission.to_payload",
+        "RerollPermissionPayload"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-physical-bearer-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/wargear_bearer_assignment_validation.py"
+      ],
+      "owners": [
+        "validate_wargear_bearer_assignments"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-prebattle-passenger-assignment": {
+      "paths": [
+        "src/warhammer40k_core/engine/setup_flow.py"
+      ],
+      "owners": [
+        "_record_dedicated_transport_manifests"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-profile-geometry-source-rows": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_model_profile_mapping.py"
+      ],
+      "owners": [
+        "bridge_height_fields"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-required-reroll-order": {
+      "paths": [
+        "src/warhammer40k_core/engine/source_backed_rerolls.py"
+      ],
+      "owners": [
+        "_reroll_permission_candidate_sort_key"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-reserve-admission-legality": {
+      "paths": [
+        "src/warhammer40k_core/engine/reserves.py"
+      ],
+      "owners": [
+        "@module",
+        "append_reserve_state_violations"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-reserve-arrival-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_reserve_arrival_integrity.py"
+      ],
+      "owners": [
+        "@module",
+        "validate_primary_reserve_placement_request_authority"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-reserve-entry-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_reserve_entry_provider.py"
+      ],
+      "owners": [
+        "PrimaryReserveEntryLifecycleOccurrence"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-reserve-entry-provider-registration": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_reserve_entry_provider_defaults.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-restoration-event-merge": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_destroyed_hooks.py"
+      ],
+      "owners": [
+        "model_restoration_events_for_event_log_interval"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-return-effect-capture": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_return_on_death_runtime.py"
+      ],
+      "owners": [
+        "CatalogReturnOnDeathRuntime.captures_for_events"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-roster-regression-admission-berzerkers-source-test-admission": {
+      "paths": [
+        "scripts/berzerkers_source_test_admission.py"
+      ],
+      "owners": [
+        "@module",
+        "BerzerkersSourceIntakeReceipt",
+        "_load_receipt",
+        "berzerkers_retained_source_successors",
+        "berzerkers_source_test_addition",
+        "berzerkers_rangers_test_successor"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
+      ],
+      "owners": [
+        "@module",
+        "_build_report",
+        "_deployment_pose",
+        "_place_rule_test_unit",
+        "bridged_rows",
+        "development_package",
+        "development_session",
+        "native_opening_placements",
+        "retained_source_rows",
+        "roster",
+        "test_berzerker_and_jakhal_icons_add_two_dice_only_after_unit_destruction",
+        "test_blood_surge_requires_an_attack_casualty_and_surviving_source",
+        "test_bloody_stampede_targets_the_physical_bearer_and_has_one_tiered_d6",
+        "test_development_stratagems_offer_one_current_attached_fight_target",
+        "test_fire_riders_grant_only_the_living_leaders_formation_deep_strike",
+        "test_furious_onslaught_rerolls_only_against_the_nearest_eligible_ranged_target",
+        "test_legendary_killer_and_beacons_use_the_native_melee_modifier_scopes",
+        "test_loping_speed_uses_native_reactive_move_source_and_distance",
+        "test_lord_of_the_eightbound_enables_deep_strike_in_native_reserve_setup",
+        "test_meet_any_challenge_uses_hull_range_and_only_qualifying_enemy_endpoints",
+        "test_murderous_charge_uses_completed_charge_scope_on_the_native_formation",
+        "test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately",
+        "test_native_meatgrinder_turn_end_scores_control_of_the_enemy_home",
+        "test_native_rhino_firing_deck_selects_actual_cargo_and_enforces_two_model_limit",
+        "test_native_roster_preserves_export_and_opening_manifest",
+        "test_reborn_in_blood_enters_deep_strike_and_preserves_wrath_of_khorne",
+        "test_relentless_rage_applies_to_native_melee_profiles_without_charge",
+        "test_rend_and_tear_follows_the_source_unit_and_its_attached_leader",
+        "test_retained_rows_resolve_submitted_based_profiles_and_reject_second_icon",
+        "test_rhino_capacity_requires_faction_and_infantry_in_mustering_and_formations",
+        "test_source_geometry_report_blocks_without_fabricating_measurements",
+        "test_submitted_roster_forms_rhino_cargo_in_native_purge_the_foe_setup",
+        "test_submitted_roster_strictly_musters_with_provisional_geometry",
+        "test_wrath_of_khorne_fight_grants_are_exclusive_character_only_and_activation_scoped",
+        "test_wrathful_presence_binds_one_mode_and_rerolls_at_most_six_existing_dice"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-roster-source-admission": {
+      "paths": [
+        "data/army_lists/berzerkers.json",
+        "data/source_audits/berzerkers_v995/geometry-development.json",
+        "data/source_audits/ci64_provenance_v1/berzerkers-v995-source-intake-v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-roster-source-row-patterns": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_bridge_patterns.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-scaled-option-roster-check": {
+      "paths": [
+        "src/warhammer40k_core/engine/list_validation.py"
+      ],
+      "owners": [
+        "_validate_scaled_wargear_selection_limits"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-scoped-attack-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_scoped_attack_rerolls.py"
+      ],
+      "owners": [
+        "@module",
+        "ScopedAttackReroll",
+        "is_melee_attack_reroll",
+        "scoped_attack_reroll",
+        "scoped_attack_reroll_handler"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-shooting-casualty-surge": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_shooting_casualty_surge.py"
+      ],
+      "owners": [
+        "@module",
+        "_grants",
+        "shooting_casualty_surge_bindings"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-shooting-end-surge-source-hook": {
+      "paths": [
+        "src/warhammer40k_core/engine/shooting_end_surge_hooks.py"
+      ],
+      "owners": [
+        "ShootingEndSurgeContext",
+        "ShootingEndSurgeContext.__post_init__",
+        "ShootingEndSurgeHookBinding",
+        "ShootingEndSurgeHookBinding.__post_init__"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-source-rule-compilation": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_compiler.py"
+      ],
+      "owners": [
+        "@module",
+        "compile_normalized_rule_text",
+        "compile_rule_source_text"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-surge-request-reconstruction": {
+      "paths": [
+        "src/warhammer40k_core/engine/surge_authority.py"
+      ],
+      "owners": [
+        "_completed_shooting_phase_evidence",
+        "validate_surge_trigger_occurrence"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-unit-loadout-source-rows": {
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_unit_wargear_option_bridge.py"
+      ],
+      "owners": [
+        "@module",
+        "append_unit_wargear_option_rows"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-v995-wargear-selection-boundary": {
+      "paths": [
+        "src/warhammer40k_core/core/wargear_selection_limits.py"
+      ],
+      "owners": [
+        "DatasheetWargearSelectionLimit",
+        "DatasheetWargearSelectionLimit.__post_init__",
+        "DatasheetWargearSelectionLimit.from_payload",
+        "DatasheetWargearSelectionLimit.to_payload",
+        "DatasheetWargearSelectionLimitPayload"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-aeldari-ability-semantic-descriptions": {
+      "paths": [
+        "data/generated/ability_coverage/aeldari_ability_semantic_descriptions.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-aeldari-datasheet-semantic-coverage": {
+      "paths": [
+        "data/generated/ability_coverage/aeldari_datasheet_semantic_coverage.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-aeldari-ability-semantic-description-text-v2": {
+      "paths": [
+        "data/source_manifests/aeldari_ability_semantic_description_text_v2.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-catalog-attack-context-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_attack_context_rule_runtime.py"
+      ],
+      "owners": [
+        "rules_unit_charged_this_turn"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-catalog-attack-roll-auras": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_attack_roll_auras.py"
+      ],
+      "owners": [
+        "hit_roll_aura_bindings",
+        "wound_roll_aura_bindings"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-catalog-datasheet-rule-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py"
+      ],
+      "owners": [
+        "CatalogDatasheetRuleRuntime._charge_end_weapon_ability_handler"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-catalog-movement-end-reactive-normal-move-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_movement_end_reactive_normal_move_runtime.py"
+      ],
+      "owners": [
+        "@module",
+        "CatalogMovementEndReactiveNormalMoveRuntime._candidates",
+        "CatalogMovementEndReactiveNormalMoveRuntime.grants"
+      ],
+      "families": [
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-catalog-scoped-attack-rerolls": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_scoped_attack_rerolls.py"
+      ],
+      "owners": [
+        "scoped_attack_reroll_bindings"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-reactive-transport-disembark": {
+      "paths": [
+        "src/warhammer40k_core/engine/reactive_transport_disembark.py"
+      ],
+      "owners": [
+        "@module",
+        "_authority_payload",
+        "_authorized_cargo",
+        "_offer",
+        "_open",
+        "_placed_models",
+        "_resolve_placement",
+        "_waiting",
+        "apply_reactive_disembark_decision",
+        "continue_reactive_disembark",
+        "is_reactive_disembark_request",
+        "reactive_disembark_candidates",
+        "validate_reactive_disembark_placement"
+      ],
+      "families": [
+        "movement",
+        "reconstruction",
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-unit-move-completed-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_move_completed_hooks.py"
+      ],
+      "owners": [
+        "is_active_player_movement"
+      ],
+      "families": [
+        "movement"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerkers-audit-rule-template-ids": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_template_ids.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-rule-templates": {
+      "paths": [
+        "src/warhammer40k_core/rules/rule_templates.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-test-berzerkers-v995-roster-source": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
+      ],
+      "owners": [
+        "_check_native_reactive_disembark_modes"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-audit-generate-faction-content-scaffold": {
+      "paths": [
+        "tools/generate_faction_content_scaffold.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerkers-v995-reactive-disembark-decision-catalog": {
+      "paths": [
+        "docs/DECISION_SUBMISSION_CATALOG.md"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "sensitive": false,
+      "mandatory": true
+    },
     "stage3-defender-coherency-policy": {
       "paths": [
         "src/warhammer40k_core/ai/allocation_coherency.py",

@@ -27,6 +27,7 @@ from warhammer40k_core.engine.phase import (
 from warhammer40k_core.engine.phases import movement_reactions as reactions
 from warhammer40k_core.engine.reaction_windows import ReactionWindow as TriggeredReactionWindow
 from warhammer40k_core.engine.reaction_windows import ReactionWindowKind
+from warhammer40k_core.engine.reactive_transport_disembark import reactive_disembark_candidates
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagem_timing_candidates import stratagem_timing_candidates
@@ -57,7 +58,7 @@ def move_reaction_candidates(
             context, stratagem_index=stratagem_index, cost_modifiers=cost_modifiers
         )
     state = context.state
-    candidates: list[TimingRuleCandidate] = []
+    candidates = list(reactive_disembark_candidates(context))
     if context.movement_action == "fall_back":
         stratagem_context = reactions._friendly_unit_fell_back_context_from_event(
             state=state,

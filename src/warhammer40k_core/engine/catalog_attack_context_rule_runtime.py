@@ -290,3 +290,19 @@ def source_currently_leading_rules_unit(
         and component.role in {"leader", "support"}
         for component in rules_unit.components
     )
+
+
+def rules_unit_charged_this_turn(*, state: object, unit_instance_id: str) -> bool:
+    from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.rules_unit_effects import rules_unit_persisting_effects
+
+    if type(state) is not GameState:
+        raise GameLifecycleError("Catalog datasheet charge query requires GameState.")
+    for _, effect in rules_unit_persisting_effects(state, unit_instance_id):
+        payload = effect.effect_payload
+        if not isinstance(payload, dict):
+            continue
+        if payload.get("effect_kind") == CHARGE_FIGHTS_FIRST_EFFECT_KIND:
+            return True
+    return False

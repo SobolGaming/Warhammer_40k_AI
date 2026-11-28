@@ -1,0 +1,175 @@
+{
+  "added_cases": [
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_native_roster_preserves_export_and_opening_manifest",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_source_geometry_report_blocks_without_fabricating_measurements",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_retained_rows_resolve_submitted_based_profiles_and_reject_second_icon",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_rhino_capacity_requires_faction_and_infantry_in_mustering_and_formations",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_submitted_roster_strictly_musters_with_provisional_geometry",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_submitted_roster_forms_rhino_cargo_in_native_purge_the_foe_setup",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_relentless_rage_applies_to_native_melee_profiles_without_charge",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_meet_any_challenge_uses_hull_range_and_only_qualifying_enemy_endpoints",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_native_rhino_firing_deck_selects_actual_cargo_and_enforces_two_model_limit",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_murderous_charge_uses_completed_charge_scope_on_the_native_formation",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_loping_speed_uses_native_reactive_move_source_and_distance",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_development_stratagems_offer_one_current_attached_fight_target",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_wrath_of_khorne_fight_grants_are_exclusive_character_only_and_activation_scoped",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_reborn_in_blood_enters_deep_strike_and_preserves_wrath_of_khorne",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_rend_and_tear_follows_the_source_unit_and_its_attached_leader",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_blood_surge_requires_an_attack_casualty_and_surviving_source",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_wrathful_presence_binds_one_mode_and_rerolls_at_most_six_existing_dice",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_bloody_stampede_targets_the_physical_bearer_and_has_one_tiered_d6",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_legendary_killer_and_beacons_use_the_native_melee_modifier_scopes",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_furious_onslaught_rerolls_only_against_the_nearest_eligible_ranged_target",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_berzerker_and_jakhal_icons_add_two_dice_only_after_unit_destruction",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_lord_of_the_eightbound_enables_deep_strike_in_native_reserve_setup",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_fire_riders_grant_only_the_living_leaders_formation_deep_strike",
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_native_meatgrinder_turn_end_scores_control_of_the_enemy_home"
+  ],
+  "added_files": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "1d3b47465fc4db1da6ad802829eae035507c91eb",
+      "bytes": 114276,
+      "mode": "100644",
+      "sha256": "f99929a832255d382e09f4b61346b4af1fe419887b2fd9fc87e80a76dbac8209"
+    }
+  },
+  "base": "a258f5f80684a3423eccc00ed01e9efc19ff54a1",
+  "historical_sources": {
+    "16fea4c0dd316cc1a1499e31ae211d7f172696bc8e74deee857f27ed388ea962": {
+      "src/warhammer40k_core/engine/setup_flow.py": "fe52ce89d57c54497ce2b0e7b4fe94add682bfa6ee6ebe83b35df4651ce156bc"
+    },
+    "4e48442b32a20933c864a1f5e7c5d398233526c9d1d4a4aa720f0eb50af86581": {
+      "src/warhammer40k_core/engine/catalog_datasheet_rule_support.py": "3c0cf1498fb977a122c3a62b3b15d765033e7930b587c769f46b39aaafaeaf20",
+      "src/warhammer40k_core/engine/faction_content/phase_end_hook_registries.py": "96353725dc12bd895572ccc4120d8659f9d09651d2d28589acd4cc8ec54f818d"
+    },
+    "68735efb653722f33d34525bd2fe85fca4ea543e7dde169b65498ba7547d197b": {
+      "src/warhammer40k_core/engine/phases/movement_resolvers.py": "357ff0b46806214962282373a168a1a3adce0af52ce8746494dec4b4c9b0e5d5"
+    },
+    "68e641b2079eaeff94bc4c0724d5662293682512e276bd72dfbf936b60b64c2e": {
+      "src/warhammer40k_core/engine/faction_content/bundle.py": "5356f317a50cf64913c911dea9a98f265cbd5d1245b44eb0045492867e7ba9cc"
+    },
+    "d52df25433449b126bdd6549b9b687a7105a0bc1737645357c7b73fce40c8d95": {
+      "src/warhammer40k_core/engine/stratagems_eligibility.py": "8710548a1a3a07fdda22e451eb4f8f81d9206ab1c3b77d577c1bb1b452ba668c",
+      "src/warhammer40k_core/engine/stratagems_geometry.py": "4ad5b5c1a3a7a69b4893aea35a74258f5284e4ef16edb4403bbe780372065969"
+    },
+    "e9b0e313baa71a2965d152b6649e9ea045273a8bc14c4ce084ee7db64dbdcdd7": {
+      "src/warhammer40k_core/engine/lifecycle.py": "c93e1464838747360fa1ef1a1efc3b6ce20ea695567dce1b8a0f88432243e050"
+    }
+  },
+  "rangers_test": {
+    "after": {
+      "blob_sha1": "b95ba5d1ed34fca63ae5bb8fd6ef9030456b7b88",
+      "bytes": 27201,
+      "mode": "100644",
+      "sha256": "d3f0a717c516ed54107c66bb15c175f65c54a7d07a69247e3083e7173da81139"
+    },
+    "before": {
+      "blob_sha1": "4ed2a13ba0fc5ef98925abc9e9378710d18151fc",
+      "bytes": 27309,
+      "mode": "100644",
+      "sha256": "c0408c4184445ffe93b894a30ad6ef79c568ae9e528ef3f6a29617976aa4cc39"
+    }
+  },
+  "retained_congruent_ellipse_los_sha256": "a9cff20749de6ae4907c78adbbfea5100261969f59b17b1188d864589134a602",
+  "runtime_fingerprint": {
+    "after": "7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460",
+    "before": "20d38cafef1650336daa55a42a675eb986a51f25b644207f634584685d2be2e5"
+  },
+  "runtime_manifest": {
+    "after": "69ae6bb02a9b1a6a3ff12b2a6c60d89cdf7160218cbb957cbbb83adef1ab9ede",
+    "before": "bdb6182f994a104500867c019714396dded97dbb3b1e91e93857ac4236f178a7"
+  },
+  "schema": "finite-berzerkers-v995-source-intake-v1",
+  "sources": {
+    "data/army_lists/berzerkers.json": "7339c9aefb96b62e4d4e19c4d9cf42de82dc85dac89339bcec21144af05cad1c",
+    "data/source_audits/berzerkers_v995/geometry-development.json": "b5977145e6613a6bbf7e7d79b435876422abf8ddeae7d18efe4f44ed616746d1",
+    "src/warhammer40k_core/core/dice.py": "394813c7a8193c314b3745df5322e4313815a4f071b82482e7c32cae63e98d88",
+    "src/warhammer40k_core/core/wargear_selection_limits.py": "62e48a909588782514ccabc252cbe1c5d166f34c9e2b2a1e0a7f28da7c77b121",
+    "src/warhammer40k_core/engine/army_mustering.py": "71b21ef034d4914b3418914eb4168437fab12d120c48b59d483c4a65d7a90617",
+    "src/warhammer40k_core/engine/base_contact_charge_history.py": "6ccb7863a48068dc14f7402c79ad9650966dab036537b09320c9459b03f7bbe4",
+    "src/warhammer40k_core/engine/catalog_attack_context_rule_runtime.py": "3a1927237c56ee552dad6b48059d7517ff4ef8334d258d9d18ebdda202007b0a",
+    "src/warhammer40k_core/engine/catalog_attack_roll_auras.py": "1d1c8b85c49a453c9c0b4edaaf042da0c6f0a942f0c767566f8cc532b57324c3",
+    "src/warhammer40k_core/engine/catalog_datasheet_rule_runtime.py": "2a226953f0111413af5ed096c3705bd386f82a9f0ca855472a0a755e75c8a35e",
+    "src/warhammer40k_core/engine/catalog_datasheet_rule_support.py": "f76f0232659b4f85fd04131542afee446520a58ea4e524ab412373eb970a3294",
+    "src/warhammer40k_core/engine/catalog_movement_end_reactive_normal_move_runtime.py": "41e64a4db9ba81ca36647950b15705f68ce7a3d828a6fb5f7cf2a4fb34c3af60",
+    "src/warhammer40k_core/engine/catalog_nested_attack_reroll_runtime.py": "27dc4d74bb0500689fe87162153b879d268245a77fae184f0ad21be4fbe112f7",
+    "src/warhammer40k_core/engine/catalog_return_on_death_runtime.py": "964dbfad7b0c319a8146e6f6893169ab6c307af911eddb7a53e5cfee9c9f661f",
+    "src/warhammer40k_core/engine/catalog_rule_consumption.py": "76c05eaf8f48c47404cdc48003ea3bf114d91b09093ad37dba43686e3bff4c7f",
+    "src/warhammer40k_core/engine/catalog_scoped_attack_rerolls.py": "7d136601b6839c795e402c09fd8927957a319eb6a7fab481bb1ff4b940e6bd22",
+    "src/warhammer40k_core/engine/catalog_shooting_casualty_surge.py": "c7f2985968824a1f81068da5bd0ea394df7e9153c9f2954b873e3ed1eac7491f",
+    "src/warhammer40k_core/engine/catalog_triggered_movement_support.py": "35a7e68075a540d957af3e26776b3b8483f98b3ec0991f2bc6e2b385416055a0",
+    "src/warhammer40k_core/engine/catalog_unit_move_completed_mortal_wounds_runtime.py": "00ca564d156173b00e03a45b1e93a318f6b5f52caca13b8ed11d66212d1d9abe",
+    "src/warhammer40k_core/engine/charge_move_resolution.py": "7e602e60eb773881fc1d28bba6fe10ea8c591b341564153ab059101a9b5530ab",
+    "src/warhammer40k_core/engine/combat_disembark_battle_shock.py": "e5cadfc5b9fef5e8c9ee9cecb1eb87b5144115238f63d8d75128507ae63907cb",
+    "src/warhammer40k_core/engine/damaged_effects.py": "ebb7c1538d8b0d4fe3a2f62967ef9ace8988bb5e950206aedc96529b4afc4783",
+    "src/warhammer40k_core/engine/decision.py": "c50ada8c85ab021863b47cdc4b841ee1e2f320697c6b5bf039fefbff56f26583",
+    "src/warhammer40k_core/engine/detachment_weapon_characteristic.py": "3f1a9b8dd6a1455d1a179a4bff57411a817789bd5efb48f0196de527309ebca9",
+    "src/warhammer40k_core/engine/faction_content/bundle.py": "2a996e91d9f1d98c143f5bd036cd8161e4cf1b28651c285a16c1e7d54268aa28",
+    "src/warhammer40k_core/engine/faction_content/catalog_generic_hooks.py": "2db7e45de9f317fa1cac0baf6740b2f8418c44f5bd04cdc8f4e51c16e2894bb4",
+    "src/warhammer40k_core/engine/faction_content/phase_end_hook_registries.py": "6b6026a231876e256d50740a7daeff17407af9fdce004604b3cfd28ae3a6d25e",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": "5795dd04505ec076b58b679f4670ea204f9c38e8fd38760335444058009f8092",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": "f10f2a01c773d0e786fefe7b9152214ae6f7a4f08a3a6d4d222d06becfa25026",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py": "54f5764d4e957f1beeb2c5f828b5f26ead6f2d885966b1e071f8b34c79593073",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": "e391eff77cb3a57c2ce4e4610fc60244a598c73cc1d76454517c52557c9a8063",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/rule.py": "c9488278dbd496c1ee9615cd4e2fda773fbf64916eef97ad62f0051c7f67bbc7",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py": "567456610f26904edec11f7e40db14c4c2789960fd7f5bed95160482b4f75566",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/rage_eternal.py": "f3550451747aa80526d8d9eb659113cbff527a3481ec151d52e147aea654331f",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/reborn_in_blood.py": "b1b3497551bb86526f4b6040a9b077107051487016c8a161c5a5cc13a2ea689e",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": "3fa7d6fd354b1cc94aaf90ab311e67dbc52b358683b21c4148dd2c308f063e0c",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/the_betrayer.py": "008fcbbb7434afb8b47e8e5ef6e1962a1efc109443544f71e87226b60f4bb3ba",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/wrathful_presence.py": "2bf721ac94976414a9bebcf3fcad17a856bc1a4443c86e70a31fe26e5e36cb36",
+    "src/warhammer40k_core/engine/fight_activation_weapon_choice.py": "f359f16631f1bf6fa51ffc2148acfcd82481425c6f29648f36286c4291f445c3",
+    "src/warhammer40k_core/engine/fight_model_authority_history.py": "e150e8db6bc50be3dce3c323e006b1874e54665d6c785dff81828f75b36c6c60",
+    "src/warhammer40k_core/engine/formation_core_ability_grants.py": "acbe522293f6d2a46ccc84bcb56df7ed83c0fab0e7ddd9d6524e184dc6833e83",
+    "src/warhammer40k_core/engine/generic_rule_attack_hooks.py": "e0e919ce658248f6b1c955863f4a7be1bd0a0f3af0ddff61444f33e4f32bc431",
+    "src/warhammer40k_core/engine/interaction_metadata.py": "02a920835fcb3310236ff58efcd9d5fa27689e0aa41b94b1c18ac19852b63b68",
+    "src/warhammer40k_core/engine/lifecycle.py": "4c34edbe76a7e950d85ed3437018c0ebf9512c23b4f733ce9c2be01dad618eec",
+    "src/warhammer40k_core/engine/list_validation.py": "fd55ebdd688bc023329a05eb4efd6edd517c21d5ee0ee92122550da8baaa500d",
+    "src/warhammer40k_core/engine/phases/movement_completion_candidates.py": "b2921a119887d102de09800ec3515045e06d8fbebc85313351aeb6693e9cdf59",
+    "src/warhammer40k_core/engine/phases/movement_reinforcements.py": "76fd2e96ad6b3b720bd537a4a7e66a58ff7b77080bc38084248e5bc34f62b6c7",
+    "src/warhammer40k_core/engine/phases/movement_resolvers.py": "21dc90bc36a7eaf12d668f416a7591451a27d91e6af9d40e8f2b7d85016c1729",
+    "src/warhammer40k_core/engine/phases/movement_rules_unit_disembark.py": "9d4bd8b7a69f1d1956851a5df787908d07b85814ab0757f74b67683ea426c972",
+    "src/warhammer40k_core/engine/phases/shooting_surge_candidates.py": "eac2a4daece9e94a0fd2e03fb7a82c068566f121c60906862a0740ee3e72e51f",
+    "src/warhammer40k_core/engine/primary_historical_events.py": "f4b206231f67a53a9b55a4a7bd04c01aad0d6a089e3e3230bbcf24c202be45e1",
+    "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py": "53272cdfcd6b003a093100db0a20abdc9abb107afea89f5e35b062d818e4925a",
+    "src/warhammer40k_core/engine/primary_reserve_arrival_integrity.py": "d97b34a6225cdfb077f8dabc7764def09ce39f13c0cccbc1b6a6c8a23a8f139b",
+    "src/warhammer40k_core/engine/primary_reserve_entry_lifecycle_integrity.py": "7f0376bfc09aa35aba884cd12ace1d7668476dda2da31e8aa331d0ee04ffa940",
+    "src/warhammer40k_core/engine/primary_reserve_entry_provider.py": "12d24e5cb6a38b8dd8aa7f20bc4d01d403cc28e742c2ff3ff6e7f1624fd955f4",
+    "src/warhammer40k_core/engine/primary_reserve_entry_provider_defaults.py": "41ba07c6af3df9f3794709760a0f741ec65f8c9da254f1738c2889530096ae92",
+    "src/warhammer40k_core/engine/reactive_transport_disembark.py": "59c5861cd4dd6659aa492d8fe74c8defb8b7140358288a74328ef4fb0ba8dda0",
+    "src/warhammer40k_core/engine/reserve_declarations.py": "6256c40d8935e25c098644dfcfc0cecb73904f2ecdca06e8a9245d17032a5a12",
+    "src/warhammer40k_core/engine/reserves.py": "fdc62011c7532fc98a4ae89f2584a909a9d4668d5116132a2d0e3904c524619e",
+    "src/warhammer40k_core/engine/scaled_wargear_limits.py": "f8186f5e45e3b6325183efcd8c720f2fc9b7fe279ff94b91a2a9ac7ca8d83720",
+    "src/warhammer40k_core/engine/setup_flow.py": "68ef7f484ccf2f0fe69ad7b8cfbb324580d003b04850d5092b5f2c891674a65c",
+    "src/warhammer40k_core/engine/shooting_end_surge_hooks.py": "043d2042b003e39b76f777323777e1805a446612bc61b8eddb9a4a5a20812d0a",
+    "src/warhammer40k_core/engine/source_backed_rerolls.py": "f6cd7535afc2c4630f0aa1aaee74efa115e2ec147df498c6893b69a431042a8d",
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f",
+    "src/warhammer40k_core/engine/stratagems_geometry.py": "433d5e723d34b64ea6286fe10c91bbad1a14d8eb6615a97bdc18e96fc95b5c9c",
+    "src/warhammer40k_core/engine/surge_authority.py": "5e77a805dcaf376fea102d573f21f727ecb8042ebf8127b05c2aa6be77c64226",
+    "src/warhammer40k_core/engine/transport_keyword_eligibility.py": "224431b251222b3b88b6f6413e2607c9b9bd274a913cde4562c80e3e9cd963d5",
+    "src/warhammer40k_core/engine/transports.py": "745364609dac93d294b152526d9e388f547e2fc6564a227836aaf458d97f5286",
+    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": "3f536d5c5b3e43d52b9cc90b36b47c5830b7f3c6fc671c9efb016a10fe50a2b2",
+    "src/warhammer40k_core/engine/unit_keyword_queries.py": "2ae8f03fd417ae90518923d5ccf93e7176e876357036d1e72fcd7fca08140a65",
+    "src/warhammer40k_core/engine/unit_move_completed_hooks.py": "f0354ac4b27d9733c820e4f31e7f2e3affc30715cea23d480911473ab687cee2",
+    "src/warhammer40k_core/engine/wargear_bearer_assignment_validation.py": "df666e9094fae23da70f7cfddcdf844081063cbd9a458f260af1f1f197767fef",
+    "src/warhammer40k_core/engine/while_leading_rule_effects.py": "3d864f5509089f0d30d65c4ad46b76c9063510b02f532b01873703bdbadd4c40",
+    "src/warhammer40k_core/rules/catalog_generation.py": "b7f7191f2b2b9cf816f9706378ef6edd40f5312f666b477997f74e2177dba3ef",
+    "src/warhammer40k_core/rules/objective_retention_source.py": "d181832679ebf02fd08e22e923887411462f8dd4cf13aff78c8eb0a87d81a7aa",
+    "src/warhammer40k_core/rules/rule_compiler.py": "e7be54c1d4dffe541aec3633e7cc9fcbce7a76ad085c99061da7e559c3070158",
+    "src/warhammer40k_core/rules/rule_template_ids.py": "26403dbf3459393b0ec2f6b6c20c9fbba9b51881ffdaec9194f4b7527ebfc572",
+    "src/warhammer40k_core/rules/rule_templates.py": "1b38d56e16d19761978281172839c7be88fb23387b3303a5e0cd7fafb1172c77",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": "1f70806f3dc508ca845d7fec5da41e0535b9da0d4b0ea0b2d35c8af025591b3b",
+    "src/warhammer40k_core/rules/wahapedia_bridge.py": "d8f1faf28c11b491444a1bad1e7b6b3f1624779793f430c566fdbc4bb27a95de",
+    "src/warhammer40k_core/rules/wahapedia_bridge_columns.py": "8cec4515b2f61f62866eb080407f24310a299c6a73f5976c71de9e27370fe653",
+    "src/warhammer40k_core/rules/wahapedia_bridge_patterns.py": "e5a621697ee0e05eb8270e35d2421ad0e1aa86a1e538b5711411a7cb104140b8",
+    "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py": "b06ba06f63b217270eb559433c597c9c557c9e8886dde0985e758f34eff25c27",
+    "src/warhammer40k_core/rules/wahapedia_equipment_choice_bridge.py": "b40fe320fa3b5784c1aa103fe153f516430bfd0be476e170316b678217924672",
+    "src/warhammer40k_core/rules/wahapedia_loadout_bridge.py": "f211a288fa7f0366df98787205c492a2cabb5f00634bff9ec318d0f6ec369a31",
+    "src/warhammer40k_core/rules/wahapedia_model_profile_mapping.py": "ce2575f4aca1363e7a692162d87ca66354245910cfc7e5c02981dd1319cf66e6",
+    "src/warhammer40k_core/rules/wahapedia_replacement_option_bridge.py": "34331e8263fa2d58fa9b8a23f936a19dccd9ffabb3bae8d59fd30b5d13be3ee8",
+    "src/warhammer40k_core/rules/wahapedia_unit_wargear_option_bridge.py": "5d906a1a2dd4afd4c7355c6258ad38d89c34c85e506866ec865cc891ac747631",
+    "src/warhammer40k_core/rules/weapon_keyword_values.py": "d0721f11991cf8210433f2786782fac0131b56099b5413c0d7adb24ac68abb7a",
+    "tools/generate_berzerkers_development_catalog.py": "bcc22002ffd31d363c5dd9f1397f521737a559ecaf9126658084a9dd7d163890"
+  }
+}

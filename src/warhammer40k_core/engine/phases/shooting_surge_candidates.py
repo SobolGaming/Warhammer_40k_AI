@@ -5,9 +5,16 @@ from functools import partial
 from warhammer40k_core.core.ruleset_descriptor import MovementMode
 from warhammer40k_core.engine.attack_sequence import AttackSequence
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.destruction_provenance import (
+    DestructionAttackKind,
+    DestructionSourceKind,
+)
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.model_destruction_cause_authority import (
+    consumed_model_destruction_cause_authority_for_event,
+)
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
@@ -49,7 +56,12 @@ def surge_candidates(
     hit_target_ids = reactions._successful_hit_target_unit_ids_for_sequence(
         decisions=decisions, sequence=completed_sequence
     )
-    if not hit_target_ids:
+    casualty_target_ids = (
+        _attack_casualty_target_ids(state=state, decisions=decisions, sequence=completed_sequence)
+        if any(binding.requires_destroyed_model_evidence for binding in registry.all_bindings())
+        else ()
+    )
+    if not hit_target_ids and not casualty_target_ids:
         return ()
     candidates: list[TimingRuleCandidate] = []
     for player_id in state.player_ids:
@@ -62,18 +74,25 @@ def surge_candidates(
             reacting_player_id=player_id,
             trigger_event_id=completed_event_id,
             hit_target_unit_instance_ids=hit_target_ids,
+            casualty_target_unit_instance_ids=casualty_target_ids,
         )
-        grouped: dict[str, list[ShootingEndSurgeGrant]] = {}
+        grouped: dict[tuple[str, str], list[ShootingEndSurgeGrant]] = {}
         for grant in registry.grants_for(context):
-            grouped.setdefault(grant.source_id, []).append(grant)
-        for source_id, source_grants in sorted(grouped.items()):
-            if _surge_source_requested(decisions, completed_event_id, player_id, source_id):
+            unit_scope = grant.unit_instance_id if grant.independent_unit_reaction else ""
+            grouped.setdefault((grant.source_id, unit_scope), []).append(grant)
+        for (source_id, unit_scope), source_grants in sorted(grouped.items()):
+            if _surge_source_requested(
+                decisions, completed_event_id, player_id, source_id, unit_scope
+            ):
                 continue
             grants = tuple(source_grants)
+            participant_id = f"shooting-end-surge:{player_id}:{source_id}"
+            if unit_scope:
+                participant_id = f"{participant_id}:{unit_scope}"
             candidates.append(
                 TimingRuleCandidate(
                     participant=SequencingParticipant(
-                        participant_id=f"shooting-end-surge:{player_id}:{source_id}",
+                        participant_id=participant_id,
                         source_rule_id=source_id,
                         player_id=player_id,
                         requirement=SequencingRequirement.OPTIONAL,
@@ -181,8 +200,32 @@ def _activate(
     )
 
 
+def _attack_casualty_target_ids(
+    *, state: GameState, decisions: DecisionController, sequence: AttackSequence
+) -> tuple[str, ...]:
+    target_ids: set[str] = set()
+    for event in decisions.event_log.records:
+        payload = event.payload
+        if event.event_type != "model_destroyed" or not isinstance(payload, dict):
+            continue
+        if (
+            payload.get("sequence_id") != sequence.sequence_id
+            or payload.get("destroying_player_id") != sequence.attacker_player_id
+        ):
+            continue
+        provenance = payload.get("destruction_provenance")
+        if not isinstance(provenance, dict) or (
+            provenance.get("destruction_source_kind") != DestructionSourceKind.ATTACK.value
+            or provenance.get("attack_kind") != DestructionAttackKind.RANGED.value
+        ):
+            continue
+        cause = consumed_model_destruction_cause_authority_for_event(state=state, event=event)
+        target_ids.add(cause.rules_unit_instance_id)
+    return tuple(sorted(target_ids))
+
+
 def _surge_source_requested(
-    decisions: DecisionController, event_id: str, player_id: str, source_id: str
+    decisions: DecisionController, event_id: str, player_id: str, source_id: str, unit_scope: str
 ) -> bool:
     for event in decisions.event_log.records:
         payload = event.payload
@@ -195,5 +238,12 @@ def _surge_source_requested(
             and isinstance(descriptor, dict)
             and descriptor.get("source_rule_id") == source_id
         ):
-            return True
+            if not unit_scope:
+                return True
+            grants = payload.get("grants")
+            if isinstance(grants, list) and any(
+                isinstance(grant, dict) and grant.get("unit_instance_id") == unit_scope
+                for grant in grants
+            ):
+                return True
     return False

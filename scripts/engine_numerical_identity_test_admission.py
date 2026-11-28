@@ -123,6 +123,7 @@ GAMEPLAY_BUDGET_TRANSITION = (
     "data/source_audits/ci64_provenance_v1/gameplay-movement-budget-test-transition-v1.json"
 )
 GAMEPLAY_BUDGET_SHA256 = "16fea4c0dd316cc1a1499e31ae211d7f172696bc8e74deee857f27ed388ea962"
+GROTESQUE_REGENERATION_SHA256 = "4e48442b32a20933c864a1f5e7c5d398233526c9d1d4a4aa720f0eb50af86581"
 GAMEPLAY_BUDGET_OWNER = "tests/rules/section03/test_facade.py"
 GAMEPLAY_CHARGE_OWNER = "tests/rules/section11/test_moves.py"
 GAMEPLAY_ESCAPE_OWNER = "tests/rules/section09/test_fall_back.py"
@@ -408,6 +409,18 @@ def _gameplay_budget_successor(
         }
     ):
         raise SystemExit("Gameplay movement budget test transition membership differs.")
+    from scripts.berzerkers_source_test_admission import (
+        berzerkers_retained_source_successors,
+    )
+
+    current_sources = {
+        **current_sources,
+        **berzerkers_retained_source_successors(
+            root,
+            predecessor_sha256=GAMEPLAY_BUDGET_SHA256,
+            previous_sources={name: change["after"] for name, change in record["sources"].items()},
+        ),
+    }
     for name, change in record["sources"].items():
         if set(change) != {"before", "after"}:
             raise SystemExit("Gameplay budget transition requires exact before and after digests.")
@@ -660,9 +673,7 @@ def _grotesque_regeneration_test_successor(
     _selection_no_links(root, path)
     if not path.exists():
         return None
-    raw = _checked_bytes(
-        root, name, "4e48442b32a20933c864a1f5e7c5d398233526c9d1d4a4aa720f0eb50af86581"
-    )
+    raw = _checked_bytes(root, name, GROTESQUE_REGENERATION_SHA256)
     record = json.loads(raw, object_pairs_hook=_selection_object)
     owner = "tests/rules/section02/test_02_02_04_healing.py"
     cutover = json.loads(
@@ -688,8 +699,13 @@ def _grotesque_regeneration_test_successor(
         or record["test"]["before"] != cutover["active_files"][owner]
     ):
         raise SystemExit("Grotesque Regeneration test transition differs.")
+    from scripts.berzerkers_source_test_admission import berzerkers_retained_source_successors
+
+    successors = berzerkers_retained_source_successors(
+        root, predecessor_sha256=GROTESQUE_REGENERATION_SHA256, previous_sources=record["sources"]
+    )
     for source, digest in record["sources"].items():
-        _checked_bytes(root, source, digest)
+        _retained_source(root, source, digest, successors)
     tests = _selection_members({owner: record["test"]["after"]}, root)
     return record["runtime_fingerprint"], tests, raw
 
@@ -984,8 +1000,15 @@ def _wrath_undeniable_test_successor(
         current_sources, classification = fools_flight.replace_pins(
             sources=current_sources, classification=classification
         )
+    from scripts.berzerkers_source_test_admission import berzerkers_retained_source_successors
+
+    berzerkers = berzerkers_retained_source_successors(
+        root,
+        predecessor_sha256=SKULLS_BEGET_BLOOD_TRANSITION_SHA256,
+        previous_sources=current_sources,
+    )
     for source, digest in current_sources.items():
-        _checked_bytes(root, source, digest)
+        _retained_source(root, source, digest, berzerkers)
     updated = _selection_members({classifier: classification}, root)
     return record["runtime_fingerprint"], updated, {**previous_additions, **added}, raw
 
@@ -1448,6 +1471,16 @@ def _daemonic_terror_transition(root: Path) -> tuple[_DaemonicTerrorTransition, 
     successors = fortification_historical_source_successors(
         root, previous_sha256=DAEMONIC_TERROR_TRANSITION_SHA256, previous_sources=record["source"]
     )
+    from scripts.berzerkers_source_test_admission import berzerkers_retained_source_successors
+
+    successors = {
+        **successors,
+        **berzerkers_retained_source_successors(
+            root,
+            predecessor_sha256=DAEMONIC_TERROR_TRANSITION_SHA256,
+            previous_sources={name: change["after"] for name, change in record["source"].items()},
+        ),
+    }
     for name, change in record["source"].items():
         _retained_source(root, name, change["after"], successors)
     return record, raw
@@ -1522,8 +1555,15 @@ def _counteroffensive_fight_type_transition(
         )
     ):
         raise SystemExit("Counteroffensive Fight-type test admission differs.")
+    from scripts.berzerkers_source_test_admission import berzerkers_retained_source_successors
+
+    successors = berzerkers_retained_source_successors(
+        root,
+        predecessor_sha256=COUNTEROFFENSIVE_FIGHT_TYPE_SHA256,
+        previous_sources={name: change["after"] for name, change in receipt["sources"].items()},
+    )
     for name, change in receipt["sources"].items():
-        _checked_bytes(root, name, change["after"])
+        _retained_source(root, name, change["after"], successors)
     from scripts.ranged_attack_count_test_admission import ranged_attack_count_runtime
     from scripts.shroud_of_flies_test_admission import shroud_of_flies_runtime
     from scripts.stage3_defender_coherency_test_admission import defender_coherency_runtime
@@ -2742,17 +2782,23 @@ def exact_movement_test_transition(
                 raise SystemExit("Fortification tests overlap the predecessor selection.")
             additions.update(fortification_tests)
             raw += b"\0" + fortification_raw
+
+            from scripts.berzerkers_source_test_admission import berzerkers_rangers_test_successor
+
+            rangers = berzerkers_rangers_test_successor(
+                root, retained_cutover_sha256=retained_cutover_sha256
+            )
+            if rangers.keys() & (updated.keys() | added.keys() | additions.keys()):
+                raise SystemExit("Berzerkers Rangers test overlaps the predecessor selection.")
+            updated.update(rangers)
     if cover is not None:
         if fortification is None:
             raise SystemExit("Exact terrain cover tests require the Fortification predecessor.")
         if TERRAIN_COVER_OWNER in (updated.keys() | added.keys() | additions.keys()):
             raise SystemExit("Exact terrain cover tests overlap the predecessor selection.")
         updated[TERRAIN_COVER_OWNER] = cover[0]["test"]["after"]
-        raw += b"\0" + cover[1]
-    if ellipse is not None:
-        if cover is None or shalaxi is None:
-            raise SystemExit("Congruent ellipse LOS tests require both exact predecessors.")
-        raw += b"\0" + ellipse[1]
+    if ellipse is not None and (cover is None or shalaxi is None):
+        raise SystemExit("Congruent ellipse LOS tests require both exact predecessors.")
     return updated, {**added, **additions}, retained_raw + b"\0" + raw
 
 

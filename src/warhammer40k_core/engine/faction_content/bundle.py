@@ -1494,10 +1494,17 @@ class RuntimeContentBundle:
                 lambda contribution: contribution.charge_target_restriction_hook_bindings,
             )
         )
+        from warhammer40k_core.engine.catalog_shooting_casualty_surge import (
+            shooting_casualty_surge_bindings,
+        )
+
         shooting_end_surge_hook_registry = ShootingEndSurgeHookRegistry.from_bindings(
-            _contribution_values(
-                validated_contributions,
-                lambda contribution: contribution.shooting_end_surge_hook_bindings,
+            (
+                *shooting_casualty_surge_bindings(ability_indexes_by_player_id),
+                *_contribution_values(
+                    validated_contributions,
+                    lambda contribution: contribution.shooting_end_surge_hook_bindings,
+                ),
             )
         )
         shooting_unit_selected_hook_registry = ShootingUnitSelectedHookRegistry.from_bindings(

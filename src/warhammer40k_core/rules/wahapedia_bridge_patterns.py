@@ -55,7 +55,7 @@ SCALED_OPTION_DUPLICATE_RESTRICTION_RE = re.compile(
     re.IGNORECASE,
 )
 SINGLE_REPLACEMENT_RE = re.compile(
-    r"^This model's (?P<replaced>.+?) can be replaced with "
+    r"^This model's (?:(?P<replaced_count>\d+) )?(?P<replaced>.+?) can be replaced with "
     r"(?P<replacement_count>\d+) (?P<replacement>.+?)\.?$",
     re.IGNORECASE,
 )

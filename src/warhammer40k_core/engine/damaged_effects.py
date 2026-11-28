@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.core.datasheet import (
@@ -18,6 +18,7 @@ from warhammer40k_core.core.weapon_profiles import (
 )
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     HitRollModifierBinding,
     HitRollModifierContext,
@@ -27,10 +28,6 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WeaponProfileModifierContext,
 )
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
-
-if TYPE_CHECKING:
-    from warhammer40k_core.engine.game_state import GameState
-
 
 CATALOG_DAMAGED_HIT_ROLL_MODIFIER_ID = "catalog-datasheet:damaged:hit-roll-modifier"
 CATALOG_DAMAGED_OBJECTIVE_CONTROL_MODIFIER_ID = (
@@ -221,7 +218,10 @@ class CatalogDamagedEffectRuntime:
     def hit_roll_modifier(self, context: HitRollModifierContext) -> int:
         if type(context) is not HitRollModifierContext:
             raise GameLifecycleError("DAMAGED Hit roll modifier requires context.")
-        unit = _unit_by_id(context.state, context.attacking_unit_instance_id)
+        view = rules_unit_view_by_id(
+            state=context.state, unit_instance_id=context.attacking_unit_instance_id
+        )
+        unit = view.component_unit_for_model(context.attacker_model_instance_id)
         model = _model_in_unit_by_id(unit, context.attacker_model_instance_id)
         return sum(
             effect.modifier
@@ -235,7 +235,8 @@ class CatalogDamagedEffectRuntime:
     ) -> tuple[ModifierTerm, ...]:
         if type(context) is not ObjectiveControlModifierContext:
             raise GameLifecycleError("DAMAGED Objective Control modifier requires context.")
-        unit = _unit_by_id(context.state, context.unit_instance_id)
+        view = rules_unit_view_by_id(state=context.state, unit_instance_id=context.unit_instance_id)
+        unit = view.component_unit_for_model(context.model_instance_id)
         model = _model_in_unit_by_id(unit, context.model_instance_id)
         modifier = sum(
             effect.modifier
@@ -248,7 +249,10 @@ class CatalogDamagedEffectRuntime:
     def weapon_profile_modifier(self, context: WeaponProfileModifierContext) -> WeaponProfile:
         if type(context) is not WeaponProfileModifierContext:
             raise GameLifecycleError("DAMAGED weapon profile modifier requires context.")
-        unit = _unit_by_id(context.state, context.attacking_unit_instance_id)
+        view = rules_unit_view_by_id(
+            state=context.state, unit_instance_id=context.attacking_unit_instance_id
+        )
+        unit = view.component_unit_for_model(context.attacker_model_instance_id)
         model = _model_in_unit_by_id(unit, context.attacker_model_instance_id)
         profile = context.weapon_profile
         for effect in _active_damaged_effects_for_model(unit=unit, model=model):
@@ -492,16 +496,6 @@ def _has_damaged_effect_kind(
     )
 
 
-def _unit_by_id(state: GameState, unit_instance_id: str) -> UnitInstance:
-    _validate_game_state(state)
-    requested_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    for army in state.army_definitions:
-        for unit in army.units:
-            if unit.unit_instance_id == requested_id:
-                return unit
-    raise GameLifecycleError("DAMAGED effect unit was not found.")
-
-
 def _model_in_unit_by_id(unit: UnitInstance, model_instance_id: str) -> ModelInstance:
     if type(unit) is not UnitInstance:
         raise GameLifecycleError("DAMAGED effect model lookup requires a unit.")
@@ -521,13 +515,6 @@ def _validate_armies(value: object) -> tuple[ArmyDefinition, ...]:
             raise GameLifecycleError("DAMAGED runtime armies must contain ArmyDefinition values.")
         armies.append(army)
     return tuple(sorted(armies, key=lambda army: army.army_id))
-
-
-def _validate_game_state(value: object) -> None:
-    from warhammer40k_core.engine.game_state import GameState
-
-    if type(value) is not GameState:
-        raise GameLifecycleError("DAMAGED effect state must be GameState.")
 
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)

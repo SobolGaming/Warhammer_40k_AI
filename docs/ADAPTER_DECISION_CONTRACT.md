@@ -214,6 +214,15 @@ comes from the latest engine-recorded boundary. No request/schema family is adde
 Pending/full persistence, forks, viewer projections and exact replay retain the
 same engine authority and current runtime identity. See [Order124](ORDER_124_SCOPE_PLAN.md).
 
+A source may require a reroll. Its permission carries `mandatory: true` and the
+finite request offers the required selection without decline. Clients submit the
+engine's advertised option. Optional rerolls keep their existing payload and choices.
+
+A reactive transport disembark opens a finite unit selection for the transport's
+controlling player. Its options are the eligible embarked rules units and the
+choice to keep the passengers aboard. An accepted unit continues through the
+existing disembark placement proposal and its validation.
+
 ## Order123: datasheet identity keywords
 
 Existing model/unit keywords, catalog displays, finite submissions, viewer-scoped
@@ -3770,6 +3779,8 @@ Current Chaos Knights option IDs are `chaos_knights:harbingers_of_dread:roll` fo
 Current generic catalog Shadow Form option IDs use the form `catalog-shadow-form:<source_id_hash>`. Request payloads include `submission_kind: "catalog_shadow_form_selection"`, hook ID, game ID, battle round, phase, player ID, active player ID, source unit instance ID, source catalog record ID, source ability ID, source RuleIR ID/hash, and available Shadow Form source IDs. Option payloads include `submission_kind: "catalog_shadow_form_selection"`, hook ID, battle round, source unit instance ID, selected Shadow Form source ID, selected RuleIR hash, selected catalog record ID, and selected ability ID. Accepted selections record one source-unit selection effect, execute the selected source-backed RuleIR through the generic runtime path, record any resulting persisting effects, and emit `catalog_shadow_form_selected`.
 
 Current Adepta Sororitas Triumph Relics option IDs use the form `triumph-relics-none` or `triumph-relics-<relic_id>-<relic_id>`. Request payloads include `submission_kind: "adepta_sororitas_relics_of_the_matriarchs"`, hook ID, game ID, battle round, phase, player ID, active player ID, source unit/model IDs, selected source rule ID, available relic IDs, and the catalog DAMAGED selection-limit fields `damaged_effect_id`, `damaged_effect_source_id`, `damaged_profile_active`, `max_selections`, `baseline_max_selections`, and `selection_group`. Option payloads include the selected relic IDs and selected relic source rule IDs. Accepted selections record one `FactionRuleState`, one source-unit persisting selection effect through the next battle-round start, source-backed battle-shock reroll permission for Censer of the Sacred Rose, dynamic movement/Advance/charge/melee AP aura consumers for The Fiery Heart and Petals of the Bloody Rose, unit-scoped Acts of Faith phase-limit checks for Simulacrum of the Ebon Chalice, explicit Feel No Pain source sync for Icon of the Valorous Heart, and a source-backed ranged wound-reroll permission for Simulacrum of the Argent Shroud.
+
+Blood God's Favour records player-selected Blessings dice indices before committing the final choice. The accepted battle-round option authorizes one replacement of the selected dice through the shared reroll manager. The engine validates the original roll and selected indices before the replacements are drawn.
 
 Accepted World Eaters selections create a deterministic `PersistingEffect` with effect kind `world_eaters_blessings_of_khorne` through the end of the current battle round and emit `world_eaters_blessings_of_khorne_selected`. Later phase/query hosts consume that effect through generic runtime surfaces: Unbridled Bloodlust grants +1 to Charge rolls per the 11th Edition update, Rage-fuelled Invigoration offers a fight-activation ability for 6" Pile-in/Consolidation moves, Martial Excellence/Warp Blades/Decapitating Strikes modify melee weapon profile keywords, and Total Carnage registers optional fight-on-death destruction reactions with the engine-owned 4+ trigger roll. Total Carnage destruction-reaction descriptors are self-invalidating: the attack-sequence trigger gate requires the descriptor battle round to match current state and requires the current active Blessings `PersistingEffect` to still contain Total Carnage.
 

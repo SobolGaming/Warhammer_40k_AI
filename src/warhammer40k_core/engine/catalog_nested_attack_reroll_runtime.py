@@ -61,7 +61,7 @@ def nested_attack_reroll_handler(
             )
         if army_catalog is None:
             raise GameLifecycleError("Nested attack reroll requires the actual army catalog.")
-        if not _target_is_closest_eligible(context, restrictions, army_catalog):
+        if not target_is_closest_eligible(context, restrictions, army_catalog):
             return None
         objectives = _opponent_controlled_objectives_in_target_range(context)
         parameters = parameter_payload(source.clause.effects[0].parameters)
@@ -95,7 +95,7 @@ def nested_attack_reroll_handler(
     return handler
 
 
-def _target_is_closest_eligible(
+def target_is_closest_eligible(
     context: AttackRerollPermissionContext,
     restrictions: ShootingTargetRestrictionHookRegistry | None,
     army_catalog: ArmyCatalog,

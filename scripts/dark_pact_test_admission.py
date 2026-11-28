@@ -75,6 +75,20 @@ def dark_pact_source_successors(
     _selection_no_links(root, path)
     successor = None if current_sources is None else current_sources.get(LIFECYCLE_SOURCE)
     current_digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    successor_digest = None if successor is None else successor["after"]
+    if successor_digest is not None:
+        from scripts.berzerkers_source_test_admission import berzerkers_retained_source_successors
+        from scripts.engine_numerical_identity_test_admission import (
+            COUNTEROFFENSIVE_FIGHT_TYPE_SHA256,
+        )
+
+        final = berzerkers_retained_source_successors(
+            root,
+            predecessor_sha256=COUNTEROFFENSIVE_FIGHT_TYPE_SHA256,
+            previous_sources={LIFECYCLE_SOURCE: successor_digest},
+        )
+        if LIFECYCLE_SOURCE in final:
+            successor_digest = final[LIFECYCLE_SOURCE]["after"]
     if (
         not isinstance(row, dict)
         or row.keys() != {"before", "after"}
@@ -82,7 +96,7 @@ def dark_pact_source_successors(
         or (
             row["after"] != current_digest
             if successor is None
-            else row["after"] != successor["before"] or current_digest != successor["after"]
+            else row["after"] != successor["before"] or current_digest != successor_digest
         )
     ):
         raise SystemExit("Dark Pact lifecycle successor differs.")

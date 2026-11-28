@@ -272,6 +272,8 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `catalog-ir:attacks-characteristic-modifier` | Daemon Prince of Tzeentch |
 | `catalog-ir:attacks-characteristic-query` | No current generated rows |
 | `catalog-ir:aura-ability:stealth` | Prince of Darkness (Aura) |
+| `catalog-ir:aura-hit-roll-modifier` | No current generated rows |
+| `catalog-ir:aura-wound-roll-modifier` | No current generated rows |
 | `catalog-ir:ballistic-skill-characteristic-modifier` | Psychic Guidance |
 | `catalog-ir:ballistic-skill-characteristic-query` | No current generated rows |
 | `catalog-ir:battle-shock-failed-heal` | Pall of Despair (Aura, Psychic) |
@@ -322,6 +324,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `catalog-ir:first-death-return-phase-end` | No current generated rows |
 | `catalog-ir:first-failed-save-damage-replacement` | Channeller Stones |
 | `catalog-ir:force-desperate-escape` | Bane of Cowards |
+| `catalog-ir:formation-core-ability-grant` | No current generated rows |
 | `catalog-ir:fortification-cover` | No current generated rows |
 | `catalog-ir:fortification-desperate-escape` | No current generated rows |
 | `catalog-ir:fortification-target-permission` | No current generated rows |
@@ -368,6 +371,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `catalog-ir:setup-reactive-shoot-charge` | Unleash Wrath |
 | `catalog-ir:shadow-form-choice` | Shadow Form |
 | `catalog-ir:shadow-of-chaos-aura` | The Dark Master (Aura) |
+| `catalog-ir:shooting-casualty-surge` | No current generated rows |
 | `catalog-ir:shooting-start-selected-target-effect` | Hallucinogen Grenades |
 | `catalog-ir:shooting-target-range-restriction` | Wreathed in Shadows (Aura, Psychic) |
 | `catalog-ir:start-battle-keyword-choice` | Fated Hero |
@@ -434,7 +438,10 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `descriptor:prebattle:scouts` | Scouts |
 | `descriptor:reserve-declaration:deep-strike` | Deep Strike |
 | `descriptor:shooting-target:lone-operative` | Lone Operative |
-| `generic:rule-ir` | BINDING SHADOW<br>Bilious Blessing<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>The Realm of Chaos<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders |
+| `generic:rule-ir` | Aspire to Infamy<br>BINDING SHADOW<br>Bilious Blessing<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>The Realm of Chaos<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:ap` | AP |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:cleave` | Cleave |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage:weapon-profile` | Weapon Profile |
 | `phase17g:space-marines:space-marine-chapters` | Space Marine Chapters |
 | `warhammer_40000_11th:adepta_sororitas:army_rule:acts_of_faith:turn-start` | Acts of Faith |
 | `warhammer_40000_11th:adepta_sororitas:army_rule:acts_of_faith:unit-destroyed` | Acts of Faith |
