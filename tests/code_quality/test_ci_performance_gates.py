@@ -204,6 +204,31 @@ def test_duration_dispatch_profile_controls_the_real_worker_hook(
         if implementation.plugin_name == "main"
     )
     assert execution.index(builtin) < execution.index(root_hooks.pytest_collection_modifyitems)
+
+    composite = json.loads((ROOT / "ci/test_shards/durations.json").read_bytes())
+    if sharding.FOCUSED_OBSERVATION in composite:
+        from scripts import congruent_ellipse_los_test_admission as ellipse
+
+        scoped_root = tmp_path / "focused-source"
+        unrelated = Path(__file__).relative_to(ROOT)
+        members = (Path(ellipse.RECEIPT), Path(ellipse.OWNER), *map(Path, ellipse.SOURCES))
+        for name in (*members, unrelated):
+            target = scoped_root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / name).read_bytes())
+        with monkeypatch.context() as scope:
+            scope.setattr(sharding, "REPOSITORY_ROOT", scoped_root)
+            admitted = sharding.summary_case_seconds(composite)
+            assert ellipse.CASE in admitted
+            (scoped_root / unrelated).write_bytes(b"# Unrelated quality-test source change.\n")
+            assert sharding.summary_case_seconds(composite) == admitted
+            for name in members:
+                target = scoped_root / name
+                original = target.read_bytes()
+                target.write_bytes(original + b"\n")
+                with pytest.raises(SystemExit):
+                    sharding.summary_case_seconds(composite)
+                target.write_bytes(original)
     weights: dict[str, float] = {
         f"tests/{name}.py": value for name, value in (("a", 240), ("b", 8), ("c", 8), ("d", 8))
     }
@@ -972,6 +997,7 @@ def test_cutover_real_pytest_cli_does_not_bypass_explicit_file_guard(
         "scripts/dark_pact_test_admission.py",
         "scripts/fortification_engagement_test_admission.py",
         "scripts/terrain_cover_test_admission.py",
+        "scripts/congruent_ellipse_los_test_admission.py",
         "tests/conftest.py",
         "tests/timing_plugin.py",
         "tests/__init__.py",
@@ -1034,6 +1060,7 @@ def test_cutover_real_cli_rejects_naming_override(cutover_root: Path) -> None:
         "scripts/dark_pact_test_admission.py",
         "scripts/fortification_engagement_test_admission.py",
         "scripts/terrain_cover_test_admission.py",
+        "scripts/congruent_ellipse_los_test_admission.py",
         "tests/conftest.py",
         "tests/timing_plugin.py",
         "tests/__init__.py",

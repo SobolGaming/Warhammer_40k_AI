@@ -10,6 +10,7 @@ import re
 import stat
 import sys
 import xml.etree.ElementTree as ET
+from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path, PurePosixPath
@@ -24,6 +25,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 TESTS_ROOT = REPOSITORY_ROOT / "tests"
 EXCLUDED_TEST_DIRECTORIES = {"benchmarks", "code_quality"}
 SHARD_STRATEGY = "largest-processing-time-by-derived-selector-weight"
+FOCUSED_OBSERVATION = "focused_observation"
 BEHAVIORAL_CI_WORKERS = 4
 SERIAL_BEHAVIORAL_CASE = (
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::"
@@ -63,6 +65,11 @@ def main() -> int:
         action="append",
         help="Run URL, commit and runner description, one per --junit.",
     )
+    parser.add_argument(
+        "--focused-observation",
+        type=Path,
+        help="Admit one measured node into the retained LPT profile.",
+    )
     parser.add_argument("--shard-count", type=int, default=12)
     parser.add_argument(
         "--output-dir",
@@ -73,6 +80,11 @@ def main() -> int:
     if args.shard_count < 1:
         parser.error("--shard-count must be positive")
     output_dir = args.output_dir.resolve()
+    if args.focused_observation is not None:
+        if args.check or args.junit is not None or args.profile_source is not None:
+            parser.error("--focused-observation is a separate scheduling preparation mode")
+        _prepare_focused_profile(output_dir, args.focused_observation, args.shard_count)
+        return 0
     if args.check:
         _check_manifests(output_dir=output_dir, shard_count=args.shard_count)
         return 0
@@ -860,12 +872,23 @@ def _read_junit_profile(
     paths = tuple(sorted(junit_path.rglob("*.xml"))) if junit_path.is_dir() else (junit_path,)
     if not paths or any(not path.is_file() for path in paths):
         raise SystemExit(f"JUnit profile does not exist or is empty: {junit_path}")
+    return _parse_junit_profiles(
+        ((path, path.read_bytes()) for path in paths),
+        expected=frozenset(_behavioral_test_files()),
+        case_seconds=case_seconds,
+    )
+
+
+def _parse_junit_profiles(
+    payloads: Iterable[tuple[Path, bytes]],
+    *,
+    expected: frozenset[str],
+    case_seconds: dict[str, float] | None = None,
+) -> tuple[dict[str, float], tuple[str, ...], int]:
     durations: dict[str, float] = {}
     seen: set[tuple[str, str, str]] = set()
     hashes: list[str] = []
-    expected = frozenset(_behavioral_test_files())
-    for path in paths:
-        content = path.read_bytes()
+    for path, content in payloads:
         hashes.append(hashlib.sha256(content).hexdigest())
         root = ET.fromstring(content)
         for suite in root.iter("testsuite"):
@@ -1176,7 +1199,11 @@ def _check_manifests(*, output_dir: Path, shard_count: int) -> None:
     )
     from scripts import current_shard_compatibility as compatibility
 
-    if compatibility.enabled(output_dir, cast(dict[str, object], summary)):
+    summary_fields = cast(dict[str, object], summary)
+    focused = FOCUSED_OBSERVATION in summary_fields
+    if compatibility.enabled(output_dir, summary_fields):
+        if focused:
+            raise SystemExit("Focused scheduling requires the ordinary LPT profile.")
         if case_seconds is None:
             raise SystemExit("Runtime compatibility requires complete current case evidence.")
         expected_summary, result = compatibility.derive_summary(
@@ -1194,6 +1221,20 @@ def _check_manifests(*, output_dir: Path, shard_count: int) -> None:
             )
         return
     planning, calibrated, calibration_sha256 = _planning_inputs(output_dir, durations, case_seconds)
+    if focused:
+        if (
+            calibrated is None
+            or calibration_sha256 is not None
+            or _allocation_cohorts(output_dir, calibrated)
+        ):
+            raise SystemExit("Focused scheduling requires the ordinary LPT profile.")
+        from tools.performance_policy import object_value
+
+        from scripts.focused_shard_observation import baseline_inputs
+
+        planning, calibrated = baseline_inputs(
+            object_value(summary_fields[FOCUSED_OBSERVATION]), durations, calibrated
+        )
     shards = _balanced_shards(
         durations=planning,
         shard_count=shard_count,
@@ -1216,9 +1257,57 @@ def _check_manifests(*, output_dir: Path, shard_count: int) -> None:
         planning_seconds=calibrated,
         calibration_sha256=calibration_sha256,
     )
+    if focused:
+        expected_summary[FOCUSED_OBSERVATION] = summary_fields[FOCUSED_OBSERVATION]
     _add_allocation_summary(expected_summary, output_dir, shards, calibrated)
     if summary != expected_summary:
         raise SystemExit("Shard duration summary does not match the committed manifests.")
+
+
+def _prepare_focused_profile(output_dir: Path, evidence: Path, shard_count: int) -> None:
+    from tools.performance_policy import read_object
+
+    from scripts import focused_shard_observation as focused
+
+    _check_manifests(output_dir=output_dir, shard_count=shard_count)
+    path = output_dir / "durations.json"
+    previous = path.read_bytes()
+    if hashlib.sha256(previous.replace(b"\r\n", b"\n")).hexdigest() != focused.BASELINE_RAW_SHA256:
+        raise SystemExit("Focused scheduling requires the authenticated retained profile.")
+    summary = read_object(path)
+    cases = summary_case_seconds(summary)
+    files = _summary_durations(summary=summary, expected=set(_behavioral_shard_selectors()))
+    record = focused.load_record(evidence)
+    observation = focused.read_observation(REPOSITORY_ROOT, record)
+    focused.require_local_producer(REPOSITORY_ROOT, record)
+    owner, node = observation.owner, observation.node
+    if (
+        node in cases
+        or owner not in files
+        or files[owner] != observation.prior_file_seconds
+        or any(selector.startswith(owner + "::") for selector in files)
+    ):
+        raise SystemExit("Focused scheduling requires a new node in an ordinary existing selector.")
+    shards = _balanced_shards(durations=files, shard_count=shard_count, case_seconds=cases)
+    files[owner] = round(files[owner] + observation.seconds, 3)
+    cases[node] = observation.seconds
+    result = _summary_payload(
+        shards=shards, durations=files, profiles=_summary_profiles(summary), case_seconds=cases
+    )
+    result[FOCUSED_OBSERVATION] = record
+    summary_case_seconds(result)
+    staging = path.with_suffix(".json.stage")
+    staging.mkdir()
+    staged = staging / path.name
+    try:
+        with staged.open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        if path.read_bytes() != previous:
+            raise SystemExit("The retained profile changed during preparation.")
+        staged.replace(path)
+    finally:
+        staged.unlink(missing_ok=True)
+        staging.rmdir()
 
 
 def _allocation_cohorts(directory: Path, cases: dict[str, float] | None) -> tuple[Cohort, ...]:
@@ -1389,13 +1478,15 @@ def summary_case_seconds(summary: object) -> dict[str, float]:
         result[node] = float(weight)
     if not isinstance(summary.get("profiles"), list) or not isinstance(summary.get("files"), dict):
         raise SystemExit("Case scheduling weights require complete profile evidence.")
+    focused = FOCUSED_OBSERVATION in summary
     profiles = _summary_profiles(summary)
     owners = {node.split("::", 1)[0] for node in result}
     files = cast(dict[object, object], summary["files"])
     if (
         not profiles
         or any(
-            profile["test_cases"] != len(result) or profile["test_files"] != len(owners)
+            profile["test_cases"] != len(result) - int(focused)
+            or profile["test_files"] != len(owners)
             for profile in profiles
         )
         or any(not isinstance(selector, str) for selector in files)
@@ -1403,6 +1494,16 @@ def summary_case_seconds(summary: object) -> dict[str, float]:
     ):
         raise SystemExit("Case scheduling weights do not cover the complete profile inventory.")
     declared = _summary_durations(summary=summary, expected={str(selector) for selector in files})
+    if focused:
+        fields = cast(dict[str, object], summary)
+        if {"calibration", "allocation_model", "scoped_allocation"} & fields.keys():
+            raise SystemExit("Focused scheduling requires the ordinary LPT profile.")
+        from tools.performance_policy import object_value
+
+        from scripts.focused_shard_observation import validate_composite
+
+        record = object_value(fields[FOCUSED_OBSERVATION])
+        validate_composite(REPOSITORY_ROOT, record, fields, declared, result)
     owner_totals: dict[str, float] = {}
     for selector, seconds in declared.items():
         owner = selector.split("::", 1)[0]
@@ -1454,6 +1555,8 @@ def dispatch_case_seconds(summary: object, profile: Path) -> dict[str, float]:
     from scripts import current_shard_compatibility as compatibility
 
     if compatibility.enabled(profile.parent, fields):
+        if FOCUSED_OBSERVATION in fields:
+            raise SystemExit("Focused scheduling requires the ordinary LPT profile.")
         return compatibility.dispatch(REPOSITORY_ROOT, profile.parent, fields)
     if "allocation_model" in fields:
         from scripts.shard_execution_model import MODEL, PROFILE_FILE

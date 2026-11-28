@@ -1,0 +1,64 @@
+{
+  "base": "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99",
+  "control_plane": {
+    "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json": "Byte-pinned selection declares the focused regression before the measured testcase.",
+    "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": "Defines the exact source-role scope before the measured testcase starts.",
+    "docs/performance/policy-v3/operation-map.json": "Selects the finite role binding without changing the driver, samples, or budget.",
+    "scripts/build_test_shards.py": "Authenticates an additive scheduling observation outside the serial contract workload's dispatch path.",
+    "scripts/congruent_ellipse_los_test_admission.py": "Authenticates the added regression and both unchanged historical receipt links during collection.",
+    "scripts/engine_numerical_identity_test_admission.py": "Connects the geometry test successor to the retained exact Shalaxi predecessor.",
+    "scripts/focused_shard_observation.py": "Validates raw focused scheduling evidence before preparation and is unused by the contract testcase.",
+    "scripts/fortification_engagement_test_admission.py": "Authenticates runtime identity through the retained terrain-cover receipt during collection.",
+    "tests/code_quality/test_ci_performance_gates.py": "Standalone CLI scratch fixtures include an admission module outside the measured contract testcase.",
+    "tests/code_quality/test_engine_numerical_identity_admission.py": "The independent receipt-drift control executes outside the measured contract testcase.",
+    "tests/code_quality/test_registered_source_scopes.py": "Independently verifies exact scope registration and historical preservation.",
+    "tests/daemons_native_source_preservation.py": "Checks exact predecessor bytes for earlier source-provenance audit controls.",
+    "tests/rules/section06/test_visibility.py": "The exact geometry regression is authenticated at selection and unused by the measured testcase.",
+    "tools/performance_tool_inputs_v4.py": "Pins the finite exact-base role specification outside the measured testcase.",
+    "tools/source_scope_provenance.py": "Registers the closed comparison-only provenance scope used by the source audit."
+  },
+  "derived_outputs": [
+    "contracts/examples/persistence/session-persistence.json",
+    "contracts/examples/sessions/session-command-outcome.json",
+    "contracts/examples/sessions/session-command-started.json",
+    "contracts/examples/sessions/session-metadata-created.json",
+    "contracts/examples/support-profile-player-a-redacted.json",
+    "contracts/examples/support-profile-player-b-redacted.json",
+    "contracts/examples/support-profile.json",
+    "contracts/manifest.json",
+    "src/warhammer40k_core/_engine_build_manifest.json"
+  ],
+  "family": "external_contract_source_reuse",
+  "harness": [
+    "scripts/check_ci_attribution_supervisor.py",
+    "scripts/ci_attribution_supervisor.py",
+    "scripts/measure_vyper_source_binding.py",
+    "scripts/source_reuse_experiment.py",
+    "tests/code_quality/test_phase18m_conformance_boundary.py",
+    "tests/conftest.py",
+    "tests/timing_plugin.py"
+  ],
+  "required_dependencies": [
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Abilities.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_abilities.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_keywords.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_leader.json",
+    "docs/source_rules/faq-warhammer-open-tacoma-2026-dtb3ingprd-cvcl2agtfd.pdf",
+    "docs/source_rules/tacoma-open-2026-source-package.json",
+    "pyproject.toml",
+    "scripts/check_ci_attribution_supervisor.py",
+    "scripts/ci_attribution_supervisor.py",
+    "scripts/source_reuse_experiment.py",
+    "tests/code_quality/test_phase18m_conformance_boundary.py",
+    "tests/conftest.py",
+    "tests/timing_plugin.py",
+    "uv.lock"
+  ],
+  "schema": "tool-input-roles-v4",
+  "treatment": [
+    "src/warhammer40k_core/geometry/continuous_visibility.py",
+    "src/warhammer40k_core/geometry/visibility_witnesses.py"
+  ],
+  "workload": "tests/code_quality/test_phase18m_conformance_boundary.py"
+}

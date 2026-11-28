@@ -909,10 +909,11 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     assert scopes.read_role_spec(ROOT, scope_base=historical.base)["base"] == historical.base
     active = scopes.registered_scope(scopes.GAMEPLAY_MOVEMENT_BUDGET_BASE)
     terrain_cover = scopes.registered_scope(scopes.TERRAIN_COVER_BASE)
+    forgefiend = scopes.registered_scope(scopes.FORGEFIEND_LOS_BASE)
     current = json.loads((ROOT / inputs.MAP_PATH).read_bytes())["families"][inputs.FAMILY]
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": terrain_cover.spec_path,
+        "role_specification": forgefiend.spec_path,
     }
     assert scopes.read_role_spec(ROOT, scope_base=active.base)["base"] == active.base
     assert active.required == scope.required
@@ -930,6 +931,18 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     }
     assert provenance.registered_provenance_context(terrain_cover.spec_path) is not None
     assert provenance.registered_provenance_context(terrain_cover.report_path) is not None
+    assert forgefiend.base == "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99"
+    assert scopes.read_role_spec(ROOT, scope_base=forgefiend.base)["base"] == forgefiend.base
+    assert forgefiend.required == terrain_cover.required
+    assert forgefiend.harness == terrain_cover.harness
+    assert forgefiend.derived == terrain_cover.derived
+    assert not forgefiend.new_treatment
+    assert forgefiend.treatment == {
+        "src/warhammer40k_core/geometry/continuous_visibility.py",
+        "src/warhammer40k_core/geometry/visibility_witnesses.py",
+    }
+    assert provenance.registered_provenance_context(forgefiend.spec_path) is not None
+    assert provenance.registered_provenance_context(forgefiend.report_path) is not None
     assert scope.harness == scopes.registered_scope(scopes.PR2_BASE).harness
     assert scope.required == scopes.registered_scope(scopes.PR2_BASE).required
     assert (
@@ -956,6 +969,7 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
         raw + b"\n",
         raw.replace(b"scopes.NUMERICAL_IDENTITY_BASE", b"scopes.PR2_BASE"),
         raw.replace(b"    scopes.TERRAIN_COVER_BASE,\n", b"    scopes.TERRAIN_COVER_BASE,\n" * 2),
+        raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),
         raw.replace(
             b"    scopes.NUMERICAL_IDENTITY_BASE,\n", b"    scopes.NUMERICAL_IDENTITY_BASE,\n" * 2
         ),

@@ -1984,10 +1984,12 @@ def exact_movement_test_transition(
         _stage2_fight_successor(root, current_tests=faction_tests) if has_stage2_fight else None
     )
     stage2_fight_tests = {} if fight_successor is None else fight_successor[1]
+    from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
     from scripts.terrain_cover_test_admission import OWNER as TERRAIN_COVER_OWNER
     from scripts.terrain_cover_test_admission import terrain_cover_test_successor
 
     cover = terrain_cover_test_successor(root)
+    ellipse = congruent_ellipse_los_test_successor(root)
     gore = _gore_hungry_onslaught_transition(root)
     if has_gameplay_budget:
         if not has_codec:
@@ -2048,7 +2050,15 @@ def exact_movement_test_transition(
         runtime = shadow[0]
     shalaxi_path = root / ROUND3_SHALAXI_TRANSITION
     _selection_no_links(root, shalaxi_path)
-    shalaxi = _round3_shalaxi_successor(root) if shalaxi_path.exists() else None
+    shalaxi = (
+        _round3_shalaxi_successor(
+            root,
+            current_sources=None if ellipse is None else ellipse[0]["sources"],
+            test_successor=None if ellipse is None else ellipse[0]["test"],
+        )
+        if shalaxi_path.exists()
+        else None
+    )
     shooting_visibility_path = root / SHOOTING_VISIBILITY_TRANSITION
     _selection_no_links(root, shooting_visibility_path)
     shooting_visibility = (
@@ -2739,6 +2749,10 @@ def exact_movement_test_transition(
             raise SystemExit("Exact terrain cover tests overlap the predecessor selection.")
         updated[TERRAIN_COVER_OWNER] = cover[0]["test"]["after"]
         raw += b"\0" + cover[1]
+    if ellipse is not None:
+        if cover is None or shalaxi is None:
+            raise SystemExit("Congruent ellipse LOS tests require both exact predecessors.")
+        raw += b"\0" + ellipse[1]
     return updated, {**added, **additions}, retained_raw + b"\0" + raw
 
 
@@ -2892,6 +2906,9 @@ def _monster_mash_attack_reroll_successor(
 
 def _round3_shalaxi_successor(
     root: Path,
+    *,
+    current_sources: SourceSuccessors | None = None,
+    test_successor: dict[str, dict[str, object]] | None = None,
 ) -> tuple[str, str, SourceSuccessors, TestSuccessors, bytes]:
     raw = _checked_bytes(root, ROUND3_SHALAXI_TRANSITION, ROUND3_SHALAXI_SHA256)
     record = json.loads(raw, object_pairs_hook=_selection_object)
@@ -2921,15 +2938,20 @@ def _round3_shalaxi_successor(
     )
     if record["test"]["before"] != previous["test"]["after"]:
         raise SystemExit("Round 3 Shalaxi test predecessor differs.")
+    current_test = record["test"]["after"]
+    if test_successor is not None:
+        if test_successor["before"] != current_test:
+            raise SystemExit("Congruent ellipse LOS test predecessor differs.")
+        current_test = test_successor["after"]
     for name, change in record["sources"].items():
         if set(change) != {"before", "after"}:
             raise SystemExit("Round 3 Shalaxi sources require exact before and after digests.")
-        _checked_bytes(root, name, change["after"])
+        _retained_source(root, name, change["after"], current_sources or {})
     return (
         record["retained_runtime_fingerprint"],
         record["runtime_fingerprint"],
         record["sources"],
-        _selection_members({CLOSE_QUARTERS_OWNER: record["test"]["after"]}, root),
+        _selection_members({CLOSE_QUARTERS_OWNER: current_test}, root),
         raw,
     )
 

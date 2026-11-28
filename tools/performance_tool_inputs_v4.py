@@ -116,7 +116,59 @@ TERRAIN_COVER_BASE = "c61269d843e6fce49afb6ed3618e988e03d8baff"
 TERRAIN_COVER_SPEC_PATH = "docs/performance/policy-v3/exact-terrain-cover-input-roles-v4.json"
 TERRAIN_COVER_REPORT_PATH = "docs/performance/current/exact-terrain-cover-external-contract-v4.json"
 
+FORGEFIEND_LOS_BASE = "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99"
+FORGEFIEND_LOS_SPEC_PATH = "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json"
+FORGEFIEND_LOS_REPORT_PATH = "docs/performance/current/forgefiend-los-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        FORGEFIEND_LOS_BASE,
+        FORGEFIEND_LOS_SPEC_PATH,
+        "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
+        "78c16369d0e38832334d523234b5f9ecf2a33ab4781406077791644beaf9cde0",
+        FORGEFIEND_LOS_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/geometry/continuous_visibility.py",
+                "src/warhammer40k_core/geometry/visibility_witnesses.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json",
+                "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/build_test_shards.py",
+                "scripts/congruent_ellipse_los_test_admission.py",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/focused_shard_observation.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "tests/code_quality/test_ci_performance_gates.py",
+                "tests/code_quality/test_engine_numerical_identity_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/rules/section06/test_visibility.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED,
+        HARNESS,
+    ),
     ReviewedScope(
         TERRAIN_COVER_BASE,
         TERRAIN_COVER_SPEC_PATH,

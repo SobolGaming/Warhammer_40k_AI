@@ -1221,6 +1221,11 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
             manifest_sha256=combined["combined_manifest_sha256"],
         )
     assert shalaxi["test"]["before"] == shooting_visibility["test"]["after"]
+    from scripts import congruent_ellipse_los_test_admission as ellipse
+
+    geometry = ellipse.congruent_ellipse_los_test_successor(ROOT)
+    assert geometry is not None
+    geometry_sources = geometry[0]["sources"]
     for source in selection.ROUND3_SHALAXI_SOURCES:
         present = subprocess.check_output(["git", "ls-tree", shalaxi_base, "--", source], cwd=ROOT)
         before = (
@@ -1229,10 +1234,11 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
             else b""
         )
         assert shalaxi["sources"][source]["before"] == hashlib.sha256(before).hexdigest()
-        assert (
-            shalaxi["sources"][source]["after"]
-            == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
-        )
+        expected_current = shalaxi["sources"][source]["after"]
+        if successor := geometry_sources.get(source):
+            assert successor["before"] == expected_current
+            expected_current = successor["after"]
+        assert expected_current == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
     visibility_owner = selection.CLOSE_QUARTERS_OWNER
     assert sum(visibility_owner in group for group in groups) == 1
     timing_cases = _record("ci/test_shards/durations.json")["case_seconds"]
@@ -1749,6 +1755,8 @@ def test_shroud_transition_rejects_drift_in_the_current_manifest(tmp_path: Path)
 
 
 def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) -> None:
+    from scripts import congruent_ellipse_los_test_admission as ellipse
+
     predecessor = _record(shroud.RECEIPT)
     parameters = {
         "predecessor_manifest": predecessor["runtime_manifest"]["after"],
@@ -1772,6 +1780,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
         terrain_cover.RECEIPT,
         terrain_cover.OWNER,
         *terrain_cover.SOURCES,
+        ellipse.RECEIPT,
+        ellipse.OWNER,
+        *ellipse.SOURCES,
         sharding.CUTOVER_PATH,
         *sorted(
             fortification.SOURCES
@@ -1817,9 +1828,13 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     assert receipt["added_cases"][45:] == subgroups["added_cases"]
     assert len(receipt["added_cases"]) == len(set(receipt["added_cases"])) == 46
     successor = _record(terrain_cover.RECEIPT)
-    assert receipt["runtime_manifest"]["after"] == successor["runtime_manifest"]["after"]
-    assert receipt["runtime_fingerprint"]["after"] == successor["runtime_fingerprint"]["after"]
+    geometry = _record(ellipse.RECEIPT)
+    assert successor["runtime_manifest"]["after"] == geometry["runtime_manifest"]["before"]
+    assert successor["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["before"]
+    assert receipt["runtime_manifest"]["after"] == geometry["runtime_manifest"]["after"]
+    assert receipt["runtime_fingerprint"]["after"] == geometry["runtime_fingerprint"]["after"]
     assert terrain_cover.OWNER in selected.active_files
+    assert ellipse.OWNER in selected.active_files
 
     for name in members:
         path = tmp_path / name

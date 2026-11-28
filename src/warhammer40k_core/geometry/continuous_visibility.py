@@ -39,6 +39,7 @@ from warhammer40k_core.geometry.visibility_planar import (
     planar_line_reduction_applies,
 )
 from warhammer40k_core.geometry.visibility_witnesses import (
+    congruent_ellipse_has_hidden_part,
     ellipse_facing_boundary_candidates,
     point_has_self_visible_origin,
     positive_ray_candidates,
@@ -382,7 +383,9 @@ def resolve_visibility_pair_uncached(
             return ContinuousVisibilityEvidence(
                 fingerprint, True, False, any_proof, "hidden_target_part", checked, clear_ray, point
             )
-    fully_visible = (
+    # Keep the established exact fallback evidence in native and replay payloads.
+    hidden_part = congruent_ellipse_has_hidden_part(observer, origin, destination, every_blockers)
+    fully_visible = not hidden_part and (
         decide_planar_full(observer, target, every_blockers)
         if planar_line_reduction_applies(observer, target, every_blockers)
         else decide_full(origin, destination, every_blockers)

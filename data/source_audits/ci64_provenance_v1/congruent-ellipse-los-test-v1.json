@@ -1,0 +1,41 @@
+{
+  "added_cases": [
+    "tests/rules/section06/test_visibility.py::test_congruent_ellipse_wall_preserves_full_visibility_authority"
+  ],
+  "base": "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99",
+  "retained_shalaxi_sha256": "a9e2413b2d06ece74221a364cbcaa17525e7995100b725517f31902c7a1edf43",
+  "retained_terrain_cover_sha256": "8efd0a5728e4a54e30579208af05ba18c92f07f8e29fc8453dcf2746197237ee",
+  "runtime_fingerprint": {
+    "after": "20d38cafef1650336daa55a42a675eb986a51f25b644207f634584685d2be2e5",
+    "before": "0d00f0d5f307111f057ca53340ac2797ff93271d6c714652656decc78616e486"
+  },
+  "runtime_manifest": {
+    "after": "bdb6182f994a104500867c019714396dded97dbb3b1e91e93857ac4236f178a7",
+    "before": "f6340c9c138da49389f36dab71a4ceccec96a4c722c38c63a2088e57c7641036"
+  },
+  "schema": "finite-congruent-ellipse-los-test-v1",
+  "sources": {
+    "src/warhammer40k_core/geometry/continuous_visibility.py": {
+      "after": "274166c387cc6de1c7fa029b1f4811c276accb9e8ff8007d201c084a20de76fa",
+      "before": "95c2bf4dbeb9ac673f892b3ec91c97102090eacb9c756308ce99bbeacda2d2e7"
+    },
+    "src/warhammer40k_core/geometry/visibility_witnesses.py": {
+      "after": "aba44f837d434d6826a22d6731dc2b4466dae57b69adf63dc1c690e116fa996d",
+      "before": "873b5068ffee60e39a5a08e277cd12a75d8ce68ed8c562bfdcb22254ecf819a7"
+    }
+  },
+  "test": {
+    "after": {
+      "blob_sha1": "6bce8626ffadc5989072f6b1aac4184dbb8afc1a",
+      "bytes": 40312,
+      "mode": "100644",
+      "sha256": "9fb1422041e01d1ab5a925afcfa68664eb0d2bd40239f8367fd623bb6af5dda8"
+    },
+    "before": {
+      "blob_sha1": "dbbbc95a11a8e2e016ee70e35607cc48df40694d",
+      "bytes": 37736,
+      "mode": "100644",
+      "sha256": "5cb521df4aa6d29d97e9794c10dba5dd30cae9100969df2c82fbf2347e1dc574"
+    }
+  }
+}

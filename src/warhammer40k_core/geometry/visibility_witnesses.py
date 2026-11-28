@@ -384,6 +384,41 @@ def ellipse_facing_boundary_candidates(
     else:
         return
 
+    yield from _ellipse_facing_boundary_at_height(observer, target, height)
+
+
+def congruent_ellipse_has_hidden_part(
+    observer_prism: VisibilityPrism,
+    observer: ModelDomain,
+    target: ModelDomain,
+    blockers: tuple[VisibilityPrism, ...],
+) -> bool:
+    """Refute full visibility of a congruent elliptical target with an exact side point."""
+    if not (
+        observer.curved
+        and target.curved
+        and observer.axes == target.axes
+        and not _circular_domain(target)
+        and observer.center != target.center
+        and observer.lower == target.lower < target.upper == observer.upper
+        and any(
+            not isinstance(blocker.footprint, RationalEllipse)
+            and blocker.lower <= observer.lower
+            and blocker.upper >= observer.upper
+            for blocker in blockers
+        )
+    ):
+        return False
+    height = (target.lower + target.upper) / 2
+    return any(
+        self_visible_corridors_blocked(observer_prism, target, point, blockers)
+        for point in _ellipse_facing_boundary_at_height(observer, target, height)
+    )
+
+
+def _ellipse_facing_boundary_at_height(
+    observer: ModelDomain, target: ModelDomain, height: Fraction
+) -> Iterator[RationalPoint3]:
     parameters = sorted(_COARSE_ELLIPSE_PARAMETERS)
     for side in (-1, 1):
         facing = [

@@ -12,6 +12,7 @@ from scripts.behavioral_selection_members import (
     _selection_no_links,  # pyright: ignore[reportPrivateUsage]
     _selection_object,  # pyright: ignore[reportPrivateUsage]
 )
+from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
 from scripts.milli_inch_test_admission import MANIFEST
 from scripts.terrain_cover_test_admission import terrain_cover_test_successor
 
@@ -673,6 +674,9 @@ def fortification_test_addition(
         raise SystemExit("Fortification test admission differs from the exact Shroud predecessor.")
     receipt, raw = _fortification_current_receipt(root, receipt, raw)
     cover = terrain_cover_test_successor(root)
+    ellipse = congruent_ellipse_los_test_successor(root)
+    if ellipse is not None and cover is None:
+        raise SystemExit("Congruent ellipse LOS tests require the exact terrain cover runtime.")
     if cover is not None:
         successor, _ = cover
         predecessor = raw.rsplit(b"\0", 1)[-1]
@@ -684,15 +688,26 @@ def fortification_test_addition(
             raise SystemExit(
                 "Exact terrain cover tests require the admitted Fortification runtime."
             )
+        manifest_after = successor["runtime_manifest"]["after"]
+        fingerprint_after = successor["runtime_fingerprint"]["after"]
+        if ellipse is not None:
+            geometry, _ = ellipse
+            if (
+                geometry["runtime_manifest"]["before"] != manifest_after
+                or geometry["runtime_fingerprint"]["before"] != fingerprint_after
+            ):
+                raise SystemExit("Congruent ellipse LOS runtime predecessor differs.")
+            manifest_after = geometry["runtime_manifest"]["after"]
+            fingerprint_after = geometry["runtime_fingerprint"]["after"]
         current: FortificationTestReceipt = {
             **receipt,
             "runtime_manifest": {
                 **receipt["runtime_manifest"],
-                "after": successor["runtime_manifest"]["after"],
+                "after": manifest_after,
             },
             "runtime_fingerprint": {
                 **receipt["runtime_fingerprint"],
-                "after": successor["runtime_fingerprint"]["after"],
+                "after": fingerprint_after,
             },
         }
         receipt = current

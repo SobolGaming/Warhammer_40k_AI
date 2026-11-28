@@ -4223,6 +4223,7 @@
     "tests/rules/section06/test_visibility.py::test_any_model_part_and_every_facing_part_native_geometry[8.0-False-False]": 0.103,
     "tests/rules/section06/test_visibility.py::test_axis_shadow_joins_touching_heights_but_leaves_vertical_openings": 0.008,
     "tests/rules/section06/test_visibility.py::test_axis_shadow_matches_exact_visibility_at_closed_corridor_boundary": 0.047,
+    "tests/rules/section06/test_visibility.py::test_congruent_ellipse_wall_preserves_full_visibility_authority": 0.231,
     "tests/rules/section06/test_visibility.py::test_ellipse_facing_search_checks_base_edge_behind_low_models": 0.165,
     "tests/rules/section06/test_visibility.py::test_ellipse_facing_search_checks_base_edge_with_multiple_terrain_walls": 0.038,
     "tests/rules/section06/test_visibility.py::test_ellipse_facing_search_leaves_unsupported_domains_to_existing_authority": 0.034,
@@ -6903,7 +6904,7 @@
       "12": 610.448,
       "2": 711.174,
       "3": 610.447,
-      "4": 610.447,
+      "4": 610.505,
       "5": 610.447,
       "6": 610.447,
       "7": 610.447,
@@ -6923,7 +6924,7 @@
       "12": 2441.792,
       "2": 2844.698,
       "3": 2441.788,
-      "4": 2441.789,
+      "4": 2442.02,
       "5": 2441.788,
       "6": 2441.787,
       "7": 2441.788,
@@ -7299,7 +7300,7 @@
     "tests/rules/section06/test_isolation_and_guards.py": 3.281,
     "tests/rules/section06/test_mixed_damage.py": 5.949,
     "tests/rules/section06/test_mortals.py": 8.068,
-    "tests/rules/section06/test_visibility.py": 40.489,
+    "tests/rules/section06/test_visibility.py": 40.72,
     "tests/rules/section06/test_visibility_ownership.py": 5.494,
     "tests/rules/section07/test_coverage_map.py": 0.128,
     "tests/rules/section07/test_facade.py": 24.62,
@@ -7491,6 +7492,37 @@
     "tests/unit/test_dice.py": 0.978,
     "tests/unit/test_phase10i_terrain_movement.py": 1.053
   },
+  "focused_observation": {
+    "admission_sha256": "a9cff20749de6ae4907c78adbbfea5100261969f59b17b1188d864589134a602",
+    "base_revision": "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99",
+    "baseline_raw_sha256": "49b0344332d7954e2a702f604eaa8210a7c6b594d888506a55ee4bf1d4dc58b6",
+    "context": {
+      "coverage": false,
+      "execution": "serial",
+      "platform": "Windows"
+    },
+    "junit": {
+      "base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIwIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iMS40NzIiIHRpbWVzdGFtcD0iMjAyNi0xMS0yOFQxMzowNDoxMy4xNDczMjctMDU6MDAiIGhvc3RuYW1lPSJERVNLVE9QLUU5QThHNDYiPjx0ZXN0Y2FzZSBjbGFzc25hbWU9InRlc3RzLnJ1bGVzLnNlY3Rpb24wNi50ZXN0X3Zpc2liaWxpdHkiIG5hbWU9InRlc3RfY29uZ3J1ZW50X2VsbGlwc2Vfd2FsbF9wcmVzZXJ2ZXNfZnVsbF92aXNpYmlsaXR5X2F1dGhvcml0eSIgdGltZT0iMC4yMzEiIC8+PC90ZXN0c3VpdGU+PC90ZXN0c3VpdGVzPg==",
+      "sha256": "c0df0c427169dc4de1b55896eb1af082ec4df7cf53324c37c62dcb088d36aaa4"
+    },
+    "node": "tests/rules/section06/test_visibility.py::test_congruent_ellipse_wall_preserves_full_visibility_authority",
+    "prior_file_seconds": 40.489,
+    "schema": "focused-shard-observation-v1",
+    "source_after": {
+      "head": "bea70ded64bf0b27fd835dd154d76cb2f8b96fa6",
+      "input_digest": "a2ce7c6b9ae30ca922feeea01946143274672432384bf6a0e0604db58f42431a",
+      "tree": "fb6f2f53addd3050391586958304705129c5a5c8"
+    },
+    "source_before": {
+      "head": "bea70ded64bf0b27fd835dd154d76cb2f8b96fa6",
+      "input_digest": "a2ce7c6b9ae30ca922feeea01946143274672432384bf6a0e0604db58f42431a",
+      "tree": "fb6f2f53addd3050391586958304705129c5a5c8"
+    },
+    "timing": {
+      "base64": "ew0KICAid29ya2VyIjogImNvbnRyb2xsZXIiLA0KICAicGxhdGZvcm0iOiAiV2luZG93cy0xMS0xMC4wLjI2MzAwLVNQMCIsDQogICJweXRob24iOiAiMy4xNC41IiwNCiAgImNwdV9jb3VudCI6IDY0LA0KICAibGludXhfbWVtaW5mbyI6IG51bGwsDQogICJnaXRodWJfcnVuX2lkIjogbnVsbCwNCiAgImdpdGh1Yl9zaGEiOiBudWxsLA0KICAid29ya2VyX2NvdW50IjogbnVsbCwNCiAgImVsYXBzZWRfc2Vjb25kcyI6IDEuNTAxODU2NDk5OTMzNjM3NywNCiAgImNvbGxlY3Rpb25fc2Vjb25kcyI6IDEuMjMzOTU5ODk5OTgyNDM3NSwNCiAgImV4aXRfc3RhdHVzIjogMCwNCiAgImNvbGxlY3RlZF9ub2RlaWRzIjogWw0KICAgICJ0ZXN0cy9ydWxlcy9zZWN0aW9uMDYvdGVzdF92aXNpYmlsaXR5LnB5Ojp0ZXN0X2NvbmdydWVudF9lbGxpcHNlX3dhbGxfcHJlc2VydmVzX2Z1bGxfdmlzaWJpbGl0eV9hdXRob3JpdHkiDQogIF0sDQogICJyZXBvcnRzIjogWw0KICAgIHsNCiAgICAgICJub2RlaWQiOiAidGVzdHMvcnVsZXMvc2VjdGlvbjA2L3Rlc3RfdmlzaWJpbGl0eS5weTo6dGVzdF9jb25ncnVlbnRfZWxsaXBzZV93YWxsX3ByZXNlcnZlc19mdWxsX3Zpc2liaWxpdHlfYXV0aG9yaXR5IiwNCiAgICAgICJwaGFzZSI6ICJzZXR1cCIsDQogICAgICAic2Vjb25kcyI6IDAuMDAxMDkzMzAwMDU5NDM3NzUxOCwNCiAgICAgICJvdXRjb21lIjogInBhc3NlZCINCiAgICB9LA0KICAgIHsNCiAgICAgICJub2RlaWQiOiAidGVzdHMvcnVsZXMvc2VjdGlvbjA2L3Rlc3RfdmlzaWJpbGl0eS5weTo6dGVzdF9jb25ncnVlbnRfZWxsaXBzZV93YWxsX3ByZXNlcnZlc19mdWxsX3Zpc2liaWxpdHlfYXV0aG9yaXR5IiwNCiAgICAgICJwaGFzZSI6ICJjYWxsIiwNCiAgICAgICJzZWNvbmRzIjogMC4yMjk2MDM4MDAxMDc3MjQ5NiwNCiAgICAgICJvdXRjb21lIjogInBhc3NlZCINCiAgICB9LA0KICAgIHsNCiAgICAgICJub2RlaWQiOiAidGVzdHMvcnVsZXMvc2VjdGlvbjA2L3Rlc3RfdmlzaWJpbGl0eS5weTo6dGVzdF9jb25ncnVlbnRfZWxsaXBzZV93YWxsX3ByZXNlcnZlc19mdWxsX3Zpc2liaWxpdHlfYXV0aG9yaXR5IiwNCiAgICAgICJwaGFzZSI6ICJ0ZWFyZG93biIsDQogICAgICAic2Vjb25kcyI6IDAuMDAwMTgzNjAwMDAxMDM3MTIwODIsDQogICAgICAib3V0Y29tZSI6ICJwYXNzZWQiDQogICAgfQ0KICBdDQp9DQo=",
+      "sha256": "de49902c091f737c13107525e91e9f7bb75a6832b500e90fe6e208645db5e4e7"
+    }
+  },
   "preflight_partition": {
     "file": "preflight-case-partition.json",
     "sha256": "b5a7003e82586cb21439af30b49f94edc217162e88ff341b9b21458c66e74d39"
@@ -7524,7 +7556,7 @@
       "test_file_count": 42
     },
     {
-      "duration_seconds": 2441.789,
+      "duration_seconds": 2442.02,
       "shard_id": 4,
       "test_file_count": 57
     },
@@ -7574,5 +7606,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 29211.681
+  "total_test_duration_seconds": 29211.912
 }
