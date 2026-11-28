@@ -1221,6 +1221,11 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
             manifest_sha256=combined["combined_manifest_sha256"],
         )
     assert shalaxi["test"]["before"] == shooting_visibility["test"]["after"]
+    from scripts import congruent_ellipse_los_test_admission as ellipse
+
+    geometry = ellipse.congruent_ellipse_los_test_successor(ROOT)
+    assert geometry is not None
+    geometry_sources = geometry[0]["sources"]
     for source in selection.ROUND3_SHALAXI_SOURCES:
         present = subprocess.check_output(["git", "ls-tree", shalaxi_base, "--", source], cwd=ROOT)
         before = (
@@ -1229,10 +1234,11 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
             else b""
         )
         assert shalaxi["sources"][source]["before"] == hashlib.sha256(before).hexdigest()
-        assert (
-            shalaxi["sources"][source]["after"]
-            == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
-        )
+        expected_current = shalaxi["sources"][source]["after"]
+        if successor := geometry_sources.get(source):
+            assert successor["before"] == expected_current
+            expected_current = successor["after"]
+        assert expected_current == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
     visibility_owner = selection.CLOSE_QUARTERS_OWNER
     assert sum(visibility_owner in group for group in groups) == 1
     timing_cases = _record("ci/test_shards/durations.json")["case_seconds"]
