@@ -17,6 +17,7 @@ class DatasheetWargearSelectionLimitPayload(TypedDict):
     max_option_selections_per_increment: int
     unit_resource_kind: NotRequired[str]
     unit_resource_amount_per_selection: NotRequired[int]
+    max_group_selections: NotRequired[int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +28,7 @@ class DatasheetWargearSelectionLimit:
     max_option_selections_per_increment: int
     unit_resource_kind: str | None = None
     unit_resource_amount_per_selection: int | None = None
+    max_group_selections: int | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -46,6 +48,8 @@ class DatasheetWargearSelectionLimit:
             raise WargearSelectionLimitError(
                 "Wargear option increment limit cannot exceed its group limit."
             )
+        if self.max_group_selections is not None:
+            _positive_int("max_group_selections", self.max_group_selections)
         resource_kind = self.unit_resource_kind
         resource_amount = self.unit_resource_amount_per_selection
         if (resource_kind is None) != (resource_amount is None):
@@ -71,6 +75,8 @@ class DatasheetWargearSelectionLimit:
             "max_group_selections_per_increment": self.max_group_selections_per_increment,
             "max_option_selections_per_increment": self.max_option_selections_per_increment,
         }
+        if self.max_group_selections is not None:
+            payload["max_group_selections"] = self.max_group_selections
         if self.unit_resource_kind is not None:
             payload["unit_resource_kind"] = self.unit_resource_kind
             resource_amount = self.unit_resource_amount_per_selection
@@ -88,6 +94,7 @@ class DatasheetWargearSelectionLimit:
             max_option_selections_per_increment=payload["max_option_selections_per_increment"],
             unit_resource_kind=payload.get("unit_resource_kind"),
             unit_resource_amount_per_selection=payload.get("unit_resource_amount_per_selection"),
+            max_group_selections=payload.get("max_group_selections"),
         )
 
 

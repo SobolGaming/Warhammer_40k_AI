@@ -54,6 +54,7 @@ from warhammer40k_core.engine.primary_mission_event_decision_authority import (
 from warhammer40k_core.engine.primary_mission_fight_on_death_physical_history import (
     PhysicalAuthorityState as _PhysicalAuthority,
 )
+from warhammer40k_core.engine.primary_reserve_entry_provider import RESERVE_RESTORATION_EVENT_TYPE
 from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
     PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT,
 )
@@ -531,6 +532,7 @@ def _validate_model_restoration_event_decision_authority(
         in {
             "healing_step_resolved",
             RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE,
+            RESERVE_RESTORATION_EVENT_TYPE,
         }
         for event in event_records
     ):
@@ -653,6 +655,8 @@ def _physical_authority_by_model(
                 model_ids_by_rules_unit_id=model_ids_by_rules_unit_id,
                 destruction_by_id=destruction_by_id,
             )
+        elif event.event_type == RESERVE_RESTORATION_EVENT_TYPE:
+            _apply_reserve_restoration(authority=authority, event=event)
         elif event.event_type == RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE:
             _apply_return_on_death_restoration(
                 authority=authority,
@@ -1113,6 +1117,25 @@ def _apply_primary_unit_destruction(
             prior=authority.get(model_id),
             removal_kind=BattlefieldRemovalKind.DESTROYED,
         )
+
+
+def _apply_reserve_restoration(
+    *, authority: dict[str, _PhysicalAuthority], event: EventRecord
+) -> None:
+    if not isinstance(event.payload, dict):
+        raise GameLifecycleError("Reserve restoration physical authority must be an object.")
+    model_id = event.payload.get("model_instance_id")
+    wounds = event.payload.get("wounds_remaining")
+    if type(model_id) is not str or type(wounds) is not int or wounds < 1:
+        raise GameLifecycleError("Reserve restoration model identity or wounds are invalid.")
+    prior = authority.get(model_id)
+    if prior is not None and (prior.presence != "destroyed" or prior.wounds_remaining != 0):
+        raise GameLifecycleError("Reserve restoration requires a destroyed model before entry.")
+    authority[model_id] = _PhysicalAuthority(
+        presence="reserves",
+        pose=None,
+        wounds_remaining=wounds,
+    )
 
 
 def _apply_return_on_death_restoration(

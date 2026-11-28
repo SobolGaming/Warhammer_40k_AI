@@ -119,18 +119,29 @@ def append_single_replacement_rows(
     replacement_wargear_id = _required_wargear_id(
         wargear_ids_by_name, match.group("replacement"), error_type=error_type
     )
-    # An exact catalog item (including names such as "lasher tendrils") denotes
-    # one item. Only the plural alias of a singular item denotes its whole
-    # source-assigned loadout; the number added is independent of the number removed.
+    # The source can state the count explicitly, or name a plural alias for
+    # every default copy. A catalog name ending in "s" can denote a single item.
+    explicit_count = match.group("replaced_count")
     removed_count = 1
-    if _name_key(replaced_name, error_type=error_type) not in wargear_ids_by_name:
+    if explicit_count is not None or (
+        _name_key(replaced_name, error_type=error_type) not in wargear_ids_by_name
+    ):
         if loadout_assignments is None:
-            raise error_type("Plural replacement requires an explicit source loadout.")
-        removed_count = loadout_assignments.count_for(
+            if explicit_count is None:
+                raise error_type("Plural replacement requires an explicit source loadout.")
+            raise error_type("Counted replacement requires an explicit source loadout.")
+        available_count = loadout_assignments.count_for(
             replaced_name, model_profile_id=model_profile_id
         )
-        if removed_count < 1:
+        if available_count < 1:
             raise error_type("Plural replacement target is absent from the source loadout.")
+        removed_count = (
+            available_count
+            if explicit_count is None
+            else _positive_int(explicit_count, field_name="replaced_count", error_type=error_type)
+        )
+        if removed_count > available_count:
+            raise error_type("Counted replacement exceeds the source loadout.")
     source_line = _required_field(row, "line", error_type=error_type)
     common = {
         "datasheet_id": datasheet_id,

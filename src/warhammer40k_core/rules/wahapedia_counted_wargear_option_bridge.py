@@ -28,6 +28,13 @@ _COUNTED_NAMED_ADDITIVE_RE = re.compile(
     r"(?P<wargear_count>\d+) (?P<granted>.+?)\.$",
     re.IGNORECASE,
 )
+_UNSCOPED_MODEL_RE = re.compile(r"models?", re.IGNORECASE)
+_SCALED_NAMED_ADDITIVE_RE = re.compile(
+    r"^For every (?P<models_per_increment>\d+) models in this unit, "
+    r"(?P<max_per_increment>\d+) (?P<model>.+?) can be equipped with "
+    r"(?P<wargear_count>\d+) (?P<granted>.+?)\.$",
+    re.IGNORECASE,
+)
 _SCALED_SINGLE_REPLACEMENT_RE = re.compile(
     r"^For every (?P<models_per_increment>\d+) models in this unit, "
     r"(?P<max_per_increment>\d+) (?P<model>.+?)'s (?P<replaced>.+?) "
@@ -60,15 +67,18 @@ def append_counted_wargear_option_rows(
             error_type=error_type,
         )
         return True
-    counted_additive = _COUNTED_NAMED_ADDITIVE_RE.fullmatch(description)
+    scaled_additive = _SCALED_NAMED_ADDITIVE_RE.fullmatch(description)
+    counted_additive = scaled_additive or _COUNTED_NAMED_ADDITIVE_RE.fullmatch(description)
     if counted_additive is None or _has_embedded_condition(counted_additive.group("model")):
         return False
     _append_counted_additive(
         row=row,
         datasheet_id=datasheet_id,
         model_profile_by_name=model_profile_by_name,
+        maximum_unit_models=maximum_unit_models,
         wargear_ids_by_name=wargear_ids_by_name,
         match=counted_additive,
+        scaled=scaled_additive is not None,
         bridged_rows=bridged_rows,
         error_type=error_type,
     )
@@ -85,13 +95,15 @@ def _append_counted_additive(
     row: NormalizedSourceRow,
     datasheet_id: str,
     model_profile_by_name: dict[str, str],
+    maximum_unit_models: int,
     wargear_ids_by_name: dict[str, str],
     match: re.Match[str],
+    scaled: bool,
     bridged_rows: dict[str, list[dict[str, str]]],
     error_type: type[ValueError],
 ) -> None:
-    max_selections = _positive_count(
-        match.group("max_selections"),
+    maximum = _positive_count(
+        match.group("max_per_increment" if scaled else "max_selections"),
         field_name="Counted additive maximum",
         error_type=error_type,
     )
@@ -104,26 +116,64 @@ def _append_counted_additive(
         wargear_ids_by_name, match.group("granted"), error_type=error_type
     )
     source_line = _required_field(row, "line", error_type=error_type)
-    bridged_rows["Datasheets_options"].append(
-        {
-            **_option_common(
-                row=row,
-                datasheet_id=datasheet_id,
-                option_id=f"{datasheet_id}:{_name_key(match.group('granted'))}:option-{source_line}",
-                model_profile_id=_required_model_profile_id(
-                    model_profile_by_name, match.group("model"), error_type=error_type
-                ),
-                allowed_wargear_ids=(granted_id,),
-                max_selections=max_selections,
-            ),
-            "line": source_line,
-            "effect_kind": WargearOptionEffectKind.ADD_WARGEAR.value,
-            "effect_wargear_id": granted_id,
-            "effect_replaced_wargear_id": "",
-            "effect_model_count": "1",
-            "effect_wargear_count": str(wargear_count),
+    max_selections = maximum
+    selection_limit: dict[str, str] = {}
+    if scaled:
+        models_per_increment = _positive_count(
+            match.group("models_per_increment"),
+            field_name="Scaled additive models per increment",
+            error_type=error_type,
+        )
+        max_selections = (maximum_unit_models // models_per_increment) * maximum
+        if max_selections < 1:
+            raise error_type("Scaled additive is unavailable at maximum unit size.")
+        selection_limit = {
+            "selection_group_id": f"{datasheet_id}:scaled-additive-option-{source_line}",
+            "selection_models_per_increment": str(models_per_increment),
+            "selection_group_max_per_increment": str(maximum),
+            "selection_option_max_per_increment": str(maximum),
         }
-    )
+    model = match.group("model")
+    item_key = _name_key(match.group("granted"))
+    model_is_unscoped = not scaled and _UNSCOPED_MODEL_RE.fullmatch(model) is not None
+    if model_is_unscoped:
+        if maximum > maximum_unit_models:
+            raise error_type("Counted additive maximum exceeds unit size.")
+        profile_ids = tuple(sorted(set(model_profile_by_name.values())))
+        if not profile_ids:
+            raise error_type("Counted additive option requires model profiles.")
+        selection_limit = {
+            "selection_group_id": f"{datasheet_id}:counted-additive-option-{source_line}",
+            "selection_models_per_increment": "1",
+            "selection_group_max_per_increment": "1",
+            "selection_option_max_per_increment": "1",
+            "selection_group_max": str(maximum),
+        }
+    else:
+        profile_ids = (
+            _required_model_profile_id(model_profile_by_name, model, error_type=error_type),
+        )
+    for index, profile_id in enumerate(profile_ids, start=1):
+        profile_key = f"-{_name_key(profile_id.rsplit(':', 1)[-1])}" if model_is_unscoped else ""
+        bridged_rows["Datasheets_options"].append(
+            {
+                **_option_common(
+                    row=row,
+                    datasheet_id=datasheet_id,
+                    option_id=f"{datasheet_id}:{item_key}{profile_key}:option-{source_line}",
+                    model_profile_id=profile_id,
+                    allowed_wargear_ids=(granted_id,),
+                    max_selections=max_selections,
+                ),
+                **selection_limit,
+                "line": f"{source_line}.{index}" if model_is_unscoped else source_line,
+                "effect_kind": WargearOptionEffectKind.ADD_WARGEAR.value,
+                "effect_wargear_id": granted_id,
+                "effect_replaced_wargear_id": "",
+                "effect_model_count": "1",
+                "effect_wargear_count": str(wargear_count),
+            }
+        )
 
 
 def _append_scaled_single_replacement(

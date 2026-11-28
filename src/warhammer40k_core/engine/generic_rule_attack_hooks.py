@@ -772,6 +772,8 @@ def _generic_effect_context_applies(
         and effect.source_model_instance_id != attacker_model_instance_id
     ):
         return False
+    if not _generic_effect_fight_activation_applies(state=state, effect=effect):
+        return False
     if not _generic_effect_source_phase_applies(effect=effect, source_phase=source_phase):
         return False
     if not _generic_effect_required_ability_gate_applies(
@@ -839,6 +841,29 @@ def _generic_effect_context_applies(
         attack_strength=attack_strength,
         target_toughness=target_toughness,
         defer_numeric_constraints=defer_numeric_constraints,
+    )
+
+
+def _generic_effect_fight_activation_applies(*, state: object, effect: GenericAttackEffect) -> bool:
+    payload = effect.persisting_effect.effect_payload
+    if not isinstance(payload, dict) or "fight_activation" not in payload:
+        return True
+    from warhammer40k_core.engine.game_state import GameState
+
+    selection = payload["fight_activation"]
+    if (
+        not isinstance(selection, dict)
+        or set(selection) != {"request_id", "result_id"}
+        or any(type(value) is not str or not value for value in selection.values())
+        or type(state) is not GameState
+    ):
+        raise GameLifecycleError("Attack effect requires a valid Fight activation identity.")
+    fight = state.fight_phase_state
+    activation = None if fight is None else fight.active_activation
+    return (
+        activation is not None
+        and activation.request_id == selection["request_id"]
+        and activation.result_id == selection["result_id"]
     )
 
 

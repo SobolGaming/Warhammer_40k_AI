@@ -110,13 +110,18 @@ from warhammer40k_core.engine.transport_firing_deck import (
 from warhammer40k_core.engine.transport_firing_deck import (
     resolve_firing_deck_selection as resolve_firing_deck_selection,
 )
+from warhammer40k_core.engine.transport_keyword_eligibility import transport_keywords_allow
 from warhammer40k_core.engine.unit_coherency import (
     UnitCoherencyResult,
     UnitCoherencyResultPayload,
     unit_placement_coherency_result,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
-from warhammer40k_core.engine.unit_keyword_queries import unit_has_keyword, unit_has_roster_keyword
+from warhammer40k_core.engine.unit_keyword_queries import (
+    unit_has_faction_keyword,
+    unit_has_keyword,
+    unit_has_roster_keyword,
+)
 from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
 
 if TYPE_CHECKING:
@@ -181,6 +186,7 @@ class TransportCapacityProfilePayload(TypedDict):
     allowed_keywords: list[str]
     excluded_keywords: list[str]
     source_id: str
+    required_keywords: NotRequired[list[str]]
 
 
 class TransportCargoStatePayload(TypedDict):
@@ -336,6 +342,8 @@ class TransportCapacityProfile:
     excluded_keywords: tuple[str, ...] = ()
     source_id: str = _CORE_TRANSPORT_RULE_ID
 
+    required_keywords: tuple[str, ...] = ()
+
     def __post_init__(self) -> None:
         object.__setattr__(
             self,
@@ -370,6 +378,14 @@ class TransportCapacityProfile:
         )
         object.__setattr__(
             self,
+            "required_keywords",
+            _validate_identifier_tuple(
+                "TransportCapacityProfile required_keywords",
+                self.required_keywords,
+            ),
+        )
+        object.__setattr__(
+            self,
             "source_id",
             _validate_identifier("TransportCapacityProfile source_id", self.source_id),
         )
@@ -377,20 +393,25 @@ class TransportCapacityProfile:
     def allows_unit(self, unit: UnitInstance) -> bool:
         if type(unit) is not UnitInstance:
             raise GameLifecycleError("Transport capacity requires a UnitInstance.")
-        if self.allowed_keywords and not any(
-            unit_has_keyword(unit, keyword) for keyword in self.allowed_keywords
-        ):
-            return False
-        return not any(unit_has_keyword(unit, keyword) for keyword in self.excluded_keywords)
+        return transport_keywords_allow(
+            has_keyword=lambda keyword: unit_has_keyword(unit, keyword),
+            has_faction_keyword=lambda keyword: unit_has_faction_keyword(unit, keyword),
+            allowed_keywords=self.allowed_keywords,
+            required_keywords=self.required_keywords,
+            excluded_keywords=self.excluded_keywords,
+        )
 
     def to_payload(self) -> TransportCapacityProfilePayload:
-        return {
+        payload: TransportCapacityProfilePayload = {
             "transport_datasheet_id": self.transport_datasheet_id,
             "max_model_count": self.max_model_count,
             "allowed_keywords": list(self.allowed_keywords),
             "excluded_keywords": list(self.excluded_keywords),
             "source_id": self.source_id,
         }
+        if self.required_keywords:
+            payload["required_keywords"] = list(self.required_keywords)
+        return payload
 
     @classmethod
     def from_payload(cls, payload: TransportCapacityProfilePayload) -> Self:
@@ -400,6 +421,7 @@ class TransportCapacityProfile:
             allowed_keywords=tuple(payload["allowed_keywords"]),
             excluded_keywords=tuple(payload["excluded_keywords"]),
             source_id=payload["source_id"],
+            required_keywords=tuple(payload.get("required_keywords", ())),
         )
 
 

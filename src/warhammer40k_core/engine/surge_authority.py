@@ -77,6 +77,8 @@ def validate_surge_trigger_occurrence(
     if len(matches) != 1 or not isinstance(matches[0].payload, dict):
         raise GameLifecycleError("Surge requires its recorded granting trigger.")
     payload = matches[0].payload
+    if matches[0].event_type == "attack_sequence_completed":
+        payload = _completed_shooting_phase_evidence(events=events, completion=matches[0])
     if (
         payload.get("battle_round") != battle_round
         or payload.get("phase") != descriptor.trigger_timing.phase.value
@@ -84,6 +86,35 @@ def validate_surge_trigger_occurrence(
         raise GameLifecycleError("Surge granting trigger escaped its phase occurrence.")
     if payload.get("active_player_id") != turn_player_id:
         raise GameLifecycleError("Surge granting trigger belongs to another turn.")
+
+
+def _completed_shooting_phase_evidence(
+    *, events: tuple[EventRecord, ...], completion: EventRecord
+) -> dict[str, JsonValue]:
+    from warhammer40k_core.engine.attack_completion_authority import completed_attack_sequence
+    from warhammer40k_core.engine.model_attack_history import MODELS_ATTACKED_EVENT_TYPE
+    from warhammer40k_core.engine.phase import BattlePhase
+
+    payload = completion.payload
+    if not isinstance(payload, dict) or not isinstance(payload.get("sequence_id"), str):
+        raise GameLifecycleError("Shooting Surge lost its completed sequence identity.")
+    sequence_id = payload["sequence_id"]
+    assert isinstance(sequence_id, str)
+    sequence = completed_attack_sequence(event_records=events, sequence_id=sequence_id)
+    if sequence.source_phase is not BattlePhase.SHOOTING:
+        raise GameLifecycleError("Shooting Surge requires a completed Shooting sequence.")
+    for event in events:
+        record = event.payload
+        if (
+            event.event_type == MODELS_ATTACKED_EVENT_TYPE
+            and isinstance(record, dict)
+            and record.get("sequence_id") == sequence_id
+            and record.get("attacking_unit_instance_id") == sequence.attacking_unit_instance_id
+            and record.get("attack_phase") == BattlePhase.SHOOTING.value
+            and record.get("active_player_id") == sequence.attacker_player_id
+        ):
+            return record
+    raise GameLifecycleError("Shooting Surge lost its native phase participation evidence.")
 
 
 def validate_surge_request(

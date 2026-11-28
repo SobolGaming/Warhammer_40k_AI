@@ -23,6 +23,7 @@ _PROVIDER_MODULE_NAMES = (
 )
 _OCCURRENCE_VALIDATOR_MODULE_NAMES = (
     "warhammer40k_core.engine.cult_ambush_reserve_entry_integrity",
+    ("warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.reborn_in_blood"),
 )
 
 

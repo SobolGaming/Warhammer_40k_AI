@@ -648,6 +648,7 @@ def _validate_grouped_option_rows(rows: tuple[NormalizedSourceRow, ...]) -> None
         "selection_models_per_increment",
         "selection_group_max_per_increment",
         "selection_option_max_per_increment",
+        "selection_group_max",
     )
     expected = {
         column_name: _optional_field(row=first, column_name=column_name)
@@ -733,8 +734,9 @@ def _wargear_selection_limit_from_row(
         "selection_option_max_per_increment",
     )
     raw_limits = tuple(_optional_field(row=row, column_name=name) for name in limit_columns)
+    fixed_maximum = _optional_positive_int(row=row, column_name="selection_group_max")
     if selection_group_id is None:
-        if any(value is not None for value in raw_limits):
+        if fixed_maximum is not None or any(value is not None for value in raw_limits):
             raise CatalogGenerationError("Wargear limits require selection_group_id.")
         return None
     if any(value is None for value in raw_limits):
@@ -748,6 +750,7 @@ def _wargear_selection_limit_from_row(
         max_option_selections_per_increment=_required_positive_int(
             row, "selection_option_max_per_increment"
         ),
+        max_group_selections=fixed_maximum,
         unit_resource_kind=_optional_field(row=row, column_name="unit_resource_kind"),
         unit_resource_amount_per_selection=_optional_positive_int(
             row=row,

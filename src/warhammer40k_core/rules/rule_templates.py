@@ -5,6 +5,18 @@ from enum import StrEnum
 from typing import Self, TypedDict
 
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.rules.rule_template_ids import (
+    CHARACTERISTIC_MODIFIER_TEMPLATE_ID as CHARACTERISTIC_MODIFIER_TEMPLATE_ID,
+)
+from warhammer40k_core.rules.rule_template_ids import (
+    DICE_ROLL_MODIFIER_TEMPLATE_ID as DICE_ROLL_MODIFIER_TEMPLATE_ID,
+)
+from warhammer40k_core.rules.rule_template_ids import (
+    OUT_OF_PHASE_ACTION_TEMPLATE_ID as OUT_OF_PHASE_ACTION_TEMPLATE_ID,
+)
+from warhammer40k_core.rules.rule_template_ids import (
+    REROLL_PERMISSION_TEMPLATE_ID as REROLL_PERMISSION_TEMPLATE_ID,
+)
 
 
 class RuleTemplateError(ValueError):
@@ -89,10 +101,7 @@ TIMING_WINDOW_TEMPLATE_ID = "phase17c:timing-window"
 DISTANCE_PREDICATE_TEMPLATE_ID = "phase17c:distance-predicate"
 SELECTED_TARGET_TEMPLATE_ID = "phase17c:selected-target-constraint"
 TRACKED_TARGET_SELECTION_TEMPLATE_ID = "phase17c:tracked-target-selection"
-DICE_ROLL_MODIFIER_TEMPLATE_ID = "phase17c:dice-roll-modifier"
 DICE_ROLL_OVERRIDE_TEMPLATE_ID = "phase17c:dice-roll-override"
-REROLL_PERMISSION_TEMPLATE_ID = "phase17c:reroll-permission"
-CHARACTERISTIC_MODIFIER_TEMPLATE_ID = "phase17c:characteristic-modifier"
 ALLOCATED_ATTACK_DAMAGE_MODIFIER_TEMPLATE_ID = (
     "phase17c:allocated-attack-damage-characteristic-modifier"
 )
@@ -104,7 +113,6 @@ RETURN_ON_DEATH_TEMPLATE_ID = "phase17c:first-death-return"
 GRANT_ABILITY_TEMPLATE_ID = "phase17c:grant-ability"
 WEAPON_ABILITY_GRANT_TEMPLATE_ID = "phase17c:weapon-ability-grant"
 MOVEMENT_DISTANCE_TEMPLATE_ID = "phase17c:movement-distance-modifier"
-OUT_OF_PHASE_ACTION_TEMPLATE_ID = "phase17c:out-of-phase-action"
 PLACEMENT_TEMPLATE_ID = "phase17c:placement-permission-restriction"
 AURA_TEMPLATE_ID = "phase17c:aura"
 

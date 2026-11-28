@@ -10,6 +10,11 @@ from warhammer40k_core.core.weapon_profiles import AbilityDescriptor, WeaponKeyw
 def valued_weapon_keyword(
     ability_text: str, *, target_keywords: tuple[str, ...]
 ) -> tuple[WeaponKeyword, AbilityDescriptor] | None:
+    if re.fullmatch(r"sustained[\s-]+hits\s+d3", ability_text.strip(), re.IGNORECASE):
+        return (
+            WeaponKeyword.SUSTAINED_HITS,
+            AbilityDescriptor.sustained_hits("D3", target_keywords=target_keywords),
+        )
     match = re.fullmatch(
         r"(?P<name>rapid[\s-]+fire|sustained[\s-]+hits|melta|cleave|blast)\s+"
         r"(?P<value>\d+)\+?",

@@ -1289,6 +1289,7 @@ def _validate_scaled_wargear_selection_limits(
                 max_group_selections_per_increment=limit.max_group_selections_per_increment,
                 max_option_selections_per_increment=limit.max_option_selections_per_increment,
                 selected_count=selections_by_option_id[option.option_id].resolved_selection_count,
+                max_group_selections=limit.max_group_selections,
             )
         )
     validate_scaled_wargear_selections(

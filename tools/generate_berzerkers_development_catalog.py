@@ -1,0 +1,450 @@
+"""Generate a native development catalog for the submitted Berzerkers export."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import replace
+from datetime import date
+from hashlib import sha256
+from pathlib import Path
+from typing import cast
+
+from tools.ability_support_sources import REQUIRED_TABLES
+from warhammer40k_core.core.army_catalog import ArmyCatalog
+from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
+from warhammer40k_core.core.datasheet import (
+    CatalogAbilitySourceKind,
+    CatalogAbilitySupport,
+    CatalogJsonObject,
+    DatasheetAbilityDescriptor,
+    DatasheetDefinition,
+)
+from warhammer40k_core.core.detachment import DetachmentDefinition, StratagemDefinition
+from warhammer40k_core.core.model_geometry_catalog import (
+    GeometryEvidenceKind,
+    GeometryMeasurementKind,
+    GeometryReviewStatus,
+    GeometryRulesFootprintPolicy,
+    GeometrySourceUnits,
+    ModelFootprintDefinition,
+    ModelFootprintKind,
+    ModelFootprintPartDefinition,
+    ModelGeometryCatalogRecord,
+    ModelGeometrySourceEvidence,
+    ModelHeightDefinition,
+)
+from warhammer40k_core.engine.army_points import catalog_with_mfm_points
+from warhammer40k_core.engine.player_army_list import PlayerArmyList, load_player_army_list
+from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
+from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
+from warhammer40k_core.rules.data_package import CatalogVersion, DataPackageId
+from warhammer40k_core.rules.source_catalog import SourceArtifactHash
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_detachments_2026_27,
+    mfm_2026_10,
+    world_eaters_faction_pack_2026_09,
+)
+from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
+from warhammer40k_core.rules.wahapedia_bridge_defaults import ModelHeightOverride
+from warhammer40k_core.rules.wahapedia_bridge_rows import SelectedSourceRows
+from warhammer40k_core.rules.wahapedia_schema import (
+    NormalizedSourceRow,
+    WahapediaJsonArtifactPayload,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+ROSTER_PATH = ROOT / "data/army_lists/berzerkers.json"
+SNAPSHOT = ROOT / "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json"
+GEOMETRY_PATH = ROOT / "data/source_audits/berzerkers_v995/geometry-development.json"
+FACTION_PACK_ARTIFACT_NAME = "eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf"
+FACTION_PACK_SHA256 = world_eaters_faction_pack_2026_09.OFFICIAL_PDF_SHA256
+RHINO = "000002640"
+BERZERKERS = "000002627"
+KHARN = "000002622"
+INVOCATUS = "000002623"
+INTAKE_ID = DataPackageId("core-v2", "berzerkers-source-intake", "2026-11-v995")
+INTAKE_VERSION = CatalogVersion.dated(
+    version_id="berzerkers-source-intake-2026-11-v995", source_date=date(2026, 11, 27)
+)
+
+
+def retained_source_rows(roster: PlayerArmyList) -> SelectedSourceRows:
+    ids = tuple(sorted({unit.selection.datasheet_id for unit in roster.units}))
+    payloads = {
+        name: cast(
+            WahapediaJsonArtifactPayload, json.loads((SNAPSHOT / f"{name}.json").read_bytes())
+        )["rows"]
+        for name in REQUIRED_TABLES
+    }
+    linked = {
+        row["fields"]["ability_id"]
+        for row in payloads["Datasheets_abilities"]
+        if row["fields"]["datasheet_id"] in ids and row["fields"]["ability_id"]
+    }
+    rows = tuple(
+        (
+            name,
+            tuple(
+                NormalizedSourceRow.from_payload(row)
+                for row in payload
+                if row["fields"].get("datasheet_id") in ids
+                or (name == "Datasheets" and row["fields"]["id"] in ids)
+                or (name == "Datasheets_leader" and row["fields"]["leader_id"] in ids)
+                or (name == "Abilities" and row["fields"]["id"] in linked)
+                or (name == "Factions" and row["fields"]["id"] == "WE")
+            ),
+        )
+        for name, payload in payloads.items()
+    )
+    return SelectedSourceRows(tables=rows, datasheet_ids=ids)
+
+
+def build_catalog_package(
+    roster: PlayerArmyList,
+    retained_source_rows: SelectedSourceRows,
+) -> CanonicalCatalogPackage:
+    # This source-derived provisional geometry supports local engineering checks.
+    raw = GEOMETRY_PATH.read_bytes()
+    geometry = json.loads(raw)
+    status = GeometryReviewStatus(geometry["reviewer_status"])
+    if (
+        geometry["schema"] != "berzerkers-development-geometry-v1"
+        or status is not GeometryReviewStatus.PROVISIONAL_ESTIMATE
+    ):
+        raise ValueError("The development geometry receipt has drifted.")
+    heights = tuple(
+        ModelHeightOverride(
+            datasheet_id=height["model_profile_id"].split(":")[0],
+            model_name=height["model_name"],
+            height=height["height_mm"],
+            height_units=GeometrySourceUnits.MILLIMETERS,
+            height_source_id=f"berzerkers-v995:geometry:{height['source']}",
+            height_document_reference=GEOMETRY_PATH.relative_to(ROOT).as_posix(),
+            reviewer_status=status,
+            evidence_kind=GeometryEvidenceKind(height["evidence_kind"]),
+        )
+        for height in geometry["heights"]
+    )
+    hull = geometry["hull"]
+    profile_id = hull["model_profile_id"]
+    footprint = ModelGeometrySourceEvidence.from_source_dimensions(
+        evidence_id=f"{profile_id}:footprint",
+        evidence_kind=GeometryEvidenceKind(hull["footprint_evidence_kind"]),
+        measurement_kind=GeometryMeasurementKind.FOOTPRINT,
+        source_id="berzerkers-v995:geometry:rhino-chassis",
+        source_units=GeometrySourceUnits.MILLIMETERS,
+        source_dimensions=(("length", hull["length_mm"]), ("width", hull["width_mm"])),
+        document_reference=GEOMETRY_PATH.relative_to(ROOT).as_posix(),
+        reviewer_status=status,
+        url=geometry["owner_measurements"]["rhino"],
+    )
+    height_evidence = ModelGeometrySourceEvidence.from_source_dimensions(
+        evidence_id=f"{profile_id}:height",
+        evidence_kind=GeometryEvidenceKind(hull["height_evidence_kind"]),
+        measurement_kind=GeometryMeasurementKind.HEIGHT,
+        source_id="berzerkers-v995:geometry:rhino-havoc",
+        source_units=GeometrySourceUnits.MILLIMETERS,
+        source_dimensions=(("height", hull["armed_height_mm"]),),
+        document_reference=GEOMETRY_PATH.relative_to(ROOT).as_posix(),
+        reviewer_status=status,
+        url=geometry["photos"]["rhino-havoc"]["url"],
+    )
+    kind = ModelFootprintKind(hull["footprint_kind"])
+    rhino_geometry = ModelGeometryCatalogRecord(
+        model_geometry_id=profile_id,
+        model_profile_id=profile_id,
+        rules_footprint_policy=GeometryRulesFootprintPolicy.USE_HULL,
+        footprint=ModelFootprintDefinition.single_part(
+            footprint_id=f"{profile_id}:hull",
+            footprint_kind=kind,
+            part=ModelFootprintPartDefinition.from_evidence(
+                part_id="chassis", footprint_kind=kind, evidence=footprint
+            ),
+        ),
+        support_base=None,
+        z_offset=None,
+        height=ModelHeightDefinition.from_evidence(height_evidence),
+        evidence=(footprint, height_evidence),
+        source_ids=(footprint.source_id, height_evidence.source_id),
+    )
+    rows = build_wahapedia_canonical_bridge_artifacts(
+        source_artifacts=retained_source_rows,
+        bridge_package_id=INTAKE_ID,
+        datasheet_ids=retained_source_rows.datasheet_ids,
+        height_overrides=(
+            *heights,
+            ModelHeightOverride(
+                datasheet_id=RHINO,
+                model_name="Chaos Rhino",
+                height=hull["armed_height_mm"],
+                height_units=GeometrySourceUnits.MILLIMETERS,
+                height_source_id=height_evidence.source_id,
+                height_document_reference=GEOMETRY_PATH.relative_to(ROOT).as_posix(),
+                reviewer_status=status,
+                evidence_kind=height_evidence.evidence_kind,
+            ),
+        ),
+    )
+    package = build_canonical_catalog_report(
+        package_id=INTAKE_ID,
+        catalog_version=INTAKE_VERSION,
+        source_artifacts=rows,
+        geometry_overrides=(rhino_geometry,),
+    ).require_success()
+    catalog = _september_datasheet_updates(package.army_catalog)
+    (faction,) = catalog.factions
+    detachment_ids = set(roster.detachment_selection.detachment_ids)
+    pack = world_eaters_faction_pack_2026_09
+    # The shared activation inventory also contains the superseded Vessels and
+    # legacy Berzerker Warband timings. Only admit independently pinned rules.
+    adopted_stratagem_ids = {
+        pack.BERZERKER_WARBAND_ID: (),
+        pack.VESSELS_OF_WRATH_ID: (pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,),
+    }
+    stratagems = (
+        StratagemDefinition(
+            stratagem_id=pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
+            name="Aspire to Infamy",
+            source_id=pack.ASPIRE_TO_INFAMY_SOURCE_ID,
+            command_point_cost=pack.ASPIRE_TO_INFAMY_CP,
+            timing_tags=("fight",),
+        ),
+    )
+    detachments = tuple(
+        DetachmentDefinition(
+            canonical_detachment_id=row.detachment_id,
+            detachment_id=row.detachment_id,
+            name=row.name,
+            faction_id=roster.faction_id,
+            detachment_point_cost=row.detachment_point_cost,
+            unit_datasheet_ids=retained_source_rows.datasheet_ids,
+            force_disposition_ids=(row.force_disposition_id,),
+            rule_source_ids=row.source_ids,
+            stratagem_ids=adopted_stratagem_ids[row.detachment_id],
+            source_ids=row.source_ids,
+        )
+        for row in faction_detachments_2026_27.detachment_rows()
+        if row.faction_id == roster.faction_id and row.detachment_id in detachment_ids
+    )
+    catalog = catalog_with_mfm_points(
+        catalog=replace(
+            catalog,
+            factions=(replace(faction, faction_id=roster.faction_id),),
+            detachments=detachments,
+            stratagems=(*catalog.stratagems, *stratagems),
+        ),
+        faction_id=roster.faction_id,
+        source_package=mfm_2026_10.source_package(),
+    )
+    return replace(
+        package,
+        army_catalog=catalog,
+        source_artifacts=(
+            *package.source_artifacts,
+            SourceArtifactHash(
+                artifact_name=FACTION_PACK_ARTIFACT_NAME,
+                artifact_hash=FACTION_PACK_SHA256,
+            ),
+            SourceArtifactHash(
+                artifact_name=GEOMETRY_PATH.name,
+                artifact_hash=sha256(raw).hexdigest(),
+            ),
+        ),
+    )
+
+
+def _september_datasheet_updates(catalog: ArmyCatalog) -> ArmyCatalog:
+    """Replace the retained rows explicitly superseded by the September pack."""
+    source = world_eaters_faction_pack_2026_09.SOURCE_PACKAGE_ID
+    frame_source = f"{source}:p8:chaos-rhino:frame"
+    toughness_source = f"{source}:p7:datasheet-toughness"
+    weapon_sources = {
+        f"{RHINO}:combi-bolter": f"{source}:p7:combi-weapons",
+        f"{RHINO}:combi-weapon": f"{source}:p7:combi-weapons",
+        f"{BERZERKERS}:bolt-pistol": f"{source}:p7:bolt-pistol",
+        f"{INVOCATUS}:bolt-pistol": f"{source}:p7:bolt-pistol",
+        f"{BERZERKERS}:chainblade": f"{source}:p7:chainblade",
+    }
+    armor_penetration_unchanged = {f"{BERZERKERS}:chainblade"}
+    pack = world_eaters_faction_pack_2026_09
+    compiled_updates = {
+        pack.FIRE_RIDERS_ABILITY_ID: pack.fire_riders_rule_ir(),
+        pack.BLOODY_STAMPEDE_ABILITY_ID: pack.bloody_stampede_rule_ir(),
+        "000004103:lord-of-the-eightbound": pack.lord_of_the_eightbound_rule_ir(),
+        "000002630:beacons-of-rage-aura": pack.beacons_of_rage_rule_ir(),
+        "000002622:legendary-killer": pack.legendary_killer_rule_ir(),
+        "000002638:furious-onslaught": pack.furious_onslaught_rule_ir(),
+        f"{BERZERKERS}:blood-surge": pack.blood_surge_rule_ir(),
+        "000004076:loping-speed": pack.loping_speed_rule_ir(),
+        "000002631:rend-and-tear": pack.rend_and_tear_rule_ir(),
+    }
+    updates = {
+        f"{RHINO}:meet-any-challenge": (
+            7,
+            "In your opponent's Movement phase, eligible enemy setup or completion of a "
+            "Normal, Advance or Fall Back move within 8 inches allows embarked units to disembark.",
+        ),
+    }
+    wrathful_modes = world_eaters_faction_pack_2026_09.WRATHFUL_PRESENCE_MODES
+    descriptor_updates = {
+        pack.THE_BETRAYER_ABILITY_ID: (
+            pack.THE_BETRAYER_SOURCE_ID,
+            "At the end of your Charge phase, if this unit is on the battlefield, "
+            "unengaged and contains a Bodyguard model, make a Leadership roll. On failure, "
+            "one Bodyguard model is destroyed.",
+        ),
+        pack.RAGE_ETERNAL_ABILITY_ID: (
+            pack.RAGE_ETERNAL_SOURCE_ID,
+            "In your Command phase, this model can return one destroyed Bodyguard "
+            "to the unit it is leading.",
+        ),
+        world_eaters_faction_pack_2026_09.WRATHFUL_PRESENCE_ABILITY_ID: (
+            world_eaters_faction_pack_2026_09.WRATHFUL_PRESENCE_SOURCE_ID,
+            "At the start of each battle round, choose one Wrathful Presence ability "
+            "for this model until the start of the next round.",
+        ),
+        **{
+            f"000002621:{key}": (mode.source_id, mode.description)
+            for key, mode in wrathful_modes.items()
+        },
+    }
+    sheets: list[DatasheetDefinition] = []
+    for sheet in catalog.datasheets:
+        abilities: list[DatasheetAbilityDescriptor] = []
+        for ability in sheet.abilities:
+            update = updates.get(ability.ability_id)
+            compiled = compiled_updates.get(ability.ability_id)
+            if compiled is not None:
+                ability = replace(
+                    ability,
+                    source_id=compiled.source_id,
+                    effect_description=compiled.normalized_text,
+                    support=CatalogAbilitySupport.GENERIC_RULE_IR,
+                    rule_ir_payload=cast(CatalogJsonObject, compiled.to_payload()),
+                    rule_ir_diagnostics=(),
+                )
+            elif ability.ability_id == world_eaters_faction_pack_2026_09.REBORN_IN_BLOOD_ABILITY_ID:
+                ability = replace(
+                    ability,
+                    source_id=world_eaters_faction_pack_2026_09.REBORN_IN_BLOOD_SOURCE_ID,
+                    effect_description=(
+                        "At the start of the battle round while destroyed, use three sixes "
+                        "from your Blessings roll instead of activating any Blessings. "
+                        "Return with 8 wounds via Deep Strike in your next Reinforcements step."
+                    ),
+                    support=CatalogAbilitySupport.DESCRIPTOR_ONLY,
+                    rule_ir_payload=None,
+                    rule_ir_diagnostics=(),
+                )
+            elif ability.ability_id in descriptor_updates:
+                source_id, description = descriptor_updates[ability.ability_id]
+                ability = replace(
+                    ability,
+                    source_id=source_id,
+                    effect_description=description,
+                    support=CatalogAbilitySupport.DESCRIPTOR_ONLY,
+                    rule_ir_payload=None,
+                    rule_ir_diagnostics=(),
+                )
+            elif update is not None:
+                page, description = update
+                ability = replace(
+                    ability,
+                    source_id=f"{source}:p{page}:{ability.ability_id}",
+                    effect_description=description,
+                    support=CatalogAbilitySupport.UNSUPPORTED,
+                    rule_ir_payload=None,
+                    rule_ir_diagnostics=(),
+                )
+            abilities.append(ability)
+        if sheet.datasheet_id == BERZERKERS:
+            rule_ir = world_eaters_faction_pack_2026_09.murderous_charge_rule_ir()
+            abilities.append(
+                DatasheetAbilityDescriptor(
+                    ability_id=f"{BERZERKERS}:murderous-charge",
+                    name="Murderous Charge",
+                    source_id=rule_ir.source_id,
+                    support=CatalogAbilitySupport.GENERIC_RULE_IR,
+                    source_kind=CatalogAbilitySourceKind.DATASHEET,
+                    effect_description=rule_ir.normalized_text,
+                    rule_ir_payload=cast(CatalogJsonObject, rule_ir.to_payload()),
+                )
+            )
+        if sheet.datasheet_id in {BERZERKERS, KHARN}:
+            sheet = replace(
+                sheet,
+                model_profiles=tuple(
+                    replace(
+                        profile,
+                        characteristics=tuple(
+                            CharacteristicValue.from_raw(Characteristic.TOUGHNESS, 5)
+                            if value.characteristic is Characteristic.TOUGHNESS
+                            else value
+                            for value in profile.characteristics
+                        ),
+                        source_ids=(*profile.source_ids, toughness_source),
+                    )
+                    for profile in sheet.model_profiles
+                ),
+            )
+        if sheet.datasheet_id == RHINO:
+            sheet = replace(
+                sheet,
+                keywords=replace(sheet.keywords, keywords=(*sheet.keywords.keywords, "FRAME")),
+                source_ids=(*sheet.source_ids, frame_source),
+            )
+        sheets.append(
+            replace(sheet, abilities=tuple(abilities), source_ids=(*sheet.source_ids, source))
+        )
+    return replace(
+        catalog,
+        datasheets=tuple(sheets),
+        model_keyword_assignments=tuple(
+            replace(
+                row,
+                keywords=(*row.keywords, "FRAME"),
+                source_ids=(*row.source_ids, frame_source),
+            )
+            if row.datasheet_id == RHINO
+            else row
+            for row in catalog.model_keyword_assignments
+        ),
+        wargear=tuple(
+            replace(
+                gear,
+                weapon_profiles=tuple(
+                    replace(
+                        profile,
+                        strength=CharacteristicValue.from_raw(Characteristic.STRENGTH, 5),
+                        armor_penetration=(
+                            profile.armor_penetration
+                            if gear.wargear_id in armor_penetration_unchanged
+                            else CharacteristicValue.from_raw(Characteristic.ARMOR_PENETRATION, -1)
+                        ),
+                        source_ids=(*profile.source_ids, weapon_sources[gear.wargear_id]),
+                    )
+                    for profile in gear.weapon_profiles
+                ),
+                source_ids=(*gear.source_ids, weapon_sources[gear.wargear_id]),
+            )
+            if gear.wargear_id in weapon_sources
+            else gear
+            for gear in catalog.wargear
+        ),
+        source_ids=(*catalog.source_ids, source),
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    roster = load_player_army_list(ROSTER_PATH)
+    package = build_catalog_package(roster, retained_source_rows(roster))
+    args.output.write_bytes(package.to_json_bytes())
+    print(f"{package.package_hash()}  {args.output}")
+
+
+if __name__ == "__main__":
+    main()

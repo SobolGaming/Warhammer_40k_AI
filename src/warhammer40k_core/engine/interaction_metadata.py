@@ -210,6 +210,10 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
             InteractionKind.ENTITY_SELECTION,
             ("model",),
         ),
+        "select_reactive_transport_disembark": InteractionSpec(
+            InteractionKind.ENTITY_SELECTION,
+            ("unit",),
+        ),
         "select_deployment_unit": InteractionSpec(
             InteractionKind.ENTITY_SELECTION,
             ("unit",),

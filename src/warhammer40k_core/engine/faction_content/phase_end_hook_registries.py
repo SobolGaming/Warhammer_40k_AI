@@ -33,8 +33,11 @@ def phase_end_registry(
         catalog_return_on_death_phase_end_hook_bindings,
     )
 
+    from .warhammer_40000_11th.world_eaters import the_betrayer
+
     return TurnEndHookRegistry.from_bindings(
         (
+            *the_betrayer.bindings(validated_armies, ability_indexes_by_player_id),
             *catalog_return_on_death_phase_end_hook_bindings(
                 ability_indexes_by_player_id=ability_indexes_by_player_id,
                 armies=validated_armies,

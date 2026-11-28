@@ -40,6 +40,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.phases.movement_rules_unit_disembark import (
         RulesUnitCombatDisembarkResolution,
     )
+    from warhammer40k_core.engine.transport_disembark_state import DisembarkedUnitStatePayload
 
 COMBAT_DISEMBARK_BATTLE_SHOCK_EVENT = "combat_disembark_battle_shock_applied"
 COMBAT_DISEMBARK_SOURCE_RULE_ID = "core_rules_combat_disembark"
@@ -119,6 +120,10 @@ def replay_combat_disembark_battle_shock(
         request_id=cast(str, expected_base["request_id"]),
         result_id=cast(str, expected_base["result_id"]),
     )
+    from warhammer40k_core.engine.phases.movement_rules_unit_disembark import (
+        REACTIVE_DISEMBARK_AUTHORITY_KEY,
+    )
+
     proposal = MovementProposalRequest.from_decision_request_payload(record.request.payload)
     submitted = PlacementProposalPayload.from_payload(
         cast(PlacementProposalPayloadPayload, _object(record.result.payload))
@@ -134,6 +139,8 @@ def replay_combat_disembark_battle_shock(
         or proposal.game_id != expected_base["game_id"]
         or proposal.battle_round != expected_base["battle_round"]
         or proposal.phase != BattlePhase.MOVEMENT.value
+        or (proposal.context or {}).get(REACTIVE_DISEMBARK_AUTHORITY_KEY)
+        != _object(source.payload).get(REACTIVE_DISEMBARK_AUTHORITY_KEY)
         or submitted.transport_unit_instance_id != placement.selection.transport_unit_instance_id
         or submitted.resolved_rules_unit_placement().model_placements
         != placement.selection.attempted_placement.model_placements
@@ -225,6 +232,11 @@ def _setup_source(
 ) -> tuple[int, EventRecord]:
     disembark = _combat_disembark(hazard)
     placement = disembark.placement
+    expected_state = (
+        None
+        if placement.disembarked_unit_state is None
+        else placement.disembarked_unit_state.to_payload()
+    )
     matches = tuple(
         (index, event)
         for index, event in enumerate(events[:hazard_index])
@@ -233,12 +245,7 @@ def _setup_source(
         and event.payload.get("unit_instance_id") == disembark.unit_instance_id
         and event.payload.get("battle_round") == disembark.battle_round
         and event.payload.get("disembark_mode") == DisembarkModeKind.COMBAT_DISEMBARK.value
-        and event.payload.get("disembarked_unit_state")
-        == (
-            None
-            if placement.disembarked_unit_state is None
-            else placement.disembarked_unit_state.to_payload()
-        )
+        and _matches_disembark_turn(event.payload, expected_state)
         and event.payload.get("transition_batch")
         == (None if placement.transition_batch is None else placement.transition_batch.to_payload())
         and event.payload.get("updated_cargo_state")
@@ -253,11 +260,31 @@ def _setup_source(
     return matches[0]
 
 
+def _matches_disembark_turn(
+    payload: dict[str, JsonValue], expected: DisembarkedUnitStatePayload | None
+) -> bool:
+    from warhammer40k_core.engine.phases.movement_rules_unit_disembark import (
+        REACTIVE_DISEMBARK_AUTHORITY_KEY,
+    )
+
+    if expected is not None and isinstance(payload.get(REACTIVE_DISEMBARK_AUTHORITY_KEY), dict):
+        active_player = payload.get("active_player_id")
+        if type(active_player) is not str:
+            return False
+        expected = {**expected, "turn_player_id": active_player}
+    return payload.get("disembarked_unit_state") == expected
+
+
 def _occurrence_payload(
     state: GameState, hazard: EventRecord, source: EventRecord
 ) -> dict[str, JsonValue]:
+    from warhammer40k_core.engine.phases.movement_rules_unit_disembark import (
+        REACTIVE_DISEMBARK_AUTHORITY_KEY,
+    )
+
     payload = _object(source.payload)
     disembarked = _object(payload.get("disembarked_unit_state"))
+    is_reactive = isinstance(payload.get(REACTIVE_DISEMBARK_AUTHORITY_KEY), dict)
     if (
         payload.get("game_id") != state.game_id
         or disembarked.get("source_rule_id") != COMBAT_DISEMBARK_SOURCE_RULE_ID
@@ -267,7 +294,8 @@ def _occurrence_payload(
         or payload.get("unit_instance_id") != disembarked.get("unit_instance_id")
         or payload.get("transport_unit_instance_id")
         != disembarked.get("transport_unit_instance_id")
-        or payload.get("active_player_id") != disembarked.get("player_id")
+        or payload.get("active_player_id") != disembarked.get("turn_player_id")
+        or is_reactive != (disembarked.get("turn_player_id") != disembarked.get("player_id"))
     ):
         raise GameLifecycleError("Combat Battle-shock source rule or occurrence drift.")
     for key in ("request_id", "result_id"):

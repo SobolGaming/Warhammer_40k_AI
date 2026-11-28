@@ -43,7 +43,10 @@ def command_start(
     ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
     armies: tuple[ArmyDefinition, ...],
 ) -> tuple[CommandPhaseStartHookBinding, ...]:
+    from .warhammer_40000_11th.world_eaters import rage_eternal
+
     return (
+        *rage_eternal.bindings(armies),
         *catalog_poisoned_command_start_bindings(
             ability_indexes_by_player_id=ability_indexes_by_player_id,
         ),

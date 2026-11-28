@@ -254,6 +254,12 @@ class CatalogUnitMoveCompletedMortalWoundsRuntime:
                     target_player_id=option.target_player_id,
                     rolling_player_id=context.triggering_player_id,
                     trigger_event_id=context.trigger_event_id,
+                    source_rules_unit_instance_id=(
+                        group.source_rules_unit_instance_id
+                        if group.engagement_range_source_model_id is not None
+                        else None
+                    ),
+                    source_model_instance_id=group.engagement_range_source_model_id,
                     roll_threshold=group.roll_threshold,
                     mortal_wounds_expression=group.mortal_wounds_expression,
                     maximum_total_mortal_wounds=group.maximum_mortal_wounds,
@@ -616,6 +622,9 @@ def _catalog_unit_move_completed_mortal_wounds_target_drift_reason(
     )
     if source_rules_unit.owner_player_id != actor_id:
         return "source_rules_unit_owner_drift"
+    source_model_id = result_payload.get("engagement_range_source_model_id")
+    if source_model_id is not None and type(source_model_id) is not str:
+        return "source_model_drift"
     if not _catalog._unit_move_completed_mortal_wounds_target_is_eligible(
         state=state,
         ruleset_descriptor=ruleset_descriptor,
@@ -626,6 +635,7 @@ def _catalog_unit_move_completed_mortal_wounds_target_drift_reason(
             result_payload, key="target_range_inches"
         ),
         target_requires_visibility=result_payload.get("target_requires_visibility") is True,
+        source_model_id=source_model_id,
     ):
         return "target_drift"
     return None

@@ -5,6 +5,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 from typing import Protocol
 
+from warhammer40k_core.rules.wahapedia_bridge_defaults import ModelHeightOverride
 from warhammer40k_core.rules.wahapedia_invulnerable_save_bridge import (
     ConditionalInvulnerableSaveBridge,
     conditional_invulnerable_save_bridge_for_model_row,
@@ -129,3 +130,23 @@ def _name_key(value: str, *, error_type: type[ValueError]) -> str:
     if not slug:
         raise error_type("Could not derive a stable slug.")
     return slug
+
+
+def bridge_height_fields(
+    height: ModelHeightOverride | None,
+    *,
+    report_missing_height: bool,
+    error_type: type[ValueError],
+) -> dict[str, str]:
+    if height is None:
+        if not report_missing_height:
+            raise error_type("Representative model height override is required.")
+        return {}
+    return {
+        "height": str(height.height),
+        "height_units": height.height_units.value,
+        "height_source_id": height.height_source_id,
+        "height_document_reference": height.height_document_reference,
+        "height_reviewer_status": height.reviewer_status.value,
+        "height_evidence_kind": height.evidence_kind.value,
+    }

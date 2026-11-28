@@ -229,6 +229,16 @@ def validate_charge_contact_permissions(
             unit_instance_id=cast(str, payload["unit_instance_id"]),
         ),
     )
+    from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+    from warhammer40k_core.engine.rules_units import rules_unit_view_from_armies
+    from warhammer40k_core.engine.while_leading_rule_effects import leading_movement_permissions
+
+    applicable += leading_movement_permissions(
+        rules_unit_view_from_armies(
+            armies=armies, unit_instance_id=cast(str, payload["unit_instance_id"])
+        ),
+        phase=BattlePhaseKind.CHARGE,
+    )
     indexes = runtime_content_bundle.ability_indexes_by_player_id
     ability_index = indexes[owner] if owner in indexes else AbilityCatalogIndex.from_records(())
     budget = context.movement_distance_budget_inches

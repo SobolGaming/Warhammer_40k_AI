@@ -178,11 +178,11 @@ def _reserve_placement_kinds_for_unit(
     reserve_state: ReserveState,
     unit: RulesUnitView,
 ) -> tuple[BattlefieldPlacementKind, ...]:
+    from warhammer40k_core.engine.while_leading_rule_effects import rules_unit_has_deep_strike
+
     return placement_kinds_for_reserve_state(
         reserve_state,
-        all_components_have_deep_strike=all(
-            _unit_has_deep_strike_keyword(component.unit) for component in unit.living_components
-        ),
+        all_components_have_deep_strike=rules_unit_has_deep_strike(unit),
     )
 
 

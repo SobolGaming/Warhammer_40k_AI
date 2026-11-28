@@ -159,3 +159,10 @@ def bridge_columns_for_table(
     if columns is None:
         raise error_type("Unsupported bridge output table.")
     return columns
+
+
+def with_optional_bridge_columns(
+    columns: tuple[str, ...], rows: list[dict[str, str]]
+) -> tuple[str, ...]:
+    optional = ("model_keyword_assignments", "selection_group_max")
+    return (*columns, *(column for column in optional if any(column in row for row in rows)))

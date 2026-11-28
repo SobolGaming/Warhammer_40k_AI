@@ -1,0 +1,293 @@
+{
+  "schema": "berzerkers-development-geometry-v1",
+  "reviewer_status": "provisional_estimate",
+  "official_bases": {
+    "document": "Warhammer Event Companion, p. 93",
+    "url": "https://assets.warhammer-community.com/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf"
+  },
+  "method": "Read the longest visible horizontal span across the lower base rim in a kit photo. Divide the vertical span from the base bottom to the highest visible point by that span and multiply by the published base diameter or the nearly side-on oval long axis. Pixel spans are approximate and camera elevation changes apparent height. The photo samples represent sculpts and representative loadouts, including pose and decoration differences. Values support local development only.",
+  "photos": {
+    "invocatus": {
+      "url": "https://assets.warhammer-community.com/articles/82894d61-f0b8-45e7-af68-d17435a7f073/rg2wspac7zdfpftv.jpg",
+      "sha256": "be1b725b675e9a8e10912716a7fc694a0e96640d7c9a98c3b2f3c1dfb3b25fb5",
+      "calibration_image_size_px": [
+        878,
+        650
+      ]
+    },
+    "eightbound": {
+      "url": "https://assets.warhammer-community.com/articles/82894d61-f0b8-45e7-af68-d17435a7f073/ou2ocdku9qc557kr.jpg",
+      "sha256": "2ed1c7837cd2009c4794e7ae586c50a63d7d49280f6790a7c0646c2d74852b2a",
+      "calibration_image_size_px": [
+        663,
+        650
+      ]
+    },
+    "berzerkers": {
+      "url": "https://assets.warhammer-community.com/articles/82894d61-f0b8-45e7-af68-d17435a7f073/mukwgywcpzm4eemu.jpg",
+      "sha256": "981896bd072c7e57797bc4f8aefdf92b335e07fab024efda8c786bffe6c3f097",
+      "calibration_image_size_px": [
+        663,
+        650
+      ]
+    },
+    "jakhals": {
+      "url": "https://assets.warhammer-community.com/articles/82894d61-f0b8-45e7-af68-d17435a7f073/sgh4esngmfqrtz6f.jpg",
+      "sha256": "f0a2681e1064625645162db138a677ac4614aad45b53079a9952612fa72d75e8",
+      "calibration_image_size_px": [
+        663,
+        650
+      ]
+    },
+    "goremongers": {
+      "url": "https://assets.warhammer-community.com/img/preorders-jun14-kt_05-goremongers-kmtuuxcvhn.jpg?format=jpeg&width=1600",
+      "sha256": "fcb4aab16b0e61faf6802caa111d4984de07fc443eb7247be81adbb57f11df6f",
+      "calibration_image_size_px": [
+        564,
+        650
+      ]
+    },
+    "kharn": {
+      "url": "https://www.doligames.com/1325-large_default/kharn-the-betrayer.jpg",
+      "sha256": "eca71535f54533e9c632aff9d71388f8e9ada7da8c19a8cf89ec0512ee916b1a",
+      "calibration_image_size_px": [
+        650,
+        650
+      ]
+    },
+    "slaughterbound": {
+      "url": "https://wh40k.lexicanum.com/mediawiki/images/7/7b/Slaughterbound.jpg",
+      "sha256": "40533ad048236998ac9b8e14ecc5f07401b8e1c6fe7dd25f2cd5df6dbce6c64f",
+      "calibration_image_size_px": [
+        650,
+        650
+      ]
+    },
+    "rhino-havoc": {
+      "url": "https://pairodicegamez.com/cdn/shop/files/99120102092_CSMRhino03.jpg?v=1720844128&width=1445",
+      "sha256": "1ea2c5a26bfc734b7ff9fa6b12b621390d101d8c888ade2aba71390e1fdcc93e",
+      "calibration_image_size_px": [
+        629,
+        650
+      ]
+    }
+  },
+  "owner_measurements": {
+    "angron": "https://www.reddit.com/r/WorldEaters40k/comments/1upur4g/what_are_the_overall_dimensions_for_angron_not/",
+    "forgefiend": "https://www.reddit.com/r/Chaos40k/comments/1aoit3d/vindicator_size_compare_to_forgefiend/",
+    "rhino": "https://www.reddit.com/r/Chaos40k/comments/1kbjkch/rhino_measurements/",
+    "rhino-cross-check": "https://www.warhammer-forum.com/topic/260702-rumeurs-et-nouveaut%C3%A9s-horus-heresy/page/64/"
+  },
+  "heights": [
+    {
+      "model_profile_id": "000002621:angron-epic-hero",
+      "model_name": "Angron - EPIC HERO",
+      "height_mm": 175,
+      "reported_range_mm": [
+        175,
+        178
+      ],
+      "source": "angron",
+      "evidence_kind": "crowd_sourced_measurement"
+    },
+    {
+      "model_profile_id": "000002622:kharn-the-betrayer-epic-hero",
+      "model_name": "Khârn the Betrayer - EPIC HERO",
+      "height_mm": 52,
+      "source": "kharn",
+      "round_diameter_or_oval_long_axis_mm": 40,
+      "observed_base_span_px": 324,
+      "observed_base_to_top_px": 421,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": ""
+    },
+    {
+      "model_profile_id": "000002623:lord-invocatus-epic-hero",
+      "model_name": "Lord Invocatus - EPIC HERO",
+      "height_mm": 103,
+      "source": "invocatus",
+      "round_diameter_or_oval_long_axis_mm": 90,
+      "observed_base_span_px": 452,
+      "observed_base_to_top_px": 517,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Right side of photo, with Coward's Bane. Perspective primarily affects the long-axis scale."
+    },
+    {
+      "model_profile_id": "000002627:khorne-berzerker-champion",
+      "model_name": "Khorne Berzerker Champion",
+      "height_mm": 53,
+      "source": "berzerkers",
+      "round_diameter_or_oval_long_axis_mm": 32,
+      "observed_base_span_px": 124,
+      "observed_base_to_top_px": 202,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Lower center command sculpt gives a representative height. Weapon poses differ."
+    },
+    {
+      "model_profile_id": "000002627:khorne-berzerkers",
+      "model_name": "Khorne Berzerkers",
+      "height_mm": 56,
+      "source": "berzerkers",
+      "round_diameter_or_oval_long_axis_mm": 32,
+      "observed_base_span_px": 120,
+      "observed_base_to_top_px": 210,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Outer lower regular sculpts. The icon pose at upper right is approximately 67 mm on its own scale. The shared regular profile uses 56 mm."
+    },
+    {
+      "model_profile_id": "000002628:jakhal-pack-leader",
+      "model_name": "Jakhal Pack Leader",
+      "height_mm": 54,
+      "source": "jakhals",
+      "round_diameter_or_oval_long_axis_mm": 28.5,
+      "observed_base_span_px": 132,
+      "observed_base_to_top_px": 250,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Front-left crest and raised weapon pose."
+    },
+    {
+      "model_profile_id": "000002628:dishonoured",
+      "model_name": "Dishonoured",
+      "height_mm": 55,
+      "source": "jakhals",
+      "round_diameter_or_oval_long_axis_mm": 40,
+      "observed_base_span_px": 184,
+      "observed_base_to_top_px": 252,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Front center. Paired chain weapons."
+    },
+    {
+      "model_profile_id": "000002628:jakhals",
+      "model_name": "Jakhals",
+      "height_mm": 50,
+      "source": "jakhals",
+      "round_diameter_or_oval_long_axis_mm": 28.5,
+      "observed_base_span_px": 102,
+      "observed_base_to_top_px": 184,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Upper-left representative. Sample upper-right is about 36 mm. The shared profile does not individually model the mauler or Icon silhouette."
+    },
+    {
+      "model_profile_id": "000002630:eightbound-champion",
+      "model_name": "Eightbound Champion",
+      "height_mm": 67,
+      "source": "eightbound",
+      "round_diameter_or_oval_long_axis_mm": 40,
+      "observed_base_span_px": 150,
+      "observed_base_to_top_px": 241,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Upper-center champion comparison with extended weapon."
+    },
+    {
+      "model_profile_id": "000002630:eightbound",
+      "model_name": "Eightbound",
+      "height_mm": 60,
+      "source": "eightbound",
+      "round_diameter_or_oval_long_axis_mm": 40,
+      "observed_base_span_px": 153,
+      "observed_base_to_top_px": 230,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Upper-rank outer sculpts give approximately 60 mm."
+    },
+    {
+      "model_profile_id": "000002631:exalted-eightbound-champion",
+      "model_name": "Exalted Eightbound Champion",
+      "height_mm": 60,
+      "source": "eightbound",
+      "round_diameter_or_oval_long_axis_mm": 40,
+      "observed_base_span_px": 155,
+      "observed_base_to_top_px": 240,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Lower-rank center command sculpt proxy."
+    },
+    {
+      "model_profile_id": "000002631:exalted-eightbound",
+      "model_name": "Exalted Eightbound",
+      "height_mm": 62,
+      "source": "eightbound",
+      "round_diameter_or_oval_long_axis_mm": 40,
+      "observed_base_span_px": 160,
+      "observed_base_to_top_px": 246,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Lower-rank outer sculpts. Weapons and backpack ornaments vary."
+    },
+    {
+      "model_profile_id": "000002638:forgefiend",
+      "model_name": "Forgefiend",
+      "height_mm": 95,
+      "reported_range_mm": [
+        90,
+        100
+      ],
+      "source": "forgefiend",
+      "evidence_kind": "crowd_sourced_measurement"
+    },
+    {
+      "model_profile_id": "000004076:blood-herald",
+      "model_name": "Blood Herald",
+      "height_mm": 63,
+      "source": "goremongers",
+      "round_diameter_or_oval_long_axis_mm": 32,
+      "observed_base_span_px": 141,
+      "observed_base_to_top_px": 280,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Foreground left, based pose with raised weapon."
+    },
+    {
+      "model_profile_id": "000004076:goremongers",
+      "model_name": "Goremongers",
+      "height_mm": 50,
+      "source": "goremongers",
+      "round_diameter_or_oval_long_axis_mm": 32,
+      "observed_base_span_px": 143,
+      "observed_base_to_top_px": 226,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Stock group shows more than one pose. Foreground right provides a representative pose. Raised blades can be taller."
+    },
+    {
+      "model_profile_id": "000004103:slaughterbound",
+      "model_name": "Slaughterbound",
+      "height_mm": 67,
+      "source": "slaughterbound",
+      "round_diameter_or_oval_long_axis_mm": 50,
+      "observed_base_span_px": 446,
+      "observed_base_to_top_px": 593,
+      "evidence_kind": "unverified_estimate",
+      "variant_note": "Promotional build has an overhead trophy rack. The kit also has a variant without it."
+    }
+  ],
+  "hull": {
+    "model_profile_id": "000002640:chaos-rhino",
+    "kit": "Games Workshop Chaos Rhino, 43-11, 5011921178216",
+    "footprint_kind": "rectangular",
+    "length_mm": 115,
+    "width_mm": 75,
+    "bare_chassis_height_mm": 50,
+    "armed_height_mm": 70,
+    "armed_height_range_mm": [
+      60,
+      80
+    ],
+    "footprint_evidence_kind": "crowd_sourced_measurement",
+    "height_evidence_kind": "unverified_estimate",
+    "reference_approximation": "Warhammer_40k_AI legacy data/model_geometry_overrides.json labels 000002640 rhino_chassis, with a 115 × 75 × 50 mm community-derived chassis approximation.",
+    "armed_height_method": "In the front inset of the Rhino stock photo the roof-to-ground span is approximately 138 px, and the Havoc launcher top to ground is 189 px. Applying 189/138 to the legacy 50 mm bare-chassis height gives about 68.5 mm. Round to 70 mm for the pictured raised launcher.",
+    "missing_measurement": "Top and side measurements for the assembled combi-bolter, combi-weapon and Havoc launcher build. Establish track and sloped hull outline and z heights, launcher and pintle orientation, and any intended protrusions. A centered rectangle overfills cut corners and omits extensions outside the chassis.",
+    "sources": [
+      "rhino",
+      "rhino-cross-check",
+      "rhino-havoc"
+    ]
+  },
+  "cross_checks": {
+    "eightbound": {
+      "kit_source": "https://www.warhammer-community.com/en-gb/articles/44AX8eJU/the-eightbound-are-an-unholy-apex-amalgam-of-daemon-and-world-eater/",
+      "measurement_url": "https://www.reddit.com/r/WorldEaters40k/comments/1aw6cas/eightbound_hieght/",
+      "note": "Owner reports approximately 40 mm to head and 55–60 mm to backpack spikes, both from the top of the base. This broadly supports the variant photo estimates without establishing tabletop height for each pose."
+    },
+    "invocatus": {
+      "url": "https://www.adeptusars.com/miniatures/lord-invocatus",
+      "note": "An 80 mm listing without reference point or method. The official image and published 90 mm base major axis give the development ratio of 103 mm. The difference remains unverified and the pose should be measured from the tabletop."
+    }
+  }
+}

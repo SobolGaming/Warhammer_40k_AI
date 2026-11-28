@@ -97,6 +97,12 @@ _DEFAULT_BATTLE_SHOCK_REASON: BattleShockTestReason = cast(
 )
 
 
+def is_active_player_movement(state: GameState, player_id: str) -> bool:
+    return (
+        state.current_battle_phase is BattlePhase.MOVEMENT and state.active_player_id == player_id
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class UnitMoveCompletedContext:
     state: GameState
@@ -164,6 +170,28 @@ class UnitMoveCompletedContext:
 
 
 @dataclass(frozen=True, slots=True)
+class MoveCompletedDamageTiers:
+    """Damage expressions in ascending order for the successful D6 results."""
+
+    expressions: tuple[DiceExpression | int, ...]
+
+    def __post_init__(self) -> None:
+        if type(self.expressions) is not tuple or not 1 <= len(self.expressions) <= 5:
+            raise GameLifecycleError("Move-completed damage tiers require one outcome per success.")
+        if any(
+            type(value) not in {DiceExpression, int} or (type(value) is int and value <= 0)
+            for value in self.expressions
+        ):
+            raise GameLifecycleError("Move-completed damage tiers require positive expressions.")
+
+    def expression_for_success(self, roll: int) -> DiceExpression | int:
+        index = roll - (7 - len(self.expressions))
+        if not 0 <= index < len(self.expressions):
+            raise GameLifecycleError("Move-completed damage tier requires a successful D6 result.")
+        return self.expressions[index]
+
+
+@dataclass(frozen=True, slots=True)
 class UnitMoveCompletedMortalWoundEffect:
     hook_id: str
     source_id: str
@@ -173,10 +201,12 @@ class UnitMoveCompletedMortalWoundEffect:
     rolling_player_id: str
     trigger_event_id: str
     roll_threshold: int
-    mortal_wounds_expression: DiceExpression | int
+    mortal_wounds_expression: DiceExpression | int | MoveCompletedDamageTiers
     maximum_total_mortal_wounds: int | None = None
     mortal_wound_cap_group_id: str | None = None
     replay_payload: JsonValue = None
+    source_rules_unit_instance_id: str | None = None
+    source_model_instance_id: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -211,13 +241,18 @@ class UnitMoveCompletedMortalWoundEffect:
             "roll_threshold",
             _validate_d6_threshold("roll_threshold", self.roll_threshold),
         )
-        if type(self.mortal_wounds_expression) not in {DiceExpression, int} or (
-            type(self.mortal_wounds_expression) is int and self.mortal_wounds_expression <= 0
-        ):
+        if type(self.mortal_wounds_expression) not in {
+            DiceExpression,
+            int,
+            MoveCompletedDamageTiers,
+        } or (type(self.mortal_wounds_expression) is int and self.mortal_wounds_expression <= 0):
             raise GameLifecycleError(
-                "Unit move completed mortal wound effect requires DiceExpression or a positive "
-                "fixed integer."
+                "Unit move completed mortal wound effect requires positive damage expressions."
             )
+        if isinstance(self.mortal_wounds_expression, MoveCompletedDamageTiers) and (
+            self.roll_threshold != 7 - len(self.mortal_wounds_expression.expressions)
+        ):
+            raise GameLifecycleError("Move-completed damage tiers and trigger threshold differ.")
         if self.maximum_total_mortal_wounds is not None and (
             type(self.maximum_total_mortal_wounds) is not int
             or self.maximum_total_mortal_wounds <= 0
@@ -745,6 +780,10 @@ def resolve_mortal_wound_effect(
         return None
     damage_roll_payload: JsonValue = None
     mortal_wounds_expression = effect.mortal_wounds_expression
+    if isinstance(mortal_wounds_expression, MoveCompletedDamageTiers):
+        mortal_wounds_expression = mortal_wounds_expression.expression_for_success(
+            roll_state.current_total
+        )
     if isinstance(mortal_wounds_expression, int):
         mortal_wounds = mortal_wounds_expression
     else:
@@ -789,8 +828,8 @@ def resolve_mortal_wound_effect(
         destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
             state=state,
             destroying_player_id=effect.rolling_player_id,
-            source_rules_unit_instance_id=None,
-            source_model_instance_id=None,
+            source_rules_unit_instance_id=effect.source_rules_unit_instance_id,
+            source_model_instance_id=effect.source_model_instance_id,
             destruction_source_kind=DestructionSourceKind.ABILITY,
             action_phase=completed_phase,
             source_step="unit_move_completed_mortal_wounds",

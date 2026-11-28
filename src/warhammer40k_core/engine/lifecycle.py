@@ -269,6 +269,13 @@ from warhammer40k_core.engine.reaction_queue import (
     ReactionQueue,
     ReactionQueuePayload,
 )
+from warhammer40k_core.engine.reactive_transport_disembark import (
+    SELECT_REACTIVE_DISEMBARK,
+    apply_reactive_disembark_decision,
+    continue_reactive_disembark,
+    is_reactive_disembark_request,
+    validate_reactive_disembark_placement,
+)
 from warhammer40k_core.engine.reserve_declarations import (
     SELECT_RESERVE_DECLARATION_DECISION_TYPE,
     invalid_reserve_declaration_status,
@@ -370,6 +377,7 @@ _MOVEMENT_PROPOSAL_DECISION_TYPES = frozenset(
 )
 _MOVEMENT_DECISION_TYPES = frozenset(
     (
+        SELECT_REACTIVE_DISEMBARK,
         SELECT_MOVEMENT_UNIT_DECISION_TYPE,
         SELECT_MOVEMENT_ACTION_DECISION_TYPE,
         SELECT_ADVANCE_MOVE_GRANT_DECISION_TYPE,
@@ -1667,6 +1675,10 @@ class GameLifecycle:
             )
             if invalid_status is not None:
                 return invalid_status
+        elif is_reactive_disembark_request(request):
+            return validate_reactive_disembark_placement(
+                state=state, decisions=self.decision_controller, request=request, result=result
+            )
         elif is_setup_reactive_lifecycle_request(request):
             return invalid_setup_reactive_lifecycle_status(
                 state=state,
@@ -1756,6 +1768,16 @@ class GameLifecycle:
         )
         if reroll_status is not None:
             return reroll_status
+        if is_reactive_disembark_request(record.request):
+            reactive_status = apply_reactive_disembark_decision(
+                state=state,
+                decisions=self.decision_controller,
+                request=record.request,
+                result=result,
+            )
+            if reactive_status is not None:
+                return reactive_status
+            return self.advance_until_decision_or_terminal()
         setup_reactive_status = apply_setup_reactive_lifecycle_decision_if_applicable(
             state=state,
             config=self._require_config(),
@@ -2082,6 +2104,7 @@ class GameLifecycle:
             and source_context.get("source_kind") == TRANSPORT_HAZARD_MORTAL_WOUNDS_SOURCE_KIND
         ):
             from warhammer40k_core.engine.phases.movement_rules_unit_disembark import (
+                REACTIVE_DISEMBARK_AUTHORITY_KEY,
                 RULES_UNIT_COMBAT_DISEMBARK_PAYLOAD_KIND,
                 apply_rules_unit_combat_disembark_feel_no_pain_decision,
             )
@@ -2108,6 +2131,16 @@ class GameLifecycle:
                             "source_kind": TRANSPORT_HAZARD_MORTAL_WOUNDS_SOURCE_KIND,
                         },
                     )
+                reaction_authority = source_context.get(REACTIVE_DISEMBARK_AUTHORITY_KEY)
+                if reaction_authority is not None:
+                    reaction_status = continue_reactive_disembark(
+                        state=state,
+                        decisions=self.decision_controller,
+                        request=record.request,
+                        authority=reaction_authority,
+                    )
+                    if reaction_status is not None:
+                        return reaction_status
                 return self.advance_until_decision_or_terminal()
             resolves_reaction_frame = self._result_resolves_active_reaction_frame(result)
             transport_hazard_status = apply_transport_hazard_mortal_wound_feel_no_pain_decision(

@@ -8,13 +8,13 @@ from warhammer40k_core.engine.battle_round_hooks import (
     BattleRoundStartRequestContext,
 )
 from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 
 from . import army_rule as _rules
+from . import blessings_reroll, reborn_in_blood, wrathful_presence
 
 
 def candidates(context: BattleRoundStartRequestContext) -> tuple[TimingRuleCandidate, ...]:
@@ -31,10 +31,13 @@ def candidates(context: BattleRoundStartRequestContext) -> tuple[TimingRuleCandi
             activate=partial(request_for, context, player_id=army.player_id),
         )
         for army in _rules.world_eaters_armies(context.state)
-        if not _rules.blessings_selection_recorded_for_player(
-            context.state, player_id=army.player_id
+        if wrathful_presence.available_source(context.state, army=army) is not None
+        or (
+            not _rules.blessings_selection_recorded_for_player(
+                context.state, player_id=army.player_id
+            )
+            and _rules.round_selection_unit_ids(context.state, army=army)
         )
-        and _rules.eligible_blessings_unit_ids_for_army(army)
     )
 
 
@@ -46,26 +49,44 @@ def request_for(
     for army in _rules.world_eaters_armies(context.state):
         if army.player_id != player_id:
             continue
+        wrathful_source = wrathful_presence.available_source(context.state, army=army)
+        if wrathful_source is not None:
+            return wrathful_presence.mode_request(
+                context.state, army=army, unit=wrathful_source, hook_id=_rules.HOOK_ID
+            )
         if _rules.blessings_selection_recorded_for_player(context.state, player_id=army.player_id):
             continue
-        target_unit_ids = _rules.eligible_blessings_unit_ids_for_army(army)
+        target_unit_ids = _rules.round_selection_unit_ids(context.state, army=army)
         if not target_unit_ids:
             continue
         bloodshed_points = _rules.bloodshed_points_available(
             context.state, event_log=context.decisions.event_log, player_id=army.player_id
         )
         dice_count = _rules.BLESSINGS_DICE_COUNT + bloodshed_points
-        roll_state = DiceRollManager(
-            context.state.private_rng_seed, event_log=context.decisions.event_log
-        ).roll(
-            DiceRollSpec(
-                expression=DiceExpression(quantity=dice_count, sides=6),
-                reason="Blessings of Khorne roll",
-                roll_type="world_eaters_blessings_of_khorne",
-                actor_id=army.player_id,
-            )
+        roll_spec = DiceRollSpec(
+            expression=DiceExpression(quantity=dice_count, sides=6),
+            reason="Blessings of Khorne roll",
+            roll_type="world_eaters_blessings_of_khorne",
+            actor_id=army.player_id,
         )
+        roll_state = blessings_reroll.blessings_roll(context, roll_spec=roll_spec)
+        reroll_request = blessings_reroll.request(
+            context, roll_state=roll_state, hook_id=_rules.HOOK_ID
+        )
+        if reroll_request is not None:
+            return reroll_request
         dice_values = tuple(roll_state.current_values)
+        options = _rules.blessings_selection_options(
+            player_id=army.player_id,
+            battle_round=context.state.battle_round,
+            dice_values=dice_values,
+            bloodshed_points=bloodshed_points,
+        )
+        reborn = reborn_in_blood.selection_option(
+            state=context.state, army=army, dice_values=dice_values, no_blessing=options[0]
+        )
+        if reborn is not None:
+            options = (*options, reborn)
         return DecisionRequest(
             request_id=context.state.next_decision_request_id(),
             decision_type=SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
@@ -92,11 +113,6 @@ def request_for(
                     ],
                 }
             ),
-            options=_rules.blessings_selection_options(
-                player_id=army.player_id,
-                battle_round=context.state.battle_round,
-                dice_values=dice_values,
-                bloodshed_points=bloodshed_points,
-            ),
+            options=options,
         )
     return None

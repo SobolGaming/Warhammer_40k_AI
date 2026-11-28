@@ -40,6 +40,7 @@ class ShootingEndSurgeContext:
     reacting_player_id: str
     trigger_event_id: str
     hit_target_unit_instance_ids: tuple[str, ...]
+    casualty_target_unit_instance_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.game_state import GameState
@@ -78,6 +79,14 @@ class ShootingEndSurgeContext:
                 self.hit_target_unit_instance_ids,
             ),
         )
+        object.__setattr__(
+            self,
+            "casualty_target_unit_instance_ids",
+            _validate_identifier_tuple(
+                "casualty_target_unit_instance_ids",
+                self.casualty_target_unit_instance_ids,
+            ),
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,8 +99,11 @@ class ShootingEndSurgeGrant:
     replay_payload: JsonValue = None
     decision_effect_payload: JsonValue = None
     distance_reroll_permission: RerollPermission | None = None
+    independent_unit_reaction: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.independent_unit_reaction) is not bool:
+            raise GameLifecycleError("Shooting-end surge independence must be boolean.")
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
         object.__setattr__(
@@ -145,8 +157,11 @@ class ShootingEndSurgeHookBinding:
     hook_id: str
     source_id: str
     handler: ShootingEndSurgeHandler
+    requires_destroyed_model_evidence: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.requires_destroyed_model_evidence) is not bool:
+            raise GameLifecycleError("Shooting-end surge casualty requirement must be boolean.")
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
         if not callable(self.handler):

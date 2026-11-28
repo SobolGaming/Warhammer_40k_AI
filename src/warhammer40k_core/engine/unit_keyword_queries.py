@@ -22,6 +22,17 @@ def unit_has_keyword(unit: UnitInstance, keyword: str) -> bool:
     )
 
 
+def unit_has_faction_keyword(unit: UnitInstance, keyword: str) -> bool:
+    if type(unit) is not UnitInstance:
+        raise GameLifecycleError("unit faction keyword check requires a UnitInstance.")
+    return keyword_inventory_contains(
+        keywords=unit.faction_keywords,
+        keyword=keyword,
+        name_keywords=(),
+        normalizer=_canonical_keyword,
+    )
+
+
 def unit_has_roster_keyword(unit: UnitInstance, keyword: str) -> bool:
     """Check preserved model identity, including casualties, for lineage validation.
 
