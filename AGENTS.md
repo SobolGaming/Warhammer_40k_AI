@@ -44,9 +44,9 @@ required final gate.
   If a focused request has spread across adjacent subsystems or grown
   disproportionately, re-evaluate the design and extract work that is not required
   for the requested invariant into a follow-up.
-- Use focused tests while iterating. Run the coverage gate and full suite only after
-  the architecture and scope are stable. Any later production-code change
-  invalidates those aggregate results and requires final revalidation.
+- Use focused local regressions while iterating and before opening a draft. GitHub
+  runs the complete covered behavioral suite and coverage gate on the ready PR.
+  Revalidate applicable evidence after a head or base change.
 - Cover the changed branches and invariant directly. Do not add broad unrelated
   tests solely to move the repository-wide coverage percentage.
 - Before the first push, inspect the active CI workflow and relevant generator
@@ -197,22 +197,23 @@ and test reporting. A longer outer safety guard is cleanup grace, not approval.
 Keep twelve shards, existing tests, the 68% branch floor, mirror 120-second bound,
 serial smoke 180-second bound and quality 600-second limits unchanged.
 
-Final validation uses `scripts.run_complete_covered_profile` with a fresh output
-directory to run the complete behavioral suite **once with coverage** on 32 workers, then
-all code-quality tests once without coverage, using the commands below. Do not
-repeat the behavioral suite without coverage as a second final gate. Both suites
-use xdist work stealing by default. The Node.js `PATH` prefix is required for
-Codex desktop's executable viewer-renderer regressions. Serial runs are allowed
-only when xdist is unavailable or a specific distribution-sensitive failure is
-being diagnosed; document that reason. Focused subsets may run serially during
-iteration. Any later production change invalidates the aggregate results.
+Before opening a draft, record focused regression, type, static and applicable
+performance results for the reviewed diff. Keep the PR draft during iteration and
+independent coding review. Bring the next PR onto the current base before marking
+it ready, and run one full ready PR at a time. Before merge, require both clean
+independent reviews and all required GitHub checks for the exact final head and
+base. GitHub runs the complete suite once with coverage in twelve behavioral
+shards and enforces combined full-package branch coverage of at least 68%.
+The complete local covered profile remains available for scheduling evidence and
+diagnosis. See `docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md`.
 
 Every behavioral test-file addition, deletion, move, or rename must update the
 committed twelve-shard inventory in `ci/test_shards/`. Regenerate
-`durations.json` and `shard-1.txt` through `shard-12.txt` from a representative
-JUnit profile as documented in `README.md`; do not commit a behavioral test
-file that is missing from the shard manifests. Before committing any test-file
-change, and before every PR, run this exact fail-closed check:
+`durations.json` and `shard-1.txt` through `shard-12.txt` from admissible
+JUnit evidence as documented in `README.md`. Any new collected node must have a
+valid measured scheduling weight before the PR is marked ready, including when
+its file is already listed. Before committing any test-file change, and before
+opening a draft, run this fail-closed selector and manifest check:
 `uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12`.
 
 Engine behavior tests must use real domain objects or canonical fixtures. This includes movement, shooting, charge, fight, deployment, transports, attached units, damage allocation, replay, decision dispatch, UI routing, and network serialization.
@@ -401,27 +402,23 @@ at 64%, and absolute timing gates remain required. Restore coverage to 85% as
 documented in the cutover record. Other bases and ordinary assessments retain
 the existing comparison policy.
 
-For this same PR591 cutover, the owner separately approved using the final
-required GitHub CI complete covered run instead of duplicating that full run
-locally. The complete 4,886-case selection and 64% full-package branch-coverage
-gate remain mandatory in CI. Run focused local regressions and static checks;
-collection or a partial local run is not complete covered qualification. The
-canonical complete covered command below remains the required CI workload.
+For this same PR591 cutover, the owner separately approved focused local
+regressions and static checks followed by the required complete covered GitHub
+run. The cutover required all 4,886 selected cases and 64% full-package branch
+coverage in CI.
 
-## Required commands before PR
+## Required local checks before opening a draft
 
-The temporary owner-approved coverage floor is 68%; post-merge coverage work must restore
-85%. Keep full-package branch coverage and all other required gates. See
-docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md.
-
-Run:
+Run the affected regressions and applicable performance comparisons. Record their
+commands, observed outcomes and exact head/base. Run the serial smoke and
+diff-bound assessment with the exact base SHA, plus the following static and
+manifest checks:
 
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy src tests
 uv run pyright
-PATH="${HOME}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:${PATH}" uv run python -B -m scripts.run_complete_covered_profile --output ../covered-final-run
-PYTEST_XDIST_AUTO_NUM_WORKERS=32 timeout --signal=TERM --kill-after=30 600 uv run pytest tests/code_quality -q -n auto --dist=worksteal --no-cov @ci/quality_shards/prototype-comparison-deferred.args
+uv run --no-sync python -m scripts.check_performance_policy --base-ref <exact-PR-base-SHA>
 uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
 uv run lint-imports
 uv run pre-commit run --all-files

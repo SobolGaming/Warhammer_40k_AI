@@ -1,815 +1,122 @@
 {
-  "base": "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99",
+  "base": "408d6c60093092c5615c3be898e824b9bb515424",
   "changes": {
-    "ci/test_shards/durations.json": {
-      "after_sha256": "cb882672f168a3f51bfdf033793dace7e55da531b8a240c7b6903f32ef301852",
-      "before_sha256": "49b0344332d7954e2a702f604eaa8210a7c6b594d888506a55ee4bf1d4dc58b6",
+    ".github/pull_request_template.md": {
+      "after_sha256": "fa4e5cd948ece40bf85eace0adb356c49088e123d4a7e070913401ce4a026762",
+      "before_sha256": "0383a08524167143bedd6996d215706b384d7bc5d7341c5c58e9748e9820338a",
       "owners": {
         "@document": {
-          "after": "cb882672f168a3f51bfdf033793dace7e55da531b8a240c7b6903f32ef301852",
-          "before": "49b0344332d7954e2a702f604eaa8210a7c6b594d888506a55ee4bf1d4dc58b6"
+          "after": "fa4e5cd948ece40bf85eace0adb356c49088e123d4a7e070913401ce4a026762",
+          "before": "0383a08524167143bedd6996d215706b384d7bc5d7341c5c58e9748e9820338a"
         }
       }
     },
-    "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "22b26c7d108bc25002a5abd5c6f13282ac48b25b71c5001fe28f56a5c307fd0e",
-      "before_sha256": "298f801097b279043f01b0bd351fcb3667a99bd15260904c644d501d4e6ada3e",
+    "AGENTS.md": {
+      "after_sha256": "45509f43446eb569dcec8ad5aae947c464eff8b0466e2c71b3e033422d21ac03",
+      "before_sha256": "f2ab3bb5243b06c9b892575c972da5f498fc59e2d3372b70e9912cf235f4eed6",
       "owners": {
         "@document": {
-          "after": "22b26c7d108bc25002a5abd5c6f13282ac48b25b71c5001fe28f56a5c307fd0e",
-          "before": "298f801097b279043f01b0bd351fcb3667a99bd15260904c644d501d4e6ada3e"
+          "after": "45509f43446eb569dcec8ad5aae947c464eff8b0466e2c71b3e033422d21ac03",
+          "before": "f2ab3bb5243b06c9b892575c972da5f498fc59e2d3372b70e9912cf235f4eed6"
         }
       }
     },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "dccfd31351e019565e800c67fe0f5ecc47c8e4138bdcb1e2c2faaf149faa5a3a",
-      "before_sha256": "ae329c7839802d8ba1d166a1d6e9effadfa5fa8cbb795ac689041861af056be4",
+    "README.md": {
+      "after_sha256": "935f52ae3ffd7744cc9d93d221e6415a351456e8fa5b77bac5f624a65478db18",
+      "before_sha256": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17",
       "owners": {
         "@document": {
-          "after": "dccfd31351e019565e800c67fe0f5ecc47c8e4138bdcb1e2c2faaf149faa5a3a",
-          "before": "ae329c7839802d8ba1d166a1d6e9effadfa5fa8cbb795ac689041861af056be4"
+          "after": "935f52ae3ffd7744cc9d93d221e6415a351456e8fa5b77bac5f624a65478db18",
+          "before": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17"
         }
       }
     },
-    "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "86e9f7b0914ee9d27129eb7bc019823408bb371bf802efa39574bd47cd207e12",
-      "before_sha256": "5ae34798b55a1cc07231a2a20bc936b1cd7b85d3728413acc3dc06a72869211c",
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
+      "after_sha256": "00e9fb17d6ac33625f3e1f781a195ec2bd8868682e715ac8ab36ebc97bc7bf7b",
+      "before_sha256": "6157a076ab034085e5ce008e68c13a0affea03a67600f74cfa283f313989b805",
       "owners": {
         "@document": {
-          "after": "86e9f7b0914ee9d27129eb7bc019823408bb371bf802efa39574bd47cd207e12",
-          "before": "5ae34798b55a1cc07231a2a20bc936b1cd7b85d3728413acc3dc06a72869211c"
+          "after": "00e9fb17d6ac33625f3e1f781a195ec2bd8868682e715ac8ab36ebc97bc7bf7b",
+          "before": "6157a076ab034085e5ce008e68c13a0affea03a67600f74cfa283f313989b805"
         }
       }
     },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "1076212a790473b78df2cacce5b41fcfaa170d0dbc7dd7ded52ade393555255c",
-      "before_sha256": "1355f0d9e719e6e68fadf698795f9ae6c0e37367170f2db9152fb4b5f35c927f",
+    "docs/performance/PERFORMANCE_POLICY.md": {
+      "after_sha256": "82707e0446317110d8a390f9b9fcc1c4b5303cefdfddd3613f8be61cc7f71f5a",
+      "before_sha256": "d63fd07a5b0489a3f23d6f288792fa160ba9e2df9efab54e376a665d75bd2f92",
       "owners": {
         "@document": {
-          "after": "1076212a790473b78df2cacce5b41fcfaa170d0dbc7dd7ded52ade393555255c",
-          "before": "1355f0d9e719e6e68fadf698795f9ae6c0e37367170f2db9152fb4b5f35c927f"
+          "after": "82707e0446317110d8a390f9b9fcc1c4b5303cefdfddd3613f8be61cc7f71f5a",
+          "before": "d63fd07a5b0489a3f23d6f288792fa160ba9e2df9efab54e376a665d75bd2f92"
         }
       }
     },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "c562f88075ea03299b7868a314cd41e9fa08738ae669bf6dfcc866bf65983748",
-      "before_sha256": "619c2983a3740b44d0b5be2b26310ba9fb8c765f0e72b9c99648552570b2a1cb",
+    "tests/rules/section07/coverage.json": {
+      "after_sha256": "fb310f90486dad16332040466f8eec906ec95e70e5e3226105843bc7c6093745",
+      "before_sha256": "cf9dd472bb92aeb3c87b2feb9aee436a51ade9ad6271ee6dcb2c803b96b06c6b",
       "owners": {
         "@document": {
-          "after": "c562f88075ea03299b7868a314cd41e9fa08738ae669bf6dfcc866bf65983748",
-          "before": "619c2983a3740b44d0b5be2b26310ba9fb8c765f0e72b9c99648552570b2a1cb"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "8b7015024834f2f277f4aacbafa9fa1cbe703e90a6d5b0586f2aee504905c1a9",
-      "before_sha256": "dd4b6b396d77fdeb969e180fb551c371ac436f1db5a30ef99d3bbc5f9c66ab9f",
-      "owners": {
-        "@document": {
-          "after": "8b7015024834f2f277f4aacbafa9fa1cbe703e90a6d5b0586f2aee504905c1a9",
-          "before": "dd4b6b396d77fdeb969e180fb551c371ac436f1db5a30ef99d3bbc5f9c66ab9f"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "after_sha256": "e11bdfb12c42412602a1b8836f40be24cea8c9aaf005e021484f0dd27eceafba",
-      "before_sha256": "6f86a234d9f1f3a9259a31a2653ca11ba8aae8ed8d089acfe3d8bcdcceeccbef",
-      "owners": {
-        "@document": {
-          "after": "e11bdfb12c42412602a1b8836f40be24cea8c9aaf005e021484f0dd27eceafba",
-          "before": "6f86a234d9f1f3a9259a31a2653ca11ba8aae8ed8d089acfe3d8bcdcceeccbef"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "after_sha256": "e4fd2df34fd5993844b2b8ecaa4dbe3deb70a46c46aab248a3d120affa687bc8",
-      "before_sha256": "1ab9a3f6df0cefbda9c4ae0b7b549225cf683e50dc4fc8ae02340667af25e05d",
-      "owners": {
-        "@document": {
-          "after": "e4fd2df34fd5993844b2b8ecaa4dbe3deb70a46c46aab248a3d120affa687bc8",
-          "before": "1ab9a3f6df0cefbda9c4ae0b7b549225cf683e50dc4fc8ae02340667af25e05d"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json": {
-      "after_sha256": "a9cff20749de6ae4907c78adbbfea5100261969f59b17b1188d864589134a602",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "a9cff20749de6ae4907c78adbbfea5100261969f59b17b1188d864589134a602",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/forgefiend-los-external-contract-v4.json": {
-      "after_sha256": "89c10253e504966fcaf89f4acb147cd10c3923355efedc203dcfe2f68d5ac547",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "89c10253e504966fcaf89f4acb147cd10c3923355efedc203dcfe2f68d5ac547",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/forgefiend-los-movement.json": {
-      "after_sha256": "752eb431e9c5cc55a8acbe1a65bc2839a0a161b9154ed3210631346b2bccf4d1",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "752eb431e9c5cc55a8acbe1a65bc2839a0a161b9154ed3210631346b2bccf4d1",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/forgefiend-los-reconstruction.json": {
-      "after_sha256": "a8dc9fdb35ec79240abb882721563686f0ee762fb84651b707ef92be1e78864a",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "a8dc9fdb35ec79240abb882721563686f0ee762fb84651b707ef92be1e78864a",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/forgefiend-los-setup.json": {
-      "after_sha256": "27c193fac141c9241cb9609a8bb34a863bf67fa5871085005a38189f77aaad13",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "27c193fac141c9241cb9609a8bb34a863bf67fa5871085005a38189f77aaad13",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/forgefiend-los-visibility.json": {
-      "after_sha256": "28e0632701d94e201a237694e32a6fb9e9d89a9311aa08923f6b61aa988ea5e2",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "28e0632701d94e201a237694e32a6fb9e9d89a9311aa08923f6b61aa988ea5e2",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": {
-      "after_sha256": "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b4e57a02e1043f6b57728d7db4f02cb76609581b57e32140b015ecfb42832247",
-      "before_sha256": "4da571ae143490f4c3108bcb8fdd2de6c8023594a13fece8fe97759add772a63",
-      "owners": {
-        "@document": {
-          "after": "b4e57a02e1043f6b57728d7db4f02cb76609581b57e32140b015ecfb42832247",
-          "before": "4da571ae143490f4c3108bcb8fdd2de6c8023594a13fece8fe97759add772a63"
-        }
-      }
-    },
-    "scripts/build_test_shards.py": {
-      "after_sha256": "2dd13424edda312eff605bc7aad5dec03bc176786dc3ddba68550de45a1060c4",
-      "before_sha256": "a2143c4c1a6ba70f95503c4008c8280f383b503d56b0c6492df3207be93d2848",
-      "owners": {
-        "@module": {
-          "after": "24d992e4a0179a606bf2b706f36ed5889591c22f7c99dcdff32feef461b14824",
-          "before": "957fb159dcb8bd0c0895ed19cf274bde956b057a8891a65de43b955bfe2586c3"
-        },
-        "_check_manifests": {
-          "after": "1cb417a43b426d6c57f6135e0bc3d7336f9b1b6f6623ae55f256ca7ef78c1525",
-          "before": "8c7dcdbfbd17a21fc33a2c874fb8a4324e815e13ad6b2b59e4b194ac0d546b2f"
-        },
-        "_parse_junit_profiles": {
-          "after": "c1969f4d745be1498988ab6f684abea9f5c80b58098339ed8dd57727ff6f5e21",
-          "before": null
-        },
-        "_prepare_focused_profile": {
-          "after": "45baec8f54952617fafa949bd3714c124dc470624ae34556b7dd11ed6e27fb0a",
-          "before": null
-        },
-        "_read_junit_profile": {
-          "after": "87d2928daedf82b4c0585e77ad8f61c398ab7ca52a3e62061e8890318eed73e0",
-          "before": "ad4a97f327087ba089818f1e4c146b35d3f631b685cea5b35c68fef3091bc2bc"
-        },
-        "dispatch_case_seconds": {
-          "after": "04e417c38c2c92e86daf87143c2d5f25dc1edc828c1f7461472d3608201faa85",
-          "before": "3b1c0b6b0a5d0162a93192d04d61511aa123d0789632197d732539412d7619ba"
-        },
-        "main": {
-          "after": "6e7b09d3fd5130fa076c59a0f338fedf14e573d44ad12b85e2ed6a91cd3313ab",
-          "before": "d70aafeb5a79f604b91de51f8378ff6d5a279c412ab141a95ca50106e966d82e"
-        },
-        "summary_case_seconds": {
-          "after": "e6831f5e0020883c70c48343cede1f552d93ffb37bab231d7d0a21c6282a2126",
-          "before": "1ebdd7834ede7c505a32cf65ebe0806017fcb09928c742d3b03cd95194f1e134"
-        }
-      }
-    },
-    "scripts/congruent_ellipse_los_test_admission.py": {
-      "after_sha256": "8218011057664b9a3c36a82acb69ae34ef0d6dd0e6567bcee3caacbb7ea9c82c",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "3e2c68c7816e7b661c5fb79b08057d09cb629a37000f31d5aeaf660e3344dc91",
-          "before": null
-        },
-        "CongruentEllipseLosReceipt": {
-          "after": "f0f70926adff2d6174cd3b6a1d9561f080b291b0c58543d3da1dcea942a74ebc",
-          "before": null
-        },
-        "congruent_ellipse_los_test_successor": {
-          "after": "9e1de69b07276c6870376dfa9972b9ef15f45789f8d8eb062439def3cd722771",
-          "before": null
-        }
-      }
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "ab8ea4c4400238e20119180d152910315374dce203e7fbb4f8c91dbaa7565aa3",
-      "before_sha256": "c4f8637254c16bf83807d42319ce93c27adf3bedd952b550380cd3243311a444",
-      "owners": {
-        "_round3_shalaxi_successor": {
-          "after": "212f442897eb3e8025da59d6cfc7be117da3700e71bf104684e5909a6e3b29ed",
-          "before": "3829c00e105c536b4bc3080ae4d35a6eb383ee85ee63b16ce53b816f7faad8f8"
-        },
-        "exact_movement_test_transition": {
-          "after": "56e1edddd2ef95fd40e75570c16bfefcdf54873e87b5240f7dec7e9a1ad42c6c",
-          "before": "5071beb77a56403eb72d7ef7d178d470119875599393e54136471880bfdfb988"
-        }
-      }
-    },
-    "scripts/focused_shard_observation.py": {
-      "after_sha256": "3b8d5597fbeb531511cab6f90b46df145a15b78ca78e238ead125a37a40d7594",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "ee6dc6493dcf1ec8aaac753a2f33c0785f31f80e68482e490cc962b094e6f0eb",
-          "before": null
-        },
-        "Observation": {
-          "after": "622ad9b38342b6c14557d1347b6b410ffdca4a7e5922012bc779d5f35505cffc",
-          "before": null
-        },
-        "Observation.owner": {
-          "after": "c67ab3b8848fe70b35bc0c394e5fb996eced7530955fa4742e4115ac3053b843",
-          "before": null
-        },
-        "_raw_artifact": {
-          "after": "ed6cda9000f79409fb53cb0adeb15c05f46228ebe19c4b7499e54db860c1aff5",
-          "before": null
-        },
-        "_validate_timing": {
-          "after": "16d4f79bd49076b64e259f21e574cf9bc574f24349783fb67c42bee57ef43cea",
-          "before": null
-        },
-        "baseline_inputs": {
-          "after": "8b2e940bd4c66a444d4ff5b2e19907312ce0d3a3d0604e4c2c95754560f9c1df",
-          "before": null
-        },
-        "load_record": {
-          "after": "1ee2f0450bceed3ab2b8776fc3ffb5446e075b0b62bc8363a67af695bf0da943",
-          "before": null
-        },
-        "read_observation": {
-          "after": "d07d771b6b9cd6d6ee39ba63ec018ece8a5818d7509ce88d0229935d4559e1d5",
-          "before": null
-        },
-        "require_local_producer": {
-          "after": "d98a7daa0b30fa4ed6b25a8565192554e558290557cbed00beca22e265ce558e",
-          "before": null
-        },
-        "source_digest": {
-          "after": "5f295d6c0b4e89b7e758fce843e31143b7ca621a46c8d3be0b103321f418d11e",
-          "before": null
-        },
-        "validate_composite": {
-          "after": "f3eab12c5d1747dbec286ccf47234a695f8b245f7f90d8e9a218a60eb35b9265",
-          "before": null
-        },
-        "verify_baseline": {
-          "after": "77c44f8b78d2214ef4bf0d86b1e77f7f255e03e3a238a96a0da5afc7c685412e",
-          "before": null
-        }
-      }
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "628db1daa76723cd75442cf1aa42099da11755076973ead10cd5c65d0406f6b7",
-      "before_sha256": "6f4345d68a381ebb70a96bf8b2b0ac76cf969919f602d733542d9eb6cb570d58",
-      "owners": {
-        "@module": {
-          "after": "ea3e339567a864d618504bb9cb2957806b7f12b17345588bc1a8ebb6c0f2e19e",
-          "before": "f43a3e82e89cbb3944d24cd57b7b94d95bbc344acd1681ea94096bcccce73400"
-        },
-        "fortification_test_addition": {
-          "after": "27d3b9166a3931320b6145550ad38326ae3c0bbe71f5c0c74f7a68f76efd2ccf",
-          "before": "3e254db12779de1d75fdc072d96e043fd518cdbbc9599b8bb7afe219fb51c9dd"
-        }
-      }
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "bdb6182f994a104500867c019714396dded97dbb3b1e91e93857ac4236f178a7",
-      "before_sha256": "f6340c9c138da49389f36dab71a4ceccec96a4c722c38c63a2088e57c7641036",
-      "owners": {
-        "@document": {
-          "after": "bdb6182f994a104500867c019714396dded97dbb3b1e91e93857ac4236f178a7",
-          "before": "f6340c9c138da49389f36dab71a4ceccec96a4c722c38c63a2088e57c7641036"
-        }
-      }
-    },
-    "src/warhammer40k_core/geometry/continuous_visibility.py": {
-      "after_sha256": "274166c387cc6de1c7fa029b1f4811c276accb9e8ff8007d201c084a20de76fa",
-      "before_sha256": "95c2bf4dbeb9ac673f892b3ec91c97102090eacb9c756308ce99bbeacda2d2e7",
-      "owners": {
-        "@module": {
-          "after": "6123760499a3a4fece242e9285679d349f27b0e73c9f3d8fb66bd2b061cbd1b2",
-          "before": "1fb260f21f55df07c187deb6ea2a91fe60a5d52d8d52e46db21c44d4fcb4a3f3"
-        },
-        "resolve_visibility_pair_uncached": {
-          "after": "6d0678ffea29301a3604373afb25efcc18737547ab6f8d6c995be39c047d1897",
-          "before": "0156ac3c01f9664c1b0533c55c2f41c2f4b188395e5b2e291c51e7123fa7bdab"
-        }
-      }
-    },
-    "src/warhammer40k_core/geometry/visibility_witnesses.py": {
-      "after_sha256": "aba44f837d434d6826a22d6731dc2b4466dae57b69adf63dc1c690e116fa996d",
-      "before_sha256": "873b5068ffee60e39a5a08e277cd12a75d8ce68ed8c562bfdcb22254ecf819a7",
-      "owners": {
-        "_ellipse_facing_boundary_at_height": {
-          "after": "7a545bbbdebef0311698644000e1c1c35e130035ba94daa884bd379c853ede37",
-          "before": null
-        },
-        "congruent_ellipse_has_hidden_part": {
-          "after": "e0c770917f41fc37da8fbabb5ca4fbc23063ee2e3f26dc692c4883a698c4a4f3",
-          "before": null
-        },
-        "ellipse_facing_boundary_candidates": {
-          "after": "c8ab8ce560df9bf7f7e3557ab0685a39600fe8ef70bc4f5d40b088c1f2fb1518",
-          "before": "a6321925b265ee3a43ce9eb67f70e7198f5ae197820d713af41d9b6824ede022"
-        }
-      }
-    },
-    "tests/code_quality/test_ci_performance_gates.py": {
-      "after_sha256": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
-      "before_sha256": "4469b545c44a235a7af75c5b8df4e53760483e96db8b1fd0a7592a33e8523ae6",
-      "owners": {
-        "test_cutover_real_cli_rejects_naming_override": {
-          "after": "527a40897b89cdcfdf39e4a5782f58f30b8b645f7545423ccea59b504854cf72",
-          "before": "3b17c3acdcfaec75bfd4ac25b5c090b5f7a2ce825209bd120caf7dabac84cdfb"
-        },
-        "test_cutover_real_pytest_cli_does_not_bypass_explicit_file_guard": {
-          "after": "f12ffd2b440e1813927139e962c16a97800fd1851acbcfd4b3eb3e8e366dba2a",
-          "before": "9e752f9fc07c18f32a7843998611c99d51b079988895da4cd64f47d09a1c1c85"
-        },
-        "test_duration_dispatch_profile_controls_the_real_worker_hook": {
-          "after": "33a6206caaa1f3ef54e38bbbb44011ef121e20e930b92105540c694f98dbdf86",
-          "before": "fbbfe85b08bfead95805be29b11ca671ed84c1743a3755d85a313e06d32bd3ef"
-        }
-      }
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "c12dbcfa807fdf742161ef61fff0947aae8b20751f6eb9063c9711b02477ef41",
-      "before_sha256": "18e65df214f1a38c4138e6b2c266dfed92b25cec702baa38c3c696934c56d44a",
-      "owners": {
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "after": "7d185f0c7c66da091d0909d451060f207f0776f9b10cb73ad2e6befbbed3927f",
-          "before": "c95f1ee2264b2ce98a3d02e8bb3835a0c55756dec97a00b5477c77c83dad8ad0"
-        },
-        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "after": "b6fe4feb8e8a8a86722bcfda74fc2b7a2207503b53b5b493b9dedac592ffafbb",
-          "before": "8a5a25842f12d28acfcabc062a6cd3d68916229b763c3ca859079936ae90772a"
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "981f0d9aa305a6bd95d3596568853bc8dd2073d730e01a06f5376f68dbdd7525",
-      "before_sha256": "8707bade5035c0ceb777f223658a21c9ca199bdbb474a4edfc57120eb208ddab",
-      "owners": {
-        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
-          "after": "fb765cc4a5d201a0a40b980bdbacf763417f208fbbd61283622a1fec0fcb86e6",
-          "before": "7fa4018d4ff5e12e918785ebc1b306fbb7fb8b7b9b3e55978e2dbb0d17cd2fa1"
-        },
-        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "6d609c181d3749189af53d38d75545d46d7dff454e475e11eecb77d2cfd2a1a5",
-          "before": "1339fe17e6fe3ed921bc272ae970cf5f522c6c6e512e7ee78f2193a288288878"
-        }
-      }
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "49d747abb2b0b1e6a05da63802e150cf2f6c5affed7598327d9432940d623a49",
-      "before_sha256": "3e9ff373f43b3ea1e4fe636f81a7285b1a6257c756de87c213ee6691b74a5fb4",
-      "owners": {
-        "before_pr2_comparison_provenance": {
-          "after": "62381f523f18c6181bbcc5109c6955828b1966f6693111f0c911aefd9fe35a79",
-          "before": "f552cd61787102103ba9e457ccf0129fd97822d73a811ea93977f3887680d5ea"
-        }
-      }
-    },
-    "tests/rules/section06/test_visibility.py": {
-      "after_sha256": "9fb1422041e01d1ab5a925afcfa68664eb0d2bd40239f8367fd623bb6af5dda8",
-      "before_sha256": "5cb521df4aa6d29d97e9794c10dba5dd30cae9100969df2c82fbf2347e1dc574",
-      "owners": {
-        "test_congruent_ellipse_wall_preserves_full_visibility_authority": {
-          "after": "079207156cd5e502e8975fa7aa275cd06d88a452ccc18be86e996833677f4c1d",
-          "before": null
-        }
-      }
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "70fd2fb15923789f71eb0d746b3bac916ad3854afd9c33918686fe9aa55b6a3e",
-      "before_sha256": "93385162ea2fc0ac4e023c134313f765bd724478bb1b4273902d35c6bc8c5026",
-      "owners": {
-        "@module": {
-          "after": "5a00a874d59b3ae9842b146f48749027725b031503d1ceeaa81dfefcc38df9dd",
-          "before": "c05006617f3194fbb91a95c496d82ff6dd6a6325be834e6b9cad1d003a8c253e"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "6ea91c49ba66ea98b1e8dad288e06bab64eff68b86604eb4570fd905f714e545",
-      "before_sha256": "ca25825dd2513e19638db1811a550350a355f045ab5509af1586225ce72836c8",
-      "owners": {
-        "@module": {
-          "after": "617177f69491cc4c86da60a5ad6852cb55feb167f2a1f7cd70cb5d40f7b5c6ff",
-          "before": "fd206766669631595fb1a3645fc578255a3b5e91a4353cab0625248957f59b4b"
+          "after": "fb310f90486dad16332040466f8eec906ec95e70e5e3226105843bc7c6093745",
+          "before": "cf9dd472bb92aeb3c87b2feb9aee436a51ade9ad6271ee6dcb2c803b96b06c6b"
         }
       }
     }
   },
-  "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/forgefiend-los-external-contract-v4.json",
-    "movement": "docs/performance/current/forgefiend-los-movement.json",
-    "reconstruction": "docs/performance/current/forgefiend-los-reconstruction.json",
-    "setup": "docs/performance/current/forgefiend-los-setup.json",
-    "visibility": "docs/performance/current/forgefiend-los-visibility.json"
-  },
+  "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
   "operation_map_sha256": "418338a5e628b4f8324dcaa1272de98f11df42d3ba7b383b0f319b73590c98ab",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "ci/test_shards/durations.json": {
-      "category": "measured_workload",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/support-profile.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/manifest.json": {
-      "category": "measured_workload",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json": {
-      "category": "measured_workload",
-      "operations": [
-        "forgefiend-congruent-ellipse-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/forgefiend-los-external-contract-v4.json": {
+    ".github/pull_request_template.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "rationale": "Align the documented pull-request validation sequence with the owner's approval and existing hosted validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/forgefiend-los-movement.json": {
+    "AGENTS.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "rationale": "Align the documented pull-request validation sequence with the owner's approval and existing hosted validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/forgefiend-los-reconstruction.json": {
+    "README.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "rationale": "Align the documented pull-request validation sequence with the owner's approval and existing hosted validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/forgefiend-los-setup.json": {
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "rationale": "Align the documented pull-request validation sequence with the owner's approval and existing hosted validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/forgefiend-los-visibility.json": {
+    "docs/performance/PERFORMANCE_POLICY.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "rationale": "Align the documented pull-request validation sequence with the owner's approval and existing hosted validation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+    "tests/rules/section07/coverage.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-b6886d3bc2fb1ca4"
+      ],
+      "rationale": "Refresh Section 07's live document authentication for the owner-approved PR validation guidance.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/policy-v3/operation-map.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/build_test_shards.py": {
-      "category": "measured_workload",
-      "operations": [
-        "behavioral-worksteal-dispatch",
-        "ci78-cutover-owners-83cd0803bcde80cbfc805d2a110f3274d501da3bc2230de8cc7f95cc0cbd608f",
-        "covered-native-checkpoint-cohort",
-        "focused-shard-observation"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/congruent_ellipse_los_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "forgefiend-congruent-ellipse-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
-        "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
-        "phase-end-healing-test-admission",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "stage2-strict-replay-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/focused_shard_observation.py": {
-      "category": "measured_workload",
-      "operations": [
-        "focused-shard-observation"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "fortification-engagement-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "measured_workload",
-      "operations": [
-        "cavalcade-authority-admission",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/geometry/continuous_visibility.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "cache-policy",
-        "geometry-search"
-      ],
-      "rationale": "Certify hidden facing parts with the existing exact all-origin checks before quantifier search.",
-      "selected_families": [
-        "movement",
-        "reconstruction",
-        "setup",
-        "visibility"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/geometry/visibility_witnesses.py": {
-      "category": "algorithm_or_search",
-      "operations": [
-        "geometry-search"
-      ],
-      "rationale": "Certify hidden facing parts with the existing exact all-origin checks before quantifier search.",
-      "selected_families": [
-        "movement",
-        "setup",
-        "visibility"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/code_quality/test_ci_performance_gates.py": {
-      "category": "measured_workload",
-      "operations": [
-        "behavioral-worksteal-dispatch-tests",
-        "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
-        "milli-inch-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "counteroffensive-fight-type",
-        "engine-numerical-identity-admission",
-        "native-ranged-attack-count-reroll",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "skulls-beget-blood-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "measured_workload",
-      "operations": [
-        "engine-numerical-identity-scope-controls"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "category": "measured_workload",
-      "operations": [
-        "private-rng-owner-fac356e49e4b8510"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/rules/section06/test_visibility.py": {
-      "category": "measured_workload",
-      "operations": [
-        "forgefiend-congruent-ellipse-test-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "category": "measured_workload",
-      "operations": [
-        "supported-vyper-exact-base-performance-admission"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "measured_workload",
-      "operations": [
-        "registered-source-provenance-projection"
-      ],
-      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Authenticate the exact current AGENTS.md and README.md bytes alongside the retained Section 07 source evidence.",
+      "unchanged_work": "Preserve all other live pins, historical authenticated inputs, rule obligations, semantic assertions, and runtime work."
     }
   },
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:20d38cafef1650336daa55a42a675eb986a51f25b644207f634584685d2be2e5"

@@ -5,7 +5,7 @@ Policy ID: `rules-engine-performance-v3`, owner-approved tiered workflow,
 historical head report whenever the global runtime ID or a shared fixture hash
 changes. It does not turn any previously failed measurement into a pass.
 
-## PR591 prototype comparison exception
+## Historical PR591 prototype comparison exception (October 2026)
 
 For the finite Core + Faction cutover against exact base
 5f509724da25a2f6ded0c2739a8e7c84bdf59c91, the owner explicitly approved
@@ -70,10 +70,10 @@ uv run --no-sync python -m scripts.check_performance_policy --base-ref <exact-PR
 ```
 
 Run this before the complete quality suite, without coverage, profilers or
-competing test workers. CI runs it in the existing required `code-quality` job
-before xdist. Both that command and the aggregate reject missing/stale current
-evidence. Receipts and failed attempts remain under `reports/`; CI uploads them
-in `code-quality-report`. The correctness, live work-count, cache, source,
+competing test workers. CI runs it in the required `quality-policy` job before
+its quality shard; the `code-quality` aggregate reconciles the four quality
+producer receipts. The command and aggregate reject missing or stale evidence.
+Receipts and failed attempts remain under `reports/` and are uploaded by CI. The correctness, live work-count, cache, source,
 reconstruction and replay gates remain unconditional.
 
 1. **Historical integrity.** The v3 inventory pins the exact retained reports,

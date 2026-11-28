@@ -1525,8 +1525,8 @@
   ],
   "unadopted_gaps": [],
   "authenticated_inputs": {
-    "AGENTS.md": "f2ab3bb5243b06c9b892575c972da5f498fc59e2d3372b70e9912cf235f4eed6",
-    "README.md": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17",
+    "AGENTS.md": "45509f43446eb569dcec8ad5aae947c464eff8b0466e2c71b3e033422d21ac03",
+    "README.md": "935f52ae3ffd7744cc9d93d221e6415a351456e8fa5b77bac5f624a65478db18",
     "pyproject.toml": "0b89fb869936bbcd49baef572380029840a75fee75071cc5339e4415d9939b80",
     "data/source_audits/order97/selected-sources.json": "1b6a31629e6e004e5386842608af953e96113d6fd3eb5ffd2ad6fa349ca26464",
     "data/source_audits/order97/categories/07.json": "52a349cc268a3c3e9cb0348ac9bb101a2c9a4d83ccde60f99a3d2ad071adc80d",

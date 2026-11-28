@@ -38,19 +38,29 @@ Expanding implementation or blocking scope requires an explicit decision. A
 reviewer must identify the new scope and why the current acceptance requirement
 cannot be completed locally before asking for expansion.
 
-## Unchanged delivery gates
+## Pull request validation and delivery gates
+
+On 28 November 2026, the owner approved an earlier draft after focused local
+regressions, both type checkers, the applicable static checks and required
+performance comparisons. Record the exact head and base, check outcomes and any
+pending evidence in the draft. Run the independent coding review alongside
+validation. Draft CI runs the applicable hosted quality checks.
+
+Promote one PR at a time to ready for review for the full hosted run. Before doing
+so, bring the PR onto current main and verify the committed behavioral selectors
+and measured scheduling inventory. The fresh parent Astra audit can run alongside
+hosted CI. Merge requires both clean independent reviews and all required GitHub
+checks for the final head and actual base, including the complete twelve-shard
+behavioral suite and combined full-package branch coverage of at least 68%.
+The complete local covered profile is available for scheduling evidence and
+diagnosis. Local focused results and scheduling evidence are recorded separately
+from hosted coverage and complete-suite outcomes.
 
 Preserve required regression tests, positive legal-path controls, truthful source
-evidence, shared engine authority and exact-head validation. This approval removes
-neither complete covered behavioral validation nor complete remote CI. For PR591,
-the owner-approved exception below uses required hosted covered shards as the
-final complete run, without a duplicate local full run. Both type checkers and
-all other applicable quality/generated/contract/package gates,
-required behavior shards and coverage thresholds remain mandatory.
-
-Independent coding and fresh parent Astra reviews must be clean under this scoped
-policy on the exact final head. Any subsequent change invalidates stale reviews
-and applicable evidence. This policy grants no merge authorization by itself.
+evidence, shared engine authority and all quality, generated, contract, package,
+performance and branch protection gates. Refresh stale reviews and applicable
+evidence when the head or base changes. This policy grants no merge authorization
+by itself.
 
 ## Required prompt text
 
@@ -245,6 +255,9 @@ durations separately from limits. Earlier fifteen-minute timeout records remain
 historical failures and do not reveal when unfinished tests would have completed.
 
 ## Covered-shard timing amendment - 11 November 2026
+
+The November 11, 14, 15 and 22 records below describe requirements at the time. The
+28 November section above governs the current local-versus-hosted PR sequence.
 
 After the current hosted run `43105204846` and concurrent local covered run
 finished, the owner raised covered behavioral approval to 27 minutes
