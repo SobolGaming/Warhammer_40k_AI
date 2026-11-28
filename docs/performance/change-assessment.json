@@ -1,6 +1,26 @@
 {
   "base": "bdfca2271f4bf0b179fa6ad2fb5113d385b67f99",
   "changes": {
+    "README.md": {
+      "after_sha256": "1313de5d38fd30ba7eb4a0cb0f38d84173967601193c3dcf66456140d9ed0acd",
+      "before_sha256": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17",
+      "owners": {
+        "@document": {
+          "after": "1313de5d38fd30ba7eb4a0cb0f38d84173967601193c3dcf66456140d9ed0acd",
+          "before": "a3cd8197a690f5832a4bf47d66713ea75485121e003698a036950f3562585c17"
+        }
+      }
+    },
+    "ci/test_shards/durations.json": {
+      "after_sha256": "cb882672f168a3f51bfdf033793dace7e55da531b8a240c7b6903f32ef301852",
+      "before_sha256": "49b0344332d7954e2a702f604eaa8210a7c6b594d888506a55ee4bf1d4dc58b6",
+      "owners": {
+        "@document": {
+          "after": "cb882672f168a3f51bfdf033793dace7e55da531b8a240c7b6903f32ef301852",
+          "before": "49b0344332d7954e2a702f604eaa8210a7c6b594d888506a55ee4bf1d4dc58b6"
+        }
+      }
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "after_sha256": "22b26c7d108bc25002a5abd5c6f13282ac48b25b71c5001fe28f56a5c307fd0e",
       "before_sha256": "298f801097b279043f01b0bd351fcb3667a99bd15260904c644d501d4e6ada3e",
@@ -92,72 +112,110 @@
       }
     },
     "docs/performance/current/forgefiend-los-external-contract-v4.json": {
-      "after_sha256": "a5f2e9fe4958588f3b6465d7f59624335e1b059e4b9a6a38dc5d80d3c89a6373",
+      "after_sha256": "89c10253e504966fcaf89f4acb147cd10c3923355efedc203dcfe2f68d5ac547",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a5f2e9fe4958588f3b6465d7f59624335e1b059e4b9a6a38dc5d80d3c89a6373",
+          "after": "89c10253e504966fcaf89f4acb147cd10c3923355efedc203dcfe2f68d5ac547",
           "before": null
         }
       }
     },
     "docs/performance/current/forgefiend-los-movement.json": {
-      "after_sha256": "acab22b872e1649bc59a83389cb137c07c911d4dbd32fd5087433f41a8c60e73",
+      "after_sha256": "752eb431e9c5cc55a8acbe1a65bc2839a0a161b9154ed3210631346b2bccf4d1",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "acab22b872e1649bc59a83389cb137c07c911d4dbd32fd5087433f41a8c60e73",
+          "after": "752eb431e9c5cc55a8acbe1a65bc2839a0a161b9154ed3210631346b2bccf4d1",
           "before": null
         }
       }
     },
     "docs/performance/current/forgefiend-los-reconstruction.json": {
-      "after_sha256": "c81a041c90c50d84c163579ff6bed026fb2a5af8884891748bda9911389bf351",
+      "after_sha256": "a8dc9fdb35ec79240abb882721563686f0ee762fb84651b707ef92be1e78864a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c81a041c90c50d84c163579ff6bed026fb2a5af8884891748bda9911389bf351",
+          "after": "a8dc9fdb35ec79240abb882721563686f0ee762fb84651b707ef92be1e78864a",
           "before": null
         }
       }
     },
     "docs/performance/current/forgefiend-los-setup.json": {
-      "after_sha256": "b345c683e0e42511ae7a7c82225e67d4d04a80b6f60bc38a442ee9bf68b3ee80",
+      "after_sha256": "27c193fac141c9241cb9609a8bb34a863bf67fa5871085005a38189f77aaad13",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b345c683e0e42511ae7a7c82225e67d4d04a80b6f60bc38a442ee9bf68b3ee80",
+          "after": "27c193fac141c9241cb9609a8bb34a863bf67fa5871085005a38189f77aaad13",
           "before": null
         }
       }
     },
     "docs/performance/current/forgefiend-los-visibility.json": {
-      "after_sha256": "10d4f1b968068604391e74038bfd0f79930cb80ae7035ab1e9d3295fb83c1ddd",
+      "after_sha256": "28e0632701d94e201a237694e32a6fb9e9d89a9311aa08923f6b61aa988ea5e2",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "10d4f1b968068604391e74038bfd0f79930cb80ae7035ab1e9d3295fb83c1ddd",
+          "after": "28e0632701d94e201a237694e32a6fb9e9d89a9311aa08923f6b61aa988ea5e2",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": {
-      "after_sha256": "f1884fde2e9de5181a98e71899fe4d0ebe45dddf4eca667b7f4e927bd6809208",
+      "after_sha256": "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f1884fde2e9de5181a98e71899fe4d0ebe45dddf4eca667b7f4e927bd6809208",
+          "after": "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "6ce1ac02b4e157623e7a8f76cfc374080d5fb4c376568bb99d5d53b23cf0ca6b",
+      "after_sha256": "b4e57a02e1043f6b57728d7db4f02cb76609581b57e32140b015ecfb42832247",
       "before_sha256": "4da571ae143490f4c3108bcb8fdd2de6c8023594a13fece8fe97759add772a63",
       "owners": {
         "@document": {
-          "after": "6ce1ac02b4e157623e7a8f76cfc374080d5fb4c376568bb99d5d53b23cf0ca6b",
+          "after": "b4e57a02e1043f6b57728d7db4f02cb76609581b57e32140b015ecfb42832247",
           "before": "4da571ae143490f4c3108bcb8fdd2de6c8023594a13fece8fe97759add772a63"
+        }
+      }
+    },
+    "scripts/build_test_shards.py": {
+      "after_sha256": "2dd13424edda312eff605bc7aad5dec03bc176786dc3ddba68550de45a1060c4",
+      "before_sha256": "a2143c4c1a6ba70f95503c4008c8280f383b503d56b0c6492df3207be93d2848",
+      "owners": {
+        "@module": {
+          "after": "24d992e4a0179a606bf2b706f36ed5889591c22f7c99dcdff32feef461b14824",
+          "before": "957fb159dcb8bd0c0895ed19cf274bde956b057a8891a65de43b955bfe2586c3"
+        },
+        "_check_manifests": {
+          "after": "1cb417a43b426d6c57f6135e0bc3d7336f9b1b6f6623ae55f256ca7ef78c1525",
+          "before": "8c7dcdbfbd17a21fc33a2c874fb8a4324e815e13ad6b2b59e4b194ac0d546b2f"
+        },
+        "_parse_junit_profiles": {
+          "after": "c1969f4d745be1498988ab6f684abea9f5c80b58098339ed8dd57727ff6f5e21",
+          "before": null
+        },
+        "_prepare_focused_profile": {
+          "after": "45baec8f54952617fafa949bd3714c124dc470624ae34556b7dd11ed6e27fb0a",
+          "before": null
+        },
+        "_read_junit_profile": {
+          "after": "87d2928daedf82b4c0585e77ad8f61c398ab7ca52a3e62061e8890318eed73e0",
+          "before": "ad4a97f327087ba089818f1e4c146b35d3f631b685cea5b35c68fef3091bc2bc"
+        },
+        "dispatch_case_seconds": {
+          "after": "04e417c38c2c92e86daf87143c2d5f25dc1edc828c1f7461472d3608201faa85",
+          "before": "3b1c0b6b0a5d0162a93192d04d61511aa123d0789632197d732539412d7619ba"
+        },
+        "main": {
+          "after": "6e7b09d3fd5130fa076c59a0f338fedf14e573d44ad12b85e2ed6a91cd3313ab",
+          "before": "d70aafeb5a79f604b91de51f8378ff6d5a279c412ab141a95ca50106e966d82e"
+        },
+        "summary_case_seconds": {
+          "after": "e6831f5e0020883c70c48343cede1f552d93ffb37bab231d7d0a21c6282a2126",
+          "before": "1ebdd7834ede7c505a32cf65ebe0806017fcb09928c742d3b03cd95194f1e134"
         }
       }
     },
@@ -190,6 +248,60 @@
         "exact_movement_test_transition": {
           "after": "56e1edddd2ef95fd40e75570c16bfefcdf54873e87b5240f7dec7e9a1ad42c6c",
           "before": "5071beb77a56403eb72d7ef7d178d470119875599393e54136471880bfdfb988"
+        }
+      }
+    },
+    "scripts/focused_shard_observation.py": {
+      "after_sha256": "3b8d5597fbeb531511cab6f90b46df145a15b78ca78e238ead125a37a40d7594",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "ee6dc6493dcf1ec8aaac753a2f33c0785f31f80e68482e490cc962b094e6f0eb",
+          "before": null
+        },
+        "Observation": {
+          "after": "622ad9b38342b6c14557d1347b6b410ffdca4a7e5922012bc779d5f35505cffc",
+          "before": null
+        },
+        "Observation.owner": {
+          "after": "c67ab3b8848fe70b35bc0c394e5fb996eced7530955fa4742e4115ac3053b843",
+          "before": null
+        },
+        "_raw_artifact": {
+          "after": "ed6cda9000f79409fb53cb0adeb15c05f46228ebe19c4b7499e54db860c1aff5",
+          "before": null
+        },
+        "_validate_timing": {
+          "after": "16d4f79bd49076b64e259f21e574cf9bc574f24349783fb67c42bee57ef43cea",
+          "before": null
+        },
+        "baseline_inputs": {
+          "after": "8b2e940bd4c66a444d4ff5b2e19907312ce0d3a3d0604e4c2c95754560f9c1df",
+          "before": null
+        },
+        "load_record": {
+          "after": "1ee2f0450bceed3ab2b8776fc3ffb5446e075b0b62bc8363a67af695bf0da943",
+          "before": null
+        },
+        "read_observation": {
+          "after": "d07d771b6b9cd6d6ee39ba63ec018ece8a5818d7509ce88d0229935d4559e1d5",
+          "before": null
+        },
+        "require_local_producer": {
+          "after": "d98a7daa0b30fa4ed6b25a8565192554e558290557cbed00beca22e265ce558e",
+          "before": null
+        },
+        "source_digest": {
+          "after": "5f295d6c0b4e89b7e758fce843e31143b7ca621a46c8d3be0b103321f418d11e",
+          "before": null
+        },
+        "validate_composite": {
+          "after": "f3eab12c5d1747dbec286ccf47234a695f8b245f7f90d8e9a218a60eb35b9265",
+          "before": null
+        },
+        "verify_baseline": {
+          "after": "77c44f8b78d2214ef4bf0d86b1e77f7f255e03e3a238a96a0da5afc7c685412e",
+          "before": null
         }
       }
     },
@@ -250,7 +362,7 @@
       }
     },
     "tests/code_quality/test_ci_performance_gates.py": {
-      "after_sha256": "1a0b29436a9ff28019d6417b350096672f1c140126ab579bb8fc3e76b6dd85d6",
+      "after_sha256": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
       "before_sha256": "4469b545c44a235a7af75c5b8df4e53760483e96db8b1fd0a7592a33e8523ae6",
       "owners": {
         "test_cutover_real_cli_rejects_naming_override": {
@@ -260,16 +372,24 @@
         "test_cutover_real_pytest_cli_does_not_bypass_explicit_file_guard": {
           "after": "f12ffd2b440e1813927139e962c16a97800fd1851acbcfd4b3eb3e8e366dba2a",
           "before": "9e752f9fc07c18f32a7843998611c99d51b079988895da4cd64f47d09a1c1c85"
+        },
+        "test_duration_dispatch_profile_controls_the_real_worker_hook": {
+          "after": "33a6206caaa1f3ef54e38bbbb44011ef121e20e930b92105540c694f98dbdf86",
+          "before": "fbbfe85b08bfead95805be29b11ca671ed84c1743a3755d85a313e06d32bd3ef"
         }
       }
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "5f96efa4044fedf1547f863b92430747b039109d8e4064154c4d9ed28856eef5",
+      "after_sha256": "c12dbcfa807fdf742161ef61fff0947aae8b20751f6eb9063c9711b02477ef41",
       "before_sha256": "18e65df214f1a38c4138e6b2c266dfed92b25cec702baa38c3c696934c56d44a",
       "owners": {
         "test_fortification_transition_rejects_source_and_case_drift": {
           "after": "7d185f0c7c66da091d0909d451060f207f0776f9b10cb73ad2e6befbbed3927f",
           "before": "c95f1ee2264b2ce98a3d02e8bb3835a0c55756dec97a00b5477c77c83dad8ad0"
+        },
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "after": "b6fe4feb8e8a8a86722bcfda74fc2b7a2207503b53b5b493b9dedac592ffafbb",
+          "before": "8a5a25842f12d28acfcabc062a6cd3d68916229b763c3ca859079936ae90772a"
         }
       }
     },
@@ -308,11 +428,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "22f4be04855fc6305d7e87391cf6266f40a8a53f6ef6f9e09c07b68f7bc3307c",
+      "after_sha256": "70fd2fb15923789f71eb0d746b3bac916ad3854afd9c33918686fe9aa55b6a3e",
       "before_sha256": "93385162ea2fc0ac4e023c134313f765bd724478bb1b4273902d35c6bc8c5026",
       "owners": {
         "@module": {
-          "after": "70c89ec44e7cac8c908ff0a4a677b2873bd2414c769a4ad6b12bef3691ac6a4a",
+          "after": "5a00a874d59b3ae9842b146f48749027725b031503d1ceeaa81dfefcc38df9dd",
           "before": "c05006617f3194fbb91a95c496d82ff6dd6a6325be834e6b9cad1d003a8c253e"
         }
       }
@@ -337,9 +457,27 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "6ee3fdefcdfc2771f54bfbc924c35416e0066f2f148df6829fa71431b8f24e3a",
+  "operation_map_sha256": "418338a5e628b4f8324dcaa1272de98f11df42d3ba7b383b0f319b73590c98ab",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "README.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/test_shards/durations.json": {
+      "category": "measured_workload",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "measured_workload",
       "operations": [
@@ -486,6 +624,21 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "scripts/build_test_shards.py": {
+      "category": "measured_workload",
+      "operations": [
+        "behavioral-worksteal-dispatch",
+        "ci78-cutover-owners-83cd0803bcde80cbfc805d2a110f3274d501da3bc2230de8cc7f95cc0cbd608f",
+        "covered-native-checkpoint-cohort",
+        "focused-shard-observation"
+      ],
+      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "scripts/congruent_ellipse_los_test_admission.py": {
       "category": "measured_workload",
       "operations": [
@@ -517,6 +670,16 @@
         "stage3-flight-normal-move-test-admission",
         "stage3-ordinary-melee-test-admission",
         "wrath-undeniable-test-admission"
+      ],
+      "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "scripts/focused_shard_observation.py": {
+      "category": "measured_workload",
+      "operations": [
+        "focused-shard-observation"
       ],
       "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
       "selected_families": [],
@@ -577,6 +740,7 @@
     "tests/code_quality/test_ci_performance_gates.py": {
       "category": "measured_workload",
       "operations": [
+        "behavioral-worksteal-dispatch-tests",
         "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
         "milli-inch-test-admission"
       ],
@@ -591,9 +755,18 @@
       "category": "measured_workload",
       "operations": [
         "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
         "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
       ],
       "rationale": "Bind the verified regression, generated artifacts, or runner inputs to the exact comparison scope.",
       "selected_families": [],

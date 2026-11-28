@@ -3,11 +3,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "427f575518654adf0a61328b98aad4e0267d02017cb4dc29ad8364ab73051a2a",
+    "fixture_sha256": "74882155109ddcffcd837e0c80dab7b41047650a6782c32409a18a80ec0a97f2",
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359375360,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0d00f0d5f307111f057ca53340ac2797ff93271d6c714652656decc78616e486",
     "samples": {
       "orphan-write-independent-check": [
-        95.648,
-        95.426,
-        95.166
+        94.415,
+        94.561,
+        94.246
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -1140,11 +1140,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "427f575518654adf0a61328b98aad4e0267d02017cb4dc29ad8364ab73051a2a",
+    "fixture_sha256": "74882155109ddcffcd837e0c80dab7b41047650a6782c32409a18a80ec0a97f2",
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359375360,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -1153,14 +1153,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:20d38cafef1650336daa55a42a675eb986a51f25b644207f634584685d2be2e5",
     "samples": {
       "orphan-write-independent-check": [
-        95.6,
-        95.298,
-        95.482
+        94.424,
+        94.181,
+        94.335
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "806fbaaa5324a9e496c23bbebdaed09fecedec3464c94a767703b649caea7f68",
+  "head_input_digest": "a2ce7c6b9ae30ca922feeea01946143274672432384bf6a0e0604db58f42431a",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:20d38cafef1650336daa55a42a675eb986a51f25b644207f634584685d2be2e5",
   "historical_failures": [],
   "input_binding": {
@@ -2590,7 +2590,6 @@
       "scripts/bootstrap_lock.sh": "3c13a0fcf030a35eb22ade77800bab027dc47d04cb211634d85bc8b22b4ad04d",
       "scripts/build_engine_build_identity.py": "0bc352781a6f8c52022d668089eb52db4d05fb286602afb575ff1594abe4fdf6",
       "scripts/build_external_contract.py": "88fa1e60a439edd7a84560b1720760381878592c95981b8a1ee7d29d3d5e0fe8",
-      "scripts/build_test_shards.py": "a2143c4c1a6ba70f95503c4008c8280f383b503d56b0c6492df3207be93d2848",
       "scripts/canonical_circle_shard_admission.py": "4b1570effb800956bd848d9e1c13d5912ae1ab5ee42c218b726502adce764ce9",
       "scripts/canonical_circle_test_admission.py": "169366b4d771617ae92fb3a30cf283898f06fcb100663c33c976c0a0042f1252",
       "scripts/canonical_polygon_pairs_shard_admission.py": "5accac08ad8a45611a85d913461f965c73957358f683773b2a8f5d0ce98e687d",
@@ -7739,7 +7738,7 @@
       "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
       "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
     },
-    "common_sha256": "427f575518654adf0a61328b98aad4e0267d02017cb4dc29ad8364ab73051a2a",
+    "common_sha256": "74882155109ddcffcd837e0c80dab7b41047650a6782c32409a18a80ec0a97f2",
     "family": "external_contract_source_reuse",
     "harness": {
       "base": {
@@ -7762,8 +7761,8 @@
       },
       "sha256": "e97c2a680c270c05ce91b2cf61349e5a225c8b6aa9acf6cecfd402b32475f60e"
     },
-    "head_input_digest": "806fbaaa5324a9e496c23bbebdaed09fecedec3464c94a767703b649caea7f68",
-    "role_spec_sha256": "928b0c91f1fbc75fc1c8ceb6f7563442cdbcb25ca548e59b78c7b43170f7288d",
+    "head_input_digest": "a2ce7c6b9ae30ca922feeea01946143274672432384bf6a0e0604db58f42431a",
+    "role_spec_sha256": "78c16369d0e38832334d523234b5f9ecf2a33ab4781406077791644beaf9cde0",
     "schema": "tool-input-roles-v4",
     "sides": {
       "base": {
@@ -7771,8 +7770,10 @@
           "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json": null,
           "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": null,
           "docs/performance/policy-v3/operation-map.json": "4da571ae143490f4c3108bcb8fdd2de6c8023594a13fece8fe97759add772a63",
+          "scripts/build_test_shards.py": "a2143c4c1a6ba70f95503c4008c8280f383b503d56b0c6492df3207be93d2848",
           "scripts/congruent_ellipse_los_test_admission.py": null,
           "scripts/engine_numerical_identity_test_admission.py": "c4f8637254c16bf83807d42319ce93c27adf3bedd952b550380cd3243311a444",
+          "scripts/focused_shard_observation.py": null,
           "scripts/fortification_engagement_test_admission.py": "6f4345d68a381ebb70a96bf8b2b0ac76cf969919f602d733542d9eb6cb570d58",
           "tests/code_quality/test_ci_performance_gates.py": "4469b545c44a235a7af75c5b8df4e53760483e96db8b1fd0a7592a33e8523ae6",
           "tests/code_quality/test_engine_numerical_identity_admission.py": "18e65df214f1a38c4138e6b2c266dfed92b25cec702baa38c3c696934c56d44a",
@@ -14399,17 +14400,19 @@
       "head": {
         "control_plane": {
           "data/source_audits/ci64_provenance_v1/congruent-ellipse-los-test-v1.json": "a9cff20749de6ae4907c78adbbfea5100261969f59b17b1188d864589134a602",
-          "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": "f1884fde2e9de5181a98e71899fe4d0ebe45dddf4eca667b7f4e927bd6809208",
-          "docs/performance/policy-v3/operation-map.json": "6ce1ac02b4e157623e7a8f76cfc374080d5fb4c376568bb99d5d53b23cf0ca6b",
+          "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
+          "docs/performance/policy-v3/operation-map.json": "b4e57a02e1043f6b57728d7db4f02cb76609581b57e32140b015ecfb42832247",
+          "scripts/build_test_shards.py": "2dd13424edda312eff605bc7aad5dec03bc176786dc3ddba68550de45a1060c4",
           "scripts/congruent_ellipse_los_test_admission.py": "8218011057664b9a3c36a82acb69ae34ef0d6dd0e6567bcee3caacbb7ea9c82c",
           "scripts/engine_numerical_identity_test_admission.py": "ab8ea4c4400238e20119180d152910315374dce203e7fbb4f8c91dbaa7565aa3",
+          "scripts/focused_shard_observation.py": "3b8d5597fbeb531511cab6f90b46df145a15b78ca78e238ead125a37a40d7594",
           "scripts/fortification_engagement_test_admission.py": "628db1daa76723cd75442cf1aa42099da11755076973ead10cd5c65d0406f6b7",
-          "tests/code_quality/test_ci_performance_gates.py": "1a0b29436a9ff28019d6417b350096672f1c140126ab579bb8fc3e76b6dd85d6",
-          "tests/code_quality/test_engine_numerical_identity_admission.py": "5f96efa4044fedf1547f863b92430747b039109d8e4064154c4d9ed28856eef5",
+          "tests/code_quality/test_ci_performance_gates.py": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
+          "tests/code_quality/test_engine_numerical_identity_admission.py": "c12dbcfa807fdf742161ef61fff0947aae8b20751f6eb9063c9711b02477ef41",
           "tests/code_quality/test_registered_source_scopes.py": "981f0d9aa305a6bd95d3596568853bc8dd2073d730e01a06f5376f68dbdd7525",
           "tests/daemons_native_source_preservation.py": "49d747abb2b0b1e6a05da63802e150cf2f6c5affed7598327d9432940d623a49",
           "tests/rules/section06/test_visibility.py": "9fb1422041e01d1ab5a925afcfa68664eb0d2bd40239f8367fd623bb6af5dda8",
-          "tools/performance_tool_inputs_v4.py": "22f4be04855fc6305d7e87391cf6266f40a8a53f6ef6f9e09c07b68f7bc3307c",
+          "tools/performance_tool_inputs_v4.py": "70fd2fb15923789f71eb0d746b3bac916ad3854afd9c33918686fe9aa55b6a3e",
           "tools/source_scope_provenance.py": "6ea91c49ba66ea98b1e8dad288e06bab64eff68b86604eb4570fd905f714e545"
         },
         "derived_outputs": {
@@ -15841,8 +15844,8 @@
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Stratagems.json": "fd437e999b2cf484e76dd84307e00125f054b548dd10a3bfeb97dfa38293a514",
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/source_package_manifest.json": "cb2f1c5c7f658c428faffe8bc599fc4739ec0cd95534b1ba256d238288770f32",
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/raw/source_snapshot.json": "19a1a84df2a31224604db2dfb2fb22d9af7636a18ac7cce5560c0ee99fe798dc",
-          "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": "f1884fde2e9de5181a98e71899fe4d0ebe45dddf4eca667b7f4e927bd6809208",
-          "docs/performance/policy-v3/operation-map.json": "6ce1ac02b4e157623e7a8f76cfc374080d5fb4c376568bb99d5d53b23cf0ca6b",
+          "docs/performance/policy-v3/forgefiend-los-input-roles-v4.json": "5a8bc6af15f3da322f9a059e15f13632bac647e589aef699e7a723bb6bc779ee",
+          "docs/performance/policy-v3/operation-map.json": "b4e57a02e1043f6b57728d7db4f02cb76609581b57e32140b015ecfb42832247",
           "docs/source_rules/faq-warhammer-open-tacoma-2026-dtb3ingprd-cvcl2agtfd.pdf": "5beadb2c29e100a31bb7ee54f429498555e07430997063111aa4694556568f97",
           "docs/source_rules/tacoma-open-2026-source-package.json": "6723634f13a3ccb0239c1238fef7847163550a532fb9ff0dc7578ada0ea14e38",
           "pyproject.toml": "0b89fb869936bbcd49baef572380029840a75fee75071cc5339e4415d9939b80",
@@ -15864,7 +15867,7 @@
           "scripts/bootstrap_lock.sh": "3c13a0fcf030a35eb22ade77800bab027dc47d04cb211634d85bc8b22b4ad04d",
           "scripts/build_engine_build_identity.py": "0bc352781a6f8c52022d668089eb52db4d05fb286602afb575ff1594abe4fdf6",
           "scripts/build_external_contract.py": "88fa1e60a439edd7a84560b1720760381878592c95981b8a1ee7d29d3d5e0fe8",
-          "scripts/build_test_shards.py": "a2143c4c1a6ba70f95503c4008c8280f383b503d56b0c6492df3207be93d2848",
+          "scripts/build_test_shards.py": "2dd13424edda312eff605bc7aad5dec03bc176786dc3ddba68550de45a1060c4",
           "scripts/canonical_circle_shard_admission.py": "4b1570effb800956bd848d9e1c13d5912ae1ab5ee42c218b726502adce764ce9",
           "scripts/canonical_circle_test_admission.py": "169366b4d771617ae92fb3a30cf283898f06fcb100663c33c976c0a0042f1252",
           "scripts/canonical_polygon_pairs_shard_admission.py": "5accac08ad8a45611a85d913461f965c73957358f683773b2a8f5d0ce98e687d",
@@ -15898,6 +15901,7 @@
           "scripts/fetch_scheduling_sources.py": "7d868f2bd7f2b25684149ef9244777acca18ca5705bc584d94f0f0e5d0fff440",
           "scripts/finite_case_partitions.py": "a46270dad0727a5baf7fcc884f8b7e349f2a008f7dce30f36ae4b772b1c6983d",
           "scripts/fixtures/cavalcade_full_game_v1.json": "930e74087ff77de425873dfec5f397c7b3cc7b3837b5971983cc463552fd8593",
+          "scripts/focused_shard_observation.py": "3b8d5597fbeb531511cab6f90b46df145a15b78ca78e238ead125a37a40d7594",
           "scripts/fools_flight_test_admission.py": "f0f563fd7962a1bbd18233ae3327ef207901d96e09cd46614ab06cb239064902",
           "scripts/fortification_engagement_test_admission.py": "628db1daa76723cd75442cf1aa42099da11755076973ead10cd5c65d0406f6b7",
           "scripts/historical_shard_snapshot.py": "5dd28f56343554ea17ac748d0d27cf6e832bd18872788e9df7488f22cba9576b",
@@ -19346,7 +19350,7 @@
           "tests/code_quality/test_category_migration_preservation.py": "6adfc3c245ee6625444fec58c638cac4382c6637ec91765cf8ec64d4a00d4863",
           "tests/code_quality/test_ci_history_input.py": "204350bb9b037839d42c60975a35055d54aefbb0222f718b8937860464c18833",
           "tests/code_quality/test_ci_lookup_history.py": "2e3b3f8901aed5d55f0113b021f917da9f2fd14571579057291db7e1160e7379",
-          "tests/code_quality/test_ci_performance_gates.py": "1a0b29436a9ff28019d6417b350096672f1c140126ab579bb8fc3e76b6dd85d6",
+          "tests/code_quality/test_ci_performance_gates.py": "7f0416803ebd66d129c2328fb847bc2805680c21bcadb6cda7cdb56071c7506e",
           "tests/code_quality/test_ci_resource_diagnostics.py": "a61c958b4b863eef33c61ebad9ada1224dd3d3742b4bb96f3def63adb45b0076",
           "tests/code_quality/test_ci_runtime_successor.py": "e90ce2f38ae81cf82a7de6648d1482e0d6d23a81c449506fa2f3326633399f79",
           "tests/code_quality/test_command_point_invariants.py": "ee4fd86c081ecd74863a618a85745b026eb5e9635947f0cb9254642909c6dec4",
@@ -19366,7 +19370,7 @@
           "tests/code_quality/test_domain_boundaries.py": "27db11a403433af411adbfb476cae13a5836142b44bdad2e7c02a70f4355c3ea",
           "tests/code_quality/test_embarked_ability_authority.py": "c95681af478b93127d3f9b05e5738528fadb655db814b0fd76485bf5d4acc861",
           "tests/code_quality/test_engine_build_identity.py": "fd5a98d29621d0a0763e3e685f7cf6d33c89fbb88bf5df24b14c683896ec7deb",
-          "tests/code_quality/test_engine_numerical_identity_admission.py": "5f96efa4044fedf1547f863b92430747b039109d8e4064154c4d9ed28856eef5",
+          "tests/code_quality/test_engine_numerical_identity_admission.py": "c12dbcfa807fdf742161ef61fff0947aae8b20751f6eb9063c9711b02477ef41",
           "tests/code_quality/test_exception_policy.py": "d6265d870bcf56e884601567de6d566e27c593060c1756e8a126dd62d5a2d5f8",
           "tests/code_quality/test_faction_content_runtime_structure.py": "82c715824387446f1fc2abd20f6fd957a3644b5cde0eb13f1204b8e94215079c",
           "tests/code_quality/test_faction_integration_contract.py": "f980c299676dbede9028299f52c8613223751a53770908a09a427f24e332c18e",
@@ -21014,7 +21018,7 @@
           "tools/performance_tool_inputs.py": "680831bb5fab213eeca71df99ebc6a7800beeb6492a5691fc592fe21ad970255",
           "tools/performance_tool_inputs_v2.py": "e32fbfcd15747522f64bfefde20318defe397e2c152a2d80743ada8ff68568b0",
           "tools/performance_tool_inputs_v3.py": "5572c99bec3b6002dfb9922faec51f0948a3a893425ae3bfa01609d648c686cf",
-          "tools/performance_tool_inputs_v4.py": "22f4be04855fc6305d7e87391cf6266f40a8a53f6ef6f9e09c07b68f7bc3307c",
+          "tools/performance_tool_inputs_v4.py": "70fd2fb15923789f71eb0d746b3bac916ad3854afd9c33918686fe9aa55b6a3e",
           "tools/performance_wave_frame.py": "8e5c6daec312da5b8982e015df90a9785d3a54545355a629313d4d9e3ac0fd0c",
           "tools/promote_july_faction_packs.py": "d864a6e5df27a4f3be9714838e3109ff36189140664109ff5365eac5a58062d6",
           "tools/quality_runtime_successor.py": "de0d1a9ed29b0efe9dffa15667c03854204fe390588f81a55817acea841f2c80",
@@ -21026,8 +21030,8 @@
           "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
           "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
         },
-        "inventory_sha256": "970125290013337482008feb79aac89ff1493b54950587bde0f0f403fdbaf998",
-        "revision": "1bffca34628a1f6c6901a878103f776081dbbf3f"
+        "inventory_sha256": "f7344bdb2e41aaf9ffc932a917274ec554791839ad1483b1dd64616b885ffc79",
+        "revision": "62742552e81adbce05bfae1d0400c2353709e173"
       }
     }
   },
