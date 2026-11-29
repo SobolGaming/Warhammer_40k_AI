@@ -3,15 +3,15 @@
   "family": "shock_reconstruction",
   "workload_id": "v963-shock-reconstruction-v1",
   "base_revision": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
-  "head_input_digest": "21162293562a929ab7db46e456f9994af2d9c36250caca49ab19d758bde398be",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
+  "head_input_digest": "25613b824a6cd6d9787bdbb26a7bdc343d582da2645e2838222173af8220eef1",
   "budget_profile": "current-change-relative-v1",
   "historical_failures": [],
   "base": {
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359350784,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -19,27 +19,27 @@
     },
     "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
     "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5",
-    "fixture_sha256": "a6eb4d1260f4f425e7ea73908a781dba75bcf291368fc450428141c091a86837",
+    "fixture_sha256": "abc910e55fa7cf8fbfe7c4888846c462b0d28e1292b53bbf08527df7a29832f2",
     "samples": {
       "active_shock/restore": [
-        1.0526903539999921,
-        1.0817399759999944,
-        1.0710333050000145
+        1.0200581539997984,
+        1.0614262159997452,
+        1.063608800000111
       ],
       "active_shock/replay": [
-        0.29614189299991267,
-        0.4047973330000332,
-        0.29874853800004075
+        0.2923829200003638,
+        0.4001427199996215,
+        0.2936392650003654
       ],
       "expired_shock/restore": [
-        1.551928286999896,
-        1.649501344999976,
-        1.6650708759999588
+        1.5746646210000108,
+        1.6829010350002136,
+        1.6968861639998067
       ],
       "expired_shock/replay": [
-        0.7190511549999883,
-        0.7152082830000381,
-        0.8540692359999866
+        0.7295878320001066,
+        0.7213453529998333,
+        0.8299599120000494
       ]
     },
     "completed": true,
@@ -47,10 +47,10 @@
     "coverage": false
   },
   "head": {
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359350784,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -58,27 +58,27 @@
     },
     "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
     "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5",
-    "fixture_sha256": "a6eb4d1260f4f425e7ea73908a781dba75bcf291368fc450428141c091a86837",
+    "fixture_sha256": "abc910e55fa7cf8fbfe7c4888846c462b0d28e1292b53bbf08527df7a29832f2",
     "samples": {
       "active_shock/restore": [
-        1.0433578070000067,
-        1.052628215000027,
-        1.0608836540000084
+        1.013542931000302,
+        1.014550221999798,
+        1.007109347000096
       ],
       "active_shock/replay": [
-        0.29649759799997355,
-        0.40356191499995475,
-        0.2955525840000064
+        0.279196272000263,
+        0.38901778800027387,
+        0.2790166889999455
       ],
       "expired_shock/restore": [
-        1.587660636999999,
-        1.657293373000016,
-        1.6669215630000735
+        1.4834699339999133,
+        1.596343270000034,
+        1.5957180689997585
       ],
       "expired_shock/replay": [
-        0.7214960680000786,
-        0.7186732440000014,
-        0.8302037250000467
+        0.6878700520001075,
+        0.6914291590001085,
+        0.7870391610003935
       ]
     },
     "completed": true,

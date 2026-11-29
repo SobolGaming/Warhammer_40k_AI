@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
-  "operation_map_sha256": "552dc5835b933ddfc8c7e2ee0d980acc3b210578827a25214b8697999f4d6146",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
+  "operation_map_sha256": "0a8f54e21174a7f57863ee656f0b615b4b6857696275d4dcfc732d9c0c9b989a",
   "changes": {
     "ci/test_shards/durations.json": {
       "before_sha256": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
@@ -126,91 +126,91 @@
     },
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-      "after_sha256": "c336182bbc6e0be6914f4ce936383ee0db73ac446700e58772136db34c1d3e6d",
+      "after_sha256": "a9eac237dce84d267a35796ea322f83ebd529507b9385eee4b17aa7439611b72",
       "owners": {
         "@document": {
           "before": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-          "after": "c336182bbc6e0be6914f4ce936383ee0db73ac446700e58772136db34c1d3e6d"
+          "after": "a9eac237dce84d267a35796ea322f83ebd529507b9385eee4b17aa7439611b72"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "before_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-      "after_sha256": "60384d598e55cc80afdcb4cfce112bdb0b6ee564ad2441bb1da1915421d9ae21",
+      "after_sha256": "44cbfcfb3921bb0071b2d1ed10f164073ce6590771a45aa8c53575ebddfb87e8",
       "owners": {
         "@document": {
           "before": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-          "after": "60384d598e55cc80afdcb4cfce112bdb0b6ee564ad2441bb1da1915421d9ae21"
+          "after": "44cbfcfb3921bb0071b2d1ed10f164073ce6590771a45aa8c53575ebddfb87e8"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
       "before_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-      "after_sha256": "34b3672b0f7e6353f59770709419f2ba22e6bf694804b0e286dea76f4f17ad30",
+      "after_sha256": "52e63cb785abf188ec158ee446fcdb4ab35dbce3d2b798d3777885de19b983e6",
       "owners": {
         "@document": {
           "before": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-          "after": "34b3672b0f7e6353f59770709419f2ba22e6bf694804b0e286dea76f4f17ad30"
+          "after": "52e63cb785abf188ec158ee446fcdb4ab35dbce3d2b798d3777885de19b983e6"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "before_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-      "after_sha256": "746bae87f41a9e655bcd65e9cf20d7dbc674eeb95f67cf81d5fee73c58988a71",
+      "after_sha256": "f9167ad1045de1fa3ee670e7bc3850153457aef2ca1b7902a3440ec640bfd82f",
       "owners": {
         "@document": {
           "before": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-          "after": "746bae87f41a9e655bcd65e9cf20d7dbc674eeb95f67cf81d5fee73c58988a71"
+          "after": "f9167ad1045de1fa3ee670e7bc3850153457aef2ca1b7902a3440ec640bfd82f"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "before_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-      "after_sha256": "4971b9b5b8d85a85903cefa203ded6aa51ee688c4f1dd855ff8aa8f3cabb358d",
+      "after_sha256": "22bd32f54814f548772c7d71e91bd33d7632991e0ab12b9d09dd3675c4df64df",
       "owners": {
         "@document": {
           "before": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-          "after": "4971b9b5b8d85a85903cefa203ded6aa51ee688c4f1dd855ff8aa8f3cabb358d"
+          "after": "22bd32f54814f548772c7d71e91bd33d7632991e0ab12b9d09dd3675c4df64df"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "before_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-      "after_sha256": "8e999a60f5d7a555f6fb9874a508de2655eda59cdb85b2cf5ae0fb44cab817a9",
+      "after_sha256": "d32a75d2daf7b4a71b07e79177ef9fb098f74b4f2c26649c618001be66a39e61",
       "owners": {
         "@document": {
           "before": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-          "after": "8e999a60f5d7a555f6fb9874a508de2655eda59cdb85b2cf5ae0fb44cab817a9"
+          "after": "d32a75d2daf7b4a71b07e79177ef9fb098f74b4f2c26649c618001be66a39e61"
         }
       }
     },
     "contracts/examples/support-profile.json": {
       "before_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-      "after_sha256": "21fd713d9fb1474913eb5b868113d3ff6d977dddf0fb70da17c4f40f92589acd",
+      "after_sha256": "057812011ea6d7e066dde854e784c0e001b7d1d2dc4ffdc77ef9e02b16bc591b",
       "owners": {
         "@document": {
           "before": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-          "after": "21fd713d9fb1474913eb5b868113d3ff6d977dddf0fb70da17c4f40f92589acd"
+          "after": "057812011ea6d7e066dde854e784c0e001b7d1d2dc4ffdc77ef9e02b16bc591b"
         }
       }
     },
     "contracts/manifest.json": {
       "before_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-      "after_sha256": "5b3043b1f368c533d78677f651f223675658ffff0fc030ae079ee057bef5b89a",
+      "after_sha256": "a3b2bff5a1b7798a57b4fe262e742a7c2eb7aeb340c2d66428d9a85c9d407e4a",
       "owners": {
         "@document": {
           "before": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-          "after": "5b3043b1f368c533d78677f651f223675658ffff0fc030ae079ee057bef5b89a"
+          "after": "a3b2bff5a1b7798a57b4fe262e742a7c2eb7aeb340c2d66428d9a85c9d407e4a"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json": {
       "before_sha256": null,
-      "after_sha256": "a9628a2be5c3fa8950d66012f3bfe6de83c91aee3d5b0d9864875016f36b36c7",
+      "after_sha256": "b5d476662f64989a717fb8bd23b026921dd915bbde5a7a9e66386bf852586da1",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a9628a2be5c3fa8950d66012f3bfe6de83c91aee3d5b0d9864875016f36b36c7"
+          "after": "b5d476662f64989a717fb8bd23b026921dd915bbde5a7a9e66386bf852586da1"
         }
       }
     },
@@ -236,31 +236,31 @@
     },
     "docs/performance/current/disease-of-mirth-fight-opening.json": {
       "before_sha256": null,
-      "after_sha256": "3e7d5820a28c3553e5c75a459b64b59ce782bbbca7d1a5bf8b30c819f5e89714",
+      "after_sha256": "90b9f1efd35d36f989bd3fcfbe2d3e171745b62c0112ab814edf6c11098dd46a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "3e7d5820a28c3553e5c75a459b64b59ce782bbbca7d1a5bf8b30c819f5e89714"
+          "after": "90b9f1efd35d36f989bd3fcfbe2d3e171745b62c0112ab814edf6c11098dd46a"
         }
       }
     },
     "docs/performance/current/disease-of-mirth-shock-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "9ea490a865d169e0d584206ad268645291d32b694b56639e7c065a183da739dd",
+      "after_sha256": "772eb630c7bdc22fd3da409841bbf72c7edbecd645473aecb969e00edd79efcb",
       "owners": {
         "@document": {
           "before": null,
-          "after": "9ea490a865d169e0d584206ad268645291d32b694b56639e7c065a183da739dd"
+          "after": "772eb630c7bdc22fd3da409841bbf72c7edbecd645473aecb969e00edd79efcb"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
-      "after_sha256": "2ecc6082ef688a24366180d7ddb7140e048d15218e9b9201c46dfb875f63a6cc",
+      "after_sha256": "be3b4c823cf2445243b6f65e7952d83f144b178a57b86b7c927d0a93831af613",
       "owners": {
         "@document": {
           "before": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
-          "after": "2ecc6082ef688a24366180d7ddb7140e048d15218e9b9201c46dfb875f63a6cc"
+          "after": "be3b4c823cf2445243b6f65e7952d83f144b178a57b86b7c927d0a93831af613"
         }
       }
     },
@@ -290,11 +290,11 @@
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "before_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
-      "after_sha256": "7cdca383cc78d723ad1e7afd70a592ac028084dc40a278923827fbdb41c9af19",
+      "after_sha256": "09d0545a3601a6d7137594750e8be954332b35c1413ab0f91875c88e8f93da9f",
       "owners": {
         "@module": {
           "before": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6",
-          "after": "f100c0840b060843a99b6422f64779965541f45daced629b1d6678d784d43ac1"
+          "after": "ed01d8ee0b2f70bd32c977e571f8dc02e1f975bdbe6a36c99040987dc81b8287"
         },
         "FightStartAdmission": {
           "before": null,
@@ -324,11 +324,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-      "after_sha256": "72129779d46176ac173241202fd03b4c05dcacff8951a420f459aecd6d0a3ab7",
+      "after_sha256": "7155b8c335d2cf7e336dacc0b3fc68345271e137471de6e42fc7f8e909d8a40a",
       "owners": {
         "@document": {
           "before": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-          "after": "72129779d46176ac173241202fd03b4c05dcacff8951a420f459aecd6d0a3ab7"
+          "after": "7155b8c335d2cf7e336dacc0b3fc68345271e137471de6e42fc7f8e909d8a40a"
         }
       }
     },
@@ -434,15 +434,19 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
       "before_sha256": "8ecba93a2d491edc94550b81aae63a55a9ee78d36f7e5ffd5b42f6ebf5d28d3e",
-      "after_sha256": "1257befa9f33074a6bb8eb59844c98c2495652da1434cabd683c54c7c5f3aeee",
+      "after_sha256": "66cd120be9a8df1daee1f2d1006964d32d2b44622e602d9b1bb4f47390aeb2f7",
       "owners": {
         "_battle_shock_modifiers": {
           "before": "27c07851d2d5b00617a30e5638272cf814af5b7a90b15c53ac90fc2876a2cf99",
           "after": "3d77b5331c385b6807ae2619998a61ef6225a873724cef4569904824a1a74cc6"
         },
+        "_controls_at_least_half": {
+          "before": "300af6bf67f0abb24a5338870ebd58739bcbd4287f7391c78d55c20e551b61ca",
+          "after": null
+        },
         "_corrupted_realspace_objectives_in_range": {
           "before": null,
-          "after": "767bdacf149b503ae2cd6e1cb00750a87efc62352108d23f15466368390756cc"
+          "after": "a37668b5f84a2a7a432e9d25ab70b752630a597d673b6aa6dd7bfa88f10c8328"
         },
         "_daemonic_manifestation_outcome_applies": {
           "before": null,
@@ -468,10 +472,6 @@
           "before": "af6646f873d86450a7f8f4e85d31b27f30a50f7d01ab9029705830264b0a0f6a",
           "after": null
         },
-        "_historical_corrupted_realspace_shadow": {
-          "before": null,
-          "after": "d3d837c4f2d8704a9161a40d3fafb6dd2ee7012a8da20595536611e304d0c174"
-        },
         "_historical_greater_daemon_shadow_aura": {
           "before": "ad48639cb80986b2741e4fe447a24482d4042ec5e0dd39907262a8b2570d2cab",
           "after": "9c8296517709ef0f8d10dac91af582103fd4d94ec78e0b64fba7baa1b70e949a"
@@ -479,10 +479,6 @@
         "_historical_greater_daemon_terror": {
           "before": "abf0a3a44c043aae7104fa43a4dcddd4653338a4caa9ca6e28284f2f9683d4f9",
           "after": "7dfe011f62019370392441707ee09e4bacbc986819b626293e4e97472cc6f41f"
-        },
-        "_historical_objective_shadow_control": {
-          "before": null,
-          "after": "c023c032e301e3bd97a2e11c4c040a9c00b9c44ee5224578da6c7c41506b32a4"
         },
         "_historical_semantic_aura_may_target_enemy": {
           "before": "f9fc22a308666b3896f5c62ae61555f7ac4f9419913f55a161f2df7a3514db1f",
@@ -492,13 +488,29 @@
           "before": null,
           "after": "b31f4328c783903afd9874aba2c211a981e32fedc65ddfe8a10c1fee879c138b"
         },
+        "_historical_unit_intersects_owner_deployment": {
+          "before": "05667540fbe11068171b5c784a0587ffac8b53cb10973a1aca719a65e788b29b",
+          "after": null
+        },
         "_historical_unit_within_shadow": {
           "before": null,
-          "after": "b04565fdb8aefd65293741161a81281a950c5b87acdba111fc5bdb9e691b96a4"
+          "after": "52f2864f0ad88ac77be3f4f05e207e4b4021be138e4265d6bd6d254f3d2a1240"
         },
-        "_is_corrupted_realspace_state": {
-          "before": null,
-          "after": "f571818286ea30bbbabe297249894f8bc780208342d6a33a1398f45a085fbe57"
+        "_no_mans_land_objective_ids": {
+          "before": "fa7471a0bc35e45ff0e45cc69c100ff5a52bb5ba1dc8cba67f2149af1b819d8b",
+          "after": null
+        },
+        "_no_mans_land_objective_ids_for_mission": {
+          "before": "46286b6671a703c83f411e3d361ffab04bb4cae16b42fc0c967a7a9c09622c47",
+          "after": null
+        },
+        "_opponent_deployment_objective_ids": {
+          "before": "21800a08d7b777f853a3d987e16b8f6f104c975f800f1eafd6e24b662d2f2b68",
+          "after": "4e98ff2090e19ff5a29f0668e5f085589f71a58a9a429b52450122021e331910"
+        },
+        "_opponent_deployment_objective_ids_for_mission": {
+          "before": "447b7c9705b465db4d857b5f8445b67d5c94da2deb79948af391767e8d84c8c9",
+          "after": null
         },
         "_resolve_daemonic_manifestation": {
           "before": "eb09f8a9b875aed0c849600b2307bc6b817d9c79c0451df7e326b6c6b32b671f",
@@ -520,6 +532,14 @@
           "before": "c952f01b495b10d81ec3b9f9067953a490807aef7d49c0d2b109bb9dc9fc06d0",
           "after": "4bd79d891d09a6af94db082e5117cbe686154dd8157df20838a2eb61f8dc8bb1"
         },
+        "_unit_intersects_deployment_zones": {
+          "before": "817c7a9332d989f02c6c2930b86bafbd56f9f884acef7140bf6376b402af3ad5",
+          "after": null
+        },
+        "_unit_intersects_no_mans_land": {
+          "before": "07e7ff22d6ad6b829e28c1d64d30320763c7ce18b353f49e88e89633f9d70797",
+          "after": null
+        },
         "_unit_within_corrupted_realspace_shadow": {
           "before": "d679e44c4deef57564b854cc6f182a169275e3a17e4856a9655f076669e7fd39",
           "after": "2d94a99eb4b630b7907ed44c44f84111be30f50e721df62885e5e1cc3fd68a07"
@@ -536,9 +556,9 @@
           "before": "3f5089bba4ce30ac23dc13cb4db1d5c481826cba9399867c7984c1c6e7dd6446",
           "after": "a92282a4be9eb583ef71ada405e6c4b97d5be6fb3c41760056130d2f8b36737d"
         },
-        "_validate_corrupted_realspace_source": {
-          "before": null,
-          "after": "44d84a2b6115b4015b9d27473112220bd2ebd644f9c664f0e54fa8d47d1727e1"
+        "_unit_within_shadow": {
+          "before": "575ee9fc95a5e2782d34d17e7ffd2728b507676d4fcbac882a60cdcf4c4a5745",
+          "after": "e00529710435a492a13ebbf05e8c9a08eabf61e21de3ad5209f98ee98a5d592c"
         },
         "historical_daemonic_manifestation_applies": {
           "before": "a1afa23e30fb414525e531745e4a9b4bddca13f8fcbe1f00b91e6792fe975d0c",
@@ -546,11 +566,11 @@
         },
         "historical_daemonic_terror_applies": {
           "before": "f893a79bda6f64c0b137d0368cce3fafeec7c7a2ce7dec97ab56d7548711e79d",
-          "after": "17363a2c874bd3d0c7766c8a91d9c3cf408d4d1a4664c2a428b2b72268d70d1d"
+          "after": "d320f13aacca190694fd5735d13a9dba6ecb0732e099974e13a7ffc7d91a319f"
         },
         "shadow_regions_for_player": {
           "before": "c8c61b7521b417f8ad9586d6b044a053a29914c77c99a5a251fd8490fb3e3b6c",
-          "after": "a51f6189e33d0e66c4f87f8a722e191f48b4d66694e1b3aa708eaa124165542d"
+          "after": "cc8a64f020cfc97f36af3d77bcaa0491abe7a0ee7f313e5cbcdbcd63e6a0a576"
         }
       }
     },
@@ -589,6 +609,72 @@
         "candidates": {
           "before": "5bcf0f9dea3b0c2a06892459270612e21798ebfb2b64737d35035d99e5a1b6e6",
           "after": "2670919fbc7d36115363e53a4b16a04dc4e69ac3293e4cce2b5c02000899f582"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": {
+      "before_sha256": null,
+      "after_sha256": "f18a61a723592058904bd0bcc936e486261c58f12d07b9de3db323f5885c8fbc",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "f7474df7c89cd4ff540d0e62b03d400b5121a1256be4f0149e4df268295d6232"
+        },
+        "CorruptedRealspaceObjectivesInRange": {
+          "before": null,
+          "after": "c8316773e2a120ba863400975f35764b99730ab4aa286aae22bb27867c1c6202"
+        },
+        "CorruptedRealspaceObjectivesInRange.__call__": {
+          "before": null,
+          "after": "a11df2cf62dae3bcb9aea43d60c2491449032301d4d2b615320735d9d42d5382"
+        },
+        "_no_mans_land_objective_ids_for_mission": {
+          "before": null,
+          "after": "46286b6671a703c83f411e3d361ffab04bb4cae16b42fc0c967a7a9c09622c47"
+        },
+        "_opponent_deployment_objective_ids_for_mission": {
+          "before": null,
+          "after": "447b7c9705b465db4d857b5f8445b67d5c94da2deb79948af391767e8d84c8c9"
+        },
+        "_validate_corrupted_realspace_source": {
+          "before": null,
+          "after": "63c1b648a5c2096c54fae23adfa90c6520eaac1cefa059e7af18529325f3c1e7"
+        },
+        "controls_at_least_half": {
+          "before": null,
+          "after": "9686a2037234953d09053ad3fafa643aed7baca0e91726b2ddf1d100776dbf80"
+        },
+        "historical_corrupted_realspace_shadow": {
+          "before": null,
+          "after": "b6db5c64e8b78128aef718565bd868c45c51c420f4c2385d4baa5ec115775635"
+        },
+        "historical_objective_shadow_control": {
+          "before": null,
+          "after": "d2c368313328a2768c31fcfeca951c4f528ef3d031470447e9b1d4be484c34d5"
+        },
+        "historical_unit_intersects_owner_deployment": {
+          "before": null,
+          "after": "0693791595f1ef18da775037fbc7d332d80984a29638f595c1ac071a6202c8e6"
+        },
+        "is_corrupted_realspace_state": {
+          "before": null,
+          "after": "dd7e11d8c4c6b50dd0fdf8abd1cbb22615766b3f6e1efedea0a197f180ec28b0"
+        },
+        "no_mans_land_objective_ids": {
+          "before": null,
+          "after": "841a657168200a2813a0b77c2dd90d49e107e5ac04739a411e8867981d32a1f2"
+        },
+        "opponent_deployment_objective_ids": {
+          "before": null,
+          "after": "bf5bc9105092cff1251e59fa3eb83793ae24901c452a24b9a49ac1b4570f2bd6"
+        },
+        "unit_intersects_deployment_zones": {
+          "before": null,
+          "after": "ae23603efb0f580af88708680e6000b5b902c1df1604e3db6ffa4e1f6260a021"
+        },
+        "unit_intersects_no_mans_land": {
+          "before": null,
+          "after": "3d74e170319ebe2d41b9f3ca25bf013aad7297804f887d94c42f76bcbc6fd15e"
         }
       }
     },
@@ -1318,7 +1404,8 @@
         "fight-opening-battle-shock-outcome-eligibility",
         "fight-opening-objective-control-authority",
         "historical-shadow-objective-control-for-battle-shock",
-        "round4-battle-shock-event-wounds"
+        "round4-battle-shock-event-wounds",
+        "shadow-objective-authority-relocation"
       ],
       "selected_families": [
         "fight",
@@ -1355,6 +1442,19 @@
       "category": "rule_semantics",
       "operations": [
         "fight-opening-battle-shock-outcome-eligibility"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "shadow-objective-authority-extraction"
       ],
       "selected_families": [
         "fight",
