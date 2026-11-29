@@ -37304,7 +37304,11 @@
         "scripts/stage4_native_shooting.py",
         "scripts/stage4_layout_intake.py",
         "scripts/stage4_layout_intake_checks.py",
-        "scripts/stage4_layout_batch.py"
+        "scripts/stage4_layout_batch.py",
+        "scripts/stage4_native_admission.py",
+        "scripts/stage4_native_admission_checks.py",
+        "scripts/stage4_matched_scoring.py",
+        "scripts/stage4_matched_scoring_checks.py"
       ],
       "owners": [
         "*"

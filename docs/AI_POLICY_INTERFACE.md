@@ -3540,3 +3540,49 @@ The fixture retains flight's 10/36 witnessed outcomes at 0 CP and ground's
 spends exactly 1 CP on each completion if the offer is still available
 (21/36 CP per attempt under that condition). This measures the fixed witness
 and resource cost for one attempt.
+
+## Bounded Hold and Screen comparisons
+
+`scripts.stage4_native_admission.admit_seed` checks one declared seed and
+returns the authenticated origin, ordered `hold` and `screen` sessions, and
+an outcome-free receipt. Supply an explicit `GameConfig`, the expected config
+SHA-256, and a case defined outside the tooling. `make_config` can build the
+three-role development roster from the smoke catalog.
+
+Admission checks that the case `family` matches the game ID before mustering.
+The case lists the Screen, ally, and opponent in that order in `profiles_s_e_b`
+and `deployment_s_e_b`. Supply `force_dispositions_a_b`, `a1_ally`,
+`b1_opponent`, and `a2_screen`.
+The two round-one moves can be `None`. Declare `target_objective_id`,
+`proposed_origin`, `expected_a2_controller`, and `expected_a2_contact_oc_a_b`.
+The game input provides `profiles` (symbol and native sheet profile),
+`turn_order`, and the actor-issued `fixed_secondaries` choice. A case can also
+declare a required `mission_choice` with its actor, kind, and target.
+
+Freeze the inputs, runner revision, seed order, limits, and reporting scope
+before launching a local comparison. Before calling `admit_seed`, the caller
+must authenticate the full case and game inputs against the frozen manifest,
+including the case's movement coordinates.
+Use `CAPS` from `scripts.stage4_matched_scoring` for the bounded policy and
+enforce its wall limit in the caller. Admission musters both rosters before
+gameplay and validates the actor-visible origin. Both forks restore the same strict
+checkpoint. Hold submits the issued stationary option. Screen submits the
+issued Normal Move and a single straight-line witness. An ineligible seed has
+no usable forks. An integrity failure blocks the comparison.
+
+At a separately authorized scoring gate, pass the exact fixture ID, seed,
+config hash, origin, ordered forks, and eligible receipt to
+`scripts.stage4_matched_scoring.run_pair`. It verifies the initial decisions
+against the authoritative request and continues both arms under the same
+passive policy. It reads the posted ledgers when the ordinary Player A Primary
+scorer resolves round-two Fight turn end. The snapshot binds the exact control
+record, commit checkpoint, and event prefix. Strict restore and an independent
+replay must reproduce the captured ledger. The returned signed value is the
+Screen change in posted A-minus-B VP minus the Hold change at that boundary.
+A resolved zero is a result. Missing or failed evidence leaves a seed
+incomplete. Keep each comparison within its frozen reporting scope.
+
+A separate opponent-response test would need a pinned common Player B choice
+window, legal actor-issued responses on each authenticated fork, a fixed
+response selection policy and common later endpoint, and an explicit metric
+for the response. Review and freeze that protocol before any such runs.
