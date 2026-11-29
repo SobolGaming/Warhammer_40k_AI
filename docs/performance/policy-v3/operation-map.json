@@ -41206,6 +41206,47 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "shadow-objective-authority-extraction": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py"
+      ],
+      "owners": [
+        "@module",
+        "_corrupted_realspace_objectives_in_range",
+        "_is_corrupted_realspace_state",
+        "_no_mans_land_objective_ids_for_mission",
+        "_objective_controlled_by_player",
+        "_opponent_deployment_objective_ids_for_mission",
+        "_validate_corrupted_realspace_source",
+        "controls_at_least_half",
+        "historical_corrupted_realspace_shadow",
+        "historical_objective_shadow_control",
+        "no_mans_land_objective_ids",
+        "opponent_deployment_objective_ids",
+        "unit_within_corrupted_realspace_shadow"
+      ],
+      "families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "shadow-objective-authority-relocation": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py"
+      ],
+      "owners": [
+        "_controls_at_least_half",
+        "_objective_controlled_by_player"
+      ],
+      "families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

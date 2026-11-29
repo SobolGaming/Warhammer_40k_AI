@@ -1,7 +1,7 @@
 {
   "catalog_id": "phase9a-canonical",
   "created_at": "2026-07-18T20:00:00Z",
-  "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
+  "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0f5d5dd21101aede6ffa572474ec5a537827557efd215b9f53a414ea45c113cc",
   "engine_version": "0.1.0",
   "event_cursor": "NogwSWefvFu4Xr-1v8guDEOIe4EB6mcDb0_y5beZ6SfOXBleCgUiSoaUITJDBtLc",
   "game_id": "phase18e-contract-session",

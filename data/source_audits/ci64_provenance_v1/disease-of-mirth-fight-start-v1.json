@@ -5,8 +5,8 @@
     "sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d"
   },
   "manifest": {
-    "fingerprint": "fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
-    "sha256": "72129779d46176ac173241202fd03b4c05dcacff8951a420f459aecd6d0a3ab7"
+    "fingerprint": "0f5d5dd21101aede6ffa572474ec5a537827557efd215b9f53a414ea45c113cc",
+    "sha256": "f23a0577405fd15333a2cd9ff8809b757e64f206b44713a82c48931cf95022d3"
   },
   "schema": "finite-disease-of-mirth-fight-start-v1",
   "sources": {
@@ -60,6 +60,7 @@
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/outcome_sequencing.py",
       "sha256": "d2590cc3388a1be8af7fdda850044da40d08a5051f9eeedd462e1dd7d20d5e06"
     },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": null,
     "warhammer40k_core/engine/fight_opening_objective_control.py": null,
     "warhammer40k_core/engine/fight_phase_start_hooks.py": {
       "byte_length": 19497,
