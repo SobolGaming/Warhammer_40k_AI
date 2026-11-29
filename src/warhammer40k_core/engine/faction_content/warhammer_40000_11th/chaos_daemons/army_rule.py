@@ -325,6 +325,17 @@ def _historical_battle_shock_contribution(
 ) -> HistoricalBattleShockContribution:
     if type(context) is not HistoricalBattleShockAuthorityContext:
         raise GameLifecycleError("Chaos Daemons historical authority requires context.")
+    from warhammer40k_core.engine.fight_opening_objective_control import (
+        opening_control_for_test,
+    )
+
+    opening_control_for_test(
+        context.objective_control_records,
+        phase=context.phase,
+        battle_round=context.request.battle_round,
+        active_player_id=context.active_player_id,
+        request_id=context.request.request_id,
+    )
     target = context.rules_unit(context.request.unit_instance_id)
     if target.owner_player_id != context.request.player_id:
         raise GameLifecycleError("Chaos Daemons historical target owner drifted.")
@@ -365,18 +376,24 @@ def historical_daemonic_manifestation_applies(
     daemon_army: ArmyDefinition,
     target: RulesUnitView,
 ) -> bool:
-    return _rules_unit_has_faction_keyword(target, LEGIONES_DAEMONICA) and (
-        _historical_unit_intersects_owner_deployment(
-            context=context,
-            player_id=daemon_army.player_id,
-            target=target,
-        )
-        or _historical_greater_daemon_shadow_aura(
-            context=context,
-            daemon_army=daemon_army,
-            target=target,
-        )
+    if not _rules_unit_has_faction_keyword(target, LEGIONES_DAEMONICA):
+        return False
+    player_id = daemon_army.player_id
+    if _historical_unit_intersects_owner_deployment(
+        context=context, player_id=player_id, target=target
+    ) or _historical_greater_daemon_shadow_aura(
+        context=context, daemon_army=daemon_army, target=target
+    ):
+        return True
+    territory = _historical_objective_shadow_control(
+        context=context,
+        player_id=player_id,
+        models=context.geometry_models(target.unit_instance_id),
+        sticky=battle_shock_territory_authority.prior_sticky_candidates(context, player_id),
     )
+    if territory is None:
+        raise GameLifecycleError("Historical Daemonic Manifestation territory is unresolved.")
+    return territory
 
 
 def historical_daemonic_terror_applies(
@@ -414,10 +431,38 @@ def historical_daemonic_terror_applies(
         )
     ):
         return True
-    # Control and footprint intersections use the Battle-shock event boundary.
+    sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
+    territory = _historical_objective_shadow_control(
+        context=context, player_id=player_id, models=models, sticky=sticky
+    )
+    if territory is True:
+        return True
+    if restores_manifestation and (
+        territory is None
+        or _historical_corrupted_realspace_may_reach(mission, models, sticky)
+        or _historical_semantic_aura_may_target_enemy(context, daemon_army)
+    ):
+        raise GameLifecycleError(
+            "Historical Daemonic Terror eligibility cannot be established after a casualty."
+        )
+    return False
+
+
+def _historical_objective_shadow_control(
+    *,
+    context: HistoricalBattleShockAuthorityContext,
+    player_id: str,
+    models: tuple[GeometryModel, ...],
+    sticky: tuple[StickyObjectiveControlState, ...],
+) -> bool | None:
+    """Derive the two controlled regions from past geometry and opening Battle-shock."""
+    mission = context.mission_setup
     groups: list[tuple[str, ...]] = []
-    if _historical_unit_intersects_owner_deployment(
-        context=context, player_id=target.owner_player_id, target=target, include_retained=True
+    if any(
+        shapely_backend.base_footprint_intersects_deployment_zone(model.base, model.pose, zone)
+        for zone in mission.deployment_zones
+        if zone.player_id != player_id
+        for model in models
     ):
         groups.append(_opponent_deployment_objective_ids_for_mission(mission, player_id=player_id))
     if any(
@@ -435,25 +480,30 @@ def historical_daemonic_terror_applies(
         for model in models
     ):
         groups.append(_no_mans_land_objective_ids_for_mission(mission))
+    from warhammer40k_core.engine.fight_opening_objective_control import (
+        opening_control_for_test,
+    )
 
-    sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
-    territory = battle_shock_territory_authority.historical_territorial_control(
+    opening_control = opening_control_for_test(
+        context.objective_control_records,
+        phase=context.phase,
+        battle_round=context.request.battle_round,
+        active_player_id=context.active_player_id,
+        request_id=context.request.request_id,
+    )
+    if opening_control is not None:
+        return any(
+            _controls_at_least_half(
+                objective_record=opening_control, objective_ids=ids, player_id=player_id
+            )
+            for ids in groups
+        )
+    return battle_shock_territory_authority.historical_territorial_control(
         context=context,
         player_id=player_id,
         objective_groups=tuple(groups),
         sticky_candidates=sticky,
     )
-    if territory is True:
-        return True
-    if restores_manifestation and (
-        territory is None
-        or _historical_corrupted_realspace_may_reach(mission, models, sticky)
-        or _historical_semantic_aura_may_target_enemy(context, daemon_army)
-    ):
-        raise GameLifecycleError(
-            "Historical Daemonic Terror eligibility cannot be established after a casualty."
-        )
-    return False
 
 
 def _historical_manifestation_restored_by_wounds(
@@ -691,6 +741,17 @@ def _battle_shock_modifiers(
     )
     if target_rules_unit.owner_player_id != context.request.player_id:
         raise GameLifecycleError("Chaos Daemons Battle-shock target owner drift.")
+    from warhammer40k_core.engine.fight_opening_objective_control import (
+        opening_control_for_test,
+    )
+
+    opening_control_for_test(
+        tuple(context.state.objective_control_records),
+        phase=context.phase,
+        battle_round=context.request.battle_round,
+        active_player_id=context.active_player_id,
+        request_id=context.request.request_id,
+    )
     target_player_id = context.request.player_id
     modifiers: list[RollModifier] = []
     for daemon_army in _chaos_daemons_armies(context.state):
@@ -802,6 +863,31 @@ def _resolve_battle_shock_outcome(
     return pending_status
 
 
+def _daemonic_manifestation_outcome_applies(
+    *,
+    context: BattleShockOutcomeContext,
+    daemon_player_id: str,
+    target_rules_unit: RulesUnitView,
+) -> bool:
+    if not context.result.passed:
+        return False
+    tested = _fight_outcome_test_history(context)
+    return (
+        _daemonic_manifestation_applies(
+            state=context.state,
+            daemon_player_id=daemon_player_id,
+            rules_unit=target_rules_unit,
+            battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
+        )
+        if tested is None
+        else historical_daemonic_manifestation_applies(
+            context=tested,
+            daemon_army=tested.army_for_player(daemon_player_id),
+            target=tested.rules_unit(context.result.request.unit_instance_id),
+        )
+    )
+
+
 def _resolve_daemonic_manifestation(
     *,
     context: BattleShockOutcomeContext,
@@ -811,14 +897,10 @@ def _resolve_daemonic_manifestation(
     source_rule_id: str,
     battleline_revival_enabled: bool,
 ) -> LifecycleStatus | None:
-    result = context.result
-    if not result.passed:
-        return None
-    if not _daemonic_manifestation_applies(
-        state=context.state,
+    if not _daemonic_manifestation_outcome_applies(
+        context=context,
         daemon_player_id=daemon_player_id,
-        rules_unit=target_rules_unit,
-        battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
+        target_rules_unit=target_rules_unit,
     ):
         return None
     d3_result = _roll_d3(
@@ -968,6 +1050,31 @@ def _resolve_july_battleline_daemonic_manifestation(
     )
 
 
+def _daemonic_terror_outcome_applies(
+    *,
+    context: BattleShockOutcomeContext,
+    daemon_army: ArmyDefinition,
+    target_rules_unit: RulesUnitView,
+) -> bool:
+    if context.result.passed:
+        return False
+    tested = _fight_outcome_test_history(context)
+    return (
+        _daemonic_terror_applies(
+            state=context.state,
+            daemon_army=daemon_army,
+            target_rules_unit=target_rules_unit,
+            battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
+        )
+        if tested is None
+        else historical_daemonic_terror_applies(
+            context=tested,
+            daemon_army=tested.army_for_player(daemon_army.player_id),
+            target=tested.rules_unit(context.result.request.unit_instance_id),
+        )
+    )
+
+
 def _resolve_daemonic_terror(
     *,
     context: BattleShockOutcomeContext,
@@ -975,16 +1082,13 @@ def _resolve_daemonic_terror(
     target_rules_unit: RulesUnitView,
     source_rule_id: str,
 ) -> LifecycleStatus | None:
-    result = context.result
-    if result.passed:
-        return None
-    if not _daemonic_terror_applies(
-        state=context.state,
+    if not _daemonic_terror_outcome_applies(
+        context=context,
         daemon_army=daemon_army,
         target_rules_unit=target_rules_unit,
-        battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
     ):
         return None
+    result = context.result
     d3_result = _roll_d3(
         context=context,
         reason="Daemonic Terror mortal wounds",
@@ -1124,6 +1228,23 @@ def _resolve_routed_daemonic_terror_mortal_wounds(
     return None
 
 
+def _fight_outcome_test_history(
+    context: BattleShockOutcomeContext,
+) -> HistoricalBattleShockAuthorityContext | None:
+    from warhammer40k_core.engine.fight_opening_objective_control import (
+        fight_battle_shock_test_history,
+    )
+
+    return fight_battle_shock_test_history(
+        state=context.state,
+        decisions=context.decisions,
+        result=context.result,
+        phase=context.phase,
+        active_player_id=context.active_player_id,
+        phase_start_battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
+    )
+
+
 def shadow_regions_for_player(
     *,
     state: GameState,
@@ -1138,24 +1259,36 @@ def shadow_regions_for_player(
         raise GameLifecycleError("Shadow of Chaos requires battlefield_state.")
     requested_player_id = _validate_identifier("player_id", player_id)
     regions: list[ShadowRegion] = [ShadowRegion.OWN_DEPLOYMENT_ZONE]
-    objective_state = state
-    if battle_shocked_unit_ids is not None:
-        # This read-only query uses phase-start Battle-shock while retaining runtime OC effects.
-        objective_state = copy(state)
-        objective_state.battle_shocked_unit_ids = list(
-            _validate_identifier_tuple("battle_shocked_unit_ids", battle_shocked_unit_ids)
+    from warhammer40k_core.engine.fight_opening_objective_control import fight_opening_control
+
+    active_player_id = state.effective_active_player_id()
+    objective_record = (
+        fight_opening_control(
+            tuple(state.objective_control_records),
+            battle_round=state.battle_round,
+            active_player_id=active_player_id,
         )
-    objective_context = ObjectiveControlContext.from_game_state(
-        objective_state,
-        timing=ObjectiveControlTiming.PHASE_END,
-        phase=state.current_battle_phase or BattlePhase.COMMAND,
-        ruleset_descriptor=state.runtime_ruleset_descriptor(),
+        if state.current_battle_phase is BattlePhase.FIGHT and active_player_id is not None
+        else None
     )
-    objective_record = resolve_objective_control(objective_context)
-    objective_record = apply_sticky_objective_control(
-        record=objective_record,
-        states=tuple(state.sticky_objective_control_states),
-    )
+    if objective_record is None:
+        objective_state = state
+        if battle_shocked_unit_ids is not None:
+            objective_state = copy(state)
+            objective_state.battle_shocked_unit_ids = list(
+                _validate_identifier_tuple("battle_shocked_unit_ids", battle_shocked_unit_ids)
+            )
+        objective_record = apply_sticky_objective_control(
+            record=resolve_objective_control(
+                ObjectiveControlContext.from_game_state(
+                    objective_state,
+                    timing=ObjectiveControlTiming.PHASE_END,
+                    phase=state.current_battle_phase or BattlePhase.COMMAND,
+                    ruleset_descriptor=state.runtime_ruleset_descriptor(),
+                )
+            ),
+            states=tuple(state.sticky_objective_control_states),
+        )
     no_mans_land_objective_ids = _no_mans_land_objective_ids(state)
     if _controls_at_least_half(
         objective_record=objective_record,

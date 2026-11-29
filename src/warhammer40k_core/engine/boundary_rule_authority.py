@@ -103,7 +103,11 @@ def validate_boundary_order_candidates(
         )
     elif kind is TimingTriggerKind.START_PHASE and phase is BattlePhase.FIGHT:
         authority = phase_start_context(state)
-        candidates = bundle.fight_phase_start_hook_registry.candidates_for(
+        fight_start = bundle.fight_phase_start_hook_registry
+        fight_start.validate_opening_control_for_order(
+            state=state, decisions=decisions, battle_shock_hooks=bundle.battle_shock_hook_registry
+        )
+        candidates = fight_start.candidates_for(
             FightPhaseStartRequestContext(
                 state=state,
                 decisions=decisions,

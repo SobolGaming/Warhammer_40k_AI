@@ -29,11 +29,10 @@ def candidates(
     found: list[TimingRuleCandidate] = []
     for army in rules._chaos_daemons_armies(context.state):
         if army.player_id == context.result.request.player_id:
-            if not context.result.passed or not rules._daemonic_manifestation_applies(
-                state=context.state,
+            if not rules._daemonic_manifestation_outcome_applies(
+                context=context,
                 daemon_player_id=army.player_id,
-                rules_unit=target,
-                battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
+                target_rules_unit=target,
             ):
                 continue
             effect_id = f"{hook_id}:daemonic-manifestation-battleline:{context.result.result_id}"
@@ -56,20 +55,15 @@ def candidates(
                 battleline_revival_enabled=battleline_revival_enabled,
             )
         else:
-            if (
-                context.result.passed
-                or not rules._daemonic_terror_applies(
-                    state=context.state,
-                    daemon_army=army,
-                    target_rules_unit=target,
-                    battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
-                )
-                or outcome_recorded(
-                    context,
-                    event_types=("chaos_daemons_daemonic_terror_mortal_wounds_applied",),
-                    owner_player_id=army.player_id,
-                    source_rule_id=source_rule_id,
-                )
+            if not rules._daemonic_terror_outcome_applies(
+                context=context,
+                daemon_army=army,
+                target_rules_unit=target,
+            ) or outcome_recorded(
+                context,
+                event_types=("chaos_daemons_daemonic_terror_mortal_wounds_applied",),
+                owner_player_id=army.player_id,
+                source_rule_id=source_rule_id,
             ):
                 continue
             activate = partial(

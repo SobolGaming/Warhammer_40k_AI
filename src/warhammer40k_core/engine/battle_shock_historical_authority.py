@@ -23,6 +23,7 @@ from warhammer40k_core.engine.battlefield_state import ModelPlacement, geometry_
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.primary_mission_boundary_physical_authority import (
     PhysicalModelAuthority,
@@ -81,6 +82,7 @@ class HistoricalBattleShockAuthorityContext:
     phase: BattlePhase
     phase_start_battle_shocked_unit_ids: tuple[str, ...]
     historical_effect_sources: RuntimeContentBundle | HistoricalEffectSources | None = None
+    objective_control_records: tuple[ObjectiveControlRecord, ...] = ()
 
     def rules_unit(self, unit_instance_id: str) -> RulesUnitView:
         if type(unit_instance_id) is not str or not unit_instance_id:
@@ -485,6 +487,7 @@ def historical_battle_shock_authority_context(
         phase=phase,
         phase_start_battle_shocked_unit_ids=phase_start_battle_shocked_unit_ids,
         historical_effect_sources=historical_effect_sources,
+        objective_control_records=tuple(state.objective_control_records),
     )
 
 

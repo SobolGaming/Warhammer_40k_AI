@@ -4949,13 +4949,19 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
             datasheet="Sloppity Bilepiper",
             datasheet_id="000001468",
             source_basis="PDF pages 74-75; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            ir_coverage="IR parsed; provisional native execution",
             supported_semantics=(
                 "Deep Strike, The Shadow of Chaos, led-unit Move modifier, and Advance "
-                "reroll semantics are structured paths."
+                "reroll semantics are structured paths. A native Charge-to-Fight fixture "
+                "exercises Disease of Mirth on either turn with an attached bearer. Each enemy "
+                "rules unit within 6 inches of a living bearer takes one test per Aura, excluding "
+                "Monster and Vehicle units."
             ),
-            semantics_needed="Disease of Mirth fight-start Battle-shock tests.",
-            catalog_blockers="Representative height remains unreviewed outside this report.",
+            semantics_needed="None for the scoped Fight-start Aura.",
+            catalog_blockers=(
+                "Representative height and generated stock roster admission require separate "
+                "evidence. The native fixture uses test-only heights."
+            ),
         ),
         DatasheetGroupReviewRow(
             datasheet="Spoilpox Scrivener",

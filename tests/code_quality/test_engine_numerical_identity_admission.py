@@ -959,7 +959,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         if name in terror["source"]:
             assert terror["source"][name]["before"] == expected
             expected = terror["source"][name]["after"]
-        assert expected == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+            ROOT, name, expected, {}
+        )
     screen_base_manifest = json.loads(
         subprocess.check_output(
             ["git", "show", ground_charge.SCREEN_BASE + ":" + MANIFEST], cwd=ROOT
@@ -2009,7 +2011,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in (beauty.RECEIPT, *live.sources, *live.tests, MANIFEST):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / name).read_bytes())
+        destination.write_bytes(
+            subprocess.check_output(["git", "show", f"{beauty.DISEASE_BASE}:{name}"], cwd=ROOT)
+        )
     live_stage = fortification.fortification_test_addition(tmp_path, **parameters)
     assert live_stage is not None
     final_receipt, final_suites, final_raw = live_stage
@@ -2026,6 +2030,37 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
             "Horrifying Beauty runtime source drifted",
         ),
         (beauty.OWNER, "Cutover member bytes changed"),
+    ):
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(SystemExit, match=error):
+            fortification.fortification_test_addition(tmp_path, **parameters)
+        path.write_bytes(original)
+
+    disease = beauty.disease_of_mirth_admission(ROOT)
+    assert disease is not None
+    assert (tmp_path / MANIFEST).read_bytes() == disease.base_manifest
+    for name in (beauty.DISEASE_RECEIPT, *disease.sources, *disease.tests, MANIFEST):
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((ROOT / name).read_bytes())
+    disease_stage = fortification.fortification_test_addition(tmp_path, **parameters)
+    assert disease_stage is not None
+    disease_receipt, disease_suites, disease_raw = disease_stage
+    assert disease_suites == {**final_suites, **disease.tests}
+    assert disease.tests.keys() <= set(selected.active_files)
+    assert disease_receipt["runtime_manifest"]["after"] == disease.manifest_sha256
+    assert disease_receipt["runtime_fingerprint"]["after"] == disease.fingerprint
+    assert disease_raw == final_raw + b"\0" + disease.raw
+
+    for name, error in (
+        (beauty.DISEASE_RECEIPT, "Disease of Mirth admission source receipt drifted"),
+        (
+            "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py",
+            "Disease of Mirth runtime source drifted",
+        ),
+        (beauty.DISEASE_OWNER, "Cutover member bytes changed"),
     ):
         path = tmp_path / name
         original = path.read_bytes()

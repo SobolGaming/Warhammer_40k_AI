@@ -441,31 +441,55 @@ def validate_july_daemonic_manifestation_pending_outcome(
         resolved_payload=resolved_payload,
         result=result,
     )
+    activation_index = outcome_activation_index(
+        events=events,
+        result_id=result.result_id,
+        source_rule_id=source_rule_id,
+        owner_player_id=result.request.player_id,
+        resolved_index=resolved_index,
+        boundary_index=request_event_index,
+    )
+    # A deferred outcome can run after a preceding test's casualties.
     historical = historical_battle_shock_authority_context(
         state=context.state,
         event_records=events,
         decision_records=context.decisions.records,
-        boundary_event_index=resolved_index,
+        boundary_event_index=activation_index,
         request=result.request,
         active_player_id=resolution.active_player_id,
         phase=resolution.phase,
         phase_start_battle_shocked_unit_ids=(resolution.phase_start_battle_shocked_unit_ids),
+        historical_effect_sources=context.historical_effect_sources,
     )
     target = historical.rules_unit(result.request.unit_instance_id)
     daemon_army = historical.army_for_player(result.request.player_id)
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import (
         army_rule,
     )
+    from warhammer40k_core.engine.fight_opening_objective_control import (
+        fight_battle_shock_test_history,
+    )
 
+    tested = (
+        fight_battle_shock_test_history(
+            state=context.state,
+            decisions=context.decisions,
+            result=result,
+            phase=resolution.phase,
+            active_player_id=resolution.active_player_id,
+            phase_start_battle_shocked_unit_ids=resolution.phase_start_battle_shocked_unit_ids,
+        )
+        or historical
+    )
     if (
         not result.passed
         or target.owner_player_id != result.request.player_id
         or daemon_army.detachment_selection.faction_id != army_rule.CHAOS_DAEMONS_FACTION_ID
         or army_rule.rules_unit_has_keyword(target, "BATTLELINE") == model_healing
         or not army_rule.historical_daemonic_manifestation_applies(
-            context=historical,
-            daemon_army=daemon_army,
-            target=target,
+            context=tested,
+            daemon_army=tested.army_for_player(result.request.player_id),
+            target=tested.rules_unit(result.request.unit_instance_id),
         )
     ):
         raise GameLifecycleError("Daemonic Manifestation outcome predicate drifted.")
@@ -488,14 +512,6 @@ def validate_july_daemonic_manifestation_pending_outcome(
     )
     if not model_healing and not destroyed_ids:
         raise GameLifecycleError("Daemonic Manifestation revival lacks destroyed models.")
-    activation_index = outcome_activation_index(
-        events=events,
-        result_id=result.result_id,
-        source_rule_id=source_rule_id,
-        owner_player_id=daemon_army.player_id,
-        resolved_index=resolved_index,
-        boundary_index=request_event_index,
-    )
     d3_result = _exact_manifestation_d3(
         events=events,
         resolved_index=activation_index,
@@ -579,6 +595,7 @@ def validate_july_daemonic_manifestation_pending_outcome(
     initial_pending_index = _validate_initial_pending_event(
         context=context,
         result=result,
+        phase=resolution.phase.value,
         expected_effect=expected_effect,
         destroyed_ids=destroyed_ids,
         d3_result=d3_result,
@@ -1074,6 +1091,7 @@ def _validate_initial_pending_event(
     *,
     context: BattleShockPendingOutcomeAuthorityContext,
     result: BattleShockResult,
+    phase: str,
     expected_effect: HealingEffect,
     destroyed_ids: tuple[str, ...],
     d3_result: D3RollResult,
@@ -1096,7 +1114,7 @@ def _validate_initial_pending_event(
             {
                 "game_id": result.request.game_id,
                 "battle_round": result.request.battle_round,
-                "phase": "command",
+                "phase": phase,
                 "source_rule_id": expected_effect.source_rule_id,
                 "battle_shock_result_id": result.result_id,
                 "player_id": result.request.player_id,

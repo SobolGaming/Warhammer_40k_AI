@@ -41044,6 +41044,131 @@
         "tools/generate_ability_support_matrix.py"
       ],
       "sensitive": false
+    },
+    "disease-of-mirth-test-admission": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json",
+        "scripts/horrifying_beauty_test_admission.py",
+        "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "fight-start-bearer-aura-descriptor": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py",
+        "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/sloppity_bilepiper_disease_of_mirth.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/sloppity-bilepiper-disease-of-mirth.json"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "fight-start-battle-shock-range-and-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "historical-shadow-objective-control-for-battle-shock": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py"
+      ],
+      "owners": [
+        "_historical_objective_shadow_control",
+        "_validate_initial_pending_event",
+        "historical_daemonic_manifestation_applies",
+        "historical_daemonic_terror_applies",
+        "validate_july_daemonic_manifestation_pending_outcome"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-opening-objective-control-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_historical_authority.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
+        "src/warhammer40k_core/engine/fight_opening_objective_control.py",
+        "src/warhammer40k_core/engine/fight_phase_start_hooks.py",
+        "src/warhammer40k_core/engine/objective_control.py",
+        "src/warhammer40k_core/engine/objective_control_record_authority.py",
+        "src/warhammer40k_core/engine/phase_start_sequencing.py"
+      ],
+      "owners": [
+        "@module",
+        "FightPhaseStartHookRegistry.next_request_for",
+        "HistoricalBattleShockAuthorityContext",
+        "ObjectiveControlTiming",
+        "_battle_shock_modifiers",
+        "_fight_opening_sticky_states",
+        "_fight_outcome_test_history",
+        "_historical_battle_shock_contribution",
+        "_objective_control_boundary_event_index_or_none",
+        "_record_id_for_context",
+        "_resolve_daemonic_manifestation",
+        "_resolve_daemonic_terror",
+        "_validate_current_boundary_battle_shock",
+        "fight_battle_shock_test_history",
+        "fight_opening_control",
+        "fight_opening_control_event_index",
+        "historical_battle_shock_authority_context",
+        "objective_control_record_id",
+        "opening_control_for_test",
+        "phase_start_context",
+        "phase_start_window",
+        "record_fight_opening_control",
+        "resolve_phase_start_candidates",
+        "shadow_regions_for_player",
+        "validate_objective_control_record_authority",
+        "validate_objective_control_record_authority_lifecycle_integrity"
+      ],
+      "families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "fight-opening-battle-shock-outcome-eligibility": {
+      "paths": [
+        "src/warhammer40k_core/engine/boundary_rule_authority.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/outcome_sequencing.py",
+        "src/warhammer40k_core/engine/fight_phase_start_hooks.py"
+      ],
+      "owners": [
+        "FightPhaseStartHookRegistry._requires_opening_control",
+        "FightPhaseStartHookRegistry.validate_opening_control_for_order",
+        "_daemonic_manifestation_outcome_applies",
+        "_daemonic_terror_outcome_applies",
+        "candidates",
+        "validate_boundary_order_candidates"
+      ],
+      "families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

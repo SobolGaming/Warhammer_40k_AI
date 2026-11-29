@@ -192,6 +192,13 @@
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_tactical_card_order_uses_private_seed_and_preserves_exclusions": 4.86,
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_v995_army_strictly_musters_independently_for_both_players": 0.066,
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_viewer_identity_map_preserves_entities_and_rejects_unissued_references": 0.023,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_disease_of_mirth_resolves_each_rule_before_first_fight_choice[opponent-turn]": 13.992,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_disease_of_mirth_resolves_each_rule_before_first_fight_choice[owner-turn]": 45.933,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_disease_of_mirth_shadow_territory_survives_casualty_continuation[combined-rules]": 20.86,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_disease_of_mirth_shadow_territory_survives_casualty_continuation[two-units]": 11.568,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_fight_opening_shadow_authenticates_retained_sticky_control": 8.576,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_fight_opening_shadow_survives_either_legal_casualty": 14.256,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py::test_fight_shadow_outcome_uses_eligibility_before_target_footprint_changes": 20.197,
     "tests/factions/chaos_daemons/integration/test_fools_flight.py::test_fools_flight_native_fall_back_charge_resume_and_replay": 104.053,
     "tests/factions/chaos_daemons/integration/test_fools_flight.py::test_fools_flight_short_roll_resumes_opponent_movement": 9.682,
     "tests/factions/chaos_daemons/integration/test_fools_flight.py::test_fools_flight_stampede_resolves_before_murdercall_and_replays": 33.46,
@@ -6973,18 +6980,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 743.756,
-      "10": 743.756,
-      "11": 743.756,
-      "12": 743.756,
-      "2": 745.883,
+      "1": 747.026,
+      "10": 747.028,
+      "11": 747.027,
+      "12": 747.028,
+      "2": 747.026,
       "3": 981.806,
-      "4": 743.757,
-      "5": 743.756,
-      "6": 743.756,
-      "7": 743.757,
-      "8": 743.756,
-      "9": 743.756
+      "4": 747.026,
+      "5": 747.027,
+      "6": 747.026,
+      "7": 747.026,
+      "8": 747.026,
+      "9": 747.026
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -6993,18 +7000,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 2975.024,
-      "10": 2975.025,
-      "11": 2975.026,
-      "12": 2975.025,
-      "2": 2983.531,
+      "1": 2988.105,
+      "10": 2988.11,
+      "11": 2988.107,
+      "12": 2988.111,
+      "2": 2988.105,
       "3": 2577.679,
-      "4": 2975.028,
-      "5": 2975.025,
-      "6": 2975.025,
-      "7": 2975.028,
-      "8": 2975.025,
-      "9": 2975.025
+      "4": 2988.105,
+      "5": 2988.106,
+      "6": 2988.105,
+      "7": 2988.105,
+      "8": 2988.105,
+      "9": 2988.105
     }
   },
   "files": {
@@ -7022,6 +7029,7 @@
     "tests/factions/chaos_daemons/integration/test_cavalcade_opening_movement_unit.py": 90.772,
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": 1048.722,
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle": 152.647,
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": 135.382,
     "tests/factions/chaos_daemons/integration/test_fools_flight.py": 160.923,
     "tests/factions/chaos_daemons/integration/test_gore_hungry_onslaught.py": 153.034,
     "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": 86.036,
@@ -7590,27 +7598,28 @@
         "7e517a4818f239bf8bb3d6c3d5c74bb897be77635cde83e4ee630fb839318532",
         "87cdc1872bfdb438538b521275d38b0cc88b09f8dad99ad3ab8ad8c238e9262e",
         "8fced51b3025982945caec1bc398ec3ea67e2144eb3d1beff0d29079531fb7c9",
+        "938c6fc332c20c30a4a48af9fabb712207603016e9c2c45d7d07d992948aae35",
         "c516ed4422fbc1b2117d3ef9953fca91cb4c21d21d20f4b06fda020dbc7e816a",
         "f05e28d07ece7b8cf59f8ebbc92cc3d92e4ae9e4a335cc2bd0aca9029576d1fa",
         "fba726a63cb0b5323d74d62fa8b31f7aafa971769a7f4896ef2fe5e0e75401d9",
         "fc1be90c5e015c820dfe21d723a7cd3caf82c8b1e15affda58c655d7d2ee4bab"
       ],
-      "source": "Scheduling-only composition retaining the exact 3709156d3d80b7f1b0dbea80a34dcf235305a4a7 inventory and unchanged weights. Retained provenance: Scheduling-only composition retaining the exact 1afe660c3de53ffd1876aee3d858a8abb97163ed inventory and all unchanged weights. The retained provenance is: Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts. The normally selected 55-case focused run on Windows Python 3.14.5, without coverage, supplies measurements only for the new Exalted post-shoot suite and the revised Section 25 Enhancement suite. These separate runs are not combined coverage or timing qualification. The three corrected Horrifying Beauty cases use the focused serial Windows Python 3.14.5 run without coverage. All other scheduling weights are retained. The focused measurements are scheduling inputs and do not qualify the complete covered workload.",
-      "test_cases": 6970,
-      "test_files": 471
+      "source": "Scheduling-only composition retaining the exact 3709156d3d80b7f1b0dbea80a34dcf235305a4a7 inventory and unchanged weights. Retained provenance: Scheduling-only composition retaining the exact 1afe660c3de53ffd1876aee3d858a8abb97163ed inventory and all unchanged weights. The retained provenance is: Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts. The normally selected 55-case focused run on Windows Python 3.14.5, without coverage, supplies measurements only for the new Exalted post-shoot suite and the revised Section 25 Enhancement suite. These separate runs are not combined coverage or timing qualification. The three corrected Horrifying Beauty cases use the focused serial Windows Python 3.14.5 run without coverage. All other scheduling weights are retained. The focused measurements are scheduling inputs and do not qualify the complete covered workload. The seven Disease of Mirth tests use the focused serial WSL2 Python 3.14.5 run without coverage at warhammer40k-core-v2:runtime-tree-sha256-v1:9735e8ce6e45c641bb66b016cb1cc30b086c452eac19e51a143901336d289567; exact base 16ca80e4cc207626ed75fc3979d6d3b11ea22d95. The other scheduling observations are retained with their original provenance.",
+      "test_cases": 6977,
+      "test_files": 472
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 2975.024,
+      "duration_seconds": 2530.164,
       "shard_id": 1,
-      "test_file_count": 50
+      "test_file_count": 47
     },
     {
-      "duration_seconds": 2983.531,
+      "duration_seconds": 2988.105,
       "shard_id": 2,
-      "test_file_count": 1
+      "test_file_count": 14
     },
     {
       "duration_seconds": 2577.679,
@@ -7618,47 +7627,47 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 2975.028,
+      "duration_seconds": 2988.105,
       "shard_id": 4,
+      "test_file_count": 47
+    },
+    {
+      "duration_seconds": 2988.106,
+      "shard_id": 5,
       "test_file_count": 45
     },
     {
-      "duration_seconds": 2975.025,
-      "shard_id": 5,
-      "test_file_count": 48
-    },
-    {
-      "duration_seconds": 2975.025,
+      "duration_seconds": 2988.105,
       "shard_id": 6,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 2975.028,
+      "duration_seconds": 2988.105,
       "shard_id": 7,
       "test_file_count": 46
     },
     {
-      "duration_seconds": 2975.025,
+      "duration_seconds": 2988.105,
       "shard_id": 8,
+      "test_file_count": 48
+    },
+    {
+      "duration_seconds": 2988.105,
+      "shard_id": 9,
       "test_file_count": 50
     },
     {
-      "duration_seconds": 2517.084,
-      "shard_id": 9,
-      "test_file_count": 49
-    },
-    {
-      "duration_seconds": 2975.025,
+      "duration_seconds": 2988.11,
       "shard_id": 10,
-      "test_file_count": 131
+      "test_file_count": 124
     },
     {
-      "duration_seconds": 2975.026,
+      "duration_seconds": 2988.107,
       "shard_id": 11,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 2975.025,
+      "duration_seconds": 2988.111,
       "shard_id": 12,
       "test_file_count": 47
     }
@@ -7668,5 +7677,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 34853.525
+  "total_test_duration_seconds": 34988.907
 }
