@@ -478,6 +478,7 @@ def validate_july_daemonic_manifestation_pending_outcome(
             phase=resolution.phase,
             active_player_id=resolution.active_player_id,
             phase_start_battle_shocked_unit_ids=resolution.phase_start_battle_shocked_unit_ids,
+            historical_effect_sources=context.historical_effect_sources,
         )
         or historical
     )

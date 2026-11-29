@@ -28,11 +28,15 @@ from warhammer40k_core.core.model_geometry_catalog import (
     GeometrySourceUnits,
 )
 from warhammer40k_core.engine.battle_shock_resolution import BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT
-from warhammer40k_core.engine.battlefield_state import UnitPlacement
+from warhammer40k_core.engine.battlefield_state import ModelPlacement, UnitPlacement
 from warhammer40k_core.engine.catalog_fight_start_battle_shock import TARGETS_EVENT
+from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import army_rule
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.daemonic_incursion.rule import (  # noqa: E501
+    DAEMONIC_INCURSION_DETACHMENT_ID,
+)
 from warhammer40k_core.engine.fight_opening_objective_control import (
     fight_opening_control,
 )
@@ -57,7 +61,17 @@ from warhammer40k_core.engine.rules_unit_geometry import (
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.sequencing import SEQUENCING_DECISION_TYPE
-from warhammer40k_core.engine.stratagems_requests import stratagem_decline_payload
+from warhammer40k_core.engine.stratagems_generic_metadata import objective_marker_effect_selection
+from warhammer40k_core.engine.stratagems_model import (
+    StratagemEligibilityContext,
+    StratagemTargetBinding,
+)
+from warhammer40k_core.engine.stratagems_requests import (
+    create_stratagem_use_decision_request,
+    stratagem_decline_payload,
+)
+from warhammer40k_core.engine.stratagems_selection import _stratagem_decision_option
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.base import CircularBase
 from warhammer40k_core.geometry.pose import Pose
@@ -66,6 +80,9 @@ from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_r
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_cavalcade_2026_11,
     faction_detachments_2026_27,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_daemonic_incursion_ir_support_2026_27 import (  # noqa: E501
+    CORRUPT_REALSPACE_STRATAGEM_ID,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.july_faction_packs_2026_07 import (  # noqa: E501
     daemonettes_horrifying_beauty as beauty,
@@ -963,32 +980,214 @@ def test_fight_shadow_outcome_uses_dark_master_roll_geometry(
     for branch in (session, restored):
         placement = choose(branch, revive, result_id="dark-master:revive")
         assert placement.decision_type == "submit_healing_revival_placement"
-        branch.submit_parameterized_payload(
-            request_id=placement.request_id,
-            payload={
-                "proposal_request_id": placement.request_id,
-                "proposal_kind": "healing_revival_placement",
-                "unit_instance_id": return_pose.unit_instance_id,
-                "placement_kind": "return_to_battlefield",
-                "attempted_placement": validate_json_value(
-                    UnitPlacement(
-                        army_id=return_pose.army_id,
-                        player_id=return_pose.player_id,
-                        unit_instance_id=return_pose.unit_instance_id,
-                        model_placements=(return_pose,),
-                    ).to_payload()
-                ),
-            },
-            result_id="dark-master:placement",
-        )
-        assert branch.lifecycle.state is not None
-        assert branch.lifecycle.state.battlefield_state is not None
-        assert (
-            branch.lifecycle.state.battlefield_state.model_placement_by_id(casualty) == return_pose
-        )
+        _submit_revival_placement(branch, placement, return_pose, result_id="dark-master:placement")
     assert session.to_persistence_payload() == restored.to_persistence_payload()
     assert (
         ReplayRunner.from_payload(session.replay_artifact(artifact_id="dark-master-revived"))
+        .run()
+        .reproduced_exactly
+    )
+
+
+def _submit_revival_placement(
+    session: LocalGameSession,
+    placement: DecisionRequest,
+    return_pose: ModelPlacement,
+    *,
+    result_id: str,
+) -> None:
+    session.submit_parameterized_payload(
+        request_id=placement.request_id,
+        payload={
+            "proposal_request_id": placement.request_id,
+            "proposal_kind": "healing_revival_placement",
+            "unit_instance_id": return_pose.unit_instance_id,
+            "placement_kind": "return_to_battlefield",
+            "attempted_placement": validate_json_value(
+                UnitPlacement(
+                    army_id=return_pose.army_id,
+                    player_id=return_pose.player_id,
+                    unit_instance_id=return_pose.unit_instance_id,
+                    model_placements=(return_pose,),
+                ).to_payload()
+            ),
+        },
+        result_id=result_id,
+    )
+    assert session.lifecycle.state is not None
+    assert session.lifecycle.state.battlefield_state is not None
+    assert (
+        session.lifecycle.state.battlefield_state.model_placement_by_id(
+            return_pose.model_instance_id
+        )
+        == return_pose
+    )
+
+
+def test_corrupt_realspace_only_revival_restores_before_placing(
+    disease_definitions: Section02Definitions,
+) -> None:
+    definitions = _with_july_shadow(disease_definitions)
+    catalog = definitions.package.army_catalog
+    detachment_id = DAEMONIC_INCURSION_DETACHMENT_ID
+    detachment_row = next(
+        row
+        for row in faction_detachments_2026_27.detachment_rows()
+        if row.detachment_id == detachment_id
+    )
+    detachment = replace(
+        catalog.detachments[0],
+        canonical_detachment_id=detachment_id,
+        detachment_id=detachment_id,
+        name=detachment_row.name,
+        detachment_point_cost=detachment_row.detachment_point_cost,
+        source_ids=detachment_row.source_ids,
+    )
+    definitions = replace(
+        definitions,
+        package=replace(
+            definitions.package,
+            army_catalog=replace(catalog, detachments=(*catalog.detachments, detachment)),
+        ),
+    )
+    target = "own:target"
+    battle = scene(
+        definitions,
+        (selection(definitions, BLOODLETTERS, "target"),),
+        (selection(definitions, BILEPIPER, "piper"),),
+        phase=BattlePhase.COMMAND,
+        active="owner",
+        seed="review:corrupt:source-parity",
+        rng_seed_label="review:edge-seed:3",
+        detachment_id_by_faction={"chaos-daemons": detachment_id},
+    )
+    state = battle.state
+    assert state.mission_setup is not None
+    marker = next(
+        row
+        for row in state.mission_setup.objective_markers
+        if row.objective_marker_id.endswith("-upper-central")
+    )
+    x, y = marker.x_inches, marker.y_inches
+    locate(battle, target, _formation(x - 1, y + 0.3))
+    locate(battle, "foe:piper", (Pose.at(x + 2.3, y + 6.2),))
+    anchor(battle)
+    model_id = battle.units[target].own_model_ids()[4]
+    assert state.battlefield_state is not None
+    return_pose = state.battlefield_state.model_placement_by_id(model_id)
+    lifecycle = battle.session.lifecycle
+    destroy_models_with_recorded_mortal_wounds(
+        state=state,
+        decisions=lifecycle.decision_controller,
+        unit_instance_id=target,
+        model_instance_ids=(model_id,),
+        application_id="fixture:corrupt-source",
+        destroying_player_id="opponent",
+    )
+    assert _physical_control(state, marker.objective_marker_id).controlled_by_player_id == "owner"
+    assert not army_rule.unit_within_shadow_of_chaos(
+        state=state, player_id="owner", unit_instance_id=target
+    )
+    state.gain_command_points(
+        player_id="owner",
+        amount=1,
+        source_id="test:corrupt-cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    ctx = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id="owner",
+        trigger_kind=TimingTriggerKind.START_PHASE,
+        timing_window_id="corrupt:command:window",
+    )
+    bundle = lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    (record,) = (
+        row
+        for row in bundle.stratagem_indexes_by_player_id["owner"].all_records()
+        if not row.disabled and row.definition.stratagem_id == CORRUPT_REALSPACE_STRATAGEM_ID
+    )
+    binding = StratagemTargetBinding(
+        target_kind=record.definition.target_spec.target_kind,
+        target_player_id="owner",
+        target_unit_instance_id=target,
+    )
+    effect = objective_marker_effect_selection(marker.objective_marker_id)
+    option = _stratagem_decision_option(  # pyright: ignore[reportPrivateUsage]
+        record=record,
+        context=ctx,
+        target_binding=binding,
+        effect_selection=effect,
+    )
+    offer = create_stratagem_use_decision_request(state=state, context=ctx, options=(option,))
+    lifecycle.decision_controller.request_decision(offer)
+    session = session_from_casualty_checkpoint(lifecycle)
+    movement = choose(session, option.option_id, result_id="corrupt:use")
+    assert movement.decision_type == "select_movement_unit"
+    assert army_rule.unit_within_shadow_of_chaos(
+        state=state, player_id="owner", unit_instance_id=target
+    )
+    assert (
+        choose(session, target, result_id="corrupt:movement-unit").decision_type
+        == "select_movement_action"
+    )
+    healing = choose(session, "remain_stationary", result_id="corrupt:hold-position")
+    assert state.current_battle_phase is BattlePhase.FIGHT
+
+    (occurrence,) = events(session, TARGETS_EVENT)
+    assert occurrence["source_rule_id"] == mirth.SOURCE_ID
+    assert occurrence["targets"] == [target]
+    (roll,) = events(session, "battle_shock_test_resolved")
+    result = roll["battle_shock_result"]
+    assert isinstance(result, dict)
+    assert result["passed"] is True
+    (application_event,) = events(session, BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT)
+    applications = application_event["battle_shock_modifier_applications"]
+    assert isinstance(applications, list)
+    (shadow,) = applications
+    assert isinstance(shadow, dict)
+    assert shadow["hook_id"] == army_rule.JULY_HOOK_ID
+    modifiers = shadow["modifiers"]
+    assert isinstance(modifiers, list)
+    assert [row["operand"] for row in modifiers if isinstance(row, dict)] == [1]
+    assert healing.decision_type == "select_healing_model"
+    assert isinstance(healing.payload, dict)
+    assert healing.payload["legal_model_ids"] == [model_id]
+
+    checkpoint = lifecycle.to_payload()
+    assert GameLifecycle.from_payload(checkpoint).to_payload() == checkpoint
+    snapshot = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(snapshot)
+    assert restored.to_persistence_payload() == snapshot
+
+    forged = deepcopy(checkpoint)
+    (sticky,) = forged["state"]["sticky_objective_control_states"]
+    replay = sticky["replay_payload"]
+    assert isinstance(replay, dict)
+    replay["shadow_of_chaos_aura_inches"] = 7
+    with pytest.raises(
+        GameLifecycleError,
+        match="ObjectiveControlRecord retained-control source lacks state or expiry authority",
+    ):
+        GameLifecycle.from_payload(forged)
+
+    choice = next(
+        row.option_id
+        for row in healing.options
+        if isinstance(row.payload, dict) and row.payload.get("selection_kind") == "revive_model"
+    )
+    for branch in (session, restored):
+        placement = choose(branch, choice, result_id="corrupt:revive")
+        assert placement.decision_type == "submit_healing_revival_placement"
+        placed_checkpoint = branch.to_persistence_payload()
+        assert (
+            LocalGameSession.from_persistence_payload(placed_checkpoint).to_persistence_payload()
+            == placed_checkpoint
+        )
+        _submit_revival_placement(branch, placement, return_pose, result_id="corrupt:placement")
+
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="corrupt-realspace-revived"))
         .run()
         .reproduced_exactly
     )

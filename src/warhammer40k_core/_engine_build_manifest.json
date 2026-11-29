@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
-  "fingerprint": "5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
+  "fingerprint": "25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
   "resource_count": 3337,
   "resources": [
     {
@@ -4750,9 +4750,9 @@
       "sha256": "b43ee13cd7ab3f06d648ebdae926d18a83255345b2601c530aa0c7ed2daebf5e"
     },
     {
-      "byte_length": 58066,
+      "byte_length": 58139,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py",
-      "sha256": "bc1ddc9e24916e665b0a87cd8fb516417e01216e420e0b9de04d14e53910499d"
+      "sha256": "8c05218711dfe1993ce47188067cef8533f044ad0c94f4c2b523c580ab801a04"
     },
     {
       "byte_length": 12871,
