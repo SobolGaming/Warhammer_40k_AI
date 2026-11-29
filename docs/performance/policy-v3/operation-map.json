@@ -40922,6 +40922,126 @@
         "tools/run_monster_mash_exalted_deployment.py"
       ],
       "sensitive": false
+    },
+    "horrifying-beauty-horrifying-beauty-fight-start-v1": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-horrifying-beauty-test-admission": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "HorrifyingBeautyAdmission",
+        "_ManifestIdentity",
+        "_Receipt",
+        "_checked_manifest",
+        "horrifying_beauty_admission"
+      ],
+      "paths": [
+        "scripts/horrifying_beauty_test_admission.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-battle-shock-event-authority": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_validate_loaded_modifier_applications"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_event_authority.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-battle-shock-lifecycle-authority": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "apply_global_reroll_if_applicable"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-battle-shock-resolution-authority": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_validate_source_state_policy"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_resolution_authority.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-battle-shock-source-family-authority": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_validate_fight_start_source"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_source_family_authority.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-catalog-runtime-hooks": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "fight_phase_start_hook_bindings"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-fight-start-battle-shock-parser": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "compile_fight_start_engaged_enemy_battle_shock"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-test-horrifying-beauty": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_fight_setup",
+        "horrifying_beauty_definitions",
+        "test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection",
+        "test_horrifying_beauty_uses_one_fight_start_shadow_snapshot"
+      ],
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py"
+      ],
+      "sensitive": false
+    },
+    "horrifying-beauty-generate-ability-support-matrix": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_chaos_daemons_slaanesh_review_rows"
+      ],
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
