@@ -398,47 +398,56 @@ def test_late_onslaught_rejects_charge_plan_from_different_position(
     initial = _context(origin)
     choice = _conditional_plan(origin)
 
-    clear = _battle(definitions, 1, rng="dense-cp-policy-11", y=36)
-    _decline_before_roll(clear)
-    visible = _context(clear)
-    clear_witness = _witness(clear, start=Pose.at(START.position.x, 36))
-    assert visible.observation["game_id"] == initial.observation["game_id"]
-    assert visible.route == initial.route
-    assert visible.request == initial.request
-    assert visible.observation_hash != initial.observation_hash
-    before = clear.session.to_persistence_payload()
-    with pytest.raises(PolicyError, match="declaration no longer matches its observation"):
-        submit_dense_wall_charge(clear.declaration, choice=choice)
-    assert clear.session.to_persistence_payload() == before
+    # The forged result ID includes the live observation, so catalog revisions can
+    # change the native dice history. Select by the straight witness's physical length.
+    for seed_index in range(16):
+        clear = _battle(definitions, 1, rng=f"dense-cp-stale-position:{seed_index}", y=36)
+        _decline_before_roll(clear)
+        visible = _context(clear)
+        clear_witness = _witness(clear, start=Pose.at(START.position.x, 36))
+        assert visible.observation["game_id"] == initial.observation["game_id"]
+        assert visible.route == initial.route
+        assert visible.request == initial.request
+        assert visible.observation_hash != initial.observation_hash
+        before = clear.session.to_persistence_payload()
+        with pytest.raises(PolicyError, match="declaration no longer matches its observation"):
+            submit_dense_wall_charge(clear.declaration, choice=choice)
+        assert clear.session.to_persistence_payload() == before
 
-    # Recompute the former result-ID binding using the stale plan and live board.
-    # The session accepts the native declaration on the live observation only.
-    battlefield = visible.observation["battlefield_view"]
-    assert battlefield is not None
-    action = choice.declaration
-    supplied_id = "dense-wall-charge:" + payload_digest(
-        [
-            choice.game_id,
-            action.actor_id,
-            action.request_id,
-            action.observation_hash,
-            action.option_id,
-            TARGET,
-            choice.no_spend.witness_sha256,
-            battlefield["authoritative"],
-        ]
-    )
-    status = clear.declaration.submit_observed_charge_declaration(
-        viewer=VIEWER,
-        request_id=action.request_id,
-        option_id=choice.no_spend.offer.ground_option_id,
-        result_id=supplied_id,
-        expected_observation_hash=visible.observation_hash,
-    )
-    assert status is not None
-    assert status.status_kind is not LifecycleStatusKind.INVALID
-    actual = _natural_roll(clear, choice)
-    assert actual.request.source_decision_result_id == supplied_id
+        # Recompute the former result-ID binding using the stale plan and live board.
+        # The session accepts the native declaration on the live observation only.
+        battlefield = visible.observation["battlefield_view"]
+        assert battlefield is not None
+        action = choice.declaration
+        supplied_id = "dense-wall-charge:" + payload_digest(
+            [
+                choice.game_id,
+                action.actor_id,
+                action.request_id,
+                action.observation_hash,
+                action.option_id,
+                TARGET,
+                choice.no_spend.witness_sha256,
+                battlefield["authoritative"],
+            ]
+        )
+        status = clear.declaration.submit_observed_charge_declaration(
+            viewer=VIEWER,
+            request_id=action.request_id,
+            option_id=choice.no_spend.offer.ground_option_id,
+            result_id=supplied_id,
+            expected_observation_hash=visible.observation_hash,
+        )
+        assert status is not None
+        assert status.status_kind is not LifecycleStatusKind.INVALID
+        actual = _natural_roll(clear, choice)
+        assert actual.request.source_decision_result_id == supplied_id
+        ((_, (start, end)),) = clear_witness.model_paths
+        if actual.value >= end.position.x - start.position.x:
+            break
+    else:
+        pytest.fail("No fixture seed reached the clear-board charge witness")
+
     assert actual.move_available
     _assert_live_onslaught_offer(_context(clear))
     assert _finish(clear, clear_witness, choice) == 0

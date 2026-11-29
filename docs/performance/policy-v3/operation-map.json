@@ -41079,13 +41079,20 @@
     "dark-master-test-admission": {
       "paths": [
         "tests/factions/chaos_daemons/integration/test_dark_master.py",
-        "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
+        "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json",
+        "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json",
+        "scripts/horrifying_beauty_test_admission.py",
+        "tests/infrastructure/adapters/test_charge_cp_policy.py",
+        "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py"
       ],
       "owners": [
         "@document",
         "@module",
+        "dark_master_behavior_test_successors",
         "dark_master_definitions",
-        "test_fight_dark_master_applies_terror_to_enemy"
+        "test_deadly_demise_preserves_historical_artifact_bytes_and_original_validator",
+        "test_fight_dark_master_applies_terror_to_enemy",
+        "test_late_onslaught_rejects_charge_plan_from_different_position"
       ],
       "families": [],
       "mandatory": true,

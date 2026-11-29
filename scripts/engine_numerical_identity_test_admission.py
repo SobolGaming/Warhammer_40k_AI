@@ -2793,7 +2793,25 @@ def exact_movement_test_transition(
         cp_receipt, cp_raw = charge_cp
         _checked_bytes(root, CHARGE_CP_POLICY_SOURCE, cp_receipt["policy_sha256"])
         _checked_bytes(root, CHARGE_DECLARATION_SOURCE, cp_receipt["declaration_sha256"])
-        cp_tests = _selection_members(cp_receipt["added_files"], root)
+        from scripts.horrifying_beauty_test_admission import (
+            CHARGE_POLICY_OWNER,
+            DEADLY_DEMISE_OWNER,
+            dark_master_behavior_test_successors,
+        )
+
+        repaired, repair_raw = dark_master_behavior_test_successors(
+            root,
+            charge_tests=cp_receipt["added_files"],
+            retained_cutover_sha256=retained_cutover_sha256,
+        )
+        charge_updates = {CHARGE_POLICY_OWNER: repaired[CHARGE_POLICY_OWNER]} if repaired else {}
+        cp_tests = _selection_members(cp_receipt["added_files"], root, current=charge_updates)
+        cp_tests.update(charge_updates)
+        if repaired:
+            if DEADLY_DEMISE_OWNER in (updated.keys() | added.keys() | additions.keys()):
+                raise SystemExit("Deadly Demise history repair overlaps an admitted test update.")
+            updated[DEADLY_DEMISE_OWNER] = repaired[DEADLY_DEMISE_OWNER]
+            raw += b"\0" + repair_raw
         if cp_tests.keys() & (updated.keys() | added.keys() | additions.keys()):
             raise SystemExit("Charge CP policy tests overlap the predecessor selection.")
         additions.update(cp_tests)

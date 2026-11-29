@@ -1,6 +1,16 @@
 {
   "base": "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95",
   "changes": {
+    ".github/workflows/ci.yml": {
+      "after_sha256": "abaaeff8b12f1e013454fb5701c611636cf69ba1d6f81dc7d34ca0f806fc11f6",
+      "before_sha256": "ed2fe4d86b99b13ec15facccf34e437c25c4473e0f4d992746c556bbcb916c12",
+      "owners": {
+        "@document": {
+          "after": "abaaeff8b12f1e013454fb5701c611636cf69ba1d6f81dc7d34ca0f806fc11f6",
+          "before": "ed2fe4d86b99b13ec15facccf34e437c25c4473e0f4d992746c556bbcb916c12"
+        }
+      }
+    },
     "ci/test_shards/durations.json": {
       "after_sha256": "0266128a0683b4cc478921bf8cfa5cc0266f73c330a5ae007eedfc8567f5f1a3",
       "before_sha256": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff",
@@ -211,6 +221,16 @@
         }
       }
     },
+    "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json": {
+      "after_sha256": "b022681779508a879b3e012e384222cbe6a52aa25464a135d9dec86b1ca3b8d0",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b022681779508a879b3e012e384222cbe6a52aa25464a135d9dec86b1ca3b8d0",
+          "before": null
+        }
+      }
+    },
     "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json": {
       "after_sha256": "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070",
       "before_sha256": null,
@@ -232,17 +252,17 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b74ccb8e3bdf59867e9506e9c599dbcf995fe60a7784e308b95e5f4614e15a63",
+      "after_sha256": "b8308c3aae9712375aeb01a67e1fdfa6bb32f837d5664bbda3a4fecfdd0b9161",
       "before_sha256": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd",
       "owners": {
         "@document": {
-          "after": "b74ccb8e3bdf59867e9506e9c599dbcf995fe60a7784e308b95e5f4614e15a63",
+          "after": "b8308c3aae9712375aeb01a67e1fdfa6bb32f837d5664bbda3a4fecfdd0b9161",
           "before": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "1117090d47a17a79ff8f20f46747570f671413b5e8e570b377904fa751e2d826",
+      "after_sha256": "019aeb4c97207c08c7db7d93992e143312cb30458988463d9e421f863c9e590e",
       "before_sha256": "38ee1daef9a6929948ef9d102d6b3b6adbd1207819986c076e735e20cd28e1b9",
       "owners": {
         "_monster_mash_addition": {
@@ -252,6 +272,10 @@
         "_retained_source": {
           "after": "668be37737e23921457c830c45b1126324a9aa5eb10644988adfe20734ad4261",
           "before": "f80603cf10cd14b94c578ac81b04c6960422c74da5e58c806cf915d8af9482d5"
+        },
+        "exact_movement_test_transition": {
+          "after": "ff30917932837f4adde153c8d679ff48e4049da5546d734bd089018fb6bb549c",
+          "before": "83002f98cdaf8f94fbdb215c2e012af6a5a6f04cc50eb32add1f34ce2a090f5e"
         },
         "move_crossing_source_successors": {
           "after": "ed2f76b5fa241dead7aebe1cc06118e4dea2d109c5022d416021361a9e284bbc",
@@ -280,11 +304,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "34d9b76f42d5513806549e8ea39fad87b2773e66aa891af4f8dec9a7e6de59a2",
+      "after_sha256": "e7d11d4f4bb6b57bc830cf17a079d037eec606b2d4a332c87e1034884a2c994a",
       "before_sha256": "d1590a978d33c8b22b4ad7ea888e3b0e83a87baf7665f09dab2d6949c8881558",
       "owners": {
         "@module": {
-          "after": "c5eaa3c92e12b6a712cf1de7cd59857d50b4650d9e9c1d21ccc2e43282a34cce",
+          "after": "5445da19e2a0458204a3b91792823c1b550cebbdd5bae68a5bf4a46a4c7a69b8",
           "before": "73d461083f10702e88f8dca39162f384824bd879bed793f74c18625e2b4155c5"
         },
         "_load_admission": {
@@ -293,6 +317,10 @@
         },
         "dark_master_admission": {
           "after": "2494eb466d61e539f27e353d69cfe54ec05faa13e78762a7b2279079b604c6ed",
+          "before": null
+        },
+        "dark_master_behavior_test_successors": {
+          "after": "63e31192605482430590b6b2940cd1bc6b43220a57eaafa039fc630ec323aec9",
           "before": null
         },
         "disease_of_mirth_admission": {
@@ -549,6 +577,30 @@
         }
       }
     },
+    "tests/infrastructure/adapters/test_charge_cp_policy.py": {
+      "after_sha256": "ce0883b013cbb6fe19587e940f75716424f568f55eb37a2b19864ad8dee78098",
+      "before_sha256": "56a3fde80febd0872595480d3bec8113cbcb83920d3d6233cbd87f725fe2800d",
+      "owners": {
+        "test_late_onslaught_rejects_charge_plan_from_different_position": {
+          "after": "cd984b6782e652ac97debf0647f4b5dcc46cbbd01a02cae04fb2cd3f8845bf15",
+          "before": "ac574a2a29a31c82da0bb8cef565711b3b0d9a930f80d36a3c668cb9508facbe"
+        }
+      }
+    },
+    "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py": {
+      "after_sha256": "8dc54dbbccd003dae37cacf09fe42776b245b7205ad3dcf35513e419c13ef805",
+      "before_sha256": "28a1d4a81737ea622f83396e97b80ac178d208cacceede03f3d9052c9abf7a8b",
+      "owners": {
+        "@module": {
+          "after": "a50b7c1f985f400657e1d4f8e5044dd51923f6eb89c0953ee92dbe0662312bee",
+          "before": "684cc069c9bb53c0c14a6cea337364b50f15e02954edd67a7e08e9ca56cd940c"
+        },
+        "test_deadly_demise_preserves_historical_artifact_bytes_and_original_validator": {
+          "after": "ea60e41889b05c4d5c54c3ce249afbfcd9d473963db75661d57393579d1684ed",
+          "before": "95d072cd6ad64da3413732e90701ce1257b368b359250753cdf7827899cfedaf"
+        }
+      }
+    },
     "tools/generate_chaos_daemons_datasheet_rule_ir.py": {
       "after_sha256": "8c5153c17dc551ee87b1583a4c2556c0fa117cad7f386cdcddcfc08455d93a78",
       "before_sha256": "a27577f02f697e2cfb77cf952bc46948291fc57c6647b561c863dd26e0d05324",
@@ -563,9 +615,20 @@
   "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "edac465c4d39001cecf0657699341e341d9ba412d8b9a083d29be861ee56898b",
+  "operation_map_sha256": "e515659994eb8e78ea99c9ce8cb28b4e9c8f2aa7d88fba1f13561df5850a865d",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    ".github/workflows/ci.yml": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-worker-progress",
+        "covered-shard-workload"
+      ],
+      "rationale": "Fetch the exact archived roster revision for the Deadly Demise historical validator in the existing shallow behavioral checkout.",
+      "selected_families": [],
+      "source_obligation": "The historical catalog and reconciliation must both be available at the audit revision.",
+      "unchanged_work": "The CI job topology, native test selection, performance deadlines and coverage gates retain their existing settings."
+    },
     "ci/test_shards/durations.json": {
       "category": "rule_semantics",
       "operations": [
@@ -784,6 +847,16 @@
       "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
       "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
     },
+    "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "dark-master-test-admission"
+      ],
+      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
+      "selected_families": [],
+      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
+      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
+    },
     "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json": {
       "category": "rule_semantics",
       "operations": [
@@ -820,14 +893,28 @@
       "operations": [
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
+        "cavalcade-authority-admission",
+        "close-quarters-test-admission",
         "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
+        "phase-end-healing-test-admission",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
       ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
+      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
       "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
+      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
+      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
     },
     "scripts/exalted_flamer_test_admission.py": {
       "category": "rule_semantics",
@@ -852,6 +939,7 @@
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
+        "dark-master-test-admission",
         "disease-of-mirth-test-admission",
         "horrifying-beauty-horrifying-beauty-test-admission"
       ],
@@ -1083,6 +1171,27 @@
       "selected_families": [],
       "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
       "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
+    },
+    "tests/infrastructure/adapters/test_charge_cp_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "dark-master-test-admission"
+      ],
+      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
+      "selected_families": [],
+      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
+      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
+    },
+    "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "dark-master-test-admission"
+      ],
+      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
+      "selected_families": [],
+      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
+      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
     },
     "tools/generate_chaos_daemons_datasheet_rule_ir.py": {
       "category": "rule_semantics",
