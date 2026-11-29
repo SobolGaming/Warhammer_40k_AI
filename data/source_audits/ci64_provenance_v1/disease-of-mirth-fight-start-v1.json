@@ -5,8 +5,8 @@
     "sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d"
   },
   "manifest": {
-    "fingerprint": "25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
-    "sha256": "f4afd55a3a0a8e6b8ce9fe3d4b2c3d10e43d79eef6479f4b809fce41ef076a07"
+    "fingerprint": "fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
+    "sha256": "72129779d46176ac173241202fd03b4c05dcacff8951a420f459aecd6d0a3ab7"
   },
   "schema": "finite-disease-of-mirth-fight-start-v1",
   "sources": {
@@ -96,10 +96,10 @@
   },
   "tests": {
     "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "blob_sha1": "3fb180dfb7ac7ff6b9248be8a999f2870a1df582",
-      "bytes": 51127,
+      "blob_sha1": "d8051c2f7cd683250a07a3f415d0bdd31081b419",
+      "bytes": 51088,
       "mode": "100644",
-      "sha256": "d49cd3b89fccde67982f9dc7f2802038d93b9f07b7d08abb2f1fc23a4586d5c4"
+      "sha256": "71f54a77b861d1581b0136d7f910020b0c85128d0d10ab27bc3db66b6a8749c2"
     }
   }
 }

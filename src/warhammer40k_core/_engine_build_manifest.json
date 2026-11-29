@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
-  "fingerprint": "25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
+  "fingerprint": "fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
   "resource_count": 3337,
   "resources": [
     {
@@ -4745,9 +4745,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 88619,
+      "byte_length": 86168,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
-      "sha256": "b43ee13cd7ab3f06d648ebdae926d18a83255345b2601c530aa0c7ed2daebf5e"
+      "sha256": "1257befa9f33074a6bb8eb59844c98c2495652da1434cabd683c54c7c5f3aeee"
     },
     {
       "byte_length": 58139,

@@ -550,62 +550,6 @@ def _historical_manifestation_restored_by_wounds(
     )
 
 
-def _historical_corrupted_realspace_may_reach(
-    mission: MissionSetup,
-    models: tuple[GeometryModel, ...],
-    sticky: tuple[StickyObjectiveControlState, ...],
-) -> bool:
-    markers = {
-        marker.objective_marker_id: marker.to_objective_marker()
-        for marker in mission.objective_markers
-    }
-    for state in sticky:
-        payload = state.replay_payload
-        if not isinstance(payload, dict):
-            raise GameLifecycleError("Corrupted Realspace sticky payload must be an object.")
-        if payload.get("effect_kind") != CORRUPTED_REALSPACE_STICKY_EFFECT_KIND:
-            continue
-        aura_inches = payload.get("shadow_of_chaos_aura_inches")
-        if type(aura_inches) not in (float, int):
-            raise GameLifecycleError("Corrupted Realspace aura payload must contain inches.")
-        marker = markers[state.objective_id]
-        if any(
-            DistanceMeasurementContext.from_objective_marker_to_model(
-                marker_id=marker.objective_marker_id,
-                marker_pose=Pose.at(marker.x_inches, marker.y_inches, marker.z_inches),
-                model=model,
-                marker_diameter_inches=marker.marker_diameter_inches,
-            ).horizontal_distance_inches()
-            <= float(cast(float | int, aura_inches))
-            for model in models
-        ):
-            return True
-    return False
-
-
-def _historical_semantic_aura_may_target_enemy(
-    context: HistoricalBattleShockAuthorityContext, daemon_army: ArmyDefinition
-) -> bool:
-    # Authored Shadow auras are friendly. Keep an enemy-capable source unresolved
-    # if a future package supplies one and its bearer was on the battlefield.
-    for unit in daemon_army.units:
-        placed = set(context.component_placed_alive_model_ids(unit.unit_instance_id))
-        for ability in unit.datasheet_abilities:
-            if not placed.intersection(
-                _semantic_shadow_aura_source_model_ids(unit=unit, ability=ability)
-            ):
-                continue
-            ir = _semantic_rule_ir_for_ability(ability)
-            if _rule_ir_sets_shadow_of_chaos_status(ir) and any(
-                clause.target is not None
-                and clause.target.kind is RuleTargetKind.AURA_UNITS
-                and parameter_payload(clause.target.parameters).get("allegiance") != "friendly"
-                for clause in ir.clauses
-            ):
-                return True
-    return False
-
-
 def _historical_unit_within_shadow(
     *,
     context: HistoricalBattleShockAuthorityContext,
@@ -653,13 +597,13 @@ def _historical_corrupted_realspace_shadow(
 
     prior_events = context.event_records[: context.boundary_event_index]
     used = {
-        event.payload.get("use_id")
+        use_id
         for event in prior_events
         if event.event_type == "stratagem_used"
         and isinstance(event.payload, dict)
         and event.payload.get("player_id") == player_id
         and event.payload.get("stratagem_id") == source.CORRUPT_REALSPACE_STRATAGEM_ID
-        and isinstance(event.payload.get("use_id"), str)
+        and isinstance(use_id := event.payload.get("use_id"), str)
     }
     registrations = tuple(
         state

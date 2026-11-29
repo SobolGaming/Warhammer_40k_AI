@@ -1112,7 +1112,7 @@ def test_corrupt_realspace_only_revival_restores_before_placing(
         target_unit_instance_id=target,
     )
     effect = objective_marker_effect_selection(marker.objective_marker_id)
-    option = _stratagem_decision_option(  # pyright: ignore[reportPrivateUsage]
+    option = _stratagem_decision_option(
         record=record,
         context=ctx,
         target_binding=binding,
