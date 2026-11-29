@@ -46,10 +46,6 @@ The official `eng_22-07_warhammer_40,000_faction_pack_adeptus_mechanicus-d1ubc1a
 | Unchanged predecessor datasheets | 16 | The pinned predecessor row is retained after explicit PDF review. |
 | **Datasheets reviewed** | **34** | Warhammer Legends, Legends, Forge World, and Imperial Armour rows are excluded unless a complete current Faction Pack datasheet explicitly replaces one; excluded rows are not presented as supported content. |
 
-## Selected datasheet runtime evidence
-
-Corpuscarii Electro-Priests (`000000844`) execute Electro-shock on a qualifying whole-unit hit. They retain the Monster and Vehicle exclusions. The status lasts through the end of the opponent's next turn and modifies Move, Advance and Charge. Native tests exercised the rule with test-only geometry. Stock deployment still needs a representative height record.
-
 ## Semantic Support Snapshot
 
 This generated snapshot separates source presence from executable behavior. A rule appears in the executable column only when Phase17F evidence records a runtime consumer. Datasheet rows summarize component evidence, not selected-game playability or certification.
@@ -191,6 +187,10 @@ This table reports component evidence generated from exact source text and struc
 | Datasheet | Component rollup | Catalog | Models / geometry | Wargear | Weapon keywords | Datasheet abilities | Faction / detachment interactions | Tests / evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | No generated catalog datasheets for Adeptus Mechanicus | `Unknown` | Unknown | Unknown | Unknown | None | None | None | coverage artifact only | Generated catalog/support artifacts do not contain datasheet rows for this faction. |
+
+### Selected datasheet runtime evidence
+
+Corpuscarii Electro-Priests (`000000844`) execute Electro-shock on a qualifying whole-unit hit. They retain the Monster and Vehicle exclusions. The status lasts through the end of the opponent's next turn and modifies Move, Advance and Charge. Native tests exercised the rule with test-only geometry. Stock deployment still needs a representative height record.
 
 ## Cross-source Semantic Equivalence
 

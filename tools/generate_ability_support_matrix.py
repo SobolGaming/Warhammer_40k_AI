@@ -3358,18 +3358,6 @@ def _faction_support_markdown(
                 package_id=pdf_record.package_id,
             )
         )
-    runtime_only = _POST_SHOOT_RUNTIME_ONLY.get(faction_row.faction_id)
-    if runtime_only is not None:
-        lines.extend(
-            (
-                "",
-                "## Selected datasheet runtime evidence",
-                "",
-                runtime_only + " The status lasts through the end of the opponent's next turn "
-                "and modifies Move, Advance and Charge. Native tests exercised the rule with "
-                "test-only geometry. Stock deployment still needs a representative height record.",
-            )
-        )
     if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
         lines.extend(
             emperors_children_semantic_snapshot_markdown(
@@ -3474,6 +3462,18 @@ def _faction_support_markdown(
             leader_attachment_evidence_datasheet_ids=(leader_attachment_evidence_datasheet_ids),
         )
     )
+    runtime_only = _POST_SHOOT_RUNTIME_ONLY.get(faction_row.faction_id)
+    if runtime_only is not None:
+        lines.extend(
+            (
+                "",
+                "### Selected datasheet runtime evidence",
+                "",
+                runtime_only + " The status lasts through the end of the opponent's next turn "
+                "and modifies Move, Advance and Charge. Native tests exercised the rule with "
+                "test-only geometry. Stock deployment still needs a representative height record.",
+            )
+        )
     if includes_maulerfiend_faction(maulerfiend_support, faction_row.faction_id):
         lines.extend(
             maulerfiend_cross_faction_support_markdown(

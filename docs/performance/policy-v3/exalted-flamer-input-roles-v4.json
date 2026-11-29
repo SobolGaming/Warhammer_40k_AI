@@ -15,6 +15,7 @@
     "tests/code_quality/test_ci_performance_gates.py": "This focused gameplay or quality test is independent from the registered external-contract testcase.",
     "tests/code_quality/test_engine_numerical_identity_admission.py": "This focused gameplay or quality test is independent from the registered external-contract testcase.",
     "tests/code_quality/test_registered_source_scopes.py": "The separate quality checks validate the scope and fail-closed role partition outside the timed case.",
+    "tests/code_quality/test_ws12_generated_data_artifacts.py": "The edition inventory audit independently classifies packaged source directories outside the measured contract testcase.",
     "tests/daemons_native_source_preservation.py": "The preservation helper authenticates the additive provenance registration before projecting historical test inputs.",
     "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": "This focused gameplay or quality test is independent from the registered external-contract testcase.",
     "tests/rules/section25/test_enhancements.py": "This focused gameplay or quality test is independent from the registered external-contract testcase.",

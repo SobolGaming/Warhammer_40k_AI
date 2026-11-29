@@ -132,8 +132,8 @@ _SCOPES = (
     ReviewedScope(
         EXALTED_FLAMER_BASE,
         EXALTED_FLAMER_SPEC_PATH,
-        "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
-        "2dd21612ce2aad07649ca9126bba75fa63a8ac837dc253cd5d1e3457c247765a",
+        "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
+        "e6cb47e11380b0993473ef5629f3ef37ecaf1047ffd7815e09aa23985c423d91",
         EXALTED_FLAMER_REPORT_PATH,
         frozenset(
             {
@@ -195,6 +195,7 @@ _SCOPES = (
                 "tests/code_quality/test_ci_performance_gates.py",
                 "tests/code_quality/test_engine_numerical_identity_admission.py",
                 "tests/code_quality/test_registered_source_scopes.py",
+                "tests/code_quality/test_ws12_generated_data_artifacts.py",
                 "tests/daemons_native_source_preservation.py",
                 "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py",
                 "tests/rules/section25/test_enhancements.py",
