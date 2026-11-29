@@ -10,7 +10,7 @@
     "layout_artifact": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/event_companion_layouts_2026_06/artifacts/event-companion-battlefields.json",
     "layout_package_sha256": "be19e97db9124271cae2dba2cdc8ef76992526b67c11505cf7c10c00435d36a7",
     "mission_pack_id": "11e-warhammer-event-companion-2026-07",
-    "mission_source_id": "gw-11e-warhammer-event-companion-v1-1-2026-07:package-identity",
+    "mission_source_id": "gw-11e-warhammer-event-companion-v1-1-2026-07",
     "mission_source_version": "1.1",
     "scoring_artifact": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/event_companion_2026_06_artifacts/primary-scoring.json",
     "scoring_package_sha256": "8358cc11078b27e8773f58182e40bbf6194c54c3bda16b3aa1e286ee9b646dd1",
@@ -19,7 +19,10 @@
   "known_historical_inventory": {
     "protocol_revision": "eac0413c58c26576ea4dac93ac85b63524c7c15b",
     "exploratory_batch_revision": "2de7669118258c988798c8b857c4ce705abfb094",
-    "followup_short_revision": "c850b7f",
+    "followup_revision": "c850b7faca391901137c526b96673205c8cb876f",
+    "followup_tree": "e9fa6e3a5ab4ef2692621370fd62af997dbab705",
+    "followup_plan_sha256": "580f3ea08f1cd37401713eaf28573fde2f3a4eb154a1e463853a490dce76f0e4",
+    "followup_receipt_sha256": "cfeaad759c7516ec0a06e74fd4304e891a912ffa2f3e14ceaef6b3379578a68a",
     "followup_pages": [10, 11],
     "included_registered_pages": [
       9,
@@ -117,6 +120,10 @@
       }
     ]
   },
+  "runtime": {
+    "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
+    "dependency_lock_lf_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
+  },
   "paired_evaluation": {
     "policies": ["always-hold", "always-screen", "challenger"],
     "opponents": ["passive", "active"],
@@ -140,6 +147,10 @@
       "expected_a2_controller": "player-a",
       "expected_a2_contact_oc_a_b": [1, 0],
       "source_page": 21,
+      "native_config_sha256_by_seed": [
+        "3d34d6129711f4c68b335bd8e01819737af966948e19b0b52eeee6c6d4bf5d0e",
+        "d67c3d625341b1a6e7876e8553aefd16d3ec7f33932e73f8ed6ef5a393228ac5"
+      ],
       "battlefield_layout_id": "take-and-hold-vs-priority-assets-layout-1",
       "deployment_map_id": "take-and-hold-vs-priority-assets-layout-1-deployment",
       "terrain_layout_id": "take-and-hold-vs-priority-assets-layout-1",
@@ -168,6 +179,10 @@
       "expected_a2_controller": "player-a",
       "expected_a2_contact_oc_a_b": [1, 0],
       "source_page": 28,
+      "native_config_sha256_by_seed": [
+        "930427ba6ac570eb200df3326e1cfe5f89d66f41a4529ba426c1bbab92622e1f",
+        "b2df17b013d4b98e68ce2a438a4cb34d2087631314922f9c9c1858b12ac92d9b"
+      ],
       "battlefield_layout_id": "purge-the-foe-vs-disruption-layout-2",
       "deployment_map_id": "purge-the-foe-vs-disruption-layout-2-deployment",
       "terrain_layout_id": "purge-the-foe-vs-disruption-layout-2",
@@ -202,6 +217,10 @@
       "expected_a2_controller": "player-a",
       "expected_a2_contact_oc_a_b": [1, 0],
       "source_page": 30,
+      "native_config_sha256_by_seed": [
+        "9ea8d7acd4d87973188c007c838f20d9b104956b60407bebb75766a2e77fa505",
+        "08d109efb29d40e0205cb23c034b2d09546f4850a77f010152564b61a7e052b7"
+      ],
       "battlefield_layout_id": "purge-the-foe-vs-reconnaissance-layout-1",
       "deployment_map_id": "purge-the-foe-vs-reconnaissance-layout-1-deployment",
       "terrain_layout_id": "purge-the-foe-vs-reconnaissance-layout-1",
@@ -230,6 +249,10 @@
       "expected_a2_controller": "player-a",
       "expected_a2_contact_oc_a_b": [1, 0],
       "source_page": 39,
+      "native_config_sha256_by_seed": [
+        "dd796dfd2b2fa0bf94e93e812ea83bda70181050dd4ffaa097e6668cdc9a6042",
+        "32b84a05168f7e01c5260edb537f500c7b69a8c74748799b8e42661e3932279b"
+      ],
       "battlefield_layout_id": "disruption-vs-reconnaissance-layout-1",
       "deployment_map_id": "disruption-vs-reconnaissance-layout-1-deployment",
       "terrain_layout_id": "disruption-vs-reconnaissance-layout-1",
@@ -258,6 +281,10 @@
       "expected_a2_controller": null,
       "expected_a2_contact_oc_a_b": [0, 0],
       "source_page": 47,
+      "native_config_sha256_by_seed": [
+        "d7290a411dbe690c75cec9b901e26f48d7a1de3027a5f7aa4468fb4dd493a631",
+        "971110fe9d27626b1a0515d7f3f8783976833e485e3cbe421b55ac47b16bfed9"
+      ],
       "battlefield_layout_id": "reconnaissance-vs-reconnaissance-layout-3",
       "deployment_map_id": "reconnaissance-vs-reconnaissance-layout-3-deployment",
       "terrain_layout_id": "reconnaissance-vs-reconnaissance-layout-3",
@@ -286,6 +313,10 @@
       "expected_a2_controller": null,
       "expected_a2_contact_oc_a_b": [0, 0],
       "source_page": 32,
+      "native_config_sha256_by_seed": [
+        "586220cd85341f63c1d30c64c12447216e30aad743fec15ee235110bdea7510e",
+        "a645e0922a93e15c64dad320fb51dc5b8b3662c1b2abeaf33e9790c0ec8d5523"
+      ],
       "battlefield_layout_id": "purge-the-foe-vs-reconnaissance-layout-3",
       "deployment_map_id": "purge-the-foe-vs-reconnaissance-layout-3-deployment",
       "terrain_layout_id": "purge-the-foe-vs-reconnaissance-layout-3",
@@ -314,6 +345,10 @@
       "expected_a2_controller": null,
       "expected_a2_contact_oc_a_b": [2, 2],
       "source_page": 22,
+      "native_config_sha256_by_seed": [
+        "2b3269e2df9aec1b20a9161133c1f12b64db824f6470a01b6949f758db26a864",
+        "227a7ab96070863779e4c6e074b9b45b707746256f26e1da44ae5248c8c69808"
+      ],
       "battlefield_layout_id": "take-and-hold-vs-priority-assets-layout-2",
       "deployment_map_id": "take-and-hold-vs-priority-assets-layout-2-deployment",
       "terrain_layout_id": "take-and-hold-vs-priority-assets-layout-2",

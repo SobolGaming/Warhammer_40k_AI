@@ -54,74 +54,81 @@ ally, and B for the opposing unit. [Existing setup catalog](../src/warhammer40k_
 The manifest reserves all 38 registered pages known from the #771 development,
 #774 exploratory and follow-up inventories. It includes every concrete
 exploratory recipe whether it passed, failed, was capped or went unselected.
-Pages 10 and 11 are covered by the November 27 follow-up reported at
-`c850b7f`. Its full revision and native prefixes were unavailable for this
-design, so both exact layouts and all of their target footprints are
-protected. The original West, Central Guard, Layout C and associated
-controls stay in the historical inventory. Keep any additional documented
-historical attempt in that inventory, including alternate releases,
-materially different setups on the same page and failed prefixes.
+The recovered follow-up archive covers pages 10 and 11 and binds both
+native seed prefixes for each. The [archive commit](https://github.com/SobolGaming/Warhammer_40k_AI/commit/c850b7faca391901137c526b96673205c8cb876f),
+tree, canonical plan hash, and outcome-free batch receipt hash are pinned.
+The checker authenticates all three raw inputs before parsing the receipt.
+It retains every verified checkpoint, decision and event prefix, even if a
+later menu probe failed or the row was unselected. The original West,
+Central Guard, Layout C and associated controls are covered by protected
+geometry and their previously published prefix commitments. The archive
+and original recipe also bind the declared poses for attempts that stopped
+before A2. The archive contains native prefix commitments and the frozen
+recipes. Relative checks use those recipes and their possible A2 endpoints.
+Any newly recovered historical attempt requires a fresh inventory review.
 [First recipe](stage4-layout-intake-recipe.json),
 [exploratory batch](stage4-layout-batch-recipe.json).
 
-Check overlap against that inventory and across the candidate pool before
-admission, and check it again with the native prefix and checkpoint evidence
-before cohort lock. A material geometry **or** decision-prefix match excludes
-the connected family. Use transitive links across planned, failed, incomplete
-and passed attempts. Apply all of the following:
+The static audit excludes a match in any of the following geometry or prefix
+projections, against history and between candidates.
 
-- Compare actual terrain placements and the complete linked target footprint,
-  using a geometry key independent of source labels. Canonicalize whole-board
-  reflections, half-turns, side swaps, ring start and orientation, and renamed
-  entity IDs. The board key uses all terrain-area polygons, and the target key
-  uses every polygon in the linked logical area. These keys normalize
-  coordinates to eight decimals and then hash sorted, compact UTF-8 JSON.
-  The target key is compared to every objective footprint on every protected
-  registered page.
-- Also compare the decision-relevant local geometry including the target
-  footprint, deployment approach and physical terrain the fixed routes can
-  encounter. Align relative geometry as well as board coordinates.
-  A reused approach-and-target configuration still collides when distant
-  pieces, cosmetic coordinates or names differ. Review near matches
-  explicitly. Exact canonical-layout payload hashes pin identity and do not
-  replace spatial comparisons.
-- Compare the setup and decision prefix through the corresponding cutoff.
-  Use normalized roles, source model profiles, deployed poses, ordered
-  nontrivial actions and their typed payloads and paths, plus the origin state
-  when available. Apply the same reflections, role and side swaps, and remove
-  incidental request, game, unit and event IDs from the comparison. Compare
-  on the prefix actually available for a failed attempt. Common menu or
-  completion tokens alone are insufficient without the corresponding material
-  state, placements or movement. Use native request, decision, event and
-  persistence commitments as additional evidence. An unresolved possible
-  collision keeps the affected component ineligible.
+- Absolute board footprints and complete linked target footprints are compared
+  under both reflections and their half-turn. Every objective footprint on
+  a protected page is checked.
+- Local geometry is centered on the linked footprint bounds and compared
+  under reflections and quarter-turns at 0.01-inch precision. It includes
+  the physical feature footprints within 12 inches of the target. Distant
+  differences cannot hide a carried-over local layout.
+- Absolute deployment pose sets and target-relative deployment and A2 pose
+  sets are matched independently of role and unit IDs. For an archived
+  directional R1 move, compare every possible fixed-generation endpoint
+  matching the frozen direction and proposal lengths. Keeping all such
+  endpoints is conservative and covers partial and failed probes.
+- At intake, compare the three verified native prefix commitments again.
+  Any collision quarantines all affected candidates, including when the
+  other owner stopped on a cap or failed admission. If a worker reaches a
+  verified origin before timing out, its early commitment is preserved.
+  Missing or drifting archive bindings block the run.
 
-Record the Force Dispositions, deployment template and donor source for
-every row. Sharing any of them alone neither establishes separation nor
-constitutes a material match. Require three distinct unordered Force
-Disposition pairs among the locked held rows for matchup coverage. Coverage
-controls may share a pair with a held row. Before review, the seven proposed
-boards and target footprints were compared against all 38 known October
-boards and their linked objectives. That static check found distinct
-geometry keys. The complete archival and native prefix checks remain gates
-for later work.
+Record Force Dispositions, deployment template, and donor source as provenance.
+The held quota requires three distinct unordered pairs for matchup coverage.
+A coverage control may share a pair with a held row.
+
+The absolute footprint serialization uses an array of `[exterior, holes]`
+pairs. Remove the polygon's closing vertex, round Python binary64 coordinates
+to eight decimal places, and choose the lexicographically least cyclic ring
+start across both windings. Sort holes within each polygon and sort polygons
+within each board or linked footprint. For each permitted board transform,
+construct that full array and take the smallest array. Hash compact UTF-8
+JSON with Python float spellings, no added whitespace and no newline.
+The static audit recomputes the two manifest footprint digests for every row.
+
+For a 10-by-6 board with one rectangle at (2,1), (4,1), (4,2), (2,2) and no
+holes, the exact bytes and their SHA-256 are
+
+```text
+[[[[2.0,1.0],[2.0,2.0],[4.0,2.0],[4.0,1.0]],[]]]
+df166fbb8c1b3c5216dd58ff168335abcfdd72daa9c8cb28951b463069378c79
+```
 
 Attempt every row in ascending rank after the design and driver are pinned.
 Require the declared stratum and a pass at both seeds. Lock the first
 lexicographically ordered in-quota rank list across disjoint families.
 Replacements come from the same stratum before lock, using that same
-selection rule. There is one contested candidate. Failure of that candidate,
-or any other quota shortfall, leaves the cohort unlocked and ends intake.
+selection rule. There is one contested candidate. A first-seed failure
+on page 22 stops its intake before the second seed.
+Failure on either seed, or any other quota shortfall, leaves the cohort unlocked.
 Record each exclusion and reason. Freeze the plan, selected recipes,
 driver and engine revisions, and provenance-only native receipts before
 outcome collection. The locked cohort has zero replacements.
 
 ## Outcome-free admission
 
-Use a small development-only driver over `LocalGameSession` and ordinary
-actor-scoped submissions. Pin its revision and its exact config payload
-hash for each family and seed. Verify the ruleset, dependency lock, source
-and catalog identities. Use the manifest startup seeds, caps, actors,
+Use the development-only [driver](../scripts/stage4_native_preflight.py)
+over `LocalGameSession` and ordinary actor-scoped submissions. The manifest
+pins the exact config payload for all fourteen family-seed entries, the
+engine build and the LF-normalized dependency lock. The static audit verifies
+these inputs and emits the plan and driver hashes. Use the manifest startup seeds, caps, actors,
 paths and choices without substitutions. The existing [intake helper](../scripts/stage4_layout_intake.py) shows the native submission and replay
 surfaces. Its first-page recipe, path selector and evaluator are outside
 this driver.
@@ -132,7 +139,7 @@ this driver.
    secondaries for both sides. Use issued choices to finish reserves,
    formations, redeploy and prebattle. Decline optional reactions and
    actions, and skip Shooting and Charge. Use the declared Punishment
-   selection for page 28 whenever requested at the named window.
+   selection for page 28 at the two frozen A1 and A2 Command windows.
 2. During A1, S uses the issued Hold and E takes `a1_ally` when supplied.
    Otherwise E Holds. During B1 use `b1_opponent`. All listed moves use
    the issued Normal Move and its typed child request. Construct one
@@ -143,7 +150,7 @@ this driver.
 3. Get the target controller from A's actor-visible native A2 turn-start
    objective evidence. Sum current, unredacted OC per side from models in
    contact with the complete linked footprint in A's view. Require the
-   manifest's controller and OC on both seeds. A held start requires the
+   manifest's controller, OC and exact placed model poses on both seeds. A held start requires the
    same controller at both checkpoints, positive contact OC from that
    side alone, and positive contact from E. Secured control with zero
    physical OC fails. Empty requires zero OC on both sides and no controller.
@@ -164,8 +171,8 @@ are static design evidence. The manifest expects E to reach the target
 in A1 on each held row and S to take a separate route off that target.
 Native legality remains to be demonstrated. Keep any automatically
 produced prefix VP opaque inside sealed persistence and replay comparison.
-Admission receipts carry provenance, visible controller and OC, action
-and replay evidence only.
+Admission receipts carry provenance, visible controller and OC, poses,
+witness hashes and replay commitments only.
 
 ## Paired descriptive evaluation
 
@@ -200,8 +207,26 @@ block withholds cohort means. Report paired contrasts only for complete,
 unquarantined blocks, with denominators. The protocol carries no
 confirmatory or superiority decision.
 
-Independent review can inspect this revision's native constructor route,
-source hashes, static route clearances, historical overlap scope and fixed
-design rules. A later authorized admission still requires the small driver
-and a complete provenance comparison. A shortfall stops the path to
-descriptive outcomes at intake.
+## Local review entry points
+
+Run from the repository root with `src` and the root on `PYTHONPATH`. Point
+`--archive-dir` to the directory containing the recovered files below.
+The audit computes hashes and compares source and config data without
+starting a session.
+
+- `stage4-layout-prospective-recipe.json`
+- `stage4-layout-prospective-provenance.json`
+- `stage4-reserve-run-52239190889/batch.stdout.json`
+
+```sh
+python -B -m scripts.stage4_native_preflight audit --archive-dir <archive-dir>
+python -B -m pytest -qs --no-cov -p no:cacheprovider scripts/stage4_native_preflight_checks.py
+```
+
+The opt-in checks use synthetic inputs and one page 9 noncandidate game.
+The future authorized command is `run-local --archive-dir <archive-dir>
+--audit-sha256 <reviewed-audit-sha256>` on the same driver module.
+The supervisor isolates each seed in its own process, applies the per-seed
+wall cap, and emits an admission-only receipt or an intake shortfall.
+The command is gated by the reviewed audit hash. A provisional cohort
+receipt is available for review before any later study lock.
