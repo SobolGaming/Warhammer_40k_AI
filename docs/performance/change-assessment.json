@@ -222,11 +222,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json": {
-      "after_sha256": "2512e75a2b396fd94f9c4b4bcc8a84ed916e7b9aaaa5de31fc267ea2f67cc28c",
+      "after_sha256": "3f584c08499995c9b72ed501d1cc2f84d2cb1e2edc4b87d875eedf1246a5ea30",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2512e75a2b396fd94f9c4b4bcc8a84ed916e7b9aaaa5de31fc267ea2f67cc28c",
+          "after": "3f584c08499995c9b72ed501d1cc2f84d2cb1e2edc4b87d875eedf1246a5ea30",
           "before": null
         }
       }
@@ -272,61 +272,61 @@
       }
     },
     "docs/performance/current/slashing-dive-dice-sustained.json": {
-      "after_sha256": "23184123c709503876b7cd2fb6c8f079d01d12278ce6a90f7bbfdf41d2dd201e",
+      "after_sha256": "0ad598765226523ecb07763e5a41f723ca169677bff9215d231e8bd1fd87f5fd",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "23184123c709503876b7cd2fb6c8f079d01d12278ce6a90f7bbfdf41d2dd201e",
+          "after": "0ad598765226523ecb07763e5a41f723ca169677bff9215d231e8bd1fd87f5fd",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-dice.json": {
-      "after_sha256": "8a65489632350e2b3012d5839b6c8af883e0e48b82a038f51498d0dbc3a29797",
+      "after_sha256": "a9060322d1956626b88faf8627a364d519ac57f6bf86e35910164c4c523feecf",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8a65489632350e2b3012d5839b6c8af883e0e48b82a038f51498d0dbc3a29797",
+          "after": "a9060322d1956626b88faf8627a364d519ac57f6bf86e35910164c4c523feecf",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-fight.json": {
-      "after_sha256": "314d01612da34da654f9a636779b0a864fc843067d0d61822ac280b18dc1d523",
+      "after_sha256": "c308dc7f86b0798bec154a4471c4efa31b1a5c2b2c4b265f7a393132d872cb9c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "314d01612da34da654f9a636779b0a864fc843067d0d61822ac280b18dc1d523",
+          "after": "c308dc7f86b0798bec154a4471c4efa31b1a5c2b2c4b265f7a393132d872cb9c",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-movement.json": {
-      "after_sha256": "e2ba5108310e1f67bd3cd935d0707967ed199f72580ae9bcd55e2c19ec261266",
+      "after_sha256": "5596e1f6a547ed23c2864d591e1412e58822f00448e1c4b0ac4d91bc76866726",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "e2ba5108310e1f67bd3cd935d0707967ed199f72580ae9bcd55e2c19ec261266",
+          "after": "5596e1f6a547ed23c2864d591e1412e58822f00448e1c4b0ac4d91bc76866726",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-reconstruction.json": {
-      "after_sha256": "996f783776801f439854b5fc62f15474e576cac2f2e06bc0d84ed6152763cf57",
+      "after_sha256": "8e322f8a6e34c35a62efa08390e8e9054b9ce4f802823c663b3b45472b6b609e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "996f783776801f439854b5fc62f15474e576cac2f2e06bc0d84ed6152763cf57",
+          "after": "8e322f8a6e34c35a62efa08390e8e9054b9ce4f802823c663b3b45472b6b609e",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "324560f3ef10801d02bade92bcd4beb62a4f867e7f6e796d051044ca685658b9",
+      "after_sha256": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1",
       "before_sha256": "f83a31c603c22d544920abbf069a0fc1cde2c1a95826e4d6178319a5f0858b29",
       "owners": {
         "@document": {
-          "after": "324560f3ef10801d02bade92bcd4beb62a4f867e7f6e796d051044ca685658b9",
+          "after": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1",
           "before": "f83a31c603c22d544920abbf069a0fc1cde2c1a95826e4d6178319a5f0858b29"
         }
       }
@@ -341,16 +341,30 @@
         }
       }
     },
+    "scripts/build_test_shards.py": {
+      "after_sha256": "c2e4d92ebcb68db3c85a94a548ec29a00287ed8b40fb83d6e20994d2fd1f832a",
+      "before_sha256": "2dd13424edda312eff605bc7aad5dec03bc176786dc3ddba68550de45a1060c4",
+      "owners": {
+        "behavioral_selection": {
+          "after": "df525d14a996bf8d99c20c2699b13ab0c106d2407c3746c0809ffb0ebf4ae31c",
+          "before": "9024cdf9996425af15e2fffbe061f139da62dfd749845815e49e7a989cfe7eec"
+        }
+      }
+    },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "9cb923f2d38b23f3e7a10ea61cd02ef5b6af6a2e27808987a8a4847c421e5df5",
+      "after_sha256": "53bfd56492f00dd7f904bfa075c4a3cf7a3dc4284c44777d396782fa744eb24a",
       "before_sha256": "c7f0b0031e20ef0efd5fe799538b9f4836d521471ace9a98f417fc32e6022ff2",
       "owners": {
+        "@module": {
+          "after": "c2ed7ff2650dfd0af531a475b4669e2f818a31d0390f684362ef13d3cc0f7bed",
+          "before": "71372080839f769bd801e1de476d116684f4891f82dd3c54cd656b8dd5b79564"
+        },
         "_grotesque_regeneration_test_successor": {
           "after": "49a9dd2be05a8f17dfe8108c572a85f973def736783cff15b604264e43144f2e",
           "before": "f7708cca64f2a2cba8031ea393b03733550ef2c45cd72e4b24d276895bb41862"
         },
         "move_crossing_receipt": {
-          "after": "0c8100fb5b654d40bdf0153c5795fdd2f8399f20813418e2b434508a654fd316",
+          "after": "3c06d531b6dcf9e113ba9662f74692b0ed8b7be20a3ade6450b3d5d45f6e9f32",
           "before": null
         },
         "move_crossing_source_successors": {
@@ -360,12 +374,16 @@
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "a69fdd9ae7c4958aed3ee604f161640cee0c67727749e3f16979b9ec76d9da2a",
+      "after_sha256": "bed8b9ef77230080297251843e8f778f9dfc48526a9a0611f9ae96d8b04747db",
       "before_sha256": "42994ead31c37c6584f8e5f9004225d01f86ad9031a45f2b98fc2017ba05438b",
       "owners": {
         "fortification_test_addition": {
           "after": "abbb2cc09a315b07d52b80c0d2dc5264d81a48143fcca746e20b2aaa9876b35b",
           "before": "ecf49d400419da5a519b173d2c150c67fecf382e02efe6294f4caa910c055fa5"
+        },
+        "move_crossing_inactive_test_successor": {
+          "after": "fcbdb11ec31b0266b936d681f355452958b8b36dc52f1d51d8ce4a640ddc1cda",
+          "before": null
         }
       }
     },
@@ -669,6 +687,16 @@
         }
       }
     },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "46bce50109b7c3024efefec3d0b4534625ceabeceb2569cc5203bfa3dc768bcd",
+      "before_sha256": "cb8d0dd92dc2d7b074b0106fa916b6a064b2f8bafc3359f63a1a2a52964acef0",
+      "owners": {
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "after": "19d652a8b5cf9c1755c44ed4fd00c9e225477e549dddc8c24f79eec73f6d70fe",
+          "before": "7f0dee7bac0f2184956a317678d4d044b7209aa2402b896e63dd821bf37fb07f"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_slashing_dive.py": {
       "after_sha256": "06d0eb1aa2030fe6240f6aee12a812427780b3e35ba69128035beec0bb9be66d",
       "before_sha256": null,
@@ -759,6 +787,16 @@
         }
       }
     },
+    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+      "after_sha256": "d654c833671554ab9e848751fc5d7b7399f025845ee363f495ca369623d5403d",
+      "before_sha256": "224952e67eb550eca7dc7d4c3b81fcdb068c3769c951f57bed2f04885a42ba61",
+      "owners": {
+        "@module": {
+          "after": "dcc4dae0f7a8da9ba950a7b67beac6720ae53a9f9e8f92cce7549008a9c1f16e",
+          "before": "d170c534044d6bf3d8d7af0077e4a108ec6243c9071ba8ed22ac9c8ac4cc6e6e"
+        }
+      }
+    },
     "tools/generate_ability_support_matrix.py": {
       "after_sha256": "9c46cda640f26e802d5b033cc9ee618d7c4c05e78ab5b7db06c13e97e7c5827a",
       "before_sha256": "54fc8d1cff03bf93a198dc0a5cc6a28d518e04b9d1628d9f4e4bfc2f14c761ae",
@@ -803,7 +841,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "b644e3de7c68cf5923bd35cf21b48e817619965675bd05769ecbda9144fb5ad7",
+  "operation_map_sha256": "90a1ecf6e1f70b3462c1b54d1d08e3a00e355f74f767ec34611c5f370e8d19f2",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -1138,15 +1176,37 @@
       "source_obligation": "Retained source digests, the crossing test member and the exact combined runtime are checked by the existing admission chain.",
       "unchanged_work": "Historical receipts and the #782 casualty policy and coverage threshold preserve their established byte and behavior checks."
     },
+    "scripts/build_test_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci78-cutover-owners-83cd0803bcde80cbfc805d2a110f3274d501da3bc2230de8cc7f95cc0cbd608f"
+      ],
+      "rationale": "Admit the single inactive test import repair through exact native-preimage and successor bytes.",
+      "selected_families": [],
+      "source_obligation": "The change extends the existing inactive-update path and leaves the pinned cutover ledger intact.",
+      "unchanged_work": "Active, inactive, benchmark and quality test membership and all twelve shard inputs are preserved."
+    },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
+        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
+        "cavalcade-authority-admission",
+        "close-quarters-test-admission",
+        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
         "phase-end-healing-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "wrath-undeniable-test-admission"
       ],
       "rationale": "Authenticate the post-move successor before verifying the already-admitted AI casualty overlay on the actual combined build.",
       "selected_families": [],
@@ -1320,6 +1380,19 @@
       "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
       "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
     },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "engine-numerical-identity-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission"
+      ],
+      "rationale": "Exercise the retained historical fixture and the live crossing successor with their corresponding exact sources and receipts.",
+      "selected_families": [],
+      "source_obligation": "The quality proof detects drift in the original receipts, crossing inputs and existing casualty overlay.",
+      "unchanged_work": "Historical receipt bytes and fail-closed runtime and test membership checks are preserved."
+    },
     "tests/factions/chaos_daemons/integration/test_slashing_dive.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1329,6 +1402,16 @@
       "selected_families": [],
       "source_obligation": "The pinned official Screamers rule is consumed through the native session, with scoped fixture cases for the five comparison rules.",
       "unchanged_work": "The tests add cases to the existing behavioral inventory while retaining other selected native scenarios."
+    },
+    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "slashing-dive-move-completed-mortal-wound-receipt"
+      ],
+      "rationale": "Import the pending move wound event from the module that defines it for whole-project type checking.",
+      "selected_families": [],
+      "source_obligation": "The exact successor receipt authenticates both versions of the already-inactive file.",
+      "unchanged_work": "Event identity, test functions and inactive classification are preserved."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
