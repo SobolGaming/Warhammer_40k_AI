@@ -615,6 +615,9 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         "src/warhammer40k_core/engine/battle_shock_historical_authority.py",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/"
         "chaos_daemons/battle_shock_outcome_authority.py",
+        "src/warhammer40k_core/engine/battle_shock_hooks.py",
+        "src/warhammer40k_core/engine/rule_aura_resolution.py",
+        ROUND4_BATTLE_SHOCK_TERRITORY_SOURCE,
     }:
         disease = disease_of_mirth_admission(root)
         if disease is not None and disease.sources.get(name) == digest:
@@ -3236,7 +3239,7 @@ def _round_five_shadow_successor(
                 raise SystemExit("Round-five Shadow source successor differs.")
             # The current transition checks these successor bytes.
         else:
-            _checked_bytes(root, name, change["after"])
+            _retained_source(root, name, change["after"], {})
     from scripts.build_test_shards import CUTOVER_PATH
 
     cutover = json.loads(

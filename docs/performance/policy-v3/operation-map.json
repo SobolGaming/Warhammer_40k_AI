@@ -41169,6 +41169,43 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "fight-battle-shock-shadow-source-parity": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_hooks.py",
+        "src/warhammer40k_core/engine/battle_shock_outcome_sequencing.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
+        "src/warhammer40k_core/engine/objective_control_record_authority.py",
+        "src/warhammer40k_core/engine/rule_aura_resolution.py"
+      ],
+      "owners": [
+        "BattleShockOutcomeContext",
+        "_corrupted_realspace_objectives_in_range",
+        "_greater_daemon_aura_reaches",
+        "_historical_corrupted_realspace_shadow",
+        "_historical_greater_daemon_shadow_aura",
+        "_historical_semantic_shadow_aura",
+        "_historical_unit_within_shadow",
+        "_is_corrupted_realspace_state",
+        "_semantic_shadow_aura_reaches",
+        "_semantic_shadow_aura_rule",
+        "_unit_within_corrupted_realspace_shadow",
+        "_unit_within_greater_daemon_shadow_aura",
+        "_unit_within_greater_daemon_terror",
+        "_validate_corrupted_realspace_source",
+        "_validate_generic_stratagem_sticky_event",
+        "_validate_sticky_state_event_authority",
+        "aura_affected_unit_ids_from_facts",
+        "outcome_candidates",
+        "sticky_objective_states_before_boundary",
+        "validate_historical_generic_sticky_state"
+      ],
+      "families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

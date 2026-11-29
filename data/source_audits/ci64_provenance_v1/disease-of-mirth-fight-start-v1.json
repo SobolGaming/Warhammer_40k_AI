@@ -5,8 +5,8 @@
     "sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d"
   },
   "manifest": {
-    "fingerprint": "9735e8ce6e45c641bb66b016cb1cc30b086c452eac19e51a143901336d289567",
-    "sha256": "b29f425702a4fff0f27ed57d8d5da55a01ea070ef7e72f65bbc78ae94afc2809"
+    "fingerprint": "5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
+    "sha256": "c2db95e4cb23a16d9cfd361cc1e3ec6896743e19476eaec8ca4fb986838fb1b2"
   },
   "schema": "finite-disease-of-mirth-fight-start-v1",
   "sources": {
@@ -14,6 +14,16 @@
       "byte_length": 23282,
       "path": "warhammer40k_core/engine/battle_shock_historical_authority.py",
       "sha256": "5612a79c036f0f802659a225a29b036044c76f2c742b5859f35d313a139de08f"
+    },
+    "warhammer40k_core/engine/battle_shock_hooks.py": {
+      "byte_length": 41340,
+      "path": "warhammer40k_core/engine/battle_shock_hooks.py",
+      "sha256": "fad64bae0f3f02b334ac55b3b1d6a9a5d5c5f63d660b460b014bf59f03afd863"
+    },
+    "warhammer40k_core/engine/battle_shock_outcome_sequencing.py": {
+      "byte_length": 5491,
+      "path": "warhammer40k_core/engine/battle_shock_outcome_sequencing.py",
+      "sha256": "fc593885f3f99824babaca19aa80667e7391d4f3d84d7451cfb76f26027388df"
     },
     "warhammer40k_core/engine/boundary_rule_authority.py": {
       "byte_length": 8884,
@@ -39,6 +49,11 @@
       "byte_length": 57288,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py",
       "sha256": "f36568758285aabc26165f8b7e40610878bebc6cec447bb7dd6cc1754dc0a0a8"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_territory_authority.py": {
+      "byte_length": 12257,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_territory_authority.py",
+      "sha256": "eb22292bbebc11c3377e21165618c7f09b0bf0169f2302696208a0130ee0ef51"
     },
     "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/outcome_sequencing.py": {
       "byte_length": 3487,
@@ -66,6 +81,11 @@
       "path": "warhammer40k_core/engine/phase_start_sequencing.py",
       "sha256": "9f9a825f3b7f3de9758e0eecf4aebb8dc9fa8a7631517dc649c730ae532e0222"
     },
+    "warhammer40k_core/engine/rule_aura_resolution.py": {
+      "byte_length": 14666,
+      "path": "warhammer40k_core/engine/rule_aura_resolution.py",
+      "sha256": "08eee84e77fb24cf1d3dc1c78bab8c9f2f05ef99678481c1b51849398974e5f3"
+    },
     "warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
       "byte_length": 2495,
       "path": "warhammer40k_core/rules/fight_start_battle_shock_parser.py",
@@ -76,10 +96,10 @@
   },
   "tests": {
     "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "blob_sha1": "bd00b8488b4282c21b3e91473443d0422988ff33",
-      "bytes": 35987,
+      "blob_sha1": "fe213f6607d12cd43476069e968889000bffb3f8",
+      "bytes": 43074,
       "mode": "100644",
-      "sha256": "426bb1e05153b545370c457a16c3effe649ada319d281742fbaee6997de23c0a"
+      "sha256": "03c73cfa6a7e57a16c1dc621bf58e50bb415628bf22c37d93638cdb118432969"
     }
   }
 }

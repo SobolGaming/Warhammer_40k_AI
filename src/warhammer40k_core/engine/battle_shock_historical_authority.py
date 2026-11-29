@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.generic_effect_history import HistoricalEffectSources
+    from warhammer40k_core.engine.stratagems_model import StratagemUseRecord
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,6 +84,7 @@ class HistoricalBattleShockAuthorityContext:
     phase_start_battle_shocked_unit_ids: tuple[str, ...]
     historical_effect_sources: RuntimeContentBundle | HistoricalEffectSources | None = None
     objective_control_records: tuple[ObjectiveControlRecord, ...] = ()
+    stratagem_use_records: tuple[StratagemUseRecord, ...] = ()
 
     def rules_unit(self, unit_instance_id: str) -> RulesUnitView:
         if type(unit_instance_id) is not str or not unit_instance_id:
@@ -455,7 +457,7 @@ def historical_battle_shock_authority_context(
             armies=armies_with_historical_random_profiles(
                 armies=tuple(state.army_definitions),
                 prior_events=event_records[:boundary_event_index],
-                characteristics=(Characteristic.LEADERSHIP,),
+                characteristics=(Characteristic.LEADERSHIP, Characteristic.OBJECTIVE_CONTROL),
             ),
             physical_models=physical,
         ),
@@ -488,6 +490,7 @@ def historical_battle_shock_authority_context(
         phase_start_battle_shocked_unit_ids=phase_start_battle_shocked_unit_ids,
         historical_effect_sources=historical_effect_sources,
         objective_control_records=tuple(state.objective_control_records),
+        stratagem_use_records=tuple(state.stratagem_use_records),
     )
 
 

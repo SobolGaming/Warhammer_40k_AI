@@ -10,6 +10,7 @@ from tools.ability_support_sources import load_ability_support_sources
 from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
 
 from tests.order130_helpers import session_from_casualty_checkpoint
+from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.support.faction_batch01 import Scene, anchor, events, locate, scene, selection, translate
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section11_fixtures import begin, choose
@@ -27,8 +28,10 @@ from warhammer40k_core.core.model_geometry_catalog import (
     GeometrySourceUnits,
 )
 from warhammer40k_core.engine.battle_shock_resolution import BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT
+from warhammer40k_core.engine.battlefield_state import UnitPlacement
 from warhammer40k_core.engine.catalog_fight_start_battle_shock import TARGETS_EVENT
 from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import army_rule
 from warhammer40k_core.engine.fight_opening_objective_control import (
     fight_opening_control,
@@ -61,6 +64,7 @@ from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.volume import Model
 from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    chaos_daemons_cavalcade_2026_11,
     faction_detachments_2026_27,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.july_faction_packs_2026_07 import (  # noqa: E501
@@ -80,6 +84,7 @@ BILEPIPER = "000001468"
 PLAGUEBEARERS = "000001132"
 DAEMONETTES = "000001142"
 BLOODLETTERS = "000001114"
+BELAKOR = "000001148"
 BEASTS_OF_NURGLE = "000001134"
 MONSTER = "000001130"
 VEHICLE = "000001151"
@@ -820,3 +825,170 @@ def test_fight_shadow_outcome_uses_eligibility_before_target_footprint_changes(
             .run()
             .reproduced_exactly
         )
+
+
+def _with_dark_master(definitions: Section02Definitions) -> Section02Definitions:
+    definitions = _with_july_shadow(definitions)
+    package = chaos_daemons_cavalcade_2026_11.catalog_package()
+    catalog = definitions.package.army_catalog
+    return replace(
+        definitions,
+        package=replace(
+            definitions.package,
+            army_catalog=replace(
+                catalog,
+                datasheets=(*catalog.datasheets, package.army_catalog.datasheet_by_id(BELAKOR)),
+                wargear=(
+                    *catalog.wargear,
+                    *(
+                        row
+                        for row in package.army_catalog.wargear
+                        if row.wargear_id.startswith(BELAKOR + ":")
+                    ),
+                ),
+                detachments=tuple(
+                    replace(
+                        detachment, unit_datasheet_ids=(*detachment.unit_datasheet_ids, BELAKOR)
+                    )
+                    for detachment in catalog.detachments
+                ),
+            ),
+            model_geometries=(
+                *definitions.package.model_geometries,
+                *(
+                    row
+                    for row in package.model_geometries
+                    if row.model_profile_id.startswith(BELAKOR + ":")
+                ),
+            ),
+        ),
+    )
+
+
+@pytest.mark.parametrize("in_range", [True, False], ids=["dark-master-only", "outside-aura"])
+def test_fight_shadow_outcome_uses_dark_master_roll_geometry(
+    disease_definitions: Section02Definitions, in_range: bool
+) -> None:
+    definitions = _with_dark_master(disease_definitions)
+    battle = scene(
+        definitions,
+        (selection(definitions, BILEPIPER, "piper"),),
+        (
+            selection(definitions, BLOODLETTERS, "target"),
+            selection(definitions, BELAKOR, "bel"),
+        ),
+        phase=BattlePhase.CHARGE,
+        active="owner",
+        seed="roll-review:dark-master",
+        rng_seed_label="review:edge-seed:3",
+    )
+    target_id = "foe:target"
+    locate(battle, target_id, _formation(27.5, 13))
+    belakor_xy = (23.4, 15.1) if in_range else (12.5, 22)
+    locate(battle, "foe:bel", (Pose.at(*belakor_xy),))
+    locate(battle, "own:piper", (Pose.at(27.5, 20.5),))
+    anchor(battle)
+    target = battle.units[target_id]
+    casualty = target.own_model_ids()[4]
+    assert battle.state.battlefield_state is not None
+    return_pose = battle.state.battlefield_state.model_placement_by_id(casualty)
+    destroy_models_with_recorded_mortal_wounds(
+        state=battle.state,
+        decisions=battle.session.lifecycle.decision_controller,
+        unit_instance_id=target_id,
+        model_instance_ids=(casualty,),
+        application_id="fixture:dark-master",
+        destroying_player_id="owner",
+    )
+    assert army_rule.shadow_regions_for_player(state=battle.state, player_id="opponent") == (
+        army_rule.ShadowRegion.OWN_DEPLOYMENT_ZONE,
+    )
+    assert (
+        army_rule.unit_within_shadow_of_chaos(
+            state=battle.state, player_id="opponent", unit_instance_id=target_id
+        )
+        is in_range
+    )
+
+    session = session_from_casualty_checkpoint(battle.session.lifecycle)
+    request = begin(session)
+    if request.decision_type == "select_charging_unit":
+        request = choose(session, "complete_charge_phase", result_id="review:charge")
+    assert session.lifecycle.state is not None
+    assert session.lifecycle.state.current_battle_phase is BattlePhase.FIGHT
+    assert [row["targets"] for row in events(session, TARGETS_EVENT)] == [[target_id]]
+    (row,) = events(session, "battle_shock_test_resolved")
+    rolled = row["battle_shock_result"]
+    assert isinstance(rolled, dict)
+    assert rolled["passed"] is True
+    assert rolled["total"] == (9 if in_range else 7)
+    (record,) = events(session, BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT)
+    applications = record["battle_shock_modifier_applications"]
+    assert isinstance(applications, list)
+    if in_range:
+        (application,) = applications
+        assert isinstance(application, dict)
+        modifiers = application["modifiers"]
+        assert isinstance(modifiers, list)
+        (modifier,) = modifiers
+        assert isinstance(modifier, dict)
+        assert modifier["operand"] == 1
+        assert request.decision_type == "select_healing_model"
+        assert isinstance(request.payload, dict)
+        assert request.payload["legal_model_ids"] == [casualty]
+    else:
+        assert applications == []
+        assert request.decision_type == "submit_movement_proposal"
+
+    checkpoint = session.lifecycle.to_payload()
+    assert GameLifecycle.from_payload(checkpoint).to_payload() == checkpoint
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="dark-master"))
+        .run()
+        .reproduced_exactly
+    )
+    if not in_range:
+        return
+
+    revive = next(
+        option.option_id
+        for option in request.options
+        if isinstance(option.payload, dict)
+        and option.payload.get("selection_kind") == "revive_model"
+    )
+    assert return_pose is not None
+    for branch in (session, restored):
+        placement = choose(branch, revive, result_id="dark-master:revive")
+        assert placement.decision_type == "submit_healing_revival_placement"
+        branch.submit_parameterized_payload(
+            request_id=placement.request_id,
+            payload={
+                "proposal_request_id": placement.request_id,
+                "proposal_kind": "healing_revival_placement",
+                "unit_instance_id": return_pose.unit_instance_id,
+                "placement_kind": "return_to_battlefield",
+                "attempted_placement": validate_json_value(
+                    UnitPlacement(
+                        army_id=return_pose.army_id,
+                        player_id=return_pose.player_id,
+                        unit_instance_id=return_pose.unit_instance_id,
+                        model_placements=(return_pose,),
+                    ).to_payload()
+                ),
+            },
+            result_id="dark-master:placement",
+        )
+        assert branch.lifecycle.state is not None
+        assert branch.lifecycle.state.battlefield_state is not None
+        assert (
+            branch.lifecycle.state.battlefield_state.model_placement_by_id(casualty) == return_pose
+        )
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    assert (
+        ReplayRunner.from_payload(session.replay_artifact(artifact_id="dark-master-revived"))
+        .run()
+        .reproduced_exactly
+    )

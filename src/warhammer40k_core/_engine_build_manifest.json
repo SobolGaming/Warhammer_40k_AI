@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9735e8ce6e45c641bb66b016cb1cc30b086c452eac19e51a143901336d289567",
-  "fingerprint": "9735e8ce6e45c641bb66b016cb1cc30b086c452eac19e51a143901336d289567",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
+  "fingerprint": "5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
   "resource_count": 3337,
   "resources": [
     {
@@ -1380,14 +1380,14 @@
       "sha256": "dcc13a88581c80f1c24165ae380461185840173d26700faad3ebc3f2fa1967a6"
     },
     {
-      "byte_length": 23505,
+      "byte_length": 23744,
       "path": "warhammer40k_core/engine/battle_shock_historical_authority.py",
-      "sha256": "e19c998870ec7c8c96c2520f9b38474c9155719c9e00003731b36c5bbb4b073e"
+      "sha256": "2ac34c1e1f030cd267c6cc4606669ec5b7fb10829d5758b897e435087be5dd44"
     },
     {
-      "byte_length": 41340,
+      "byte_length": 41525,
       "path": "warhammer40k_core/engine/battle_shock_hooks.py",
-      "sha256": "fad64bae0f3f02b334ac55b3b1d6a9a5d5c5f63d660b460b014bf59f03afd863"
+      "sha256": "f18b7565f1940cd69272ba9f4efe585f355b4cabeea69df200256cffd007dfe1"
     },
     {
       "byte_length": 11993,
@@ -1415,9 +1415,9 @@
       "sha256": "fc078abf2d3e200699c217daa3c9c004599b61c557c3260c694c3a5fa3ae56aa"
     },
     {
-      "byte_length": 5491,
+      "byte_length": 5621,
       "path": "warhammer40k_core/engine/battle_shock_outcome_sequencing.py",
-      "sha256": "fc593885f3f99824babaca19aa80667e7391d4f3d84d7451cfb76f26027388df"
+      "sha256": "43391aaec6d3387253b7c2a023ef5868a005a381948912d1fe4e33cb34aeeecd"
     },
     {
       "byte_length": 6974,
@@ -4745,9 +4745,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 79852,
+      "byte_length": 88619,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
-      "sha256": "3785d8240faafd30dffc2595e84b656a32d6c0da100864f259cc1e432705ca72"
+      "sha256": "b43ee13cd7ab3f06d648ebdae926d18a83255345b2601c530aa0c7ed2daebf5e"
     },
     {
       "byte_length": 58066,
@@ -4755,9 +4755,9 @@
       "sha256": "bc1ddc9e24916e665b0a87cd8fb516417e01216e420e0b9de04d14e53910499d"
     },
     {
-      "byte_length": 12257,
+      "byte_length": 12871,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_territory_authority.py",
-      "sha256": "eb22292bbebc11c3377e21165618c7f09b0bf0169f2302696208a0130ee0ef51"
+      "sha256": "8827eb1055cdcd9b757f01331ed9e10f951785fd884682e1582c23dbcdcb62f7"
     },
     {
       "byte_length": 56022,
@@ -10525,9 +10525,9 @@
       "sha256": "9c3cd89a8d14721a8731550a91b771da9700de3428c47907eb04f90a662cfbd4"
     },
     {
-      "byte_length": 6241,
+      "byte_length": 6460,
       "path": "warhammer40k_core/engine/fight_opening_objective_control.py",
-      "sha256": "5667935cda56ef6b8485d8d6e811cab3367a33305aa965a5d74547c3dded1324"
+      "sha256": "775467d18fb6aa3f8a87f557d59a2c71d7caa5672badbd22d22829bab780e613"
     },
     {
       "byte_length": 47120,
@@ -11665,9 +11665,9 @@
       "sha256": "3f1912dd1cf75464e063b444c6c1863e67f64f0f698eb40a74c962529e091298"
     },
     {
-      "byte_length": 56539,
+      "byte_length": 58068,
       "path": "warhammer40k_core/engine/objective_control_record_authority.py",
-      "sha256": "07330fe86f175944c462c419f2d4f0d404aca79781418e48f38ef3201f4ed0c4"
+      "sha256": "441d4f8b53e3878a60b09bc27a7d99ccd1c337bb8a397067da293ea6a3b1b4a6"
     },
     {
       "byte_length": 4522,
@@ -12840,9 +12840,9 @@
       "sha256": "c9dcdf6e25b0fff2909ae28c17344b2a78a07066bd5933bc11fdfa5388fac757"
     },
     {
-      "byte_length": 14666,
+      "byte_length": 15692,
       "path": "warhammer40k_core/engine/rule_aura_resolution.py",
-      "sha256": "08eee84e77fb24cf1d3dc1c78bab8c9f2f05ef99678481c1b51849398974e5f3"
+      "sha256": "4a644a754664f84561e9f7abbe2077a08e724ec4dcaf6d0667206685dd9f62e0"
     },
     {
       "byte_length": 15055,

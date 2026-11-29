@@ -132,6 +132,9 @@ def outcome_candidates(
     context: BattleShockOutcomeContext,
     registry: BattleShockHookRegistry,
 ) -> tuple[TimingRuleCandidate, ...]:
+    from dataclasses import replace
+
+    context = replace(context, historical_effect_sources=registry.historical_effect_sources)
     before = (context.state.to_payload(), context.decisions.to_payload())
     candidates: list[TimingRuleCandidate] = []
     for binding in registry.bindings:

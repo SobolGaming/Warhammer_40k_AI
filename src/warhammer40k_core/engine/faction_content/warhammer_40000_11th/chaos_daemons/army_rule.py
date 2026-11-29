@@ -378,18 +378,8 @@ def historical_daemonic_manifestation_applies(
 ) -> bool:
     if not _rules_unit_has_faction_keyword(target, LEGIONES_DAEMONICA):
         return False
-    player_id = daemon_army.player_id
-    if _historical_unit_intersects_owner_deployment(
-        context=context, player_id=player_id, target=target
-    ) or _historical_greater_daemon_shadow_aura(
+    territory = _historical_unit_within_shadow(
         context=context, daemon_army=daemon_army, target=target
-    ):
-        return True
-    territory = _historical_objective_shadow_control(
-        context=context,
-        player_id=player_id,
-        models=context.geometry_models(target.unit_instance_id),
-        sticky=battle_shock_territory_authority.prior_sticky_candidates(context, player_id),
     )
     if territory is None:
         raise GameLifecycleError("Historical Daemonic Manifestation territory is unresolved.")
@@ -402,6 +392,29 @@ def historical_daemonic_terror_applies(
     daemon_army: ArmyDefinition,
     target: RulesUnitView,
 ) -> bool:
+    from warhammer40k_core.engine.fight_opening_objective_control import opening_control_for_test
+
+    if (
+        opening_control_for_test(
+            context.objective_control_records,
+            phase=context.phase,
+            battle_round=context.request.battle_round,
+            active_player_id=context.active_player_id,
+            request_id=context.request.request_id,
+        )
+        is not None
+    ):
+        if _historical_greater_daemon_terror(
+            context=context, daemon_army=daemon_army, target=target, include_retained=True
+        ):
+            return True
+        eligibility = _historical_unit_within_shadow(
+            context=context, daemon_army=daemon_army, target=target
+        )
+        if eligibility is None:
+            raise GameLifecycleError("Historical Daemonic Terror territory is unresolved.")
+        return eligibility
+
     if _historical_unit_intersects_owner_deployment(
         context=context,
         player_id=daemon_army.player_id,
@@ -416,8 +429,6 @@ def historical_daemonic_terror_applies(
     restores_manifestation = _historical_manifestation_restored_by_wounds(
         context=context, target=target
     )
-    mission = context.mission_setup
-    models = context.geometry_models(target.unit_instance_id, include_retained=True)
     if (
         restores_manifestation
         and target.retained_model_ids
@@ -431,21 +442,14 @@ def historical_daemonic_terror_applies(
         )
     ):
         return True
-    sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
-    territory = _historical_objective_shadow_control(
-        context=context, player_id=player_id, models=models, sticky=sticky
+    territory = _historical_unit_within_shadow(
+        context=context, daemon_army=daemon_army, target=target
     )
-    if territory is True:
-        return True
-    if restores_manifestation and (
-        territory is None
-        or _historical_corrupted_realspace_may_reach(mission, models, sticky)
-        or _historical_semantic_aura_may_target_enemy(context, daemon_army)
-    ):
+    if territory is None and restores_manifestation:
         raise GameLifecycleError(
             "Historical Daemonic Terror eligibility cannot be established after a casualty."
         )
-    return False
+    return territory is True
 
 
 def _historical_objective_shadow_control(
@@ -602,6 +606,173 @@ def _historical_semantic_aura_may_target_enemy(
     return False
 
 
+def _historical_unit_within_shadow(
+    *,
+    context: HistoricalBattleShockAuthorityContext,
+    daemon_army: ArmyDefinition,
+    target: RulesUnitView,
+) -> bool | None:
+    player_id = daemon_army.player_id
+    target_models = context.geometry_models(target.unit_instance_id, include_retained=True)
+    if not target_models:
+        return False
+    if _historical_unit_intersects_owner_deployment(
+        context=context, player_id=player_id, target=target, include_retained=True
+    ) or _historical_greater_daemon_shadow_aura(
+        context=context, daemon_army=daemon_army, target=target
+    ):
+        return True
+    sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
+    territory = _historical_objective_shadow_control(
+        context=context, player_id=player_id, models=target_models, sticky=sticky
+    )
+    if territory is True or _historical_semantic_shadow_aura(
+        context=context, daemon_army=daemon_army, target=target
+    ):
+        return True
+    aura = _historical_corrupted_realspace_shadow(
+        context=context, player_id=player_id, models=target_models, sticky=sticky
+    )
+    return aura if aura is True or territory is False else None
+
+
+def _historical_corrupted_realspace_shadow(
+    *,
+    context: HistoricalBattleShockAuthorityContext,
+    player_id: str,
+    models: tuple[GeometryModel, ...],
+    sticky: tuple[StickyObjectiveControlState, ...],
+) -> bool | None:
+    from warhammer40k_core.engine.objective_control_record_authority import (
+        sticky_objective_states_before_boundary,
+        validate_historical_generic_sticky_state,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_daemonic_incursion_ir_support_2026_27 as source,
+    )
+
+    prior_events = context.event_records[: context.boundary_event_index]
+    used = {
+        event.payload.get("use_id")
+        for event in prior_events
+        if event.event_type == "stratagem_used"
+        and isinstance(event.payload, dict)
+        and event.payload.get("player_id") == player_id
+        and event.payload.get("stratagem_id") == source.CORRUPT_REALSPACE_STRATAGEM_ID
+        and isinstance(event.payload.get("use_id"), str)
+    }
+    registrations = tuple(
+        state
+        for state in sticky
+        if _is_corrupted_realspace_state(state) or state.source_event_id in used
+    )
+    if not used and not registrations:
+        return False
+    if {state.source_event_id for state in registrations} != used:
+        raise GameLifecycleError("Historical Corrupted Realspace lacks its registration or use.")
+    for state in registrations:
+        validate_historical_generic_sticky_state(
+            prior_events=prior_events,
+            decision_records=context.decision_records,
+            stratagem_use_records=context.stratagem_use_records,
+            witness=state,
+        )
+        _validate_corrupted_realspace_source(context, state)
+    active = sticky_objective_states_before_boundary(
+        prior_events=prior_events,
+        records=context.objective_control_records,
+        player_ids=context.player_ids,
+    )
+    groups = _corrupted_realspace_objectives_in_range(
+        mission=context.mission_setup, models=models, states=active, player_id=player_id
+    )
+    return battle_shock_territory_authority.historical_territorial_control(
+        context=context,
+        player_id=player_id,
+        objective_groups=groups,
+        sticky_candidates=active,
+        roll_time=True,
+    )
+
+
+def _validate_corrupted_realspace_source(
+    context: HistoricalBattleShockAuthorityContext, state: StickyObjectiveControlState
+) -> None:
+    from warhammer40k_core.engine.rule_execution import scoped_rule_ir_from_execution_payload
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_daemonic_incursion_ir_support_2026_27 as source,
+    )
+
+    sources = context.historical_effect_sources
+    index = None if sources is None else sources.stratagem_indexes_by_player_id.get(state.player_id)
+    if index is None:
+        raise GameLifecycleError("Historical Corrupted Realspace lacks its loaded Stratagem.")
+    descriptors = tuple(
+        row.definition
+        for row in index.all_records()
+        if not row.disabled and row.definition.stratagem_id == source.CORRUPT_REALSPACE_STRATAGEM_ID
+    )
+    if len(descriptors) != 1:
+        raise GameLifecycleError("Historical Corrupted Realspace source is ambiguous.")
+    (descriptor,) = descriptors
+    rule = scoped_rule_ir_from_execution_payload(descriptor.effect_payload)
+    payload = state.replay_payload
+    if not isinstance(payload, dict):
+        raise GameLifecycleError("Corrupted Realspace sticky payload must be an object.")
+    recorded = payload.get("generic_rule_effect")
+    effects = tuple(
+        effect
+        for clause in rule.clauses
+        for effect in clause.effects
+        if parameter_payload(effect.parameters).get("sticky_effect_kind")
+        == CORRUPTED_REALSPACE_STICKY_EFFECT_KIND
+    )
+    if len(effects) != 1 or not isinstance(recorded, dict):
+        raise GameLifecycleError("Historical Corrupted Realspace effect source is ambiguous.")
+    (effect,) = effects
+    parameters = parameter_payload(effect.parameters)
+    if (
+        rule.source_id != state.source_rule_id
+        or recorded.get("effect") != validate_json_value(effect.to_payload())
+        or payload.get("effect_kind") != parameters["sticky_effect_kind"]
+        or payload.get("shadow_of_chaos_aura_inches") != parameters["shadow_of_chaos_aura_inches"]
+    ):
+        raise GameLifecycleError("Historical Corrupted Realspace aura differs from its source.")
+
+
+def _historical_semantic_shadow_aura(
+    *,
+    context: HistoricalBattleShockAuthorityContext,
+    daemon_army: ArmyDefinition,
+    target: RulesUnitView,
+) -> bool:
+    from warhammer40k_core.engine.rule_aura_resolution import aura_affected_unit_ids_from_facts
+
+    def reaches(rule_ir: RuleIR, unit: UnitInstance, model_id: str) -> bool:
+        source = context.rules_unit_containing_unit(unit.unit_instance_id)
+        return any(
+            aura_affected_unit_ids_from_facts(
+                clause=clause,
+                source_rules_unit=source,
+                source_model_instance_id=model_id,
+                target_rules_units=(target,),
+                bound_target=True,
+                presence=lambda view: context.ability_presence(view.unit_instance_id),
+                geometries=lambda view: context.geometry_models(
+                    view.unit_instance_id, include_retained=True
+                ),
+            )
+            for clause in _semantic_shadow_aura_rule(rule_ir).clauses
+        )
+
+    return _semantic_shadow_aura_reaches(
+        daemon_army=daemon_army,
+        target=target,
+        placed_model_ids=context.component_placed_alive_model_ids,
+        reaches=reaches,
+    )
+
+
 def _historical_unit_intersects_owner_deployment(
     *,
     context: HistoricalBattleShockAuthorityContext,
@@ -633,7 +804,11 @@ def _historical_greater_daemon_shadow_aura(
     daemon_army: ArmyDefinition,
     target: RulesUnitView,
 ) -> bool:
-    target_models = context.geometry_models(target.unit_instance_id)
+    if target.owner_player_id != daemon_army.player_id or not _rules_unit_has_faction_keyword(
+        target, LEGIONES_DAEMONICA
+    ):
+        return False
+    target_models = context.geometry_models(target.unit_instance_id, include_retained=True)
     for source in daemon_army.units:
         if source.unit_instance_id in target.component_unit_instance_ids:
             continue
@@ -641,7 +816,7 @@ def _historical_greater_daemon_shadow_aura(
         if keyword is None or not rules_unit_has_keyword(target, keyword):
             continue
         if any(
-            source_model.base_distance_to(target_model) <= 6.0
+            _greater_daemon_aura_reaches(source_model, target_model)
             for source_model in context.component_geometry_models(source.unit_instance_id)
             for target_model in target_models
         ):
@@ -660,7 +835,7 @@ def _historical_greater_daemon_terror(
         target.unit_instance_id, include_retained=include_retained
     )
     return any(
-        source_model.base_distance_to(target_model) <= 6.0
+        _greater_daemon_aura_reaches(source_model, target_model)
         for unit in daemon_army.units
         if _is_greater_daemon_terror_unit(unit)
         for source_model in context.component_geometry_models(unit.unit_instance_id)
@@ -1242,6 +1417,7 @@ def _fight_outcome_test_history(
         phase=context.phase,
         active_player_id=context.active_player_id,
         phase_start_battle_shocked_unit_ids=context.phase_start_battle_shocked_unit_ids,
+        historical_effect_sources=context.historical_effect_sources,
     )
 
 
@@ -1423,30 +1599,46 @@ def _unit_within_corrupted_realspace_shadow(
     target_models = _unit_geometry_models(state=state, unit_instance_id=unit_instance_id)
     if not target_models:
         return False
-    marker_by_id = {
+    return any(
+        _objective_controlled_by_player(state=state, objective_id=objective_id, player_id=player_id)
+        for (objective_id,) in _corrupted_realspace_objectives_in_range(
+            mission=state.mission_setup,
+            models=target_models,
+            states=tuple(state.sticky_objective_control_states),
+            player_id=player_id,
+        )
+    )
+
+
+def _is_corrupted_realspace_state(state: StickyObjectiveControlState) -> bool:
+    if not isinstance(state.replay_payload, dict):
+        raise GameLifecycleError("Corrupted Realspace sticky payload must be an object.")
+    return state.replay_payload.get("effect_kind") == CORRUPTED_REALSPACE_STICKY_EFFECT_KIND
+
+
+def _corrupted_realspace_objectives_in_range(
+    *,
+    mission: MissionSetup,
+    models: tuple[GeometryModel, ...],
+    states: tuple[StickyObjectiveControlState, ...],
+    player_id: str,
+) -> tuple[tuple[str], ...]:
+    markers = {
         marker.objective_marker_id: marker.to_objective_marker()
-        for marker in state.mission_setup.objective_markers
+        for marker in mission.objective_markers
     }
-    for sticky_state in state.sticky_objective_control_states:
-        if sticky_state.player_id != player_id:
+    in_range: set[str] = set()
+    for sticky in states:
+        if sticky.player_id != player_id or not _is_corrupted_realspace_state(sticky):
             continue
-        if not isinstance(sticky_state.replay_payload, dict):
-            raise GameLifecycleError("Corrupted Realspace sticky payload must be an object.")
-        if sticky_state.replay_payload.get("effect_kind") != CORRUPTED_REALSPACE_STICKY_EFFECT_KIND:
-            continue
-        raw_aura_inches = sticky_state.replay_payload.get("shadow_of_chaos_aura_inches")
+        assert isinstance(sticky.replay_payload, dict)
+        raw_aura_inches = sticky.replay_payload.get("shadow_of_chaos_aura_inches")
         if type(raw_aura_inches) not in (float, int):
             raise GameLifecycleError("Corrupted Realspace aura payload must contain inches.")
         aura_inches = float(cast(float | int, raw_aura_inches))
         if aura_inches <= 0:
             raise GameLifecycleError("Corrupted Realspace aura inches must be positive.")
-        if not _objective_controlled_by_player(
-            state=state,
-            objective_id=sticky_state.objective_id,
-            player_id=player_id,
-        ):
-            continue
-        marker = marker_by_id.get(sticky_state.objective_id)
+        marker = markers.get(sticky.objective_id)
         if marker is None:
             raise GameLifecycleError("Corrupted Realspace objective marker is unknown.")
         marker_pose = Pose.at(marker.x_inches, marker.y_inches, marker.z_inches)
@@ -1454,14 +1646,14 @@ def _unit_within_corrupted_realspace_shadow(
             DistanceMeasurementContext.from_objective_marker_to_model(
                 marker_id=marker.objective_marker_id,
                 marker_pose=marker_pose,
-                model=target_model,
+                model=model,
                 marker_diameter_inches=marker.marker_diameter_inches,
             ).horizontal_distance_inches()
             <= aura_inches
-            for target_model in target_models
+            for model in models
         ):
-            return True
-    return False
+            in_range.add(sticky.objective_id)
+    return tuple((objective_id,) for objective_id in sorted(in_range))
 
 
 def _objective_controlled_by_player(
@@ -1527,13 +1719,7 @@ def _unit_within_greater_daemon_shadow_aura(
             component_unit_instance_id=source_unit.unit_instance_id,
         ):
             if any(
-                shapely_backend.base_footprint_distance(
-                    source_model.base,
-                    source_model.pose,
-                    target_model.base,
-                    target_model.pose,
-                )
-                <= 6.0
+                _greater_daemon_aura_reaches(source_model, target_model)
                 for target_model in target_models
             ):
                 return True
@@ -1558,90 +1744,93 @@ def _unit_within_semantic_shadow_aura(
     player_id: str,
     unit_instance_id: str,
 ) -> bool:
-    target_rules_unit = rules_unit_view_by_id(
-        state=state,
-        unit_instance_id=unit_instance_id,
-    )
-    target_models = _unit_geometry_models(
-        state=state,
-        unit_instance_id=target_rules_unit.unit_instance_id,
-    )
-    if not target_models:
+    target = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
+    if not _unit_geometry_models(state=state, unit_instance_id=target.unit_instance_id):
         return False
-    daemon_army = _army_for_player(state=state, player_id=player_id)
-    for source_unit in daemon_army.units:
-        if source_unit.unit_instance_id in target_rules_unit.component_unit_instance_ids:
-            continue
-        source_models_by_id = {
-            model.model_id: model
+
+    def placed(unit_id: str) -> tuple[str, ...]:
+        return tuple(
+            model.model_id
             for model in placed_alive_geometry_models_for_component_unit(
+                state=state, component_unit_instance_id=unit_id
+            )
+        )
+
+    def reaches(rule_ir: RuleIR, unit: UnitInstance, model_id: str) -> bool:
+        unit_id = unit.unit_instance_id
+        target_unit_ids = _semantic_shadow_aura_targets(
+            rule_ir=rule_ir,
+            state=state,
+            source_unit_instance_id=unit_id,
+            source_model_instance_id=model_id,
+            target_unit_instance_id=target.unit_instance_id,
+        )
+        if target_unit_ids is None:
+            return False
+        result = execute_rule_ir(
+            rule_ir=rule_ir,
+            context=RuleExecutionContext(
+                game_id=state.game_id,
+                player_id=player_id,
+                battle_round=max(1, state.battle_round),
+                phase=BattlePhaseKind.COMMAND,
+                active_player_id=state.active_player_id,
+                timing_window_id="chaos-daemons-shadow-of-chaos-semantic-aura",
+                source_unit_instance_id=unit_id,
+                source_model_instance_id=model_id,
+                target_unit_instance_ids=target_unit_ids,
+                source_keywords=(*unit.keywords, *unit.faction_keywords),
+                trigger_payload={
+                    "source": "chaos_daemons_shadow_of_chaos_semantic_aura",
+                    "target_unit_instance_id": target.unit_instance_id,
+                },
                 state=state,
-                component_unit_instance_id=source_unit.unit_instance_id,
+                record_persisting_effects=False,
+            ),
+            registry=default_rule_execution_registry(),
+        )
+        if result.status is not RuleExecutionStatus.APPLIED:
+            if result.reason is None:
+                raise GameLifecycleError(
+                    "Shadow of Chaos semantic aura returned a non-applied result."
+                )
+            raise GameLifecycleError(
+                f"Shadow of Chaos semantic aura execution failed: {result.reason}."
             )
-        }
-        if not source_models_by_id:
+        return _execution_result_sets_shadow_status_for_unit(
+            result, unit_instance_id=target.unit_instance_id
+        )
+
+    return _semantic_shadow_aura_reaches(
+        daemon_army=_army_for_player(state=state, player_id=player_id),
+        target=target,
+        placed_model_ids=placed,
+        reaches=reaches,
+    )
+
+
+def _semantic_shadow_aura_reaches(
+    *,
+    daemon_army: ArmyDefinition,
+    target: RulesUnitView,
+    placed_model_ids: Callable[[str], tuple[str, ...]],
+    reaches: Callable[[RuleIR, UnitInstance, str], bool],
+) -> bool:
+    for source in daemon_army.units:
+        if source.unit_instance_id in target.component_unit_instance_ids:
             continue
-        for ability in source_unit.datasheet_abilities:
-            source_model_ids = _semantic_shadow_aura_source_model_ids(
-                unit=source_unit,
-                ability=ability,
-            )
-            if not source_model_ids:
+        placed = set(placed_model_ids(source.unit_instance_id))
+        if not placed:
+            continue
+        for ability in source.datasheet_abilities:
+            bearers = _semantic_shadow_aura_source_model_ids(unit=source, ability=ability)
+            if not placed.intersection(bearers):
                 continue
             rule_ir = _semantic_rule_ir_for_ability(ability)
-            if not _rule_ir_sets_shadow_of_chaos_status(rule_ir):
-                continue
-            for source_model_id in source_model_ids:
-                if source_model_id not in source_models_by_id:
-                    continue
-                target_unit_ids = _semantic_shadow_aura_targets(
-                    rule_ir=rule_ir,
-                    state=state,
-                    source_unit_instance_id=source_unit.unit_instance_id,
-                    source_model_instance_id=source_model_id,
-                    target_unit_instance_id=target_rules_unit.unit_instance_id,
-                )
-                if target_unit_ids is None:
-                    continue
-                result = execute_rule_ir(
-                    rule_ir=rule_ir,
-                    context=RuleExecutionContext(
-                        game_id=state.game_id,
-                        player_id=player_id,
-                        battle_round=max(1, state.battle_round),
-                        phase=BattlePhaseKind.COMMAND,
-                        active_player_id=state.active_player_id,
-                        timing_window_id="chaos-daemons-shadow-of-chaos-semantic-aura",
-                        source_unit_instance_id=source_unit.unit_instance_id,
-                        source_model_instance_id=source_model_id,
-                        target_unit_instance_ids=target_unit_ids,
-                        source_keywords=(
-                            *source_unit.keywords,
-                            *source_unit.faction_keywords,
-                        ),
-                        trigger_payload={
-                            "source": "chaos_daemons_shadow_of_chaos_semantic_aura",
-                            "target_unit_instance_id": target_rules_unit.unit_instance_id,
-                        },
-                        state=state,
-                        record_persisting_effects=False,
-                    ),
-                    registry=default_rule_execution_registry(),
-                )
-                if result.status is not RuleExecutionStatus.APPLIED:
-                    reason = result.reason
-                    if reason is None:
-                        raise GameLifecycleError(
-                            "Shadow of Chaos semantic aura returned a non-applied result."
-                        )
-                    raise GameLifecycleError(
-                        f"Shadow of Chaos semantic aura execution failed: {reason}."
-                    )
-                if _execution_result_sets_shadow_status_for_unit(
-                    result,
-                    unit_instance_id=target_rules_unit.unit_instance_id,
-                ):
-                    return True
+            if _rule_ir_sets_shadow_of_chaos_status(rule_ir) and any(
+                reaches(rule_ir, source, model_id) for model_id in bearers if model_id in placed
+            ):
+                return True
     return False
 
 
@@ -1653,13 +1842,56 @@ def _semantic_shadow_aura_targets(
     source_model_instance_id: str,
     target_unit_instance_id: str,
 ) -> tuple[str, ...] | None:
+    clauses = _semantic_shadow_aura_rule(rule_ir).clauses
+    if not clauses or clauses[0].target is None:
+        raise GameLifecycleError("Shadow of Chaos semantic aura has no applicable clause.")
+    if clauses[0].target.kind is RuleTargetKind.AURA_UNITS:
+        return ()  # Bulk aura execution derives its own targets.
+    affected = aura_affected_unit_ids(
+        clause=clauses[0],
+        state=state,
+        source_unit_instance_id=source_unit_instance_id,
+        source_model_instance_id=source_model_instance_id,
+        target_unit_instance_id=target_unit_instance_id,
+    )
+    return affected if affected else None
+
+
+def _semantic_shadow_aura_rule(rule_ir: RuleIR) -> RuleIR:
+    from warhammer40k_core.rules.rule_ir import RuleConditionKind
+
     if not rule_ir.is_supported:
         raise GameLifecycleError("Shadow of Chaos semantic aura RuleIR is unsupported.")
     if all(
         clause.target is not None and clause.target.kind is RuleTargetKind.AURA_UNITS
         for clause in rule_ir.clauses
     ):
-        return ()  # Bulk aura execution derives its own targets.
+        shadow_clauses = tuple(
+            clause
+            for clause in rule_ir.clauses
+            if any(_effect_sets_shadow_of_chaos_status(effect) for effect in clause.effects)
+        )
+        for clause in shadow_clauses:
+            if (
+                clause.trigger is not None
+                or clause.duration is not None
+                or not any(
+                    condition.kind is RuleConditionKind.AURA for condition in clause.conditions
+                )
+                or any(
+                    condition.kind
+                    not in {
+                        RuleConditionKind.AURA,
+                        RuleConditionKind.KEYWORD_GATE,
+                        RuleConditionKind.DISTANCE_PREDICATE,
+                    }
+                    for condition in clause.conditions
+                )
+            ):
+                raise GameLifecycleError(
+                    "Shadow of Chaos semantic aura has unsupported conditions."
+                )
+        return replace(rule_ir, clauses=shadow_clauses)
     clause = rule_ir.clauses[0]
     if (
         len(rule_ir.clauses) != 1
@@ -1674,14 +1906,7 @@ def _semantic_shadow_aura_targets(
         != {"owner", "rules_context", "status"}
     ):
         raise GameLifecycleError("Shadow of Chaos contextual aura has an unsupported effect.")
-    affected = aura_affected_unit_ids(
-        clause=clause,
-        state=state,
-        source_unit_instance_id=source_unit_instance_id,
-        source_model_instance_id=source_model_instance_id,
-        target_unit_instance_id=target_unit_instance_id,
-    )
-    return affected if affected else None
+    return rule_ir
 
 
 def _semantic_shadow_aura_source_model_ids(
@@ -1864,17 +2089,18 @@ def _unit_within_greater_daemon_terror(
             component_unit_instance_id=source_unit.unit_instance_id,
         ):
             if any(
-                shapely_backend.base_footprint_distance(
-                    source_model.base,
-                    source_model.pose,
-                    target_model.base,
-                    target_model.pose,
-                )
-                <= 6.0
+                _greater_daemon_aura_reaches(source_model, target_model)
                 for target_model in target_models
             ):
                 return True
     return False
+
+
+def _greater_daemon_aura_reaches(source: GeometryModel, target: GeometryModel) -> bool:
+    return (
+        shapely_backend.base_footprint_distance(source.base, source.pose, target.base, target.pose)
+        <= 6.0
+    )
 
 
 def _unit_geometry_models(

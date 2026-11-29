@@ -1446,6 +1446,8 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
     )
     assert shadow_owner in active_files
     assert sum(shadow_owner in group for group in groups) == 1
+    disease = beauty.disease_of_mirth_admission(ROOT)
+    disease_preimages = {} if disease is None else disease.sources
     for name in selection.ROUND_FIVE_SHADOW_SOURCES:
         source_before = subprocess.check_output(
             ["git", "show", selection.ROUND_FIVE_SHADOW_BASE + ":" + name], cwd=ROOT
@@ -1453,6 +1455,8 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         assert shadow["sources"][name]["before"] == hashlib.sha256(source_before).hexdigest()
         if name in round4["source"]:
             assert shadow["sources"][name]["after"] == round4["source"][name]["before"]
+        elif name in disease_preimages:
+            assert shadow["sources"][name]["after"] == disease_preimages[name]
         else:
             assert (
                 shadow["sources"][name]["after"]
@@ -1461,6 +1465,8 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
     for name, digest in selection.CAVALCADE_AUTHORITY_SOURCES.items():
         if name in pending_before:
             assert pending_before[name] == digest
+        elif name in disease_preimages:
+            assert disease_preimages[name] == digest
         else:
             assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
     for terminal_owner in selection.TERMINAL_RESTORE_OWNERS:

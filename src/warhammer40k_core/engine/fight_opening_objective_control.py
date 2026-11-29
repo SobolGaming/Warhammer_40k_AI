@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     )
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.generic_effect_history import HistoricalEffectSources
     from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
@@ -130,6 +131,7 @@ def fight_battle_shock_test_history(
     phase: BattlePhase,
     active_player_id: str,
     phase_start_battle_shocked_unit_ids: tuple[str, ...],
+    historical_effect_sources: HistoricalEffectSources | None = None,
 ) -> HistoricalBattleShockAuthorityContext | None:
     if (
         opening_control_for_test(
@@ -167,4 +169,5 @@ def fight_battle_shock_test_history(
         active_player_id=active_player_id,
         phase=phase,
         phase_start_battle_shocked_unit_ids=phase_start_battle_shocked_unit_ids,
+        historical_effect_sources=historical_effect_sources,
     )
