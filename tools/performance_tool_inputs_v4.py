@@ -124,7 +124,91 @@ BERZERKERS_BASE = "a258f5f80684a3423eccc00ed01e9efc19ff54a1"
 BERZERKERS_SPEC_PATH = "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json"
 BERZERKERS_REPORT_PATH = "docs/performance/current/berzerkers-v995-external-contract-v4.json"
 
+EXALTED_FLAMER_BASE = "1afe660c3de53ffd1876aee3d858a8abb97163ed"
+EXALTED_FLAMER_SPEC_PATH = "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json"
+EXALTED_FLAMER_REPORT_PATH = "docs/performance/current/exalted-flamer-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        EXALTED_FLAMER_BASE,
+        EXALTED_FLAMER_SPEC_PATH,
+        "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
+        "2dd21612ce2aad07649ca9126bba75fa63a8ac837dc253cd5d1e3457c247765a",
+        EXALTED_FLAMER_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/rules/datasheet_mustering_parser.py",
+                "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json",
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/core/datasheet.py",
+                "src/warhammer40k_core/engine/ability_coverage.py",
+                "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py",
+                "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py",
+                "src/warhammer40k_core/engine/catalog_selected_target_effects.py",
+                "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py",
+                "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py",
+                "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py",
+                "src/warhammer40k_core/engine/roster_bearer_validation.py",
+                "src/warhammer40k_core/rules/datasheet_mustering_parser.py",
+                "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json",
+                "src/warhammer40k_core/rules/specialized_rule_parser.py",
+                "src/warhammer40k_core/rules/wahapedia_bridge.py",
+                "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py",
+                "tools/generate_ability_support_matrix.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "data/generated/ability_coverage/cross_source_semantic_equivalence.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/exalted-flamer-source-successor-v1.json",
+                "data/source_audits/exalted_flamer_2026_11/README.md",
+                "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json",
+                "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json",
+                "data/source_audits/exalted_flamer_2026_11/source-review-v1.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/berzerkers_source_test_admission.py",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/exalted_flamer_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "tests/code_quality/test_ci_performance_gates.py",
+                "tests/code_quality/test_engine_numerical_identity_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py",
+                "tests/rules/section25/test_enhancements.py",
+                "tools/generate_cavalcade_v995_catalog.py",
+                "tools/generate_monster_mash_exalted_v995_catalog.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/run_monster_mash_exalted_deployment.py",
+                "tools/source_scope_provenance.py",
+            }
+        )
+        | {EXALTED_FLAMER_SPEC_PATH},
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         BERZERKERS_BASE,
         BERZERKERS_SPEC_PATH,

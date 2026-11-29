@@ -59,6 +59,7 @@ COMPARISON_ONLY_SCOPE_BASES = (
     scopes.TERRAIN_COVER_BASE,
     scopes.FORGEFIEND_LOS_BASE,
     scopes.BERZERKERS_BASE,
+    scopes.EXALTED_FLAMER_BASE,
 )
 
 # Current source-only admission: historical base metadata remains exact and immutable.
