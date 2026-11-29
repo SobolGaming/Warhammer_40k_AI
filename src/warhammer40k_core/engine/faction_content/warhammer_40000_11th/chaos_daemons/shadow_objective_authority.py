@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Protocol
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.battle_shock_historical_authority import (
@@ -15,30 +15,35 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.objective_control import (
-    ObjectiveControlContext,
     ObjectiveControlRecord,
     ObjectiveControlStatus,
-    ObjectiveControlTiming,
-    resolve_objective_control,
 )
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_unit_geometry import present_geometry_models_for_rules_unit
+from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.engine.sticky_objective_control import (
     StickyObjectiveControlState,
-    apply_sticky_objective_control,
 )
 from warhammer40k_core.geometry import shapely_backend
-from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
-from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.volume import Model as GeometryModel
 from warhammer40k_core.rules.rule_ir import parameter_payload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_daemonic_incursion_ir_support_2026_27 as source,
 )
 
-CORRUPTED_REALSPACE_SHADOW_AURA_INCHES = source.CORRUPTED_REALSPACE_SHADOW_AURA_INCHES
 CORRUPTED_REALSPACE_STICKY_EFFECT_KIND = source.CORRUPTED_REALSPACE_STICKY_EFFECT_KIND
 _validate_identifier = IdentifierValidator(GameLifecycleError)
+
+
+class CorruptedRealspaceObjectivesInRange(Protocol):
+    def __call__(
+        self,
+        *,
+        mission: MissionSetup,
+        models: tuple[GeometryModel, ...],
+        states: tuple[StickyObjectiveControlState, ...],
+        player_id: str,
+    ) -> tuple[tuple[str], ...]: ...
 
 
 def historical_objective_shadow_control(
@@ -105,6 +110,7 @@ def historical_corrupted_realspace_shadow(
     player_id: str,
     models: tuple[GeometryModel, ...],
     sticky: tuple[StickyObjectiveControlState, ...],
+    objectives_in_range: CorruptedRealspaceObjectivesInRange,
 ) -> bool | None:
     from warhammer40k_core.engine.objective_control_record_authority import (
         sticky_objective_states_before_boundary,
@@ -124,7 +130,7 @@ def historical_corrupted_realspace_shadow(
     registrations = tuple(
         state
         for state in sticky
-        if _is_corrupted_realspace_state(state) or state.source_event_id in used
+        if is_corrupted_realspace_state(state) or state.source_event_id in used
     )
     if not used and not registrations:
         return False
@@ -143,7 +149,7 @@ def historical_corrupted_realspace_shadow(
         records=context.objective_control_records,
         player_ids=context.player_ids,
     )
-    groups = _corrupted_realspace_objectives_in_range(
+    groups = objectives_in_range(
         mission=context.mission_setup, models=models, states=active, player_id=player_id
     )
     return battle_shock_territory_authority.historical_territorial_control(
@@ -197,103 +203,10 @@ def _validate_corrupted_realspace_source(
         raise GameLifecycleError("Historical Corrupted Realspace aura differs from its source.")
 
 
-def unit_within_corrupted_realspace_shadow(
-    *,
-    state: GameState,
-    player_id: str,
-    unit_instance_id: str,
-) -> bool:
-    if state.mission_setup is None:
-        raise GameLifecycleError("Corrupted Realspace Shadow check requires MissionSetup.")
-    target_models = present_geometry_models_for_rules_unit(
-        state=state, unit_instance_id=unit_instance_id
-    )
-    if not target_models:
-        return False
-    return any(
-        _objective_controlled_by_player(state=state, objective_id=objective_id, player_id=player_id)
-        for (objective_id,) in _corrupted_realspace_objectives_in_range(
-            mission=state.mission_setup,
-            models=target_models,
-            states=tuple(state.sticky_objective_control_states),
-            player_id=player_id,
-        )
-    )
-
-
-def _is_corrupted_realspace_state(state: StickyObjectiveControlState) -> bool:
+def is_corrupted_realspace_state(state: StickyObjectiveControlState) -> bool:
     if not isinstance(state.replay_payload, dict):
         raise GameLifecycleError("Corrupted Realspace sticky payload must be an object.")
     return state.replay_payload.get("effect_kind") == CORRUPTED_REALSPACE_STICKY_EFFECT_KIND
-
-
-def _corrupted_realspace_objectives_in_range(
-    *,
-    mission: MissionSetup,
-    models: tuple[GeometryModel, ...],
-    states: tuple[StickyObjectiveControlState, ...],
-    player_id: str,
-) -> tuple[tuple[str], ...]:
-    markers = {
-        marker.objective_marker_id: marker.to_objective_marker()
-        for marker in mission.objective_markers
-    }
-    in_range: set[str] = set()
-    for sticky in states:
-        if sticky.player_id != player_id or not _is_corrupted_realspace_state(sticky):
-            continue
-        assert isinstance(sticky.replay_payload, dict)
-        raw_aura_inches = sticky.replay_payload.get("shadow_of_chaos_aura_inches")
-        if type(raw_aura_inches) not in (float, int):
-            raise GameLifecycleError("Corrupted Realspace aura payload must contain inches.")
-        aura_inches = float(cast(float | int, raw_aura_inches))
-        if aura_inches <= 0:
-            raise GameLifecycleError("Corrupted Realspace aura inches must be positive.")
-        marker = markers.get(sticky.objective_id)
-        if marker is None:
-            raise GameLifecycleError("Corrupted Realspace objective marker is unknown.")
-        marker_pose = Pose.at(marker.x_inches, marker.y_inches, marker.z_inches)
-        if any(
-            DistanceMeasurementContext.from_objective_marker_to_model(
-                marker_id=marker.objective_marker_id,
-                marker_pose=marker_pose,
-                model=model,
-                marker_diameter_inches=marker.marker_diameter_inches,
-            ).horizontal_distance_inches()
-            <= aura_inches
-            for model in models
-        ):
-            in_range.add(sticky.objective_id)
-    return tuple((objective_id,) for objective_id in sorted(in_range))
-
-
-def _objective_controlled_by_player(
-    *,
-    state: GameState,
-    objective_id: str,
-    player_id: str,
-) -> bool:
-    if state.mission_setup is None:
-        raise GameLifecycleError("Objective control lookup requires MissionSetup.")
-    objective_context = ObjectiveControlContext.from_game_state(
-        state,
-        timing=ObjectiveControlTiming.PHASE_END,
-        phase=state.current_battle_phase or BattlePhase.COMMAND,
-        ruleset_descriptor=state.runtime_ruleset_descriptor(),
-    )
-    objective_record = apply_sticky_objective_control(
-        record=resolve_objective_control(objective_context),
-        states=tuple(state.sticky_objective_control_states),
-    )
-    result = objective_record.result_by_objective_id(
-        _validate_identifier("objective_id", objective_id)
-    )
-    if result.status is ObjectiveControlStatus.UNSUPPORTED:
-        raise GameLifecycleError("Shadow of Chaos cannot use unsupported objective control.")
-    return (
-        result.status is ObjectiveControlStatus.CONTROLLED
-        and result.controlled_by_player_id == player_id
-    )
 
 
 def no_mans_land_objective_ids(state: GameState) -> tuple[str, ...]:
@@ -362,3 +275,87 @@ def controls_at_least_half(
         ):
             controlled += 1
     return controlled * 2 >= len(objective_ids)
+
+
+def historical_unit_intersects_owner_deployment(
+    *,
+    context: HistoricalBattleShockAuthorityContext,
+    player_id: str,
+    target: RulesUnitView,
+    include_retained: bool = False,
+) -> bool:
+    zones = tuple(
+        zone for zone in context.mission_setup.deployment_zones if zone.player_id == player_id
+    )
+    if not zones:
+        raise GameLifecycleError("Chaos Daemons historical deployment zone is missing.")
+    return any(
+        shapely_backend.base_footprint_intersects_deployment_zone(
+            model.base,
+            model.pose,
+            zone,
+        )
+        for model in context.geometry_models(
+            target.unit_instance_id, include_retained=include_retained
+        )
+        for zone in zones
+    )
+
+
+def unit_intersects_deployment_zones(
+    *,
+    state: GameState,
+    unit_instance_id: str,
+    player_id: str,
+    owner_zone: bool,
+) -> bool:
+    if state.mission_setup is None or state.battlefield_state is None:
+        raise GameLifecycleError("Deployment-zone Shadow check requires battle setup.")
+    zones = tuple(
+        zone
+        for zone in state.mission_setup.deployment_zones
+        if (zone.player_id == player_id) is owner_zone
+    )
+    if not zones:
+        raise GameLifecycleError("Deployment-zone Shadow check requires matching zones.")
+    for geometry_model in present_geometry_models_for_rules_unit(
+        state=state, unit_instance_id=unit_instance_id
+    ):
+        if any(
+            shapely_backend.base_footprint_intersects_deployment_zone(
+                geometry_model.base,
+                geometry_model.pose,
+                zone,
+            )
+            for zone in zones
+        ):
+            return True
+    return False
+
+
+def unit_intersects_no_mans_land(
+    *,
+    state: GameState,
+    unit_instance_id: str,
+) -> bool:
+    if state.mission_setup is None:
+        raise GameLifecycleError("No Man's Land Shadow check requires MissionSetup.")
+    battlefield_state = state.battlefield_state
+    if battlefield_state is None:
+        raise GameLifecycleError("No Man's Land Shadow check requires battlefield_state.")
+    for geometry_model in present_geometry_models_for_rules_unit(
+        state=state, unit_instance_id=unit_instance_id
+    ):
+        if shapely_backend.base_footprint_intersects_no_mans_land(
+            geometry_model.base,
+            geometry_model.pose,
+            battlefield_bounds=(
+                0.0,
+                0.0,
+                battlefield_state.battlefield_width_inches,
+                battlefield_state.battlefield_depth_inches,
+            ),
+            deployment_zones=state.mission_setup.deployment_zones,
+        ):
+            return True
+    return False

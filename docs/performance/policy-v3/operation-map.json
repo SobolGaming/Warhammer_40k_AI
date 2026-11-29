@@ -41213,18 +41213,20 @@
       ],
       "owners": [
         "@module",
-        "_corrupted_realspace_objectives_in_range",
-        "_is_corrupted_realspace_state",
+        "CorruptedRealspaceObjectivesInRange",
+        "CorruptedRealspaceObjectivesInRange.__call__",
         "_no_mans_land_objective_ids_for_mission",
-        "_objective_controlled_by_player",
         "_opponent_deployment_objective_ids_for_mission",
         "_validate_corrupted_realspace_source",
         "controls_at_least_half",
         "historical_corrupted_realspace_shadow",
         "historical_objective_shadow_control",
+        "historical_unit_intersects_owner_deployment",
+        "is_corrupted_realspace_state",
         "no_mans_land_objective_ids",
         "opponent_deployment_objective_ids",
-        "unit_within_corrupted_realspace_shadow"
+        "unit_intersects_deployment_zones",
+        "unit_intersects_no_mans_land"
       ],
       "families": [
         "fight",
@@ -41239,7 +41241,10 @@
       ],
       "owners": [
         "_controls_at_least_half",
-        "_objective_controlled_by_player"
+        "_historical_unit_intersects_owner_deployment",
+        "_unit_intersects_deployment_zones",
+        "_unit_intersects_no_mans_land",
+        "_unit_within_shadow"
       ],
       "families": [
         "fight",

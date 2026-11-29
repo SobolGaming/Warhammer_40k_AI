@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0f5d5dd21101aede6ffa572474ec5a537827557efd215b9f53a414ea45c113cc",
-  "fingerprint": "0f5d5dd21101aede6ffa572474ec5a537827557efd215b9f53a414ea45c113cc",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
+  "fingerprint": "95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
   "resource_count": 3338,
   "resources": [
     {
@@ -4745,9 +4745,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 73894,
+      "byte_length": 75479,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
-      "sha256": "43851b37dfc3cff47b105ef61d7fc93e6a82213c4371404e020ebfe18e197497"
+      "sha256": "66cd120be9a8df1daee1f2d1006964d32d2b44622e602d9b1bb4f47390aeb2f7"
     },
     {
       "byte_length": 58139,
@@ -5050,9 +5050,9 @@
       "sha256": "a88d8644186cbcd0137eb3bb7f375d9905416eb9171af76a718016a661f4cffd"
     },
     {
-      "byte_length": 14297,
+      "byte_length": 13399,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py",
-      "sha256": "51926de357b6704097ec8d0c4e6f1e37294037a1ae0e4fc424001d946f2ae131"
+      "sha256": "f18a61a723592058904bd0bcc936e486261c58f12d07b9de3db323f5885c8fbc"
     },
     {
       "byte_length": 172,
