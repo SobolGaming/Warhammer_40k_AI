@@ -1,225 +1,207 @@
-# Stage 4 authored Screen vs. Hold
+# Stage 4 Screen vs. Hold on registered layouts
 
-This design candidate compares one A2 Movement choice across independently authored
-scenarios. The [ordered manifest](stage4-authored-screen-hold-candidates.json)
-proposes five held starts, two empty starts and two contested starts. The target
-cohort has three held, one empty and one contested family. All nine are proposals.
-The comparison is descriptive and scoped to these development scenarios. The
-[original #771 protocol](https://github.com/SobolGaming/Warhammer_40k_AI/pull/771)
-and [synthetic calibration #786](https://github.com/SobolGaming/Warhammer_40k_AI/pull/786)
-have separate scopes.
+This design candidate proposes seven ordinary setups on existing Event Companion
+battlefields. Four propose held starts across four distinct Force Disposition
+matchups, two propose empty starts and one proposes a contested start. The
+[ordered manifest](stage4-authored-screen-hold-candidates.json) fixes the layouts,
+poses and routes. The target cohort has three held, one empty and one contested
+family. This is a descriptive development study. The [original #771 protocol](https://github.com/SobolGaming/Warhammer_40k_AI/pull/771) is separate.
 
-## Geometry and native setup
+## Supported setup and source
 
-Use the 11th edition Chapter Approved mission pairings as imported by the engine.
-The October v1.3 Event Companion supplies the board, deployment orientations and
-printed deployment dimensions for all rows. The manifest binds each row to its
-PDF page, reviewed source row and deployment template. The five rows marked
-`reviewed_event_companion_runtime` also carry the exact objective reference
-coordinates from the pinned project import. These are reviewed, quantized
-locations extracted from diagrams. They are project coordinates for objective
-anchors and do not specify the publisher's physical terrain poses. The other
-four rows use the printed deployment template and authored objective coordinates.
+Use `MissionSetup.from_mission_pack` with
+`warhammer_event_companion_2026_07_mission_pack()`, the manifest's pool entry
+and terrain layout, A as attacker, B as defender, and its directional Force
+Dispositions. Require the resulting battlefield ID, deployment ID, edges,
+primary assignments, target ID, center and links to match the manifest.
+The constructor resolves the registered battlefield from its components.
+The engine verifies the full result against the canonical layout at game
+configuration. Keep all footprints, features, objective links, deployment
+zones and regions exactly as imported. The authored variables are the units,
+deployment placements and subsequent decisions.
+
+This route uses the existing source-pack import and setup entry points.
+A layoutless `MissionSetup` with terrain areas or linked objectives is
+rejected. A registered ID requires its exact canonical source geometry.
+The earlier custom-terrain design is superseded. [Native constructor and
+identity validation](../src/warhammer40k_core/engine/mission_setup.py),
+[mission source validation](../src/warhammer40k_core/engine/missions.py),
+[existing Stage 4 setup route](../scripts/stage4_layout_intake.py).
+
+The October v1.3 Event Companion supplies the exact imported board geometry,
+with the reviewed runtime projections of objective locations. The July v1.1
+runtime import supplies directional missions and scoring. The manifest pins
+both hashes and identifies the exact terrain-area members for each target.
+The published diagrams and their runtime interpretation remain distinct.
 Standalone Chapter Approved casual deployment-card coordinates are unresolved.
-The directional mission assignments and scoring come from the separate July
-v1.1 runtime import with reviewed card transcriptions. [Chapter Approved deck
-overview](https://www.warhammer-community.com/en-gb/articles/p3i6aa3h/the-chapter-approved-deck-what-is-it-and-how-does-it-work/),
 [October v1.3 PDF](source_rules/eng_14-10_wh40k_event_companion-rdwnqprl4c-nj8oqogadv.pdf),
-[layout extraction and source limits](../data/source_audits/event_companion_2026_10/README.md).
+[geometry source audit](../data/source_audits/event_companion_2026_10/README.md).
 
-Use the 44 by 60 inch board with origin at the bottom left, x right and y up.
-Copy the donor row's deployment and battlefield-region polygons at the manifest's
-orientation. Use A as attacker and first player and B as defender. Start with the
-native Event Companion pack and the manifest's pool entry, directional Force
-Dispositions and primary missions. Create a custom, layoutless `MissionSetup`
-using the source mission identity and separate authored component identities.
-Set `battlefield_layout_id` to null, `deployment_map_id` to `{family}-deployment`,
-and `terrain_layout_id` to `{family}-terrain`. Use `{family}-zone-{role}` for
-deployment zones and `{family}-region-{role}` for the matching source region
-roles, with `{family}:region:{role}` provenance. The template polygons and
-territory ownership stay paired with their source roles. The runtime's
-[custom setup validation](../src/warhammer40k_core/engine/missions.py)
-and [terrain objective linking](../src/warhammer40k_core/engine/mission_setup.py)
-own acceptance.
+Fix the native `GameConfig` off `canonical_setup_prebattle_smoke_config` with
+the manifest family as `game_id`, the current seed as `private_rng_seed`, the
+canonical mission setup, and its native CORE Combined Arms catalog and
+development roster mode (allow_legacy_non_strict_rosters). Replace the muster selections with the specified
+one-model units in S/E/B role order and use an empty reserve-points tuple.
+Bind the army IDs, player IDs, Force Dispositions and turn order as listed.
+Use catalog-default equipment and the issued model IDs. Use ordinary
+unattached, unembarked, on-board deployment only. Coordinates are board
+inches with origin bottom left, x right, y up, z zero. A faces 0 degrees
+and B faces 180 degrees. The role names are S for the screen, E for the
+ally, and B for the opposing unit. [Existing setup catalog](../src/warhammer40k_core/adapters/setup_smoke.py).
 
-For each `objectives` row `[suffix, role, x, y]`, create objective
-`{family}-objective-{suffix}` at `(x,y,0)` with the supplied role. Link it
-via `ObjectiveTerrainAreaDefinition` to one physical and logical area
-`{family}-area-{suffix}`. Use the supplied role in both definitions and the
-suffix as the objective display name. Use source IDs
-`{family}:objective:{suffix}` and `{family}:objective-link:{suffix}`. Use the target's explicit rectangular bounds
-`[xmin,ymin,xmax,ymax]`; center all other exposed, featureless rectangles
-on their references with the row's `[width,depth]`. Each rectangle uses the
-four corners from lower left counterclockwise, an authored footprint-template
-ID matching its area ID plus `-footprint`, identity transform and rotation
-zero. Use `terrain_layout_area` for the area kind, the family as the source
-layout ID, `explicit` as the source transform and no symmetry axis. The 11th edition
-terrain objective rule uses occupancy of the linked footprint. The objective
-reference point labels that area. [Official objective rules receipt](../data/source_audits/event_companion_2026_10/objective-rules-source-receipt.json).
+## Historical overlap and locked selection
 
-The row's two `ruin_area_bounds` use the same rectangle conventions and have
-IDs `{family}-area-ruin-1` and `{family}-area-ruin-2`, in list order. Each
-is light and carries a native Ruins feature `{family}-ruin-{n}` with the
-same display and rules footprint. In ruin 1, place a centered x-axis wall
-of length `width - 0.5`. In ruin 2, place a centered y-axis wall of length
-`depth - 0.5`. Each wall has 0.25-inch thickness, 2-inch height and bottom
-z of zero. Each feature has one centered floor at bottom z 2 with 0.25-inch
-thickness and width and depth equal to one inch less than the footprint's
-corresponding dimension. Local wall and floor IDs are `wall-1` and
-`floor-1`. Feature and area provenance use `{family}:feature:{n}` and
-`{family}:area:{suffix}` respectively. The manifest defines the entire
-authored terrain layout.
+The manifest reserves all 38 registered pages known from the #771 development,
+#774 exploratory and follow-up inventories. It includes every concrete
+exploratory recipe whether it passed, failed, was capped or went unselected.
+Pages 10 and 11 are covered by the November 27 follow-up reported at
+`c850b7f`. Its full revision and native prefixes were unavailable for this
+design, so both exact layouts and all of their target footprints are
+protected. The original West, Central Guard, Layout C and associated
+controls stay in the historical inventory. Keep any additional documented
+historical attempt in that inventory, including alternate releases,
+materially different setups on the same page and failed prefixes.
+[First recipe](stage4-layout-intake-recipe.json),
+[exploratory batch](stage4-layout-batch-recipe.json).
 
-Use the [canonical setup catalog](../src/warhammer40k_core/adapters/setup_smoke.py)
-and its development roster mode. Each side uses CORE Combined Arms and the
-specified one-model selections. The manifest profile table gives the native
-datasheet and model profile ID, base diameter in mm, nominal movement in inches
-and nominal OC. Select catalog-default equipment, no attachments, no embarked
-units and no reserves. Use the manifest unit IDs and model IDs issued by native
-muster. The three roles, in coordinate order, are the screen S, the ally E and
-the opponent unit B. Place each by ordinary deployment at its listed center on
-the ground, facing 0 degrees for A and 180 degrees for B. These are compact
-mechanism fixtures.
+Check overlap against that inventory and across the candidate pool before
+admission, and check it again with the native prefix and checkpoint evidence
+before cohort lock. A material geometry **or** decision-prefix match excludes
+the connected family. Use transitive links across planned, failed, incomplete
+and passed attempts. Apply all of the following:
 
-## Independence and cohort lock
+- Compare actual terrain placements and the complete linked target footprint,
+  using a geometry key independent of source labels. Canonicalize whole-board
+  reflections, half-turns, side swaps, ring start and orientation, and renamed
+  entity IDs. The board key uses all terrain-area polygons, and the target key
+  uses every polygon in the linked logical area. These keys normalize
+  coordinates to eight decimals and then hash sorted, compact UTF-8 JSON.
+  The target key is compared to every objective footprint on every protected
+  registered page.
+- Also compare the decision-relevant local geometry including the target
+  footprint, deployment approach and physical terrain the fixed routes can
+  encounter. Align relative geometry as well as board coordinates.
+  A reused approach-and-target configuration still collides when distant
+  pieces, cosmetic coordinates or names differ. Review near matches
+  explicitly. Exact canonical-layout payload hashes pin identity and do not
+  replace spatial comparisons.
+- Compare the setup and decision prefix through the corresponding cutoff.
+  Use normalized roles, source model profiles, deployed poses, ordered
+  nontrivial actions and their typed payloads and paths, plus the origin state
+  when available. Apply the same reflections, role and side swaps, and remove
+  incidental request, game, unit and event IDs from the comparison. Compare
+  on the prefix actually available for a failed attempt. Common menu or
+  completion tokens alone are insufficient without the corresponding material
+  state, placements or movement. Use native request, decision, event and
+  persistence commitments as additional evidence. An unresolved possible
+  collision keeps the affected component ineligible.
 
-The ordered manifest uses one unordered Force Disposition pair and one distinct
-ordered S/E/B profile mix per family. Its blocklist protects #771's first
-prospective preflight, prior development families and the three exploratory
-anchors documented in the roadmap. It includes their side reversals and
-siblings sharing a force pair. The remaining #774 recipe was an exploratory
-scan with no locked cohort. Its proposed rows span all fifteen force pairs,
-counting the page 9 recipe. The five copied objective-point sets come from
-pages with no frozen exploratory construction. The four other donor pages
-supply a mission binding and a deployment template. Those recipes have fresh
-objective coordinates, footprints, placements and routes.
+Record the Force Dispositions, deployment template and donor source for
+every row. Sharing any of them alone neither establishes separation nor
+constitutes a material match. Require three distinct unordered Force
+Disposition pairs among the locked held rows for matchup coverage. Coverage
+controls may share a pair with a held row. Before review, the seven proposed
+boards and target footprints were compared against all 38 known October
+boards and their linked objectives. That static check found distinct
+geometry keys. The complete archival and native prefix checks remain gates
+for later work.
 
-Before native admission, independently audit a single graph over these rows
-and the provenance-only #771/#774 inventory, including West, Central Guard,
-Layout C and associated controls. Match full geometry by coordinate data
-without IDs, including the board, zone and region polygons, objective roles,
-footprints and solids. Also match any individual target footprint, shared
-scenario lineage, normalized setup and native prefix/origin commitments. Use transitive links when deriving components.
-Canonicalize polygon vertex order and compare reflections, half-turns and side
-swaps as equivalent. A shared printed deployment template or mission/scoring
-package alone is common infrastructure. Exclude any component touching a
-protected predecessor or any additional lineage accepted into #771. Use
-the unordered force pair as an exclusion key for protected lineages and as a
-uniqueness key in the new cohort. Apply geometry and trajectory checks to
-exploratory rows as well, including failed attempts when evidence is available.
-Keep ambiguous connections ineligible until resolved with provenance.
-The reviewer must explicitly agree on the treatment of exploratory force
-pairs. If all scanned pairs must be exclusive, the available mission universe
-yields a shortfall for this design.
+Attempt every row in ascending rank after the design and driver are pinned.
+Require the declared stratum and a pass at both seeds. Lock the first
+lexicographically ordered in-quota rank list across disjoint families.
+Replacements come from the same stratum before lock, using that same
+selection rule. There is one contested candidate. Failure of that candidate,
+or any other quota shortfall, leaves the cohort unlocked and ends intake.
+Record each exclusion and reason. Freeze the plan, selected recipes,
+driver and engine revisions, and provenance-only native receipts before
+outcome collection. The locked cohort has zero replacements.
 
-Preflight in ascending manifest rank, through the end of the list. A row
-qualifies only for its declared stratum and only when both seeds pass.
-From qualified rows select the lexicographically first ascending rank list
-with exact quotas and disjoint components. Record every row and reason.
-Before locking, an ineligible row may be replaced only by the next feasible
-row of its stratum under that order. Freeze the list, source and recipe hashes,
-native receipt hashes, engine, driver and policy identities before outcome
-collection. A quota shortfall leaves the study unlocked and ends intake.
-Exhaustion, missing provenance, infeasible paths and cap losses all count
-toward that disposition. No substitution follows cohort lock.
+## Outcome-free admission
 
-## Outcome-free native admission
+Use a small development-only driver over `LocalGameSession` and ordinary
+actor-scoped submissions. Pin its revision and its exact config payload
+hash for each family and seed. Verify the ruleset, dependency lock, source
+and catalog identities. Use the manifest startup seeds, caps, actors,
+paths and choices without substitutions. The existing [intake helper](../scripts/stage4_layout_intake.py) shows the native submission and replay
+surfaces. Its first-page recipe, path selector and evaluator are outside
+this driver.
 
-For each seed, start a fresh `LocalGameSession` from the pinned `GameConfig`.
-Use the family ID as the game ID and the declared A-then-B turn order. Use the
-ordinary actor facade and native decisions. Bind each submission to
-the current actor, unit and request. Select both fixed secondaries
-`fixed:assassination:bring_it_down`. Complete reserves, redeploy and prebattle
-with the issued completion choices; decline optional reactions and skip
-Shooting, Charge and optional mission actions. Use S then E for A's deployment
-and Movement selections and the single B unit for B. Use the row's specific
-mission-choice rule at its native window. For Punishment, select the listed
-sole B unit whenever A is issued the choice. For Locate and Deny, use the
-manifest selector at battle start. Decline other optional choices via an
-issued decline. An unexpected mandatory request, missing required choice or
-wrong phase, player or unit is a typed gap.
+1. Deploy by the issued `submit_deployment_placement` requests, choosing
+   S then E for A and the single opponent for B. Bind every proposal to
+   the current request, actor and model IDs. Select the same fixed
+   secondaries for both sides. Use issued choices to finish reserves,
+   formations, redeploy and prebattle. Decline optional reactions and
+   actions, and skip Shooting and Charge. Use the declared Punishment
+   selection for page 28 whenever requested at the named window.
+2. During A1, S uses the issued Hold and E takes `a1_ally` when supplied.
+   Otherwise E Holds. During B1 use `b1_opponent`. All listed moves use
+   the issued Normal Move and its typed child request. Construct one
+   straight ground-level `PathWitness` from the exact current pose to the
+   specified endpoint, preserving facing. Native validation owns acceptance.
+   Use the prescribed S-first order at A2 and stop at S's
+   `select_movement_action` request.
+3. Get the target controller from A's actor-visible native A2 turn-start
+   objective evidence. Sum current, unredacted OC per side from models in
+   contact with the complete linked footprint in A's view. Require the
+   manifest's controller and OC on both seeds. A held start requires the
+   same controller at both checkpoints, positive contact OC from that
+   side alone, and positive contact from E. Secured control with zero
+   physical OC fails. Empty requires zero OC on both sides and no controller.
+   Contested requires positive OC on both sides, here with a tied total of
+   two and no controller.
+4. Verify exact round-trip persistence, both scoped projections and event
+   streams, and independent replay of the A2 checkpoint. Restore exactly
+   that checkpoint into independent Hold and Screen forks. Hold submits
+   the issued `remain_stationary`. Screen submits the issued
+   `normal_move` and the exact `a2_screen` witness. Verify both immediate
+   endpoints and their replays. Stop each fork at the resolved S action,
+   before other activations and any post-choice scoring window.
 
-On A1, S Holds and E takes `a1_ally` if supplied, otherwise E Holds.
-On B1 use `b1_opponent` in every arm. For every listed movement endpoint,
-build one straight ground-level `PathWitness` from the actor-visible current
-pose of the issued model to the listed center, keeping its facing. Submit it
-through the issued Normal Move child proposal and native validation. There
-are no substitute prefix, Screen or ally paths. Stop the prefix at A's round-two
-`select_movement_action` for S. These fixtures place E in contact during A1
-for held starts. S uses a separate route that stays off the target footprint
-at its endpoint. The waypoint, movement budget and footprint designs need
-native acceptance.
+Treat missing or hidden evidence, a wrong actor or phase, an unexpected
+mandatory request, cap expiry, an invalid path, and a replay or identity
+mismatch as typed ineligibility. The solved geometry and route lengths
+are static design evidence. The manifest expects E to reach the target
+in A1 on each held row and S to take a separate route off that target.
+Native legality remains to be demonstrated. Keep any automatically
+produced prefix VP opaque inside sealed persistence and replay comparison.
+Admission receipts carry provenance, visible controller and OC, action
+and replay evidence only.
 
-Measure the declared target in A's view and get its controller from the native
-A2 turn-start objective evidence. Sum current, unredacted OC from placed
-models in contact with the linked area, by owner. Record the contributing
-model IDs, controller, contact totals, evidence coordinates and hashes.
-Require all expected fields from the manifest on each seed:
+## Paired descriptive evaluation
 
-- Held requires the same controller on both seeds and exactly that side
-  contributing positive visible OC. Here that side is A, with E providing
-  the positive contact and S contributing zero. Retained or secured control
-  with zero contact OC is ineligible.
-- Empty requires no controller and zero visible contact OC from both sides.
-- Contested requires positive visible contact OC from both sides. Both
-  proposed controls additionally bind a tie with no controller.
+Every block uses one family, one pinned seed, one opponent policy and the
+same verified A2 checkpoint for all three arms. The arms are Always Hold,
+Always Screen and the deterministic challenger. The challenger selects
+Screen only when A controls the target, E contributes positive visible OC,
+S and B contribute zero, and B's visible closest-part horizontal distance
+to the linked terrain is within B's visible current Movement characteristic.
+It selects Hold otherwise, including when an input is unavailable.
+All three policies see the same A2 actor view and two action IDs, and use
+the same admitted Screen witness when chosen. Seed, opponent policy and
+downstream events are outside the policy inputs.
 
-Missing or hidden state, unsupported control, disagreement with the A2
-projection or a stratum mismatch is a gap. Verify the exact persisted A2
-checkpoint, actor projections and event streams for both viewers, plus
-independent exact replay. Restore the same checkpoint into two independent
-forks. One submits the issued `remain_stationary`; the other submits
-`normal_move` and its accepted `a2_screen` witness. Verify persistence,
-viewer projections and event streams, and independent replay at both immediate
-ends. Stop as soon as S's action resolves. Admission receipts contain
-setup, identity, control, option and legality evidence. Keep the native VP
-ledger opaque within the persistence and replay comparison. Use the manifest's per-seed wall and submission caps.
-A timeout, missing option, invalid path, replay mismatch or misplaced
-checkpoint leaves the row ineligible. Native preflight remains pending.
+In every arm E takes the prescribed `a2_ally` Normal Move. Passive B uses
+the issued Hold. Active B tries the fixed preferred and alternate
+`b2_active_paths` in order. Use one disposable native probe per endpoint
+from the matching request, submit the first accepted path, and use the
+issued Hold when both are rule-rejected. Unsupported, unexpected or
+incomplete probes are gaps. Keep other decisions as in the prefix.
+Stop at A3's first `select_movement_unit` request after Command scoring,
+before A3 movement. Verify exact replay and scoped evidence at the common
+horizon. Record native draw counts, which may differ between continuations.
 
-## Later descriptive comparison
+Use the change in native A-minus-B total VP from origin to endpoint.
+Compute challenger-minus-Hold and challenger-minus-Screen within each
+complete block. Give each family its four equally weighted seed-by-opponent
+blocks and give the five complete families equal weight. Report planned and
+complete block counts, policy choices, response dispositions, gaps and cap
+losses. A family mean needs all four blocks. An incomplete or quarantined
+block withholds cohort means. Report paired contrasts only for complete,
+unquarantined blocks, with denominators. The protocol carries no
+confirmatory or superiority decision.
 
-Every family uses the same two pinned startup seeds, the same A2 checkpoint
-per seed, the same two opponent policies, and the same continuation in all
-three policy arms. Freeze one deterministic challenger here. It selects
-Screen when A controls the target, E contributes positive visible OC, S
-and B contribute zero, and B's visible closest-part horizontal gap to the
-target footprint is at most B's current actor-visible Movement characteristic.
-Otherwise it selects Hold, including when an input is unavailable.
-Always Hold and Always Screen select their namesake actions. All three see
-the same actor-scoped A2 input and two admitted action IDs. They use the
-same Screen witness when selected. Seeds, opponent policy labels, outcome
-and admission receipts are outside policy inputs.
-
-After the intervention, take `a2_ally` in all arms. B's passive policy uses
-the issued Hold. B's active policy tries the two manifest endpoints in
-order, with one native probe per endpoint on disposable forks. Commit the
-first accepted path; if both are rule-rejected use the issued Hold and
-record both rejections. Timeout, unexpected request or unsupported movement
-is a gap. The remaining decisions follow the prefix rules. Stop at A's
-first round-three `select_movement_unit` request after Command scoring
-and before any A3 movement. Recheck exact endpoint persistence, both viewer
-surfaces and replay under the pinned continuation caps. Same startup seed
-fixes the initial RNG state; downstream native draws can diverge by action
-history. Record draw counts and response dispositions.
-
-Each complete block consists of all three arms for one family, seed and
-opponent. For each arm use the endpoint minus origin change in the native
-A-minus-B total VP margin. Report the challenger's paired differences
-against both constants. Weight the four blocks equally within a family
-and the five families equally overall. Report margins and contrasts for
-complete, unquarantined blocks, with planned and complete denominators,
-typed gaps, cap losses, choice counts and draw counts. A family mean requires
-all four blocks. Withhold cohort means if any locked block is incomplete
-or any component collides. There is no imputation, seed extension,
-replacement, superiority test or confirmatory decision.
-
-## Review and authorization
-
-Review the source mapping, independence scope, typed setup route, static
-pose clearances, common checkpoint boundary and locked reporting rules at
-an immutable local revision. An independent reviewer can inspect the design
-from these two files. Before a later authorized admission, pin the
-development-only driver and its deterministic witness construction, verify
-the complete provenance graph and record the manifest and protocol hashes.
-Admission, cohort lock and outcome collection are separate, subsequent gates.
+Independent review can inspect this revision's native constructor route,
+source hashes, static route clearances, historical overlap scope and fixed
+design rules. A later authorized admission still requires the small driver
+and a complete provenance comparison. A shortfall stops the path to
+descriptive outcomes at intake.
