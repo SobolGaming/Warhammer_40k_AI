@@ -28,7 +28,7 @@ from ._artifacts import (
 _ARTIFACT_ROOT: Final = "artifacts"
 _MANIFEST_PATH: Final = f"{_ARTIFACT_ROOT}/package.json"
 
-EXPECTED_PACKAGE_HASH: Final = "d135d9c28345cacc06eafa78f80c52afbbb729e3e56cf37fbfa9dde04a4ab10b"
+EXPECTED_PACKAGE_HASH: Final = "34c225b4c5c320586dfa328b83300124bd9d7a4762c0cfca7ca3a85dc9d0b6af"
 
 
 def _artifact_bytes(relative_path: str) -> bytes:

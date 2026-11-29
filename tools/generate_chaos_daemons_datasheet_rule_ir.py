@@ -7,9 +7,12 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
-    from tools.faction_rule_ir_bundle import generate_registered_rule_ir_shard
+    from tools.faction_rule_ir_bundle import (
+        canonical_package_hash,
+        generate_registered_rule_ir_shard,
+    )
 else:
-    from faction_rule_ir_bundle import generate_registered_rule_ir_shard
+    from faction_rule_ir_bundle import canonical_package_hash, generate_registered_rule_ir_shard
 
 from warhammer40k_core.rules.parsed_tokens import TextSpan
 from warhammer40k_core.rules.rule_ir import (
@@ -203,6 +206,101 @@ _RULE_TEXT_BY_SOURCE_ROW_ID = {
         "SLAANESH - This model is additionally equipped with: scream of despair"
     ),
 }
+
+
+def generated_slashing_dive_artifact_payload() -> dict[str, object]:
+    pdf = (
+        REPO_ROOT
+        / "data/raw/faction_packs"
+        / "eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf"
+    )
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    if digest != "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c":
+        raise ValueError("Chaos Daemons Screamers Faction Pack drifted.")
+    package_id = "gw-11e-chaos-daemons-screamers-datasheet-2026-07"
+    datasheet_id = "000001127"
+    row_id = f"{datasheet_id}:3"
+    rule_id = f"phase17k:chaos-daemons:datasheet:{row_id}"
+    # Official Chaos Daemons Faction Pack, physical page 60.
+    trigger_text = "In your Movement phase, after this unit ends a Normal move"
+    target_text = "one enemy unit it moved over during that move"
+    effect_text = (
+        "roll one D6 for each model in this unit: for each 4+, "
+        "that enemy unit suffers 1 mortal wound"
+    )
+    text = f"{trigger_text}, you can select {target_text} and {effect_text}."
+
+    def span(fragment: str) -> TextSpan:
+        start = text.index(fragment)
+        return TextSpan(text=fragment, start=start, end=start + len(fragment))
+
+    rule = RuleIR(
+        rule_id=rule_id,
+        source_id=f"{package_id}:datasheet:{row_id}",
+        normalized_text=text,
+        parser_version=PARSER_VERSION,
+        clauses=(
+            RuleClause(
+                clause_id=f"{rule_id}:clause:001",
+                template_id="phase17k:move-crossing-mortal-wounds",
+                source_span=_span(text),
+                trigger=RuleTrigger(
+                    kind=RuleTriggerKind.TIMING_WINDOW,
+                    source_span=span(trigger_text),
+                    parameters=(
+                        _parameter("actions", ("normal_move",)),
+                        _parameter("edge", "after"),
+                        _parameter("optional", True),
+                        _parameter("phase", "movement"),
+                        _parameter("subject", "this_unit"),
+                        _parameter("timing_window", "move_end"),
+                    ),
+                ),
+                target=RuleTargetSpec(
+                    kind=RuleTargetKind.ENEMY_UNIT,
+                    source_span=span(target_text),
+                    parameters=(_parameter("predicate", "moved_over"),),
+                ),
+                effects=(
+                    RuleEffectSpec(
+                        kind=RuleEffectKind.INFLICT_MORTAL_WOUNDS,
+                        source_span=span(effect_text),
+                        parameters=(
+                            _parameter("damage_kind", "mortal_wounds"),
+                            _parameter("mortal_wounds_expression", "1"),
+                            _parameter("roll_count", 1),
+                            _parameter("roll_count_scope", "each_model_in_this_unit"),
+                            _parameter("roll_expression", "D6"),
+                            _parameter("success_threshold", 4),
+                            _parameter("target_scope", "selected_enemy_unit"),
+                        ),
+                    ),
+                ),
+                duration=RuleDuration(
+                    kind=RuleDurationKind.IMMEDIATE, source_span=span(effect_text)
+                ),
+            ),
+        ),
+    )
+    payload: dict[str, object] = {
+        "artifact_schema": "core-v2-chaos-daemons-screamers-rule-ir-v1",
+        "source_package_id": package_id,
+        "source_pdf_filename": pdf.name,
+        "source_pdf_sha256": digest,
+        "source_page_numbers": [60, 61],
+        "datasheet_id": datasheet_id,
+        "datasheet_name": "Screamers",
+        "records": {
+            row_id: {
+                "ability_name": "Slashing Dive",
+                "normalized_text_sha256": hashlib.sha256(text.encode()).hexdigest(),
+                "rule_ir": rule.to_payload(),
+            },
+        },
+        "package_hash": "",
+    }
+    payload["package_hash"] = canonical_package_hash(payload)
+    return payload
 
 
 def supported_datasheet_source_row_ids() -> tuple[str, ...]:

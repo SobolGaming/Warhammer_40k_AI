@@ -147,6 +147,7 @@ EMPERORS_CHILDREN_SOURCE_PACKAGE_FACTORIES: tuple[PayloadFactory, ...] = (
 )
 CHAOS_DAEMONS_SOURCE_PACKAGE_FACTORIES: tuple[PayloadFactory, ...] = (
     chaos_daemons.generated_artifact_payload,
+    chaos_daemons.generated_slashing_dive_artifact_payload,
     beasts_of_nurgle.generated_chaos_daemons_artifact_payload,
 )
 DEATH_GUARD_SOURCE_PACKAGE_FACTORIES: tuple[PayloadFactory, ...] = (

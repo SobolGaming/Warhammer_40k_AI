@@ -663,6 +663,32 @@ def _pending_battle_shock_source_transition(
     return record["retained_runtime_fingerprint"], record["runtime_fingerprint"], sources, raw
 
 
+MOVE_CROSSING_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json"
+)
+
+
+def move_crossing_receipt(root: Path) -> tuple[dict[str, object], bytes]:
+    path = MOVE_CROSSING_RECEIPT
+    _selection_no_links(root, root / path)
+    if not (root / path).exists():
+        return {}, b""
+    raw = _checked_bytes(
+        root, path, "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c"
+    )
+    return json.loads(raw, object_pairs_hook=_selection_object), raw
+
+
+def move_crossing_source_successors(root: Path) -> tuple[SourceSuccessors, bytes]:
+    record, raw = move_crossing_receipt(root)
+    if not record:
+        return {}, raw
+    successors = cast(SourceSuccessors, record["sources"])
+    for source, change in successors.items():
+        _checked_bytes(root, source, change["after"])
+    return successors, raw
+
+
 def _grotesque_regeneration_test_successor(
     root: Path, *, previous_runtime: str, previous_transition: bytes
 ) -> tuple[str, TestSuccessors, bytes] | None:
@@ -704,8 +730,14 @@ def _grotesque_regeneration_test_successor(
     successors = berzerkers_retained_source_successors(
         root, predecessor_sha256=GROTESQUE_REGENERATION_SHA256, previous_sources=record["sources"]
     )
+    crossing, _ = move_crossing_source_successors(root)
+    crossing = {
+        source: change for source, change in crossing.items() if source in record["sources"]
+    }
+    if successors.keys() & crossing.keys():
+        raise SystemExit("Move-crossing RuleIR successor overlaps Berzerkers sources.")
     for source, digest in record["sources"].items():
-        _retained_source(root, source, digest, successors)
+        _retained_source(root, source, digest, successors | crossing)
     tests = _selection_members({owner: record["test"]["after"]}, root)
     return record["runtime_fingerprint"], tests, raw
 
@@ -2694,6 +2726,20 @@ def exact_movement_test_transition(
         origin_successor = {
             "before": origin_successor["before"],
             "after": counter_receipt["origin_test"]["after"],
+        }
+    crossing, _ = move_crossing_receipt(root)
+    if crossing:
+        crossing_origin = crossing.get("origin_test")
+        if (
+            origin_successor is None
+            or not isinstance(crossing_origin, dict)
+            or crossing_origin.keys() != {"before", "after"}
+            or crossing_origin["before"] != origin_successor["after"]
+        ):
+            raise SystemExit("Move-crossing Normal Move origin fixture preimage differs.")
+        origin_successor = {
+            "before": origin_successor["before"],
+            "after": crossing_origin["after"],
         }
     origin = normal_move_origin_test_addition(
         root, predecessor=normal_move, runtime=runtime, successor=origin_successor

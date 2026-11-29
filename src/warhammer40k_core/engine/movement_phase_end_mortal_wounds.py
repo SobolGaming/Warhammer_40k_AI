@@ -32,10 +32,6 @@ from warhammer40k_core.engine.phase import (
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
-from warhammer40k_core.engine.unit_move_completed_hooks import (
-    apply_unit_move_completed_mortal_wound_feel_no_pain_decision,
-    is_unit_move_completed_mortal_wound_feel_no_pain_request,
-)
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -56,12 +52,6 @@ def apply_movement_fnp_if_applicable(
 ) -> LifecycleStatus | None | Literal[False]:
     if is_movement_phase_end_mortal_wound_feel_no_pain_request(request):
         return apply_movement_phase_end_mortal_wound_feel_no_pain_decision(
-            state=state,
-            result=result,
-            decisions=decisions,
-        )
-    if is_unit_move_completed_mortal_wound_feel_no_pain_request(request):
-        return apply_unit_move_completed_mortal_wound_feel_no_pain_decision(
             state=state,
             result=result,
             decisions=decisions,

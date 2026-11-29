@@ -233,7 +233,8 @@ def berzerkers_source_test_addition(
     predecessor_fingerprint: str,
 ) -> tuple[BerzerkersSourceIntakeReceipt, dict[str, dict[str, object]], bytes] | None:
     from scripts.engine_numerical_identity_test_admission import (
-        _checked_bytes,  # pyright: ignore[reportPrivateUsage]
+        _retained_source,  # pyright: ignore[reportPrivateUsage]
+        move_crossing_source_successors,
     )
 
     loaded = _load_receipt(root)
@@ -260,8 +261,9 @@ def berzerkers_source_test_addition(
         )
     ):
         raise SystemExit("Berzerkers source test successor differs from the exact predecessor.")
+    successors, _ = move_crossing_source_successors(root)
     for name, digest in receipt["sources"].items():
-        _checked_bytes(root, name, digest)
+        _retained_source(root, name, digest, successors)
     return receipt, _selection_members(receipt["added_files"], root), raw
 
 

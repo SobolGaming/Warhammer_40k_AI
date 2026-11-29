@@ -1,0 +1,96 @@
+{
+  "added_files": {
+    "tests/factions/chaos_daemons/integration/test_slashing_dive.py": {
+      "blob_sha1": "32f401ced530da94daf58d0d680cfb339635ac22",
+      "bytes": 38380,
+      "mode": "100644",
+      "sha256": "06d0eb1aa2030fe6240f6aee12a812427780b3e35ba69128035beec0bb9be66d"
+    }
+  },
+  "inactive_test": {
+    "after": {
+      "blob_sha1": "cd306928ee2987ef3d3b6e72f1b0c0deaf0e3594",
+      "bytes": 262926,
+      "mode": "100644",
+      "sha256": "d654c833671554ab9e848751fc5d7b7399f025845ee363f495ca369623d5403d"
+    },
+    "before": {
+      "blob_sha1": "b3e60b4ac3ac6d2020f4205ab200cc64adde556d",
+      "bytes": 262849,
+      "mode": "100644",
+      "sha256": "224952e67eb550eca7dc7d4c3b81fcdb068c3769c951f57bed2f04885a42ba61"
+    }
+  },
+  "live_runtime": {
+    "fingerprint": "88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
+    "manifest_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c"
+  },
+  "origin_test": {
+    "after": {
+      "blob_sha1": "487343ed97688c997ee7affa30c14ea41c24939c",
+      "bytes": 11818,
+      "mode": "100644",
+      "sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473"
+    },
+    "before": {
+      "blob_sha1": "d8e47d43a7b3177e973ca4e4749f7f8c976d95e0",
+      "bytes": 11818,
+      "mode": "100644",
+      "sha256": "9c65c252a42ca011e78d94203baabd550c97c9782de45ed9b5b6d0b9a6c92b0b"
+    }
+  },
+  "runtime_fingerprint": {
+    "after": "4d763a166fcf15e25bdd4b9944df6711b71fb49eabe06a7f4cc2f06c7680d1cd",
+    "before": "7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460"
+  },
+  "runtime_manifest": {
+    "after": "dec311770da315edea2eaa3a1f129ff5e97945fdee6052faeace171ef87b33b7",
+    "before": "69ae6bb02a9b1a6a3ff12b2a6c60d89cdf7160218cbb957cbbb83adef1ab9ede"
+  },
+  "sources": {
+    "src/warhammer40k_core/engine/catalog_rule_consumption.py": {
+      "after": "4470c0facbddfc5e7f6cca3b390a2a8a02d52017e33f5dc25cf70c42859a37bb",
+      "before": "76c05eaf8f48c47404cdc48003ea3bf114d91b09093ad37dba43686e3bff4c7f"
+    },
+    "src/warhammer40k_core/engine/catalog_unit_move_completed_mortal_wounds_runtime.py": {
+      "after": "fd0dfb014a67253cbc734ff44e8c27932b8c77bbd4ded25c2ec301da0afc1dd7",
+      "before": "00ca564d156173b00e03a45b1e93a318f6b5f52caca13b8ed11d66212d1d9abe"
+    },
+    "src/warhammer40k_core/engine/faction_content/catalog_generic_hooks.py": {
+      "after": "28e5128d226926282e7eeda3c2147b6ebf8e986b6f0f2178323e4eb8899a90ba",
+      "before": "2db7e45de9f317fa1cac0baf6740b2f8418c44f5bd04cdc8f4e51c16e2894bb4"
+    },
+    "src/warhammer40k_core/engine/lifecycle_attack_prevalidation.py": {
+      "after": "0be3202cf9ab7566aba104bc3f96dc05c8507035a3b29e55719325c99fda57e5",
+      "before": "85460e1057851b73652430fbb57e059cf68ad93cf871c228ba1d927c7ed31816"
+    },
+    "src/warhammer40k_core/engine/mortal_wound_feel_no_pain_hooks.py": {
+      "after": "de02ec89dbba731a036b410f60e4dd79f773abc0891fca4cb856906f8acf10fe",
+      "before": "6e3630ff166c5096146fc1cdb8a99b78dd8a502128feb84f941beee5af3beeba"
+    },
+    "src/warhammer40k_core/engine/movement_phase_end_mortal_wounds.py": {
+      "after": "da6f5c5982d74bfdcbd5f88474f50309e0e111ee2132e090356fb0846a925016",
+      "before": "bc91e4b546b5081af2e15c8ca292f98a6c1af9a853fa19eb5775b6956d045120"
+    },
+    "src/warhammer40k_core/engine/unit_move_completed_hooks.py": {
+      "after": "796808b22153f2e8863ea00d85a484e371603dcc991a5c7b75f916bbe32ec075",
+      "before": "f0354ac4b27d9733c820e4f31e7f2e3affc30715cea23d480911473ab687cee2"
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py": {
+      "after": "1f3c37df09b66da12559072a81886943d80f5790a9b3e37e1cf6fe2d264086ea",
+      "before": "ba715ea27e2aaa018ca318a5a53f34f7fa2f8683a3293c610fc3d8edef85f9f7"
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py": {
+      "after": "8333fd06771bc8e18825e035896557a05dc779f942e60c39e74a37ed66f57bf8",
+      "before": "39f8c123613b7259cbf823a9f391502c13c0c6ff58c7b98ba11d0fc9b4e00737"
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json": {
+      "after": "deb8e9ee3e4e4ffa65c5b7e6a023b04fcdbb8a2ffb1a68bbf38a7e547734aa2e",
+      "before": "dec2004a4a82de40ec87a38090b94b173fe540e54eaa4cf4e573619d6cd88cd8"
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json": {
+      "after": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96",
+      "before": "249e340591648a13a9246ca0170870500cb1c54318a105d6aa99bb78ae1eb8b0"
+    }
+  }
+}
