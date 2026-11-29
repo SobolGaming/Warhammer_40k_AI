@@ -142,6 +142,9 @@ from warhammer40k_core.engine.list_validation import (
     UnitMusterSelection,
 )
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.move_completed_mortal_wound_receipt import (
+    UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
+)
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
@@ -233,7 +236,6 @@ from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.engine.unit_move_completed_hooks import (
     UNIT_MOVE_COMPLETED_BATTLE_SHOCK_RESOLVED_EVENT,
     UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_IGNORED_EVENT,
-    UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
     UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT,
     UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_ROLLED_EVENT,
     UnitMoveCompletedBattleShockEffect,

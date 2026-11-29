@@ -40564,7 +40564,8 @@
         "matches_pending_move_mortal_wounds"
       ],
       "paths": [
-        "src/warhammer40k_core/engine/move_completed_mortal_wound_receipt.py"
+        "src/warhammer40k_core/engine/move_completed_mortal_wound_receipt.py",
+        "tests/unit/test_phase17g_aeldari_corsair_coterie.py"
       ],
       "sensitive": false
     },

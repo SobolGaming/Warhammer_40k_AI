@@ -663,13 +663,18 @@ def _pending_battle_shock_source_transition(
     return record["retained_runtime_fingerprint"], record["runtime_fingerprint"], sources, raw
 
 
+MOVE_CROSSING_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json"
+)
+
+
 def move_crossing_receipt(root: Path) -> tuple[dict[str, object], bytes]:
-    path = "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json"
+    path = MOVE_CROSSING_RECEIPT
     _selection_no_links(root, root / path)
     if not (root / path).exists():
         return {}, b""
     raw = _checked_bytes(
-        root, path, "2512e75a2b396fd94f9c4b4bcc8a84ed916e7b9aaaa5de31fc267ea2f67cc28c"
+        root, path, "3f584c08499995c9b72ed501d1cc2f84d2cb1e2edc4b87d875eedf1246a5ea30"
     )
     return json.loads(raw, object_pairs_hook=_selection_object), raw
 

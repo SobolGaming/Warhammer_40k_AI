@@ -575,6 +575,26 @@ def gnarlmaw_inactive_test_successor(
     return _selection_members({TYPING_INACTIVE_OWNER: row["after"]}, root)
 
 
+def move_crossing_inactive_test_successor(
+    root: Path, retained: dict[str, object]
+) -> dict[str, dict[str, object]]:
+    """Admit the event import repair without changing the inactive selection."""
+    from scripts.engine_numerical_identity_test_admission import move_crossing_receipt
+
+    receipt, _ = move_crossing_receipt(root)
+    if not receipt:
+        return {}
+    owner = "tests/unit/test_phase17g_aeldari_corsair_coterie.py"
+    row = receipt.get("inactive_test")
+    if (
+        not isinstance(row, dict)
+        or row.keys() != {"before", "after"}
+        or row["before"] != retained.get(owner)
+    ):
+        raise SystemExit("Move-crossing inactive test preimage does not match retained membership.")
+    return _selection_members({owner: row["after"]}, root)
+
+
 def _fortification_receipt(root: Path) -> tuple[FortificationTestReceipt, bytes] | None:
     from scripts.engine_numerical_identity_test_admission import (
         DAEMONIC_TERROR_TRANSITION_SHA256,

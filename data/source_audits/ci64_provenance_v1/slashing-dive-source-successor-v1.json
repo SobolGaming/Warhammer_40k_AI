@@ -7,6 +7,20 @@
       "sha256": "06d0eb1aa2030fe6240f6aee12a812427780b3e35ba69128035beec0bb9be66d"
     }
   },
+  "inactive_test": {
+    "after": {
+      "blob_sha1": "cd306928ee2987ef3d3b6e72f1b0c0deaf0e3594",
+      "bytes": 262926,
+      "mode": "100644",
+      "sha256": "d654c833671554ab9e848751fc5d7b7399f025845ee363f495ca369623d5403d"
+    },
+    "before": {
+      "blob_sha1": "b3e60b4ac3ac6d2020f4205ab200cc64adde556d",
+      "bytes": 262849,
+      "mode": "100644",
+      "sha256": "224952e67eb550eca7dc7d4c3b81fcdb068c3769c951f57bed2f04885a42ba61"
+    }
+  },
   "live_runtime": {
     "fingerprint": "88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
     "manifest_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c"

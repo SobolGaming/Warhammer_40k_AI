@@ -1840,15 +1840,12 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in dict.fromkeys(members):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        if name == MANIFEST:
-            path.write_bytes(
-                subprocess.check_output(
-                    ["git", "show", f"93a315b4ba54d3961626ac5ee23e60f16d0ea5f0:{name}"],
-                    cwd=ROOT,
-                )
+        path.write_bytes(
+            subprocess.check_output(
+                ["git", "show", f"93a315b4ba54d3961626ac5ee23e60f16d0ea5f0:{name}"],
+                cwd=ROOT,
             )
-        else:
-            path.write_bytes((ROOT / name).read_bytes())
+        )
 
     addition = fortification.fortification_test_addition(tmp_path, **parameters)
     assert addition is not None
@@ -1900,25 +1897,53 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
             tmp_path, **{**parameters, "predecessor_fingerprint": "0" * 64}
         )
 
-    # Strip only the opt-in runner branch to authenticate the retained runway.
+    # Copy the live successor sources together with their receipt and selected test file.
+    crossing_receipt = selection.MOVE_CROSSING_RECEIPT
+    crossing = _record(crossing_receipt)
+    crossing_members = (crossing_receipt, *crossing["sources"], *crossing["added_files"])
     policy_source = "src/warhammer40k_core/ai/casualty_coherency.py"
-    policy_path = tmp_path / policy_source
-    policy_path.parent.mkdir(parents=True)
-    policy_path.write_bytes((ROOT / policy_source).read_bytes())
     runner_source = "src/warhammer40k_core/ai/runner.py"
-    runner_path = tmp_path / runner_source
-    runner_path.write_bytes((ROOT / runner_source).read_bytes())
+    for name in (*crossing_members, policy_source, runner_source, MANIFEST):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((ROOT / name).read_bytes())
     live_manifest = (ROOT / MANIFEST).read_bytes()
-    (tmp_path / MANIFEST).write_bytes(live_manifest)
+
     current = fortification.fortification_test_addition(tmp_path, **parameters)
     assert current is not None
     current_receipt, current_suites, _ = current
-    assert current_suites == suites
+    assert current_suites == {**suites, **crossing["added_files"]}
+    assert crossing["added_files"].keys() <= set(selected.active_files)
+    inactive_owner = "tests/unit/test_phase17g_aeldari_corsair_coterie.py"
+    assert inactive_owner in selected.inactive_files
+    native_inactive = _record(sharding.CUTOVER_PATH)["inactive_legacy_files"]
+    inactive_path = tmp_path / inactive_owner
+    inactive_path.parent.mkdir(parents=True, exist_ok=True)
+    inactive_bytes = (ROOT / inactive_owner).read_bytes()
+    inactive_path.write_bytes(inactive_bytes)
+    assert fortification.move_crossing_inactive_test_successor(tmp_path, native_inactive) == {
+        inactive_owner: crossing["inactive_test"]["after"]
+    }
+    inactive_path.write_bytes(inactive_path.read_bytes() + b"\n")
+    with pytest.raises(SystemExit, match="Cutover member bytes changed"):
+        fortification.move_crossing_inactive_test_successor(tmp_path, native_inactive)
+    inactive_path.write_bytes(inactive_bytes)
+
     assert current_receipt["runtime_manifest"]["after"] == hashlib.sha256(live_manifest).hexdigest()
     assert (
         current_receipt["runtime_fingerprint"]["after"] == json.loads(live_manifest)["fingerprint"]
     )
 
+    for name in crossing_members:
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(SystemExit, match=r"source bytes differ|Cutover member bytes changed"):
+            fortification.fortification_test_addition(tmp_path, **parameters)
+        path.write_bytes(original)
+
+    policy_path = tmp_path / policy_source
+    runner_path = tmp_path / runner_source
     policy_path.write_bytes(policy_path.read_bytes() + b"\n")
     with pytest.raises(SystemExit, match="outside its scope"):
         fortification.fortification_test_addition(tmp_path, **parameters)
