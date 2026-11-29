@@ -116,9 +116,9 @@ class MortalWoundFeelNoPainContinuationHookBinding:
     source_kind: str
     handler: MortalWoundFeelNoPainContinuationHandler
     completion_handler: MortalWoundApplicationCompletionHandler | None = None
-    completion_source_matches: (
-        Callable[[MortalWoundApplicationCompletionContext], bool] | None
-    ) = None
+    completion_source_matches: Callable[[MortalWoundApplicationCompletionContext], bool] | None = (
+        None
+    )
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))

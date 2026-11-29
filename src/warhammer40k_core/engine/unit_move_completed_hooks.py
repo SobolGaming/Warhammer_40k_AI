@@ -25,7 +25,6 @@ from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
 )
 from warhammer40k_core.engine.mortal_wound_destruction_routing import (
-    EVIDENCE_KEY,
     continue_rule_mortal_wound_application,
     queue_rule_mortal_wound_request,
     resolve_rule_mortal_wound_decision,
@@ -39,6 +38,10 @@ from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     is_mortal_wound_resolution_request,
     mortal_wound_resolution_progress,
+)
+from warhammer40k_core.engine.move_completed_mortal_wound_receipt import (
+    UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
+    matches_pending_move_mortal_wounds,
 )
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -73,7 +76,6 @@ type UnitMoveCompletedBattleShockHandler = Callable[
 
 UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND = "unit_move_completed_mortal_wounds"
 UNIT_MOVE_COMPLETED_BATTLE_SHOCK_SOURCE_KIND = "unit_move_completed_battle_shock"
-UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT = "unit_move_completed_mortal_wounds_pending"
 UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT = "unit_move_completed_mortal_wounds_resolved"
 UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_ROLLED_EVENT = "unit_move_completed_mortal_wounds_rolled"
 UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_IGNORED_EVENT = "unit_move_completed_mortal_wounds_ignored"
@@ -662,7 +664,7 @@ def unit_move_completed_mortal_wound_binding() -> MortalWoundFeelNoPainContinuat
         source_kind=UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND,
         handler=_apply_move_mortal_wound_decision,
         completion_handler=_complete_move_mortal_wounds,
-        completion_source_matches=_matches_pending_move_mortal_wounds,
+        completion_source_matches=matches_pending_move_mortal_wounds,
     )
 
 
@@ -726,31 +728,6 @@ def apply_unit_move_completed_mortal_wound_feel_no_pain_decision(
         result_id=result.result_id,
     )
     return None
-
-
-def _matches_pending_move_mortal_wounds(
-    context: MortalWoundApplicationCompletionContext,
-) -> bool:
-    progress = context.progress
-    source = progress.source_context
-    if not isinstance(source, dict) or (
-        source.get("source_rule_id") != progress.source_rule_id
-        or source.get("target_unit_instance_id") != progress.target_unit_instance_id
-        or source.get("target_player_id") != progress.defender_player_id
-        or source.get("mortal_wounds") != progress.mortal_wounds
-    ):
-        return False
-    expected = {key: value for key, value in source.items() if key != EVIDENCE_KEY}
-    pending = [
-        {key: value for key, value in payload.items() if key != "request_id"}
-        for event in context.decisions.event_log.records
-        if (
-            event.event_type == UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT
-            and isinstance(payload := event.payload, dict)
-            and payload.get("effect_key") == source.get("effect_key")
-        )
-    ]
-    return pending == [expected]
 
 
 def _complete_move_mortal_wounds(

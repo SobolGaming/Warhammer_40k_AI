@@ -163,7 +163,7 @@ def crossed_enemy_rules_units(
     if not any(segments for _, segments in paths):
         return ()
     historical_poses = _poses_at_completion(records[index + 1 :])
-    candidates = []
+    candidates: list[tuple[str, str]] = []
     for enemy in rules_unit_views_for_state(state=state):
         if enemy.owner_player_id == source_player_id:
             continue

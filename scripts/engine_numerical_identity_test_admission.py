@@ -669,7 +669,7 @@ def move_crossing_receipt(root: Path) -> tuple[dict[str, object], bytes]:
     if not (root / path).exists():
         return {}, b""
     raw = _checked_bytes(
-        root, path, "6d4e460f08b1310debb031f317d2c60b25eef1815c5d3ec0b189d52c55004fa8"
+        root, path, "2512e75a2b396fd94f9c4b4bcc8a84ed916e7b9aaaa5de31fc267ea2f67cc28c"
     )
     return json.loads(raw, object_pairs_hook=_selection_object), raw
 

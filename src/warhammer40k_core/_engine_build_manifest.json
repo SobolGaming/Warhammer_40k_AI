@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5bd872c8689dbbb34658f721bfc82aaef0ac28670b725271ddd984318c21a474",
-  "fingerprint": "5bd872c8689dbbb34658f721bfc82aaef0ac28670b725271ddd984318c21a474",
-  "resource_count": 3323,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
+  "fingerprint": "88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
+  "resource_count": 3324,
   "resources": [
     {
       "byte_length": 113,
@@ -11387,7 +11387,7 @@
     {
       "byte_length": 13648,
       "path": "warhammer40k_core/engine/mortal_wound_feel_no_pain_hooks.py",
-      "sha256": "4089040306208fb074cf74e123f9a65ea9b43e16e08af1f301757d6b109dae1e"
+      "sha256": "de02ec89dbba731a036b410f60e4dd79f773abc0891fca4cb856906f8acf10fe"
     },
     {
       "byte_length": 16903,
@@ -11413,6 +11413,11 @@
       "byte_length": 6738,
       "path": "warhammer40k_core/engine/move_ability_choices.py",
       "sha256": "40ed093df2f0449f22b6e6a74cde352ffbe956e2e12334a3dc7e30c16ce9fe5d"
+    },
+    {
+      "byte_length": 1416,
+      "path": "warhammer40k_core/engine/move_completed_mortal_wound_receipt.py",
+      "sha256": "3a98805387c938f4e3820d9317b41efe78b56cb313b90dd3b979c7e01d2209d7"
     },
     {
       "byte_length": 2067,
@@ -11450,9 +11455,9 @@
       "sha256": "38b81448f3b161ed06a0f1a1ce46baee780efe392e65a98473aabd68401534c4"
     },
     {
-      "byte_length": 9684,
+      "byte_length": 9707,
       "path": "warhammer40k_core/engine/move_crossing_rule.py",
-      "sha256": "0f71f26b397fdbe835cb6ab74247b54a41ef146f2a93385a2d8e6b2d7628e49a"
+      "sha256": "d9c9efa71371a9070697905f66359ee9696700a27add211f6d47cbb093fb9305"
     },
     {
       "byte_length": 7637,
@@ -13795,9 +13800,9 @@
       "sha256": "2ae8f03fd417ae90518923d5ccf93e7176e876357036d1e72fcd7fca08140a65"
     },
     {
-      "byte_length": 61369,
+      "byte_length": 60387,
       "path": "warhammer40k_core/engine/unit_move_completed_hooks.py",
-      "sha256": "c738725c9a02196f6d8fa8e812f7bdaa6f58a0488a1fc5f35de8b42accbf71af"
+      "sha256": "796808b22153f2e8863ea00d85a484e371603dcc991a5c7b75f916bbe32ec075"
     },
     {
       "byte_length": 4179,
