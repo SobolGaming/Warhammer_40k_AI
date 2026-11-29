@@ -1,7 +1,7 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "3709156d3d80b7f1b0dbea80a34dcf235305a4a7",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:441692a6c0eaed6fe91fc8b9562216fa292a7c7fd96b194e4984e49cf3b770e6",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
   "operation_map_sha256": "6bc693ec43de00c8744978b00a038de17899749378aa8a1976bc359ee65e2bff",
   "changes": {
     "ci/test_shards/durations.json": {
@@ -116,91 +116,101 @@
     },
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
-      "after_sha256": "3c7e881c199fe24556fc547ddccfb7b8e47b0de9455d7e6c7d2907322577f9fa",
+      "after_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
       "owners": {
         "@document": {
           "before": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
-          "after": "3c7e881c199fe24556fc547ddccfb7b8e47b0de9455d7e6c7d2907322577f9fa"
+          "after": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "before_sha256": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
-      "after_sha256": "6125e3e9ee195ca4b84c0adaad5292303ac54ca915f0d1e04d458ab2dae25f03",
+      "after_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
       "owners": {
         "@document": {
           "before": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
-          "after": "6125e3e9ee195ca4b84c0adaad5292303ac54ca915f0d1e04d458ab2dae25f03"
+          "after": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
       "before_sha256": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
-      "after_sha256": "09be2ae9d831e3aba8ffc10345a4adbeb15e7e71dbb0afd4158012bcadddad86",
+      "after_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
       "owners": {
         "@document": {
           "before": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
-          "after": "09be2ae9d831e3aba8ffc10345a4adbeb15e7e71dbb0afd4158012bcadddad86"
+          "after": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "before_sha256": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
-      "after_sha256": "7b751ebf20370e1e1d65878cc76e26b0ebc4e781f0a1e0d115936feb2b5851b6",
+      "after_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
       "owners": {
         "@document": {
           "before": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
-          "after": "7b751ebf20370e1e1d65878cc76e26b0ebc4e781f0a1e0d115936feb2b5851b6"
+          "after": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "before_sha256": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
-      "after_sha256": "3819cfb0ef4e0f85d3ef36e7ebeab11f9358e7ba29d27d4a447a69cca4a0a309",
+      "after_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
       "owners": {
         "@document": {
           "before": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
-          "after": "3819cfb0ef4e0f85d3ef36e7ebeab11f9358e7ba29d27d4a447a69cca4a0a309"
+          "after": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "before_sha256": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
-      "after_sha256": "3ec90efb2b86e47b27ae5fcd561bd1aa2735d6dee849c3176be9f45071c512f1",
+      "after_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
       "owners": {
         "@document": {
           "before": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
-          "after": "3ec90efb2b86e47b27ae5fcd561bd1aa2735d6dee849c3176be9f45071c512f1"
+          "after": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac"
         }
       }
     },
     "contracts/examples/support-profile.json": {
       "before_sha256": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
-      "after_sha256": "f3f1a824c96c865fba8d477dcfafa86624082304a3a252d93043904956d97439",
+      "after_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
       "owners": {
         "@document": {
           "before": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
-          "after": "f3f1a824c96c865fba8d477dcfafa86624082304a3a252d93043904956d97439"
+          "after": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33"
         }
       }
     },
     "contracts/manifest.json": {
       "before_sha256": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
-      "after_sha256": "85fb8b0652974726e412c0cffc4851af45fc7b9bab9f582909c8a5b44371433b",
+      "after_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
       "owners": {
         "@document": {
           "before": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
-          "after": "85fb8b0652974726e412c0cffc4851af45fc7b9bab9f582909c8a5b44371433b"
+          "after": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json": {
       "before_sha256": null,
-      "after_sha256": "b8d2c5420a20f1a61cbc1880b6291abf89ab6b0fef6bd244adaf8e500a0130a2",
+      "after_sha256": "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b8d2c5420a20f1a61cbc1880b6291abf89ab6b0fef6bd244adaf8e500a0130a2"
+          "after": "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814"
+        }
+      }
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "33039bf0df643f0f86e6b0819fbcec9c1ba46ddcec431da84d2b3fdad104340d",
+      "after_sha256": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a",
+      "owners": {
+        "@document": {
+          "before": "33039bf0df643f0f86e6b0819fbcec9c1ba46ddcec431da84d2b3fdad104340d",
+          "after": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a"
         }
       }
     },
@@ -226,41 +236,41 @@
     },
     "docs/performance/current/horrifying-beauty-dice.json": {
       "before_sha256": null,
-      "after_sha256": "7a84c3a99215dda26fad8ddd667998f39308fe4d6a9e63db038ff0f59dbba0b3",
+      "after_sha256": "c0b2e5b4fdb6497c70a8d6d967e06ac4d9e6a8551f87d33f98a23b02b5f0adfc",
       "owners": {
         "@document": {
           "before": null,
-          "after": "7a84c3a99215dda26fad8ddd667998f39308fe4d6a9e63db038ff0f59dbba0b3"
+          "after": "c0b2e5b4fdb6497c70a8d6d967e06ac4d9e6a8551f87d33f98a23b02b5f0adfc"
         }
       }
     },
     "docs/performance/current/horrifying-beauty-movement.json": {
       "before_sha256": null,
-      "after_sha256": "6c342582a5308dd900455305df2ef84fb7f9348c7d2fd82bd741f4a7d6dbfd0d",
+      "after_sha256": "f9d65d432a066fa26a99176c7865c35ef40f7816c5b0a6ef95b1b07953329cc5",
       "owners": {
         "@document": {
           "before": null,
-          "after": "6c342582a5308dd900455305df2ef84fb7f9348c7d2fd82bd741f4a7d6dbfd0d"
+          "after": "f9d65d432a066fa26a99176c7865c35ef40f7816c5b0a6ef95b1b07953329cc5"
         }
       }
     },
     "docs/performance/current/horrifying-beauty-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "f8d2a298fa1174b495c665862c9c17d49d23fdf8865864e18f3e3588b3e50ecb",
+      "after_sha256": "5986097f4779c3ffbad972b097b6e792f4647e8b53d11d2bf3bdfabb54f8bcbb",
       "owners": {
         "@document": {
           "before": null,
-          "after": "f8d2a298fa1174b495c665862c9c17d49d23fdf8865864e18f3e3588b3e50ecb"
+          "after": "5986097f4779c3ffbad972b097b6e792f4647e8b53d11d2bf3bdfabb54f8bcbb"
         }
       }
     },
     "docs/performance/current/horrifying-beauty-shock-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "00e4d966e4d75a9e9678b34f06ac2f1cf1d522e20ac19273edcf298513b4ef04",
+      "after_sha256": "92cfcf76156beefbbf0842726c983093d8de76ce827bfa295d2d653a9633477e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "00e4d966e4d75a9e9678b34f06ac2f1cf1d522e20ac19273edcf298513b4ef04"
+          "after": "92cfcf76156beefbbf0842726c983093d8de76ce827bfa295d2d653a9633477e"
         }
       }
     },
@@ -306,11 +316,11 @@
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "before_sha256": null,
-      "after_sha256": "9ffb56de3db8b208f0d062a7cc0f6a6cf74944b0e72d6093badc37f1b7e5c157",
+      "after_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
       "owners": {
         "@module": {
           "before": null,
-          "after": "2fa5c10a20cdb74ddcad9c5c0b58d76cf898100b2e500b692b99b4f1c593d430"
+          "after": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6"
         },
         "HorrifyingBeautyAdmission": {
           "before": null,
@@ -336,11 +346,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
-      "after_sha256": "e1b71f9c20bd25d4cdbed2b2066ab8a68072fd58c4b4e9b121eb5689284e3013",
+      "after_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
       "owners": {
         "@document": {
           "before": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
-          "after": "e1b71f9c20bd25d4cdbed2b2066ab8a68072fd58c4b4e9b121eb5689284e3013"
+          "after": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d"
         }
       }
     },
@@ -556,29 +566,29 @@
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/daemonettes-horrifying-beauty.json": {
       "before_sha256": null,
-      "after_sha256": "1d3f15397842001b9f6f827c304e3e7712c4fcb84fc1c91dd1c84494ca90703c",
+      "after_sha256": "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1d3f15397842001b9f6f827c304e3e7712c4fcb84fc1c91dd1c84494ca90703c"
+          "after": "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c"
         }
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/daemonettes_horrifying_beauty.py": {
       "before_sha256": null,
-      "after_sha256": "06d14f76c4493398d4171d9c864f1e7fb1e1fb7a62134186f637e1c2f1397f57",
+      "after_sha256": "ed2a724fae75b12bcc8bca40d4f7ab6151d6eb454a83af560b2fecd4f0141e1c",
       "owners": {
         "@module": {
           "before": null,
-          "after": "fd79f1fc09be52653061c70c677a2cb3ff615faabd7bdafb9c1232dc26a9d5b4"
+          "after": "d359df78c7809eba52199827b3bf10e72b998e174e4d98b8c5f4bdc8fcde96b1"
         },
-        "_source_text": {
+        "_reviewed_source": {
           "before": null,
-          "after": "7900c5d07637384ff67b57bb95c55403d637680869ddd01aad2fccda90a0aebe"
+          "after": "4f977dfcaeea4f20d04c869342dd626ab21c66928cfd3b1c6e7fca1a845b27f9"
         },
         "reviewed_ability": {
           "before": null,
-          "after": "945b821b525cd639644ba7c3a43ca780c3712a7b7044d3d717c4e9595d09d7e3"
+          "after": "bfea1c431424bc5a1f0bd363b7d60ba1b86b591a6148d65a5f1f06a61b32cd46"
         }
       }
     },
@@ -589,6 +599,24 @@
         "@module": {
           "before": "b9929c6642a7dafe64fed900b528e80347328225100479eb2c20e7922292f975",
           "after": "cd93b03d4b900b8a6d83ae0c10c13df8ead18cc434f7b86a08900328635cf6bb"
+        }
+      }
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "before_sha256": "7ecaa3ff7a875b4dde3c6659350fd4e5f745ff6bbae6563e9ad4fd6ce2ecab6f",
+      "after_sha256": "55ef48ead16f14bfd8a2507823143f8e11c94918d00a765485b588ed02fa4eb3",
+      "owners": {
+        "@module": {
+          "before": "e66e86d6bd61d0da60889463243e8187252603138fd27ec6e77105317224c7c5",
+          "after": "e38253eab94ebf8bbfbd2b0d8873bfd634bf2ee7494898471b8be28e246de14c"
+        },
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "before": "664e550eb2ccbf2cfc861b2e856718e064778f72a78b625e7f0b966f35ebb810",
+          "after": "541f66bd37a64bea7b4602a1f8e2b229fa66a65ba95c1e3979057eff486dceca"
+        },
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "before": "8dcce2341b241e4b00d951c555e4797072e68af1f648215778695d6a0d14a4c1",
+          "after": "448a77280fcb267caa1fdf482bc31fc428a80d08ef8b632b761f0e0bb3595bc1"
         }
       }
     },
@@ -847,6 +875,14 @@
       "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
       "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
       "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -1109,6 +1145,28 @@
       "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
       "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
       "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate the reviewed Counter-offensive dependency and isolate the Exalted and Horrifying Beauty stages in the Fortification receipt proof.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "This assertion and fixture repair retains the prior closed manifests, tests both positive and corrupt inputs, and leaves runtime sequencing and casualty policy intact."
     },
     "tests/code_quality/test_ws12_generated_data_artifacts.py": {
       "category": "governance",
