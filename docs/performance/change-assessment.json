@@ -1,1208 +1,343 @@
 {
-  "base": "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95",
+  "policy": "rules-engine-performance-v3",
+  "base": "1c35cc845ec5c4a03482846fa8c455fca5b0e973",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5",
+  "operation_map_sha256": "b5c33d2539e8580d7f9cd3ad689eecbf4bf32b99d275c766cb39b28c9f7cdf6b",
   "changes": {
-    ".github/workflows/ci.yml": {
-      "after_sha256": "abaaeff8b12f1e013454fb5701c611636cf69ba1d6f81dc7d34ca0f806fc11f6",
-      "before_sha256": "ed2fe4d86b99b13ec15facccf34e437c25c4473e0f4d992746c556bbcb916c12",
+    "docs/AI_POLICY_INTERFACE.md": {
+      "before_sha256": "fb9148420237f841eca5a1765747870e31e5c767cbe5ed3f508879c9a0edf020",
+      "after_sha256": "d1cf66d3d30f9e778185048733f7955f4112f97a9b9a07e4df2f2d7e5316c9ad",
       "owners": {
         "@document": {
-          "after": "abaaeff8b12f1e013454fb5701c611636cf69ba1d6f81dc7d34ca0f806fc11f6",
-          "before": "ed2fe4d86b99b13ec15facccf34e437c25c4473e0f4d992746c556bbcb916c12"
-        }
-      }
-    },
-    "ci/test_shards/durations.json": {
-      "after_sha256": "0266128a0683b4cc478921bf8cfa5cc0266f73c330a5ae007eedfc8567f5f1a3",
-      "before_sha256": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff",
-      "owners": {
-        "@document": {
-          "after": "0266128a0683b4cc478921bf8cfa5cc0266f73c330a5ae007eedfc8567f5f1a3",
-          "before": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff"
-        }
-      }
-    },
-    "ci/test_shards/shard-1.txt": {
-      "after_sha256": "d334a65f61bf7fd28ef1dcff4b1f77df756c84ec17ff6902d2c57477bb55f6b8",
-      "before_sha256": "d627afbb2092b1f19c7c8b6d61f1882318a3e72c3849c27a36af0011a4548e63",
-      "owners": {
-        "@document": {
-          "after": "d334a65f61bf7fd28ef1dcff4b1f77df756c84ec17ff6902d2c57477bb55f6b8",
-          "before": "d627afbb2092b1f19c7c8b6d61f1882318a3e72c3849c27a36af0011a4548e63"
-        }
-      }
-    },
-    "ci/test_shards/shard-10.txt": {
-      "after_sha256": "d81260113b9ce508c60a993a7bdea1c16a95932d4d6e76fd0aaaaefc6f36d18e",
-      "before_sha256": "df78475d9a14fa535e993f449ba9d8e9c0fd2fe94231e4ba02f9ce391d27d7dd",
-      "owners": {
-        "@document": {
-          "after": "d81260113b9ce508c60a993a7bdea1c16a95932d4d6e76fd0aaaaefc6f36d18e",
-          "before": "df78475d9a14fa535e993f449ba9d8e9c0fd2fe94231e4ba02f9ce391d27d7dd"
-        }
-      }
-    },
-    "ci/test_shards/shard-11.txt": {
-      "after_sha256": "1906089d691b63cd61be5a2fdd5f2209697a08055773e8b126486ffcf36c1d24",
-      "before_sha256": "4de859b52c4c868d5b80db497331c6bdc22ecd2f48f0aaaa9885abf7bed8460c",
-      "owners": {
-        "@document": {
-          "after": "1906089d691b63cd61be5a2fdd5f2209697a08055773e8b126486ffcf36c1d24",
-          "before": "4de859b52c4c868d5b80db497331c6bdc22ecd2f48f0aaaa9885abf7bed8460c"
-        }
-      }
-    },
-    "ci/test_shards/shard-12.txt": {
-      "after_sha256": "bd5ccad4b8bed8b6ca23efa70a8e0c0d64fc1892508d7c564135fe8cd91b0c0f",
-      "before_sha256": "d0b9d9f69b2655c67be6928217df82693f44bde7154fe6b99d6c6f82872064cd",
-      "owners": {
-        "@document": {
-          "after": "bd5ccad4b8bed8b6ca23efa70a8e0c0d64fc1892508d7c564135fe8cd91b0c0f",
-          "before": "d0b9d9f69b2655c67be6928217df82693f44bde7154fe6b99d6c6f82872064cd"
-        }
-      }
-    },
-    "ci/test_shards/shard-2.txt": {
-      "after_sha256": "068148a35d472ec8b0c734af529fb38efccad8e0a1d1e5a4dbfb1222a3088ca5",
-      "before_sha256": "9d3a2a77552298a65070962921450ca31ad3aa55ca59ac83b151f183caf4bc5a",
-      "owners": {
-        "@document": {
-          "after": "068148a35d472ec8b0c734af529fb38efccad8e0a1d1e5a4dbfb1222a3088ca5",
-          "before": "9d3a2a77552298a65070962921450ca31ad3aa55ca59ac83b151f183caf4bc5a"
-        }
-      }
-    },
-    "ci/test_shards/shard-4.txt": {
-      "after_sha256": "4f9c0b2329199a0375de0bc3445102a011533eb8066bc4af38acfb9f6f0dd106",
-      "before_sha256": "514112ac48b210a8559e0a20fd3b4a5cb5767607be96c5392d3aca26420d598f",
-      "owners": {
-        "@document": {
-          "after": "4f9c0b2329199a0375de0bc3445102a011533eb8066bc4af38acfb9f6f0dd106",
-          "before": "514112ac48b210a8559e0a20fd3b4a5cb5767607be96c5392d3aca26420d598f"
-        }
-      }
-    },
-    "ci/test_shards/shard-5.txt": {
-      "after_sha256": "5c1bce8aa98d1c5463fd8cc19abb764f23c05f0c3b2419cd785455b07c4ec813",
-      "before_sha256": "a48cf146580fb697d06ee1bfd23b793e8edc28af7a19967b3d1c7e5a64952cc3",
-      "owners": {
-        "@document": {
-          "after": "5c1bce8aa98d1c5463fd8cc19abb764f23c05f0c3b2419cd785455b07c4ec813",
-          "before": "a48cf146580fb697d06ee1bfd23b793e8edc28af7a19967b3d1c7e5a64952cc3"
-        }
-      }
-    },
-    "ci/test_shards/shard-6.txt": {
-      "after_sha256": "61744e28d8cc82c0fe9cdddf312c1317c86c5264251c00dbcc42be0340a23ee6",
-      "before_sha256": "65d75d31ba9fb8fe3647b00f9c6b0a4c6c41e9003eb03e1975f7daeece3af3ca",
-      "owners": {
-        "@document": {
-          "after": "61744e28d8cc82c0fe9cdddf312c1317c86c5264251c00dbcc42be0340a23ee6",
-          "before": "65d75d31ba9fb8fe3647b00f9c6b0a4c6c41e9003eb03e1975f7daeece3af3ca"
-        }
-      }
-    },
-    "ci/test_shards/shard-7.txt": {
-      "after_sha256": "116290e8f559bb06ec4c41e65a09a1a42da03deecbab705c7f5e98264c1f3490",
-      "before_sha256": "75d80afab456207590a14d9f9345402ae9d81745b91f7d9d714c40d1c4bb3250",
-      "owners": {
-        "@document": {
-          "after": "116290e8f559bb06ec4c41e65a09a1a42da03deecbab705c7f5e98264c1f3490",
-          "before": "75d80afab456207590a14d9f9345402ae9d81745b91f7d9d714c40d1c4bb3250"
-        }
-      }
-    },
-    "ci/test_shards/shard-8.txt": {
-      "after_sha256": "fdb38dbf8772c424ad1118f7a9e1e61aa0511cdb3312ec79e0dd9c9604a37b7f",
-      "before_sha256": "fe7309f67dd66d42084a3fff0f40f5919ee70542ad77ef253987c2307812baf1",
-      "owners": {
-        "@document": {
-          "after": "fdb38dbf8772c424ad1118f7a9e1e61aa0511cdb3312ec79e0dd9c9604a37b7f",
-          "before": "fe7309f67dd66d42084a3fff0f40f5919ee70542ad77ef253987c2307812baf1"
-        }
-      }
-    },
-    "ci/test_shards/shard-9.txt": {
-      "after_sha256": "a56995fd07b798f3f359c5d3d92e8cb79c12f51bd146145ed1667c003903f078",
-      "before_sha256": "7f3cea18487a6dfd1d141add651d891922e9bd69b7b73ae0af831c20b84276a5",
-      "owners": {
-        "@document": {
-          "after": "a56995fd07b798f3f359c5d3d92e8cb79c12f51bd146145ed1667c003903f078",
-          "before": "7f3cea18487a6dfd1d141add651d891922e9bd69b7b73ae0af831c20b84276a5"
-        }
-      }
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
-      "before_sha256": "368c69c93723acd7820573cca2cf208fbe8a89419bbf48e9222b80b2a5745d86",
-      "owners": {
-        "@document": {
-          "after": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
-          "before": "368c69c93723acd7820573cca2cf208fbe8a89419bbf48e9222b80b2a5745d86"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
-      "before_sha256": "7a650bc02b8964b54188ff70b2d805403d41799ba1e28cf1ac372c36a1e36d1b",
-      "owners": {
-        "@document": {
-          "after": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
-          "before": "7a650bc02b8964b54188ff70b2d805403d41799ba1e28cf1ac372c36a1e36d1b"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
-      "before_sha256": "efd94887ab98591e7668b709db85f1c2e955a151d8c7c351c0a27fdd309fccfa",
-      "owners": {
-        "@document": {
-          "after": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
-          "before": "efd94887ab98591e7668b709db85f1c2e955a151d8c7c351c0a27fdd309fccfa"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
-      "before_sha256": "6fb078a168f0b9052ccc831fa6431a465268212fc23626a6c9ce745193676a0b",
-      "owners": {
-        "@document": {
-          "after": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
-          "before": "6fb078a168f0b9052ccc831fa6431a465268212fc23626a6c9ce745193676a0b"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
-      "before_sha256": "789c53e81d9ca45daf21782b2590b71955e77fa811846b902c602039ef2f3db6",
-      "owners": {
-        "@document": {
-          "after": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
-          "before": "789c53e81d9ca45daf21782b2590b71955e77fa811846b902c602039ef2f3db6"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
-      "before_sha256": "1116d905705007a008133cd705b89ae47c92e5afbc486b95f4667ee7a334624c",
-      "owners": {
-        "@document": {
-          "after": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
-          "before": "1116d905705007a008133cd705b89ae47c92e5afbc486b95f4667ee7a334624c"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "after_sha256": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
-      "before_sha256": "f1a49c912926fdbed9dd2d5ff87fb18f88d59215d3bebb30d5e53d05a0d65cc4",
-      "owners": {
-        "@document": {
-          "after": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
-          "before": "f1a49c912926fdbed9dd2d5ff87fb18f88d59215d3bebb30d5e53d05a0d65cc4"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "after_sha256": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
-      "before_sha256": "be0667c7ea831b3e548bbb04be22a0b212b54a8abe7b9d0e2b1f752cabafa99e",
-      "owners": {
-        "@document": {
-          "after": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
-          "before": "be0667c7ea831b3e548bbb04be22a0b212b54a8abe7b9d0e2b1f752cabafa99e"
-        }
-      }
-    },
-    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3",
-      "before_sha256": "cbe173118ae5dc274067730983f8febd935c08dc8a93476caf99fba436c404b7",
-      "owners": {
-        "@document": {
-          "after": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3",
-          "before": "cbe173118ae5dc274067730983f8febd935c08dc8a93476caf99fba436c404b7"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json": {
-      "after_sha256": "b022681779508a879b3e012e384222cbe6a52aa25464a135d9dec86b1ca3b8d0",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "b022681779508a879b3e012e384222cbe6a52aa25464a135d9dec86b1ca3b8d0",
-          "before": null
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json": {
-      "after_sha256": "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070",
-          "before": null
-        }
-      }
-    },
-    "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": {
-      "after_sha256": "83b8318e7c40161bdd77d96f5bed58681d78e7cf0efdde0ceaef9ed02fba42e4",
-      "before_sha256": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9",
-      "owners": {
-        "@document": {
-          "after": "83b8318e7c40161bdd77d96f5bed58681d78e7cf0efdde0ceaef9ed02fba42e4",
-          "before": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9"
+          "before": "fb9148420237f841eca5a1765747870e31e5c767cbe5ed3f508879c9a0edf020",
+          "after": "d1cf66d3d30f9e778185048733f7955f4112f97a9b9a07e4df2f2d7e5316c9ad"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b8308c3aae9712375aeb01a67e1fdfa6bb32f837d5664bbda3a4fecfdd0b9161",
-      "before_sha256": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd",
+      "before_sha256": "b8308c3aae9712375aeb01a67e1fdfa6bb32f837d5664bbda3a4fecfdd0b9161",
+      "after_sha256": "791a0bfb205e3efe3aaf0d42772cb05884bed712cb76501bc1b35f1cc814081e",
       "owners": {
         "@document": {
-          "after": "b8308c3aae9712375aeb01a67e1fdfa6bb32f837d5664bbda3a4fecfdd0b9161",
-          "before": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd"
+          "before": "b8308c3aae9712375aeb01a67e1fdfa6bb32f837d5664bbda3a4fecfdd0b9161",
+          "after": "791a0bfb205e3efe3aaf0d42772cb05884bed712cb76501bc1b35f1cc814081e"
         }
       }
     },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "019aeb4c97207c08c7db7d93992e143312cb30458988463d9e421f863c9e590e",
-      "before_sha256": "38ee1daef9a6929948ef9d102d6b3b6adbd1207819986c076e735e20cd28e1b9",
-      "owners": {
-        "_monster_mash_addition": {
-          "after": "5c41cf44f36a45f93c95dc56ab027a6297ed98997bd92863ba436c89e2a34368",
-          "before": "836fc152ce07dcf0672d8021f1d2e03083556436f4c2cd944d94ffc74314212a"
-        },
-        "_retained_source": {
-          "after": "668be37737e23921457c830c45b1126324a9aa5eb10644988adfe20734ad4261",
-          "before": "f80603cf10cd14b94c578ac81b04c6960422c74da5e58c806cf915d8af9482d5"
-        },
-        "exact_movement_test_transition": {
-          "after": "ff30917932837f4adde153c8d679ff48e4049da5546d734bd089018fb6bb549c",
-          "before": "83002f98cdaf8f94fbdb215c2e012af6a5a6f04cc50eb32add1f34ce2a090f5e"
-        },
-        "move_crossing_source_successors": {
-          "after": "ed2f76b5fa241dead7aebe1cc06118e4dea2d109c5022d416021361a9e284bbc",
-          "before": "7e0b80e9389fcc0d4281857b9863599173f005c838f4dbf5abb6bbc993c474df"
-        }
-      }
-    },
-    "scripts/exalted_flamer_test_admission.py": {
-      "after_sha256": "e2c10b2979d5160773db32038131330b686b90be73fa0f9da023d451f4123d08",
-      "before_sha256": "f7b011cf0097bdbf515992064266cdf91fa360ebdc77f02bf2e0b5c37005e462",
-      "owners": {
-        "exalted_flamer_receipt": {
-          "after": "35f3574c3c52ae655fba882712fe7774d4033ae51db88ad18868cde0bac64813",
-          "before": "5208985b2711914267a388c99b42a2bcb4d1a2380ac25b7045ff97a2cddacc44"
-        }
-      }
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "974e7f0c57f69c73b89c42e869f8ef21aecdb2a9cc5f58484455811f8a074f06",
-      "before_sha256": "42ad08b3a63927ca704f253e218bdb6c002bd4d1c6168ba6d72f33bda1bb7e2a",
-      "owners": {
-        "fortification_test_addition": {
-          "after": "07c800146b2b8bcc237c520c6448eb326b61c8b875e002d43d918d52b959f0d4",
-          "before": "d32fde86b634427a737e620f8ff5d7484d78d9d2cedea9a4402cb04f2e80bffc"
-        }
-      }
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "e7d11d4f4bb6b57bc830cf17a079d037eec606b2d4a332c87e1034884a2c994a",
-      "before_sha256": "d1590a978d33c8b22b4ad7ea888e3b0e83a87baf7665f09dab2d6949c8881558",
-      "owners": {
-        "@module": {
-          "after": "5445da19e2a0458204a3b91792823c1b550cebbdd5bae68a5bf4a46a4c7a69b8",
-          "before": "73d461083f10702e88f8dca39162f384824bd879bed793f74c18625e2b4155c5"
-        },
-        "_load_admission": {
-          "after": "f12319c149657b9d3c3a47635f34905e532e18f0fe58449d217ab6bd51dd8617",
-          "before": "5d811b741093f70bf5f1f85db7138628f6f01955fe14582850171c9a698c67a6"
-        },
-        "dark_master_admission": {
-          "after": "2494eb466d61e539f27e353d69cfe54ec05faa13e78762a7b2279079b604c6ed",
-          "before": null
-        },
-        "dark_master_behavior_test_successors": {
-          "after": "63e31192605482430590b6b2940cd1bc6b43220a57eaafa039fc630ec323aec9",
-          "before": null
-        },
-        "disease_of_mirth_admission": {
-          "after": "6aaf1c7fbe5fccc82c388569d7e7376a890704846261b19006f16c1ee1c1e8f8",
-          "before": "37f29d632bb35c7ce4d99ccafe2791781319d480609008557e416a12c0712082"
-        }
-      }
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
-      "before_sha256": "943fcedacd643f3a7c2060a4ece962282b9e2838d73c33688669f26aaa8e99ae",
-      "owners": {
-        "@document": {
-          "after": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
-          "before": "943fcedacd643f3a7c2060a4ece962282b9e2838d73c33688669f26aaa8e99ae"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/__init__.py": {
-      "after_sha256": "f248b92ae27092974f467c2e6c9e8bfb66fd941702eeacd08af2cccee5cfaf5d",
-      "before_sha256": "d81e9614226a7cf7a2aa66764bb6bdfa0668cdc5d625a1b099cf3cae8e166f1f",
-      "owners": {
-        "@module": {
-          "after": "ee3dfcdcbcf19f324b054d576cbdcad657c998a39808d3bab3681828da403602",
-          "before": "b485a368a74674b75b53a7473628d67ce76c32f255abf0a3bb428e265c116f54"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/artifacts/catalog.json": {
-      "after_sha256": "ec744189aa3220b18109a8762499ab23dfbfa0dffa0376d8a88c9a34359b1d10",
-      "before_sha256": "d174bea9f2adb2a0d9b319fa3cfe0a0f43ef2157161df78b59ec90e3fc5bc8b2",
-      "owners": {
-        "@document": {
-          "after": "ec744189aa3220b18109a8762499ab23dfbfa0dffa0376d8a88c9a34359b1d10",
-          "before": "d174bea9f2adb2a0d9b319fa3cfe0a0f43ef2157161df78b59ec90e3fc5bc8b2"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/__init__.py": {
-      "after_sha256": "a4b111463b8bad35076a86db04faec74b98919d198128f0df45bb32469423927",
-      "before_sha256": "3c5efadf49b02933d92dac30045ce7113d83a3ffc0f5f99370b474af6a6bf67f",
-      "owners": {
-        "@module": {
-          "after": "a935ce357fbf7d4e57b83689cb5c107f2dd4846043a53136249f5a70beda8f7a",
-          "before": "83e7e4e0739817bd257774c4337546adbff3abdc7d061118aaf49c15bb556aba"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/artifacts/catalog.json": {
-      "after_sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3",
-      "before_sha256": "b9ad28049e5de7731bc5b47f762e903bc70e121890eda011ad149b03a877b346",
-      "owners": {
-        "@document": {
-          "after": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3",
-          "before": "b9ad28049e5de7731bc5b47f762e903bc70e121890eda011ad149b03a877b346"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/__init__.py": {
-      "after_sha256": "cf1a5c819ce73b4383faa9b243bf20eb17c3515f9df7e2208ac451c1e51e02ec",
-      "before_sha256": "a3bf70c7980adb004488e1e085b70ef8e25548d0a3a228819693c46b8ebb547d",
-      "owners": {
-        "@module": {
-          "after": "f4ef23d00e3a0d184eb7f898fb36ea48a9c318cfc19aac2aee6ca3595eb9b439",
-          "before": "a72a1e65dd81ee714b659d8586d9f600f103faaf4dd3cf00cffbd5bab798e401"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/catalog.json": {
-      "after_sha256": "c11f736d2aeafc9ca98d2d84bc64334b3c0d92b3f1b434df6122cfd7ae007e90",
-      "before_sha256": "a990509b4ec88a69909aa673c12a40b54322d67730484539f5d22f1e27f0ae64",
-      "owners": {
-        "@document": {
-          "after": "c11f736d2aeafc9ca98d2d84bc64334b3c0d92b3f1b434df6122cfd7ae007e90",
-          "before": "a990509b4ec88a69909aa673c12a40b54322d67730484539f5d22f1e27f0ae64"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
-      "after_sha256": "b6f74d35f3f1ee33536447724b38fc77022dbba7e78ab1e68e0b6c4b1f00fc2e",
-      "before_sha256": "fe672f27d117c6c1a37291d23ea54562cfdfea75ebf39500698495c19b62fa5f",
-      "owners": {
-        "@module": {
-          "after": "c6f3aebe88722996cf7ff94e7838c02f6e685af87378e84f8a6ed4bd25691023",
-          "before": "e6a79ac4df927188b2ac157adfcfafd59bf46a4f63051abf315a76d3bf3cac21"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
-      "after_sha256": "c15889e99f8216a9750c6f1274fb4fe065c78156747bab80869067f2b00aac8a",
-      "before_sha256": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea",
-      "owners": {
-        "@document": {
-          "after": "c15889e99f8216a9750c6f1274fb4fe065c78156747bab80869067f2b00aac8a",
-          "before": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/__init__.py": {
-      "after_sha256": "139c9855a1d74c34b361ee4da68bcce8d5f7448ed4b7f988a178c7bd56bf99b3",
-      "before_sha256": "ef04368c53335348fac107346216cd947da61b1379fc37c0e67a9126be091512",
-      "owners": {
-        "@module": {
-          "after": "9d139168aed27b11a20329b2edd024eac36b8bc63a15a9dbc43557e9735ac631",
-          "before": "be3ad1b9f856d6d0275f58fce5b5edacdf4e088e2e01ad7297bf29e16938ddc7"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/_current_source.py": {
-      "after_sha256": "20ff247fc92df8a4679eb4f0c4ee451c66ee35c9a2feec36a8004c795b740f4c",
-      "before_sha256": "b5e2c23d47fcff6f53218ca2c0ecc909ebe4b04182a88d68c5b1ee1455471daf",
-      "owners": {
-        "@module": {
-          "after": "e1a988410b6af777eaa1571800c5f32519f23e6e787c16c3fcb2d1d13a4e4444",
-          "before": "882c511bd8783e2cb923238b6813aab7a95351832ac26fc155fafd680a9edd29"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/catalog.json": {
-      "after_sha256": "ab25275a4a5fe8b4080d494c3876585ab2d5a69935974e0e29a4f202e978cc5e",
-      "before_sha256": "a4e6feda2e1d63de52ba253d1cc59b7b4cef1c90e4ff83cca3e99c80704a2fcb",
-      "owners": {
-        "@document": {
-          "after": "ab25275a4a5fe8b4080d494c3876585ab2d5a69935974e0e29a4f202e978cc5e",
-          "before": "a4e6feda2e1d63de52ba253d1cc59b7b4cef1c90e4ff83cca3e99c80704a2fcb"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/deadly-demise-current-source.json": {
-      "after_sha256": "168e743ee302908566c93e5bf1b33c21384128c8734e676710700d8a8aff9c31",
-      "before_sha256": "b54d283b513d2cc4f7d032e26cec33ee5a551e573896d9ca1631062ab7bb10b1",
-      "owners": {
-        "@document": {
-          "after": "168e743ee302908566c93e5bf1b33c21384128c8734e676710700d8a8aff9c31",
-          "before": "b54d283b513d2cc4f7d032e26cec33ee5a551e573896d9ca1631062ab7bb10b1"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/official-pdf-reconciliation.json": {
-      "after_sha256": "a43305b5615392ed44a4583d485e4d255c9033c3d6d6346e48b6e341e623adcc",
-      "before_sha256": "689e0fb01ac80e2854edcc4c077ecd37aa3f5a470a6dc3e15480b00bc7e96db5",
-      "owners": {
-        "@document": {
-          "after": "a43305b5615392ed44a4583d485e4d255c9033c3d6d6346e48b6e341e623adcc",
-          "before": "689e0fb01ac80e2854edcc4c077ecd37aa3f5a470a6dc3e15480b00bc7e96db5"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py": {
-      "after_sha256": "6046cdbe4a0fb62fab4c0437fe6e61c8e4b2850388741c837d7e397388fce6eb",
-      "before_sha256": "1f3c37df09b66da12559072a81886943d80f5790a9b3e37e1cf6fe2d264086ea",
-      "owners": {
-        "@module": {
-          "after": "27d0d08a0eff1ddd8b535ea446f59c833cc2df9e4fc5165da9ec702fda681cf7",
-          "before": "4e764fe5fe27b60964f6c3baf3ce64be973c0ae59e01353870467df16388d700"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py": {
-      "after_sha256": "bd0a42ba31c682d05fde8a957351be89482412d229e3bdc58edd4fff026bedb2",
-      "before_sha256": "8333fd06771bc8e18825e035896557a05dc779f942e60c39e74a37ed66f57bf8",
-      "owners": {
-        "@module": {
-          "after": "82071a74742f78d71b6b93a140647f7b2e8b626cd726f3dcbb2a7878bbd4a8f9",
-          "before": "2a614d2b762e6a438f0ba79cee333e3e5275a37da4fc148fbe86f2282d9c170d"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json": {
-      "after_sha256": "2b10323b65ed40491cab85d683231067c8b4a11143935434e461ad96bbbf8c8d",
-      "before_sha256": "deb8e9ee3e4e4ffa65c5b7e6a023b04fcdbb8a2ffb1a68bbf38a7e547734aa2e",
-      "owners": {
-        "@document": {
-          "after": "2b10323b65ed40491cab85d683231067c8b4a11143935434e461ad96bbbf8c8d",
-          "before": "deb8e9ee3e4e4ffa65c5b7e6a023b04fcdbb8a2ffb1a68bbf38a7e547734aa2e"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json": {
-      "after_sha256": "88c13681dc18d74461e453f504a81240e4404d269b3b8671841fd96d5af3af91",
-      "before_sha256": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96",
-      "owners": {
-        "@document": {
-          "after": "88c13681dc18d74461e453f504a81240e4404d269b3b8671841fd96d5af3af91",
-          "before": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96"
-        }
-      }
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "b7abfd428862d3008561c45eea28b323ac0e5711f69a411fcb305b7083a9dd80",
-      "before_sha256": "d6ff8f2be058bf535ddd71255a992880fd426216056a37f9d91c8e8ea7f91623",
-      "owners": {
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "after": "070b8dd7e0b46eef22cbdeee7d9e734facf7bf60e2e9e5622f8e1dcb707e78ac",
-          "before": "dcfd2933d8f5da2ef750150e2d53cb62c20391d7ec69d67c727a2d0356faf3af"
-        }
-      }
-    },
-    "tests/code_quality/test_later_ir_icon_source.py": {
-      "after_sha256": "1a583209470fc8d924c19f818d8a4f46273801d6968a411ecaedff78c8046c89",
-      "before_sha256": "d681e2c789387591befc8d3376acf5bbfa04911b598bc125c711997a2c866264",
-      "owners": {
-        "test_later_ir_only_two_icon_fight_owners_change": {
-          "after": "1bcf62c953ca66352b1ca11d727629b84076289b1bab0aa29eb6a3b5db4a19db",
-          "before": "c41989f09288e3e60fe85339631ae75555e99b5ef32b3fa463be2146201eb3a5"
-        }
-      }
-    },
-    "tests/code_quality/test_order123_datasheet_identity.py": {
-      "after_sha256": "1eee35edd6cb8559087c14101a7a523aeb99182e167c90e1ffd8c6efb90147e1",
-      "before_sha256": "2be670c6ff38437d70f860d8578aa9e5326fa2f7da9b9b32d83574a3da39721b",
-      "owners": {
-        "@module": {
-          "after": "68698288fa6ff5b234e5da862f490f3405d1324b7edffdfbb8602b5d948e0f1c",
-          "before": "90509aeb468b865e00b350531010f1dfd67cd61d7e8b28e2f3f9b51c11229412"
-        },
-        "_assert_official_catalog_history": {
-          "after": "516c2e43dbdfa8a00507b897be989a8e1154d0faf67bb0c0a1d27e369491536e",
-          "before": "bbeca2372acc92dc7cb33c3f6239c3f01d553cd40208afd3af391c454698696f"
-        },
-        "_historical_artifact_bytes": {
-          "after": "ef40f5690741fefc9b6929aecc918519818c91b9c60e0916527bcbd05f256e3b",
-          "before": null
-        },
-        "_historical_catalog_bytes": {
-          "after": null,
-          "before": "8021e4c4e15106799c37734349bf03bf82b976e512b668374b43223630ed354d"
-        },
-        "test_name_keyword_permission_preserves_exact_source_and_official_admission": {
-          "after": "96f25f7f4b398c31409ebacd836035b4e05ae434d4201420efbbab9220b1e664",
-          "before": "2eb3dfef6583efe2460a3ed5c82255f292eea46fd4ccb914a42ce8493dc5c237"
-        },
-        "test_official_catalog_history_requires_admitted_current_catalog": {
-          "after": "9bf7cadf360295d141cfeac9816ffc30c11a9a784cd443487fa3b40487d4a954",
-          "before": "b786e86dfd819d20a999cbd6d04eca8c9999360af589518079f3179f8ebd9135"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_dark_master.py": {
-      "after_sha256": "7a962d08863d70a369bfda2d64f4fc98fc3f5b6bb65560b41241a6e3bc9b6f5a",
+    "scripts/stage4_matched_scoring.py": {
       "before_sha256": null,
+      "after_sha256": "f274234ce1784a5f6373e14c12eb61a232ebf710d422654025ee8cb3ef3a21d3",
       "owners": {
         "@module": {
-          "after": "4c4b9b4a52bcf7a546da0e66e41494d3bee74826b3abb65de402a9b2b841ce43",
-          "before": null
+          "before": null,
+          "after": "5f4b66b76f1612e4649321e4ee86fbf2b6168f83b0eb65236a1dc652b4b51d31"
         },
-        "dark_master_definitions": {
-          "after": "80664403510a5b4ad18f53c60d6e054f5122fffdb74c019925735fc599fccbca",
-          "before": null
+        "_A2PrimarySnapshot": {
+          "before": null,
+          "after": "852d22cf6126aacd7cb8e37dd25d2d43cb25d4296374c988217f68cce10086c2"
         },
-        "test_fight_dark_master_applies_terror_to_enemy": {
-          "after": "6778803170acb53bcda48eb32e788759539bcaa3074e1f9cec21770ea4f2bfb4",
-          "before": null
+        "_boundary_margin_gain": {
+          "before": null,
+          "after": "ac400502541dbe452182cd432819ec9aaf5d51ae6103ebade48d8a106e09a13d"
+        },
+        "_continue_arm": {
+          "before": null,
+          "after": "7d3ab91fa5ab6ae19449fa700a9aa07a72069f9ac65e8dc0cffb8ff89165ca05"
+        },
+        "_continue_to_a2_primary": {
+          "before": null,
+          "after": "ff41ec1aa4157e7b42c67350b7ce2fc892ab6e1620fda757d87dc8ce802a1d08"
+        },
+        "_observe_a2_primary": {
+          "before": null,
+          "after": "5981085be66e56d8b9076191d31e7280179e2613ff1449e636169bfb3c8d6d70"
+        },
+        "_resolved_primary_boundary": {
+          "before": null,
+          "after": "86c3eb772cd1d36c89f0a55554485d19c158e1d64ad4233bb9a0e76cbe528e00"
+        },
+        "run_pair": {
+          "before": null,
+          "after": "beb3bac80a96ffee0b5508b0f0c922e2cd4bc8d46245a8c538edcf931509a617"
         }
       }
     },
-    "tests/infrastructure/adapters/test_charge_cp_policy.py": {
-      "after_sha256": "ce0883b013cbb6fe19587e940f75716424f568f55eb37a2b19864ad8dee78098",
-      "before_sha256": "56a3fde80febd0872595480d3bec8113cbcb83920d3d6233cbd87f725fe2800d",
-      "owners": {
-        "test_late_onslaught_rejects_charge_plan_from_different_position": {
-          "after": "cd984b6782e652ac97debf0647f4b5dcc46cbbd01a02cae04fb2cd3f8845bf15",
-          "before": "ac574a2a29a31c82da0bb8cef565711b3b0d9a930f80d36a3c668cb9508facbe"
-        }
-      }
-    },
-    "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py": {
-      "after_sha256": "8dc54dbbccd003dae37cacf09fe42776b245b7205ad3dcf35513e419c13ef805",
-      "before_sha256": "28a1d4a81737ea622f83396e97b80ac178d208cacceede03f3d9052c9abf7a8b",
+    "scripts/stage4_matched_scoring_checks.py": {
+      "before_sha256": null,
+      "after_sha256": "273dec9006d8658e58b00391617786583d20fb4fffa228bfdb069dd90d07d41a",
       "owners": {
         "@module": {
-          "after": "a50b7c1f985f400657e1d4f8e5044dd51923f6eb89c0953ee92dbe0662312bee",
-          "before": "684cc069c9bb53c0c14a6cea337364b50f15e02954edd67a7e08e9ca56cd940c"
+          "before": null,
+          "after": "f7247cd328931ea772e81f696915419e4d0e5844c2bc886c85e57634e7293466"
         },
-        "test_deadly_demise_preserves_historical_artifact_bytes_and_original_validator": {
-          "after": "ea60e41889b05c4d5c54c3ce249afbfcd9d473963db75661d57393579d1684ed",
-          "before": "95d072cd6ad64da3413732e90701ce1257b368b359250753cdf7827899cfedaf"
+        "_SyntheticFork": {
+          "before": null,
+          "after": "b9a9e184a8442d1f05fdc655787899bcb1c9cd6dbb0bfeb2a72c0cb55461a802"
+        },
+        "_SyntheticFork.__init__": {
+          "before": null,
+          "after": "05befb14f6c2d161af8c5e47e87a4dc302b89eec02dbe99ef2ad39d833dcbc15"
+        },
+        "_SyntheticFork.to_persistence_payload": {
+          "before": null,
+          "after": "b81227e67baaf847ff061e09f2555730e6524abb754444885644e96ad3a823f5"
+        },
+        "_checkpoint": {
+          "before": null,
+          "after": "6a3ef9176dbb41e79a6df8786d4c9113919a74c284881deccd912f1080f34ed7"
+        },
+        "_synthetic_snapshot": {
+          "before": null,
+          "after": "5e925db19056709bc8171d529725d26a787def32b3a8366fc2b2230fca5135c4"
+        },
+        "synthetic_pair": {
+          "before": null,
+          "after": "9033f7b56e689f8c51bfc4c9caa1639c7170f65bfe99ac0e4d230b43e729d703"
+        },
+        "test_metric_refuses_out_of_boundary_or_unpaired_evidence": {
+          "before": null,
+          "after": "b4b1b250dbd423ccf7ee4a273e194a1219bd37bb14dd3dd27f23c29aa4c716f2"
+        },
+        "test_missing_a2_snapshot_on_independent_replay_blocks": {
+          "before": null,
+          "after": "486f8e656e862d0fdab6347bdf2f694101241171bb5c7d596d341cac7ed18569"
+        },
+        "test_native_a2_ledger_replays_before_any_b2_award": {
+          "before": null,
+          "after": "0799a43d3797811252cd12f97c8772164ea368c733c9edcb725c56a94bb7a7db"
+        },
+        "test_native_noncandidate_pair_binds_distinct_request_ids": {
+          "before": null,
+          "after": "f7d50043a8736719c0a2124d1460fc0fb013a70b0e758696b4f5054650399615"
+        },
+        "test_native_noncandidate_rejects_different_case_family_before_mustering": {
+          "before": null,
+          "after": "17bd3530aecc2f1baa89dc6bd8c435f71734714e0ac831c7c96ff743dece912c"
+        },
+        "test_native_noncandidate_turn_end_requires_resolved_player_a_lifecycle": {
+          "before": null,
+          "after": "4ddd3ea13473707576224d54d39018e42d75b71a823bb642c54b64b06e2e1fac"
+        },
+        "test_pair_runner_rejects_incorrect_endpoint_history": {
+          "before": null,
+          "after": "6378dc13a27aab3840d791d02ef4b48a4351ec03ac0ae943e940f3927e04601c"
+        },
+        "test_pair_runner_rejects_unbound_forks_before_continuation": {
+          "before": null,
+          "after": "fc3055cd52ba744715287e85214cbd616a9e9ae79bf62af9c9ed9f3bc719d6e1"
+        },
+        "test_pair_runner_reports_only_paired_boundary_gain": {
+          "before": null,
+          "after": "157283f60bee9de29ddddef12cf450b9f21cec94d1a36b868794e6258100bf45"
+        },
+        "test_resolved_zero_is_a_complete_pair": {
+          "before": null,
+          "after": "85aef6dd68a9c8b9296312051a655cfa321853cbed8def3b576673eacf0ae776"
         }
       }
     },
-    "tools/generate_chaos_daemons_datasheet_rule_ir.py": {
-      "after_sha256": "8c5153c17dc551ee87b1583a4c2556c0fa117cad7f386cdcddcfc08455d93a78",
-      "before_sha256": "a27577f02f697e2cfb77cf952bc46948291fc57c6647b561c863dd26e0d05324",
+    "scripts/stage4_native_admission.py": {
+      "before_sha256": null,
+      "after_sha256": "2ab671d1ea663b6a43284be9a221204749a124111c2141fe570fc3500cb13ffe",
       "owners": {
-        "_dark_master_rule_ir": {
-          "after": "1ac7bcefccfdf38a968c591cf95176300b11d9f4d1cbfbae6a21d7b9c94bd991",
-          "before": "d4749360479c4839b029db609d8a63c839d5c47760724159f86b69c372d67fc1"
+        "@module": {
+          "before": null,
+          "after": "3f2b9d7926c8b0c86df6ce59db97ab099c198d46222306dc736e3d81bd643741"
+        },
+        "AdmissionIntegrityGap": {
+          "before": null,
+          "after": "d9283619ebe55b9ad51eccdbacb777568376db3dd534ea0f96cb476c1bfdc2d7"
+        },
+        "_advance_prefix": {
+          "before": null,
+          "after": "022d731f24deb95bffb67da802c630ef1a0bbe97668715f427d8c9bebc19d6db"
+        },
+        "_commitments": {
+          "before": null,
+          "after": "86e00cf1f198e9812178532fa72baee3a7f1c686e1e133737067e1c52852c80a"
+        },
+        "_edge_forks": {
+          "before": null,
+          "after": "ac8b30ea6ad43db3fff5116c67fba556ff92f2288216b99f12a4a49ef23fbe79"
+        },
+        "_ordinary": {
+          "before": null,
+          "after": "1277809e9b71394d5714e9156d8db07ccc9a8e3ddb91cc9fbd84bba3bc1f3aef"
+        },
+        "_origin": {
+          "before": null,
+          "after": "cec159a9bc0fb87d0128c90e8a0954c9e57d7ee1ca41be40c5f1ac7e767644bb"
+        },
+        "_own_model": {
+          "before": null,
+          "after": "9c4d369b05c614a6e06c9031c270b4bf19edd5aaafa233840dcfe004fa9b047d"
+        },
+        "_pose": {
+          "before": null,
+          "after": "ceaec7ba06b86c945ba1d60619de340267d3aff60d0a3de1581120cf20a1a376"
+        },
+        "_request_ids": {
+          "before": null,
+          "after": "f40ebeeb450043f9776d71557f45a745503dd9a584444723e39581b65de193c1"
+        },
+        "_require_integrity": {
+          "before": null,
+          "after": "92c1cbc059fad9d1bff9c3e42c679208d9236b9726abd0bb72b8bb08b90168ea"
+        },
+        "_strict_checkpoint": {
+          "before": null,
+          "after": "79cef098dbad6441c8ee7394558d5f7e39418f09320d33dc3a5bcb31885f6fe8"
+        },
+        "_submission_applied": {
+          "before": null,
+          "after": "b12c8fbff4afa83575c39c86b77693baa850228ae59b2f22559b672b95df0fc6"
+        },
+        "_submit": {
+          "before": null,
+          "after": "35ad5c1c0a8b2ba79c501b37482756b94cefc1fe98f9fe3a84dc97d5e791b872"
+        },
+        "_validate_rosters": {
+          "before": null,
+          "after": "ba3e52d8d895c5d098c08329bb6195f67f918258819ba19cf2d72e31950322af"
+        },
+        "_verified_seed_forks": {
+          "before": null,
+          "after": "7baf81a4c3e2df0f12b6f63c90937ab9c5a4230c44fb2b2a10effc8928375cb0"
+        },
+        "_verify_origin": {
+          "before": null,
+          "after": "b914afa13a1ad65f53d87e2387b4083525f6fd9870167ea5c735b9641cc09a84"
+        },
+        "admit_seed": {
+          "before": null,
+          "after": "bd44229445bcc9709cbf6039c29f0bf3dd3e4711898125624dca6d96582fb860"
+        },
+        "exact_move": {
+          "before": null,
+          "after": "c03da69a79e7f969793efb706635845207432f8dacac0ee2cdd49ea09dfc0577"
+        },
+        "make_config": {
+          "before": null,
+          "after": "264ca67dfe98b77ca06d2bd8425288f00efa7161b05f3c40acecd2fb4697c4c3"
+        }
+      }
+    },
+    "scripts/stage4_native_admission_checks.py": {
+      "before_sha256": null,
+      "after_sha256": "cf00c96b64f82d45143f5d2efbeac72906656ec383d1ef2f014979893c565649",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "ebaca08e6638d0b085cc6caf85ac5ba6efd6c2c38a192e5d1f24cccda8795afb"
+        },
+        "_native_mission_offer": {
+          "before": null,
+          "after": "ee65b67a75304c4b15b51c8bcefb985cd5828fa6dc8adeb0392a011d98fb159a"
+        },
+        "_noncandidate_inputs": {
+          "before": null,
+          "after": "91e7f1c4c90aef7d865bebdd89d7ce88cfc1be039a03a7713289e3e1f97c818f"
+        },
+        "test_applied_prefix_move_survives_failure_before_next_boundary": {
+          "before": null,
+          "after": "e343084d8732a991ae665e53983979ca4212df33a0c34fcf83ce1d5a5696cb0d"
+        },
+        "test_first_secondary_choice_survives_native_advance_failure": {
+          "before": null,
+          "after": "c724fcecc550fc38ac1d28465eb46d483fd1969e3bdeac74068143c748aab8d2"
+        },
+        "test_invalid_standalone_support_is_rejected_before_setup": {
+          "before": null,
+          "after": "2696313400688e26968a8c28a9abd13cfcf394b9f1cef299d7589df0bc55c2a8"
+        },
+        "test_native_actor_declines_mission_action_without_scoring": {
+          "before": null,
+          "after": "40677d3d61e259c94fb1de15019b8c5e891a068c91ad901569af58a69d149eeb"
+        },
+        "test_native_recorded_prefix_rejection_preserves_previous_acceptance": {
+          "before": null,
+          "after": "206043757deecd66abc5b67a64f1e58bf2dc45153484f369663569adbed89a54"
+        },
+        "test_prefix_failure_retains_accepted_decision_and_pending_request": {
+          "before": null,
+          "after": "a5c1531cf1ffb4da22ddb15adc0507529531d45f58eecebd32109bc2a1240a19"
+        },
+        "test_prefix_refuses_missing_decline_mandatory_and_unknown_routes": {
+          "before": null,
+          "after": "0aa221d10a840a86ad4159d17d8dfe58d6a375ec61b410d6b0abecc451e38485"
+        },
+        "test_receipt_retains_native_record_when_advancement_fails": {
+          "before": null,
+          "after": "a6bd338c9f424f969b230800eeac83e6a6fdfa0d2d4f573f8458c84072cba93c"
+        },
+        "test_rejected_submission_receipt_omits_native_details": {
+          "before": null,
+          "after": "3a7ae051bd2595e4227f67fa663c6240c6a51d6a77c41a70322e5b788f914aa3"
         }
       }
     }
   },
-  "comparisons": {},
-  "full_game": null,
-  "milestone": "ordinary",
-  "operation_map_sha256": "e515659994eb8e78ea99c9ce8cb28b4e9c8f2aa7d88fba1f13561df5850a865d",
-  "policy": "rules-engine-performance-v3",
   "rows": {
-    ".github/workflows/ci.yml": {
-      "category": "rule_semantics",
-      "operations": [
-        "behavioral-worker-progress",
-        "covered-shard-workload"
-      ],
-      "rationale": "Fetch the exact archived roster revision for the Deadly Demise historical validator in the existing shallow behavioral checkout.",
+    "docs/AI_POLICY_INTERFACE.md": {
+      "category": "governance",
+      "operations": [],
       "selected_families": [],
-      "source_obligation": "The historical catalog and reconciliation must both be available at the audit revision.",
-      "unchanged_work": "The CI job topology, native test selection, performance deadlines and coverage gates retain their existing settings."
-    },
-    "ci/test_shards/durations.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-1.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-10.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-11.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-12.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-2.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-4.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-5.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-6.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-7.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-8.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "ci/test_shards/shard-9.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/examples/support-profile.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "contracts/manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-test-admission"
-      ],
-      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
-      "selected_families": [],
-      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
-      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
-    },
-    "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-test-admission"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source",
-        "exalted-flamer-source-and-roster-review"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
+      "rationale": "Documents the bounded caller contract for outcome-free native admission, matched forks, and exact Primary VP measurement.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "category": "rule_semantics",
+      "category": "measured_workload",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map"
       ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
       "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
-        "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
-        "phase-end-healing-test-admission",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "stage2-strict-replay-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
-      ],
-      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
-      "selected_families": [],
-      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
-      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
-    },
-    "scripts/exalted_flamer_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-exalted-flamer-test-admission"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-test-admission",
-        "disease-of-mirth-test-admission",
-        "horrifying-beauty-horrifying-beauty-test-admission"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "cavalcade-authority-admission",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/artifacts/catalog.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/artifacts/catalog.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/catalog.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/_current_source.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/catalog.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/deadly-demise-current-source.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/official-pdf-reconciliation.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "engine-numerical-identity-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
-      ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
-      "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
-    },
-    "tests/code_quality/test_later_ir_icon_source.py": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact source, test coverage, and the verified local review perimeter for Dark Master.",
-      "selected_families": [],
+      "rationale": "Registers the new development drivers and opt-in checks with the existing Stage 4 workload class without changing engine work.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/code_quality/test_order123_datasheet_identity.py": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact source, test coverage, and the verified local review perimeter for Dark Master.",
+    "scripts/stage4_native_admission.py": {
+      "category": "measured_workload",
+      "operations": [
+        "stage4-benchmark-entry-reproducer"
+      ],
       "selected_families": [],
+      "rationale": "Adds development-only intake and verified immediate forks over existing mustering, actor decisions, and strict native checkpoints.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/factions/chaos_daemons/integration/test_dark_master.py": {
-      "category": "rule_semantics",
+    "scripts/stage4_native_admission_checks.py": {
+      "category": "measured_workload",
       "operations": [
-        "dark-master-test-admission"
+        "stage4-benchmark-entry-reproducer"
       ],
-      "rationale": "Admit and schedule the focused native regression or refresh the generated runtime contract and exact review evidence.",
       "selected_families": [],
-      "source_obligation": "Validate the existing Battle-shock issuance, modifier, damage, restore, and replay against the same July source pages and exact upstream tree.",
-      "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
+      "rationale": "Runs synthetic and noncandidate controls for intake decisions and diagnostics without contributing sample outcomes.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "tests/infrastructure/adapters/test_charge_cp_policy.py": {
-      "category": "rule_semantics",
+    "scripts/stage4_matched_scoring.py": {
+      "category": "measured_workload",
       "operations": [
-        "bounded-charge-flight-wall-proof",
-        "dark-master-test-admission"
+        "stage4-benchmark-entry-reproducer"
       ],
-      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
       "selected_families": [],
-      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
-      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
+      "rationale": "Captures an exact replay-verified scoring ledger in development tooling without changing runtime rules, serialization, or native replay.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py": {
-      "category": "rule_semantics",
+    "scripts/stage4_matched_scoring_checks.py": {
+      "category": "measured_workload",
       "operations": [
-        "dark-master-test-admission"
+        "stage4-benchmark-entry-reproducer"
       ],
-      "rationale": "Correct the two behavioral fixtures and bind their exact admission bytes.",
       "selected_families": [],
-      "source_obligation": "Preserve the authenticated Deadly Demise archive and the native Charge distance, stale decision, CP and replay checks.",
-      "unchanged_work": "The charge RNG, decision flow, rules, catalog artifacts and performance workload definitions retain their existing implementations."
-    },
-    "tools/generate_chaos_daemons_datasheet_rule_ir.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-shadow-source"
-      ],
-      "rationale": "Correct Dark Master's area recipient allegiance and refresh only the derived source and runtime fingerprints.",
-      "selected_families": [],
-      "source_obligation": "The official July 2026 Chaos Daemons faction pack, physical pages 2 and 112, and the 40k.app mirror establish a six-inch area of army Shadow and the existing Terror consequence.",
-      "unchanged_work": "The existing Aura resolver, range measurement, phase windows, Battle-shock arithmetic, damage and historical reconstruction code handle the corrected eligible set."
+      "rationale": "Exercises fork identity and scoring-boundary evidence using synthetic and native noncandidate controls only.",
+      "source_obligation": null,
+      "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5"
+  "milestone": "ordinary",
+  "comparisons": {},
+  "full_game": null
 }
