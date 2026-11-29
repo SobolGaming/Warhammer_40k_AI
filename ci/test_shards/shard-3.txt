@@ -1,1 +1,1 @@
-tests/infrastructure/source/unit/test_starfang_deep_strike.py
+tests/infrastructure/adapters/test_canonical_deployment_coverage.py
