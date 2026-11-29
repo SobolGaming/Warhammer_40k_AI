@@ -82,7 +82,7 @@ def coverage_report_command(output: Path) -> list[str]:
         "-m",
         "coverage",
         "json",
-        "--fail-under=68",
+        "--fail-under=69",
         "-o",
         str(output / "coverage.json"),
     ]

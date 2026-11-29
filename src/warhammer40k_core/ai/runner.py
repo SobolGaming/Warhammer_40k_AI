@@ -11,6 +11,10 @@ from typing import cast
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.contracts import AdapterGameSession
 from warhammer40k_core.adapters.projection import GameViewPayload
+from warhammer40k_core.ai.casualty_coherency import (
+    CASUALTY_COHERENCY_RISK_POLICY_ID,
+    choose_registered_casualty,
+)
 from warhammer40k_core.ai.player_policy import (
     CandidateExhaustedError,
     PlayerDecisionContext,
@@ -312,7 +316,12 @@ class BoundedPolicyRunner:
             stage = "choice"
             started = perf_counter()
             try:
-                action = entry.policy.choose(context)
+                if policy_id == CASUALTY_COHERENCY_RISK_POLICY_ID:
+                    action = choose_registered_casualty(
+                        entry.policy, self._session, context, native_request_id=request_id
+                    )
+                else:
+                    action = entry.policy.choose(context)
             finally:
                 choice_seconds = perf_counter() - started
             self._check_time()

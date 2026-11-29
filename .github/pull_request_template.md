@@ -41,7 +41,7 @@ uv run pre-commit run --all-files
 ```
 
 Once ready, link the required GitHub run and both independent exact-head reviews.
-Report the twelve shard outcomes, combined full-package branch coverage (68%
+Report the twelve shard outcomes, combined full-package branch coverage (69%
 floor), and required quality checks for the exact head and base.
 
 ## Stub usage

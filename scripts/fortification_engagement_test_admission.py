@@ -13,6 +13,7 @@ from scripts.behavioral_selection_members import (
     _selection_object,  # pyright: ignore[reportPrivateUsage]
 )
 from scripts.berzerkers_source_test_admission import RECEIPT as BERZERKERS_RECEIPT
+from scripts.casualty_policy_admission import casualty_policy_runtime
 from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
 from scripts.milli_inch_test_admission import MANIFEST
 from scripts.terrain_cover_test_admission import terrain_cover_test_successor
@@ -743,15 +744,20 @@ def fortification_test_addition(
             previous_sources=receipt["sources"],
         )
         source_receipt, successor_tests, source_raw = berzerkers_addition
+        current_manifest, current_fingerprint = casualty_policy_runtime(
+            root,
+            retained_manifest=source_receipt["runtime_manifest"]["after"],
+            retained_fingerprint=source_receipt["runtime_fingerprint"]["after"],
+        )
         updated_receipt: FortificationTestReceipt = {
             **receipt,
             "runtime_manifest": {
                 **receipt["runtime_manifest"],
-                "after": source_receipt["runtime_manifest"]["after"],
+                "after": current_manifest,
             },
             "runtime_fingerprint": {
                 **receipt["runtime_fingerprint"],
-                "after": source_receipt["runtime_fingerprint"]["after"],
+                "after": current_fingerprint,
             },
         }
         receipt = updated_receipt

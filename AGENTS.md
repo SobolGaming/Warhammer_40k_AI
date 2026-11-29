@@ -194,7 +194,7 @@ time exceeds 30 minutes (1,800 seconds). Preserve complete results for late pass
 workloads but fail approval; preserve available partial diagnostics on termination.
 The controller includes source history, index construction, mirror, parallel tests
 and test reporting. A longer outer safety guard is cleanup grace, not approval.
-Keep twelve shards, existing tests, the 68% branch floor, mirror 120-second bound,
+Keep twelve shards, existing tests, the 69% branch floor, mirror 120-second bound,
 serial smoke 180-second bound and quality 600-second limits unchanged.
 
 Before opening a draft, record focused regression, type, static and applicable
@@ -203,7 +203,7 @@ independent coding review. Bring the next PR onto the current base before markin
 it ready, and run one full ready PR at a time. Before merge, require both clean
 independent reviews and all required GitHub checks for the exact final head and
 base. GitHub runs the complete suite once with coverage in twelve behavioral
-shards and enforces combined full-package branch coverage of at least 68%.
+shards and enforces combined full-package branch coverage of at least 69%.
 The complete local covered profile remains available for scheduling evidence and
 diagnosis. See `docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md`.
 
@@ -484,6 +484,6 @@ dedicated `ci-preflight` workflow job, and adaptive
 `${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}` runner support. The retired
 calibration artifacts remain preserved in Git history at revision
 `9747b9b0873b4f442d3cd81f72280b24810d952c`. Keep all twelve behavioral shards,
-all selected behavioral cases, the 68% full-package branch-coverage floor, the
+all selected behavioral cases, the 69% full-package branch-coverage floor, the
 120-second bounded mirror runner, the 180-second serial smoke, and the
 600-second quality limits unchanged.

@@ -181,6 +181,90 @@ Other broken-formation ties retain issued order. The result is conditional on
 the selected model becoming a casualty. Later cleanup choices stay with the
 controlling player.
 
+## Bounded casualty coherency risk
+
+Register `CasualtyCoherencyRiskPolicy` with `post-casualty-coherency-risk-v1`
+on the specific battle routes where the policy should choose. It ranks issued
+ordinary and mortal-wound model allocation choices and The Betrayer's native
+Bodyguard choice. It reads the deciding player's placed rules-unit formation,
+including attached models, and scores each option assuming the model dies and
+survivor poses stay fixed. It checks canonical coherency, counts models outside
+the largest connected group and can prove a one-removal repair. For other
+formations requiring multiple removals, the result is a lower bound. The policy
+keeps issued order on ties and on unassessed requests. Assessment is bounded to
+twelve placed models across up to two physical components. An issued choice
+that could eliminate an attached component makes the assessment unavailable.
+Forced allocations and engine validation follow their ordinary routes.
+
+Set `assess_repair=True` on that registered policy to enable repair credit
+in the local session's bounded runner. The manifest can record this opt-in
+as `{"assess_repair": true}`. The runner checks the current native allocation
+request and phase occurrence and uses the result within that dispatch. Direct
+policy calls and other adapter sessions use the fixed-pose score. No prepared
+credit survives a request or phase transition.
+
+The runner considers at most four issued choices with positive fixed-pose
+risk for standalone rules units on boards with a complete visible inventory
+of at most 32 placed models. It tries one straight-path witness per choice.
+The engine's validators check detached post-casualty positions. The policy
+neither submits those movements nor draws rolls.
+
+For ordinary Fight, the surviving unit must qualify for the pending
+phase-wide Consolidate before turn-end cleanup. For ongoing Consolidation,
+the witness translates the side of a two-group split farther from the engaged
+enemy toward the nearer side. The native validators must accept the complete
+movement and coherent endpoint. The assessment is conditional on the stated
+positions and surviving models.
+
+For Blood Surge, the runner requires a prior authenticated ranged casualty
+for that target in the same open enemy Shooting sequence. Grouped allocation
+can precede the current model's save, damage, and destruction reactions, so
+the first allocation supplies no authenticated casualty. The surviving unit
+must qualify for Blood Surge and have one closest enemy unit. A direct
+approach into Engagement Range only earns credit if the entire witness is
+legal and coherent at a hypothetical D6 roll of 4. This discounts the fixed-pose risk by one sixth,
+conditional on the casualty and stated board. Other faces, remaining
+attacks, and surrounding reactions are unassessed. Paths outside these
+bounds may repair coherency.
+
+In #781's round-two stock replay, Player A chose the champion at decision 157
+and removed four additional models at decisions 160-163. The compact regression
+reconstructs the eleven pre-choice poses and base dimensions and the ten issued
+choices with remapped identities. The six/four split has a minimum base gap
+of about 2.0462 inches and a four-removal lower bound. All nine other choices
+score zero. The regression exercises the policy on that derived player view.
+The retained stock replay independently records the historical engine outcome.
+
+### Matched native runner measurements
+
+The comparison used exact base `93a315b4ba54d3961626ac5ee23e60f16d0ea5f0`
+with `AllocationCoherencyTieBreakPolicy` and candidate runtime
+`637601ef69f4c378dfb50888df54a4b52a2785d035c68ddebd4ba5a8902a22a7` with repair
+enabled. Both arms used the same native fixture source, locked CPython 3.14.5
+environment and WSL Ubuntu host on a Threadripper 3970X. Each arm ran the same
+issued request from a fresh session, with five timed samples after one warmup.
+Work counts come from a separate instrumented call on the same request.
+
+| Request | Issued choices | Choice median, base to candidate | Runner median, base to candidate | Native repair work, base to candidate |
+| --- | ---: | ---: | ---: | --- |
+| Fight with Consolidate open | 5 | 1.943 ms to 52.442 ms | 1.358 s to 1.404 s | 0 to 3 witnesses validated and 6 native reachability queries |
+| Shooting with an authenticated Blood Surge trigger | 3 | 2.972 ms to 41.655 ms | 1.706 s to 1.765 s | 0 to 3 witnesses attempted, 2 validated and 0 native reachability queries |
+
+Each request had identical native bytes between arms, and each accepted option
+destroyed exactly the issued model selected. Fight changed from model 002 to
+bridge model 001 because of the verified Consolidate. Shooting changed from
+model 001 to model 002 because its conditional Surge reduced the lowest risk.
+Both arms made zero dice draws during policy choice. The matched regressions
+also keep the fixed-pose choice when Consolidate has closed or the Surge
+source is absent. These measurements cover one decision at a time.
+
+The fixture file SHA-256 is
+`297734b43994baa6aa7a71ea1654a84cbbf44c4d66f69cd6dfce6208798c2e7b`.
+The raw base and candidate receipts have SHA-256
+`0351446bea7c1aece8f53b5de7ee480be6870ac6fe1dda5b9a5002b38223bd2b` and
+`280b7759592521433f1315cae87263c67a5ed4c4ce9e02856e31c4effe2c9716`,
+respectively.
+
 ## Finite training candidate linkage
 
 `ai.training_candidates.FiniteTrainingCandidateLink.from_row(row, context=before)`

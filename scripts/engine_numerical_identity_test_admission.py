@@ -1214,7 +1214,22 @@ def _stage3_melee_profile_successor(
     ):
         raise SystemExit("Stage 3 melee profile test transition differs.")
     for source in sorted(sources):
-        _checked_bytes(root, source, record["sources"][source])
+        if (
+            source == "src/warhammer40k_core/ai/runner.py"
+            and (root / "src/warhammer40k_core/ai/casualty_coherency.py").is_file()
+        ):
+            from scripts.casualty_policy_admission import retained_casualty_runner_bytes
+
+            runner = root / source
+            _selection_no_links(root, runner)
+            raw_runner = runner.read_bytes().replace(b"\r\n", b"\n")
+            if (
+                hashlib.sha256(retained_casualty_runner_bytes(raw_runner)).hexdigest()
+                != record["sources"][source]
+            ):
+                raise SystemExit("Stage 3 melee profile retained runner differs.")
+        else:
+            _checked_bytes(root, source, record["sources"][source])
     return record["runtime_fingerprint"], _selection_members(record["added_files"], root), raw
 
 
