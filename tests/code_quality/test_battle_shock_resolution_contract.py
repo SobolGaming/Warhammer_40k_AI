@@ -36,6 +36,15 @@ class _ExpectedCall:
 
 _EXPECTED_CALLS = {
     (
+        "battle_shock_lifecycle_authority.py",
+        "apply_global_reroll_if_applicable",
+        "apply_battle_shock_reroll_resolution_decision",
+    ): _ExpectedCall(
+        _Policy.EXPLICIT_PARENT_PROOF,
+        "Fight-start repeats its selected timing participant after a queued outcome finishes. "
+        "Resolved target events advance its ordered batch before Fight activation can begin.",
+    ),
+    (
         "battle_shock_test_service.py",
         "resolve_battle_shock_test",
         "resolve_battle_shock_after_modifier_choices",

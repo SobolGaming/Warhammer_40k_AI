@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.datasheet import CatalogAbilitySupport
+from warhammer40k_core.engine import catalog_fight_start_battle_shock_support as fight_start_shock
 from warhammer40k_core.engine.catalog_self_hit_thresholds import charged_melee_self_threshold
 from warhammer40k_core.engine.mission_action_battle_shock import (
     ACTION_BATTLE_SHOCK_CONSUMER_ID,
@@ -52,6 +53,7 @@ _BATTLE_SHOCK_REROLL_ROLL_TYPES = frozenset(
 def registered_hook_ids() -> tuple[str, ...]:
     return (
         ACTION_BATTLE_SHOCK_CONSUMER_ID,
+        fight_start_shock.CONSUMER_ID,
         CATALOG_IR_CRITICAL_HIT_THRESHOLD_CONSUMER_ID,
         CATALOG_IR_BATTLE_SHOCK_FAILED_HEAL_CONSUMER_ID,
         CATALOG_IR_BATTLE_SHOCK_FORCED_TEST_CONSUMER_ID,
@@ -95,6 +97,8 @@ def consumer_ids_for_clause(clause: RuleClause) -> tuple[str, ...]:
         consumer_ids.add(CATALOG_IR_SHOOTING_TARGET_RANGE_RESTRICTION_CONSUMER_ID)
     if _clause_is_battle_shock_forced_test(clause):
         consumer_ids.add(CATALOG_IR_BATTLE_SHOCK_FORCED_TEST_CONSUMER_ID)
+    if fight_start_shock.below_half_strength_delta(clause) is not None:
+        consumer_ids.add(fight_start_shock.CONSUMER_ID)
     if _clause_is_battle_shock_failed_heal(clause):
         consumer_ids.add(CATALOG_IR_BATTLE_SHOCK_FAILED_HEAL_CONSUMER_ID)
     if _clause_is_battle_shock_reroll(clause):

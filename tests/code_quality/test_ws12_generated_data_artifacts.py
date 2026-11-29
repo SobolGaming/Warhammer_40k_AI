@@ -301,12 +301,18 @@ def test_july_faction_pack_current_source_uses_typed_json_artifacts() -> None:
         sorted(path.name for path in (JULY_FACTION_PACK_PACKAGE / "artifacts").glob("*.json"))
     )
 
-    assert python_modules == ("__init__.py", "_artifacts.py", "_runtime_artifacts.py")
+    assert python_modules == (
+        "__init__.py",
+        "_artifacts.py",
+        "_runtime_artifacts.py",
+        "daemonettes_horrifying_beauty.py",
+    )
     assert json_artifacts == (
         "chaos-daemons-daemonic-manifestation.json",
         "chaos-daemons-runtime-updates.json",
         "chaos-space-marines-defiler.json",
         "current-sources.json",
+        "daemonettes-horrifying-beauty.json",
         "datasheet-support-preview.json",
         "datasheets.json",
         "delta-ledger.json",

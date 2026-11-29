@@ -1,1090 +1,782 @@
 {
-  "base": "1afe660c3de53ffd1876aee3d858a8abb97163ed",
+  "policy": "rules-engine-performance-v3",
+  "base": "3709156d3d80b7f1b0dbea80a34dcf235305a4a7",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
+  "operation_map_sha256": "6bc693ec43de00c8744978b00a038de17899749378aa8a1976bc359ee65e2bff",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
-      "before_sha256": "d286cfe58d33df7308d7447fcc454d7c7246883e4ca4c863825bfe6bf5222423",
+      "before_sha256": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
+      "after_sha256": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
       "owners": {
         "@document": {
-          "after": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
-          "before": "d286cfe58d33df7308d7447fcc454d7c7246883e4ca4c863825bfe6bf5222423"
+          "before": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
+          "after": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
-      "before_sha256": "5cca6e5e3adc8ef76c814dc2b324d551c0d8ff904bea1986ab249bb400afbc13",
+      "before_sha256": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
+      "after_sha256": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2",
       "owners": {
         "@document": {
-          "after": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
-          "before": "5cca6e5e3adc8ef76c814dc2b324d551c0d8ff904bea1986ab249bb400afbc13"
+          "before": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
+          "after": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
-      "before_sha256": "c46c8fba30e6e882c69c1bf1dc16d7fc3ccfde78b493b5c67a6c44842c791776",
+      "before_sha256": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
+      "after_sha256": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55",
       "owners": {
         "@document": {
-          "after": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
-          "before": "c46c8fba30e6e882c69c1bf1dc16d7fc3ccfde78b493b5c67a6c44842c791776"
+          "before": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
+          "after": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
-      "before_sha256": "0e4bbe6ed2b515a6b966efda36f1d1b56215067ecd3b499cbfb29fe2bab843af",
+      "before_sha256": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
+      "after_sha256": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b",
       "owners": {
         "@document": {
-          "after": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
-          "before": "0e4bbe6ed2b515a6b966efda36f1d1b56215067ecd3b499cbfb29fe2bab843af"
+          "before": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
+          "after": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
-      "before_sha256": "331a7bcb0078e8b5b2f5345a433575ec0650d0ea8e2d3273342c7d0137e31188",
+      "before_sha256": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
+      "after_sha256": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66",
       "owners": {
         "@document": {
-          "after": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
-          "before": "331a7bcb0078e8b5b2f5345a433575ec0650d0ea8e2d3273342c7d0137e31188"
+          "before": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
+          "after": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
-      "before_sha256": "ba20671de05ce7b75d8a945fe488c9ba11bee924ccae31c9460fde83563d8eb1",
+      "before_sha256": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
+      "after_sha256": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b",
       "owners": {
         "@document": {
-          "after": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
-          "before": "ba20671de05ce7b75d8a945fe488c9ba11bee924ccae31c9460fde83563d8eb1"
+          "before": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
+          "after": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
-      "before_sha256": "b46001e0321a21cfc2c574b962957feb2b815d8a8de9f5ef10b027b82cb3b4b4",
+      "before_sha256": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
+      "after_sha256": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093",
       "owners": {
         "@document": {
-          "after": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
-          "before": "b46001e0321a21cfc2c574b962957feb2b815d8a8de9f5ef10b027b82cb3b4b4"
+          "before": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
+          "after": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
-      "before_sha256": "9f051694457335f215e858df027020413927923569f0c96ec4bd8f1eb644bf9f",
+      "before_sha256": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
+      "after_sha256": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e",
       "owners": {
         "@document": {
-          "after": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
-          "before": "9f051694457335f215e858df027020413927923569f0c96ec4bd8f1eb644bf9f"
+          "before": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
+          "after": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
-      "before_sha256": "5e6bca0f8043c8200572f6cc7c1a7c24dec2b628d3391ceca5a65ae138273721",
+      "before_sha256": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
+      "after_sha256": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda",
       "owners": {
         "@document": {
-          "after": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
-          "before": "5e6bca0f8043c8200572f6cc7c1a7c24dec2b628d3391ceca5a65ae138273721"
+          "before": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
+          "after": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
-      "before_sha256": "dd92258be1883833ca0f759f778ef6b78f73abb8c5f4ab42dafb307701c1a855",
+      "before_sha256": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
+      "after_sha256": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136",
       "owners": {
         "@document": {
-          "after": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
-          "before": "dd92258be1883833ca0f759f778ef6b78f73abb8c5f4ab42dafb307701c1a855"
+          "before": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
+          "after": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
-      "before_sha256": "8ceb4f4c3a38f6ec6252531aaedc7466ca61a1abdc13671461a6c36468866c1e",
+      "before_sha256": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
+      "after_sha256": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd",
       "owners": {
         "@document": {
-          "after": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
-          "before": "8ceb4f4c3a38f6ec6252531aaedc7466ca61a1abdc13671461a6c36468866c1e"
+          "before": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
+          "after": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
-      "before_sha256": "30fa146a761f3ae04e7067631c535910ffba66be6ab89a44959a1c3f3b637057",
+      "before_sha256": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
+      "after_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
       "owners": {
         "@document": {
-          "after": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
-          "before": "30fa146a761f3ae04e7067631c535910ffba66be6ab89a44959a1c3f3b637057"
+          "before": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
+          "after": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
-      "before_sha256": "69f68a88b543a1a80cf65ac78d8b3fa8a4b66ad98bb6bf9465651e622ef627e9",
+      "before_sha256": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
+      "after_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
       "owners": {
         "@document": {
-          "after": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
-          "before": "69f68a88b543a1a80cf65ac78d8b3fa8a4b66ad98bb6bf9465651e622ef627e9"
+          "before": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
+          "after": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
-      "before_sha256": "bc534ca8a7a73c38b9fcec901c5883b65632bf396670c3c354b1f7a1af8bb094",
+      "before_sha256": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
+      "after_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
       "owners": {
         "@document": {
-          "after": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
-          "before": "bc534ca8a7a73c38b9fcec901c5883b65632bf396670c3c354b1f7a1af8bb094"
+          "before": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
+          "after": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
-      "before_sha256": "53c0fd594e30caf96e22eb0bc499f0bfb744c5c20551e84b0101de2463e2b499",
+      "before_sha256": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
+      "after_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
       "owners": {
         "@document": {
-          "after": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
-          "before": "53c0fd594e30caf96e22eb0bc499f0bfb744c5c20551e84b0101de2463e2b499"
+          "before": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
+          "after": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
-      "before_sha256": "086863afc5b291acc154d4ed10e278f672255cfb4d141ac08a8cb735d3b0c2ca",
+      "before_sha256": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
+      "after_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
       "owners": {
         "@document": {
-          "after": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
-          "before": "086863afc5b291acc154d4ed10e278f672255cfb4d141ac08a8cb735d3b0c2ca"
+          "before": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
+          "after": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
-      "before_sha256": "c041cec14e859285ed40b8a23cf8c334327d417b80e891c4c70f543ccedc23df",
+      "before_sha256": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
+      "after_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
       "owners": {
         "@document": {
-          "after": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
-          "before": "c041cec14e859285ed40b8a23cf8c334327d417b80e891c4c70f543ccedc23df"
+          "before": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
+          "after": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
-      "before_sha256": "0d851b1f27ae2e9f0ce372f5a4e93b4cc435622b01a606cb8ef87dfdd7dcb442",
+      "before_sha256": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
+      "after_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
       "owners": {
         "@document": {
-          "after": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
-          "before": "0d851b1f27ae2e9f0ce372f5a4e93b4cc435622b01a606cb8ef87dfdd7dcb442"
+          "before": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
+          "after": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
-      "before_sha256": "588af83be6c2235732be94fda3de684e753d92f76c95b55cb653e9a0e1dff9ee",
+      "before_sha256": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
+      "after_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
       "owners": {
         "@document": {
-          "after": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
-          "before": "588af83be6c2235732be94fda3de684e753d92f76c95b55cb653e9a0e1dff9ee"
+          "before": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
+          "after": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b"
         }
       }
     },
-    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "cbe173118ae5dc274067730983f8febd935c08dc8a93476caf99fba436c404b7",
-      "before_sha256": "0c01329345e37c07f23bd032dfd7b27b6d6c8a42b78795ad4dfee9accdd065c7",
-      "owners": {
-        "@document": {
-          "after": "cbe173118ae5dc274067730983f8febd935c08dc8a93476caf99fba436c404b7",
-          "before": "0c01329345e37c07f23bd032dfd7b27b6d6c8a42b78795ad4dfee9accdd065c7"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/exalted-flamer-source-successor-v1.json": {
-      "after_sha256": "06e1f23b8019ffa75bc09bd79e8f5659ad4eee458c16d07dae5f256f16b52452",
+    "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json": {
       "before_sha256": null,
+      "after_sha256": "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814",
       "owners": {
         "@document": {
-          "after": "06e1f23b8019ffa75bc09bd79e8f5659ad4eee458c16d07dae5f256f16b52452",
-          "before": null
+          "before": null,
+          "after": "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814"
         }
       }
     },
-    "data/source_audits/exalted_flamer_2026_11/README.md": {
-      "after_sha256": "cd27f23c1e4c2a1c9ffb519f6fbe42c91f97fc1d006ece9a7b887ba58491f755",
-      "before_sha256": null,
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "33039bf0df643f0f86e6b0819fbcec9c1ba46ddcec431da84d2b3fdad104340d",
+      "after_sha256": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a",
       "owners": {
         "@document": {
-          "after": "cd27f23c1e4c2a1c9ffb519f6fbe42c91f97fc1d006ece9a7b887ba58491f755",
-          "before": null
-        }
-      }
-    },
-    "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json": {
-      "after_sha256": "0def3e881af7674825ff7d86e0931e936f86aa02a6636be78956c6f7f26108f1",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "0def3e881af7674825ff7d86e0931e936f86aa02a6636be78956c6f7f26108f1",
-          "before": null
-        }
-      }
-    },
-    "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json": {
-      "after_sha256": "05a48aeb7c7a88c7783fec59c8a667596308645e13f94ae414bd4e6b92027368",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "05a48aeb7c7a88c7783fec59c8a667596308645e13f94ae414bd4e6b92027368",
-          "before": null
-        }
-      }
-    },
-    "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": {
-      "after_sha256": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9",
-          "before": null
+          "before": "33039bf0df643f0f86e6b0819fbcec9c1ba46ddcec431da84d2b3fdad104340d",
+          "after": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
-      "before_sha256": "9458dde25d881f29d9d7140bf5e19682bc7c19be080be2278a70881f3ac8ddd8",
+      "before_sha256": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
+      "after_sha256": "75f2a1324d3595a1ce4455864462ab12b343f7db28f5ca97756942375bf21484",
       "owners": {
         "@document": {
-          "after": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
-          "before": "9458dde25d881f29d9d7140bf5e19682bc7c19be080be2278a70881f3ac8ddd8"
-        }
-      }
-    },
-    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
-      "after_sha256": "748be8b9c2c8ef8e5c5a2784b500aab6c9873bf6c0f5b8fbaf08cf8782b5298e",
-      "before_sha256": "78baad0c47d8f72b83cf4cca5bc6a734a79dac5c724a4e5efa495cf07921ceec",
-      "owners": {
-        "@document": {
-          "after": "748be8b9c2c8ef8e5c5a2784b500aab6c9873bf6c0f5b8fbaf08cf8782b5298e",
-          "before": "78baad0c47d8f72b83cf4cca5bc6a734a79dac5c724a4e5efa495cf07921ceec"
-        }
-      }
-    },
-    "docs/factions/adeptus-mechanicus.md": {
-      "after_sha256": "416acc3b4bf1a8f439d7ec32d1e7d9f07a3379aafbe9b3c14bcd0294f98162c1",
-      "before_sha256": "f5bdbe6384f24bb12db9e21f20fcf4847cc70d5cebb94286c5eb69077583b771",
-      "owners": {
-        "@document": {
-          "after": "416acc3b4bf1a8f439d7ec32d1e7d9f07a3379aafbe9b3c14bcd0294f98162c1",
-          "before": "f5bdbe6384f24bb12db9e21f20fcf4847cc70d5cebb94286c5eb69077583b771"
+          "before": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
+          "after": "75f2a1324d3595a1ce4455864462ab12b343f7db28f5ca97756942375bf21484"
         }
       }
     },
     "docs/factions/chaos-daemons.md": {
-      "after_sha256": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
-      "before_sha256": "57ca3d53dc5b1d92f75c7cc081195476d1155cec4ce8860d873fa5bac4f898a4",
+      "before_sha256": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
+      "after_sha256": "e7c428ba194b3f2d3447788195d12815eb57a64c7ad3d0a03b3123b1c5450a98",
       "owners": {
         "@document": {
-          "after": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
-          "before": "57ca3d53dc5b1d92f75c7cc081195476d1155cec4ce8860d873fa5bac4f898a4"
+          "before": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
+          "after": "e7c428ba194b3f2d3447788195d12815eb57a64c7ad3d0a03b3123b1c5450a98"
         }
       }
     },
-    "docs/factions/orks.md": {
-      "after_sha256": "757a40b2313471ad744a4b15f6abe07c1cd25883bf50589c36a8c82fa411369d",
-      "before_sha256": "05f872651374b48487715d12de3a5ba488844ec60d9e989466376298e478f063",
-      "owners": {
-        "@document": {
-          "after": "757a40b2313471ad744a4b15f6abe07c1cd25883bf50589c36a8c82fa411369d",
-          "before": "05f872651374b48487715d12de3a5ba488844ec60d9e989466376298e478f063"
-        }
-      }
-    },
-    "docs/factions/tyranids.md": {
-      "after_sha256": "b7cb4f899fa91dcac54781ab623ea9593b1237bada32f972618ed7c2f8d2372f",
-      "before_sha256": "80d92c19589ce45fbf898c24c132de846574026999f1a1e918761009473fe01d",
-      "owners": {
-        "@document": {
-          "after": "b7cb4f899fa91dcac54781ab623ea9593b1237bada32f972618ed7c2f8d2372f",
-          "before": "80d92c19589ce45fbf898c24c132de846574026999f1a1e918761009473fe01d"
-        }
-      }
-    },
-    "docs/performance/current/exalted-flamer-external-contract-v4.json": {
-      "after_sha256": "9eb5ef0bbb8a37358d013d6e937c79ee805bac897831776a53dc424efba7e66b",
+    "docs/performance/current/horrifying-beauty-dice.json": {
       "before_sha256": null,
+      "after_sha256": "c0b2e5b4fdb6497c70a8d6d967e06ac4d9e6a8551f87d33f98a23b02b5f0adfc",
       "owners": {
         "@document": {
-          "after": "9eb5ef0bbb8a37358d013d6e937c79ee805bac897831776a53dc424efba7e66b",
-          "before": null
+          "before": null,
+          "after": "c0b2e5b4fdb6497c70a8d6d967e06ac4d9e6a8551f87d33f98a23b02b5f0adfc"
         }
       }
     },
-    "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": {
-      "after_sha256": "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
+    "docs/performance/current/horrifying-beauty-movement.json": {
       "before_sha256": null,
+      "after_sha256": "f9d65d432a066fa26a99176c7865c35ef40f7816c5b0a6ef95b1b07953329cc5",
       "owners": {
         "@document": {
-          "after": "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
-          "before": null
+          "before": null,
+          "after": "f9d65d432a066fa26a99176c7865c35ef40f7816c5b0a6ef95b1b07953329cc5"
+        }
+      }
+    },
+    "docs/performance/current/horrifying-beauty-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "5986097f4779c3ffbad972b097b6e792f4647e8b53d11d2bf3bdfabb54f8bcbb",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "5986097f4779c3ffbad972b097b6e792f4647e8b53d11d2bf3bdfabb54f8bcbb"
+        }
+      }
+    },
+    "docs/performance/current/horrifying-beauty-shock-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "92cfcf76156beefbbf0842726c983093d8de76ce827bfa295d2d653a9633477e",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "92cfcf76156beefbbf0842726c983093d8de76ce827bfa295d2d653a9633477e"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
-      "before_sha256": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1",
+      "before_sha256": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
+      "after_sha256": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
       "owners": {
         "@document": {
-          "after": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
-          "before": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1"
+          "before": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
+          "after": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6"
         }
       }
     },
-    "scripts/berzerkers_source_test_admission.py": {
-      "after_sha256": "0e9681671f123238e82bb955d9cad34185b33f976fda00498db5d41f7a22d455",
-      "before_sha256": "cf8a69120856cb05581161591e46e5e03636a85daceafca6d70dccd542dbc41e",
+    "scripts/casualty_policy_admission.py": {
+      "before_sha256": "5db0ecb82fecb01e028f5abf685258b466de4a2100f127271af97e728af71d2a",
+      "after_sha256": "cff313a8a525791ea4151fa8b86a8b79b0b32cd22cfbbadfd9e890d823cca134",
       "owners": {
-        "berzerkers_source_test_addition": {
-          "after": "d51fc3cd0cf62c0967a132a9e531a064e3048f7f10d6e12c6fe9ef8fa8fdb625",
-          "before": "1c9da353668997f233b008b29cd46e6f28c38eedafe82e2aa0b2fae5767d769a"
+        "casualty_policy_runtime": {
+          "before": "b0f332862792643cbca771b3d8586d2b2eef7a4994b694e04457ba24cc83b518",
+          "after": "162000b771b129699500beb8e15962e2539b9a8d196d1577939a3bd3e165ee0e"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "9c57fa0afa9ee7ddbf8135a441c5058f8e1815ed58b2e581a7952459e30352f8",
-      "before_sha256": "9120fde8ae86a508526a447b6a436ec27ec17c608538ed904fe24d88cd75e423",
+      "before_sha256": "9c57fa0afa9ee7ddbf8135a441c5058f8e1815ed58b2e581a7952459e30352f8",
+      "after_sha256": "678715e29023bd9804f2116767bb5613e2510eb886e5c01307b297c009b5a717",
       "owners": {
-        "exact_movement_test_transition": {
-          "after": "83002f98cdaf8f94fbdb215c2e012af6a5a6f04cc50eb32add1f34ce2a090f5e",
-          "before": "f3d88730d56a5d057816972e85875943219e89808b6b0847ca62c1b532db488c"
-        }
-      }
-    },
-    "scripts/exalted_flamer_test_admission.py": {
-      "after_sha256": "f7b011cf0097bdbf515992064266cdf91fa360ebdc77f02bf2e0b5c37005e462",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "95a064602bdd71522c255e5aa5880bff726c65988e55b4efd3f5febd48b4eedc",
-          "before": null
-        },
-        "ExaltedFlamerReceipt": {
-          "after": "6de58d7ca1ce2bbdbef8f1c58881fa0ee43953e1c11ee10da7617d3f0765aa74",
-          "before": null
-        },
-        "ExaltedRuntimeIdentity": {
-          "after": "1cdd248d1b003c577d19d7472449ea68490a3e24257d6fb4986b5d5bd29db6c7",
-          "before": null
-        },
-        "ExaltedSourceChange": {
-          "after": "4a890d05971f247330c8f723aacbeee090d391c3dd547b0b757c38ce53708394",
-          "before": null
-        },
-        "ExaltedTestChange": {
-          "after": "93512bee7686fab4c7386ae4fa771e4ff074e2420df3d66e9598006f2e7629b2",
-          "before": null
-        },
-        "enhancements_test_successor": {
-          "after": "0280dc90d6f4e98a82227bb4e1a69fd83468326fe887a01d6b50ec6cd117a021",
-          "before": null
-        },
-        "exalted_flamer_receipt": {
-          "after": "5208985b2711914267a388c99b42a2bcb4d1a2380ac25b7045ff97a2cddacc44",
-          "before": null
-        },
-        "retained_exalted_sources": {
-          "after": "5d0c3dbc4a0aa17406dac15c143ea745dc935ef7f681cfb9ce4842aeaa5a5366",
-          "before": null
+        "_retained_source": {
+          "before": "cd8b0fff6dcebc6688c25816e9749e4b7143d104353b829d4e6316d870602c2d",
+          "after": "786843baab87b3c00fcabe74dce55c4e9a05b66c1958c175b3701db8d38c9747"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "a5eecd512ac46d68ebc7d1b424048ef5131bdc33b46f3117c0b6432995b0749d",
-      "before_sha256": "bed8b9ef77230080297251843e8f778f9dfc48526a9a0611f9ae96d8b04747db",
+      "before_sha256": "a5eecd512ac46d68ebc7d1b424048ef5131bdc33b46f3117c0b6432995b0749d",
+      "after_sha256": "7810454d927bb3b1475b02d0c22a11484db981c0db05e010f61ac32b607f7671",
       "owners": {
         "fortification_test_addition": {
-          "after": "9a585b6333cfb8bba86d9cd63bcc2a3618b69e4e5c27719e6c9029578c9812c7",
-          "before": "abbb2cc09a315b07d52b80c0d2dc5264d81a48143fcca746e20b2aaa9876b35b"
+          "before": "9a585b6333cfb8bba86d9cd63bcc2a3618b69e4e5c27719e6c9029578c9812c7",
+          "after": "b965301b73adc5a78e7330178d65ae79fe32c3952cdd707180f14bdacac835fb"
+        }
+      }
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "before_sha256": null,
+      "after_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6"
+        },
+        "HorrifyingBeautyAdmission": {
+          "before": null,
+          "after": "d61c6966797c3dd2affd12355ffb414e0f96190aa3be6a7939cb58ca90af57ba"
+        },
+        "_ManifestIdentity": {
+          "before": null,
+          "after": "2e2221bbdc84288df90687d5af69735d3be5007fbc74fde3f0c80b40a5152d99"
+        },
+        "_Receipt": {
+          "before": null,
+          "after": "845d1fea12ba6902e80466f5f76c34c2a5cadf974cdd16b04d2e96e72fd91b3d"
+        },
+        "_checked_manifest": {
+          "before": null,
+          "after": "aeb3816d33cf1dba3b01d634e9db82c14471819b67fe8ab91087a2b0bf05b18a"
+        },
+        "horrifying_beauty_admission": {
+          "before": null,
+          "after": "fedeae4d68e230f243e4a53d2594603f84cac04cdb18c6c999a8908f836827ac"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
-      "before_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c",
+      "before_sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
+      "after_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
       "owners": {
         "@document": {
-          "after": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
-          "before": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c"
+          "before": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
+          "after": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d"
         }
       }
     },
-    "src/warhammer40k_core/core/datasheet.py": {
-      "after_sha256": "92a30749200fbd30571f9ccee90d46be39eed2ee4a2f57a6f2d21c2f5e1a4c8a",
-      "before_sha256": "9707d539ea69ed4de407f64c6ff4bd49336982899567985793a91f67b72a144f",
+    "src/warhammer40k_core/engine/battle_shock_event_authority.py": {
+      "before_sha256": "fcafc67f3d7a0253b811850b52636f9e4908213e26e523374505270a38c1579c",
+      "after_sha256": "ff081df4c05cc4560dabbfac1fab6e9161f77d71541c7e9d5089f157b2a706a4",
+      "owners": {
+        "_validate_loaded_modifier_applications": {
+          "before": "5409cf6f74d9eec929b8a66c5b1bb44f930d5fea1043e6d493e145894a1634ef",
+          "after": "d97b043eb6ca7285e54f1569c69ed65b626aa7c610beaf60e2697e787e6ed6dd"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py": {
+      "before_sha256": "7cf972e7f35c03659987b4eeed46353e2482e2f0519b168853a9b0a0eaf844b5",
+      "after_sha256": "475d6b75327377f2730194ea48fccae9e73a605266c683c54bb20075ae8cf712",
+      "owners": {
+        "apply_global_reroll_if_applicable": {
+          "before": "b629fdd1f94d74440a7b1c1dbe606391c5db0f13b8618264178d0733dc59496a",
+          "after": "c6994c46602cd4fc7e7e21fd2bd4e5b8e841028926efa1a240828a3854005128"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_resolution_authority.py": {
+      "before_sha256": "efc919d27f877d4d5a805a901b7dd023706a63732942c9db8df31d31a797f726",
+      "after_sha256": "a9906fdaad964295e1fe58c42e1d7be0eb2c4d4cee46e1d6c671aec881713792",
+      "owners": {
+        "_validate_source_state_policy": {
+          "before": "d58a28d401e1f200ec5fcdf7caa8f8e2b79d37437749c5c1a7511a4f0e66c36c",
+          "after": "2807025e31b7ca54630b26bb37c83f00f3d2889065401308802aceefac21eef1"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_source_family_authority.py": {
+      "before_sha256": "74f852b834a1ba310251bc7b2dec95ae7454ec99348160edd1dabe2ced9c22d8",
+      "after_sha256": "2b609dfc35d401548939f2af119428dbc9c268144cd539489af15fe7233febcd",
       "owners": {
         "@module": {
-          "after": "e8391f2c793604f5ad3f04144cf4118c9a85c81c2c0e9ca663a954db8cf75dd6",
-          "before": "926622d26c86bb4fe3cb10b92e67d2ff4992f83eb8f7ef1787d1e50588c6425e"
+          "before": "9aabab5b075bedcf524751b4ad10bdf98a79ebc3335b209b3f0a04908f14655d",
+          "after": "e7724b7fcb72d96e40014c237676cd892c38d8e51a532ebe41b8f4cd19307e71"
+        },
+        "_validate_fight_start_source": {
+          "before": null,
+          "after": "a9b4fd64ac6fef1f8473b1e8de4ec723a70a722f18bf1fb31544ca0ce445f2f2"
+        },
+        "validate_battle_shock_runtime_source_family_authority": {
+          "before": "918074028576cc8d81d9318b35423bac36b69e1ea5e58cbc69a2498dc535dc94",
+          "after": "a831438246fed15a049e22ddccd1e59cd22869fba7247c2ccae5e76bc4d484c8"
+        },
+        "validate_battle_shock_source_family_authority": {
+          "before": "e465d4b591a61cb2c4499e66139af5ba589eac9622c5a91df59beeb02cf66643",
+          "after": "d72a1272cc35c5e8ed853573f472cd66940710185c95ca023ad5cd08446a1f12"
+        },
+        "validate_pending_battle_shock_source_family_authority": {
+          "before": "6292814f2276004292bad14f7bfb11b76bff066ce8f4dae3f337f026a35282c5",
+          "after": "8e2934fad29b7cd362b6ddf2cca432f12a9c60500683cf86ba1d496a6d16488f"
         }
       }
     },
-    "src/warhammer40k_core/engine/ability_coverage.py": {
-      "after_sha256": "25dc7706332d8a2e5ff784f8e072fe1163ae19da8ecab76349727040c28254db",
-      "before_sha256": "ebcd82639ebd2e2fa3d03720649754d3b7b0265f5f0beeb48058d5bc420399dc",
+    "src/warhammer40k_core/engine/catalog_contextual_status_consumption.py": {
+      "before_sha256": "80da4d0a22190839b6f7ad381eecc9fb69b74778ca7d6aa36568bfb4dbb16159",
+      "after_sha256": "9431965f3caf25e45aeadc250790df8882fcf77b651d61b80c092f658a88c676",
       "owners": {
         "@module": {
-          "after": "7f8400a939c90f2e4c7aa8b61796e0637e4412a684c5607aac3d7bfb1ef5a456",
-          "before": "53314aa53d4d7770c5938c3cb751542f4078ad3d050fbe3b4b8208377eecef64"
+          "before": "a2e3212b79f7d22ad2f81dbfe109b0994d48e7e981706548abcd6d8794083a62",
+          "after": "c30073b1d5236c7c4a2f5f4d1762125d99727c60e49e11397a0ace29bf0023c5"
         },
-        "_descriptor_is_enhancement_restriction": {
-          "after": "d600235adab69c48b5e5fdf6c168720b995c2a9d1f5e01a8b680684a8bf4e9ca",
-          "before": null
+        "consumer_ids_for_clause": {
+          "before": "23d24a1e1c3b57cb187492ff174a128d3d85fb4c0c8f749083e8258b0155e6f0",
+          "after": "b9a573ce41b9b0962cb4a906465eb9019eb23d87e5b60a9c73c5a43be77afacf"
         },
-        "_descriptor_runtime_consumer_ids": {
-          "after": "2d89c7333caf965ed91682590bdf9a8873d18e01ae4b3bd12b0d687bb257beac",
-          "before": "b48f15ca5574d425840c8bfdde326d9b0b456a452bc350261dce7f61d51ac7f1"
-        },
-        "_descriptor_semantic_categories": {
-          "after": "f40ca594cb5f4a4b534b47f611fead9bcc2308daf63add06f4a22353129fab3d",
-          "before": "84b5f547379671cf55922d977b6892ed8206ba4303c5d91a3df61cab4c692fec"
+        "registered_hook_ids": {
+          "before": "23be71b0f860bd829722efb586efac7de24db059333fb139a96fcf97c0556c5a",
+          "after": "13e28c42cf42212635900316248ceb4dba670b7b6e3a54a67417129a7449d0c9"
         }
       }
     },
-    "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py": {
-      "after_sha256": "b398379dce83ae3e69502da7bbdd9d6dea776ea7bce379b04c6891d1b04ce50c",
-      "before_sha256": "fd6aecddc087edddb77f6fd63621bdf91fa480dec537cf196cebfd1e2bfd17e5",
-      "owners": {
-        "@module": {
-          "after": "d442bbf0c4993ca5ce12a01f33560fc751ed91936cfe50d8f73694ec828b481e",
-          "before": "73a7dd54b99b60f20e72c18f0c4bbe59e42c43252c3f01013c13e479b1801678"
-        },
-        "_post_shoot_timing_applies": {
-          "after": "7bbdab09ca18f70c811a50e81ab21db634ce670af032c511fed37333438696e5",
-          "before": null
-        },
-        "model_shooting_boundary_sources": {
-          "after": "38638ed73c9eedad46a2870ef0e889d69de2c15570c07a13476bd9edcb0264be",
-          "before": "880845b4f37c411354074107fe2576eb399886f28c5aa9f82c17d4b5a1f5a62f"
-        },
-        "post_shoot_groups_for_record": {
-          "after": "bcfcabf8f18c4641b88492cd58afdf7fcc6d2f7f8d30c2d3c9641ce7e9eb2787",
-          "before": "7124794049da379cdada0b7dbb909575cd5050036d3197cdd8b7e03139c451ff"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py": {
-      "after_sha256": "02ccae3d4be14c6b8b469e4deaf9f749720398fbf918aa8ef2c80d9f1d8a613c",
-      "before_sha256": "769a838e60b830f970345e35d18ff62034232728074648dc95efb42f56538e48",
-      "owners": {
-        "@module": {
-          "after": "35c0f4c2f2b5e107beca3537eda22fe8c47480efcf8c8ffd1f7ef41e0c7d6bf1",
-          "before": "5225d86fb630c1e790e0b09ef92c9f5efabd15beca9d7437c1b990ef12bd4170"
-        },
-        "_post_shoot_trigger_parameters_are_supported": {
-          "after": "f9697e1c7f87b26e1dea22b88a8099b016c4b2f6ffd04bb673e601d2dab16ab4",
-          "before": "5dec1c080fd0ba01a11255c79a91ef09294580c9273aabd963b4eaa63cfcc86a"
-        },
-        "_valid_keyword_exclusion": {
-          "after": "ad96ebd96f6e1ccdea0112059823a4bd83f6a6d6cf7df1dabacb7b6e750b4552",
-          "before": null
-        },
-        "clause_is_post_shoot_hit_target_selection": {
-          "after": "d5f76ada1730da3f492e8aa91aa6cfca5d16589cd64a3d2a34b5852116228ccc",
-          "before": "d1cb3a289871a6ff7c553d514cbd716a0dc2c91c9e31e32824bb54ff22ceb445"
-        },
-        "post_shoot_selection_d6_threshold": {
-          "after": "13b83143b81699b22edba219d93cf765865c1190e0061b4bb03c1bb6a8de305e",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_selected_target_effects.py": {
-      "after_sha256": "7ea634053c2ce746da6e8aebc2cfd7ee7f49a0fe93d88f998c4114b335dc0f4a",
-      "before_sha256": "85ce3db2bee1ddcefe2c529019867edaa61117ab69f0a0f0d90c79d24272c356",
-      "owners": {
-        "@module": {
-          "after": "db0e009dea0114e14986cd7fddcfef91e6a8cd0cd65b4ea4270f78eca8226c3b",
-          "before": "4bb2cbf56e4bcdcc7521fef5b70265a9ee2d376e97432785a550e7d87286661c"
-        },
-        "_post_shoot_selection_roll_succeeds": {
-          "after": "966ad5e1b052550a0f570da2ab8c2c674289c0b4bb4845f29ad17f657d3237e2",
-          "before": null
-        },
-        "apply_catalog_post_shoot_hit_target_effect_result": {
-          "after": "92e192de2c4877ad625c015f36d2c70640b200daa8d704608286db4e00e6f65f",
-          "before": "e3d8fb67713e90523b9c7c65d7cf3f4914ef810882b29e0ef475406e5725de96"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
-      "after_sha256": "84bdaa87e204a7fe32d4dd1148eedee3baaacc8cfae145cf1890bfeb211aa95a",
-      "before_sha256": "d2a15d06558cfd9496a9502435f568dfeffa59027856b142140712ab6daa8600",
-      "owners": {
-        "eligible_selection_target_unit_ids": {
-          "after": "355bfe3849dcd583111ec72b5ee611ddfdc21072fabe66060cf372f9add252f5",
-          "before": "c9f97a5ed90ed2d139cef2c40afc3c83a15b085bdda8c6ce981d05f40dbf1d93"
-        },
-        "selection_target_keywords_apply": {
-          "after": "bf355a80bdb5b972e7f914352ecb76b188892984b59a639f96e8160cef7ff708",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py": {
-      "after_sha256": "fb64e64464963de1bedd15d0471f4ab81e5a90d0d2fed257686ccdc252020fd6",
-      "before_sha256": "9ca32a470f8402720946483efaa6f5cc3fca2a2bbff37fb27be296b63b6aac26",
-      "owners": {
-        "@module": {
-          "after": "71911e44b0018e4eccf20321926689c505a3321c4213310ecf7c8d4fff6045d6",
-          "before": "e5ad9f23b534a23cc64d2e8d3fa49bccddb2b7c53857c9a53f752f7cad119270"
-        },
-        "_eligible_hit_target_ids": {
-          "after": "fa89c2a614f41ccc21b02a50e84b14edafb21b65869faf3d8bed2c622b12a6ed",
-          "before": "064f427f64b6c68ab6de52f6722e98a8932070eedad11f6b52f7b5a62703ecb3"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
-      "after_sha256": "477283d753984b36a2885e4a34d9b9ee5bd1ab03743297b97e9fd1e53f2e829a",
-      "before_sha256": "234b134adc49ab59213211070e1268198e80d1ad7a6daa63f8a540f5a3b4cdb0",
-      "owners": {
-        "_effect_duration_is_supported": {
-          "after": "c594353e1324ae630069a5672d4ceb7d57fab68e0147bc328b66d20ec6e65805",
-          "before": "468cbc0b55b9c4fbb38067b520456eb8fdda9151c2940409a65d0acef7afeb42"
-        },
-        "_selected_target_effect_is_supported": {
-          "after": "adeb90bf96c85add72c7868cf27809265d8f62e94b16448a0fd00da2766a4751",
-          "before": "ae04f781b7223de132f064acc534384a339cbd801422ddafe5025a78728b5430"
-        },
-        "_selected_target_movement_status_is_supported": {
-          "after": "10122a9942eb04db18633bd040a77c68272500a2d9c4239b60df6833950a3bcd",
-          "before": null
-        },
-        "_selected_target_unit_modifier_is_supported": {
-          "after": "544e817f9b2707f729212645536569c18d3af481c4a10d9c7e2b7ec688980db9",
-          "before": "54382527da83deefa1564cbcfce17792611bdd8361a2b5a60e37979410caacd0"
-        },
-        "selected_target_effect_uses_unit_context": {
-          "after": "f301bce3c0d2341a217eaf379f398d04954826f36e547e7e275bf1b5bb79a64a",
-          "before": "ae04f211d2225adeb60631d721b44af492ae8bc13f3f6c4411a62438cfc5e99d"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
-      "after_sha256": "a17d184167127f293e42182f228b729444fc164b06215723c0dba7d17c2c324c",
-      "before_sha256": "d1d7c2a327a589999fddcb38cf2e332ab2049fd24643fa29ac9ce780ade55147",
-      "owners": {
-        "@module": {
-          "after": "170339b2a99095ba3f38bb12c23dce1670551d97f827568c8f5a05e38e200208",
-          "before": "60eff6ea95d858a89795cb09dc929cebad5df17187b4c22ec88226aec1d78f71"
-        },
-        "_datasheet_enhancement_forbidden_source_id": {
-          "after": "297417ab01ae433518997473588bbc32278590553cd8abf19d406d572a8616af",
-          "before": null
-        },
-        "append_enhancement_violations": {
-          "after": "dddec6edac5af64845e1e88ed9acb2ff7118fed48896179feb790c12a8e286a6",
-          "before": "be4c030e83f84dab33b739d3bacbc9ff8c52181b27029c586479396034e728d4"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/datasheet_mustering_parser.py": {
-      "after_sha256": "af79f223dee3ed5b9eeb995607a85ecc18636a3ae2f412a2962f28638a43a76e",
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py": {
       "before_sha256": null,
+      "after_sha256": "81452d21472f2a89b9a04a0d65bef28aa7ba9fe77e32ecb32fce8b2c75f9c15e",
       "owners": {
         "@module": {
-          "after": "674b471c50c72537f645a104405e40b37cbfca6e21738d3c3f92ae1dd0a500c2",
-          "before": null
+          "before": null,
+          "after": "7f5ba7cbde6857a5868e708d6e40c55bc3db751f0545213c88ddbed75fb1bbf5"
         },
-        "datasheet_mustering_payload": {
-          "after": "c5c568ec9c74dcce319bd66e703f2e28e356c7a682716bf0ae9cebbf793e880c",
-          "before": null
+        "FightStartBattleShock": {
+          "before": null,
+          "after": "cf1c5f667fd37290efea92a47b034262837132dda8dfd70ecf03a836608ba6c6"
+        },
+        "FightStartBattleShock.source_id": {
+          "before": null,
+          "after": "621ed2d8c8208fe1b2bc7c4e804afa5077a88c0f5235d63dcc75a714f83495c2"
+        },
+        "_batch_event": {
+          "before": null,
+          "after": "75738a5f878cbc84a79ccdac3f26aea26a7371f5c8d81a87bce44b3e3c19c200"
+        },
+        "_batch_key": {
+          "before": null,
+          "after": "4c797f0f5b623d9e13f9963fc78f866c06173ef3a782bbc396d513d410d1ef7e"
+        },
+        "_candidates": {
+          "before": null,
+          "after": "f5aaa4eddfab5a38a1d68e1e0a1e8f8592e369173c341d15880f6d312eebb69d"
+        },
+        "_completed_targets": {
+          "before": null,
+          "after": "bb158a539db3c5d0ac6c319a12b21d826a1af337a9d213d78b5631d0e8859295"
+        },
+        "_resolve": {
+          "before": null,
+          "after": "f28e49f9794bacb0732e9574af52f5f2a289521a967270d795539c1eda66d3ae"
+        },
+        "_target_ids": {
+          "before": null,
+          "after": "d1a84640e2456240fe9fe1d5256c94f5e4e66d90be390fc07312185f2321e16e"
+        },
+        "_targets_for_rule": {
+          "before": null,
+          "after": "26e95d473fb937a138b0f4c7c22135e63395bcc7979a1732df5fc1e50df7a4e0"
+        },
+        "_test_id": {
+          "before": null,
+          "after": "2fa770029922f4ff48f9332834fa76aed50f1b5852aaddc12282c0117d967e26"
+        },
+        "bindings": {
+          "before": null,
+          "after": "35db3df2ac76d301ae515769d617a82960d43edd3e1b4f2c5244c6b973143c2e"
+        },
+        "descriptors": {
+          "before": null,
+          "after": "01cd5fc4f13bb9463ae431592f7a3a72c25c96c06e7b0010b7945eff36d2599a"
+        },
+        "modifier_applications": {
+          "before": null,
+          "after": "2477084d34414521325c29514c18a4b482feba02b919726601db4a494f5cf326"
+        },
+        "phase_start_shock_ids": {
+          "before": null,
+          "after": "0f4b5e4a246ae01469f85b55582ae2c2310f368700407886ad994c86fc84030e"
+        },
+        "validate_loaded_rule": {
+          "before": null,
+          "after": "5a1f9070f8cd3ff0be49f5751d6dbaad38dc7f7c9a9327db702cb3559621be23"
+        },
+        "validate_occurrence": {
+          "before": null,
+          "after": "5a81aa8f76af69a2994b9f6bea625dd73fd8661a1d8f0e471af921c95e20643c"
         }
       }
     },
-    "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py": {
-      "after_sha256": "ff3e6dc089a6ce48c5f34064b5424e530e4144c3defe68fbd329a0f275704420",
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": {
       "before_sha256": null,
+      "after_sha256": "69fdbcefe1b193a6bf536af17179ff5f3e8818d405b9d5012ff79c33e5155a93",
       "owners": {
         "@module": {
-          "after": "600a9bdcf0e88b33815fd59fe1fbfa106a14a43c3dc35ea03b8b57df4150d92d",
-          "before": null
+          "before": null,
+          "after": "1e32c453e94c4aba5db41af3968d422de08bdc4f1ecacd048391b7601a404595"
         },
-        "_span": {
-          "after": "b3514da792c2d065e8b52fccc5c39238c5742b6d20a09627960a55c098fe3233",
-          "before": null
-        },
-        "compile_post_shoot_movement_status_clauses": {
-          "after": "3983827efbcb7cb914d62f68798de570d809305d01f002ead81c5d6d59a75fd0",
-          "before": null
+        "below_half_strength_delta": {
+          "before": null,
+          "after": "bb624d5b5886bf8520d8df375b223a3f350ab5eeff64a8cb7a0e8a40c906c352"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
-      "after_sha256": "fe672f27d117c6c1a37291d23ea54562cfdfea75ebf39500698495c19b62fa5f",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py": {
+      "before_sha256": "11aa847d30fa4579d658c88f0872719a727d7bce63c005b1359d8fb30cc71daf",
+      "after_sha256": "06cc7b88caaae2bebc6b47cbd3de6f77793e24b1559fde57f6ef3cd4b8ef1da3",
       "owners": {
-        "@module": {
-          "after": "e6a79ac4df927188b2ac157adfcfafd59bf46a4f63051abf315a76d3bf3cac21",
-          "before": null
-        },
-        "catalog_package": {
-          "after": "113fcf6e8d195e8f94ea3beeaab48a3a61c3d65306e519fec85762c0bed4a14b",
-          "before": null
+        "fight_phase_start_hook_bindings": {
+          "before": "88dabfb85769c3e5f08d105fffaa9e01ef3a767a10e42d4541d6a1f7e5135796",
+          "after": "d0eb0e16e79569db2852e4c3e141d6df5874332e2ed39ceec648e62f44725044"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
-      "after_sha256": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea",
+    "src/warhammer40k_core/engine/fight_phase_start_hooks.py": {
+      "before_sha256": "0a8ae67390286c434bd0e601439632ac98b62215ac9fb97455a6e372dcb6510c",
+      "after_sha256": "b991383feae0879e7c1c55be60b048c58282c37625d06be965a0b1f1fd38ac1d",
+      "owners": {
+        "FightPhaseStartRequestContext": {
+          "before": "5e75e985863ddec0132bc0fc53a4a704bf4f7745a014ed1a37fdcaa72d468a04",
+          "after": "46510ae9070cfbe812ed5d992134e7df788ed1e2fb4ec01a1dd7f2e452708c59"
+        },
+        "request_fight_phase_start_rule_if_available": {
+          "before": "35d86aa098ee39f51ab34041252b0c3c51b9625fc4cf5d9e4600ddebe16cfd07",
+          "after": "ac2911d9bdb66304036b8fe8cd00dc8348e25e3c144e7b9c813f581c3191f897"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/fight.py": {
+      "before_sha256": "45a3a1143366cbebb27e629e069c65890dd7eb8d2413f6cab7a9ed292bf08fcd",
+      "after_sha256": "229646f4ca4a7c82e92cdc21efc2f8938e97f9e9915d90e28d83eaae84126a3a",
+      "owners": {
+        "FightPhaseHandler.begin_phase": {
+          "before": "e9d9c601abbbc2a969357761c4e00efa2a3fb4e66ba59e4fcbe90ed83b843910",
+          "after": "7d328b93a3317f140764fb95d9fe4638ded3ee88d6a73c5750c27d2805d75f8e"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
       "before_sha256": null,
+      "after_sha256": "3a34ea7ac71ba218ab213d5bcdac0438570435c7404c43d3876e21736513ef19",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "2fbc413c7f54b5dc8061168660b3ada7552b2be91f94eacf600ad96e47e94a8f"
+        },
+        "compile_fight_start_engaged_enemy_battle_shock": {
+          "before": null,
+          "after": "d040c4fdf3bd2cf1db7f5837feb3b8254675aa6195802e4bcce7598efe42e4a5"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/daemonettes-horrifying-beauty.json": {
+      "before_sha256": null,
+      "after_sha256": "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c",
       "owners": {
         "@document": {
-          "after": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea",
-          "before": null
+          "before": null,
+          "after": "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json": {
-      "after_sha256": "cb13110a0ac0c4ee708e9800c9adcf6e1269427217b1d38411ff13f621831c9d",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/daemonettes_horrifying_beauty.py": {
       "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "cb13110a0ac0c4ee708e9800c9adcf6e1269427217b1d38411ff13f621831c9d",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/specialized_rule_parser.py": {
-      "after_sha256": "2ad98d38b5fef3c12ad311c335b82a3025b0d2fff1d7f6c6fca544d8bae23a4b",
-      "before_sha256": "47b10f4514f10861b2cab80e7e822aa60481f8c81038623ed20d9ccd88401b20",
+      "after_sha256": "ed2a724fae75b12bcc8bca40d4f7ab6151d6eb454a83af560b2fecd4f0141e1c",
       "owners": {
         "@module": {
-          "after": "1233e95a0b2c6ae61b94e39dde6925c845ff11cf16f2e73672cd7215ddcafe8a",
-          "before": "676247a4fbb5773b134efb45d048ea3f5ed1189ef223d62856d7175125bda994"
+          "before": null,
+          "after": "d359df78c7809eba52199827b3bf10e72b998e174e4d98b8c5f4bdc8fcde96b1"
         },
-        "compile_specialized_rule_clauses": {
-          "after": "91f0ac69286fbc8b9c18f6efb51e3f3715181e4e51bd765353291a1d65ba40e3",
-          "before": "4b6f5a641cec0701bfa711ecd5437049e133c52f4485981e1c996a429db0b22c"
+        "_reviewed_source": {
+          "before": null,
+          "after": "4f977dfcaeea4f20d04c869342dd626ab21c66928cfd3b1c6e7fca1a845b27f9"
+        },
+        "reviewed_ability": {
+          "before": null,
+          "after": "bfea1c431424bc5a1f0bd363b7d60ba1b86b591a6148d65a5f1f06a61b32cd46"
         }
       }
     },
-    "src/warhammer40k_core/rules/wahapedia_bridge.py": {
-      "after_sha256": "1ade5494de6c5052b716c3fdee59385a550d00c807ace900406073c3d95537fc",
-      "before_sha256": "d8f1faf28c11b491444a1bad1e7b6b3f1624779793f430c566fdbc4bb27a95de",
+    "tests/code_quality/test_battle_shock_resolution_contract.py": {
+      "before_sha256": "cba5a0ac3bc291dcfc872f9e53398aa13135935222d080bf54e5ae0a7796a162",
+      "after_sha256": "1a4d8d1e2261fb6d31df17e24f31d13b725bfe4b88bcb55da989e1c5160fe543",
       "owners": {
         "@module": {
-          "after": "81f2cb46d718acd03f07049949367607c7fe0fe61d8efe40e9d91df07ca12ae8",
-          "before": "d681e054e14090dccddd13d46e6e0cb1d3318c756dedceea67ce5e018736636b"
-        },
-        "_bridge_abilities": {
-          "after": "ae667c70594bebb912fa745b1cfab977efe03bc9b784b29d2f4de047580edfe9",
-          "before": "006fa363a77568faba929c0450b40fe982e2e26988c40c1f56e29d9cffadb5db"
-        },
-        "_mustering_warlord_value": {
-          "after": null,
-          "before": "d26cedd50ef35d1fcf8cae30e7c3d8c9bf2124d7d92d28f627fc23ad25c0b7ce"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py": {
-      "after_sha256": "8ccdd41332c7fcab1c9c3c83c53d497eadbad4dbaf9c3c86333415fc95f67fdf",
-      "before_sha256": "a7f5444ca4a70300f75a5f0aa9339eced8f83d68a40aeefa881ba554ce735c4d",
-      "owners": {
-        "@module": {
-          "after": "230518d30cb1c359912d0fd6da758aab45f0f19d906e55addacc0b8f4a00b648",
-          "before": "b8a80cc908e14dd0b137c9b255bc8598c27b320e68b1185ef582f239614d1185"
-        },
-        "_bridge_ability": {
-          "after": "bfd9246cc08131ce6c564228130799d5e2ee8608d760bb956cc9661e6d1cee15",
-          "before": "94f4c90f5c3c4b604c8843f34483f4aad4bb59215b0ef608edef75a1c299d27d"
-        },
-        "_mustering_warlord_value": {
-          "after": null,
-          "before": "ccee5b6c7134e7ddd81a944852dd6e3fa40423dd58c3ddb2af37ca0b4d92949e"
-        }
-      }
-    },
-    "tests/code_quality/test_ci_performance_gates.py": {
-      "after_sha256": "cfbb4d623c121b4a0fab9bde3f4e37dec12b627f9c0b8ec5ef5e747b380e97a0",
-      "before_sha256": "f0a31128c9aae0cbc55f109066d2bb04bbbb706160e1d68d5ed4351ddd9741cc",
-      "owners": {
-        "test_cutover_real_cli_rejects_naming_override": {
-          "after": "7f592d77e4445c6d5c1c3e00f26307d82309cee4b83fb15d17712e5fb40dce6a",
-          "before": "d7b79fcc0a85cbcff6748434665ad3be65c664496169124e5722ae145ac5908c"
-        },
-        "test_cutover_real_pytest_cli_does_not_bypass_explicit_file_guard": {
-          "after": "77cc0194c2bb3ec27d072f65ce1984e8e992b3041e3bb7930a30966e2a42521c",
-          "before": "8c0034c23b263871e6c9e5548a3d6ba53539cedc4fdf09d41be03de4f916ebe5"
+          "before": "b9929c6642a7dafe64fed900b528e80347328225100479eb2c20e7922292f975",
+          "after": "cd93b03d4b900b8a6d83ae0c10c13df8ead18cc434f7b86a08900328635cf6bb"
         }
       }
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "7ecaa3ff7a875b4dde3c6659350fd4e5f745ff6bbae6563e9ad4fd6ce2ecab6f",
-      "before_sha256": "97cc8d7707520e4c8d982a61ece65adaee387c8cdd93c960aafe7433111cb991",
+      "before_sha256": "7ecaa3ff7a875b4dde3c6659350fd4e5f745ff6bbae6563e9ad4fd6ce2ecab6f",
+      "after_sha256": "55ef48ead16f14bfd8a2507823143f8e11c94918d00a765485b588ed02fa4eb3",
       "owners": {
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "after": "664e550eb2ccbf2cfc861b2e856718e064778f72a78b625e7f0b966f35ebb810",
-          "before": "19d652a8b5cf9c1755c44ed4fd00c9e225477e549dddc8c24f79eec73f6d70fe"
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "d8873e02e596bbda9eac43e018f841cd098074a3b068fbfd523ed04fb4ed5187",
-      "before_sha256": "796b827584a01b524526ba7b05e3ca71f7150f9aea6dc6ced8dcb706fb657d46",
-      "owners": {
-        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
-          "after": "029be76c2677264a041fc4a5a43482cd6aa2b725589ee03d7071bbd35f00a381",
-          "before": "bf83267f93331cf4bd6e36430ffb2d9c0a274f79f0c4cb1c53c2069ac31347e2"
+        "@module": {
+          "before": "e66e86d6bd61d0da60889463243e8187252603138fd27ec6e77105317224c7c5",
+          "after": "e38253eab94ebf8bbfbd2b0d8873bfd634bf2ee7494898471b8be28e246de14c"
         },
-        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "ab1e704ed82f5f0c18879753a30433ff573fe07847e643b6fed2bbb206db1f84",
-          "before": "7b3fdc458940158e689edadbd6a365850a94a02f8bddac95aff868e28fc61d32"
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "before": "664e550eb2ccbf2cfc861b2e856718e064778f72a78b625e7f0b966f35ebb810",
+          "after": "541f66bd37a64bea7b4602a1f8e2b229fa66a65ba95c1e3979057eff486dceca"
+        },
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "before": "8dcce2341b241e4b00d951c555e4797072e68af1f648215778695d6a0d14a4c1",
+          "after": "448a77280fcb267caa1fdf482bc31fc428a80d08ef8b632b761f0e0bb3595bc1"
         }
       }
     },
     "tests/code_quality/test_ws12_generated_data_artifacts.py": {
-      "after_sha256": "ef8180c55b17499f14b8e2fd977feaa0e8640fe997475df58c55fdefe25ea6cd",
-      "before_sha256": "f00cfa4b23ce10d5b08edec0fb7cba3566fc8baf10026ca65ddfb46af2d02ec4",
+      "before_sha256": "ef8180c55b17499f14b8e2fd977feaa0e8640fe997475df58c55fdefe25ea6cd",
+      "after_sha256": "0fc5f74c553510a63901253bae371c8266ac6d4e7daf3d825413f021ab3e974a",
       "owners": {
-        "@module": {
-          "after": "a14db3f980ba79606dcecf41c146b318fa0308d484397bfda616316ea8601547",
-          "before": "ec65963d01e95508b6a9b399b243ea6f25840911a54e6f5fce28d0192b00b322"
+        "test_july_faction_pack_current_source_uses_typed_json_artifacts": {
+          "before": "3c2fb7bd37ddd378272149b2b7355304e7caa25a1e04cf75ec4a7d9901a86d16",
+          "after": "47ff015b58b1396476a4d2f3ed8a50b725686dacdd49cdd3b9d4c7c10faf74df"
         }
       }
     },
-    "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "94937d5304b8b1877c382b633d2c1007b8f01e48c96b37311d376a965954c934",
-      "before_sha256": "128dcb0697376d60c4f781fc3c18d472eacbcbd2b66e03e7f4f9e2620f5a6d06",
-      "owners": {
-        "before_pr2_comparison_provenance": {
-          "after": "f13851f8d516cca43a8753d51ea8c9f267300b210693f2c6e0baa67535dcdd74",
-          "before": "966cabfbfd224c139d4fb01eb8dc9a7eda759b83da91c50e89766e7dae1ab6d5"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
-      "after_sha256": "3ef66f7fc37ba05092f20d0815dd60cb10d634e50ee87971af168da74ba9e593",
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": {
       "before_sha256": null,
+      "after_sha256": "63c92535fc125df1a8f5ce30c57da3d12b09361913085a5931af1d3b1595600c",
       "owners": {
         "@module": {
-          "after": "de72e8e6d7a7817bc78155f0faa94e2425011234dd11bf20106ce80d0f0ee268",
-          "before": null
+          "before": null,
+          "after": "ceeb19037b479c7000fd413e6a7be3f1383898ff441857ed9a6c462aa6fa0d7b"
         },
-        "_gate_rolls": {
-          "after": "2328261a566a057d06544de2f7d86f44596d795a29a5b1aa87f423c31f11ed50",
-          "before": null
+        "_fight_setup": {
+          "before": null,
+          "after": "da85e3567ba2963ff89aa986e87063f95dd2a80a1524db632971db15397cee28"
         },
-        "_modifiers": {
-          "after": "24f6db2bead43fb713ec200a4f57ac595fcc338b76d9d5a780f6184bb3b00c1b",
-          "before": null
+        "horrifying_beauty_definitions": {
+          "before": null,
+          "after": "7d55559688c1dc05363ad96e4b9a9d301c6db43c9fa2d6915988fbb926e2a6ea"
         },
-        "_monster_mash_flamer_heights": {
-          "after": "69ee80b897c1d95da24e51ebbeb141a945e3503e952bb7f02a3cd2080703c48c",
-          "before": null
+        "test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection": {
+          "before": null,
+          "after": "f50ff35f317f5eafaf691514c6efb48cff8f972032151258236b1c65c72a7b6d"
         },
-        "_recorded_successful_hit": {
-          "after": "400b1978136b787d19c3f3b210e99eba8c100e2e1f61c32d419f555c9f406ebe",
-          "before": null
-        },
-        "_resolve_shots": {
-          "after": "46e6060a35d9e84dc3c03dec8fbc58b83f18b4dbf963e803117e4368a1a1ae06",
-          "before": null
-        },
-        "_shoot_scene": {
-          "after": "f32c7369793c125dc518f20969229b51d3aaa9d7025d40164d6bd68ce52d69e5",
-          "before": null
-        },
-        "_target_request": {
-          "after": "3a642ba519b31038b936a2720cf7d56bd3dfe8d6c706bf44889aa1021f7eea02",
-          "before": null
-        },
-        "status_definitions": {
-          "after": "fa95bfc23b5d666aaade5414d8204e86972f523f827a182af4cbcfcfdaa9b7f1",
-          "before": null
-        },
-        "status_sources": {
-          "after": "2dbfb7b9ca62b8aff355ed141cd345a9db78be3ebc20954d7f851d987e527bf9",
-          "before": null
-        },
-        "test_native_opponent_turn_boundary_rolls_into_the_next_battle_round": {
-          "after": "eec5f0990b80a956e91c1d6774fb29571507883908569118d280dae131b5c1c3",
-          "before": null
-        },
-        "test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks": {
-          "after": "94752fe931b24fc5767f93e4a50e2de90fa3d440aa552e65da13687957920e97",
-          "before": null
-        },
-        "test_native_post_shoot_status_skips_wrong_source_weapon_or_target": {
-          "after": "eda267a6ac1c29e0e4a67af0c762ca91f4fc05e87cea1ff4a4d2c8990e4b79d0",
-          "before": null
-        },
-        "test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers": {
-          "after": "e15af3ab48397971f73c0c40f28c2b184023442684b024904c9ca57f372ff094",
-          "before": null
-        },
-        "test_night_spinner_preserves_weapon_and_source_turn_boundary": {
-          "after": "fac0e8356d1702f6b0394615e83d6b5506efed582373e75de8d8191363f09aed",
-          "before": null
-        },
-        "test_source_mustering_applies_both_manifestation_of_destruction_restrictions": {
-          "after": "58ae0c22c2299cf4efacc99cfb54baebbbcae4a420b37984204ed7cca1fb2d6c",
-          "before": null
-        },
-        "test_stock_exalted_flame_formation_deploys_and_replays": {
-          "after": "8c27fd5a33e887acd9b165fb4bb6ff055fe20d2a5686f4112812919c43ac327c",
-          "before": null
-        },
-        "test_stock_exalted_flamer_requires_catalog_geometry_before_native_muster": {
-          "after": "10bbc092d5eb606156ec0f064fe14a6ae133893c303f5c126324cd5e27ed82e9",
-          "before": null
-        }
-      }
-    },
-    "tests/rules/section25/test_enhancements.py": {
-      "after_sha256": "0c8cd036101f17c990fd08849d1e6a26cf9083d8554c2a92e1d9efd5e3b5555a",
-      "before_sha256": "4a126c1a2f3cfd5f9f07dc86f580abb3a8606a4fd5fe91c0839ab6a1b1538276",
-      "owners": {
-        "@module": {
-          "after": "e5532252ab4f1d2c57f5bb1b1364824d7985da5687067aee32e737349dbae06b",
-          "before": "e55f01555379e5d878e7b1e73416e667ae667d22d9d4f1e7dcb85dedf33b4c5b"
-        },
-        "test_datasheet_forbidden_enhancement_routes_to_exact_selected_bearer": {
-          "after": "6c3d28f59a9cef027a76011fda1ba2e8fb01e90ed48cd2f916732881d47296b8",
-          "before": null
+        "test_horrifying_beauty_uses_one_fight_start_shadow_snapshot": {
+          "before": null,
+          "after": "21b7e0fb1af41636322f31d4f1b7855a30023200edc42f53d418e78c58f20c9a"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "95538c0db8a23f61462c306a9c10a2e68727a82dc5d8a8da2878eb8dcb0dd1f4",
-      "before_sha256": "9c46cda640f26e802d5b033cc9ee618d7c4c05e78ab5b7db06c13e97e7c5827a",
+      "before_sha256": "95538c0db8a23f61462c306a9c10a2e68727a82dc5d8a8da2878eb8dcb0dd1f4",
+      "after_sha256": "d506a1f4eb56f8bd7ea6f4a4da911daf31eec84a4b327fe0195a4e72424bd945",
       "owners": {
-        "@module": {
-          "after": "9718c79052fefec9a26744c610d180cfb76afc722c18fb6777ea9ad4e3a078e3",
-          "before": "1efb07e0c6023bb0ff8b130b232a95dc1de9aab002ec4728b4cc6d46789234cb"
-        },
-        "_chaos_daemons_datasheet_snapshot_markdown": {
-          "after": "ff2054080e4f58203cfb4366345586be5baf409a27c9ec9ff7c88c3f39d7bc9f",
-          "before": "4d73151ee78541cf7d3e60fbd7282bf6946a905a571bba16fdcd77e4d5a74f40"
-        },
-        "_chaos_daemons_nurgle_review_rows": {
-          "after": "33f78acecb0887b659070c379efd669479338f613f635a7fed7e5f840d2b74c2",
-          "before": "13f3da26ccd76e24ac9beaf9d3f777e7d36b33845c753c4754a8d01ae5af11d2"
-        },
-        "_chaos_daemons_tzeentch_review_rows": {
-          "after": "bf7ded7ddce10ec05da9e82315b4b2a9b256ca8cf68c1b85b8354a050ca978db",
-          "before": "a8cf4699aa2ce74fda33a725016e42365bcbf9345d24c8a23ddd09f2a2bfac30"
-        },
-        "_faction_support_markdown": {
-          "after": "9a7225faa5efea11938e49f089366e839fe19d034b27e0717ba221397d3936ff",
-          "before": "931c92cbe69edb0bb75020e3cc3f4d9e2199e822bd5083d1fea9001815a3af33"
-        }
-      }
-    },
-    "tools/generate_cavalcade_v995_catalog.py": {
-      "after_sha256": "896f82e6e9f3c072702bc80b5a1579e86c8bbd1b02b61ba2bcb316e5f758fb2f",
-      "before_sha256": "f34ce9e7170c648b5000773e639c262cc249dd47395a2c57aad2478eb1084364",
-      "owners": {
-        "build_reviewed_datasheets": {
-          "after": "4a52104cba3d8e51d65b790f09cb9c3581be53baa0c556f3278f0cf2ef92ca78",
-          "before": "3a6a7695dceb816b6ef613ee4aa3d9492c0615fae03be00e9b919a076e73dddf"
-        }
-      }
-    },
-    "tools/generate_monster_mash_exalted_v995_catalog.py": {
-      "after_sha256": "0503f389667c4c6327900bfb425713a31602b9540d1b1b573671ebb7f2ebb14a",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "37c3195490af5f6122ddee5fd6d29c4746a290b89e6db927183220eefca12605",
-          "before": null
-        },
-        "_retained_bodyguard_heights": {
-          "after": "2c330817188d82d303965dec2664637c48221a0d4cc9d3a0e73d5aada3f62e0a",
-          "before": null
-        },
-        "_sha256": {
-          "after": "aa660165140fa2b0a574a532e837a5209ff465baf9cad9a08eeedb6694dd97ba",
-          "before": null
-        },
-        "build_source_layer": {
-          "after": "4cc94257cf7c1106c061ef43cd3536b67027353d4093902fc1d303887af8a932",
-          "before": null
-        },
-        "main": {
-          "after": "1d4565aeb69c9aeca92d68be6ffdeedb14402962ef72d68e9ea145623eaabd3f",
-          "before": null
-        }
-      }
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "6aa97de6d55a277781ae24e8bac14e10d61a81c9848c798955d6bfeb7d984eaa",
-      "before_sha256": "c3d3d9fa45de49454143afa8c91e7247db22e9f7ca24454f86c9495d65770c33",
-      "owners": {
-        "@module": {
-          "after": "37355bc073ba718d3dbde4a8160ead6799d120673e872f7baadc9fa29cfcfd6b",
-          "before": "4f13d1c8741f820c6071ea4fa3c1822da707447f3955147564d6a0168d016f33"
-        }
-      }
-    },
-    "tools/run_monster_mash_exalted_deployment.py": {
-      "after_sha256": "926561be00d1ef87f40bd787d0376b7e359d9e6fa0cd445c083e941b526662e9",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "c7f4acb6a3006172e45ec2367ac7488ddc1ea1887ce1df6234d0d351ab2526e9",
-          "before": null
-        },
-        "_place": {
-          "after": "b7334a5820d0b6bc815b475b447a0abb385ba7992e6fcb3bb0ff634d0c7021ec",
-          "before": null
-        },
-        "_select": {
-          "after": "571274c1f53644e3c8b04ff2ee3f7e3b4a3dfd1918b8cf2b27d33b11628114e5",
-          "before": null
-        },
-        "run_scenario": {
-          "after": "99661c93e483b8e1a30116de7f2f2d636063fb1f3ab4b59d3c6f6174c018002e",
-          "before": null
-        },
-        "stock_config": {
-          "after": "9c4c4faf4fad956364e9230bb4304b50fc6fad48d4dd7d6f66b9d47a45248ca8",
-          "before": null
-        },
-        "verify_missing_geometry_rejected": {
-          "after": "0b3e5619d1e7755582f62e258b34ecb5c81f7b3476abe274eb66f83b284d6e00",
-          "before": null
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "71aa178dcf60123b19c0a078cb63ff77785963652baa34c4e5fb40f8dbc30263",
-      "before_sha256": "d5349c1057297d6e4c0f24f4ef0b837bd233c73bb0b2175a8c7e9df48ac0003f",
-      "owners": {
-        "@module": {
-          "after": "f14cebf93d7df069a226b7bc4cf997e313f0d61e359d6499075877868d62ab21",
-          "before": "39243982a45de7990ec42fb7f94083c45c6c3543e2bd08a15e765c595c3c5b75"
+        "_chaos_daemons_slaanesh_review_rows": {
+          "before": "a9c808caeb295c66af2e11f432b710b3689b8d74f8e4e069acd68afa6237fd89",
+          "after": "fe70a9252ea183ad4f67fedddecafb888b5cc3285cf9309e509015df16c9aa74"
         }
       }
     }
   },
-  "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/exalted-flamer-external-contract-v4.json"
-  },
-  "full_game": null,
-  "milestone": "ordinary",
-  "operation_map_sha256": "e11582c399affb8ff2fa57587094495a2e8675b29e448a7274f9df51c7294bc0",
-  "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -1092,10 +784,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -1103,10 +795,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -1114,10 +806,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -1125,10 +817,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -1136,10 +828,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -1147,10 +839,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -1158,10 +850,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -1169,204 +861,132 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
-    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
+    "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "horrifying-beauty-horrifying-beauty-fight-start-v1"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
     },
-    "data/source_audits/ci64_provenance_v1/exalted-flamer-source-successor-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-test-admission-receipt"
-      ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "governance",
+      "operations": [],
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
-    },
-    "data/source_audits/exalted_flamer_2026_11/README.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-source-and-roster-review"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-source-and-roster-review"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-source-and-roster-review"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-source-and-roster-review"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
       "operations": [
         "native-ranged-attack-count-reroll"
       ],
-      "rationale": "Record the generated faction and adapter evidence for exact source activation and provisional stock geometry.",
       "selected_families": [],
-      "source_obligation": "The maintained report differentiates source-backed stock, fixture-only runtime activation and the Gnarlmaw summary correction.",
-      "unchanged_work": "Documentation uses the existing source generator and renderer without altering native resolution or adapter workload semantics."
-    },
-    "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/factions/adeptus-mechanicus.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "rationale": "Document the new Fight-start scenario and the existing decision queue boundary before selecting a fighting unit.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Adapter submission, decision encoding, turn order, and client transport retain the same mechanisms."
     },
     "docs/factions/chaos-daemons.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/factions/orks.md": {
+    "docs/performance/current/horrifying-beauty-dice.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/factions/tyranids.md": {
+    "docs/performance/current/horrifying-beauty-movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/current/exalted-flamer-external-contract-v4.json": {
+    "docs/performance/current/horrifying-beauty-reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Retain all six original registered external-contract timings, input bindings and regenerated output parity.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": {
+    "docs/performance/current/horrifying-beauty-shock-reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind the exact input partition and changed owners to the existing workload without changing its cases or limits.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map"
       ],
-      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
       "selected_families": [],
-      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
-      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
+      "rationale": "Map the newly introduced Fight-start rule, source receipt and test owners explicitly for assessment.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Existing operation matchers, selected performance families, workloads and all thresholds keep their registered definitions."
     },
-    "scripts/berzerkers_source_test_admission.py": {
+    "scripts/casualty_policy_admission.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-roster-regression-admission-berzerkers-source-test-admission"
+        "bounded-casualty-policy"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
         "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
-        "phase-end-healing-test-admission",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
+        "stage3-defender-coherency-test-admission"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
-    },
-    "scripts/exalted_flamer_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-exalted-flamer-test-admission"
-      ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
-      "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-casualty-policy"
       ],
-      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
-      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "horrifying-beauty-horrifying-beauty-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1374,338 +994,215 @@
         "cavalcade-authority-admission",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
-      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
+      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
     },
-    "src/warhammer40k_core/core/datasheet.py": {
+    "src/warhammer40k_core/engine/battle_shock_event_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "order133-keyword-number-identity"
+        "horrifying-beauty-battle-shock-event-authority"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Authenticate the loaded modifier through the triggering RuleIR occurrence and keep it out of the unrelated global modifier-hook lookup.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Existing modifier applications still resolve through the registered hook identities and original serialized event fields."
     },
-    "src/warhammer40k_core/engine/ability_coverage.py": {
+    "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-ability-coverage",
-        "gnarlmaw-development-capability-report"
+        "horrifying-beauty-battle-shock-lifecycle-authority"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Route the new Fight-start source through the existing global Battle-shock reroll resolution entry.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Existing reroll decisions, queue processing, and random-draw algorithms retain their original routes and evidence."
     },
-    "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py": {
+    "src/warhammer40k_core/engine/battle_shock_resolution_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-catalog-model-post-shoot-groups",
-        "lhykhis-exact-02a3d5aeb86a46c9"
+        "horrifying-beauty-battle-shock-resolution-authority"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Recognize the new source under the existing state policy that preserves a previously applied Battle-shock status on a pass.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The same state transitions, resolution payload, and authority checks remain in use for previously supported sources."
     },
-    "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py": {
+    "src/warhammer40k_core/engine/battle_shock_source_family_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-catalog-rule-selected-target-classification"
+        "daemonic-terror-ordered-retreat",
+        "gameplay-escape-battle-shock-source-authority",
+        "horrifying-beauty-battle-shock-source-family-authority"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
-      "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "selected_families": [
+        "dice",
+        "movement",
+        "reconstruction",
+        "shock_reconstruction"
+      ],
+      "rationale": "Validate the new resolved and pending source proofs at the common Battle-shock authority, which requires four matched detailed comparisons.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Bind saved or pending Fight tests to the opening inventory. Earlier Battle-shock sources retain their existing dispatch and are covered by the four required matched comparisons."
     },
-    "src/warhammer40k_core/engine/catalog_selected_target_effects.py": {
+    "src/warhammer40k_core/engine/catalog_contextual_status_consumption.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-catalog-selected-target-effects",
-        "order125-default-unit-subjects"
+        "order110-action-battle-shock-semantics"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Declare the typed Fight-start descriptor consumption in the existing catalog so admission can recognize the supplied source.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Catalog indexing retains the same descriptor representation and existing consumer dispatch."
     },
-    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-catalog-selected-target-effects-support",
-        "order123-datasheet-identity"
+        "fight-rule-branch"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Resolve each eligible engaged target at native Fight start and reuse the recorded opening inventory for every test.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The rule uses existing Engagement Range and strength predicates and existing Battle-shock rolls and queue authority."
     },
-    "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py": {
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": {
       "category": "rule_semantics",
       "operations": [
-        "order123-datasheet-identity"
+        "fight-rule-branch"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Bind an exact supported trigger, target predicate, and conditional roll modifier to the generic Fight-start rule.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Existing rule categories, catalog searches, and Battle-shock event representation retain their current implementations."
     },
-    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
+    "src/warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-catalog-selected-target-pair-support",
-        "lhykhis-exact-920cb2383c863617"
+        "horrifying-beauty-catalog-runtime-hooks"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Register the catalog Fight-start consumer through the existing faction runtime hook assembly.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Other registered hooks retain their existing order and dispatch. The new binding is confined to matching typed ability evidence."
     },
-    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
+    "src/warhammer40k_core/engine/fight_phase_start_hooks.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-roster-bearer-validation",
-        "order133-keyword-number-identity"
+        "fight-rule-branch"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Drain the new source before dispatching ordinary Fight selection so a pending reroll cannot race the first activation.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Existing phase continuation and decision handling remain in place and the work has no new search algorithm."
     },
-    "src/warhammer40k_core/rules/datasheet_mustering_parser.py": {
+    "src/warhammer40k_core/engine/phases/fight.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-datasheet-mustering-parser"
+        "fight-rule-branch"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Pass the existing Battle-shock registry into native Fight-start orchestration.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The existing Fight actor ordering, target selection and attack algorithms remain in use."
     },
-    "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py": {
+    "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-post-shoot-movement-status-parser"
+        "horrifying-beauty-fight-start-battle-shock-parser"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+      "rationale": "Compile narrowly matching normalized source wording into the typed Fight-start descriptor for this rule.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Runtime searches, generic source compilation and catalog behavior for other text retain their existing paths."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/daemonettes-horrifying-beauty.json": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
       ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
       "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+      "rationale": "Package the pinned official Daemonettes rule and verify the exact compiled descriptor from its source.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Only the separately sourced descriptor is added. Existing catalog setup, compiled abilities, and rule input selection retain their existing algorithms."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/daemonettes_horrifying_beauty.py": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
       ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
       "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+      "rationale": "Package the pinned official Daemonettes rule and verify the exact compiled descriptor from its source.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Only the separately sourced descriptor is added. Existing catalog setup, compiled abilities, and rule input selection retain their existing algorithms."
     },
-    "src/warhammer40k_core/rules/specialized_rule_parser.py": {
+    "tests/code_quality/test_battle_shock_resolution_contract.py": {
       "category": "rule_semantics",
       "operations": [
-        "order124-nested-conditions"
+        "cavalcade-pending-authority-regression"
       ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
-    },
-    "src/warhammer40k_core/rules/wahapedia_bridge.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-wahapedia-bridge",
-        "order113-attack-counts"
-      ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
-      "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
-    },
-    "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-wahapedia-datasheet-ability-bridge"
-      ],
-      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
-      "selected_families": [],
-      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
-      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
-    },
-    "tests/code_quality/test_ci_performance_gates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
-        "milli-inch-test-admission"
-      ],
-      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
-      "selected_families": [],
-      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
-      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
+      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
         "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
       ],
-      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
       "selected_families": [],
-      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
-      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
-        "engine-numerical-identity-scope-controls"
-      ],
-      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
-      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
+      "rationale": "Authenticate the reviewed Counter-offensive dependency and isolate the Exalted and Horrifying Beauty stages in the Fortification receipt proof.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "This assertion and fixture repair retains the prior closed manifests, tests both positive and corrupt inputs, and leaves runtime sequencing and casualty policy intact."
     },
     "tests/code_quality/test_ws12_generated_data_artifacts.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "supported-vyper-source-regression-controls"
-      ],
-      "rationale": "Classify the exact Exalted roster package in the closed edition directory inventory without broadening the existing assertion.",
+      "category": "governance",
+      "operations": [],
       "selected_families": [],
-      "source_obligation": "The registered development catalog binds the official datasheet and MFM to provisional geometry.",
-      "unchanged_work": "The independent inventory audit runs outside the measured external-contract workload and retains its full directory check."
+      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "tests/daemons_native_source_preservation.py": {
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
-        "private-rng-owner-fac356e49e4b8510"
+        "horrifying-beauty-test-horrifying-beauty"
       ],
-      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
       "selected_families": [],
-      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
-      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
-    },
-    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-test-post-shoot-movement-status"
-      ],
-      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
-      "selected_families": [],
-      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
-      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
-    },
-    "tests/rules/section25/test_enhancements.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-test-enhancements",
-        "qualification40-exact-710ea918d3f737cd1614842f321b1902a4f186a2aea8cf45348bea22fbcf0fe2"
-      ],
-      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
-      "selected_families": [],
-      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
-      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
+      "rationale": "Exercise both native Fight-entry turns and the exact strength boundary, plus causal Shadow territory with the canonical July hook, save and replay.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "This focused fixture adds no work to the registered detailed comparison workloads."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-generate-ability-support-matrix",
-        "phase-end-healing-guide-summary",
-        "qualification40-exact-ded6452f144f095b",
-        "slashing-dive-generate-ability-support-matrix"
+        "horrifying-beauty-generate-ability-support-matrix"
       ],
-      "rationale": "Qualify the changed source catalog selection and support-matrix generator through the original external-contract comparison.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Report the new provisional stock catalog and the existing analogues with their precise timed rule coverage and geometry boundaries.",
-      "unchanged_work": "The existing generated-contract oracle, registered testcase, full derived output inventory and sample counts are unchanged."
-    },
-    "tools/generate_cavalcade_v995_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "monster-mash-v995-roster-admission"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
       "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "tools/generate_monster_mash_exalted_v995_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-generate-monster-mash-exalted-v995-catalog"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
-        "supported-vyper-exact-base-performance-admission"
-      ],
-      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
-      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
-    },
-    "tools/run_monster_mash_exalted_deployment.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "exalted-flamer-run-monster-mash-exalted-deployment"
-      ],
-      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
-      "selected_families": [],
-      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
-      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-source-scope-provenance",
-        "registered-source-provenance-projection"
-      ],
-      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
-      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
+      "rationale": "Record the official source and focused native implementation in the Slaanesh documentation row, with stock admission still pending.",
+      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
+      "unchanged_work": "The changed owner renders the faction review row. Source or catalog selection, external-contract generation, and its timed orphan-write workload are unaffected."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a1e24d084caefe6cd9d5488315bf9c2181bc67fbba088ac28323090df446a93"
+  "milestone": "ordinary",
+  "comparisons": {
+    "dice": "docs/performance/current/horrifying-beauty-dice.json",
+    "movement": "docs/performance/current/horrifying-beauty-movement.json",
+    "reconstruction": "docs/performance/current/horrifying-beauty-reconstruction.json",
+    "shock_reconstruction": "docs/performance/current/horrifying-beauty-shock-reconstruction.json"
+  },
+  "full_game": null
 }

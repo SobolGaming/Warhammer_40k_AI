@@ -174,7 +174,10 @@ def fight_phase_start_hook_bindings(
         ability_indexes_by_player_id=ability_indexes_by_player_id,
         armies=armies,
     )
+    from warhammer40k_core.engine import catalog_fight_start_battle_shock
+
     return (
+        *catalog_fight_start_battle_shock.bindings(ability_indexes_by_player_id),
         *once_per_battle.fight_phase_start_bindings(),
         *selected_target.fight_phase_start_bindings(),
     )

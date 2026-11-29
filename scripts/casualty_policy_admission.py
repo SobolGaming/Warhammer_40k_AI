@@ -34,7 +34,11 @@ _OUT_OF_SCOPE = "Casualty policy changes the retained behavioral runtime outside
 
 
 def casualty_policy_runtime(
-    root: Path, *, retained_manifest: str, retained_fingerprint: str
+    root: Path,
+    *,
+    retained_manifest: str,
+    retained_fingerprint: str,
+    manifest_bytes: bytes | None = None,
 ) -> tuple[str, str]:
     policy = root / "src" / _POLICY
     _selection_no_links(root, policy)
@@ -49,7 +53,7 @@ def casualty_policy_runtime(
 
     manifest_path = root / MANIFEST
     _selection_no_links(root, manifest_path)
-    raw = manifest_path.read_bytes()
+    raw = manifest_path.read_bytes() if manifest_bytes is None else manifest_bytes
     manifest = cast(
         EngineBuildManifestPayload, json.loads(raw, object_pairs_hook=_selection_object)
     )

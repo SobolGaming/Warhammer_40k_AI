@@ -835,6 +835,11 @@ def fortification_test_addition(
             raise SystemExit("Exalted Flamer source successor overlaps the retained selection.")
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
+    from scripts.horrifying_beauty_test_admission import horrifying_beauty_admission
+
+    horrifying_beauty = horrifying_beauty_admission(root)
+    if horrifying_beauty is not None and (exalted is None or berzerkers_addition is None):
+        raise SystemExit("Horrifying Beauty requires the exact Exalted base.")
     if berzerkers_addition is not None:
         # Authenticate the retained engine with its rule successors before verifying
         # the independently admitted AI runner overlay on the live build.
@@ -842,6 +847,7 @@ def fortification_test_addition(
             root,
             retained_manifest=receipt["runtime_manifest"]["after"],
             retained_fingerprint=receipt["runtime_fingerprint"]["after"],
+            manifest_bytes=None if horrifying_beauty is None else horrifying_beauty.base_manifest,
         )
         expected_live = (
             exalted["live_runtime"] if exalted is not None else crossing.get("live_runtime")
@@ -851,6 +857,13 @@ def fortification_test_addition(
             "fingerprint": live_fingerprint,
         }:
             raise SystemExit("Live runtime differs from its exact successor.")
+        if horrifying_beauty is not None:
+            if successor_tests.keys() & horrifying_beauty.tests.keys():
+                raise SystemExit("Horrifying Beauty tests overlap the retained selection.")
+            successor_tests.update(horrifying_beauty.tests)
+            raw += b"\0" + horrifying_beauty.raw
+            live_manifest = horrifying_beauty.manifest_sha256
+            live_fingerprint = horrifying_beauty.fingerprint
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
