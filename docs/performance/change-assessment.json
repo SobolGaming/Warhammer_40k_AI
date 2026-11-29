@@ -1,7 +1,7 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fdba5b8887b05d4c9d20a6e392869bb11d8fa0e7aab61371210e235331992df9",
   "operation_map_sha256": "552dc5835b933ddfc8c7e2ee0d980acc3b210578827a25214b8697999f4d6146",
   "changes": {
     "ci/test_shards/durations.json": {
@@ -126,91 +126,91 @@
     },
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-      "after_sha256": "f9a0321703545f263a11640afcc7ea8f299e3a677fbd071cf67db513af88949f",
+      "after_sha256": "c336182bbc6e0be6914f4ce936383ee0db73ac446700e58772136db34c1d3e6d",
       "owners": {
         "@document": {
           "before": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-          "after": "f9a0321703545f263a11640afcc7ea8f299e3a677fbd071cf67db513af88949f"
+          "after": "c336182bbc6e0be6914f4ce936383ee0db73ac446700e58772136db34c1d3e6d"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "before_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-      "after_sha256": "480c779be06e23960242804560a86d2c9fcd563b8b5a3c17800780e1afb02fe6",
+      "after_sha256": "60384d598e55cc80afdcb4cfce112bdb0b6ee564ad2441bb1da1915421d9ae21",
       "owners": {
         "@document": {
           "before": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-          "after": "480c779be06e23960242804560a86d2c9fcd563b8b5a3c17800780e1afb02fe6"
+          "after": "60384d598e55cc80afdcb4cfce112bdb0b6ee564ad2441bb1da1915421d9ae21"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
       "before_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-      "after_sha256": "934853bdcdee5ba2c322b01a51442579fc55a56f2516da58a1a2c9ccc36c95b5",
+      "after_sha256": "34b3672b0f7e6353f59770709419f2ba22e6bf694804b0e286dea76f4f17ad30",
       "owners": {
         "@document": {
           "before": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-          "after": "934853bdcdee5ba2c322b01a51442579fc55a56f2516da58a1a2c9ccc36c95b5"
+          "after": "34b3672b0f7e6353f59770709419f2ba22e6bf694804b0e286dea76f4f17ad30"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "before_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-      "after_sha256": "5882f9d3495b167871211e82384c72e6a4365c7ee42abf4c7c2b62bf20437194",
+      "after_sha256": "746bae87f41a9e655bcd65e9cf20d7dbc674eeb95f67cf81d5fee73c58988a71",
       "owners": {
         "@document": {
           "before": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-          "after": "5882f9d3495b167871211e82384c72e6a4365c7ee42abf4c7c2b62bf20437194"
+          "after": "746bae87f41a9e655bcd65e9cf20d7dbc674eeb95f67cf81d5fee73c58988a71"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "before_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-      "after_sha256": "d7b826a44ff4a66f53296b24786fa384a3574e9a90779bccb650b5b354e52b85",
+      "after_sha256": "4971b9b5b8d85a85903cefa203ded6aa51ee688c4f1dd855ff8aa8f3cabb358d",
       "owners": {
         "@document": {
           "before": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-          "after": "d7b826a44ff4a66f53296b24786fa384a3574e9a90779bccb650b5b354e52b85"
+          "after": "4971b9b5b8d85a85903cefa203ded6aa51ee688c4f1dd855ff8aa8f3cabb358d"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "before_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-      "after_sha256": "6fbeb4bfdcccf9dadc17fb6abebd0ed9a52b52f541e2bebe94f88531936c40d7",
+      "after_sha256": "8e999a60f5d7a555f6fb9874a508de2655eda59cdb85b2cf5ae0fb44cab817a9",
       "owners": {
         "@document": {
           "before": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-          "after": "6fbeb4bfdcccf9dadc17fb6abebd0ed9a52b52f541e2bebe94f88531936c40d7"
+          "after": "8e999a60f5d7a555f6fb9874a508de2655eda59cdb85b2cf5ae0fb44cab817a9"
         }
       }
     },
     "contracts/examples/support-profile.json": {
       "before_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-      "after_sha256": "6b02a56f8fdfe4db29d8443853aace9fea0889a63d28452e73622541f5ddf705",
+      "after_sha256": "21fd713d9fb1474913eb5b868113d3ff6d977dddf0fb70da17c4f40f92589acd",
       "owners": {
         "@document": {
           "before": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-          "after": "6b02a56f8fdfe4db29d8443853aace9fea0889a63d28452e73622541f5ddf705"
+          "after": "21fd713d9fb1474913eb5b868113d3ff6d977dddf0fb70da17c4f40f92589acd"
         }
       }
     },
     "contracts/manifest.json": {
       "before_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-      "after_sha256": "eae3a0282666bb8525b0f45ac5e69e696d6853a46e3f02246274eadf9d2da9d0",
+      "after_sha256": "5b3043b1f368c533d78677f651f223675658ffff0fc030ae079ee057bef5b89a",
       "owners": {
         "@document": {
           "before": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-          "after": "eae3a0282666bb8525b0f45ac5e69e696d6853a46e3f02246274eadf9d2da9d0"
+          "after": "5b3043b1f368c533d78677f651f223675658ffff0fc030ae079ee057bef5b89a"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json": {
       "before_sha256": null,
-      "after_sha256": "0e245bdfab1017898f90efa2b95403f6257e02402d9ea28ba101c4f32794ac0e",
+      "after_sha256": "a9628a2be5c3fa8950d66012f3bfe6de83c91aee3d5b0d9864875016f36b36c7",
       "owners": {
         "@document": {
           "before": null,
-          "after": "0e245bdfab1017898f90efa2b95403f6257e02402d9ea28ba101c4f32794ac0e"
+          "after": "a9628a2be5c3fa8950d66012f3bfe6de83c91aee3d5b0d9864875016f36b36c7"
         }
       }
     },
@@ -236,21 +236,21 @@
     },
     "docs/performance/current/disease-of-mirth-fight-opening.json": {
       "before_sha256": null,
-      "after_sha256": "70e41e43f99ba6d0e28e8f8f99c40b93675a29356f8a9c16b09b47c0a242c75c",
+      "after_sha256": "3e7d5820a28c3553e5c75a459b64b59ce782bbbca7d1a5bf8b30c819f5e89714",
       "owners": {
         "@document": {
           "before": null,
-          "after": "70e41e43f99ba6d0e28e8f8f99c40b93675a29356f8a9c16b09b47c0a242c75c"
+          "after": "3e7d5820a28c3553e5c75a459b64b59ce782bbbca7d1a5bf8b30c819f5e89714"
         }
       }
     },
     "docs/performance/current/disease-of-mirth-shock-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "055bc15c28e74df0f27eb5a5d915a413aae7cd9123909d6f5c140a166adbf41a",
+      "after_sha256": "9ea490a865d169e0d584206ad268645291d32b694b56639e7c065a183da739dd",
       "owners": {
         "@document": {
           "before": null,
-          "after": "055bc15c28e74df0f27eb5a5d915a413aae7cd9123909d6f5c140a166adbf41a"
+          "after": "9ea490a865d169e0d584206ad268645291d32b694b56639e7c065a183da739dd"
         }
       }
     },
@@ -290,11 +290,11 @@
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "before_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
-      "after_sha256": "382810863feac80657af2bc849434087eacfa9c2d81fec2c8b76bb57444facfe",
+      "after_sha256": "7cdca383cc78d723ad1e7afd70a592ac028084dc40a278923827fbdb41c9af19",
       "owners": {
         "@module": {
           "before": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6",
-          "after": "b6c443905fc40d71933ccf73afa8a98c2fe94a297e844c85e6628adb935a635c"
+          "after": "f100c0840b060843a99b6422f64779965541f45daced629b1d6678d784d43ac1"
         },
         "FightStartAdmission": {
           "before": null,
@@ -324,11 +324,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-      "after_sha256": "f4afd55a3a0a8e6b8ce9fe3d4b2c3d10e43d79eef6479f4b809fce41ef076a07",
+      "after_sha256": "72129779d46176ac173241202fd03b4c05dcacff8951a420f459aecd6d0a3ab7",
       "owners": {
         "@document": {
           "before": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-          "after": "f4afd55a3a0a8e6b8ce9fe3d4b2c3d10e43d79eef6479f4b809fce41ef076a07"
+          "after": "72129779d46176ac173241202fd03b4c05dcacff8951a420f459aecd6d0a3ab7"
         }
       }
     },
@@ -434,7 +434,7 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
       "before_sha256": "8ecba93a2d491edc94550b81aae63a55a9ee78d36f7e5ffd5b42f6ebf5d28d3e",
-      "after_sha256": "b43ee13cd7ab3f06d648ebdae926d18a83255345b2601c530aa0c7ed2daebf5e",
+      "after_sha256": "1257befa9f33074a6bb8eb59844c98c2495652da1434cabd683c54c7c5f3aeee",
       "owners": {
         "_battle_shock_modifiers": {
           "before": "27c07851d2d5b00617a30e5638272cf814af5b7a90b15c53ac90fc2876a2cf99",
@@ -464,9 +464,13 @@
           "before": "ea475d24fc41606147f6eee6134334495697fd8d40a3f8a44082686d30eda691",
           "after": "24cb23e5e473ab5d1267b503b9edfcd75040c81f5ee718eff0dd1b046fd70e9d"
         },
+        "_historical_corrupted_realspace_may_reach": {
+          "before": "af6646f873d86450a7f8f4e85d31b27f30a50f7d01ab9029705830264b0a0f6a",
+          "after": null
+        },
         "_historical_corrupted_realspace_shadow": {
           "before": null,
-          "after": "6bbca9869bfcc810b25c279df3b1bc1bc1596f1e38cf94d5d00cca682bb01fed"
+          "after": "d3d837c4f2d8704a9161a40d3fafb6dd2ee7012a8da20595536611e304d0c174"
         },
         "_historical_greater_daemon_shadow_aura": {
           "before": "ad48639cb80986b2741e4fe447a24482d4042ec5e0dd39907262a8b2570d2cab",
@@ -479,6 +483,10 @@
         "_historical_objective_shadow_control": {
           "before": null,
           "after": "c023c032e301e3bd97a2e11c4c040a9c00b9c44ee5224578da6c7c41506b32a4"
+        },
+        "_historical_semantic_aura_may_target_enemy": {
+          "before": "f9fc22a308666b3896f5c62ae61555f7ac4f9419913f55a161f2df7a3514db1f",
+          "after": null
         },
         "_historical_semantic_shadow_aura": {
           "before": null,
@@ -820,7 +828,7 @@
     },
     "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
       "before_sha256": null,
-      "after_sha256": "d49cd3b89fccde67982f9dc7f2802038d93b9f07b7d08abb2f1fc23a4586d5c4",
+      "after_sha256": "71f54a77b861d1581b0136d7f910020b0c85128d0d10ab27bc3db66b6a8749c2",
       "owners": {
         "@module": {
           "before": null,
