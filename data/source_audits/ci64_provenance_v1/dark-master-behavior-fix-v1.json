@@ -1,0 +1,34 @@
+{
+  "base": "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95",
+  "schema": "finite-dark-master-behavior-fix-v1",
+  "tests": {
+    "tests/infrastructure/adapters/test_charge_cp_policy.py": {
+      "after": {
+        "blob_sha1": "da7562a583601aa070e1aa124b4d47f6a87d73e0",
+        "bytes": 20773,
+        "mode": "100644",
+        "sha256": "ce0883b013cbb6fe19587e940f75716424f568f55eb37a2b19864ad8dee78098"
+      },
+      "before": {
+        "blob_sha1": "f8241e18bf89bb344d25d4b5127513acc4140e66",
+        "bytes": 20164,
+        "mode": "100644",
+        "sha256": "56a3fde80febd0872595480d3bec8113cbcb83920d3d6233cbd87f725fe2800d"
+      }
+    },
+    "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py": {
+      "after": {
+        "blob_sha1": "28419cd79ba54c4faa65d81af0e72d71c7853d84",
+        "bytes": 16898,
+        "mode": "100644",
+        "sha256": "8dc54dbbccd003dae37cacf09fe42776b245b7205ad3dcf35513e419c13ef805"
+      },
+      "before": {
+        "blob_sha1": "e039bbca1cb2989e17fc45c2bed4ea0737246cf6",
+        "bytes": 15836,
+        "mode": "100644",
+        "sha256": "28a1d4a81737ea622f83396e97b80ac178d208cacceede03f3d9052c9abf7a8b"
+      }
+    }
+  }
+}

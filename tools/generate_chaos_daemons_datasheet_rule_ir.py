@@ -467,7 +467,7 @@ def _dark_master_rule_ir() -> RuleIR:
                 template_id="phase17c:aura",
                 text=_DARK_MASTER_TEXT,
                 conditions=_aura_conditions(text=_DARK_MASTER_TEXT, distance_inches=6),
-                target=_aura_target(text=_DARK_MASTER_TEXT, allegiance="friendly"),
+                target=_aura_target(text=_DARK_MASTER_TEXT, allegiance="any"),
                 effects=(
                     _effect(
                         text=_DARK_MASTER_TEXT,

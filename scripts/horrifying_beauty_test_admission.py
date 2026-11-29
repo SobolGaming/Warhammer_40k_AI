@@ -29,6 +29,64 @@ DISEASE_BASE = "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82"
 DISEASE_RECEIPT = "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json"
 DISEASE_RECEIPT_SHA256 = "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e415ea6e52f"
 DISEASE_OWNER = "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py"
+DARK_MASTER_BASE = "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95"
+DARK_MASTER_RECEIPT = "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
+DARK_MASTER_RECEIPT_SHA256 = "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070"
+DARK_MASTER_OWNER = "tests/factions/chaos_daemons/integration/test_dark_master.py"
+
+DARK_MASTER_BEHAVIOR_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
+)
+DARK_MASTER_BEHAVIOR_SHA256 = "b022681779508a879b3e012e384222cbe6a52aa25464a135d9dec86b1ca3b8d0"
+CHARGE_POLICY_OWNER = "tests/infrastructure/adapters/test_charge_cp_policy.py"
+DEADLY_DEMISE_OWNER = "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py"
+
+
+def dark_master_behavior_test_successors(
+    root: Path,
+    *,
+    charge_tests: dict[str, dict[str, object]],
+    retained_cutover_sha256: str,
+) -> tuple[dict[str, dict[str, object]], bytes]:
+    from scripts.build_test_shards import CUTOVER_PATH
+
+    path = root / DARK_MASTER_BEHAVIOR_RECEIPT
+    _selection_no_links(root, path)
+    if not path.exists():
+        return {}, b""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != DARK_MASTER_BEHAVIOR_SHA256:
+        raise SystemExit("Dark Master behavioral test receipt drifted.")
+    record = json.loads(raw, object_pairs_hook=_selection_object)
+    if (
+        record.keys() != {"schema", "base", "tests"}
+        or record["schema"] != "finite-dark-master-behavior-fix-v1"
+        or record["base"] != DARK_MASTER_BASE
+        or record["tests"].keys() != {CHARGE_POLICY_OWNER, DEADLY_DEMISE_OWNER}
+    ):
+        raise SystemExit("Dark Master behavioral test inventory drifted.")
+
+    cutover = root / CUTOVER_PATH
+    _selection_no_links(root, cutover)
+    cutover_raw = cutover.read_bytes()
+    if hashlib.sha256(cutover_raw).hexdigest() != retained_cutover_sha256:
+        raise SystemExit("Dark Master behavioral test cutover preimage drifted.")
+    historical = json.loads(cutover_raw, object_pairs_hook=_selection_object)
+    before = {
+        CHARGE_POLICY_OWNER: charge_tests[CHARGE_POLICY_OWNER],
+        DEADLY_DEMISE_OWNER: historical["active_files"][DEADLY_DEMISE_OWNER],
+    }
+    after = {}
+    for owner, old in before.items():
+        change = record["tests"][owner]
+        if (
+            change.keys() != {"before", "after"}
+            or change["before"] != old
+            or change["after"] == old
+        ):
+            raise SystemExit(f"Dark Master behavioral test predecessor differs: {owner}")
+        after[owner] = change["after"]
+    return _selection_members(after, root), raw
 
 
 class _ManifestIdentity(TypedDict):
@@ -55,6 +113,18 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
 
 
+def dark_master_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=DARK_MASTER_RECEIPT,
+        receipt_digest=DARK_MASTER_RECEIPT_SHA256,
+        name="Dark Master",
+        schema="finite-dark-master-shadow-v1",
+        base=DARK_MASTER_BASE,
+        owner=DARK_MASTER_OWNER,
+    )
+
+
 def disease_of_mirth_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -64,6 +134,7 @@ def disease_of_mirth_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-disease-of-mirth-fight-start-v1",
         base=DISEASE_BASE,
         owner=DISEASE_OWNER,
+        successor=dark_master_admission(root),
     )
 
 
@@ -95,7 +166,7 @@ def _load_admission(
     _selection_no_links(root, receipt)
     if not receipt.exists():
         if successor is not None:
-            raise SystemExit("Disease of Mirth requires the exact Horrifying Beauty base.")
+            raise SystemExit(f"{name} admission is required by its successor.")
         return None
     raw = receipt.read_bytes()
     if hashlib.sha256(raw).hexdigest() != receipt_digest:

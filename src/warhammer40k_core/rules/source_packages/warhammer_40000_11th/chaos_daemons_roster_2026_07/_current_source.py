@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 _PACKAGE_NAME: Final = __name__.rpartition(".")[0]
 
 ARTIFACT_PATH: Final = "artifacts/deadly-demise-current-source.json"
-ARTIFACT_SHA256: Final = "b54d283b513d2cc4f7d032e26cec33ee5a551e573896d9ca1631062ab7bb10b1"
+ARTIFACT_SHA256: Final = "168e743ee302908566c93e5bf1b33c21384128c8734e676710700d8a8aff9c31"
 SOURCE_ARTIFACT_NAME: Final = "deadly-demise-current-source.json"
 
 

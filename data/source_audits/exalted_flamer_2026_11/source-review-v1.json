@@ -51,7 +51,7 @@
   ],
   "retained_bodyguard": {
     "datasheet_id": "000001125",
-    "catalog_sha256": "a990509b4ec88a69909aa673c12a40b54322d67730484539f5d22f1e27f0ae64",
+    "catalog_sha256": "c11f736d2aeafc9ca98d2d84bc64334b3c0d92b3f1b434df6122cfd7ae007e90",
     "source_review": {
       "path": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/source-review.json",
       "sha256": "9af8967bc6c7900381fe639a6f3164ae1ba1ee8264811b046fc3ccda64366412"

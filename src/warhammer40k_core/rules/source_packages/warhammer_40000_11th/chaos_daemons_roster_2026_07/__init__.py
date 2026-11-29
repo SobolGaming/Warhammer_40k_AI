@@ -35,7 +35,7 @@ validate_current_catalog_against_reconciliation = (
 ARTIFACT_PATH: Final = "artifacts/catalog.json"
 RECONCILIATION_ARTIFACT_PATH: Final = "artifacts/official-pdf-reconciliation.json"
 EXPECTED_PACKAGE_ID: Final = "data-package:core-v2:chaos-daemons-roster:2026-07"
-EXPECTED_PACKAGE_HASH: Final = "f910aa113e8da197636e8868b41e58b394961d234dee0e77c04aba31c6e6468f"
+EXPECTED_PACKAGE_HASH: Final = "ab0f918d631ff40fdbf40b18a1d391973b653b6a5db893999d2a8fdce3ecfcde"
 EXPECTED_CATALOG_ID: Final = "core-v2:chaos-daemons-roster:2026-07"
 EXPECTED_DATASHEET_IDS: Final = (
     "000001115",
@@ -63,7 +63,7 @@ EXPECTED_CURRENT_FACTION_SOURCE_ARTIFACT: Final = (
 )
 EXPECTED_RECONCILIATION_SOURCE_ARTIFACT: Final = (
     "official-pdf-exact-five-reconciliation.json",
-    "689e0fb01ac80e2854edcc4c077ecd37aa3f5a470a6dc3e15480b00bc7e96db5",
+    "a43305b5615392ed44a4583d485e4d255c9033c3d6d6346e48b6e341e623adcc",
 )
 EXPECTED_GENERATOR_INPUT_ARTIFACT_HASHES: Final = (
     ("Abilities", "5d2718402066eecc33195e14f98d44900e374e8450ef246c2b766dd08e833990"),

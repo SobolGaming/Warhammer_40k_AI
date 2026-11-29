@@ -13,7 +13,7 @@ from warhammer40k_core.rules.source_packages.artifact_loader import package_arti
 
 CATALOG_ID: Final = "core-v2:chaos-daemons-monster-mash:2026-11-v995"
 PACKAGE_ID: Final = "data-package:core-v2:chaos-daemons-monster-mash:2026-11-v995"
-CATALOG_SHA256: Final = "a990509b4ec88a69909aa673c12a40b54322d67730484539f5d22f1e27f0ae64"
+CATALOG_SHA256: Final = "c11f736d2aeafc9ca98d2d84bc64334b3c0d92b3f1b434df6122cfd7ae007e90"
 
 
 class MonsterMashCatalogError(ValueError):

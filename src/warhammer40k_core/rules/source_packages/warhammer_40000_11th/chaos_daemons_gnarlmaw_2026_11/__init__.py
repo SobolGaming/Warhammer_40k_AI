@@ -27,7 +27,7 @@ DISEASED_COVER_IR_SOURCE_ID: Final = (
     f"Datasheets_abilities:{DATASHEET_ID}:4:description"
 )
 DISEASED_COVER_IR_HASH: Final = "965a892389c0df514ba26206588580ece0aa42defd02bde97a7f0e42915de868"
-CATALOG_SHA256: Final = "b9ad28049e5de7731bc5b47f762e903bc70e121890eda011ad149b03a877b346"
+CATALOG_SHA256: Final = "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
 
 
 def is_reviewed_diseased_cover(ability: DatasheetAbilityDescriptor) -> bool:
