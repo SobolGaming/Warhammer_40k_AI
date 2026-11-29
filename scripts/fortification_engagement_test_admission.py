@@ -836,12 +836,14 @@ def fortification_test_addition(
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
     from scripts.horrifying_beauty_test_admission import (
+        dark_master_admission,
         disease_of_mirth_admission,
         horrifying_beauty_admission,
     )
 
     horrifying_beauty = horrifying_beauty_admission(root)
     disease_of_mirth = disease_of_mirth_admission(root)
+    dark_master = dark_master_admission(root)
     if horrifying_beauty is not None and (exalted is None or berzerkers_addition is None):
         raise SystemExit("Horrifying Beauty requires the exact Exalted base.")
     if berzerkers_addition is not None:
@@ -861,7 +863,7 @@ def fortification_test_addition(
             "fingerprint": live_fingerprint,
         }:
             raise SystemExit("Live runtime differs from its exact successor.")
-        for admission in (horrifying_beauty, disease_of_mirth):
+        for admission in (horrifying_beauty, disease_of_mirth, dark_master):
             if admission is None:
                 continue
             if successor_tests.keys() & admission.tests.keys():

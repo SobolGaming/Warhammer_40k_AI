@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
-  "fingerprint": "72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5",
+  "fingerprint": "19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5",
   "resource_count": 3338,
   "resources": [
     {
@@ -14792,12 +14792,12 @@
     {
       "byte_length": 2767,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/__init__.py",
-      "sha256": "d81e9614226a7cf7a2aa66764bb6bdfa0668cdc5d625a1b099cf3cae8e166f1f"
+      "sha256": "f248b92ae27092974f467c2e6c9e8bfb66fd941702eeacd08af2cccee5cfaf5d"
     },
     {
-      "byte_length": 210351,
+      "byte_length": 210346,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/artifacts/catalog.json",
-      "sha256": "d174bea9f2adb2a0d9b319fa3cfe0a0f43ef2157161df78b59ec90e3fc5bc8b2"
+      "sha256": "ec744189aa3220b18109a8762499ab23dfbfa0dffa0376d8a88c9a34359b1d10"
     },
     {
       "byte_length": 4837,
@@ -14812,22 +14812,22 @@
     {
       "byte_length": 2244,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/__init__.py",
-      "sha256": "3c5efadf49b02933d92dac30045ce7113d83a3ffc0f5f99370b474af6a6bf67f"
+      "sha256": "a4b111463b8bad35076a86db04faec74b98919d198128f0df45bb32469423927"
     },
     {
-      "byte_length": 387179,
+      "byte_length": 387174,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/artifacts/catalog.json",
-      "sha256": "b9ad28049e5de7731bc5b47f762e903bc70e121890eda011ad149b03a877b346"
+      "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
       "byte_length": 1951,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/__init__.py",
-      "sha256": "a3bf70c7980adb004488e1e085b70ef8e25548d0a3a228819693c46b8ebb547d"
+      "sha256": "cf1a5c819ce73b4383faa9b243bf20eb17c3515f9df7e2208ac451c1e51e02ec"
     },
     {
-      "byte_length": 367589,
+      "byte_length": 367584,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/catalog.json",
-      "sha256": "a990509b4ec88a69909aa673c12a40b54322d67730484539f5d22f1e27f0ae64"
+      "sha256": "c11f736d2aeafc9ca98d2d84bc64334b3c0d92b3f1b434df6122cfd7ae007e90"
     },
     {
       "byte_length": 3523,
@@ -14842,12 +14842,12 @@
     {
       "byte_length": 3671,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py",
-      "sha256": "fe672f27d117c6c1a37291d23ea54562cfdfea75ebf39500698495c19b62fa5f"
+      "sha256": "b6f74d35f3f1ee33536447724b38fc77022dbba7e78ab1e68e0b6c4b1f00fc2e"
     },
     {
       "byte_length": 53260,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json",
-      "sha256": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea"
+      "sha256": "c15889e99f8216a9750c6f1274fb4fe065c78156747bab80869067f2b00aac8a"
     },
     {
       "byte_length": 3073,
@@ -14857,12 +14857,12 @@
     {
       "byte_length": 10518,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/__init__.py",
-      "sha256": "ef04368c53335348fac107346216cd947da61b1379fc37c0e67a9126be091512"
+      "sha256": "139c9855a1d74c34b361ee4da68bcce8d5f7448ed4b7f988a178c7bd56bf99b3"
     },
     {
       "byte_length": 6415,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/_current_source.py",
-      "sha256": "b5e2c23d47fcff6f53218ca2c0ecc909ebe4b04182a88d68c5b1ee1455471daf"
+      "sha256": "20ff247fc92df8a4679eb4f0c4ee451c66ee35c9a2feec36a8004c795b740f4c"
     },
     {
       "byte_length": 26732,
@@ -14870,19 +14870,19 @@
       "sha256": "885cc8f5b87ca33670910bc13d6080591b3fa927d5cb5ef24954dc180cdf5596"
     },
     {
-      "byte_length": 158481,
+      "byte_length": 158476,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/catalog.json",
-      "sha256": "a4e6feda2e1d63de52ba253d1cc59b7b4cef1c90e4ff83cca3e99c80704a2fcb"
+      "sha256": "ab25275a4a5fe8b4080d494c3876585ab2d5a69935974e0e29a4f202e978cc5e"
     },
     {
       "byte_length": 2946,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/deadly-demise-current-source.json",
-      "sha256": "b54d283b513d2cc4f7d032e26cec33ee5a551e573896d9ca1631062ab7bb10b1"
+      "sha256": "168e743ee302908566c93e5bf1b33c21384128c8734e676710700d8a8aff9c31"
     },
     {
       "byte_length": 6708,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/official-pdf-reconciliation.json",
-      "sha256": "689e0fb01ac80e2854edcc4c077ecd37aa3f5a470a6dc3e15480b00bc7e96db5"
+      "sha256": "a43305b5615392ed44a4583d485e4d255c9033c3d6d6346e48b6e341e623adcc"
     },
     {
       "byte_length": 4575,
@@ -15777,17 +15777,17 @@
     {
       "byte_length": 14480,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py",
-      "sha256": "1f3c37df09b66da12559072a81886943d80f5790a9b3e37e1cf6fe2d264086ea"
+      "sha256": "6046cdbe4a0fb62fab4c0437fe6e61c8e4b2850388741c837d7e397388fce6eb"
     },
     {
       "byte_length": 46274,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py",
-      "sha256": "8333fd06771bc8e18825e035896557a05dc779f942e60c39e74a37ed66f57bf8"
+      "sha256": "bd0a42ba31c682d05fde8a957351be89482412d229e3bdc58edd4fff026bedb2"
     },
     {
       "byte_length": 7031,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json",
-      "sha256": "deb8e9ee3e4e4ffa65c5b7e6a023b04fcdbb8a2ffb1a68bbf38a7e547734aa2e"
+      "sha256": "2b10323b65ed40491cab85d683231067c8b4a11143935434e461ad96bbbf8c8d"
     },
     {
       "byte_length": 254050,
@@ -15795,9 +15795,9 @@
       "sha256": "8268084a49d76572bc468a63a032a917eba95dc14fb3e6d8c5e303ed948b3a27"
     },
     {
-      "byte_length": 190574,
+      "byte_length": 190569,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json",
-      "sha256": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96"
+      "sha256": "88c13681dc18d74461e453f504a81240e4404d269b3b8671841fd96d5af3af91"
     },
     {
       "byte_length": 5016,

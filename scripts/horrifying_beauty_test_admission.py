@@ -29,6 +29,10 @@ DISEASE_BASE = "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82"
 DISEASE_RECEIPT = "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json"
 DISEASE_RECEIPT_SHA256 = "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e415ea6e52f"
 DISEASE_OWNER = "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py"
+DARK_MASTER_BASE = "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95"
+DARK_MASTER_RECEIPT = "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
+DARK_MASTER_RECEIPT_SHA256 = "b0b809db9b8425b7b1ae21c5ea867915d45d960c58020d1b4c7342716910aa68"
+DARK_MASTER_OWNER = "tests/factions/chaos_daemons/integration/test_dark_master.py"
 
 
 class _ManifestIdentity(TypedDict):
@@ -55,6 +59,18 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
 
 
+def dark_master_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=DARK_MASTER_RECEIPT,
+        receipt_digest=DARK_MASTER_RECEIPT_SHA256,
+        name="Dark Master",
+        schema="finite-dark-master-shadow-v1",
+        base=DARK_MASTER_BASE,
+        owner=DARK_MASTER_OWNER,
+    )
+
+
 def disease_of_mirth_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -64,6 +80,7 @@ def disease_of_mirth_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-disease-of-mirth-fight-start-v1",
         base=DISEASE_BASE,
         owner=DISEASE_OWNER,
+        successor=dark_master_admission(root),
     )
 
 
@@ -95,7 +112,7 @@ def _load_admission(
     _selection_no_links(root, receipt)
     if not receipt.exists():
         if successor is not None:
-            raise SystemExit("Disease of Mirth requires the exact Horrifying Beauty base.")
+            raise SystemExit(f"{name} admission is required by its successor.")
         return None
     raw = receipt.read_bytes()
     if hashlib.sha256(raw).hexdigest() != receipt_digest:

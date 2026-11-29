@@ -13,7 +13,7 @@ from warhammer40k_core.rules.source_packages.artifact_loader import package_arti
 
 CATALOG_ID: Final = "core-v2:chaos-daemons-cavalcade:2026-11-v995"
 PACKAGE_ID: Final = "data-package:core-v2:chaos-daemons-cavalcade:2026-11-v995"
-CATALOG_SHA256: Final = "d174bea9f2adb2a0d9b319fa3cfe0a0f43ef2157161df78b59ec90e3fc5bc8b2"
+CATALOG_SHA256: Final = "ec744189aa3220b18109a8762499ab23dfbfa0dffa0376d8a88c9a34359b1d10"
 DATASHEET_IDS: Final = (
     "000001115",
     "000001120",

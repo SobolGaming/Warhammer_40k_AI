@@ -375,7 +375,7 @@ _SOURCE_PACKAGE_DESCRIPTOR_BY_ID: Final = MappingProxyType(
         ),
         "gw-11e-chaos-daemons-datasheet-ir-2026-27": _SourcePackageDescriptor(
             artifact_schema="core-v2-chaos-daemons-datasheet-rule-ir-v1",
-            package_hash="b0a9d9c6e9d8bd96d578bb17751362b2a3cd9aff531940c59b35498668b72754",
+            package_hash="8fa9480e3e750d64eb610b5255ad80bfd9179bb5419da12d513efaa74d3a0464",
             wire_type=_DualSnapshotMultiDatasheetSourcePackageWire,
         ),
         "gw-11e-chaos-space-marines-maulerfiend-datasheet-2026-07": (

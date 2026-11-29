@@ -41045,6 +41045,51 @@
       ],
       "sensitive": false
     },
+    "dark-master-shadow-source": {
+      "paths": [
+        "tools/generate_chaos_daemons_datasheet_rule_ir.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/__init__.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/_current_source.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/catalog.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/deadly-demise-current-source.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/official-pdf-reconciliation.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/artifacts/catalog.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/artifacts/catalog.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/catalog.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_cavalcade_2026_11/__init__.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_gnarlmaw_2026_11/__init__.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/__init__.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json",
+        "data/source_audits/exalted_flamer_2026_11/source-review-v1.json"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_dark_master_rule_ir"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "dark-master-test-admission": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_dark_master.py",
+        "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "test_fight_dark_master_applies_terror_to_enemy"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
     "disease-of-mirth-test-admission": {
       "paths": [
         "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json",

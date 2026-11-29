@@ -606,6 +606,7 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
             raise SystemExit("Gameplay movement budget source preimage differs: " + name)
         return
     from scripts.horrifying_beauty_test_admission import (
+        dark_master_admission,
         disease_of_mirth_admission,
         horrifying_beauty_admission,
     )
@@ -632,6 +633,10 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
     }:
         admission = horrifying_beauty_admission(root)
         if admission is not None and admission.sources.get(name) == digest:
+            return
+    if name.startswith("src/warhammer40k_core/rules/source_packages/"):
+        dark_master = dark_master_admission(root)
+        if dark_master is not None and dark_master.sources.get(name) == digest:
             return
     _checked_bytes(root, name, digest)
 
@@ -713,7 +718,7 @@ def move_crossing_source_successors(root: Path) -> tuple[SourceSuccessors, bytes
         return {}, raw
     successors = cast(SourceSuccessors, record["sources"])
     for source, change in successors.items():
-        _checked_bytes(root, source, change["after"])
+        _retained_source(root, source, change["after"], {})
     return successors, raw
 
 
@@ -3169,7 +3174,7 @@ def _monster_mash_addition(
     ):
         raise SystemExit("Monster Mash v995 test addition differs.")
     for name, digest in record["source_sha256"].items():
-        _checked_bytes(root, name, digest)
+        _retained_source(root, name, digest, {})
     return record["runtime_fingerprint"], _selection_members(record["added_files"], root), raw
 
 
