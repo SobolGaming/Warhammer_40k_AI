@@ -406,6 +406,7 @@ def selected_target_effect_uses_unit_context(
     return (
         _selected_target_unit_modifier_is_supported(effect, clause=clause)
         or _selected_target_poison_status_is_supported(effect, clause=clause)
+        or _selected_target_movement_status_is_supported(effect, clause=clause)
         or _selected_target_charge_reroll_is_supported(effect, clause=clause)
     )
 
@@ -720,6 +721,13 @@ def _effect_duration_is_supported(duration: RuleDuration | None) -> bool:
             and parameters.get("owner") == "source_player"
             and parameters.get("phase") == BattlePhase.COMMAND.value
         )
+    if parameters == {
+        "boundary": "end",
+        "endpoint": "turn",
+        "owner": "opponent",
+        "relative": "next",
+    }:
+        return True
     if frozenset(parameters) == frozenset({"boundary", "endpoint", "owner", "phase", "relative"}):
         return (
             parameters.get("boundary") == "start"
@@ -798,15 +806,33 @@ def _selected_target_effect_is_supported(
             and parameters.get("ability") == "stealth"
         )
     elif effect.kind is RuleEffectKind.SET_CONTEXTUAL_STATUS:
-        return _selected_target_poison_status_is_supported(
-            effect, clause=clause
-        ) or selected_target_hit_threshold_is_supported(clause)
+        return (
+            _selected_target_poison_status_is_supported(effect, clause=clause)
+            or _selected_target_movement_status_is_supported(effect, clause=clause)
+            or selected_target_hit_threshold_is_supported(clause)
+        )
     else:
         return False
     return (
         effect_is_supported
         and _resolved_effect_attack_role(clause=clause, effect=effect) is not None
         and _effect_weapon_scope_matches_attack_kind(clause=clause, effect=effect)
+    )
+
+
+def _selected_target_movement_status_is_supported(
+    effect: RuleEffectSpec, *, clause: RuleClause
+) -> bool:
+    parameters = parameter_payload(effect.parameters)
+    return (
+        effect.kind is RuleEffectKind.SET_CONTEXTUAL_STATUS
+        and clause.trigger is None
+        and not clause.conditions
+        and clause.target is not None
+        and clause.target.kind is RuleTargetKind.SELECTED_UNIT
+        and frozenset(parameters) == frozenset({"rules_context", "status"})
+        and parameters.get("rules_context") == "movement_impairment"
+        and _non_empty_string(parameters.get("status"))
     )
 
 
@@ -886,7 +912,7 @@ def _selected_target_unit_modifier_is_supported(
             )
         return (
             frozenset(parameters) == frozenset({"delta", "roll_type"})
-            and parameters.get("roll_type") == "charge"
+            and parameters.get("roll_type") in {"advance", "charge"}
             and type(parameters.get("delta")) is int
         )
     return False

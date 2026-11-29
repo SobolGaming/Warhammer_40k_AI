@@ -188,13 +188,17 @@ This table reports component evidence generated from exact source text and struc
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | No generated catalog datasheets for Adeptus Mechanicus | `Unknown` | Unknown | Unknown | Unknown | None | None | None | coverage artifact only | Generated catalog/support artifacts do not contain datasheet rows for this faction. |
 
+### Selected datasheet runtime evidence
+
+Corpuscarii Electro-Priests (`000000844`) execute Electro-shock on a qualifying whole-unit hit. They retain the Monster and Vehicle exclusions. The status lasts through the end of the opponent's next turn and modifies Move, Advance and Charge. Native tests exercised the rule with test-only geometry. Stock deployment still needs a representative height record.
+
 ## Cross-source Semantic Equivalence
 
 This section is generated from the repository-wide semantic audit. It audits portable structured RuleIR and exact-text equivalence; it is not a complete view of source-local runtime wiring. A `blocked_structured_semantics` label means this audit cannot transfer that source text through shared RuleIR. A source-local named runtime consumer can still provide execution evidence in the sections above.
 
 | Source members | Structured RuleIR | Equivalent groups |
 | ---: | ---: | ---: |
-| 153 | 17 | 18 |
+| 153 | 18 | 18 |
 
 | Group | Kind / surface | Basis | Equivalent source rules | Execution conclusion |
 | --- | --- | --- | --- | --- |

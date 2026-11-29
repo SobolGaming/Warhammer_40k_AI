@@ -1,0 +1,79 @@
+{
+  "schema": "exalted-flamer-stock-source-review-v1",
+  "status": "source_review_complete_geometry_pending",
+  "official_pdf": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+  "official_pdf_sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+  "points_source_package_id": "gw-11e-mfm-2026-10",
+  "points_source_artifact": {
+    "path": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_10/artifacts/factions/chaos-daemons.json",
+    "sha256": "3fd71c41181a98dbcad47f0bb987d7f201b237a1fbe7dbd88c1e2e16d80a17e3"
+  },
+  "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-exalted-flamer:cost:your-unit-costs:1",
+  "leader_allowance_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-exalted-flamer:leader",
+  "base_source": {
+    "row_source_id": "gw-11e-warhammer-event-companion-v1-1-2026-07:base-size:page-65-chaos-daemons-exalted-flamer",
+    "page": 65,
+    "size": "75x42mm Oval Base",
+    "evidence": "geometry-proposal-v1.json#footprint"
+  },
+  "datasheets": [
+    {
+      "datasheet_id": "000001126",
+      "name": "Exalted Flamer",
+      "pages": [
+        58,
+        59
+      ],
+      "official_text": "EXALTED FLAMER\nKEYWORDS: \u0007Infantry, Character, Fly, Chaos, Daemon, Tzeentch, \nExalted Flamer\nRANGED WEAPONS\nRANGE\nA\nBS\nS\nAP\nD\nFire of Tzeentch \u2013 blue fire\n[IGNORES COVER, PSYCHIC]\n18\"\n3\n3+\n9\n-3\n3\nFire of Tzeentch \u2013 pink fire\n[IGNORES COVER, PSYCHIC, TORRENT]\n12\"\n2D6\nN/A\n5\n-1\n1\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nFlamer mouths \nMelee\n4\n4+\n5\n0\n1\nFACTION KEYWORDS: \nLegiones Daemonica\nABILITIES\nCORE: Deep Strike, Leader\nFACTION: The Shadow of Chaos\nBlazing Warpfire (Psychic): While this model is leading a unit, \nranged weapons equipped by models in that unit have the \n[ASSAULT] ability.\nFlames of Change (Psychic): In your Shooting phase, after \nthis model has shot, select one enemy unit (excluding \nMonsters and Vehicles) hit by one or more of those attacks, \nand roll one D6. On a 4+, until the end of your opponent\u2019s \nnext turn, that enemy unit is aflame. While a unit is aflame, \nsubtract 2\" from its Move characteristic and subtract 2 from \nAdvance and Charge rolls made for it.\nINVULNERABLE SAVE\n4+\nM\nT\nSV\nW\nLD\nOC\n9\"\n4\n7+\n6\n7+\n1\n Before selecting targets for this weapon, select one of its profiles to make attacks with.\nWARGEAR OPTIONS\n\t\u25a0\u0007None\nUNIT COMPOSITION\n\t\u25a01 Exalted Flamer\nThis model is equipped with: Fire of Tzeentch; Flamer mouths.\nLEADER\nThis model can be attached to the following unit:\n\t\u25a0Flamers\nMANIFESTATION OF DESTRUCTION\nThis model cannot be your Warlord and cannot be \ngiven Enhancements.\nEXALTED FLAMER\nChampions of their kind, Exalted Flamers lead packs of lesser entities \nto battle. Some swoop upon the backs of Burning Chariots, unleashing \nfocused jets of devastating blue fire, or indiscriminate rains of searing \npink fire that clings and spreads like panic given animus until nothing \nremains in its wake but glowing ashes.\nKEYWORDS: \u0007Infantry, Character, Fly, Chaos, Daemon, Tzeentch, \nExalted Flamer\nFACTION KEYWORDS: \nLegiones Daemonica\n",
+      "official_text_sha256": "34fbfbc9626b8bae990b7b125487e30eecf77ef09ffe55dce5779997ba29fe6d",
+      "input_payload_sha256": "9a567258c132eff8a255805283eae7741af71d4cd41c90df4c0d26da566f89ca",
+      "base_dimensions": "75x42mm Oval Base",
+      "reviewed_fields": [
+        "abilities",
+        "composition",
+        "datasheet_keywords",
+        "faction_keywords",
+        "leader_targets",
+        "model_characteristics",
+        "mustering_restrictions",
+        "wargear_options",
+        "weapon_profiles",
+        "invulnerable_save"
+      ],
+      "required_bridge_cohort": [
+        "000001125",
+        "000001126"
+      ],
+      "corrections": [
+        "Remove the legacy conditional Shadow Legion keyword from the ordinary datasheet. The pinned July datasheet excludes it."
+      ]
+    }
+  ],
+  "retained_bodyguard": {
+    "datasheet_id": "000001125",
+    "catalog_sha256": "a990509b4ec88a69909aa673c12a40b54322d67730484539f5d22f1e27f0ae64",
+    "source_review": {
+      "path": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/source-review.json",
+      "sha256": "9af8967bc6c7900381fe639a6f3164ae1ba1ee8264811b046fc3ccda64366412"
+    },
+    "geometry": {
+      "path": "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_2026_11/artifacts/geometry.json",
+      "sha256": "e5292f8dc7c0e2961ed57a826e74ea684e114095fa20dee88e558d626930769e"
+    },
+    "model_profile_ids": [
+      "000001125:flamers",
+      "000001125:pyrocaster"
+    ]
+  },
+  "derived_roster": {
+    "path": "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json",
+    "sha256": "05a48aeb7c7a88c7783fec59c8a667596308645e13f94ae414bd4e6b92027368",
+    "parent_path": "data/army_lists/monster-mash.json",
+    "parent_sha256": "d16a155571081197fd8d213421e968093aead18cee78ff2cdc9c1540fe365fd5"
+  },
+  "geometry_blocker": {
+    "model_profile_id": "000001126:exalted-flamer",
+    "diagnostic": "missing_height",
+    "unadmitted_proposal": "geometry-proposal-v1.json"
+  }
+}

@@ -2741,6 +2741,12 @@ def exact_movement_test_transition(
             "before": origin_successor["before"],
             "after": crossing_origin["after"],
         }
+    from scripts.exalted_flamer_test_admission import (
+        enhancements_test_successor,
+        exalted_flamer_receipt,
+    )
+
+    exalted, _ = exalted_flamer_receipt(root)
     origin = normal_move_origin_test_addition(
         root, predecessor=normal_move, runtime=runtime, successor=origin_successor
     )
@@ -2852,6 +2858,11 @@ def exact_movement_test_transition(
             if rangers.keys() & (updated.keys() | added.keys() | additions.keys()):
                 raise SystemExit("Berzerkers Rangers test overlaps the predecessor selection.")
             updated.update(rangers)
+            if exalted is not None:
+                enhancements = enhancements_test_successor(root, exalted, retained_cutover_sha256)
+                if enhancements.keys() & (updated.keys() | added.keys() | additions.keys()):
+                    raise SystemExit("Exalted Flamer Enhancement test overlaps the selection.")
+                updated.update(enhancements)
     if cover is not None:
         if fortification is None:
             raise SystemExit("Exact terrain cover tests require the Fortification predecessor.")

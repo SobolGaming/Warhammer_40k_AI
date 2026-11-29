@@ -247,11 +247,15 @@ def build_reviewed_datasheets(
     }
     selected: list[WahapediaJsonArtifact] = []
     for artifact in originals:
-        rows = []
+        rows: list[NormalizedSourceRow] = []
         for r in artifact.rows:
             f = r.runtime_fields_payload()
             include = (
                 f.get("datasheet_id") in datasheet_ids
+                or (
+                    artifact.source_table == "Datasheets_leader"
+                    and f.get("leader_id") in datasheet_ids
+                )
                 or (artifact.source_table == "Datasheets" and f.get("id") in datasheet_ids)
                 or (artifact.source_table == "Factions" and f.get("id") == "CD")
                 or (artifact.source_table == "Abilities" and f.get("id") in linked)

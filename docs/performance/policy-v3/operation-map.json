@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/berzerkers-v995-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -40657,6 +40657,269 @@
       ],
       "paths": [
         "tools/generate_chaos_daemons_datasheet_rule_ir.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-test-admission-receipt": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/exalted-flamer-source-successor-v1.json"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-source-and-roster-review": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "data/source_audits/exalted_flamer_2026_11/README.md",
+        "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json",
+        "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json",
+        "data/source_audits/exalted_flamer_2026_11/source-review-v1.json"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-exalted-flamer-test-admission": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "ExaltedFlamerReceipt",
+        "ExaltedRuntimeIdentity",
+        "ExaltedSourceChange",
+        "ExaltedTestChange",
+        "enhancements_test_successor",
+        "exalted_flamer_receipt",
+        "retained_exalted_sources"
+      ],
+      "paths": [
+        "scripts/exalted_flamer_test_admission.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-ability-coverage": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_descriptor_is_enhancement_restriction",
+        "_descriptor_runtime_consumer_ids",
+        "_descriptor_semantic_categories"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/ability_coverage.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-catalog-model-post-shoot-groups": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_post_shoot_timing_applies"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-catalog-rule-selected-target-classification": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_post_shoot_trigger_parameters_are_supported",
+        "_valid_keyword_exclusion",
+        "clause_is_post_shoot_hit_target_selection",
+        "post_shoot_selection_d6_threshold"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-catalog-selected-target-effects": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_post_shoot_selection_roll_succeeds",
+        "apply_catalog_post_shoot_hit_target_effect_result"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-catalog-selected-target-effects-support": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "selection_target_keywords_apply"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-catalog-selected-target-pair-support": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_effect_duration_is_supported",
+        "_selected_target_movement_status_is_supported",
+        "_selected_target_unit_modifier_is_supported",
+        "selected_target_effect_uses_unit_context"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-roster-bearer-validation": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_datasheet_enhancement_forbidden_source_id",
+        "append_enhancement_violations"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/roster_bearer_validation.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-datasheet-mustering-parser": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "datasheet_mustering_payload"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/datasheet_mustering_parser.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-post-shoot-movement-status-parser": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_span",
+        "compile_post_shoot_movement_status_clauses"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-wahapedia-bridge": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_bridge_abilities",
+        "_mustering_warlord_value"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_bridge.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-wahapedia-datasheet-ability-bridge": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_bridge_ability",
+        "_mustering_warlord_value"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-test-post-shoot-movement-status": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_gate_rolls",
+        "_modifiers",
+        "_monster_mash_flamer_heights",
+        "_recorded_successful_hit",
+        "_resolve_shots",
+        "_shoot_scene",
+        "_target_request",
+        "status_definitions",
+        "status_sources",
+        "test_native_opponent_turn_boundary_rolls_into_the_next_battle_round",
+        "test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks",
+        "test_native_post_shoot_status_skips_wrong_source_weapon_or_target",
+        "test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers",
+        "test_night_spinner_preserves_weapon_and_source_turn_boundary",
+        "test_source_mustering_applies_both_manifestation_of_destruction_restrictions",
+        "test_stock_exalted_flame_formation_deploys_and_replays",
+        "test_stock_exalted_flamer_requires_catalog_geometry_before_native_muster"
+      ],
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-test-enhancements": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "test_datasheet_forbidden_enhancement_routes_to_exact_selected_bearer"
+      ],
+      "paths": [
+        "tests/rules/section25/test_enhancements.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-generate-ability-support-matrix": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_chaos_daemons_datasheet_snapshot_markdown",
+        "_faction_support_markdown"
+      ],
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-generate-monster-mash-exalted-v995-catalog": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_retained_bodyguard_heights",
+        "_sha256",
+        "build_source_layer",
+        "main"
+      ],
+      "paths": [
+        "tools/generate_monster_mash_exalted_v995_catalog.py"
+      ],
+      "sensitive": false
+    },
+    "exalted-flamer-run-monster-mash-exalted-deployment": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_place",
+        "_select",
+        "run_scenario",
+        "stock_config",
+        "verify_missing_geometry_rejected"
+      ],
+      "paths": [
+        "tools/run_monster_mash_exalted_deployment.py"
       ],
       "sensitive": false
     }

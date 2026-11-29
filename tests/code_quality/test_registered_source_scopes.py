@@ -911,10 +911,17 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     terrain_cover = scopes.registered_scope(scopes.TERRAIN_COVER_BASE)
     forgefiend = scopes.registered_scope(scopes.FORGEFIEND_LOS_BASE)
     current = json.loads((ROOT / inputs.MAP_PATH).read_bytes())["families"][inputs.FAMILY]
+    exalted = scopes.registered_scope(scopes.EXALTED_FLAMER_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": scopes.BERZERKERS_SPEC_PATH,
+        "role_specification": exalted.spec_path,
     }
+    assert exalted.harness == active.harness
+    assert scopes.read_role_spec(ROOT, scope_base=exalted.base)["base"] == exalted.base
+    assert "tools/generate_ability_support_matrix.py" in exalted.treatment
+    assert "scripts/exalted_flamer_test_admission.py" in exalted.control
+    assert "contracts/manifest.json" in exalted.derived
+    assert provenance.registered_provenance_context(exalted.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=active.base)["base"] == active.base
     assert active.required == scope.required
     assert active.harness == scope.harness
@@ -1022,6 +1029,7 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
         raw.replace(b"    scopes.TERRAIN_COVER_BASE,\n", b"    scopes.TERRAIN_COVER_BASE,\n" * 2),
         raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),
         raw.replace(b"    scopes.BERZERKERS_BASE,\n", b"    scopes.BERZERKERS_BASE,\n" * 2),
+        raw.replace(b"    scopes.EXALTED_FLAMER_BASE,\n", b"    scopes.EXALTED_FLAMER_BASE,\n" * 2),
         raw.replace(
             b"    scopes.NUMERICAL_IDENTITY_BASE,\n", b"    scopes.NUMERICAL_IDENTITY_BASE,\n" * 2
         ),

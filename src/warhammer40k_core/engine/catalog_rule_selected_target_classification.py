@@ -51,6 +51,8 @@ _POST_SHOOT_FILTERED_TRIGGER_KEYS = _POST_SHOOT_TRIGGER_KEYS | {
     "weapon_names",
 }
 _POST_SHOOT_OPTIONAL_TRIGGER_KEYS = _POST_SHOOT_TRIGGER_KEYS | {"optional"}
+_POST_SHOOT_SELECTION_D6_THRESHOLD = "post_selection_d6_threshold"
+_POST_SHOOT_REQUIRES_ORDINARY_SHOOTING = "requires_ordinary_shooting"
 _POST_FIGHT_FILTERED_TRIGGER_KEYS = frozenset(
     {
         "attacker_model_reference",
@@ -239,10 +241,15 @@ def clause_is_post_shoot_hit_target_selection(clause: RuleClause) -> bool:
         and not set(target_parameters)
         - {
             "allegiance",
+            "excluded_keywords",
             "required_keyword",
             "required_keyword_sequence",
             "target_relationship",
         }
+        and (
+            "excluded_keywords" not in target_parameters
+            or _valid_keyword_exclusion(target_parameters["excluded_keywords"])
+        )
         and {"allegiance", "target_relationship"}.issubset(target_parameters)
         and target_parameters.get("allegiance") == "enemy"
         and target_parameters.get("target_relationship") == "hit_by_those_attacks"
@@ -306,10 +313,35 @@ def post_shoot_target_selection_is_optional(clause: RuleClause) -> bool:
     return parameter_payload(clause.trigger.parameters).get("optional") is True
 
 
+def post_shoot_selection_d6_threshold(clause: RuleClause) -> int | None:
+    if not clause_is_post_shoot_hit_target_selection(clause) or clause.trigger is None:
+        raise GameLifecycleError("Post-shoot dice gate requires a supported selection clause.")
+    value = parameter_payload(clause.trigger.parameters).get(_POST_SHOOT_SELECTION_D6_THRESHOLD)
+    return value if type(value) is int else None
+
+
+def _valid_keyword_exclusion(value: object) -> bool:
+    if type(value) is not tuple or not value:
+        return False
+    return all(
+        type(token) is str and bool(token) and token == token.upper()
+        for token in cast(tuple[object, ...], value)
+    )
+
+
 def _post_shoot_trigger_parameters_are_supported(
     parameters: dict[str, RuleParameterValue],
 ) -> bool:
     parameter_keys = frozenset(parameters)
+    if _POST_SHOOT_REQUIRES_ORDINARY_SHOOTING in parameters:
+        if parameters[_POST_SHOOT_REQUIRES_ORDINARY_SHOOTING] is not True:
+            return False
+        parameter_keys -= {_POST_SHOOT_REQUIRES_ORDINARY_SHOOTING}
+    if _POST_SHOOT_SELECTION_D6_THRESHOLD in parameters:
+        threshold = parameters[_POST_SHOOT_SELECTION_D6_THRESHOLD]
+        if type(threshold) is not int or not 2 <= threshold <= 6 or "optional" in parameters:
+            return False
+        parameter_keys -= {_POST_SHOOT_SELECTION_D6_THRESHOLD}
     if parameter_keys in {_POST_SHOOT_TRIGGER_KEYS, _POST_SHOOT_OPTIONAL_TRIGGER_KEYS}:
         if "optional" in parameters and parameters.get("optional") is not True:
             return False

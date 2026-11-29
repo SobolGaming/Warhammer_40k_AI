@@ -239,6 +239,30 @@
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py::test_matching_sequence_model_destroyed_event_requires_typed_attribution": 1.494,
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py::test_split_mixed_rolls_materialize_only_successes_before_handoff": 20.539,
     "tests/factions/chaos_daemons/integration/test_monster_mash_v995_roster.py::test_exact_monster_mash_admission_deployment_and_replay": 40.222,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_opponent_turn_boundary_rolls_into_the_next_battle_round": 4.009,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000000844-:electrostatic-gauntlets:ranged-a-movement]": 1.995,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000000844-:electrostatic-gauntlets:ranged-a-shooting]": 2.566,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000001126-:pink-fire-2-movement]": 1.878,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000001126-:pink-fire-2-shooting]": 47.851,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000001542-:squig-launchas:standard-4-movement]": 0.904,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000001542-:squig-launchas:standard-4-shooting]": 0.899,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000002686-:barblauncher:standard-a-movement]": 1.87,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks[000002686-:barblauncher:standard-a-shooting]": 2.112,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_skips_wrong_source_weapon_or_target[000001126-:flickering-flames:standard-000004080]": 2.685,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_skips_wrong_source_weapon_or_target[000001126-:pink-fire-000001148]": 0.976,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_skips_wrong_source_weapon_or_target[000001126-:pink-fire-000001542]": 1.028,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_skips_wrong_source_weapon_or_target[000001542-:sawn-off-shotgun:standard-000004080]": 1.111,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_skips_wrong_source_weapon_or_target[000002686-:barblauncher:standard-000001542]": 1.379,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers[000000844-:electrostatic-gauntlets:ranged-shocked-a-None]": 2.334,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers[000001126-:pink-fire-aflame-c-3]": 13.655,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers[000001126-:pink-fire-aflame-j-4]": 12.662,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers[000001542-:squig-launchas:standard-hindered-4-4]": 1.627,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers[000001542-:squig-launchas:standard-hindered-s-3]": 1.697,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers[000002686-:barblauncher:standard-disrupted-a-None]": 3.918,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_night_spinner_preserves_weapon_and_source_turn_boundary": 3.955,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_source_mustering_applies_both_manifestation_of_destruction_restrictions": 0.002,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_stock_exalted_flame_formation_deploys_and_replays": 38.491,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py::test_stock_exalted_flamer_requires_catalog_geometry_before_native_muster": 1.801,
     "tests/factions/chaos_daemons/integration/test_sheathed_in_brass.py::test_sheathed_in_brass_native_accept_later_shooting_expiry_and_replay": 39.061,
     "tests/factions/chaos_daemons/integration/test_sheathed_in_brass.py::test_sheathed_in_brass_native_decline_or_unaffordable[decline]": 35.946,
     "tests/factions/chaos_daemons/integration/test_sheathed_in_brass.py::test_sheathed_in_brass_native_decline_or_unaffordable[unaffordable]": 16.405,
@@ -6793,15 +6817,17 @@
     "tests/rules/section25/test_detachments.py::test_required_and_prohibited_other_detachments_use_canonical_owner[True]": 0.283,
     "tests/rules/section25/test_detachments.py::test_required_and_prohibited_units_enforced_by_report_and_muster[prohibited_unit]": 0.303,
     "tests/rules/section25/test_detachments.py::test_required_and_prohibited_units_enforced_by_report_and_muster[required_unit]": 0.045,
-    "tests/rules/section25/test_enhancements.py::test_attached_upgrade_belongs_to_bodyguard_and_cannot_stack_on_leader[False]": 0.142,
-    "tests/rules/section25/test_enhancements.py::test_attached_upgrade_belongs_to_bodyguard_and_cannot_stack_on_leader[True]": 0.012,
-    "tests/rules/section25/test_enhancements.py::test_noncharacter_and_exact_model_bearer_boundary[False]": 0.205,
-    "tests/rules/section25/test_enhancements.py::test_noncharacter_and_exact_model_bearer_boundary[True]": 0.036,
-    "tests/rules/section25/test_enhancements.py::test_ordinary_duplicate_and_two_different_enhancements_on_one_unit_are_rejected": 0.005,
-    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[1]": 0.008,
-    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[2]": 0.018,
-    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[3]": 0.248,
-    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[4]": 0.012,
+    "tests/rules/section25/test_enhancements.py::test_attached_upgrade_belongs_to_bodyguard_and_cannot_stack_on_leader[False]": 0.006,
+    "tests/rules/section25/test_enhancements.py::test_attached_upgrade_belongs_to_bodyguard_and_cannot_stack_on_leader[True]": 0.006,
+    "tests/rules/section25/test_enhancements.py::test_datasheet_forbidden_enhancement_routes_to_exact_selected_bearer[False]": 0.004,
+    "tests/rules/section25/test_enhancements.py::test_datasheet_forbidden_enhancement_routes_to_exact_selected_bearer[True]": 0.004,
+    "tests/rules/section25/test_enhancements.py::test_noncharacter_and_exact_model_bearer_boundary[False]": 0.004,
+    "tests/rules/section25/test_enhancements.py::test_noncharacter_and_exact_model_bearer_boundary[True]": 0.004,
+    "tests/rules/section25/test_enhancements.py::test_ordinary_duplicate_and_two_different_enhancements_on_one_unit_are_rejected": 0.002,
+    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[1]": 0.007,
+    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[2]": 0.007,
+    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[3]": 0.009,
+    "tests/rules/section25/test_enhancements.py::test_upgrade_copies_pay_each_count_once_and_stop_at_three[4]": 0.006,
     "tests/rules/section25/test_facade.py::test_native_roster_disclosure_distinguishes_physical_upgrade_bearers[opponent]": 30.697,
     "tests/rules/section25/test_facade.py::test_native_roster_disclosure_distinguishes_physical_upgrade_bearers[owner]": 29.846,
     "tests/rules/section25/test_facade.py::test_prebattle_public_roster_submission_and_json_restoration[opponent]": 9.615,
@@ -6944,18 +6970,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 737.836,
-      "10": 737.836,
-      "11": 737.836,
-      "12": 737.836,
+      "1": 741.605,
+      "10": 741.606,
+      "11": 741.606,
+      "12": 741.605,
       "2": 745.883,
       "3": 981.806,
-      "4": 737.836,
-      "5": 737.836,
-      "6": 737.837,
-      "7": 737.837,
-      "8": 737.836,
-      "9": 737.836
+      "4": 741.605,
+      "5": 741.606,
+      "6": 741.606,
+      "7": 741.605,
+      "8": 741.605,
+      "9": 741.605
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -6964,18 +6990,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 2951.343,
-      "10": 2951.344,
-      "11": 2951.343,
-      "12": 2951.344,
+      "1": 2966.421,
+      "10": 2966.424,
+      "11": 2966.423,
+      "12": 2966.421,
       "2": 2983.531,
       "3": 2577.679,
-      "4": 2951.344,
-      "5": 2951.344,
-      "6": 2951.346,
-      "7": 2951.347,
-      "8": 2951.343,
-      "9": 2951.344
+      "4": 2966.421,
+      "5": 2966.425,
+      "6": 2966.422,
+      "7": 2966.421,
+      "8": 2966.421,
+      "9": 2966.421
     }
   },
   "files": {
@@ -6997,6 +7023,7 @@
     "tests/factions/chaos_daemons/integration/test_gore_hungry_onslaught.py": 153.034,
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py": 134.166,
     "tests/factions/chaos_daemons/integration/test_monster_mash_v995_roster.py": 40.222,
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": 151.405,
     "tests/factions/chaos_daemons/integration/test_sheathed_in_brass.py": 180.762,
     "tests/factions/chaos_daemons/integration/test_skulls_beget_blood.py": 40.396,
     "tests/factions/chaos_daemons/integration/test_slashing_dive.py": 78.048,
@@ -7531,7 +7558,7 @@
     "tests/rules/section24/test_weapon_instances.py": 11.657,
     "tests/rules/section25/test_budgets.py": 0.256,
     "tests/rules/section25/test_detachments.py": 0.645,
-    "tests/rules/section25/test_enhancements.py": 0.686,
+    "tests/rules/section25/test_enhancements.py": 0.059,
     "tests/rules/section25/test_facade.py": 80.008,
     "tests/rules/section25/test_inventory.py": 2.605,
     "tests/rules/section25/test_mfm.py": 7.155,
@@ -7553,6 +7580,7 @@
         "2f84b2f972fc5e4eb880580662ebdc6ebad9c5a5cedb74d21786507d41c259f0",
         "42ec1c63765a61791cf4ceb1e4daac3e760d3745599628b74add78b179cd6a32",
         "51afd47bb302c18c704732bb1d8411169ed3d627fe6f421aa69da3a8c2070c77",
+        "652a944d0fbcb980a75516a262d30074eef0939aa2d60dec19f4c21f9cf78d64",
         "69c4a72cc2afceae6a2e6471ef4a8b4a70199b59f825fc8c7ec1f6913ec8d182",
         "798ac811b5feb269b300c41b7f947ef223af184a66c8fefc736fc127463c3a2c",
         "7e517a4818f239bf8bb3d6c3d5c74bb897be77635cde83e4ee630fb839318532",
@@ -7562,17 +7590,17 @@
         "f05e28d07ece7b8cf59f8ebbc92cc3d92e4ae9e4a335cc2bd0aca9029576d1fa",
         "fc1be90c5e015c820dfe21d723a7cd3caf82c8b1e15affda58c655d7d2ee4bab"
       ],
-      "source": "Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts.",
-      "test_cases": 6941,
-      "test_files": 469
+      "source": "Scheduling-only composition retaining the exact 1afe660c3de53ffd1876aee3d858a8abb97163ed inventory and all unchanged weights. The retained provenance is: Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts. The normally selected 55-case focused run on Windows Python 3.14.5, without coverage, supplies measurements only for the new Exalted post-shoot suite and the revised Section 25 Enhancement suite. These separate runs are not combined coverage or timing qualification.",
+      "test_cases": 6967,
+      "test_files": 470
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 2951.343,
+      "duration_seconds": 2966.421,
       "shard_id": 1,
-      "test_file_count": 45
+      "test_file_count": 47
     },
     {
       "duration_seconds": 2983.531,
@@ -7585,47 +7613,47 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 2951.344,
+      "duration_seconds": 2508.48,
       "shard_id": 4,
+      "test_file_count": 51
+    },
+    {
+      "duration_seconds": 2966.425,
+      "shard_id": 5,
       "test_file_count": 46
     },
     {
-      "duration_seconds": 2493.403,
-      "shard_id": 5,
-      "test_file_count": 48
-    },
-    {
-      "duration_seconds": 2951.346,
+      "duration_seconds": 2966.422,
       "shard_id": 6,
-      "test_file_count": 45
+      "test_file_count": 46
     },
     {
-      "duration_seconds": 2951.347,
+      "duration_seconds": 2966.421,
       "shard_id": 7,
-      "test_file_count": 45
+      "test_file_count": 47
     },
     {
-      "duration_seconds": 2951.343,
+      "duration_seconds": 2966.421,
       "shard_id": 8,
       "test_file_count": 48
     },
     {
-      "duration_seconds": 2951.344,
+      "duration_seconds": 2966.421,
       "shard_id": 9,
-      "test_file_count": 49
+      "test_file_count": 48
     },
     {
-      "duration_seconds": 2951.344,
+      "duration_seconds": 2966.424,
       "shard_id": 10,
-      "test_file_count": 136
+      "test_file_count": 130
     },
     {
-      "duration_seconds": 2951.343,
+      "duration_seconds": 2966.423,
       "shard_id": 11,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 2951.344,
+      "duration_seconds": 2966.421,
       "shard_id": 12,
       "test_file_count": 49
     }
@@ -7635,5 +7663,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 34616.711
+  "total_test_duration_seconds": 34767.489
 }

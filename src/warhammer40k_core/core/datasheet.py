@@ -123,6 +123,8 @@ REQUIRED_MODEL_CHARACTERISTICS = frozenset(
 MUSTERING_WARLORD_RULE_KEY = "mustering_warlord"
 MUSTERING_WARLORD_REQUIRED = "required"
 MUSTERING_WARLORD_FORBIDDEN = "forbidden"
+MUSTERING_ENHANCEMENT_RULE_KEY = "mustering_enhancement"
+MUSTERING_ENHANCEMENT_FORBIDDEN = "forbidden"
 
 
 class BaseSizeDefinitionPayload(TypedDict):

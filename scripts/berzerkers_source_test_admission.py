@@ -261,7 +261,13 @@ def berzerkers_source_test_addition(
         )
     ):
         raise SystemExit("Berzerkers source test successor differs from the exact predecessor.")
+    from scripts.exalted_flamer_test_admission import BRIDGE, retained_exalted_sources
+
     successors, _ = move_crossing_source_successors(root)
+    exalted = retained_exalted_sources(root, frozenset({BRIDGE}))
+    if successors.keys() & exalted.keys():
+        raise SystemExit("Exalted Flamer bridge successor overlaps move-crossing sources.")
+    successors.update(exalted)
     for name, digest in receipt["sources"].items():
         _retained_source(root, name, digest, successors)
     return receipt, _selection_members(receipt["added_files"], root), raw

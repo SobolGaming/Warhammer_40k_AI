@@ -1799,6 +1799,7 @@ def test_shroud_transition_rejects_drift_in_the_current_manifest(tmp_path: Path)
 
 def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) -> None:
     from scripts import congruent_ellipse_los_test_admission as ellipse
+    from scripts import exalted_flamer_test_admission as exalted
 
     predecessor = _record(shroud.RECEIPT)
     parameters = {
@@ -1908,11 +1909,12 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     crossing_members = (crossing_receipt, *crossing["sources"], *crossing["added_files"])
     policy_source = "src/warhammer40k_core/ai/casualty_coherency.py"
     runner_source = "src/warhammer40k_core/ai/runner.py"
-    for name in (*crossing_members, policy_source, runner_source, MANIFEST):
+    for name in (*crossing_members, policy_source, runner_source):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((ROOT / name).read_bytes())
-    live_manifest = (ROOT / MANIFEST).read_bytes()
+    live_manifest = subprocess.check_output(["git", "show", f"{exalted.BASE}:{MANIFEST}"], cwd=ROOT)
+    (tmp_path / MANIFEST).write_bytes(live_manifest)
 
     current = fortification.fortification_test_addition(tmp_path, **parameters)
     assert current is not None
@@ -1957,3 +1959,42 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     runner_path.write_bytes(runner_path.read_bytes() + b"\n")
     with pytest.raises(SystemExit, match="outside its scope"):
         fortification.fortification_test_addition(tmp_path, **parameters)
+    runner_path.write_bytes((ROOT / runner_source).read_bytes())
+
+    receipt_raw = (ROOT / exalted.RECEIPT).read_bytes()
+    record = _record(exalted.RECEIPT)
+    assert record["retained_live_runtime"] == crossing["live_runtime"]
+    added_paths = (
+        exalted.RECEIPT,
+        *record["sources"],
+        *record["added_files"],
+        exalted.ENHANCEMENTS_OWNER,
+        MANIFEST,
+    )
+    for name in added_paths:
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((ROOT / name).read_bytes())
+    next_stage = fortification.fortification_test_addition(tmp_path, **parameters)
+    assert next_stage is not None
+    next_receipt, next_suites, next_raw = next_stage
+    assert next_suites == {**current_suites, **record["added_files"]}
+    assert next_receipt["runtime_manifest"]["after"] == record["live_runtime"]["manifest_sha256"]
+    assert next_receipt["runtime_fingerprint"]["after"] == record["live_runtime"]["fingerprint"]
+    assert next_raw.endswith(b"\0" + receipt_raw)
+    authenticated, _ = exalted.exalted_flamer_receipt(tmp_path)
+    assert authenticated is not None
+    assert exalted.enhancements_test_successor(
+        tmp_path,
+        authenticated,
+        hashlib.sha256((ROOT / sharding.CUTOVER_PATH).read_bytes()).hexdigest(),
+    ) == {exalted.ENHANCEMENTS_OWNER: record["enhancements_test"]["after"]}
+    assert {exalted.OWNER, exalted.ENHANCEMENTS_OWNER} <= set(selected.active_files)
+
+    for name in (exalted.RECEIPT, *record["sources"], *record["added_files"]):
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(SystemExit, match=r"source bytes differ|Cutover member bytes changed"):
+            fortification.fortification_test_addition(tmp_path, **parameters)
+        path.write_bytes(original)

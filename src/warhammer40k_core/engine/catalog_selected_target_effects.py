@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import TYPE_CHECKING, cast
 
+from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex, AbilityCatalogRecord
@@ -30,6 +31,7 @@ from warhammer40k_core.engine.catalog_rule_consumption import (
 )
 from warhammer40k_core.engine.catalog_rule_selected_target_classification import (
     CATALOG_IR_POST_FIGHT_HIT_TARGET_EFFECT_CONSUMER_ID,
+    post_shoot_selection_d6_threshold,
 )
 from warhammer40k_core.engine.catalog_selected_target_battle_shock import (
     payload_optional_string as _payload_optional_string,
@@ -171,6 +173,7 @@ from warhammer40k_core.engine.catalog_selected_target_pair_support import (
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.effects import (
     GENERIC_RULE_EFFECT_KIND,
     EffectExpiration,
@@ -200,7 +203,7 @@ from warhammer40k_core.engine.shooting_phase_start_hooks import (
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_factory import UnitInstance
-from warhammer40k_core.rules.rule_ir import RuleClause, parameter_payload
+from warhammer40k_core.rules.rule_ir import RuleClause, RuleClausePayload, parameter_payload
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -556,17 +559,21 @@ def apply_catalog_post_shoot_hit_target_effect_result(
     if invalid_status is not None:
         return invalid_status
     payload = _payload_object(record.result.payload)
-    recording = record_selected_target_effects_from_payload(
-        state=state,
-        decisions=decisions,
-        result=record.result,
-        payload=payload,
-        phase=BattlePhase.SHOOTING,
-        event_type=CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_SELECTED_EVENT,
-        battle_shock_hooks=battle_shock_hooks,
-        runtime_modifier_registry=runtime_modifier_registry,
-        ability_indexes_by_player_id=ability_indexes_by_player_id,
-    )
+    recording = SelectedTargetEffectRecording(effects=(), pending_status=None)
+    if _post_shoot_selection_roll_succeeds(
+        state=state, decisions=decisions, result=record.result, payload=payload
+    ):
+        recording = record_selected_target_effects_from_payload(
+            state=state,
+            decisions=decisions,
+            result=record.result,
+            payload=payload,
+            phase=BattlePhase.SHOOTING,
+            event_type=CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_SELECTED_EVENT,
+            battle_shock_hooks=battle_shock_hooks,
+            runtime_modifier_registry=runtime_modifier_registry,
+            ability_indexes_by_player_id=ability_indexes_by_player_id,
+        )
     if recording.pending_status is not None:
         return recording.pending_status
     append_selected_target_event(
@@ -579,6 +586,30 @@ def apply_catalog_post_shoot_hit_target_effect_result(
         phase=BattlePhase.SHOOTING,
     )
     return None
+
+
+def _post_shoot_selection_roll_succeeds(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    result: DecisionResult,
+    payload: Mapping[str, object],
+) -> bool:
+    clause = RuleClause.from_payload(
+        cast(RuleClausePayload, _payload_object(payload.get("selection_clause")))
+    )
+    threshold = post_shoot_selection_d6_threshold(clause)
+    if threshold is None:
+        return True
+    roll = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll(
+        DiceRollSpec(
+            expression=DiceExpression(quantity=1, sides=6),
+            reason=f"Resolve selected hit-target effect {result.result_id}",
+            roll_type="catalog.post_shoot_hit_target.gate",
+            actor_id=result.actor_id,
+        )
+    )
+    return roll.original_result.total >= threshold
 
 
 def _fight_start_selected_target_groups(
