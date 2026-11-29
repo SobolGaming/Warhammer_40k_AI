@@ -23,26 +23,32 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 ROOT = Path(__file__).resolve().parents[2]
 PRE_DESCRIPTION_COMMIT = "b9d5a54999e9d014cd823a7d2d5c654f05ba2666"
 HISTORICAL_CATALOG_SHA256 = "eec0195ebc35da304780ef213f73ffda307121c2a8d0d5c6a74d20d99c127663"
-CATALOG_PATH = (
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
-    "chaos_daemons_roster_2026_07/artifacts/catalog.json"
+HISTORICAL_RECONCILIATION_SHA256 = (
+    "689e0fb01ac80e2854edcc4c077ecd37aa3f5a470a6dc3e15480b00bc7e96db5"
 )
+ROSTER_ARTIFACT_DIRECTORY = (
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
+    "chaos_daemons_roster_2026_07/artifacts"
+)
+CATALOG_PATH = f"{ROSTER_ARTIFACT_DIRECTORY}/catalog.json"
+RECONCILIATION_PATH = f"{ROSTER_ARTIFACT_DIRECTORY}/official-pdf-reconciliation.json"
 
 
-def _historical_catalog_bytes() -> bytes:
-    return subprocess.check_output(
-        ["git", "show", f"{PRE_DESCRIPTION_COMMIT}:{CATALOG_PATH}"], cwd=ROOT
-    )
+def _historical_artifact_bytes(path: str) -> bytes:
+    return subprocess.check_output(["git", "show", f"{PRE_DESCRIPTION_COMMIT}:{path}"], cwd=ROOT)
 
 
 def _assert_official_catalog_history(historical_raw: bytes, current_raw: bytes) -> None:
-    # Order123 evidence stays byte-exact; current prose has its own strict admission.
+    # Authenticate both Order 123 fixtures from the same historical revision.
     assert hashlib.sha256(historical_raw).hexdigest() == HISTORICAL_CATALOG_SHA256
     historical = CanonicalCatalogPackage.from_payload(
         cast(CanonicalCatalogPackagePayload, json.loads(historical_raw))
     )
+    historical_reconciliation = _historical_artifact_bytes(RECONCILIATION_PATH)
+    assert hashlib.sha256(historical_reconciliation).hexdigest() == HISTORICAL_RECONCILIATION_SHA256
     daemons.validate_catalog_against_reconciliation(
-        catalog=historical.army_catalog, reconciliation=daemons.reconciliation_manifest()
+        catalog=historical.army_catalog,
+        reconciliation=daemons.reconciliation_from_json_bytes(historical_reconciliation),
     )
     current = CanonicalCatalogPackage.from_payload(
         cast(CanonicalCatalogPackagePayload, json.loads(current_raw))
@@ -66,12 +72,10 @@ def test_name_keyword_permission_preserves_exact_source_and_official_admission()
     official = audit["official_provider_trace"]
     assert official["catalog_path"] == CATALOG_PATH
     assert official["catalog_sha256"] == HISTORICAL_CATALOG_SHA256
-    assert (
-        hashlib.sha256((ROOT / official["reconciliation_path"]).read_bytes()).hexdigest()
-        == official["reconciliation_sha256"]
-    )
+    assert official["reconciliation_path"] == RECONCILIATION_PATH
+    assert official["reconciliation_sha256"] == HISTORICAL_RECONCILIATION_SHA256
     _assert_official_catalog_history(
-        _historical_catalog_bytes(), (ROOT / CATALOG_PATH).read_bytes()
+        _historical_artifact_bytes(CATALOG_PATH), (ROOT / CATALOG_PATH).read_bytes()
     )
 
 
@@ -83,7 +87,7 @@ def test_official_catalog_history_requires_original_evidence(historical_raw: byt
 
 @pytest.mark.parametrize("change", ["historical", "description", "parameter", "name"])
 def test_official_catalog_history_requires_admitted_current_catalog(change: str) -> None:
-    historical_raw = _historical_catalog_bytes()
+    historical_raw = _historical_artifact_bytes(CATALOG_PATH)
     if change == "historical":
         current_raw = historical_raw
     else:

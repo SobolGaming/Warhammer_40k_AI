@@ -41084,6 +41084,7 @@
       "owners": [
         "@document",
         "@module",
+        "dark_master_definitions",
         "test_fight_dark_master_applies_terror_to_enemy"
       ],
       "families": [],

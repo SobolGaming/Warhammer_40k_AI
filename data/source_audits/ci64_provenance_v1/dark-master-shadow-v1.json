@@ -98,10 +98,10 @@
   },
   "tests": {
     "tests/factions/chaos_daemons/integration/test_dark_master.py": {
-      "blob_sha1": "53d2e3d6f4eaae7556b3dbaae3a0eab51b4d129f",
-      "bytes": 7121,
+      "blob_sha1": "77a72063481910a844572ac33e3ad546c1853e16",
+      "bytes": 11730,
       "mode": "100644",
-      "sha256": "933a286b93ecc6e1e387d67e6faf81c6dd3542247f4847cd2d4d100ec14b5c79"
+      "sha256": "7a962d08863d70a369bfda2d64f4fc98fc3f5b6bb65560b41241a6e3bc9b6f5a"
     }
   }
 }

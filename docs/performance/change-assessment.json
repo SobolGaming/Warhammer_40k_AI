@@ -212,11 +212,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json": {
-      "after_sha256": "b0b809db9b8425b7b1ae21c5ea867915d45d960c58020d1b4c7342716910aa68",
+      "after_sha256": "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b0b809db9b8425b7b1ae21c5ea867915d45d960c58020d1b4c7342716910aa68",
+          "after": "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070",
           "before": null
         }
       }
@@ -232,11 +232,11 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "294a4ff2b88dcd744779d30ef50982bb8acee62edf12fc95caf60d01f3fa028f",
+      "after_sha256": "b74ccb8e3bdf59867e9506e9c599dbcf995fe60a7784e308b95e5f4614e15a63",
       "before_sha256": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd",
       "owners": {
         "@document": {
-          "after": "294a4ff2b88dcd744779d30ef50982bb8acee62edf12fc95caf60d01f3fa028f",
+          "after": "b74ccb8e3bdf59867e9506e9c599dbcf995fe60a7784e308b95e5f4614e15a63",
           "before": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd"
         }
       }
@@ -280,11 +280,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "2e0e64deb5e75446008a27854f9699bcb721113561483a2e979005f93753274c",
+      "after_sha256": "34d9b76f42d5513806549e8ea39fad87b2773e66aa891af4f8dec9a7e6de59a2",
       "before_sha256": "d1590a978d33c8b22b4ad7ea888e3b0e83a87baf7665f09dab2d6949c8881558",
       "owners": {
         "@module": {
-          "after": "32cfe0c51c8caac561234dda638b4aa90cfa115061f8da5bec7713fe687368ce",
+          "after": "c5eaa3c92e12b6a712cf1de7cd59857d50b4650d9e9c1d21ccc2e43282a34cce",
           "before": "73d461083f10702e88f8dca39162f384824bd879bed793f74c18625e2b4155c5"
         },
         "_load_admission": {
@@ -501,16 +501,50 @@
         }
       }
     },
+    "tests/code_quality/test_order123_datasheet_identity.py": {
+      "after_sha256": "1eee35edd6cb8559087c14101a7a523aeb99182e167c90e1ffd8c6efb90147e1",
+      "before_sha256": "2be670c6ff38437d70f860d8578aa9e5326fa2f7da9b9b32d83574a3da39721b",
+      "owners": {
+        "@module": {
+          "after": "68698288fa6ff5b234e5da862f490f3405d1324b7edffdfbb8602b5d948e0f1c",
+          "before": "90509aeb468b865e00b350531010f1dfd67cd61d7e8b28e2f3f9b51c11229412"
+        },
+        "_assert_official_catalog_history": {
+          "after": "516c2e43dbdfa8a00507b897be989a8e1154d0faf67bb0c0a1d27e369491536e",
+          "before": "bbeca2372acc92dc7cb33c3f6239c3f01d553cd40208afd3af391c454698696f"
+        },
+        "_historical_artifact_bytes": {
+          "after": "ef40f5690741fefc9b6929aecc918519818c91b9c60e0916527bcbd05f256e3b",
+          "before": null
+        },
+        "_historical_catalog_bytes": {
+          "after": null,
+          "before": "8021e4c4e15106799c37734349bf03bf82b976e512b668374b43223630ed354d"
+        },
+        "test_name_keyword_permission_preserves_exact_source_and_official_admission": {
+          "after": "96f25f7f4b398c31409ebacd836035b4e05ae434d4201420efbbab9220b1e664",
+          "before": "2eb3dfef6583efe2460a3ed5c82255f292eea46fd4ccb914a42ce8493dc5c237"
+        },
+        "test_official_catalog_history_requires_admitted_current_catalog": {
+          "after": "9bf7cadf360295d141cfeac9816ffc30c11a9a784cd443487fa3b40487d4a954",
+          "before": "b786e86dfd819d20a999cbd6d04eca8c9999360af589518079f3179f8ebd9135"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_dark_master.py": {
-      "after_sha256": "933a286b93ecc6e1e387d67e6faf81c6dd3542247f4847cd2d4d100ec14b5c79",
+      "after_sha256": "7a962d08863d70a369bfda2d64f4fc98fc3f5b6bb65560b41241a6e3bc9b6f5a",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "90aecf897e55a385b7fb39a1f9327c8bbff51fd516bdbb3feb7e6094c5a87ace",
+          "after": "4c4b9b4a52bcf7a546da0e66e41494d3bee74826b3abb65de402a9b2b841ce43",
+          "before": null
+        },
+        "dark_master_definitions": {
+          "after": "80664403510a5b4ad18f53c60d6e054f5122fffdb74c019925735fc599fccbca",
           "before": null
         },
         "test_fight_dark_master_applies_terror_to_enemy": {
-          "after": "d922229d721ffb813e73fe51aa5f25ab2ff70029ea3dd9234beaab43e8cf6b0e",
+          "after": "6778803170acb53bcda48eb32e788759539bcaa3074e1f9cec21770ea4f2bfb4",
           "before": null
         }
       }
@@ -529,7 +563,7 @@
   "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "c8baf340963334a55184db6cbec6bf9584cf46ba56c76731ae252659129f4f4d",
+  "operation_map_sha256": "edac465c4d39001cecf0657699341e341d9ba412d8b9a083d29be861ee56898b",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -1025,6 +1059,14 @@
       "unchanged_work": "The test profile adds only measured Dark Master cases. The runtime dispatch, workload drivers, schemas and retained evidence limits keep their existing implementation."
     },
     "tests/code_quality/test_later_ir_icon_source.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact source, test coverage, and the verified local review perimeter for Dark Master.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_order123_datasheet_identity.py": {
       "category": "governance",
       "operations": [],
       "rationale": "Record exact source, test coverage, and the verified local review perimeter for Dark Master.",

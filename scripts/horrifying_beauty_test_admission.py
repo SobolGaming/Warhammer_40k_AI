@@ -31,7 +31,7 @@ DISEASE_RECEIPT_SHA256 = "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e
 DISEASE_OWNER = "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py"
 DARK_MASTER_BASE = "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95"
 DARK_MASTER_RECEIPT = "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
-DARK_MASTER_RECEIPT_SHA256 = "b0b809db9b8425b7b1ae21c5ea867915d45d960c58020d1b4c7342716910aa68"
+DARK_MASTER_RECEIPT_SHA256 = "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070"
 DARK_MASTER_OWNER = "tests/factions/chaos_daemons/integration/test_dark_master.py"
 
 
