@@ -7,6 +7,7 @@ from warhammer40k_core.engine.ability_presence import (
     AbilityPresence,
     AbilitySpatialRelationship,
     ability_presence,
+    ability_spatial_relationship,
     ability_spatial_relationship_from_presence,
 )
 from warhammer40k_core.engine.game_state import GameState
@@ -63,13 +64,19 @@ def aura_affected_unit_ids(
         if target_unit_instance_id is None
         else (rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id),)
     )
-    return aura_affected_unit_ids_from_facts(
+    return _aura_affected_unit_ids(
         clause=clause,
         source_rules_unit=source_rules_unit,
         source_model_instance_id=source_model_instance_id,
         target_rules_units=target_rules_units,
         bound_target=target_unit_instance_id is not None,
         presence=lambda unit: ability_presence(state=state, rules_unit=unit),
+        spatial_relationship=lambda source, target, bearer: ability_spatial_relationship(
+            state=state,
+            source=source,
+            target=target,
+            source_model_instance_id=bearer,
+        ),
         geometries=lambda unit: _present_rules_unit_geometries(state=state, rules_unit=unit),
     )
 
@@ -84,7 +91,44 @@ def aura_affected_unit_ids_from_facts(
     presence: Callable[[RulesUnitView], AbilityPresence],
     geometries: Callable[[RulesUnitView], tuple[GeometryModel, ...]],
 ) -> tuple[str, ...]:
-    """Use the same structured selector for live and reconstructed battlefield facts."""
+    """Resolve historical Aura recipients from reconstructed battlefield facts."""
+
+    def spatial_relationship(
+        source: RulesUnitView, target: RulesUnitView, bearer: str | None
+    ) -> AbilitySpatialRelationship:
+        if bearer is not None:
+            source.component_unit_for_model(bearer)
+        return ability_spatial_relationship_from_presence(
+            source_presence=presence(source),
+            target_presence=presence(target),
+            source_model_instance_id=bearer,
+        )
+
+    return _aura_affected_unit_ids(
+        clause=clause,
+        source_rules_unit=source_rules_unit,
+        source_model_instance_id=source_model_instance_id,
+        target_rules_units=target_rules_units,
+        bound_target=bound_target,
+        presence=presence,
+        spatial_relationship=spatial_relationship,
+        geometries=geometries,
+    )
+
+
+def _aura_affected_unit_ids(
+    *,
+    clause: RuleClause,
+    source_rules_unit: RulesUnitView,
+    source_model_instance_id: str | None,
+    target_rules_units: tuple[RulesUnitView, ...],
+    bound_target: bool,
+    presence: Callable[[RulesUnitView], AbilityPresence],
+    spatial_relationship: Callable[
+        [RulesUnitView, RulesUnitView, str | None], AbilitySpatialRelationship
+    ],
+    geometries: Callable[[RulesUnitView], tuple[GeometryModel, ...]],
+) -> tuple[str, ...]:
     distance_parameters = _aura_distance_parameters(clause)
     anchor_kind = _aura_anchor_kind(distance_parameters)
     source_geometries = _aura_source_geometries(
@@ -115,6 +159,7 @@ def aura_affected_unit_ids_from_facts(
         )
     excluded_keywords = _excluded_keywords(clause.conditions)
     include_source_unit = _aura_includes_source_unit(target_parameters)
+    bearer = source_model_instance_id if anchor_kind == AURA_ANCHOR_MODEL else None
     affected: list[str] = []
     for target_rules_unit in target_rules_units:
         if (
@@ -144,15 +189,7 @@ def aura_affected_unit_ids_from_facts(
             excluded_keywords=excluded_keywords,
         ):
             continue
-        if anchor_kind == AURA_ANCHOR_MODEL and source_model_instance_id is not None:
-            source_rules_unit.component_unit_for_model(source_model_instance_id)
-        relationship = ability_spatial_relationship_from_presence(
-            source_presence=presence(source_rules_unit),
-            target_presence=presence(target_rules_unit),
-            source_model_instance_id=(
-                source_model_instance_id if anchor_kind == AURA_ANCHOR_MODEL else None
-            ),
-        )
+        relationship = spatial_relationship(source_rules_unit, target_rules_unit, bearer)
         if relationship is AbilitySpatialRelationship.OWN_ABILITY:
             affected.append(target_rules_unit.unit_instance_id)
             continue

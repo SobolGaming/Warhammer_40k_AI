@@ -41180,6 +41180,7 @@
       ],
       "owners": [
         "BattleShockOutcomeContext",
+        "_aura_affected_unit_ids",
         "_corrupted_realspace_objectives_in_range",
         "_greater_daemon_aura_reaches",
         "_historical_corrupted_realspace_shadow",

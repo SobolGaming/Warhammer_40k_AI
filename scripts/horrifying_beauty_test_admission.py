@@ -27,7 +27,7 @@ RECEIPT_SHA256 = "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b6298
 OWNER = "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py"
 DISEASE_BASE = "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82"
 DISEASE_RECEIPT = "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json"
-DISEASE_RECEIPT_SHA256 = "b5d476662f64989a717fb8bd23b026921dd915bbde5a7a9e66386bf852586da1"
+DISEASE_RECEIPT_SHA256 = "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e415ea6e52f"
 DISEASE_OWNER = "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py"
 
 

@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
-  "fingerprint": "95a17171855a33b8da9501698790d848ab0958e0d7611d742675ee38f54ebb13",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
+  "fingerprint": "72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
   "resource_count": 3338,
   "resources": [
     {
@@ -12845,9 +12845,9 @@
       "sha256": "c9dcdf6e25b0fff2909ae28c17344b2a78a07066bd5933bc11fdfa5388fac757"
     },
     {
-      "byte_length": 15692,
+      "byte_length": 16890,
       "path": "warhammer40k_core/engine/rule_aura_resolution.py",
-      "sha256": "4a644a754664f84561e9f7abbe2077a08e724ec4dcaf6d0667206685dd9f62e0"
+      "sha256": "0e28740c8ef91e00e48dac7902ec38c7542848f0992774c2921a0fa462fcf39b"
     },
     {
       "byte_length": 15055,
