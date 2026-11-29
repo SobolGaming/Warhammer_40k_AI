@@ -2107,6 +2107,41 @@ uv run --no-sync pytest -q --no-cov -p no:cacheprovider scripts/stage4_confirmat
 ```
 
 
+**Synthetic results.** Each entry is the joint rejection rate as a percent
+of 20,000 complete synthetic cohorts. The CLI gives the counts and pointwise
+Wilson interval for every cell.
+
+| Scenario | 8 | 12 | 16 | 24 | 32 | 48 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Both boundaries, symmetric | 0.29 | 0.24 | 0.28 | 0.26 | 0.34 | 0.32 |
+| Hold boundary, skewed | 8.38 | 20.14 | 23.65 | 19.15 | 12.35 | 11.95 |
+| Screen boundary, skewed | 8.71 | 20.38 | 23.71 | 18.64 | 12.04 | 11.82 |
+| Adverse Hold mean | 8.15 | 20.29 | 24.24 | 18.94 | 12.44 | 5.73 |
+| Exact Hold ties | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Small gains, balanced | 9.21 | 17.07 | 25.10 | 46.56 | 63.97 | 84.87 |
+| Small gains, heterogeneous | 2.18 | 4.52 | 5.50 | 6.85 | 10.07 | 19.94 |
+| Unequal gains | 2.33 | 6.01 | 11.26 | 15.78 | 18.88 | 26.57 |
+| Larger gains, mixed actions | 26.42 | 50.98 | 69.59 | 89.77 | 96.86 | 99.79 |
+
+The first five rows estimate false positives under their respective joint
+nulls. At 16 families the skewed Hold and Screen boundaries reached 23.65%
+(95% Wilson interval 23.07–24.24%) and 23.71% (23.13–24.30%). At 48
+families both exceeded 11%, and even the adverse Hold mean yielded
+5.73% (5.41–6.06%). When rare losses are underrepresented, the relevant
+component t test can overreject and the intersection–union rule inherits
+that miscalibration. The exact ties made the Hold statistic undefined in
+every replicate.
+
+The last four rows estimate detection under the stated alternatives. At 48
+families the same 0.5 VP means gave 84.87% detection with balanced gains
+(84.37–85.36%) and 19.94% with heterogeneous gains (19.39–20.50%). The
+intervals quantify Monte Carlo error under each fixed distribution. They do
+not account for uncertainty in those distributions, establish uniform error
+control, or measure the availability of independent families. The grid
+supports no definitive confirmatory family count. The roadmap still calls
+for feasibility-only reporting unless an independently justified
+confirmatory design and cohort are available.
+
 #### First live preflight
 
 The first recipe in source page order is

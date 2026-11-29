@@ -1,1208 +1,147 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "3709156d3d80b7f1b0dbea80a34dcf235305a4a7",
+  "base": "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
-  "operation_map_sha256": "6bc693ec43de00c8744978b00a038de17899749378aa8a1976bc359ee65e2bff",
+  "operation_map_sha256": "0435861537ae8058605472b4c51feb6f47dd62d0336c3f03de457f1a10bfa98b",
   "changes": {
-    "ci/test_shards/durations.json": {
-      "before_sha256": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
-      "after_sha256": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
+    "docs/AI_IMPLEMENTATION_PLAN.md": {
+      "before_sha256": "b0e272aad8754004a8f82b8b3bb646c70f4ba9a79da86be82bccb05925a3208f",
+      "after_sha256": "5a2f5aade3f200c279d86df9315d4a8189abf54e4567ad62e70cafd6dd5ca04f",
       "owners": {
         "@document": {
-          "before": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
-          "after": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc"
-        }
-      }
-    },
-    "ci/test_shards/shard-1.txt": {
-      "before_sha256": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
-      "after_sha256": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2",
-      "owners": {
-        "@document": {
-          "before": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
-          "after": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2"
-        }
-      }
-    },
-    "ci/test_shards/shard-10.txt": {
-      "before_sha256": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
-      "after_sha256": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55",
-      "owners": {
-        "@document": {
-          "before": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
-          "after": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55"
-        }
-      }
-    },
-    "ci/test_shards/shard-11.txt": {
-      "before_sha256": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
-      "after_sha256": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b",
-      "owners": {
-        "@document": {
-          "before": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
-          "after": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b"
-        }
-      }
-    },
-    "ci/test_shards/shard-12.txt": {
-      "before_sha256": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
-      "after_sha256": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66",
-      "owners": {
-        "@document": {
-          "before": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
-          "after": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66"
-        }
-      }
-    },
-    "ci/test_shards/shard-4.txt": {
-      "before_sha256": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
-      "after_sha256": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b",
-      "owners": {
-        "@document": {
-          "before": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
-          "after": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b"
-        }
-      }
-    },
-    "ci/test_shards/shard-5.txt": {
-      "before_sha256": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
-      "after_sha256": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093",
-      "owners": {
-        "@document": {
-          "before": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
-          "after": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093"
-        }
-      }
-    },
-    "ci/test_shards/shard-6.txt": {
-      "before_sha256": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
-      "after_sha256": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e",
-      "owners": {
-        "@document": {
-          "before": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
-          "after": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e"
-        }
-      }
-    },
-    "ci/test_shards/shard-7.txt": {
-      "before_sha256": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
-      "after_sha256": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda",
-      "owners": {
-        "@document": {
-          "before": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
-          "after": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda"
-        }
-      }
-    },
-    "ci/test_shards/shard-8.txt": {
-      "before_sha256": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
-      "after_sha256": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136",
-      "owners": {
-        "@document": {
-          "before": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
-          "after": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136"
-        }
-      }
-    },
-    "ci/test_shards/shard-9.txt": {
-      "before_sha256": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
-      "after_sha256": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd",
-      "owners": {
-        "@document": {
-          "before": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
-          "after": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd"
-        }
-      }
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "before_sha256": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
-      "after_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-      "owners": {
-        "@document": {
-          "before": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
-          "after": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "before_sha256": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
-      "after_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-      "owners": {
-        "@document": {
-          "before": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
-          "after": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "before_sha256": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
-      "after_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-      "owners": {
-        "@document": {
-          "before": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
-          "after": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "before_sha256": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
-      "after_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-      "owners": {
-        "@document": {
-          "before": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
-          "after": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "before_sha256": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
-      "after_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-      "owners": {
-        "@document": {
-          "before": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
-          "after": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "before_sha256": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
-      "after_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-      "owners": {
-        "@document": {
-          "before": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
-          "after": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "before_sha256": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
-      "after_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-      "owners": {
-        "@document": {
-          "before": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
-          "after": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "before_sha256": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
-      "after_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-      "owners": {
-        "@document": {
-          "before": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
-          "after": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json": {
-      "before_sha256": null,
-      "after_sha256": "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814"
-        }
-      }
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "before_sha256": "33039bf0df643f0f86e6b0819fbcec9c1ba46ddcec431da84d2b3fdad104340d",
-      "after_sha256": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a",
-      "owners": {
-        "@document": {
-          "before": "33039bf0df643f0f86e6b0819fbcec9c1ba46ddcec431da84d2b3fdad104340d",
-          "after": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a"
-        }
-      }
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "before_sha256": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
-      "after_sha256": "75f2a1324d3595a1ce4455864462ab12b343f7db28f5ca97756942375bf21484",
-      "owners": {
-        "@document": {
-          "before": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
-          "after": "75f2a1324d3595a1ce4455864462ab12b343f7db28f5ca97756942375bf21484"
-        }
-      }
-    },
-    "docs/factions/chaos-daemons.md": {
-      "before_sha256": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
-      "after_sha256": "e7c428ba194b3f2d3447788195d12815eb57a64c7ad3d0a03b3123b1c5450a98",
-      "owners": {
-        "@document": {
-          "before": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
-          "after": "e7c428ba194b3f2d3447788195d12815eb57a64c7ad3d0a03b3123b1c5450a98"
-        }
-      }
-    },
-    "docs/performance/current/horrifying-beauty-dice.json": {
-      "before_sha256": null,
-      "after_sha256": "c0b2e5b4fdb6497c70a8d6d967e06ac4d9e6a8551f87d33f98a23b02b5f0adfc",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "c0b2e5b4fdb6497c70a8d6d967e06ac4d9e6a8551f87d33f98a23b02b5f0adfc"
-        }
-      }
-    },
-    "docs/performance/current/horrifying-beauty-movement.json": {
-      "before_sha256": null,
-      "after_sha256": "f9d65d432a066fa26a99176c7865c35ef40f7816c5b0a6ef95b1b07953329cc5",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "f9d65d432a066fa26a99176c7865c35ef40f7816c5b0a6ef95b1b07953329cc5"
-        }
-      }
-    },
-    "docs/performance/current/horrifying-beauty-reconstruction.json": {
-      "before_sha256": null,
-      "after_sha256": "5986097f4779c3ffbad972b097b6e792f4647e8b53d11d2bf3bdfabb54f8bcbb",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "5986097f4779c3ffbad972b097b6e792f4647e8b53d11d2bf3bdfabb54f8bcbb"
-        }
-      }
-    },
-    "docs/performance/current/horrifying-beauty-shock-reconstruction.json": {
-      "before_sha256": null,
-      "after_sha256": "92cfcf76156beefbbf0842726c983093d8de76ce827bfa295d2d653a9633477e",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "92cfcf76156beefbbf0842726c983093d8de76ce827bfa295d2d653a9633477e"
+          "before": "b0e272aad8754004a8f82b8b3bb646c70f4ba9a79da86be82bccb05925a3208f",
+          "after": "5a2f5aade3f200c279d86df9315d4a8189abf54e4567ad62e70cafd6dd5ca04f"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
-      "after_sha256": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
+      "before_sha256": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
+      "after_sha256": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
       "owners": {
         "@document": {
-          "before": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
-          "after": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6"
+          "before": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
+          "after": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee"
         }
       }
     },
-    "scripts/casualty_policy_admission.py": {
-      "before_sha256": "5db0ecb82fecb01e028f5abf685258b466de4a2100f127271af97e728af71d2a",
-      "after_sha256": "cff313a8a525791ea4151fa8b86a8b79b0b32cd22cfbbadfd9e890d823cca134",
-      "owners": {
-        "casualty_policy_runtime": {
-          "before": "b0f332862792643cbca771b3d8586d2b2eef7a4994b694e04457ba24cc83b518",
-          "after": "162000b771b129699500beb8e15962e2539b9a8d196d1577939a3bd3e165ee0e"
-        }
-      }
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "before_sha256": "9c57fa0afa9ee7ddbf8135a441c5058f8e1815ed58b2e581a7952459e30352f8",
-      "after_sha256": "678715e29023bd9804f2116767bb5613e2510eb886e5c01307b297c009b5a717",
-      "owners": {
-        "_retained_source": {
-          "before": "cd8b0fff6dcebc6688c25816e9749e4b7143d104353b829d4e6316d870602c2d",
-          "after": "786843baab87b3c00fcabe74dce55c4e9a05b66c1958c175b3701db8d38c9747"
-        }
-      }
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "before_sha256": "a5eecd512ac46d68ebc7d1b424048ef5131bdc33b46f3117c0b6432995b0749d",
-      "after_sha256": "7810454d927bb3b1475b02d0c22a11484db981c0db05e010f61ac32b607f7671",
-      "owners": {
-        "fortification_test_addition": {
-          "before": "9a585b6333cfb8bba86d9cd63bcc2a3618b69e4e5c27719e6c9029578c9812c7",
-          "after": "b965301b73adc5a78e7330178d65ae79fe32c3952cdd707180f14bdacac835fb"
-        }
-      }
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
+    "scripts/stage4_confirmatory_calibration.py": {
       "before_sha256": null,
-      "after_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
+      "after_sha256": "52485faf6640b37e9ef17b7741d0f5270539185f03f2f119223ab85042cd932c",
       "owners": {
         "@module": {
           "before": null,
-          "after": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6"
+          "after": "29e3008ff1e8b4afa00963a72c34df6c5b6bbc529a47033cdd22d3c298720267"
         },
-        "HorrifyingBeautyAdmission": {
+        "Contrast": {
           "before": null,
-          "after": "d61c6966797c3dd2affd12355ffb414e0f96190aa3be6a7939cb58ca90af57ba"
+          "after": "874c4ffb296204d08adf3383a35617ffd3c2faaaa7ca743bab61b8906bfa1ea7"
         },
-        "_ManifestIdentity": {
+        "Scenario": {
           "before": null,
-          "after": "2e2221bbdc84288df90687d5af69735d3be5007fbc74fde3f0c80b40a5152d99"
+          "after": "2ce4999dcd7d52b4c4237c48ecf3dee2fb75d09e70e9697f318725f72c5ba896"
         },
-        "_Receipt": {
+        "Scenario.slots": {
           "before": null,
-          "after": "845d1fea12ba6902e80466f5f76c34c2a5cadf974cdd16b04d2e96e72fd91b3d"
+          "after": "febb8a23de52dbcb6b25d8bbd2c77e99e65002f65be43169839d42b398dedda3"
         },
-        "_checked_manifest": {
+        "_contrast": {
           "before": null,
-          "after": "aeb3816d33cf1dba3b01d634e9db82c14471819b67fe8ab91087a2b0bf05b18a"
+          "after": "cfa2aa6ac2d6bd1990c62eac6828ce5cc9e4b2c0a3bfb2c292d0324894fabd34"
         },
-        "horrifying_beauty_admission": {
+        "calibrate_cell": {
           "before": null,
-          "after": "fedeae4d68e230f243e4a53d2594603f84cac04cdb18c6c999a8908f836827ac"
-        }
-      }
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
-      "after_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-      "owners": {
-        "@document": {
-          "before": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
-          "after": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/battle_shock_event_authority.py": {
-      "before_sha256": "fcafc67f3d7a0253b811850b52636f9e4908213e26e523374505270a38c1579c",
-      "after_sha256": "ff081df4c05cc4560dabbfac1fab6e9161f77d71541c7e9d5089f157b2a706a4",
-      "owners": {
-        "_validate_loaded_modifier_applications": {
-          "before": "5409cf6f74d9eec929b8a66c5b1bb44f930d5fea1043e6d493e145894a1634ef",
-          "after": "d97b043eb6ca7285e54f1569c69ed65b626aa7c610beaf60e2697e787e6ed6dd"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py": {
-      "before_sha256": "7cf972e7f35c03659987b4eeed46353e2482e2f0519b168853a9b0a0eaf844b5",
-      "after_sha256": "475d6b75327377f2730194ea48fccae9e73a605266c683c54bb20075ae8cf712",
-      "owners": {
-        "apply_global_reroll_if_applicable": {
-          "before": "b629fdd1f94d74440a7b1c1dbe606391c5db0f13b8618264178d0733dc59496a",
-          "after": "c6994c46602cd4fc7e7e21fd2bd4e5b8e841028926efa1a240828a3854005128"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/battle_shock_resolution_authority.py": {
-      "before_sha256": "efc919d27f877d4d5a805a901b7dd023706a63732942c9db8df31d31a797f726",
-      "after_sha256": "a9906fdaad964295e1fe58c42e1d7be0eb2c4d4cee46e1d6c671aec881713792",
-      "owners": {
-        "_validate_source_state_policy": {
-          "before": "d58a28d401e1f200ec5fcdf7caa8f8e2b79d37437749c5c1a7511a4f0e66c36c",
-          "after": "2807025e31b7ca54630b26bb37c83f00f3d2889065401308802aceefac21eef1"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/battle_shock_source_family_authority.py": {
-      "before_sha256": "74f852b834a1ba310251bc7b2dec95ae7454ec99348160edd1dabe2ced9c22d8",
-      "after_sha256": "2b609dfc35d401548939f2af119428dbc9c268144cd539489af15fe7233febcd",
-      "owners": {
-        "@module": {
-          "before": "9aabab5b075bedcf524751b4ad10bdf98a79ebc3335b209b3f0a04908f14655d",
-          "after": "e7724b7fcb72d96e40014c237676cd892c38d8e51a532ebe41b8f4cd19307e71"
+          "after": "73ca808c4928264448f4f74e73d69b1256f36139e877496e33709c4c509fe065"
         },
-        "_validate_fight_start_source": {
+        "main": {
           "before": null,
-          "after": "a9b4fd64ac6fef1f8473b1e8de4ec723a70a722f18bf1fb31544ca0ce445f2f2"
+          "after": "bb3b893002b77bf40c5c0cd564a8b1f35e3c979f576cca3e42bdb57b089d6ba9"
         },
-        "validate_battle_shock_runtime_source_family_authority": {
-          "before": "918074028576cc8d81d9318b35423bac36b69e1ea5e58cbc69a2498dc535dc94",
-          "after": "a831438246fed15a049e22ddccd1e59cd22869fba7247c2ccae5e76bc4d484c8"
+        "paired_contrasts": {
+          "before": null,
+          "after": "d79a427ddb61f2b1a151d2d284ed5938cfdec9ba6f4c71439933e5b9f51e503e"
         },
-        "validate_battle_shock_source_family_authority": {
-          "before": "e465d4b591a61cb2c4499e66139af5ba589eac9622c5a91df59beeb02cf66643",
-          "after": "d72a1272cc35c5e8ed853573f472cd66940710185c95ca023ad5cd08446a1f12"
-        },
-        "validate_pending_battle_shock_source_family_authority": {
-          "before": "6292814f2276004292bad14f7bfb11b76bff066ce8f4dae3f337f026a35282c5",
-          "after": "8e2934fad29b7cd362b6ddf2cca432f12a9c60500683cf86ba1d496a6d16488f"
+        "wilson_interval": {
+          "before": null,
+          "after": "7d7715e0e1270a211413de7967e7cbc185640a06644fe2dd7ed59fcb701fa232"
         }
       }
     },
-    "src/warhammer40k_core/engine/catalog_contextual_status_consumption.py": {
-      "before_sha256": "80da4d0a22190839b6f7ad381eecc9fb69b74778ca7d6aa36568bfb4dbb16159",
-      "after_sha256": "9431965f3caf25e45aeadc250790df8882fcf77b651d61b80c092f658a88c676",
-      "owners": {
-        "@module": {
-          "before": "a2e3212b79f7d22ad2f81dbfe109b0994d48e7e981706548abcd6d8794083a62",
-          "after": "c30073b1d5236c7c4a2f5f4d1762125d99727c60e49e11397a0ace29bf0023c5"
-        },
-        "consumer_ids_for_clause": {
-          "before": "23d24a1e1c3b57cb187492ff174a128d3d85fb4c0c8f749083e8258b0155e6f0",
-          "after": "b9a573ce41b9b0962cb4a906465eb9019eb23d87e5b60a9c73c5a43be77afacf"
-        },
-        "registered_hook_ids": {
-          "before": "23be71b0f860bd829722efb586efac7de24db059333fb139a96fcf97c0556c5a",
-          "after": "13e28c42cf42212635900316248ceb4dba670b7b6e3a54a67417129a7449d0c9"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py": {
+    "scripts/stage4_confirmatory_calibration_checks.py": {
       "before_sha256": null,
-      "after_sha256": "81452d21472f2a89b9a04a0d65bef28aa7ba9fe77e32ecb32fce8b2c75f9c15e",
+      "after_sha256": "7512a774fcf458cdf3ca63f006cb74dba5fab23a94443f84520ab74ca637f7d5",
       "owners": {
         "@module": {
           "before": null,
-          "after": "7f5ba7cbde6857a5868e708d6e40c55bc3db751f0545213c88ddbed75fb1bbf5"
+          "after": "a9e32292550278249d192971b156c0e5f6e6b00e7b82df7025f14da77ec20d58"
         },
-        "FightStartBattleShock": {
+        "test_exact_critical_t_does_not_reject": {
           "before": null,
-          "after": "cf1c5f667fd37290efea92a47b034262837132dda8dfd70ecf03a836608ba6c6"
+          "after": "1669fa8c8e9c77c6e2c28901c6ce1466fd711876fcf2eff56483a0a85c9b7de0"
         },
-        "FightStartBattleShock.source_id": {
+        "test_exact_ties_are_reported_and_seed_is_reproducible": {
           "before": null,
-          "after": "621ed2d8c8208fe1b2bc7c4e804afa5077a88c0f5235d63dcc75a714f83495c2"
+          "after": "aa0a88b9ecf55ff4232e4a40ff6afb60beeac43b1817738b5518fd8e84e82309"
         },
-        "_batch_event": {
+        "test_frozen_scenario_means_and_structural_zeros": {
           "before": null,
-          "after": "75738a5f878cbc84a79ccdac3f26aea26a7371f5c8d81a87bce44b3e3c19c200"
+          "after": "ced92331e7f6391b504ddea8c65c1b114c5c1f7c88da87bc228d9ca761e5c58d"
         },
-        "_batch_key": {
+        "test_incomplete_and_positive_constant_contrasts_cannot_pass": {
           "before": null,
-          "after": "4c797f0f5b623d9e13f9963fc78f866c06173ef3a782bbc396d513d410d1ef7e"
+          "after": "aef47f33ec8dd9e75e7d7f61f2e90298782b35dfa733514c0a21feee86d76770"
         },
-        "_candidates": {
+        "test_roadmap_examples": {
           "before": null,
-          "after": "f5aaa4eddfab5a38a1d68e1e0a1e8f8592e369173c341d15880f6d312eebb69d"
+          "after": "248597c0379983c3c0953bf84ec314606987430cace7a36c643e055109525054"
         },
-        "_completed_targets": {
+        "test_wilson_interval": {
           "before": null,
-          "after": "bb158a539db3c5d0ac6c319a12b21d826a1af337a9d213d78b5631d0e8859295"
-        },
-        "_resolve": {
-          "before": null,
-          "after": "f28e49f9794bacb0732e9574af52f5f2a289521a967270d795539c1eda66d3ae"
-        },
-        "_target_ids": {
-          "before": null,
-          "after": "d1a84640e2456240fe9fe1d5256c94f5e4e66d90be390fc07312185f2321e16e"
-        },
-        "_targets_for_rule": {
-          "before": null,
-          "after": "26e95d473fb937a138b0f4c7c22135e63395bcc7979a1732df5fc1e50df7a4e0"
-        },
-        "_test_id": {
-          "before": null,
-          "after": "2fa770029922f4ff48f9332834fa76aed50f1b5852aaddc12282c0117d967e26"
-        },
-        "bindings": {
-          "before": null,
-          "after": "35db3df2ac76d301ae515769d617a82960d43edd3e1b4f2c5244c6b973143c2e"
-        },
-        "descriptors": {
-          "before": null,
-          "after": "01cd5fc4f13bb9463ae431592f7a3a72c25c96c06e7b0010b7945eff36d2599a"
-        },
-        "modifier_applications": {
-          "before": null,
-          "after": "2477084d34414521325c29514c18a4b482feba02b919726601db4a494f5cf326"
-        },
-        "phase_start_shock_ids": {
-          "before": null,
-          "after": "0f4b5e4a246ae01469f85b55582ae2c2310f368700407886ad994c86fc84030e"
-        },
-        "validate_loaded_rule": {
-          "before": null,
-          "after": "5a1f9070f8cd3ff0be49f5751d6dbaad38dc7f7c9a9327db702cb3559621be23"
-        },
-        "validate_occurrence": {
-          "before": null,
-          "after": "5a81aa8f76af69a2994b9f6bea625dd73fd8661a1d8f0e471af921c95e20643c"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": {
-      "before_sha256": null,
-      "after_sha256": "69fdbcefe1b193a6bf536af17179ff5f3e8818d405b9d5012ff79c33e5155a93",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "1e32c453e94c4aba5db41af3968d422de08bdc4f1ecacd048391b7601a404595"
-        },
-        "below_half_strength_delta": {
-          "before": null,
-          "after": "bb624d5b5886bf8520d8df375b223a3f350ab5eeff64a8cb7a0e8a40c906c352"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py": {
-      "before_sha256": "11aa847d30fa4579d658c88f0872719a727d7bce63c005b1359d8fb30cc71daf",
-      "after_sha256": "06cc7b88caaae2bebc6b47cbd3de6f77793e24b1559fde57f6ef3cd4b8ef1da3",
-      "owners": {
-        "fight_phase_start_hook_bindings": {
-          "before": "88dabfb85769c3e5f08d105fffaa9e01ef3a767a10e42d4541d6a1f7e5135796",
-          "after": "d0eb0e16e79569db2852e4c3e141d6df5874332e2ed39ceec648e62f44725044"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/fight_phase_start_hooks.py": {
-      "before_sha256": "0a8ae67390286c434bd0e601439632ac98b62215ac9fb97455a6e372dcb6510c",
-      "after_sha256": "b991383feae0879e7c1c55be60b048c58282c37625d06be965a0b1f1fd38ac1d",
-      "owners": {
-        "FightPhaseStartRequestContext": {
-          "before": "5e75e985863ddec0132bc0fc53a4a704bf4f7745a014ed1a37fdcaa72d468a04",
-          "after": "46510ae9070cfbe812ed5d992134e7df788ed1e2fb4ec01a1dd7f2e452708c59"
-        },
-        "request_fight_phase_start_rule_if_available": {
-          "before": "35d86aa098ee39f51ab34041252b0c3c51b9625fc4cf5d9e4600ddebe16cfd07",
-          "after": "ac2911d9bdb66304036b8fe8cd00dc8348e25e3c144e7b9c813f581c3191f897"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/fight.py": {
-      "before_sha256": "45a3a1143366cbebb27e629e069c65890dd7eb8d2413f6cab7a9ed292bf08fcd",
-      "after_sha256": "229646f4ca4a7c82e92cdc21efc2f8938e97f9e9915d90e28d83eaae84126a3a",
-      "owners": {
-        "FightPhaseHandler.begin_phase": {
-          "before": "e9d9c601abbbc2a969357761c4e00efa2a3fb4e66ba59e4fcbe90ed83b843910",
-          "after": "7d328b93a3317f140764fb95d9fe4638ded3ee88d6a73c5750c27d2805d75f8e"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
-      "before_sha256": null,
-      "after_sha256": "3a34ea7ac71ba218ab213d5bcdac0438570435c7404c43d3876e21736513ef19",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "2fbc413c7f54b5dc8061168660b3ada7552b2be91f94eacf600ad96e47e94a8f"
-        },
-        "compile_fight_start_engaged_enemy_battle_shock": {
-          "before": null,
-          "after": "d040c4fdf3bd2cf1db7f5837feb3b8254675aa6195802e4bcce7598efe42e4a5"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/daemonettes-horrifying-beauty.json": {
-      "before_sha256": null,
-      "after_sha256": "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/daemonettes_horrifying_beauty.py": {
-      "before_sha256": null,
-      "after_sha256": "ed2a724fae75b12bcc8bca40d4f7ab6151d6eb454a83af560b2fecd4f0141e1c",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "d359df78c7809eba52199827b3bf10e72b998e174e4d98b8c5f4bdc8fcde96b1"
-        },
-        "_reviewed_source": {
-          "before": null,
-          "after": "4f977dfcaeea4f20d04c869342dd626ab21c66928cfd3b1c6e7fca1a845b27f9"
-        },
-        "reviewed_ability": {
-          "before": null,
-          "after": "bfea1c431424bc5a1f0bd363b7d60ba1b86b591a6148d65a5f1f06a61b32cd46"
-        }
-      }
-    },
-    "tests/code_quality/test_battle_shock_resolution_contract.py": {
-      "before_sha256": "cba5a0ac3bc291dcfc872f9e53398aa13135935222d080bf54e5ae0a7796a162",
-      "after_sha256": "1a4d8d1e2261fb6d31df17e24f31d13b725bfe4b88bcb55da989e1c5160fe543",
-      "owners": {
-        "@module": {
-          "before": "b9929c6642a7dafe64fed900b528e80347328225100479eb2c20e7922292f975",
-          "after": "cd93b03d4b900b8a6d83ae0c10c13df8ead18cc434f7b86a08900328635cf6bb"
-        }
-      }
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "before_sha256": "7ecaa3ff7a875b4dde3c6659350fd4e5f745ff6bbae6563e9ad4fd6ce2ecab6f",
-      "after_sha256": "55ef48ead16f14bfd8a2507823143f8e11c94918d00a765485b588ed02fa4eb3",
-      "owners": {
-        "@module": {
-          "before": "e66e86d6bd61d0da60889463243e8187252603138fd27ec6e77105317224c7c5",
-          "after": "e38253eab94ebf8bbfbd2b0d8873bfd634bf2ee7494898471b8be28e246de14c"
-        },
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "before": "664e550eb2ccbf2cfc861b2e856718e064778f72a78b625e7f0b966f35ebb810",
-          "after": "541f66bd37a64bea7b4602a1f8e2b229fa66a65ba95c1e3979057eff486dceca"
-        },
-        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "before": "8dcce2341b241e4b00d951c555e4797072e68af1f648215778695d6a0d14a4c1",
-          "after": "448a77280fcb267caa1fdf482bc31fc428a80d08ef8b632b761f0e0bb3595bc1"
-        }
-      }
-    },
-    "tests/code_quality/test_ws12_generated_data_artifacts.py": {
-      "before_sha256": "ef8180c55b17499f14b8e2fd977feaa0e8640fe997475df58c55fdefe25ea6cd",
-      "after_sha256": "0fc5f74c553510a63901253bae371c8266ac6d4e7daf3d825413f021ab3e974a",
-      "owners": {
-        "test_july_faction_pack_current_source_uses_typed_json_artifacts": {
-          "before": "3c2fb7bd37ddd378272149b2b7355304e7caa25a1e04cf75ec4a7d9901a86d16",
-          "after": "47ff015b58b1396476a4d2f3ed8a50b725686dacdd49cdd3b9d4c7c10faf74df"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": {
-      "before_sha256": null,
-      "after_sha256": "63c92535fc125df1a8f5ce30c57da3d12b09361913085a5931af1d3b1595600c",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "ceeb19037b479c7000fd413e6a7be3f1383898ff441857ed9a6c462aa6fa0d7b"
-        },
-        "_fight_setup": {
-          "before": null,
-          "after": "da85e3567ba2963ff89aa986e87063f95dd2a80a1524db632971db15397cee28"
-        },
-        "horrifying_beauty_definitions": {
-          "before": null,
-          "after": "7d55559688c1dc05363ad96e4b9a9d301c6db43c9fa2d6915988fbb926e2a6ea"
-        },
-        "test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection": {
-          "before": null,
-          "after": "f50ff35f317f5eafaf691514c6efb48cff8f972032151258236b1c65c72a7b6d"
-        },
-        "test_horrifying_beauty_uses_one_fight_start_shadow_snapshot": {
-          "before": null,
-          "after": "21b7e0fb1af41636322f31d4f1b7855a30023200edc42f53d418e78c58f20c9a"
-        }
-      }
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "before_sha256": "95538c0db8a23f61462c306a9c10a2e68727a82dc5d8a8da2878eb8dcb0dd1f4",
-      "after_sha256": "d506a1f4eb56f8bd7ea6f4a4da911daf31eec84a4b327fe0195a4e72424bd945",
-      "owners": {
-        "_chaos_daemons_slaanesh_review_rows": {
-          "before": "a9c808caeb295c66af2e11f432b710b3689b8d74f8e4e069acd68afa6237fd89",
-          "after": "fe70a9252ea183ad4f67fedddecafb888b5cc3285cf9309e509015df16c9aa74"
+          "after": "f94f7bf620c6904f2407181c8f3731638041aa5d986d58f970d1b9a3b08ce70f"
         }
       }
     }
   },
   "rows": {
-    "ci/test_shards/durations.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-1.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-10.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-11.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-12.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-4.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-5.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-6.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-7.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-8.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "ci/test_shards/shard-9.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "selected_families": [],
-      "rationale": "Record the one focused native Fight-start proof in the normal behavior inventory and its deterministic shard allocation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The performance drivers, their collection boundary and timing selectors preserve their registered workloads and sample counts."
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/examples/support-profile.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "contracts/manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-horrifying-beauty-fight-start-v1"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+    "docs/AI_IMPLEMENTATION_PLAN.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "native-ranged-attack-count-reroll"
-      ],
-      "selected_families": [],
-      "rationale": "Document the new Fight-start scenario and the existing decision queue boundary before selecting a fighting unit.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Adapter submission, decision encoding, turn order, and client transport retain the same mechanisms."
-    },
-    "docs/factions/chaos-daemons.md": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/horrifying-beauty-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/horrifying-beauty-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/horrifying-beauty-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/horrifying-beauty-shock-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Publish the measured comparison in its own immutable evidence file bound to the exact base and gameplay runtime.",
+      "rationale": "Records the frozen synthetic paired-family design, CLI and pointwise Monte Carlo findings.",
       "source_obligation": null,
       "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "category": "rule_semantics",
+      "category": "measured_workload",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map"
       ],
       "selected_families": [],
-      "rationale": "Map the newly introduced Fight-start rule, source receipt and test owners explicitly for assessment.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Existing operation matchers, selected performance families, workloads and all thresholds keep their registered definitions."
-    },
-    "scripts/casualty_policy_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "bounded-charge-flight-wall-proof",
-        "engine-numerical-identity-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-horrifying-beauty-test-admission"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "cavalcade-authority-admission",
-        "phase-end-healing-source-and-report"
-      ],
-      "selected_families": [],
-      "rationale": "Regenerate the build identity and its documented contract fixtures from the new runtime bytes.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The generated contract schema, output format, generator, and external-contract workload source selection are unchanged."
-    },
-    "src/warhammer40k_core/engine/battle_shock_event_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-battle-shock-event-authority"
-      ],
-      "selected_families": [],
-      "rationale": "Authenticate the loaded modifier through the triggering RuleIR occurrence and keep it out of the unrelated global modifier-hook lookup.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Existing modifier applications still resolve through the registered hook identities and original serialized event fields."
-    },
-    "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-battle-shock-lifecycle-authority"
-      ],
-      "selected_families": [],
-      "rationale": "Route the new Fight-start source through the existing global Battle-shock reroll resolution entry.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Existing reroll decisions, queue processing, and random-draw algorithms retain their original routes and evidence."
-    },
-    "src/warhammer40k_core/engine/battle_shock_resolution_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-battle-shock-resolution-authority"
-      ],
-      "selected_families": [],
-      "rationale": "Recognize the new source under the existing state policy that preserves a previously applied Battle-shock status on a pass.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The same state transitions, resolution payload, and authority checks remain in use for previously supported sources."
-    },
-    "src/warhammer40k_core/engine/battle_shock_source_family_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemonic-terror-ordered-retreat",
-        "gameplay-escape-battle-shock-source-authority",
-        "horrifying-beauty-battle-shock-source-family-authority"
-      ],
-      "selected_families": [
-        "dice",
-        "movement",
-        "reconstruction",
-        "shock_reconstruction"
-      ],
-      "rationale": "Validate the new resolved and pending source proofs at the common Battle-shock authority, which requires four matched detailed comparisons.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Bind saved or pending Fight tests to the opening inventory. Earlier Battle-shock sources retain their existing dispatch and are covered by the four required matched comparisons."
-    },
-    "src/warhammer40k_core/engine/catalog_contextual_status_consumption.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "order110-action-battle-shock-semantics"
-      ],
-      "selected_families": [],
-      "rationale": "Declare the typed Fight-start descriptor consumption in the existing catalog so admission can recognize the supplied source.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Catalog indexing retains the same descriptor representation and existing consumer dispatch."
-    },
-    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "fight-rule-branch"
-      ],
-      "selected_families": [],
-      "rationale": "Resolve each eligible engaged target at native Fight start and reuse the recorded opening inventory for every test.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The rule uses existing Engagement Range and strength predicates and existing Battle-shock rolls and queue authority."
-    },
-    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "fight-rule-branch"
-      ],
-      "selected_families": [],
-      "rationale": "Bind an exact supported trigger, target predicate, and conditional roll modifier to the generic Fight-start rule.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Existing rule categories, catalog searches, and Battle-shock event representation retain their current implementations."
-    },
-    "src/warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-catalog-runtime-hooks"
-      ],
-      "selected_families": [],
-      "rationale": "Register the catalog Fight-start consumer through the existing faction runtime hook assembly.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Other registered hooks retain their existing order and dispatch. The new binding is confined to matching typed ability evidence."
-    },
-    "src/warhammer40k_core/engine/fight_phase_start_hooks.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "fight-rule-branch"
-      ],
-      "selected_families": [],
-      "rationale": "Drain the new source before dispatching ordinary Fight selection so a pending reroll cannot race the first activation.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Existing phase continuation and decision handling remain in place and the work has no new search algorithm."
-    },
-    "src/warhammer40k_core/engine/phases/fight.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "fight-rule-branch"
-      ],
-      "selected_families": [],
-      "rationale": "Pass the existing Battle-shock registry into native Fight-start orchestration.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The existing Fight actor ordering, target selection and attack algorithms remain in use."
-    },
-    "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "horrifying-beauty-fight-start-battle-shock-parser"
-      ],
-      "selected_families": [],
-      "rationale": "Compile narrowly matching normalized source wording into the typed Fight-start descriptor for this rule.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Runtime searches, generic source compilation and catalog behavior for other text retain their existing paths."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/daemonettes-horrifying-beauty.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "selected_families": [],
-      "rationale": "Package the pinned official Daemonettes rule and verify the exact compiled descriptor from its source.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Only the separately sourced descriptor is added. Existing catalog setup, compiled abilities, and rule input selection retain their existing algorithms."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/daemonettes_horrifying_beauty.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "source-record"
-      ],
-      "selected_families": [],
-      "rationale": "Package the pinned official Daemonettes rule and verify the exact compiled descriptor from its source.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Only the separately sourced descriptor is added. Existing catalog setup, compiled abilities, and rule input selection retain their existing algorithms."
-    },
-    "tests/code_quality/test_battle_shock_resolution_contract.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "cavalcade-pending-authority-regression"
-      ],
-      "selected_families": [],
-      "rationale": "Bind the focused source receipt, active test admission, or authority regression to the current gameplay evidence.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "Historical test authority is rechecked at collection. The compared drivers use a single matching workload and fixture inventory."
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "counteroffensive-fight-type",
-        "engine-numerical-identity-admission",
-        "native-ranged-attack-count-reroll",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "skulls-beget-blood-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
-      ],
-      "selected_families": [],
-      "rationale": "Authenticate the reviewed Counter-offensive dependency and isolate the Exalted and Horrifying Beauty stages in the Fortification receipt proof.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "This assertion and fixture repair retains the prior closed manifests, tests both positive and corrupt inputs, and leaves runtime sequencing and casualty policy intact."
-    },
-    "tests/code_quality/test_ws12_generated_data_artifacts.py": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Record the explicit selection or independent source and documentation evidence for this scoped native Fight-start rule.",
+      "rationale": "Adds two paths to the existing Stage 4 development operation. No runtime workload, comparison family, matcher, or threshold is changed.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": {
-      "category": "rule_semantics",
+    "scripts/stage4_confirmatory_calibration.py": {
+      "category": "measured_workload",
       "operations": [
-        "horrifying-beauty-test-horrifying-beauty"
+        "stage4-benchmark-entry-reproducer"
       ],
       "selected_families": [],
-      "rationale": "Exercise both native Fight-entry turns and the exact strength boundary, plus causal Shadow territory with the canonical July hook, save and replay.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "This focused fixture adds no work to the registered detailed comparison workloads."
+      "rationale": "Evaluates a fixed Monte Carlo grid of invented paired family means with an opt-in development command that has no engine imports.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "tools/generate_ability_support_matrix.py": {
-      "category": "rule_semantics",
+    "scripts/stage4_confirmatory_calibration_checks.py": {
+      "category": "measured_workload",
       "operations": [
-        "horrifying-beauty-generate-ability-support-matrix"
+        "stage4-benchmark-entry-reproducer"
       ],
       "selected_families": [],
-      "rationale": "Record the official source and focused native implementation in the Slaanesh documentation row, with stock admission still pending.",
-      "source_obligation": "The pinned July 11th-edition Chaos Daemons faction pack, pages 106–107, requires one Fight-start Battle-shock test per distinct engaged enemy with a penalty only below half strength.",
-      "unchanged_work": "The changed owner renders the faction review row. Source or catalog selection, external-contract generation, and its timed orphan-write workload are unaffected."
+      "rationale": "Checks the conjunctive statistic, fixed scenario properties, reproducibility and uncertainty with synthetic inputs.",
+      "source_obligation": null,
+      "unchanged_work": null
     }
   },
   "milestone": "ordinary",
-  "comparisons": {
-    "dice": "docs/performance/current/horrifying-beauty-dice.json",
-    "movement": "docs/performance/current/horrifying-beauty-movement.json",
-    "reconstruction": "docs/performance/current/horrifying-beauty-reconstruction.json",
-    "shock_reconstruction": "docs/performance/current/horrifying-beauty-shock-reconstruction.json"
-  },
+  "comparisons": {},
   "full_game": null
 }
