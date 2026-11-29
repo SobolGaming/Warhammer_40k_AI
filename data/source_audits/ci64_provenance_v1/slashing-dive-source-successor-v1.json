@@ -25,6 +25,20 @@
     "fingerprint": "88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
     "manifest_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c"
   },
+  "origin_test": {
+    "after": {
+      "blob_sha1": "487343ed97688c997ee7affa30c14ea41c24939c",
+      "bytes": 11818,
+      "mode": "100644",
+      "sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473"
+    },
+    "before": {
+      "blob_sha1": "d8e47d43a7b3177e973ca4e4749f7f8c976d95e0",
+      "bytes": 11818,
+      "mode": "100644",
+      "sha256": "9c65c252a42ca011e78d94203baabd550c97c9782de45ed9b5b6d0b9a6c92b0b"
+    }
+  },
   "runtime_fingerprint": {
     "after": "4d763a166fcf15e25bdd4b9944df6711b71fb49eabe06a7f4cc2f06c7680d1cd",
     "before": "7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460"

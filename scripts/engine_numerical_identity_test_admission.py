@@ -674,7 +674,7 @@ def move_crossing_receipt(root: Path) -> tuple[dict[str, object], bytes]:
     if not (root / path).exists():
         return {}, b""
     raw = _checked_bytes(
-        root, path, "3f584c08499995c9b72ed501d1cc2f84d2cb1e2edc4b87d875eedf1246a5ea30"
+        root, path, "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c"
     )
     return json.loads(raw, object_pairs_hook=_selection_object), raw
 
@@ -2726,6 +2726,20 @@ def exact_movement_test_transition(
         origin_successor = {
             "before": origin_successor["before"],
             "after": counter_receipt["origin_test"]["after"],
+        }
+    crossing, _ = move_crossing_receipt(root)
+    if crossing:
+        crossing_origin = crossing.get("origin_test")
+        if (
+            origin_successor is None
+            or not isinstance(crossing_origin, dict)
+            or crossing_origin.keys() != {"before", "after"}
+            or crossing_origin["before"] != origin_successor["after"]
+        ):
+            raise SystemExit("Move-crossing Normal Move origin fixture preimage differs.")
+        origin_successor = {
+            "before": origin_successor["before"],
+            "after": crossing_origin["after"],
         }
     origin = normal_move_origin_test_addition(
         root, predecessor=normal_move, runtime=runtime, successor=origin_successor

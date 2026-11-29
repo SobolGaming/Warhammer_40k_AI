@@ -1235,7 +1235,12 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
     assert origin["runtime_fingerprint"] == normal_move["runtime_fingerprint"]
     origin_owner = ground_charge.NORMAL_MOVE_ORIGIN_OWNER
     assert charge_cp["origin_test"]["before"] == origin["added_files"][origin_owner]
-    assert origin_after["sha256"] == hashlib.sha256((ROOT / origin_owner).read_bytes()).hexdigest()
+    crossing_origin = _record(selection.MOVE_CROSSING_RECEIPT)["origin_test"]
+    assert crossing_origin["before"] == origin_after
+    assert (
+        crossing_origin["after"]["sha256"]
+        == hashlib.sha256((ROOT / origin_owner).read_bytes()).hexdigest()
+    )
     assert origin["added_cases"] == [
         f"{ground_charge.NORMAL_MOVE_ORIGIN_OWNER}::{ground_charge.NORMAL_MOVE_ORIGIN_CASE}"
     ]
