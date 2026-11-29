@@ -1,216 +1,216 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
   "operation_map_sha256": "552dc5835b933ddfc8c7e2ee0d980acc3b210578827a25214b8697999f4d6146",
   "changes": {
     "ci/test_shards/durations.json": {
       "before_sha256": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
-      "after_sha256": "01ba7f3979b2d31e43bcf2022a8c8751806a82f02adab67a94831f3338f18695",
+      "after_sha256": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff",
       "owners": {
         "@document": {
           "before": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
-          "after": "01ba7f3979b2d31e43bcf2022a8c8751806a82f02adab67a94831f3338f18695"
+          "after": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
       "before_sha256": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2",
-      "after_sha256": "ad8c0b532ccabb689637d26e7d661b3062c4e3a067274cee5bdd118781101741",
+      "after_sha256": "d627afbb2092b1f19c7c8b6d61f1882318a3e72c3849c27a36af0011a4548e63",
       "owners": {
         "@document": {
           "before": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2",
-          "after": "ad8c0b532ccabb689637d26e7d661b3062c4e3a067274cee5bdd118781101741"
+          "after": "d627afbb2092b1f19c7c8b6d61f1882318a3e72c3849c27a36af0011a4548e63"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
       "before_sha256": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55",
-      "after_sha256": "f423b625358e6391c0033ead57251492e707654131936f73213f4dd54ae94789",
+      "after_sha256": "df78475d9a14fa535e993f449ba9d8e9c0fd2fe94231e4ba02f9ce391d27d7dd",
       "owners": {
         "@document": {
           "before": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55",
-          "after": "f423b625358e6391c0033ead57251492e707654131936f73213f4dd54ae94789"
+          "after": "df78475d9a14fa535e993f449ba9d8e9c0fd2fe94231e4ba02f9ce391d27d7dd"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
       "before_sha256": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b",
-      "after_sha256": "6f541bc577df2a6761f0b1ee266b3d657889ba57537386ef9f5996844525987f",
+      "after_sha256": "4de859b52c4c868d5b80db497331c6bdc22ecd2f48f0aaaa9885abf7bed8460c",
       "owners": {
         "@document": {
           "before": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b",
-          "after": "6f541bc577df2a6761f0b1ee266b3d657889ba57537386ef9f5996844525987f"
+          "after": "4de859b52c4c868d5b80db497331c6bdc22ecd2f48f0aaaa9885abf7bed8460c"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
       "before_sha256": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66",
-      "after_sha256": "dc326e3ce814290ddabd44ca8d9ae18f7995669e450e91d38c284f251fa51d73",
+      "after_sha256": "d0b9d9f69b2655c67be6928217df82693f44bde7154fe6b99d6c6f82872064cd",
       "owners": {
         "@document": {
           "before": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66",
-          "after": "dc326e3ce814290ddabd44ca8d9ae18f7995669e450e91d38c284f251fa51d73"
+          "after": "d0b9d9f69b2655c67be6928217df82693f44bde7154fe6b99d6c6f82872064cd"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
       "before_sha256": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
-      "after_sha256": "575aa3855daf61ee18b33ab2b599342eae85b235a4928c4d7755ad0f2defd303",
+      "after_sha256": "9d3a2a77552298a65070962921450ca31ad3aa55ca59ac83b151f183caf4bc5a",
       "owners": {
         "@document": {
           "before": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
-          "after": "575aa3855daf61ee18b33ab2b599342eae85b235a4928c4d7755ad0f2defd303"
+          "after": "9d3a2a77552298a65070962921450ca31ad3aa55ca59ac83b151f183caf4bc5a"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
       "before_sha256": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b",
-      "after_sha256": "62b8ccebdcebb34a0e7d822982a80405c794708020999e5a51a289f846078e78",
+      "after_sha256": "514112ac48b210a8559e0a20fd3b4a5cb5767607be96c5392d3aca26420d598f",
       "owners": {
         "@document": {
           "before": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b",
-          "after": "62b8ccebdcebb34a0e7d822982a80405c794708020999e5a51a289f846078e78"
+          "after": "514112ac48b210a8559e0a20fd3b4a5cb5767607be96c5392d3aca26420d598f"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
       "before_sha256": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093",
-      "after_sha256": "d06bbbf608c54aaa22120d4be4f8f72e2779fe3f17984922c6046ac2887f42ca",
+      "after_sha256": "a48cf146580fb697d06ee1bfd23b793e8edc28af7a19967b3d1c7e5a64952cc3",
       "owners": {
         "@document": {
           "before": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093",
-          "after": "d06bbbf608c54aaa22120d4be4f8f72e2779fe3f17984922c6046ac2887f42ca"
+          "after": "a48cf146580fb697d06ee1bfd23b793e8edc28af7a19967b3d1c7e5a64952cc3"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
       "before_sha256": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e",
-      "after_sha256": "1da048002a188c1036e0be85169490df8634cd238aba565c45a608c1224b294a",
+      "after_sha256": "65d75d31ba9fb8fe3647b00f9c6b0a4c6c41e9003eb03e1975f7daeece3af3ca",
       "owners": {
         "@document": {
           "before": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e",
-          "after": "1da048002a188c1036e0be85169490df8634cd238aba565c45a608c1224b294a"
+          "after": "65d75d31ba9fb8fe3647b00f9c6b0a4c6c41e9003eb03e1975f7daeece3af3ca"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
       "before_sha256": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda",
-      "after_sha256": "550a3ebd31c94bd4fb428230251fc02e5fd2d603d0c5847a451f7a18ad016076",
+      "after_sha256": "75d80afab456207590a14d9f9345402ae9d81745b91f7d9d714c40d1c4bb3250",
       "owners": {
         "@document": {
           "before": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda",
-          "after": "550a3ebd31c94bd4fb428230251fc02e5fd2d603d0c5847a451f7a18ad016076"
+          "after": "75d80afab456207590a14d9f9345402ae9d81745b91f7d9d714c40d1c4bb3250"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
       "before_sha256": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136",
-      "after_sha256": "483f1271ae6ecc687796e0b4b12fb6e33b5bf67a6e624fad820bb8f04f8d3ef9",
+      "after_sha256": "fe7309f67dd66d42084a3fff0f40f5919ee70542ad77ef253987c2307812baf1",
       "owners": {
         "@document": {
           "before": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136",
-          "after": "483f1271ae6ecc687796e0b4b12fb6e33b5bf67a6e624fad820bb8f04f8d3ef9"
+          "after": "fe7309f67dd66d42084a3fff0f40f5919ee70542ad77ef253987c2307812baf1"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
       "before_sha256": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd",
-      "after_sha256": "a89664458d2e0af0c009cb4d862ea52bb47cfc249bea145c62e5f90aad142892",
+      "after_sha256": "7f3cea18487a6dfd1d141add651d891922e9bd69b7b73ae0af831c20b84276a5",
       "owners": {
         "@document": {
           "before": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd",
-          "after": "a89664458d2e0af0c009cb4d862ea52bb47cfc249bea145c62e5f90aad142892"
+          "after": "7f3cea18487a6dfd1d141add651d891922e9bd69b7b73ae0af831c20b84276a5"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-      "after_sha256": "ca143663a385ca9137b560b8f7b648a0d70e1e71a7fc749cbd4e3f19c9473680",
+      "after_sha256": "f9a0321703545f263a11640afcc7ea8f299e3a677fbd071cf67db513af88949f",
       "owners": {
         "@document": {
           "before": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
-          "after": "ca143663a385ca9137b560b8f7b648a0d70e1e71a7fc749cbd4e3f19c9473680"
+          "after": "f9a0321703545f263a11640afcc7ea8f299e3a677fbd071cf67db513af88949f"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "before_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-      "after_sha256": "3a85b77e8e876aeab9a5e88d79beee7eb83512941747323d673e97df5fc0a270",
+      "after_sha256": "480c779be06e23960242804560a86d2c9fcd563b8b5a3c17800780e1afb02fe6",
       "owners": {
         "@document": {
           "before": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
-          "after": "3a85b77e8e876aeab9a5e88d79beee7eb83512941747323d673e97df5fc0a270"
+          "after": "480c779be06e23960242804560a86d2c9fcd563b8b5a3c17800780e1afb02fe6"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
       "before_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-      "after_sha256": "465fe151f065b06860cc1d059ff80167aa11de6946c50513c6809c0c9af72a44",
+      "after_sha256": "934853bdcdee5ba2c322b01a51442579fc55a56f2516da58a1a2c9ccc36c95b5",
       "owners": {
         "@document": {
           "before": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
-          "after": "465fe151f065b06860cc1d059ff80167aa11de6946c50513c6809c0c9af72a44"
+          "after": "934853bdcdee5ba2c322b01a51442579fc55a56f2516da58a1a2c9ccc36c95b5"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "before_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-      "after_sha256": "4d092c61c36256515839236dc0ead89347b6fc942218da12da97ae6804c31dbe",
+      "after_sha256": "5882f9d3495b167871211e82384c72e6a4365c7ee42abf4c7c2b62bf20437194",
       "owners": {
         "@document": {
           "before": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
-          "after": "4d092c61c36256515839236dc0ead89347b6fc942218da12da97ae6804c31dbe"
+          "after": "5882f9d3495b167871211e82384c72e6a4365c7ee42abf4c7c2b62bf20437194"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "before_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-      "after_sha256": "b985183a749345e58c0481097d5f698ad39d34d38ec22c630e0c3cee3b6f09b9",
+      "after_sha256": "d7b826a44ff4a66f53296b24786fa384a3574e9a90779bccb650b5b354e52b85",
       "owners": {
         "@document": {
           "before": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
-          "after": "b985183a749345e58c0481097d5f698ad39d34d38ec22c630e0c3cee3b6f09b9"
+          "after": "d7b826a44ff4a66f53296b24786fa384a3574e9a90779bccb650b5b354e52b85"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "before_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-      "after_sha256": "1ec069a10a7e48a82fe2c401990098cbe53e3c06b79ef948c29c2cca6dc713f9",
+      "after_sha256": "6fbeb4bfdcccf9dadc17fb6abebd0ed9a52b52f541e2bebe94f88531936c40d7",
       "owners": {
         "@document": {
           "before": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
-          "after": "1ec069a10a7e48a82fe2c401990098cbe53e3c06b79ef948c29c2cca6dc713f9"
+          "after": "6fbeb4bfdcccf9dadc17fb6abebd0ed9a52b52f541e2bebe94f88531936c40d7"
         }
       }
     },
     "contracts/examples/support-profile.json": {
       "before_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-      "after_sha256": "9a0485470b0880c137cff0880b619d483edde2252e0ad7ddc985df01473a69bd",
+      "after_sha256": "6b02a56f8fdfe4db29d8443853aace9fea0889a63d28452e73622541f5ddf705",
       "owners": {
         "@document": {
           "before": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
-          "after": "9a0485470b0880c137cff0880b619d483edde2252e0ad7ddc985df01473a69bd"
+          "after": "6b02a56f8fdfe4db29d8443853aace9fea0889a63d28452e73622541f5ddf705"
         }
       }
     },
     "contracts/manifest.json": {
       "before_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-      "after_sha256": "60300060e4b287fed1e95dcbf96adc98ffea331d7a0bb48f81df5d99d44d31cc",
+      "after_sha256": "eae3a0282666bb8525b0f45ac5e69e696d6853a46e3f02246274eadf9d2da9d0",
       "owners": {
         "@document": {
           "before": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
-          "after": "60300060e4b287fed1e95dcbf96adc98ffea331d7a0bb48f81df5d99d44d31cc"
+          "after": "eae3a0282666bb8525b0f45ac5e69e696d6853a46e3f02246274eadf9d2da9d0"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json": {
       "before_sha256": null,
-      "after_sha256": "ebfb10c6806af74e792d00bada67cde5ddddc58378239ae0b95239d6a80cf8eb",
+      "after_sha256": "0e245bdfab1017898f90efa2b95403f6257e02402d9ea28ba101c4f32794ac0e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ebfb10c6806af74e792d00bada67cde5ddddc58378239ae0b95239d6a80cf8eb"
+          "after": "0e245bdfab1017898f90efa2b95403f6257e02402d9ea28ba101c4f32794ac0e"
         }
       }
     },
@@ -236,21 +236,21 @@
     },
     "docs/performance/current/disease-of-mirth-fight-opening.json": {
       "before_sha256": null,
-      "after_sha256": "b81ee4c344d99676a154730b777925757373182480f6fe48a8fc09ae11a80d94",
+      "after_sha256": "70e41e43f99ba6d0e28e8f8f99c40b93675a29356f8a9c16b09b47c0a242c75c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b81ee4c344d99676a154730b777925757373182480f6fe48a8fc09ae11a80d94"
+          "after": "70e41e43f99ba6d0e28e8f8f99c40b93675a29356f8a9c16b09b47c0a242c75c"
         }
       }
     },
     "docs/performance/current/disease-of-mirth-shock-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "8762a7d6f902eba77120692d377d5d674c8de3bea8d9325b2e9129f6d7d05acb",
+      "after_sha256": "055bc15c28e74df0f27eb5a5d915a413aae7cd9123909d6f5c140a166adbf41a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8762a7d6f902eba77120692d377d5d674c8de3bea8d9325b2e9129f6d7d05acb"
+          "after": "055bc15c28e74df0f27eb5a5d915a413aae7cd9123909d6f5c140a166adbf41a"
         }
       }
     },
@@ -290,11 +290,11 @@
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "before_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
-      "after_sha256": "15b750bc21d14ea3b1d9771dbec66af19d888deff25c6f5e5637368d721322ff",
+      "after_sha256": "382810863feac80657af2bc849434087eacfa9c2d81fec2c8b76bb57444facfe",
       "owners": {
         "@module": {
           "before": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6",
-          "after": "9b4d3218a33b486044b8127323824614cc5f88563ce6b0b7a675426ff7093f2c"
+          "after": "b6c443905fc40d71933ccf73afa8a98c2fe94a297e844c85e6628adb935a635c"
         },
         "FightStartAdmission": {
           "before": null,
@@ -324,11 +324,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-      "after_sha256": "c2db95e4cb23a16d9cfd361cc1e3ec6896743e19476eaec8ca4fb986838fb1b2",
+      "after_sha256": "f4afd55a3a0a8e6b8ce9fe3d4b2c3d10e43d79eef6479f4b809fce41ef076a07",
       "owners": {
         "@document": {
           "before": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
-          "after": "c2db95e4cb23a16d9cfd361cc1e3ec6896743e19476eaec8ca4fb986838fb1b2"
+          "after": "f4afd55a3a0a8e6b8ce9fe3d4b2c3d10e43d79eef6479f4b809fce41ef076a07"
         }
       }
     },
@@ -548,7 +548,7 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py": {
       "before_sha256": "f36568758285aabc26165f8b7e40610878bebc6cec447bb7dd6cc1754dc0a0a8",
-      "after_sha256": "bc1ddc9e24916e665b0a87cd8fb516417e01216e420e0b9de04d14e53910499d",
+      "after_sha256": "8c05218711dfe1993ce47188067cef8533f044ad0c94f4c2b523c580ab801a04",
       "owners": {
         "_validate_initial_pending_event": {
           "before": "4f800916302d06fcc6d91a719fe6e6b08be5821288c7ef2e9dd20691c4d21288",
@@ -556,7 +556,7 @@
         },
         "validate_july_daemonic_manifestation_pending_outcome": {
           "before": "973f88385d435963db77fcee3649e8166b299773e15f5faa4a95e008933919d3",
-          "after": "9767f4c6c14e4bf559116845085fe545913c65e48ed18fcdb75d30f58b245a72"
+          "after": "40684a91b5b4b3bd44158a1e359652033dee6d40a711e2ec439a7ab202195979"
         }
       }
     },
@@ -820,11 +820,11 @@
     },
     "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
       "before_sha256": null,
-      "after_sha256": "03c73cfa6a7e57a16c1dc621bf58e50bb415628bf22c37d93638cdb118432969",
+      "after_sha256": "d49cd3b89fccde67982f9dc7f2802038d93b9f07b7d08abb2f1fc23a4586d5c4",
       "owners": {
         "@module": {
           "before": null,
-          "after": "18e42a560c5a65b1a39448968a8096e969fc6fc62bccab944111eeec17f87b50"
+          "after": "ec03f2db7b38c11c3d51eec730c683f3da9dc768e7595c0b238a8255c5038f95"
         },
         "_assert_corrupted_opening_inventory_rejected": {
           "before": null,
@@ -854,6 +854,10 @@
           "before": null,
           "after": "cd3b7c2f98bbbe4ae197a37bdd8c75225f7664a7ce8b74010edc4ccfa35543ec"
         },
+        "_submit_revival_placement": {
+          "before": null,
+          "after": "180c1cbe7c3f1e5f5d8fdd5ba3a80b21fd9150258ab1a88289a0c3fddeebfad9"
+        },
         "_two_units_contesting_deployment": {
           "before": null,
           "after": "9b401c487e99d3838fa62f426cdad0ac08c8ae88ab63784e5c2f19917b3dc803"
@@ -869,6 +873,10 @@
         "disease_definitions": {
           "before": null,
           "after": "c601331b4c37250838430e4440136f257bf279affea277645a30f651907c450d"
+        },
+        "test_corrupt_realspace_only_revival_restores_before_placing": {
+          "before": null,
+          "after": "5462d6ab83a79d2c09302d195f0fb82b138497032bd3faa24f29d3c30237a80a"
         },
         "test_disease_of_mirth_resolves_each_rule_before_first_fight_choice": {
           "before": null,
@@ -888,7 +896,7 @@
         },
         "test_fight_shadow_outcome_uses_dark_master_roll_geometry": {
           "before": null,
-          "after": "74a899c3c4e38ab7866a3bc3d88eb492c27fa6a68f180da7fe7c0591a03538e2"
+          "after": "dd898c6630d2e1825df59c7aa22ad353257fbcea0e26ef9579f2388d188cedff"
         },
         "test_fight_shadow_outcome_uses_eligibility_before_target_footprint_changes": {
           "before": null,
@@ -914,7 +922,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -924,7 +932,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -934,7 +942,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -944,7 +952,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -954,7 +962,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -964,7 +972,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -974,7 +982,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -984,7 +992,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -994,7 +1002,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -1004,7 +1012,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -1014,7 +1022,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },
@@ -1024,7 +1032,7 @@
         "mfm-current-behavior-profile"
       ],
       "selected_families": [],
-      "rationale": "Admit nine measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
       "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
       "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
     },

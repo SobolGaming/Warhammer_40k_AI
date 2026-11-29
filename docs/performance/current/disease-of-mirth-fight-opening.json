@@ -3,15 +3,15 @@
   "family": "fight",
   "workload_id": "order72-engaging-full-fight-restore-replay-v1",
   "base_revision": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
-  "head_input_digest": "83d7ff0598fb93845cd51858d50cc03e5627620b7c3e860a21ec100abf3d3059",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
+  "head_input_digest": "b4dc0729bdd34091c9babb4eb940785a46acaf91705b0e356ef5033ef16b95dc",
   "budget_profile": "current-change-relative-v1",
   "historical_failures": [],
   "base": {
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359358976,
+      "memory_bytes": 67359371264,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -19,12 +19,12 @@
     },
     "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6",
-    "fixture_sha256": "bc440f30b96dc4f805f42b58390b3199ad78bf35b190fe58aa0bf6801ae3b4c4",
+    "fixture_sha256": "83252b784eb0b2a38ee8598dadf2607de0f8d2f7b5226f47157c233e3bcd9a4e",
     "samples": {
       "complete-fight-phase": [
-        14.984750806999955,
-        14.831950133999953,
-        14.885383394999963
+        15.648684202999902,
+        15.509887891000062,
+        15.446640943000034
       ]
     },
     "completed": true,
@@ -32,10 +32,10 @@
     "coverage": false
   },
   "head": {
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:5a9e08e24b130a6eb78319217be946682110599ca5e6054f352027bff02d9000",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
-      "memory_bytes": 67359358976,
+      "memory_bytes": 67359371264,
       "logical_cpus": 64,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
@@ -43,12 +43,12 @@
     },
     "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6",
-    "fixture_sha256": "bc440f30b96dc4f805f42b58390b3199ad78bf35b190fe58aa0bf6801ae3b4c4",
+    "fixture_sha256": "83252b784eb0b2a38ee8598dadf2607de0f8d2f7b5226f47157c233e3bcd9a4e",
     "samples": {
       "complete-fight-phase": [
-        14.848919901000045,
-        14.855927866999991,
-        14.651106695999943
+        15.407672028999968,
+        15.40690909,
+        15.38347779500009
       ]
     },
     "completed": true,
