@@ -27,7 +27,7 @@ PACKAGE: Final = DataPackageId(
     package_name="chaos-daemons-monster-mash-exalted",
     version="2026-11-v995-provisional-v1",
 )
-LAYER_SHA256: Final = "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea"
+LAYER_SHA256: Final = "c15889e99f8216a9750c6f1274fb4fe065c78156747bab80869067f2b00aac8a"
 
 
 @cache

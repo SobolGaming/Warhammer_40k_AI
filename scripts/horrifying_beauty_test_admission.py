@@ -1,4 +1,4 @@
-"""Admit the exact Horrifying Beauty test and runtime change after the Exalted base."""
+"""Authenticate consecutive Fight-start runtime and test additions."""
 
 from __future__ import annotations
 
@@ -25,6 +25,68 @@ BASE = "3709156d3d80b7f1b0dbea80a34dcf235305a4a7"
 RECEIPT = "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json"
 RECEIPT_SHA256 = "48c357662de49ac97b9733d7ef7ba4db9780f4f92c929d4c7fd20d2c4b629814"
 OWNER = "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py"
+DISEASE_BASE = "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82"
+DISEASE_RECEIPT = "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json"
+DISEASE_RECEIPT_SHA256 = "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e415ea6e52f"
+DISEASE_OWNER = "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py"
+DARK_MASTER_BASE = "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95"
+DARK_MASTER_RECEIPT = "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
+DARK_MASTER_RECEIPT_SHA256 = "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070"
+DARK_MASTER_OWNER = "tests/factions/chaos_daemons/integration/test_dark_master.py"
+
+DARK_MASTER_BEHAVIOR_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
+)
+DARK_MASTER_BEHAVIOR_SHA256 = "b022681779508a879b3e012e384222cbe6a52aa25464a135d9dec86b1ca3b8d0"
+CHARGE_POLICY_OWNER = "tests/infrastructure/adapters/test_charge_cp_policy.py"
+DEADLY_DEMISE_OWNER = "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py"
+
+
+def dark_master_behavior_test_successors(
+    root: Path,
+    *,
+    charge_tests: dict[str, dict[str, object]],
+    retained_cutover_sha256: str,
+) -> tuple[dict[str, dict[str, object]], bytes]:
+    from scripts.build_test_shards import CUTOVER_PATH
+
+    path = root / DARK_MASTER_BEHAVIOR_RECEIPT
+    _selection_no_links(root, path)
+    if not path.exists():
+        return {}, b""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != DARK_MASTER_BEHAVIOR_SHA256:
+        raise SystemExit("Dark Master behavioral test receipt drifted.")
+    record = json.loads(raw, object_pairs_hook=_selection_object)
+    if (
+        record.keys() != {"schema", "base", "tests"}
+        or record["schema"] != "finite-dark-master-behavior-fix-v1"
+        or record["base"] != DARK_MASTER_BASE
+        or record["tests"].keys() != {CHARGE_POLICY_OWNER, DEADLY_DEMISE_OWNER}
+    ):
+        raise SystemExit("Dark Master behavioral test inventory drifted.")
+
+    cutover = root / CUTOVER_PATH
+    _selection_no_links(root, cutover)
+    cutover_raw = cutover.read_bytes()
+    if hashlib.sha256(cutover_raw).hexdigest() != retained_cutover_sha256:
+        raise SystemExit("Dark Master behavioral test cutover preimage drifted.")
+    historical = json.loads(cutover_raw, object_pairs_hook=_selection_object)
+    before = {
+        CHARGE_POLICY_OWNER: charge_tests[CHARGE_POLICY_OWNER],
+        DEADLY_DEMISE_OWNER: historical["active_files"][DEADLY_DEMISE_OWNER],
+    }
+    after = {}
+    for owner, old in before.items():
+        change = record["tests"][owner]
+        if (
+            change.keys() != {"before", "after"}
+            or change["before"] != old
+            or change["after"] == old
+        ):
+            raise SystemExit(f"Dark Master behavioral test predecessor differs: {owner}")
+        after[owner] = change["after"]
+    return _selection_members(after, root), raw
 
 
 class _ManifestIdentity(TypedDict):
@@ -42,7 +104,7 @@ class _Receipt(TypedDict):
 
 
 @dataclass(frozen=True, slots=True)
-class HorrifyingBeautyAdmission:
+class FightStartAdmission:
     raw: bytes
     base_manifest: bytes
     manifest_sha256: str
@@ -51,45 +113,97 @@ class HorrifyingBeautyAdmission:
     tests: dict[str, dict[str, object]]
 
 
-def horrifying_beauty_admission(root: Path) -> HorrifyingBeautyAdmission | None:
-    receipt = root / RECEIPT
+def dark_master_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=DARK_MASTER_RECEIPT,
+        receipt_digest=DARK_MASTER_RECEIPT_SHA256,
+        name="Dark Master",
+        schema="finite-dark-master-shadow-v1",
+        base=DARK_MASTER_BASE,
+        owner=DARK_MASTER_OWNER,
+    )
+
+
+def disease_of_mirth_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=DISEASE_RECEIPT,
+        receipt_digest=DISEASE_RECEIPT_SHA256,
+        name="Disease of Mirth",
+        schema="finite-disease-of-mirth-fight-start-v1",
+        base=DISEASE_BASE,
+        owner=DISEASE_OWNER,
+        successor=dark_master_admission(root),
+    )
+
+
+def horrifying_beauty_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=RECEIPT,
+        receipt_digest=RECEIPT_SHA256,
+        name="Horrifying Beauty",
+        schema="finite-horrifying-beauty-fight-start-v1",
+        base=BASE,
+        owner=OWNER,
+        successor=disease_of_mirth_admission(root),
+    )
+
+
+def _load_admission(
+    root: Path,
+    *,
+    receipt_name: str,
+    receipt_digest: str,
+    name: str,
+    schema: str,
+    base: str,
+    owner: str,
+    successor: FightStartAdmission | None = None,
+) -> FightStartAdmission | None:
+    receipt = root / receipt_name
     _selection_no_links(root, receipt)
     if not receipt.exists():
+        if successor is not None:
+            raise SystemExit(f"{name} admission is required by its successor.")
         return None
     raw = receipt.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != RECEIPT_SHA256:
-        raise SystemExit("Horrifying Beauty admission source receipt drifted.")
+    if hashlib.sha256(raw).hexdigest() != receipt_digest:
+        raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
     if (
         data.keys() != _Receipt.__required_keys__
-        or data["schema"] != "finite-horrifying-beauty-fight-start-v1"
-        or data["base"] != BASE
-        or data["tests"].keys() != {OWNER}
+        or data["schema"] != schema
+        or data["base"] != base
+        or data["tests"].keys() != {owner}
     ):
-        raise SystemExit("Horrifying Beauty admission inventory drifted.")
+        raise SystemExit(f"{name} admission inventory drifted.")
     path = root / MANIFEST
     _selection_no_links(root, path)
-    manifest = _checked_manifest(path.read_bytes(), data["manifest"])
+    raw_manifest = path.read_bytes() if successor is None else successor.base_manifest
+    manifest = _checked_manifest(raw_manifest, data["manifest"], name)
     live = {entry["path"]: entry for entry in manifest["resources"]}
     retained = dict(live)
     sources: dict[str, str | None] = {}
     for relative, previous in data["sources"].items():
-        name = "src/" + relative
-        path = root / name
+        relative_source = "src/" + relative
+        path = root / relative_source
         _selection_no_links(root, path)
         current = live.get(relative)
-        if (
-            current is None
-            or current == previous
-            or current["sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()
-        ):
-            raise SystemExit("Horrifying Beauty runtime source drifted: " + name)
+        observed = (
+            successor.sources[relative_source]
+            if successor is not None and relative_source in successor.sources
+            else hashlib.sha256(path.read_bytes()).hexdigest()
+        )
+        if current is None or current == previous or current["sha256"] != observed:
+            raise SystemExit(f"{name} runtime source drifted: {relative_source}")
         if previous is None:
             del retained[relative]
-            sources[name] = None
+            sources[relative_source] = None
         else:
             retained[relative] = previous
-            sources[name] = previous["sha256"]
+            sources[relative_source] = previous["sha256"]
     fingerprint = data["base_manifest"]["fingerprint"]
     before = canonical_engine_build_manifest_text(
         {
@@ -102,8 +216,8 @@ def horrifying_beauty_admission(root: Path) -> HorrifyingBeautyAdmission | None:
     ).encode()
     # The reviewed preimages must reconstruct the exact base manifest without
     # relying on a base commit object in a shallow test checkout.
-    _checked_manifest(before, data["base_manifest"])
-    return HorrifyingBeautyAdmission(
+    _checked_manifest(before, data["base_manifest"], name)
+    return FightStartAdmission(
         raw,
         before,
         data["manifest"]["sha256"],
@@ -113,11 +227,13 @@ def horrifying_beauty_admission(root: Path) -> HorrifyingBeautyAdmission | None:
     )
 
 
-def _checked_manifest(raw: bytes, identity: _ManifestIdentity) -> EngineBuildManifestPayload:
+def _checked_manifest(
+    raw: bytes, identity: _ManifestIdentity, name: str
+) -> EngineBuildManifestPayload:
     data = cast(EngineBuildManifestPayload, json.loads(raw, object_pairs_hook=_selection_object))
     if identity != {
         "sha256": hashlib.sha256(raw).hexdigest(),
         "fingerprint": data["fingerprint"],
     }:
-        raise SystemExit("Horrifying Beauty runtime manifest identity drifted.")
+        raise SystemExit(f"{name} runtime manifest identity drifted.")
     return data

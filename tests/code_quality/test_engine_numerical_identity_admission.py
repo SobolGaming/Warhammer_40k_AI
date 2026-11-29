@@ -959,7 +959,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         if name in terror["source"]:
             assert terror["source"][name]["before"] == expected
             expected = terror["source"][name]["after"]
-        assert expected == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+            ROOT, name, expected, {}
+        )
     screen_base_manifest = json.loads(
         subprocess.check_output(
             ["git", "show", ground_charge.SCREEN_BASE + ":" + MANIFEST], cwd=ROOT
@@ -1444,6 +1446,8 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
     )
     assert shadow_owner in active_files
     assert sum(shadow_owner in group for group in groups) == 1
+    disease = beauty.disease_of_mirth_admission(ROOT)
+    disease_preimages = {} if disease is None else disease.sources
     for name in selection.ROUND_FIVE_SHADOW_SOURCES:
         source_before = subprocess.check_output(
             ["git", "show", selection.ROUND_FIVE_SHADOW_BASE + ":" + name], cwd=ROOT
@@ -1451,6 +1455,8 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         assert shadow["sources"][name]["before"] == hashlib.sha256(source_before).hexdigest()
         if name in round4["source"]:
             assert shadow["sources"][name]["after"] == round4["source"][name]["before"]
+        elif name in disease_preimages:
+            assert shadow["sources"][name]["after"] == disease_preimages[name]
         else:
             assert (
                 shadow["sources"][name]["after"]
@@ -1459,6 +1465,8 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
     for name, digest in selection.CAVALCADE_AUTHORITY_SOURCES.items():
         if name in pending_before:
             assert pending_before[name] == digest
+        elif name in disease_preimages:
+            assert disease_preimages[name] == digest
         else:
             assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
     for terminal_owner in selection.TERMINAL_RESTORE_OWNERS:
@@ -1904,7 +1912,7 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
             tmp_path, **{**parameters, "predecessor_fingerprint": "0" * 64}
         )
 
-    # Copy the live successor sources together with their receipt and selected test file.
+    # Close the move-crossing fixture at the same revision as its manifest.
     crossing_receipt = selection.MOVE_CROSSING_RECEIPT
     crossing = _record(crossing_receipt)
     crossing_members = (crossing_receipt, *crossing["sources"], *crossing["added_files"])
@@ -1913,7 +1921,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in (*crossing_members, policy_source, runner_source):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((ROOT / name).read_bytes())
+        path.write_bytes(
+            subprocess.check_output(["git", "show", f"{exalted.BASE}:{name}"], cwd=ROOT)
+        )
     live_manifest = subprocess.check_output(["git", "show", f"{exalted.BASE}:{MANIFEST}"], cwd=ROOT)
     (tmp_path / MANIFEST).write_bytes(live_manifest)
 
@@ -2009,7 +2019,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in (beauty.RECEIPT, *live.sources, *live.tests, MANIFEST):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / name).read_bytes())
+        destination.write_bytes(
+            subprocess.check_output(["git", "show", f"{beauty.DISEASE_BASE}:{name}"], cwd=ROOT)
+        )
     live_stage = fortification.fortification_test_addition(tmp_path, **parameters)
     assert live_stage is not None
     final_receipt, final_suites, final_raw = live_stage
@@ -2026,6 +2038,65 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
             "Horrifying Beauty runtime source drifted",
         ),
         (beauty.OWNER, "Cutover member bytes changed"),
+    ):
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(SystemExit, match=error):
+            fortification.fortification_test_addition(tmp_path, **parameters)
+        path.write_bytes(original)
+
+    disease = beauty.disease_of_mirth_admission(ROOT)
+    assert disease is not None
+    assert (tmp_path / MANIFEST).read_bytes() == disease.base_manifest
+    dark_master = beauty.dark_master_admission(ROOT)
+    assert dark_master is not None
+    for name in (beauty.DISEASE_RECEIPT, *disease.sources, *disease.tests):
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((ROOT / name).read_bytes())
+    (tmp_path / MANIFEST).write_bytes(dark_master.base_manifest)
+    disease_stage = fortification.fortification_test_addition(tmp_path, **parameters)
+    assert disease_stage is not None
+    disease_receipt, disease_suites, disease_raw = disease_stage
+    assert disease_suites == {**final_suites, **disease.tests}
+    assert disease.tests.keys() <= set(selected.active_files)
+    assert disease_receipt["runtime_manifest"]["after"] == disease.manifest_sha256
+    assert disease_receipt["runtime_fingerprint"]["after"] == disease.fingerprint
+    assert disease_raw == final_raw + b"\0" + disease.raw
+
+    for name, error in (
+        (beauty.DISEASE_RECEIPT, "Disease of Mirth admission source receipt drifted"),
+        (
+            "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py",
+            "Disease of Mirth runtime source drifted",
+        ),
+        (beauty.DISEASE_OWNER, "Cutover member bytes changed"),
+    ):
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(SystemExit, match=error):
+            fortification.fortification_test_addition(tmp_path, **parameters)
+        path.write_bytes(original)
+
+    for name in (beauty.DARK_MASTER_RECEIPT, *dark_master.sources, *dark_master.tests, MANIFEST):
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((ROOT / name).read_bytes())
+    dark_master_stage = fortification.fortification_test_addition(tmp_path, **parameters)
+    assert dark_master_stage is not None
+    dark_master_receipt, dark_master_suites, dark_master_raw = dark_master_stage
+    assert dark_master_suites == {**disease_suites, **dark_master.tests}
+    assert dark_master.tests.keys() <= set(selected.active_files)
+    assert dark_master_receipt["runtime_manifest"]["after"] == dark_master.manifest_sha256
+    assert dark_master_receipt["runtime_fingerprint"]["after"] == dark_master.fingerprint
+    assert dark_master_raw == disease_raw + b"\0" + dark_master.raw
+
+    for name, error in (
+        (beauty.DARK_MASTER_RECEIPT, "Dark Master admission source receipt drifted"),
+        (next(iter(dark_master.sources)), "Dark Master runtime source drifted"),
+        (beauty.DARK_MASTER_OWNER, "Cutover member bytes changed"),
     ):
         path = tmp_path / name
         original = path.read_bytes()

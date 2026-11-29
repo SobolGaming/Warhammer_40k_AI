@@ -835,9 +835,15 @@ def fortification_test_addition(
             raise SystemExit("Exalted Flamer source successor overlaps the retained selection.")
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
-    from scripts.horrifying_beauty_test_admission import horrifying_beauty_admission
+    from scripts.horrifying_beauty_test_admission import (
+        dark_master_admission,
+        disease_of_mirth_admission,
+        horrifying_beauty_admission,
+    )
 
     horrifying_beauty = horrifying_beauty_admission(root)
+    disease_of_mirth = disease_of_mirth_admission(root)
+    dark_master = dark_master_admission(root)
     if horrifying_beauty is not None and (exalted is None or berzerkers_addition is None):
         raise SystemExit("Horrifying Beauty requires the exact Exalted base.")
     if berzerkers_addition is not None:
@@ -857,13 +863,15 @@ def fortification_test_addition(
             "fingerprint": live_fingerprint,
         }:
             raise SystemExit("Live runtime differs from its exact successor.")
-        if horrifying_beauty is not None:
-            if successor_tests.keys() & horrifying_beauty.tests.keys():
-                raise SystemExit("Horrifying Beauty tests overlap the retained selection.")
-            successor_tests.update(horrifying_beauty.tests)
-            raw += b"\0" + horrifying_beauty.raw
-            live_manifest = horrifying_beauty.manifest_sha256
-            live_fingerprint = horrifying_beauty.fingerprint
+        for admission in (horrifying_beauty, disease_of_mirth, dark_master):
+            if admission is None:
+                continue
+            if successor_tests.keys() & admission.tests.keys():
+                raise SystemExit("Fight-start tests overlap the retained selection.")
+            successor_tests.update(admission.tests)
+            raw += b"\0" + admission.raw
+            live_manifest = admission.manifest_sha256
+            live_fingerprint = admission.fingerprint
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

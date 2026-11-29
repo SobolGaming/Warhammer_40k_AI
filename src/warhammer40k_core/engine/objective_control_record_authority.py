@@ -14,6 +14,9 @@ from warhammer40k_core.core.descriptor_hash import (
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.fight_opening_objective_control import (
+    fight_opening_control_event_index,
+)
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlContext,
     ObjectiveControlRecord,
@@ -327,6 +330,7 @@ def validate_objective_control_record_authority(
     record: ObjectiveControlRecord,
     authority: ObjectiveControlRecordAuthority,
     record_history: tuple[ObjectiveControlRecord, ...] = (),
+    opening_sticky_states: tuple[StickyObjectiveControlState, ...] | None = None,
 ) -> None:
     if type(record) is not ObjectiveControlRecord:
         raise GameLifecycleError("ObjectiveControlRecord authority requires a typed record.")
@@ -389,8 +393,16 @@ def validate_objective_control_record_authority(
     )
     expected = apply_sticky_objective_control(
         record=base_record,
-        states=authority.retained_sticky_objective_control_states,
+        states=authority.retained_sticky_objective_control_states
+        if opening_sticky_states is None
+        else opening_sticky_states,
     )
+    if (
+        opening_sticky_states is not None
+        and _relevant_sticky_state_witnesses(record=expected, values=opening_sticky_states)
+        != authority.retained_sticky_objective_control_states
+    ):
+        raise GameLifecycleError("Fight-opening Objective Control sticky witnesses drifted.")
     if expected.results != record.results:
         raise GameLifecycleError(
             "ObjectiveControlRecord authority score, status, or retained-control "
@@ -491,6 +503,20 @@ def validate_objective_control_record_authority_lifecycle_integrity(
                     "boundary event."
                 )
             continue
+        if record.timing is ObjectiveControlTiming.PHASE_START:
+            opening_sticky = _fight_opening_sticky_states(
+                state=state,
+                prior_events=event_records[:boundary_index],
+                decision_records=decision_records,
+                phase_end_objective_control_hook_registry=phase_end_objective_control_hook_registry,
+            )
+            validate_objective_control_record_authority(
+                state=state,
+                record=record,
+                authority=authority,
+                record_history=tuple(state.objective_control_records),
+                opening_sticky_states=opening_sticky,
+            )
         validate_primary_mission_boundary_physical_authority(
             state=state,
             event_records=event_records,
@@ -542,6 +568,8 @@ def _objective_control_boundary_event_index_or_none(
         "record_ids": [record.record_id],
         "source_rule_id": _OBJECTIVE_CONTROL_BOUNDARY_SOURCE_RULE_ID,
     }
+    if record.timing is ObjectiveControlTiming.PHASE_START:
+        return fight_opening_control_event_index(record, event_records)
     matches = tuple(
         index
         for index, event in enumerate(event_records)
@@ -551,6 +579,100 @@ def _objective_control_boundary_event_index_or_none(
     if len(matches) > 1:
         raise GameLifecycleError("ObjectiveControlRecord authority lacks an exact boundary event.")
     return None if not matches else matches[0]
+
+
+def _fight_opening_sticky_states(
+    *,
+    state: GameState,
+    prior_events: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    phase_end_objective_control_hook_registry: PhaseEndObjectiveControlHookRegistry | None,
+) -> tuple[StickyObjectiveControlState, ...]:
+    witnesses = sticky_objective_states_before_boundary(
+        prior_events=prior_events,
+        records=tuple(state.objective_control_records),
+        player_ids=tuple(state.player_ids),
+    )
+    _validate_sticky_witness_event_authority(
+        state=state,
+        event_records=prior_events,
+        decision_records=decision_records,
+        boundary_index=len(prior_events),
+        witnesses=witnesses,
+        phase_end_objective_control_hook_registry=phase_end_objective_control_hook_registry,
+    )
+    return witnesses
+
+
+def sticky_objective_states_before_boundary(
+    *,
+    prior_events: tuple[EventRecord, ...],
+    records: tuple[ObjectiveControlRecord, ...],
+    player_ids: tuple[str, ...],
+) -> tuple[StickyObjectiveControlState, ...]:
+    """Recover active registrations by replaying the authoritative control boundaries."""
+    from warhammer40k_core.engine.objective_control_boundary_history_integrity import (
+        objective_control_record_for_boundary_event,
+    )
+
+    active: dict[str, StickyObjectiveControlState] = {}
+    for event in prior_events:
+        if event.event_type in {
+            _PHASE_HOOK_STICKY_EVENT_TYPE,
+            _GENERIC_STRATAGEM_STICKY_EVENT_TYPE,
+        }:
+            if not isinstance(event.payload, dict) or not isinstance(
+                payload := event.payload.get("sticky_objective_control_state"), dict
+            ):
+                raise GameLifecycleError("Fight-opening sticky history lacks its registered state.")
+            sticky = StickyObjectiveControlState.from_payload(
+                cast(StickyObjectiveControlStatePayload, payload)
+            )
+            if sticky.state_id in active:
+                raise GameLifecycleError(
+                    "Fight-opening sticky history duplicates its registration."
+                )
+            active[sticky.state_id] = sticky
+        elif active and event.event_type == _OBJECTIVE_CONTROL_BOUNDARY_EVENT_TYPE:
+            record = objective_control_record_for_boundary_event(event=event, records=records)
+            active = {
+                state_id: sticky
+                for state_id, sticky in active.items()
+                if not sticky_objective_control_state_is_expired(
+                    state=sticky, record=record, player_ids=player_ids
+                )
+            }
+
+    return tuple(active.values())
+
+
+def validate_historical_generic_sticky_state(
+    *,
+    prior_events: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    stratagem_use_records: tuple[StratagemUseRecord, ...],
+    witness: StickyObjectiveControlState,
+) -> None:
+    candidates = tuple(
+        (index, event)
+        for index, event in enumerate(prior_events)
+        if event.event_type == _GENERIC_STRATAGEM_STICKY_EVENT_TYPE
+        and isinstance(event.payload, dict)
+        and event.payload.get("sticky_objective_control_state") == witness.to_payload()
+    )
+    if len(candidates) != 1:
+        raise GameLifecycleError(
+            "Historical generic sticky objective lacks exact source authority."
+        )
+    index, event = candidates[0]
+    _validate_generic_stratagem_sticky_event(
+        stratagem_use_records=stratagem_use_records,
+        event_records=prior_events,
+        decision_records=decision_records,
+        creation_index=index,
+        event=event,
+        witness=witness,
+    )
 
 
 def _validate_sticky_witness_event_authority(
@@ -619,7 +741,7 @@ def _validate_sticky_state_event_authority(
         )
         return
     _validate_generic_stratagem_sticky_event(
-        state=state,
+        stratagem_use_records=tuple(state.stratagem_use_records),
         event_records=event_records,
         decision_records=decision_records,
         creation_index=creation_index,
@@ -742,7 +864,7 @@ def _validate_phase_hook_sticky_replay_payload(witness: StickyObjectiveControlSt
 
 def _validate_generic_stratagem_sticky_event(
     *,
-    state: GameState,
+    stratagem_use_records: tuple[StratagemUseRecord, ...],
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
     creation_index: int,
@@ -780,7 +902,7 @@ def _validate_generic_stratagem_sticky_event(
     ):
         raise GameLifecycleError("ObjectiveControlRecord generic Stratagem sticky source drifted.")
     _validate_generic_stratagem_sticky_semantics(use=use, witness=witness)
-    stored_uses = tuple(stored for stored in state.stratagem_use_records if stored == use)
+    stored_uses = tuple(stored for stored in stratagem_use_records if stored == use)
     if len(stored_uses) != 1:
         raise GameLifecycleError(
             "ObjectiveControlRecord generic Stratagem sticky use lacks state authority."
@@ -1162,7 +1284,8 @@ def _validate_current_boundary_battle_shock(
     latest_record_id = record.record_id if not record_history else record_history[-1].record_id
     current_phase = state.current_battle_phase
     if (
-        latest_record_id != record.record_id
+        record.timing is ObjectiveControlTiming.PHASE_START
+        or latest_record_id != record.record_id
         or state.battle_round != checkpoint.battle_round
         or state.active_player_id != checkpoint.active_player_id
         or current_phase is None

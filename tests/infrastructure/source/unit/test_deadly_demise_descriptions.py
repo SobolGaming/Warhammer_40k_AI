@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 from dataclasses import replace
 from functools import cache
 from pathlib import Path
@@ -20,7 +21,6 @@ from tools.generate_ability_support_matrix import (
 
 from tests.core_description_helpers import before_core_description_correction
 from tests.source_history import historical_packages
-from tests.starfang_deep_strike_helpers import before_starfang_deep_strike
 from warhammer40k_core.core.datasheet import CatalogAbilitySourceKind
 from warhammer40k_core.engine.core_ability_materialization import _deadly_demise_source_for_model
 from warhammer40k_core.engine.damage_allocation import (
@@ -34,7 +34,10 @@ from warhammer40k_core.engine.unit_abilities import (
 )
 from warhammer40k_core.engine.unit_factory import UnitFactory, UnitInstance
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
-from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
+from warhammer40k_core.rules.catalog_package import (
+    CanonicalCatalogPackage,
+    CanonicalCatalogPackagePayload,
+)
 from warhammer40k_core.rules.data_package import DataPackageId
 from warhammer40k_core.rules.source_packages.artifact_loader import package_artifact_bytes
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -152,16 +155,41 @@ def test_deadly_demise_all_thirty_current_descriptions_preserve_entire_baseline_
 
 def test_deadly_demise_preserves_historical_artifact_bytes_and_original_validator() -> None:
     audit = _deadly_demise_delta_audit()
+    roster_directory = (
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
+        "chaos_daemons_roster_2026_07"
+    )
+    reconciliation_path = f"{roster_directory}/{daemons_roster.RECONCILIATION_ARTIFACT_PATH}"
+
+    def archived(path: str) -> bytes:
+        return subprocess.check_output(["git", "show", f"{audit['base']}:{path}"])
+
+    historical_reconciliation = archived(reconciliation_path)
+    reconciliation_pin = next(
+        row for row in audit["immutable_inputs"] if row["path"] == reconciliation_path
+    )
+    assert hashlib.sha256(historical_reconciliation).hexdigest() == reconciliation_pin["sha256"]
     for row in (*audit["immutable_inputs"], audit["historical_court_artifact"]):
-        assert hashlib.sha256(Path(row["path"]).read_bytes()).hexdigest() == row["sha256"]
+        if row["path"] != reconciliation_path:
+            assert hashlib.sha256(Path(row["path"]).read_bytes()).hexdigest() == row["sha256"]
+
+    historical = CanonicalCatalogPackage.from_payload(
+        cast(
+            CanonicalCatalogPackagePayload,
+            json.loads(archived(f"{roster_directory}/{daemons_roster.ARTIFACT_PATH}")),
+        )
+    )
+    roster_audit = next(
+        row for row in audit["surfaces"] if row["catalog_id"] == historical.army_catalog.catalog_id
+    )
+    assert historical.package_hash() == roster_audit["package_hash"]
+    daemons_roster.validate_catalog_against_reconciliation(
+        catalog=historical.army_catalog,
+        reconciliation=daemons_roster.reconciliation_from_json_bytes(historical_reconciliation),
+    )
+
     current = daemons_roster.catalog_package()
     reconciliation = daemons_roster.reconciliation_manifest()
-    daemons_roster.validate_catalog_against_reconciliation(
-        catalog=_historical_deadly_demise_package(
-            before_starfang_deep_strike(historical_packages()[2])
-        ).army_catalog,
-        reconciliation=reconciliation,
-    )
     with pytest.raises(
         daemons_roster.ChaosDaemonsRosterReconciliationError, match="gameplay payload"
     ):

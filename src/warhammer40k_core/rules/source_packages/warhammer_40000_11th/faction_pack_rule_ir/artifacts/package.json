@@ -1,7 +1,7 @@
 {
   "artifact_schema": "core-v2-faction-pack-rule-ir-package-v1",
   "edition": 11,
-  "package_hash": "34c225b4c5c320586dfa328b83300124bd9d7a4762c0cfca7ca3a85dc9d0b6af",
+  "package_hash": "6b2b7c407d0b6f952c69dd849cf64b1724211916a3167fd33900d6d496a1d03f",
   "registry_id": "warhammer-40000-11th-faction-pack-rule-ir",
   "shard_artifacts": {
     "aeldari": {
@@ -109,7 +109,7 @@
         "000004128"
       ],
       "path": "shards/chaos-daemons.json",
-      "sha256": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96",
+      "sha256": "88c13681dc18d74461e453f504a81240e4404d269b3b8671841fd96d5af3af91",
       "source_package_ids": [
         "gw-11e-chaos-daemons-beasts-of-nurgle-datasheet-2026-07",
         "gw-11e-chaos-daemons-datasheet-ir-2026-27",

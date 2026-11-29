@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
 from dataclasses import replace
 from typing import cast
 
@@ -22,7 +21,13 @@ from warhammer40k_core.adapters.setup_smoke import (
 from warhammer40k_core.ai.finite_candidates import FiniteCandidateSet
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext, PolicyAction, payload_digest
 from warhammer40k_core.core.ruleset_descriptor import MovementMode
+from warhammer40k_core.engine.army_mustering import ArmyMusteringError, muster_army
+from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.mission_decisions import (
+    DECLINE_MISSION_ACTION_START_OPTION_ID,
+    START_MISSION_ACTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.movement_proposals import (
     MovementProposalPayload,
@@ -30,11 +35,17 @@ from warhammer40k_core.engine.movement_proposals import (
     ProposalKind,
 )
 from warhammer40k_core.engine.objective_geometry import measure_model_to_objective
-from warhammer40k_core.engine.phase import LifecycleStatusKind
+from warhammer40k_core.engine.phase import LifecycleStatus, LifecycleStatusKind
+from warhammer40k_core.engine.primary_mission_action_decline_integrity import (
+    MISSION_ACTION_OPPORTUNITY_DECLINED_EVENT,
+)
 from warhammer40k_core.engine.primary_mission_choices import (
+    PRIMARY_MISSION_CHOICE_RESOLVED_EVENT,
     SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE,
 )
-from warhammer40k_core.geometry.pathing import PathWitness
+from warhammer40k_core.engine.setup_flow import SECONDARY_MISSION_DECISION_TYPE
+from warhammer40k_core.engine.stratagems_model import STRATAGEM_WINDOW_DECLINED_EVENT_TYPE
+from warhammer40k_core.geometry.pathing import PathFailureReason, PathWitness
 from warhammer40k_core.geometry.pose import Pose
 
 Row = bench.Row
@@ -43,6 +54,35 @@ S, E, B = "army-alpha:screen", "army-alpha:ally", "army-beta:opponent"
 UNITS = (S, E, B)
 A2 = (2, bench.A, "movement")
 CHILD = "submit_movement_proposal"
+PROGRESS_STATUSES = {LifecycleStatusKind.ADVANCED, LifecycleStatusKind.WAITING_FOR_DECISION}
+PATH_REJECTION_CODES = frozenset(reason.value for reason in PathFailureReason)
+
+_DECISION_IDS = ("request_id", "result_id")
+_SOURCE_IDS = ("source_decision_request_id", "source_decision_result_id")
+# Engine events that establish application of this driver's specific choices.
+# Actor-only events must still occur inside the matching decision's event window.
+_APPLIED_EVENTS = {
+    SECONDARY_MISSION_DECISION_TYPE: {"secondary_mission_choice_recorded": ("player_id",)},
+    "select_reserve_declaration": {"reserve_declarations_completed": _SOURCE_IDS},
+    "select_deployment_unit": {"deployment_unit_selected": _SOURCE_IDS},
+    "submit_deployment_placement": {"deployment_unit_placed": ("source_decision_record_id",)},
+    "select_redeploy_unit": {"prebattle_redeploys_completed": ("player_id",)},
+    "select_prebattle_action": {"prebattle_actions_completed": ("player_id",)},
+    SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE: {
+        PRIMARY_MISSION_CHOICE_RESOLVED_EVENT: _DECISION_IDS
+    },
+    "select_movement_unit": {"movement_unit_selected": _DECISION_IDS},
+    bench.MOVE_ACTION: {
+        "movement_activation_completed": _DECISION_IDS,
+        "movement_proposal_requested": _SOURCE_IDS,
+    },
+    CHILD: {"movement_activation_completed": ("proposal_request_id",)},
+    START_MISSION_ACTION_DECISION_TYPE: {MISSION_ACTION_OPPORTUNITY_DECLINED_EVENT: _DECISION_IDS},
+    "select_shooting_unit": {"shooting_phase_completion_declared": ("active_player_id",)},
+    "select_charging_unit": {"charge_phase_completion_declared": ("active_player_id",)},
+    "use_stratagem": {STRATAGEM_WINDOW_DECLINED_EVENT_TYPE: _DECISION_IDS},
+    "submit_stratagem_target_proposal": {STRATAGEM_WINDOW_DECLINED_EVENT_TYPE: _DECISION_IDS},
+}
 
 
 class AdmissionIntegrityGap(intake.IntakeGap):
@@ -92,6 +132,27 @@ def make_config(row: Row, game: Row, seed: str, setup: MissionSetup) -> GameConf
         mission_setup=setup,
         turn_order=tuple(game["turn_order"]),
     )
+
+
+def _validate_rosters(config: GameConfig, diagnostics: Row) -> None:
+    for request in config.army_muster_requests:
+        try:
+            muster_army(
+                catalog=config.army_catalog,
+                request=request,
+                model_geometries=config.model_geometries,
+            )
+        except ArmyMusteringError as exc:
+            diagnostics["roster_player_id"] = request.player_id
+            raise intake.IntakeGap("roster_mustering_rejected") from exc
+
+
+def _request_ids(context: PlayerDecisionContext) -> Row:
+    return {
+        "request_id": context.request["request_id"],
+        "decision_type": context.route.decision_type,
+        "actor_id": context.route.actor_id,
+    }
 
 
 def _own_model(context: PlayerDecisionContext, unit: str) -> Row:
@@ -146,31 +207,124 @@ def exact_move(context: PlayerDecisionContext, unit: str, xy: list[float]) -> Po
     return context.propose(proposal.to_payload())
 
 
+def _submission_applied(
+    session: LocalGameSession,
+    record: DecisionRecord,
+    status: LifecycleStatus | None,
+    event_start: int,
+) -> bool:
+    if status is not None:
+        if (
+            status.status_kind in PROGRESS_STATUSES
+            or status.status_kind is LifecycleStatusKind.TERMINAL
+        ):
+            return True
+        if (
+            status.status_kind is LifecycleStatusKind.UNSUPPORTED
+            and isinstance(status.payload, dict)
+            and status.payload.get("unsupported_reason") == "transition_budget_exhausted"
+        ):
+            return True
+
+    # A recorded attempt alone does not establish that its choice was applied.
+    evidence = _APPLIED_EVENTS.get(record.request.decision_type)
+    if evidence is None:
+        return False
+    bindings = {
+        "request_id": record.request.request_id,
+        "result_id": record.result.result_id,
+        "source_decision_request_id": record.request.request_id,
+        "source_decision_result_id": record.result.result_id,
+        "source_decision_record_id": record.record_id,
+        "proposal_request_id": record.request.request_id,
+        "player_id": record.result.actor_id,
+        "active_player_id": record.result.actor_id,
+    }
+    recorded = False
+    for event in session.lifecycle.decision_controller.event_log.records_since(event_start):
+        payload = event.payload
+        if event.event_type == "decision_recorded":
+            if not isinstance(payload, dict) or payload.get("record_id") != record.record_id:
+                return False
+            recorded = True
+            continue
+        keys = evidence.get(event.event_type)
+        if (
+            recorded
+            and keys
+            and isinstance(payload, dict)
+            and all(key in payload and payload[key] == bindings[key] for key in keys)
+        ):
+            return True
+    return False
+
+
 def _submit(
     session: LocalGameSession,
     context: PlayerDecisionContext,
     action: PolicyAction,
+    diagnostics: Row,
     *,
     immediate: bool,
-) -> None:
+) -> LifecycleStatus:
+    request_ids = _request_ids(context)
+    diagnostics["failing_request"] = request_ids
+    pending = session.lifecycle.pending_decision_request()
     before = session.decision_record_count()
-    status = bench.submit(
-        session, context, action, probe_id=f"stage4-native-a2-admission-v1:{before}"
-    )
-    need(
-        status.status_kind
-        in {LifecycleStatusKind.ADVANCED, LifecycleStatusKind.WAITING_FOR_DECISION},
-        "immediate_submission_rejected" if immediate else "prefix_submission_rejected",
-    )
-    after = session.decision_record_count()
+    event_start = session.event_record_count()
+    result_id = f"stage4-native-a2-admission-v1:{before}"
+    status: LifecycleStatus | None = None
+    applied = False
+    try:
+        status = bench.submit(session, context, action, probe_id=result_id)
+    finally:
+        records = session.lifecycle.decision_controller.records
+        if len(records) > before:
+            record = records[before]
+            _require_integrity(
+                record.request == pending and record.result.result_id == result_id,
+                "decision_record_binding_failed",
+            )
+            applied = _submission_applied(session, record, status, event_start)
+            if applied:
+                diagnostics["last_accepted_decision"] = {
+                    **request_ids,
+                    "record_id": record.record_id,
+                    "result_id": record.result.result_id,
+                }
+                diagnostics["failing_request"] = None
+    if status.status_kind not in PROGRESS_STATUSES:
+        diagnostics["rejection_status"] = status.status_kind.value
+        if (
+            not applied
+            and context.route.decision_type == CHILD
+            and status.status_kind is LifecycleStatusKind.INVALID
+            and isinstance(status.payload, dict)
+            and status.payload.get("phase_body_status") == "movement_proposal_invalid"
+        ):
+            diagnostics["rejection_kind"] = "movement_proposal_invalid"
+            code = status.payload.get("violation_code")
+            if isinstance(code, str) and code in PATH_REJECTION_CODES:
+                diagnostics["rejection_code"] = code
+        if applied:
+            reason = "immediate_advance_failed" if immediate else "prefix_advance_failed"
+        else:
+            reason = "immediate_submission_rejected" if immediate else "prefix_submission_rejected"
+        raise intake.IntakeGap(reason)
+    after = len(records)
     _require_integrity(
         after == before + 1 if immediate else after > before, "decision_record_integrity_failed"
     )
-    if not immediate and status.status_kind is LifecycleStatusKind.ADVANCED:
+    return status
+
+
+def _advance_prefix(session: LocalGameSession, status: LifecycleStatus, diagnostics: Row) -> None:
+    if status.status_kind is LifecycleStatusKind.ADVANCED:
+        diagnostics["stage"] = "prefix_advance"
         status = session.advance_until_decision_or_terminal()
-        need(
-            status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, "prefix_advance_failed"
-        )
+        if status.status_kind is not LifecycleStatusKind.WAITING_FOR_DECISION:
+            diagnostics["rejection_status"] = status.status_kind.value
+            raise intake.IntakeGap("prefix_advance_failed")
 
 
 def _ordinary(context: PlayerDecisionContext) -> PolicyAction:
@@ -185,11 +339,22 @@ def _ordinary(context: PlayerDecisionContext) -> PolicyAction:
         need(selected is not None, "unit_selection_missing")
         assert selected is not None
         return menu.select(context, selected)
+    if kind == START_MISSION_ACTION_DECISION_TYPE:
+        menu = FiniteCandidateSet.from_context(context)
+        need(
+            DECLINE_MISSION_ACTION_START_OPTION_ID in menu.candidate_ids,
+            "mission_action_decline_not_issued",
+        )
+        return menu.select(context, DECLINE_MISSION_ACTION_START_OPTION_ID)
+    if kind == "submit_stratagem_target_proposal":
+        need(context.request["payload"].get("declinable") is True, "mandatory_stratagem_target")
+    else:
+        need(kind in bench.ISSUED_CHOICES, "unsupported_prefix_route")
     return split.ordinary(context)
 
 
 def _origin(
-    config: GameConfig, row: Row, game: Row, prefix_cap: int, evidence: Row
+    config: GameConfig, row: Row, game: Row, prefix_cap: int, evidence: Row, diagnostics: Row
 ) -> LocalGameSession:
     mission_choice = row.get("mission_choice")
     declared_choices = (
@@ -218,9 +383,13 @@ def _origin(
     status = session.start(config)
     if status.status_kind is LifecycleStatusKind.ADVANCED:
         status = session.advance_until_decision_or_terminal()
-    need(status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, "startup_failed")
+    if status.status_kind is not LifecycleStatusKind.WAITING_FOR_DECISION:
+        diagnostics["rejection_status"] = status.status_kind.value
+        raise intake.IntakeGap("startup_failed")
     for step in range(prefix_cap + 1):
+        diagnostics["stage"] = "prefix"
         context = bench.actor(session)
+        diagnostics["failing_request"] = _request_ids(context)
         phase = split.coordinates(context)
         kind = context.route.decision_type
         if phase == (*A2, bench.MOVE_ACTION):
@@ -258,7 +427,7 @@ def _origin(
             )
             action = context.propose(payload)
             deployed.add(unit)
-        elif kind == "select_secondary_missions":
+        elif kind == SECONDARY_MISSION_DECISION_TYPE:
             action = bench.finite(context, game["fixed_secondaries"])
         elif kind == SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE:
             action = choices.select(context)
@@ -267,18 +436,28 @@ def _origin(
             need(phase[0] == 1 and unit in moves and unit not in moved, "unexpected_prefix_move")
             action = exact_move(context, unit, moves[unit])
             assert action.proposal_json is not None
-            evidence.setdefault("prefix_witness_sha256", {})[unit] = payload_digest(
-                json.loads(action.proposal_json)
-            )
-            moved.add(unit)
+            evidence["constructed_prefix_witness"] = {
+                "unit_id": unit,
+                "sha256": payload_digest(json.loads(action.proposal_json)),
+            }
         elif kind == bench.MOVE_ACTION:
             unit = context.request["payload"]["unit_instance_id"]
             need(phase[0] == 1 and unit in UNITS, "unexpected_prefix_action")
             action = bench.finite(context, bench.NORMAL if unit in moves else bench.HOLD)
         else:
             action = _ordinary(context)
-        _submit(session, context, action, immediate=False)
-        evidence["prefix_submissions"] = step + 1
+        try:
+            status = _submit(session, context, action, diagnostics, immediate=False)
+        finally:
+            if diagnostics["failing_request"] is None:
+                if kind == CHILD:
+                    witness = evidence.pop("constructed_prefix_witness")
+                    evidence.setdefault("prefix_witness_sha256", {})[witness["unit_id"]] = witness[
+                        "sha256"
+                    ]
+                    moved.add(witness["unit_id"])
+                evidence["prefix_submissions"] = step + 1
+        _advance_prefix(session, status, diagnostics)
     raise intake.IntakeGap("prefix_submission_cap")
 
 
@@ -350,7 +529,8 @@ def _edge_forks(
     row: Row,
     immediate_cap: int,
     evidence: Row,
-) -> None:
+    diagnostics: Row,
+) -> dict[str, LocalGameSession]:
     menu = FiniteCandidateSet.from_context(context)
     need(
         {bench.HOLD, bench.NORMAL} <= set(menu.candidate_ids)
@@ -362,18 +542,24 @@ def _edge_forks(
         "issued_hold_or_screen_missing",
     )
     _, start = _pose(context, S)
+    branches = {}
+    prefix_decision = diagnostics["last_accepted_decision"]
     for arm, token in (("hold", bench.HOLD), ("screen", bench.NORMAL)):
+        diagnostics["stage"] = f"immediate_{arm}"
+        diagnostics["last_accepted_decision"] = prefix_decision
+        diagnostics["failing_request"] = _request_ids(context)
         branch = LocalGameSession.from_persistence_payload(origin)
         _require_integrity(
             branch.to_persistence_payload() == origin and bench.actor(branch) == context,
             "fork_origin_mismatch",
         )
-        _submit(branch, context, menu.select(context, token), immediate=True)
+        _submit(branch, context, menu.select(context, token), diagnostics, immediate=True)
         submissions = 1
         witness_sha256 = None
         if arm == "screen":
             need(submissions < immediate_cap, "immediate_submission_cap")
             child = bench.actor(branch)
+            diagnostics["failing_request"] = _request_ids(child)
             need(
                 split.coordinates(child) == (*A2, CHILD) and child.route.actor_id == bench.A,
                 "screen_child_binding",
@@ -381,9 +567,10 @@ def _edge_forks(
             action = exact_move(child, S, row["a2_screen"])
             assert action.proposal_json is not None
             witness_sha256 = payload_digest(json.loads(action.proposal_json))
-            _submit(branch, child, action, immediate=True)
+            _submit(branch, child, action, diagnostics, immediate=True)
             submissions += 1
         after = bench.actor(branch)
+        diagnostics["failing_request"] = _request_ids(after)
         _require_integrity(
             split.coordinates(after) == (*A2, "select_movement_unit")
             and after.route.actor_id == bench.A,
@@ -392,6 +579,7 @@ def _edge_forks(
         _, end = _pose(after, S)
         expected = start if arm == "hold" else Pose.at(*row["a2_screen"], 0, start.facing.degrees)
         _require_integrity(end == expected, "immediate_pose_mismatch")
+        diagnostics["failing_request"] = None
         checkpoint = _strict_checkpoint(branch)
         # Compare opaque ledgers inside authenticated snapshots. Never export their contents.
         _require_integrity(
@@ -399,6 +587,7 @@ def _edge_forks(
             == origin["lifecycle"]["state"]["victory_point_ledgers"],
             "immediate_scoring_drift",
         )
+        branches[arm] = branch
         evidence[arm] = {
             **_commitments(checkpoint),
             "restored_from_sha256": origin["content_hash"],
@@ -407,41 +596,76 @@ def _edge_forks(
             "verified_stop": [*A2, "select_movement_unit"],
         }
     _require_integrity(session.to_persistence_payload() == origin, "parent_isolation")
+    return branches
 
 
-def run_seed(
+def _verified_seed_forks(
     config: GameConfig,
     row: Row,
     game: Row,
     caps: Row,
     seed: str,
     config_sha256: str,
-    *,
-    on_origin: Callable[[Row], None] | None = None,
-) -> Row:
-    """Return a small receipt. The session and sealed state never leave this function."""
+    proof: Row,
+    diagnostics: Row,
+) -> tuple[Row, dict[str, LocalGameSession]]:
+    """Return an authenticated origin and its verified immediate forks for local tools."""
     _require_integrity(payload_digest(config.to_payload()) == config_sha256, "config_digest_drift")
-    proof: Row = {"config_sha256": config_sha256, "prefix_submissions": 0}
+    _require_integrity(row["family"] == config.game_id, "config_family_drift")
+    diagnostics["stage"] = "roster_validation"
+    _validate_rosters(config, diagnostics)
+    diagnostics["stage"] = "startup"
+    session = _origin(config, row, game, caps["prefix_submissions_per_seed"], proof, diagnostics)
+    diagnostics["stage"] = "origin_verification"
+    context = bench.actor(session)
+    checkpoint = _strict_checkpoint(session)
+    _require_integrity(checkpoint["rng_state"]["seed"] == seed, "private_seed_drift")
+    proof["origin_commitments"] = _commitments(checkpoint)
+    proof["origin_request_id"] = context.request["request_id"]
+    proof["origin"] = _verify_origin(session, context, row)
+    proof["arms"] = {}
+    branches = _edge_forks(
+        session,
+        checkpoint,
+        context,
+        row,
+        caps["immediate_submissions_per_fork"],
+        proof["arms"],
+        diagnostics,
+    )
+    return checkpoint, branches
+
+
+def admit_seed(
+    config: GameConfig,
+    row: Row,
+    game: Row,
+    caps: Row,
+    seed: str,
+    config_sha256: str,
+) -> tuple[Row | None, dict[str, LocalGameSession], Row]:
+    """Return the origin, ordered forks and an outcome-free receipt."""
+    diagnostics: Row = {
+        "stage": "config_binding",
+        "last_accepted_decision": None,
+        "failing_request": None,
+    }
+    proof: Row = {
+        "config_sha256": config_sha256,
+        "prefix_submissions": 0,
+        "diagnostics": diagnostics,
+    }
     try:
-        session = _origin(config, row, game, caps["prefix_submissions_per_seed"], proof)
-        context = bench.actor(session)
-        checkpoint = _strict_checkpoint(session)
-        _require_integrity(checkpoint["rng_state"]["seed"] == seed, "private_seed_drift")
-        proof["origin_commitments"] = _commitments(checkpoint)
-        proof["origin_request_id"] = context.request["request_id"]
-        if on_origin is not None:
-            on_origin(proof)
-        proof["origin"] = _verify_origin(session, context, row)
-        proof["arms"] = {}
-        _edge_forks(
-            session, checkpoint, context, row, caps["immediate_submissions_per_fork"], proof["arms"]
+        origin, forks = _verified_seed_forks(
+            config, row, game, caps, seed, config_sha256, proof, diagnostics
         )
-    except AdmissionIntegrityGap:
-        raise
+    except AdmissionIntegrityGap as exc:
+        raise AdmissionIntegrityGap(exc.code, diagnostics=diagnostics) from exc
     except LocalGameSessionPersistenceError as exc:
-        raise AdmissionIntegrityGap("checkpoint_integrity_failed") from exc
+        raise AdmissionIntegrityGap("checkpoint_integrity_failed", diagnostics=diagnostics) from exc
     except intake.IntakeGap as exc:
-        return {**proof, "status": "ineligible", "reason": exc.code}
+        return None, {}, {**proof, "status": "ineligible", "reason": exc.code}
     except intake.NATIVE_PREFLIGHT_ERRORS as exc:
-        return {**proof, "status": "ineligible", "reason": type(exc).__name__}
-    return {**proof, "status": "eligible"}
+        return None, {}, {**proof, "status": "ineligible", "reason": type(exc).__name__}
+    diagnostics["stage"] = "complete"
+    return origin, forks, {**proof, "status": "eligible"}

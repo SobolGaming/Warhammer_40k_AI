@@ -1,4 +1,4 @@
-"""Resolve one mandatory Fight-start test per distinct engaged enemy rules unit."""
+"""Resolve each mandatory Fight-start test once per eligible enemy rules unit."""
 
 from __future__ import annotations
 
@@ -26,7 +26,8 @@ from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_f
 from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import (
     CONSUMER_ID,
     SOURCE_KIND,
-    below_half_strength_delta,
+    FightStartBattleShockSpec,
+    fight_start_battle_shock_spec,
 )
 from warhammer40k_core.engine.catalog_rule_consumption import catalog_rule_clauses_from_record
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
@@ -66,7 +67,7 @@ RESOLVED_EVENT_TYPES = ("battle_shock_test_resolved",)
 @dataclass(frozen=True, slots=True)
 class FightStartBattleShock:
     record: AbilityCatalogRecord
-    delta: int
+    spec: FightStartBattleShockSpec
 
     @property
     def source_id(self) -> str:
@@ -75,13 +76,13 @@ class FightStartBattleShock:
 
 def descriptors(index: AbilityCatalogIndex) -> tuple[FightStartBattleShock, ...]:
     return tuple(
-        FightStartBattleShock(record, delta)
+        FightStartBattleShock(record, spec)
         for record in index.records_for(TimingTriggerKind.START_PHASE)
         if record.source_kind is AbilitySourceKind.DATASHEET
         and record.definition.handler_id == GENERIC_RULE_IR_ABILITY_HANDLER_ID
         and not record.disabled
         for clause in catalog_rule_clauses_from_record(record)
-        if (delta := below_half_strength_delta(clause)) is not None
+        if (spec := fight_start_battle_shock_spec(clause)) is not None
     )
 
 
@@ -153,32 +154,62 @@ def _targets_for_rule(
     geometry: Callable[[str], tuple[GeometryModel, ...]],
     ruleset: RulesetDescriptor,
 ) -> tuple[str, ...]:
-    source_units = (
-        unit
-        for unit in units
-        if unit.owner_player_id == player_id
-        and any(
-            component.unit.datasheet_id == rule.record.datasheet_id
-            and any(model.is_alive for model in component.unit.own_models)
+    bearer_range = rule.spec.bearer_range_inches
+    excluded_keywords = frozenset(rule.spec.excluded_keywords)
+    sources: list[tuple[GeometryModel, ...]] = []
+    for unit in units:
+        if unit.owner_player_id != player_id:
+            continue
+        bearer_ids = {
+            model.model_instance_id
             for component in unit.components
-        )
-    )
-    sources = tuple(models for unit in source_units if (models := geometry(unit.unit_instance_id)))
+            if component.unit.datasheet_id == rule.record.datasheet_id
+            for model in component.unit.own_models
+            if model.is_alive
+        }
+        if not bearer_ids:
+            continue
+        models = geometry(unit.unit_instance_id)
+        if bearer_range is not None:
+            models = tuple(model for model in models if model.model_id in bearer_ids)
+        if models:
+            sources.append(models)
     if not sources:
         return ()
+
     return tuple(
         sorted(
             unit.unit_instance_id
             for unit in units
             if unit.owner_player_id != player_id
+            and (not excluded_keywords or excluded_keywords.isdisjoint(unit.keywords))
             and (target := geometry(unit.unit_instance_id))
-            and any(
-                geometry_models_are_physically_engaged(
-                    first_models=source, second_models=target, ruleset_descriptor=ruleset
-                )
-                for source in sources
-            )
+            and _is_in_range(sources, target, unit, ruleset, bearer_range)
         )
+    )
+
+
+def _is_in_range(
+    sources: list[tuple[GeometryModel, ...]],
+    target: tuple[GeometryModel, ...],
+    unit: RulesUnitView,
+    ruleset: RulesetDescriptor,
+    bearer_range: int | None,
+) -> bool:
+    if bearer_range is None:
+        return any(
+            geometry_models_are_physically_engaged(
+                first_models=source, second_models=target, ruleset_descriptor=ruleset
+            )
+            for source in sources
+        )
+    alive_model_ids = {model.model_instance_id for model in unit.alive_models()}
+    return any(
+        origin.is_within_range(model, bearer_range)
+        for model in target
+        if model.model_id in alive_model_ids
+        for source in sources
+        for origin in source
     )
 
 
@@ -277,7 +308,8 @@ def phase_start_shock_ids(
 def modifier_applications(
     rule: FightStartBattleShock, request_id: str, strength: BelowHalfStrengthContext
 ) -> tuple[BattleShockModifierApplication, ...]:
-    if rule.delta == 0 or not strength.is_below_half_strength:
+    delta = rule.spec.below_half_strength_delta
+    if delta == 0 or not strength.is_below_half_strength:
         return ()
     return (
         BattleShockModifierApplication(
@@ -286,7 +318,7 @@ def modifier_applications(
             modifiers=(
                 RollModifier(
                     modifier_id=f"{request_id}:below-half-strength",
-                    operand=rule.delta,
+                    operand=delta,
                     source_id=rule.source_id,
                 ),
             ),

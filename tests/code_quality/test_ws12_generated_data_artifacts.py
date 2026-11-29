@@ -306,6 +306,7 @@ def test_july_faction_pack_current_source_uses_typed_json_artifacts() -> None:
         "_artifacts.py",
         "_runtime_artifacts.py",
         "daemonettes_horrifying_beauty.py",
+        "sloppity_bilepiper_disease_of_mirth.py",
     )
     assert json_artifacts == (
         "chaos-daemons-daemonic-manifestation.json",
@@ -322,6 +323,7 @@ def test_july_faction_pack_current_source_uses_typed_json_artifacts() -> None:
         "phase17e-coverage.json",
         "phase17f-execution.json",
         "runtime-scaffolds.json",
+        "sloppity-bilepiper-disease-of-mirth.json",
         "subrules.json",
         "thousand-sons-defiler.json",
     )

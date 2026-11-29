@@ -1,0 +1,88 @@
+{
+  "policy": "rules-engine-performance-v3",
+  "family": "shock_reconstruction",
+  "workload_id": "v963-shock-reconstruction-v1",
+  "base_revision": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
+  "head_input_digest": "b343d119ee8e86bb4e1866c6bbb60b72942ca1bcf800d51c25fda09638dd0f5a",
+  "budget_profile": "current-change-relative-v1",
+  "historical_failures": [],
+  "base": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359363072,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5",
+    "fixture_sha256": "4e6c46489a0b5d4cb8bbaef85a1d72398a1b9db3760d7af1d17ed18f3fc7c9c2",
+    "samples": {
+      "active_shock/restore": [
+        1.0749093960000096,
+        1.052476108999997,
+        1.042428865999966
+      ],
+      "active_shock/replay": [
+        0.2856221340000502,
+        0.394039217999989,
+        0.291715398000008
+      ],
+      "expired_shock/restore": [
+        1.4940969959999961,
+        1.6120367489999694,
+        1.6037924999999973
+      ],
+      "expired_shock/replay": [
+        0.6937160420000055,
+        0.6843339110000102,
+        0.8015944410000202
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  },
+  "head": {
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "memory_bytes": 67359363072,
+      "logical_cpus": 64,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5",
+    "fixture_sha256": "4e6c46489a0b5d4cb8bbaef85a1d72398a1b9db3760d7af1d17ed18f3fc7c9c2",
+    "samples": {
+      "active_shock/restore": [
+        0.9963766100000271,
+        1.0046771260000469,
+        1.0027201309999896
+      ],
+      "active_shock/replay": [
+        0.27548242400001755,
+        0.3789282460000436,
+        0.2775237930000003
+      ],
+      "expired_shock/restore": [
+        1.4806415689999994,
+        1.568937276999975,
+        1.5827012080000031
+      ],
+      "expired_shock/replay": [
+        0.6835823359999722,
+        0.6828997690000165,
+        0.7841953770000032
+      ]
+    },
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_package_id": "gw-11e-chaos-daemons-faction-pack-2026-07",
+  "document_sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+  "physical_pages": [
+    74,
+    75
+  ],
+  "datasheet_id": "000001468",
+  "predecessor_row_id": "000001468:5",
+  "predecessor_source_id_sha256": "2683c77ddfc1c656c1ab1012f7dccfbe3c2be9e6e66f0e707e379c62768a8e23",
+  "ability": "Disease of Mirth (Aura)",
+  "printed_text": "At the start of the Fight phase, every enemy unit (excluding MONSTERS and VEHICLES) within 6\u2033 of this model must take a Battle\u2011shock test.",
+  "compiled_text": "At the start of the Fight phase, every enemy unit (excluding MONSTERS and VEHICLES) within 6\" of this model must take a Battle-shock test.",
+  "mirror_url": "https://www.40k.app/factions/chaos-daemons/units/sloppity-bilepiper"
+}

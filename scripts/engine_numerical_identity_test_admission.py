@@ -605,7 +605,24 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         if successors[name]["before"] != digest:
             raise SystemExit("Gameplay movement budget source preimage differs: " + name)
         return
-    from scripts.horrifying_beauty_test_admission import horrifying_beauty_admission
+    from scripts.horrifying_beauty_test_admission import (
+        dark_master_admission,
+        disease_of_mirth_admission,
+        horrifying_beauty_admission,
+    )
+
+    if name in {
+        ROUND_FIVE_SHADOW_SOURCES[0],
+        "src/warhammer40k_core/engine/battle_shock_historical_authority.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/"
+        "chaos_daemons/battle_shock_outcome_authority.py",
+        "src/warhammer40k_core/engine/battle_shock_hooks.py",
+        "src/warhammer40k_core/engine/rule_aura_resolution.py",
+        ROUND4_BATTLE_SHOCK_TERRITORY_SOURCE,
+    }:
+        disease = disease_of_mirth_admission(root)
+        if disease is not None and disease.sources.get(name) == digest:
+            return
 
     if name in {
         "src/warhammer40k_core/engine/battle_shock_event_authority.py",
@@ -616,6 +633,10 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
     }:
         admission = horrifying_beauty_admission(root)
         if admission is not None and admission.sources.get(name) == digest:
+            return
+    if name.startswith("src/warhammer40k_core/rules/source_packages/"):
+        dark_master = dark_master_admission(root)
+        if dark_master is not None and dark_master.sources.get(name) == digest:
             return
     _checked_bytes(root, name, digest)
 
@@ -697,7 +718,7 @@ def move_crossing_source_successors(root: Path) -> tuple[SourceSuccessors, bytes
         return {}, raw
     successors = cast(SourceSuccessors, record["sources"])
     for source, change in successors.items():
-        _checked_bytes(root, source, change["after"])
+        _retained_source(root, source, change["after"], {})
     return successors, raw
 
 
@@ -2772,7 +2793,25 @@ def exact_movement_test_transition(
         cp_receipt, cp_raw = charge_cp
         _checked_bytes(root, CHARGE_CP_POLICY_SOURCE, cp_receipt["policy_sha256"])
         _checked_bytes(root, CHARGE_DECLARATION_SOURCE, cp_receipt["declaration_sha256"])
-        cp_tests = _selection_members(cp_receipt["added_files"], root)
+        from scripts.horrifying_beauty_test_admission import (
+            CHARGE_POLICY_OWNER,
+            DEADLY_DEMISE_OWNER,
+            dark_master_behavior_test_successors,
+        )
+
+        repaired, repair_raw = dark_master_behavior_test_successors(
+            root,
+            charge_tests=cp_receipt["added_files"],
+            retained_cutover_sha256=retained_cutover_sha256,
+        )
+        charge_updates = {CHARGE_POLICY_OWNER: repaired[CHARGE_POLICY_OWNER]} if repaired else {}
+        cp_tests = _selection_members(cp_receipt["added_files"], root, current=charge_updates)
+        cp_tests.update(charge_updates)
+        if repaired:
+            if DEADLY_DEMISE_OWNER in (updated.keys() | added.keys() | additions.keys()):
+                raise SystemExit("Deadly Demise history repair overlaps an admitted test update.")
+            updated[DEADLY_DEMISE_OWNER] = repaired[DEADLY_DEMISE_OWNER]
+            raw += b"\0" + repair_raw
         if cp_tests.keys() & (updated.keys() | added.keys() | additions.keys()):
             raise SystemExit("Charge CP policy tests overlap the predecessor selection.")
         additions.update(cp_tests)
@@ -3153,7 +3192,7 @@ def _monster_mash_addition(
     ):
         raise SystemExit("Monster Mash v995 test addition differs.")
     for name, digest in record["source_sha256"].items():
-        _checked_bytes(root, name, digest)
+        _retained_source(root, name, digest, {})
     return record["runtime_fingerprint"], _selection_members(record["added_files"], root), raw
 
 
@@ -3223,7 +3262,7 @@ def _round_five_shadow_successor(
                 raise SystemExit("Round-five Shadow source successor differs.")
             # The current transition checks these successor bytes.
         else:
-            _checked_bytes(root, name, change["after"])
+            _retained_source(root, name, change["after"], {})
     from scripts.build_test_shards import CUTOVER_PATH
 
     cutover = json.loads(

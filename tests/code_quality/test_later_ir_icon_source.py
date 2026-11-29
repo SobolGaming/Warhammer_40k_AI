@@ -49,6 +49,20 @@ def test_later_ir_only_two_icon_fight_owners_change() -> None:
         for row_id, record in package["records"].items()
     }
     assert set(preimages) <= records.keys()
+
+    dark_master_key = "gw-11e-chaos-daemons-datasheet-ir-2026-27/000001148:5"
+    dark_master = preimages.pop(dark_master_key)
+    dark_master_ir = dark_master["rule_ir"]
+    (clause,) = dark_master_ir["clauses"]
+    (allegiance,) = clause["target"]["parameters"]
+    assert allegiance == {"key": "allegiance", "value": "friendly"}
+    assert dark_master_ir["ir_hash"] == (
+        "8ace0f6bab0a48cb218b6e06549c9852b335c4b01ca77f638b16394723d1ffe6"
+    )
+    allegiance["value"] = "any"
+    dark_master_ir["ir_hash"] = "78f894ceb10aa3859b4ed8dc7b65c9dceeed932fbffcabb01f963d56ce2702cc"
+    assert records[dark_master_key] == dark_master
+
     changed: set[str] = set()
     for key, prior in preimages.items():
         current = records[key]

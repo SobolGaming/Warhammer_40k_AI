@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 from warhammer40k_core.engine.ability_presence import (
+    AbilityPresence,
     AbilitySpatialRelationship,
     ability_presence,
     ability_spatial_relationship,
+    ability_spatial_relationship_from_presence,
 )
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import GameLifecycleError
@@ -55,19 +59,89 @@ def aura_affected_unit_ids(
         state=state,
         unit_instance_id=source_unit_instance_id,
     )
+    target_rules_units = (
+        rules_unit_views_for_state(state=state)
+        if target_unit_instance_id is None
+        else (rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id),)
+    )
+    return _aura_affected_unit_ids(
+        clause=clause,
+        source_rules_unit=source_rules_unit,
+        source_model_instance_id=source_model_instance_id,
+        target_rules_units=target_rules_units,
+        bound_target=target_unit_instance_id is not None,
+        presence=lambda unit: ability_presence(state=state, rules_unit=unit),
+        spatial_relationship=lambda source, target, bearer: ability_spatial_relationship(
+            state=state,
+            source=source,
+            target=target,
+            source_model_instance_id=bearer,
+        ),
+        geometries=lambda unit: _present_rules_unit_geometries(state=state, rules_unit=unit),
+    )
+
+
+def aura_affected_unit_ids_from_facts(
+    *,
+    clause: RuleClause,
+    source_rules_unit: RulesUnitView,
+    source_model_instance_id: str | None,
+    target_rules_units: tuple[RulesUnitView, ...],
+    bound_target: bool,
+    presence: Callable[[RulesUnitView], AbilityPresence],
+    geometries: Callable[[RulesUnitView], tuple[GeometryModel, ...]],
+) -> tuple[str, ...]:
+    """Resolve historical Aura recipients from reconstructed battlefield facts."""
+
+    def spatial_relationship(
+        source: RulesUnitView, target: RulesUnitView, bearer: str | None
+    ) -> AbilitySpatialRelationship:
+        if bearer is not None:
+            source.component_unit_for_model(bearer)
+        return ability_spatial_relationship_from_presence(
+            source_presence=presence(source),
+            target_presence=presence(target),
+            source_model_instance_id=bearer,
+        )
+
+    return _aura_affected_unit_ids(
+        clause=clause,
+        source_rules_unit=source_rules_unit,
+        source_model_instance_id=source_model_instance_id,
+        target_rules_units=target_rules_units,
+        bound_target=bound_target,
+        presence=presence,
+        spatial_relationship=spatial_relationship,
+        geometries=geometries,
+    )
+
+
+def _aura_affected_unit_ids(
+    *,
+    clause: RuleClause,
+    source_rules_unit: RulesUnitView,
+    source_model_instance_id: str | None,
+    target_rules_units: tuple[RulesUnitView, ...],
+    bound_target: bool,
+    presence: Callable[[RulesUnitView], AbilityPresence],
+    spatial_relationship: Callable[
+        [RulesUnitView, RulesUnitView, str | None], AbilitySpatialRelationship
+    ],
+    geometries: Callable[[RulesUnitView], tuple[GeometryModel, ...]],
+) -> tuple[str, ...]:
     distance_parameters = _aura_distance_parameters(clause)
     anchor_kind = _aura_anchor_kind(distance_parameters)
     source_geometries = _aura_source_geometries(
-        state=state,
-        source_rules_unit=source_rules_unit,
+        source_geometries=geometries(source_rules_unit),
         source_model_instance_id=source_model_instance_id,
         anchor_kind=anchor_kind,
+        source_presence=lambda: presence(source_rules_unit),
     )
     distance_inches = _aura_distance_inches(distance_parameters)
     target = clause.target
     if target is None or (
         target.kind is not RuleTargetKind.AURA_UNITS
-        and (target.kind is not RuleTargetKind.FRIENDLY_UNIT or target_unit_instance_id is None)
+        and (target.kind is not RuleTargetKind.FRIENDLY_UNIT or not bound_target)
     ):
         raise GameLifecycleError(
             "Aura clause requires an aura_units or bound friendly_unit target."
@@ -85,11 +159,7 @@ def aura_affected_unit_ids(
         )
     excluded_keywords = _excluded_keywords(clause.conditions)
     include_source_unit = _aura_includes_source_unit(target_parameters)
-    target_rules_units = (
-        rules_unit_views_for_state(state=state)
-        if target_unit_instance_id is None
-        else (rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id),)
-    )
+    bearer = source_model_instance_id if anchor_kind == AURA_ANCHOR_MODEL else None
     affected: list[str] = []
     for target_rules_unit in target_rules_units:
         if (
@@ -119,23 +189,13 @@ def aura_affected_unit_ids(
             excluded_keywords=excluded_keywords,
         ):
             continue
-        relationship = ability_spatial_relationship(
-            state=state,
-            source=source_rules_unit,
-            target=target_rules_unit,
-            source_model_instance_id=(
-                source_model_instance_id if anchor_kind == AURA_ANCHOR_MODEL else None
-            ),
-        )
+        relationship = spatial_relationship(source_rules_unit, target_rules_unit, bearer)
         if relationship is AbilitySpatialRelationship.OWN_ABILITY:
             affected.append(target_rules_unit.unit_instance_id)
             continue
         if relationship is not AbilitySpatialRelationship.BATTLEFIELD:
             continue
-        target_geometries = _present_rules_unit_geometries(
-            state=state,
-            rules_unit=target_rules_unit,
-        )
+        target_geometries = geometries(target_rules_unit)
         if target_geometries and _unit_within_aura(
             source_geometries=source_geometries,
             target_geometries=target_geometries,
@@ -208,22 +268,18 @@ def _validate_contextual_friendly_aura(
 
 def _aura_source_geometries(
     *,
-    state: GameState,
-    source_rules_unit: RulesUnitView,
+    source_geometries: tuple[GeometryModel, ...],
     source_model_instance_id: str | None,
     anchor_kind: str,
+    source_presence: Callable[[], AbilityPresence],
 ) -> tuple[GeometryModel, ...]:
-    source_geometries = _present_rules_unit_geometries(
-        state=state,
-        rules_unit=source_rules_unit,
-    )
     if anchor_kind == AURA_ANCHOR_UNIT:
         return source_geometries
     if anchor_kind != AURA_ANCHOR_MODEL:
         raise GameLifecycleError("Aura anchor kind is unsupported.")
     if source_model_instance_id is None:
         raise GameLifecycleError("Aura this_model anchor requires source_model_instance_id.")
-    presence = ability_presence(state=state, rules_unit=source_rules_unit)
+    presence = source_presence()
     if source_model_instance_id not in presence.active_model_ids:
         raise GameLifecycleError("Aura source model must have active ability presence.")
     # Attack-scoped sources keep their attached unit's ability after ordinary

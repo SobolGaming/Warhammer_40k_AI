@@ -6,7 +6,7 @@
   "historical_text": "DEADLY DEMISE\nFrom detonating ammo stores to corrosive innards or frenzied death throes, some targets are deadly even in defeat.\nSome models have 'Deadly Demise x' listed in their abilities. When such a model is destroyed, roll one D6 before removing it from play (if such a model is a TRANSPORT, roll before any embarked models disembark). On a 6, each unit within 6\" of that model suffers a number of mortal wounds denoted by 'x' (if this is a random number, roll separately for each unit within 6\").\nExample: A TRANSPORT model with the Deadly Demise D3 ability is destroyed. Before any models disembark and before removing it from play, its controlling player rolls one D6, getting a 6. There are three units within 6\" of that destroyed model, so its controlling player rolls one D3 for each of them, inflicting mortal wounds accordingly.\n- Deadly Demise x: When this model is destroyed, roll one D6. On a 6, each unit within 6\" suffers 'x' mortal wounds.",
   "historical_text_sha256": "77abd1f1b24c3a5190d0232154a41a1f0116c355fc748714fbdc5ed94717e0d0",
   "current_text_sha256": "a5ca19362fe04090968372fe83f3398cfa1236d52d69a2a87ad6ca555f429ff4",
-  "historical_reconciliation_sha256": "689e0fb01ac80e2854edcc4c077ecd37aa3f5a470a6dc3e15480b00bc7e96db5",
+  "historical_reconciliation_sha256": "a43305b5615392ed44a4583d485e4d255c9033c3d6d6346e48b6e341e623adcc",
   "deltas": [
     {
       "datasheet_id": "000001120",
@@ -26,7 +26,7 @@
         "D6"
       ],
       "historical_descriptor_sha256": "a9b4b9eb0bd8bf23c16f487fb88a221dfa7dded9f75ef46b325e041fa5efa2f5",
-      "historical_gameplay_sha256": "a9a80990b8d0174b9cf98d588bcefb4a5196ea8bc44391973c642b289a6de32b"
+      "historical_gameplay_sha256": "a215fa8faaf718664cab06cf6d7ce7cd092b2c296cc4a0094ab5d836c8dbb991"
     },
     {
       "datasheet_id": "000002582",

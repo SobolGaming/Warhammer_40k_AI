@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from functools import partial
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Self
 
@@ -179,11 +180,61 @@ class FightPhaseStartHookRegistry:
     ) -> DecisionRequest | LifecycleStatus | None:
         if type(context) is not FightPhaseStartRequestContext:
             raise GameLifecycleError("Fight-phase start request hooks require context.")
+        from warhammer40k_core.engine.fight_opening_objective_control import (
+            record_fight_opening_control,
+        )
+
         return resolve_phase_start_candidates(
             state=context.state,
             decisions=context.decisions,
             discover=lambda: self.candidates_for(context),
+            on_open=partial(
+                record_fight_opening_control,
+                state=context.state,
+                decisions=context.decisions,
+                runtime_modifier_registry=context.runtime_modifier_registry,
+            )
+            if self._requires_opening_control(context.battle_shock_hooks)
+            else None,
         )
+
+    def _requires_opening_control(self, battle_shock_hooks: BattleShockHookRegistry) -> bool:
+        from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import CONSUMER_ID
+        from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.army_rule import (  # noqa: E501
+            HOOK_ID,
+            JULY_HOOK_ID,
+        )
+
+        return any(binding.hook_id == CONSUMER_ID for binding in self.bindings) and any(
+            binding.hook_id in {HOOK_ID, JULY_HOOK_ID}
+            for binding in battle_shock_hooks.all_bindings()
+        )
+
+    def validate_opening_control_for_order(
+        self,
+        *,
+        state: GameState,
+        decisions: DecisionController,
+        battle_shock_hooks: BattleShockHookRegistry,
+    ) -> None:
+        if not self._requires_opening_control(battle_shock_hooks):
+            return
+        from warhammer40k_core.engine.fight_opening_objective_control import (
+            fight_opening_control,
+            fight_opening_control_event_index,
+        )
+
+        active = state.active_player_id
+        if active is None:
+            raise GameLifecycleError("Fight-start order lacks its turn owner.")
+        record = fight_opening_control(
+            tuple(state.objective_control_records),
+            battle_round=state.battle_round,
+            active_player_id=active,
+        )
+        if record is None:
+            raise GameLifecycleError("Fight-start Battle-shock lacks opening Objective Control.")
+        fight_opening_control_event_index(record, decisions.event_log.records)
 
     def candidates_for(
         self, context: FightPhaseStartRequestContext

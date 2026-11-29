@@ -1,142 +1,26 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
-  "operation_map_sha256": "0435861537ae8058605472b4c51feb6f47dd62d0336c3f03de457f1a10bfa98b",
+  "base": "e883b31ab6c2c91cd0ebfa246b60f907ee751440",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5",
+  "operation_map_sha256": "b5c33d2539e8580d7f9cd3ad689eecbf4bf32b99d275c766cb39b28c9f7cdf6b",
   "changes": {
-    "docs/AI_IMPLEMENTATION_PLAN.md": {
-      "before_sha256": "b0e272aad8754004a8f82b8b3bb646c70f4ba9a79da86be82bccb05925a3208f",
-      "after_sha256": "5a2f5aade3f200c279d86df9315d4a8189abf54e4567ad62e70cafd6dd5ca04f",
+    "docs/AI_POLICY_INTERFACE.md": {
+      "before_sha256": "d1cf66d3d30f9e778185048733f7955f4112f97a9b9a07e4df2f2d7e5316c9ad",
+      "after_sha256": "1176c3cf1d23087798513906fbaf59585c8f703f2df153443b0712f2db636424",
       "owners": {
         "@document": {
-          "before": "b0e272aad8754004a8f82b8b3bb646c70f4ba9a79da86be82bccb05925a3208f",
-          "after": "5a2f5aade3f200c279d86df9315d4a8189abf54e4567ad62e70cafd6dd5ca04f"
-        }
-      }
-    },
-    "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
-      "after_sha256": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
-      "owners": {
-        "@document": {
-          "before": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
-          "after": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee"
-        }
-      }
-    },
-    "scripts/stage4_confirmatory_calibration.py": {
-      "before_sha256": null,
-      "after_sha256": "52485faf6640b37e9ef17b7741d0f5270539185f03f2f119223ab85042cd932c",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "29e3008ff1e8b4afa00963a72c34df6c5b6bbc529a47033cdd22d3c298720267"
-        },
-        "Contrast": {
-          "before": null,
-          "after": "874c4ffb296204d08adf3383a35617ffd3c2faaaa7ca743bab61b8906bfa1ea7"
-        },
-        "Scenario": {
-          "before": null,
-          "after": "2ce4999dcd7d52b4c4237c48ecf3dee2fb75d09e70e9697f318725f72c5ba896"
-        },
-        "Scenario.slots": {
-          "before": null,
-          "after": "febb8a23de52dbcb6b25d8bbd2c77e99e65002f65be43169839d42b398dedda3"
-        },
-        "_contrast": {
-          "before": null,
-          "after": "cfa2aa6ac2d6bd1990c62eac6828ce5cc9e4b2c0a3bfb2c292d0324894fabd34"
-        },
-        "calibrate_cell": {
-          "before": null,
-          "after": "73ca808c4928264448f4f74e73d69b1256f36139e877496e33709c4c509fe065"
-        },
-        "main": {
-          "before": null,
-          "after": "bb3b893002b77bf40c5c0cd564a8b1f35e3c979f576cca3e42bdb57b089d6ba9"
-        },
-        "paired_contrasts": {
-          "before": null,
-          "after": "d79a427ddb61f2b1a151d2d284ed5938cfdec9ba6f4c71439933e5b9f51e503e"
-        },
-        "wilson_interval": {
-          "before": null,
-          "after": "7d7715e0e1270a211413de7967e7cbc185640a06644fe2dd7ed59fcb701fa232"
-        }
-      }
-    },
-    "scripts/stage4_confirmatory_calibration_checks.py": {
-      "before_sha256": null,
-      "after_sha256": "7512a774fcf458cdf3ca63f006cb74dba5fab23a94443f84520ab74ca637f7d5",
-      "owners": {
-        "@module": {
-          "before": null,
-          "after": "a9e32292550278249d192971b156c0e5f6e6b00e7b82df7025f14da77ec20d58"
-        },
-        "test_exact_critical_t_does_not_reject": {
-          "before": null,
-          "after": "1669fa8c8e9c77c6e2c28901c6ce1466fd711876fcf2eff56483a0a85c9b7de0"
-        },
-        "test_exact_ties_are_reported_and_seed_is_reproducible": {
-          "before": null,
-          "after": "aa0a88b9ecf55ff4232e4a40ff6afb60beeac43b1817738b5518fd8e84e82309"
-        },
-        "test_frozen_scenario_means_and_structural_zeros": {
-          "before": null,
-          "after": "ced92331e7f6391b504ddea8c65c1b114c5c1f7c88da87bc228d9ca761e5c58d"
-        },
-        "test_incomplete_and_positive_constant_contrasts_cannot_pass": {
-          "before": null,
-          "after": "aef47f33ec8dd9e75e7d7f61f2e90298782b35dfa733514c0a21feee86d76770"
-        },
-        "test_roadmap_examples": {
-          "before": null,
-          "after": "248597c0379983c3c0953bf84ec314606987430cace7a36c643e055109525054"
-        },
-        "test_wilson_interval": {
-          "before": null,
-          "after": "f94f7bf620c6904f2407181c8f3731638041aa5d986d58f970d1b9a3b08ce70f"
+          "before": "d1cf66d3d30f9e778185048733f7955f4112f97a9b9a07e4df2f2d7e5316c9ad",
+          "after": "1176c3cf1d23087798513906fbaf59585c8f703f2df153443b0712f2db636424"
         }
       }
     }
   },
   "rows": {
-    "docs/AI_IMPLEMENTATION_PLAN.md": {
+    "docs/AI_POLICY_INTERFACE.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Records the frozen synthetic paired-family design, CLI and pointwise Monte Carlo findings.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/policy-v3/operation-map.json": {
-      "category": "measured_workload",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-operation-map"
-      ],
-      "selected_families": [],
-      "rationale": "Adds two paths to the existing Stage 4 development operation. No runtime workload, comparison family, matcher, or threshold is changed.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/stage4_confirmatory_calibration.py": {
-      "category": "measured_workload",
-      "operations": [
-        "stage4-benchmark-entry-reproducer"
-      ],
-      "selected_families": [],
-      "rationale": "Evaluates a fixed Monte Carlo grid of invented paired family means with an opt-in development command that has no engine imports.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/stage4_confirmatory_calibration_checks.py": {
-      "category": "measured_workload",
-      "operations": [
-        "stage4-benchmark-entry-reproducer"
-      ],
-      "selected_families": [],
-      "rationale": "Checks the conjunctive statistic, fixed scenario properties, reproducibility and uncertainty with synthetic inputs.",
+      "rationale": "Links the completed archival freeze and its shortfall from the maintained Stage 4 interface without adding scripts, gameplay, or workload changes.",
       "source_obligation": null,
       "unchanged_work": null
     }

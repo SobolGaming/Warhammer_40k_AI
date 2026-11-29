@@ -59,6 +59,7 @@ class ExaltedFlamerReceipt(TypedDict):
 def exalted_flamer_receipt(root: Path) -> tuple[ExaltedFlamerReceipt | None, bytes]:
     from scripts.engine_numerical_identity_test_admission import (
         _checked_bytes,  # pyright: ignore[reportPrivateUsage]
+        _retained_source,  # pyright: ignore[reportPrivateUsage]
         move_crossing_receipt,
     )
 
@@ -89,7 +90,7 @@ def exalted_flamer_receipt(root: Path) -> tuple[ExaltedFlamerReceipt | None, byt
     }:
         raise SystemExit("Exalted Flamer runtime preimage differs.")
     for name, change in receipt["sources"].items():
-        _checked_bytes(root, name, change["after"])
+        _retained_source(root, name, change["after"], {})
     return receipt, raw
 
 
