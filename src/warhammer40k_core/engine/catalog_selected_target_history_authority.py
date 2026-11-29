@@ -46,6 +46,7 @@ from warhammer40k_core.engine.catalog_selected_target_effects_support import (
     selected_effect_clauses_after,
     selection_source_model_ids_for_record,
     selection_subject,
+    selection_target_keywords_apply,
     selection_weapon_names,
     shooting_start_effect_clauses_after,
 )
@@ -790,7 +791,6 @@ def _eligible_hit_target_ids(
     )
     if target_parameters.get("allegiance") != "enemy":
         raise GameLifecycleError("Selected-target loaded target allegiance is unsupported.")
-    required_keywords = required_keywords_for_clause(selection_clause)
     excluded: frozenset[str] = (
         _prior_once_per_turn_targets(
             historical=historical,
@@ -809,11 +809,11 @@ def _eligible_hit_target_ids(
             or target_id in excluded
         ):
             continue
-        if required_keywords and not unit_has_required_keywords(
+        if not selection_target_keywords_apply(
+            clause=selection_clause,
             unit_keywords=target.keywords,
             name_keywords=target.datasheet_name_keywords,
             faction_keywords=target.faction_keywords,
-            required_keywords=required_keywords,
         ):
             continue
         targets.append(target_id)

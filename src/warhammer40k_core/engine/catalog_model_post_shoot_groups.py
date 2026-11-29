@@ -27,6 +27,18 @@ from warhammer40k_core.engine.model_shooting_completion import (
 )
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.rules.rule_ir import RuleClause, parameter_payload
+
+
+def _post_shoot_timing_applies(state: GameState, clause: RuleClause) -> bool:
+    if clause.trigger is None:
+        return False
+    if parameter_payload(clause.trigger.parameters).get("requires_ordinary_shooting") is not True:
+        return True
+    return (
+        state.current_battle_phase is BattlePhase.SHOOTING
+        and state.out_of_phase_shooting_state is None
+    )
 
 
 def post_shoot_groups_for_record(
@@ -50,7 +62,9 @@ def post_shoot_groups_for_record(
     for index, selection_clause in enumerate(clauses):
         if runtime_clause_id is not None and runtime_clause_id != selection_clause.clause_id:
             continue
-        if not support.clause_is_post_shoot_hit_target_selection(selection_clause):
+        if not support.clause_is_post_shoot_hit_target_selection(
+            selection_clause
+        ) or not _post_shoot_timing_applies(state, selection_clause):
             continue
         model_subject = support.selection_subject(selection_clause) in {"this_model", "bearer"}
         if model_subject and state.current_battle_phase is not BattlePhase.SHOOTING:
@@ -190,6 +204,8 @@ def model_shooting_boundary_sources(
                 if not clause_is_post_shoot_hit_target_selection(clause) or selection_subject(
                     clause
                 ) not in {"this_model", "bearer"}:
+                    continue
+                if not _post_shoot_timing_applies(state, clause):
                     continue
                 effects = post_shoot_selected_target_effect_clauses_after(clauses, i)
                 if effects and model_id in selection_source_model_ids_for_record(

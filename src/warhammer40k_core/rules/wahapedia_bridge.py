@@ -8,9 +8,6 @@ import unicodedata
 from dataclasses import dataclass, replace
 
 from warhammer40k_core.core.datasheet import (
-    MUSTERING_WARLORD_FORBIDDEN,
-    MUSTERING_WARLORD_REQUIRED,
-    MUSTERING_WARLORD_RULE_KEY,
     CatalogAbilitySourceKind,
     CatalogAbilitySupport,
     DamagedEffectDefinition,
@@ -36,6 +33,7 @@ from warhammer40k_core.rules.attachment_wargear_requirements import (
     AttachmentWargearRequirement,
 )
 from warhammer40k_core.rules.data_package import DataPackageId
+from warhammer40k_core.rules.datasheet_mustering_parser import datasheet_mustering_payload
 from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     datasheet_keyword_lexicon_2026_06_14 as datasheet_keyword_lexicon_source,
@@ -834,17 +832,13 @@ def _bridge_abilities(
                 row=description_source_row,
                 column_name="description",
             )
-            mustering_warlord_value = (
-                _mustering_warlord_value(
-                    normalized_description=source_text.normalized_text,
-                )
+            mustering = (
+                datasheet_mustering_payload(source_text.normalized_text)
                 if source_kind is CatalogAbilitySourceKind.DATASHEET
                 else None
             )
-            if mustering_warlord_value is not None:
-                rule_ir_payload = compact_json(
-                    {MUSTERING_WARLORD_RULE_KEY: mustering_warlord_value}
-                )
+            if mustering is not None:
+                rule_ir_payload = compact_json(mustering)
             else:
                 static_rule_ir_payload = None
                 if source_kind in {
@@ -1688,15 +1682,6 @@ def ability_source_kind(ability_type: str) -> CatalogAbilitySourceKind:
 
 def _is_wargear_profile_ability_type(ability_type: str) -> bool:
     return _validate_identifier("ability_type", ability_type).lower() == "wargear profile"
-
-
-def _mustering_warlord_value(*, normalized_description: str) -> str | None:
-    normalized = _validate_identifier("normalized_description", normalized_description).upper()
-    if "CANNOT BE YOUR WARLORD" in normalized:
-        return MUSTERING_WARLORD_FORBIDDEN
-    if "MUST BE YOUR WARLORD" in normalized:
-        return MUSTERING_WARLORD_REQUIRED
-    return None
 
 
 def _rule_ir_diagnostics(rule_ir: object) -> list[dict[str, object]]:

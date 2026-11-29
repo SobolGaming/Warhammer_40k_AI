@@ -804,6 +804,37 @@ def fortification_test_addition(
             raise SystemExit("Move-crossing tests overlap the retained Berzerkers selection.")
         successor_tests.update(crossing_tests)
         raw += b"\0" + crossing_raw
+    from scripts.exalted_flamer_test_admission import (
+        FORTIFICATION_SOURCES,
+        exalted_flamer_receipt,
+        retained_exalted_sources,
+    )
+
+    exalted, exalted_raw = exalted_flamer_receipt(root)
+    if exalted is not None:
+        if not crossing:
+            raise SystemExit("Exalted Flamer requires the move-crossing predecessor.")
+        exact = exalted["runtime"]
+        receipt = {
+            **receipt,
+            "runtime_manifest": {
+                **receipt["runtime_manifest"],
+                "after": exact["manifest_sha256"],
+            },
+            "runtime_fingerprint": {
+                **receipt["runtime_fingerprint"],
+                "after": exact["fingerprint"],
+            },
+        }
+        exalted_tests = _selection_members(exalted["added_files"], root)
+        if exalted_tests.keys() & successor_tests.keys():
+            raise SystemExit("Exalted Flamer test overlaps the retained selection.")
+        successor_tests.update(exalted_tests)
+        exalted_sources = retained_exalted_sources(root, FORTIFICATION_SOURCES)
+        if exalted_sources.keys() & historical_successors.keys():
+            raise SystemExit("Exalted Flamer source successor overlaps the retained selection.")
+        historical_successors.update(exalted_sources)
+        raw += b"\0" + exalted_raw
     if berzerkers_addition is not None:
         # Authenticate the retained engine with its rule successors before verifying
         # the independently admitted AI runner overlay on the live build.
@@ -812,11 +843,14 @@ def fortification_test_addition(
             retained_manifest=receipt["runtime_manifest"]["after"],
             retained_fingerprint=receipt["runtime_fingerprint"]["after"],
         )
-        if crossing and crossing.get("live_runtime") != {
+        expected_live = (
+            exalted["live_runtime"] if exalted is not None else crossing.get("live_runtime")
+        )
+        if crossing and expected_live != {
             "manifest_sha256": live_manifest,
             "fingerprint": live_fingerprint,
         }:
-            raise SystemExit("Move-crossing live runtime differs from its exact successor.")
+            raise SystemExit("Live runtime differs from its exact successor.")
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

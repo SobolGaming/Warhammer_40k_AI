@@ -7,15 +7,13 @@ from dataclasses import dataclass
 from typing import cast
 
 from warhammer40k_core.core.datasheet import (
-    MUSTERING_WARLORD_FORBIDDEN,
-    MUSTERING_WARLORD_REQUIRED,
-    MUSTERING_WARLORD_RULE_KEY,
     CatalogAbilitySourceKind,
     CatalogAbilitySupport,
     CatalogJsonObject,
     DatasheetAbilityDescriptor,
 )
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.rules.datasheet_mustering_parser import datasheet_mustering_payload
 from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
 from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -152,13 +150,13 @@ def _bridge_ability(
     rule_ir_payload: CatalogJsonObject | None = None
     diagnostics: tuple[CatalogJsonObject, ...] = ()
     if source_kind in {CatalogAbilitySourceKind.DATASHEET, CatalogAbilitySourceKind.WARGEAR}:
-        mustering_value = (
-            _mustering_warlord_value(source_text.normalized_text)
+        mustering = (
+            datasheet_mustering_payload(source_text.normalized_text)
             if source_kind is CatalogAbilitySourceKind.DATASHEET
             else None
         )
-        if mustering_value is not None:
-            rule_ir_payload = {MUSTERING_WARLORD_RULE_KEY: mustering_value}
+        if mustering is not None:
+            rule_ir_payload = mustering
         else:
             static_payload = payload_by_source_row_id(resolved_row.source_row_id)
             if static_payload is not None:
@@ -262,15 +260,6 @@ def _rule_ir_diagnostics(rule_ir: RuleIR) -> tuple[CatalogJsonObject, ...]:
                 }
             )
     return tuple(diagnostics)
-
-
-def _mustering_warlord_value(normalized_description: str) -> str | None:
-    upper = normalized_description.upper()
-    if "CANNOT BE YOUR WARLORD" in upper:
-        return MUSTERING_WARLORD_FORBIDDEN
-    if "MUST BE YOUR WARLORD" in upper:
-        return MUSTERING_WARLORD_REQUIRED
-    return None
 
 
 def _ability_source_kind(ability_type: str) -> CatalogAbilitySourceKind:

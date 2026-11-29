@@ -14,7 +14,12 @@ from tests.support.section25_fixtures import (
     selection,
 )
 from warhammer40k_core.core.army_catalog import ArmyCatalog
-from warhammer40k_core.core.datasheet import DatasheetKeywordSet
+from warhammer40k_core.core.datasheet import (
+    CatalogAbilitySourceKind,
+    CatalogAbilitySupport,
+    DatasheetAbilityDescriptor,
+    DatasheetKeywordSet,
+)
 from warhammer40k_core.engine.army_mustering import (
     ArmyDefinition,
     ArmyMusteringError,
@@ -150,5 +155,42 @@ def test_noncharacter_and_exact_model_bearer_boundary(
     assert "enhancement_invalid_model_selection" in {
         v.violation_code for v in validate_roster_legality(catalog=c, request=invalid).violations
     }
+    with pytest.raises(ArmyMusteringError):
+        muster_army(catalog=c, request=invalid)
+
+
+@pytest.mark.parametrize("upgrade", [False, True])
+def test_datasheet_forbidden_enhancement_routes_to_exact_selected_bearer(
+    section25_catalog: ArmyCatalog, upgrade: bool
+) -> None:
+    c = section25_catalog
+    leader = c.datasheet_by_id(LEADER)
+    restriction = DatasheetAbilityDescriptor(
+        ability_id="s25-datasheet-enhancement-restriction",
+        name="Analytical roster restriction",
+        source_id="constructed:s25:enhancement-restriction",
+        support=CatalogAbilitySupport.DESCRIPTOR_ONLY,
+        source_kind=CatalogAbilitySourceKind.DATASHEET,
+        effect_description="This model cannot be given Enhancements.",
+        rule_ir_payload={"mustering_enhancement": "forbidden"},
+    )
+    restricted = replace(
+        leader,
+        datasheet_id="s25-restricted-bearer",
+        abilities=(*leader.abilities, restriction),
+    )
+    c = replace(c, datasheets=(*c.datasheets, restricted))
+    ordinary = selection(c, "commander")
+    blocked = selection(c, "restricted", restricted.datasheet_id)
+    enhancement_id = UPGRADE if upgrade else ORDINARY[0]
+    legal = request(
+        c, units=(ordinary, blocked), assignments=(assignment(ordinary, enhancement_id),)
+    )
+    assert muster_army(catalog=c, request=legal).roster_legality_report.is_legal
+    invalid = replace(legal, enhancement_assignments=(assignment(blocked, enhancement_id),))
+    violation = validate_roster_legality(catalog=c, request=invalid).violations
+    assert {row.violation_code for row in violation} == {"enhancement_datasheet_forbidden"}
+    assert violation[0].source_id == restriction.source_id
+    assert violation[0].unit_selection_id == blocked.unit_selection_id
     with pytest.raises(ArmyMusteringError):
         muster_army(catalog=c, request=invalid)

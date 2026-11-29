@@ -1,0 +1,42 @@
+{
+  "schema": "exalted-flamer-provisional-geometry-proposal-v1",
+  "status": "proposed_pending_review",
+  "policy": "docs/FACTION_RULES_SOURCE_POLICY.md#geometry-authority",
+  "datasheet_id": "000001126",
+  "model_profile_id": "000001126:exalted-flamer",
+  "configuration": "Standard Games Workshop Burning Chariot kit Exalted Flamer assembled on foot on its stock 75 x 42 mm oval, with standard integral supports and without decorative basing or conversion.",
+  "footprint": {
+    "shape": "oval",
+    "dimensions_mm": [
+      75,
+      42
+    ],
+    "source": "docs/source_rules/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+    "source_pdf_sha256": "0e26f6586929e7ec4c50c6a17d240ed794bb7b6c654d1d9664fb908abc606a19",
+    "source_page": 65,
+    "source_row": "page-65-chaos-daemons-exalted-flamer"
+  },
+  "proposed_height": {
+    "height_mm": 50,
+    "evidence_kind": "unverified_estimate",
+    "review_status_if_admitted": "provisional_estimate",
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "endpoint": "Highest point of the stock plastic sculpt or integral flame in its standard mounted pose.",
+    "method": "Use the approximate published hobbyist value as a nominal development surrogate. Identify the intended sculpt with the publisher's datasheet and the oval-base entry. No physical measurement or calibrated image measurement was performed in this review.",
+    "uncertainty": "The published value has unquantified error. The observer did not record the height datum, endpoint, tool or mounted configuration. Rounding, base thickness, and assembly angle can affect the inferred overall height. The value is a proposed estimate and has no verified error bound.",
+    "observation_url": "https://www.gw-fanworld.net/threads/umbauten-und-andere-basteltipps.141922/page-2",
+    "observation_date": "2017-07-27",
+    "observation": "A participant reported about 5 cm tall and 11 cm long after offering to measure an Exalted Flamer and discussing an oval base. The reported height is the lead for this proposal. The length is unused."
+  },
+  "sculpt_source": {
+    "source": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+    "source_pdf_sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+    "source_pages": [
+      58,
+      59
+    ]
+  },
+  "replacement_policy": "Review the proposed estimate for the specified sculpt before wiring it into a versioned catalog. Supersede it with a reviewed table-surface-to-highest-point measurement of the stock mounted model, retaining this proposal and its provenance in history.",
+  "admission": "Evidence proposal only. The stock catalog still reports missing_height for this model. No packaged catalog or runtime loader consumes this file."
+}

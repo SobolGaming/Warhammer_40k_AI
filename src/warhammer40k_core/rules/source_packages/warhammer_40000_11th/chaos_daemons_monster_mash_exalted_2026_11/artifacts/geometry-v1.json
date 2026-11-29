@@ -1,0 +1,44 @@
+{
+  "schema": "exalted-flamer-provisional-geometry-v1",
+  "policy": "docs/FACTION_RULES_SOURCE_POLICY.md#geometry-authority",
+  "prior_proposal_sha256": "0def3e881af7674825ff7d86e0931e936f86aa02a6636be78956c6f7f26108f1",
+  "datasheet_id": "000001126",
+  "model_profile_id": "000001126:exalted-flamer",
+  "configuration": "Standard Games Workshop Burning Chariot kit Exalted Flamer assembled on foot on its stock 75 x 42 mm oval, with standard integral supports and without decorative basing or conversion.",
+  "purpose": "Representative height for provisional native movement, visibility and deployment simulation of the stock on-foot model.",
+  "footprint": {
+    "shape": "oval",
+    "dimensions_mm": [
+      75,
+      42
+    ],
+    "source": "docs/source_rules/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+    "source_pdf_sha256": "0e26f6586929e7ec4c50c6a17d240ed794bb7b6c654d1d9664fb908abc606a19",
+    "source_page": 65,
+    "source_row": "page-65-chaos-daemons-exalted-flamer"
+  },
+  "height": {
+    "source_id": "monster-mash-exalted-v1:geometry:000001126:exalted-flamer:height",
+    "height_mm": 50,
+    "evidence_kind": "unverified_estimate",
+    "reviewer_status": "provisional_estimate",
+    "coordinate_frame": "model_centered_z_up",
+    "origin": "footprint_center_table_surface",
+    "endpoint": "Highest point of the stock plastic sculpt or integral flame in its standard mounted pose.",
+    "method": "Anchor the nominal estimate on the 2017 reply to a question about the Exalted Flamer on its separate oval. The reply describes a Games Workshop oval close to the rules footprint, which makes the on-foot variant a reasonable interpretation. Adopt the engine's tabletop-to-top convention for the estimate. The original datum and build remain unspecified.",
+    "uncertainty": "Unquantified. The hobbyist did not identify the exact assembly, support, starting point, endpoint, tool or precision. Earlier comments also discuss proxies. This estimate makes no correction for unknown base thickness or assembly angle.",
+    "observation_url": "https://www.gw-fanworld.net/threads/umbauten-und-andere-basteltipps.141922/page-2",
+    "observation_date": "2017-07-27",
+    "observation": "Post #29 reports about 5 cm high in response to a question about the separately based Exalted Flamer. Only the reported height informs the estimate."
+  },
+  "sculpt_source": {
+    "source": "data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+    "source_pdf_sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c",
+    "source_pages": [
+      58,
+      59
+    ]
+  },
+  "authority": "General provisional geometry policy and PR #608 precedent. This record carries no owner-reviewed measurement or exact-value approval.",
+  "replacement_policy": "Supersede this record when reviewed evidence measures the same standard on-foot configuration from tabletop to the highest part of the stock sculpt. Preserve this record and provenance for existing catalog checkpoints and replays."
+}

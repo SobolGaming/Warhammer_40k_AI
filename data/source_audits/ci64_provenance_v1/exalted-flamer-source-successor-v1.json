@@ -1,0 +1,113 @@
+{
+  "added_files": {
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
+      "blob_sha1": "049c3dde8ed0cda9f98b8a915aa15b1e6f0187b5",
+      "bytes": 27394,
+      "mode": "100644",
+      "sha256": "3ef66f7fc37ba05092f20d0815dd60cb10d634e50ee87971af168da74ba9e593"
+    }
+  },
+  "base": "1afe660c3de53ffd1876aee3d858a8abb97163ed",
+  "enhancements_test": {
+    "after": {
+      "blob_sha1": "e9b56ac4b19488efa7d50ed5f62270035c725d45",
+      "bytes": 8052,
+      "mode": "100644",
+      "sha256": "0c8cd036101f17c990fd08849d1e6a26cf9083d8554c2a92e1d9efd5e3b5555a"
+    },
+    "before": {
+      "blob_sha1": "03b5e14f0f9d5fe5c95ab73e24af6a4801504680",
+      "bytes": 6182,
+      "mode": "100644",
+      "sha256": "4a126c1a2f3cfd5f9f07dc86f580abb3a8606a4fd5fe91c0839ab6a1b1538276"
+    }
+  },
+  "live_runtime": {
+    "fingerprint": "0a1e24d084caefe6cd9d5488315bf9c2181bc67fbba088ac28323090df446a93",
+    "manifest_sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875"
+  },
+  "retained_crossing_sha256": "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c",
+  "retained_live_runtime": {
+    "fingerprint": "88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
+    "manifest_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c"
+  },
+  "retained_runtime": {
+    "fingerprint": "4d763a166fcf15e25bdd4b9944df6711b71fb49eabe06a7f4cc2f06c7680d1cd",
+    "manifest_sha256": "dec311770da315edea2eaa3a1f129ff5e97945fdee6052faeace171ef87b33b7"
+  },
+  "runtime": {
+    "fingerprint": "1c45f641f03e66b4269ce0da8de147dacca8c25914066c8175f79f0705b920e7",
+    "manifest_sha256": "713375f8283ecf05139e653d6ac47fdfaa4219208f437eaaf50426e696d39dbe"
+  },
+  "schema": "finite-exalted-flamer-source-successor-v1",
+  "sources": {
+    "src/warhammer40k_core/core/datasheet.py": {
+      "after": "92a30749200fbd30571f9ccee90d46be39eed2ee4a2f57a6f2d21c2f5e1a4c8a",
+      "before": "9707d539ea69ed4de407f64c6ff4bd49336982899567985793a91f67b72a144f"
+    },
+    "src/warhammer40k_core/engine/ability_coverage.py": {
+      "after": "25dc7706332d8a2e5ff784f8e072fe1163ae19da8ecab76349727040c28254db",
+      "before": "ebcd82639ebd2e2fa3d03720649754d3b7b0265f5f0beeb48058d5bc420399dc"
+    },
+    "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py": {
+      "after": "b398379dce83ae3e69502da7bbdd9d6dea776ea7bce379b04c6891d1b04ce50c",
+      "before": "fd6aecddc087edddb77f6fd63621bdf91fa480dec537cf196cebfd1e2bfd17e5"
+    },
+    "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py": {
+      "after": "02ccae3d4be14c6b8b469e4deaf9f749720398fbf918aa8ef2c80d9f1d8a613c",
+      "before": "769a838e60b830f970345e35d18ff62034232728074648dc95efb42f56538e48"
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_effects.py": {
+      "after": "7ea634053c2ce746da6e8aebc2cfd7ee7f49a0fe93d88f998c4114b335dc0f4a",
+      "before": "85ce3db2bee1ddcefe2c529019867edaa61117ab69f0a0f0d90c79d24272c356"
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
+      "after": "84bdaa87e204a7fe32d4dd1148eedee3baaacc8cfae145cf1890bfeb211aa95a",
+      "before": "d2a15d06558cfd9496a9502435f568dfeffa59027856b142140712ab6daa8600"
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py": {
+      "after": "fb64e64464963de1bedd15d0471f4ab81e5a90d0d2fed257686ccdc252020fd6",
+      "before": "9ca32a470f8402720946483efaa6f5cc3fca2a2bbff37fb27be296b63b6aac26"
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
+      "after": "477283d753984b36a2885e4a34d9b9ee5bd1ab03743297b97e9fd1e53f2e829a",
+      "before": "234b134adc49ab59213211070e1268198e80d1ad7a6daa63f8a540f5a3b4cdb0"
+    },
+    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
+      "after": "a17d184167127f293e42182f228b729444fc164b06215723c0dba7d17c2c324c",
+      "before": "d1d7c2a327a589999fddcb38cf2e332ab2049fd24643fa29ac9ce780ade55147"
+    },
+    "src/warhammer40k_core/rules/datasheet_mustering_parser.py": {
+      "after": "af79f223dee3ed5b9eeb995607a85ecc18636a3ae2f412a2962f28638a43a76e",
+      "before": null
+    },
+    "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py": {
+      "after": "ff3e6dc089a6ce48c5f34064b5424e530e4144c3defe68fbd329a0f275704420",
+      "before": null
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
+      "after": "fe672f27d117c6c1a37291d23ea54562cfdfea75ebf39500698495c19b62fa5f",
+      "before": null
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
+      "after": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea",
+      "before": null
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json": {
+      "after": "cb13110a0ac0c4ee708e9800c9adcf6e1269427217b1d38411ff13f621831c9d",
+      "before": null
+    },
+    "src/warhammer40k_core/rules/specialized_rule_parser.py": {
+      "after": "2ad98d38b5fef3c12ad311c335b82a3025b0d2fff1d7f6c6fca544d8bae23a4b",
+      "before": "47b10f4514f10861b2cab80e7e822aa60481f8c81038623ed20d9ccd88401b20"
+    },
+    "src/warhammer40k_core/rules/wahapedia_bridge.py": {
+      "after": "1ade5494de6c5052b716c3fdee59385a550d00c807ace900406073c3d95537fc",
+      "before": "d8f1faf28c11b491444a1bad1e7b6b3f1624779793f430c566fdbc4bb27a95de"
+    },
+    "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py": {
+      "after": "8ccdd41332c7fcab1c9c3c83c53d497eadbad4dbaf9c3c86333415fc95f67fdf",
+      "before": "a7f5444ca4a70300f75a5f0aa9339eced8f83d68a40aeefa881ba554ce735c4d"
+    }
+  }
+}

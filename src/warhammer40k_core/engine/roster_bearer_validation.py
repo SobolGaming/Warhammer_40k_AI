@@ -6,9 +6,12 @@ from dataclasses import dataclass, field, replace
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.datasheet import (
+    MUSTERING_ENHANCEMENT_FORBIDDEN,
+    MUSTERING_ENHANCEMENT_RULE_KEY,
     MUSTERING_WARLORD_FORBIDDEN,
     MUSTERING_WARLORD_REQUIRED,
     MUSTERING_WARLORD_RULE_KEY,
+    CatalogAbilitySourceKind,
     DatasheetAbilityDescriptor,
     DatasheetDefinition,
 )
@@ -323,6 +326,21 @@ def _ability_mustering_warlord_value(ability: DatasheetAbilityDescriptor) -> str
     return value
 
 
+def _datasheet_enhancement_forbidden_source_id(datasheet: DatasheetDefinition) -> str | None:
+    for ability in datasheet.abilities:
+        payload = ability.rule_ir_payload
+        if (
+            ability.source_kind is not CatalogAbilitySourceKind.DATASHEET
+            or payload is None
+            or MUSTERING_ENHANCEMENT_RULE_KEY not in payload
+        ):
+            continue
+        if payload[MUSTERING_ENHANCEMENT_RULE_KEY] != MUSTERING_ENHANCEMENT_FORBIDDEN:
+            raise ArmyMusteringError("mustering_enhancement descriptor value is unsupported.")
+        return ability.source_id
+    return None
+
+
 def append_enhancement_violations(
     *,
     catalog: ArmyCatalog,
@@ -455,6 +473,16 @@ def append_enhancement_violations(
                         "gw-11e-rules-and-event-updates-2026-07-22:app-core-rules:"
                         "25.04-epic-hero-enhancements"
                     ),
+                )
+            )
+        forbidden_source_id = _datasheet_enhancement_forbidden_source_id(datasheet)
+        if isinstance(model, ModelInstance) and forbidden_source_id is not None:
+            violations.append(
+                RosterLegalityViolation(
+                    violation_code="enhancement_datasheet_forbidden",
+                    message="EnhancementAssignment target is forbidden by its datasheet.",
+                    unit_selection_id=assignment.target_unit_selection_id,
+                    source_id=forbidden_source_id,
                 )
             )
         if enhancement is not None and isinstance(model, ModelInstance):

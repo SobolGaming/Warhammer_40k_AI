@@ -222,9 +222,6 @@ def eligible_selection_target_unit_ids(
     target_allegiance = parameter_payload(selection_target.parameters).get("allegiance")
     if target_allegiance not in {"enemy", "friendly"}:
         raise GameLifecycleError("Catalog selected-target allegiance is unsupported.")
-    required_keywords = required_keywords_for_clause(selection_clause)
-    from warhammer40k_core.engine.rule_target_resolution import unit_has_required_keywords
-
     target_rules_units = {
         view.unit_instance_id: view
         for view in rules_unit_views_for_state(state=state)
@@ -241,11 +238,11 @@ def eligible_selection_target_unit_ids(
             raise GameLifecycleError("Catalog selected-target allegiance drift.")
         if target_rules_unit.owner_player_id != source_player and target_allegiance != "enemy":
             raise GameLifecycleError("Catalog selected-target allegiance drift.")
-        if required_keywords and not unit_has_required_keywords(
+        if not selection_target_keywords_apply(
+            clause=selection_clause,
             unit_keywords=target_rules_unit.keywords,
             name_keywords=target_rules_unit.datasheet_name_keywords,
             faction_keywords=target_rules_unit.faction_keywords,
-            required_keywords=required_keywords,
         ):
             continue
         if selection_target_conditions_apply(
@@ -546,6 +543,43 @@ def effect_target_unit_ids(
                 required_keywords=required_keywords,
             )
         )
+    )
+
+
+def selection_target_keywords_apply(
+    *,
+    clause: RuleClause,
+    unit_keywords: tuple[str, ...],
+    name_keywords: tuple[str, ...],
+    faction_keywords: tuple[str, ...],
+) -> bool:
+    from warhammer40k_core.engine.rule_target_resolution import unit_has_required_keywords
+
+    required = required_keywords_for_clause(clause)
+    excluded = (
+        None
+        if clause.target is None
+        else parameter_payload(clause.target.parameters).get("excluded_keywords")
+    )
+    if excluded is not None and (
+        type(excluded) is not tuple or any(type(keyword) is not str for keyword in excluded)
+    ):
+        raise GameLifecycleError("Selected-target keyword exclusions are malformed.")
+    if not unit_has_required_keywords(
+        unit_keywords=unit_keywords,
+        name_keywords=name_keywords,
+        faction_keywords=faction_keywords,
+        required_keywords=required,
+    ):
+        return False
+    return not any(
+        unit_has_required_keywords(
+            unit_keywords=unit_keywords,
+            name_keywords=name_keywords,
+            faction_keywords=faction_keywords,
+            required_keywords=(keyword,),
+        )
+        for keyword in excluded or ()
     )
 
 

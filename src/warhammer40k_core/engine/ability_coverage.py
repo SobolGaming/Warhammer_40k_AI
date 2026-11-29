@@ -7,6 +7,8 @@ from typing import TypedDict, cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.datasheet import (
+    MUSTERING_ENHANCEMENT_FORBIDDEN,
+    MUSTERING_ENHANCEMENT_RULE_KEY,
     MUSTERING_WARLORD_FORBIDDEN,
     MUSTERING_WARLORD_REQUIRED,
     MUSTERING_WARLORD_RULE_KEY,
@@ -851,9 +853,12 @@ def _descriptor_runtime_consumer_ids(
         return descriptor_consumption.runtime_consumer_ids
     if _descriptor_is_supreme_commander(ability):
         return (SUPREME_COMMANDER_MUSTERING_CONSUMER_ID,)
+    consumers: list[str] = []
     if _descriptor_is_warlord_restriction(ability):
-        return (WARLORD_RESTRICTION_MUSTERING_CONSUMER_ID,)
-    return ()
+        consumers.append(WARLORD_RESTRICTION_MUSTERING_CONSUMER_ID)
+    if _descriptor_is_enhancement_restriction(ability):
+        consumers.append(ENHANCEMENT_RESTRICTION_MUSTERING_CONSUMER_ID)
+    return tuple(consumers)
 
 
 def _support_stage(
@@ -1102,6 +1107,11 @@ def _descriptor_semantic_categories(
         return descriptor_consumption.semantic_categories
     if _descriptor_is_supreme_commander(ability):
         return ("datasheet.mustering.supreme_commander",)
+    if _descriptor_is_enhancement_restriction(ability):
+        categories = ("datasheet.mustering.enhancement_restriction",)
+        if _descriptor_is_warlord_restriction(ability):
+            return (*categories, "datasheet.mustering.warlord_restriction")
+        return categories
     return ("unknown.ability_text",)
 
 
@@ -1141,6 +1151,15 @@ def _descriptor_is_warlord_restriction(ability: DatasheetAbilityDescriptor) -> b
         ability.source_kind is CatalogAbilitySourceKind.DATASHEET
         and type(payload) is dict
         and payload.get(MUSTERING_WARLORD_RULE_KEY) == MUSTERING_WARLORD_FORBIDDEN
+    )
+
+
+def _descriptor_is_enhancement_restriction(ability: DatasheetAbilityDescriptor) -> bool:
+    payload = ability.rule_ir_payload
+    return (
+        ability.source_kind is CatalogAbilitySourceKind.DATASHEET
+        and type(payload) is dict
+        and payload.get(MUSTERING_ENHANCEMENT_RULE_KEY) == MUSTERING_ENHANCEMENT_FORBIDDEN
     )
 
 
@@ -1281,6 +1300,7 @@ _CATEGORY_NAMES: Mapping[str, str] = {
 CORE_STEALTH_RUNTIME_CONSUMER_ID = "core:stealth"
 SUPREME_COMMANDER_MUSTERING_CONSUMER_ID = "army-mustering:supreme-commander"
 WARLORD_RESTRICTION_MUSTERING_CONSUMER_ID = "army-mustering:warlord-restriction"
+ENHANCEMENT_RESTRICTION_MUSTERING_CONSUMER_ID = "army-mustering:enhancement-restriction"
 DEEP_STRIKE_DESCRIPTOR_RUNTIME_CONSUMER_IDS = (
     "descriptor:movement:deep-strike-placement",
     "descriptor:reserve-declaration:deep-strike",

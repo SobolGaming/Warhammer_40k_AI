@@ -3207,6 +3207,22 @@ def faction_support_markdown_files(
     }
 
 
+_POST_SHOOT_RUNTIME_ONLY = {
+    "adeptus-mechanicus": (
+        "Corpuscarii Electro-Priests (`000000844`) execute Electro-shock on a "
+        "qualifying whole-unit hit. They retain the Monster and Vehicle exclusions."
+    ),
+    "orks": (
+        "Rukkatrukk Squigbuggy (`000001542`) executes Buzzer Squigs on a qualifying "
+        "Squig-launchas model hit on a 4+, with Monster and Vehicle exclusions."
+    ),
+    "tyranids": (
+        "Barbgaunts (`000002686`) execute Disruption Bombardment on a qualifying "
+        "whole-unit hit against Infantry."
+    ),
+}
+
+
 def _faction_support_markdown(
     faction_row: faction_detachments_2026_27.SourceFactionRow,
     *,
@@ -3340,6 +3356,18 @@ def _faction_support_markdown(
                 faction_id=faction_row.faction_id,
                 pdf_filename=pdf_record.pdf_filename,
                 package_id=pdf_record.package_id,
+            )
+        )
+    runtime_only = _POST_SHOOT_RUNTIME_ONLY.get(faction_row.faction_id)
+    if runtime_only is not None:
+        lines.extend(
+            (
+                "",
+                "## Selected datasheet runtime evidence",
+                "",
+                runtime_only + " The status lasts through the end of the opponent's next turn "
+                "and modifies Move, Advance and Charge. Native tests exercised the rule with "
+                "test-only geometry. Stock deployment still needs a representative height record.",
             )
         )
     if faction_row.faction_id == EMPERORS_CHILDREN_FACTION_ID:
@@ -3962,31 +3990,33 @@ def _chaos_daemons_exact_source_rows_snapshot_markdown(
     return lines
 
 
+_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS = "IR parsed; provisional native execution"
+
+
 def _chaos_daemons_datasheet_snapshot_markdown() -> list[str]:
+    columns = (
+        ("All listed clauses consumed", "All consumed"),
+        ("IR parsed; host needed", "IR parsed; host needed"),
+        ("Provisional native execution", _CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS),
+        ("Unsupported IR", "Unsupported IR"),
+        ("Bridge/catalog blocked", "Bridge/catalog blocked"),
+    )
     lines = [
         "",
         "### Unit Datasheets",
         "",
-        (
-            "| Allegiance | All listed clauses consumed | IR parsed; host needed | "
-            "Unsupported IR | Bridge/catalog blocked |"
-        ),
-        "| --- | --- | --- | --- | --- |",
+        "| Allegiance | " + " | ".join(heading for heading, _ in columns) + " |",
+        "| --- |" + " --- |" * len(columns),
     ]
     for group in _chaos_daemons_datasheet_review_groups():
-        lines.append(
-            "| "
-            + " | ".join(
-                (
-                    _markdown_text(group.allegiance),
-                    _chaos_daemons_datasheet_names_for_status(group.rows, "All consumed"),
-                    _chaos_daemons_datasheet_names_for_status(group.rows, "IR parsed; host needed"),
-                    _chaos_daemons_datasheet_names_for_status(group.rows, "Unsupported IR"),
-                    _chaos_daemons_datasheet_names_for_status(group.rows, "Bridge/catalog blocked"),
-                )
-            )
-            + " |"
+        cells = (
+            _markdown_text(group.allegiance),
+            *(
+                _chaos_daemons_datasheet_names_for_status(group.rows, status)
+                for _, status in columns
+            ),
         )
+        lines.append("| " + " | ".join(cells) + " |")
     return lines
 
 
@@ -4607,16 +4637,19 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
             datasheet="Exalted Flamer",
             datasheet_id="000001126",
             source_basis="PDF pages 58-59; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
             supported_semantics=(
-                "Deep Strike, The Shadow of Chaos, and Blazing Warpfire Assault grant "
-                "semantics are structured paths."
+                "Flames of Change chooses a qualifying bearer-hit target in ordinary Shooting, "
+                "rolls on a 4+, and applies the aflame Move, Advance and Charge penalties. "
+                "Manifestation of Destruction enforces both Warlord and Enhancement restrictions. "
+                "Deep Strike, The Shadow of Chaos and Blazing Warpfire Assault are structured."
             ),
-            semantics_needed=(
-                "Flames of Change aflame target state with Move, Advance, and Charge "
-                "modifiers; Manifestation of Destruction restrictions."
+            semantics_needed="None for the listed datasheet clauses.",
+            catalog_blockers=(
+                "The versioned Monster Mash Exalted package uses the official 75 x 42 mm oval "
+                "and an unverified 50 mm height. Strict native mustering, deployment of the "
+                "attached formation, restore and replay used this provisional record."
             ),
-            catalog_blockers="Representative height remains unreviewed outside this report.",
         ),
         DatasheetGroupReviewRow(
             datasheet="Fateskimmer",
@@ -4641,7 +4674,10 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
                 "semantics are consumed."
             ),
             semantics_needed="None.",
-            catalog_blockers="Representative height remains unreviewed outside this report.",
+            catalog_blockers=(
+                "The existing Monster Mash provisional geometry covers the Flamer and "
+                "Pyrocaster profiles and is retained by the Exalted roster variant."
+            ),
         ),
         DatasheetGroupReviewRow(
             datasheet="Fluxmaster",
@@ -4778,7 +4814,7 @@ def _chaos_daemons_nurgle_review_rows() -> tuple[DatasheetGroupReviewRow, ...]:
                 "July and September (v1.2) official faction packs, pages 86-87. "
                 "The official pack supersedes Wahapedia."
             ),
-            ir_coverage="IR parsed; provisional native execution",
+            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
             supported_semantics=(
                 "Native development catalog supports order-of-battle selection and "
                 "Infiltrators deployment. Shroud of Flies uses the shared Stealth aura. "
