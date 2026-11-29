@@ -222,11 +222,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json": {
-      "after_sha256": "3f584c08499995c9b72ed501d1cc2f84d2cb1e2edc4b87d875eedf1246a5ea30",
+      "after_sha256": "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3f584c08499995c9b72ed501d1cc2f84d2cb1e2edc4b87d875eedf1246a5ea30",
+          "after": "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c",
           "before": null
         }
       }
@@ -272,51 +272,51 @@
       }
     },
     "docs/performance/current/slashing-dive-dice-sustained.json": {
-      "after_sha256": "0ad598765226523ecb07763e5a41f723ca169677bff9215d231e8bd1fd87f5fd",
+      "after_sha256": "6a941ab63ad22072cf508ed051a24932b9d212b5a155afb04be2780b65d3c317",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0ad598765226523ecb07763e5a41f723ca169677bff9215d231e8bd1fd87f5fd",
+          "after": "6a941ab63ad22072cf508ed051a24932b9d212b5a155afb04be2780b65d3c317",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-dice.json": {
-      "after_sha256": "a9060322d1956626b88faf8627a364d519ac57f6bf86e35910164c4c523feecf",
+      "after_sha256": "56954ef8e2d158a5a8f9b70fed39c11f4914a61fd549483e00a0328e707aa02b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a9060322d1956626b88faf8627a364d519ac57f6bf86e35910164c4c523feecf",
+          "after": "56954ef8e2d158a5a8f9b70fed39c11f4914a61fd549483e00a0328e707aa02b",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-fight.json": {
-      "after_sha256": "c308dc7f86b0798bec154a4471c4efa31b1a5c2b2c4b265f7a393132d872cb9c",
+      "after_sha256": "14b39f6e94ae216073b85e3dbb89cbfa733ec767989ef67487574117b338a665",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c308dc7f86b0798bec154a4471c4efa31b1a5c2b2c4b265f7a393132d872cb9c",
+          "after": "14b39f6e94ae216073b85e3dbb89cbfa733ec767989ef67487574117b338a665",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-movement.json": {
-      "after_sha256": "5596e1f6a547ed23c2864d591e1412e58822f00448e1c4b0ac4d91bc76866726",
+      "after_sha256": "aa11ddb07b1887e5cd0e2eafae939ef20fce7ee784a5208459960610cfb2ece7",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5596e1f6a547ed23c2864d591e1412e58822f00448e1c4b0ac4d91bc76866726",
+          "after": "aa11ddb07b1887e5cd0e2eafae939ef20fce7ee784a5208459960610cfb2ece7",
           "before": null
         }
       }
     },
     "docs/performance/current/slashing-dive-reconstruction.json": {
-      "after_sha256": "8e322f8a6e34c35a62efa08390e8e9054b9ce4f802823c663b3b45472b6b609e",
+      "after_sha256": "40715dbc64b498df72f267958325b359321ca2ca59a449d78bc2047e2aa637be",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8e322f8a6e34c35a62efa08390e8e9054b9ce4f802823c663b3b45472b6b609e",
+          "after": "40715dbc64b498df72f267958325b359321ca2ca59a449d78bc2047e2aa637be",
           "before": null
         }
       }
@@ -352,7 +352,7 @@
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "53bfd56492f00dd7f904bfa075c4a3cf7a3dc4284c44777d396782fa744eb24a",
+      "after_sha256": "9120fde8ae86a508526a447b6a436ec27ec17c608538ed904fe24d88cd75e423",
       "before_sha256": "c7f0b0031e20ef0efd5fe799538b9f4836d521471ace9a98f417fc32e6022ff2",
       "owners": {
         "@module": {
@@ -363,8 +363,12 @@
           "after": "49a9dd2be05a8f17dfe8108c572a85f973def736783cff15b604264e43144f2e",
           "before": "f7708cca64f2a2cba8031ea393b03733550ef2c45cd72e4b24d276895bb41862"
         },
+        "exact_movement_test_transition": {
+          "after": "f3d88730d56a5d057816972e85875943219e89808b6b0847ca62c1b532db488c",
+          "before": "975a95cada3da66984da1de58e81f71b68a278de6e24120ca82f3cefe3f89264"
+        },
         "move_crossing_receipt": {
-          "after": "3c06d531b6dcf9e113ba9662f74692b0ed8b7be20a3ade6450b3d5d45f6e9f32",
+          "after": "10c7f5f81f64c9cdda9b9193b305d0275f13cbeab0f17e7ecdbe7a07c4ddfac3",
           "before": null
         },
         "move_crossing_source_successors": {
@@ -688,12 +692,16 @@
       }
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "46bce50109b7c3024efefec3d0b4534625ceabeceb2569cc5203bfa3dc768bcd",
+      "after_sha256": "97cc8d7707520e4c8d982a61ece65adaee387c8cdd93c960aafe7433111cb991",
       "before_sha256": "cb8d0dd92dc2d7b074b0106fa916b6a064b2f8bafc3359f63a1a2a52964acef0",
       "owners": {
         "test_fortification_transition_rejects_source_and_case_drift": {
           "after": "19d652a8b5cf9c1755c44ed4fd00c9e225477e549dddc8c24f79eec73f6d70fe",
           "before": "7f0dee7bac0f2184956a317678d4d044b7209aa2402b896e63dd821bf37fb07f"
+        },
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "after": "8dcce2341b241e4b00d951c555e4797072e68af1f648215778695d6a0d14a4c1",
+          "before": "908fd56e2e66f7ccd0c32d720b8d5b3b90a8bb0eb5174e36c267b123aae47a31"
         }
       }
     },
@@ -784,6 +792,16 @@
         "test_screamers_native_move_crossing_through_session": {
           "after": "a36608dd6663bae91fab56f3e3f8d53225570ea768e1c0c2485041d8b67b0340",
           "before": null
+        }
+      }
+    },
+    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+      "after_sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473",
+      "before_sha256": "9c65c252a42ca011e78d94203baabd550c97c9782de45ed9b5b6d0b9a6c92b0b",
+      "owners": {
+        "@module": {
+          "after": "cd25c065adf0cc8f1406640e5509095e5c940ae68a150b77af4b68b2166ac6d5",
+          "before": "229413868ca12f93d033247771513c3a9ca57a9a36c082d343d3f11a6a3c3e68"
         }
       }
     },
@@ -1199,6 +1217,7 @@
         "gore-hungry-onslaught-predecessor-admission",
         "native-ranged-attack-count-reroll",
         "phase-end-healing-test-admission",
+        "pre-roll-charge-flight-test-admission",
         "round4-battle-shock-event-wounds",
         "round4-malice-bearer-liveness",
         "sheathed-in-brass-test-admission",
@@ -1206,6 +1225,8 @@
         "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
         "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
         "wrath-undeniable-test-admission"
       ],
       "rationale": "Authenticate the post-move successor before verifying the already-admitted AI casualty overlay on the actual combined build.",
@@ -1384,11 +1405,20 @@
       "category": "rule_semantics",
       "operations": [
         "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
         "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
       ],
-      "rationale": "Exercise the retained historical fixture and the live crossing successor with their corresponding exact sources and receipts.",
+      "rationale": "Verify the retained and live fortification fixture inputs and the exact current Normal Move origin test successor.",
       "selected_families": [],
       "source_obligation": "The quality proof detects drift in the original receipts, crossing inputs and existing casualty overlay.",
       "unchanged_work": "Historical receipt bytes and fail-closed runtime and test membership checks are preserved."
@@ -1402,6 +1432,16 @@
       "selected_families": [],
       "source_obligation": "The pinned official Screamers rule is consumed through the native session, with scoped fixture cases for the five comparison rules.",
       "unchanged_work": "The tests add cases to the existing behavioral inventory while retaining other selected native scenarios."
+    },
+    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage2-screen-movement-candidates"
+      ],
+      "rationale": "Pin the two current snapshots changed by the move-completed continuation hook recorded in the runtime audit.",
+      "selected_families": [],
+      "source_obligation": "Exact base and candidate projections confirm only that hook, its summary and derived snapshot hashes changed.",
+      "unchanged_work": "Configuration, serialized state, decisions, per-player views, event history, and exact current restore and replay match."
     },
     "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
       "category": "rule_semantics",
