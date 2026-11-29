@@ -25,17 +25,13 @@ from warhammer40k_core.rules.source_packages.artifact_loader import (
 )
 
 SOURCE_ID = "gw-11e-chaos-daemons-faction-pack-2026-07:pdf:106:000001142:horrifying-beauty"
-_PREDECESSOR_SOURCE_ID = (
-    "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:"
-    "Datasheets_abilities:000001142:4:description"
-)
 
 
 def reviewed_ability(predecessor: DatasheetAbilityDescriptor) -> DatasheetAbilityDescriptor:
-    source = _source_text()
+    source, predecessor_source_digest = _reviewed_source()
     if (
         predecessor.ability_id != "000001142:horrifying-beauty"
-        or predecessor.source_id != _PREDECESSOR_SOURCE_ID.removesuffix(":description")
+        or hashlib.sha256(predecessor.source_id.encode()).hexdigest() != predecessor_source_digest
         or predecessor.effect_description != source.normalized_text
     ):
         raise SourcePackageArtifactError("Daemonettes Horrifying Beauty predecessor drifted.")
@@ -61,19 +57,24 @@ def reviewed_ability(predecessor: DatasheetAbilityDescriptor) -> DatasheetAbilit
 
 
 @cache
-def _source_text() -> RuleSourceText:
+def _reviewed_source() -> tuple[RuleSourceText, str]:
     raw = package_artifact_bytes(
         "warhammer40k_core.rules.source_packages.warhammer_40000_11th.july_faction_packs_2026_07",
         "artifacts/daemonettes-horrifying-beauty.json",
     )
     if (
         hashlib.sha256(raw).hexdigest()
-        != "1d3f15397842001b9f6f827c304e3e7712c4fcb84fc1c91dd1c84494ca90703c"
+        != "ddc6ff3bf5f1198d2e57fdf01f45130266338b43617e95f444778689af3cb68c"
     ):
         raise SourcePackageArtifactError("Daemonettes Horrifying Beauty source bytes drifted.")
-    text = json.loads(raw)["compiled_text"]
-    if type(text) is not str:
-        raise SourcePackageArtifactError("Daemonettes Horrifying Beauty requires reviewed text.")
-    return RuleSourceText.from_raw(
+    artifact = json.loads(raw)
+    text = artifact["compiled_text"]
+    digest = artifact["predecessor_source_id_sha256"]
+    if type(text) is not str or type(digest) is not str:
+        raise SourcePackageArtifactError(
+            "Daemonettes Horrifying Beauty requires reviewed provenance."
+        )
+    source = RuleSourceText.from_raw(
         objective_scope=ObjectiveRuleScope.HISTORICAL_TEXT, source_id=SOURCE_ID, raw_text=text
     )
+    return source, digest

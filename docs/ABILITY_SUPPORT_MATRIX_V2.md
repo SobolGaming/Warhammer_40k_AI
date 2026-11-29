@@ -320,6 +320,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `catalog-ir:fight-on-death-source` | Ecstatic Death<br>Malevolent Souls |
 | `catalog-ir:fight-selected-critical-wound-threshold` | Daemonic Patrons |
 | `catalog-ir:fight-selected-weapon-ability-choice` | Harbinger of Death |
+| `catalog-ir:fight-start-engaged-enemy-battle-shock` | No current generated rows |
 | `catalog-ir:first-death-return` | Unquenchable Resolve |
 | `catalog-ir:first-death-return-phase-end` | No current generated rows |
 | `catalog-ir:first-failed-save-damage-replacement` | Channeller Stones |

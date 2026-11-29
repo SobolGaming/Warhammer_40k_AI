@@ -7,6 +7,7 @@
   ],
   "datasheet_id": "000001142",
   "predecessor_row_id": "000001142:4",
+  "predecessor_source_id_sha256": "c775603dccd3aa896d0d0df2e76dfc7d021cfb9384c5e01cea135a5907e0fd49",
   "ability": "Horrifying Beauty",
   "printed_text": "At the start of the Fight phase, each enemy unit within Engagement Range of one of more units from your army with this ability must take a Battle\u2011shock test, subtracting 1 from the result if that enemy unit is Below Half\u2011strength.",
   "compiled_text": "At the start of the Fight phase, each enemy unit within Engagement Range of one or more units from your army with this ability must take a Battle-shock test, subtracting 1 from the result if that enemy unit is Below Half-strength.",

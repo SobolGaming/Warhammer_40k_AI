@@ -14,6 +14,7 @@ from scripts import build_test_shards as sharding
 from scripts import engine_numerical_identity_test_admission as selection
 from scripts import fools_flight_test_admission as fools
 from scripts import fortification_engagement_test_admission as fortification
+from scripts import horrifying_beauty_test_admission as beauty
 from scripts import shroud_of_flies_test_admission as shroud
 from scripts import stage2_ground_charge_test_admission as ground_charge
 from scripts import terrain_cover_test_admission as terrain_cover
@@ -1032,9 +1033,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
                 ["git", "show", counter["base"] + ":" + name], cwd=ROOT
             )
             assert source["before"] == hashlib.sha256(before).hexdigest()
-            successor = counter_source_successors.get(name)
-            expected = source["after"] if successor is None else successor["after"]
-            assert expected == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+                ROOT, name, source["after"], counter_source_successors
+            )
     from scripts import stage3_ranged_profile_test_admission as ranged
 
     ranged_record = _record(ranged.RECEIPT)
@@ -1218,9 +1219,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         original = subprocess.check_output(["git", "show", terror["base"] + ":" + name], cwd=ROOT)
         assert change["before"] == hashlib.sha256(original).hexdigest()
         assert change["after"] == hashlib.sha256(terror_sources[name]).hexdigest()
-        successor = terror_successors.get(name)
-        expected_current = change["after"] if successor is None else successor["after"]
-        assert expected_current == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+            ROOT, name, change["after"], terror_successors
+        )
     assert selection.DAEMONIC_TERROR_OWNER in active_files
     assert sum(selection.DAEMONIC_TERROR_OWNER in group for group in groups) == 1
     assert ground_charge.NORMAL_MOVE_OWNER in active_files
@@ -1974,7 +1975,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in added_paths:
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / name).read_bytes())
+        destination.write_bytes(
+            subprocess.check_output(["git", "show", f"{beauty.BASE}:{name}"], cwd=ROOT)
+        )
     next_stage = fortification.fortification_test_addition(tmp_path, **parameters)
     assert next_stage is not None
     next_receipt, next_suites, next_raw = next_stage
@@ -1996,5 +1999,37 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
         original = path.read_bytes()
         path.write_bytes(original + b"\n")
         with pytest.raises(SystemExit, match=r"source bytes differ|Cutover member bytes changed"):
+            fortification.fortification_test_addition(tmp_path, **parameters)
+        path.write_bytes(original)
+
+    # The older fixture must close before adding the live Horrifying Beauty layer.
+    live = beauty.horrifying_beauty_admission(ROOT)
+    assert live is not None
+    assert (tmp_path / MANIFEST).read_bytes() == live.base_manifest
+    for name in (beauty.RECEIPT, *live.sources, *live.tests, MANIFEST):
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((ROOT / name).read_bytes())
+    live_stage = fortification.fortification_test_addition(tmp_path, **parameters)
+    assert live_stage is not None
+    final_receipt, final_suites, final_raw = live_stage
+    assert final_suites == {**next_suites, **live.tests}
+    assert live.tests.keys() <= set(selected.active_files)
+    assert final_receipt["runtime_manifest"]["after"] == live.manifest_sha256
+    assert final_receipt["runtime_fingerprint"]["after"] == live.fingerprint
+    assert final_raw == next_raw + b"\0" + live.raw
+
+    for name, error in (
+        (beauty.RECEIPT, "Horrifying Beauty admission source receipt drifted"),
+        (
+            "src/warhammer40k_core/engine/phases/fight.py",
+            "Horrifying Beauty runtime source drifted",
+        ),
+        (beauty.OWNER, "Cutover member bytes changed"),
+    ):
+        path = tmp_path / name
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with pytest.raises(SystemExit, match=error):
             fortification.fortification_test_addition(tmp_path, **parameters)
         path.write_bytes(original)
