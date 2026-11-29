@@ -2053,6 +2053,60 @@ development smoke checks. Their respective horizons and seed repeats
 provide no rows for this comparison. No reserve family is admitted by
 this contract alone.
 
+#### Frozen synthetic confirmatory calibration v1
+
+Run this development check on invented pairs of family means in VP. One draw
+represents one complete independent component after averaging its four paired
+seed × response blocks. It contributes the pair (challenger minus Always Hold,
+challenger minus Always Screen) with equal family weight. The zeros on either
+axis model selection of the same baseline action across blocks. The (0, 0)
+outcome also allows identical scores. A pair with two nonzero entries models
+different selections across blocks. The simulation assumes independent,
+identically distributed families within each scenario.
+
+Freeze six family counts (8, 12, 16, 24, 32, 48), 20,000 replicates per
+scenario and count, and cell seed `410000 + 100 * scenario_id + family_count`.
+Start a fresh Python `random.Random` for each cell. Each draw selects one of
+16 equiprobable slots using `int(rng.random() * 16)`. Fill the slots in the
+listed order and repeat a pair by its multiplicity. Draw a new full cohort
+for each replicate. The two coordinates always come from the same slot.
+
+| ID | Scenario | Family pair × multiplicity | Population means vs Hold / Screen (VP) |
+| --- | --- | --- | --- |
+| 1 | Both boundaries, symmetric | (0, 0) × 4, (2, 0) × 3, (−2, 0) × 3, (0, 2) × 3, (0, −2) × 3 | 0 / 0 |
+| 2 | Hold boundary, skewed | (0, 0) × 4, (1, 0) × 6, (−6, 0) × 1, (0, 4) × 4, (0, −1) × 1 | 0 / 0.9375 |
+| 3 | Screen boundary, skewed | Scenario 2 with coordinates swapped in the same order | 0.9375 / 0 |
+| 4 | Adverse Hold mean | Scenario 2 with (−8, 0) in place of (−6, 0) | −0.125 / 0.9375 |
+| 5 | Exact Hold ties | (0, 0) × 4, (0, 2) × 8, (0, −1) × 4 | 0 / 0.75 |
+| 6 | Small gains, balanced | (0, 0) × 4, (2, 0) × 5, (−2, 0) × 1, (0, 2) × 5, (0, −2) × 1 | 0.5 / 0.5 |
+| 7 | Small gains, heterogeneous | (0, 0) × 4, (1, 0) × 4, (8, 0) × 1, (−4, 0) × 1, (0, 1) × 4, (0, 8) × 1, (0, −4) × 1 | 0.5 / 0.5 |
+| 8 | Unequal gains | (0, 0) × 4, (4, 0) × 2, (−4, 0) × 1, (0, 4) × 8, (0, −4) × 1 | 0.25 / 1.75 |
+| 9 | Larger gains, mixed actions | (0, 0) × 4, (4, 0) × 3, (0, 4) × 3, (2, 2) × 4, (−2, 0) × 1, (0, −2) × 1 | 1.125 / 1.125 |
+
+The 0.5 VP pair is an illustrative small gain for comparing mixtures. The
+unequal case puts one contrast below it. The scenarios assume complete
+cohorts and do not estimate admission, completion, or independence in a real
+population. No outcomes, fixture recipes, or native continuations are input.
+
+Use the frozen 0.95 Student t quantiles for 7, 11, 15, 23, 31, and 47 degrees
+of freedom. Apply the strict joint rule above and count undefined contrasts
+separately. An incomplete cohort cannot meet the criterion. For each cell
+report the seed, population means, both marginal rejection and undefined
+counts, and the joint count, rate and two-sided 95% Wilson interval over the
+Monte Carlo replicates. Also report the first replicate's two mean estimates
+and marginal one-sided 95% lower bounds where defined to illustrate the
+per-cohort statistic. This example is selected by fixed replicate index.
+Label scenarios 1–5 as joint false-positive estimates and 6–9 as joint
+detection under the stated assumptions. Report every cell. Use the intervals
+as pointwise measures of simulation precision. Interpret null calibration
+and detection across assumptions before considering any family count.
+
+```sh
+uv run --no-sync python -B -m scripts.stage4_confirmatory_calibration
+uv run --no-sync pytest -q --no-cov -p no:cacheprovider scripts/stage4_confirmatory_calibration_checks.py
+```
+
+
 #### First live preflight
 
 The first recipe in source page order is
