@@ -668,6 +668,7 @@ def _validate_source_state_policy(
     supported_preserve_sources = frozenset(
         {
             "catalog_selected_target_effect",
+            "catalog_fight_start_engaged_enemy_battle_shock",
             "command_phase_start_battle_shock",
             "desperate_escape_battle_shock",
             "forced_desperate_escape_battle_shock",

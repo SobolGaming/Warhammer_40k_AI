@@ -605,6 +605,18 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         if successors[name]["before"] != digest:
             raise SystemExit("Gameplay movement budget source preimage differs: " + name)
         return
+    from scripts.horrifying_beauty_test_admission import horrifying_beauty_admission
+
+    if name in {
+        "src/warhammer40k_core/engine/battle_shock_event_authority.py",
+        "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py",
+        "src/warhammer40k_core/engine/battle_shock_source_family_authority.py",
+        "src/warhammer40k_core/engine/catalog_contextual_status_consumption.py",
+        "src/warhammer40k_core/engine/phases/fight.py",
+    }:
+        admission = horrifying_beauty_admission(root)
+        if admission is not None and admission.sources.get(name) == digest:
+            return
     _checked_bytes(root, name, digest)
 
 

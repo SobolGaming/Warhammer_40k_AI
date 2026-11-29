@@ -531,7 +531,22 @@ def _validate_loaded_modifier_applications(
         for binding in bindings
         if binding.modifier_handler is not None and binding.modifier_source_effect_evidence
     )
+    from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import (
+        CONSUMER_ID as fight_start_consumer_id,
+    )
+    from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import (
+        SOURCE_KIND as fight_start_source_kind,
+    )
+
     source_kind = request_base.get("source_kind")
+    # This modifier is authenticated against the triggering RuleIR occurrence by
+    # validate_battle_shock_runtime_source_family_authority.
+    if source_kind == fight_start_source_kind:
+        applications = tuple(
+            application
+            for application in applications
+            if application.hook_id != fight_start_consumer_id
+        )
     if source_kind != "stratagem_battle_shock" and any(
         application.hook_id not in binding_hook_ids for application in applications
     ):

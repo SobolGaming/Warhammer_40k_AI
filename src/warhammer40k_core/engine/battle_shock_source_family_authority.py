@@ -5,11 +5,15 @@ from typing import TYPE_CHECKING, cast
 from warhammer40k_core.engine.battle_shock import (
     BattleShockResult,
     BattleShockTestReason,
+    BattleShockTestRequest,
 )
 from warhammer40k_core.engine.battle_shock_hooks import BattleShockModifierApplication
 from warhammer40k_core.engine.battle_shock_resolution_authority import (
     BattleShockResolutionAuthority,
     PendingBattleShockRerollAuthority,
+)
+from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import (
+    SOURCE_KIND as _FIGHT_START_SOURCE,
 )
 from warhammer40k_core.engine.command_battle_shock_candidates import (
     CommandBattleShockCandidate,
@@ -238,6 +242,11 @@ def validate_battle_shock_source_family_authority(
             certified_fall_back=certified_fall_back,
         )
         return
+    if source_kind == _FIGHT_START_SOURCE:
+        from warhammer40k_core.engine.catalog_fight_start_battle_shock import validate_occurrence
+
+        validate_occurrence(prior_events, result.request, request_base)
+        return
     raise GameLifecycleError("Battle-shock result source kind is unsupported.")
 
 
@@ -258,6 +267,7 @@ def validate_pending_battle_shock_source_family_authority(
         _COMMAND_SOURCE: ("battle_shock_test_resolved",),
         _COMMAND_START_SOURCE: ("battle_shock_test_resolved",),
         _STRATAGEM_SOURCE: ("battle_shock_test_resolved",),
+        _FIGHT_START_SOURCE: ("battle_shock_test_resolved",),
         _CATALOG_SELECTED_SOURCE: (
             "battle_shock_test_resolved",
             "catalog_selected_target_battle_shock_resolved",
@@ -321,6 +331,20 @@ def validate_pending_battle_shock_source_family_authority(
         )
         if authority.additional_modifier_applications != source.additional_modifier_applications:
             raise GameLifecycleError("Pending Stratagem Battle-shock applications drifted.")
+        return
+    if source_kind == _FIGHT_START_SOURCE:
+        _validate_fight_start_source(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            request_event_index=request_event_index,
+            request=request,
+            base=base,
+            phase_start_ids=authority.phase_start_battle_shocked_unit_ids,
+            active_player_id=authority.active_player_id,
+            applications=authority.additional_modifier_applications,
+            runtime_content_bundle=runtime_content_bundle,
+        )
         return
     if authority.additional_modifier_applications:
         raise GameLifecycleError("Pending Battle-shock has unsupported source applications.")
@@ -395,6 +419,26 @@ def validate_battle_shock_runtime_source_family_authority(
     """Rebind a completed source occurrence to exact loaded, event-bound authority."""
     source_kind = authority.base_payload.get("source_kind")
     result = authority.result
+    if source_kind == _FIGHT_START_SOURCE:
+        from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import CONSUMER_ID
+
+        _validate_fight_start_source(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            request_event_index=authority.request_event_index,
+            request=result.request,
+            base=authority.base_payload,
+            phase_start_ids=authority.phase_start_battle_shocked_unit_ids,
+            active_player_id=historical.active_player_id,
+            applications=tuple(
+                application
+                for application in modifier_applications
+                if application.hook_id == CONSUMER_ID
+            ),
+            runtime_content_bundle=runtime_content_bundle,
+        )
+        return
     if source_kind == _STRATAGEM_SOURCE:
         from warhammer40k_core.engine.battle_shock_stratagem_authority import (
             validate_stratagem_battle_shock_source_authority,
@@ -498,6 +542,53 @@ def validate_battle_shock_runtime_source_family_authority(
             request=result.request,
             base=authority.base_payload,
         )
+
+
+def _validate_fight_start_source(
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    request_event_index: int,
+    request: BattleShockTestRequest,
+    base: dict[str, JsonValue],
+    phase_start_ids: tuple[str, ...],
+    active_player_id: str,
+    applications: tuple[BattleShockModifierApplication, ...],
+    runtime_content_bundle: RuntimeContentBundle,
+) -> None:
+    from warhammer40k_core.engine.battle_shock_historical_authority import (
+        historical_battle_shock_authority_context,
+    )
+    from warhammer40k_core.engine.catalog_fight_start_battle_shock import (
+        TARGETS_EVENT,
+        validate_loaded_rule,
+        validate_occurrence,
+    )
+    from warhammer40k_core.engine.phase import BattlePhase
+
+    prior_events = event_records[:request_event_index]
+    batch = validate_occurrence(prior_events, request, base)
+    batch_index = next(
+        i
+        for i, event in enumerate(prior_events)
+        if event.event_type == TARGETS_EVENT and event.payload == batch
+    )
+    historical = historical_battle_shock_authority_context(
+        state=state,
+        event_records=event_records,
+        decision_records=decision_records,
+        boundary_event_index=batch_index,
+        request=request,
+        active_player_id=active_player_id,
+        phase=BattlePhase.FIGHT,
+        phase_start_battle_shocked_unit_ids=phase_start_ids,
+        historical_effect_sources=runtime_content_bundle,
+    )
+    if applications != validate_loaded_rule(
+        batch, request, historical, runtime_content_bundle.ability_indexes_by_player_id
+    ):
+        raise GameLifecycleError("Fight-start Battle-shock source modifiers drifted.")
 
 
 def _validate_completed_command_start_source(

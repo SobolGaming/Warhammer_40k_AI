@@ -4993,16 +4993,20 @@ def _chaos_daemons_slaanesh_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
             datasheet="Daemonettes",
             datasheet_id="000001142",
             source_basis="PDF pages 106-107; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
+            ir_coverage=_CHAOS_DAEMONS_PROVISIONAL_NATIVE_STATUS,
             supported_semantics=(
-                "Deep Strike, Fights First, The Shadow of Chaos, Daemonic Icon Leadership, "
-                "and Instrument of Chaos charge modifier semantics are structured paths."
+                "A focused Charge-to-Fight fixture exercises Horrifying Beauty on either turn. "
+                "Each distinct engaged enemy takes one Battle-shock test, with -1 to the roll "
+                "only below half strength."
             ),
             semantics_needed=(
-                "Horrifying Beauty fight-start Battle-shock test with below-half-strength "
-                "Leadership modifier."
+                "Stock roster, geometry, wargear, and the remaining abilities require "
+                "separate playability evidence."
             ),
-            catalog_blockers="No known catalog blocker.",
+            catalog_blockers=(
+                "The fixture supplies unverified test-only heights and the official "
+                "ability descriptor. Stock admission remains pending."
+            ),
         ),
         DatasheetGroupReviewRow(
             datasheet="Fiends",

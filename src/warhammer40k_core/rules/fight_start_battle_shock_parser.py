@@ -1,0 +1,70 @@
+"""Compile a mandatory test for all enemies engaged with a source ability."""
+
+from __future__ import annotations
+
+import re
+
+from warhammer40k_core.rules.parsed_tokens import TextSpan
+from warhammer40k_core.rules.rule_ir import (
+    RuleClause,
+    RuleEffectKind,
+    RuleEffectSpec,
+    RuleTargetKind,
+    RuleTargetSpec,
+    RuleTrigger,
+    RuleTriggerKind,
+    parameters_from_pairs,
+)
+
+FIGHT_START_BATTLE_SHOCK_TEMPLATE = "phase17c:fight-start-engaged-enemy-battle-shock"
+FIGHT_START_BATTLE_SHOCK_TRIGGER = (("edge", "start"), ("phase", "fight"))
+FIGHT_START_BATTLE_SHOCK_TARGET = (
+    ("scope", "each_enemy_unit"),
+    ("range", "engagement_range"),
+    ("anchor", "one_or_more_friendly_units_with_ability"),
+)
+_RULE = re.compile(
+    r"At the start of the Fight phase, each enemy unit within Engagement Range "
+    r"of one or more units from your army with this ability must take a Battle-shock test"
+    r"(?P<penalty>, subtracting 1 from the result if that enemy unit is Below Half-strength)?\.",
+    re.IGNORECASE,
+)
+
+
+def compile_fight_start_engaged_enemy_battle_shock(
+    *, source_id: str, normalized_text: str
+) -> tuple[RuleClause, ...] | None:
+    match = _RULE.fullmatch(normalized_text)
+    if match is None:
+        return None
+    span = TextSpan(text=normalized_text, start=0, end=len(normalized_text))
+    return (
+        RuleClause(
+            clause_id=f"{source_id}:clause:001",
+            template_id=FIGHT_START_BATTLE_SHOCK_TEMPLATE,
+            source_span=span,
+            trigger=RuleTrigger(
+                kind=RuleTriggerKind.TIMING_WINDOW,
+                source_span=span,
+                parameters=parameters_from_pairs(FIGHT_START_BATTLE_SHOCK_TRIGGER),
+            ),
+            target=RuleTargetSpec(
+                kind=RuleTargetKind.ENEMY_UNIT,
+                source_span=span,
+                parameters=parameters_from_pairs(FIGHT_START_BATTLE_SHOCK_TARGET),
+            ),
+            effects=(
+                RuleEffectSpec(
+                    kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
+                    source_span=span,
+                    parameters=parameters_from_pairs(
+                        (
+                            ("rules_context", "battle_shock"),
+                            ("status", "force_battle_shock_test"),
+                            ("below_half_strength_roll_delta", -1 if match["penalty"] else 0),
+                        )
+                    ),
+                ),
+            ),
+        ),
+    )

@@ -500,6 +500,7 @@ class FightPhaseHandler:
                 ruleset_descriptor=self.ruleset_descriptor,
                 army_catalog=self.army_catalog,
                 runtime_modifier_registry=self.runtime_modifier_registry,
+                battle_shock_hooks=self.catalog_selected_target_battle_shock_runtime.battle_shock_hooks,
             )
             if phase_start_status is not None:
                 return phase_start_status

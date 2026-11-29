@@ -53,6 +53,9 @@ class FightPhaseStartRequestContext:
         default_factory=RuntimeModifierRegistry.empty
     )
     authoritative_request_id: str | None = None
+    battle_shock_hooks: BattleShockHookRegistry = field(
+        default_factory=BattleShockHookRegistry.empty
+    )
 
     def issue_request_id(self) -> str:
         return (
@@ -259,6 +262,7 @@ def request_fight_phase_start_rule_if_available(
     ruleset_descriptor: RulesetDescriptor | None = None,
     army_catalog: ArmyCatalog | None = None,
     runtime_modifier_registry: RuntimeModifierRegistry | None = None,
+    battle_shock_hooks: BattleShockHookRegistry | None = None,
 ) -> LifecycleStatus | None:
     request = registry.next_request_for(
         FightPhaseStartRequestContext(
@@ -266,6 +270,11 @@ def request_fight_phase_start_rule_if_available(
             decisions=decisions,
             ruleset_descriptor=ruleset_descriptor,
             army_catalog=army_catalog,
+            battle_shock_hooks=(
+                BattleShockHookRegistry.empty()
+                if battle_shock_hooks is None
+                else battle_shock_hooks
+            ),
             runtime_modifier_registry=(
                 RuntimeModifierRegistry.empty()
                 if runtime_modifier_registry is None

@@ -1,0 +1,67 @@
+{
+  "base": "3709156d3d80b7f1b0dbea80a34dcf235305a4a7",
+  "base_manifest": {
+    "fingerprint": "0a1e24d084caefe6cd9d5488315bf9c2181bc67fbba088ac28323090df446a93",
+    "sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875"
+  },
+  "manifest": {
+    "fingerprint": "d03baf076faa9a681b95f8012a8e92aa5b7736699a1004481017c09e654ab46d",
+    "sha256": "b3addb473f29f3cbeba3321dae145d70cc28bb5511fff40c15dd4193410de9f4"
+  },
+  "schema": "finite-horrifying-beauty-fight-start-v1",
+  "sources": {
+    "warhammer40k_core/engine/battle_shock_event_authority.py": {
+      "byte_length": 45971,
+      "path": "warhammer40k_core/engine/battle_shock_event_authority.py",
+      "sha256": "fcafc67f3d7a0253b811850b52636f9e4908213e26e523374505270a38c1579c"
+    },
+    "warhammer40k_core/engine/battle_shock_lifecycle_authority.py": {
+      "byte_length": 11101,
+      "path": "warhammer40k_core/engine/battle_shock_lifecycle_authority.py",
+      "sha256": "7cf972e7f35c03659987b4eeed46353e2482e2f0519b168853a9b0a0eaf844b5"
+    },
+    "warhammer40k_core/engine/battle_shock_resolution_authority.py": {
+      "byte_length": 31417,
+      "path": "warhammer40k_core/engine/battle_shock_resolution_authority.py",
+      "sha256": "efc919d27f877d4d5a805a901b7dd023706a63732942c9db8df31d31a797f726"
+    },
+    "warhammer40k_core/engine/battle_shock_source_family_authority.py": {
+      "byte_length": 56234,
+      "path": "warhammer40k_core/engine/battle_shock_source_family_authority.py",
+      "sha256": "74f852b834a1ba310251bc7b2dec95ae7454ec99348160edd1dabe2ced9c22d8"
+    },
+    "warhammer40k_core/engine/catalog_contextual_status_consumption.py": {
+      "byte_length": 16190,
+      "path": "warhammer40k_core/engine/catalog_contextual_status_consumption.py",
+      "sha256": "80da4d0a22190839b6f7ad381eecc9fb69b74778ca7d6aa36568bfb4dbb16159"
+    },
+    "warhammer40k_core/engine/catalog_fight_start_battle_shock.py": null,
+    "warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": null,
+    "warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py": {
+      "byte_length": 8921,
+      "path": "warhammer40k_core/engine/faction_content/catalog_runtime_hooks.py",
+      "sha256": "11aa847d30fa4579d658c88f0872719a727d7bce63c005b1359d8fb30cc71daf"
+    },
+    "warhammer40k_core/engine/fight_phase_start_hooks.py": {
+      "byte_length": 19135,
+      "path": "warhammer40k_core/engine/fight_phase_start_hooks.py",
+      "sha256": "0a8ae67390286c434bd0e601439632ac98b62215ac9fb97455a6e372dcb6510c"
+    },
+    "warhammer40k_core/engine/phases/fight.py": {
+      "byte_length": 139592,
+      "path": "warhammer40k_core/engine/phases/fight.py",
+      "sha256": "45a3a1143366cbebb27e629e069c65890dd7eb8d2413f6cab7a9ed292bf08fcd"
+    },
+    "warhammer40k_core/rules/fight_start_battle_shock_parser.py": null,
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/daemonettes-horrifying-beauty.json": null,
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/daemonettes_horrifying_beauty.py": null
+  },
+  "tests": {
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": {
+      "blob_sha1": "5707211391cba4b4c33adc6fe9bf78dd0b125038",
+      "bytes": 9674,
+      "mode": "100644",
+      "sha256": "a3bd4c9545744d5e378a2e45c75fdb5bcea8e273a4f511aae53941958dbd1369"
+    }
+  }
+}

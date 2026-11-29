@@ -50,6 +50,25 @@ def apply_global_reroll_if_applicable(
         if resolves_reaction_frame:
             reaction_queue.resolve_reaction(result=result, decisions=decisions)
         return advance_until_decision_or_terminal()
+    from warhammer40k_core.engine.battle_shock_resolution import (
+        BattleShockPassedStatePolicy,
+        apply_battle_shock_reroll_resolution_decision,
+        is_battle_shock_reroll_request,
+    )
+    from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import SOURCE_KIND
+
+    if is_battle_shock_reroll_request(request, source_kind=SOURCE_KIND):
+        resolution = apply_battle_shock_reroll_resolution_decision(
+            state=state,
+            decisions=decisions,
+            result=result,
+            battle_shock_hooks=runtime_content_bundle.battle_shock_hook_registry,
+            expected_source_kind=SOURCE_KIND,
+            expected_passed_state_policy=BattleShockPassedStatePolicy.PRESERVE,
+        )
+        if resolution.pending_status is not None:
+            return resolution.pending_status
+        return advance_until_decision_or_terminal()
     if not is_stratagem_battle_shock_reroll_request(request):
         return None
     if decisions.queue.pending_requests:
