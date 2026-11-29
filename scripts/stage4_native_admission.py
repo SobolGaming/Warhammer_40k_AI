@@ -11,7 +11,10 @@ from scripts import stage4_benchmark_entry as bench
 from scripts import stage4_layout_intake as intake
 from scripts import stage4_split_objective as split
 from scripts.stage4_tactical_features import _linked_objectives, _model_geometry
-from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.adapters.local_session import (
+    LocalGameSession,
+    LocalGameSessionPersistenceError,
+)
 from warhammer40k_core.adapters.setup_smoke import (
     _unit_selection,
     canonical_setup_prebattle_smoke_config,
@@ -40,6 +43,22 @@ S, E, B = "army-alpha:screen", "army-alpha:ally", "army-beta:opponent"
 UNITS = (S, E, B)
 A2 = (2, bench.A, "movement")
 CHILD = "submit_movement_proposal"
+
+
+class AdmissionIntegrityGap(intake.IntakeGap):
+    """The supervisor must block the batch rather than replace this seed."""
+
+
+def _require_integrity(condition: bool, reason: str) -> None:
+    if not condition:
+        raise AdmissionIntegrityGap(reason)
+
+
+def _strict_checkpoint(session: LocalGameSession) -> Row:
+    try:
+        return bench.strict_checkpoint(session)
+    except intake.NATIVE_PREFLIGHT_ERRORS as exc:
+        raise AdmissionIntegrityGap("checkpoint_integrity_failed") from exc
 
 
 def make_config(row: Row, game: Row, seed: str, setup: MissionSetup) -> GameConfig:
@@ -140,13 +159,12 @@ def _submit(
     )
     need(
         status.status_kind
-        in {LifecycleStatusKind.ADVANCED, LifecycleStatusKind.WAITING_FOR_DECISION}
-        and (
-            session.decision_record_count() == before + 1
-            if immediate
-            else session.decision_record_count() > before
-        ),
+        in {LifecycleStatusKind.ADVANCED, LifecycleStatusKind.WAITING_FOR_DECISION},
         "immediate_submission_rejected" if immediate else "prefix_submission_rejected",
+    )
+    after = session.decision_record_count()
+    _require_integrity(
+        after == before + 1 if immediate else after > before, "decision_record_integrity_failed"
     )
     if not immediate and status.status_kind is LifecycleStatusKind.ADVANCED:
         status = session.advance_until_decision_or_terminal()
@@ -321,7 +339,7 @@ def _verify_origin(session: LocalGameSession, context: PlayerDecisionContext, ro
                 contributors.append((entity["rules_unit_instance_id"], model_id, shown["final"]))
     expected = [E] if origin["type"] == "held" else [E, B] if origin["type"] == "contested" else []
     need({unit for unit, _, _ in contributors} == set(expected), "wrong_origin_contributors")
-    need(visible_poses == expected_poses, "origin_pose_drift")
+    _require_integrity(visible_poses == expected_poses, "origin_pose_drift")
     return {**origin, "positive_contacts": sorted(contributors), "visible_poses": visible_poses}
 
 
@@ -346,7 +364,7 @@ def _edge_forks(
     _, start = _pose(context, S)
     for arm, token in (("hold", bench.HOLD), ("screen", bench.NORMAL)):
         branch = LocalGameSession.from_persistence_payload(origin)
-        need(
+        _require_integrity(
             branch.to_persistence_payload() == origin and bench.actor(branch) == context,
             "fork_origin_mismatch",
         )
@@ -366,17 +384,17 @@ def _edge_forks(
             _submit(branch, child, action, immediate=True)
             submissions += 1
         after = bench.actor(branch)
-        need(
+        _require_integrity(
             split.coordinates(after) == (*A2, "select_movement_unit")
             and after.route.actor_id == bench.A,
             "immediate_stop_boundary",
         )
         _, end = _pose(after, S)
         expected = start if arm == "hold" else Pose.at(*row["a2_screen"], 0, start.facing.degrees)
-        need(end == expected, "immediate_pose_mismatch")
-        checkpoint = bench.strict_checkpoint(branch)
+        _require_integrity(end == expected, "immediate_pose_mismatch")
+        checkpoint = _strict_checkpoint(branch)
         # Compare opaque ledgers inside authenticated snapshots. Never export their contents.
-        need(
+        _require_integrity(
             checkpoint["lifecycle"]["state"]["victory_point_ledgers"]
             == origin["lifecycle"]["state"]["victory_point_ledgers"],
             "immediate_scoring_drift",
@@ -388,7 +406,7 @@ def _edge_forks(
             "witness_sha256": witness_sha256,
             "verified_stop": [*A2, "select_movement_unit"],
         }
-    need(session.to_persistence_payload() == origin, "parent_isolation")
+    _require_integrity(session.to_persistence_payload() == origin, "parent_isolation")
 
 
 def run_seed(
@@ -402,13 +420,13 @@ def run_seed(
     on_origin: Callable[[Row], None] | None = None,
 ) -> Row:
     """Return a small receipt. The session and sealed state never leave this function."""
+    _require_integrity(payload_digest(config.to_payload()) == config_sha256, "config_digest_drift")
     proof: Row = {"config_sha256": config_sha256, "prefix_submissions": 0}
     try:
-        need(payload_digest(config.to_payload()) == config_sha256, "config_digest_drift")
         session = _origin(config, row, game, caps["prefix_submissions_per_seed"], proof)
         context = bench.actor(session)
-        checkpoint = bench.strict_checkpoint(session)
-        need(checkpoint["rng_state"]["seed"] == seed, "private_seed_drift")
+        checkpoint = _strict_checkpoint(session)
+        _require_integrity(checkpoint["rng_state"]["seed"] == seed, "private_seed_drift")
         proof["origin_commitments"] = _commitments(checkpoint)
         proof["origin_request_id"] = context.request["request_id"]
         if on_origin is not None:
@@ -418,6 +436,10 @@ def run_seed(
         _edge_forks(
             session, checkpoint, context, row, caps["immediate_submissions_per_fork"], proof["arms"]
         )
+    except AdmissionIntegrityGap:
+        raise
+    except LocalGameSessionPersistenceError as exc:
+        raise AdmissionIntegrityGap("checkpoint_integrity_failed") from exc
     except intake.IntakeGap as exc:
         return {**proof, "status": "ineligible", "reason": exc.code}
     except intake.NATIVE_PREFLIGHT_ERRORS as exc:

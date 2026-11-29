@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -120,6 +123,132 @@ def test_supervisor_stops_after_first_contested_seed_failure(monkeypatch) -> Non
     assert result["review_receipts"][-1]["seeds"][1]["status"] == "not_attempted"
 
 
+AUDIT_PIN = "a" * 64
+
+
+def _worker_ready(page: int, seed: int) -> driver.Row:
+    return {
+        "page": page,
+        "seed_index": seed,
+        "status": "worker_prepared",
+        "audit_sha256": AUDIT_PIN,
+    }
+
+
+def _jsonl(*rows: driver.Row) -> bytes:
+    return b"".join(json.dumps(row).encode() + b"\n" for row in rows)
+
+
+def _synthetic_worker_result(page: int, seed: int) -> bytes:
+    ready = _worker_ready(page, seed)
+    binding = {"page": page, "seed_index": seed}
+    seals = {
+        key: sha256(f"{page}/{seed}/{key}".encode()).hexdigest()
+        for key in ("checkpoint_sha256", "event_prefix_sha256", "decision_prefix_sha256")
+    }
+    origin = {**binding, "status": "origin_verified", "origin_commitments": seals}
+    final = {**origin, "status": "eligible", "arms": {"hold": {}, "screen": {}}}
+    return _jsonl(ready, origin, final)
+
+
+@pytest.mark.parametrize(
+    ("failure", "reason", "status"),
+    [
+        ("silent", "worker_exit_without_verified_receipt", "admission_blocked"),
+        ("archival", "archival_file_digest_drift", "admission_blocked"),
+        ("integrity", "checkpoint_integrity_failed", "admission_blocked"),
+        ("authorization", "worker_plan_or_seed_drift", "admission_blocked"),
+        ("native", None, "provisional_cohort"),
+    ],
+)
+def test_worker_failure_cannot_silently_substitute_held_reserve(
+    monkeypatch, capsys, failure: str, reason: str | None, status: str
+) -> None:
+    rows, _ = _cohort_inputs()
+    catalog = lineage.Catalog(lineage.warhammer_event_companion_2026_07_mission_pack())
+    manifest = {"candidates": rows, "caps": {"admission_wall_seconds_per_seed": 180}}
+    prepared = driver.Prepared(
+        lineage.Audit(manifest, catalog, frozenset()), {}, {"audit_sha256": AUDIT_PIN}
+    )
+    calls = []
+    selected = []
+    real_select = driver.select_cohort
+
+    def select(*args):
+        selected.append(True)
+        return real_select(*args)
+
+    def worker(cmd, *, cwd, capture_output, check, timeout):
+        assert timeout == 180
+        page = int(cmd[cmd.index("--page") + 1])
+        seed = int(cmd[cmd.index("--seed-index") + 1])
+        calls.append((page, seed))
+        if (page, seed) != (1, 2):
+            return subprocess.CompletedProcess(cmd, 0, _synthetic_worker_result(page, seed), b"")
+        ready = _worker_ready(page, seed)
+        binding = {"page": page, "seed_index": seed}
+        if failure == "silent":
+            return subprocess.CompletedProcess(cmd, 2, b"", b"")
+        if failure == "native":
+            final = {**binding, "status": "ineligible", "reason": "prefix_submission_rejected"}
+            return subprocess.CompletedProcess(cmd, 0, _jsonl(ready, final), b"")
+        blocked = {**binding, "status": "admission_blocked", "reason": reason}
+        output = _jsonl(ready, blocked) if failure == "integrity" else _jsonl(blocked)
+        return subprocess.CompletedProcess(cmd, 2, output, b"")
+
+    monkeypatch.setattr(driver, "prepare", lambda _: prepared)
+    monkeypatch.setattr(driver, "select_cohort", select)
+    monkeypatch.setattr(driver.subprocess, "run", worker)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["preflight", "run-local", "--archive-dir", ".", "--audit-sha256", AUDIT_PIN],
+    )
+    code = driver.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == status
+    if failure == "native":
+        assert code == 0
+        assert result["cohort_pages"] == [2, 3, 4, 5, 22]
+        assert selected == [True]
+    else:
+        assert code == 2
+        assert result["reason"] == reason
+        assert result["cohort_pages"] is None
+        assert calls == [(1, 1), (1, 2)]
+        assert not selected
+
+
+def test_child_reports_archival_preparation_drift(monkeypatch, capsys) -> None:
+    def drift(_):
+        raise native.intake.IntakeGap("archival_file_digest_drift")
+
+    monkeypatch.setattr(driver, "prepare", drift)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["preflight", "_seed", "--archive-dir", ".", "--page", "1", "--seed-index", "2"],
+    )
+    assert driver.main() == 2
+    assert json.loads(capsys.readouterr().out) == {
+        "status": "admission_blocked",
+        "reason": "archival_file_digest_drift",
+        "page": 1,
+        "seed_index": 2,
+    }
+
+
+def test_worker_required_valid_handshake_and_clean_exit() -> None:
+    with pytest.raises(native.intake.IntakeGap, match="worker_preparation_wall_cap"):
+        driver._read_worker(b"", 1, 1, AUDIT_PIN, returncode=None)
+    with pytest.raises(native.intake.IntakeGap, match="worker_preparation_pin_drift"):
+        driver._read_worker(_jsonl(_worker_ready(1, 1)), 1, 1, "b" * 64, returncode=None)
+    with pytest.raises(native.intake.IntakeGap, match="worker_exit_without_verified_receipt"):
+        driver._read_worker(_synthetic_worker_result(1, 1), 1, 1, AUDIT_PIN, returncode=1)
+    with pytest.raises(native.intake.IntakeGap, match="worker_receipt_invalid"):
+        driver._read_worker(b"not-json\n", 1, 1, AUDIT_PIN, returncode=2)
+
+
 def test_timeout_retains_verified_origin_without_claiming_success() -> None:
     record = {
         "page": 1,
@@ -131,8 +260,8 @@ def test_timeout_retains_verified_origin_without_claiming_success() -> None:
             "decision_prefix_sha256": "c" * 64,
         },
     }
-    partial = json.dumps(record).encode() + b'\n{"partial'
-    assert driver._read_worker(partial, 1, 1, "seed_wall_cap") == {
+    partial = _jsonl(_worker_ready(1, 1), record) + b'{"partial'
+    assert driver._read_worker(partial, 1, 1, AUDIT_PIN, returncode=None) == {
         **record,
         "status": "ineligible",
         "reason": "seed_wall_cap",

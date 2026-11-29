@@ -14,7 +14,10 @@ from pathlib import Path
 from scripts import stage4_native_admission as native
 from scripts import stage4_native_lineage as lineage
 from warhammer40k_core.ai.player_policy import payload_digest
-from warhammer40k_core.build_identity import verified_engine_build_identity
+from warhammer40k_core.build_identity import (
+    EngineBuildIdentityError,
+    verified_engine_build_identity,
+)
 from warhammer40k_core.engine.game_state import GameConfig
 
 Row = lineage.Row
@@ -124,6 +127,7 @@ def _seed_worker(prepared: Prepared, page: int, seed_index: int, audit_sha256: s
     manifest = prepared.inputs.manifest
     row = next(r for r in manifest["candidates"] if r["source_page"] == page)
     progress = {"page": page, "seed_index": seed_index}
+    _emit({**progress, "status": "worker_prepared", "audit_sha256": audit_sha256})
     result = native.run_seed(
         prepared.configs[page, seed_index],
         row,
@@ -136,38 +140,85 @@ def _seed_worker(prepared: Prepared, page: int, seed_index: int, audit_sha256: s
     _emit({**result, **progress})
 
 
-def _read_worker(stdout: bytes, page: int, seed_index: int, failure: str | None) -> Row:
-    result: Row = {"page": page, "seed_index": seed_index}
-    # Split on the record delimiter, discarding any interrupted last line.
-    rows = [json.loads(line) for line in stdout.split(b"\n")[:-1] if line.strip()]
-    need(
-        all(row["page"] == page and row["seed_index"] == seed_index for row in rows),
+def _read_worker(
+    stdout: bytes, page: int, seed_index: int, audit_sha256: str, *, returncode: int | None
+) -> Row:
+    """Treat only a clean native receipt or a post-preparation timeout as seed-local."""
+    binding = {"page": page, "seed_index": seed_index}
+
+    def check(condition: bool, reason: str) -> None:
+        if not condition:
+            raise native.intake.IntakeGap(reason, **binding)
+
+    timed_out = returncode is None
+    lines = stdout.split(b"\n")
+    check(timed_out or lines[-1] == b"", "worker_receipt_truncated")
+    try:
+        rows = [json.loads(line) for line in lines[:-1]]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise native.intake.IntakeGap("worker_receipt_invalid", **binding) from exc
+
+    check(
+        all(
+            isinstance(row, dict)
+            and isinstance(row.get("status"), str)
+            and type(row.get("page")) is int
+            and row["page"] == page
+            and type(row.get("seed_index")) is int
+            and row["seed_index"] == seed_index
+            for row in rows
+        ),
         "worker_receipt_binding",
     )
-    if rows and rows[0]["status"] == "origin_verified":
-        seals = rows.pop(0)["origin_commitments"]
-        need(
-            set(seals) == {"checkpoint_sha256", "event_prefix_sha256", "decision_prefix_sha256"}
+    prepared = bool(rows and rows[0].get("status") == "worker_prepared")
+    if prepared:
+        check(rows.pop(0).get("audit_sha256") == audit_sha256, "worker_preparation_pin_drift")
+
+    origin = {}
+    if prepared and rows and rows[0].get("status") == "origin_verified":
+        seals = rows.pop(0).get("origin_commitments")
+        check(
+            isinstance(seals, dict)
+            and set(seals) == {"checkpoint_sha256", "event_prefix_sha256", "decision_prefix_sha256"}
             and all(map(lineage._hex, seals.values())),
             "worker_origin_commitments_invalid",
         )
-        result["origin_commitments"] = seals
-    if failure is None:
-        need(
-            len(rows) == 1 and rows[0]["status"] in {"eligible", "ineligible"},
-            "worker_final_receipt_missing",
+        origin["origin_commitments"] = seals
+
+    if len(rows) == 1 and rows[0].get("status") == "admission_blocked":
+        reason = rows[0].get("reason")
+        check(
+            (returncode == 2 or timed_out) and isinstance(reason, str) and bool(reason),
+            "worker_blocked_receipt_invalid",
         )
-        need(
-            result.get("origin_commitments") == rows[0].get("origin_commitments"),
+        raise native.intake.IntakeGap(reason, **binding)
+
+    check(returncode in (0, None), "worker_exit_without_verified_receipt")
+    check(prepared, "worker_preparation_wall_cap" if timed_out else "worker_preparation_missing")
+    if rows:
+        check(
+            len(rows) == 1 and rows[0].get("status") in {"eligible", "ineligible"},
+            "worker_final_receipt_invalid",
+        )
+        final = rows[0]
+        check(
+            origin.get("origin_commitments") == final.get("origin_commitments"),
             "worker_origin_receipt_drift",
         )
-        if rows[0]["status"] == "eligible":
-            need(
-                "origin_commitments" in result and set(rows[0]["arms"]) == {"hold", "screen"},
+        if final["status"] == "eligible":
+            arms = final.get("arms")
+            check(
+                bool(origin) and isinstance(arms, dict) and set(arms) == {"hold", "screen"},
                 "worker_eligibility_receipt_invalid",
             )
-        return rows[0]
-    return {**result, "status": "ineligible", "reason": failure}
+        else:
+            reason = final.get("reason")
+            check(isinstance(reason, str) and bool(reason), "worker_ineligibility_reason_missing")
+        if not timed_out:
+            return final
+
+    check(timed_out, "worker_final_receipt_missing")
+    return {**binding, **origin, "status": "ineligible", "reason": "seed_wall_cap"}
 
 
 def _run_worker(prepared: Prepared, directory: Path, page: int, index: int) -> Row:
@@ -192,9 +243,17 @@ def _run_worker(prepared: Prepared, directory: Path, page: int, index: int) -> R
             cmd, cwd=lineage.ROOT, capture_output=True, check=False, timeout=cap
         )
     except subprocess.TimeoutExpired as exc:
-        return _read_worker(exc.stdout or b"", page, index, "seed_wall_cap")
+        return _read_worker(
+            exc.stdout or b"", page, index, prepared.certificate["audit_sha256"], returncode=None
+        )
+    except OSError as exc:
+        raise native.intake.IntakeGap("worker_launch_failed", page=page, seed_index=index) from exc
     return _read_worker(
-        result.stdout, page, index, None if result.returncode == 0 else "worker_failed"
+        result.stdout,
+        page,
+        index,
+        prepared.certificate["audit_sha256"],
+        returncode=result.returncode,
     )
 
 
@@ -238,9 +297,20 @@ def main() -> int:
     parser.add_argument("--seed-index", type=int)
     parser.add_argument("--audit-sha256")
     args = parser.parse_args()
-    directory = args.archive_dir.resolve()
     try:
-        prepared = prepare(directory)
+        try:
+            directory = args.archive_dir.resolve()
+            prepared = prepare(directory)
+        except native.intake.IntakeGap:
+            raise
+        except (
+            OSError,
+            UnicodeDecodeError,
+            json.JSONDecodeError,
+            EngineBuildIdentityError,
+            *native.intake.NATIVE_PREFLIGHT_ERRORS,
+        ) as exc:
+            raise native.intake.IntakeGap("batch_preparation_failed") from exc
         if args.command == "audit":
             _emit({"status": "static_audit_pass", **prepared.certificate})
         elif args.command == "_seed":
@@ -254,8 +324,24 @@ def main() -> int:
             _emit(result)
             return 0 if result["status"] == "provisional_cohort" else 2
     except native.intake.IntakeGap as exc:
-        if args.command != "_seed":
-            _emit({"status": "admission_blocked", "reason": exc.code, **exc.details})
+        if args.command == "_seed":
+            _emit(
+                {
+                    "status": "admission_blocked",
+                    "reason": exc.code,
+                    "page": args.page,
+                    "seed_index": args.seed_index,
+                }
+            )
+        else:
+            _emit(
+                {
+                    "status": "admission_blocked",
+                    "reason": exc.code,
+                    "cohort_pages": None,
+                    **exc.details,
+                }
+            )
         return 2
     return 0
 

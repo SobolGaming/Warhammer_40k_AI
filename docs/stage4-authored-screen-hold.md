@@ -164,10 +164,15 @@ this driver.
    endpoints and their replays. Stop each fork at the resolved S action,
    before other activations and any post-choice scoring window.
 
-Treat missing or hidden evidence, a wrong actor or phase, an unexpected
-mandatory request, cap expiry, an invalid path, and a replay or identity
-mismatch as typed ineligibility. The solved geometry and route lengths
-are static design evidence. The manifest expects E to reach the target
+Treat missing or hidden eligibility evidence, a wrong prefix actor or phase,
+an unexpected mandatory request, and a native rule rejection as typed seed
+ineligibility. Preparation, authorization, checkpoint, replay and isolation
+integrity failures block the entire batch before cohort selection. The
+supervisor accepts a seed-local wall timeout only after the worker reports
+preparation bound to the reviewed audit hash. Unknown worker failures and
+unverified worker output block the batch. Only genuine seed ineligibility
+can advance a reserve. The solved geometry and route lengths are static
+design evidence. The manifest expects E to reach the target
 in A1 on each held row and S to take a separate route off that target.
 Native legality remains to be demonstrated. Keep any automatically
 produced prefix VP opaque inside sealed persistence and replay comparison.
@@ -227,6 +232,6 @@ The opt-in checks use synthetic inputs and one page 9 noncandidate game.
 The future authorized command is `run-local --archive-dir <archive-dir>
 --audit-sha256 <reviewed-audit-sha256>` on the same driver module.
 The supervisor isolates each seed in its own process, applies the per-seed
-wall cap, and emits an admission-only receipt or an intake shortfall.
+wall cap, and emits an admission receipt, an intake shortfall, or a batch block.
 The command is gated by the reviewed audit hash. A provisional cohort
 receipt is available for review before any later study lock.
