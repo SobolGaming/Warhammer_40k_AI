@@ -1,6 +1,7 @@
 {
   "artifact_schema": "core-v2-faction-pack-rule-ir-shard-v1",
   "datasheet_faction_ids": {
+    "000001127": "chaos-daemons",
     "000001134": "chaos-daemons",
     "000001148": "chaos-daemons",
     "000001149": "chaos-daemons",
@@ -17,7 +18,7 @@
     "source_snapshot_sha256": "f99c8ac2d4dcfcaf809689d1dac6dc277fa74f0e52efb0e0efd5093aef823b32"
   },
   "edition": 11,
-  "package_hash": "f581a578db8d5116923d8962a655301fb78d19c40b313d085822c4b02aebbddb",
+  "package_hash": "51f4a69ed43286d61b0e54f4d9e78ae17daccc944665839c7e1d468db06f09b3",
   "shard_id": "chaos-daemons",
   "source_packages": {
     "gw-11e-chaos-daemons-beasts-of-nurgle-datasheet-2026-07": {
@@ -3935,6 +3936,147 @@
       "source_package_id": "gw-11e-chaos-daemons-datasheet-ir-2026-27",
       "source_snapshot_filename": "Datasheets_abilities.json",
       "source_snapshot_sha256": "45e1eb1fb71438d1e2a9d4d916184083a3e5f397b1e3a2d1c1ff1eb77ddd4a01"
+    },
+    "gw-11e-chaos-daemons-screamers-datasheet-2026-07": {
+      "artifact_schema": "core-v2-chaos-daemons-screamers-rule-ir-v1",
+      "datasheet_id": "000001127",
+      "datasheet_name": "Screamers",
+      "package_hash": "eafa4787d11581689fb7a0a0cff17ee14f13ba20409255a47ecf50438cf12c39",
+      "records": {
+        "000001127:3": {
+          "ability_name": "Slashing Dive",
+          "normalized_text_sha256": "d0b5dda00e4d49419b4d6d06b9d7f723a1ab7e384ed5751b40994b0509c202eb",
+          "rule_ir": {
+            "clauses": [
+              {
+                "clause_id": "phase17k:chaos-daemons:datasheet:000001127:3:clause:001",
+                "conditions": [],
+                "diagnostics": [],
+                "duration": {
+                  "kind": "immediate",
+                  "parameters": [],
+                  "source_span": {
+                    "end": 217,
+                    "start": 125,
+                    "text": "roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound"
+                  }
+                },
+                "effects": [
+                  {
+                    "kind": "inflict_mortal_wounds",
+                    "parameters": [
+                      {
+                        "key": "damage_kind",
+                        "value": "mortal_wounds"
+                      },
+                      {
+                        "key": "mortal_wounds_expression",
+                        "value": "1"
+                      },
+                      {
+                        "key": "roll_count",
+                        "value": 1
+                      },
+                      {
+                        "key": "roll_count_scope",
+                        "value": "each_model_in_this_unit"
+                      },
+                      {
+                        "key": "roll_expression",
+                        "value": "D6"
+                      },
+                      {
+                        "key": "success_threshold",
+                        "value": 4
+                      },
+                      {
+                        "key": "target_scope",
+                        "value": "selected_enemy_unit"
+                      }
+                    ],
+                    "source_span": {
+                      "end": 217,
+                      "start": 125,
+                      "text": "roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound"
+                    }
+                  }
+                ],
+                "source_span": {
+                  "end": 218,
+                  "start": 0,
+                  "text": "In your Movement phase, after this unit ends a Normal move, you can select one enemy unit it moved over during that move and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound."
+                },
+                "target": {
+                  "kind": "enemy_unit",
+                  "parameters": [
+                    {
+                      "key": "predicate",
+                      "value": "moved_over"
+                    }
+                  ],
+                  "source_span": {
+                    "end": 120,
+                    "start": 75,
+                    "text": "one enemy unit it moved over during that move"
+                  }
+                },
+                "template_id": "phase17k:move-crossing-mortal-wounds",
+                "trigger": {
+                  "kind": "timing_window",
+                  "parameters": [
+                    {
+                      "key": "actions",
+                      "value": [
+                        "normal_move"
+                      ]
+                    },
+                    {
+                      "key": "edge",
+                      "value": "after"
+                    },
+                    {
+                      "key": "optional",
+                      "value": true
+                    },
+                    {
+                      "key": "phase",
+                      "value": "movement"
+                    },
+                    {
+                      "key": "subject",
+                      "value": "this_unit"
+                    },
+                    {
+                      "key": "timing_window",
+                      "value": "move_end"
+                    }
+                  ],
+                  "source_span": {
+                    "end": 58,
+                    "start": 0,
+                    "text": "In your Movement phase, after this unit ends a Normal move"
+                  }
+                },
+                "unsupported_reason": null
+              }
+            ],
+            "diagnostics": [],
+            "ir_hash": "e86c5575cc01e457361c8b771e3d076124c1579264ee556a2493133b1a34c6fc",
+            "normalized_text": "In your Movement phase, after this unit ends a Normal move, you can select one enemy unit it moved over during that move and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound.",
+            "parser_version": "manual-source-backed-rule-ir:v1",
+            "rule_id": "phase17k:chaos-daemons:datasheet:000001127:3",
+            "schema_version": "phase17c-rule-ir-v1",
+            "source_id": "gw-11e-chaos-daemons-screamers-datasheet-2026-07:datasheet:000001127:3"
+          }
+        }
+      },
+      "source_package_id": "gw-11e-chaos-daemons-screamers-datasheet-2026-07",
+      "source_page_numbers": [
+        60,
+        61
+      ],
+      "source_pdf_filename": "eng_22-07_warhammer_40,000_faction_pack_chaos_daemons-lycqqrymwe-qogh4b5yly.pdf",
+      "source_pdf_sha256": "818f7ef144691b9eef6b3c5b5d0a39793690af5a958037b7055215e6675e6a2c"
     }
   }
 }

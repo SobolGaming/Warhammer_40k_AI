@@ -663,6 +663,27 @@ def _pending_battle_shock_source_transition(
     return record["retained_runtime_fingerprint"], record["runtime_fingerprint"], sources, raw
 
 
+def move_crossing_receipt(root: Path) -> tuple[dict[str, object], bytes]:
+    path = "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json"
+    _selection_no_links(root, root / path)
+    if not (root / path).exists():
+        return {}, b""
+    raw = _checked_bytes(
+        root, path, "6d4e460f08b1310debb031f317d2c60b25eef1815c5d3ec0b189d52c55004fa8"
+    )
+    return json.loads(raw, object_pairs_hook=_selection_object), raw
+
+
+def move_crossing_source_successors(root: Path) -> tuple[SourceSuccessors, bytes]:
+    record, raw = move_crossing_receipt(root)
+    if not record:
+        return {}, raw
+    successors = cast(SourceSuccessors, record["sources"])
+    for source, change in successors.items():
+        _checked_bytes(root, source, change["after"])
+    return successors, raw
+
+
 def _grotesque_regeneration_test_successor(
     root: Path, *, previous_runtime: str, previous_transition: bytes
 ) -> tuple[str, TestSuccessors, bytes] | None:
@@ -704,8 +725,14 @@ def _grotesque_regeneration_test_successor(
     successors = berzerkers_retained_source_successors(
         root, predecessor_sha256=GROTESQUE_REGENERATION_SHA256, previous_sources=record["sources"]
     )
+    crossing, _ = move_crossing_source_successors(root)
+    crossing = {
+        source: change for source, change in crossing.items() if source in record["sources"]
+    }
+    if successors.keys() & crossing.keys():
+        raise SystemExit("Move-crossing RuleIR successor overlaps Berzerkers sources.")
     for source, digest in record["sources"].items():
-        _retained_source(root, source, digest, successors)
+        _retained_source(root, source, digest, successors | crossing)
     tests = _selection_members({owner: record["test"]["after"]}, root)
     return record["runtime_fingerprint"], tests, raw
 

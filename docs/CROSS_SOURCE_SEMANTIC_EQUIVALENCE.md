@@ -13,13 +13,13 @@ A registered static RuleIR is eligible for this audit when its normalized text e
 | Content kind | Source members | Structured RuleIR |
 | --- | ---: | ---: |
 | `faction_rule` | 28 | 0 |
-| `datasheet_ability` | 2049 | 659 |
+| `datasheet_ability` | 2049 | 660 |
 | `detachment_rule` | 266 | 12 |
 | `enhancement` | 701 | 70 |
 | `stratagem` | 1050 | 82 |
-| **Total** | **4094** | **823** |
+| **Total** | **4094** | **824** |
 
-Equivalent groups: **322**; cross-faction groups: **159**; exact-text-only members: **3160**; source-text-unavailable members: **111**.
+Equivalent groups: **321**; cross-faction groups: **158**; exact-text-only members: **3159**; source-text-unavailable members: **111**.
 
 ## Equivalence Groups
 
@@ -199,7 +199,6 @@ Equivalent groups: **322**; cross-faction groups: **159**; exact-text-only membe
 | `9229c1f6474a` | `datasheet_ability` / `wargear` | `exact_normalized_text` | Astra Militarum — Militarum Tempestus Command Squad — Master Vox (`blocked_structured_semantics`)<br>Astra Militarum — Cadian Command Squad — Master Vox (`blocked_structured_semantics`)<br>Astra Militarum — Krieg Command Squad — Master Vox (`blocked_structured_semantics`)<br>Astra Militarum — Catachan Command Squad — Master Vox (`blocked_structured_semantics`)<br>Astra Militarum — Cadian Command Squad — Master Vox (`blocked_structured_semantics`)<br>Astra Militarum — Catachan Command Squad — Master Vox (`blocked_structured_semantics`)<br>Astra Militarum — Krieg Command Squad — Master Vox (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |
 | `9333da5ab9e8` | `datasheet_ability` / `datasheet` | `exact_normalized_text` | Astra Militarum — Hellhammer — Close-quarters Warfare (`blocked_structured_semantics`)<br>Astra Militarum — Hellhammer — Close-quarters Warfare (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |
 | `940ede7639ff` | `datasheet_ability` / `datasheet` | `exact_normalized_text` | Chaos Daemons — Blue Horrors — Exploding Horrors (`blocked_structured_semantics`)<br>Thousand Sons — Blue Horrors — Exploding Horrors (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |
-| `94f902aa222e` | `datasheet_ability` / `datasheet` | `exact_normalized_text` | Chaos Daemons — Screamers — Slashing Dive (`blocked_structured_semantics`)<br>Thousand Sons — Screamers — Slashing Dive (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |
 | `963dcb5053b5` | `datasheet_ability` / `datasheet` | `exact_normalized_text` | Astra Militarum — Attilan Rough Riders — Horsemasters (`blocked_structured_semantics`)<br>Tyranids — Tyranid Warriors With Ranged Bio-weapons — Adaptable Predators (`blocked_structured_semantics`)<br>Astra Militarum — Attilan Rough Riders — Horsemasters (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |
 | `96f0c2bde3b0` | `datasheet_ability` / `datasheet` | `exact_normalized_text` | Space Marines — Impulsor — Assault Vehicle (`blocked_structured_semantics`)<br>Black Templars — Impulsor — Assault Vehicle (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |
 | `97c52287d4d1` | `datasheet_ability` / `wargear` | `exact_normalized_text` | Aeldari — Dire Avengers — Aspect Shrine Token (`blocked_structured_semantics`)<br>Aeldari — Howling Banshees — Aspect Shrine Token (`blocked_structured_semantics`)<br>Aeldari — Striking Scorpions — Aspect Shrine Token (`blocked_structured_semantics`)<br>Aeldari — Fire Dragons — Aspect Shrine Token (`blocked_structured_semantics`)<br>Aeldari — Swooping Hawks — Aspect Shrine Token (`blocked_structured_semantics`)<br>Aeldari — Warp Spiders — Aspect Shrine Token (`blocked_structured_semantics`)<br>Aeldari — Dark Reapers — Aspect Shrine Token (`blocked_structured_semantics`) | `blocked_structured_semantics` | `none` |

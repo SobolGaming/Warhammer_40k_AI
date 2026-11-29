@@ -4705,10 +4705,13 @@ def _chaos_daemons_tzeentch_review_rows() -> tuple[DatasheetGroupReviewRow, ...]
             datasheet="Screamers",
             datasheet_id="000001127",
             source_basis="PDF pages 60-61; supersedes Wahapedia.",
-            ir_coverage="Unsupported IR",
-            supported_semantics="Deep Strike and The Shadow of Chaos are consumed.",
-            semantics_needed="Slashing Dive moved-over mortal wounds with PathWitness evidence.",
-            catalog_blockers="Representative height remains unreviewed outside this report.",
+            ir_coverage="All consumed",
+            supported_semantics=(
+                "Deep Strike, The Shadow of Chaos, and Slashing Dive are consumed. "
+                "Slashing Dive uses the accepted Normal Move PathWitness."
+            ),
+            semantics_needed="None.",
+            catalog_blockers="Representative height is available in the movement fixture.",
         ),
         DatasheetGroupReviewRow(
             datasheet="The Blue Scribes",

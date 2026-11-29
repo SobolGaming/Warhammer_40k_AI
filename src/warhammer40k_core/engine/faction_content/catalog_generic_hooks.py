@@ -37,6 +37,9 @@ from warhammer40k_core.engine.runtime_modifiers import (
     HitRollModifierBinding,
     WeaponProfileModifierBinding,
 )
+from warhammer40k_core.engine.unit_move_completed_hooks import (
+    unit_move_completed_mortal_wound_binding,
+)
 
 
 def command_start(
@@ -67,6 +70,7 @@ def mortal_wound_feel_no_pain(
     return (
         *core_stratagem_mortal_wound_bindings(),
         desperate_escape_mortal_wound_binding(),
+        unit_move_completed_mortal_wound_binding(),
         *catalog_poisoned_mortal_wound_feel_no_pain_bindings(
             ability_indexes_by_player_id=ability_indexes_by_player_id,
         ),

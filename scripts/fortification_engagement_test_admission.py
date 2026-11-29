@@ -727,6 +727,7 @@ def fortification_test_addition(
     )
     from scripts.engine_numerical_identity_test_admission import (
         _retained_source,  # pyright: ignore[reportPrivateUsage]
+        move_crossing_receipt,
     )
 
     berzerkers_addition = berzerkers_source_test_addition(
@@ -744,11 +745,8 @@ def fortification_test_addition(
             previous_sources=receipt["sources"],
         )
         source_receipt, successor_tests, source_raw = berzerkers_addition
-        current_manifest, current_fingerprint = casualty_policy_runtime(
-            root,
-            retained_manifest=source_receipt["runtime_manifest"]["after"],
-            retained_fingerprint=source_receipt["runtime_fingerprint"]["after"],
-        )
+        current_manifest = source_receipt["runtime_manifest"]["after"]
+        current_fingerprint = source_receipt["runtime_fingerprint"]["after"]
         updated_receipt: FortificationTestReceipt = {
             **receipt,
             "runtime_manifest": {
@@ -762,6 +760,48 @@ def fortification_test_addition(
         }
         receipt = updated_receipt
         raw += b"\0" + source_raw
+    crossing, crossing_raw = move_crossing_receipt(root)
+    if crossing:
+        if berzerkers_addition is None:
+            raise SystemExit("Move-crossing runtime requires the exact Berzerkers predecessor.")
+        manifest_change = cast(dict[str, str], crossing["runtime_manifest"])
+        fingerprint_change = cast(dict[str, str], crossing["runtime_fingerprint"])
+        if (
+            manifest_change["before"] != receipt["runtime_manifest"]["after"]
+            or fingerprint_change["before"] != receipt["runtime_fingerprint"]["after"]
+        ):
+            raise SystemExit("Move-crossing runtime predecessor differs.")
+        receipt = {
+            **receipt,
+            "runtime_manifest": {**receipt["runtime_manifest"], "after": manifest_change["after"]},
+            "runtime_fingerprint": {
+                **receipt["runtime_fingerprint"],
+                "after": fingerprint_change["after"],
+            },
+        }
+        crossing_tests = _selection_members(crossing["added_files"], root)
+        if successor_tests.keys() & crossing_tests.keys():
+            raise SystemExit("Move-crossing tests overlap the retained Berzerkers selection.")
+        successor_tests.update(crossing_tests)
+        raw += b"\0" + crossing_raw
+    if berzerkers_addition is not None:
+        # Authenticate the retained engine with its rule successors before verifying
+        # the independently admitted AI runner overlay on the live build.
+        live_manifest, live_fingerprint = casualty_policy_runtime(
+            root,
+            retained_manifest=receipt["runtime_manifest"]["after"],
+            retained_fingerprint=receipt["runtime_fingerprint"]["after"],
+        )
+        if crossing and crossing.get("live_runtime") != {
+            "manifest_sha256": live_manifest,
+            "fingerprint": live_fingerprint,
+        }:
+            raise SystemExit("Move-crossing live runtime differs from its exact successor.")
+        receipt = {
+            **receipt,
+            "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
+            "runtime_fingerprint": {**receipt["runtime_fingerprint"], "after": live_fingerprint},
+        }
     manifest = _checked_bytes(root, MANIFEST, receipt["runtime_manifest"]["after"])
     if (
         json.loads(manifest, object_pairs_hook=_selection_object)["fingerprint"]

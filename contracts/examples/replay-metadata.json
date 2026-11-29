@@ -17530,7 +17530,7 @@
       "battle_shock_hook_ids": [
         "catalog-ir:selected-target-test-roll-modifier"
       ],
-      "bundle_summary_hash": "2ebb9d9d671358ed5ce9644adce5fbdd1dadcf93efda7d6981bbcbc6203d145d",
+      "bundle_summary_hash": "cdb40ab8bebb8a595157cc8873d8e01f6dcaa762ec6bef41ad08945d0b40f895",
       "charge_declaration_hook_ids": [],
       "charge_roll_modifier_ids": [],
       "charge_target_restriction_hook_ids": [],
@@ -17554,7 +17554,8 @@
         "core-stratagem:crushing_impact_self:mortal-wound-continuation",
         "core-stratagem:explosives:mortal-wound-continuation",
         "core-v2:generic-rule-ir:stratagem-mortal-wounds:continuation",
-        "core:desperate-escape:hazard-mortals"
+        "core:desperate-escape:hazard-mortals",
+        "move-completed:mortal-wound-continuation"
       ],
       "move_completion_rule_hook_ids": [
         "core-move-ability:super-heavy-walker:completion",

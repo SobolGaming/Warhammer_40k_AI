@@ -11,8 +11,8 @@ from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.damage_allocation import (
+    MortalWoundApplication,
     MortalWoundApplicationProgress,
-    continue_mortal_wound_application,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest
@@ -24,15 +24,25 @@ from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validat
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
 )
+from warhammer40k_core.engine.mortal_wound_destruction_routing import (
+    EVIDENCE_KEY,
+    continue_rule_mortal_wound_application,
+    queue_rule_mortal_wound_request,
+    resolve_rule_mortal_wound_decision,
+    validate_rule_mortal_wound_progress,
+)
+from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
+    MortalWoundApplicationCompletionContext,
+    MortalWoundFeelNoPainContinuationContext,
+    MortalWoundFeelNoPainContinuationHookBinding,
+)
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     is_mortal_wound_resolution_request,
-    mortal_wound_resolution_source_context,
-    resolve_mortal_wound_decision,
+    mortal_wound_resolution_progress,
 )
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
-    GameLifecycleStage,
     LifecycleStatus,
 )
 from warhammer40k_core.engine.rules_unit_geometry import (
@@ -645,70 +655,156 @@ def apply_unit_move_completed_battle_shock_reroll_decision(
     return None
 
 
+def unit_move_completed_mortal_wound_binding() -> MortalWoundFeelNoPainContinuationHookBinding:
+    return MortalWoundFeelNoPainContinuationHookBinding(
+        hook_id="move-completed:mortal-wound-continuation",
+        source_id=UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND,
+        source_kind=UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND,
+        handler=_apply_move_mortal_wound_decision,
+        completion_handler=_complete_move_mortal_wounds,
+        completion_source_matches=_matches_pending_move_mortal_wounds,
+    )
+
+
+def _apply_move_mortal_wound_decision(
+    context: MortalWoundFeelNoPainContinuationContext,
+) -> LifecycleStatus | None:
+    return apply_unit_move_completed_mortal_wound_feel_no_pain_decision(
+        state=context.state,
+        result=context.result,
+        decisions=context.decisions,
+        dice_manager=context.dice_manager,
+    )
+
+
 def apply_unit_move_completed_mortal_wound_feel_no_pain_decision(
     *,
     state: GameState,
     result: DecisionResult,
     decisions: DecisionController,
+    dice_manager: DiceRollManager | None = None,
 ) -> LifecycleStatus | None:
     if type(result) is not DecisionResult:
         raise GameLifecycleError("Move-completed Feel No Pain requires DecisionResult.")
     if type(decisions) is not DecisionController:
         raise GameLifecycleError("Move-completed Feel No Pain requires DecisionController.")
-    record = decisions.record_for_result(result)
-    request = record.request
+    request = decisions.record_for_result(result).request
     if not is_mortal_wound_resolution_request(request):
         raise GameLifecycleError("Move-completed Feel No Pain requires mortal wound context.")
-    source_context = mortal_wound_resolution_source_context(request)
+    progress = mortal_wound_resolution_progress(request)
+    source_context = progress.source_context
     if not isinstance(source_context, dict) or source_context.get("source_kind") != (
         UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND
     ):
-        raise GameLifecycleError("Move-completed Feel No Pain source context is invalid.")
-    manager = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
-    routed = resolve_mortal_wound_decision(
+        raise GameLifecycleError("Move-completed mortal wound source context is invalid.")
+    validate_rule_mortal_wound_progress(progress)
+    routed = resolve_rule_mortal_wound_decision(
         state=state,
         decisions=decisions,
         request=request,
         result=result,
         next_request_id=state.next_decision_request_id(),
-        dice_manager=manager,
+        dice_manager=(
+            DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
+            if dice_manager is None
+            else dice_manager
+        ),
     )
     if routed.request is not None:
-        decisions.request_decision(routed.request)
-        return LifecycleStatus.waiting_for_decision(
-            stage=state.stage,
-            decision_request=routed.request,
-            payload={
-                "phase": state.current_battle_phase.value
-                if state.current_battle_phase is not None
-                else None,
-                "decision_type": routed.request.decision_type,
-                "source_rule_id": source_context["source_rule_id"],
-            },
+        return _pending_move_mortal_wounds(
+            state=state,
+            decisions=decisions,
+            request=routed.request,
+            source_context=source_context,
         )
     if routed.application is None:
-        raise GameLifecycleError("Move-completed Feel No Pain did not finish routing.")
-    decisions.event_log.append(
-        UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT,
-        {
-            **_source_context_event_payload(source_context),
-            "mortal_application": routed.application.to_payload(),
-            "feel_no_pain_result_id": result.result_id,
-        },
+        raise GameLifecycleError("Move-completed mortal wound decision did not finish routing.")
+    _record_move_mortal_wounds(
+        decisions=decisions,
+        application=routed.application,
+        source_context=source_context,
+        result_id=result.result_id,
     )
     return None
 
 
-def is_unit_move_completed_mortal_wound_feel_no_pain_request(
-    request: object,
+def _matches_pending_move_mortal_wounds(
+    context: MortalWoundApplicationCompletionContext,
 ) -> bool:
-    if type(request) is not DecisionRequest:
+    progress = context.progress
+    source = progress.source_context
+    if not isinstance(source, dict) or (
+        source.get("source_rule_id") != progress.source_rule_id
+        or source.get("target_unit_instance_id") != progress.target_unit_instance_id
+        or source.get("target_player_id") != progress.defender_player_id
+        or source.get("mortal_wounds") != progress.mortal_wounds
+    ):
         return False
-    if not is_mortal_wound_resolution_request(request):
-        return False
-    source_context = mortal_wound_resolution_source_context(request)
-    return isinstance(source_context, dict) and source_context.get("source_kind") == (
+    expected = {key: value for key, value in source.items() if key != EVIDENCE_KEY}
+    pending = [
+        {key: value for key, value in payload.items() if key != "request_id"}
+        for event in context.decisions.event_log.records
+        if (
+            event.event_type == UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT
+            and isinstance(payload := event.payload, dict)
+            and payload.get("effect_key") == source.get("effect_key")
+        )
+    ]
+    return pending == [expected]
+
+
+def _complete_move_mortal_wounds(
+    context: MortalWoundApplicationCompletionContext,
+) -> LifecycleStatus | None:
+    source_context = context.progress.source_context
+    if not isinstance(source_context, dict) or source_context.get("source_kind") != (
         UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND
+    ):
+        raise GameLifecycleError("Move-completed mortal wound completion source drifted.")
+    _record_move_mortal_wounds(
+        decisions=context.decisions,
+        application=context.application,
+        source_context=source_context,
+    )
+    return None
+
+
+def _record_move_mortal_wounds(
+    *,
+    decisions: DecisionController,
+    application: MortalWoundApplication,
+    source_context: dict[str, JsonValue],
+    result_id: str | None = None,
+) -> None:
+    payload = _source_context_event_payload(source_context)
+    if result_id is None:
+        payload["source_kind"] = UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND
+    else:
+        payload["feel_no_pain_result_id"] = result_id
+    decisions.event_log.append(
+        UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT,
+        {**payload, "mortal_application": application.to_payload()},
+    )
+
+
+def _pending_move_mortal_wounds(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    request: DecisionRequest,
+    source_context: dict[str, JsonValue],
+) -> LifecycleStatus:
+    queue_rule_mortal_wound_request(decisions, request)
+    return LifecycleStatus.waiting_for_decision(
+        stage=state.stage,
+        decision_request=request,
+        payload={
+            "phase": source_context["phase"],
+            "decision_type": request.decision_type,
+            "source_rule_id": source_context["source_rule_id"],
+            "trigger_event_id": source_context["trigger_event_id"],
+            "target_unit_instance_id": source_context["target_unit_instance_id"],
+        },
     )
 
 
@@ -835,7 +931,7 @@ def resolve_mortal_wound_effect(
             source_step="unit_move_completed_mortal_wounds",
         ),
     )
-    routed = continue_mortal_wound_application(
+    routed = continue_rule_mortal_wound_application(
         state=state,
         decisions=decisions,
         request_id=state.next_decision_request_id(),
@@ -843,35 +939,24 @@ def resolve_mortal_wound_effect(
         dice_manager=manager,
     )
     if routed.request is not None:
-        decisions.request_decision(routed.request)
+        status = _pending_move_mortal_wounds(
+            state=state, decisions=decisions, request=routed.request, source_context=source_context
+        )
         decisions.event_log.append(
             UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_PENDING_EVENT,
-            {
-                **source_context,
-                "request_id": routed.request.request_id,
-            },
+            {**source_context, "request_id": routed.request.request_id},
         )
-        return LifecycleStatus.waiting_for_decision(
-            stage=GameLifecycleStage.BATTLE,
-            decision_request=routed.request,
-            payload={
-                "phase": completed_phase.value,
-                "decision_type": routed.request.decision_type,
-                "source_rule_id": effect.source_rule_id,
-                "trigger_event_id": effect.trigger_event_id,
-                "target_unit_instance_id": effect.target_unit_instance_id,
-            },
-        )
+        return status
     if routed.application is None:
         raise GameLifecycleError("Unit move completed mortal wounds did not resolve.")
-    decisions.event_log.append(
-        UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_RESOLVED_EVENT,
-        {
-            **source_context,
-            "mortal_application": routed.application.to_payload(),
-        },
+    return _complete_move_mortal_wounds(
+        MortalWoundApplicationCompletionContext(
+            state=state,
+            decisions=decisions,
+            progress=routed.progress,
+            application=routed.application,
+        )
     )
-    return None
 
 
 def resolve_battle_shock_effect(

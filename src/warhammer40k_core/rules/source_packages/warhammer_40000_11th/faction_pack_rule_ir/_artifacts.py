@@ -358,6 +358,11 @@ _SOURCE_PACKAGE_DESCRIPTOR_BY_ID: Final = MappingProxyType(
                 wire_type=_PdfMultiDatasheetSourcePackageWire,
             )
         ),
+        "gw-11e-chaos-daemons-screamers-datasheet-2026-07": _SourcePackageDescriptor(
+            artifact_schema="core-v2-chaos-daemons-screamers-rule-ir-v1",
+            package_hash="eafa4787d11581689fb7a0a0cff17ee14f13ba20409255a47ecf50438cf12c39",
+            wire_type=_PdfSingleDatasheetSourcePackageWire,
+        ),
         "gw-11e-chaos-daemons-beasts-of-nurgle-datasheet-2026-07": _SourcePackageDescriptor(
             artifact_schema="core-v2-chaos-daemons-beasts-of-nurgle-rule-ir-v1",
             package_hash="0adce54e11577fc1a48b8757bef638cf1e24aaa36c043cf02b70f1af66d7ccef",

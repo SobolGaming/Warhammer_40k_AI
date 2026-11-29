@@ -28,6 +28,7 @@ from warhammer40k_core.engine.phase import (
     GameLifecycleStage,
     LifecycleStatus,
 )
+from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
@@ -91,7 +92,7 @@ class CatalogUnitMoveCompletedMortalWoundsRuntime:
                         }
                     ),
                     player_id=context.triggering_player_id,
-                    source_rule_id=group.record.definition.source_id,
+                    source_rule_id=group.source_rule_id,
                     requirement=SequencingRequirement.OPTIONAL
                     if group.optional
                     else SequencingRequirement.MANDATORY,
@@ -175,7 +176,7 @@ class CatalogUnitMoveCompletedMortalWoundsRuntime:
                     "hook_id": _catalog.CATALOG_IR_UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_CONSUMER_ID,
                     "request_id": request.request_id,
                     "catalog_record_id": group.record.record_id,
-                    "source_rule_id": group.record.definition.source_id,
+                    "source_rule_id": group.source_rule_id,
                     "source_rules_unit_instance_id": group.source_rules_unit_instance_id,
                     "source_unit_instance_id": group.source_unit.unit_instance_id,
                     "clause_id": group.clause.clause_id,
@@ -240,26 +241,34 @@ class CatalogUnitMoveCompletedMortalWoundsRuntime:
             return ()
         option_by_target = {option.target_unit_instance_id: option for option in group.options}
         option = option_by_target.get(selected.target_unit_instance_id)
-        if option is None:
+        if option is None or option != selected:
             raise GameLifecycleError(
                 "Catalog move-completed mortal wounds selected target drifted."
             )
-        for roll_model_id in group.roll_model_instance_ids:
+        roll_model_ids = (
+            group.roll_model_instance_ids
+            if group.crossing is None
+            else group.crossing.roll_models(group.roll_model_instance_ids)
+        )
+        source_model_id = group.engagement_range_source_model_id
+        if group.crossing is not None and group.crossing.this_model:
+            (source_model_id,) = group.roll_model_instance_ids
+        for roll_index, roll_model_id in enumerate(roll_model_ids):
             effects.append(
                 UnitMoveCompletedMortalWoundEffect(
                     hook_id=(_catalog.CATALOG_IR_UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_CONSUMER_ID),
                     source_id=(_catalog.CATALOG_IR_UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_CONSUMER_ID),
-                    source_rule_id=group.record.definition.source_id,
+                    source_rule_id=group.source_rule_id,
                     target_unit_instance_id=option.target_unit_instance_id,
                     target_player_id=option.target_player_id,
                     rolling_player_id=context.triggering_player_id,
                     trigger_event_id=context.trigger_event_id,
                     source_rules_unit_instance_id=(
                         group.source_rules_unit_instance_id
-                        if group.engagement_range_source_model_id is not None
+                        if group.crossing is not None or source_model_id is not None
                         else None
                     ),
-                    source_model_instance_id=group.engagement_range_source_model_id,
+                    source_model_instance_id=source_model_id,
                     roll_threshold=group.roll_threshold,
                     mortal_wounds_expression=group.mortal_wounds_expression,
                     maximum_total_mortal_wounds=group.maximum_mortal_wounds,
@@ -276,6 +285,7 @@ class CatalogUnitMoveCompletedMortalWoundsRuntime:
                             group=group,
                             option=option,
                             roll_model_instance_id=roll_model_id,
+                            roll_index=roll_index,
                         )
                     ),
                 )
@@ -571,7 +581,8 @@ def _catalog_unit_move_completed_mortal_wounds_target_drift_reason(
         expected_phase = BattlePhase(phase_value)
     except ValueError:
         return "payload_phase_drift"
-    if expected_phase not in {BattlePhase.CHARGE, BattlePhase.MOVEMENT}:
+    crossing = request_payload.get("target_crossed_by_movement") is True
+    if not crossing and expected_phase not in {BattlePhase.CHARGE, BattlePhase.MOVEMENT}:
         return "payload_phase_drift"
     if state.current_battle_phase is not expected_phase:
         return "phase_drift"
@@ -622,6 +633,23 @@ def _catalog_unit_move_completed_mortal_wounds_target_drift_reason(
     )
     if source_rules_unit.owner_player_id != actor_id:
         return "source_rules_unit_owner_drift"
+    if crossing:
+        # The engine-issued option already certifies the swept-path intersection.
+        # Check the selected rules unit is still an eligible living enemy.
+        target = rules_unit_view_by_id(state=state, unit_instance_id=selected_target_id)
+        exclusions = _catalog._optional_payload_string_tuple(
+            request_payload, key="excluded_target_keywords"
+        )
+        if (
+            target.owner_player_id != selected_target_player_id
+            or target.owner_player_id == actor_id
+            or set(exclusions).intersection(target.keywords)
+            or not placed_alive_geometry_models_for_rules_unit(
+                state=state, unit_instance_id=selected_target_id
+            )
+        ):
+            return "target_drift"
+        return None
     source_model_id = result_payload.get("engagement_range_source_model_id")
     if source_model_id is not None and type(source_model_id) is not str:
         return "source_model_drift"

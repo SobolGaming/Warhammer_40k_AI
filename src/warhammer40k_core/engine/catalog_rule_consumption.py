@@ -157,6 +157,11 @@ from warhammer40k_core.engine.fall_back_hooks import (
     FallBackEligibilityGrant,
     FallBackEligibilityHookBinding,
 )
+from warhammer40k_core.engine.move_crossing_rule import (
+    MoveCrossingRule,
+    crossed_enemy_rules_units,
+    move_crossing_rule,
+)
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
@@ -840,6 +845,7 @@ class CatalogUnitMoveCompletedMortalWoundsGroup:
     options: tuple[CatalogUnitMoveCompletedMortalWoundsTargetOption, ...]
     engagement_range_source_model_id: str | None = None
     once_per_turn: bool = True
+    crossing: MoveCrossingRule | None = None
 
     def __post_init__(self) -> None:
         if type(self.record) is not AbilityCatalogRecord:
@@ -929,6 +935,12 @@ class CatalogUnitMoveCompletedMortalWoundsGroup:
             "options",
             tuple(sorted(options, key=lambda option: option.option_id)),
         )
+
+    @property
+    def source_rule_id(self) -> str:
+        if self.crossing is not None:
+            return _rule_ir_from_record(self.record).source_id
+        return self.record.definition.source_id
 
     @property
     def sort_key(self) -> tuple[str, str, str, int, str]:
@@ -1732,17 +1744,14 @@ def _available_catalog_unit_move_completed_mortal_wounds_groups(
 ) -> tuple[CatalogUnitMoveCompletedMortalWoundsGroup, ...]:
     if type(context) is not UnitMoveCompletedContext:
         raise GameLifecycleError("Catalog move-completed mortal wounds requires context.")
-    if context.completed_phase not in {BattlePhase.CHARGE, BattlePhase.MOVEMENT}:
-        return ()
-    if context.completed_phase is BattlePhase.CHARGE and context.movement_action != "charge_move":
-        return ()
-    if context.completed_phase is BattlePhase.MOVEMENT and context.movement_action not in {
-        "set_up",
-        "normal_move",
-        "advance",
-        "fall_back",
-        "charge_move",
-    }:
+    if context.movement_action != "normal_move" and (
+        context.completed_phase not in {BattlePhase.CHARGE, BattlePhase.MOVEMENT}
+        or (
+            context.completed_phase is BattlePhase.CHARGE
+            and context.movement_action != "charge_move"
+        )
+        or context.movement_action not in {"set_up", "advance", "fall_back", "charge_move"}
+    ):
         return ()
     source_rules_unit = rules_unit_view_by_id(
         state=context.state,
@@ -1753,14 +1762,23 @@ def _available_catalog_unit_move_completed_mortal_wounds_groups(
     index = ability_indexes_by_player_id.get(context.triggering_player_id)
     if index is None:
         raise GameLifecycleError("Catalog move-completed mortal wounds index is missing player.")
+    accepted = _accepted_move_crossings(context=context)
+    groups = [
+        _accepted_move_crossing_group(
+            context=context,
+            army=_army_for_player(armies, player_id=context.triggering_player_id),
+            index=index,
+            key=key,
+            accepted=crossing,
+        )
+        for key, crossing in accepted.items()
+    ]
     source_roll_model_ids = _placed_alive_model_instance_ids_for_rules_unit(
         state=context.state,
         rules_unit_instance_id=source_rules_unit.unit_instance_id,
     )
-    if not source_roll_model_ids:
-        return ()
     source_roll_model_id_set = frozenset(source_roll_model_ids)
-    groups: list[CatalogUnitMoveCompletedMortalWoundsGroup] = []
+    accepted_clauses = {(key[2], key[3]) for key in accepted}
     for component in source_rules_unit.components:
         component_model_ids = tuple(
             sorted(
@@ -1777,6 +1795,10 @@ def _available_catalog_unit_move_completed_mortal_wounds_groups(
             current_model_instance_ids=component_model_ids,
         ):
             for clause in _clauses_from_record(record):
+                if (record.record_id, clause.clause_id) in accepted_clauses and move_crossing_rule(
+                    clause
+                ) is not None:
+                    continue
                 group = _catalog_unit_move_completed_mortal_wounds_group_from_clause(
                     context=context,
                     record=record,
@@ -1790,7 +1812,7 @@ def _available_catalog_unit_move_completed_mortal_wounds_groups(
                     or not _catalog_move_completed_rule_used_this_turn(
                         decisions=_unit_move_completed_decisions(context),
                         state=context.state,
-                        source_rule_id=group.record.definition.source_id,
+                        source_rule_id=group.source_rule_id,
                         source_rules_unit_instance_id=group.source_rules_unit_instance_id,
                         current_trigger_event_id=group.trigger_event_id,
                     )
@@ -1807,6 +1829,7 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
     source_rules_unit_instance_id: str,
     roll_model_instance_ids: tuple[str, ...],
     clause: RuleClause,
+    accepted: _AcceptedMoveCrossing | None = None,
 ) -> CatalogUnitMoveCompletedMortalWoundsGroup | None:
     if type(context) is not UnitMoveCompletedContext:
         raise GameLifecycleError("Catalog move-completed mortal wounds requires context.")
@@ -1825,13 +1848,29 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
     if clause.trigger is None:
         raise GameLifecycleError("Move-completed effect is missing its classified trigger.")
     timing_window = parameter_payload(clause.trigger.parameters)["timing_window"]
+    crossing = move_crossing_rule(clause)
+    if crossing is not None:
+        if not crossing.matches(
+            action=context.movement_action,
+            phase=context.completed_phase,
+            mover=context.triggering_player_id,
+            turn_player=context.state.active_player_id,
+        ):
+            return None
     # A charge-move-end trigger follows the action, not the enclosing player's phase.
-    if (timing_window == "charge_move_end") != (context.movement_action == "charge_move"):
+    elif (
+        context.completed_phase not in {BattlePhase.CHARGE, BattlePhase.MOVEMENT}
+        or ((timing_window == "charge_move_end") != (context.movement_action == "charge_move"))
+        or (
+            context.completed_phase is BattlePhase.CHARGE
+            and context.movement_action != "charge_move"
+        )
+    ):
         return None
     supported_effects = tuple(
         (effect_index, effect)
         for effect_index, effect in enumerate(clause.effects)
-        if _effect_is_supported_unit_move_completed_mortal_wounds(effect)
+        if crossing is not None or _effect_is_supported_unit_move_completed_mortal_wounds(effect)
     )
     if len(supported_effects) != 1:
         raise GameLifecycleError(
@@ -1839,33 +1878,71 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
         )
     effect_index, effect = supported_effects[0]
     parameters = parameter_payload(effect.parameters)
-    scoped_roll_model_ids = scoped_roll_model_ids_for_effect(
-        source_rules_unit=rules_unit_view_by_id(
-            state=context.state,
-            unit_instance_id=source_rules_unit_id,
-        ),
-        current_roll_model_instance_ids=roll_model_ids,
-        effect_parameters=parameters,
-    )
     source_model_id = None
-    if parameters.get("roll_count_scope") == "source_model":
-        scoped_roll_model_ids = tuple(
-            model.model_instance_id
-            for model in source_unit.alive_own_models()
-            if model.model_instance_id in scoped_roll_model_ids
+    if accepted is not None:
+        if crossing is None:
+            raise GameLifecycleError("Accepted move crossing source no longer defines a crossing.")
+        scoped_roll_model_ids = roll_model_ids
+    else:
+        scoped_roll_model_ids = scoped_roll_model_ids_for_effect(
+            source_rules_unit=rules_unit_view_by_id(
+                state=context.state,
+                unit_instance_id=source_rules_unit_id,
+            ),
+            current_roll_model_instance_ids=roll_model_ids,
+            effect_parameters=parameters,
         )
-        if len(scoped_roll_model_ids) != 1:
-            return None
-        (source_model_id,) = scoped_roll_model_ids
+        if parameters.get("roll_count_scope") == "source_model":
+            scoped_roll_model_ids = tuple(
+                model.model_instance_id
+                for model in source_unit.alive_own_models()
+                if model.model_instance_id in scoped_roll_model_ids
+            )
+            if len(scoped_roll_model_ids) != 1:
+                return None
+            (source_model_id,) = scoped_roll_model_ids
+        if crossing is not None and crossing.this_model:
+            if record.source_kind is AbilitySourceKind.WARGEAR:
+                current_component_ids = tuple(
+                    model_id
+                    for model_id in scoped_roll_model_ids
+                    if model_id in source_unit.own_model_ids()
+                )
+                scoped_roll_model_ids = _record_current_wargear_bearer_model_ids(
+                    record=record,
+                    unit=source_unit,
+                    current_model_instance_ids=current_component_ids,
+                )
+            else:
+                component_ids = source_unit.own_model_ids()
+                scoped_roll_model_ids = (
+                    component_ids if set(component_ids).issubset(scoped_roll_model_ids) else ()
+                )
+            if len(scoped_roll_model_ids) != 1:
+                return None
     if not scoped_roll_model_ids:
         return None
-    target_candidates = _unit_move_completed_mortal_wounds_target_candidates_for_clause(
-        state=context.state,
-        ruleset_descriptor=context.ruleset_descriptor,
-        source_rules_unit_instance_id=source_rules_unit_id,
-        clause=clause,
-        source_model_id=source_model_id,
-    )
+    target_candidates: tuple[tuple[str, str], ...]
+    if accepted is not None:
+        target_candidates = ((accepted.target_unit_id, accepted.target_player_id),)
+    elif crossing is None:
+        target_candidates = _unit_move_completed_mortal_wounds_target_candidates_for_clause(
+            state=context.state,
+            ruleset_descriptor=context.ruleset_descriptor,
+            source_rules_unit_instance_id=source_rules_unit_id,
+            clause=clause,
+            source_model_id=source_model_id,
+        )
+    else:
+        target_candidates = crossed_enemy_rules_units(
+            state=context.state,
+            decisions=_unit_move_completed_decisions(context),
+            source_rules_unit_id=source_rules_unit_id,
+            source_player_id=context.triggering_player_id,
+            trigger_event_id=context.trigger_event_id,
+            path_model_ids=scoped_roll_model_ids,
+            excluded_keywords=crossing.excluded_keywords,
+        )
     if not target_candidates:
         return None
     restriction_effect = next(
@@ -1893,7 +1970,11 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
         player_id=context.triggering_player_id,
         clause=clause,
         effect_index=effect_index,
-        roll_threshold=_int_parameter(parameters, key="success_threshold"),
+        roll_threshold=(
+            _int_parameter(parameters, key="success_threshold")
+            if crossing is None
+            else crossing.success_threshold
+        ),
         mortal_wounds_expression=(
             MoveCompletedDamageTiers(
                 tuple(_catalog_mortal_wounds_dice_expression(token) for token in tiers)
@@ -1904,7 +1985,7 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
             )
         ),
         engagement_range_source_model_id=source_model_id,
-        once_per_turn=parameters.get("usage_limit") != "each_charge_move",
+        once_per_turn=crossing is None and parameters.get("usage_limit") != "each_charge_move",
         maximum_mortal_wounds=_optional_positive_int_parameter(
             parameters, key="maximum_mortal_wounds"
         ),
@@ -1913,6 +1994,7 @@ def _catalog_unit_move_completed_mortal_wounds_group_from_clause(
         target_range_inches=_unit_move_completed_target_range_inches(clause),
         target_requires_visibility=_unit_move_completed_target_requires_visibility(clause),
         roll_model_instance_ids=scoped_roll_model_ids,
+        crossing=crossing,
         trigger_event_id=context.trigger_event_id,
         movement_action=context.movement_action,
         options=tuple(
@@ -2725,6 +2807,12 @@ def _unit_move_completed_mortal_wounds_target_base_payload(
     phase: BattlePhase,
     group: CatalogUnitMoveCompletedMortalWoundsGroup,
 ) -> dict[str, object]:
+    crossing = group.crossing
+    roll_count_scope = "each_model_in_this_unit"
+    if group.engagement_range_source_model_id is not None:
+        roll_count_scope = "source_model"
+    if crossing is not None and crossing.fixed_roll_count is not None:
+        roll_count_scope = "fixed"
     return {
         "submission_kind": (
             SELECT_CATALOG_UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_TARGET_SUBMISSION_KIND
@@ -2738,20 +2826,27 @@ def _unit_move_completed_mortal_wounds_target_base_payload(
         "catalog_record_id": group.record.record_id,
         "ability_id": group.record.definition.ability_id,
         "ability_name": group.record.definition.name,
-        "source_rule_id": group.record.definition.source_id,
+        "source_rule_id": group.source_rule_id,
         "source_rules_unit_instance_id": group.source_rules_unit_instance_id,
         "source_unit_instance_id": group.source_unit.unit_instance_id,
         "clause_id": group.clause.clause_id,
         "effect_index": group.effect_index,
         "roll_threshold": group.roll_threshold,
         "roll_expression": "D6",
-        "roll_count_scope": "each_model_in_this_unit"
-        if group.engagement_range_source_model_id is None
-        else "source_model",
+        "roll_count_scope": roll_count_scope,
         **(
             {"engagement_range_source_model_id": group.engagement_range_source_model_id}
             if group.engagement_range_source_model_id is not None
             else {}
+        ),
+        **(
+            {}
+            if crossing is None
+            else {
+                "target_crossed_by_movement": True,
+                "excluded_target_keywords": list(crossing.excluded_keywords),
+                "roll_count": crossing.fixed_roll_count or len(group.roll_model_instance_ids),
+            }
         ),
         "mortal_wounds_expression": _mortal_wounds_expression_token(group.mortal_wounds_expression),
         "maximum_mortal_wounds": group.maximum_mortal_wounds,
@@ -2796,22 +2891,31 @@ def _unit_move_completed_mortal_wounds_effect_payload(
     *,
     group: CatalogUnitMoveCompletedMortalWoundsGroup,
     option: CatalogUnitMoveCompletedMortalWoundsTargetOption,
-    roll_model_instance_id: str,
+    roll_model_instance_id: str | None,
+    roll_index: int,
 ) -> JsonValue:
-    roll_model_id = _validate_identifier("roll_model_instance_id", roll_model_instance_id)
+    roll_identity = (
+        {"roll_index": roll_index}
+        if roll_model_instance_id is None
+        else {
+            "roll_model_instance_id": _validate_identifier(
+                "roll_model_instance_id", roll_model_instance_id
+            )
+        }
+    )
     return validate_json_value(
         {
             "effect_kind": "catalog_unit_move_completed_mortal_wounds",
             "catalog_record_id": group.record.record_id,
             "ability_id": group.record.definition.ability_id,
             "ability_name": group.record.definition.name,
-            "catalog_source_rule_id": group.record.definition.source_id,
+            "catalog_source_rule_id": group.source_rule_id,
             "player_id": group.player_id,
             "source_rules_unit_instance_id": group.source_rules_unit_instance_id,
             "source_unit_instance_id": group.source_unit.unit_instance_id,
             "clause_id": group.clause.clause_id,
             "effect_index": group.effect_index,
-            "roll_model_instance_id": roll_model_id,
+            **roll_identity,
             "roll_threshold": group.roll_threshold,
             "roll_expression": "D6",
             "mortal_wounds_expression": _mortal_wounds_expression_token(
@@ -2958,6 +3062,144 @@ def _catalog_move_completed_rule_used_this_turn(
     return False
 
 
+@dataclass(frozen=True, slots=True)
+class _AcceptedMoveCrossing:
+    source_unit_id: str
+    model_ids: tuple[str, ...]
+    target_unit_id: str
+    target_player_id: str
+
+
+def _accepted_move_crossings(
+    *, context: UnitMoveCompletedContext
+) -> dict[_UnitMoveCompletedMortalWoundsGroupKey, _AcceptedMoveCrossing]:
+    if context.movement_action != "normal_move":
+        return {}
+    ordinal = context.trigger_event_id.removeprefix("event-")
+    if not context.trigger_event_id.startswith("event-") or not ordinal.isdecimal():
+        raise GameLifecycleError("Move crossing requires a recorded movement occurrence.")
+    decisions = _unit_move_completed_decisions(context)
+    accepted: dict[_UnitMoveCompletedMortalWoundsGroupKey, _AcceptedMoveCrossing] = {}
+    # Event IDs are one-based. The same number starts the suffix after this event.
+    for event in decisions.event_log.records_since(int(ordinal)):
+        if (
+            event.event_type != CATALOG_UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_TARGET_SELECTED_EVENT
+            or not isinstance(payload := event.payload, dict)
+            or payload.get("trigger_event_id") != context.trigger_event_id
+        ):
+            continue
+        key = _move_completed_target_event_key(payload)
+        if key[1] != context.triggering_unit_instance_id or key[5] != context.movement_action:
+            raise GameLifecycleError("Move crossing selection occurrence drifted.")
+        crossing = _accepted_move_crossing_from_selection(decisions, key, payload)
+        if crossing is not None:
+            if key in accepted:
+                raise GameLifecycleError(
+                    "Move crossing occurrence has more than one accepted target."
+                )
+            accepted[key] = crossing
+    return accepted
+
+
+def _accepted_move_crossing_from_selection(
+    decisions: DecisionController,
+    key: _UnitMoveCompletedMortalWoundsGroupKey,
+    event_payload: dict[str, JsonValue],
+) -> _AcceptedMoveCrossing | None:
+    request_id = _payload_string(event_payload, key="request_id")
+    result_id = _payload_string(event_payload, key="result_id")
+    accepted = tuple(
+        row
+        for row in decisions.records
+        if row.request.request_id == request_id and row.result.result_id == result_id
+    )
+    if len(accepted) != 1:
+        raise GameLifecycleError("Move crossing target lacks its accepted decision record.")
+    (decision,) = accepted
+    issued = _payload_object(decision.request.payload)
+    if issued.get("target_crossed_by_movement") is not True:
+        return None
+    result = _payload_object(decision.result.payload)
+    selected = _unit_move_completed_mortal_wounds_selected_payload(result)
+    target_unit_id = _payload_string(selected, key="target_unit_instance_id")
+    target_player_id = _payload_string(selected, key="target_player_id")
+    if (
+        decision.request.decision_type
+        != SELECT_CATALOG_UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_TARGET_DECISION_TYPE
+        or _move_completed_target_event_key(issued) != key
+        or issued.get("source_unit_instance_id") != event_payload.get("source_unit_instance_id")
+        or decision.result.actor_id != event_payload.get("player_id")
+        or decision.result.selected_option_id != event_payload.get("selected_option_id")
+        or decision.request.option_by_id(decision.result.selected_option_id).payload != result
+        or target_unit_id != event_payload.get("target_unit_instance_id")
+        or target_player_id != event_payload.get("target_player_id")
+    ):
+        raise GameLifecycleError("Move crossing target differs from its accepted decision.")
+    model_ids = _optional_payload_string_tuple(issued, key="roll_model_instance_ids")
+    if not model_ids:
+        raise GameLifecycleError("Move crossing target lacks its issued source model identities.")
+    return _AcceptedMoveCrossing(
+        source_unit_id=_payload_string(issued, key="source_unit_instance_id"),
+        model_ids=_validate_current_model_instance_ids(model_ids),
+        target_unit_id=target_unit_id,
+        target_player_id=target_player_id,
+    )
+
+
+def _accepted_move_crossing_group(
+    *,
+    context: UnitMoveCompletedContext,
+    army: ArmyDefinition,
+    index: AbilityCatalogIndex,
+    key: _UnitMoveCompletedMortalWoundsGroupKey,
+    accepted: _AcceptedMoveCrossing,
+) -> CatalogUnitMoveCompletedMortalWoundsGroup:
+    # Use the accepted occurrence's physical component and issued models. A nested
+    # destruction can remove every mover without ending its already-started effect.
+    source = _unit_in_army_by_id(army, unit_instance_id=accepted.source_unit_id)
+    records = tuple(
+        record
+        for record in _unit_scoped_generic_records_for_all_timings(
+            ability_index=index,
+            unit=source,
+            current_model_instance_ids=accepted.model_ids,
+        )
+        if record.record_id == key[2]
+    )
+    if len(records) != 1:
+        raise GameLifecycleError("Accepted move crossing source record drifted.")
+    (record,) = records
+    clauses = tuple(clause for clause in _clauses_from_record(record) if clause.clause_id == key[3])
+    if len(clauses) != 1:
+        raise GameLifecycleError("Accepted move crossing source clause drifted.")
+    (clause,) = clauses
+    group = _catalog_unit_move_completed_mortal_wounds_group_from_clause(
+        context=context,
+        record=record,
+        source_unit=source,
+        source_rules_unit_instance_id=key[1],
+        roll_model_instance_ids=accepted.model_ids,
+        clause=clause,
+        accepted=accepted,
+    )
+    if group is None or _unit_move_completed_mortal_wounds_group_key(group) != key:
+        raise GameLifecycleError("Accepted move crossing group identity drifted.")
+    return group
+
+
+def _move_completed_target_event_key(
+    payload: Mapping[str, object],
+) -> _UnitMoveCompletedMortalWoundsGroupKey:
+    return (
+        _payload_string(payload, key="trigger_event_id"),
+        _payload_string(payload, key="source_rules_unit_instance_id"),
+        _payload_string(payload, key="catalog_record_id"),
+        _payload_string(payload, key="clause_id"),
+        _payload_int(payload, key="effect_index"),
+        _payload_string(payload, key="movement_action"),
+    )
+
+
 def _selected_unit_move_completed_mortal_wounds_targets(
     decisions: DecisionController,
 ) -> Mapping[
@@ -2981,16 +3223,10 @@ def _selected_unit_move_completed_mortal_wounds_targets(
                 "Catalog move-completed mortal wounds selected event payload must be an object."
             )
         payload_object = cast(dict[str, object], payload)
-        selected[
-            (
-                _payload_string(payload_object, key="trigger_event_id"),
-                _payload_string(payload_object, key="source_rules_unit_instance_id"),
-                _payload_string(payload_object, key="catalog_record_id"),
-                _payload_string(payload_object, key="clause_id"),
-                _payload_int(payload_object, key="effect_index"),
-                _payload_string(payload_object, key="movement_action"),
-            )
-        ] = CatalogUnitMoveCompletedMortalWoundsTargetOption(
+        key = _move_completed_target_event_key(payload_object)
+        if key in selected:
+            raise GameLifecycleError("Move-completed occurrence has more than one accepted target.")
+        selected[key] = CatalogUnitMoveCompletedMortalWoundsTargetOption(
             option_id=_payload_string(payload_object, key="selected_option_id"),
             target_unit_instance_id=_payload_string(
                 payload_object,
@@ -4897,6 +5133,8 @@ def _effect_is_named_weapon_ability_choice_option(effect: RuleEffectSpec) -> boo
 def _clause_is_supported_unit_move_completed_mortal_wounds(clause: RuleClause) -> bool:
     if type(clause) is not RuleClause:
         raise GameLifecycleError("Catalog rule consumer requires RuleClause values.")
+    if move_crossing_rule(clause) is not None:
+        return True
     if not clause.is_supported:
         return False
     trigger = clause.trigger

@@ -116,6 +116,9 @@ class MortalWoundFeelNoPainContinuationHookBinding:
     source_kind: str
     handler: MortalWoundFeelNoPainContinuationHandler
     completion_handler: MortalWoundApplicationCompletionHandler | None = None
+    completion_source_matches: (
+        Callable[[MortalWoundApplicationCompletionContext], bool] | None
+    ) = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -129,6 +132,10 @@ class MortalWoundFeelNoPainContinuationHookBinding:
             raise GameLifecycleError("Mortal wound FNP continuation handler is not callable.")
         if self.completion_handler is not None and not callable(self.completion_handler):
             raise GameLifecycleError("Mortal wound completion handler is not callable.")
+        if self.completion_source_matches is not None and (
+            self.completion_handler is None or not callable(self.completion_source_matches)
+        ):
+            raise GameLifecycleError("Mortal wound completion source validator is invalid.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -236,8 +243,12 @@ class MortalWoundFeelNoPainContinuationHookRegistry:
         binding = self.binding_for_source_context(context.progress.source_context)
         if (
             binding is None
-            or binding.source_id != context.progress.source_rule_id
             or binding.completion_handler is None
+            or (
+                not binding.completion_source_matches(context)
+                if binding.completion_source_matches is not None
+                else binding.source_id != context.progress.source_rule_id
+            )
         ):
             raise GameLifecycleError("Mortal wound completion provider identity drifted.")
         status = binding.completion_handler(context)

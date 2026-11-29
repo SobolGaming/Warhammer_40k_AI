@@ -39,12 +39,18 @@ from warhammer40k_core.engine.lethal_hits import (
     invalid_lethal_hit_wound_status,
     validate_lethal_hit_history,
 )
+from warhammer40k_core.engine.mortal_wound_destruction_routing import (
+    validate_rule_mortal_wound_progress,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phases.fight import invalid_fight_attack_sequence_selection_status
 from warhammer40k_core.engine.psychic_modifier_validation import invalid_psychic_modifier_status
 from warhammer40k_core.engine.retained_destruction_selection import (
     invalid_retention_request_status,
     is_retention_request,
+)
+from warhammer40k_core.engine.unit_move_completed_hooks import (
+    UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND,
 )
 
 if TYPE_CHECKING:
@@ -89,6 +95,11 @@ def pre_validate_attack_sequence_decision(
     if _mw_model.is_mortal_wound_resolution_request(request):
         try:
             progress = _mw_model.mortal_wound_resolution_progress(request)
+            source_context = progress.source_context
+            if isinstance(source_context, dict) and source_context.get("source_kind") == (
+                UNIT_MOVE_COMPLETED_MORTAL_WOUNDS_SOURCE_KIND
+            ):
+                validate_rule_mortal_wound_progress(progress)
         except GameLifecycleError as exc:
             return LifecycleStatus.invalid(
                 stage=state.stage,
