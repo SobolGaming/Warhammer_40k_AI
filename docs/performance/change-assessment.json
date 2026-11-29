@@ -1,865 +1,969 @@
 {
-  "base": "4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569",
+  "base": "1afe660c3de53ffd1876aee3d858a8abb97163ed",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "d286cfe58d33df7308d7447fcc454d7c7246883e4ca4c863825bfe6bf5222423",
-      "before_sha256": "fcb7e7c6fbfde29ad4881423e8a96e9b8f915fabb2beff2b95db598e57881979",
+      "after_sha256": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
+      "before_sha256": "d286cfe58d33df7308d7447fcc454d7c7246883e4ca4c863825bfe6bf5222423",
       "owners": {
         "@document": {
-          "after": "d286cfe58d33df7308d7447fcc454d7c7246883e4ca4c863825bfe6bf5222423",
-          "before": "fcb7e7c6fbfde29ad4881423e8a96e9b8f915fabb2beff2b95db598e57881979"
+          "after": "6a3bc1d1009a5ad78994e9dc878764704f18ca089e9a00cff82149b42aeb505a",
+          "before": "d286cfe58d33df7308d7447fcc454d7c7246883e4ca4c863825bfe6bf5222423"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "5cca6e5e3adc8ef76c814dc2b324d551c0d8ff904bea1986ab249bb400afbc13",
-      "before_sha256": "6aab658c6bb0c27d83d74be68eb8d7b8a5967c21930ca5e97dc4e8a6cc0b1dd2",
+      "after_sha256": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
+      "before_sha256": "5cca6e5e3adc8ef76c814dc2b324d551c0d8ff904bea1986ab249bb400afbc13",
       "owners": {
         "@document": {
-          "after": "5cca6e5e3adc8ef76c814dc2b324d551c0d8ff904bea1986ab249bb400afbc13",
-          "before": "6aab658c6bb0c27d83d74be68eb8d7b8a5967c21930ca5e97dc4e8a6cc0b1dd2"
+          "after": "de49603f9681d067e35ede1b398a807cdd4078c001e209bf625440535902b80d",
+          "before": "5cca6e5e3adc8ef76c814dc2b324d551c0d8ff904bea1986ab249bb400afbc13"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "c46c8fba30e6e882c69c1bf1dc16d7fc3ccfde78b493b5c67a6c44842c791776",
-      "before_sha256": "9884def42e34fc237e40ed60cd890bc45de0240f7e289a6799fd989989c544e4",
+      "after_sha256": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
+      "before_sha256": "c46c8fba30e6e882c69c1bf1dc16d7fc3ccfde78b493b5c67a6c44842c791776",
       "owners": {
         "@document": {
-          "after": "c46c8fba30e6e882c69c1bf1dc16d7fc3ccfde78b493b5c67a6c44842c791776",
-          "before": "9884def42e34fc237e40ed60cd890bc45de0240f7e289a6799fd989989c544e4"
+          "after": "3d8dba763645f8d320ac8a0cd10d174478231c7921acddd87dc1773d5bd4bc75",
+          "before": "c46c8fba30e6e882c69c1bf1dc16d7fc3ccfde78b493b5c67a6c44842c791776"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "0e4bbe6ed2b515a6b966efda36f1d1b56215067ecd3b499cbfb29fe2bab843af",
-      "before_sha256": "4f73e93e4673d347f2387d586b0d55297657459a07fa651159adcb375d53b10a",
+      "after_sha256": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
+      "before_sha256": "0e4bbe6ed2b515a6b966efda36f1d1b56215067ecd3b499cbfb29fe2bab843af",
       "owners": {
         "@document": {
-          "after": "0e4bbe6ed2b515a6b966efda36f1d1b56215067ecd3b499cbfb29fe2bab843af",
-          "before": "4f73e93e4673d347f2387d586b0d55297657459a07fa651159adcb375d53b10a"
+          "after": "d49cba5d6b84e4f580295921f0b9aeba3a893df00e9fc6ab1eed1846686aacfd",
+          "before": "0e4bbe6ed2b515a6b966efda36f1d1b56215067ecd3b499cbfb29fe2bab843af"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "331a7bcb0078e8b5b2f5345a433575ec0650d0ea8e2d3273342c7d0137e31188",
-      "before_sha256": "4324f2949eddf043c7495a609e6589a55ccc84c3823a842e1aa4d2a9a087da14",
+      "after_sha256": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
+      "before_sha256": "331a7bcb0078e8b5b2f5345a433575ec0650d0ea8e2d3273342c7d0137e31188",
       "owners": {
         "@document": {
-          "after": "331a7bcb0078e8b5b2f5345a433575ec0650d0ea8e2d3273342c7d0137e31188",
-          "before": "4324f2949eddf043c7495a609e6589a55ccc84c3823a842e1aa4d2a9a087da14"
-        }
-      }
-    },
-    "ci/test_shards/shard-3.txt": {
-      "after_sha256": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb",
-      "before_sha256": "ed8b2de4f896240a0d1fb02f3619cf22c5a51a118cc241c105470311b8b39d28",
-      "owners": {
-        "@document": {
-          "after": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb",
-          "before": "ed8b2de4f896240a0d1fb02f3619cf22c5a51a118cc241c105470311b8b39d28"
+          "after": "2d8c1636beb04b40c87b69fb1350791510f8b70484343cfc06aab8e18fd0ba5d",
+          "before": "331a7bcb0078e8b5b2f5345a433575ec0650d0ea8e2d3273342c7d0137e31188"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "ba20671de05ce7b75d8a945fe488c9ba11bee924ccae31c9460fde83563d8eb1",
-      "before_sha256": "3f55b57fa62839839ee834105c30076f3627d88166a4dc68f65323e0244e2392",
+      "after_sha256": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
+      "before_sha256": "ba20671de05ce7b75d8a945fe488c9ba11bee924ccae31c9460fde83563d8eb1",
       "owners": {
         "@document": {
-          "after": "ba20671de05ce7b75d8a945fe488c9ba11bee924ccae31c9460fde83563d8eb1",
-          "before": "3f55b57fa62839839ee834105c30076f3627d88166a4dc68f65323e0244e2392"
+          "after": "5e96877b84df92cdf0ed17b66a9a4d317ae980c0812fd057d02a07865a0df498",
+          "before": "ba20671de05ce7b75d8a945fe488c9ba11bee924ccae31c9460fde83563d8eb1"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "b46001e0321a21cfc2c574b962957feb2b815d8a8de9f5ef10b027b82cb3b4b4",
-      "before_sha256": "8fdc43eec6ed717da46ac1bffc4683dead3481c0ea25721b16fc45b0bb274405",
+      "after_sha256": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
+      "before_sha256": "b46001e0321a21cfc2c574b962957feb2b815d8a8de9f5ef10b027b82cb3b4b4",
       "owners": {
         "@document": {
-          "after": "b46001e0321a21cfc2c574b962957feb2b815d8a8de9f5ef10b027b82cb3b4b4",
-          "before": "8fdc43eec6ed717da46ac1bffc4683dead3481c0ea25721b16fc45b0bb274405"
+          "after": "1e8571b1c25bd929eff01d33e558fe49e0b9ce5345d44a79a888abd3379877d6",
+          "before": "b46001e0321a21cfc2c574b962957feb2b815d8a8de9f5ef10b027b82cb3b4b4"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "9f051694457335f215e858df027020413927923569f0c96ec4bd8f1eb644bf9f",
-      "before_sha256": "00b78fedbecaa60ed8ab28d284d5499c80f19d3c23664a4b56d4ce7824dab6ff",
+      "after_sha256": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
+      "before_sha256": "9f051694457335f215e858df027020413927923569f0c96ec4bd8f1eb644bf9f",
       "owners": {
         "@document": {
-          "after": "9f051694457335f215e858df027020413927923569f0c96ec4bd8f1eb644bf9f",
-          "before": "00b78fedbecaa60ed8ab28d284d5499c80f19d3c23664a4b56d4ce7824dab6ff"
+          "after": "03480cbc39d21d061699f8b394b93269356933ec73adc82e0c077e78608a5188",
+          "before": "9f051694457335f215e858df027020413927923569f0c96ec4bd8f1eb644bf9f"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "5e6bca0f8043c8200572f6cc7c1a7c24dec2b628d3391ceca5a65ae138273721",
-      "before_sha256": "e934523b29cf3b86381e18bdd30587c2fbaed97df0e5b16fe8b2ec88c3a24814",
+      "after_sha256": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
+      "before_sha256": "5e6bca0f8043c8200572f6cc7c1a7c24dec2b628d3391ceca5a65ae138273721",
       "owners": {
         "@document": {
-          "after": "5e6bca0f8043c8200572f6cc7c1a7c24dec2b628d3391ceca5a65ae138273721",
-          "before": "e934523b29cf3b86381e18bdd30587c2fbaed97df0e5b16fe8b2ec88c3a24814"
+          "after": "a45d52b4e6b6d54a6ed654bfe62d434e920789cc9f6aaf01ea8a68c96cc316d1",
+          "before": "5e6bca0f8043c8200572f6cc7c1a7c24dec2b628d3391ceca5a65ae138273721"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "dd92258be1883833ca0f759f778ef6b78f73abb8c5f4ab42dafb307701c1a855",
-      "before_sha256": "57f8aab87602e4740b000553e23c3b5ee54bf92a444f24612070a629a05ceadc",
+      "after_sha256": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
+      "before_sha256": "dd92258be1883833ca0f759f778ef6b78f73abb8c5f4ab42dafb307701c1a855",
       "owners": {
         "@document": {
-          "after": "dd92258be1883833ca0f759f778ef6b78f73abb8c5f4ab42dafb307701c1a855",
-          "before": "57f8aab87602e4740b000553e23c3b5ee54bf92a444f24612070a629a05ceadc"
+          "after": "12200cd06b6f13c7b9c2359d8afcf6010526c936bf91237b05d9532c490399a2",
+          "before": "dd92258be1883833ca0f759f778ef6b78f73abb8c5f4ab42dafb307701c1a855"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "8ceb4f4c3a38f6ec6252531aaedc7466ca61a1abdc13671461a6c36468866c1e",
-      "before_sha256": "121587f7a4c7658c4933f97d8365fce345d12c1cffe958d8f27083ad5ef16db2",
+      "after_sha256": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
+      "before_sha256": "8ceb4f4c3a38f6ec6252531aaedc7466ca61a1abdc13671461a6c36468866c1e",
       "owners": {
         "@document": {
-          "after": "8ceb4f4c3a38f6ec6252531aaedc7466ca61a1abdc13671461a6c36468866c1e",
-          "before": "121587f7a4c7658c4933f97d8365fce345d12c1cffe958d8f27083ad5ef16db2"
+          "after": "cf2c5176bb9cbac27d9ca47e083f2cb7beb69cb7e44716bcf0a130deda7afa08",
+          "before": "8ceb4f4c3a38f6ec6252531aaedc7466ca61a1abdc13671461a6c36468866c1e"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "30fa146a761f3ae04e7067631c535910ffba66be6ab89a44959a1c3f3b637057",
-      "before_sha256": "1b6a02be072564fc70ff45cbd41714f8971d8254259cb2c020f7afa893cf14fe",
+      "after_sha256": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
+      "before_sha256": "30fa146a761f3ae04e7067631c535910ffba66be6ab89a44959a1c3f3b637057",
       "owners": {
         "@document": {
-          "after": "30fa146a761f3ae04e7067631c535910ffba66be6ab89a44959a1c3f3b637057",
-          "before": "1b6a02be072564fc70ff45cbd41714f8971d8254259cb2c020f7afa893cf14fe"
-        }
-      }
-    },
-    "contracts/examples/replay-metadata.json": {
-      "after_sha256": "a70cdbe8741b2126711aa975b8f15c720a409749b60cf09f761a1e862aaa82bd",
-      "before_sha256": "19883afb4b6cc8ecddff34b18828c330ce234f623c514a88ac4a13394283630d",
-      "owners": {
-        "@document": {
-          "after": "a70cdbe8741b2126711aa975b8f15c720a409749b60cf09f761a1e862aaa82bd",
-          "before": "19883afb4b6cc8ecddff34b18828c330ce234f623c514a88ac4a13394283630d"
+          "after": "63574dbcb212c44bff88187b42feb94937681fa3667414a205e17a4da6e966b7",
+          "before": "30fa146a761f3ae04e7067631c535910ffba66be6ab89a44959a1c3f3b637057"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "69f68a88b543a1a80cf65ac78d8b3fa8a4b66ad98bb6bf9465651e622ef627e9",
-      "before_sha256": "10b2d3b16afa9f5d526fcf0d8fefdefd067c30d58c278c7146a91904a04b7ac5",
+      "after_sha256": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
+      "before_sha256": "69f68a88b543a1a80cf65ac78d8b3fa8a4b66ad98bb6bf9465651e622ef627e9",
       "owners": {
         "@document": {
-          "after": "69f68a88b543a1a80cf65ac78d8b3fa8a4b66ad98bb6bf9465651e622ef627e9",
-          "before": "10b2d3b16afa9f5d526fcf0d8fefdefd067c30d58c278c7146a91904a04b7ac5"
+          "after": "dd8c0844f0d80496b5222d891d6b4ab1a75422c96b85d2bf9271a3a2159c4426",
+          "before": "69f68a88b543a1a80cf65ac78d8b3fa8a4b66ad98bb6bf9465651e622ef627e9"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "bc534ca8a7a73c38b9fcec901c5883b65632bf396670c3c354b1f7a1af8bb094",
-      "before_sha256": "bc6644e275e8e1624caa51d489856d5f621d977d87cf8d7b19a5bcf56c157672",
+      "after_sha256": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
+      "before_sha256": "bc534ca8a7a73c38b9fcec901c5883b65632bf396670c3c354b1f7a1af8bb094",
       "owners": {
         "@document": {
-          "after": "bc534ca8a7a73c38b9fcec901c5883b65632bf396670c3c354b1f7a1af8bb094",
-          "before": "bc6644e275e8e1624caa51d489856d5f621d977d87cf8d7b19a5bcf56c157672"
+          "after": "a37ece855a507a07a64a3a4ef16fbad4eff478b4b1c9ac1bcb9fcc9b5fe6bd2a",
+          "before": "bc534ca8a7a73c38b9fcec901c5883b65632bf396670c3c354b1f7a1af8bb094"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "53c0fd594e30caf96e22eb0bc499f0bfb744c5c20551e84b0101de2463e2b499",
-      "before_sha256": "f3f52c9ecf9135bd1513f60eed8c3c4f5f92d445909db5c1540816dd8e38ba0a",
+      "after_sha256": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
+      "before_sha256": "53c0fd594e30caf96e22eb0bc499f0bfb744c5c20551e84b0101de2463e2b499",
       "owners": {
         "@document": {
-          "after": "53c0fd594e30caf96e22eb0bc499f0bfb744c5c20551e84b0101de2463e2b499",
-          "before": "f3f52c9ecf9135bd1513f60eed8c3c4f5f92d445909db5c1540816dd8e38ba0a"
+          "after": "a6ca1a5ebc3cc0e77a9edad00fb9f282bcb602c26d3eda58da81594862af9a82",
+          "before": "53c0fd594e30caf96e22eb0bc499f0bfb744c5c20551e84b0101de2463e2b499"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "086863afc5b291acc154d4ed10e278f672255cfb4d141ac08a8cb735d3b0c2ca",
-      "before_sha256": "347bbf77e9a6843b2695014ea05b48fb697ef010d5a0c8267249bc251dd8282d",
+      "after_sha256": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
+      "before_sha256": "086863afc5b291acc154d4ed10e278f672255cfb4d141ac08a8cb735d3b0c2ca",
       "owners": {
         "@document": {
-          "after": "086863afc5b291acc154d4ed10e278f672255cfb4d141ac08a8cb735d3b0c2ca",
-          "before": "347bbf77e9a6843b2695014ea05b48fb697ef010d5a0c8267249bc251dd8282d"
+          "after": "e2c4093780ed0c76eac0478143c39b7dd9bf187b83307e7685beaa4bf1c5f600",
+          "before": "086863afc5b291acc154d4ed10e278f672255cfb4d141ac08a8cb735d3b0c2ca"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "c041cec14e859285ed40b8a23cf8c334327d417b80e891c4c70f543ccedc23df",
-      "before_sha256": "e3fe02f83591cfd4aa2a1500f26af45c2770400ec1baf53194123a82aca9b4c9",
+      "after_sha256": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
+      "before_sha256": "c041cec14e859285ed40b8a23cf8c334327d417b80e891c4c70f543ccedc23df",
       "owners": {
         "@document": {
-          "after": "c041cec14e859285ed40b8a23cf8c334327d417b80e891c4c70f543ccedc23df",
-          "before": "e3fe02f83591cfd4aa2a1500f26af45c2770400ec1baf53194123a82aca9b4c9"
+          "after": "9daaebc645a8b1730ae9ce145f8766720a7a12edffb4d938d8f1b959341d1a7e",
+          "before": "c041cec14e859285ed40b8a23cf8c334327d417b80e891c4c70f543ccedc23df"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "0d851b1f27ae2e9f0ce372f5a4e93b4cc435622b01a606cb8ef87dfdd7dcb442",
-      "before_sha256": "ec00c81a96a7561db19e1e31cefce13607acd526e6546e597af54882facc32a2",
+      "after_sha256": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
+      "before_sha256": "0d851b1f27ae2e9f0ce372f5a4e93b4cc435622b01a606cb8ef87dfdd7dcb442",
       "owners": {
         "@document": {
-          "after": "0d851b1f27ae2e9f0ce372f5a4e93b4cc435622b01a606cb8ef87dfdd7dcb442",
-          "before": "ec00c81a96a7561db19e1e31cefce13607acd526e6546e597af54882facc32a2"
+          "after": "05073d5e7724a7ef17df154b859433e569a52840e685f15147153eb9a2d1ade9",
+          "before": "0d851b1f27ae2e9f0ce372f5a4e93b4cc435622b01a606cb8ef87dfdd7dcb442"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "588af83be6c2235732be94fda3de684e753d92f76c95b55cb653e9a0e1dff9ee",
-      "before_sha256": "4dcabc11ce714e9ebfbfa2e219d58ab386bdff724a0c66f33be00c7620a26a71",
+      "after_sha256": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
+      "before_sha256": "588af83be6c2235732be94fda3de684e753d92f76c95b55cb653e9a0e1dff9ee",
       "owners": {
         "@document": {
-          "after": "588af83be6c2235732be94fda3de684e753d92f76c95b55cb653e9a0e1dff9ee",
-          "before": "4dcabc11ce714e9ebfbfa2e219d58ab386bdff724a0c66f33be00c7620a26a71"
+          "after": "e938900c31409cbdd68292f84e94a64e85f94539bb3e8933e820c64dbb37a383",
+          "before": "588af83be6c2235732be94fda3de684e753d92f76c95b55cb653e9a0e1dff9ee"
         }
       }
     },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "0c01329345e37c07f23bd032dfd7b27b6d6c8a42b78795ad4dfee9accdd065c7",
-      "before_sha256": "651f60bab742e17dd6e47abf4ab117d16ea50bac3b46800f9b4e906f24ccb934",
+      "after_sha256": "cbe173118ae5dc274067730983f8febd935c08dc8a93476caf99fba436c404b7",
+      "before_sha256": "0c01329345e37c07f23bd032dfd7b27b6d6c8a42b78795ad4dfee9accdd065c7",
       "owners": {
         "@document": {
-          "after": "0c01329345e37c07f23bd032dfd7b27b6d6c8a42b78795ad4dfee9accdd065c7",
-          "before": "651f60bab742e17dd6e47abf4ab117d16ea50bac3b46800f9b4e906f24ccb934"
+          "after": "cbe173118ae5dc274067730983f8febd935c08dc8a93476caf99fba436c404b7",
+          "before": "0c01329345e37c07f23bd032dfd7b27b6d6c8a42b78795ad4dfee9accdd065c7"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json": {
-      "after_sha256": "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c",
+    "data/source_audits/ci64_provenance_v1/exalted-flamer-source-successor-v1.json": {
+      "after_sha256": "06e1f23b8019ffa75bc09bd79e8f5659ad4eee458c16d07dae5f256f16b52452",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5530f2843b0d79b973dca88c20e1ed4b092a0b310f8e4b98ca466ce39775b19c",
+          "after": "06e1f23b8019ffa75bc09bd79e8f5659ad4eee458c16d07dae5f256f16b52452",
+          "before": null
+        }
+      }
+    },
+    "data/source_audits/exalted_flamer_2026_11/README.md": {
+      "after_sha256": "cd27f23c1e4c2a1c9ffb519f6fbe42c91f97fc1d006ece9a7b887ba58491f755",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "cd27f23c1e4c2a1c9ffb519f6fbe42c91f97fc1d006ece9a7b887ba58491f755",
+          "before": null
+        }
+      }
+    },
+    "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json": {
+      "after_sha256": "0def3e881af7674825ff7d86e0931e936f86aa02a6636be78956c6f7f26108f1",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "0def3e881af7674825ff7d86e0931e936f86aa02a6636be78956c6f7f26108f1",
+          "before": null
+        }
+      }
+    },
+    "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json": {
+      "after_sha256": "05a48aeb7c7a88c7783fec59c8a667596308645e13f94ae414bd4e6b92027368",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "05a48aeb7c7a88c7783fec59c8a667596308645e13f94ae414bd4e6b92027368",
+          "before": null
+        }
+      }
+    },
+    "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": {
+      "after_sha256": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9",
           "before": null
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "9458dde25d881f29d9d7140bf5e19682bc7c19be080be2278a70881f3ac8ddd8",
-      "before_sha256": "af127643b4e685aa55788f004d37c5d6fb39378423bde2671daaa31b374b172e",
+      "after_sha256": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
+      "before_sha256": "9458dde25d881f29d9d7140bf5e19682bc7c19be080be2278a70881f3ac8ddd8",
       "owners": {
         "@document": {
-          "after": "9458dde25d881f29d9d7140bf5e19682bc7c19be080be2278a70881f3ac8ddd8",
-          "before": "af127643b4e685aa55788f004d37c5d6fb39378423bde2671daaa31b374b172e"
+          "after": "f9c95bcc92ca008815e1d5d74e888adfa0917408a3b2a7de91784d00e729810b",
+          "before": "9458dde25d881f29d9d7140bf5e19682bc7c19be080be2278a70881f3ac8ddd8"
         }
       }
     },
     "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
-      "after_sha256": "78baad0c47d8f72b83cf4cca5bc6a734a79dac5c724a4e5efa495cf07921ceec",
-      "before_sha256": "328d144e64bd86b5e3c27c2dcdee16a60314a4e11ea86b4afa48926c496406a5",
+      "after_sha256": "748be8b9c2c8ef8e5c5a2784b500aab6c9873bf6c0f5b8fbaf08cf8782b5298e",
+      "before_sha256": "78baad0c47d8f72b83cf4cca5bc6a734a79dac5c724a4e5efa495cf07921ceec",
       "owners": {
         "@document": {
-          "after": "78baad0c47d8f72b83cf4cca5bc6a734a79dac5c724a4e5efa495cf07921ceec",
-          "before": "328d144e64bd86b5e3c27c2dcdee16a60314a4e11ea86b4afa48926c496406a5"
+          "after": "748be8b9c2c8ef8e5c5a2784b500aab6c9873bf6c0f5b8fbaf08cf8782b5298e",
+          "before": "78baad0c47d8f72b83cf4cca5bc6a734a79dac5c724a4e5efa495cf07921ceec"
+        }
+      }
+    },
+    "docs/factions/adeptus-mechanicus.md": {
+      "after_sha256": "4a88b6ed7919c975dfc903cf1bee87009b3ec48fa922e162b7ed91d988b35ddc",
+      "before_sha256": "f5bdbe6384f24bb12db9e21f20fcf4847cc70d5cebb94286c5eb69077583b771",
+      "owners": {
+        "@document": {
+          "after": "4a88b6ed7919c975dfc903cf1bee87009b3ec48fa922e162b7ed91d988b35ddc",
+          "before": "f5bdbe6384f24bb12db9e21f20fcf4847cc70d5cebb94286c5eb69077583b771"
         }
       }
     },
     "docs/factions/chaos-daemons.md": {
-      "after_sha256": "57ca3d53dc5b1d92f75c7cc081195476d1155cec4ce8860d873fa5bac4f898a4",
-      "before_sha256": "a54b4a8f724d4f5073f398caa49ee7b886c32f38a4e8b0a3170b6bfe4c5fead1",
+      "after_sha256": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
+      "before_sha256": "57ca3d53dc5b1d92f75c7cc081195476d1155cec4ce8860d873fa5bac4f898a4",
       "owners": {
         "@document": {
-          "after": "57ca3d53dc5b1d92f75c7cc081195476d1155cec4ce8860d873fa5bac4f898a4",
-          "before": "a54b4a8f724d4f5073f398caa49ee7b886c32f38a4e8b0a3170b6bfe4c5fead1"
+          "after": "71ce7114671e977555c86dd53eda3db30b9285cdfbdcdedb77273d2f90eb29d3",
+          "before": "57ca3d53dc5b1d92f75c7cc081195476d1155cec4ce8860d873fa5bac4f898a4"
         }
       }
     },
-    "docs/factions/thousand-sons.md": {
-      "after_sha256": "4d1861ab00771668b6b5aabff7e1a75164982f8b4cfdcdd7bea00c9647fb0a95",
-      "before_sha256": "196c84cd5be22e10d412b0d4be76acfa55d90c57ab36e12f811c30a4f44b898b",
+    "docs/factions/orks.md": {
+      "after_sha256": "815308be835742a95089c76006489b8120af143df6c59793e71b5550c6df2bc8",
+      "before_sha256": "05f872651374b48487715d12de3a5ba488844ec60d9e989466376298e478f063",
       "owners": {
         "@document": {
-          "after": "4d1861ab00771668b6b5aabff7e1a75164982f8b4cfdcdd7bea00c9647fb0a95",
-          "before": "196c84cd5be22e10d412b0d4be76acfa55d90c57ab36e12f811c30a4f44b898b"
+          "after": "815308be835742a95089c76006489b8120af143df6c59793e71b5550c6df2bc8",
+          "before": "05f872651374b48487715d12de3a5ba488844ec60d9e989466376298e478f063"
         }
       }
     },
-    "docs/performance/current/slashing-dive-dice-sustained.json": {
-      "after_sha256": "6a941ab63ad22072cf508ed051a24932b9d212b5a155afb04be2780b65d3c317",
+    "docs/factions/tyranids.md": {
+      "after_sha256": "badf71b007a73f1c01e4657ab9c55a6109f8cf002d7249ead9b55d0e74ab46f9",
+      "before_sha256": "80d92c19589ce45fbf898c24c132de846574026999f1a1e918761009473fe01d",
+      "owners": {
+        "@document": {
+          "after": "badf71b007a73f1c01e4657ab9c55a6109f8cf002d7249ead9b55d0e74ab46f9",
+          "before": "80d92c19589ce45fbf898c24c132de846574026999f1a1e918761009473fe01d"
+        }
+      }
+    },
+    "docs/performance/current/exalted-flamer-external-contract-v4.json": {
+      "after_sha256": "32a908c8cc5399083537e6cdaeddf0b15e69dc84ef17bcb5c5142b0c4d757af8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6a941ab63ad22072cf508ed051a24932b9d212b5a155afb04be2780b65d3c317",
+          "after": "32a908c8cc5399083537e6cdaeddf0b15e69dc84ef17bcb5c5142b0c4d757af8",
           "before": null
         }
       }
     },
-    "docs/performance/current/slashing-dive-dice.json": {
-      "after_sha256": "56954ef8e2d158a5a8f9b70fed39c11f4914a61fd549483e00a0328e707aa02b",
+    "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": {
+      "after_sha256": "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "56954ef8e2d158a5a8f9b70fed39c11f4914a61fd549483e00a0328e707aa02b",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/slashing-dive-fight.json": {
-      "after_sha256": "14b39f6e94ae216073b85e3dbb89cbfa733ec767989ef67487574117b338a665",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "14b39f6e94ae216073b85e3dbb89cbfa733ec767989ef67487574117b338a665",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/slashing-dive-movement.json": {
-      "after_sha256": "aa11ddb07b1887e5cd0e2eafae939ef20fce7ee784a5208459960610cfb2ece7",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "aa11ddb07b1887e5cd0e2eafae939ef20fce7ee784a5208459960610cfb2ece7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/slashing-dive-reconstruction.json": {
-      "after_sha256": "40715dbc64b498df72f267958325b359321ca2ca59a449d78bc2047e2aa637be",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "40715dbc64b498df72f267958325b359321ca2ca59a449d78bc2047e2aa637be",
+          "after": "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1",
-      "before_sha256": "f83a31c603c22d544920abbf069a0fc1cde2c1a95826e4d6178319a5f0858b29",
+      "after_sha256": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
+      "before_sha256": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1",
       "owners": {
         "@document": {
-          "after": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1",
-          "before": "f83a31c603c22d544920abbf069a0fc1cde2c1a95826e4d6178319a5f0858b29"
+          "after": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
+          "before": "0446622bf91af0d547bb08e06c94474142b2464954f69ec460ae187c603bf8a1"
         }
       }
     },
     "scripts/berzerkers_source_test_admission.py": {
-      "after_sha256": "cf8a69120856cb05581161591e46e5e03636a85daceafca6d70dccd542dbc41e",
-      "before_sha256": "ade4dab94549f6218803d58bfa10a12c7fc10d43a129b0ae32edd6104d604fea",
+      "after_sha256": "0e9681671f123238e82bb955d9cad34185b33f976fda00498db5d41f7a22d455",
+      "before_sha256": "cf8a69120856cb05581161591e46e5e03636a85daceafca6d70dccd542dbc41e",
       "owners": {
         "berzerkers_source_test_addition": {
-          "after": "1c9da353668997f233b008b29cd46e6f28c38eedafe82e2aa0b2fae5767d769a",
-          "before": "a608f90f304304e898b941afcafbdff578edc5cae14ad64fe30d89555527cda3"
-        }
-      }
-    },
-    "scripts/build_test_shards.py": {
-      "after_sha256": "c2e4d92ebcb68db3c85a94a548ec29a00287ed8b40fb83d6e20994d2fd1f832a",
-      "before_sha256": "2dd13424edda312eff605bc7aad5dec03bc176786dc3ddba68550de45a1060c4",
-      "owners": {
-        "behavioral_selection": {
-          "after": "df525d14a996bf8d99c20c2699b13ab0c106d2407c3746c0809ffb0ebf4ae31c",
-          "before": "9024cdf9996425af15e2fffbe061f139da62dfd749845815e49e7a989cfe7eec"
+          "after": "d51fc3cd0cf62c0967a132a9e531a064e3048f7f10d6e12c6fe9ef8fa8fdb625",
+          "before": "1c9da353668997f233b008b29cd46e6f28c38eedafe82e2aa0b2fae5767d769a"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "9120fde8ae86a508526a447b6a436ec27ec17c608538ed904fe24d88cd75e423",
-      "before_sha256": "c7f0b0031e20ef0efd5fe799538b9f4836d521471ace9a98f417fc32e6022ff2",
+      "after_sha256": "9c57fa0afa9ee7ddbf8135a441c5058f8e1815ed58b2e581a7952459e30352f8",
+      "before_sha256": "9120fde8ae86a508526a447b6a436ec27ec17c608538ed904fe24d88cd75e423",
+      "owners": {
+        "exact_movement_test_transition": {
+          "after": "83002f98cdaf8f94fbdb215c2e012af6a5a6f04cc50eb32add1f34ce2a090f5e",
+          "before": "f3d88730d56a5d057816972e85875943219e89808b6b0847ca62c1b532db488c"
+        }
+      }
+    },
+    "scripts/exalted_flamer_test_admission.py": {
+      "after_sha256": "f7b011cf0097bdbf515992064266cdf91fa360ebdc77f02bf2e0b5c37005e462",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "c2ed7ff2650dfd0af531a475b4669e2f818a31d0390f684362ef13d3cc0f7bed",
-          "before": "71372080839f769bd801e1de476d116684f4891f82dd3c54cd656b8dd5b79564"
-        },
-        "_grotesque_regeneration_test_successor": {
-          "after": "49a9dd2be05a8f17dfe8108c572a85f973def736783cff15b604264e43144f2e",
-          "before": "f7708cca64f2a2cba8031ea393b03733550ef2c45cd72e4b24d276895bb41862"
-        },
-        "exact_movement_test_transition": {
-          "after": "f3d88730d56a5d057816972e85875943219e89808b6b0847ca62c1b532db488c",
-          "before": "975a95cada3da66984da1de58e81f71b68a278de6e24120ca82f3cefe3f89264"
-        },
-        "move_crossing_receipt": {
-          "after": "10c7f5f81f64c9cdda9b9193b305d0275f13cbeab0f17e7ecdbe7a07c4ddfac3",
+          "after": "95a064602bdd71522c255e5aa5880bff726c65988e55b4efd3f5febd48b4eedc",
           "before": null
         },
-        "move_crossing_source_successors": {
-          "after": "7e0b80e9389fcc0d4281857b9863599173f005c838f4dbf5abb6bbc993c474df",
+        "ExaltedFlamerReceipt": {
+          "after": "6de58d7ca1ce2bbdbef8f1c58881fa0ee43953e1c11ee10da7617d3f0765aa74",
+          "before": null
+        },
+        "ExaltedRuntimeIdentity": {
+          "after": "1cdd248d1b003c577d19d7472449ea68490a3e24257d6fb4986b5d5bd29db6c7",
+          "before": null
+        },
+        "ExaltedSourceChange": {
+          "after": "4a890d05971f247330c8f723aacbeee090d391c3dd547b0b757c38ce53708394",
+          "before": null
+        },
+        "ExaltedTestChange": {
+          "after": "93512bee7686fab4c7386ae4fa771e4ff074e2420df3d66e9598006f2e7629b2",
+          "before": null
+        },
+        "enhancements_test_successor": {
+          "after": "0280dc90d6f4e98a82227bb4e1a69fd83468326fe887a01d6b50ec6cd117a021",
+          "before": null
+        },
+        "exalted_flamer_receipt": {
+          "after": "5208985b2711914267a388c99b42a2bcb4d1a2380ac25b7045ff97a2cddacc44",
+          "before": null
+        },
+        "retained_exalted_sources": {
+          "after": "5d0c3dbc4a0aa17406dac15c143ea745dc935ef7f681cfb9ce4842aeaa5a5366",
           "before": null
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "bed8b9ef77230080297251843e8f778f9dfc48526a9a0611f9ae96d8b04747db",
-      "before_sha256": "42994ead31c37c6584f8e5f9004225d01f86ad9031a45f2b98fc2017ba05438b",
+      "after_sha256": "a5eecd512ac46d68ebc7d1b424048ef5131bdc33b46f3117c0b6432995b0749d",
+      "before_sha256": "bed8b9ef77230080297251843e8f778f9dfc48526a9a0611f9ae96d8b04747db",
       "owners": {
         "fortification_test_addition": {
-          "after": "abbb2cc09a315b07d52b80c0d2dc5264d81a48143fcca746e20b2aaa9876b35b",
-          "before": "ecf49d400419da5a519b173d2c150c67fecf382e02efe6294f4caa910c055fa5"
-        },
-        "move_crossing_inactive_test_successor": {
-          "after": "fcbdb11ec31b0266b936d681f355452958b8b36dc52f1d51d8ce4a640ddc1cda",
-          "before": null
+          "after": "9a585b6333cfb8bba86d9cd63bcc2a3618b69e4e5c27719e6c9029578c9812c7",
+          "before": "abbb2cc09a315b07d52b80c0d2dc5264d81a48143fcca746e20b2aaa9876b35b"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c",
-      "before_sha256": "07764feded98cad6f04de9b202815ad0a7e7e9ffec4d0b09297530ca1bddd4c6",
+      "after_sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
+      "before_sha256": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c",
       "owners": {
         "@document": {
-          "after": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c",
-          "before": "07764feded98cad6f04de9b202815ad0a7e7e9ffec4d0b09297530ca1bddd4c6"
+          "after": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875",
+          "before": "d3b04695929ad67235e78408bd4c8327b215e4c798637f2b8ee409b446cd278c"
         }
       }
     },
-    "src/warhammer40k_core/engine/catalog_rule_consumption.py": {
-      "after_sha256": "4470c0facbddfc5e7f6cca3b390a2a8a02d52017e33f5dc25cf70c42859a37bb",
-      "before_sha256": "76c05eaf8f48c47404cdc48003ea3bf114d91b09093ad37dba43686e3bff4c7f",
+    "src/warhammer40k_core/core/datasheet.py": {
+      "after_sha256": "92a30749200fbd30571f9ccee90d46be39eed2ee4a2f57a6f2d21c2f5e1a4c8a",
+      "before_sha256": "9707d539ea69ed4de407f64c6ff4bd49336982899567985793a91f67b72a144f",
       "owners": {
         "@module": {
-          "after": "14a1547209de8388fbce3c78093f31c895fb54822a276887192084fa0d956656",
-          "before": "174152aac2106dfcbbd10d2a7e330f00a93f5acf5db6de1a6e8d15b4e0524871"
-        },
-        "CatalogUnitMoveCompletedMortalWoundsGroup": {
-          "after": "9b80366b4cd5edfd9d40227b71ef117972ddae5690fd5839681d520efe4c13d6",
-          "before": "683fca9192ac82cf2c474a8b7de06ff49bfc60390602443b0d97c9d363a8e936"
-        },
-        "CatalogUnitMoveCompletedMortalWoundsGroup.source_rule_id": {
-          "after": "d2e47e3c2edc1663a45b0ffcbe27889feea931e58f8b74440ce686a3d940a365",
-          "before": null
-        },
-        "_AcceptedMoveCrossing": {
-          "after": "5c84b394c04048b58dd13fadc4034f0f9abbaf0dce8156937533b24f39000957",
-          "before": null
-        },
-        "_accepted_move_crossing_from_selection": {
-          "after": "93f739d40cb2e1b4583fe8efc5be7ba80cfd13e2461280d884b67f028d7427ff",
-          "before": null
-        },
-        "_accepted_move_crossing_group": {
-          "after": "336a651b35b9f860feb6e7e7c9a9e87878de12e6910cb9819e5bbf108f662422",
-          "before": null
-        },
-        "_accepted_move_crossings": {
-          "after": "67f30d4b9d1ee819b78e313381b75192c4208159768fb9a05d02a8cf354cbc0b",
-          "before": null
-        },
-        "_available_catalog_unit_move_completed_mortal_wounds_groups": {
-          "after": "6d31278c670ce1edf12d1dfe248431cd8635a05d4e495d1033140ef01e7b39de",
-          "before": "78fde5e531cfe5b9f55bdc4ee0bf073927a91e49661993fe8c2f7a9493f96624"
-        },
-        "_catalog_unit_move_completed_mortal_wounds_group_from_clause": {
-          "after": "e182fc4031fefeb51361c2362bfeb5f831e36b903bad8c0e9684f2c1ee2bdff2",
-          "before": "9c3344ceaec4b5bebe00406fc30c366d54fb1d46e6bf1744e7a96a4bd0135eae"
-        },
-        "_clause_is_supported_unit_move_completed_mortal_wounds": {
-          "after": "cdf40f1c1fa9f79e4b6b8d77fe037c1aafc3a7e0182f239b9e120b8c7414574c",
-          "before": "796f487c2e7e02447baec04dbc66bfa9e1d42b38068ca6c39dad1bf4f1ede341"
-        },
-        "_move_completed_target_event_key": {
-          "after": "80db3390b003a65ed01cf6f00189c5adc8d5db007362af14c37202cc77a967df",
-          "before": null
-        },
-        "_selected_unit_move_completed_mortal_wounds_targets": {
-          "after": "245d64af9a6c326a064977072e756473ad27ae43e517178e38e9d67dd03d8872",
-          "before": "39f0fc3155bd58187dee130a330de00eefe3c639d20c1d92658841575274d8d0"
-        },
-        "_unit_move_completed_mortal_wounds_effect_payload": {
-          "after": "3b82fe91771e09d43d5d27ec07579c8b41a20bb48226c527e222a85f407c38ae",
-          "before": "759c1f61d0d7bb2d3432921ea95d9fc776d844e1f7c9afe997b5ce54f3065c47"
-        },
-        "_unit_move_completed_mortal_wounds_target_base_payload": {
-          "after": "b452d4f3bf4cc36d40eddb23abf3c12b35574b38e1cfeee21c34b13a933d5954",
-          "before": "ce9e780ce192fcea3bca507b6d935d4e19b0c7eac2bb29363ada503a9c049e48"
+          "after": "e8391f2c793604f5ad3f04144cf4118c9a85c81c2c0e9ca663a954db8cf75dd6",
+          "before": "926622d26c86bb4fe3cb10b92e67d2ff4992f83eb8f7ef1787d1e50588c6425e"
         }
       }
     },
-    "src/warhammer40k_core/engine/catalog_unit_move_completed_mortal_wounds_runtime.py": {
-      "after_sha256": "fd0dfb014a67253cbc734ff44e8c27932b8c77bbd4ded25c2ec301da0afc1dd7",
-      "before_sha256": "00ca564d156173b00e03a45b1e93a318f6b5f52caca13b8ed11d66212d1d9abe",
+    "src/warhammer40k_core/engine/ability_coverage.py": {
+      "after_sha256": "25dc7706332d8a2e5ff784f8e072fe1163ae19da8ecab76349727040c28254db",
+      "before_sha256": "ebcd82639ebd2e2fa3d03720649754d3b7b0265f5f0beeb48058d5bc420399dc",
       "owners": {
         "@module": {
-          "after": "364df88f372bf02d27fbaebdd7ca8b715380e7ff420d356e1347a13b0aeaed8b",
-          "before": "60c765224df9be52cc4dfa532d12682ff7a33dcb329ab3cc7a79c76e80bf0038"
+          "after": "7f8400a939c90f2e4c7aa8b61796e0637e4412a684c5607aac3d7bfb1ef5a456",
+          "before": "53314aa53d4d7770c5938c3cb751542f4078ad3d050fbe3b4b8208377eecef64"
         },
-        "CatalogUnitMoveCompletedMortalWoundsRuntime.activate_group": {
-          "after": "687c1ab829ac193afd1fd181fc498eadf0d4b87dfc9324492e2ffd5e3672f733",
-          "before": "115c609e2b71428cdb219d78f96a9c7dfaf770bc3aabed64232708f9ab59a852"
+        "_descriptor_is_enhancement_restriction": {
+          "after": "d600235adab69c48b5e5fdf6c168720b995c2a9d1f5e01a8b680684a8bf4e9ca",
+          "before": null
         },
-        "CatalogUnitMoveCompletedMortalWoundsRuntime.candidates_for": {
-          "after": "036c9e6f4f681de9e0411725584daff5c7ef97851aefae0629cf1be9416067fb",
-          "before": "05747d72e81a58cf9174bcaec14c3904945c59d624a7dc3584ce8e0d7a6abe85"
+        "_descriptor_runtime_consumer_ids": {
+          "after": "2d89c7333caf965ed91682590bdf9a8873d18e01ae4b3bd12b0d687bb257beac",
+          "before": "b48f15ca5574d425840c8bfdde326d9b0b456a452bc350261dce7f61d51ac7f1"
         },
-        "CatalogUnitMoveCompletedMortalWoundsRuntime.effects_for_group": {
-          "after": "ce4b71caa7aad90b52edf7bf0c0530aef38b73effcb992f5f5116bef93b25b6e",
-          "before": "63434aca14f8bc4aacc3bf8afe422c54df7aa9e610c4e1bc9ede0dd192e7e450"
-        },
-        "_catalog_unit_move_completed_mortal_wounds_target_drift_reason": {
-          "after": "877a56f5c69e6c6e7d9c945942fa4ab519e1a4685f38a1528acacce5e8eb5159",
-          "before": "0e4934731bac38152a6759981b3d24e6e01e9485fabc2b5addd6a73659edf8eb"
+        "_descriptor_semantic_categories": {
+          "after": "f40ca594cb5f4a4b534b47f611fead9bcc2308daf63add06f4a22353129fab3d",
+          "before": "84b5f547379671cf55922d977b6892ed8206ba4303c5d91a3df61cab4c692fec"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/catalog_generic_hooks.py": {
-      "after_sha256": "28e5128d226926282e7eeda3c2147b6ebf8e986b6f0f2178323e4eb8899a90ba",
-      "before_sha256": "2db7e45de9f317fa1cac0baf6740b2f8418c44f5bd04cdc8f4e51c16e2894bb4",
+    "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py": {
+      "after_sha256": "b398379dce83ae3e69502da7bbdd9d6dea776ea7bce379b04c6891d1b04ce50c",
+      "before_sha256": "fd6aecddc087edddb77f6fd63621bdf91fa480dec537cf196cebfd1e2bfd17e5",
       "owners": {
         "@module": {
-          "after": "7f9ce4dbc00e1103e5bbc46415461fe8728231724520a54baf1f24974ef43f42",
-          "before": "dc82bcaeca7336ad4575b79586f7ce6fc82c6965ef8b088793aaf430c6910261"
+          "after": "d442bbf0c4993ca5ce12a01f33560fc751ed91936cfe50d8f73694ec828b481e",
+          "before": "73a7dd54b99b60f20e72c18f0c4bbe59e42c43252c3f01013c13e479b1801678"
         },
-        "mortal_wound_feel_no_pain": {
-          "after": "76c4075271a3519933b66c3f6fa578d99a63f2ab2090cf0171001469a9e0f826",
-          "before": "6f4ba9a325fe7596c2b8c5e035d5052d2585aee924d2a0b2664474e8f5d59bbd"
+        "_post_shoot_timing_applies": {
+          "after": "7bbdab09ca18f70c811a50e81ab21db634ce670af032c511fed37333438696e5",
+          "before": null
+        },
+        "model_shooting_boundary_sources": {
+          "after": "38638ed73c9eedad46a2870ef0e889d69de2c15570c07a13476bd9edcb0264be",
+          "before": "880845b4f37c411354074107fe2576eb399886f28c5aa9f82c17d4b5a1f5a62f"
+        },
+        "post_shoot_groups_for_record": {
+          "after": "bcfcabf8f18c4641b88492cd58afdf7fcc6d2f7f8d30c2d3c9641ce7e9eb2787",
+          "before": "7124794049da379cdada0b7dbb909575cd5050036d3197cdd8b7e03139c451ff"
         }
       }
     },
-    "src/warhammer40k_core/engine/lifecycle_attack_prevalidation.py": {
-      "after_sha256": "0be3202cf9ab7566aba104bc3f96dc05c8507035a3b29e55719325c99fda57e5",
-      "before_sha256": "85460e1057851b73652430fbb57e059cf68ad93cf871c228ba1d927c7ed31816",
+    "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py": {
+      "after_sha256": "02ccae3d4be14c6b8b469e4deaf9f749720398fbf918aa8ef2c80d9f1d8a613c",
+      "before_sha256": "769a838e60b830f970345e35d18ff62034232728074648dc95efb42f56538e48",
       "owners": {
         "@module": {
-          "after": "264c5f126f1d68199cb2c3d5049d9da79197b14a1ef962d1a9c69bef27e7e650",
-          "before": "124a32310464a2d57adf2b06889ee9d768b2eb4887dcdb0e04c0053007a28c36"
+          "after": "35c0f4c2f2b5e107beca3537eda22fe8c47480efcf8c8ffd1f7ef41e0c7d6bf1",
+          "before": "5225d86fb630c1e790e0b09ef92c9f5efabd15beca9d7437c1b990ef12bd4170"
         },
-        "pre_validate_attack_sequence_decision": {
-          "after": "4e9cf54e61ac31d2f2a1c92fa1b4ce1701ee9f5d24c4bbeba19aa08ee95a1e7e",
-          "before": "a5a08f9a97de3cf23ae77512f2375ce616f69d9bc926e1573b62b890edfcb51f"
+        "_post_shoot_trigger_parameters_are_supported": {
+          "after": "f9697e1c7f87b26e1dea22b88a8099b016c4b2f6ffd04bb673e601d2dab16ab4",
+          "before": "5dec1c080fd0ba01a11255c79a91ef09294580c9273aabd963b4eaa63cfcc86a"
+        },
+        "_valid_keyword_exclusion": {
+          "after": "ad96ebd96f6e1ccdea0112059823a4bd83f6a6d6cf7df1dabacb7b6e750b4552",
+          "before": null
+        },
+        "clause_is_post_shoot_hit_target_selection": {
+          "after": "d5f76ada1730da3f492e8aa91aa6cfca5d16589cd64a3d2a34b5852116228ccc",
+          "before": "d1cb3a289871a6ff7c553d514cbd716a0dc2c91c9e31e32824bb54ff22ceb445"
+        },
+        "post_shoot_selection_d6_threshold": {
+          "after": "13b83143b81699b22edba219d93cf765865c1190e0061b4bb03c1bb6a8de305e",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/mortal_wound_feel_no_pain_hooks.py": {
-      "after_sha256": "de02ec89dbba731a036b410f60e4dd79f773abc0891fca4cb856906f8acf10fe",
-      "before_sha256": "6e3630ff166c5096146fc1cdb8a99b78dd8a502128feb84f941beee5af3beeba",
+    "src/warhammer40k_core/engine/catalog_selected_target_effects.py": {
+      "after_sha256": "7ea634053c2ce746da6e8aebc2cfd7ee7f49a0fe93d88f998c4114b335dc0f4a",
+      "before_sha256": "85ce3db2bee1ddcefe2c529019867edaa61117ab69f0a0f0d90c79d24272c356",
       "owners": {
-        "MortalWoundFeelNoPainContinuationHookBinding": {
-          "after": "3fa8b45305ef6b34982046344ff9c39bc7588e37d96fff677bc1ca6979a7be69",
-          "before": "5c3116b57f4ef710afb2fea384980b4e4275bf7382ecf3c93cc1af32f0e9dd49"
+        "@module": {
+          "after": "db0e009dea0114e14986cd7fddcfef91e6a8cd0cd65b4ea4270f78eca8226c3b",
+          "before": "4bb2cbf56e4bcdcc7521fef5b70265a9ee2d376e97432785a550e7d87286661c"
         },
-        "MortalWoundFeelNoPainContinuationHookBinding.__post_init__": {
-          "after": "292a6ba2cde440a300fb55d403a52ffc759bcbe3563556458385f70b3eb0a706",
-          "before": "2533df482ec6af1f91a30f213171c639e1b8c1f46866939b08be229d314022ab"
+        "_post_shoot_selection_roll_succeeds": {
+          "after": "966ad5e1b052550a0f570da2ab8c2c674289c0b4bb4845f29ad17f657d3237e2",
+          "before": null
         },
-        "MortalWoundFeelNoPainContinuationHookRegistry.complete_application": {
-          "after": "d90c002d63d674553fd9123428560e90fdbe11ec804e3c2d740809c21f99b649",
-          "before": "d23803e5e945a62dda2036094910721ae5038674d30ff46f3973078db34dfb7a"
+        "apply_catalog_post_shoot_hit_target_effect_result": {
+          "after": "92e192de2c4877ad625c015f36d2c70640b200daa8d704608286db4e00e6f65f",
+          "before": "e3d8fb67713e90523b9c7c65d7cf3f4914ef810882b29e0ef475406e5725de96"
         }
       }
     },
-    "src/warhammer40k_core/engine/move_completed_mortal_wound_receipt.py": {
-      "after_sha256": "3a98805387c938f4e3820d9317b41efe78b56cb313b90dd3b979c7e01d2209d7",
+    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
+      "after_sha256": "84bdaa87e204a7fe32d4dd1148eedee3baaacc8cfae145cf1890bfeb211aa95a",
+      "before_sha256": "d2a15d06558cfd9496a9502435f568dfeffa59027856b142140712ab6daa8600",
+      "owners": {
+        "eligible_selection_target_unit_ids": {
+          "after": "355bfe3849dcd583111ec72b5ee611ddfdc21072fabe66060cf372f9add252f5",
+          "before": "c9f97a5ed90ed2d139cef2c40afc3c83a15b085bdda8c6ce981d05f40dbf1d93"
+        },
+        "selection_target_keywords_apply": {
+          "after": "bf355a80bdb5b972e7f914352ecb76b188892984b59a639f96e8160cef7ff708",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py": {
+      "after_sha256": "fb64e64464963de1bedd15d0471f4ab81e5a90d0d2fed257686ccdc252020fd6",
+      "before_sha256": "9ca32a470f8402720946483efaa6f5cc3fca2a2bbff37fb27be296b63b6aac26",
+      "owners": {
+        "@module": {
+          "after": "71911e44b0018e4eccf20321926689c505a3321c4213310ecf7c8d4fff6045d6",
+          "before": "e5ad9f23b534a23cc64d2e8d3fa49bccddb2b7c53857c9a53f752f7cad119270"
+        },
+        "_eligible_hit_target_ids": {
+          "after": "fa89c2a614f41ccc21b02a50e84b14edafb21b65869faf3d8bed2c622b12a6ed",
+          "before": "064f427f64b6c68ab6de52f6722e98a8932070eedad11f6b52f7b5a62703ecb3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
+      "after_sha256": "477283d753984b36a2885e4a34d9b9ee5bd1ab03743297b97e9fd1e53f2e829a",
+      "before_sha256": "234b134adc49ab59213211070e1268198e80d1ad7a6daa63f8a540f5a3b4cdb0",
+      "owners": {
+        "_effect_duration_is_supported": {
+          "after": "c594353e1324ae630069a5672d4ceb7d57fab68e0147bc328b66d20ec6e65805",
+          "before": "468cbc0b55b9c4fbb38067b520456eb8fdda9151c2940409a65d0acef7afeb42"
+        },
+        "_selected_target_effect_is_supported": {
+          "after": "adeb90bf96c85add72c7868cf27809265d8f62e94b16448a0fd00da2766a4751",
+          "before": "ae04f781b7223de132f064acc534384a339cbd801422ddafe5025a78728b5430"
+        },
+        "_selected_target_movement_status_is_supported": {
+          "after": "10122a9942eb04db18633bd040a77c68272500a2d9c4239b60df6833950a3bcd",
+          "before": null
+        },
+        "_selected_target_unit_modifier_is_supported": {
+          "after": "544e817f9b2707f729212645536569c18d3af481c4a10d9c7e2b7ec688980db9",
+          "before": "54382527da83deefa1564cbcfce17792611bdd8361a2b5a60e37979410caacd0"
+        },
+        "selected_target_effect_uses_unit_context": {
+          "after": "f301bce3c0d2341a217eaf379f398d04954826f36e547e7e275bf1b5bb79a64a",
+          "before": "ae04f211d2225adeb60631d721b44af492ae8bc13f3f6c4411a62438cfc5e99d"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
+      "after_sha256": "a17d184167127f293e42182f228b729444fc164b06215723c0dba7d17c2c324c",
+      "before_sha256": "d1d7c2a327a589999fddcb38cf2e332ab2049fd24643fa29ac9ce780ade55147",
+      "owners": {
+        "@module": {
+          "after": "170339b2a99095ba3f38bb12c23dce1670551d97f827568c8f5a05e38e200208",
+          "before": "60eff6ea95d858a89795cb09dc929cebad5df17187b4c22ec88226aec1d78f71"
+        },
+        "_datasheet_enhancement_forbidden_source_id": {
+          "after": "297417ab01ae433518997473588bbc32278590553cd8abf19d406d572a8616af",
+          "before": null
+        },
+        "append_enhancement_violations": {
+          "after": "dddec6edac5af64845e1e88ed9acb2ff7118fed48896179feb790c12a8e286a6",
+          "before": "be4c030e83f84dab33b739d3bacbc9ff8c52181b27029c586479396034e728d4"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/datasheet_mustering_parser.py": {
+      "after_sha256": "af79f223dee3ed5b9eeb995607a85ecc18636a3ae2f412a2962f28638a43a76e",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "486ef0e62d526a8bfeac1f20c35e77877895addec94f32fafaeda32a9bb861ae",
+          "after": "674b471c50c72537f645a104405e40b37cbfca6e21738d3c3f92ae1dd0a500c2",
           "before": null
         },
-        "matches_pending_move_mortal_wounds": {
-          "after": "697e65573f60dadbe9d11e446b76e6849e283d2ca8d988115bcff915a4361001",
+        "datasheet_mustering_payload": {
+          "after": "c5c568ec9c74dcce319bd66e703f2e28e356c7a682716bf0ae9cebbf793e880c",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/move_crossing_rule.py": {
-      "after_sha256": "d9c9efa71371a9070697905f66359ee9696700a27add211f6d47cbb093fb9305",
+    "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py": {
+      "after_sha256": "ff3e6dc089a6ce48c5f34064b5424e530e4144c3defe68fbd329a0f275704420",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "65fdb1038e9639dff87a29d6a8efe54dd4a4224b019033bb515dda8c674f6b32",
+          "after": "600a9bdcf0e88b33815fd59fe1fbfa106a14a43c3dc35ea03b8b57df4150d92d",
           "before": null
         },
-        "MoveCrossingRule": {
-          "after": "313885cc60ffb4bf35febd6700a113379316010b9166a9828c48e64200609a96",
+        "_span": {
+          "after": "b3514da792c2d065e8b52fccc5c39238c5742b6d20a09627960a55c098fe3233",
           "before": null
         },
-        "MoveCrossingRule.matches": {
-          "after": "9a347916eee3806532fb0b03cf8d7443d9cdf2636cc8a347a19f3791914dae12",
-          "before": null
-        },
-        "MoveCrossingRule.roll_models": {
-          "after": "427d17107b0050abeece7766cc55f07028e26643ad07adaf6133dcc2518cc8cd",
-          "before": null
-        },
-        "_completed_witness": {
-          "after": "b605db5129e5e6a74bb30e6af97e1147e69af68341211c76dccf663338f9fce9",
-          "before": null
-        },
-        "_parts_at_completion": {
-          "after": "0dc3877e1e2d16948442f19e0310f1cd4faaf9a7b654d2a4f8bbcc2aaffb27b9",
-          "before": null
-        },
-        "_poses_at_completion": {
-          "after": "fb23f42a63939a75210ef7662afc910f7c8a977c41997105904502b7687f83a6",
-          "before": null
-        },
-        "crossed_enemy_rules_units": {
-          "after": "056d685d7769184dbe35a0fcf9b4d6c9e568b6c2ffa3ad713cb5e442acdafe7b",
-          "before": null
-        },
-        "move_crossing_rule": {
-          "after": "f6bb4f9db563d67fe948083de452e12d18a285fe04d44b856bf80847093f42c5",
-          "before": null
-        },
-        "moving_model_crosses_on_or_above": {
-          "after": "c8c3de97218c24a3610fec16bb06687d0189d0bd49dc54d16fb04022797f45ec",
+        "compile_post_shoot_movement_status_clauses": {
+          "after": "3983827efbcb7cb914d62f68798de570d809305d01f002ead81c5d6d59a75fd0",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/movement_phase_end_mortal_wounds.py": {
-      "after_sha256": "da6f5c5982d74bfdcbd5f88474f50309e0e111ee2132e090356fb0846a925016",
-      "before_sha256": "bc91e4b546b5081af2e15c8ca292f98a6c1af9a853fa19eb5775b6956d045120",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
+      "after_sha256": "fe672f27d117c6c1a37291d23ea54562cfdfea75ebf39500698495c19b62fa5f",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "f7e25b2fdccfcd25b0e261d8a86408fb2adf34e1f4a0445119faeab10a9b10ae",
-          "before": "8e57e478e9a6b1c84a3e9c9ef27427299c0182bb88a3ac8419816e4aee3708af"
+          "after": "e6a79ac4df927188b2ac157adfcfafd59bf46a4f63051abf315a76d3bf3cac21",
+          "before": null
         },
-        "apply_movement_fnp_if_applicable": {
-          "after": "b5a26af6368b91eb75e3e4109fc37759c2d69b7f8680dc7d6dcedd9d3f5fffc3",
-          "before": "7f82142a1ca70a59aa3296715a33ff2ad93c5198327427dca425752ce6de5f4d"
+        "catalog_package": {
+          "after": "113fcf6e8d195e8f94ea3beeaab48a3a61c3d65306e519fec85762c0bed4a14b",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/unit_move_completed_hooks.py": {
-      "after_sha256": "796808b22153f2e8863ea00d85a484e371603dcc991a5c7b75f916bbe32ec075",
-      "before_sha256": "f0354ac4b27d9733c820e4f31e7f2e3affc30715cea23d480911473ab687cee2",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
+      "after_sha256": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "979b7cd62cdaaa99aa5b852a9e2e41c8707cbde5ba042fe88fc0a29993dc4fea",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json": {
+      "after_sha256": "cb13110a0ac0c4ee708e9800c9adcf6e1269427217b1d38411ff13f621831c9d",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "cb13110a0ac0c4ee708e9800c9adcf6e1269427217b1d38411ff13f621831c9d",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/specialized_rule_parser.py": {
+      "after_sha256": "2ad98d38b5fef3c12ad311c335b82a3025b0d2fff1d7f6c6fca544d8bae23a4b",
+      "before_sha256": "47b10f4514f10861b2cab80e7e822aa60481f8c81038623ed20d9ccd88401b20",
       "owners": {
         "@module": {
-          "after": "7c09ec8ba09bd710b94c7cb7bcf806b4e6af7d6b7c3b9158fdccbbb83d4d0075",
-          "before": "abe460facb983e60635f0f44cbfc12b0a4066cd4072222592b345070c57a0027"
+          "after": "1233e95a0b2c6ae61b94e39dde6925c845ff11cf16f2e73672cd7215ddcafe8a",
+          "before": "676247a4fbb5773b134efb45d048ea3f5ed1189ef223d62856d7175125bda994"
         },
-        "_apply_move_mortal_wound_decision": {
-          "after": "95ff8dce7775435257cfd3e1d99e687bc0201353ff6735a5cc40db3bff8fbe57",
-          "before": null
+        "compile_specialized_rule_clauses": {
+          "after": "91f0ac69286fbc8b9c18f6efb51e3f3715181e4e51bd765353291a1d65ba40e3",
+          "before": "4b6f5a641cec0701bfa711ecd5437049e133c52f4485981e1c996a429db0b22c"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/wahapedia_bridge.py": {
+      "after_sha256": "1ade5494de6c5052b716c3fdee59385a550d00c807ace900406073c3d95537fc",
+      "before_sha256": "d8f1faf28c11b491444a1bad1e7b6b3f1624779793f430c566fdbc4bb27a95de",
+      "owners": {
+        "@module": {
+          "after": "81f2cb46d718acd03f07049949367607c7fe0fe61d8efe40e9d91df07ca12ae8",
+          "before": "d681e054e14090dccddd13d46e6e0cb1d3318c756dedceea67ce5e018736636b"
         },
-        "_complete_move_mortal_wounds": {
-          "after": "1a4b6b8a9159672f20bea3acc7757222fceafc956519dd8db8dfdc3c91239a7d",
-          "before": null
+        "_bridge_abilities": {
+          "after": "ae667c70594bebb912fa745b1cfab977efe03bc9b784b29d2f4de047580edfe9",
+          "before": "006fa363a77568faba929c0450b40fe982e2e26988c40c1f56e29d9cffadb5db"
         },
-        "_pending_move_mortal_wounds": {
-          "after": "a5a1489152e939df63456f0884391af24b233159c14de9dee4f15c1df1692270",
-          "before": null
-        },
-        "_record_move_mortal_wounds": {
-          "after": "3a933c71f5a85b43641b98db678779f568c27dcfd1865b2104d4dd5da74c8ae8",
-          "before": null
-        },
-        "apply_unit_move_completed_mortal_wound_feel_no_pain_decision": {
-          "after": "a688c2a123b15e7d9370b7efbaa305ebb3d482250e42fb58fe166ba5d25bc904",
-          "before": "fa88cb2eab82905f196cfbcc83535e8f4f671ccd99fa7c65784a8557f8896b92"
-        },
-        "is_unit_move_completed_mortal_wound_feel_no_pain_request": {
+        "_mustering_warlord_value": {
           "after": null,
-          "before": "8f2f6dcea50ca1f8759ba96216720f8ca94ea21755315e5dcdcda5ed0cc7555b"
-        },
-        "resolve_mortal_wound_effect": {
-          "after": "565d0093c09630322e0affe889622706854206539254bff33c99fefb83962736",
-          "before": "301d576be497d21bbbc23d1b4b57731d15c5705784b892b2dad440724bf40a44"
-        },
-        "unit_move_completed_mortal_wound_binding": {
-          "after": "670bd9adc934aa6db9806c00646caf5853af2475de67eaa0970f23f069a9400d",
-          "before": null
+          "before": "d26cedd50ef35d1fcf8cae30e7c3d8c9bf2124d7d92d28f627fc23ad25c0b7ce"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py": {
-      "after_sha256": "1f3c37df09b66da12559072a81886943d80f5790a9b3e37e1cf6fe2d264086ea",
-      "before_sha256": "ba715ea27e2aaa018ca318a5a53f34f7fa2f8683a3293c610fc3d8edef85f9f7",
+    "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py": {
+      "after_sha256": "8ccdd41332c7fcab1c9c3c83c53d497eadbad4dbaf9c3c86333415fc95f67fdf",
+      "before_sha256": "a7f5444ca4a70300f75a5f0aa9339eced8f83d68a40aeefa881ba554ce735c4d",
       "owners": {
         "@module": {
-          "after": "4e764fe5fe27b60964f6c3baf3ce64be973c0ae59e01353870467df16388d700",
-          "before": "1c485423f205502a32f98d8ba6e148d4c53b4f057099b647775d7585937d4768"
+          "after": "230518d30cb1c359912d0fd6da758aab45f0f19d906e55addacc0b8f4a00b648",
+          "before": "b8a80cc908e14dd0b137c9b255bc8598c27b320e68b1185ef582f239614d1185"
+        },
+        "_bridge_ability": {
+          "after": "bfd9246cc08131ce6c564228130799d5e2ee8608d760bb956cc9661e6d1cee15",
+          "before": "94f4c90f5c3c4b604c8843f34483f4aad4bb59215b0ef608edef75a1c299d27d"
+        },
+        "_mustering_warlord_value": {
+          "after": null,
+          "before": "ccee5b6c7134e7ddd81a944852dd6e3fa40423dd58c3ddb2af37ca0b4d92949e"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py": {
-      "after_sha256": "8333fd06771bc8e18825e035896557a05dc779f942e60c39e74a37ed66f57bf8",
-      "before_sha256": "39f8c123613b7259cbf823a9f391502c13c0c6ff58c7b98ba11d0fc9b4e00737",
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "after_sha256": "cfbb4d623c121b4a0fab9bde3f4e37dec12b627f9c0b8ec5ef5e747b380e97a0",
+      "before_sha256": "f0a31128c9aae0cbc55f109066d2bb04bbbb706160e1d68d5ed4351ddd9741cc",
       "owners": {
-        "@module": {
-          "after": "2a614d2b762e6a438f0ba79cee333e3e5275a37da4fc148fbe86f2282d9c170d",
-          "before": "9d041ca248806302f74ef02f96b8e100e1cd3664ee6b386ba57fddffeed1350a"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json": {
-      "after_sha256": "deb8e9ee3e4e4ffa65c5b7e6a023b04fcdbb8a2ffb1a68bbf38a7e547734aa2e",
-      "before_sha256": "dec2004a4a82de40ec87a38090b94b173fe540e54eaa4cf4e573619d6cd88cd8",
-      "owners": {
-        "@document": {
-          "after": "deb8e9ee3e4e4ffa65c5b7e6a023b04fcdbb8a2ffb1a68bbf38a7e547734aa2e",
-          "before": "dec2004a4a82de40ec87a38090b94b173fe540e54eaa4cf4e573619d6cd88cd8"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json": {
-      "after_sha256": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96",
-      "before_sha256": "249e340591648a13a9246ca0170870500cb1c54318a105d6aa99bb78ae1eb8b0",
-      "owners": {
-        "@document": {
-          "after": "51a68bbfb040adcc3d9ba69ddef8665788167bd1d3f1f5a4bc36657d0809ef96",
-          "before": "249e340591648a13a9246ca0170870500cb1c54318a105d6aa99bb78ae1eb8b0"
+        "test_cutover_real_cli_rejects_naming_override": {
+          "after": "7f592d77e4445c6d5c1c3e00f26307d82309cee4b83fb15d17712e5fb40dce6a",
+          "before": "d7b79fcc0a85cbcff6748434665ad3be65c664496169124e5722ae145ac5908c"
+        },
+        "test_cutover_real_pytest_cli_does_not_bypass_explicit_file_guard": {
+          "after": "77cc0194c2bb3ec27d072f65ce1984e8e992b3041e3bb7930a30966e2a42521c",
+          "before": "8c0034c23b263871e6c9e5548a3d6ba53539cedc4fdf09d41be03de4f916ebe5"
         }
       }
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "97cc8d7707520e4c8d982a61ece65adaee387c8cdd93c960aafe7433111cb991",
-      "before_sha256": "cb8d0dd92dc2d7b074b0106fa916b6a064b2f8bafc3359f63a1a2a52964acef0",
+      "after_sha256": "7ecaa3ff7a875b4dde3c6659350fd4e5f745ff6bbae6563e9ad4fd6ce2ecab6f",
+      "before_sha256": "97cc8d7707520e4c8d982a61ece65adaee387c8cdd93c960aafe7433111cb991",
       "owners": {
         "test_fortification_transition_rejects_source_and_case_drift": {
-          "after": "19d652a8b5cf9c1755c44ed4fd00c9e225477e549dddc8c24f79eec73f6d70fe",
-          "before": "7f0dee7bac0f2184956a317678d4d044b7209aa2402b896e63dd821bf37fb07f"
-        },
-        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "after": "8dcce2341b241e4b00d951c555e4797072e68af1f648215778695d6a0d14a4c1",
-          "before": "908fd56e2e66f7ccd0c32d720b8d5b3b90a8bb0eb5174e36c267b123aae47a31"
+          "after": "664e550eb2ccbf2cfc861b2e856718e064778f72a78b625e7f0b966f35ebb810",
+          "before": "19d652a8b5cf9c1755c44ed4fd00c9e225477e549dddc8c24f79eec73f6d70fe"
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_slashing_dive.py": {
-      "after_sha256": "06d0eb1aa2030fe6240f6aee12a812427780b3e35ba69128035beec0bb9be66d",
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "after_sha256": "d8873e02e596bbda9eac43e018f841cd098074a3b068fbfd523ed04fb4ed5187",
+      "before_sha256": "796b827584a01b524526ba7b05e3ca71f7150f9aea6dc6ced8dcb706fb657d46",
+      "owners": {
+        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
+          "after": "029be76c2677264a041fc4a5a43482cd6aa2b725589ee03d7071bbd35f00a381",
+          "before": "bf83267f93331cf4bd6e36430ffb2d9c0a274f79f0c4cb1c53c2069ac31347e2"
+        },
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
+          "after": "ab1e704ed82f5f0c18879753a30433ff573fe07847e643b6fed2bbb206db1f84",
+          "before": "7b3fdc458940158e689edadbd6a365850a94a02f8bddac95aff868e28fc61d32"
+        }
+      }
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "after_sha256": "94937d5304b8b1877c382b633d2c1007b8f01e48c96b37311d376a965954c934",
+      "before_sha256": "128dcb0697376d60c4f781fc3c18d472eacbcbd2b66e03e7f4f9e2620f5a6d06",
+      "owners": {
+        "before_pr2_comparison_provenance": {
+          "after": "f13851f8d516cca43a8753d51ea8c9f267300b210693f2c6e0baa67535dcdd74",
+          "before": "966cabfbfd224c139d4fb01eb8dc9a7eda759b83da91c50e89766e7dae1ab6d5"
+        }
+      }
+    },
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
+      "after_sha256": "3ef66f7fc37ba05092f20d0815dd60cb10d634e50ee87971af168da74ba9e593",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "cc2fa9824452551e61e43c6ec7bc3e9175713dab502b7bb719d293fc29ccb830",
+          "after": "de72e8e6d7a7817bc78155f0faa94e2425011234dd11bf20106ce80d0f0ee268",
           "before": null
         },
-        "_allocate_crossing": {
-          "after": "2e33c78ef09586fc0d5b22e173dd421167c7f6b5fe01b1e69db5f5e6a5b1aac5",
+        "_gate_rolls": {
+          "after": "2328261a566a057d06544de2f7d86f44596d795a29a5b1aa87f423c31f11ed50",
           "before": null
         },
-        "_casualty_scene": {
-          "after": "79d88fc879b06aa642f6213e4e145e440d18504d9527c381c916f5c73637e4cb",
+        "_modifiers": {
+          "after": "24f6db2bead43fb713ec200a4f57ac595fcc338b76d9d5a780f6184bb3b00c1b",
           "before": null
         },
-        "_choose_crossed": {
-          "after": "4c1e19e3b7a380fca92bf6d571b09c67524501ab9f3a71aa550f3e9ce5106b3b",
+        "_monster_mash_flamer_heights": {
+          "after": "69ee80b897c1d95da24e51ebbeb141a945e3503e952bb7f02a3cd2080703c48c",
           "before": null
         },
-        "_crossing_definitions": {
-          "after": "d15083d5a264e56c5da276d65b0677bcccb1d1975a188f3b26c9871fb48c4801",
+        "_recorded_successful_hit": {
+          "after": "400b1978136b787d19c3f3b210e99eba8c100e2e1f61c32d419f555c9f406ebe",
           "before": null
         },
-        "_crossing_parameters": {
-          "after": "d3b4d6448b174413f5ca3dde319cb55ae43540378493dfca856350b114d3eed1",
+        "_resolve_shots": {
+          "after": "46e6060a35d9e84dc3c03dec8fbc58b83f18b4dbf963e803117e4368a1a1ae06",
           "before": null
         },
-        "_crossing_rolls": {
-          "after": "0cea3b31a9ec1dad563a102c3c0e1da1357cf9b244a004fe4ed376804468899b",
+        "_shoot_scene": {
+          "after": "f32c7369793c125dc518f20969229b51d3aaa9d7025d40164d6bd68ce52d69e5",
           "before": null
         },
-        "_crossing_scene": {
-          "after": "7f7f1505d838cd08396ea430e8d62528a0d77a8d420207450ee8bb9155ad8a0a",
+        "_target_request": {
+          "after": "3a642ba519b31038b936a2720cf7d56bd3dfe8d6c706bf44889aa1021f7eea02",
           "before": null
         },
-        "_crossing_variant": {
-          "after": "96ea9b7dd3f956ad831c65e0be503838a2528e14e603699e7c5ff40ef61d39c6",
+        "status_definitions": {
+          "after": "fa95bfc23b5d666aaade5414d8204e86972f523f827a182af4cbcfcfdaa9b7f1",
           "before": null
         },
-        "_demise_crossing_definitions": {
-          "after": "e8f8acf0881ff6776f628fac2b50f5cde692d4406f2375ade16dbd7852a05536",
+        "status_sources": {
+          "after": "2dbfb7b9ca62b8aff355ed141cd345a9db78be3ebc20954d7f851d987e527bf9",
           "before": null
         },
-        "_demise_crossing_scene": {
-          "after": "2cfd141ac904a763eb095d154a850ea73ca56932a7f793114820f1d2a9890fa0",
+        "test_native_opponent_turn_boundary_rolls_into_the_next_battle_round": {
+          "after": "eec5f0990b80a956e91c1d6774fb29571507883908569118d280dae131b5c1c3",
           "before": null
         },
-        "_submit_crossing_path": {
-          "after": "4e073adbad005191907077c775545ae60657bca74e14955bdfba200ac3c3b7be",
+        "test_native_phase_locked_post_shoot_status_skips_granted_out_of_phase_attacks": {
+          "after": "94752fe931b24fc5767f93e4a50e2de90fa3d440aa552e65da13687957920e97",
           "before": null
         },
-        "_unit_wounds": {
-          "after": "24e861629df86a9c4ac4bf11328f36e1ba7b66f7c56cc3c826d31798c36871ba",
+        "test_native_post_shoot_status_skips_wrong_source_weapon_or_target": {
+          "after": "eda267a6ac1c29e0e4a67af0c762ca91f4fc05e87cea1ff4a4d2c8990e4b79d0",
           "before": null
         },
-        "test_aircraft_ingress_does_not_invoke_normal_move_crossing": {
-          "after": "aec71fe3f3a1e1db3efcc862d96e966986c3e236f8d1287fb8d5792b9c3a3366",
+        "test_native_post_shoot_status_uses_the_source_boundary_and_all_three_modifiers": {
+          "after": "e15af3ab48397971f73c0c40f28c2b184023442684b024904c9ca57f372ff094",
           "before": null
         },
-        "test_crossing_clips_swept_footprint_to_height_at_the_same_parameter": {
-          "after": "e1b332cff5aec2058cb8d5b5da99418381a41fb4132546642cf55b4e1340a73a",
+        "test_night_spinner_preserves_weapon_and_source_turn_boundary": {
+          "after": "fac0e8356d1702f6b0394615e83d6b5506efed582373e75de8d8191363f09aed",
           "before": null
         },
-        "test_crossing_continues_after_the_only_crossed_model_dies": {
-          "after": "ad0a49080929540e134b367dd89ca77cda899731360783ef2b656199b3b7e6b4",
+        "test_source_mustering_applies_both_manifestation_of_destruction_restrictions": {
+          "after": "58ae0c22c2299cf4efacc99cfb54baebbbcae4a420b37984204ed7cca1fb2d6c",
           "before": null
         },
-        "test_crossing_rejects_allocation_without_destruction_routing_evidence": {
-          "after": "d20a4b846a2084efc8fdc249088053bb585a3ec1721374eff886ef6488b55bf0",
+        "test_stock_exalted_flame_formation_deploys_and_replays": {
+          "after": "8c27fd5a33e887acd9b165fb4bb6ff055fe20d2a5686f4112812919c43ac327c",
           "before": null
         },
-        "test_crossing_respects_supported_elevated_enemy": {
-          "after": "50efc7d630c2707641cc54e5282515c93f8ef51c62eaf79b9710e9b7f2fdbee7",
-          "before": null
-        },
-        "test_crossing_routes_mandatory_destruction_before_the_next_effect": {
-          "after": "202e4ead6c230ca7ff38c4d6a9f7ee103888f1e8170eb6de8e0cece602d384c7",
-          "before": null
-        },
-        "test_crossing_rule_compatibility": {
-          "after": "2ba5b6ec071ca4879e1ce1b6b18e5dc8acc55500ec6e4344a359af4d80f68b21",
-          "before": null
-        },
-        "test_screamers_native_move_crossing_through_session": {
-          "after": "a36608dd6663bae91fab56f3e3f8d53225570ea768e1c0c2485041d8b67b0340",
+        "test_stock_exalted_flamer_requires_catalog_geometry_before_native_muster": {
+          "after": "10bbc092d5eb606156ec0f064fe14a6ae133893c303f5c126324cd5e27ed82e9",
           "before": null
         }
       }
     },
-    "tests/rules/section09/test_constructed_normal_move_origin.py": {
-      "after_sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473",
-      "before_sha256": "9c65c252a42ca011e78d94203baabd550c97c9782de45ed9b5b6d0b9a6c92b0b",
+    "tests/rules/section25/test_enhancements.py": {
+      "after_sha256": "0c8cd036101f17c990fd08849d1e6a26cf9083d8554c2a92e1d9efd5e3b5555a",
+      "before_sha256": "4a126c1a2f3cfd5f9f07dc86f580abb3a8606a4fd5fe91c0839ab6a1b1538276",
       "owners": {
         "@module": {
-          "after": "cd25c065adf0cc8f1406640e5509095e5c940ae68a150b77af4b68b2166ac6d5",
-          "before": "229413868ca12f93d033247771513c3a9ca57a9a36c082d343d3f11a6a3c3e68"
-        }
-      }
-    },
-    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
-      "after_sha256": "d654c833671554ab9e848751fc5d7b7399f025845ee363f495ca369623d5403d",
-      "before_sha256": "224952e67eb550eca7dc7d4c3b81fcdb068c3769c951f57bed2f04885a42ba61",
-      "owners": {
-        "@module": {
-          "after": "dcc4dae0f7a8da9ba950a7b67beac6720ae53a9f9e8f92cce7549008a9c1f16e",
-          "before": "d170c534044d6bf3d8d7af0077e4a108ec6243c9071ba8ed22ac9c8ac4cc6e6e"
+          "after": "e5532252ab4f1d2c57f5bb1b1364824d7985da5687067aee32e737349dbae06b",
+          "before": "e55f01555379e5d878e7b1e73416e667ae667d22d9d4f1e7dcb85dedf33b4c5b"
+        },
+        "test_datasheet_forbidden_enhancement_routes_to_exact_selected_bearer": {
+          "after": "6c3d28f59a9cef027a76011fda1ba2e8fb01e90ed48cd2f916732881d47296b8",
+          "before": null
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "9c46cda640f26e802d5b033cc9ee618d7c4c05e78ab5b7db06c13e97e7c5827a",
-      "before_sha256": "54fc8d1cff03bf93a198dc0a5cc6a28d518e04b9d1628d9f4e4bfc2f14c761ae",
+      "after_sha256": "bb2ede658bee367c6dd7033f2e4bdc98265c5d0316179f854eaef77e1adabcf4",
+      "before_sha256": "9c46cda640f26e802d5b033cc9ee618d7c4c05e78ab5b7db06c13e97e7c5827a",
       "owners": {
+        "@module": {
+          "after": "9718c79052fefec9a26744c610d180cfb76afc722c18fb6777ea9ad4e3a078e3",
+          "before": "1efb07e0c6023bb0ff8b130b232a95dc1de9aab002ec4728b4cc6d46789234cb"
+        },
+        "_chaos_daemons_datasheet_snapshot_markdown": {
+          "after": "ff2054080e4f58203cfb4366345586be5baf409a27c9ec9ff7c88c3f39d7bc9f",
+          "before": "4d73151ee78541cf7d3e60fbd7282bf6946a905a571bba16fdcd77e4d5a74f40"
+        },
+        "_chaos_daemons_nurgle_review_rows": {
+          "after": "33f78acecb0887b659070c379efd669479338f613f635a7fed7e5f840d2b74c2",
+          "before": "13f3da26ccd76e24ac9beaf9d3f777e7d36b33845c753c4754a8d01ae5af11d2"
+        },
         "_chaos_daemons_tzeentch_review_rows": {
-          "after": "a8cf4699aa2ce74fda33a725016e42365bcbf9345d24c8a23ddd09f2a2bfac30",
-          "before": "716658eeb44615f35df0af21cdf855e45e01de4e52ef4d7bb59ea6e83e49bf26"
+          "after": "bf7ded7ddce10ec05da9e82315b4b2a9b256ca8cf68c1b85b8354a050ca978db",
+          "before": "a8cf4699aa2ce74fda33a725016e42365bcbf9345d24c8a23ddd09f2a2bfac30"
+        },
+        "_faction_support_markdown": {
+          "after": "7da21828e42debe26bde84962d456a31d7c3f6a5161ef483a8cb75c206a3c852",
+          "before": "931c92cbe69edb0bb75020e3cc3f4d9e2199e822bd5083d1fea9001815a3af33"
         }
       }
     },
-    "tools/generate_chaos_daemons_datasheet_rule_ir.py": {
-      "after_sha256": "a27577f02f697e2cfb77cf952bc46948291fc57c6647b561c863dd26e0d05324",
-      "before_sha256": "a221925dcba6a2cd700d10fea7995a240d899f06e6748056683b32a8b80ba28f",
+    "tools/generate_cavalcade_v995_catalog.py": {
+      "after_sha256": "896f82e6e9f3c072702bc80b5a1579e86c8bbd1b02b61ba2bcb316e5f758fb2f",
+      "before_sha256": "f34ce9e7170c648b5000773e639c262cc249dd47395a2c57aad2478eb1084364",
+      "owners": {
+        "build_reviewed_datasheets": {
+          "after": "4a52104cba3d8e51d65b790f09cb9c3581be53baa0c556f3278f0cf2ef92ca78",
+          "before": "3a6a7695dceb816b6ef613ee4aa3d9492c0615fae03be00e9b919a076e73dddf"
+        }
+      }
+    },
+    "tools/generate_monster_mash_exalted_v995_catalog.py": {
+      "after_sha256": "0503f389667c4c6327900bfb425713a31602b9540d1b1b573671ebb7f2ebb14a",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "c8b15c09c8cdc02f8df24bc4b2a39b20ec2f573c4af6819e374d3226480c405d",
-          "before": "5c66301fc2e042f69fe101896154f8a97d4ce4886b62487e3d9962b2cf49f78e"
+          "after": "37c3195490af5f6122ddee5fd6d29c4746a290b89e6db927183220eefca12605",
+          "before": null
         },
-        "generated_slashing_dive_artifact_payload": {
-          "after": "627708463fde8d38e95c4d6ef28f38edcf8304776650d22a6b2f0b50a1aeb15b",
+        "_retained_bodyguard_heights": {
+          "after": "2c330817188d82d303965dec2664637c48221a0d4cc9d3a0e73d5aada3f62e0a",
+          "before": null
+        },
+        "_sha256": {
+          "after": "aa660165140fa2b0a574a532e837a5209ff465baf9cad9a08eeedb6694dd97ba",
+          "before": null
+        },
+        "build_source_layer": {
+          "after": "4cc94257cf7c1106c061ef43cd3536b67027353d4093902fc1d303887af8a932",
+          "before": null
+        },
+        "main": {
+          "after": "1d4565aeb69c9aeca92d68be6ffdeedb14402962ef72d68e9ea145623eaabd3f",
           "before": null
         }
       }
     },
-    "tools/generate_faction_rule_ir_bundles.py": {
-      "after_sha256": "ce58c70f8225f8b905f75d41049fda04a8b61567685c094fa52bb1708ee17b59",
-      "before_sha256": "385f095c5146db60b90c13dfc1f6a2259c0be9ce7e16ad83902462f2d8f7bf22",
+    "tools/performance_tool_inputs_v4.py": {
+      "after_sha256": "9e2882909cf116261677fd613458535990a9cee6eae4c4ef1184de92dd7c3bfa",
+      "before_sha256": "c3d3d9fa45de49454143afa8c91e7247db22e9f7ca24454f86c9495d65770c33",
       "owners": {
         "@module": {
-          "after": "38b67fcf60934a532dbc92acb16b33a38f5f627a6d7a0c403b5968b2eb847e44",
-          "before": "273e2a0dd983e34860bb007df87439cdfaf0f2391914adf2cf8391826c561fbc"
+          "after": "1538e24a4ac779db7db2ab517b50da100da3edc645759e0a9efaf3c7bab6247d",
+          "before": "4f13d1c8741f820c6071ea4fa3c1822da707447f3955147564d6a0168d016f33"
+        }
+      }
+    },
+    "tools/run_monster_mash_exalted_deployment.py": {
+      "after_sha256": "926561be00d1ef87f40bd787d0376b7e359d9e6fa0cd445c083e941b526662e9",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "c7f4acb6a3006172e45ec2367ac7488ddc1ea1887ce1df6234d0d351ab2526e9",
+          "before": null
+        },
+        "_place": {
+          "after": "b7334a5820d0b6bc815b475b447a0abb385ba7992e6fcb3bb0ff634d0c7021ec",
+          "before": null
+        },
+        "_select": {
+          "after": "571274c1f53644e3c8b04ff2ee3f7e3b4a3dfd1918b8cf2b27d33b11628114e5",
+          "before": null
+        },
+        "run_scenario": {
+          "after": "99661c93e483b8e1a30116de7f2f2d636063fb1f3ab4b59d3c6f6174c018002e",
+          "before": null
+        },
+        "stock_config": {
+          "after": "9c4c4faf4fad956364e9230bb4304b50fc6fad48d4dd7d6f66b9d47a45248ca8",
+          "before": null
+        },
+        "verify_missing_geometry_rejected": {
+          "after": "0b3e5619d1e7755582f62e258b34ecb5c81f7b3476abe274eb66f83b284d6e00",
+          "before": null
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "71aa178dcf60123b19c0a078cb63ff77785963652baa34c4e5fb40f8dbc30263",
+      "before_sha256": "d5349c1057297d6e4c0f24f4ef0b837bd233c73bb0b2175a8c7e9df48ac0003f",
+      "owners": {
+        "@module": {
+          "after": "f14cebf93d7df069a226b7bc4cf997e313f0d61e359d6499075877868d62ab21",
+          "before": "39243982a45de7990ec42fb7f94083c45c6c3543e2bd08a15e765c595c3c5b75"
         }
       }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/slashing-dive-dice.json",
-    "dice_sustained": "docs/performance/current/slashing-dive-dice-sustained.json",
-    "fight": "docs/performance/current/slashing-dive-fight.json",
-    "movement": "docs/performance/current/slashing-dive-movement.json",
-    "reconstruction": "docs/performance/current/slashing-dive-reconstruction.json"
+    "external_contract_source_reuse": "docs/performance/current/exalted-flamer-external-contract-v4.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "90a1ecf6e1f70b3462c1b54d1d08e3a00e355f74f767ec34611c5f370e8d19f2",
+  "operation_map_sha256": "e11582c399affb8ff2fa57587094495a2e8675b29e448a7274f9df51c7294bc0",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -867,120 +971,110 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
-    },
-    "ci/test_shards/shard-3.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
-      "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate twelve-shard scheduling using original authenticated main reports and the measured new Slashing Dive cases.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "All selected cases retain observed reports, with the new local serial profile distinctly labeled in the composition.",
-      "unchanged_work": "The twelve-shard coverage metric, selected existing behavior, and covered execution and approval limits are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -988,20 +1082,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
-    },
-    "contracts/examples/replay-metadata.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "d07-generated-current-contract-inventory"
-      ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
-      "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -1009,10 +1093,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -1020,10 +1104,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -1031,10 +1115,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -1042,10 +1126,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -1053,10 +1137,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -1064,10 +1148,10 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -1075,144 +1159,164 @@
         "bounded-casualty-policy",
         "issue588-contract-publication"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
       "category": "rule_semantics",
       "operations": [
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "data/source_audits/ci64_provenance_v1/slashing-dive-source-successor-v1.json": {
+    "data/source_audits/ci64_provenance_v1/exalted-flamer-source-successor-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "slashing-dive-slashing-dive-source-successor-v1"
+        "exalted-flamer-test-admission-receipt"
       ],
-      "rationale": "Authenticate the post-move successor before verifying the already-admitted AI casualty overlay on the actual combined build.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retained source digests, the crossing test member and the exact combined runtime are checked by the existing admission chain.",
-      "unchanged_work": "Historical receipts and the #782 casualty policy and coverage threshold preserve their established byte and behavior checks."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+    },
+    "data/source_audits/exalted_flamer_2026_11/README.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-source-and-roster-review"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-source-and-roster-review"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-source-and-roster-review"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-source-and-roster-review"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
       "operations": [
         "native-ranged-attack-count-reroll"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Record the generated faction and adapter evidence for exact source activation and provisional stock geometry.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "The maintained report differentiates source-backed stock, fixture-only runtime activation and the Gnarlmaw summary correction.",
+      "unchanged_work": "Documentation uses the existing source generator and renderer without altering native resolution or adapter workload semantics."
     },
     "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
+      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/factions/adeptus-mechanicus.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
     },
     "docs/factions/chaos-daemons.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
+      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/factions/thousand-sons.md": {
+    "docs/factions/orks.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
+      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/slashing-dive-dice-sustained.json": {
+    "docs/factions/tyranids.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
+      "rationale": "Document the source-backed runtime outcomes and provisional stock geometry in maintained generated faction reports.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/slashing-dive-dice.json": {
+    "docs/performance/current/exalted-flamer-external-contract-v4.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
+      "rationale": "Retain all six original registered external-contract timings, input bindings and regenerated output parity.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/slashing-dive-fight.json": {
+    "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
+      "rationale": "Bind the exact input partition and changed owners to the existing workload without changing its cases or limits.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/slashing-dive-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/slashing-dive-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed crossing scope, generated audit or exact matched measurement without changing engine work.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
+      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
     },
     "scripts/berzerkers_source_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-roster-regression-admission-berzerkers-source-test-admission"
       ],
-      "rationale": "Authenticate the post-move successor before verifying the already-admitted AI casualty overlay on the actual combined build.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retained source digests, the crossing test member and the exact combined runtime are checked by the existing admission chain.",
-      "unchanged_work": "Historical receipts and the #782 casualty policy and coverage threshold preserve their established byte and behavior checks."
-    },
-    "scripts/build_test_shards.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "ci78-cutover-owners-83cd0803bcde80cbfc805d2a110f3274d501da3bc2230de8cc7f95cc0cbd608f"
-      ],
-      "rationale": "Admit the single inactive test import repair through exact native-preimage and successor bytes.",
-      "selected_families": [],
-      "source_obligation": "The change extends the existing inactive-update path and leaves the pinned cutover ledger intact.",
-      "unchanged_work": "Active, inactive, benchmark and quality test membership and all twelve shard inputs are preserved."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
         "cavalcade-authority-admission",
         "close-quarters-test-admission",
-        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
         "gore-hungry-onslaught-predecessor-admission",
         "native-ranged-attack-count-reroll",
@@ -1229,20 +1333,30 @@
         "stage3-ordinary-melee-test-admission",
         "wrath-undeniable-test-admission"
       ],
-      "rationale": "Authenticate the post-move successor before verifying the already-admitted AI casualty overlay on the actual combined build.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retained source digests, the crossing test member and the exact combined runtime are checked by the existing admission chain.",
-      "unchanged_work": "Historical receipts and the #782 casualty policy and coverage threshold preserve their established byte and behavior checks."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
+    },
+    "scripts/exalted_flamer_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-exalted-flamer-test-admission"
+      ],
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
+      "selected_families": [],
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-casualty-policy"
       ],
-      "rationale": "Authenticate the post-move successor before verifying the already-admitted AI casualty overlay on the actual combined build.",
+      "rationale": "Authenticate the exact source and test successors and update the finite twelve-shard selection with measured scheduling evidence.",
       "selected_families": [],
-      "source_obligation": "Retained source digests, the crossing test member and the exact combined runtime are checked by the existing admission chain.",
-      "unchanged_work": "Historical receipts and the #782 casualty policy and coverage threshold preserve their established byte and behavior checks."
+      "source_obligation": "Retain all predecessor admissions while adding the 24 post-shoot nodes and the exact Section 25 change.",
+      "unchanged_work": "The selection roots, number of shards, legacy fences, coverage floor and existing workload remain enforced."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1250,239 +1364,328 @@
         "cavalcade-authority-admission",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate canonical runtime and adapter evidence for the exact combined build from the verified base.",
+      "rationale": "Regenerate runtime identity, related hashes and deterministic adapter examples for the exact admitted source package.",
       "selected_families": [],
-      "source_obligation": "Generated identity and replay metadata use the same runtime digest as the source manifest and facade.",
-      "unchanged_work": "The contract schema and its existing generation and persistence verification remain in force."
+      "source_obligation": "Every generated adapter example carries the combined admitted runtime identity and keeps the existing semantic shape.",
+      "unchanged_work": "Field comparison confirmed the example and session changes are identity and derived hashes; the same builders and schema remain."
     },
-    "src/warhammer40k_core/engine/catalog_rule_consumption.py": {
+    "src/warhammer40k_core/core/datasheet.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-charge-end-mortal-wounds-source-shape",
-        "equipped-named-weapon-family-bindings",
-        "fools-flight-catalog-completion-phase",
-        "fools-flight-catalog-rule-consumption",
-        "slashing-dive-catalog-rule-consumption"
+        "order133-keyword-number-identity"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/engine/catalog_unit_move_completed_mortal_wounds_runtime.py": {
+    "src/warhammer40k_core/engine/ability_coverage.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-completed-charge-mortal-wounds",
-        "fools-flight-catalog-continuation-phase",
-        "slashing-dive-catalog-unit-move-completed-mortal-wounds-runtime"
+        "exalted-flamer-ability-coverage",
+        "gnarlmaw-development-capability-report"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
-      "selected_families": [
-        "movement",
-        "reconstruction"
-      ],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
-    },
-    "src/warhammer40k_core/engine/faction_content/catalog_generic_hooks.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "cumulative-exact-021"
-      ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
-      "selected_families": [
-        "dice",
-        "fight"
-      ],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
-    },
-    "src/warhammer40k_core/engine/lifecycle_attack_prevalidation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "order135-gathered-attack-steps"
-      ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
-      "selected_families": [
-        "dice",
-        "dice_sustained"
-      ],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
-    },
-    "src/warhammer40k_core/engine/mortal_wound_feel_no_pain_hooks.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "slashing-dive-mortal-wound-feel-no-pain-hooks"
-      ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/engine/move_completed_mortal_wound_receipt.py": {
+    "src/warhammer40k_core/engine/catalog_model_post_shoot_groups.py": {
       "category": "rule_semantics",
       "operations": [
-        "slashing-dive-move-completed-mortal-wound-receipt"
+        "exalted-flamer-catalog-model-post-shoot-groups",
+        "lhykhis-exact-02a3d5aeb86a46c9"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/engine/move_crossing_rule.py": {
+    "src/warhammer40k_core/engine/catalog_rule_selected_target_classification.py": {
       "category": "rule_semantics",
       "operations": [
-        "slashing-dive-move-crossing-rule"
+        "exalted-flamer-catalog-rule-selected-target-classification"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/engine/movement_phase_end_mortal_wounds.py": {
+    "src/warhammer40k_core/engine/catalog_selected_target_effects.py": {
       "category": "rule_semantics",
       "operations": [
-        "movement-rule-branch"
+        "exalted-flamer-catalog-selected-target-effects",
+        "order125-default-unit-subjects"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/engine/unit_move_completed_hooks.py": {
+    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
       "category": "rule_semantics",
       "operations": [
-        "private-rng-owner-cc1af0a5bc475132",
-        "slashing-dive-unit-move-completed-hooks"
+        "exalted-flamer-catalog-selected-target-effects-support",
+        "order123-datasheet-identity"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/__init__.py": {
+    "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "order123-datasheet-identity"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/_artifacts.py": {
+    "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "exalted-flamer-catalog-selected-target-pair-support",
+        "lhykhis-exact-920cb2383c863617"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/package.json": {
+    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "exalted-flamer-roster-bearer-validation",
+        "order133-keyword-number-identity"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_pack_rule_ir/artifacts/shards/chaos-daemons.json": {
+    "src/warhammer40k_core/rules/datasheet_mustering_parser.py": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "exalted-flamer-datasheet-mustering-parser"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+    },
+    "src/warhammer40k_core/rules/post_shoot_movement_status_parser.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-post-shoot-movement-status-parser"
+      ],
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
+      "selected_families": [],
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/__init__.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/exalted-flamer-layer.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_monster_mash_exalted_2026_11/artifacts/geometry-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "source-record"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "src/warhammer40k_core/rules/specialized_rule_parser.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order124-nested-conditions"
+      ],
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
+      "selected_families": [],
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+    },
+    "src/warhammer40k_core/rules/wahapedia_bridge.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-wahapedia-bridge",
+        "order113-attack-counts"
+      ],
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
+      "selected_families": [],
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+    },
+    "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-wahapedia-datasheet-ability-bridge"
+      ],
+      "rationale": "Implement the finite source-backed post-shoot movement-status and mustering rules using the existing selection, roll, modifier and roster paths.",
+      "selected_families": [],
+      "source_obligation": "Use the July Chaos Daemons datasheet for bearer-hit target selection, phase, expiry, and Manifestation restrictions, and preserve each verified analogue's own trigger.",
+      "unchanged_work": "Existing attack resolution, random stream, movement queries, phase history, roster traversal and persistence retain their established implementations."
+    },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci78-cutover-owners-2bec45eb6ecc7574f5395711c9381e101ae612cb57b1a0e433c8a508aa991453",
+        "milli-inch-test-admission"
+      ],
+      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
+      "selected_families": [],
+      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
+      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-charge-flight-wall-proof",
-        "counteroffensive-fight-type",
         "engine-numerical-identity-admission",
-        "native-ranged-attack-count-reroll",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "skulls-beget-blood-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
+        "stage3-defender-coherency-test-admission"
       ],
-      "rationale": "Verify the retained and live fortification fixture inputs and the exact current Normal Move origin test successor.",
+      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
       "selected_families": [],
-      "source_obligation": "The quality proof detects drift in the original receipts, crossing inputs and existing casualty overlay.",
-      "unchanged_work": "Historical receipt bytes and fail-closed runtime and test membership checks are preserved."
+      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
+      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
     },
-    "tests/factions/chaos_daemons/integration/test_slashing_dive.py": {
+    "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
       "operations": [
-        "slashing-dive-test-slashing-dive"
+        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
+        "engine-numerical-identity-scope-controls"
       ],
-      "rationale": "Exercise native crossing, decline, invalid input, destruction, restored allocation, geometry and scoped comparison shapes.",
-      "selected_families": [],
-      "source_obligation": "The pinned official Screamers rule is consumed through the native session, with scoped fixture cases for the five comparison rules.",
-      "unchanged_work": "The tests add cases to the existing behavioral inventory while retaining other selected native scenarios."
+      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
+      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
     },
-    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+    "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
       "operations": [
-        "stage2-screen-movement-candidates"
+        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "private-rng-owner-fac356e49e4b8510"
       ],
-      "rationale": "Pin the two current snapshots changed by the move-completed continuation hook recorded in the runtime audit.",
+      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
       "selected_families": [],
-      "source_obligation": "Exact base and candidate projections confirm only that hook, its summary and derived snapshot hashes changed.",
-      "unchanged_work": "Configuration, serialized state, decisions, per-player views, event history, and exact current restore and replay match."
+      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
+      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
     },
-    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+    "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": {
       "category": "rule_semantics",
       "operations": [
-        "slashing-dive-move-completed-mortal-wound-receipt"
+        "exalted-flamer-test-post-shoot-movement-status"
       ],
-      "rationale": "Import the pending move wound event from the module that defines it for whole-project type checking.",
+      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
       "selected_families": [],
-      "source_obligation": "The exact successor receipt authenticates both versions of the already-inactive file.",
-      "unchanged_work": "Event identity, test functions and inactive classification are preserved."
+      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
+      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
+    },
+    "tests/rules/section25/test_enhancements.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-test-enhancements",
+        "qualification40-exact-710ea918d3f737cd1614842f321b1902a4f186a2aea8cf45348bea22fbcf0fe2"
+      ],
+      "rationale": "Exercise the source-backed status and roster restrictions through normal facade submissions and existing fixture paths.",
+      "selected_families": [],
+      "source_obligation": "Regress bearer and unit attribution, phase lock, opponent-turn expiration, stock geometry absence and mustering restrictions.",
+      "unchanged_work": "Existing tests remain selected under their approved identities, with the same native session and deterministic fixture machinery."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
+        "exalted-flamer-generate-ability-support-matrix",
+        "phase-end-healing-guide-summary",
+        "qualification40-exact-ded6452f144f095b",
         "slashing-dive-generate-ability-support-matrix"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
-      "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "rationale": "Qualify the changed source catalog selection and support-matrix generator through the original external-contract comparison.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Report the new provisional stock catalog and the existing analogues with their precise timed rule coverage and geometry boundaries.",
+      "unchanged_work": "The existing generated-contract oracle, registered testcase, full derived output inventory and sample counts are unchanged."
     },
-    "tools/generate_chaos_daemons_datasheet_rule_ir.py": {
+    "tools/generate_cavalcade_v995_catalog.py": {
       "category": "rule_semantics",
       "operations": [
-        "slashing-dive-generate-chaos-daemons-datasheet-rule-ir"
+        "monster-mash-v995-roster-admission"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
     },
-    "tools/generate_faction_rule_ir_bundles.py": {
+    "tools/generate_monster_mash_exalted_v995_catalog.py": {
       "category": "rule_semantics",
       "operations": [
-        "phase-end-healing-source-and-report"
+        "exalted-flamer-generate-monster-mash-exalted-v995-catalog"
       ],
-      "rationale": "Qualify the exact combined build and the source-backed move-completion rule in the existing engine flow.",
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
       "selected_families": [],
-      "source_obligation": "Slashing Dive uses the recorded Normal Move witness, exact accepted target and the canonical mortal-wound destruction continuation.",
-      "unchanged_work": "Standard movement path validation, unrelated decisions and supported rule adapters retain their established entry points and workloads."
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "supported-vyper-exact-base-performance-admission"
+      ],
+      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
+      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
+    },
+    "tools/run_monster_mash_exalted_deployment.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-run-monster-mash-exalted-deployment"
+      ],
+      "rationale": "Version the admitted Exalted roster and geometry and retain a reproducible strict native deployment on the standard model configuration.",
+      "selected_families": [],
+      "source_obligation": "Bind the July datasheet and Event Companion footprint separately from the explicitly unverified height and October MFM allowance.",
+      "unchanged_work": "Reuse the existing Monster Mash package, bodyguard geometry, roster bridge and ordinary local-session deployment and replay entry points."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Register the exact-base comparison and project the new report through the existing independent edition provenance checks.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
+      "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a1e24d084caefe6cd9d5488315bf9c2181bc67fbba088ac28323090df446a93"
 }
