@@ -3,11 +3,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "dc76ed953e0fe4a77aa2560e70bf7e8458c1d80cceb9188e76587b632671d3af",
+    "fixture_sha256": "9d67ee6e9204569c7e730bbcc89df10dfad7a5ea179ddd4a398092e3489aaa88",
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359358976,
+      "memory_bytes": 67359383552,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:88e9c31d55b66f17fa9851687400c887f2cf22fe25dc0d0d8b32d970f409e46d",
     "samples": {
       "orphan-write-independent-check": [
-        96.002,
-        95.908,
-        95.91
+        95.292,
+        94.842,
+        95.441
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -1140,11 +1140,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "dc76ed953e0fe4a77aa2560e70bf7e8458c1d80cceb9188e76587b632671d3af",
+    "fixture_sha256": "9d67ee6e9204569c7e730bbcc89df10dfad7a5ea179ddd4a398092e3489aaa88",
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359358976,
+      "memory_bytes": 67359383552,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -1153,14 +1153,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a1e24d084caefe6cd9d5488315bf9c2181bc67fbba088ac28323090df446a93",
     "samples": {
       "orphan-write-independent-check": [
-        96.327,
-        95.984,
-        95.716
+        94.981,
+        94.86,
+        95.347
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "2b795d90510b2e5e60c5756e5077ebcf925e6b1fe004ea80bcb54c9be17d82be",
+  "head_input_digest": "3535abb82519c88dba6c4053cec69f916fabbe9170c6d84dff5ecb8131ba2581",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0a1e24d084caefe6cd9d5488315bf9c2181bc67fbba088ac28323090df446a93",
   "historical_failures": [],
   "input_binding": {
@@ -6248,7 +6248,6 @@
       "tests/code_quality/test_unit_split_ownership.py": "d298c3e4b96ac9a55e95ef6fdf426eb2ef495e42a1e321e2774f014e4e038c5a",
       "tests/code_quality/test_v963_shock_source.py": "3d4b35b36180c2f9781ddf18a779f4aa051c69d410bfec6867d8c8013d63c9f6",
       "tests/code_quality/test_world_eaters_layout_maintenance.py": "4c8ce5f35be40fffa9f2aa2dbe019cd8dcdb9dc7332037a011099a24915d2f63",
-      "tests/code_quality/test_ws12_generated_data_artifacts.py": "f00cfa4b23ce10d5b08edec0fb7cba3566fc8baf10026ca65ddfb46af2d02ec4",
       "tests/code_quality/test_ws13_test_suite_health.py": "67d1c0ad4278e6fb182237fd49d8113bc3672571957b0990d9c9523e72df25fc",
       "tests/code_quality/test_ws14_generic_ir_runtime_boundary.py": "5cb34ec3251e226f0e820a62628ed93519be51f1a7456112813277ccf6f938a3",
       "tests/code_quality/test_ws14_named_handler_budget.py": "9f2e84bb56485f246241090183276d200a78f488cab701af3d4ce492a769b64c",
@@ -7759,7 +7758,7 @@
       "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
       "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
     },
-    "common_sha256": "dc76ed953e0fe4a77aa2560e70bf7e8458c1d80cceb9188e76587b632671d3af",
+    "common_sha256": "9d67ee6e9204569c7e730bbcc89df10dfad7a5ea179ddd4a398092e3489aaa88",
     "family": "external_contract_source_reuse",
     "harness": {
       "base": {
@@ -7782,8 +7781,8 @@
       },
       "sha256": "e97c2a680c270c05ce91b2cf61349e5a225c8b6aa9acf6cecfd402b32475f60e"
     },
-    "head_input_digest": "2b795d90510b2e5e60c5756e5077ebcf925e6b1fe004ea80bcb54c9be17d82be",
-    "role_spec_sha256": "2dd21612ce2aad07649ca9126bba75fa63a8ac837dc253cd5d1e3457c247765a",
+    "head_input_digest": "3535abb82519c88dba6c4053cec69f916fabbe9170c6d84dff5ecb8131ba2581",
+    "role_spec_sha256": "e6cb47e11380b0993473ef5629f3ef37ecaf1047ffd7815e09aa23985c423d91",
     "schema": "tool-input-roles-v4",
     "sides": {
       "base": {
@@ -7802,6 +7801,7 @@
           "tests/code_quality/test_ci_performance_gates.py": "f0a31128c9aae0cbc55f109066d2bb04bbbb706160e1d68d5ed4351ddd9741cc",
           "tests/code_quality/test_engine_numerical_identity_admission.py": "97cc8d7707520e4c8d982a61ece65adaee387c8cdd93c960aafe7433111cb991",
           "tests/code_quality/test_registered_source_scopes.py": "796b827584a01b524526ba7b05e3ca71f7150f9aea6dc6ced8dcb706fb657d46",
+          "tests/code_quality/test_ws12_generated_data_artifacts.py": "f00cfa4b23ce10d5b08edec0fb7cba3566fc8baf10026ca65ddfb46af2d02ec4",
           "tests/daemons_native_source_preservation.py": "128dcb0697376d60c4f781fc3c18d472eacbcbd2b66e03e7f4f9e2620f5a6d06",
           "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": null,
           "tests/rules/section25/test_enhancements.py": "4a126c1a2f3cfd5f9f07dc86f580abb3a8606a4fd5fe91c0839ab6a1b1538276",
@@ -14483,7 +14483,7 @@
           "data/source_audits/exalted_flamer_2026_11/geometry-proposal-v1.json": "0def3e881af7674825ff7d86e0931e936f86aa02a6636be78956c6f7f26108f1",
           "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json": "05a48aeb7c7a88c7783fec59c8a667596308645e13f94ae414bd4e6b92027368",
           "data/source_audits/exalted_flamer_2026_11/source-review-v1.json": "2b35317a621b052cd209901e4638049aa0b44ae6639d6a8b317b52c7205cc5d9",
-          "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
+          "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
           "docs/performance/policy-v3/operation-map.json": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
           "scripts/berzerkers_source_test_admission.py": "0e9681671f123238e82bb955d9cad34185b33f976fda00498db5d41f7a22d455",
           "scripts/engine_numerical_identity_test_admission.py": "9c57fa0afa9ee7ddbf8135a441c5058f8e1815ed58b2e581a7952459e30352f8",
@@ -14492,12 +14492,13 @@
           "tests/code_quality/test_ci_performance_gates.py": "cfbb4d623c121b4a0fab9bde3f4e37dec12b627f9c0b8ec5ef5e747b380e97a0",
           "tests/code_quality/test_engine_numerical_identity_admission.py": "7ecaa3ff7a875b4dde3c6659350fd4e5f745ff6bbae6563e9ad4fd6ce2ecab6f",
           "tests/code_quality/test_registered_source_scopes.py": "d8873e02e596bbda9eac43e018f841cd098074a3b068fbfd523ed04fb4ed5187",
+          "tests/code_quality/test_ws12_generated_data_artifacts.py": "ef8180c55b17499f14b8e2fd977feaa0e8640fe997475df58c55fdefe25ea6cd",
           "tests/daemons_native_source_preservation.py": "94937d5304b8b1877c382b633d2c1007b8f01e48c96b37311d376a965954c934",
           "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": "3ef66f7fc37ba05092f20d0815dd60cb10d634e50ee87971af168da74ba9e593",
           "tests/rules/section25/test_enhancements.py": "0c8cd036101f17c990fd08849d1e6a26cf9083d8554c2a92e1d9efd5e3b5555a",
           "tools/generate_cavalcade_v995_catalog.py": "896f82e6e9f3c072702bc80b5a1579e86c8bbd1b02b61ba2bcb316e5f758fb2f",
           "tools/generate_monster_mash_exalted_v995_catalog.py": "0503f389667c4c6327900bfb425713a31602b9540d1b1b573671ebb7f2ebb14a",
-          "tools/performance_tool_inputs_v4.py": "9e2882909cf116261677fd613458535990a9cee6eae4c4ef1184de92dd7c3bfa",
+          "tools/performance_tool_inputs_v4.py": "6aa97de6d55a277781ae24e8bac14e10d61a81c9848c798955d6bfeb7d984eaa",
           "tools/run_monster_mash_exalted_deployment.py": "926561be00d1ef87f40bd787d0376b7e359d9e6fa0cd445c083e941b526662e9",
           "tools/source_scope_provenance.py": "71aa178dcf60123b19c0a078cb63ff77785963652baa34c4e5fb40f8dbc30263"
         },
@@ -14531,7 +14532,7 @@
           "src/warhammer40k_core/rules/specialized_rule_parser.py": "2ad98d38b5fef3c12ad311c335b82a3025b0d2fff1d7f6c6fca544d8bae23a4b",
           "src/warhammer40k_core/rules/wahapedia_bridge.py": "1ade5494de6c5052b716c3fdee59385a550d00c807ace900406073c3d95537fc",
           "src/warhammer40k_core/rules/wahapedia_datasheet_ability_bridge.py": "8ccdd41332c7fcab1c9c3c83c53d497eadbad4dbaf9c3c86333415fc95f67fdf",
-          "tools/generate_ability_support_matrix.py": "bb2ede658bee367c6dd7033f2e4bdc98265c5d0316179f854eaef77e1adabcf4"
+          "tools/generate_ability_support_matrix.py": "95538c0db8a23f61462c306a9c10a2e68727a82dc5d8a8da2878eb8dcb0dd1f4"
         },
         "inventory": {
           "contracts/README.md": "ade8403fcb85629c23f4c0708b3d8bb23f24ede9d36a492040c55d2ef365a2b5",
@@ -15957,7 +15958,7 @@
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/source_package_manifest.json": "cb2f1c5c7f658c428faffe8bc599fc4739ec0cd95534b1ba256d238288770f32",
           "data/source_snapshots/wahapedia/10th-edition/2026-06-14/raw/source_snapshot.json": "19a1a84df2a31224604db2dfb2fb22d9af7636a18ac7cce5560c0ee99fe798dc",
           "docs/DECISION_SUBMISSION_CATALOG.md": "147b4fec222d2e667496a65a6556da3b815c0555a97bb4a2e21be48e7b405b02",
-          "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
+          "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
           "docs/performance/policy-v3/operation-map.json": "5434f9ea5c8ed035591e858c524ae0e16c6d5405d5c1d364d3eea95179122ca8",
           "docs/source_rules/faq-warhammer-open-tacoma-2026-dtb3ingprd-cvcl2agtfd.pdf": "5beadb2c29e100a31bb7ee54f429498555e07430997063111aa4694556568f97",
           "docs/source_rules/tacoma-open-2026-source-package.json": "6723634f13a3ccb0239c1238fef7847163550a532fb9ff0dc7578ada0ea14e38",
@@ -19658,7 +19659,7 @@
           "tests/code_quality/test_unit_split_ownership.py": "d298c3e4b96ac9a55e95ef6fdf426eb2ef495e42a1e321e2774f014e4e038c5a",
           "tests/code_quality/test_v963_shock_source.py": "3d4b35b36180c2f9781ddf18a779f4aa051c69d410bfec6867d8c8013d63c9f6",
           "tests/code_quality/test_world_eaters_layout_maintenance.py": "4c8ce5f35be40fffa9f2aa2dbe019cd8dcdb9dc7332037a011099a24915d2f63",
-          "tests/code_quality/test_ws12_generated_data_artifacts.py": "f00cfa4b23ce10d5b08edec0fb7cba3566fc8baf10026ca65ddfb46af2d02ec4",
+          "tests/code_quality/test_ws12_generated_data_artifacts.py": "ef8180c55b17499f14b8e2fd977feaa0e8640fe997475df58c55fdefe25ea6cd",
           "tests/code_quality/test_ws13_test_suite_health.py": "67d1c0ad4278e6fb182237fd49d8113bc3672571957b0990d9c9523e72df25fc",
           "tests/code_quality/test_ws14_generic_ir_runtime_boundary.py": "5cb34ec3251e226f0e820a62628ed93519be51f1a7456112813277ccf6f938a3",
           "tests/code_quality/test_ws14_named_handler_budget.py": "9f2e84bb56485f246241090183276d200a78f488cab701af3d4ce492a769b64c",
@@ -21095,7 +21096,7 @@
           "tools/faction_pack_datasheet_review.py": "de1b1ad4bf085b4224b42c85a85b62df87f60ee12dc981e1dbc979ad04d86af9",
           "tools/faction_rule_ir_bundle.py": "b23e919f1136fc3cfef311ce945b53074a5fd90c4de444058b7a06d741aeb893",
           "tools/fetch_official_sources.py": "fcdc7bc1ba09becef1ce0b1fa23c73ef13fdae460fd96abb4c928d61e38ee3cd",
-          "tools/generate_ability_support_matrix.py": "bb2ede658bee367c6dd7033f2e4bdc98265c5d0316179f854eaef77e1adabcf4",
+          "tools/generate_ability_support_matrix.py": "95538c0db8a23f61462c306a9c10a2e68727a82dc5d8a8da2878eb8dcb0dd1f4",
           "tools/generate_aeldari_ability_semantic_descriptions.py": "1674c4e98cc227321cf864f0d7286ac99327ce82ecfcd12c1371f677a2aeb617",
           "tools/generate_aeldari_aspect_warriors_rule_ir.py": "d0d9fb7eeb9fe1027ad4615a5018d919515510efa7d29afa83e5b7cf221ff485",
           "tools/generate_aeldari_autarchs_rule_ir.py": "6a1d382d7a1fec04184c8c58151b18dde030211c327a5cdce5fa48a71e26c1b7",
@@ -21165,7 +21166,7 @@
           "tools/performance_tool_inputs.py": "680831bb5fab213eeca71df99ebc6a7800beeb6492a5691fc592fe21ad970255",
           "tools/performance_tool_inputs_v2.py": "e32fbfcd15747522f64bfefde20318defe397e2c152a2d80743ada8ff68568b0",
           "tools/performance_tool_inputs_v3.py": "5572c99bec3b6002dfb9922faec51f0948a3a893425ae3bfa01609d648c686cf",
-          "tools/performance_tool_inputs_v4.py": "9e2882909cf116261677fd613458535990a9cee6eae4c4ef1184de92dd7c3bfa",
+          "tools/performance_tool_inputs_v4.py": "6aa97de6d55a277781ae24e8bac14e10d61a81c9848c798955d6bfeb7d984eaa",
           "tools/performance_wave_frame.py": "8e5c6daec312da5b8982e015df90a9785d3a54545355a629313d4d9e3ac0fd0c",
           "tools/promote_july_faction_packs.py": "d864a6e5df27a4f3be9714838e3109ff36189140664109ff5365eac5a58062d6",
           "tools/quality_runtime_successor.py": "de0d1a9ed29b0efe9dffa15667c03854204fe390588f81a55817acea841f2c80",
@@ -21178,8 +21179,8 @@
           "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
           "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
         },
-        "inventory_sha256": "8f36bd071084cc4de073b8d1835117df9f153d6a7877b7d20bffba2e0335ea85",
-        "revision": "356614169227414b800ca4e710e9a20e94272fa8"
+        "inventory_sha256": "cfaa2f0289d7e3d253c9e1cf1510b41a9d673a14eda1a2bc97f56a6f06294815",
+        "revision": "c01a2d398dd75c9d1660bbe97305e6da4dab2049"
       }
     }
   },

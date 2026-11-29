@@ -272,11 +272,11 @@
       }
     },
     "docs/factions/adeptus-mechanicus.md": {
-      "after_sha256": "4a88b6ed7919c975dfc903cf1bee87009b3ec48fa922e162b7ed91d988b35ddc",
+      "after_sha256": "416acc3b4bf1a8f439d7ec32d1e7d9f07a3379aafbe9b3c14bcd0294f98162c1",
       "before_sha256": "f5bdbe6384f24bb12db9e21f20fcf4847cc70d5cebb94286c5eb69077583b771",
       "owners": {
         "@document": {
-          "after": "4a88b6ed7919c975dfc903cf1bee87009b3ec48fa922e162b7ed91d988b35ddc",
+          "after": "416acc3b4bf1a8f439d7ec32d1e7d9f07a3379aafbe9b3c14bcd0294f98162c1",
           "before": "f5bdbe6384f24bb12db9e21f20fcf4847cc70d5cebb94286c5eb69077583b771"
         }
       }
@@ -292,41 +292,41 @@
       }
     },
     "docs/factions/orks.md": {
-      "after_sha256": "815308be835742a95089c76006489b8120af143df6c59793e71b5550c6df2bc8",
+      "after_sha256": "757a40b2313471ad744a4b15f6abe07c1cd25883bf50589c36a8c82fa411369d",
       "before_sha256": "05f872651374b48487715d12de3a5ba488844ec60d9e989466376298e478f063",
       "owners": {
         "@document": {
-          "after": "815308be835742a95089c76006489b8120af143df6c59793e71b5550c6df2bc8",
+          "after": "757a40b2313471ad744a4b15f6abe07c1cd25883bf50589c36a8c82fa411369d",
           "before": "05f872651374b48487715d12de3a5ba488844ec60d9e989466376298e478f063"
         }
       }
     },
     "docs/factions/tyranids.md": {
-      "after_sha256": "badf71b007a73f1c01e4657ab9c55a6109f8cf002d7249ead9b55d0e74ab46f9",
+      "after_sha256": "b7cb4f899fa91dcac54781ab623ea9593b1237bada32f972618ed7c2f8d2372f",
       "before_sha256": "80d92c19589ce45fbf898c24c132de846574026999f1a1e918761009473fe01d",
       "owners": {
         "@document": {
-          "after": "badf71b007a73f1c01e4657ab9c55a6109f8cf002d7249ead9b55d0e74ab46f9",
+          "after": "b7cb4f899fa91dcac54781ab623ea9593b1237bada32f972618ed7c2f8d2372f",
           "before": "80d92c19589ce45fbf898c24c132de846574026999f1a1e918761009473fe01d"
         }
       }
     },
     "docs/performance/current/exalted-flamer-external-contract-v4.json": {
-      "after_sha256": "32a908c8cc5399083537e6cdaeddf0b15e69dc84ef17bcb5c5142b0c4d757af8",
+      "after_sha256": "9eb5ef0bbb8a37358d013d6e937c79ee805bac897831776a53dc424efba7e66b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "32a908c8cc5399083537e6cdaeddf0b15e69dc84ef17bcb5c5142b0c4d757af8",
+          "after": "9eb5ef0bbb8a37358d013d6e937c79ee805bac897831776a53dc424efba7e66b",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json": {
-      "after_sha256": "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
+      "after_sha256": "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4def00fc3ed6b9dca0dd08aac702a085685b84303919d5585fb3523e63e1896c",
+          "after": "ef7f9bf478af20b3fda94b723c85b811c589bf684ec44cc358860a09fa70dc3a",
           "before": null
         }
       }
@@ -743,6 +743,16 @@
         }
       }
     },
+    "tests/code_quality/test_ws12_generated_data_artifacts.py": {
+      "after_sha256": "ef8180c55b17499f14b8e2fd977feaa0e8640fe997475df58c55fdefe25ea6cd",
+      "before_sha256": "f00cfa4b23ce10d5b08edec0fb7cba3566fc8baf10026ca65ddfb46af2d02ec4",
+      "owners": {
+        "@module": {
+          "after": "a14db3f980ba79606dcecf41c146b318fa0308d484397bfda616316ea8601547",
+          "before": "ec65963d01e95508b6a9b399b243ea6f25840911a54e6f5fce28d0192b00b322"
+        }
+      }
+    },
     "tests/daemons_native_source_preservation.py": {
       "after_sha256": "94937d5304b8b1877c382b633d2c1007b8f01e48c96b37311d376a965954c934",
       "before_sha256": "128dcb0697376d60c4f781fc3c18d472eacbcbd2b66e03e7f4f9e2620f5a6d06",
@@ -846,7 +856,7 @@
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "bb2ede658bee367c6dd7033f2e4bdc98265c5d0316179f854eaef77e1adabcf4",
+      "after_sha256": "95538c0db8a23f61462c306a9c10a2e68727a82dc5d8a8da2878eb8dcb0dd1f4",
       "before_sha256": "9c46cda640f26e802d5b033cc9ee618d7c4c05e78ab5b7db06c13e97e7c5827a",
       "owners": {
         "@module": {
@@ -866,7 +876,7 @@
           "before": "a8cf4699aa2ce74fda33a725016e42365bcbf9345d24c8a23ddd09f2a2bfac30"
         },
         "_faction_support_markdown": {
-          "after": "7da21828e42debe26bde84962d456a31d7c3f6a5161ef483a8cb75c206a3c852",
+          "after": "9a7225faa5efea11938e49f089366e839fe19d034b27e0717ba221397d3936ff",
           "before": "931c92cbe69edb0bb75020e3cc3f4d9e2199e822bd5083d1fea9001815a3af33"
         }
       }
@@ -908,11 +918,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "9e2882909cf116261677fd613458535990a9cee6eae4c4ef1184de92dd7c3bfa",
+      "after_sha256": "6aa97de6d55a277781ae24e8bac14e10d61a81c9848c798955d6bfeb7d984eaa",
       "before_sha256": "c3d3d9fa45de49454143afa8c91e7247db22e9f7ca24454f86c9495d65770c33",
       "owners": {
         "@module": {
-          "after": "1538e24a4ac779db7db2ab517b50da100da3edc645759e0a9efaf3c7bab6247d",
+          "after": "37355bc073ba718d3dbde4a8160ead6799d120673e872f7baadc9fa29cfcfd6b",
           "before": "4f13d1c8741f820c6071ea4fa3c1822da707447f3955147564d6a0168d016f33"
         }
       }
@@ -1582,6 +1592,16 @@
       ],
       "source_obligation": "The role registration binds the exact control, treatment and derived inputs. Historical spec bytes and receipt routes remain authoritative.",
       "unchanged_work": "The registered original external-contract workload, harness, three samples per arm, relative thresholds and generated-output checks are unchanged."
+    },
+    "tests/code_quality/test_ws12_generated_data_artifacts.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-vyper-source-regression-controls"
+      ],
+      "rationale": "Classify the exact Exalted roster package in the closed edition directory inventory without broadening the existing assertion.",
+      "selected_families": [],
+      "source_obligation": "The registered development catalog binds the official datasheet and MFM to provisional geometry.",
+      "unchanged_work": "The independent inventory audit runs outside the measured external-contract workload and retains its full directory check."
     },
     "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
