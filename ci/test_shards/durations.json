@@ -203,8 +203,9 @@
     "tests/factions/chaos_daemons/integration/test_gore_hungry_onslaught.py::test_gore_hungry_onslaught_ineligible_window[shooting-1-owner]": 1.622,
     "tests/factions/chaos_daemons/integration/test_gore_hungry_onslaught.py::test_gore_hungry_onslaught_later_movement_window": 47.184,
     "tests/factions/chaos_daemons/integration/test_gore_hungry_onslaught.py::test_gore_hungry_onslaught_movement_path_and_replay": 19.641,
-    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py::test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection[opponent-turn]": 26.087,
-    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py::test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection[owner-turn]": 67.85,
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py::test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection[opponent-turn]": 19.626,
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py::test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selection[owner-turn]": 53.14,
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py::test_horrifying_beauty_uses_one_fight_start_shadow_snapshot": 13.27,
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py::test_authenticated_materialization_rejects_corrupted_evidence_graph[accepted_model_set-Catalog materialization accepted model set drift]": 1.577,
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py::test_authenticated_materialization_rejects_corrupted_evidence_graph[accepted_placement-Catalog materialization accepted placement drift]": 22.319,
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py::test_authenticated_materialization_rejects_corrupted_evidence_graph[completion_payload-Catalog materialization completion payload drift]": 1.574,
@@ -6972,18 +6973,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 743.954,
-      "10": 743.954,
-      "11": 743.954,
-      "12": 743.954,
+      "1": 743.756,
+      "10": 743.756,
+      "11": 743.756,
+      "12": 743.756,
       "2": 745.883,
       "3": 981.806,
-      "4": 743.954,
-      "5": 743.954,
-      "6": 743.954,
-      "7": 743.954,
-      "8": 743.954,
-      "9": 743.954
+      "4": 743.757,
+      "5": 743.756,
+      "6": 743.756,
+      "7": 743.757,
+      "8": 743.756,
+      "9": 743.756
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -6992,18 +6993,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 2975.815,
-      "10": 2975.815,
-      "11": 2975.816,
-      "12": 2975.815,
+      "1": 2975.024,
+      "10": 2975.025,
+      "11": 2975.026,
+      "12": 2975.025,
       "2": 2983.531,
       "3": 2577.679,
-      "4": 2975.817,
-      "5": 2975.816,
-      "6": 2975.815,
-      "7": 2975.818,
-      "8": 2975.815,
-      "9": 2975.815
+      "4": 2975.028,
+      "5": 2975.025,
+      "6": 2975.025,
+      "7": 2975.028,
+      "8": 2975.025,
+      "9": 2975.025
     }
   },
   "files": {
@@ -7023,7 +7024,7 @@
     "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle": 152.647,
     "tests/factions/chaos_daemons/integration/test_fools_flight.py": 160.923,
     "tests/factions/chaos_daemons/integration/test_gore_hungry_onslaught.py": 153.034,
-    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": 93.937,
+    "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": 86.036,
     "tests/factions/chaos_daemons/integration/test_horror_split_materialization.py": 134.166,
     "tests/factions/chaos_daemons/integration/test_monster_mash_v995_roster.py": 40.222,
     "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py": 151.405,
@@ -7589,22 +7590,22 @@
         "7e517a4818f239bf8bb3d6c3d5c74bb897be77635cde83e4ee630fb839318532",
         "87cdc1872bfdb438538b521275d38b0cc88b09f8dad99ad3ab8ad8c238e9262e",
         "8fced51b3025982945caec1bc398ec3ea67e2144eb3d1beff0d29079531fb7c9",
-        "bdf6a38136cdf2476336af59c22f4ca5af12a1fbb6f4349865e4b618d53b7dbf",
         "c516ed4422fbc1b2117d3ef9953fca91cb4c21d21d20f4b06fda020dbc7e816a",
         "f05e28d07ece7b8cf59f8ebbc92cc3d92e4ae9e4a335cc2bd0aca9029576d1fa",
+        "fba726a63cb0b5323d74d62fa8b31f7aafa971769a7f4896ef2fe5e0e75401d9",
         "fc1be90c5e015c820dfe21d723a7cd3caf82c8b1e15affda58c655d7d2ee4bab"
       ],
-      "source": "Scheduling-only composition retaining the exact 3709156d3d80b7f1b0dbea80a34dcf235305a4a7 inventory and unchanged weights. Retained provenance: Scheduling-only composition retaining the exact 1afe660c3de53ffd1876aee3d858a8abb97163ed inventory and all unchanged weights. The retained provenance is: Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts. The normally selected 55-case focused run on Windows Python 3.14.5, without coverage, supplies measurements only for the new Exalted post-shoot suite and the revised Section 25 Enhancement suite. These separate runs are not combined coverage or timing qualification. The two new Horrifying Beauty cases use a separately measured normally-selected Windows Python 3.14.5 serial run without coverage. The focused measurements are scheduling inputs and do not qualify the complete covered workload.",
-      "test_cases": 6969,
+      "source": "Scheduling-only composition retaining the exact 3709156d3d80b7f1b0dbea80a34dcf235305a4a7 inventory and unchanged weights. Retained provenance: Scheduling-only composition retaining the exact 1afe660c3de53ffd1876aee3d858a8abb97163ed inventory and all unchanged weights. The retained provenance is: Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts. The normally selected 55-case focused run on Windows Python 3.14.5, without coverage, supplies measurements only for the new Exalted post-shoot suite and the revised Section 25 Enhancement suite. These separate runs are not combined coverage or timing qualification. The three corrected Horrifying Beauty cases use the focused serial Windows Python 3.14.5 run without coverage. All other scheduling weights are retained. The focused measurements are scheduling inputs and do not qualify the complete covered workload.",
+      "test_cases": 6970,
       "test_files": 471
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 2975.815,
+      "duration_seconds": 2975.024,
       "shard_id": 1,
-      "test_file_count": 49
+      "test_file_count": 50
     },
     {
       "duration_seconds": 2983.531,
@@ -7617,49 +7618,49 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 2975.817,
+      "duration_seconds": 2975.028,
       "shard_id": 4,
       "test_file_count": 45
     },
     {
-      "duration_seconds": 2517.875,
+      "duration_seconds": 2975.025,
       "shard_id": 5,
-      "test_file_count": 50
+      "test_file_count": 48
     },
     {
-      "duration_seconds": 2975.815,
+      "duration_seconds": 2975.025,
       "shard_id": 6,
-      "test_file_count": 46
+      "test_file_count": 47
     },
     {
-      "duration_seconds": 2975.818,
+      "duration_seconds": 2975.028,
       "shard_id": 7,
       "test_file_count": 46
     },
     {
-      "duration_seconds": 2975.815,
+      "duration_seconds": 2975.025,
       "shard_id": 8,
-      "test_file_count": 48
-    },
-    {
-      "duration_seconds": 2975.815,
-      "shard_id": 9,
       "test_file_count": 50
     },
     {
-      "duration_seconds": 2975.815,
+      "duration_seconds": 2517.084,
+      "shard_id": 9,
+      "test_file_count": 49
+    },
+    {
+      "duration_seconds": 2975.025,
       "shard_id": 10,
       "test_file_count": 131
     },
     {
-      "duration_seconds": 2975.816,
+      "duration_seconds": 2975.026,
       "shard_id": 11,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 2975.815,
+      "duration_seconds": 2975.025,
       "shard_id": 12,
-      "test_file_count": 48
+      "test_file_count": 47
     }
   ],
   "step5g_partitions": {
@@ -7667,5 +7668,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 34861.426
+  "total_test_duration_seconds": 34853.525
 }

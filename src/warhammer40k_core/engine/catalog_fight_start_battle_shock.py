@@ -55,6 +55,9 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.battle_shock_historical_authority import (
         HistoricalBattleShockAuthorityContext,
     )
+    from warhammer40k_core.engine.decision_record import DecisionRecord
+    from warhammer40k_core.engine.game_state import GameState
+
 
 TARGETS_EVENT = "catalog_fight_start_battle_shock_targets"
 RESOLVED_EVENT_TYPES = ("battle_shock_test_resolved",)
@@ -201,6 +204,9 @@ def _resolve(
         "catalog_record_id": rule.record.record_id,
         "targets": list(targets),
     }
+    phase_start_ids = phase_start_shock_ids(
+        state, decisions.event_log.records, decisions.records, window_id
+    )
     if _batch_event(decisions.event_log.records, key) is None:
         decisions.event_log.append(TARGETS_EVENT, validate_json_value(evidence))
     completed = set(_completed_targets(decisions.event_log.records, key))
@@ -226,7 +232,7 @@ def _resolve(
             reason=BattleShockTestReason.FORCED_BY_ARMY_RULE,
             active_player_id=active_player_id,
             phase=BattlePhase.FIGHT,
-            phase_start_battle_shocked_unit_ids=tuple(sorted(state.battle_shocked_unit_ids)),
+            phase_start_battle_shocked_unit_ids=phase_start_ids,
             passed_state_policy=BattleShockPassedStatePolicy.PRESERVE,
             source_kind=SOURCE_KIND,
             source_payload={
@@ -240,6 +246,32 @@ def _resolve(
         if execution.resolution.pending_status is not None:
             return execution.resolution.pending_status
     return None
+
+
+def phase_start_shock_ids(
+    state: GameState,
+    events: tuple[EventRecord, ...],
+    decisions: tuple[DecisionRecord, ...],
+    window_id: str,
+) -> tuple[str, ...]:
+    """Recover the same shock inventory when Fight-start sequencing resumes."""
+    from warhammer40k_core.engine.battle_shock_state_history import (
+        battle_shock_state_authority_before_event,
+    )
+
+    openings = tuple(
+        index
+        for index, event in enumerate(events)
+        if event.event_type == "timing_window_opened"
+        and isinstance(event.payload, dict)
+        and isinstance(window := event.payload.get("timing_window"), dict)
+        and window.get("window_id") == window_id
+    )
+    if len(openings) != 1:
+        raise GameLifecycleError("Fight-start Battle-shock lacks its unique timing window opening.")
+    return battle_shock_state_authority_before_event(
+        state=state, event_records=events, decision_records=decisions, event_index=openings[0]
+    ).battle_shocked_unit_ids
 
 
 def modifier_applications(

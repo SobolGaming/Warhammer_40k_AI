@@ -23,7 +23,7 @@ from warhammer40k_core.build_identity import (
 
 BASE = "3709156d3d80b7f1b0dbea80a34dcf235305a4a7"
 RECEIPT = "data/source_audits/ci64_provenance_v1/horrifying-beauty-fight-start-v1.json"
-RECEIPT_SHA256 = "b45c7aeb6ca402db7c69cad441020b2586cd0ffa8439c2417903093f9372e32f"
+RECEIPT_SHA256 = "b8d2c5420a20f1a61cbc1880b6291abf89ab6b0fef6bd244adaf8e500a0130a2"
 OWNER = "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py"
 
 

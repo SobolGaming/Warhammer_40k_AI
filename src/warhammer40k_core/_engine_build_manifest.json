@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d03baf076faa9a681b95f8012a8e92aa5b7736699a1004481017c09e654ab46d",
-  "fingerprint": "d03baf076faa9a681b95f8012a8e92aa5b7736699a1004481017c09e654ab46d",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:441692a6c0eaed6fe91fc8b9562216fa292a7c7fd96b194e4984e49cf3b770e6",
+  "fingerprint": "441692a6c0eaed6fe91fc8b9562216fa292a7c7fd96b194e4984e49cf3b770e6",
   "resource_count": 3334,
   "resources": [
     {
@@ -1440,9 +1440,9 @@
       "sha256": "a9906fdaad964295e1fe58c42e1d7be0eb2c4d4cee46e1d6c671aec881713792"
     },
     {
-      "byte_length": 59831,
+      "byte_length": 60157,
       "path": "warhammer40k_core/engine/battle_shock_source_family_authority.py",
-      "sha256": "44aef217a8580cbc395bfeb1c604b960326e9cd3cc14ba18df49d0b61368e632"
+      "sha256": "2b609dfc35d401548939f2af119428dbc9c268144cd539489af15fe7233febcd"
     },
     {
       "byte_length": 6174,
@@ -1655,9 +1655,9 @@
       "sha256": "9f727299e9c2f25fe827d1b3c8174881c35bebe788c65b93440e1c0e5ade3d90"
     },
     {
-      "byte_length": 14780,
+      "byte_length": 16008,
       "path": "warhammer40k_core/engine/catalog_fight_start_battle_shock.py",
-      "sha256": "9d389be22a483de4e5d56ccd7013ef36ca7ebdc5af48ea80616e48f9790958ac"
+      "sha256": "81452d21472f2a89b9a04a0d65bef28aa7ba9fe77e32ecb32fce8b2c75f9c15e"
     },
     {
       "byte_length": 1753,

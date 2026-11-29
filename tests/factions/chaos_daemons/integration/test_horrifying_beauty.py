@@ -33,6 +33,8 @@ from warhammer40k_core.core.model_geometry_catalog import (
     GeometrySourceUnits,
 )
 from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
+from warhammer40k_core.engine.battle_shock_resolution import BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons import army_rule
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.physical_engagement import (
     current_physically_engaged_enemy_rules_unit_ids,
@@ -224,4 +226,113 @@ def test_horrifying_beauty_resolves_once_per_engaged_enemy_before_fight_selectio
         assert session.view(viewer_player_id=player_id) == restored.view(viewer_player_id=player_id)
     after = session.to_persistence_payload()
     assert after == restored.to_persistence_payload()
+    assert LocalGameSession.from_persistence_payload(after).to_persistence_payload() == after
+
+
+def test_horrifying_beauty_uses_one_fight_start_shadow_snapshot(
+    horrifying_beauty_definitions: Section02Definitions,
+) -> None:
+    definitions = horrifying_beauty_definitions
+    catalog = definitions.package.army_catalog
+    definitions = replace(
+        definitions,
+        package=replace(
+            definitions.package,
+            army_catalog=replace(
+                catalog,
+                factions=tuple(
+                    replace(row, faction_id="chaos-daemons") for row in catalog.factions
+                ),
+                detachments=tuple(
+                    replace(row, faction_id="chaos-daemons") for row in catalog.detachments
+                ),
+            ),
+        ),
+    )
+    names = ("first", "second")
+    battle = scene(
+        definitions,
+        tuple(selection(definitions, DAEMONETTES, name) for name in names),
+        tuple(selection(definitions, BLOODLETTERS, name) for name in names),
+        phase=BattlePhase.CHARGE,
+        seed="review:objective:fixture-39",
+        rng_seed_label="review:objective:17",
+    )
+    for unit_id, x, y, column_step in (
+        ("own:first", 28.0, 19.4, -1.3),
+        ("foe:first", 30.0, 19.4, 1.3),
+        ("own:second", 27.0, 32.9, -1.3),
+        ("foe:second", 29.0, 28.0, 1.3),
+    ):
+        locate(
+            battle,
+            unit_id,
+            tuple(
+                Pose.at(x + column_step * (index % 2), y + 1.3 * (index // 2))
+                for index in range(10)
+            ),
+        )
+    anchor(battle)
+    session = session_from_casualty_checkpoint(battle.session.lifecycle)
+    audit = session.lifecycle.to_payload().get("runtime_content_audit")
+    assert audit is not None
+    hook_ids = audit["battle_shock_hook_ids"]
+    assert isinstance(hook_ids, list)
+    assert army_rule.JULY_HOOK_ID in hook_ids
+
+    targets = ("foe:first", "foe:second")
+    assert battle.state.battle_shocked_unit_ids == []
+    for target in targets:
+        assert not army_rule.unit_within_shadow_of_chaos(
+            state=battle.state, player_id="owner", unit_instance_id=target
+        )
+    # The first Bloodletters contest a second objective for the Daemons. Losing
+    # their OC would bring No Man's Land into the Shadow if read during Fight.
+    assert army_rule.ShadowRegion.NO_MANS_LAND in army_rule.shadow_regions_for_player(
+        state=battle.state, player_id="owner", battle_shocked_unit_ids=(targets[0],)
+    )
+
+    restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+    for current in (session, restored):
+        begin(current)
+        state = current.lifecycle.state
+        assert state is not None
+        assert state.current_battle_phase is BattlePhase.FIGHT
+        history = events(current, "battle_shock_test_resolved")
+        results = [
+            BattleShockResult.from_payload(
+                cast(BattleShockResultPayload, row["battle_shock_result"])
+            )
+            for row in history
+        ]
+        assert tuple(result.request.unit_instance_id for result in results) == targets
+        strength = [result.request.below_half_strength_context for result in results]
+        assert [(row.current_model_count, row.starting_model_count) for row in strength] == [
+            (10, 10),
+            (10, 10),
+        ]
+        assert [result.request.leadership_target for result in results] == [7, 7]
+        assert [result.modified_roll.unmodified.value for result in results] == [6, 7]
+        assert [result.total for result in results] == [6, 7]
+        assert [result.passed for result in results] == [False, True]
+        assert state.battle_shocked_unit_ids == [targets[0]]
+        modifiers = events(current, BATTLE_SHOCK_MODIFIER_APPLICATION_EVENT)
+        assert [row["phase_start_battle_shocked_unit_ids"] for row in modifiers] == [[], []]
+        assert [row["battle_shock_modifier_applications"] for row in modifiers] == [[], []]
+        assert not any(
+            row["decision_type"] == "select_mortal_wound_model"
+            for row in events(current, "decision_requested")
+        )
+        assert events(current, "chaos_daemons_daemonic_terror_mortal_wounds_applied") == []
+        assert events(current, "fight_phase_started")
+        assert (
+            ReplayRunner.from_payload(
+                current.replay_artifact(artifact_id="horrifying-beauty-shadow")
+            )
+            .run()
+            .reproduced_exactly
+        )
+
+    after = session.to_persistence_payload()
+    assert restored.to_persistence_payload() == after
     assert LocalGameSession.from_persistence_payload(after).to_persistence_payload() == after

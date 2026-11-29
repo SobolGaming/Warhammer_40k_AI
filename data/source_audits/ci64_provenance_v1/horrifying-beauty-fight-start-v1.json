@@ -5,8 +5,8 @@
     "sha256": "a3a58ff250e7c9945c6a65fecc3058e1013bf7216f046284057e2a0ac7fa7875"
   },
   "manifest": {
-    "fingerprint": "d03baf076faa9a681b95f8012a8e92aa5b7736699a1004481017c09e654ab46d",
-    "sha256": "b3addb473f29f3cbeba3321dae145d70cc28bb5511fff40c15dd4193410de9f4"
+    "fingerprint": "441692a6c0eaed6fe91fc8b9562216fa292a7c7fd96b194e4984e49cf3b770e6",
+    "sha256": "e1b71f9c20bd25d4cdbed2b2066ab8a68072fd58c4b4e9b121eb5689284e3013"
   },
   "schema": "finite-horrifying-beauty-fight-start-v1",
   "sources": {
@@ -58,10 +58,10 @@
   },
   "tests": {
     "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py": {
-      "blob_sha1": "5707211391cba4b4c33adc6fe9bf78dd0b125038",
-      "bytes": 9674,
+      "blob_sha1": "7fd874aac190018e69a6efc538e955248127a11c",
+      "bytes": 14503,
       "mode": "100644",
-      "sha256": "a3bd4c9545744d5e378a2e45c75fdb5bcea8e273a4f511aae53941958dbd1369"
+      "sha256": "63c92535fc125df1a8f5ce30c57da3d12b09361913085a5931af1d3b1595600c"
     }
   }
 }

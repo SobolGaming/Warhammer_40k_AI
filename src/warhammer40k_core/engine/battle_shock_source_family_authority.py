@@ -562,6 +562,7 @@ def _validate_fight_start_source(
     )
     from warhammer40k_core.engine.catalog_fight_start_battle_shock import (
         TARGETS_EVENT,
+        phase_start_shock_ids,
         validate_loaded_rule,
         validate_occurrence,
     )
@@ -574,6 +575,11 @@ def _validate_fight_start_source(
         for i, event in enumerate(prior_events)
         if event.event_type == TARGETS_EVENT and event.payload == batch
     )
+    window_id = batch.get("timing_window_id")
+    if type(window_id) is not str or phase_start_ids != phase_start_shock_ids(
+        state, prior_events[:batch_index], decision_records, window_id
+    ):
+        raise GameLifecycleError("Fight-start Battle-shock phase-start inventory drifted.")
     historical = historical_battle_shock_authority_context(
         state=state,
         event_records=event_records,
