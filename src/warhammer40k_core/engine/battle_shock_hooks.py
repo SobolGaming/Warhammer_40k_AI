@@ -388,6 +388,9 @@ class BattleShockDiceExpressionContext:
 
 @dataclass(frozen=True, slots=True)
 class BattleShockOutcomeContext:
+    if TYPE_CHECKING:
+        from warhammer40k_core.engine.generic_effect_history import HistoricalEffectSources
+
     state: GameState
     decisions: DecisionController
     dice_manager: DiceRollManager
@@ -396,6 +399,8 @@ class BattleShockOutcomeContext:
     phase: BattlePhase
     auto_passed: bool
     phase_start_battle_shocked_unit_ids: tuple[str, ...]
+
+    historical_effect_sources: HistoricalEffectSources | None = None
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.game_state import GameState

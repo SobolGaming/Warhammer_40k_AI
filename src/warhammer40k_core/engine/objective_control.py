@@ -71,6 +71,7 @@ if TYPE_CHECKING:
 
 class ObjectiveControlTiming(StrEnum):
     TURN_START = "turn_start"
+    PHASE_START = "phase_start"
     PHASE_END = "phase_end"
     TURN_END = "turn_end"
 
@@ -1044,13 +1045,18 @@ def _mission_terrain_objective_result(
 
 
 def _record_id_for_context(context: ObjectiveControlContext) -> str:
-    return (
-        "objective-control:"
-        f"round-{context.battle_round:02d}:"
-        f"{context.active_player_id}:"
-        f"{context.phase}:"
-        f"{context.timing.value}"
+    return objective_control_record_id(
+        battle_round=context.battle_round,
+        active_player_id=context.active_player_id,
+        phase=context.phase,
+        timing=context.timing,
     )
+
+
+def objective_control_record_id(
+    *, battle_round: int, active_player_id: str, phase: str, timing: ObjectiveControlTiming
+) -> str:
+    return f"objective-control:round-{battle_round:02d}:{active_player_id}:{phase}:{timing.value}"
 
 
 def _model_placement_by_id(scenario: BattlefieldScenario) -> dict[str, ModelPlacement]:

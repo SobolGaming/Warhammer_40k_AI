@@ -605,7 +605,23 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         if successors[name]["before"] != digest:
             raise SystemExit("Gameplay movement budget source preimage differs: " + name)
         return
-    from scripts.horrifying_beauty_test_admission import horrifying_beauty_admission
+    from scripts.horrifying_beauty_test_admission import (
+        disease_of_mirth_admission,
+        horrifying_beauty_admission,
+    )
+
+    if name in {
+        ROUND_FIVE_SHADOW_SOURCES[0],
+        "src/warhammer40k_core/engine/battle_shock_historical_authority.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/"
+        "chaos_daemons/battle_shock_outcome_authority.py",
+        "src/warhammer40k_core/engine/battle_shock_hooks.py",
+        "src/warhammer40k_core/engine/rule_aura_resolution.py",
+        ROUND4_BATTLE_SHOCK_TERRITORY_SOURCE,
+    }:
+        disease = disease_of_mirth_admission(root)
+        if disease is not None and disease.sources.get(name) == digest:
+            return
 
     if name in {
         "src/warhammer40k_core/engine/battle_shock_event_authority.py",
@@ -3223,7 +3239,7 @@ def _round_five_shadow_successor(
                 raise SystemExit("Round-five Shadow source successor differs.")
             # The current transition checks these successor bytes.
         else:
-            _checked_bytes(root, name, change["after"])
+            _retained_source(root, name, change["after"], {})
     from scripts.build_test_shards import CUTOVER_PATH
 
     cutover = json.loads(

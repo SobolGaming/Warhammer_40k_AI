@@ -1,147 +1,1641 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "b4c47e76b61c4b9fc67e9a1931c83c4a08144f82",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:348c3db1d5f1ae98bdf029db5c5653d86ca8e3b1b8a2a5c0a7bdbe77d53fdce4",
-  "operation_map_sha256": "0435861537ae8058605472b4c51feb6f47dd62d0336c3f03de457f1a10bfa98b",
+  "base": "16ca80e4cc207626ed75fc3979d6d3b11ea22d95",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:72cff7c9883304c99ea35dafb24af8be0096e6935d9555e975f8b44598615a2d",
+  "operation_map_sha256": "119971f51e1f1cbd782e83324671b2ed94867acdc9af31e62e91f288fbe79ff4",
   "changes": {
-    "docs/AI_IMPLEMENTATION_PLAN.md": {
-      "before_sha256": "b0e272aad8754004a8f82b8b3bb646c70f4ba9a79da86be82bccb05925a3208f",
-      "after_sha256": "5a2f5aade3f200c279d86df9315d4a8189abf54e4567ad62e70cafd6dd5ca04f",
+    "ci/test_shards/durations.json": {
+      "before_sha256": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
+      "after_sha256": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff",
       "owners": {
         "@document": {
-          "before": "b0e272aad8754004a8f82b8b3bb646c70f4ba9a79da86be82bccb05925a3208f",
-          "after": "5a2f5aade3f200c279d86df9315d4a8189abf54e4567ad62e70cafd6dd5ca04f"
+          "before": "2d50db5505e32e320df17822ff184db29537a39615b7db1e0e439f71929a78cc",
+          "after": "c890df9bf8263687434669224cd4b7113da29a29afd44f5fd66fdbc71b5be4ff"
+        }
+      }
+    },
+    "ci/test_shards/shard-1.txt": {
+      "before_sha256": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2",
+      "after_sha256": "d627afbb2092b1f19c7c8b6d61f1882318a3e72c3849c27a36af0011a4548e63",
+      "owners": {
+        "@document": {
+          "before": "0ca765751776aa72ec7666e5b6e8c56c7b3345859b8a01fe807719e35df0a1e2",
+          "after": "d627afbb2092b1f19c7c8b6d61f1882318a3e72c3849c27a36af0011a4548e63"
+        }
+      }
+    },
+    "ci/test_shards/shard-10.txt": {
+      "before_sha256": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55",
+      "after_sha256": "df78475d9a14fa535e993f449ba9d8e9c0fd2fe94231e4ba02f9ce391d27d7dd",
+      "owners": {
+        "@document": {
+          "before": "d136d35952094e7ae913cd18833b1e49100dc6ac2fe0299443f19c2270c24f55",
+          "after": "df78475d9a14fa535e993f449ba9d8e9c0fd2fe94231e4ba02f9ce391d27d7dd"
+        }
+      }
+    },
+    "ci/test_shards/shard-11.txt": {
+      "before_sha256": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b",
+      "after_sha256": "4de859b52c4c868d5b80db497331c6bdc22ecd2f48f0aaaa9885abf7bed8460c",
+      "owners": {
+        "@document": {
+          "before": "862c82160f8ef08d4125b220e86d5b66f0a09cee4e6f5a7036ff877e8a7d609b",
+          "after": "4de859b52c4c868d5b80db497331c6bdc22ecd2f48f0aaaa9885abf7bed8460c"
+        }
+      }
+    },
+    "ci/test_shards/shard-12.txt": {
+      "before_sha256": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66",
+      "after_sha256": "d0b9d9f69b2655c67be6928217df82693f44bde7154fe6b99d6c6f82872064cd",
+      "owners": {
+        "@document": {
+          "before": "25c8f0480aba8c8c9f65d52f035d4937b585f7552aaf5ea2698e9fffbbfd2b66",
+          "after": "d0b9d9f69b2655c67be6928217df82693f44bde7154fe6b99d6c6f82872064cd"
+        }
+      }
+    },
+    "ci/test_shards/shard-2.txt": {
+      "before_sha256": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
+      "after_sha256": "9d3a2a77552298a65070962921450ca31ad3aa55ca59ac83b151f183caf4bc5a",
+      "owners": {
+        "@document": {
+          "before": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
+          "after": "9d3a2a77552298a65070962921450ca31ad3aa55ca59ac83b151f183caf4bc5a"
+        }
+      }
+    },
+    "ci/test_shards/shard-4.txt": {
+      "before_sha256": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b",
+      "after_sha256": "514112ac48b210a8559e0a20fd3b4a5cb5767607be96c5392d3aca26420d598f",
+      "owners": {
+        "@document": {
+          "before": "e86511efd5953cb5e04d4d22bb654f2d0b5b67460765347d800b4c6de0bef22b",
+          "after": "514112ac48b210a8559e0a20fd3b4a5cb5767607be96c5392d3aca26420d598f"
+        }
+      }
+    },
+    "ci/test_shards/shard-5.txt": {
+      "before_sha256": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093",
+      "after_sha256": "a48cf146580fb697d06ee1bfd23b793e8edc28af7a19967b3d1c7e5a64952cc3",
+      "owners": {
+        "@document": {
+          "before": "c140197f2b5a39ad2083b400041bf002703e9c3d050f3d737e3e413236e21093",
+          "after": "a48cf146580fb697d06ee1bfd23b793e8edc28af7a19967b3d1c7e5a64952cc3"
+        }
+      }
+    },
+    "ci/test_shards/shard-6.txt": {
+      "before_sha256": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e",
+      "after_sha256": "65d75d31ba9fb8fe3647b00f9c6b0a4c6c41e9003eb03e1975f7daeece3af3ca",
+      "owners": {
+        "@document": {
+          "before": "baf181e7a3f505fbb44fa43e3e7491862e9b92c002a712929c965c14acead63e",
+          "after": "65d75d31ba9fb8fe3647b00f9c6b0a4c6c41e9003eb03e1975f7daeece3af3ca"
+        }
+      }
+    },
+    "ci/test_shards/shard-7.txt": {
+      "before_sha256": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda",
+      "after_sha256": "75d80afab456207590a14d9f9345402ae9d81745b91f7d9d714c40d1c4bb3250",
+      "owners": {
+        "@document": {
+          "before": "be7aa796606f91fb9879310f58be0e36b96f9606b0beef85e302fa33363ebbda",
+          "after": "75d80afab456207590a14d9f9345402ae9d81745b91f7d9d714c40d1c4bb3250"
+        }
+      }
+    },
+    "ci/test_shards/shard-8.txt": {
+      "before_sha256": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136",
+      "after_sha256": "fe7309f67dd66d42084a3fff0f40f5919ee70542ad77ef253987c2307812baf1",
+      "owners": {
+        "@document": {
+          "before": "9d69e4697fff20156358751cd54435a4c22a1b0d82c595a71701007ba1afe136",
+          "after": "fe7309f67dd66d42084a3fff0f40f5919ee70542ad77ef253987c2307812baf1"
+        }
+      }
+    },
+    "ci/test_shards/shard-9.txt": {
+      "before_sha256": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd",
+      "after_sha256": "7f3cea18487a6dfd1d141add651d891922e9bd69b7b73ae0af831c20b84276a5",
+      "owners": {
+        "@document": {
+          "before": "c5c95223e12cef991a5cb6b5d2daccd6761be871934fe7d8681326e7d42fadcd",
+          "after": "7f3cea18487a6dfd1d141add651d891922e9bd69b7b73ae0af831c20b84276a5"
+        }
+      }
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "before_sha256": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
+      "after_sha256": "368c69c93723acd7820573cca2cf208fbe8a89419bbf48e9222b80b2a5745d86",
+      "owners": {
+        "@document": {
+          "before": "0f4d8e907bb25c748ef0681b6bd69662081362ae352ae5952b4885ca566c713e",
+          "after": "368c69c93723acd7820573cca2cf208fbe8a89419bbf48e9222b80b2a5745d86"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "before_sha256": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
+      "after_sha256": "7a650bc02b8964b54188ff70b2d805403d41799ba1e28cf1ac372c36a1e36d1b",
+      "owners": {
+        "@document": {
+          "before": "34ceddf47977e217b935975736ce8b25be4ce8a96918c5da8c0e432d2b400f4d",
+          "after": "7a650bc02b8964b54188ff70b2d805403d41799ba1e28cf1ac372c36a1e36d1b"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "before_sha256": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
+      "after_sha256": "efd94887ab98591e7668b709db85f1c2e955a151d8c7c351c0a27fdd309fccfa",
+      "owners": {
+        "@document": {
+          "before": "788f23b010dbaa74363ef49a6e10867ad8f7aff0028291a53ffe503ad1481b74",
+          "after": "efd94887ab98591e7668b709db85f1c2e955a151d8c7c351c0a27fdd309fccfa"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "before_sha256": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
+      "after_sha256": "6fb078a168f0b9052ccc831fa6431a465268212fc23626a6c9ce745193676a0b",
+      "owners": {
+        "@document": {
+          "before": "6b708a34bfb1b452483a0fb0ee1827651c6a17f85bc98fdd80ad9479ab270ad3",
+          "after": "6fb078a168f0b9052ccc831fa6431a465268212fc23626a6c9ce745193676a0b"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "before_sha256": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
+      "after_sha256": "789c53e81d9ca45daf21782b2590b71955e77fa811846b902c602039ef2f3db6",
+      "owners": {
+        "@document": {
+          "before": "0bf0bb20632d600d14ab81261d8ba7220a6ca66347edfa9a3fc374496ceb683c",
+          "after": "789c53e81d9ca45daf21782b2590b71955e77fa811846b902c602039ef2f3db6"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "before_sha256": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
+      "after_sha256": "1116d905705007a008133cd705b89ae47c92e5afbc486b95f4667ee7a334624c",
+      "owners": {
+        "@document": {
+          "before": "c37e3c80397af84e4257f44497e9db00906a8b795cb2f48132d0044d82be91ac",
+          "after": "1116d905705007a008133cd705b89ae47c92e5afbc486b95f4667ee7a334624c"
+        }
+      }
+    },
+    "contracts/examples/support-profile.json": {
+      "before_sha256": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
+      "after_sha256": "f1a49c912926fdbed9dd2d5ff87fb18f88d59215d3bebb30d5e53d05a0d65cc4",
+      "owners": {
+        "@document": {
+          "before": "3d9939c6734c54b1c6f01c5e02c32b24c32c244d5d6bc1616a5823c5c32a5d33",
+          "after": "f1a49c912926fdbed9dd2d5ff87fb18f88d59215d3bebb30d5e53d05a0d65cc4"
+        }
+      }
+    },
+    "contracts/manifest.json": {
+      "before_sha256": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
+      "after_sha256": "be0667c7ea831b3e548bbb04be22a0b212b54a8abe7b9d0e2b1f752cabafa99e",
+      "owners": {
+        "@document": {
+          "before": "849c1614c3519b1768096cda777617ea0be7e7d6681a3e9d109da6acbf1fc48b",
+          "after": "be0667c7ea831b3e548bbb04be22a0b212b54a8abe7b9d0e2b1f752cabafa99e"
+        }
+      }
+    },
+    "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json": {
+      "before_sha256": null,
+      "after_sha256": "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e415ea6e52f",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "3bb2ed5c45b064f8c79ea4a0f89bc609cc4656c5c303e98aca8d4e415ea6e52f"
+        }
+      }
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "before_sha256": "75f2a1324d3595a1ce4455864462ab12b343f7db28f5ca97756942375bf21484",
+      "after_sha256": "80b52dbd2aff6ba3229ea2100a70dad773bb0c6072a4277d3bbf8e67e0b7aea9",
+      "owners": {
+        "@document": {
+          "before": "75f2a1324d3595a1ce4455864462ab12b343f7db28f5ca97756942375bf21484",
+          "after": "80b52dbd2aff6ba3229ea2100a70dad773bb0c6072a4277d3bbf8e67e0b7aea9"
+        }
+      }
+    },
+    "docs/factions/chaos-daemons.md": {
+      "before_sha256": "e7c428ba194b3f2d3447788195d12815eb57a64c7ad3d0a03b3123b1c5450a98",
+      "after_sha256": "0faa5003c566bf2624552329be536b9cd1a348fec034d8d9db154212ef6abb85",
+      "owners": {
+        "@document": {
+          "before": "e7c428ba194b3f2d3447788195d12815eb57a64c7ad3d0a03b3123b1c5450a98",
+          "after": "0faa5003c566bf2624552329be536b9cd1a348fec034d8d9db154212ef6abb85"
+        }
+      }
+    },
+    "docs/performance/current/disease-of-mirth-fight-opening.json": {
+      "before_sha256": null,
+      "after_sha256": "3b11c847b86755acfb3c2ff0e9d653ab920c95128af186e9a5e1a3b1ffe39d9a",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "3b11c847b86755acfb3c2ff0e9d653ab920c95128af186e9a5e1a3b1ffe39d9a"
+        }
+      }
+    },
+    "docs/performance/current/disease-of-mirth-shock-reconstruction.json": {
+      "before_sha256": null,
+      "after_sha256": "63742948353f9e67417ac510299bec7d6db47610a72adf07fe97ed138abd9551",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "63742948353f9e67417ac510299bec7d6db47610a72adf07fe97ed138abd9551"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
-      "after_sha256": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
+      "before_sha256": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
+      "after_sha256": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd",
       "owners": {
         "@document": {
-          "before": "c34339e04857b0fddc18c04b7038a38dc92bd9a9967801037ee8a2eafcc619c6",
-          "after": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee"
+          "before": "bd0d573d2030f2748456b3d106b8aaefdfa37d9ec6984039c33dff74b30dbcee",
+          "after": "d903b810e7c561c64d33b8065db43442d41802c51e4b900b00efa6f472c585fd"
         }
       }
     },
-    "scripts/stage4_confirmatory_calibration.py": {
-      "before_sha256": null,
-      "after_sha256": "52485faf6640b37e9ef17b7741d0f5270539185f03f2f119223ab85042cd932c",
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "before_sha256": "678715e29023bd9804f2116767bb5613e2510eb886e5c01307b297c009b5a717",
+      "after_sha256": "38ee1daef9a6929948ef9d102d6b3b6adbd1207819986c076e735e20cd28e1b9",
       "owners": {
-        "@module": {
-          "before": null,
-          "after": "29e3008ff1e8b4afa00963a72c34df6c5b6bbc529a47033cdd22d3c298720267"
+        "_retained_source": {
+          "before": "786843baab87b3c00fcabe74dce55c4e9a05b66c1958c175b3701db8d38c9747",
+          "after": "f80603cf10cd14b94c578ac81b04c6960422c74da5e58c806cf915d8af9482d5"
         },
-        "Contrast": {
-          "before": null,
-          "after": "874c4ffb296204d08adf3383a35617ffd3c2faaaa7ca743bab61b8906bfa1ea7"
-        },
-        "Scenario": {
-          "before": null,
-          "after": "2ce4999dcd7d52b4c4237c48ecf3dee2fb75d09e70e9697f318725f72c5ba896"
-        },
-        "Scenario.slots": {
-          "before": null,
-          "after": "febb8a23de52dbcb6b25d8bbd2c77e99e65002f65be43169839d42b398dedda3"
-        },
-        "_contrast": {
-          "before": null,
-          "after": "cfa2aa6ac2d6bd1990c62eac6828ce5cc9e4b2c0a3bfb2c292d0324894fabd34"
-        },
-        "calibrate_cell": {
-          "before": null,
-          "after": "73ca808c4928264448f4f74e73d69b1256f36139e877496e33709c4c509fe065"
-        },
-        "main": {
-          "before": null,
-          "after": "bb3b893002b77bf40c5c0cd564a8b1f35e3c979f576cca3e42bdb57b089d6ba9"
-        },
-        "paired_contrasts": {
-          "before": null,
-          "after": "d79a427ddb61f2b1a151d2d284ed5938cfdec9ba6f4c71439933e5b9f51e503e"
-        },
-        "wilson_interval": {
-          "before": null,
-          "after": "7d7715e0e1270a211413de7967e7cbc185640a06644fe2dd7ed59fcb701fa232"
+        "_round_five_shadow_successor": {
+          "before": "58f5b97aff6d071a3566c262d072c2dd7af1729577df881d923b58f217546f64",
+          "after": "8b822f8c6f58d54f11a7be4fed17d80204c03f350f18e152d85dbd7c381e1e26"
         }
       }
     },
-    "scripts/stage4_confirmatory_calibration_checks.py": {
+    "scripts/fortification_engagement_test_admission.py": {
+      "before_sha256": "7810454d927bb3b1475b02d0c22a11484db981c0db05e010f61ac32b607f7671",
+      "after_sha256": "42ad08b3a63927ca704f253e218bdb6c002bd4d1c6168ba6d72f33bda1bb7e2a",
+      "owners": {
+        "fortification_test_addition": {
+          "before": "b965301b73adc5a78e7330178d65ae79fe32c3952cdd707180f14bdacac835fb",
+          "after": "d32fde86b634427a737e620f8ff5d7484d78d9d2cedea9a4402cb04f2e80bffc"
+        }
+      }
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "before_sha256": "4a1f68b8f155adeac365ccfd2cddfe0145f7a3dda0729c0a9247fac1f66a1500",
+      "after_sha256": "d1590a978d33c8b22b4ad7ea888e3b0e83a87baf7665f09dab2d6949c8881558",
+      "owners": {
+        "@module": {
+          "before": "c71bd105056d84075a09334d782fd6236aba629ab8325397f0812a7d0fcae7e6",
+          "after": "73d461083f10702e88f8dca39162f384824bd879bed793f74c18625e2b4155c5"
+        },
+        "FightStartAdmission": {
+          "before": null,
+          "after": "12cdfb5bd8cfda62ae16551bdf4a41166670ea861534a2c4c970374973eab43b"
+        },
+        "HorrifyingBeautyAdmission": {
+          "before": "d61c6966797c3dd2affd12355ffb414e0f96190aa3be6a7939cb58ca90af57ba",
+          "after": null
+        },
+        "_checked_manifest": {
+          "before": "aeb3816d33cf1dba3b01d634e9db82c14471819b67fe8ab91087a2b0bf05b18a",
+          "after": "5c622d0ffe4ea0177f905d1ac1c070e82d1f215d292a4137991808b7729a853d"
+        },
+        "_load_admission": {
+          "before": null,
+          "after": "5d811b741093f70bf5f1f85db7138628f6f01955fe14582850171c9a698c67a6"
+        },
+        "disease_of_mirth_admission": {
+          "before": null,
+          "after": "37f29d632bb35c7ce4d99ccafe2791781319d480609008557e416a12c0712082"
+        },
+        "horrifying_beauty_admission": {
+          "before": "fedeae4d68e230f243e4a53d2594603f84cac04cdb18c6c999a8908f836827ac",
+          "after": "a0c8a723b352ce78b09f350e0dce90929724d3ce7f79257e374862bff48f63b8"
+        }
+      }
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "before_sha256": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
+      "after_sha256": "943fcedacd643f3a7c2060a4ece962282b9e2838d73c33688669f26aaa8e99ae",
+      "owners": {
+        "@document": {
+          "before": "78604a62f81f6aa82bb7d224f2bfb8f5131e9783262e689f0a0abc4b1745ba8d",
+          "after": "943fcedacd643f3a7c2060a4ece962282b9e2838d73c33688669f26aaa8e99ae"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_historical_authority.py": {
+      "before_sha256": "5612a79c036f0f802659a225a29b036044c76f2c742b5859f35d313a139de08f",
+      "after_sha256": "2ac34c1e1f030cd267c6cc4606669ec5b7fb10829d5758b897e435087be5dd44",
+      "owners": {
+        "@module": {
+          "before": "77342dd09b67156290dcd63c258b6e2719ecb54751172f44ae46c8235702f3a2",
+          "after": "44713a6a946dc2580fa8d88293af125e4c6edb75464e714b10598817bc46f271"
+        },
+        "HistoricalBattleShockAuthorityContext": {
+          "before": "3fc220db261b32dc8ad6cbc464b71deaea0fa93acd15d210862edefc4c5da368",
+          "after": "88aa8a70b0b716e15932a1e715290ca717feb9b44ca8f24dd4ad728658794365"
+        },
+        "historical_battle_shock_authority_context": {
+          "before": "f60c89881e690395fd16a46bf610a74d60bc5db4db2ec85b8699070cfd6a3d7e",
+          "after": "4830f077ddc888ba0f605c8ec41f9edd4e6671e36c76cd69767ee1a7e2804624"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_hooks.py": {
+      "before_sha256": "fad64bae0f3f02b334ac55b3b1d6a9a5d5c5f63d660b460b014bf59f03afd863",
+      "after_sha256": "f18b7565f1940cd69272ba9f4efe585f355b4cabeea69df200256cffd007dfe1",
+      "owners": {
+        "BattleShockOutcomeContext": {
+          "before": "1e6dbf324d8898e0f5caf003e78ad3cefca9fa0bce2af58baa5cd4f43599db9d",
+          "after": "d7f7096550f28a65de89e3517e9bce2a6ff8d041c3103acd9a72ddded2e060e3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_outcome_sequencing.py": {
+      "before_sha256": "fc593885f3f99824babaca19aa80667e7391d4f3d84d7451cfb76f26027388df",
+      "after_sha256": "43391aaec6d3387253b7c2a023ef5868a005a381948912d1fe4e33cb34aeeecd",
+      "owners": {
+        "outcome_candidates": {
+          "before": "a2987e7690d0fc4c83e9478309022e98fa1cd5fb8d8c5ee3011ce8e5c463726a",
+          "after": "b4ea2741df3cceaabc1eb225ba184f0256e16db41a3df6bef9acc0ec9eb5aa58"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/boundary_rule_authority.py": {
+      "before_sha256": "dae0c3dc76343202ec85b95a1430728555cdaae399490e765b8171a3c282fb2f",
+      "after_sha256": "4ecc7d5b5e8c51aa1df4c3c42e259a0c092cce9cecf17b6bc01b27fe04a501e8",
+      "owners": {
+        "validate_boundary_order_candidates": {
+          "before": "8195e919a01e8c541089e2391e26997c4e47768adc2c01a776776eb88c817b00",
+          "after": "5cd8e99dc8a6682f40b85bf0e4e22370493c389070e63a1bf65d69bc9c608522"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py": {
+      "before_sha256": "81452d21472f2a89b9a04a0d65bef28aa7ba9fe77e32ecb32fce8b2c75f9c15e",
+      "after_sha256": "c64d60e62787bbafc776244dd5135cb50377616b5329b7a4836d537b05a9d5fd",
+      "owners": {
+        "@module": {
+          "before": "7f5ba7cbde6857a5868e708d6e40c55bc3db751f0545213c88ddbed75fb1bbf5",
+          "after": "6a6d31ea0e369c96fd7008cbc8d21e7e4505ec5b683ceff77fd761368cdc1d02"
+        },
+        "FightStartBattleShock": {
+          "before": "cf1c5f667fd37290efea92a47b034262837132dda8dfd70ecf03a836608ba6c6",
+          "after": "84b5815ea1fb2c378a9b71e14839a5c3f87d690921532f0f5ca75719971e78e7"
+        },
+        "_is_in_range": {
+          "before": null,
+          "after": "c622b95a655795d6a0ac6c23e9ea666cd515e4e86d8b88b69ad54e7b5938a335"
+        },
+        "_targets_for_rule": {
+          "before": "26e95d473fb937a138b0f4c7c22135e63395bcc7979a1732df5fc1e50df7a4e0",
+          "after": "a927f0f1d300219bf6a3380890fd8822d5aad0d27e7e08e8fb8f94ebdd531eea"
+        },
+        "descriptors": {
+          "before": "01cd5fc4f13bb9463ae431592f7a3a72c25c96c06e7b0010b7945eff36d2599a",
+          "after": "a484d798dcd71783ccc357c7f0f3d48a95c02938b221f774a7daac412003e90b"
+        },
+        "modifier_applications": {
+          "before": "2477084d34414521325c29514c18a4b482feba02b919726601db4a494f5cf326",
+          "after": "6d4a8be05928c4cbf171ce76636be2d3b9c0295002096da63e3d29230f39a74e"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": {
+      "before_sha256": "69fdbcefe1b193a6bf536af17179ff5f3e8818d405b9d5012ff79c33e5155a93",
+      "after_sha256": "1e3a2970935a2931c989e784c33bbc15e1ba7fdfd66b7eff098852a5b96b6ea6",
+      "owners": {
+        "@module": {
+          "before": "1e32c453e94c4aba5db41af3968d422de08bdc4f1ecacd048391b7601a404595",
+          "after": "c65c7fa8ff0e40477acb086b44b18afe0d90dc50d946d5d8296a93aac12bd8ac"
+        },
+        "FightStartBattleShockSpec": {
+          "before": null,
+          "after": "b5cef88b501acfd76e7e98f7fba928bddba954c4123b81025cf18c351f2216d8"
+        },
+        "below_half_strength_delta": {
+          "before": "bb624d5b5886bf8520d8df375b223a3f350ab5eeff64a8cb7a0e8a40c906c352",
+          "after": "4dc83271d87653f864bf0806e39491380a0bfc0e45773333b904326b18c2e258"
+        },
+        "fight_start_battle_shock_spec": {
+          "before": null,
+          "after": "2b40436993e060c3d2f4fb8ab1862483e3139aa43489f841e52f43b5f3e1b18d"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
+      "before_sha256": "8ecba93a2d491edc94550b81aae63a55a9ee78d36f7e5ffd5b42f6ebf5d28d3e",
+      "after_sha256": "66cd120be9a8df1daee1f2d1006964d32d2b44622e602d9b1bb4f47390aeb2f7",
+      "owners": {
+        "_battle_shock_modifiers": {
+          "before": "27c07851d2d5b00617a30e5638272cf814af5b7a90b15c53ac90fc2876a2cf99",
+          "after": "3d77b5331c385b6807ae2619998a61ef6225a873724cef4569904824a1a74cc6"
+        },
+        "_controls_at_least_half": {
+          "before": "300af6bf67f0abb24a5338870ebd58739bcbd4287f7391c78d55c20e551b61ca",
+          "after": null
+        },
+        "_corrupted_realspace_objectives_in_range": {
+          "before": null,
+          "after": "a37668b5f84a2a7a432e9d25ab70b752630a597d673b6aa6dd7bfa88f10c8328"
+        },
+        "_daemonic_manifestation_outcome_applies": {
+          "before": null,
+          "after": "31e71ff7270c6cf417e882f6b0c57c82936ae94eede00f52260b932f8a66abfd"
+        },
+        "_daemonic_terror_outcome_applies": {
+          "before": null,
+          "after": "df2d7c728b7e52b6aec14af46d356e3ebf6506dc4a0c4a79aad28c979c2a02ec"
+        },
+        "_fight_outcome_test_history": {
+          "before": null,
+          "after": "4fb5c553bf4db976927e47759ccfbf7038889de7e81348749e2e442afcd0ba40"
+        },
+        "_greater_daemon_aura_reaches": {
+          "before": null,
+          "after": "bf637626be89f0ac232c546da7ffa0fda2e7305d7f86e69e95b71bcdac429ff6"
+        },
+        "_historical_battle_shock_contribution": {
+          "before": "ea475d24fc41606147f6eee6134334495697fd8d40a3f8a44082686d30eda691",
+          "after": "24cb23e5e473ab5d1267b503b9edfcd75040c81f5ee718eff0dd1b046fd70e9d"
+        },
+        "_historical_corrupted_realspace_may_reach": {
+          "before": "af6646f873d86450a7f8f4e85d31b27f30a50f7d01ab9029705830264b0a0f6a",
+          "after": null
+        },
+        "_historical_greater_daemon_shadow_aura": {
+          "before": "ad48639cb80986b2741e4fe447a24482d4042ec5e0dd39907262a8b2570d2cab",
+          "after": "9c8296517709ef0f8d10dac91af582103fd4d94ec78e0b64fba7baa1b70e949a"
+        },
+        "_historical_greater_daemon_terror": {
+          "before": "abf0a3a44c043aae7104fa43a4dcddd4653338a4caa9ca6e28284f2f9683d4f9",
+          "after": "7dfe011f62019370392441707ee09e4bacbc986819b626293e4e97472cc6f41f"
+        },
+        "_historical_semantic_aura_may_target_enemy": {
+          "before": "f9fc22a308666b3896f5c62ae61555f7ac4f9419913f55a161f2df7a3514db1f",
+          "after": null
+        },
+        "_historical_semantic_shadow_aura": {
+          "before": null,
+          "after": "b31f4328c783903afd9874aba2c211a981e32fedc65ddfe8a10c1fee879c138b"
+        },
+        "_historical_unit_intersects_owner_deployment": {
+          "before": "05667540fbe11068171b5c784a0587ffac8b53cb10973a1aca719a65e788b29b",
+          "after": null
+        },
+        "_historical_unit_within_shadow": {
+          "before": null,
+          "after": "52f2864f0ad88ac77be3f4f05e207e4b4021be138e4265d6bd6d254f3d2a1240"
+        },
+        "_no_mans_land_objective_ids": {
+          "before": "fa7471a0bc35e45ff0e45cc69c100ff5a52bb5ba1dc8cba67f2149af1b819d8b",
+          "after": null
+        },
+        "_no_mans_land_objective_ids_for_mission": {
+          "before": "46286b6671a703c83f411e3d361ffab04bb4cae16b42fc0c967a7a9c09622c47",
+          "after": null
+        },
+        "_opponent_deployment_objective_ids": {
+          "before": "21800a08d7b777f853a3d987e16b8f6f104c975f800f1eafd6e24b662d2f2b68",
+          "after": "4e98ff2090e19ff5a29f0668e5f085589f71a58a9a429b52450122021e331910"
+        },
+        "_opponent_deployment_objective_ids_for_mission": {
+          "before": "447b7c9705b465db4d857b5f8445b67d5c94da2deb79948af391767e8d84c8c9",
+          "after": null
+        },
+        "_resolve_daemonic_manifestation": {
+          "before": "eb09f8a9b875aed0c849600b2307bc6b817d9c79c0451df7e326b6c6b32b671f",
+          "after": "9b20cf902f2e40c22d071d470e3c6df5aa1c152ee6553e837921e2bab0671bea"
+        },
+        "_resolve_daemonic_terror": {
+          "before": "c50179920f75f78c01ff287831391e1a6533672f510138218c434003f046cc4e",
+          "after": "c8e4a0f82bfe9d6711cc1cd10a745f731b10e297ecd405ce8d598e83f44ab5e5"
+        },
+        "_semantic_shadow_aura_reaches": {
+          "before": null,
+          "after": "43faf33d1f19d14c46a70cc89e9fff69e5b2f5f63450871927b5d7835326f36f"
+        },
+        "_semantic_shadow_aura_rule": {
+          "before": null,
+          "after": "436a329dcd868e89e0ac7eaf3d2c5de67643d111b73a2a254284f7244ce499c0"
+        },
+        "_semantic_shadow_aura_targets": {
+          "before": "c952f01b495b10d81ec3b9f9067953a490807aef7d49c0d2b109bb9dc9fc06d0",
+          "after": "4bd79d891d09a6af94db082e5117cbe686154dd8157df20838a2eb61f8dc8bb1"
+        },
+        "_unit_intersects_deployment_zones": {
+          "before": "817c7a9332d989f02c6c2930b86bafbd56f9f884acef7140bf6376b402af3ad5",
+          "after": null
+        },
+        "_unit_intersects_no_mans_land": {
+          "before": "07e7ff22d6ad6b829e28c1d64d30320763c7ce18b353f49e88e89633f9d70797",
+          "after": null
+        },
+        "_unit_within_corrupted_realspace_shadow": {
+          "before": "d679e44c4deef57564b854cc6f182a169275e3a17e4856a9655f076669e7fd39",
+          "after": "2d94a99eb4b630b7907ed44c44f84111be30f50e721df62885e5e1cc3fd68a07"
+        },
+        "_unit_within_greater_daemon_shadow_aura": {
+          "before": "eb9d7dc2117ca226d0eaf8fa30ffacfed21918822e89de17f81b3ae74901bf4c",
+          "after": "16e5b54496313d1e23212911ed40a969939e3f299377caa18f02f695cc2cd420"
+        },
+        "_unit_within_greater_daemon_terror": {
+          "before": "a475e564c556baacdba4b4c59b6b846b7c17c78bc6d4e66e9de77379b71a35a7",
+          "after": "996b1388b9c1f998489c69120a5328f692b1f528d60db19da02cf15c4ae7827b"
+        },
+        "_unit_within_semantic_shadow_aura": {
+          "before": "3f5089bba4ce30ac23dc13cb4db1d5c481826cba9399867c7984c1c6e7dd6446",
+          "after": "a92282a4be9eb583ef71ada405e6c4b97d5be6fb3c41760056130d2f8b36737d"
+        },
+        "_unit_within_shadow": {
+          "before": "575ee9fc95a5e2782d34d17e7ffd2728b507676d4fcbac882a60cdcf4c4a5745",
+          "after": "e00529710435a492a13ebbf05e8c9a08eabf61e21de3ad5209f98ee98a5d592c"
+        },
+        "historical_daemonic_manifestation_applies": {
+          "before": "a1afa23e30fb414525e531745e4a9b4bddca13f8fcbe1f00b91e6792fe975d0c",
+          "after": "2747d4fa353281a4afd84884b936b4965c4d313ee0db1e8f310d8a46cfc5475c"
+        },
+        "historical_daemonic_terror_applies": {
+          "before": "f893a79bda6f64c0b137d0368cce3fafeec7c7a2ce7dec97ab56d7548711e79d",
+          "after": "d320f13aacca190694fd5735d13a9dba6ecb0732e099974e13a7ffc7d91a319f"
+        },
+        "shadow_regions_for_player": {
+          "before": "c8c61b7521b417f8ad9586d6b044a053a29914c77c99a5a251fd8490fb3e3b6c",
+          "after": "cc8a64f020cfc97f36af3d77bcaa0491abe7a0ee7f313e5cbcdbcd63e6a0a576"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py": {
+      "before_sha256": "f36568758285aabc26165f8b7e40610878bebc6cec447bb7dd6cc1754dc0a0a8",
+      "after_sha256": "8c05218711dfe1993ce47188067cef8533f044ad0c94f4c2b523c580ab801a04",
+      "owners": {
+        "_validate_initial_pending_event": {
+          "before": "4f800916302d06fcc6d91a719fe6e6b08be5821288c7ef2e9dd20691c4d21288",
+          "after": "e306e852e0a41db67146bcf7052d8bb9607989af4ef1cb423d1f1751bae0d1b5"
+        },
+        "validate_july_daemonic_manifestation_pending_outcome": {
+          "before": "973f88385d435963db77fcee3649e8166b299773e15f5faa4a95e008933919d3",
+          "after": "40684a91b5b4b3bd44158a1e359652033dee6d40a711e2ec439a7ab202195979"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_territory_authority.py": {
+      "before_sha256": "eb22292bbebc11c3377e21165618c7f09b0bf0169f2302696208a0130ee0ef51",
+      "after_sha256": "8827eb1055cdcd9b757f01331ed9e10f951785fd884682e1582c23dbcdcb62f7",
+      "owners": {
+        "_historical_control_at_objective": {
+          "before": "ea941a1e49839bd0ed32698bd97f0a541613733ef185755ea8e13ad039f73cd1",
+          "after": "923f1abe4d1ed9277ea783d845d1c89adcf9f9a88a70416ce8869801fdfa970f"
+        },
+        "historical_territorial_control": {
+          "before": "f26d02fac94cd318f8eb33d961067d6ccf265c1d80c182ca9bd26223ee96b368",
+          "after": "0d10b1943a91573d9b5a5ffe8037efb7645d06cc90c06b544a85445f1e16cdc8"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/outcome_sequencing.py": {
+      "before_sha256": "d2590cc3388a1be8af7fdda850044da40d08a5051f9eeedd462e1dd7d20d5e06",
+      "after_sha256": "a88d8644186cbcd0137eb3bb7f375d9905416eb9171af76a718016a661f4cffd",
+      "owners": {
+        "candidates": {
+          "before": "5bcf0f9dea3b0c2a06892459270612e21798ebfb2b64737d35035d99e5a1b6e6",
+          "after": "2670919fbc7d36115363e53a4b16a04dc4e69ac3293e4cce2b5c02000899f582"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": {
       "before_sha256": null,
-      "after_sha256": "7512a774fcf458cdf3ca63f006cb74dba5fab23a94443f84520ab74ca637f7d5",
+      "after_sha256": "f18a61a723592058904bd0bcc936e486261c58f12d07b9de3db323f5885c8fbc",
       "owners": {
         "@module": {
           "before": null,
-          "after": "a9e32292550278249d192971b156c0e5f6e6b00e7b82df7025f14da77ec20d58"
+          "after": "f7474df7c89cd4ff540d0e62b03d400b5121a1256be4f0149e4df268295d6232"
         },
-        "test_exact_critical_t_does_not_reject": {
+        "CorruptedRealspaceObjectivesInRange": {
           "before": null,
-          "after": "1669fa8c8e9c77c6e2c28901c6ce1466fd711876fcf2eff56483a0a85c9b7de0"
+          "after": "c8316773e2a120ba863400975f35764b99730ab4aa286aae22bb27867c1c6202"
         },
-        "test_exact_ties_are_reported_and_seed_is_reproducible": {
+        "CorruptedRealspaceObjectivesInRange.__call__": {
           "before": null,
-          "after": "aa0a88b9ecf55ff4232e4a40ff6afb60beeac43b1817738b5518fd8e84e82309"
+          "after": "a11df2cf62dae3bcb9aea43d60c2491449032301d4d2b615320735d9d42d5382"
         },
-        "test_frozen_scenario_means_and_structural_zeros": {
+        "_no_mans_land_objective_ids_for_mission": {
           "before": null,
-          "after": "ced92331e7f6391b504ddea8c65c1b114c5c1f7c88da87bc228d9ca761e5c58d"
+          "after": "46286b6671a703c83f411e3d361ffab04bb4cae16b42fc0c967a7a9c09622c47"
         },
-        "test_incomplete_and_positive_constant_contrasts_cannot_pass": {
+        "_opponent_deployment_objective_ids_for_mission": {
           "before": null,
-          "after": "aef47f33ec8dd9e75e7d7f61f2e90298782b35dfa733514c0a21feee86d76770"
+          "after": "447b7c9705b465db4d857b5f8445b67d5c94da2deb79948af391767e8d84c8c9"
         },
-        "test_roadmap_examples": {
+        "_validate_corrupted_realspace_source": {
           "before": null,
-          "after": "248597c0379983c3c0953bf84ec314606987430cace7a36c643e055109525054"
+          "after": "63c1b648a5c2096c54fae23adfa90c6520eaac1cefa059e7af18529325f3c1e7"
         },
-        "test_wilson_interval": {
+        "controls_at_least_half": {
           "before": null,
-          "after": "f94f7bf620c6904f2407181c8f3731638041aa5d986d58f970d1b9a3b08ce70f"
+          "after": "9686a2037234953d09053ad3fafa643aed7baca0e91726b2ddf1d100776dbf80"
+        },
+        "historical_corrupted_realspace_shadow": {
+          "before": null,
+          "after": "b6db5c64e8b78128aef718565bd868c45c51c420f4c2385d4baa5ec115775635"
+        },
+        "historical_objective_shadow_control": {
+          "before": null,
+          "after": "d2c368313328a2768c31fcfeca951c4f528ef3d031470447e9b1d4be484c34d5"
+        },
+        "historical_unit_intersects_owner_deployment": {
+          "before": null,
+          "after": "0693791595f1ef18da775037fbc7d332d80984a29638f595c1ac071a6202c8e6"
+        },
+        "is_corrupted_realspace_state": {
+          "before": null,
+          "after": "dd7e11d8c4c6b50dd0fdf8abd1cbb22615766b3f6e1efedea0a197f180ec28b0"
+        },
+        "no_mans_land_objective_ids": {
+          "before": null,
+          "after": "841a657168200a2813a0b77c2dd90d49e107e5ac04739a411e8867981d32a1f2"
+        },
+        "opponent_deployment_objective_ids": {
+          "before": null,
+          "after": "bf5bc9105092cff1251e59fa3eb83793ae24901c452a24b9a49ac1b4570f2bd6"
+        },
+        "unit_intersects_deployment_zones": {
+          "before": null,
+          "after": "ae23603efb0f580af88708680e6000b5b902c1df1604e3db6ffa4e1f6260a021"
+        },
+        "unit_intersects_no_mans_land": {
+          "before": null,
+          "after": "3d74e170319ebe2d41b9f3ca25bf013aad7297804f887d94c42f76bcbc6fd15e"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_opening_objective_control.py": {
+      "before_sha256": null,
+      "after_sha256": "775467d18fb6aa3f8a87f557d59a2c71d7caa5672badbd22d22829bab780e613",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "56ea320b79eea82a9c9b4aef23588eb21ae08044d68a7c6867e5a300fbbecd01"
+        },
+        "fight_battle_shock_test_history": {
+          "before": null,
+          "after": "d0ed53bae95ed4a7b29ddd2cbdaf999bdda60392cba873b991f28e010672514a"
+        },
+        "fight_opening_control": {
+          "before": null,
+          "after": "012e7e300dbd8b9e5e310fdb9555bbfd41fdfcbaccc92a879d7bbe11dab28e94"
+        },
+        "fight_opening_control_event_index": {
+          "before": null,
+          "after": "6d9f9d900fb42d72bf3b77ff648a2594c997df3cc655c9ac01f6cf48fb3371d5"
+        },
+        "opening_control_for_test": {
+          "before": null,
+          "after": "427a6d65ef4f6eb77933d77a2700635e1f357bdfc68bd76e4e79c6bec256f30d"
+        },
+        "record_fight_opening_control": {
+          "before": null,
+          "after": "0e9776999de0a233ee0a9e9b3af20a8bb33db1b72a7c6259b807220caf4ccf65"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/fight_phase_start_hooks.py": {
+      "before_sha256": "b991383feae0879e7c1c55be60b048c58282c37625d06be965a0b1f1fd38ac1d",
+      "after_sha256": "cb513476b54a5224f7f27da09e7d4a31eaf710e2a729fcd98b396d91aafa9650",
+      "owners": {
+        "@module": {
+          "before": "55dcebd3ec28bbd3611d2ddbec29390d119b27524c7e75d4c3ad7fb67ef05f94",
+          "after": "83bf3c86ec74451a342e6df3e5ad751602455a239e6c5748028fe3d6ba951709"
+        },
+        "FightPhaseStartHookRegistry._requires_opening_control": {
+          "before": null,
+          "after": "72c13c47dfceacdad9fdb5d1cd106dceb6a95b0aae00bd4b228054d0f543b002"
+        },
+        "FightPhaseStartHookRegistry.next_request_for": {
+          "before": "3e07ea4359a0b13c18cd8e768da3981a7f117767d77409333707aa096427cd4f",
+          "after": "5671bf1bcf668cec91643ccbc91260f5ee9d16822688c6ff1309071d3ff4396d"
+        },
+        "FightPhaseStartHookRegistry.validate_opening_control_for_order": {
+          "before": null,
+          "after": "946e8c8f70961d24e0d4a6af5d4e1814889e00d995d6a785efba7fbaa32931ae"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/objective_control.py": {
+      "before_sha256": "eb68746df1f24a5d94b0a31763b29df11569cf232db308f3f6fd7950f5ab3e1b",
+      "after_sha256": "9453456a5104692b10eb33387734828f57fae35171a95836b50cbeaf4b8ca4a6",
+      "owners": {
+        "ObjectiveControlTiming": {
+          "before": "6bb40f50bd5360527f1b593d8d29b8c9a84afc3d415327e841809405d8cca93d",
+          "after": "901f2e6c4d219c8898c27533360a198e2a52c1442e12ea2acd7dfd0451017058"
+        },
+        "_record_id_for_context": {
+          "before": "cebef449c3257ee63d99f83f745ef964d79977c8baed5d123fe2bc24f5ca53e7",
+          "after": "3349bdb61cd31bf0802d0830058cad69631a42b1223ebb912cf0215228d257ec"
+        },
+        "objective_control_record_id": {
+          "before": null,
+          "after": "4f4ee4baac9c00639460378651e27b8e94e3980bc97b0900b13ade815fea3f29"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
+      "before_sha256": "7d622ecc61af718195882ef212a257c5a5352c651424ac2d96c5cb2c7ba2b3ac",
+      "after_sha256": "441d4f8b53e3878a60b09bc27a7d99ccd1c337bb8a397067da293ea6a3b1b4a6",
+      "owners": {
+        "@module": {
+          "before": "291f2a06ddac68887b7cff84e6299114881efe861181131a6c4d2e9268944369",
+          "after": "9ec65edaafca2f27900dd62b5ab10b482f4bd18d69ae63cc19b6db53ac2da596"
+        },
+        "_fight_opening_sticky_states": {
+          "before": null,
+          "after": "d5853320fd4caf61cf1f406923937a543b3309e0309242d55d4d480a07bd10ed"
+        },
+        "_objective_control_boundary_event_index_or_none": {
+          "before": "56aea56405727298588aa5604373b8acfd63c84b14a1fcc74e72944cf6dc9956",
+          "after": "37c8bd9498259d7c8bb0f111e3e0d668567dc47a50d3b817ff3a1ce850d97330"
+        },
+        "_validate_current_boundary_battle_shock": {
+          "before": "f3ec9a40f33de907b11e5907a0e6d7184f7360482b5059a498290d1d1fd08da5",
+          "after": "1a9ffa229dcbccaf90eb3ef41fc767a7fb3d8f5d94e48f4f34c0ba42fa62bf42"
+        },
+        "_validate_generic_stratagem_sticky_event": {
+          "before": "d00a1fa02e583596dff7ce1dfa7cca80f4927454ef781acdf7652db5969850ab",
+          "after": "fbb05f7fba42641cfe311a9805569949f13324646c5e02e10b7c575cd9f26dc6"
+        },
+        "_validate_sticky_state_event_authority": {
+          "before": "00b3a1c08671cd169a8589bedf5931d9458fd38d9ca992c92d8e73c94f29e5f8",
+          "after": "57356cc7675a7729b194e98da221617d21a95ec14a0c13ecff8cd97d0c28b120"
+        },
+        "sticky_objective_states_before_boundary": {
+          "before": null,
+          "after": "3021e402192ea48d0db286f5dcc81d1e74e6fb6a24ea2e12095bf596dbb38208"
+        },
+        "validate_historical_generic_sticky_state": {
+          "before": null,
+          "after": "837b2d3bc81b6db8e066839b80862a24a1f84df532fabe2f2833cded70657176"
+        },
+        "validate_objective_control_record_authority": {
+          "before": "52ff45a9f02cc12045d8630cac49cff887a23821253d025a6690ee6213e6c376",
+          "after": "51027f1a02b4e5b9e8c3365af345e2e6ee16e7d994c82b44004dc1f16048a6c4"
+        },
+        "validate_objective_control_record_authority_lifecycle_integrity": {
+          "before": "76f9dfc0e87d0d7838dc21dba4d355de5858e8820537430435ae7049847d5c36",
+          "after": "2477b1e5873840bf1c52af9b25927c561b3ef42fd9e0bdbbeeb30d1df033c2a0"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phase_start_sequencing.py": {
+      "before_sha256": "9f9a825f3b7f3de9758e0eecf4aebb8dc9fa8a7631517dc649c730ae532e0222",
+      "after_sha256": "a241d7b9efb66195566109cfeccb0e377e08599b50b47d3a6a3de9488118fd64",
+      "owners": {
+        "@module": {
+          "before": "1dc634f12d0e9b38a426ec4cea1b6cd94437eab21a8201d17e3f66ead511be15",
+          "after": "eebebcc4d48245b33236098231f2fa7f5aefe706c4cfc82a86f621a74c635ff6"
+        },
+        "phase_start_context": {
+          "before": "8b29509ff7aace7afb9e71aee05f5d8c59f1b22859c5bdf29a773d209de620e3",
+          "after": "c9ebac94e907b8460ddd479f06b89e1e0ad9a2b84067c3d12ab41e188701a12a"
+        },
+        "phase_start_window": {
+          "before": null,
+          "after": "28fee4cb0246a44bdb31c89098beb553afc6ccf47af8380d48591413862cd89c"
+        },
+        "resolve_phase_start_candidates": {
+          "before": "0a41895970cf7f915a54e6df612023419877fb02be4cd42d3c8508c01383bb22",
+          "after": "6585adcb7f3a8801d4fa507944e8938b885d644baf7e07b96a88b8e6f884cefe"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/rule_aura_resolution.py": {
+      "before_sha256": "08eee84e77fb24cf1d3dc1c78bab8c9f2f05ef99678481c1b51849398974e5f3",
+      "after_sha256": "0e28740c8ef91e00e48dac7902ec38c7542848f0992774c2921a0fa462fcf39b",
+      "owners": {
+        "@module": {
+          "before": "d3f55883b4101bee68649d541bf508bc55cb11857367dd2e453e8ee2b67fbda2",
+          "after": "1255c35eb23c742d3d5744970cd6b11f5f131ce3cd249099cbc2557c92244740"
+        },
+        "_aura_affected_unit_ids": {
+          "before": null,
+          "after": "620082c9fd5e12e3dcfacfafc75d9c31de124f23642867a5f00e2d6aa4f428d7"
+        },
+        "_aura_source_geometries": {
+          "before": "738f04e222a0f797d5ce3ecd41de7b81313495482cac999ff394efe4dee02208",
+          "after": "16cc10892226118d17c52c6224fafc525701a12dd508b8797df7200877c87271"
+        },
+        "aura_affected_unit_ids": {
+          "before": "3da435faa0d5c7314e65b1a5e6a08d654f929c4c0d9a8ca1337e8e73b1630756",
+          "after": "080ed24a008fe15b1bc15760cc1109a043b45e2c067e51083102da5eb501a9ec"
+        },
+        "aura_affected_unit_ids_from_facts": {
+          "before": null,
+          "after": "5beec2fb80bf67f0d5698ff5c24fe136b88b78699003fd50071283555277aee5"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
+      "before_sha256": "3a34ea7ac71ba218ab213d5bcdac0438570435c7404c43d3876e21736513ef19",
+      "after_sha256": "35e89fd09d8e5a7edde419c0a0f0611c027d1c60189158c2b52c4b73cb1232ab",
+      "owners": {
+        "@module": {
+          "before": "2fbc413c7f54b5dc8061168660b3ada7552b2be91f94eacf600ad96e47e94a8f",
+          "after": "5c4ef41bd6ea26322178037d99ae6ee19775a0d40fa9b103333ecd1a30e0d910"
+        },
+        "_compile": {
+          "before": null,
+          "after": "985b810cf45fe21fd146321a52f47f51fa778ec5efa2cb7c5c955e5fd1bd924f"
+        },
+        "compile_fight_start_bearer_aura_battle_shock": {
+          "before": null,
+          "after": "6977b9e080a2fc21f1237e7255cd47bd060b14b4fdade628ec3f5533290d95e1"
+        },
+        "compile_fight_start_engaged_enemy_battle_shock": {
+          "before": "d040c4fdf3bd2cf1db7f5837feb3b8254675aa6195802e4bcce7598efe42e4a5",
+          "after": "f9937d4db981eed4ebbe7d51d346e908e950c8a9c40b70eff057442d0cb33452"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/sloppity-bilepiper-disease-of-mirth.json": {
+      "before_sha256": null,
+      "after_sha256": "241f5917e5cf1c265d72b912ec5a296109f54dbb7e2b29046edf8a55c6a72236",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "241f5917e5cf1c265d72b912ec5a296109f54dbb7e2b29046edf8a55c6a72236"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/sloppity_bilepiper_disease_of_mirth.py": {
+      "before_sha256": null,
+      "after_sha256": "31a6fd2720cb065a3e1273572dade99179a33451fbfa06ad02e69b0435b8a869",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "7c35dccb9ae776b85d9e7a05f997b06cf5625062a4232af18fcfd4dbb1879159"
+        },
+        "_reviewed_source": {
+          "before": null,
+          "after": "adbe894c5b83fe5c3c4a10c7c4a60835a90594eacf3969b3d4b715c3286952f5"
+        },
+        "reviewed_ability": {
+          "before": null,
+          "after": "5c4e5cb88d259ed428a0e07505736021c4faecad44d45ceea33548ace8b73316"
+        }
+      }
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "before_sha256": "55ef48ead16f14bfd8a2507823143f8e11c94918d00a765485b588ed02fa4eb3",
+      "after_sha256": "d6ff8f2be058bf535ddd71255a992880fd426216056a37f9d91c8e8ea7f91623",
+      "owners": {
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "before": "541f66bd37a64bea7b4602a1f8e2b229fa66a65ba95c1e3979057eff486dceca",
+          "after": "dcfd2933d8f5da2ef750150e2d53cb62c20391d7ec69d67c727a2d0356faf3af"
+        },
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "before": "448a77280fcb267caa1fdf482bc31fc428a80d08ef8b632b761f0e0bb3595bc1",
+          "after": "e353e16a34d1dd15c3ac3f6f509947769bdf82fd5ee84bc5354ed18eb5b68f48"
+        }
+      }
+    },
+    "tests/code_quality/test_ws12_generated_data_artifacts.py": {
+      "before_sha256": "0fc5f74c553510a63901253bae371c8266ac6d4e7daf3d825413f021ab3e974a",
+      "after_sha256": "c33da11bedae848bdea99c6ee6e485c6e61e1bd2c0c6d19dd41c582e3d67d434",
+      "owners": {
+        "test_july_faction_pack_current_source_uses_typed_json_artifacts": {
+          "before": "47ff015b58b1396476a4d2f3ed8a50b725686dacdd49cdd3b9d4c7c10faf74df",
+          "after": "a59229ffb7f3b8f6ed071998f98734b329950d52fc0733021ce01929385e0c1b"
+        }
+      }
+    },
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
+      "before_sha256": null,
+      "after_sha256": "71f54a77b861d1581b0136d7f910020b0c85128d0d10ab27bc3db66b6a8749c2",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "ec03f2db7b38c11c3d51eec730c683f3da9dc768e7595c0b238a8255c5038f95"
+        },
+        "_assert_corrupted_opening_inventory_rejected": {
+          "before": null,
+          "after": "c4bcbb3615a8eefdc8ddd9f0bb0ca2797bc3f1157204ab7d914afe17a5e920ba"
+        },
+        "_assert_missing_opening_control_rejected": {
+          "before": null,
+          "after": "efb044e8bde93401666c4acddaf3985592b47cfd436bf9a1973d311fc92f7886"
+        },
+        "_choose_mirth_first": {
+          "before": null,
+          "after": "8681635e488713f690b2c68e6b337338a250c6dd31402911097527f46fa58df7"
+        },
+        "_formation": {
+          "before": null,
+          "after": "005b525249d28f59be61f85a087d45661c9e0405705dca6804632f66cbbe95a3"
+        },
+        "_models": {
+          "before": null,
+          "after": "4b50cf0a984c5fcf643791de6596ec504cc698c49f3c2e2967701ab1320cb984"
+        },
+        "_physical_control": {
+          "before": null,
+          "after": "e1de25d56a83958c23ad21cbecf5b832e149afcaa70c20a6cf19f509bf2631dc"
+        },
+        "_setup": {
+          "before": null,
+          "after": "cd3b7c2f98bbbe4ae197a37bdd8c75225f7664a7ce8b74010edc4ccfa35543ec"
+        },
+        "_submit_revival_placement": {
+          "before": null,
+          "after": "180c1cbe7c3f1e5f5d8fdd5ba3a80b21fd9150258ab1a88289a0c3fddeebfad9"
+        },
+        "_two_units_contesting_deployment": {
+          "before": null,
+          "after": "9b401c487e99d3838fa62f426cdad0ac08c8ae88ab63784e5c2f19917b3dc803"
+        },
+        "_with_dark_master": {
+          "before": null,
+          "after": "294b37b694d485c4a41ad58adc30fc6d5aa3fbe6b5aec6b26b6ce7289a8dc560"
+        },
+        "_with_july_shadow": {
+          "before": null,
+          "after": "d6a94e873abafd30644888fd551926d7044be81f118ef3317f7babbcb3c217d5"
+        },
+        "disease_definitions": {
+          "before": null,
+          "after": "c601331b4c37250838430e4440136f257bf279affea277645a30f651907c450d"
+        },
+        "test_corrupt_realspace_only_revival_restores_before_placing": {
+          "before": null,
+          "after": "5462d6ab83a79d2c09302d195f0fb82b138497032bd3faa24f29d3c30237a80a"
+        },
+        "test_disease_of_mirth_resolves_each_rule_before_first_fight_choice": {
+          "before": null,
+          "after": "1eca2406dd8c4a8730874a15efe15350eedbbd0a2a4e4633ac899645383d045b"
+        },
+        "test_disease_of_mirth_shadow_territory_survives_casualty_continuation": {
+          "before": null,
+          "after": "fd35db2290a57bbefddd9b8a5987a428eeae1b25b4a27d47492fd8b19870ea19"
+        },
+        "test_fight_opening_shadow_authenticates_retained_sticky_control": {
+          "before": null,
+          "after": "e5075f6988509eafb6d6ac5ea4ab275d9ad0c6e57b276c76b9975ae8ebc65f44"
+        },
+        "test_fight_opening_shadow_survives_either_legal_casualty": {
+          "before": null,
+          "after": "734fa4be105c4cc84161564f97ed24c4b2da08bb7f8f65d179b76310f9c81af1"
+        },
+        "test_fight_shadow_outcome_uses_dark_master_roll_geometry": {
+          "before": null,
+          "after": "dd898c6630d2e1825df59c7aa22ad353257fbcea0e26ef9579f2388d188cedff"
+        },
+        "test_fight_shadow_outcome_uses_eligibility_before_target_footprint_changes": {
+          "before": null,
+          "after": "9477ab1d60c4a30e4c3f99fe71aa639ad877088bc3ec6cae8a78fd31258b1c91"
+        }
+      }
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "before_sha256": "d506a1f4eb56f8bd7ea6f4a4da911daf31eec84a4b327fe0195a4e72424bd945",
+      "after_sha256": "c717321bcc2657637715fe830e157cc1811646463ba0460dca2c285114c496e6",
+      "owners": {
+        "_chaos_daemons_nurgle_review_rows": {
+          "before": "33f78acecb0887b659070c379efd669479338f613f635a7fed7e5f840d2b74c2",
+          "after": "891cc60e151e9c37945096a47f80eeac5ea95329ede56848b807cb285883ea02"
         }
       }
     }
   },
   "rows": {
-    "docs/AI_IMPLEMENTATION_PLAN.md": {
+    "ci/test_shards/durations.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-1.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-10.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-11.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-12.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-2.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-4.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-5.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-6.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-7.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-8.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "ci/test_shards/shard-9.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Admit ten measured native cases in the existing twelve-shard scheduling and coverage profile.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing selectors and measured case weights are retained. The native cases add no work to the registered reconstruction driver."
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/examples/support-profile.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "contracts/manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "data/source_audits/ci64_provenance_v1/disease-of-mirth-fight-start-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "disease-of-mirth-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate the exact new rule and selected test bytes by recording the existing native runtime identity as the predecessor.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Earlier receipts remain byte-identical; test selection and reconstruction use the same existing validation and shard policy."
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "native-ranged-attack-count-reroll"
+      ],
+      "selected_families": [],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "docs/factions/chaos-daemons.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Records the frozen synthetic paired-family design, CLI and pointwise Monte Carlo findings.",
+      "rationale": "Maintain the scoped documentation, release artifacts or source and exact-base assessment checks for the existing Fight-start window.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/disease-of-mirth-fight-opening.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Maintain the scoped documentation, release artifacts or source and exact-base assessment checks for the existing Fight-start window.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/disease-of-mirth-shock-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Maintain the scoped documentation, release artifacts or source and exact-base assessment checks for the existing Fight-start window.",
       "source_obligation": null,
       "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "category": "measured_workload",
+      "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map"
       ],
       "selected_families": [],
-      "rationale": "Adds two paths to the existing Stage 4 development operation. No runtime workload, comparison family, matcher, or threshold is changed.",
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "bounded-charge-flight-wall-proof",
+        "engine-numerical-identity-admission",
+        "round4-battle-shock-event-wounds",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate the exact new rule and selected test bytes by recording the existing native runtime identity as the predecessor.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Earlier receipts remain byte-identical; test selection and reconstruction use the same existing validation and shard policy."
+    },
+    "scripts/fortification_engagement_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate the exact new rule and selected test bytes by recording the existing native runtime identity as the predecessor.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Earlier receipts remain byte-identical; test selection and reconstruction use the same existing validation and shard policy."
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "disease-of-mirth-test-admission",
+        "horrifying-beauty-horrifying-beauty-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate the exact new rule and selected test bytes by recording the existing native runtime identity as the predecessor.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Earlier receipts remain byte-identical; test selection and reconstruction use the same existing validation and shard policy."
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-authority-admission",
+        "phase-end-healing-source-and-report"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate the runtime build identity carried by committed external contract examples.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The contract schema, generator and adapter action payloads retain their current shapes."
+    },
+    "src/warhammer40k_core/engine/battle_shock_historical_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemonic-terror-ordered-retreat",
+        "fight-opening-objective-control-authority",
+        "round4-battle-shock-event-wounds"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Capture and authenticate one canonical Objective Control record at the native Fight opening, including retained control.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing objective geometry, status, score and sticky expiry rules and uses the existing timing event as its anchor."
+    },
+    "src/warhammer40k_core/engine/battle_shock_hooks.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-battle-shock-shadow-source-parity"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Share source-backed aura selection and resolve the applicable provider inventory from the Battle-shock boundary.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the same aura measurements, keyword semantics, native resolver, core test budgets and serialization."
+    },
+    "src/warhammer40k_core/engine/battle_shock_outcome_sequencing.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-battle-shock-shadow-source-parity"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Share source-backed aura selection and resolve the applicable provider inventory from the Battle-shock boundary.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the same aura measurements, keyword semantics, native resolver, core test budgets and serialization."
+    },
+    "src/warhammer40k_core/engine/boundary_rule_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-battle-shock-outcome-eligibility"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-start-battle-shock-range-and-history"
+      ],
+      "selected_families": [
+        "shock_reconstruction"
+      ],
+      "rationale": "Select living bearer models, measure exact numeric range, and apply the same eligibility when authenticating the recorded Battle-shock batch.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "The existing Engagement Range branch, Battle-shock request and roll, frozen opening inventory, sequencing continuation and persistence format are retained."
+    },
+    "src/warhammer40k_core/engine/catalog_fight_start_battle_shock_support.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-start-bearer-aura-descriptor"
+      ],
+      "selected_families": [],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-round-five-contextual-shadow-rule",
+        "daemonic-terror-ordered-retreat",
+        "fight-battle-shock-shadow-source-parity",
+        "fight-opening-battle-shock-outcome-eligibility",
+        "fight-opening-objective-control-authority",
+        "historical-shadow-objective-control-for-battle-shock",
+        "round4-battle-shock-event-wounds",
+        "shadow-objective-authority-relocation"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Use authenticated Fight-opening territorial control and reconstruct every supported Shadow source from the original roll for delayed outcomes.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the July modifier operands and pending-outcome payloads. The registered workload exercises the unchanged result shape."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_outcome_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "historical-shadow-objective-control-for-battle-shock"
+      ],
+      "selected_families": [
+        "shock_reconstruction"
+      ],
+      "rationale": "Use authenticated Fight-opening territorial control and reconstruct every supported Shadow source from the original roll for delayed outcomes.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the July modifier operands and pending-outcome payloads. The registered workload exercises the unchanged result shape."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/battle_shock_territory_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemonic-terror-ordered-retreat",
+        "round4-battle-shock-event-wounds"
+      ],
+      "selected_families": [],
+      "rationale": "Share source-backed aura selection and resolve the applicable provider inventory from the Battle-shock boundary.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the same aura measurements, keyword semantics, native resolver, core test budgets and serialization."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/outcome_sequencing.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-battle-shock-outcome-eligibility"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "shadow-objective-authority-extraction"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/engine/fight_opening_objective_control.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-objective-control-authority"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Capture and authenticate one canonical Objective Control record at the native Fight opening, including retained control.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing objective geometry, status, score and sticky expiry rules and uses the existing timing event as its anchor."
+    },
+    "src/warhammer40k_core/engine/fight_phase_start_hooks.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-battle-shock-outcome-eligibility",
+        "fight-opening-objective-control-authority"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Capture and authenticate one canonical Objective Control record at the native Fight opening, including retained control.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing objective geometry, status, score and sticky expiry rules and uses the existing timing event as its anchor."
+    },
+    "src/warhammer40k_core/engine/objective_control.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-objective-control-authority"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Capture and authenticate one canonical Objective Control record at the native Fight opening, including retained control.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing objective geometry, status, score and sticky expiry rules and uses the existing timing event as its anchor."
+    },
+    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-battle-shock-shadow-source-parity",
+        "fight-opening-objective-control-authority"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Capture and authenticate one canonical Objective Control record at the native Fight opening, including retained control.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing objective geometry, status, score and sticky expiry rules and uses the existing timing event as its anchor."
+    },
+    "src/warhammer40k_core/engine/phase_start_sequencing.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-objective-control-authority"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Capture and authenticate one canonical Objective Control record at the native Fight opening, including retained control.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing objective geometry, status, score and sticky expiry rules and uses the existing timing event as its anchor."
+    },
+    "src/warhammer40k_core/engine/rule_aura_resolution.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-round-five-contextual-shadow-rule",
+        "fight-battle-shock-shadow-source-parity",
+        "order118-attack-source-lifetime"
+      ],
+      "selected_families": [
+        "fight",
+        "shock_reconstruction"
+      ],
+      "rationale": "Share source-backed aura selection and resolve the applicable provider inventory from the Battle-shock boundary.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the same aura measurements, keyword semantics, native resolver, core test budgets and serialization."
+    },
+    "src/warhammer40k_core/rules/fight_start_battle_shock_parser.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-start-bearer-aura-descriptor",
+        "horrifying-beauty-fight-start-battle-shock-parser"
+      ],
+      "selected_families": [],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/artifacts/sloppity-bilepiper-disease-of-mirth.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-start-bearer-aura-descriptor"
+      ],
+      "selected_families": [],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/july_faction_packs_2026_07/sloppity_bilepiper_disease_of_mirth.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-start-bearer-aura-descriptor"
+      ],
+      "selected_families": [],
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Validate the retained outcome and Terror preimages through the admitted Disease of Mirth successor.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the earlier source receipts and exact checks on the predecessor blobs."
+    },
+    "tests/code_quality/test_ws12_generated_data_artifacts.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Maintain the scoped documentation, release artifacts or source and exact-base assessment checks for the existing Fight-start window.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "scripts/stage4_confirmatory_calibration.py": {
-      "category": "measured_workload",
+    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
+      "category": "rule_semantics",
       "operations": [
-        "stage4-benchmark-entry-reproducer"
+        "disease-of-mirth-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Evaluates a fixed Monte Carlo grid of invented paired family means with an opt-in development command that has no engine imports.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
     },
-    "scripts/stage4_confirmatory_calibration_checks.py": {
-      "category": "measured_workload",
+    "tools/generate_ability_support_matrix.py": {
+      "category": "rule_semantics",
       "operations": [
-        "stage4-benchmark-entry-reproducer"
+        "phase-end-healing-guide-summary"
       ],
       "selected_families": [],
-      "rationale": "Checks the conjunctive statistic, fixed scenario properties, reproducibility and uncertainty with synthetic inputs.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Describe, ingest or exercise the ranked timing window and sourced bearer-range predicate in the scoped native Fight-start rule.",
+      "source_obligation": "Pinned July Chaos Daemons faction pack and Core Rules Aura 22.01.",
+      "unchanged_work": "Retains the existing shard profile model, threshold, replay payload shapes and established Fight-start resolution order."
     }
   },
   "milestone": "ordinary",
-  "comparisons": {},
+  "comparisons": {
+    "fight": "docs/performance/current/disease-of-mirth-fight-opening.json",
+    "shock_reconstruction": "docs/performance/current/disease-of-mirth-shock-reconstruction.json"
+  },
   "full_game": null
 }

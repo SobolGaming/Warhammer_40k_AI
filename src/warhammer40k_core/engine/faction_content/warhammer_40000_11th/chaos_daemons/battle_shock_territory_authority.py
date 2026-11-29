@@ -77,6 +77,7 @@ def historical_territorial_control(
     player_id: str,
     objective_groups: tuple[tuple[str, ...], ...],
     sticky_candidates: tuple[StickyObjectiveControlState, ...],
+    roll_time: bool = False,
 ) -> bool | None:
     """Prove territorial control where the test-boundary facts suffice."""
     relevant_ids = {objective_id for group in objective_groups for objective_id in group}
@@ -118,7 +119,12 @@ def historical_territorial_control(
             context=context,
             objective=geometries[objective_id],
             player_id=player_id,
-            may_be_sticky=any(state.objective_id == objective_id for state in sticky_candidates),
+            sticky_player_ids=frozenset(
+                sticky.player_id
+                for sticky in sticky_candidates
+                if sticky.objective_id == objective_id
+            ),
+            roll_time=roll_time,
         )
         for objective_id in sorted(relevant_ids)
     }
@@ -139,8 +145,10 @@ def _historical_control_at_objective(
     context: HistoricalBattleShockAuthorityContext,
     objective: ObjectiveGeometry,
     player_id: str,
-    may_be_sticky: bool,
+    sticky_player_ids: frozenset[str],
+    roll_time: bool,
 ) -> bool | None:
+    may_be_sticky = player_id in sticky_player_ids
     participants: list[tuple[str, str, ModelInstance]] = []
     for row in context.physical_models:
         if row.presence != "battlefield" or row.pose is None:
@@ -168,7 +176,11 @@ def _historical_control_at_objective(
         unit_id: _contributor_rules_unit(context, unit_id)
         for unit_id in {unit_id for _, unit_id, _ in participants}
     }
-    shocked = set(context.phase_start_battle_shocked_unit_ids)
+    shocked = set(
+        context.battle_shocked_unit_ids
+        if roll_time
+        else context.phase_start_battle_shocked_unit_ids
+    )
     contributing = [
         (owner, unit_id, model)
         for owner, unit_id, model in participants
@@ -223,6 +235,10 @@ def _historical_control_at_objective(
         return True
     if score < opposition or not may_be_sticky:
         return False
+    if roll_time:
+        if any(scores[owner] == score for owner in sticky_player_ids if owner != player_id):
+            raise GameLifecycleError("Historical sticky objective control is ambiguous.")
+        return True  # Exact active registration retains ties, including zero physical OC.
     return None
 
 
