@@ -140,7 +140,58 @@ VESSELS_ENHANCEMENTS_REPORT_PATH = (
     "docs/performance/current/vessels-enhancements-external-contract-v4.json"
 )
 
+RELENTLESS_RAGE_BASE = "30680ff56752a021f8d53131200a1caa33aa9141"
+RELENTLESS_RAGE_SPEC_PATH = "docs/performance/policy-v3/relentless-rage-input-roles-v4.json"
+RELENTLESS_RAGE_REPORT_PATH = "docs/performance/current/relentless-rage-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        RELENTLESS_RAGE_BASE,
+        RELENTLESS_RAGE_SPEC_PATH,
+        "688f264140e13de7839bc2c77ae590c20d036767572d01d49e84ac7a3faf2201",
+        "8e4a82f7d9cbd8c599f8f7cbe47b750d6e74f7f8976d813752a0d11fa8aa0836",
+        RELENTLESS_RAGE_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/detachment_weapon_characteristic.py",
+                "src/warhammer40k_core/engine/faction_content/bundle.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py",
+                "src/warhammer40k_core/engine/runtime_modifiers.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "docs/performance/policy-v3/relentless-rage-input-roles-v4.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_relentless_rage.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         VESSELS_ENHANCEMENTS_BASE,
         VESSELS_ENHANCEMENTS_SPEC_PATH,

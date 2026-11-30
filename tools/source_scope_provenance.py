@@ -62,6 +62,7 @@ COMPARISON_ONLY_SCOPE_BASES = (
     scopes.EXALTED_FLAMER_BASE,
     scopes.SCORN_THE_WITCH_BASE,
     scopes.VESSELS_ENHANCEMENTS_BASE,
+    scopes.RELENTLESS_RAGE_BASE,
 )
 
 # Current source-only admission: historical base metadata remains exact and immutable.

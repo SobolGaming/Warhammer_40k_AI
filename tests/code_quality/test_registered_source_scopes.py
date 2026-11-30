@@ -914,10 +914,19 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     exalted = scopes.registered_scope(scopes.EXALTED_FLAMER_BASE)
     scorn = scopes.registered_scope(scopes.SCORN_THE_WITCH_BASE)
     vessels = scopes.registered_scope(scopes.VESSELS_ENHANCEMENTS_BASE)
+    relentless_rage = scopes.registered_scope(scopes.RELENTLESS_RAGE_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": vessels.spec_path,
+        "role_specification": relentless_rage.spec_path,
     }
+    role_spec = scopes.read_role_spec(ROOT, scope_base=relentless_rage.base)
+    assert role_spec["base"] == relentless_rage.base
+    assert relentless_rage.harness == vessels.harness
+    assert relentless_rage.required == vessels.required
+    assert relentless_rage.derived == vessels.derived
+    assert "tools/generate_berzerkers_development_catalog.py" in relentless_rage.treatment
+    assert provenance.registered_provenance_context(relentless_rage.spec_path) is not None
+    assert provenance.registered_provenance_context(relentless_rage.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=vessels.base)["base"] == vessels.base
     assert vessels.harness == scorn.harness
     assert vessels.required == scorn.required
@@ -1044,6 +1053,9 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
         raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),
         raw.replace(b"    scopes.BERZERKERS_BASE,\n", b"    scopes.BERZERKERS_BASE,\n" * 2),
         raw.replace(b"    scopes.EXALTED_FLAMER_BASE,\n", b"    scopes.EXALTED_FLAMER_BASE,\n" * 2),
+        raw.replace(
+            b"    scopes.RELENTLESS_RAGE_BASE,\n", b"    scopes.RELENTLESS_RAGE_BASE,\n" * 2
+        ),
         raw.replace(
             b"    scopes.VESSELS_ENHANCEMENTS_BASE,\n",
             b"    scopes.VESSELS_ENHANCEMENTS_BASE,\n" * 2,
