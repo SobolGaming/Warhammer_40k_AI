@@ -890,7 +890,9 @@ def fortification_test_addition(
         viewer_marker_runtime = viewer_marker_runtime_admission(root)
         primary_choice_source_runtime = primary_choice_source_runtime_admission(root)
         for admission in (
-            fractured_fronts_runtime, viewer_marker_runtime, primary_choice_source_runtime
+            fractured_fronts_runtime,
+            viewer_marker_runtime,
+            primary_choice_source_runtime,
         ):
             if admission is None:
                 continue

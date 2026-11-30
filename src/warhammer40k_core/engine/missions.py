@@ -158,8 +158,7 @@ def primary_mission_uses_source_package(
     """Match rule provenance to the Primary definition, including imported definitions."""
     expected_source_id = f"{source_package_id}:primary:{primary_mission_id}"
     return any(
-        primary.primary_mission_id == primary_mission_id
-        and primary.source_id == expected_source_id
+        primary.primary_mission_id == primary_mission_id and primary.source_id == expected_source_id
         for primary in mission_pack.primary_missions
     )
 

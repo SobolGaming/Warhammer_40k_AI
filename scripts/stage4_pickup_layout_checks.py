@@ -259,7 +259,7 @@ def test_imported_primary_choice_marker_survives_turn_end_and_restore(registered
                 "choice_kind": "locate_and_deny_setup",
                 "window": {"phase": "start_battle"},
                 "selected_target_ids": list(
-                    policy.eligible_terrain_area_ids[:policy.selection_count]
+                    policy.eligible_terrain_area_ids[: policy.selection_count]
                 ),
             }
         ],

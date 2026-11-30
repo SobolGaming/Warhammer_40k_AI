@@ -6,8 +6,8 @@
     "fingerprint": "856c255db25b8a4a0f152417dcd9e79ad4caca7119d1aee9505c08c6dcdfc3d8"
   },
   "manifest": {
-    "sha256": "78eca069d2f263f6620c286fb536e55183ac0983a7342e60ecdc3ada1e364e06",
-    "fingerprint": "8aa9bc6a14f4cd7f1914c4b81f32538ccddc8a8324c99a214548e9c141008c9c"
+    "sha256": "817d166df77ff360ca3d99a9a4b784e5ee7454dc61735df0a23d61cf3678f6e7",
+    "fingerprint": "a927d59e16adb35f4862f6fd6d6749cf58c462440fde60591d60e4cf0de7a0e2"
   },
   "sources": {
     "warhammer40k_core/engine/missions.py": {

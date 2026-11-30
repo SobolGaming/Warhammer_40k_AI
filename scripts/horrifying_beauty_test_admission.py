@@ -124,7 +124,7 @@ def primary_choice_source_runtime_admission(root: Path) -> FightStartAdmission |
     return _load_admission(
         root,
         receipt_name="data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json",
-        receipt_digest="0459b18314b098a8b7f4b9d5f6282eb3e299e7210a19a69aa88ee48daff18735",
+        receipt_digest="75f73c71e329fe246902058a786d1067aaab0d6e8c6d687ad9519eef0dc9e1ce",
         name="Stage 4 Primary choice source",
         schema="finite-stage4-primary-choice-source-runtime-v1",
         base="9c76b72915cd354b6114be23e2417bd268a77cf0",
