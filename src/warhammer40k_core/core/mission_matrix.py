@@ -1,11 +1,14 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import InitVar, dataclass
 from enum import StrEnum
 from typing import Self, TypedDict, cast
 
 from warhammer40k_core.core.mission_errors import MissionPackError
 from warhammer40k_core.core.validation import IdentifierValidator
+
+PICKUP_LAYOUT_SOURCE_SCHEMA = "stage4-pickup-layout-release-v2"
+PICKUP_LAYOUT_PACK_PREFIX = "stage4-pickup-layout:"
 
 
 class MissionSourceStatus(StrEnum):
@@ -80,8 +83,9 @@ class PrimaryMissionMatrixCell:
     battlefield_layout_ids: tuple[str, ...]
     source_status: MissionSourceStatus
     source_id: str
+    variable_layout_count: InitVar[bool] = False
 
-    def __post_init__(self) -> None:
+    def __post_init__(self, variable_layout_count: bool) -> None:
         object.__setattr__(
             self,
             "player_force_disposition_id",
@@ -111,11 +115,11 @@ class PrimaryMissionMatrixCell:
             _validate_identifier_tuple(
                 "PrimaryMissionMatrixCell battlefield_layout_ids",
                 self.battlefield_layout_ids,
-                min_length=3,
+                min_length=1 if variable_layout_count else 3,
                 sort_values=False,
             ),
         )
-        if len(self.battlefield_layout_ids) != 3:
+        if not variable_layout_count and len(self.battlefield_layout_ids) != 3:
             raise MissionPackError("PrimaryMissionMatrixCell requires exactly three layouts.")
         object.__setattr__(
             self,
@@ -139,7 +143,9 @@ class PrimaryMissionMatrixCell:
         }
 
     @classmethod
-    def from_payload(cls, payload: PrimaryMissionMatrixCellPayload) -> Self:
+    def from_payload(
+        cls, payload: PrimaryMissionMatrixCellPayload, *, variable_layout_count: bool = False
+    ) -> Self:
         return cls(
             player_force_disposition_id=payload["player_force_disposition_id"],
             opponent_force_disposition_id=payload["opponent_force_disposition_id"],
@@ -147,7 +153,53 @@ class PrimaryMissionMatrixCell:
             battlefield_layout_ids=tuple(payload["battlefield_layout_ids"]),
             source_status=mission_source_status_from_token(payload["source_status"]),
             source_id=payload["source_id"],
+            variable_layout_count=variable_layout_count,
         )
+
+
+def validate_primary_mission_matrix_dispositions(
+    *,
+    force_dispositions: tuple[ForceDispositionDefinition, ...],
+    primary_mission_matrix_cells: tuple[PrimaryMissionMatrixCell, ...],
+    pickup_layout_pack: bool,
+) -> None:
+    """Validate disposition references and complete coverage for fixed packs."""
+    disposition_ids = {disposition.force_disposition_id for disposition in force_dispositions}
+    expected_cells = {
+        (player_disposition_id, opponent_disposition_id)
+        for player_disposition_id in disposition_ids
+        for opponent_disposition_id in disposition_ids
+    }
+    actual_cells = {
+        (cell.player_force_disposition_id, cell.opponent_force_disposition_id)
+        for cell in primary_mission_matrix_cells
+    }
+    unknown_disposition_ids = {
+        disposition_id
+        for cell in primary_mission_matrix_cells
+        for disposition_id in (
+            cell.player_force_disposition_id,
+            cell.opponent_force_disposition_id,
+        )
+        if disposition_id not in disposition_ids
+    }
+    if unknown_disposition_ids:
+        raise MissionPackError(
+            "PrimaryMissionMatrixCell references unknown force dispositions: "
+            f"{', '.join(sorted(unknown_disposition_ids))}."
+        )
+    missing_cells = expected_cells - actual_cells
+    if missing_cells and not pickup_layout_pack:
+        missing_text = ", ".join(
+            f"{player_id}/{opponent_id}" for player_id, opponent_id in sorted(missing_cells)
+        )
+        raise MissionPackError(f"Primary mission matrix is missing cells: {missing_text}.")
+    extra_cells = actual_cells - expected_cells
+    if extra_cells:
+        extra_text = ", ".join(
+            f"{player_id}/{opponent_id}" for player_id, opponent_id in sorted(extra_cells)
+        )
+        raise MissionPackError(f"Primary mission matrix has unexpected cells: {extra_text}.")
 
 
 def mission_source_status_from_token(token: object) -> MissionSourceStatus:

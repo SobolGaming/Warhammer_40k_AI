@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "c3a7000074b31db1acbb37f321cba36bea2b0d60",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c6e00c4d99264c94a09900673e58250b4e07c606714cf68f0d5224f8e8db3145",
-  "operation_map_sha256": "3cf20088795de7f1bc72e309ea96bf1ef037f88bdecb0fb5be815b62ab2b3d84",
+  "base": "6b9cfb8ebb00d74b2dd23212dffbab7a60a20025",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0b29edeb33334128f3200e14aeebf9f8d326964b542e6a804a2886f58f4e1237",
+  "operation_map_sha256": "1be64fe7f55836e17486232b2e692e0556b66ee837646b6db007c627282a06ed",
   "changes": {
     "ci/test_shards/durations.json": {
       "before_sha256": "0266128a0683b4cc478921bf8cfa5cc0266f73c330a5ae007eedfc8567f5f1a3",
@@ -125,92 +125,92 @@
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "before_sha256": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
-      "after_sha256": "385455d3d2cd47e86fde0d9c95b75bd6a8363b927257bdf9e23bb149d29a61cb",
+      "before_sha256": "85b97e137f65ae8e845a0ffa5c377f5d2df909c60503cfb6132662e05f37a78c",
+      "after_sha256": "76ba0afb3316b84130529a6181b434e180075a4d5ca82bc1706d83446a203561",
       "owners": {
         "@document": {
-          "before": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
-          "after": "385455d3d2cd47e86fde0d9c95b75bd6a8363b927257bdf9e23bb149d29a61cb"
+          "before": "85b97e137f65ae8e845a0ffa5c377f5d2df909c60503cfb6132662e05f37a78c",
+          "after": "76ba0afb3316b84130529a6181b434e180075a4d5ca82bc1706d83446a203561"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "before_sha256": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
-      "after_sha256": "7409c22a0b55db1ff6679ab7fc4e34337f8b53370cc1974b72f8b2c08e1ab5c5",
+      "before_sha256": "2ba29f02f941fde49316280598bd176f0aeda09387f9e0eeb31bc1c7a460e136",
+      "after_sha256": "08e246f136576a44b945d5f732842e963b2ff000dce23ad7419e9ce9da16735a",
       "owners": {
         "@document": {
-          "before": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
-          "after": "7409c22a0b55db1ff6679ab7fc4e34337f8b53370cc1974b72f8b2c08e1ab5c5"
+          "before": "2ba29f02f941fde49316280598bd176f0aeda09387f9e0eeb31bc1c7a460e136",
+          "after": "08e246f136576a44b945d5f732842e963b2ff000dce23ad7419e9ce9da16735a"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "before_sha256": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
-      "after_sha256": "91808b37ccfc3ea863e122cb2301cedb79370d55bc1831b64ed7de993890c7c2",
+      "before_sha256": "a6c0272dd97615a3119fb91fea43e015a157dc0e87bc75bab20a1daac233caca",
+      "after_sha256": "ae0037624ce84e4903af2ad303aef759885922d8f54b94a805276759239df4ea",
       "owners": {
         "@document": {
-          "before": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
-          "after": "91808b37ccfc3ea863e122cb2301cedb79370d55bc1831b64ed7de993890c7c2"
+          "before": "a6c0272dd97615a3119fb91fea43e015a157dc0e87bc75bab20a1daac233caca",
+          "after": "ae0037624ce84e4903af2ad303aef759885922d8f54b94a805276759239df4ea"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "before_sha256": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
-      "after_sha256": "90bd990d9ee395f8f1eecee4033736dd5492c57d09943d2d95f05d3069b31428",
+      "before_sha256": "2382bd0eecc216dc58954ee665a264de8e8e8e535dca1692964fc6f283ce0630",
+      "after_sha256": "0615297595dd95875355e8c29d67d18a32ad9b6e4908c5c9468c7d558997a819",
       "owners": {
         "@document": {
-          "before": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
-          "after": "90bd990d9ee395f8f1eecee4033736dd5492c57d09943d2d95f05d3069b31428"
+          "before": "2382bd0eecc216dc58954ee665a264de8e8e8e535dca1692964fc6f283ce0630",
+          "after": "0615297595dd95875355e8c29d67d18a32ad9b6e4908c5c9468c7d558997a819"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "before_sha256": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
-      "after_sha256": "035bb78a91d07e95d8bf17e32f39d6301c546457a316d41b373377d76df88b26",
+      "before_sha256": "093aa7719b62ecbe855e48f9f1d9e0d400f9a95909ef7ec6c99aa4be09e4e52b",
+      "after_sha256": "5595eca351470c7dde5edd99a0a474fc70b9b73503c917c859b5237ac0f9420f",
       "owners": {
         "@document": {
-          "before": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
-          "after": "035bb78a91d07e95d8bf17e32f39d6301c546457a316d41b373377d76df88b26"
+          "before": "093aa7719b62ecbe855e48f9f1d9e0d400f9a95909ef7ec6c99aa4be09e4e52b",
+          "after": "5595eca351470c7dde5edd99a0a474fc70b9b73503c917c859b5237ac0f9420f"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "before_sha256": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
-      "after_sha256": "15a8077ca289a55ab3038fd2277d73c4f4ee0545d66960418c6189e49627aaff",
+      "before_sha256": "f3de1acf054645e31283f0cc8627deb0c0d82783ee54675d575eac46054c4806",
+      "after_sha256": "0d6d8c2017152da610e37e414c105773f0a22639cdac88b579009b3bb2446b32",
       "owners": {
         "@document": {
-          "before": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
-          "after": "15a8077ca289a55ab3038fd2277d73c4f4ee0545d66960418c6189e49627aaff"
+          "before": "f3de1acf054645e31283f0cc8627deb0c0d82783ee54675d575eac46054c4806",
+          "after": "0d6d8c2017152da610e37e414c105773f0a22639cdac88b579009b3bb2446b32"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "before_sha256": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
-      "after_sha256": "add166529b47c40fcc48328c7e18b91075857b6943a172cbb68bd2114de6e05b",
+      "before_sha256": "030770ea441bb36f5017911bbd3b41819dec76dabee7e40fb9a5546670ae6b8e",
+      "after_sha256": "6e8e53b63af11625374ea474fcd7256ab5cace370e10987a2c9ebc1d450cb6ae",
       "owners": {
         "@document": {
-          "before": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
-          "after": "add166529b47c40fcc48328c7e18b91075857b6943a172cbb68bd2114de6e05b"
+          "before": "030770ea441bb36f5017911bbd3b41819dec76dabee7e40fb9a5546670ae6b8e",
+          "after": "6e8e53b63af11625374ea474fcd7256ab5cace370e10987a2c9ebc1d450cb6ae"
         }
       }
     },
     "contracts/manifest.json": {
-      "before_sha256": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
-      "after_sha256": "31529a9aacbef2528c3c5ff799c2b5d8fcbd5753f8f70d044e878346c8604589",
+      "before_sha256": "d7f6931d2fda5757c0e38794d9f0316a795f1ac0c58c93eb12acb96af806e9d9",
+      "after_sha256": "8053f98bb36334a3195f411cb1466294295d2e39b1880c60351658b89cb8a084",
       "owners": {
         "@document": {
-          "before": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
-          "after": "31529a9aacbef2528c3c5ff799c2b5d8fcbd5753f8f70d044e878346c8604589"
+          "before": "d7f6931d2fda5757c0e38794d9f0316a795f1ac0c58c93eb12acb96af806e9d9",
+          "after": "8053f98bb36334a3195f411cb1466294295d2e39b1880c60351658b89cb8a084"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.json": {
       "before_sha256": null,
-      "after_sha256": "d5bbdd2fb15b60eb86218dbffd675f33eeeddd27d0459722d40e8f6b620deabe",
+      "after_sha256": "7c53a527a8eb2763e24dcb241325498abccac1e59a1b03287f0294e8d4ce3ff7",
       "owners": {
         "@document": {
           "before": null,
-          "after": "d5bbdd2fb15b60eb86218dbffd675f33eeeddd27d0459722d40e8f6b620deabe"
+          "after": "7c53a527a8eb2763e24dcb241325498abccac1e59a1b03287f0294e8d4ce3ff7"
         }
       }
     },
@@ -255,22 +255,22 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "31d2ba1540057d1ac253b2ef62cce7478fa2dbf59d1f9e2d85a70ceaae0fe61b",
-      "after_sha256": "5f8d592653fde99cd796a68beb903a874d080853d1101f9374362c181223f380",
+      "before_sha256": "987948c3fa5317fba2cc2e5c9f05563ec851fa91d3c8e9ac9fec989c6bab2ed9",
+      "after_sha256": "54a8e81d04ae802af41de1437183be87c97863920dd63c0eab1ff3c804fc7441",
       "owners": {
         "@document": {
-          "before": "31d2ba1540057d1ac253b2ef62cce7478fa2dbf59d1f9e2d85a70ceaae0fe61b",
-          "after": "5f8d592653fde99cd796a68beb903a874d080853d1101f9374362c181223f380"
+          "before": "987948c3fa5317fba2cc2e5c9f05563ec851fa91d3c8e9ac9fec989c6bab2ed9",
+          "after": "54a8e81d04ae802af41de1437183be87c97863920dd63c0eab1ff3c804fc7441"
         }
       }
     },
     "docs/performance/policy-v3/punish-the-craven-smoke-scope.json": {
       "before_sha256": null,
-      "after_sha256": "0db66c43db6bf5b9582979f05e80118ff308ce046fb3381dc39f3ef1615e3453",
+      "after_sha256": "4e1101f5247e104f6ae8e7e0b8ef6fedd8b8b16088ceef8fcb9ec9c0c28b1048",
       "owners": {
         "@document": {
           "before": null,
-          "after": "0db66c43db6bf5b9582979f05e80118ff308ce046fb3381dc39f3ef1615e3453"
+          "after": "4e1101f5247e104f6ae8e7e0b8ef6fedd8b8b16088ceef8fcb9ec9c0c28b1048"
         }
       }
     },
@@ -299,38 +299,38 @@
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "before_sha256": "974e7f0c57f69c73b89c42e869f8ef21aecdb2a9cc5f58484455811f8a074f06",
-      "after_sha256": "348d065d5ed23afe1759b4a1fce2e20c9acf2e3e33cd7fa3df98f549f3060d71",
+      "before_sha256": "ec7b2b8f7a2e6a0a5cf929b80acf25dca8c9488fca2825f699299b1f190fc1eb",
+      "after_sha256": "9b2a889a88d455cb1f82d2cf07f0af7dbff02020f4e697aa123b3b9c2f4c2ce0",
       "owners": {
         "fortification_historical_source_successors": {
           "before": "10bc7fbd3c844e8ecd000479bee59999d75f03917255862370b801b899e78f47",
           "after": "33f8beeef949806b8a0b2bebdd8b6c4998e70fc15d4231d893630be662583567"
         },
         "fortification_test_addition": {
-          "before": "07c800146b2b8bcc237c520c6448eb326b61c8b875e002d43d918d52b959f0d4",
-          "after": "27da3b25d15fc2b81fd46cd7deae571fe6083b05b87698f71ef3c6074007f468"
+          "before": "ebdfb2a104796577407683853e6b26c250782126d9e7900ce3e1128559d54f44",
+          "after": "f025a09de040bd9938cf89a887c2436f902f48984efc43702806be877ed8bdd9"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "before_sha256": "e7d11d4f4bb6b57bc830cf17a079d037eec606b2d4a332c87e1034884a2c994a",
-      "after_sha256": "9a2d3635b615787170d8cfa1f74462c9767bac5fe2b756d30bfe1498fe36d651",
+      "before_sha256": "908a724af038ba6364a088ed1c83068dde1b32af58a4e47d16bbc9593d17c3e1",
+      "after_sha256": "666076ae12ac8b55818a35ae6442ce1b41623e7632ba7237d8cb1ee1e098dcd0",
       "owners": {
         "@module": {
           "before": "5445da19e2a0458204a3b91792823c1b550cebbdd5bae68a5bf4a46a4c7a69b8",
-          "after": "b37f3699bde43b9000493ea3beb827c3a329dfe14d122d75363778bd43de85e1"
+          "after": "4af1fc6a58ae0e3eb4f0a190f61cfa003c3b19daa2e4b631eadc47f1a8bf2be1"
         },
         "_Receipt": {
           "before": "845d1fea12ba6902e80466f5f76c34c2a5cadf974cdd16b04d2e96e72fd91b3d",
           "after": "2c95c242c2912cc7675d35283374f1c05af880cd48c4a24e017512954644dbef"
         },
         "_load_admission": {
-          "before": "f12319c149657b9d3c3a47635f34905e532e18f0fe58449d217ab6bd51dd8617",
-          "after": "f8627fac7f59dd2574af9a70ac5fcd162d3b0e026c7f199982ceba4ef8b2ec37"
+          "before": "65832d89d3de402b4a53d18f86cf7b0dee4c6081238661e46412f7734ed06d78",
+          "after": "9363c76afb822d7fa692b20fa1df187d9b57d58f5521c1b878f663aea4d19973"
         },
-        "dark_master_admission": {
-          "before": "2494eb466d61e539f27e353d69cfe54ec05faa13e78762a7b2279079b604c6ed",
-          "after": "5119b9bbc45e4aac707290bc9c36a1c5d725c8549babf478c8c4e528acef8fce"
+        "pickup_layout_runtime_admission": {
+          "before": "15233037bce4e4aba9d5e58976e358cbbe567600c74a9bc918cef6235f66751b",
+          "after": "8fb36f184842f177629e1087402cfbd05c6b8015b7aa7cfab0d162026bc568ca"
         },
         "punish_the_craven_admission": {
           "before": null,
@@ -339,12 +339,12 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
-      "after_sha256": "7635d18f7aaeddd39f9b5084c29c57ce76aab6cc864b0b8f9a3ca4bfc0b5281b",
+      "before_sha256": "dcda3ac235e9a507f9b5923b744b82aa4207a872b6be1ea5e1378efeae2770ca",
+      "after_sha256": "80aa1669e2da6574c4d0cc2b8de88e03981473b38a0cc51b587fe6a93088690d",
       "owners": {
         "@document": {
-          "before": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
-          "after": "7635d18f7aaeddd39f9b5084c29c57ce76aab6cc864b0b8f9a3ca4bfc0b5281b"
+          "before": "dcda3ac235e9a507f9b5923b744b82aa4207a872b6be1ea5e1378efeae2770ca",
+          "after": "80aa1669e2da6574c4d0cc2b8de88e03981473b38a0cc51b587fe6a93088690d"
         }
       }
     },
@@ -557,13 +557,9 @@
       }
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "before_sha256": "b7abfd428862d3008561c45eea28b323ac0e5711f69a411fcb305b7083a9dd80",
-      "after_sha256": "3759435a7a2d5407bc5c0b813962c3354ec3f69ab9c2aed7bb0443fdb30b4568",
+      "before_sha256": "9ee540f4fdcb8aa1f518e9ceb47f063efb3324ea0e3c4d4fe83fb6afb5a0bd67",
+      "after_sha256": "5a7d857e2c82ded5f7bea1dfb2e80103fa1dba6b44a4b322f5ca3b8817d26e21",
       "owners": {
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "before": "070b8dd7e0b46eef22cbdeee7d9e734facf7bf60e2e9e5622f8e1dcb707e78ac",
-          "after": "e8f15e7007673d6799dca3cb17c79102b42cdc152d0ca529d79fbe74e3307bdf"
-        },
         "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
           "before": "e353e16a34d1dd15c3ac3f6f509947769bdf82fd5ee84bc5354ed18eb5b68f48",
           "after": "be2eb00684715d9dc148c64423c68cb85b1a2ad37d81fd65f679a4a65ef8aa7e"
@@ -630,11 +626,11 @@
     },
     "tools/performance_paid_fall_back.py": {
       "before_sha256": null,
-      "after_sha256": "1ddaffc79a15630c7a8c20dd000becd907d18ca0e765d81d1453d1017a0ac7ba",
+      "after_sha256": "63b6eb70063e5e30d212b52914afd995211dc82b9a8f364a737b58737a241979",
       "owners": {
         "@module": {
           "before": null,
-          "after": "c62e74feadd1bb53885f6939f4911eead860c3151a6f1912518e4f5015ab4630"
+          "after": "422d1ae6dfaf16ca3f9bdbca59f8fe14896aa051fb13d92823268224e11e3424"
         },
         "_sha": {
           "before": null,
@@ -976,7 +972,8 @@
       "category": "rule_semantics",
       "operations": [
         "bounded-casualty-policy",
-        "paid-fall-back-reaction-source"
+        "paid-fall-back-reaction-source",
+        "stage4-pickup-layout-test-admission"
       ],
       "selected_families": [],
       "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
@@ -989,7 +986,8 @@
         "dark-master-test-admission",
         "disease-of-mirth-test-admission",
         "horrifying-beauty-horrifying-beauty-test-admission",
-        "paid-fall-back-reaction-source"
+        "paid-fall-back-reaction-source",
+        "stage4-pickup-layout-test-admission"
       ],
       "selected_families": [],
       "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",

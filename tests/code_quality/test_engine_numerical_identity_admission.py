@@ -2084,11 +2084,13 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
             fortification.fortification_test_addition(tmp_path, **parameters)
         path.write_bytes(original)
 
+    # This fixture stops at Dark Master, before the Stage 4 runtime successor.
+    dark_master_revision = "1c35cc845ec5c4a03482846fa8c455fca5b0e973"
     for name in (beauty.DARK_MASTER_RECEIPT, *dark_master.sources, *dark_master.tests, MANIFEST):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(
-            subprocess.check_output(["git", "show", f"{beauty.CRAVEN_BASE}:{name}"], cwd=ROOT)
+            subprocess.check_output(["git", "show", f"{dark_master_revision}:{name}"], cwd=ROOT)
         )
     dark_master_stage = fortification.fortification_test_addition(tmp_path, **parameters)
     assert dark_master_stage is not None

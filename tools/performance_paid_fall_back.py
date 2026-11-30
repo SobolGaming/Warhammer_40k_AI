@@ -5,9 +5,9 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-BASE = "c3a7000074b31db1acbb37f321cba36bea2b0d60"
+BASE = "6b9cfb8ebb00d74b2dd23212dffbab7a60a20025"
 SCOPE = "docs/performance/policy-v3/punish-the-craven-smoke-scope.json"
-SCOPE_SHA256 = "0db66c43db6bf5b9582979f05e80118ff308ce046fb3381dc39f3ef1615e3453"
+SCOPE_SHA256 = "4e1101f5247e104f6ae8e7e0b8ef6fedd8b8b16088ceef8fcb9ec9c0c28b1048"
 _POLICY_BEFORE = "b50d348363bd0926f6b8bbc09f15a4269ec2e723ef05f28841bf7d6ed1b66358"
 _POLICY_AFTER = "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
 _IMPORT = b"        from tools.performance_paid_fall_back import paid_fall_back_smoke_operations\n"
