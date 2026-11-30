@@ -48,6 +48,10 @@ VESSELS_ENHANCEMENTS_RECEIPT_SHA256 = (
     "cab9b588e1d129441771e1c35cdec35bcfb14cb3eeff29d692790f88a868d529"
 )
 VESSELS_ENHANCEMENTS_OWNER = "tests/factions/world_eaters/unit/test_vessels_enhancements.py"
+RELENTLESS_RAGE_BASE = "30680ff56752a021f8d53131200a1caa33aa9141"
+RELENTLESS_RAGE_RECEIPT = "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json"
+RELENTLESS_RAGE_RECEIPT_SHA256 = "0c5b3276b665350c3aa2b04c3b0ee5beac01daf13895b5ab653566f2f6c87617"
+RELENTLESS_RAGE_OWNER = "tests/factions/world_eaters/unit/test_relentless_rage.py"
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -132,6 +136,24 @@ class FightStartAdmission:
     test_preimages: dict[str, dict[str, object]]
 
 
+def relentless_rage_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_relentless_rage_admission)
+
+
+def _validate_relentless_rage_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=RELENTLESS_RAGE_RECEIPT,
+        receipt_digest=RELENTLESS_RAGE_RECEIPT_SHA256,
+        name="Relentless Rage",
+        schema="finite-relentless-rage-v1",
+        base=RELENTLESS_RAGE_BASE,
+        owner=RELENTLESS_RAGE_OWNER,
+    )
+
+
 def vessels_enhancements_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -147,6 +169,7 @@ def _validate_vessels_enhancements_admission(root: Path) -> FightStartAdmission 
         schema="finite-vessels-enhancements-v1",
         base=VESSELS_ENHANCEMENTS_BASE,
         owner=VESSELS_ENHANCEMENTS_OWNER,
+        successor=relentless_rage_admission(root),
     )
 
 
@@ -304,7 +327,13 @@ def _load_admission(
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
     expected_keys = _Receipt.__required_keys__ - {"source_tools", "test_preimages"}
     expected_tests = {owner} if owner is not None else set()
-    if base in (CRAVEN_BASE, SCORN_BASE, VESSELS_ENHANCEMENTS_BASE):
+    tracks_berzerkers_catalog_tool = base in (
+        CRAVEN_BASE,
+        SCORN_BASE,
+        VESSELS_ENHANCEMENTS_BASE,
+        RELENTLESS_RAGE_BASE,
+    )
+    if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
     if base == SCORN_BASE:
         expected_keys |= {"test_preimages"}
@@ -345,7 +374,7 @@ def _load_admission(
         else:
             retained[relative] = previous
             sources[relative_source] = previous["sha256"]
-    if base in (CRAVEN_BASE, SCORN_BASE, VESSELS_ENHANCEMENTS_BASE):
+    if tracks_berzerkers_catalog_tool:
         tools = data.get("source_tools")
         if tools is None or tools.keys() != {CRAVEN_TOOL}:
             raise SystemExit(f"{name} source tool inventory drifted.")

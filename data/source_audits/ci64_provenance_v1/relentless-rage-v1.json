@@ -1,0 +1,27 @@
+{
+  "schema": "finite-relentless-rage-v1",
+  "base": "30680ff56752a021f8d53131200a1caa33aa9141",
+  "base_manifest": {
+    "fingerprint": "c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530",
+    "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
+  },
+  "manifest": {
+    "fingerprint": "c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530",
+    "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
+  },
+  "sources": {},
+  "tests": {
+    "tests/factions/world_eaters/unit/test_relentless_rage.py": {
+      "mode": "100644",
+      "blob_sha1": "1bdb2b5829cff6b69a212b4a7ab54b4fa7c9a47f",
+      "sha256": "215d77f04549eec0bc51493df5f052f235c50ddc5262ba692e4d94aed7bf0387",
+      "bytes": 9792
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "5e3b0438d1c0e0ba3bc25ac645403edb4cb71f79976f77a227af9c6c131a0743",
+      "after": "61434aaf006af53698b2522b23e4a3c093c800df5c17796458b52deb371d2f59"
+    }
+  }
+}
