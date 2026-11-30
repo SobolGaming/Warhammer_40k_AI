@@ -1311,7 +1311,7 @@ def _engaged_with_fall_back_unit_target_context_error(
     fall_back_unit_id = _fall_back_unit_id_or_none(context)
     if fall_back_unit_id is None:
         return "missing_fall_back_unit_context"
-    fall_back_owner = _unit_owner(state=state, unit_instance_id=fall_back_unit_id)
+    fall_back_owner = _rules_unit_owner(state=state, unit_instance_id=fall_back_unit_id)
     if fall_back_owner is None:
         return "unknown_fall_back_unit"
     if fall_back_owner == player_id:
@@ -1354,18 +1354,18 @@ def _engaged_fall_back_target_unit_ids(
         return snapshotted_unit_ids
     if context.trigger_kind is TimingTriggerKind.AFTER_ENEMY_UNIT_ENDS_MOVE:
         return ()
+    if state.battlefield_state is None:
+        return ()
+    from warhammer40k_core.engine.physical_engagement import (
+        current_physically_engaged_enemy_rules_unit_ids,
+    )
+
     return tuple(
-        sorted(
-            unit.unit_instance_id
-            for army in state.army_definitions
-            if army.player_id == player_id
-            for unit in army.units
-            if _units_are_engaged(
-                state=state,
-                first_unit_instance_id=unit.unit_instance_id,
-                second_unit_instance_id=fall_back_unit_id,
-            )
+        unit_id
+        for unit_id in current_physically_engaged_enemy_rules_unit_ids(
+            state=state, unit_instance_id=fall_back_unit_id
         )
+        if _rules_unit_owner(state=state, unit_instance_id=unit_id) == player_id
     )
 
 
@@ -1389,7 +1389,7 @@ def _snapshotted_engaged_fall_back_target_unit_ids(
         sorted(
             unit_id
             for unit_id in unit_ids
-            if _unit_owner(state=state, unit_instance_id=unit_id) == player_id
+            if _rules_unit_owner(state=state, unit_instance_id=unit_id) == player_id
         )
     )
 

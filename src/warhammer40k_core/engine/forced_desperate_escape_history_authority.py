@@ -26,6 +26,11 @@ from warhammer40k_core.engine.catalog_rule_consumption import (
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
+from warhammer40k_core.engine.forced_desperate_escape_stratagem_source import (
+    BATTLE_SHOCK_TIMING,
+    HAZARD_MODIFIER,
+    stratagem_escape_source_parameters,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.physical_engagement import (
     geometry_models_are_physically_engaged,
@@ -64,17 +69,6 @@ _CATALOG_KEYS = frozenset(
         "desperate_escape_roll_modifiers",
         "battle_round",
         "phase",
-    }
-)
-_STRATAGEM_KEYS = frozenset(
-    {
-        "effect_id",
-        "source_rule_id",
-        "stratagem_use_id",
-        "source_stratagem_id",
-        "forcing_unit_instance_id",
-        "fall_back_unit_instance_id",
-        "required_fall_back_mode",
     }
 )
 _REGISTERED_EVENT_KEYS = frozenset(
@@ -150,6 +144,16 @@ def validate_forced_desperate_escape_loaded_source_authority(
             proposal_index=proposal_index,
             source=source,
             runtime_content_bundle=runtime_content_bundle,
+            battle_shocked=bool(
+                set(historical.battle_shocked_unit_ids).intersection(
+                    (
+                        request.unit_instance_id,
+                        *historical.rules_unit(
+                            request.unit_instance_id
+                        ).component_unit_instance_ids,
+                    ),
+                )
+            ),
         )
 
 
@@ -251,9 +255,8 @@ def _validate_stratagem_source(
     proposal_index: int,
     source: dict[str, JsonValue],
     runtime_content_bundle: RuntimeContentBundle,
+    battle_shocked: bool,
 ) -> None:
-    if frozenset(source) != _STRATAGEM_KEYS:
-        raise GameLifecycleError("Desperate Escape Stratagem source shape drifted.")
     use_id = _identifier(source.get("stratagem_use_id"), "Stratagem use ID")
     uses = tuple(use for use in state.stratagem_use_records if use.use_id == use_id)
     if len(uses) != 1:
@@ -345,6 +348,9 @@ def _validate_stratagem_source(
             }
         ),
     )
+    expected_source.update(
+        stratagem_escape_source_parameters(generic_effect, battle_shocked=battle_shocked)
+    )
     if source != expected_source:
         raise GameLifecycleError("Desperate Escape Stratagem source semantics drifted.")
     expected_event = validate_json_value(
@@ -429,4 +435,104 @@ def _catalog_source_without_display_name(
     return {**source, "ability_name": "audit-display-name"}
 
 
-__all__ = ("validate_forced_desperate_escape_loaded_source_authority",)
+def validate_paid_escape_proposal_history(
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    runtime_content_bundle: RuntimeContentBundle | None,
+) -> None:
+    """Rebind paid hazard modifiers even when no Battle-shock test followed the move."""
+    from warhammer40k_core.engine.battle_shock_state_history import (
+        battle_shock_state_authority_before_event,
+    )
+    from warhammer40k_core.engine.movement_proposals import (
+        MOVEMENT_PROPOSAL_DECISION_TYPE,
+        MovementProposalRequest,
+        ProposalKind,
+    )
+    from warhammer40k_core.engine.rules_units import rules_unit_identity_ids
+
+    registered: dict[tuple[int, str, str], set[str]] = {}
+    proposal_boundaries: dict[str, int] = {}
+    for index, event in enumerate(event_records):
+        if not isinstance(event.payload, dict):
+            continue
+        payload = event.payload
+        if event.event_type == "forced_fall_back_desperate_escape_registered":
+            persisted = payload.get("persisting_effect")
+            if not isinstance(persisted, dict):
+                raise GameLifecycleError("Paid Desperate Escape registration is malformed.")
+            effect = persisted.get("effect_payload")
+            if not isinstance(effect, dict):
+                raise GameLifecycleError("Paid Desperate Escape effect is malformed.")
+            if stratagem_escape_source_parameters(
+                effect.get("generic_rule_effect"), battle_shocked=False
+            ):
+                battle_round = payload.get("battle_round")
+                if type(battle_round) is not int:
+                    raise GameLifecycleError("Paid Desperate Escape battle round is invalid.")
+                key = (
+                    battle_round,
+                    _identifier(payload.get("active_player_id"), "active player ID"),
+                    _identifier(payload.get("fall_back_unit_instance_id"), "Fall Back unit ID"),
+                )
+                registered.setdefault(key, set()).add(
+                    _identifier(effect.get("stratagem_use_id"), "Stratagem use ID")
+                )
+        if not registered or (
+            event.event_type != "decision_requested"
+            or payload.get("decision_type") != MOVEMENT_PROPOSAL_DECISION_TYPE
+        ):
+            continue
+        proposal = MovementProposalRequest.from_decision_request_payload(payload.get("payload"))
+        if proposal.proposal_kind is not ProposalKind.FALL_BACK:
+            continue
+        key = (proposal.battle_round, proposal.actor_id, proposal.unit_instance_id)
+        expected_uses = registered.get(key, set())
+        context = proposal.context or {}
+        raw_sources = context.get("forced_desperate_escape_sources", [])
+        if not isinstance(raw_sources, list):
+            raise GameLifecycleError("Paid Desperate Escape proposal sources are malformed.")
+        paid_sources = [
+            source
+            for source in raw_sources
+            if isinstance(source, dict)
+            and "stratagem_use_id" in source
+            and (
+                BATTLE_SHOCK_TIMING in source
+                or HAZARD_MODIFIER in source
+                or any(source["stratagem_use_id"] == use_id for use_id in expected_uses)
+            )
+        ]
+        if not expected_uses and not paid_sources:
+            continue
+        use_ids = {_identifier(source["stratagem_use_id"], "use ID") for source in paid_sources}
+        if (
+            runtime_content_bundle is None
+            or use_ids != expected_uses
+            or len(paid_sources) != len(expected_uses)
+        ):
+            raise GameLifecycleError("Paid Desperate Escape proposal source inventory drifted.")
+        proposal_index = proposal_boundaries.setdefault(proposal.source_decision_result_id, index)
+        shock = battle_shock_state_authority_before_event(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            event_index=proposal_index,
+        )
+        battle_shocked = bool(
+            set(shock.battle_shocked_unit_ids).intersection(
+                rules_unit_identity_ids(state=state, unit_instance_id=proposal.unit_instance_id)
+            )
+        )
+        for source in paid_sources:
+            _validate_stratagem_source(
+                state=state,
+                event_records=event_records,
+                decision_records=decision_records,
+                proposal_index=proposal_index,
+                source=source,
+                runtime_content_bundle=runtime_content_bundle,
+                battle_shocked=battle_shocked,
+            )

@@ -1,0 +1,31 @@
+{
+  "base": "9d94bcb583b798979766738cc8697fc0ed03d3d0",
+  "changes": {
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "before_sha256": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f",
+      "after_sha256": "3d3d52e474b1fe4fc9b812964140540e97f26357db12dc0323dc0dc257791b72",
+      "owners": {
+        "_enumerated_target_bindings": {
+          "before": "6522d52ee002c4786f48eb52388ab3065a9a0e3b82c6c559476c82400f53ccf0",
+          "after": "4c2e7e2517beb41da5777beb4604e0867567aca9f41d4515233d3085e698b465"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before_sha256": "bcc22002ffd31d363c5dd9f1397f521737a559ecaf9126658084a9dd7d163890",
+      "after_sha256": "30fe639e2f30e9901ccedd25fbc2770a511ec3bb131464486ba7ed7a7be0443c",
+      "owners": {
+        "build_catalog_package": {
+          "before": "9a680736fbf6736bf66bb771267f52995b2a9879caf04e90b28cf3f10a174fb1",
+          "after": "74735bca0db15da880782c9b25a7b9134a6c6abdecb961f1a672e1733b90d914"
+        }
+      }
+    }
+  },
+  "operations": {
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": "order135-visibility-hot-consumers",
+    "tools/generate_berzerkers_development_catalog.py": "berzerkers-v995-faction-catalog-generator"
+  },
+  "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind the exact target, cost, hazard modifier and test timing.",
+  "unchanged_work": "The target menu adds a bounded branch backed by physical Engagement Range and the existing rules-unit keyword checks. The source catalog adds the reviewed Stratagem to its existing options. LOS candidate enumeration, geometry, external contract generation and the measured generator/checker case retain their existing code paths."
+}

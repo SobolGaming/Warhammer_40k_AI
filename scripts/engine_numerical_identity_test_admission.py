@@ -609,8 +609,12 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         dark_master_admission,
         disease_of_mirth_admission,
         horrifying_beauty_admission,
+        punish_the_craven_admission,
     )
 
+    craven = punish_the_craven_admission(root)
+    if craven is not None and craven.sources.get(name) == digest:
+        return
     if name in {
         ROUND_FIVE_SHADOW_SOURCES[0],
         "src/warhammer40k_core/engine/battle_shock_historical_authority.py",

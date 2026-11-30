@@ -4,6 +4,7 @@ from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.stratagems import (
+    ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     StratagemAvailabilityKind,
@@ -27,6 +28,7 @@ def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
         stratagem_records=(
+            _punish_the_craven_record(),
             StratagemCatalogRecord(
                 record_id=source.ASPIRE_TO_INFAMY_SOURCE_ID,
                 definition=StratagemDefinition(
@@ -62,4 +64,43 @@ def runtime_contribution() -> RuntimeContentContribution:
                 detachment_id=source.VESSELS_OF_WRATH_ID,
             ),
         ),
+    )
+
+
+def _punish_the_craven_record() -> StratagemCatalogRecord:
+    rule = source.punish_the_craven_rule_ir()
+    return StratagemCatalogRecord(
+        record_id=source.PUNISH_THE_CRAVEN_SOURCE_ID,
+        definition=StratagemDefinition(
+            stratagem_id=source.PUNISH_THE_CRAVEN_STRATAGEM_ID,
+            name="Punish the Craven",
+            source_id=source.PUNISH_THE_CRAVEN_SOURCE_ID,
+            command_point_cost=source.PUNISH_THE_CRAVEN_CP,
+            category=StratagemCategory.STRATEGIC_PLOY,
+            when_descriptor=(
+                "In the opponent's Movement phase, when they select a Fall Back move "
+                "while engaged with a friendly World Eaters Character unit."
+            ),
+            target_descriptor="That World Eaters Character unit.",
+            effect_descriptor=(
+                "The enemy must use Desperate Escape and subtract 1 from its hazard rolls "
+                "if it is Battle-shocked."
+            ),
+            restrictions_descriptor="Vessels of Wrath Stratagem.",
+            timing=StratagemTimingDescriptor(
+                trigger_kind=TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_SELECTED_TO_FALL_BACK,
+                phase=BattlePhase.MOVEMENT,
+            ),
+            target_spec=StratagemTargetSpec(
+                target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+                enumerable=True,
+                target_policy_id=ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+                required_keywords=("CHARACTER",),
+                required_faction_keywords=(source.WORLD_EATERS_FACTION_KEYWORD,),
+            ),
+            handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
+            effect_payload=validate_json_value({"rule_ir": rule.to_payload()}),
+        ),
+        availability_kind=StratagemAvailabilityKind.DETACHMENT,
+        detachment_id=source.VESSELS_OF_WRATH_ID,
     )

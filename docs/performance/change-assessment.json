@@ -1,189 +1,778 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "9d94bcb583b798979766738cc8697fc0ed03d3d0",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5",
-  "operation_map_sha256": "1cc7253388a148b9d9a73104d0c8a3106a1f9107bbaf8e7b080c96bd3469f5c3",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:6101550aaa0f32f63e1a64367036eb795d5e09dfa5656153b7f914e2a6cd7975",
+  "operation_map_sha256": "22558d5208ecf1814354266bbe13c5efc25b4991b2a06626e23f23f56bf212cd",
   "changes": {
-    "ci/quality_shards/all.txt": {
-      "before_sha256": "192b11d1ff5b2402dcd4d7342c1fdc80a447b0ed8ac1e0e01c13d1290adb6818",
-      "after_sha256": "705f0a7bfd04b2369e8a31d4f94afe499adb57a7bcc4afd723a37e5105909a2c",
+    "contracts/examples/persistence/session-persistence.json": {
+      "before_sha256": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
+      "after_sha256": "42dddcc656fdd0fa28c458132b9ed064bde88386f55643d1fb88fd88e1157a67",
       "owners": {
         "@document": {
-          "before": "192b11d1ff5b2402dcd4d7342c1fdc80a447b0ed8ac1e0e01c13d1290adb6818",
-          "after": "705f0a7bfd04b2369e8a31d4f94afe499adb57a7bcc4afd723a37e5105909a2c"
+          "before": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
+          "after": "42dddcc656fdd0fa28c458132b9ed064bde88386f55643d1fb88fd88e1157a67"
         }
       }
     },
-    "ci/quality_shards/shard-1.txt": {
-      "before_sha256": "a48598d3a54f4e4c406b67e96fead64f467425314cd2e22ec29883aaa0f550f4",
-      "after_sha256": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64",
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "before_sha256": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
+      "after_sha256": "ccc456e0fd9fe3e27f6b293c83ad53c538ba53aa8300e58bc22f7a830fcb0085",
       "owners": {
         "@document": {
-          "before": "a48598d3a54f4e4c406b67e96fead64f467425314cd2e22ec29883aaa0f550f4",
-          "after": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64"
+          "before": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
+          "after": "ccc456e0fd9fe3e27f6b293c83ad53c538ba53aa8300e58bc22f7a830fcb0085"
         }
       }
     },
-    "docs/factions/report_sources/world-eaters.md": {
-      "before_sha256": "8a97317212b2ca54e10769945174c618f10c11fc70c7ad499e0470d9feb5124a",
-      "after_sha256": "80c758d999108469d0520c2460ebdbce2851438b7e09db04bc88641a8d19835d",
+    "contracts/examples/sessions/session-command-started.json": {
+      "before_sha256": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
+      "after_sha256": "e303913e4b6d5cd7b000a2e999c698da0ed5702ef5f8f75df54aa58ff6a2023b",
       "owners": {
         "@document": {
-          "before": "8a97317212b2ca54e10769945174c618f10c11fc70c7ad499e0470d9feb5124a",
-          "after": "80c758d999108469d0520c2460ebdbce2851438b7e09db04bc88641a8d19835d"
+          "before": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
+          "after": "e303913e4b6d5cd7b000a2e999c698da0ed5702ef5f8f75df54aa58ff6a2023b"
         }
       }
     },
-    "docs/factions/world-eaters.md": {
-      "before_sha256": "e20d7a212a2c106d687bba8bfd3345fc79fb8b729713d82f9fce4540ade64726",
-      "after_sha256": "cf233619a0f3aa554ccdc044d1b0000951c54fcdf2133df53bfb34b50c8db33c",
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "before_sha256": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
+      "after_sha256": "83e7e8de0172eb1d5e00218449b549360a6ec9859c81200d8b06bce36095bd58",
       "owners": {
         "@document": {
-          "before": "e20d7a212a2c106d687bba8bfd3345fc79fb8b729713d82f9fce4540ade64726",
-          "after": "cf233619a0f3aa554ccdc044d1b0000951c54fcdf2133df53bfb34b50c8db33c"
+          "before": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
+          "after": "83e7e8de0172eb1d5e00218449b549360a6ec9859c81200d8b06bce36095bd58"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "before_sha256": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
+      "after_sha256": "8b5a6f6d6666e1635e24013f58e2182f62e99ef9ec22a0f518ae17bc4928f9de",
+      "owners": {
+        "@document": {
+          "before": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
+          "after": "8b5a6f6d6666e1635e24013f58e2182f62e99ef9ec22a0f518ae17bc4928f9de"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "before_sha256": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
+      "after_sha256": "465a437f0b072434c080cef33125cba4cca8d22b9f0070a9ef1a1d3f1ce39ecd",
+      "owners": {
+        "@document": {
+          "before": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
+          "after": "465a437f0b072434c080cef33125cba4cca8d22b9f0070a9ef1a1d3f1ce39ecd"
+        }
+      }
+    },
+    "contracts/examples/support-profile.json": {
+      "before_sha256": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
+      "after_sha256": "8adb727ee5ebaabe97ca68f382917d1d3973f4b0bbc60a4f61bcab19031fdc4c",
+      "owners": {
+        "@document": {
+          "before": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
+          "after": "8adb727ee5ebaabe97ca68f382917d1d3973f4b0bbc60a4f61bcab19031fdc4c"
+        }
+      }
+    },
+    "contracts/manifest.json": {
+      "before_sha256": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
+      "after_sha256": "0af961067a442badc4dd1d4e0cc2b14a5a25a1530cd838e880d58ec17755cd87",
+      "owners": {
+        "@document": {
+          "before": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
+          "after": "0af961067a442badc4dd1d4e0cc2b14a5a25a1530cd838e880d58ec17755cd87"
+        }
+      }
+    },
+    "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.json": {
+      "before_sha256": null,
+      "after_sha256": "b48f186971787cc697c2f3fe6cb9ab24bd25900f7ebd692c7f32651f29dba45e",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "b48f186971787cc697c2f3fe6cb9ab24bd25900f7ebd692c7f32651f29dba45e"
+        }
+      }
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "before_sha256": "80b52dbd2aff6ba3229ea2100a70dad773bb0c6072a4277d3bbf8e67e0b7aea9",
+      "after_sha256": "465793fbc4e7afc92447e7ca7c009df18c08e68f626c5edbbd8945270be244c1",
+      "owners": {
+        "@document": {
+          "before": "80b52dbd2aff6ba3229ea2100a70dad773bb0c6072a4277d3bbf8e67e0b7aea9",
+          "after": "465793fbc4e7afc92447e7ca7c009df18c08e68f626c5edbbd8945270be244c1"
+        }
+      }
+    },
+    "docs/factions/audit/berzerkers-v995.md": {
+      "before_sha256": "a490e60d5ff417780524ff0c3e1009b80c516c610362605e0a6a0756b0e5c260",
+      "after_sha256": "89705d654671db5e7004245bc00b020df2161f60f510b574447afc7977186be3",
+      "owners": {
+        "@document": {
+          "before": "a490e60d5ff417780524ff0c3e1009b80c516c610362605e0a6a0756b0e5c260",
+          "after": "89705d654671db5e7004245bc00b020df2161f60f510b574447afc7977186be3"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "f4e49c2611b2ada28e9b4e083f7faa671702d2af2e4a48ca17145008e4186cbd",
-      "after_sha256": "31d2ba1540057d1ac253b2ef62cce7478fa2dbf59d1f9e2d85a70ceaae0fe61b",
+      "after_sha256": "67a500462ff2f4d4b4c52badeee19086daa934a0fb655e9651e95f643ba3026e",
       "owners": {
         "@document": {
           "before": "f4e49c2611b2ada28e9b4e083f7faa671702d2af2e4a48ca17145008e4186cbd",
-          "after": "31d2ba1540057d1ac253b2ef62cce7478fa2dbf59d1f9e2d85a70ceaae0fe61b"
+          "after": "67a500462ff2f4d4b4c52badeee19086daa934a0fb655e9651e95f643ba3026e"
         }
       }
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "before_sha256": "8f5220578d2392e5fdc2e445d530108ec85910ff755107ebefe46de5a1a3aeb4",
-      "after_sha256": "7edc6b50844eccb3e0ba2149ba270c7965c6e0e43c974784d34451b07dfe8541",
+    "docs/performance/policy-v3/punish-the-craven-smoke-scope.json": {
+      "before_sha256": null,
+      "after_sha256": "73d5c2f5a905319e2d8ce35f6748f1e6679348327d42d4e9c3d9fb6bafe757b9",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "73d5c2f5a905319e2d8ce35f6748f1e6679348327d42d4e9c3d9fb6bafe757b9"
+        }
+      }
+    },
+    "scripts/berzerkers_source_test_admission.py": {
+      "before_sha256": "0e9681671f123238e82bb955d9cad34185b33f976fda00498db5d41f7a22d455",
+      "after_sha256": "53ff73efab418bd0a1a397b2ca77c47bd5c86aa521f204599d173e7f90191969",
+      "owners": {
+        "berzerkers_retained_source_successors": {
+          "before": "2c6b75897d9204ad04f0690215959c1e00ca2bea4f4bf8df1834c6411a5ad769",
+          "after": "311ddbc3087f23b896b102a977c93f5f7fdfb2b676e3f5e2d9a7f8debcb3ca7a"
+        },
+        "berzerkers_source_test_addition": {
+          "before": "d51fc3cd0cf62c0967a132a9e531a064e3048f7f10d6e12c6fe9ef8fa8fdb625",
+          "after": "f08a789274de178d8235f298c0ed897074be7738bac0ea835c13cb89b1ee4b0a"
+        }
+      }
+    },
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "before_sha256": "019aeb4c97207c08c7db7d93992e143312cb30458988463d9e421f863c9e590e",
+      "after_sha256": "6ed6284ce9314ced345a4f7fb70feb29614c58eef955a8dd175d59412ccdc105",
+      "owners": {
+        "_retained_source": {
+          "before": "668be37737e23921457c830c45b1126324a9aa5eb10644988adfe20734ad4261",
+          "after": "8de44aa16a5a7ba0bd91853a159f7cb102c6e6debe60665c7709e3dd9ca0e85e"
+        }
+      }
+    },
+    "scripts/fortification_engagement_test_admission.py": {
+      "before_sha256": "974e7f0c57f69c73b89c42e869f8ef21aecdb2a9cc5f58484455811f8a074f06",
+      "after_sha256": "348d065d5ed23afe1759b4a1fce2e20c9acf2e3e33cd7fa3df98f549f3060d71",
+      "owners": {
+        "fortification_historical_source_successors": {
+          "before": "10bc7fbd3c844e8ecd000479bee59999d75f03917255862370b801b899e78f47",
+          "after": "33f8beeef949806b8a0b2bebdd8b6c4998e70fc15d4231d893630be662583567"
+        },
+        "fortification_test_addition": {
+          "before": "07c800146b2b8bcc237c520c6448eb326b61c8b875e002d43d918d52b959f0d4",
+          "after": "27da3b25d15fc2b81fd46cd7deae571fe6083b05b87698f71ef3c6074007f468"
+        }
+      }
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "before_sha256": "e7d11d4f4bb6b57bc830cf17a079d037eec606b2d4a332c87e1034884a2c994a",
+      "after_sha256": "017ec724ed022da64d04da4abcab9f6abf7e63b2aecd16ad23ee021f164e9eba",
       "owners": {
         "@module": {
-          "before": "65d7ba04fc7dd3250ed0836c503ce980d6e5bf9e9aa71562f21a41711b5a1797",
-          "after": "8c20b1fa92e2440c7b128d603b776c3789c54d88428abb2fce1b4cda9573f179"
+          "before": "5445da19e2a0458204a3b91792823c1b550cebbdd5bae68a5bf4a46a4c7a69b8",
+          "after": "60426425ce487ece5bf1546ae9c1b6beeddd82e5f287ccb577ab30880a552a2d"
         },
-        "_item_names": {
+        "_Receipt": {
+          "before": "845d1fea12ba6902e80466f5f76c34c2a5cadf974cdd16b04d2e96e72fd91b3d",
+          "after": "2c95c242c2912cc7675d35283374f1c05af880cd48c4a24e017512954644dbef"
+        },
+        "_load_admission": {
+          "before": "f12319c149657b9d3c3a47635f34905e532e18f0fe58449d217ab6bd51dd8617",
+          "after": "f8627fac7f59dd2574af9a70ac5fcd162d3b0e026c7f199982ceba4ef8b2ec37"
+        },
+        "dark_master_admission": {
+          "before": "2494eb466d61e539f27e353d69cfe54ec05faa13e78762a7b2279079b604c6ed",
+          "after": "5119b9bbc45e4aac707290bc9c36a1c5d725c8549babf478c8c4e528acef8fce"
+        },
+        "punish_the_craven_admission": {
           "before": null,
-          "after": "d3c723b4d9f24472ff3ae83ab9faf651f711981403ea4955230c8036141d414f"
-        },
-        "_table_rows": {
-          "before": null,
-          "after": "5f3559458b82aa004ea2e5fb8170a9d025c3778441b8bd08e71362892c0fb1fc"
-        },
-        "test_generated_faction_documents_separate_component_evidence_from_game_support": {
-          "before": "a928dfd8dd588d1652bb67231b2a3117c67153b7d36256ecc97920332f9bef4d",
-          "after": "7813bab960a40788837b7c2fd71a56f1d66ca6adb40a3d065096647c25b02785"
-        },
-        "test_world_eaters_document_credits_only_consumed_split_clauses": {
-          "before": null,
-          "after": "0de940cf05820391c447e6701db7ea3fd253c4b1688eac86e04daa2516fbdfb9"
-        },
-        "test_world_eaters_document_keeps_catalog_only_datasheets_missing": {
-          "before": null,
-          "after": "7c923fc3bcce19c13af69a4bf3282ae3cbca9d434d1963fa5f000df2a6f4d473"
-        },
-        "test_world_eaters_document_rejects_missing_stratagem_references": {
-          "before": null,
-          "after": "5dd377b200bea7edc9dcaad291dd4044c7920bb9c931ae6ad69ce06b7b713cb9"
-        },
-        "test_world_eaters_document_uses_supplied_component_evidence": {
-          "before": "104617548093c0b39c1a3b21d206a8198f92668935c54bc018fce1e8649b1c09",
-          "after": "c556b0a762c7f64b6f559d07de1028b544bdfa195b47aceda3d47af18147c103"
-        },
-        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "before": null,
-          "after": "67047645fe1c54e7a80e7b6f59c1f52b369895a478fb4c45c0f9412061286f05"
+          "after": "0771b84ea6fb9b5a3caea86e6b135b6d40060d45e468b63d3b3b61d98d31387c"
         }
       }
     },
-    "tools/generate_ability_support_matrix.py": {
-      "before_sha256": "df8229d7a38698c492497b8f7e83535b7e1ffc5eb9cefbd6be966caf9b8d7f51",
-      "after_sha256": "494bca93bd5882b594bb919b0c6805839899533ffb5dfb998d22e2519f09f1d0",
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "before_sha256": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
+      "after_sha256": "54b030f3df38addcfbe79d2dab01c2f6da62d405aa370afb5e8c27be0ad0ad29",
       "owners": {
-        "_faction_support_markdown": {
-          "before": "f881c5e8425b639c818b7bb5cbd6009917b7e819be5c026546046454015be31c",
-          "after": "c17aab5a8e36c6ad2c2ab07cb4327a895cfda75e3d7dec6a6427459cc47a09d1"
+        "@document": {
+          "before": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
+          "after": "54b030f3df38addcfbe79d2dab01c2f6da62d405aa370afb5e8c27be0ad0ad29"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/battle_shock_continuation_restore.py": {
+      "before_sha256": "6f8cfd2341dff41c4ff82b97669dd51534e430a5600111430fb5328350c19d35",
+      "after_sha256": "6c781d2035fe1b5d4f795c3add0cac60ec069d23125f5a73345c3d3daa7a3a90",
+      "owners": {
+        "@module": {
+          "before": "c6b748a05629d380efcef5d467de483668ad24b1573b0bf4d424a0774b9afc73",
+          "after": "cf4d7cf39ede55eb4f44dd98c931b206b4911d98c47df4fc0f1a66442e57613d"
         },
-        "_world_eaters_datasheet_tables": {
-          "before": null,
-          "after": "7a3781f88d113e8d5cb3c97f590eaac9ef815cdadf90d4ed66d38bc9ea3357c1"
+        "validate_restored_battle_shock_continuations": {
+          "before": "e132ad9ddc3c553714e6f415cee4358a805df35ec6aa7c0da76d8e1d1cef3698",
+          "after": "c005c9de45a7a1b3cc78c64d9022e5e8cfe426a8227508b1f076ce61f1ad0785"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py": {
+      "before_sha256": "567456610f26904edec11f7e40db14c4c2789960fd7f5bed95160482b4f75566",
+      "after_sha256": "fa6659c341264d08f75e2cac6c95d98075a6002861186063209708fa13f6213d",
+      "owners": {
+        "@module": {
+          "before": "510da2ad798e29a701663370d05ec7bd46388fc735a29ec97e033f5167d8c73d",
+          "after": "a2c60781e494a11678b1e295c96671472b366cc23988119a7a46c931755ce6a8"
         },
-        "_world_eaters_detachment_options": {
+        "_punish_the_craven_record": {
           "before": null,
-          "after": "13eddef16732df961d670d1ae3ac869d208c7c1fc1d4e05a285119a3c137ad75"
+          "after": "449c25356e17887804144fef9ca03acfcf6fe4384c7b14129e3222db511749c6"
         },
-        "_world_eaters_status_table": {
-          "before": null,
-          "after": "59e65b08c67ac715188360a9684a383d730082203a632ed50d9a2b61a3257030"
+        "runtime_contribution": {
+          "before": "bf430c5608e8576e42d65d03fcf80332dc5ad9962cfb3dce81348057bf6950d5",
+          "after": "79a1e6802b3c1a68c182e12e8c4beafd0d7c999923b4278bc41d3ab870cb8916"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/forced_desperate_escape_history_authority.py": {
+      "before_sha256": "d589ab90a9266d8a98b2dbeabc6b2d67f400e48baa0495dcd6126ff71486842b",
+      "after_sha256": "9ac30a913f4227e6fc6d4ba619dec12d7f79db886805ef5d64ae372bf6254712",
+      "owners": {
+        "@module": {
+          "before": "84ecb87b9c03516b28f4021055b12f1c327add72222bfb08ec20a26b47b75e9b",
+          "after": "4e7ca8d56763a86449ff588200293431c5983e1559b525b5386eae5cc0fdbec5"
         },
-        "_world_eaters_support_markdown": {
+        "_validate_stratagem_source": {
+          "before": "05577b619f26fcf9214ccc9795b8b35378fe6101edec60ced5699954d818e1c9",
+          "after": "cff82fa1a194797c12d00681d8a5ac3e95855fbc836c0ae00a72e0658e0336c9"
+        },
+        "validate_forced_desperate_escape_loaded_source_authority": {
+          "before": "b5850d87f2b0e251394671b789e301eb281d76fc4e847ff7f679121106cea9dc",
+          "after": "cf860fb2c9b8400f3512e1fe479d027a7f38cba0412bd86066af7fbdfa61c64e"
+        },
+        "validate_paid_escape_proposal_history": {
           "before": null,
-          "after": "9ca1bd62e43f30eb29b51373c5acd5fcfabad4098dc9fc9b822e03c5d33afb20"
+          "after": "e897d3e41c14385077413d8671e4e763e3f5ee9f65f7107cdd026f9460383eb0"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/forced_desperate_escape_stratagem_source.py": {
+      "before_sha256": null,
+      "after_sha256": "d85c730fc593ea3aea560f2702bbf9d12023fdd396571c95a914ea5ad913592c",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "d6421f3cb8fe645cb70800627f1ffa4309755daad5378fb08d2ac96c7fb95aea"
+        },
+        "stratagem_escape_source_parameters": {
+          "before": null,
+          "after": "2dcf3ab97101fc3255f48328e671d286fedcd673a0a734529c09e3d177ddb19b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
+      "before_sha256": "a079b5db1c0cfcd4a23d157c798077497c6aa5ae46d4818bee8a147b1067d30e",
+      "after_sha256": "20f18468e9622e0022970ca1520f87d2a4d4d9279fd819a065a9d2dbed0d4024",
+      "owners": {
+        "@module": {
+          "before": "26456b7105493b7d34221ddbcc43f6a677ac38a29e2d3f9b2d9db74346809f19",
+          "after": "e326dd1fcb42087dcf7a76c97a8f7a6236ddcc9505f3d7685ad60d284a1d1e6f"
+        },
+        "_forced_desperate_escape_sources_for_unit": {
+          "before": "afab645602a89e5fa7f602283011b08c5808cb01176451192078ab202884312a",
+          "after": "59bc23606a30b232b6e059953aac4883cbbb4c7d0bc5266907bca163c4322bc0"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/movement_resolution_flow.py": {
+      "before_sha256": "48aa7f0c5b814fd5320facb8fbcc4a576ae9dfd184c34a746dba725b667e4f31",
+      "after_sha256": "62384997dc6b5d81ff499ef49c173a023c05f54dee02a9d4e317f1533a31f7bf",
+      "owners": {
+        "@module": {
+          "before": "a2b0c07cd97b1d48ed1a71e98baa6b3a876350c68b0e74a224b33c78a128e29d",
+          "after": "da2d303b9aa8f6da4dc81ed1ab1676fe20bd3ab52a07e71ce8a3db50b9548dd4"
+        },
+        "_apply_movement_proposal_decision": {
+          "before": "09b42770930ed88ae9ad34ef0325bb0eb5def5758a9b1fb396eb02ddbab5bc0e",
+          "after": "5a8e52269fccb5f4b48320e2d0c95421fb6ccdf27b4ef89e382cd62b1519a116"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "before_sha256": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f",
+      "after_sha256": "3d3d52e474b1fe4fc9b812964140540e97f26357db12dc0323dc0dc257791b72",
+      "owners": {
+        "_enumerated_target_bindings": {
+          "before": "6522d52ee002c4786f48eb52388ab3065a9a0e3b82c6c559476c82400f53ccf0",
+          "after": "4c2e7e2517beb41da5777beb4604e0867567aca9f41d4515233d3085e698b465"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_targeting.py": {
+      "before_sha256": "9ae5111ebc94967bfebc7d91533d7b62b02d5cce1dd2b032e32422b37ff16dac",
+      "after_sha256": "96cce231596cae92fe5e36bbf7189c8a43e3efc8cec5f6e195b3f1524d829b58",
+      "owners": {
+        "_engaged_fall_back_target_unit_ids": {
+          "before": "63475a4b550e590d805d5f3a497cf394d58498fb16f33aeeca425769e0fd2719",
+          "after": "d075363b9a0d5f8dfab9d3faf26dc701aa857a0b13adfd62d6ed1a6ac9c55ca9"
+        },
+        "_engaged_with_fall_back_unit_target_context_error": {
+          "before": "82acdcb8fd1e10ad6dac5797e75af23107faf08439a58ca6e275b2157728bf0c",
+          "after": "bcaa8566ff67f53abd8927d9b0ed19d48d05f535b310740dfc79eb3e52e16c73"
+        },
+        "_snapshotted_engaged_fall_back_target_unit_ids": {
+          "before": "329a84d8b66f23a473d9557348b93b745819ef597293fee16979e2ffc400f7c0",
+          "after": "3d28ece8f0b7ce0c4de91f51c34663f561be5dbc01455e29adc254510a9c953b"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "before_sha256": "1f70806f3dc508ca845d7fec5da41e0535b9da0d4b0ea0b2d35c8af025591b3b",
+      "after_sha256": "1c289adad67e3456a08b1374f9a1dfec2a5fe37d40d1f617743c0b38a4165e00",
+      "owners": {
+        "@module": {
+          "before": "7193aabcac37550421fcafbb2cc8f11dae4ef868d31d9858a6606eaebbd6d546",
+          "after": "49cf2fb9c4986b9fd40c2d5392ebb92b56e2ac1a028528891eb6e99f14049c24"
+        },
+        "punish_the_craven_rule_ir": {
+          "before": null,
+          "after": "9fcbe7fff145e25b5f6aa6c6b145caf1f6126537d0a0c43f2a77c251cfdb1451"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "before_sha256": "f99929a832255d382e09f4b61346b4af1fe419887b2fd9fc87e80a76dbac8209",
+      "after_sha256": "723eda8f138d2bea9243b1052b9861be618833e193a6f92777794f96c43568db",
+      "owners": {
+        "test_development_stratagems_offer_one_current_attached_fight_target": {
+          "before": "5496abf81fb8445aa63e946fd22340960cc55a59cb6630d34251404d42e707bf",
+          "after": "613e75b46582c685399951d4f6ee088a2a620ad336a24ea90c6f5ac28909e626"
+        },
+        "test_punish_the_craven_native_fall_back": {
+          "before": null,
+          "after": "98789134d54ff281ee3767b17676512926e214155ecbcb0b18aac7b495a478a7"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before_sha256": "bcc22002ffd31d363c5dd9f1397f521737a559ecaf9126658084a9dd7d163890",
+      "after_sha256": "30fe639e2f30e9901ccedd25fbc2770a511ec3bb131464486ba7ed7a7be0443c",
+      "owners": {
+        "build_catalog_package": {
+          "before": "9a680736fbf6736bf66bb771267f52995b2a9879caf04e90b28cf3f10a174fb1",
+          "after": "74735bca0db15da880782c9b25a7b9134a6c6abdecb961f1a672e1733b90d914"
+        }
+      }
+    },
+    "tools/performance_fools_flight.py": {
+      "before_sha256": "a19b7d021e53eaac4f876b524d671d750d8adaed7e8338ea07a4388dfbd02a0a",
+      "after_sha256": "efbb897ddd3488de7c0b08e6ea0410bebe9ba8cbe22268a9fd51e799e367662b",
+      "owners": {
+        "fools_flight_policy_predecessor": {
+          "before": "20add8aa1742ff409c6be36939e4cc88251c49bcb4d88ccd88cc7db81d5f35cb",
+          "after": "e7ccb1d60ba56f49e04a2e84202d42b6e4df243ca530b4ccc2f5ac8c0f959f64"
+        }
+      }
+    },
+    "tools/performance_paid_fall_back.py": {
+      "before_sha256": null,
+      "after_sha256": "5d7ec93c48ff0c7886c359e52964698d255807a9688a7c9da860a76e26af61fb",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "fa2a7bf32a1d9e385addcd1b16cafe9c869eced47e110313fd5a78d59a9b45f4"
+        },
+        "_sha": {
+          "before": null,
+          "after": "8f72dbfdc310957eeb857f007dc7be9414470c6878c7300c4da70e2c18567e8f"
+        },
+        "paid_fall_back_policy_predecessor": {
+          "before": null,
+          "after": "dc15f4f1345c78c9765c69b3850c1958e17568ecde180cbdc921d8bfcd50d2b6"
+        },
+        "paid_fall_back_smoke_operations": {
+          "before": null,
+          "after": "a8da1e210feb35948daf2c693d802233999fe9cc252939269651be58b04c30ec"
+        }
+      }
+    },
+    "tools/performance_policy.py": {
+      "before_sha256": "b50d348363bd0926f6b8bbc09f15a4269ec2e723ef05f28841bf7d6ed1b66358",
+      "after_sha256": "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d",
+      "owners": {
+        "validate_assessment": {
+          "before": "48896d4bb862e75bf0b2c3995dc72c010a1772816841ceb5bf3e705bf0b55448",
+          "after": "c28211c0305fab4d6518d1770124f245bdff237eb29438625a444fffc3f067c8"
         }
       }
     }
   },
   "rows": {
-    "ci/quality_shards/all.txt": {
-      "category": "governance",
-      "operations": [],
+    "contracts/examples/persistence/session-persistence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
       "selected_families": [],
-      "rationale": "Lists both named World Eaters documentation regressions in the quality inventory.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
     },
-    "ci/quality_shards/shard-1.txt": {
-      "category": "governance",
-      "operations": [],
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
       "selected_families": [],
-      "rationale": "Runs both regressions in the existing generated-faction documentation lane.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
     },
-    "docs/factions/report_sources/world-eaters.md": {
-      "category": "governance",
-      "operations": [],
+    "contracts/examples/sessions/session-command-started.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
       "selected_families": [],
-      "rationale": "Carries the source precedence, support legend and scope of native World Eaters roster evidence.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
     },
-    "docs/factions/world-eaters.md": {
-      "category": "governance",
-      "operations": [],
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
       "selected_families": [],
-      "rationale": "Renders named rule inventories and each reviewed datasheet with its scoped readiness and roster eligibility.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
+    },
+    "contracts/examples/support-profile.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
+    },
+    "contracts/manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
+    },
+    "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "docs/factions/audit/berzerkers-v995.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-finite-scope-control-operation-map"
+        "berzerkers-v995-finite-scope-control-operation-map",
+        "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Registers changed World Eaters documentation renderer owners for exact-diff assessment.",
-      "source_obligation": "Bind the documentation joins to source-specific rules, inventory and coverage evidence.",
-      "unchanged_work": "This registration covers documentation rendering and adds no measured engine operation."
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "category": "governance",
-      "operations": [],
-      "selected_families": [],
-      "rationale": "Checks report format, inventory, exact references, split-clause execution, and catalog-only readiness.",
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tools/generate_ability_support_matrix.py": {
+    "docs/performance/policy-v3/punish-the-craven-smoke-scope.json": {
       "category": "rule_semantics",
       "operations": [
-        "exalted-flamer-generate-ability-support-matrix",
-        "world-eaters-support-report"
+        "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Renders source-owned detachment, option and datasheet evidence with bounded execution statuses.",
-      "source_obligation": "Keep July provenance, September rules precedence, October points authority, exact catalog references and scoped v995 evidence.",
-      "unchanged_work": "The new joins run only in World Eaters documentation generation. Engine/runtime paths and measured workloads retain their existing implementations."
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "scripts/berzerkers_source_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-roster-regression-admission-berzerkers-source-test-admission",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+    },
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "bounded-charge-flight-wall-proof",
+        "engine-numerical-identity-admission",
+        "paid-fall-back-reaction-source",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+    },
+    "scripts/fortification_engagement_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "dark-master-test-admission",
+        "disease-of-mirth-test-admission",
+        "horrifying-beauty-horrifying-beauty-test-admission",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-authority-admission",
+        "paid-fall-back-reaction-source",
+        "phase-end-healing-source-and-report"
+      ],
+      "selected_families": [],
+      "rationale": "Regenerate current runtime and contract identity examples for the source-backed paid Fall Back rule.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Wire schemas, public decision types, contract examples' actions and measured fixture workloads retain their established behavior."
+    },
+    "src/warhammer40k_core/engine/battle_shock_continuation_restore.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-detachment-stratagem-menu-source",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/forced_desperate_escape_history_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/forced_desperate_escape_stratagem_source.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "gore-hungry-onslaught-phase-opportunities",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/phases/movement_resolution_flow.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "gore-hungry-onslaught-phase-opportunities",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "gore-hungry-onslaught-source-backed-terrain",
+        "order135-visibility-hot-consumers",
+        "paid-fall-back-reaction-source",
+        "skulls-beget-blood-shooting-resolution"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/stratagems_targeting.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-faction-catalog-generator",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "tools/performance_fools_flight.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "tools/performance_paid_fall_back.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "tools/performance_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci64-provenance-1504c891c8d333f3c62a63c7948e98ffbf88e3f7ed520168c4d3861cdcbac334",
+        "ci67-transaction-1504c891c8d333f3c62a63c7948e98ffbf88e3f7ed520168c4d3861cdcbac334",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
     }
   },
   "milestone": "ordinary",

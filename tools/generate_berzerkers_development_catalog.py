@@ -200,7 +200,10 @@ def build_catalog_package(
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
         pack.BERZERKER_WARBAND_ID: (),
-        pack.VESSELS_OF_WRATH_ID: (pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,),
+        pack.VESSELS_OF_WRATH_ID: (
+            pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
+            pack.PUNISH_THE_CRAVEN_STRATAGEM_ID,
+        ),
     }
     stratagems = (
         StratagemDefinition(
@@ -209,6 +212,13 @@ def build_catalog_package(
             source_id=pack.ASPIRE_TO_INFAMY_SOURCE_ID,
             command_point_cost=pack.ASPIRE_TO_INFAMY_CP,
             timing_tags=("fight",),
+        ),
+        StratagemDefinition(
+            stratagem_id=pack.PUNISH_THE_CRAVEN_STRATAGEM_ID,
+            name="Punish the Craven",
+            source_id=pack.PUNISH_THE_CRAVEN_SOURCE_ID,
+            command_point_cost=pack.PUNISH_THE_CRAVEN_CP,
+            timing_tags=("movement",),
         ),
     )
     detachments = tuple(

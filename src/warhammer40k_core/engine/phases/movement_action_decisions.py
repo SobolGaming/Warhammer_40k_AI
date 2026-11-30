@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.forced_desperate_escape_stratagem_source import (
+    stratagem_escape_source_parameters,
+)
+from warhammer40k_core.engine.rules_units import rules_unit_is_battle_shocked
 from warhammer40k_core.engine.phases.movement_imports import *
 from warhammer40k_core.engine.phases.movement_model import *
 from warhammer40k_core.engine.phases.movement_state import *
@@ -1222,6 +1226,12 @@ def _forced_desperate_escape_sources_for_unit(
                 ),
                 "fall_back_unit_instance_id": requested_unit_id,
                 "required_fall_back_mode": FallBackModeKind.DESPERATE_ESCAPE.value,
+                **stratagem_escape_source_parameters(
+                    payload.get("generic_rule_effect"),
+                    battle_shocked=rules_unit_is_battle_shocked(
+                        state=state, unit_instance_id=requested_unit_id
+                    ),
+                ),
             }
         )
     if ability_indexes_by_player_id:

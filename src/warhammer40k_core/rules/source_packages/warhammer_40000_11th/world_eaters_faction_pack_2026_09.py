@@ -24,6 +24,7 @@ from warhammer40k_core.rules.rule_ir import (
 )
 from warhammer40k_core.rules.rule_templates import (
     CHARACTERISTIC_MODIFIER_TEMPLATE_ID,
+    DESPERATE_ESCAPE_TEMPLATE_ID,
     DICE_ROLL_MODIFIER_TEMPLATE_ID,
     OUT_OF_PHASE_ACTION_TEMPLATE_ID,
     REROLL_PERMISSION_TEMPLATE_ID,
@@ -782,6 +783,45 @@ def bloody_stampede_rule_ir() -> RuleIR:
                                 "mortal_wounds_by_successful_result",
                                 ("1", "1", "D3", "D3", "D3+3"),
                             ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+
+PUNISH_THE_CRAVEN_STRATAGEM_ID = "000009848005"
+PUNISH_THE_CRAVEN_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p4:punish-the-craven"
+PUNISH_THE_CRAVEN_CP = 1
+
+
+def punish_the_craven_rule_ir() -> RuleIR:
+    text = (
+        "When the enemy selects Fall Back while engaged with your World Eaters Character unit, "
+        "it must use Desperate Escape. If it is Battle-shocked, subtract 1 from its hazard rolls."
+    )
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{PUNISH_THE_CRAVEN_SOURCE_ID}:rule",
+        source_id=PUNISH_THE_CRAVEN_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-september-2026-world-eaters-v1.3",
+        clauses=(
+            RuleClause(
+                clause_id="force-desperate-escape",
+                template_id=DESPERATE_ESCAPE_TEMPLATE_ID,
+                source_span=span,
+                target=RuleTargetSpec(RuleTargetKind.FRIENDLY_UNIT, span),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.FORCE_DESPERATE_ESCAPE_TESTS,
+                        span,
+                        (
+                            RuleParameter("required_fall_back_mode", "desperate_escape"),
+                            RuleParameter("target_scope", "falling_back_unit"),
+                            RuleParameter("battle_shock_timing", "after_move"),
+                            RuleParameter("battle_shocked_hazard_roll_modifier", -1),
                         ),
                     ),
                 ),
