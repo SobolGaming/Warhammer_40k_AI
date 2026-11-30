@@ -3379,6 +3379,9 @@ def _world_eaters_detachment_options(
         stratagems as warband_stratagems,
     )
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath import (  # noqa: E501
+        enhancements as vessels_enhancements,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath import (  # noqa: E501
         stratagems as vessels_stratagems,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -3386,6 +3389,9 @@ def _world_eaters_detachment_options(
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_faction_pack_2026_09 as september,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_vessels_enhancements_2026_09 as enhancement_source,
     )
 
     # The September pack reprints these inventories in full. In particular it
@@ -3434,6 +3440,25 @@ def _world_eaters_detachment_options(
 
     points = mfm_2026_10.faction_record(faction_id)
     options = {row.detachment_id: row.enhancements for row in points.detachments}
+    vessels_runtime = vessels_enhancements.runtime_contribution()
+    native_enhancements = frozenset(
+        (
+            *(record.definition.name.casefold() for record in vessels_runtime.ability_records),
+            *(
+                definition.name.casefold()
+                for definition in enhancement_source.vessels_enhancement_definitions()
+                if any(
+                    binding.enhancement_id == definition.enhancement_id
+                    and binding.source_id == definition.source_id
+                    for binding in vessels_runtime.enhancement_effect_bindings
+                )
+                and any(
+                    binding.source_id == definition.source_id
+                    for binding in vessels_runtime.charge_roll_modifier_bindings
+                )
+            ),
+        )
+    )
     if options.keys() != detachment_names.keys():
         raise ValueError("October World Eaters points do not match the detachment inventory.")
 
@@ -3466,13 +3491,13 @@ def _world_eaters_detachment_options(
     for detachment_id, detachment in detachment_names.items():
         enhancement_evidence = execution_evidence(enhancement_rows, detachment_id)
         for option in options[detachment_id]:
-            enhancements.append(
-                (
-                    detachment,
-                    option.name,
-                    status_for(enhancement_evidence.get(option.name.casefold())),
-                )
-            )
+            status = status_for(enhancement_evidence.get(option.name.casefold()))
+            if (
+                detachment_id == september.VESSELS_OF_WRATH_ID
+                and option.name.casefold() in native_enhancements
+            ):
+                status = "Supported"
+            enhancements.append((detachment, option.name, status))
         stratagem_evidence = execution_evidence(stratagem_rows, detachment_id)
         inventory = september_stratagems.get(detachment_id)
         if inventory is None:

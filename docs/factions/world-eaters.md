@@ -57,6 +57,16 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 Includes the 26 Enhancements and unit Upgrades listed in the October manual.
 
+Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
+and Gateways to Glory (10 points). Archslaughterer offers one optional use per
+army in its own Command phase. The attached Slaughterbound fixture verifies
+all six Blessings and expiry at the start of its army’s next turn. Gateways to
+Glory grants the bearer MOBILE and adds 1 to its Charge rolls. Both Prince
+variants share the source DAEMON PRINCE and WORLD EATERS keywords. The tests
+use separate legal rosters and provisional Prince heights. The September Vessels
+inventory has no remaining unimplemented detachment rule, Enhancement, or
+Stratagem in this scope. Prince datasheet coverage is tracked separately.
+
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
 | Berzerker Warband | None | None | Battle-lust<br>Berzerker Glaive<br>Favoured of Khorne<br>Helm of Brazen Ire |
@@ -66,7 +76,7 @@ Includes the 26 Enhancements and unit Upgrades listed in the October manual.
 | Goretrack Onslaught | None | None | Aggressive Deployment<br>Infernal Infusion<br>Murderous Onslaught<br>Unleash Hell |
 | Khorne Daemonkin | None | None | Blade of Endless Bloodshed<br>Blood-Forged Armour<br>Disciple of Khorne<br>Icon of War |
 | Possessed Slaughterband | None | None | Frenzied Focus<br>Killing Clarity<br>Malicious Vigour<br>Violent Demise |
-| Vessels of Wrath | None | None | Archslaughterer<br>Gateways to Glory |
+| Vessels of Wrath | Archslaughterer<br>Gateways to Glory | None | None |
 
 ### Stratagems
 

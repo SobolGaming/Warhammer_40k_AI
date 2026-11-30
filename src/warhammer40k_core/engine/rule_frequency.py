@@ -91,7 +91,7 @@ class OptionalAbilityFrequencyUsage:
                 object.__setattr__(self, field_name, _validate_identifier(field_name, value))
         if self.activation_kind != OPTIONAL_ABILITY_USE_ACTIVATION_KIND:
             raise GameLifecycleError("Optional ability frequency activation_kind drift.")
-        if self.usage_subject not in {"this_model", "this_unit", "bearer"}:
+        if self.usage_subject not in {"this_model", "this_unit", "bearer", "army"}:
             raise GameLifecycleError("Optional ability frequency usage_subject is unsupported.")
         if self.scope != "battle":
             raise GameLifecycleError("Optional ability frequency scope must be battle.")
@@ -102,10 +102,14 @@ class OptionalAbilityFrequencyUsage:
                 raise GameLifecycleError(
                     "Model-scoped optional ability frequency requires source_model_instance_id."
                 )
-        elif self.source_unit_instance_id is None:
+        elif self.usage_subject == "this_unit" and self.source_unit_instance_id is None:
             raise GameLifecycleError(
                 "Unit-scoped optional ability frequency requires source_unit_instance_id."
             )
+        if self.usage_subject == "army" and (
+            self.source_unit_instance_id is not None or self.source_model_instance_id is not None
+        ):
+            raise GameLifecycleError("Army-scoped frequency cannot identify an individual bearer.")
         expected_usage_key = _canonical_optional_ability_frequency_usage_key(
             rule_id=self.rule_id,
             source_id=self.source_id,
@@ -331,6 +335,9 @@ def optional_ability_frequency_usage(
     )
     if usage_subject in {"this_model", "bearer"}:
         _validate_identifier("source_model_instance_id", validated_source_model_id)
+    elif usage_subject == "army":
+        validated_source_unit_id = None
+        validated_source_model_id = None
     elif validated_source_unit_id is None:
         raise GameLifecycleError(
             "Unit-scoped optional ability frequency requires source_unit_instance_id."
@@ -414,7 +421,7 @@ def _validated_frequency_parameters(condition: RuleCondition) -> dict[str, RuleP
         raise GameLifecycleError("Optional ability frequency scope must be battle.")
     if parameters.get("max_uses") != 1:
         raise GameLifecycleError("Optional ability frequency max_uses must be 1.")
-    if parameters.get("usage_subject") not in {"this_model", "this_unit", "bearer"}:
+    if parameters.get("usage_subject") not in {"this_model", "this_unit", "bearer", "army"}:
         raise GameLifecycleError("Optional ability frequency usage_subject is unsupported.")
     return dict(parameters)
 

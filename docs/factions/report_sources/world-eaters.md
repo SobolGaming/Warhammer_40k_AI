@@ -42,6 +42,16 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 Includes the 26 Enhancements and unit Upgrades listed in the October manual.
 
+Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
+and Gateways to Glory (10 points). Archslaughterer offers one optional use per
+army in its own Command phase. The attached Slaughterbound fixture verifies
+all six Blessings and expiry at the start of its army’s next turn. Gateways to
+Glory grants the bearer MOBILE and adds 1 to its Charge rolls. Both Prince
+variants share the source DAEMON PRINCE and WORLD EATERS keywords. The tests
+use separate legal rosters and provisional Prince heights. The September Vessels
+inventory has no remaining unimplemented detachment rule, Enhancement, or
+Stratagem in this scope. Prince datasheet coverage is tracked separately.
+
 <!-- enhancements -->
 
 ### Stratagems

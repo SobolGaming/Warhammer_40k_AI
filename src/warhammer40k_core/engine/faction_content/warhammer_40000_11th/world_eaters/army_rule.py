@@ -29,6 +29,7 @@ from warhammer40k_core.engine.damage_allocation import (
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import ModelDestructionAttribution
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
+from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
 from warhammer40k_core.engine.event_log import EventLog, JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.common import (
@@ -46,7 +47,13 @@ from warhammer40k_core.engine.fight_activation_abilities import (
     FightActivationAbilityHookBinding,
     FightActivationAbilityOption,
 )
+from warhammer40k_core.engine.generic_rule_effect_payloads import (
+    generic_rule_effect_payload_grants_ability,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.rules_unit_effects import (
+    rules_unit_effect_applications_from_inventory,
+)
 from warhammer40k_core.engine.rules_units import (
     rules_unit_view_by_id,
     rules_unit_views_from_armies,
@@ -64,6 +71,9 @@ from warhammer40k_core.engine.unit_destroyed_hooks import (
     unit_destruction_completion_events_for_interval,
 )
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_vessels_enhancements_2026_09 as enhancement_source,
+)
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -334,8 +344,11 @@ def apply_blessings_selection_result(context: BattleRoundStartResultContext) -> 
                 },
             )
         )
-    if BlessingOfKhorne.TOTAL_CARNAGE in blessings:
-        _record_total_carnage_sources(state=context.state, army=army)
+    _record_total_carnage_sources(
+        state=context.state,
+        army=army,
+        selected_for_army=BlessingOfKhorne.TOTAL_CARNAGE in blessings,
+    )
     context.decisions.event_log.append(
         "world_eaters_blessings_of_khorne_selected",
         {
@@ -584,7 +597,25 @@ def active_blessings_for_unit(
         _unit_has_blessings_of_khorne(component.unit) for component in unit.rules_present_components
     ):
         return ()
+    overlays = _archslaughterer_grants(state, player_id=unit.owner_player_id)
+    if overlays and rules_unit_effect_applications_from_inventory(
+        armies=tuple(state.army_definitions), effects=overlays, rules_unit=unit
+    ):
+        return tuple(BlessingOfKhorne)
     return active_blessings_for_player(state, player_id=unit.owner_player_id)
+
+
+def _archslaughterer_grants(state: GameState, *, player_id: str) -> tuple[PersistingEffect, ...]:
+    return tuple(
+        effect
+        for effect in state.persisting_effects
+        if effect.owner_player_id == player_id
+        and effect.source_rule_id == enhancement_source.ARCHSLAUGHTERER_SOURCE_ID
+        and generic_rule_effect_payload_grants_ability(
+            _payload_object(effect.effect_payload),
+            ability=enhancement_source.ARCHSLAUGHTERER_BLESSING_GRANT,
+        )
+    )
 
 
 def bloodshed_points_available(
@@ -647,16 +678,38 @@ def bloodshed_points_available(
     return points
 
 
-def _record_total_carnage_sources(*, state: GameState, army: ArmyDefinition) -> None:
+def _record_total_carnage_sources(
+    *, state: GameState, army: ArmyDefinition, selected_for_army: bool
+) -> None:
+    bearers = assigned_enhancement_bearer_model_ids(
+        army, enhancement_id=enhancement_source.ARCHSLAUGHTERER_ID
+    )
+    overlays = _archslaughterer_grants(state, player_id=army.player_id)
+    if not selected_for_army and not bearers and not overlays:
+        return
     eligible_ids = set(eligible_blessings_unit_ids_for_army(army))
     for unit in rules_unit_views_from_armies(armies=(army,)):
         if unit.unit_instance_id not in eligible_ids:
             continue
-        for model in unit.alive_models():
+        # A bodyguard can return after this round's Blessings have been selected.
+        models = unit.own_models
+        archslaughterer_unit = any(
+            model.is_alive and model.model_instance_id in bearers for model in models
+        ) or (
+            bool(overlays)
+            and bool(
+                rules_unit_effect_applications_from_inventory(
+                    armies=(army,), effects=overlays, rules_unit=unit
+                )
+            )
+        )
+        if not selected_for_army and not archslaughterer_unit:
+            continue
+        for model in models:
             existing = tuple(
                 source
-                for source in state.destruction_reaction_sources_for_model(
-                    model_instance_id=model.model_instance_id,
+                for source in state.destruction_reaction_sources_by_model_id.get(
+                    model.model_instance_id, ()
                 )
                 if not source.source_id.startswith(TOTAL_CARNAGE_HOOK_ID)
             )
@@ -686,6 +739,16 @@ def _record_total_carnage_sources(*, state: GameState, army: ArmyDefinition) -> 
                         "target_unit_instance_id": unit.unit_instance_id,
                         "battle_round": state.battle_round,
                         "selected_blessing_id": BlessingOfKhorne.TOTAL_CARNAGE.value,
+                        **(
+                            {
+                                "alternative_granted_ability": {
+                                    "source_rule_id": enhancement_source.ARCHSLAUGHTERER_SOURCE_ID,
+                                    "ability": enhancement_source.ARCHSLAUGHTERER_BLESSING_GRANT,
+                                }
+                            }
+                            if archslaughterer_unit
+                            else {}
+                        ),
                     },
                 },
             )

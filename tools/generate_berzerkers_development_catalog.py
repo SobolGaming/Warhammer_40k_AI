@@ -44,6 +44,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_detachments_2026_27,
     mfm_2026_10,
     world_eaters_faction_pack_2026_09,
+    world_eaters_vessels_enhancements_2026_09,
 )
 from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
 from warhammer40k_core.rules.wahapedia_bridge_defaults import ModelHeightOverride
@@ -196,6 +197,11 @@ def build_catalog_package(
     (faction,) = catalog.factions
     detachment_ids = set(roster.detachment_selection.detachment_ids)
     pack = world_eaters_faction_pack_2026_09
+    vessels_enhancements = (
+        world_eaters_vessels_enhancements_2026_09.vessels_enhancement_definitions()
+        if pack.VESSELS_OF_WRATH_ID in detachment_ids
+        else ()
+    )
     # The shared activation inventory also contains the superseded Vessels and
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
@@ -238,6 +244,11 @@ def build_catalog_package(
             detachment_point_cost=row.detachment_point_cost,
             unit_datasheet_ids=retained_source_rows.datasheet_ids,
             force_disposition_ids=(row.force_disposition_id,),
+            enhancement_ids=(
+                tuple(enhancement.enhancement_id for enhancement in vessels_enhancements)
+                if row.detachment_id == pack.VESSELS_OF_WRATH_ID
+                else ()
+            ),
             rule_source_ids=row.source_ids,
             stratagem_ids=adopted_stratagem_ids[row.detachment_id],
             source_ids=row.source_ids,
@@ -250,6 +261,7 @@ def build_catalog_package(
             catalog,
             factions=(replace(faction, faction_id=roster.faction_id),),
             detachments=detachments,
+            enhancements=(*catalog.enhancements, *vessels_enhancements),
             stratagems=(*catalog.stratagems, *stratagems),
         ),
         faction_id=roster.faction_id,

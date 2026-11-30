@@ -3,10 +3,12 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
+from functools import partial
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.modifiers import RollModifier
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
 from warhammer40k_core.engine.generic_rule_strength_constraints import (
     TARGET_CONSTRAINT_TARGET_UNIT_BELOW_HALF_STRENGTH,
     TARGET_CONSTRAINT_TARGET_UNIT_BELOW_STARTING_STRENGTH,
@@ -18,6 +20,10 @@ from warhammer40k_core.engine.rules_unit_geometry import (
 from warhammer40k_core.engine.rules_units import (
     placed_alive_rules_unit_views,
     rules_unit_view_by_id,
+)
+from warhammer40k_core.engine.runtime_modifiers import (
+    ChargeRollModifierBinding,
+    ChargeRollModifierContext,
 )
 from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.geometry.volume import Model as GeometryModel
@@ -67,6 +73,46 @@ class CatalogChargeRollModifierSource:
             raise GameLifecycleError("Catalog charge modifier source requires RuleIR.")
         object.__setattr__(self, "record_id", _validate_identifier("record_id", self.record_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
+
+
+def enhancement_charge_roll_modifier_binding(
+    *, enhancement_id: str, rule_ir: RuleIR
+) -> ChargeRollModifierBinding:
+    return ChargeRollModifierBinding(
+        modifier_id=rule_ir.rule_id,
+        source_id=rule_ir.source_id,
+        handler=partial(
+            _enhancement_charge_roll_modifiers, enhancement_id=enhancement_id, rule_ir=rule_ir
+        ),
+    )
+
+
+def _enhancement_charge_roll_modifiers(
+    context: ChargeRollModifierContext, *, enhancement_id: str, rule_ir: RuleIR
+) -> tuple[RollModifier, ...]:
+    if not any(
+        assignment.enhancement_id == enhancement_id
+        for army in context.state.army_definitions
+        for assignment in army.enhancement_assignments
+    ):
+        return context.current_roll_modifiers
+    view = rules_unit_view_by_id(state=context.state, unit_instance_id=context.unit_instance_id)
+    army = context.state.army_definition_for_player(view.owner_player_id)
+    if army is None:
+        raise GameLifecycleError("Enhancement charge modifier requires a source army.")
+    bearers = assigned_enhancement_bearer_model_ids(army, enhancement_id=enhancement_id)
+    if not any(model.model_instance_id in bearers for model in view.alive_models()):
+        return context.current_roll_modifiers
+    return (
+        *context.current_roll_modifiers,
+        *catalog_charge_roll_modifiers_from_rule_ir(
+            state=context.state,
+            rule_ir=rule_ir,
+            record_id=rule_ir.rule_id,
+            source_id=rule_ir.source_id,
+            charging_unit_instance_id=view.unit_instance_id,
+        ),
+    )
 
 
 def validate_catalog_charge_roll_modifier_state(state: GameState) -> None:

@@ -27,13 +27,13 @@ from warhammer40k_core.engine.damage_allocation import (
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.effects import PersistingEffect
 from warhammer40k_core.engine.enhancement_bearers import enhancement_bearer_unit
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.model_keyword_grants import grant_unit_keywords
 from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStage
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 
 if TYPE_CHECKING:
-    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.game_state import GameConfig, GameState
 
 
 class EnhancementCharacteristicModifierPayload(TypedDict):
@@ -519,6 +519,67 @@ def apply_enhancement_effects(
             "effects": event_payloads,
         },
     )
+
+
+def restore_mustered_enhancement_keyword_grants(
+    *,
+    state: GameState,
+    config: GameConfig,
+    armies: tuple[ArmyDefinition, ...],
+    event_records: tuple[EventRecord, ...],
+) -> tuple[ArmyDefinition, ...]:
+    """Replay deterministic keyword grants onto their original mustered bearers."""
+    recorded: list[JsonValue] = []
+    for event in event_records:
+        if event.event_type != "enhancement_effects_applied":
+            continue
+        payload = event.payload
+        if not isinstance(payload, dict) or payload.get("game_id") != state.game_id:
+            raise GameLifecycleError("Enhancement installation event game identity drift.")
+        effects = payload.get("effects")
+        if not isinstance(effects, list):
+            raise GameLifecycleError("Enhancement installation event requires an effects list.")
+        for effect in effects:
+            if not isinstance(effect, dict):
+                raise GameLifecycleError("Enhancement installation effect must be an object.")
+            if "keyword" in effect:
+                recorded.append(effect)
+    if not recorded and not any(army.enhancement_assignments for army in armies):
+        return armies
+
+    from warhammer40k_core.engine.faction_content.runtime import (
+        build_runtime_content_bundle_for_armies,
+    )
+    from warhammer40k_core.engine.game_state import GameState
+
+    # Evaluate setup grants in their mustered rules state. The caller then replays
+    # authenticated split decisions with these grants before comparing the live army.
+    muster_state = GameState.from_config(config)
+    for army in armies:
+        muster_state.record_army_definition(army)
+    bundle = build_runtime_content_bundle_for_armies(config=config, armies=armies)
+    registry = bundle.enhancement_effect_registry
+    reconstructed: list[JsonValue] = []
+    restored: list[ArmyDefinition] = []
+    for army in armies:
+        updated = army
+        for assignment in army.enhancement_assignments:
+            context = EnhancementEffectContext(
+                state=muster_state,
+                army=updated,
+                assignment=assignment,
+                target_unit=_unit_for_assignment(updated, assignment=assignment),
+            )
+            for grant in registry.effects_for(context):
+                if type(grant) is not EnhancementUnitKeywordGrant:
+                    continue
+                updated, payload = _apply_unit_keyword_grant(army=updated, effect=grant)
+                if payload is not None:
+                    reconstructed.append(payload)
+        restored.append(updated)
+    if reconstructed != recorded:
+        raise GameLifecycleError("Enhancement keyword grant differs from its muster authority.")
+    return tuple(restored)
 
 
 def _apply_characteristic_modifier(

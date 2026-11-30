@@ -599,7 +599,7 @@ def _terminal_restore_successor(root: Path) -> tuple[str, TestSuccessors, bytes]
     for name, source in record["source"].items():
         if set(source) != {"before", "after"}:
             raise SystemExit("Terminal restore requires exact before and after source digests.")
-        _checked_bytes(root, name, source["after"])
+        _retained_source(root, name, source["after"], {})
     if any(set(test) != {"before", "after"} for test in record["test"].values()):
         raise SystemExit("Terminal restore requires exact before and after test digests.")
     tests = _selection_members({name: test["after"] for name, test in record["test"].items()}, root)
@@ -617,8 +617,12 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         horrifying_beauty_admission,
         punish_the_craven_admission,
         scorn_the_witch_admission,
+        vessels_enhancements_admission,
     )
 
+    vessels = vessels_enhancements_admission(root)
+    if vessels is not None and vessels.sources.get(name) == digest:
+        return
     scorn = scorn_the_witch_admission(root)
     if scorn is not None and scorn.sources.get(name) == digest:
         return

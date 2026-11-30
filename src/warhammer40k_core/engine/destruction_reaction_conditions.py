@@ -9,6 +9,9 @@ from warhammer40k_core.engine.destruction_provenance import (
     DestructionSourceKind,
 )
 from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.generic_rule_effect_payloads import (
+    generic_rule_effect_payload_grants_ability,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import rules_unit_identity_history_contains
 
@@ -122,16 +125,34 @@ def optional_destruction_reaction_active_effect_requirement_is_met(
         _positive_int(requirement, key="battle_round") if "battle_round" in requirement else None
     )
     required_selected_id = _optional_string(requirement, key="selected_blessing_id")
+    raw_alternative = requirement.get("alternative_granted_ability")
+    alternative = None if raw_alternative is None else _object(raw_alternative)
+    alternative_source_id = (
+        None if alternative is None else _optional_string(alternative, key="source_rule_id")
+    )
+    alternative_ability = (
+        None if alternative is None else _optional_string(alternative, key="ability")
+    )
+    if alternative is not None and (alternative_source_id is None or alternative_ability is None):
+        raise GameLifecycleError("Alternative reaction grant requires source and ability.")
     for effect in state.persisting_effects:
         if required_effect_id is not None and effect.effect_id != required_effect_id:
             continue
         if required_owner_id is not None and effect.owner_player_id != required_owner_id:
             continue
-        if required_source_rule_id is not None and effect.source_rule_id != required_source_rule_id:
-            continue
         if required_target_unit_id is not None and not effect.applies_to_unit(
             required_target_unit_id
         ):
+            continue
+        if (
+            alternative_ability is not None
+            and effect.source_rule_id == alternative_source_id
+            and generic_rule_effect_payload_grants_ability(
+                _object(effect.effect_payload), ability=alternative_ability
+            )
+        ):
+            return True
+        if required_source_rule_id is not None and effect.source_rule_id != required_source_rule_id:
             continue
         payload = _object(effect.effect_payload)
         if required_effect_kind is not None and payload.get("effect_kind") != required_effect_kind:
