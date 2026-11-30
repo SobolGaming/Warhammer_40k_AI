@@ -252,41 +252,41 @@
       }
     },
     "docs/performance/current/vessels-enhancements-external-contract-v4.json": {
-      "after_sha256": "aa4db7c8380a390b1d58912d39abfc99a797d65195a6b6677bcabd8839c52900",
+      "after_sha256": "80401c01e5f111eb4814f4991cdb15aa34bd62e58bc6b172cfe767d90caf80a8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "aa4db7c8380a390b1d58912d39abfc99a797d65195a6b6677bcabd8839c52900",
+          "after": "80401c01e5f111eb4814f4991cdb15aa34bd62e58bc6b172cfe767d90caf80a8",
           "before": null
         }
       }
     },
     "docs/performance/current/vessels-enhancements-fight.json": {
-      "after_sha256": "eabf912fea239f531c46f2556d45fd96d8362341f37098c198f4583f7795998b",
+      "after_sha256": "4c6370585c8a83313f6788b847cbfc51fe8b731a18ccff9b1a42197688ecbec9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "eabf912fea239f531c46f2556d45fd96d8362341f37098c198f4583f7795998b",
+          "after": "4c6370585c8a83313f6788b847cbfc51fe8b731a18ccff9b1a42197688ecbec9",
           "before": null
         }
       }
     },
     "docs/performance/current/vessels-enhancements-movement.json": {
-      "after_sha256": "fcdb547856216cab5b5b02111062388f4e70c10a0e3145114af0888369cbcf9b",
+      "after_sha256": "11eeec05ac8f86e6131b76def90809d7a0ffb491805b0301730bea6adc8cd457",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "fcdb547856216cab5b5b02111062388f4e70c10a0e3145114af0888369cbcf9b",
+          "after": "11eeec05ac8f86e6131b76def90809d7a0ffb491805b0301730bea6adc8cd457",
           "before": null
         }
       }
     },
     "docs/performance/current/vessels-enhancements-reconstruction.json": {
-      "after_sha256": "eb9e78f4917d597f66c61db5b7c83d08edbcbae9b4e67a0126d905befdf4abea",
+      "after_sha256": "bea9c6fbd250b3b8c861fae9aba04b0612a858c74ff46093e3df7e0425e045a3",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "eb9e78f4917d597f66c61db5b7c83d08edbcbae9b4e67a0126d905befdf4abea",
+          "after": "bea9c6fbd250b3b8c861fae9aba04b0612a858c74ff46093e3df7e0425e045a3",
           "before": null
         }
       }
