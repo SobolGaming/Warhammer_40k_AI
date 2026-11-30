@@ -132,7 +132,77 @@ SCORN_THE_WITCH_BASE = "8b1c68e1a6ec6b359d0cf2baf26429e5a0f49c82"
 SCORN_THE_WITCH_SPEC_PATH = "docs/performance/policy-v3/scorn-the-witch-input-roles-v4.json"
 SCORN_THE_WITCH_REPORT_PATH = "docs/performance/current/scorn-the-witch-external-contract-v4.json"
 
+VESSELS_ENHANCEMENTS_BASE = "978b41c9c4789e2591a95c0219a4fc6d8bad338d"
+VESSELS_ENHANCEMENTS_SPEC_PATH = (
+    "docs/performance/policy-v3/vessels-enhancements-input-roles-v4.json"
+)
+VESSELS_ENHANCEMENTS_REPORT_PATH = (
+    "docs/performance/current/vessels-enhancements-external-contract-v4.json"
+)
+
 _SCOPES = (
+    ReviewedScope(
+        VESSELS_ENHANCEMENTS_BASE,
+        VESSELS_ENHANCEMENTS_SPEC_PATH,
+        "aa2053637e361ca15fd99f8a314df8fd6d18257802929020785605973af1e80a",
+        "e27ad0159ca107562e815805724bbc1d7b7a34c62d291e3036cb3ffb3637b099",
+        VESSELS_ENHANCEMENTS_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_vessels_enhancements_2026_09.py",
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/army_muster_consistency.py",
+                "src/warhammer40k_core/engine/catalog_any_phase_once_per_battle.py",
+                "src/warhammer40k_core/engine/catalog_charge_roll_modifiers.py",
+                "src/warhammer40k_core/engine/catalog_once_per_battle_support.py",
+                "src/warhammer40k_core/engine/destruction_reaction_conditions.py",
+                "src/warhammer40k_core/engine/enhancement_bearers.py",
+                "src/warhammer40k_core/engine/enhancement_effects.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/enhancements.py",
+                "src/warhammer40k_core/engine/fight_resolution.py",
+                "src/warhammer40k_core/engine/lifecycle_payload_consistency.py",
+                "src/warhammer40k_core/engine/movement_budget_modifiers.py",
+                "src/warhammer40k_core/engine/rule_frequency.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_vessels_enhancements_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/vessels-enhancements-v1.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "docs/performance/policy-v3/vessels-enhancements-input-roles-v4.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_vessels_enhancements.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         SCORN_THE_WITCH_BASE,
         SCORN_THE_WITCH_SPEC_PATH,

@@ -913,10 +913,17 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     current = json.loads((ROOT / inputs.MAP_PATH).read_bytes())["families"][inputs.FAMILY]
     exalted = scopes.registered_scope(scopes.EXALTED_FLAMER_BASE)
     scorn = scopes.registered_scope(scopes.SCORN_THE_WITCH_BASE)
+    vessels = scopes.registered_scope(scopes.VESSELS_ENHANCEMENTS_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": scorn.spec_path,
+        "role_specification": vessels.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=vessels.base)["base"] == vessels.base
+    assert vessels.harness == scorn.harness
+    assert vessels.required == scorn.required
+    assert "tools/generate_berzerkers_development_catalog.py" in vessels.treatment
+    assert provenance.registered_provenance_context(vessels.spec_path) is not None
+    assert provenance.registered_provenance_context(vessels.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=scorn.base)["base"] == scorn.base
     assert scorn.harness == exalted.harness
     assert scorn.required == exalted.required
@@ -1037,6 +1044,10 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
         raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),
         raw.replace(b"    scopes.BERZERKERS_BASE,\n", b"    scopes.BERZERKERS_BASE,\n" * 2),
         raw.replace(b"    scopes.EXALTED_FLAMER_BASE,\n", b"    scopes.EXALTED_FLAMER_BASE,\n" * 2),
+        raw.replace(
+            b"    scopes.VESSELS_ENHANCEMENTS_BASE,\n",
+            b"    scopes.VESSELS_ENHANCEMENTS_BASE,\n" * 2,
+        ),
         raw.replace(
             b"    scopes.SCORN_THE_WITCH_BASE,\n", b"    scopes.SCORN_THE_WITCH_BASE,\n" * 2
         ),

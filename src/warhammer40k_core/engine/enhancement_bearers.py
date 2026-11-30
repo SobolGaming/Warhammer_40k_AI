@@ -48,6 +48,16 @@ def runtime_assignment_for_current_bearer(
     return matches[0]
 
 
+def assigned_enhancement_bearer_model_ids(
+    army: ArmyDefinition, *, enhancement_id: str
+) -> tuple[str, ...]:
+    return tuple(
+        enhancement_bearer_model(army, assignment=assignment).model_instance_id
+        for assignment in army.enhancement_assignments
+        if assignment.enhancement_id == enhancement_id
+    )
+
+
 def enhancement_bearer_unit(
     army: ArmyDefinition, *, assignment: EnhancementAssignment
 ) -> UnitInstance:

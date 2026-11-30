@@ -42,6 +42,12 @@ SCORN_BASE = "8b1c68e1a6ec6b359d0cf2baf26429e5a0f49c82"
 SCORN_RECEIPT = "data/source_audits/ci64_provenance_v1/scorn-the-witch-v1.json"
 SCORN_RECEIPT_SHA256 = "e704913692fe8b93b31394178d7196b0cc01b20a264d89fa9257db2504fb4d9f"
 SCORN_OWNER = "tests/factions/world_eaters/unit/test_scorn_the_witch.py"
+VESSELS_ENHANCEMENTS_BASE = "978b41c9c4789e2591a95c0219a4fc6d8bad338d"
+VESSELS_ENHANCEMENTS_RECEIPT = "data/source_audits/ci64_provenance_v1/vessels-enhancements-v1.json"
+VESSELS_ENHANCEMENTS_RECEIPT_SHA256 = (
+    "4da3c77642eead20f35a6c1f7a171cfeefe9f6cb06f654a6365966d9b54a5bdb"
+)
+VESSELS_ENHANCEMENTS_OWNER = "tests/factions/world_eaters/unit/test_vessels_enhancements.py"
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -126,6 +132,24 @@ class FightStartAdmission:
     test_preimages: dict[str, dict[str, object]]
 
 
+def vessels_enhancements_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_vessels_enhancements_admission)
+
+
+def _validate_vessels_enhancements_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=VESSELS_ENHANCEMENTS_RECEIPT,
+        receipt_digest=VESSELS_ENHANCEMENTS_RECEIPT_SHA256,
+        name="Vessels Enhancements",
+        schema="finite-vessels-enhancements-v1",
+        base=VESSELS_ENHANCEMENTS_BASE,
+        owner=VESSELS_ENHANCEMENTS_OWNER,
+    )
+
+
 def scorn_the_witch_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -141,6 +165,7 @@ def _validate_scorn_the_witch_admission(root: Path) -> FightStartAdmission | Non
         schema="finite-scorn-the-witch-v1",
         base=SCORN_BASE,
         owner=SCORN_OWNER,
+        successor=vessels_enhancements_admission(root),
     )
 
 
@@ -279,7 +304,7 @@ def _load_admission(
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
     expected_keys = _Receipt.__required_keys__ - {"source_tools", "test_preimages"}
     expected_tests = {owner} if owner is not None else set()
-    if base in (CRAVEN_BASE, SCORN_BASE):
+    if base in (CRAVEN_BASE, SCORN_BASE, VESSELS_ENHANCEMENTS_BASE):
         expected_keys |= {"source_tools"}
     if base == SCORN_BASE:
         expected_keys |= {"test_preimages"}
@@ -320,7 +345,7 @@ def _load_admission(
         else:
             retained[relative] = previous
             sources[relative_source] = previous["sha256"]
-    if base in (CRAVEN_BASE, SCORN_BASE):
+    if base in (CRAVEN_BASE, SCORN_BASE, VESSELS_ENHANCEMENTS_BASE):
         tools = data.get("source_tools")
         if tools is None or tools.keys() != {CRAVEN_TOOL}:
             raise SystemExit(f"{name} source tool inventory drifted.")

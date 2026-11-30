@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/scorn-the-witch-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/vessels-enhancements-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -265,6 +265,114 @@
     }
   },
   "operations": {
+    "vessels-enhancement-restore": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "validate_mustered_army_consistency",
+        "restore_mustered_enhancement_keyword_grants",
+        "validate_config_state_payload_consistency"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/army_muster_consistency.py",
+        "src/warhammer40k_core/engine/enhancement_effects.py",
+        "src/warhammer40k_core/engine/lifecycle_payload_consistency.py"
+      ],
+      "sensitive": true
+    },
+    "vessels-blessings-query": {
+      "families": [
+        "fight",
+        "movement"
+      ],
+      "mandatory": true,
+      "owners": [
+        "_archslaughterer_grants",
+        "active_blessings_for_unit",
+        "_record_total_carnage_sources"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py"
+      ],
+      "sensitive": true
+    },
+    "vessels-enhancement-charge-modifier": {
+      "families": [
+        "movement"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_enhancement_charge_roll_modifiers",
+        "enhancement_charge_roll_modifier_binding"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_charge_roll_modifiers.py"
+      ],
+      "sensitive": true
+    },
+    "vessels-optional-ability-authority": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "CatalogAnyPhaseOncePerBattleRuntime._sources",
+        "_AnyPhaseSource.own_command",
+        "_AnyPhaseSource.subscription",
+        "_catalog_source_model_ids",
+        "_request_context_invalid_field",
+        "_rule_ir_from_request",
+        "_source_unavailable_reason",
+        "_supported_activation_clause",
+        "clause_is_own_command_once_per_battle_activation",
+        "clause_is_runtime_once_per_battle_activation",
+        "optional_destruction_reaction_active_effect_requirement_is_met",
+        "assigned_enhancement_bearer_model_ids",
+        "OptionalAbilityFrequencyUsage.__post_init__",
+        "_validated_frequency_parameters",
+        "optional_ability_frequency_usage"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_any_phase_once_per_battle.py",
+        "src/warhammer40k_core/engine/catalog_once_per_battle_support.py",
+        "src/warhammer40k_core/engine/destruction_reaction_conditions.py",
+        "src/warhammer40k_core/engine/enhancement_bearers.py",
+        "src/warhammer40k_core/engine/rule_frequency.py"
+      ],
+      "sensitive": false
+    },
+    "vessels-enhancement-source": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_catalog_record",
+        "_mobile_grant",
+        "runtime_contribution",
+        "archslaughterer_rule_ir",
+        "gateways_to_glory_charge_rule_ir",
+        "vessels_enhancement_definitions"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/enhancements.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_vessels_enhancements_2026_09.py"
+      ],
+      "sensitive": false
+    },
+    "vessels-enhancement-evidence": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "*"
+      ],
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/vessels-enhancements-v1.json",
+        "tests/factions/world_eaters/unit/test_vessels_enhancements.py"
+      ],
+      "sensitive": false
+    },
     "berzerkers-v995-angron-mode-and-activation-rerolls": {
       "paths": [
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/wrathful_presence.py"

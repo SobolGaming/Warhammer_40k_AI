@@ -670,6 +670,12 @@
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[ranged]": 0.687,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_real_kill_decline_or_retained_fight_and_single_cleanup[False]": 5.297,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_real_kill_decline_or_retained_fight_and_single_cleanup[True]": 5.075,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py::test_archslaughterer_activates_only_for_attached_unit_and_spends_army_use": 103.426,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py::test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_eternal": 67.33,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py::test_archslaughterer_total_carnage_survives_bearer_death_and_round_refresh": 43.773,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py::test_gateways_is_legal_on_source_princes_and_grants_native_mobile_and_charge[000002624]": 42.729,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py::test_gateways_is_legal_on_source_princes_and_grants_native_mobile_and_charge[000002757]": 30.224,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py::test_gateways_rejects_a_non_prince_and_archslaughterer_cannot_use_full_export": 0.017,
     "tests/factions/world_eaters/unit/test_world_eaters_army_rule.py::test_active_blessing_lookup_rejects_duplicate_active_effects": 0.403,
     "tests/factions/world_eaters/unit/test_world_eaters_army_rule.py::test_battle_round_start_context_requires_start_of_first_turn": 1.818,
     "tests/factions/world_eaters/unit/test_world_eaters_army_rule.py::test_battle_round_start_hook_dataclasses_reject_malformed_inputs": 0.35,
@@ -7010,18 +7016,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 756.809,
-      "10": 756.81,
-      "11": 756.81,
-      "12": 756.809,
-      "2": 756.81,
+      "1": 763.343,
+      "10": 763.344,
+      "11": 763.343,
+      "12": 763.343,
+      "2": 763.344,
       "3": 981.806,
-      "4": 756.81,
-      "5": 756.81,
-      "6": 756.809,
-      "7": 756.809,
-      "8": 756.809,
-      "9": 756.809
+      "4": 763.344,
+      "5": 763.344,
+      "6": 763.343,
+      "7": 763.344,
+      "8": 763.343,
+      "9": 763.343
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -7030,18 +7036,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 3027.237,
-      "10": 3027.24,
-      "11": 3027.239,
-      "12": 3027.238,
-      "2": 3027.239,
+      "1": 3053.374,
+      "10": 3053.374,
+      "11": 3053.374,
+      "12": 3053.374,
+      "2": 3053.376,
       "3": 2577.679,
-      "4": 3027.24,
-      "5": 3027.238,
-      "6": 3027.238,
-      "7": 3027.237,
-      "8": 3027.237,
-      "9": 3027.237
+      "4": 3053.375,
+      "5": 3053.375,
+      "6": 3053.374,
+      "7": 3053.375,
+      "8": 3053.374,
+      "9": 3053.374
     }
   },
   "files": {
@@ -7098,6 +7104,7 @@
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py": 3.658,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py": 42.364,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py": 13.251,
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py": 287.499,
     "tests/factions/world_eaters/unit/test_world_eaters_army_rule.py": 10.842,
     "tests/infrastructure/adapters/test_allocation_coherency.py": 0.135,
     "tests/infrastructure/adapters/test_allocation_coherency_tie_break.py": 52.422,
@@ -7618,24 +7625,25 @@
   "profiles": [
     {
       "junit_sha256": [
-        "7a7d13603693a02224978baa86ff646f09ba253b270ead69c23bda79a5b1c5a4"
+        "b623e81b7a17ff5771697074687b52fb708ef3a69d00908a9344cb55a84b4b75",
+        "7248f60dd069c9509ea501ed46ee446cb11483178eb34f4ffea0f815e2d54396"
       ],
-      "source": "Retained dispatch profile through 9c76b72915cd354b6114be23e2417bd268a77cf0 composed with fresh admitted Scorn and changed roster-menu observations from local Ubuntu CPython 3.14.5 on warhammer40k-core-v2:runtime-tree-sha256-v1:5e0761dc2a6947ae4d3155528363bb2f18d9f1dcfa08c9476cba2319032d61f7. Tests ran serially without coverage and also verified the retained Fractured Fronts mission test. Unchanged weights retain their prior provenance. The composed weights qualify dispatch only.",
-      "test_cases": 7007,
-      "test_files": 474
+      "source": "Retained dispatch weights from 368e461061c1c7c58e50573d761d5edf52d0ed97 and its verified predecessors plus the admitted Rage Eternal and Archslaughterer regression measured on Windows CPython 3.14.5 and warhammer40k-core-v2:runtime-tree-sha256-v1:982b13e3734846ff4e804d9ea83994285d9ddeddb8c75449e34746057a1aeb8b. The current measurements ran serially without coverage and qualify dispatch only.",
+      "test_cases": 7013,
+      "test_files": 475
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 3027.237,
+      "duration_seconds": 2595.433,
       "shard_id": 1,
-      "test_file_count": 49
+      "test_file_count": 50
     },
     {
-      "duration_seconds": 3027.239,
+      "duration_seconds": 3053.376,
       "shard_id": 2,
-      "test_file_count": 24
+      "test_file_count": 28
     },
     {
       "duration_seconds": 2577.679,
@@ -7643,49 +7651,49 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 3027.24,
+      "duration_seconds": 3053.375,
       "shard_id": 4,
-      "test_file_count": 45
+      "test_file_count": 46
     },
     {
-      "duration_seconds": 2569.297,
+      "duration_seconds": 3053.375,
       "shard_id": 5,
-      "test_file_count": 51
+      "test_file_count": 47
     },
     {
-      "duration_seconds": 3027.238,
+      "duration_seconds": 3053.374,
       "shard_id": 6,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3027.237,
+      "duration_seconds": 3053.375,
       "shard_id": 7,
-      "test_file_count": 45
+      "test_file_count": 51
     },
     {
-      "duration_seconds": 3027.237,
+      "duration_seconds": 3053.374,
       "shard_id": 8,
-      "test_file_count": 48
+      "test_file_count": 49
     },
     {
-      "duration_seconds": 3027.237,
+      "duration_seconds": 3053.374,
       "shard_id": 9,
       "test_file_count": 50
     },
     {
-      "duration_seconds": 3027.24,
+      "duration_seconds": 3053.374,
       "shard_id": 10,
-      "test_file_count": 112
+      "test_file_count": 102
     },
     {
-      "duration_seconds": 3027.239,
+      "duration_seconds": 3053.374,
       "shard_id": 11,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3027.238,
+      "duration_seconds": 3053.374,
       "shard_id": 12,
-      "test_file_count": 46
+      "test_file_count": 48
     }
   ],
   "step5g_partitions": {
@@ -7693,5 +7701,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 35419.358
+  "total_test_duration_seconds": 35706.857
 }

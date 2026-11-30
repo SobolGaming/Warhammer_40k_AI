@@ -1,0 +1,94 @@
+{
+  "schema": "finite-vessels-enhancements-v1",
+  "base": "978b41c9c4789e2591a95c0219a4fc6d8bad338d",
+  "base_manifest": {
+    "sha256": "b4e4c8872b2a8ff5cb1d5476f44daeb55c61fd1456b45573415ab7c6a070ef75",
+    "fingerprint": "fc11b8e237854b17f6a7cd11885bcee1667fe2d396786063e1d86eeb2d326f13"
+  },
+  "manifest": {
+    "sha256": "5e1340b1c533cd63d258e1466aa743f1c856b4bf6770e25dfe2c891044a3bdef",
+    "fingerprint": "982b13e3734846ff4e804d9ea83994285d9ddeddb8c75449e34746057a1aeb8b"
+  },
+  "sources": {
+    "warhammer40k_core/engine/army_muster_consistency.py": {
+      "byte_length": 15671,
+      "path": "warhammer40k_core/engine/army_muster_consistency.py",
+      "sha256": "bab34b07ce53ee2769f41385fefcca8e2671d13e8c6c1b5506460e0baca540fa"
+    },
+    "warhammer40k_core/engine/catalog_any_phase_once_per_battle.py": {
+      "byte_length": 22221,
+      "path": "warhammer40k_core/engine/catalog_any_phase_once_per_battle.py",
+      "sha256": "634282d3a1456c905db18376f185599d354c194f03113d5b71036684566839be"
+    },
+    "warhammer40k_core/engine/catalog_charge_roll_modifiers.py": {
+      "byte_length": 13483,
+      "path": "warhammer40k_core/engine/catalog_charge_roll_modifiers.py",
+      "sha256": "86a27a646a44f44d4a2119d67641d0fc2c3b32fba157d64dd91d9e4457cbe75c"
+    },
+    "warhammer40k_core/engine/catalog_once_per_battle_support.py": {
+      "byte_length": 4146,
+      "path": "warhammer40k_core/engine/catalog_once_per_battle_support.py",
+      "sha256": "b6f3361b79ac66e306f7680ff5120b4bfa817401045eaf5beeab9ea1a48f40e6"
+    },
+    "warhammer40k_core/engine/destruction_reaction_conditions.py": {
+      "byte_length": 7079,
+      "path": "warhammer40k_core/engine/destruction_reaction_conditions.py",
+      "sha256": "7c233009ae7a0c17bd4c1e70fd8d178d586fa8bb57e88f679c8746fc3585588e"
+    },
+    "warhammer40k_core/engine/enhancement_bearers.py": {
+      "byte_length": 4340,
+      "path": "warhammer40k_core/engine/enhancement_bearers.py",
+      "sha256": "1b3e1473e266864d0b59d3ff906a37bfb3745c1c8ed4923884e3debd7493be7e"
+    },
+    "warhammer40k_core/engine/enhancement_effects.py": {
+      "byte_length": 31518,
+      "path": "warhammer40k_core/engine/enhancement_effects.py",
+      "sha256": "eec6375fa971380343c49cc32d6870076905fe63fa6eb73e2fd490156dd4e730"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
+      "byte_length": 42438,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+      "sha256": "5795dd04505ec076b58b679f4670ea204f9c38e8fd38760335444058009f8092"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/enhancements.py": {
+      "byte_length": 891,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/enhancements.py",
+      "sha256": "abdc607b9e596f0f4deeff1e3aadfcb1db378c25eac1332657ede36e8068d99e"
+    },
+    "warhammer40k_core/engine/fight_resolution.py": {
+      "byte_length": 94995,
+      "path": "warhammer40k_core/engine/fight_resolution.py",
+      "sha256": "d73ee8e8111450396dcae03e46eeafea201edae19a7d1bb21465d36ee35076de"
+    },
+    "warhammer40k_core/engine/lifecycle_payload_consistency.py": {
+      "byte_length": 6345,
+      "path": "warhammer40k_core/engine/lifecycle_payload_consistency.py",
+      "sha256": "f2e3cf88dc5accb103d8f2aa244f68960034366af42e46dc31c533dbff505af6"
+    },
+    "warhammer40k_core/engine/movement_budget_modifiers.py": {
+      "byte_length": 12509,
+      "path": "warhammer40k_core/engine/movement_budget_modifiers.py",
+      "sha256": "fb673caf96e061b38fe8baf87be589ee21d51a54931d77455c053f877b61ea1c"
+    },
+    "warhammer40k_core/engine/rule_frequency.py": {
+      "byte_length": 17171,
+      "path": "warhammer40k_core/engine/rule_frequency.py",
+      "sha256": "6a26ac11e306cb47dd9b70fa5a40756cbf8b7c3732a6607a5da74498565e0648"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_vessels_enhancements_2026_09.py": null
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "dc472adcb3a33028718609f313b2fc47cff6063bd14bd63dbf460894cf60a3fe",
+      "after": "5e3b0438d1c0e0ba3bc25ac645403edb4cb71f79976f77a227af9c6c131a0743"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_vessels_enhancements.py": {
+      "mode": "100644",
+      "blob_sha1": "d36b09040a40bcaf07b7e0a297210c2003761b2d",
+      "sha256": "497f221cd5b7fe383481559cbf91a1cae1722f5082897e47ba8de4635594fb0b",
+      "bytes": 43737
+    }
+  }
+}

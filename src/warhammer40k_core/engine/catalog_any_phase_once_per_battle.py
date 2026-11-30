@@ -10,12 +10,14 @@ from warhammer40k_core.core.ruleset_descriptor import battle_phase_kind_from_tok
 from warhammer40k_core.engine.abilities import (
     AbilityCatalogIndex,
     AbilityCatalogRecord,
+    AbilitySourceKind,
     ability_record_is_active_generic_rule_ir,
 )
 from warhammer40k_core.engine.ability_presence import active_ability_model_ids_for_unit
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.catalog_once_per_battle_support import (
     clause_is_any_phase_start_once_per_battle_activation,
+    clause_is_own_command_once_per_battle_activation,
 )
 from warhammer40k_core.engine.catalog_rule_consumption import (
     CATALOG_IR_ONCE_PER_BATTLE_ABILITY_CONSUMER_ID,
@@ -25,6 +27,7 @@ from warhammer40k_core.engine.catalog_rule_consumption import (
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.events import (
     RuntimeContentEventContext,
@@ -91,13 +94,25 @@ class _AnyPhaseSource:
     def subscription_id(self) -> str:
         return f"{self.binding_id}:subscription"
 
+    @property
+    def own_command(self) -> bool:
+        return clause_is_own_command_once_per_battle_activation(self.clause)
+
     def subscription(self) -> RuntimeContentEventSubscription:
         return RuntimeContentEventSubscription(
             subscription_id=self.subscription_id,
             source_rule_id=self.rule_ir.source_id,
-            trigger_kind=TimingTriggerKind.START_PHASE,
+            trigger_kind=(
+                TimingTriggerKind.DURING_PHASE
+                if self.own_command
+                else TimingTriggerKind.START_PHASE
+            ),
             handler_id=self.handler_id,
-            filters=MappingProxyType({"player_id": self.player_id}),
+            filters=MappingProxyType(
+                {"player_id": self.player_id, "phase": "command"}
+                if self.own_command
+                else {"player_id": self.player_id}
+            ),
         )
 
 
@@ -173,21 +188,18 @@ class CatalogAnyPhaseOncePerBattleRuntime:
         sources: list[_AnyPhaseSource] = []
         for army in self.armies:
             index = self.ability_indexes_by_player_id[army.player_id]
-            for record in index.records_for(TimingTriggerKind.START_PHASE):
+            for record in (
+                *index.records_for(TimingTriggerKind.START_PHASE),
+                *index.records_for(TimingTriggerKind.DURING_PHASE),
+            ):
                 if not ability_record_is_active_generic_rule_ir(record):
                     continue
                 rule_ir = rule_ir_from_execution_payload(record.definition.replay_payload)
                 for clause in catalog_rule_clauses_from_record(record):
-                    if not clause_is_any_phase_start_once_per_battle_activation(clause):
+                    if not _supported_activation_clause(clause):
                         continue
                     for unit in army.units:
-                        model_ids = unit.own_model_ids()
-                        if not catalog_rule_record_source_matches_unit(
-                            record=record,
-                            unit=unit,
-                            current_model_instance_ids=model_ids,
-                        ):
-                            continue
+                        model_ids = _catalog_source_model_ids(record, army=army, unit=unit)
                         sources.extend(
                             _AnyPhaseSource(
                                 player_id=army.player_id,
@@ -204,6 +216,28 @@ class CatalogAnyPhaseOncePerBattleRuntime:
                             for model_id in model_ids
                         )
         return tuple(sorted(sources, key=lambda source: source.binding_id))
+
+
+def _supported_activation_clause(clause: RuleClause) -> bool:
+    return clause_is_any_phase_start_once_per_battle_activation(
+        clause
+    ) or clause_is_own_command_once_per_battle_activation(clause)
+
+
+def _catalog_source_model_ids(
+    record: AbilityCatalogRecord, *, army: ArmyDefinition, unit: UnitInstance
+) -> tuple[str, ...]:
+    own_ids = unit.own_model_ids()
+    if record.source_kind is AbilitySourceKind.ENHANCEMENT:
+        assigned_ids = assigned_enhancement_bearer_model_ids(
+            army, enhancement_id=record.definition.ability_id
+        )
+        return tuple(model_id for model_id in own_ids if model_id in assigned_ids)
+    if catalog_rule_record_source_matches_unit(
+        record=record, unit=unit, current_model_instance_ids=own_ids
+    ):
+        return own_ids
+    return ()
 
 
 def invalid_any_phase_once_per_battle_status(
@@ -414,6 +448,12 @@ def _request_context_invalid_field(
     rule_ir = _rule_ir_from_request(payload)
     if payload.get("rule_ir_hash") != rule_ir.ir_hash():
         return "rule_ir_hash"
+    if clause_is_own_command_once_per_battle_activation(rule_ir.clauses[0]) and (
+        state.current_battle_phase is None
+        or state.current_battle_phase.value != "command"
+        or state.active_player_id != request.actor_id
+    ):
+        return "active_player_id"
     source_unit_id = _payload_string(payload, "source_unit_instance_id")
     model_id = _payload_string(payload, "source_model_instance_id")
     source_unit = next(
@@ -444,9 +484,7 @@ def _rule_ir_from_request(payload: dict[str, JsonValue]) -> RuleIR:
     if not isinstance(raw, dict):
         raise GameLifecycleError("Catalog any-phase request requires RuleIR payload.")
     rule_ir = RuleIR.from_payload(cast(RuleIRPayload, raw))
-    if len(rule_ir.clauses) != 1 or not clause_is_any_phase_start_once_per_battle_activation(
-        rule_ir.clauses[0]
-    ):
+    if len(rule_ir.clauses) != 1 or not _supported_activation_clause(rule_ir.clauses[0]):
         raise GameLifecycleError("Catalog any-phase request RuleIR shape drifted.")
     return rule_ir
 
@@ -458,6 +496,8 @@ def _source_unavailable_reason(
         raise GameLifecycleError("Catalog any-phase event requires context.")
     if context.event.phase is None:
         raise GameLifecycleError("Catalog any-phase event requires a phase.")
+    if source.own_command and context.event.active_player_id != source.player_id:
+        return "inactive_owner"
     if source.model_instance_id not in _current_source_model_ids(
         state=context.state, source=source
     ):

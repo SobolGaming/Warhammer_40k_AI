@@ -3,13 +3,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import cast
 
-from warhammer40k_core.core.army_catalog import ArmyCatalog
-from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
 from warhammer40k_core.core.random_profile_values import RandomProfileValue
 from warhammer40k_core.engine.army_mustering import (
     ArmyDefinition,
     ArmyMusteringError,
-    ArmyMusterRequest,
     muster_army,
 )
 from warhammer40k_core.engine.catalog_materialization_integrity import (
@@ -21,7 +18,7 @@ from warhammer40k_core.engine.empty_dedicated_transport_destruction import (
     authenticated_empty_dedicated_transport_casualty_model_ids,
 )
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
-from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStage, SetupStep
 from warhammer40k_core.engine.starting_attached_units import (
     StartingAttachedUnitRecord,
@@ -38,9 +35,7 @@ from warhammer40k_core.engine.unit_split_runtime import authenticated_split_armi
 def validate_mustered_army_consistency(
     *,
     state: GameState,
-    catalog: ArmyCatalog,
-    muster_requests: tuple[ArmyMusterRequest, ...],
-    model_geometries: tuple[ModelGeometryCatalogRecord, ...] | None,
+    config: GameConfig,
     event_records: tuple[EventRecord, ...],
     decision_records: tuple[DecisionRecord, ...],
 ) -> None:
@@ -51,11 +46,11 @@ def validate_mustered_army_consistency(
             sorted(
                 (
                     muster_army(
-                        catalog=catalog,
+                        catalog=config.army_catalog,
                         request=request,
-                        model_geometries=model_geometries,
+                        model_geometries=config.model_geometries,
                     )
-                    for request in muster_requests
+                    for request in config.army_muster_requests
                 ),
                 key=lambda army: army.player_id,
             )
@@ -72,6 +67,14 @@ def validate_mustered_army_consistency(
             armies=expected_armies,
             event_records=event_records,
         )
+    if _state_requires_mustered_armies(state):
+        from warhammer40k_core.engine.enhancement_effects import (
+            restore_mustered_enhancement_keyword_grants,
+        )
+
+        expected_armies = restore_mustered_enhancement_keyword_grants(
+            state=state, config=config, armies=expected_armies, event_records=event_records
+        )
     _validate_starting_attached_mappings_against_muster(
         state=state,
         expected_armies=expected_armies,
@@ -79,7 +82,7 @@ def validate_mustered_army_consistency(
     materialized_model_payloads_by_unit_id = (
         authenticated_catalog_materialized_model_payloads_by_unit_id(
             game_id=state.game_id,
-            catalog=catalog,
+            catalog=config.army_catalog,
             expected_armies=expected_armies,
             event_records=event_records,
             decision_records=decision_records,

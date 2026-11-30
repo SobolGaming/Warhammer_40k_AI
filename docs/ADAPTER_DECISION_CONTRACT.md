@@ -3420,8 +3420,9 @@ Required Phase 17G Fight-start faction-rule tests:
 
 Generic catalog RuleIR may emit the finite decision type
 `select_catalog_any_phase_once_per_battle_ability` immediately after a
-`START_PHASE` runtime event and before that phase's normal body opens. Each public
-pending request is source-model scoped and contains `submission_kind`, consumer ID,
+`START_PHASE` runtime event before that phase's normal body opens, or during the
+own Command abilities step after the Core CP and Battle-shock steps. Each public
+pending request identifies the source model and contains `submission_kind`, consumer ID,
 game ID, battle round, phase, active player ID, actor/player ID, catalog record and
 ability IDs, stable source rule ID, RuleIR hash and payload, clause ID, source unit
 and model IDs, deterministic battle usage key, runtime event ID, and the two emitted
@@ -3435,8 +3436,11 @@ the once-per-battle ledger. Accepted use executes the scoped RuleIR through the
 generic executor, records the frequency consumption, and persists only the emitted
 effects for their IR duration. Accepted decline records no frequency use or effect.
 Daemon Prince of Chaos `Unholy Vigour` uses this surface at the start of any phase to
-set the source model's invulnerable save to 3+ until that phase ends. Adapters must
-not consume the usage key or alter a save characteristic locally.
+set the source model's invulnerable save to 3+ until that phase ends.
+Archslaughterer uses the own Command window and scopes the use key to the army.
+Its accepted result grants all Blessings of Khorne to the bearer's rules unit
+until the start of the owner's next turn. The engine owns the frequency ledger
+and effect application.
 
 These requests and their current decision/event records are public table
 information and therefore appear in both viewer-scoped projections. Any future

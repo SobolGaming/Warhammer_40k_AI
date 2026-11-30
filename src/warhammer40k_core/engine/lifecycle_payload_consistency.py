@@ -69,9 +69,7 @@ def validate_config_state_payload_consistency(
         raise GameLifecycleError("Lifecycle state battle phase sequence does not match config.")
     validate_mustered_army_consistency(
         state=state,
-        catalog=config.army_catalog,
-        muster_requests=config.army_muster_requests,
-        model_geometries=config.model_geometries,
+        config=config,
         event_records=event_records,
         decision_records=decision_records,
     )

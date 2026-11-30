@@ -86,6 +86,7 @@ from warhammer40k_core.engine.fight_movement_witness import (
     validate_fight_witness_shape,
 )
 from warhammer40k_core.engine.fight_on_death import model_has_fight_action_authority
+from warhammer40k_core.engine.movement_budget_modifiers import rule_move_distance_maxima
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
     MovementProposalRequest,
@@ -1221,7 +1222,16 @@ def fight_movement_maximum_distance_inches(
                 payload.get("consolidate_distance_inches"),
             )
         maximum_distance = max(maximum_distance, effect_distance)
-    return maximum_distance
+    return max(
+        (
+            maximum_distance,
+            *rule_move_distance_maxima(
+                state=state,
+                unit_instance_id=requested_unit_id,
+                move_kind=resolved_kind.value,
+            ),
+        )
+    )
 
 
 def melee_target_unit_ids(

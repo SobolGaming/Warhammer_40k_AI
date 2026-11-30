@@ -312,6 +312,26 @@ def move_distance_modifiers(
             effect_kind=RuleEffectKind.MODIFY_MOVE_DISTANCE,
         )
         if effect.persisting_effect.effect_id not in ignored_ids
+        and effect.parameters.get("operation") != "set_maximum"
+    )
+
+
+def rule_move_distance_maxima(
+    *, state: GameState, unit_instance_id: str, move_kind: str
+) -> tuple[float, ...]:
+    from warhammer40k_core.engine.generic_rule_attack_hooks import (
+        generic_rule_matching_unit_effects,
+    )
+
+    return tuple(
+        _required_numeric_parameter(effect.parameters, key="distance_inches")
+        for effect in generic_rule_matching_unit_effects(
+            state=state,
+            unit_instance_id=unit_instance_id,
+            effect_kind=RuleEffectKind.MODIFY_MOVE_DISTANCE,
+        )
+        if effect.parameters.get("operation") == "set_maximum"
+        and effect.parameters.get("move_kind") == move_kind
     )
 
 

@@ -27,6 +27,7 @@ def clause_is_runtime_once_per_battle_activation(clause: RuleClause) -> bool:
     return (
         clause_is_fight_start_once_per_battle_activation(clause)
         or clause_is_any_phase_start_once_per_battle_activation(clause)
+        or clause_is_own_command_once_per_battle_activation(clause)
         or clause_is_pre_normal_move_once_per_battle_activation(clause)
     )
 
@@ -79,6 +80,22 @@ def clause_is_pre_normal_move_once_per_battle_activation(clause: RuleClause) -> 
 
 def clause_is_any_phase_start_once_per_battle_activation(clause: RuleClause) -> bool:
     return _clause_is_phase_start_once_per_battle_activation(clause, phase="any")
+
+
+def clause_is_own_command_once_per_battle_activation(clause: RuleClause) -> bool:
+    condition = optional_ability_frequency_condition(clause)
+    return (
+        clause.is_supported
+        and bool(clause.effects)
+        and condition is not None
+        and parameter_payload(condition.parameters).get("usage_subject") == "army"
+        and clause.trigger is not None
+        and clause.trigger.kind is RuleTriggerKind.TIMING_WINDOW
+        and parameter_payload(clause.trigger.parameters)
+        == {"phase": "command", "edge": "during", "owner": "self", "optional": True}
+        and clause.target is not None
+        and clause.target.kind is RuleTargetKind.THIS_UNIT
+    )
 
 
 def clause_is_fight_start_once_per_battle_activation(clause: RuleClause) -> bool:

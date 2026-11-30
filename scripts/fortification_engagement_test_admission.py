@@ -844,6 +844,7 @@ def fortification_test_addition(
         primary_choice_source_runtime_admission,
         punish_the_craven_admission,
         scorn_the_witch_admission,
+        vessels_enhancements_admission,
         viewer_marker_runtime_admission,
     )
 
@@ -914,6 +915,14 @@ def fortification_test_addition(
             live_manifest = scorn.manifest_sha256
             live_fingerprint = scorn.fingerprint
             raw += b"\0" + scorn.raw
+        vessels = vessels_enhancements_admission(root)
+        if vessels is not None:
+            if scorn is None or successor_tests.keys() & vessels.tests.keys():
+                raise SystemExit("Vessels Enhancements require the exact Scorn predecessor.")
+            successor_tests.update(vessels.tests)
+            live_manifest = vessels.manifest_sha256
+            live_fingerprint = vessels.fingerprint
+            raw += b"\0" + vessels.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
