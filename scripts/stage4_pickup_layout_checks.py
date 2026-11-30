@@ -6,12 +6,14 @@ import json
 import sys
 from dataclasses import replace
 from hashlib import sha256
+from os import environ
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from scripts import stage4_matched_scoring as matched
+from scripts import stage4_pickup_preflight as preflight
 from scripts import stage4_pickup_protocol as protocol
 from scripts.stage4_native_admission_checks import _noncandidate_inputs
 from warhammer40k_core.core.missions import (
@@ -139,8 +141,16 @@ def _setup() -> MissionSetup:
     )
 
 
-def test_registered_linked_movement_and_replay(registered_control) -> None:
-    original, row, game, seed = _noncandidate_inputs()
+def _excluded_control_worker(*args) -> None:
+    # The spawned worker has its own source caches and registry.
+    pickup.REGISTRY = Path(environ["STAGE4_EXCLUDED_CONTROL_REGISTRY"])
+    preflight._native_attempt(*args)
+
+
+def test_registered_linked_movement_and_replay(
+    registered_control, tmp_path: Path, monkeypatch
+) -> None:
+    original, _, _, _ = _noncandidate_inputs()
     setup = _setup()
     profile = runtime_ruleset_descriptor_for_mission_setup(setup, rules_overlay_ids=())
     assert profile.descriptor_version == pickup.LINKED_RULESET_PROFILE
@@ -168,31 +178,58 @@ def test_registered_linked_movement_and_replay(registered_control) -> None:
                 setup, objective_terrain_areas=setup.objective_terrain_areas[:-1]
             ),
         )
-    checkpoint, forks, receipt = matched.native.admit_seed(
-        config, row, game, matched.CAPS, seed, matched.native.payload_digest(config.to_payload())
-    )
-    assert receipt["status"] == "eligible", receipt
-    assert checkpoint is not None
-    assert tuple(forks) == ("hold", "screen")
-    assert receipt["arms"]["screen"]["witness_sha256"]
     (release,) = pickup.load_pickup_releases()
-    commitments = {
-        "checkpoint": checkpoint["content_hash"],
-        "decision_prefix": checkpoint["decision_records_hash"],
-        "event_prefix": checkpoint["event_log_hash"],
-    }
-    protocol._verify_private_origin(
-        checkpoint, release=release, source=release.records[0], seed=seed, commitments=commitments
+    source = release.records[0]
+    recipe = _native_recipe(source)
+    private = tmp_path / "operator"
+    private.mkdir()
+    seed, other_seed = protocol.SEEDS
+    monkeypatch.setenv("STAGE4_EXCLUDED_CONTROL_REGISTRY", str(pickup.REGISTRY))
+    monkeypatch.setattr(preflight, "_native_attempt", _excluded_control_worker)
+    attempt = preflight._run_seed(
+        release,
+        source,
+        recipe,
+        seed,
+        {**matched.CAPS, "wall_seconds_per_seed": 180},
+        private,
     )
-    other_seed = protocol.SEEDS[0]
+    assert attempt["status"] == "eligible", attempt
+    assert attempt["origin"] == "empty"
+    commitments = attempt["commitments"]
+    assert commitments is not None
+    paths = list(private.iterdir())
+    assert [path.name for path in paths] == [f"{commitments['checkpoint']}.json"]
+    assert set(attempt) == {"seed", "status", "origin", "commitments", "reason"}
+    checkpoint = json.loads(paths[0].read_bytes())
+    protocol._verify_private_origin(
+        checkpoint, release=release, source=source, seed=seed, commitments=commitments
+    )
     with pytest.raises(protocol.frozen.bench.BenchmarkGap, match="private native startup seed"):
         protocol._verify_private_origin(
-            checkpoint,
-            release=release,
-            source=release.records[0],
-            seed=other_seed,
-            commitments=commitments,
+            checkpoint, release=release, source=source, seed=other_seed, commitments=commitments
         )
+
+
+def _native_recipe(source: pickup.PickupLayout) -> dict:
+    _, row, game, _ = _noncandidate_inputs()
+    row.pop("a2_screen")
+    row.update(
+        family=source.layout.battlefield_layout_id,
+        attacker_player_id=matched.native.bench.A,
+        primary_mission_choices=[],
+        screen_filter={"direction": [0, -1], "route_cosine_min": 0.999, "native_probe_cap": 2},
+    )
+    return {
+        "schema": preflight.RECIPE,
+        "record_id": source.record_id,
+        "row": row,
+        "game": game,
+        "config_sha256": {
+            seed: _digest(matched.native.make_config(row, game, seed, _setup()).to_payload())
+            for seed in protocol.SEEDS
+        },
+    }
 
 
 def test_whole_board_clone_and_stock_parts() -> None:
@@ -474,11 +511,10 @@ def test_unclassified_or_integrity_failure_blocks_lock(synthetic_intake, status,
         _validate(release, plan, receipt, private)
 
 
-def test_ordinary_ineligibility_returns_shortfall(synthetic_intake) -> None:
+@pytest.mark.parametrize("reason", ["native_path_rejected", "screen_filter_empty"])
+def test_ordinary_ineligibility_returns_shortfall(synthetic_intake, reason) -> None:
     release, plan, receipt, private = synthetic_intake
-    receipt["records"][0]["attempts"][0].update(
-        status="ineligible", reason="native_path_rejected", origin=None
-    )
+    receipt["records"][0]["attempts"][0].update(status="ineligible", reason=reason, origin=None)
     result = _validate(release, plan, receipt, private)
     assert result["status"] == "intake_shortfall"
     assert result["paired_blocks"] == result["continuations"] == 0
@@ -577,3 +613,365 @@ def test_intake_cli_keeps_private_origins_out_of_output(
     assert json.loads(output)["status"] == "locked"
     assert "private_rng_seed" not in output
     assert not any(digest in output for digest in private)
+
+
+@pytest.mark.parametrize(
+    "drift",
+    [
+        None,
+        "recipe",
+        "challenger",
+        "response-rules",
+        "runner",
+        "config",
+        "probe-cap",
+        "tactical",
+        "other-fixed",
+    ],
+)
+def test_preflight_hashes_actual_frozen_inputs(
+    registered_control, tmp_path: Path, monkeypatch, drift
+) -> None:
+    (release,) = pickup.load_pickup_releases()
+    (source,) = release.records
+    recipe_dir = tmp_path / "recipes"
+    recipe_dir.mkdir()
+    private = tmp_path / "operator"
+    private.mkdir()
+
+    def write(path: Path, value: object) -> tuple[Path, str]:
+        raw = _payload(value)
+        path.write_bytes(raw)
+        return path, sha256(raw).hexdigest()
+
+    challenger, challenger_sha = write(tmp_path / "challenger", {"control": "challenger"})
+    history, history_sha = write(tmp_path / "history", _HISTORY)
+    rules, rules_sha = write(tmp_path / "responses", {"control": "response rules"})
+    recipe = _native_recipe(source)
+    if drift == "config":
+        recipe["config_sha256"][protocol.SEEDS[1]] = "1" * 64
+    if drift == "probe-cap":
+        recipe["row"]["screen_filter"]["native_probe_cap"] = 3
+    elif drift in {"tactical", "other-fixed"}:
+        recipe["game"]["fixed_secondaries"] = (
+            "tactical" if drift == "tactical" else "fixed:assassination:cleanse"
+        )
+    if drift in {"probe-cap", "tactical", "other-fixed"}:
+        monkeypatch.setattr(preflight, "_config", lambda *args: pytest.fail("Native setup started"))
+        monkeypatch.setattr(
+            preflight, "_run_seed", lambda *args: pytest.fail("Seed worker launched")
+        )
+    recipe_path, recipe_sha = write(recipe_dir / f"{source.record_id}.json", recipe)
+    plan, plan_sha = write(
+        tmp_path / "plan",
+        {
+            **_plan(release, [{**_recipe(source), "recipe_sha256": recipe_sha}]),
+            "challenger_sha256": challenger_sha,
+            "historical_sha256": history_sha,
+        },
+    )
+    freeze, freeze_sha = write(
+        tmp_path / "freeze",
+        {
+            "schema": preflight.FREEZE,
+            "plan_sha256": plan_sha,
+            "engine_build_id": preflight.current_engine_build_id(),
+            "uv_lock_sha256": preflight._hash(preflight.ROOT / "uv.lock"),
+            "runner_sha256": "1" * 64 if drift == "runner" else preflight._runner_digest(),
+            "response_rules_sha256": rules_sha,
+            "seeds": protocol.SEEDS,
+            "responses": protocol.RESPONSES,
+            "horizon": protocol.HORIZON,
+            "caps": {
+                **matched.CAPS,
+                "wall_seconds_per_seed": 180,
+            },
+        },
+    )
+
+    def run():
+        return preflight.preflight(
+            release,
+            freeze_path=freeze,
+            freeze_sha256=freeze_sha,
+            plan_path=plan,
+            plan_sha256=plan_sha,
+            historical=history,
+            historical_sha256=history_sha,
+            challenger=challenger,
+            response_rules=rules,
+            recipes=recipe_dir,
+            private_origins=private,
+        )
+
+    if drift is None:
+        receipt, lock = run()
+        assert lock["status"] == "intake_shortfall"
+        assert lock["quarantined"] == [source.record_id]
+        assert all(
+            attempt["reason"] == "static_overlap" for attempt in receipt["records"][0]["attempts"]
+        )
+    elif drift in {"probe-cap", "tactical", "other-fixed"}:
+        message = (
+            "Frozen Screen probe cap must be one or two"
+            if drift == "probe-cap"
+            else "Frozen Secondaries must use fixed:assassination:bring_it_down"
+        )
+        with pytest.raises(protocol.frozen.bench.BenchmarkGap, match=message):
+            run()
+    else:
+        target = {"recipe": recipe_path, "challenger": challenger, "response-rules": rules}.get(
+            drift
+        )
+        if target is not None:
+            target.write_bytes(target.read_bytes() + b" ")
+        with pytest.raises(
+            protocol.frozen.bench.BenchmarkGap,
+            match=r"drifted|differs from the frozen recipe configuration",
+        ):
+            run()
+    assert not list(private.iterdir())
+
+
+@pytest.mark.parametrize(
+    ("reason", "diagnostics", "expected"),
+    [
+        ("origin_type_ineligible", {}, "origin_type_ineligible"),
+        ("prefix_submission_cap", {}, "prefix_submission_cap"),
+        ("screen_filter_empty", {}, "screen_filter_empty"),
+        (
+            "prefix_submission_rejected",
+            {"rejection_kind": "movement_proposal_invalid", "rejection_code": "terrain_collision"},
+            "native_path_rejected",
+        ),
+        (
+            "prefix_submission_rejected",
+            {"rejection_kind": "movement_proposal_invalid", "rejection_code": "group_mismatch"},
+            None,
+        ),
+        ("immediate_submission_rejected", {}, None),
+        ("GameLifecycleError", {}, None),
+    ],
+)
+def test_native_dispositions_allow_only_ordinary_reason_codes(
+    reason, diagnostics, expected
+) -> None:
+    proof = {"status": "ineligible", "reason": reason, "diagnostics": diagnostics}
+    if expected is None:
+        with pytest.raises(protocol.frozen.bench.BenchmarkGap, match="Unexpected native"):
+            preflight._disposition(proof)
+    else:
+        assert preflight._disposition(proof) == {
+            "status": "ineligible",
+            "origin": None,
+            "reason": expected,
+        }
+
+
+@pytest.mark.parametrize(
+    ("direction", "reason", "expected_probes"),
+    [
+        ([1, 0], "native_path_rejected", ["a-first", "b-second"]),
+        ([-1, 0], "screen_filter_empty", []),
+    ],
+)
+def test_generated_screen_probes_only_the_bounded_filtered_paths(
+    monkeypatch, direction, reason, expected_probes
+) -> None:
+    native = matched.native
+    moves = {
+        key: (
+            None,
+            {
+                "witness": {
+                    "model_paths": [
+                        {"poses": [native.Pose.at(x, 0).to_payload() for x in (0, distance)]}
+                    ]
+                }
+            },
+        )
+        for key, distance in (("a-first", 1), ("b-second", 2), ("c-legal-third", 3))
+    }
+    probes = []
+
+    def trial(session, context, raw, key):
+        assert raw is moves
+        probes.append(key)
+        return None if key == "c-legal-third" else "terrain_collision"
+
+    monkeypatch.setattr(native.bench, "raw_moves", lambda context: moves)
+    monkeypatch.setattr(native.bench, "trial", trial)
+    screen_filter = {"direction": direction, "route_cosine_min": 0.999, "native_probe_cap": 2}
+    with pytest.raises(native.intake.IntakeGap, match=reason):
+        native._generated_screen(None, None, screen_filter)
+    assert probes == expected_probes
+
+
+@pytest.mark.parametrize(
+    ("controller", "positive_roles", "eligible"),
+    [
+        pytest.param("player-b", ("B",), True, id="b-held"),
+        ("player-a", ("E",), True),
+        ("player-a", ("S",), False),
+        ("player-a", ("E", "B"), True),
+        ("player-a", ("S", "B"), False),
+        (None, (), True),
+    ],
+)
+def test_origin_requires_the_exact_contributors_for_each_stratum(
+    monkeypatch, controller, positive_roles, eligible
+) -> None:
+    native = matched.native
+    units = {"S": native.S, "E": native.E, "B": native.B}
+    positive_units = {units[role] for role in positive_roles}
+    oc = {
+        native.bench.A: 2 * sum(role in positive_roles for role in ("S", "E")),
+        native.bench.B: 2 * ("B" in positive_roles),
+    }
+    stratum = native.intake.classify_origin(oc, controller)
+    deployments = [[10.0, 40.0], [15.0, 40.0], [10.0, 20.0]]
+    models = {
+        unit: {
+            "state": "placed",
+            "model_instance_id": unit,
+            "rules_unit_instance_id": unit,
+            "pose": {
+                "position": {"x_inches": x, "y_inches": y, "z_inches": 0.0},
+                "facing_degrees": 180.0 if unit == native.B else 0.0,
+            },
+        }
+        for unit, (x, y) in zip(units.values(), deployments, strict=True)
+    }
+    context = SimpleNamespace(
+        observation={
+            "battlefield_view": {"authoritative": {"models_by_id": models}},
+            "model_display_by_id": {
+                unit: {
+                    "current_characteristics": {"OC": {"redaction": {"hidden": False}, "final": 2}}
+                }
+                for unit in units.values()
+            },
+        }
+    )
+    monkeypatch.setattr(
+        native.intake,
+        "origin_type",
+        lambda *args: {"controller": controller, "type": stratum, "visible_contact_oc": oc},
+    )
+    monkeypatch.setattr(
+        native, "_linked_objectives", lambda _: [SimpleNamespace(objective_id="control-target")]
+    )
+    monkeypatch.setattr(
+        native, "_model_geometry", lambda entity, _: entity["rules_unit_instance_id"]
+    )
+    monkeypatch.setattr(
+        native,
+        "measure_model_to_objective",
+        lambda *, model, objective: SimpleNamespace(within_control_range=model in positive_units),
+    )
+    row = {
+        "target_objective_id": "control-target",
+        "proposed_origin": stratum,
+        "expected_a2_controller": controller,
+        "expected_a2_contact_oc_a_b": list(oc.values()),
+        "deployment_s_e_b": deployments,
+        "a1_ally": None,
+        "b1_opponent": None,
+    }
+    if eligible:
+        proof = native._verify_origin(None, context, row)
+        assert proof["type"] == stratum
+        assert {unit for unit, _, _ in proof["positive_contacts"]} == positive_units
+    else:
+        with pytest.raises(native.intake.IntakeGap, match="wrong_origin_contributors"):
+            native._verify_origin(None, context, row)
+
+
+def test_reached_private_origin_survives_ordinary_ineligibility(
+    registered_control, tmp_path: Path, monkeypatch
+) -> None:
+    (release,) = pickup.load_pickup_releases()
+    (source,) = release.records
+    seed = protocol.SEEDS[0]
+    private = tmp_path / "operator"
+    private.mkdir()
+    scratch = private / "scratch"
+    scratch.mkdir()
+    checkpoint = {
+        "content_hash": "1" * 64,
+        "decision_records_hash": "2" * 64,
+        "event_log_hash": "3" * 64,
+        "private_control_payload": "sealed",
+    }
+
+    def admit(*args, on_origin, strict_errors):
+        assert strict_errors
+        on_origin(checkpoint)
+        return (
+            None,
+            {},
+            {
+                "status": "ineligible",
+                "reason": "wrong_origin_contributors",
+                "diagnostics": {},
+            },
+        )
+
+    monkeypatch.setattr(preflight, "_config", lambda *args: None)
+    monkeypatch.setattr(matched.native, "admit_seed", admit)
+    recipe = {"row": {}, "game": {}, "config_sha256": {seed: "4" * 64}}
+    preflight._native_attempt(release.pack_id, source, recipe, seed, {}, scratch)
+    assert preflight._read_json(scratch / "disposition.json") == {
+        "status": "ineligible",
+        "reason": "wrong_origin_contributors",
+        "origin": None,
+    }
+    assert preflight._retain_origin(scratch, private) == {
+        "checkpoint": "1" * 64,
+        "decision_prefix": "2" * 64,
+        "event_prefix": "3" * 64,
+    }
+    assert preflight._read_json(private / ("1" * 64 + ".json")) == checkpoint
+
+
+def test_wall_capped_worker_retains_published_origin(
+    registered_control, tmp_path: Path, monkeypatch
+) -> None:
+    (release,) = pickup.load_pickup_releases()
+    (source,) = release.records
+    checkpoint = {
+        "content_hash": "1" * 64,
+        "decision_records_hash": "2" * 64,
+        "event_log_hash": "3" * 64,
+    }
+    killed = []
+
+    def process(*, target, args):
+        return SimpleNamespace(
+            start=lambda: preflight._write_origin(checkpoint, args[-1] / "checkpoint.json"),
+            join=lambda timeout=None: None,
+            exitcode=None,
+            is_alive=lambda: True,
+            kill=lambda: killed.append(True),
+            close=lambda: None,
+        )
+
+    monkeypatch.setattr(preflight, "get_context", lambda _: SimpleNamespace(Process=process))
+    seed = protocol.SEEDS[1]
+    assert preflight._run_seed(
+        release, source, {}, seed, {"wall_seconds_per_seed": 1}, tmp_path
+    ) == {
+        "seed": seed,
+        "status": "ineligible",
+        "origin": None,
+        "reason": "seed_wall_cap",
+        "commitments": {
+            "checkpoint": "1" * 64,
+            "decision_prefix": "2" * 64,
+            "event_prefix": "3" * 64,
+        },
+    }
+    assert killed == [True]
+    assert [path.name for path in tmp_path.glob("*.json") if path.name.startswith("111")] == [
+        "1" * 64 + ".json"
+    ]

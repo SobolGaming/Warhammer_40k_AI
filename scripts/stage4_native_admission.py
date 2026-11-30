@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import replace
 from typing import cast
 
@@ -20,6 +21,7 @@ from warhammer40k_core.adapters.setup_smoke import (
 )
 from warhammer40k_core.ai.finite_candidates import FiniteCandidateSet
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext, PolicyAction, payload_digest
+from warhammer40k_core.core.mission_matrix import PICKUP_LAYOUT_PACK_PREFIX
 from warhammer40k_core.core.ruleset_descriptor import MovementMode
 from warhammer40k_core.engine.army_mustering import ArmyMusteringError, muster_army
 from warhammer40k_core.engine.decision_record import DecisionRecord
@@ -29,6 +31,9 @@ from warhammer40k_core.engine.mission_decisions import (
     START_MISSION_ACTION_DECISION_TYPE,
 )
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.mission_state_validation import (
+    runtime_ruleset_descriptor_for_mission_setup,
+)
 from warhammer40k_core.engine.movement_proposals import (
     MovementProposalPayload,
     MovementProposalRequest,
@@ -45,7 +50,11 @@ from warhammer40k_core.engine.primary_mission_choices import (
 )
 from warhammer40k_core.engine.setup_flow import SECONDARY_MISSION_DECISION_TYPE
 from warhammer40k_core.engine.stratagems_model import STRATAGEM_WINDOW_DECLINED_EVENT_TYPE
-from warhammer40k_core.geometry.pathing import PathFailureReason, PathWitness
+from warhammer40k_core.geometry.pathing import (
+    PathFailureReason,
+    PathWitness,
+    TerrainEndpointViolationCode,
+)
 from warhammer40k_core.geometry.pose import Pose
 
 Row = bench.Row
@@ -54,8 +63,24 @@ S, E, B = "army-alpha:screen", "army-alpha:ally", "army-beta:opponent"
 UNITS = (S, E, B)
 A2 = (2, bench.A, "movement")
 CHILD = "submit_movement_proposal"
+MAX_SCREEN_PROBES = 2
 PROGRESS_STATUSES = {LifecycleStatusKind.ADVANCED, LifecycleStatusKind.WAITING_FOR_DECISION}
 PATH_REJECTION_CODES = frozenset(reason.value for reason in PathFailureReason)
+ORDINARY_PATH_REJECTIONS = frozenset(
+    {
+        PathFailureReason.MOVEMENT_DISTANCE_EXCEEDED,
+        PathFailureReason.MODEL_COLLISION,
+        PathFailureReason.SELF_COLLISION,
+        PathFailureReason.TERRAIN_COLLISION,
+        PathFailureReason.ENGAGEMENT_RANGE,
+        PathFailureReason.COHERENCY,
+        TerrainEndpointViolationCode.END_ON_FORBIDDEN_TERRAIN,
+        TerrainEndpointViolationCode.UPPER_FLOOR_KEYWORD_FORBIDDEN,
+        TerrainEndpointViolationCode.BASE_OVERHANGS_SUPPORT_SURFACE,
+        TerrainEndpointViolationCode.MODEL_CANNOT_BE_PLACED_AT_ENDPOINT,
+        TerrainEndpointViolationCode.ENDS_MID_CLIMB,
+    }
+)
 
 _DECISION_IDS = ("request_id", "result_id")
 _SOURCE_IDS = ("source_decision_request_id", "source_decision_result_id")
@@ -125,9 +150,15 @@ def make_config(row: Row, game: Row, seed: str, setup: MissionSetup) -> GameConf
             config.army_muster_requests, row["force_dispositions_a_b"], strict=True
         )
     )
+    ruleset = config.ruleset_descriptor
+    if setup.mission_pack_id.startswith(PICKUP_LAYOUT_PACK_PREFIX):
+        ruleset = runtime_ruleset_descriptor_for_mission_setup(
+            setup, rules_overlay_ids=ruleset.rules_overlay_ids
+        )
     return replace(
         config,
         army_muster_requests=rosters,
+        ruleset_descriptor=ruleset,
         reserve_unit_points=(),
         mission_setup=setup,
         turn_order=tuple(game["turn_order"]),
@@ -304,7 +335,9 @@ def _submit(
         ):
             diagnostics["rejection_kind"] = "movement_proposal_invalid"
             code = status.payload.get("violation_code")
-            if isinstance(code, str) and code in PATH_REJECTION_CODES:
+            if isinstance(code, str) and (
+                code in PATH_REJECTION_CODES or code in ORDINARY_PATH_REJECTIONS
+            ):
                 diagnostics["rejection_code"] = code
         if applied:
             reason = "immediate_advance_failed" if immediate else "prefix_advance_failed"
@@ -353,26 +386,32 @@ def _ordinary(context: PlayerDecisionContext) -> PolicyAction:
     return split.ordinary(context)
 
 
+def _primary_mission_choices(config: GameConfig, row: Row) -> intake._PrimaryMissionChoices:
+    declared_choices = row.get("primary_mission_choices")
+    if declared_choices is None:
+        mission_choice = row.get("mission_choice")
+        declared_choices = (
+            [
+                {
+                    "actor_id": mission_choice["actor"],
+                    "choice_kind": mission_choice["kind"],
+                    "window": {"phase": "command", "battle_round": battle_round},
+                    "selected_target_ids": [mission_choice["target"]],
+                }
+                for battle_round in (1, 2)
+            ]
+            if mission_choice is not None
+            else []
+        )
+    return intake._PrimaryMissionChoices(
+        declared_choices, final_setup_step=config.ruleset_descriptor.setup_sequence.steps[-1]
+    )
+
+
 def _origin(
     config: GameConfig, row: Row, game: Row, prefix_cap: int, evidence: Row, diagnostics: Row
 ) -> LocalGameSession:
-    mission_choice = row.get("mission_choice")
-    declared_choices = (
-        [
-            {
-                "actor_id": mission_choice["actor"],
-                "choice_kind": mission_choice["kind"],
-                "window": {"phase": "command", "battle_round": battle_round},
-                "selected_target_ids": [mission_choice["target"]],
-            }
-            for battle_round in (1, 2)
-        ]
-        if mission_choice is not None
-        else []
-    )
-    choices = intake._PrimaryMissionChoices(
-        declared_choices, final_setup_step=config.ruleset_descriptor.setup_sequence.steps[-1]
-    )
+    choices = _primary_mission_choices(config, row)
     deployment = {unit: [xy] for unit, xy in zip(UNITS, row["deployment_s_e_b"], strict=True)}
     moves = {
         unit: xy for unit, xy in ((E, row["a1_ally"]), (B, row["b1_opponent"])) if xy is not None
@@ -516,10 +555,41 @@ def _verify_origin(session: LocalGameSession, context: PlayerDecisionContext, ro
             need(not shown["redaction"]["hidden"] and type(shown["final"]) is int, "oc_not_visible")
             if shown["final"] > 0:
                 contributors.append((entity["rules_unit_instance_id"], model_id, shown["final"]))
-    expected = [E] if origin["type"] == "held" else [E, B] if origin["type"] == "contested" else []
-    need({unit for unit, _, _ in contributors} == set(expected), "wrong_origin_contributors")
+    match origin["type"]:
+        case "held":
+            controlling_unit = {bench.A: E, bench.B: B}[origin["controller"]]
+            expected = {controlling_unit}
+        case "contested":
+            expected = {E, B}
+        case "empty":
+            expected = set()
+        case _:
+            raise AdmissionIntegrityGap("unknown_origin_type")
+    need({unit for unit, _, _ in contributors} == expected, "wrong_origin_contributors")
     _require_integrity(visible_poses == expected_poses, "origin_pose_drift")
     return {**origin, "positive_contacts": sorted(contributors), "visible_poses": visible_poses}
+
+
+def _generated_screen(
+    session: LocalGameSession, context: PlayerDecisionContext, screen_filter: Row
+) -> tuple[PolicyAction, Pose]:
+    cap = screen_filter["native_probe_cap"]
+    _require_integrity(
+        type(cap) is int and 1 <= cap <= MAX_SCREEN_PROBES, "invalid_screen_probe_cap"
+    )
+    raw = bench.raw_moves(context)
+    order = intake.screen_order(raw, screen_filter["direction"], screen_filter["route_cosine_min"])
+    need(bool(order), "screen_filter_empty")
+    for key in order[:cap]:
+        violation = bench.trial(session, context, raw, key)
+        if violation is None:
+            action, proposal = raw[key]
+            (path,) = proposal["witness"]["model_paths"]
+            return action, Pose.from_payload(path["poses"][-1])
+        _require_integrity(
+            violation in ORDINARY_PATH_REJECTIONS, "unexpected_screen_probe_rejection"
+        )
+    raise intake.IntakeGap("native_path_rejected")
 
 
 def _edge_forks(
@@ -532,14 +602,18 @@ def _edge_forks(
     diagnostics: Row,
 ) -> dict[str, LocalGameSession]:
     menu = FiniteCandidateSet.from_context(context)
-    need(
-        {bench.HOLD, bench.NORMAL} <= set(menu.candidate_ids)
-        and all(
-            candidate.option["payload"]["unit_instance_id"] == S
-            for candidate in menu.candidates
-            if candidate.option["option_id"] in (bench.HOLD, bench.NORMAL)
+    need({bench.HOLD, bench.NORMAL} <= set(menu.candidate_ids), "issued_hold_or_screen_missing")
+    comparative_payloads = (
+        candidate.option["payload"]
+        for candidate in menu.candidates
+        if candidate.option["option_id"] in (bench.HOLD, bench.NORMAL)
+    )
+    _require_integrity(
+        all(
+            isinstance(payload, dict) and payload.get("unit_instance_id") == S
+            for payload in comparative_payloads
         ),
-        "issued_hold_or_screen_missing",
+        "comparative_menu_unit_binding",
     )
     _, start = _pose(context, S)
     branches = {}
@@ -556,6 +630,7 @@ def _edge_forks(
         _submit(branch, context, menu.select(context, token), diagnostics, immediate=True)
         submissions = 1
         witness_sha256 = None
+        expected = start
         if arm == "screen":
             need(submissions < immediate_cap, "immediate_submission_cap")
             child = bench.actor(branch)
@@ -564,7 +639,12 @@ def _edge_forks(
                 split.coordinates(child) == (*A2, CHILD) and child.route.actor_id == bench.A,
                 "screen_child_binding",
             )
-            action = exact_move(child, S, row["a2_screen"])
+            if "screen_filter" in row:
+                action, expected = _generated_screen(branch, child, row["screen_filter"])
+            else:
+                action = exact_move(child, S, row["a2_screen"])
+                x, y = row["a2_screen"]
+                expected = Pose.at(x, y, 0, start.facing.degrees)
             assert action.proposal_json is not None
             witness_sha256 = payload_digest(json.loads(action.proposal_json))
             _submit(branch, child, action, diagnostics, immediate=True)
@@ -577,7 +657,6 @@ def _edge_forks(
             "immediate_stop_boundary",
         )
         _, end = _pose(after, S)
-        expected = start if arm == "hold" else Pose.at(*row["a2_screen"], 0, start.facing.degrees)
         _require_integrity(end == expected, "immediate_pose_mismatch")
         diagnostics["failing_request"] = None
         checkpoint = _strict_checkpoint(branch)
@@ -608,6 +687,8 @@ def _verified_seed_forks(
     config_sha256: str,
     proof: Row,
     diagnostics: Row,
+    *,
+    on_origin: Callable[[Row], None] | None = None,
 ) -> tuple[Row, dict[str, LocalGameSession]]:
     """Return an authenticated origin and its verified immediate forks for local tools."""
     _require_integrity(payload_digest(config.to_payload()) == config_sha256, "config_digest_drift")
@@ -620,6 +701,8 @@ def _verified_seed_forks(
     context = bench.actor(session)
     checkpoint = _strict_checkpoint(session)
     _require_integrity(checkpoint["rng_state"]["seed"] == seed, "private_seed_drift")
+    if on_origin is not None:
+        on_origin(checkpoint)
     proof["origin_commitments"] = _commitments(checkpoint)
     proof["origin_request_id"] = context.request["request_id"]
     proof["origin"] = _verify_origin(session, context, row)
@@ -643,6 +726,9 @@ def admit_seed(
     caps: Row,
     seed: str,
     config_sha256: str,
+    *,
+    on_origin: Callable[[Row], None] | None = None,
+    strict_errors: bool = False,
 ) -> tuple[Row | None, dict[str, LocalGameSession], Row]:
     """Return the origin, ordered forks and an outcome-free receipt."""
     diagnostics: Row = {
@@ -657,7 +743,7 @@ def admit_seed(
     }
     try:
         origin, forks = _verified_seed_forks(
-            config, row, game, caps, seed, config_sha256, proof, diagnostics
+            config, row, game, caps, seed, config_sha256, proof, diagnostics, on_origin=on_origin
         )
     except AdmissionIntegrityGap as exc:
         raise AdmissionIntegrityGap(exc.code, diagnostics=diagnostics) from exc
@@ -666,6 +752,8 @@ def admit_seed(
     except intake.IntakeGap as exc:
         return None, {}, {**proof, "status": "ineligible", "reason": exc.code}
     except intake.NATIVE_PREFLIGHT_ERRORS as exc:
+        if strict_errors:
+            raise
         return None, {}, {**proof, "status": "ineligible", "reason": type(exc).__name__}
     diagnostics["stage"] = "complete"
     return origin, forks, {**proof, "status": "eligible"}

@@ -838,6 +838,7 @@ def fortification_test_addition(
     from scripts.horrifying_beauty_test_admission import (
         dark_master_admission,
         disease_of_mirth_admission,
+        fractured_fronts_runtime_admission,
         horrifying_beauty_admission,
         pickup_layout_runtime_admission,
         punish_the_craven_admission,
@@ -883,6 +884,11 @@ def fortification_test_addition(
             live_manifest = craven.manifest_sha256
             live_fingerprint = craven.fingerprint
             raw += b"\0" + craven.raw
+        fractured_fronts_runtime = fractured_fronts_runtime_admission(root)
+        if fractured_fronts_runtime is not None:
+            live_manifest = fractured_fronts_runtime.manifest_sha256
+            live_fingerprint = fractured_fronts_runtime.fingerprint
+            raw += b"\0" + fractured_fronts_runtime.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
