@@ -40898,6 +40898,18 @@
       ],
       "sensitive": false
     },
+    "faction-report-ability-reference-resolution": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_faction_datasheet_support_markdown",
+        "_resolve_datasheet_ability_coverage"
+      ],
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "sensitive": false
+    },
     "exalted-flamer-generate-monster-mash-exalted-v995-catalog": {
       "families": [],
       "mandatory": true,

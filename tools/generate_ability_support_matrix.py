@@ -3257,6 +3257,159 @@ def _faction_support_markdown(
         coverage_rows,
         Phase17ECoverageKind.DETACHMENT_STRATAGEM,
     )
+    if faction_row.faction_id == world_eaters_army_rule.WORLD_EATERS_FACTION_ID:
+        from warhammer40k_core.engine.player_army_list import load_player_army_list
+        from warhammer40k_core.engine.semantic_equivalence import SemanticContentKind
+        from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+            mfm_2026_10,
+            world_eaters_faction_pack_2026_09,
+        )
+
+        source = _resolve_repo_path(Path("docs/factions/report_sources/world-eaters.md"))
+        review = faction_pack_datasheet_review(faction_row.faction_id)
+        points = mfm_2026_10.faction_record(faction_row.faction_id)
+        option_counts = {row.detachment_id: len(row.enhancements) for row in points.detachments}
+        # The September PDF reprints these complete Stratagem inventories. July
+        # execution evidence cannot establish support for the replacement clauses.
+        september_stratagem_counts = {
+            "brazen-engines": 3,
+            "butchers-of-khorne": 3,
+            "vessels-of-wrath": 3,
+        }
+        detachment_lines = [
+            "| Detachment | Rule | Enhancements / Upgrades | Stratagems |",
+            "| --- | --- | --- | --- |",
+        ]
+        for detachment in detachment_support_rows:
+            detachment_id = detachment.detachment_id
+            enhancements = tuple(
+                row for row in enhancement_rows if row.detachment_id == detachment_id
+            )
+            stratagems = tuple(row for row in stratagem_rows if row.detachment_id == detachment_id)
+            enhancement_count = option_counts[detachment_id]
+            stratagem_count = september_stratagem_counts.get(detachment_id, len(stratagems))
+            if detachment_id in september_stratagem_counts:
+                package_id = world_eaters_faction_pack_2026_09.SOURCE_PACKAGE_ID
+                enhancements = tuple(
+                    row for row in enhancements if row.source_pdf_package_id == package_id
+                )
+                stratagems = tuple(
+                    row for row in stratagems if row.source_pdf_package_id == package_id
+                )
+            executable_enhancements = _engine_consumed_coverage_row_count(enhancements)
+            executable_stratagems = _engine_consumed_coverage_row_count(stratagems)
+            detachment_lines.append(
+                f"| {_markdown_text(detachment.detachment)} | "
+                f"{_detachment_rule_status_label(detachment)} | "
+                f"{executable_enhancements} executable / "
+                f"{enhancement_count - executable_enhancements} without execution evidence | "
+                f"{executable_stratagems} executable / "
+                f"{stratagem_count - executable_stratagems} without execution evidence |"
+            )
+
+        component_by_id = {row.datasheet_id: row for row in datasheet_support_rows}
+        khorne_ids = {"000004104", "000004105", "000004106", "000004107", "000004108"}
+        exact_rule_members = tuple(
+            member
+            for member in semantic_audit.members
+            if member.faction_id == faction_row.faction_id
+            and member.content_kind is SemanticContentKind.DATASHEET_ABILITY
+        )
+        # Selected mechanics documented in the linked Berzerkers v995 audit.
+        roster_evidence = {
+            "000002621": "Wrathful Presence and Reborn in Blood",
+            "000002622": "Legendary Killer, The Betrayer, and Berzerker Frenzy",
+            "000002623": "Fire Riders grants the led formation Deep Strike and movement transit. "
+            "Bloody Stampede uses Invocatus as the source.",
+            "000002627": "Blood Surge offers a D6+2 move after a qualifying shooting casualty. "
+            "Murderous Charge and Icon of Khorne have focused cases.",
+            "000002628": "Objective Ravaged and Icon of Khorne Bloodshed points",
+            "000002630": "Beacons of Rage melee Hit and conditional Wound modifiers",
+            "000002631": "Rend and Tear melee damage against Monsters and Vehicles",
+            "000002638": "Furious Onslaught and the two distinct Hades autocannon copies",
+            "000002640": "Firing Deck 2 uses one ranged weapon per chosen passenger, up to two. "
+            "Meet Any Challenge and native disembark have focused cases.",
+            "000004076": "Loping Speed reacts to a qualifying opposing move",
+            "000004103": "Lord of the Eightbound, Rage Eternal, and Possessed Lord",
+        }
+        roster = load_player_army_list(_resolve_repo_path(Path("data/army_lists/berzerkers.json")))
+        if (
+            roster.faction_id != faction_row.faction_id
+            or roster.provenance.data_version != "v995"
+            or roster_evidence.keys() != {unit.selection.datasheet_id for unit in roster.units}
+        ):
+            raise ValueError("World Eaters roster evidence no longer matches the v995 export.")
+        datasheet_lines = [
+            "| Datasheet | July source treatment | Faction catalog components | "
+            "Exact source rule evidence | v995 roster evidence |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        khorne_lines = [
+            "| Datasheet | July source treatment | Faction catalog components | "
+            "Shared rule evidence |",
+            "| --- | --- | --- | --- |",
+        ]
+        for reviewed in sorted(review.rows, key=lambda row: row.datasheet_name.casefold()):
+            datasheet_id = _required_text(reviewed.datasheet_id)
+            component = component_by_id.get(datasheet_id)
+            status = (
+                _datasheet_rollup_label(component.overall)
+                if component is not None
+                else "No component evidence"
+            )
+            evidence = []
+            for member in exact_rule_members:
+                if member.owner_id != datasheet_id:
+                    continue
+                name = member.rule_name
+                if "catalog-ir:can-advance-and-charge" in member.runtime_consumer_ids:
+                    name += " grants Advance-and-Charge"
+                evidence.append(f"{name} (`{member.execution_status.value}`)")
+            row = (
+                f"| {_markdown_text(reviewed.datasheet_name)} (`{datasheet_id}`) | "
+                f"{reviewed.treatment.value.replace('_', ' ')} | {status} | "
+                f"{_markdown_line_list(evidence)} |"
+            )
+            if datasheet_id in khorne_ids:
+                khorne_lines.append(row)
+            else:
+                roster_note = _markdown_text(roster_evidence.get(datasheet_id, "None"))
+                datasheet_lines.append(f"{row} {roster_note} |")
+
+        local_ability_lines = [
+            "| Datasheet | Ability | Source kind | Support stage | Runtime consumers |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        for component in sorted(datasheet_support_rows, key=lambda row: row.datasheet_name):
+            for coverage_id in component.ability_coverage_row_ids:
+                coverage = _resolve_datasheet_ability_coverage(ability_rows_by_id, coverage_id)
+                local_ability_lines.append(
+                    f"| {_datasheet_label(component)} | {_ability_detail_label(coverage)} | "
+                    f"`{coverage.source_kind.value}` | `{coverage.support_stage.value}` | "
+                    f"{_inline_code_list(coverage.runtime_consumer_ids)} |"
+                )
+
+        sections = {
+            "<!-- detachment-support -->": detachment_lines,
+            "<!-- datasheet-support -->": datasheet_lines,
+            "<!-- khorne-support -->": khorne_lines,
+            "<!-- local-ability-support -->": (
+                local_ability_lines
+                if len(local_ability_lines) > 2
+                else ["No exact catalog ability evidence was supplied."]
+            ),
+        }
+        lines = [
+            f"# {faction_row.name} Support Matrix",
+            "",
+            f"Generated by `{GENERATED_BY_COMMAND}`. Do not hand-edit this generated "
+            "faction support file. Edit the [report source](report_sources/world-eaters.md).",
+            "",
+        ]
+        for line in source.read_text(encoding="utf-8").splitlines():
+            lines.extend(sections.get(line, [line]))
+        lines.append("")
+        return "\n".join(lines)
     exact_rows = (*enhancement_rows, *stratagem_rows)
     engine_consumed_row_count = _engine_consumed_coverage_row_count(
         (*army_rule_rows, *detachment_rule_rows, *exact_rows)
@@ -4194,11 +4347,7 @@ def _faction_datasheet_support_markdown(
             )
             continue
         for coverage_row_id in row.ability_coverage_row_ids:
-            coverage_row = ability_rows_by_id.get(coverage_row_id)
-            if coverage_row is None:
-                raise ValueError(
-                    "Datasheet support detail row references unknown ability coverage."
-                )
+            coverage_row = _resolve_datasheet_ability_coverage(ability_rows_by_id, coverage_row_id)
             lines.append(
                 "| "
                 + " | ".join(
@@ -5224,6 +5373,15 @@ def _chaos_daemons_undivided_review_rows() -> tuple[DatasheetGroupReviewRow, ...
 
 def _datasheet_label(row: DatasheetSupportRow) -> str:
     return f"{_markdown_text(row.datasheet_name)} (`{_markdown_text(row.datasheet_id)}`)"
+
+
+def _resolve_datasheet_ability_coverage(
+    ability_rows_by_id: Mapping[str, AbilityCoverageRow], coverage_row_id: str
+) -> AbilityCoverageRow:
+    coverage_row = ability_rows_by_id.get(coverage_row_id)
+    if coverage_row is None:
+        raise ValueError("Datasheet support detail row references unknown ability coverage.")
+    return coverage_row
 
 
 def _ability_detail_label(row: AbilityCoverageRow) -> str:

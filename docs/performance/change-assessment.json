@@ -1,28 +1,161 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "e883b31ab6c2c91cd0ebfa246b60f907ee751440",
+  "base": "00769a90e7e0c23afda7281de42d5b2ddf65f71c",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5",
-  "operation_map_sha256": "b5c33d2539e8580d7f9cd3ad689eecbf4bf32b99d275c766cb39b28c9f7cdf6b",
+  "operation_map_sha256": "6f41e6b064574028cccc3486e3bdf2c4dfda84f22d6606d0be63295aaf738e2f",
   "changes": {
-    "docs/AI_POLICY_INTERFACE.md": {
-      "before_sha256": "d1cf66d3d30f9e778185048733f7955f4112f97a9b9a07e4df2f2d7e5316c9ad",
-      "after_sha256": "1176c3cf1d23087798513906fbaf59585c8f703f2df153443b0712f2db636424",
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "50651613a43f0dda6c8b6aba73f8f7603db85caa2fa9af516d341756eaaaf61e",
+      "after_sha256": "192b11d1ff5b2402dcd4d7342c1fdc80a447b0ed8ac1e0e01c13d1290adb6818",
       "owners": {
         "@document": {
-          "before": "d1cf66d3d30f9e778185048733f7955f4112f97a9b9a07e4df2f2d7e5316c9ad",
-          "after": "1176c3cf1d23087798513906fbaf59585c8f703f2df153443b0712f2db636424"
+          "before": "50651613a43f0dda6c8b6aba73f8f7603db85caa2fa9af516d341756eaaaf61e",
+          "after": "192b11d1ff5b2402dcd4d7342c1fdc80a447b0ed8ac1e0e01c13d1290adb6818"
+        }
+      }
+    },
+    "ci/quality_shards/shard-1.txt": {
+      "before_sha256": "39db12fea141f6547f16883cb315729dc16bdbb43903603575407ebbc4145480",
+      "after_sha256": "a48598d3a54f4e4c406b67e96fead64f467425314cd2e22ec29883aaa0f550f4",
+      "owners": {
+        "@document": {
+          "before": "39db12fea141f6547f16883cb315729dc16bdbb43903603575407ebbc4145480",
+          "after": "a48598d3a54f4e4c406b67e96fead64f467425314cd2e22ec29883aaa0f550f4"
+        }
+      }
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "before_sha256": null,
+      "after_sha256": "e599ba80d243a3176d5abdb81a8ccf6b747b20e28a75cbc1b9a0ffe28a34cc89",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "e599ba80d243a3176d5abdb81a8ccf6b747b20e28a75cbc1b9a0ffe28a34cc89"
+        }
+      }
+    },
+    "docs/factions/world-eaters.md": {
+      "before_sha256": "4d7fc997b9ea2b3a49d260145fd19c8f04d908fbc25f2e08faab58710d0b79d9",
+      "after_sha256": "25d983cd84aadde412e8ec956b78dde927110417512f8e8380b6f24876afbf09",
+      "owners": {
+        "@document": {
+          "before": "4d7fc997b9ea2b3a49d260145fd19c8f04d908fbc25f2e08faab58710d0b79d9",
+          "after": "25d983cd84aadde412e8ec956b78dde927110417512f8e8380b6f24876afbf09"
+        }
+      }
+    },
+    "docs/performance/policy-v3/operation-map.json": {
+      "before_sha256": "791a0bfb205e3efe3aaf0d42772cb05884bed712cb76501bc1b35f1cc814081e",
+      "after_sha256": "f4e49c2611b2ada28e9b4e083f7faa671702d2af2e4a48ca17145008e4186cbd",
+      "owners": {
+        "@document": {
+          "before": "791a0bfb205e3efe3aaf0d42772cb05884bed712cb76501bc1b35f1cc814081e",
+          "after": "f4e49c2611b2ada28e9b4e083f7faa671702d2af2e4a48ca17145008e4186cbd"
+        }
+      }
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "before_sha256": "116cea7ce124fffaf04362faca7516fac3cdb6bfcfbb74b40ba628b526d3f8f4",
+      "after_sha256": "8f5220578d2392e5fdc2e445d530108ec85910ff755107ebefe46de5a1a3aeb4",
+      "owners": {
+        "@module": {
+          "before": "29f590737523f2c205aed8fe4366e88a6546a672d6892045b8d7a05980289cf7",
+          "after": "65d7ba04fc7dd3250ed0836c503ce980d6e5bf9e9aa71562f21a41711b5a1797"
+        },
+        "_world_eaters_report_without_local_abilities": {
+          "before": null,
+          "after": "eb816a065f9921ac290ca57c9943513323d213d60ad684bd97e61de8686e1c1e"
+        },
+        "test_world_eaters_document_rejects_missing_ability_references": {
+          "before": null,
+          "after": "c34642b62980e657fea3e3c6a5724c31132b3dabb5215704d69bf439e6c459bd"
+        },
+        "test_world_eaters_document_uses_supplied_component_evidence": {
+          "before": null,
+          "after": "104617548093c0b39c1a3b21d206a8198f92668935c54bc018fce1e8649b1c09"
+        }
+      }
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "before_sha256": "c717321bcc2657637715fe830e157cc1811646463ba0460dca2c285114c496e6",
+      "after_sha256": "d2381baf6a10cf09daa3c38231db4c10060704594a8cf3d6bb37d0c9d795565e",
+      "owners": {
+        "_faction_datasheet_support_markdown": {
+          "before": "20b0dd85f136e13468df4b603c4bdf6b27c0faec9b1505eb09872eca640d948d",
+          "after": "1be2b2172d613d8d76b7cc759915589cb47ff4cb6922513691cf6405f6282b0a"
+        },
+        "_faction_support_markdown": {
+          "before": "9a7225faa5efea11938e49f089366e839fe19d034b27e0717ba221397d3936ff",
+          "after": "54c90c9d301130ddf517ac3548616a67c6c2408bc41f0fbadb20c8e6ea30dbbf"
+        },
+        "_resolve_datasheet_ability_coverage": {
+          "before": null,
+          "after": "1f2cab11b94ba6a56c9ee2794fc6ea8ffaec8bc0c8db8ae669d247af2f699d59"
         }
       }
     }
   },
   "rows": {
-    "docs/AI_POLICY_INTERFACE.md": {
+    "ci/quality_shards/all.txt": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Links the completed archival freeze and its shortfall from the maintained Stage 4 interface without adding scripts, gameplay, or workload changes.",
+      "rationale": "Registers the absent-component-evidence regression in the active quality inventory.",
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "ci/quality_shards/shard-1.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Assigns the regression to the existing generated-faction documentation lane.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Maintains source provenance and scoped roster narrative for the generated World Eaters reference.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/factions/world-eaters.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Renders reviewed source rows, catalog component evidence, and per-detachment option status.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/policy-v3/operation-map.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-operation-map"
+      ],
+      "selected_families": [],
+      "rationale": "Registers the shared faction documentation resolver under its exact renderer owners.",
+      "source_obligation": "Bind the shared lookup to the existing fail-closed component ability reference requirement.",
+      "unchanged_work": "The added operation classifies two documentation renderer owners and has no measured workload family."
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Checks the 30 reviewed source IDs, missing Defiler component and reference handling, and distinct semantic and v995 roster evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "exalted-flamer-generate-ability-support-matrix",
+        "faction-report-ability-reference-resolution"
+      ],
+      "selected_families": [],
+      "rationale": "Joins each reviewed World Eaters source ID to catalog, semantic, and v995 roster evidence while requiring exact coverage references on present components.",
+      "source_obligation": "The report ties the July source review and exact coverage rows to the September Faction Pack amendments, October points, and the retained v995 development audit.",
+      "unchanged_work": "The catalog builder, global machine evidence, other faction renderers, runtime packages, and measured engine workloads retain their existing execution paths."
     }
   },
   "milestone": "ordinary",
