@@ -4,6 +4,126 @@
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c6e00c4d99264c94a09900673e58250b4e07c606714cf68f0d5224f8e8db3145",
   "operation_map_sha256": "3cf20088795de7f1bc72e309ea96bf1ef037f88bdecb0fb5be815b62ab2b3d84",
   "changes": {
+    "ci/test_shards/durations.json": {
+      "before_sha256": "0266128a0683b4cc478921bf8cfa5cc0266f73c330a5ae007eedfc8567f5f1a3",
+      "after_sha256": "e1e3c3193daf2b0ec2019d002b496966264d616b5c37141ddea57b6b8941fe23",
+      "owners": {
+        "@document": {
+          "before": "0266128a0683b4cc478921bf8cfa5cc0266f73c330a5ae007eedfc8567f5f1a3",
+          "after": "e1e3c3193daf2b0ec2019d002b496966264d616b5c37141ddea57b6b8941fe23"
+        }
+      }
+    },
+    "ci/test_shards/shard-1.txt": {
+      "before_sha256": "d334a65f61bf7fd28ef1dcff4b1f77df756c84ec17ff6902d2c57477bb55f6b8",
+      "after_sha256": "e3d37ee7016b7a07c127fd81b85968ac5f1061edcf8854e956fb52708959aa54",
+      "owners": {
+        "@document": {
+          "before": "d334a65f61bf7fd28ef1dcff4b1f77df756c84ec17ff6902d2c57477bb55f6b8",
+          "after": "e3d37ee7016b7a07c127fd81b85968ac5f1061edcf8854e956fb52708959aa54"
+        }
+      }
+    },
+    "ci/test_shards/shard-10.txt": {
+      "before_sha256": "d81260113b9ce508c60a993a7bdea1c16a95932d4d6e76fd0aaaaefc6f36d18e",
+      "after_sha256": "33448e7df9a7598d133833ea2752af7672abc830e225baeec1c24f5754e28286",
+      "owners": {
+        "@document": {
+          "before": "d81260113b9ce508c60a993a7bdea1c16a95932d4d6e76fd0aaaaefc6f36d18e",
+          "after": "33448e7df9a7598d133833ea2752af7672abc830e225baeec1c24f5754e28286"
+        }
+      }
+    },
+    "ci/test_shards/shard-11.txt": {
+      "before_sha256": "1906089d691b63cd61be5a2fdd5f2209697a08055773e8b126486ffcf36c1d24",
+      "after_sha256": "b82e6d478b8a721bbddc8ea46d19d1f1798a35bc2a900224c712ff135c7cbeb0",
+      "owners": {
+        "@document": {
+          "before": "1906089d691b63cd61be5a2fdd5f2209697a08055773e8b126486ffcf36c1d24",
+          "after": "b82e6d478b8a721bbddc8ea46d19d1f1798a35bc2a900224c712ff135c7cbeb0"
+        }
+      }
+    },
+    "ci/test_shards/shard-12.txt": {
+      "before_sha256": "bd5ccad4b8bed8b6ca23efa70a8e0c0d64fc1892508d7c564135fe8cd91b0c0f",
+      "after_sha256": "d27630a2469e4c2ef34fc9b8b3d92e2f99a3d7e3457c849baf85339319a09065",
+      "owners": {
+        "@document": {
+          "before": "bd5ccad4b8bed8b6ca23efa70a8e0c0d64fc1892508d7c564135fe8cd91b0c0f",
+          "after": "d27630a2469e4c2ef34fc9b8b3d92e2f99a3d7e3457c849baf85339319a09065"
+        }
+      }
+    },
+    "ci/test_shards/shard-2.txt": {
+      "before_sha256": "068148a35d472ec8b0c734af529fb38efccad8e0a1d1e5a4dbfb1222a3088ca5",
+      "after_sha256": "2b1c13df300b908d8b209be7acff88244231eb779c348dc0032dc43ba9d0642d",
+      "owners": {
+        "@document": {
+          "before": "068148a35d472ec8b0c734af529fb38efccad8e0a1d1e5a4dbfb1222a3088ca5",
+          "after": "2b1c13df300b908d8b209be7acff88244231eb779c348dc0032dc43ba9d0642d"
+        }
+      }
+    },
+    "ci/test_shards/shard-4.txt": {
+      "before_sha256": "4f9c0b2329199a0375de0bc3445102a011533eb8066bc4af38acfb9f6f0dd106",
+      "after_sha256": "c7d99ce36006cebd5dfaf04d82e2a030240fca03cecf8dabd9901af96ac7ae35",
+      "owners": {
+        "@document": {
+          "before": "4f9c0b2329199a0375de0bc3445102a011533eb8066bc4af38acfb9f6f0dd106",
+          "after": "c7d99ce36006cebd5dfaf04d82e2a030240fca03cecf8dabd9901af96ac7ae35"
+        }
+      }
+    },
+    "ci/test_shards/shard-5.txt": {
+      "before_sha256": "5c1bce8aa98d1c5463fd8cc19abb764f23c05f0c3b2419cd785455b07c4ec813",
+      "after_sha256": "663945d832d5adb27b2e595bbbe51b8c851cc8299d5beaf917113a4a74f0dbeb",
+      "owners": {
+        "@document": {
+          "before": "5c1bce8aa98d1c5463fd8cc19abb764f23c05f0c3b2419cd785455b07c4ec813",
+          "after": "663945d832d5adb27b2e595bbbe51b8c851cc8299d5beaf917113a4a74f0dbeb"
+        }
+      }
+    },
+    "ci/test_shards/shard-6.txt": {
+      "before_sha256": "61744e28d8cc82c0fe9cdddf312c1317c86c5264251c00dbcc42be0340a23ee6",
+      "after_sha256": "61afe2afb295d0c5c27a33fa5c538f0bc4115b828d078e8d1edfc94f9fc001f1",
+      "owners": {
+        "@document": {
+          "before": "61744e28d8cc82c0fe9cdddf312c1317c86c5264251c00dbcc42be0340a23ee6",
+          "after": "61afe2afb295d0c5c27a33fa5c538f0bc4115b828d078e8d1edfc94f9fc001f1"
+        }
+      }
+    },
+    "ci/test_shards/shard-7.txt": {
+      "before_sha256": "116290e8f559bb06ec4c41e65a09a1a42da03deecbab705c7f5e98264c1f3490",
+      "after_sha256": "4ed6c0faaaa44de292878544427e0d61b319258906a49b04d8f14cd5b15a7a20",
+      "owners": {
+        "@document": {
+          "before": "116290e8f559bb06ec4c41e65a09a1a42da03deecbab705c7f5e98264c1f3490",
+          "after": "4ed6c0faaaa44de292878544427e0d61b319258906a49b04d8f14cd5b15a7a20"
+        }
+      }
+    },
+    "ci/test_shards/shard-8.txt": {
+      "before_sha256": "fdb38dbf8772c424ad1118f7a9e1e61aa0511cdb3312ec79e0dd9c9604a37b7f",
+      "after_sha256": "f7e449c356442f1247ea32af94822a9e87d82fb4326bfed56d4279189bdb9c3b",
+      "owners": {
+        "@document": {
+          "before": "fdb38dbf8772c424ad1118f7a9e1e61aa0511cdb3312ec79e0dd9c9604a37b7f",
+          "after": "f7e449c356442f1247ea32af94822a9e87d82fb4326bfed56d4279189bdb9c3b"
+        }
+      }
+    },
+    "ci/test_shards/shard-9.txt": {
+      "before_sha256": "a56995fd07b798f3f359c5d3d92e8cb79c12f51bd146145ed1667c003903f078",
+      "after_sha256": "78ec22fccadd80e6e2c2c40792a3e1618cd55a4cfa8de594bfe7b4b0c0625ee5",
+      "owners": {
+        "@document": {
+          "before": "a56995fd07b798f3f359c5d3d92e8cb79c12f51bd146145ed1667c003903f078",
+          "after": "78ec22fccadd80e6e2c2c40792a3e1618cd55a4cfa8de594bfe7b4b0c0625ee5"
+        }
+      }
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
       "after_sha256": "385455d3d2cd47e86fde0d9c95b75bd6a8363b927257bdf9e23bb149d29a61cb",
@@ -436,6 +556,20 @@
         }
       }
     },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "before_sha256": "b7abfd428862d3008561c45eea28b323ac0e5711f69a411fcb305b7083a9dd80",
+      "after_sha256": "3759435a7a2d5407bc5c0b813962c3354ec3f69ab9c2aed7bb0443fdb30b4568",
+      "owners": {
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "before": "070b8dd7e0b46eef22cbdeee7d9e734facf7bf60e2e9e5622f8e1dcb707e78ac",
+          "after": "e8f15e7007673d6799dca3cb17c79102b42cdc152d0ca529d79fbe74e3307bdf"
+        },
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "before": "e353e16a34d1dd15c3ac3f6f509947769bdf82fd5ee84bc5354ed18eb5b68f48",
+          "after": "be2eb00684715d9dc148c64423c68cb85b1a2ad37d81fd65f679a4a65ef8aa7e"
+        }
+      }
+    },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "7edc6b50844eccb3e0ba2149ba270c7965c6e0e43c974784d34451b07dfe8541",
       "after_sha256": "228cb357487df0ffa050c22ae4592273fceff744bcd5a57ebd34d86d9633898f",
@@ -528,6 +662,126 @@
     }
   },
   "rows": {
+    "ci/test_shards/durations.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-1.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-10.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-11.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-12.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-2.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-4.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-5.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-6.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-7.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-8.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
+    "ci/test_shards/shard-9.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Place measured native regression cases using the existing behavioral shard generator.",
+      "source_obligation": "Attach the exact-head covered JUnit measurements for all fifteen Punish the Craven cases.",
+      "unchanged_work": "Retain all earlier case measurements and the existing eligibility, planner and dispatch implementations."
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
       "operations": [
@@ -904,6 +1158,28 @@
       "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
       "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate retained gameplay source hashes and stage the historical Dark Master fixture at its exact revision.",
+      "source_obligation": "Bind the successor to the existing finite source receipt and preserve exact closure for earlier fixture stages.",
+      "unchanged_work": "Keep all historical source fingerprints, live source checks, and benchmark workloads."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "governance",

@@ -657,7 +657,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         if successor is not None:
             assert successor["before"] == expected_after
             expected_after = successor["after"]
-        assert expected_after == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+            ROOT, name, expected_after, {}
+        )
     assert fools_record["new_sources"] == {
         fools.NEW_SOURCE: hashlib.sha256((ROOT / fools.NEW_SOURCE).read_bytes()).hexdigest(),
     }
@@ -799,7 +801,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
         assert predecessor_sources[source] == successor["before"]
         predecessor_sources[source] = successor["after"]
     for source, digest in (predecessor_sources | fools_record["new_sources"]).items():
-        assert digest == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+        selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+            ROOT, source, digest, {}
+        )
     wrath_owner = selection.WRATH_UNDENIABLE_OWNER
     assert set(wrath["added_files"]) == {wrath_owner}
     assert wrath_owner in active_files
@@ -2083,7 +2087,9 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     for name in (beauty.DARK_MASTER_RECEIPT, *dark_master.sources, *dark_master.tests, MANIFEST):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / name).read_bytes())
+        destination.write_bytes(
+            subprocess.check_output(["git", "show", f"{beauty.CRAVEN_BASE}:{name}"], cwd=ROOT)
+        )
     dark_master_stage = fortification.fortification_test_addition(tmp_path, **parameters)
     assert dark_master_stage is not None
     dark_master_receipt, dark_master_suites, dark_master_raw = dark_master_stage
