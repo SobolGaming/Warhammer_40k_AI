@@ -106,11 +106,11 @@
     },
     "docs/performance/current/stage4-viewer-marker-player-boundary.json": {
       "before_sha256": null,
-      "after_sha256": "0d2880b65248ea1965975f1376037b08731b8d99762cdf59e9c4d58779d0b350",
+      "after_sha256": "643df55a5c5112a1fe0f6089cad2143e093b193a102fe2f9fc18842c605fe583",
       "owners": {
         "@document": {
           "before": null,
-          "after": "0d2880b65248ea1965975f1376037b08731b8d99762cdf59e9c4d58779d0b350"
+          "after": "643df55a5c5112a1fe0f6089cad2143e093b193a102fe2f9fc18842c605fe583"
         }
       }
     },
@@ -189,6 +189,16 @@
         "_viewer_safe_primary_mission_boundary_checkpoint_payload": {
           "before": "341701e6be2fce0658c4c7a19d1c759ea1f020b0c598630641193b7a65501b76",
           "after": "7ab115baf3010251d58c2bc937df68c4c5e6daa5c1812d88a48d1c67763ee4e5"
+        }
+      }
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "before_sha256": "2ff2da46b42bd0e85021550aa3bbf4105b5d4f37120020c4de5e77e532e7ae14",
+      "after_sha256": "012a0808df2630047068fbde418bda99f1057dd0f5304fb8d5151d3c7c45cdd4",
+      "owners": {
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "before": "be2eb00684715d9dc148c64423c68cb85b1a2ad37d81fd65f679a4a65ef8aa7e",
+          "after": "4ad175cfc66ea1fa139891a5505e18a56f1c8539bb40a98ff4b3f930d4d57b5f"
         }
       }
     }
@@ -400,6 +410,28 @@
       "rationale": "Project the active primary marker checkpoint witness at the shared viewer boundary.",
       "source_obligation": "Keep private marker occurrence authority and checkpoint validation outside the adapter event payload.",
       "unchanged_work": "Authoritative scoring, movement, visibility queries and replay evidence use the same engine paths."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Verify the archived ranged-attack redaction hashes against their exact historical revisions.",
+      "source_obligation": "Authenticate the live viewer redaction through the existing reviewed successor and reject tampering.",
+      "unchanged_work": "The runtime, matching workload and behavioral and quality test selection are unchanged."
     }
   },
   "milestone": "ordinary",
