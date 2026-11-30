@@ -149,6 +149,21 @@ def mission_pack_for_id(mission_pack_id: str) -> MissionPackDefinition:
     raise GameLifecycleError("Unsupported mission pack.")
 
 
+def primary_mission_uses_source_package(
+    mission_pack: MissionPackDefinition,
+    *,
+    primary_mission_id: str,
+    source_package_id: str,
+) -> bool:
+    """Match rule provenance to the Primary definition, including imported definitions."""
+    expected_source_id = f"{source_package_id}:primary:{primary_mission_id}"
+    return any(
+        primary.primary_mission_id == primary_mission_id
+        and primary.source_id == expected_source_id
+        for primary in mission_pack.primary_missions
+    )
+
+
 def validate_mission_setup_source_layout(mission_setup: MissionSetup) -> None:
     if type(mission_setup) is not MissionSetup:
         raise GameLifecycleError("Source-layout validation requires MissionSetup.")

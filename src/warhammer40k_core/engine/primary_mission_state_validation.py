@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Final, cast
 
+from warhammer40k_core.core.missions import MissionPackDefinition
 from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatus
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.mission_action_policies import (
@@ -17,6 +18,10 @@ from warhammer40k_core.engine.mission_action_policies import (
 )
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_terrain import mission_logical_terrain_areas
+from warhammer40k_core.engine.missions import (
+    mission_pack_for_id,
+    primary_mission_uses_source_package,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_historical_events import (
     PRIMARY_CONSECRATION_UNIT_DESIGNATED_EVENT,
@@ -114,7 +119,7 @@ class _StateGraph:
     player_ids: frozenset[str]
     mission_setup: MissionSetup
     mission_by_player_id: dict[str, str]
-    source_package_id: str
+    mission_pack: MissionPackDefinition
     objective_marker_ids: frozenset[str]
     logical_terrain_area_ids: frozenset[str]
     battlefield_terrain_feature_ids: frozenset[str]
@@ -228,7 +233,7 @@ def _state_graph(*, state: GameState, require_mission: bool) -> _StateGraph | No
         player_ids=player_ids,
         mission_setup=mission_setup,
         mission_by_player_id=mission_by_player_id,
-        source_package_id=mission_setup.source_id,
+        mission_pack=mission_pack_for_id(mission_setup.mission_pack_id),
         objective_marker_ids=frozenset(
             marker.objective_marker_id for marker in mission_setup.objective_markers
         ),
@@ -524,9 +529,13 @@ def _action_descriptor(
 ) -> MissionActionPolicyDescriptor:
     descriptor = mission_action_policy_for_id(descriptor_id)
     if (
-        descriptor.source_package_id != graph.source_package_id
-        or descriptor.source_id != source_rule_id
+        descriptor.source_id != source_rule_id
         or descriptor.primary_mission_id != mission_id
+        or not primary_mission_uses_source_package(
+            graph.mission_pack,
+            primary_mission_id=mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     ):
         raise GameLifecycleError("Primary Mission Action source identity drift.")
     return descriptor
@@ -541,9 +550,13 @@ def _choice_descriptor(
 ) -> PrimaryMissionChoiceRuleDescriptor:
     descriptor = primary_mission_choice_rule_for_id(descriptor_id)
     if (
-        descriptor.source_package_id != graph.source_package_id
-        or descriptor.source_id != source_rule_id
+        descriptor.source_id != source_rule_id
         or descriptor.primary_mission_id != mission_id
+        or not primary_mission_uses_source_package(
+            graph.mission_pack,
+            primary_mission_id=mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     ):
         raise GameLifecycleError("Primary mission choice source identity drift.")
     return descriptor
@@ -558,9 +571,13 @@ def _state_descriptor(
 ) -> PrimaryMissionStateRuleDescriptor:
     descriptor = primary_mission_state_rule_for_id(descriptor_id)
     if (
-        descriptor.source_package_id != graph.source_package_id
-        or descriptor.source_id != source_rule_id
+        descriptor.source_id != source_rule_id
         or descriptor.primary_mission_id != mission_id
+        or not primary_mission_uses_source_package(
+            graph.mission_pack,
+            primary_mission_id=mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     ):
         raise GameLifecycleError("Primary mission state-rule source identity drift.")
     return descriptor
@@ -573,8 +590,12 @@ def _state_descriptor_for_source(
         descriptor
         for mission_id in set(graph.mission_by_player_id.values())
         for descriptor in primary_mission_state_rules_for_mission(mission_id)
-        if descriptor.source_package_id == graph.source_package_id
-        and descriptor.source_id == source_rule_id
+        if descriptor.source_id == source_rule_id
+        and primary_mission_uses_source_package(
+            graph.mission_pack,
+            primary_mission_id=mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     )
     if len(matches) != 1:
         raise GameLifecycleError("Primary marker removal state rule is unknown or ambiguous.")
@@ -590,8 +611,12 @@ def _choice_descriptor_for_source(
     matches = tuple(
         descriptor
         for descriptor in primary_mission_choice_rules_for_mission(mission_id)
-        if descriptor.source_package_id == graph.source_package_id
-        and descriptor.source_id == source_rule_id
+        if descriptor.source_id == source_rule_id
+        and primary_mission_uses_source_package(
+            graph.mission_pack,
+            primary_mission_id=mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     )
     if len(matches) != 1:
         raise GameLifecycleError("Primary mission choice source is unknown or ambiguous.")
@@ -1051,8 +1076,12 @@ def _validate_consecration_choice(
     descriptors = tuple(
         descriptor
         for descriptor in primary_mission_choice_rules_for_mission(designation.mission_id)
-        if descriptor.source_package_id == graph.source_package_id
-        and descriptor.effect_descriptor in _CONSECRATION_CHOICE_EFFECTS
+        if descriptor.effect_descriptor in _CONSECRATION_CHOICE_EFFECTS
+        and primary_mission_uses_source_package(
+            graph.mission_pack,
+            primary_mission_id=designation.mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     )
     if len(descriptors) != 1:
         raise GameLifecycleError("Consecration choice descriptor is unknown or ambiguous.")

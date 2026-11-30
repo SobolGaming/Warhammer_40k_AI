@@ -1,204 +1,258 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "13b1f6fac2546df626b077bf4795f6620581430f",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:856c255db25b8a4a0f152417dcd9e79ad4caca7119d1aee9505c08c6dcdfc3d8",
-  "operation_map_sha256": "ee5827145e180056e9116eeca4d64cf33a810ec78cf0604c81f8cfec04ac3491",
+  "base": "9c76b72915cd354b6114be23e2417bd268a77cf0",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:8aa9bc6a14f4cd7f1914c4b81f32538ccddc8a8324c99a214548e9c141008c9c",
+  "operation_map_sha256": "53ee98c7957605eb4d9a1f17246b97d88f3889e6ae4c5e1650207d45756d90aa",
   "changes": {
     "contracts/examples/persistence/session-persistence.json": {
-      "before_sha256": "bf81631dbc6ad54374134d5399669d432262067f00ede50f8e181c22a794435a",
-      "after_sha256": "20ab2e18047037452fcbcfae03e3527d2ff028e5a96ecb36c2c2f9cb8d17baa1",
+      "before_sha256": "20ab2e18047037452fcbcfae03e3527d2ff028e5a96ecb36c2c2f9cb8d17baa1",
+      "after_sha256": "e3f3668f78156130ac880a11b15e0897b21043e2637ea6fe10b9bddcc43b3b96",
       "owners": {
         "@document": {
-          "before": "bf81631dbc6ad54374134d5399669d432262067f00ede50f8e181c22a794435a",
-          "after": "20ab2e18047037452fcbcfae03e3527d2ff028e5a96ecb36c2c2f9cb8d17baa1"
+          "before": "20ab2e18047037452fcbcfae03e3527d2ff028e5a96ecb36c2c2f9cb8d17baa1",
+          "after": "e3f3668f78156130ac880a11b15e0897b21043e2637ea6fe10b9bddcc43b3b96"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "before_sha256": "3c40a382e33f7b2d32ef33770be7e55aa89c92e5ab20c9d4b233c1c1105604ef",
-      "after_sha256": "abdf8fb1cfbe50734f64f503b614763e5c588485f35598f5b0e967f6d2801b92",
+      "before_sha256": "abdf8fb1cfbe50734f64f503b614763e5c588485f35598f5b0e967f6d2801b92",
+      "after_sha256": "b7a348616f90fe576a3a86a9c134da6a78def14e761feb7cfb8e0939c3fa961a",
       "owners": {
         "@document": {
-          "before": "3c40a382e33f7b2d32ef33770be7e55aa89c92e5ab20c9d4b233c1c1105604ef",
-          "after": "abdf8fb1cfbe50734f64f503b614763e5c588485f35598f5b0e967f6d2801b92"
+          "before": "abdf8fb1cfbe50734f64f503b614763e5c588485f35598f5b0e967f6d2801b92",
+          "after": "b7a348616f90fe576a3a86a9c134da6a78def14e761feb7cfb8e0939c3fa961a"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "before_sha256": "f56b878831b30ca8cd21f756153e8d96ac70e4bbd6583206933d8de18d5a70d4",
-      "after_sha256": "6b1f6963cadfe28672e22e6b8d56e31b76ce7ab2f1a762458ff1c98710322886",
+      "before_sha256": "6b1f6963cadfe28672e22e6b8d56e31b76ce7ab2f1a762458ff1c98710322886",
+      "after_sha256": "5515b7173a631b4d11dab785b44adc868a5ad3578ac58c0eab4284b05bf56038",
       "owners": {
         "@document": {
-          "before": "f56b878831b30ca8cd21f756153e8d96ac70e4bbd6583206933d8de18d5a70d4",
-          "after": "6b1f6963cadfe28672e22e6b8d56e31b76ce7ab2f1a762458ff1c98710322886"
+          "before": "6b1f6963cadfe28672e22e6b8d56e31b76ce7ab2f1a762458ff1c98710322886",
+          "after": "5515b7173a631b4d11dab785b44adc868a5ad3578ac58c0eab4284b05bf56038"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "before_sha256": "4b1f752866af86355cf1d8588c72dbf329c1cbcbef3c22290b35c47a848abad2",
-      "after_sha256": "af9f04dfb4054f251eca27932b833b9f1c3eca2a911a402e007a6e89148b3503",
+      "before_sha256": "af9f04dfb4054f251eca27932b833b9f1c3eca2a911a402e007a6e89148b3503",
+      "after_sha256": "63ac6f73e5deff3c5d541bdf444806874c7c823245a3ddad3dc630382ecf4831",
       "owners": {
         "@document": {
-          "before": "4b1f752866af86355cf1d8588c72dbf329c1cbcbef3c22290b35c47a848abad2",
-          "after": "af9f04dfb4054f251eca27932b833b9f1c3eca2a911a402e007a6e89148b3503"
+          "before": "af9f04dfb4054f251eca27932b833b9f1c3eca2a911a402e007a6e89148b3503",
+          "after": "63ac6f73e5deff3c5d541bdf444806874c7c823245a3ddad3dc630382ecf4831"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "before_sha256": "446fb10c16123477e4ce53065fefad869a9be149c42b4915b2aa74592860afa9",
-      "after_sha256": "7fb1b2de129b944caf6284710c1f871a0fd7fd0d47233473cc74adfb43f1f07b",
+      "before_sha256": "7fb1b2de129b944caf6284710c1f871a0fd7fd0d47233473cc74adfb43f1f07b",
+      "after_sha256": "986cf2b603248102530b67f451fbc0b38fefc8013058f992acee169d31514136",
       "owners": {
         "@document": {
-          "before": "446fb10c16123477e4ce53065fefad869a9be149c42b4915b2aa74592860afa9",
-          "after": "7fb1b2de129b944caf6284710c1f871a0fd7fd0d47233473cc74adfb43f1f07b"
+          "before": "7fb1b2de129b944caf6284710c1f871a0fd7fd0d47233473cc74adfb43f1f07b",
+          "after": "986cf2b603248102530b67f451fbc0b38fefc8013058f992acee169d31514136"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "before_sha256": "509cddab3ddcbee464c080bed98bd082f86a5d65d6703ea9648ae09cb80e59bb",
-      "after_sha256": "38c9ab873a926ba2191a745368fcc658b7ace677872d0a393e561dc82a2e4893",
+      "before_sha256": "38c9ab873a926ba2191a745368fcc658b7ace677872d0a393e561dc82a2e4893",
+      "after_sha256": "0664af3539b124d9060bb67d384d169b8c910aebfb098f307872096c7da213cb",
       "owners": {
         "@document": {
-          "before": "509cddab3ddcbee464c080bed98bd082f86a5d65d6703ea9648ae09cb80e59bb",
-          "after": "38c9ab873a926ba2191a745368fcc658b7ace677872d0a393e561dc82a2e4893"
+          "before": "38c9ab873a926ba2191a745368fcc658b7ace677872d0a393e561dc82a2e4893",
+          "after": "0664af3539b124d9060bb67d384d169b8c910aebfb098f307872096c7da213cb"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "before_sha256": "98cf21b9cbd53881ec903bf19e263664e63189b0af0e12d2757e9bf4066d8961",
-      "after_sha256": "bcf143d73733d393ef786772a0e8816e9e1c1957e8d2ee530cfcfb0fcb50dda1",
+      "before_sha256": "bcf143d73733d393ef786772a0e8816e9e1c1957e8d2ee530cfcfb0fcb50dda1",
+      "after_sha256": "9cb90e1c3b43119642ab832cfd43a18a44c72539c5b00b77a99eb17968ac18a7",
       "owners": {
         "@document": {
-          "before": "98cf21b9cbd53881ec903bf19e263664e63189b0af0e12d2757e9bf4066d8961",
-          "after": "bcf143d73733d393ef786772a0e8816e9e1c1957e8d2ee530cfcfb0fcb50dda1"
+          "before": "bcf143d73733d393ef786772a0e8816e9e1c1957e8d2ee530cfcfb0fcb50dda1",
+          "after": "9cb90e1c3b43119642ab832cfd43a18a44c72539c5b00b77a99eb17968ac18a7"
         }
       }
     },
     "contracts/manifest.json": {
-      "before_sha256": "8cee766b010b7bc5b13510fb09367c0d7723d2c748e18f0561f6ab5b80dedbc9",
-      "after_sha256": "68367672ce3c43679d224b99f70546a3063075e137fe4212ecf662e47b1e8c3f",
+      "before_sha256": "68367672ce3c43679d224b99f70546a3063075e137fe4212ecf662e47b1e8c3f",
+      "after_sha256": "04cbb2161d1daccf402f84b0a1230be537ebeb816b350d98efa73c2b38b9d2bc",
       "owners": {
         "@document": {
-          "before": "8cee766b010b7bc5b13510fb09367c0d7723d2c748e18f0561f6ab5b80dedbc9",
-          "after": "68367672ce3c43679d224b99f70546a3063075e137fe4212ecf662e47b1e8c3f"
+          "before": "68367672ce3c43679d224b99f70546a3063075e137fe4212ecf662e47b1e8c3f",
+          "after": "04cbb2161d1daccf402f84b0a1230be537ebeb816b350d98efa73c2b38b9d2bc"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json": {
+    "data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json": {
       "before_sha256": null,
-      "after_sha256": "f47788fa4de34a54026a89f1c936414e94c9c914fa2f6d7922a2aff8d0359baf",
+      "after_sha256": "0459b18314b098a8b7f4b9d5f6282eb3e299e7210a19a69aa88ee48daff18735",
       "owners": {
         "@document": {
           "before": null,
-          "after": "f47788fa4de34a54026a89f1c936414e94c9c914fa2f6d7922a2aff8d0359baf"
-        }
-      }
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "before_sha256": "465793fbc4e7afc92447e7ca7c009df18c08e68f626c5edbbd8945270be244c1",
-      "after_sha256": "609a0ce328bdaa0176ccd2edf6ad2a8cf79624aa0f72a7da41138c9a933d7098",
-      "owners": {
-        "@document": {
-          "before": "465793fbc4e7afc92447e7ca7c009df18c08e68f626c5edbbd8945270be244c1",
-          "after": "609a0ce328bdaa0176ccd2edf6ad2a8cf79624aa0f72a7da41138c9a933d7098"
-        }
-      }
-    },
-    "docs/performance/current/stage4-viewer-marker-player-boundary.json": {
-      "before_sha256": null,
-      "after_sha256": "643df55a5c5112a1fe0f6089cad2143e093b193a102fe2f9fc18842c605fe583",
-      "owners": {
-        "@document": {
-          "before": null,
-          "after": "643df55a5c5112a1fe0f6089cad2143e093b193a102fe2f9fc18842c605fe583"
+          "after": "0459b18314b098a8b7f4b9d5f6282eb3e299e7210a19a69aa88ee48daff18735"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "before_sha256": "eb35be311169b5dfbb1ece5aa6e35e2251093a9b815940ecdfaead19e3817d30",
-      "after_sha256": "4f2f16a27924682ac282bc2a1652603b5787017216ad5dd859724ebe0c27bcdf",
+      "before_sha256": "4f2f16a27924682ac282bc2a1652603b5787017216ad5dd859724ebe0c27bcdf",
+      "after_sha256": "6c98772c25d457c3b5fbdddffea63806ed450aeeae22cc4c0069009b529de4c8",
       "owners": {
         "@document": {
-          "before": "eb35be311169b5dfbb1ece5aa6e35e2251093a9b815940ecdfaead19e3817d30",
-          "after": "4f2f16a27924682ac282bc2a1652603b5787017216ad5dd859724ebe0c27bcdf"
+          "before": "4f2f16a27924682ac282bc2a1652603b5787017216ad5dd859724ebe0c27bcdf",
+          "after": "6c98772c25d457c3b5fbdddffea63806ed450aeeae22cc4c0069009b529de4c8"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "before_sha256": "41e6c6d0082dd12bee8bd861426ecaea3c42a954b11858c37c73c2fd421c2664",
-      "after_sha256": "c3e9639fc2eb3e48cfd84463eed657956ba569f5ae2f889758ac98aba296c8ba",
+      "before_sha256": "c3e9639fc2eb3e48cfd84463eed657956ba569f5ae2f889758ac98aba296c8ba",
+      "after_sha256": "3cf0a97f612a24c889646661aaeea67c69ecddd6b789ec9751e019815553e96e",
       "owners": {
         "fortification_test_addition": {
-          "before": "5dfc84ccaf56a118f548424e0b48f561d0aa833a5dc89d0264c2b75c3d1fef0b",
-          "after": "74dab075cb26ff0f129d8fa92e0a13004b1b2a051cf25446a77f005bf05ac877"
+          "before": "74dab075cb26ff0f129d8fa92e0a13004b1b2a051cf25446a77f005bf05ac877",
+          "after": "d4cb6f944b71d12c4dbaf02682ef41f6b27e90ab290fb44335c60ceafc57d361"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "before_sha256": "c7fea1b022234fedd7c7ff5ef154d42a14b4554e4ca0c39749f76a4f89b25c66",
-      "after_sha256": "06c092828049343def273cf17391ab73c4ba981ef4b812032aa90d0452edcd5a",
+      "before_sha256": "06c092828049343def273cf17391ab73c4ba981ef4b812032aa90d0452edcd5a",
+      "after_sha256": "30c8067085e16d6f7c26d3d33cc64017f6fac2667dddb690d620f30ea58d05c2",
       "owners": {
-        "fractured_fronts_runtime_admission": {
-          "before": "fca86df318c509ae3a3e71e03171c6279d604471b9835fa5074106b4509bcf9d",
-          "after": "9a816058015d9802bd9ee7ff2b7a7a805b032f4286864314ffcd2c37f8e389b2"
+        "FightStartAdmission": {
+          "before": "12cdfb5bd8cfda62ae16551bdf4a41166670ea861534a2c4c970374973eab43b",
+          "after": "65f649a20bc692fc4ccc60537a52ff81358fcb8606bfeab36e1e584849218ff5"
+        },
+        "_load_admission": {
+          "before": "a8382ffa12f8f3f7c963442298c6b86f8590e6ffb7ae43a294f5e0c14249f4b0",
+          "after": "173600a7ea41f490ba3312e112de84505f84bba5a47d2b37ff0a0828fa56ae99"
+        },
+        "primary_choice_source_runtime_admission": {
+          "before": null,
+          "after": "7d2ee22977ce22c4741c9ca1ee59731b07b1e541cd925bd96fbd5f579c6f3dea"
         },
         "viewer_marker_runtime_admission": {
-          "before": null,
-          "after": "f365b62b3403ce0490bae3bef0647afa1f1aac58cf63fbee1eb007533077200e"
+          "before": "f365b62b3403ce0490bae3bef0647afa1f1aac58cf63fbee1eb007533077200e",
+          "after": "c5a8d4e4ac303389a05fed557072a5bbb4dd580284d374821bf42ada8aa7f71b"
         }
       }
     },
-    "scripts/ranged_attack_count_test_admission.py": {
-      "before_sha256": "44b4ae9b4026f52b0a9a9b7edff2781bd499a5051552a940c4b45ad426b299d2",
-      "after_sha256": "1d2902e5c188f051769e4b74c736c10f9337fa221c62229ebdf0df4d7179196e",
-      "owners": {
-        "ranged_attack_count_test_addition": {
-          "before": "bb7e0b5759918274389e308007dc546ccbbb4191c69860f924aeb4a24f3bfffa",
-          "after": "5c68b44c13feb719e451d9f63995f44153a9ffed9cd51e3cf0d0602bbadd51ae"
-        }
-      }
-    },
-    "scripts/stage4_native_admission_checks.py": {
-      "before_sha256": "cf00c96b64f82d45143f5d2efbeac72906656ec383d1ef2f014979893c565649",
-      "after_sha256": "cdd018970f0ad12146b85b8d6c1c50f514d32860c21e3f41a90130b881708d56",
+    "scripts/stage4_pickup_layout_checks.py": {
+      "before_sha256": "0d9dcce15528fbb3bc32e3cade1e427a1a82f20a0e14748f994f051293b931c7",
+      "after_sha256": "e4e99e68e56ad399a8a209ef96ac8df3179ab6cbeb7045d555644ffa4f63bd29",
       "owners": {
         "@module": {
-          "before": "ebaca08e6638d0b085cc6caf85ac5ba6efd6c2c38a192e5d1f24cccda8795afb",
-          "after": "ce1522704ab020eadc759f2557453ca9068f9aaeab70698a9a08f77e52943b1d"
+          "before": "f5a58dda3a4d72409e92e29bd3d04b76d6c553cba4272577bd0d2a8f7d1a90f4",
+          "after": "5c54253beee5b8bf1488cb82b2f4547ed71ec7ca7d11944e7ce496679214e48f"
         },
-        "test_native_actor_projection_redacts_primary_marker_checkpoint_authority": {
+        "_control_layout": {
+          "before": "ef51406b299d8e30918bf0db620aaefa71d5438263df5c61a17c1b7bafa95ae8",
+          "after": "e42b28ae9b558e58e519d11a131db4cb0471cbec5fd16dfd9656b4c5628ca546"
+        },
+        "_control_release": {
+          "before": "17064ffb3abc85c694f76f2628e31a23e562ff56aaa91f86708790a5fc731031",
+          "after": "2e039c4c5ba61626bfa58ff021bd86aa36a1aaa3d06a18b278e6c365eb75f26e"
+        },
+        "_setup": {
+          "before": "fd4a038fd3f3cd9dab27264dbc96d670d569b8b1acedcab60977b5e437461ef2",
+          "after": "bf9aa9ad6bfc93d45b4ff2b67f43897fcff10031f77fde4fba8f1eb0c3676d91"
+        },
+        "registered_control": {
+          "before": "bad0011c9a237c3eb8da922157a5aef33e545a9be9e6ffd3ae32eeb781e90d90",
+          "after": "e42bb18916f73cd5d872fe273eeb52736fdfb82f0378ede3e9eaf31504e8fe3a"
+        },
+        "test_imported_primary_choice_marker_survives_turn_end_and_restore": {
           "before": null,
-          "after": "9acc3acf13df5cb6a5f81d877a5803a77f63384afb4834a2c1fc9d770f0267aa"
+          "after": "c973b3bf1748d8957e462d19bc027288368aab9834ac7d9a3bd54a60399082ca"
+        },
+        "test_pickup_import_binds_each_primary_choice_to_its_definition": {
+          "before": null,
+          "after": "eb10c51ea411ed08429d1734d9d9c03c52801cee7e5cbb376d30266f8aa09e86"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "before_sha256": "fb5eadb608a969fea7fecb2a634ea635fafeddf6362c71c47127e2c9fdd2ad17",
-      "after_sha256": "5112ec35928b924066ffc18e38c977cd043acbf24ef3f0589fade560231d1fc5",
+      "before_sha256": "5112ec35928b924066ffc18e38c977cd043acbf24ef3f0589fade560231d1fc5",
+      "after_sha256": "78eca069d2f263f6620c286fb536e55183ac0983a7342e60ecdc3ada1e364e06",
       "owners": {
         "@document": {
-          "before": "fb5eadb608a969fea7fecb2a634ea635fafeddf6362c71c47127e2c9fdd2ad17",
-          "after": "5112ec35928b924066ffc18e38c977cd043acbf24ef3f0589fade560231d1fc5"
+          "before": "5112ec35928b924066ffc18e38c977cd043acbf24ef3f0589fade560231d1fc5",
+          "after": "78eca069d2f263f6620c286fb536e55183ac0983a7342e60ecdc3ada1e364e06"
         }
       }
     },
-    "src/warhammer40k_core/adapters/redaction.py": {
-      "before_sha256": "1e546ba726c5093771fd298ee62842094ae8b25d5ce09f372d414dd0e58f57d0",
-      "after_sha256": "8f375b73db4da4ff0f09e2663a06151f8988df5c9a3f040443034b4cf122a709",
+    "src/warhammer40k_core/engine/missions.py": {
+      "before_sha256": "9abe12ad5628ab63f27972dd4f08a68ca630dd1973827dbc04dd947bcdee6590",
+      "after_sha256": "24bd6186a4a3611df7b77132def57c773f9edfbcfdacfc0c9210ebf6f6465035",
       "owners": {
-        "_viewer_safe_primary_mission_boundary_checkpoint_payload": {
-          "before": "341701e6be2fce0658c4c7a19d1c759ea1f020b0c598630641193b7a65501b76",
-          "after": "7ab115baf3010251d58c2bc937df68c4c5e6daa5c1812d88a48d1c67763ee4e5"
+        "primary_mission_uses_source_package": {
+          "before": null,
+          "after": "419e118ff04e5b8ce8aee1af2ff0a66104c2107bf128a8ffddbb46f0c1df69c3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_consecrate_integrity.py": {
+      "before_sha256": "99c18e0b5e4732d91702515ea0f0c36f6104112947a2579a2bf3ca8d101be139",
+      "after_sha256": "7692a5030c8b98750696a6ee61478c1eabe4aeacdd340b77aec29bf3942f38da",
+      "owners": {
+        "@module": {
+          "before": "cb57ad7dd6239df637f436527b138ccfa326271b666bf8b5b960470e37fffe35",
+          "after": "d4e2a73d3592979ced2f3b34f3bcd6325d6aec1a1594dab63f5c43525b047046"
+        },
+        "_validate_choice_identity": {
+          "before": "9feb2ea2e1f2b0897326ff9d37bf618c63b9ce1455e74fcc823fd289e0d8a902",
+          "after": "53a86d06ca3673bc7585f733a3bda77990f3873fc232bffcd0ab8e43c94be57b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_state_validation.py": {
+      "before_sha256": "f64dc9ac320a300a1fd5ac381350a37882ab1c1c0fb6f4fd977ad5a8171bb27e",
+      "after_sha256": "8fa9b926c57626f7c6dc1573bbc03a58b65739da0a6772f390c22f5fd0edb3ae",
+      "owners": {
+        "@module": {
+          "before": "1d7c23797801c9f264e295a62133c0c0e46b55a760e6069d2ac4d06299ac3b0a",
+          "after": "dc98215566acf0eb7387784a1972b2d4f6d30f2595af34493bc9c7e0daa23d3a"
+        },
+        "_StateGraph": {
+          "before": "281c3edba433a08850f14baf7bd1cadbff8163eba83d4a34d4d6520a8f670062",
+          "after": "dd1d8647b43d66ec2b9820f3c4c40abf5d7c68564072edb9530000b4937985da"
+        },
+        "_action_descriptor": {
+          "before": "644446bdedaa37fdaeb67fea33d1d115ef3bac39b0b9e0faf608d775f4e27d4c",
+          "after": "71d437e32101b1c4c01def6b8b2738bba05fa1ba9731c64efb94545e483ad60b"
+        },
+        "_choice_descriptor": {
+          "before": "e4f0c799c58c840c948144025e052d82d4c8e2240cc8fa232d1c59fcb724ac11",
+          "after": "068c2d817cef8528399f1853309df0465646faf5a45ffa5ac3cf2794b204be51"
+        },
+        "_choice_descriptor_for_source": {
+          "before": "c3be70a6cff2f59335af30a35d3800dce7b035d742e2fab2bf307103f79827f7",
+          "after": "86b60fb47e43e044deac8dad3aa39902be2b73842c79f43d155fb432634019f4"
+        },
+        "_state_descriptor": {
+          "before": "9f065a0a543035b5119ea77bf481be9a8e71e0e113f82f4d1aa01768208e0d86",
+          "after": "d557195079adbefaff7de5d77c7359d571e3064edd64e2108a2873ace5787988"
+        },
+        "_state_descriptor_for_source": {
+          "before": "c410b50905009d1c59a19cbec48122d5b691cc174b07290759d3815c3581207d",
+          "after": "e674778b7c02b68e606585b4b5a37fa35c86c0da54bfb02ff215983ec700ccc0"
+        },
+        "_state_graph": {
+          "before": "f3046ed613e2714fc9c38d16a141ffd38330fdb84fbd74dc0b35cf9103a4cb38",
+          "after": "f66c9f7c063cf23e0cf480368f229aa86f39aa11abdc6daee235658cf00fd850"
+        },
+        "_validate_consecration_choice": {
+          "before": "b35141ffc695a68487dec6b65d8ce4997ec70bc865a9b9ee8af08ac9e98b3e15",
+          "after": "09078a3f14a32109ad0066c9b8b471cf4413ea8bb2de579fcb121909fdcb902c"
         }
       }
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "before_sha256": "2ff2da46b42bd0e85021550aa3bbf4105b5d4f37120020c4de5e77e532e7ae14",
-      "after_sha256": "012a0808df2630047068fbde418bda99f1057dd0f5304fb8d5151d3c7c45cdd4",
+      "before_sha256": "012a0808df2630047068fbde418bda99f1057dd0f5304fb8d5151d3c7c45cdd4",
+      "after_sha256": "40bc0b8314697631588f1703f7e7b2464801de24cd9cb752059cea4e2d224662",
       "owners": {
         "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "before": "be2eb00684715d9dc148c64423c68cb85b1a2ad37d81fd65f679a4a65ef8aa7e",
-          "after": "4ad175cfc66ea1fa139891a5505e18a56f1c8539bb40a98ff4b3f930d4d57b5f"
+          "before": "4ad175cfc66ea1fa139891a5505e18a56f1c8539bb40a98ff4b3f930d4d57b5f",
+          "after": "94841e781fd41763403becc86d942b2b12e0d917c47736105d4a22da10cb7f85"
         }
       }
     }
@@ -212,9 +266,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -224,9 +278,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -236,9 +290,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -248,9 +302,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -260,9 +314,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -272,9 +326,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -284,9 +338,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -296,42 +350,19 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
-    "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json": {
+    "data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json": {
       "category": "rule_semantics",
       "operations": [
         "stage4-pickup-layout-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Admit the regenerated runtime manifest after the historical Fractured Fronts build.",
-      "source_obligation": "Verify exact source and manifest preimages through the existing repository test admission chain.",
-      "unchanged_work": "The existing historical receipts, test selection, and runtime operations retain their behavior."
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "native-ranged-attack-count-reroll",
-        "paid-fall-back-reaction-source"
-      ],
-      "selected_families": [],
-      "rationale": "Document the retained private marker authority and shared public checkpoint representation.",
-      "source_obligation": "Describe the visibility and public checkpoint hash for every permitted adapter viewer.",
-      "unchanged_work": "The document does not participate in runtime traversal, projection or decision execution."
-    },
-    "docs/performance/current/stage4-viewer-marker-player-boundary.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "player-visible-boundary"
-      ],
-      "selected_families": [
-        "player_boundary"
-      ],
-      "rationale": "Record the exact-base matched player boundary measurements for the changed redaction path.",
-      "source_obligation": "Bind both serial measurement sides to the same canonical public test harness and lock.",
-      "unchanged_work": "This report records existing case timings, sample counts and observed native completion results."
+      "rationale": "Wire the exact successor build into the historical proof and policy maps.",
+      "source_obligation": "Reconstruct checked predecessor manifests and authenticate source bytes transitively.",
+      "unchanged_work": "Previous evidence and selected behavioral and quality inventories retain their bounds."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -340,9 +371,9 @@
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Admit the regenerated runtime manifest after the historical Fractured Fronts build.",
-      "source_obligation": "Verify exact source and manifest preimages through the existing repository test admission chain.",
-      "unchanged_work": "The existing historical receipts, test selection, and runtime operations retain their behavior."
+      "rationale": "Wire the exact successor build into the historical proof and policy maps.",
+      "source_obligation": "Reconstruct checked predecessor manifests and authenticate source bytes transitively.",
+      "unchanged_work": "Previous evidence and selected behavioral and quality inventories retain their bounds."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -352,40 +383,31 @@
         "stage4-pickup-layout-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Admit the regenerated runtime manifest after the historical Fractured Fronts build.",
-      "source_obligation": "Verify exact source and manifest preimages through the existing repository test admission chain.",
-      "unchanged_work": "The existing historical receipts, test selection, and runtime operations retain their behavior."
+      "rationale": "Wire the exact successor build into the historical proof and policy maps.",
+      "source_obligation": "Reconstruct checked predecessor manifests and authenticate source bytes transitively.",
+      "unchanged_work": "Previous evidence and selected behavioral and quality inventories retain their bounds."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "disease-of-mirth-test-admission",
+        "paid-fall-back-reaction-source",
         "stage4-pickup-layout-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Admit the regenerated runtime manifest after the historical Fractured Fronts build.",
-      "source_obligation": "Verify exact source and manifest preimages through the existing repository test admission chain.",
-      "unchanged_work": "The existing historical receipts, test selection, and runtime operations retain their behavior."
+      "rationale": "Wire the exact successor build into the historical proof and policy maps.",
+      "source_obligation": "Reconstruct checked predecessor manifests and authenticate source bytes transitively.",
+      "unchanged_work": "Previous evidence and selected behavioral and quality inventories retain their bounds."
     },
-    "scripts/ranged_attack_count_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "native-ranged-attack-count-reroll"
-      ],
-      "selected_families": [],
-      "rationale": "Admit the regenerated runtime manifest after the historical Fractured Fronts build.",
-      "source_obligation": "Verify exact source and manifest preimages through the existing repository test admission chain.",
-      "unchanged_work": "The existing historical receipts, test selection, and runtime operations retain their behavior."
-    },
-    "scripts/stage4_native_admission_checks.py": {
+    "scripts/stage4_pickup_layout_checks.py": {
       "category": "rule_semantics",
       "operations": [
         "stage4-benchmark-entry-reproducer"
       ],
       "selected_families": [],
-      "rationale": "Exercise actual actor projection, role-scoped events and unknown identity rejection with synthetic markers.",
-      "source_obligation": "Cover the observed adapter error without executing or accessing preregistered Stage 4 inputs.",
-      "unchanged_work": "The checks leave the study runner, eligibility rules, authorized cohort and choice policies intact."
+      "rationale": "Drive an excluded control through turn-end and restore with an imported marker.",
+      "source_obligation": "Check all imported choice descriptors and reject forged source and mission identities.",
+      "unchanged_work": "The checked-in eligibility recipes and benchmark cohort are outside this fixture."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -395,21 +417,39 @@
         "phase-end-healing-source-and-report"
       ],
       "selected_families": [],
-      "rationale": "Regenerate build identity and dependent published examples for the verified adapter change.",
-      "source_obligation": "Publish the exact runtime identity used by session, persistence and package validation.",
-      "unchanged_work": "The contract schemas, engine rule paths and ordinary generation drivers retain their behavior."
+      "rationale": "Regenerate the runtime fingerprint and contract publications that embed it.",
+      "source_obligation": "Publish the exact runtime identity computed from the changed validation owners.",
+      "unchanged_work": "The serialization schemas, contract inputs and measured workloads retain their scope."
     },
-    "src/warhammer40k_core/adapters/redaction.py": {
+    "src/warhammer40k_core/engine/missions.py": {
       "category": "rule_semantics",
       "operations": [
-        "player-visible-boundary"
+        "stage4-pickup-layout-registration"
       ],
-      "selected_families": [
-        "player_boundary"
+      "selected_families": [],
+      "rationale": "Authenticate inherited Primary rules against the registered Primary definition.",
+      "source_obligation": "Require exact imported source, rule and Primary identity at progress validation.",
+      "unchanged_work": "The engine evaluates the same rules, battlefield geometry, and scoring conditions."
+    },
+    "src/warhammer40k_core/engine/primary_mission_consecrate_integrity.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-pickup-layout-registration"
       ],
-      "rationale": "Project the active primary marker checkpoint witness at the shared viewer boundary.",
-      "source_obligation": "Keep private marker occurrence authority and checkpoint validation outside the adapter event payload.",
-      "unchanged_work": "Authoritative scoring, movement, visibility queries and replay evidence use the same engine paths."
+      "selected_families": [],
+      "rationale": "Authenticate inherited Primary rules against the registered Primary definition.",
+      "source_obligation": "Require exact imported source, rule and Primary identity at progress validation.",
+      "unchanged_work": "The engine evaluates the same rules, battlefield geometry, and scoring conditions."
+    },
+    "src/warhammer40k_core/engine/primary_mission_state_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-pickup-layout-registration"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate inherited Primary rules against the registered Primary definition.",
+      "source_obligation": "Require exact imported source, rule and Primary identity at progress validation.",
+      "unchanged_work": "The engine evaluates the same rules, battlefield geometry, and scoring conditions."
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
       "category": "rule_semantics",
@@ -429,14 +469,12 @@
         "wrath-undeniable-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Verify the archived ranged-attack redaction hashes against their exact historical revisions.",
-      "source_obligation": "Authenticate the live viewer redaction through the existing reviewed successor and reject tampering.",
-      "unchanged_work": "The runtime, matching workload and behavioral and quality test selection are unchanged."
+      "rationale": "Wire the exact successor build into the historical proof and policy maps.",
+      "source_obligation": "Reconstruct checked predecessor manifests and authenticate source bytes transitively.",
+      "unchanged_work": "Previous evidence and selected behavioral and quality inventories retain their bounds."
     }
   },
   "milestone": "ordinary",
-  "comparisons": {
-    "player_boundary": "docs/performance/current/stage4-viewer-marker-player-boundary.json"
-  },
+  "comparisons": {},
   "full_game": null
 }

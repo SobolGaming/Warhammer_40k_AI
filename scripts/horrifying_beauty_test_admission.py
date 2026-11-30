@@ -117,6 +117,19 @@ class FightStartAdmission:
     fingerprint: str
     sources: dict[str, str | None]
     tests: dict[str, dict[str, object]]
+    source_preimages: dict[str, str | None]
+
+
+def primary_choice_source_runtime_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name="data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json",
+        receipt_digest="0459b18314b098a8b7f4b9d5f6282eb3e299e7210a19a69aa88ee48daff18735",
+        name="Stage 4 Primary choice source",
+        schema="finite-stage4-primary-choice-source-runtime-v1",
+        base="9c76b72915cd354b6114be23e2417bd268a77cf0",
+        owner=None,
+    )
 
 
 def viewer_marker_runtime_admission(root: Path) -> FightStartAdmission | None:
@@ -128,6 +141,7 @@ def viewer_marker_runtime_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-stage4-viewer-marker-runtime-v1",
         base="13b1f6fac2546df626b077bf4795f6620581430f",
         owner=None,
+        successor=primary_choice_source_runtime_admission(root),
     )
 
 
@@ -253,14 +267,15 @@ def _load_admission(
     live = {entry["path"]: entry for entry in manifest["resources"]}
     retained = dict(live)
     sources: dict[str, str | None] = {}
+    inherited_preimages = {} if successor is None else successor.source_preimages
     for relative, previous in data["sources"].items():
         relative_source = "src/" + relative
         path = root / relative_source
         _selection_no_links(root, path)
         current = live.get(relative)
         observed = (
-            successor.sources[relative_source]
-            if successor is not None and relative_source in successor.sources
+            inherited_preimages[relative_source]
+            if relative_source in inherited_preimages
             else hashlib.sha256(path.read_bytes()).hexdigest()
         )
         if current is None or current == previous or current["sha256"] != observed:
@@ -309,6 +324,7 @@ def _load_admission(
         data["manifest"]["fingerprint"],
         sources,
         {} if owner is None else _selection_members(data["tests"], root),
+        {**inherited_preimages, **sources},
     )
 
 

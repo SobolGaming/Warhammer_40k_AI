@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from copy import deepcopy
 from dataclasses import replace
 from hashlib import sha256
 from os import environ
@@ -21,12 +22,23 @@ from warhammer40k_core.core.missions import (
     MissionPackError,
 )
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
+from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.mission_action_policies import (
+    primary_mission_choice_rules_for_mission,
+)
 from warhammer40k_core.engine.mission_setup import MissionSetup, MissionSetupError
 from warhammer40k_core.engine.mission_state_validation import (
     runtime_ruleset_descriptor_for_mission_setup,
 )
-from warhammer40k_core.engine.missions import mission_pack_for_id
+from warhammer40k_core.engine.missions import (
+    mission_pack_for_id,
+    primary_mission_uses_source_package,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.primary_mission_choice_policy import (
+    resolve_locate_and_deny_choice_policy,
+)
+from warhammer40k_core.engine.primary_mission_state import primary_mission_marker_id
 from warhammer40k_core.engine.replay import ReplaySourceIdentity
 from warhammer40k_core.rules import stage4_pickup_layouts as pickup
 from warhammer40k_core.rules.mission_pack_import import (
@@ -39,10 +51,10 @@ CONTROL_RECORD = "page-nine-control"
 CONTROL_ID = f"{pickup.PICKUP_LAYOUT_PACK_PREFIX}{CONTROL_RELEASE}:{CONTROL_RECORD}"
 
 
-def _control_layout() -> BattlefieldLayoutDefinition:
-    board = warhammer_event_companion_2026_07_mission_pack().battlefield_layout(
-        "take-and-hold-vs-take-and-hold-layout-1"
-    )
+def _control_layout(
+    layout_id: str = "take-and-hold-vs-take-and-hold-layout-1",
+) -> BattlefieldLayoutDefinition:
+    board = warhammer_event_companion_2026_07_mission_pack().battlefield_layout(layout_id)
     return replace(
         board,
         battlefield_layout_id=CONTROL_ID,
@@ -72,21 +84,29 @@ def _control_layout() -> BattlefieldLayoutDefinition:
     )
 
 
-def _control_release() -> dict:
+def _control_release(
+    layout_id: str = "take-and-hold-vs-take-and-hold-layout-1",
+    dispositions: tuple[str, str] = ("take-and-hold", "take-and-hold"),
+) -> dict:
     pack = warhammer_event_companion_2026_07_mission_pack()
     return {
         "schema": pickup.PICKUP_LAYOUT_SOURCE_SCHEMA,
         "release_id": CONTROL_RELEASE,
         "author": "Excluded historical control",
-        "source_reference": "Page 9. This geometry is excluded from prospective intake.",
+        "source_reference": f"Published control {layout_id}. Excluded from prospective intake.",
         "ruleset_profile": pickup.LINKED_RULESET_PROFILE,
         "scoring_source_sha256": pack.source_package.source_commit_or_import_hash,
         "records": [
             {
                 "record_id": CONTROL_RECORD,
-                "dispositions": ["take-and-hold", "take-and-hold"],
-                "primary_missions": ["primary-battlefield-dominance"] * 2,
-                "layout": _control_layout().to_payload(),
+                "dispositions": list(dispositions),
+                "primary_missions": [
+                    pack.primary_mission_matrix_cell(
+                        player_force_disposition_id=own, opponent_force_disposition_id=other
+                    ).primary_mission_id
+                    for own, other in (dispositions, dispositions[::-1])
+                ],
+                "layout": _control_layout(layout_id).to_payload(),
             }
         ],
     }
@@ -97,8 +117,8 @@ def _payload(data: dict) -> bytes:
 
 
 @pytest.fixture
-def registered_control(tmp_path: Path, monkeypatch):
-    body = _payload(_control_release())
+def registered_control(tmp_path: Path, monkeypatch, request):
+    body = _payload(_control_release(*getattr(request, "param", ())))
     digest = sha256(body).hexdigest()
     (tmp_path / f"stage4_pickup_layout_{CONTROL_RELEASE}.json").write_bytes(body)
     registry = tmp_path / "registry.json"
@@ -129,15 +149,17 @@ def test_original_release_hash_rejects_changed_geometry_under_same_id(edit) -> N
         pickup.read_pickup_release(_payload(data), expected_sha256=expected)
 
 
-def _setup() -> MissionSetup:
+def _setup(
+    dispositions: tuple[str, str] = ("take-and-hold", "take-and-hold"),
+) -> MissionSetup:
     return MissionSetup.from_mission_pack(
         mission_pack=mission_pack_for_id(f"{pickup.PICKUP_LAYOUT_PACK_PREFIX}{CONTROL_RELEASE}"),
         mission_pool_entry_id=f"{CONTROL_ID}:pool",
         terrain_layout_id=CONTROL_ID,
         attacker_player_id=matched.native.bench.A,
-        attacker_force_disposition_id="take-and-hold",
+        attacker_force_disposition_id=dispositions[0],
         defender_player_id=matched.native.bench.B,
-        defender_force_disposition_id="take-and-hold",
+        defender_force_disposition_id=dispositions[1],
     )
 
 
@@ -208,6 +230,117 @@ def test_registered_linked_movement_and_replay(
     with pytest.raises(protocol.frozen.bench.BenchmarkGap, match="private native startup seed"):
         protocol._verify_private_origin(
             checkpoint, release=release, source=source, seed=other_seed, commitments=commitments
+        )
+
+
+_LOCATE_CONTROL = ("disruption-vs-priority-assets-layout-1", ("disruption", "priority-assets"))
+
+
+@pytest.mark.parametrize("registered_control", [_LOCATE_CONTROL], indirect=True)
+def test_imported_primary_choice_marker_survives_turn_end_and_restore(registered_control) -> None:
+    _, row, game, seed = _noncandidate_inputs()
+    setup = _setup(_LOCATE_CONTROL[1])
+    player = setup.attacker_player_id
+    mission_id = setup.primary_mission_id_for_player(player)
+    (descriptor,) = primary_mission_choice_rules_for_mission(mission_id)
+    assert setup.source_id != descriptor.source_package_id
+    policy = resolve_locate_and_deny_choice_policy(
+        mission_setup=setup, player_id=player, maximum_selections=descriptor.maximum_selections
+    )
+    row.update(
+        family="excluded-imported-primary-choice",
+        force_dispositions_a_b=list(_LOCATE_CONTROL[1]),
+        deployment_s_e_b=[[4, 8], [4, 14], [40, 8]],
+        a1_ally=None,
+        b1_opponent=None,
+        primary_mission_choices=[
+            {
+                "actor_id": player,
+                "choice_kind": "locate_and_deny_setup",
+                "window": {"phase": "start_battle"},
+                "selected_target_ids": list(
+                    policy.eligible_terrain_area_ids[:policy.selection_count]
+                ),
+            }
+        ],
+    )
+    config = matched.native.make_config(row, game, seed, setup)
+    session = matched.native._origin(config, row, game, 100, {}, {})
+    lifecycle = session.lifecycle
+    assert lifecycle.state is not None
+    assert lifecycle.state.battle_round == 2
+    assert any(
+        evidence.battle_round == 1 and evidence.active_player_id == player
+        for evidence in lifecycle.state.primary_scoring_state_evidence_records
+    )
+    markers = lifecycle.state.primary_mission_progress_state.markers
+    assert markers
+    assert all(marker.source_rule_id == descriptor.source_id for marker in markers)
+
+    payload = lifecycle.to_payload()
+    restored = GameLifecycle.from_payload(payload)
+    assert restored.state is not None
+    assert restored.state.primary_mission_progress_state.markers == markers
+
+    original_marker = markers[0]
+    for field, wrong, error in (
+        (
+            "source_rule_id",
+            f"{setup.source_id}:primary-choice-rule:{descriptor.choice_rule_id}",
+            "Primary mission choice source identity drift",
+        ),
+        (
+            "source_rule_id",
+            f"{descriptor.source_package_id}:stale:primary-choice-rule:{descriptor.choice_rule_id}",
+            "Primary mission choice source identity drift",
+        ),
+        (
+            "mission_id",
+            setup.primary_mission_id_for_player(setup.defender_player_id),
+            "mission drifted from its owner's Primary",
+        ),
+    ):
+        forged = deepcopy(payload)
+        marker = forged["state"]["primary_mission_progress_state"]["markers"][0]
+        marker[field] = wrong
+        identity = {
+            name: value
+            for name, value in marker.items()
+            if not name.startswith(("remov", "status")) and name != "marker_id"
+        }
+        identity["anchor_kind"] = original_marker.anchor_kind
+        marker["marker_id"] = primary_mission_marker_id(**identity)
+        with pytest.raises(GameLifecycleError, match=error):
+            GameLifecycle.from_payload(forged)
+
+
+@pytest.mark.parametrize("registered_control", [_LOCATE_CONTROL], indirect=True)
+def test_pickup_import_binds_each_primary_choice_to_its_definition(registered_control) -> None:
+    pack = mission_pack_for_id(_setup(_LOCATE_CONTROL[1]).mission_pack_id)
+    choices = {
+        descriptor.choice_rule_id: descriptor
+        for primary in pack.primary_missions
+        for descriptor in primary_mission_choice_rules_for_mission(primary.primary_mission_id)
+    }
+    assert set(choices) == {
+        "locate-and-deny-operation-marker-setup",
+        "punishment-condemn-enemy-units",
+        "consecrate-objective-at-turn-end",
+    }
+    for descriptor in choices.values():
+        mission_id = descriptor.primary_mission_id
+        package_id = descriptor.source_package_id
+        assert primary_mission_uses_source_package(
+            pack, primary_mission_id=mission_id, source_package_id=package_id
+        )
+        assert not primary_mission_uses_source_package(
+            pack, primary_mission_id=mission_id, source_package_id=pack.source_id
+        )
+        assert not primary_mission_uses_source_package(
+            pack, primary_mission_id=mission_id, source_package_id=f"{package_id}:stale-revision"
+        )
+        assert not primary_mission_uses_source_package(
+            pack, primary_mission_id="primary-unknown", source_package_id=package_id
         )
 
 

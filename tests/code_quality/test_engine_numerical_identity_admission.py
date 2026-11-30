@@ -1156,12 +1156,20 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     # The historical bytes above and the live successor are separate attestations.
     assert attack_count.ranged_attack_count_test_addition(ROOT) is not None
     marker_receipt = "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json"
+    choice_receipt = (
+        "data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json"
+    )
+    choice_source = "src/warhammer40k_core/engine/primary_mission_state_validation.py"
     for name in (
         attack_count.RECEIPT,
         attack_count.SOURCE,
         attack_count.OWNER,
         *attack_count.VIEWER_SOURCES,
         marker_receipt,
+        choice_receipt,
+        choice_source,
+        "src/warhammer40k_core/engine/missions.py",
+        "src/warhammer40k_core/engine/primary_mission_consecrate_integrity.py",
         MANIFEST,
     ):
         destination = tmp_path / name
@@ -1175,7 +1183,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
             "src/warhammer40k_core/adapters/redaction.py",
             "Stage 4 viewer marker runtime source drifted",
         ),
-        (MANIFEST, "Stage 4 viewer marker runtime manifest identity drifted"),
+        (choice_receipt, "Stage 4 Primary choice source admission source receipt drifted"),
+        (choice_source, "Stage 4 Primary choice source runtime source drifted"),
+        (MANIFEST, "Stage 4 Primary choice source runtime manifest identity drifted"),
     ):
         target = tmp_path / name
         intact = target.read_bytes()
