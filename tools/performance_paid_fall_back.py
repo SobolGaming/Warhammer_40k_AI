@@ -7,7 +7,7 @@ from pathlib import Path
 
 BASE = "9d94bcb583b798979766738cc8697fc0ed03d3d0"
 SCOPE = "docs/performance/policy-v3/punish-the-craven-smoke-scope.json"
-SCOPE_SHA256 = "73d5c2f5a905319e2d8ce35f6748f1e6679348327d42d4e9c3d9fb6bafe757b9"
+SCOPE_SHA256 = "7bf6ef0378f6989b9e35a5cd815823fc3e78734be12cf0ed9fb7b44862edea9e"
 _POLICY_BEFORE = "b50d348363bd0926f6b8bbc09f15a4269ec2e723ef05f28841bf7d6ed1b66358"
 _POLICY_AFTER = "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
 _IMPORT = b"        from tools.performance_paid_fall_back import paid_fall_back_smoke_operations\n"

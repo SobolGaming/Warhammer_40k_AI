@@ -1,96 +1,96 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "9d94bcb583b798979766738cc8697fc0ed03d3d0",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:6101550aaa0f32f63e1a64367036eb795d5e09dfa5656153b7f914e2a6cd7975",
-  "operation_map_sha256": "22558d5208ecf1814354266bbe13c5efc25b4991b2a06626e23f23f56bf212cd",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c6e00c4d99264c94a09900673e58250b4e07c606714cf68f0d5224f8e8db3145",
+  "operation_map_sha256": "e4d05c41cd2d9d67bd3f5fafc9c5010519468dbb035c51f817fd2779e0ad176b",
   "changes": {
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
-      "after_sha256": "42dddcc656fdd0fa28c458132b9ed064bde88386f55643d1fb88fd88e1157a67",
+      "after_sha256": "385455d3d2cd47e86fde0d9c95b75bd6a8363b927257bdf9e23bb149d29a61cb",
       "owners": {
         "@document": {
           "before": "ae073054e9bda405170231ec7c4f6047c91a4107dbd5bf348713d8000d096c9b",
-          "after": "42dddcc656fdd0fa28c458132b9ed064bde88386f55643d1fb88fd88e1157a67"
+          "after": "385455d3d2cd47e86fde0d9c95b75bd6a8363b927257bdf9e23bb149d29a61cb"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "before_sha256": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
-      "after_sha256": "ccc456e0fd9fe3e27f6b293c83ad53c538ba53aa8300e58bc22f7a830fcb0085",
+      "after_sha256": "7409c22a0b55db1ff6679ab7fc4e34337f8b53370cc1974b72f8b2c08e1ab5c5",
       "owners": {
         "@document": {
           "before": "a759231c3e77d7a1728d2b85c17fab43a13226a3191d13a7dc63979a76cc314d",
-          "after": "ccc456e0fd9fe3e27f6b293c83ad53c538ba53aa8300e58bc22f7a830fcb0085"
+          "after": "7409c22a0b55db1ff6679ab7fc4e34337f8b53370cc1974b72f8b2c08e1ab5c5"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
       "before_sha256": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
-      "after_sha256": "e303913e4b6d5cd7b000a2e999c698da0ed5702ef5f8f75df54aa58ff6a2023b",
+      "after_sha256": "91808b37ccfc3ea863e122cb2301cedb79370d55bc1831b64ed7de993890c7c2",
       "owners": {
         "@document": {
           "before": "152ade62dbe5cc18b1ebfbebbd7d2219870bd998b19c825a07a4574237e402c3",
-          "after": "e303913e4b6d5cd7b000a2e999c698da0ed5702ef5f8f75df54aa58ff6a2023b"
+          "after": "91808b37ccfc3ea863e122cb2301cedb79370d55bc1831b64ed7de993890c7c2"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "before_sha256": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
-      "after_sha256": "83e7e8de0172eb1d5e00218449b549360a6ec9859c81200d8b06bce36095bd58",
+      "after_sha256": "90bd990d9ee395f8f1eecee4033736dd5492c57d09943d2d95f05d3069b31428",
       "owners": {
         "@document": {
           "before": "3b5f060fce2230abbf9ab53a788f33ca557d08cc91a3e7c28300480727f130f3",
-          "after": "83e7e8de0172eb1d5e00218449b549360a6ec9859c81200d8b06bce36095bd58"
+          "after": "90bd990d9ee395f8f1eecee4033736dd5492c57d09943d2d95f05d3069b31428"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "before_sha256": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
-      "after_sha256": "8b5a6f6d6666e1635e24013f58e2182f62e99ef9ec22a0f518ae17bc4928f9de",
+      "after_sha256": "035bb78a91d07e95d8bf17e32f39d6301c546457a316d41b373377d76df88b26",
       "owners": {
         "@document": {
           "before": "789622883814799372f6a459956bceff7d7556048d9a3465712fb5185ff5558c",
-          "after": "8b5a6f6d6666e1635e24013f58e2182f62e99ef9ec22a0f518ae17bc4928f9de"
+          "after": "035bb78a91d07e95d8bf17e32f39d6301c546457a316d41b373377d76df88b26"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "before_sha256": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
-      "after_sha256": "465a437f0b072434c080cef33125cba4cca8d22b9f0070a9ef1a1d3f1ce39ecd",
+      "after_sha256": "15a8077ca289a55ab3038fd2277d73c4f4ee0545d66960418c6189e49627aaff",
       "owners": {
         "@document": {
           "before": "89465f4bed027901cf2541c74de1ff47a5afd50ef37292eeaf3fe293ec9e9f2e",
-          "after": "465a437f0b072434c080cef33125cba4cca8d22b9f0070a9ef1a1d3f1ce39ecd"
+          "after": "15a8077ca289a55ab3038fd2277d73c4f4ee0545d66960418c6189e49627aaff"
         }
       }
     },
     "contracts/examples/support-profile.json": {
       "before_sha256": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
-      "after_sha256": "8adb727ee5ebaabe97ca68f382917d1d3973f4b0bbc60a4f61bcab19031fdc4c",
+      "after_sha256": "add166529b47c40fcc48328c7e18b91075857b6943a172cbb68bd2114de6e05b",
       "owners": {
         "@document": {
           "before": "825e31f89705f45839feee70f7e54a2d271f3e7bd5fe8bcce04957ac986af519",
-          "after": "8adb727ee5ebaabe97ca68f382917d1d3973f4b0bbc60a4f61bcab19031fdc4c"
+          "after": "add166529b47c40fcc48328c7e18b91075857b6943a172cbb68bd2114de6e05b"
         }
       }
     },
     "contracts/manifest.json": {
       "before_sha256": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
-      "after_sha256": "0af961067a442badc4dd1d4e0cc2b14a5a25a1530cd838e880d58ec17755cd87",
+      "after_sha256": "31529a9aacbef2528c3c5ff799c2b5d8fcbd5753f8f70d044e878346c8604589",
       "owners": {
         "@document": {
           "before": "b57fcfc799cdf976ca862dc6cfa2630070a38f098876e4c73428f9a09b4bad29",
-          "after": "0af961067a442badc4dd1d4e0cc2b14a5a25a1530cd838e880d58ec17755cd87"
+          "after": "31529a9aacbef2528c3c5ff799c2b5d8fcbd5753f8f70d044e878346c8604589"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.json": {
       "before_sha256": null,
-      "after_sha256": "b48f186971787cc697c2f3fe6cb9ab24bd25900f7ebd692c7f32651f29dba45e",
+      "after_sha256": "7b69db351d81329af7f73c3122185fbab2d0eee4e33d11f83964b55e853d193f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b48f186971787cc697c2f3fe6cb9ab24bd25900f7ebd692c7f32651f29dba45e"
+          "after": "7b69db351d81329af7f73c3122185fbab2d0eee4e33d11f83964b55e853d193f"
         }
       }
     },
@@ -106,31 +106,31 @@
     },
     "docs/factions/audit/berzerkers-v995.md": {
       "before_sha256": "a490e60d5ff417780524ff0c3e1009b80c516c610362605e0a6a0756b0e5c260",
-      "after_sha256": "89705d654671db5e7004245bc00b020df2161f60f510b574447afc7977186be3",
+      "after_sha256": "06b9c4bd4891d3f7f88cee71af61bf3c0723a4d267b5c4f5c51de16e2924826a",
       "owners": {
         "@document": {
           "before": "a490e60d5ff417780524ff0c3e1009b80c516c610362605e0a6a0756b0e5c260",
-          "after": "89705d654671db5e7004245bc00b020df2161f60f510b574447afc7977186be3"
+          "after": "06b9c4bd4891d3f7f88cee71af61bf3c0723a4d267b5c4f5c51de16e2924826a"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "f4e49c2611b2ada28e9b4e083f7faa671702d2af2e4a48ca17145008e4186cbd",
-      "after_sha256": "67a500462ff2f4d4b4c52badeee19086daa934a0fb655e9651e95f643ba3026e",
+      "after_sha256": "479f57dd98f08f3ce7406eaec8e00976a5f8c2ae9a32cb4658abea8079c2af78",
       "owners": {
         "@document": {
           "before": "f4e49c2611b2ada28e9b4e083f7faa671702d2af2e4a48ca17145008e4186cbd",
-          "after": "67a500462ff2f4d4b4c52badeee19086daa934a0fb655e9651e95f643ba3026e"
+          "after": "479f57dd98f08f3ce7406eaec8e00976a5f8c2ae9a32cb4658abea8079c2af78"
         }
       }
     },
     "docs/performance/policy-v3/punish-the-craven-smoke-scope.json": {
       "before_sha256": null,
-      "after_sha256": "73d5c2f5a905319e2d8ce35f6748f1e6679348327d42d4e9c3d9fb6bafe757b9",
+      "after_sha256": "7bf6ef0378f6989b9e35a5cd815823fc3e78734be12cf0ed9fb7b44862edea9e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "73d5c2f5a905319e2d8ce35f6748f1e6679348327d42d4e9c3d9fb6bafe757b9"
+          "after": "7bf6ef0378f6989b9e35a5cd815823fc3e78734be12cf0ed9fb7b44862edea9e"
         }
       }
     },
@@ -174,11 +174,11 @@
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "before_sha256": "e7d11d4f4bb6b57bc830cf17a079d037eec606b2d4a332c87e1034884a2c994a",
-      "after_sha256": "017ec724ed022da64d04da4abcab9f6abf7e63b2aecd16ad23ee021f164e9eba",
+      "after_sha256": "1f1c67b1f8b993d26a45761a60e42d435046bd527dc2f1b6ceff7fa729d0054a",
       "owners": {
         "@module": {
           "before": "5445da19e2a0458204a3b91792823c1b550cebbdd5bae68a5bf4a46a4c7a69b8",
-          "after": "60426425ce487ece5bf1546ae9c1b6beeddd82e5f287ccb577ab30880a552a2d"
+          "after": "96c5da1b8d62c0601cbf0f478d01e22387072c7631fd76639f87665471e33c44"
         },
         "_Receipt": {
           "before": "845d1fea12ba6902e80466f5f76c34c2a5cadf974cdd16b04d2e96e72fd91b3d",
@@ -200,11 +200,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
-      "after_sha256": "54b030f3df38addcfbe79d2dab01c2f6da62d405aa370afb5e8c27be0ad0ad29",
+      "after_sha256": "7635d18f7aaeddd39f9b5084c29c57ce76aab6cc864b0b8f9a3ca4bfc0b5281b",
       "owners": {
         "@document": {
           "before": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
-          "after": "54b030f3df38addcfbe79d2dab01c2f6da62d405aa370afb5e8c27be0ad0ad29"
+          "after": "7635d18f7aaeddd39f9b5084c29c57ce76aab6cc864b0b8f9a3ca4bfc0b5281b"
         }
       }
     },
@@ -224,15 +224,15 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py": {
       "before_sha256": "567456610f26904edec11f7e40db14c4c2789960fd7f5bed95160482b4f75566",
-      "after_sha256": "fa6659c341264d08f75e2cac6c95d98075a6002861186063209708fa13f6213d",
+      "after_sha256": "4ac7bed135330d7fefc455511cb875dc5092a02adb2ad54592150ce1d91b3e9d",
       "owners": {
         "@module": {
           "before": "510da2ad798e29a701663370d05ec7bd46388fc735a29ec97e033f5167d8c73d",
-          "after": "a2c60781e494a11678b1e295c96671472b366cc23988119a7a46c931755ce6a8"
+          "after": "3534225668188a60e2359eca333eb0966d910d209eced05e56db91e8e5163955"
         },
         "_punish_the_craven_record": {
           "before": null,
-          "after": "449c25356e17887804144fef9ca03acfcf6fe4384c7b14129e3222db511749c6"
+          "after": "38157d84f0702414fc6a4fbf7dc53a628a9dc8e5599aa4f5ddb685208dfdd204"
         },
         "runtime_contribution": {
           "before": "bf430c5608e8576e42d65d03fcf80332dc5ad9962cfb3dce81348057bf6950d5",
@@ -276,6 +276,28 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "before_sha256": "2eef7264dfcba837690a48b393d19b62a6e4787cb7abacc05e8ef385afb6ec8f",
+      "after_sha256": "92543cbbe1adc4f4bce42c01d587eefa106cb5816b2f422c833998cf92507896",
+      "owners": {
+        "GameState.__post_init__": {
+          "before": "87bbae9904c1798698f0d5486d6217f6bee6b1e4f1238556a41d36801b750d51",
+          "after": "54b55c4ed739d18a09b7dceaea254b9edd2480cecf035e3a975187226c85e438"
+        },
+        "GameState.record_fell_back_unit_state": {
+          "before": "20d6c89e36941899243fa487d3c136b9d7eda3eaded1fba66578fc27678c2a71",
+          "after": "f9aee6672fda3b5f967a99cb1b3b0310d59daf9cf08ccba16a25821e3cbc0f84"
+        },
+        "_validate_fell_back_roll_ownership": {
+          "before": null,
+          "after": "153e58f2157913ae386174f759699dcd407f829ad37d71b9fb4f84e1cd5b86c8"
+        },
+        "_validate_fell_back_unit_states": {
+          "before": "42ce395322d5c25f139d927c32f8b188e7d6bfb345d49fe7768aa2f133bc42ff",
+          "after": "2e0cb159b0f6c2762064f693e74a70a4c2293c49e3289a615ec9ddfa25c6c484"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
       "before_sha256": "a079b5db1c0cfcd4a23d157c798077497c6aa5ae46d4818bee8a147b1067d30e",
       "after_sha256": "20f18468e9622e0022970ca1520f87d2a4d4d9279fd819a065a9d2dbed0d4024",
@@ -287,6 +309,16 @@
         "_forced_desperate_escape_sources_for_unit": {
           "before": "afab645602a89e5fa7f602283011b08c5808cb01176451192078ab202884312a",
           "after": "59bc23606a30b232b6e059953aac4883cbbb4c7d0bc5266907bca163c4322bc0"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/movement_model.py": {
+      "before_sha256": "ad94a094a621af14506f5eed35e7266d4fb62899bb1148cd0dcc51493d9ac515",
+      "after_sha256": "ad2700b846f3387ec4dad1779cc1e1304d06b41fe2f94b492b5bf5c7832be088",
+      "owners": {
+        "FellBackUnitState.__post_init__": {
+          "before": "018620a7690d090c8c9827b599741ea45ceba9ef7cb3d1bceb016ae5b3163bfd",
+          "after": "9022d7eb185f7fab7e615d78ffe68377958b9f5f05036e24d54e358c227af092"
         }
       }
     },
@@ -304,31 +336,69 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/primary_mission_boundary_state.py": {
+      "before_sha256": "3c3c9c3529bb81a9d3afd4fe1a12e6c566ac69d9ff3ab5d02b79fa4985009a3a",
+      "after_sha256": "5adb70e88b0c40fd02a5b29ad4aade85748ca1c9c715b1726550bbd5d287a5b7",
+      "owners": {
+        "primary_mission_boundary_state_from_checkpoint": {
+          "before": "d68750e7a7b9ab44b390667de57221fd714f351f95d521b5d9e34157f7c633d2",
+          "after": "981e7f748d2e28cb370aee24cea0c9b5b47e5d4cf50fd88e7959ab68184b68ba"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems.py": {
+      "before_sha256": "48124618d293605c5e531f7e9bfe985da8a3fd0f14b6a0fd8e7a32fa45f18c04",
+      "after_sha256": "1475e003c76189309e60bc952072ada08c168de33c0dd2aee02e9aed1f52017e",
+      "owners": {
+        "@module": {
+          "before": "b1d81849cfdce4ca255fc24b4deb5e9bcb28469efde134f4d5fabb1f5bb03805",
+          "after": "e4707cbfd773e441e954217d97b633c0e53aef27a29adc68b7f8696299b9c70e"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "before_sha256": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f",
-      "after_sha256": "3d3d52e474b1fe4fc9b812964140540e97f26357db12dc0323dc0dc257791b72",
+      "after_sha256": "8a7e17db37f35b0300c21dede7d053fabec6e6aab8222b9bfeec20c1f6da28a5",
       "owners": {
         "_enumerated_target_bindings": {
           "before": "6522d52ee002c4786f48eb52388ab3065a9a0e3b82c6c559476c82400f53ccf0",
-          "after": "4c2e7e2517beb41da5777beb4604e0867567aca9f41d4515233d3085e698b465"
+          "after": "48f1968b2b62ca04772b9f422536483800a85bce0ae40ca3a802de08d5085fac"
+        },
+        "_handler_unavailable_reason": {
+          "before": "ab6439129d420bd68614945c8922892d2f0b14bade6b40b8675a3e78d5b072a3",
+          "after": "077ca9ee1f806641ee2b909abfc5f787ce7694ea7955770186f70bae8a3896e4"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_model.py": {
+      "before_sha256": "0dc01ad2f92bb9cd432148b1b6b2f80911c23410190467f32e53984c63a3d720",
+      "after_sha256": "0babfb75131e67efd2cda9c764fc7017713f23e5eb27d48765d2370fc4f00cdb",
+      "owners": {
+        "@module": {
+          "before": "b22b02480c5551b871e1ea31a11f7cceba9749f0bd331e86aa527b086bf72cc2",
+          "after": "803f00416889f23b0159aa8fa4b341bb8d9a37c884e41effcd3dac6e5b7fa233"
         }
       }
     },
     "src/warhammer40k_core/engine/stratagems_targeting.py": {
       "before_sha256": "9ae5111ebc94967bfebc7d91533d7b62b02d5cce1dd2b032e32422b37ff16dac",
-      "after_sha256": "96cce231596cae92fe5e36bbf7189c8a43e3efc8cec5f6e195b3f1524d829b58",
+      "after_sha256": "7a35088b4616592367033b7115fa8ede82fb2ac73eb97ddf68b131cf3c875839",
       "owners": {
         "_engaged_fall_back_target_unit_ids": {
           "before": "63475a4b550e590d805d5f3a497cf394d58498fb16f33aeeca425769e0fd2719",
-          "after": "d075363b9a0d5f8dfab9d3faf26dc701aa857a0b13adfd62d6ed1a6ac9c55ca9"
+          "after": "144e3a9e44538fec2a1c656b1227d9afc878847246b9596c460c1170dae8dfed"
         },
         "_engaged_with_fall_back_unit_target_context_error": {
           "before": "82acdcb8fd1e10ad6dac5797e75af23107faf08439a58ca6e275b2157728bf0c",
-          "after": "bcaa8566ff67f53abd8927d9b0ed19d48d05f535b310740dfc79eb3e52e16c73"
+          "after": "0819f89ce903f916d2d285a090e67862a22942a442cde29c0a11669c55c5d2df"
         },
         "_snapshotted_engaged_fall_back_target_unit_ids": {
           "before": "329a84d8b66f23a473d9557348b93b745819ef597293fee16979e2ffc400f7c0",
-          "after": "3d28ece8f0b7ce0c4de91f51c34663f561be5dbc01455e29adc254510a9c953b"
+          "after": "8df0262119fb28fcd499b567f1f0355ebca40390d2c25240aba1f3d78a9913fe"
+        },
+        "_target_binding_error": {
+          "before": "81e072a4520c50ec5ff1e997abc2103eadecefb598cdc5c147132c1851e57dea",
+          "after": "af4d70c3c64edde730c25a5845641b5b9b61c9c25b0afaa8ecac2ce1d533f94f"
         }
       }
     },
@@ -348,15 +418,19 @@
     },
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
       "before_sha256": "f99929a832255d382e09f4b61346b4af1fe419887b2fd9fc87e80a76dbac8209",
-      "after_sha256": "723eda8f138d2bea9243b1052b9861be618833e193a6f92777794f96c43568db",
+      "after_sha256": "ca0b9163d96a0285b07a996bc204167f3d12d6e5e73accff1476e70b74425d1a",
       "owners": {
+        "_cavalcade_vs_berzerkers_retreat_session": {
+          "before": null,
+          "after": "234950b620c80e58a1fd77b52594fc43580e9ebb6de720b1f3594955b7c48a61"
+        },
         "test_development_stratagems_offer_one_current_attached_fight_target": {
           "before": "5496abf81fb8445aa63e946fd22340960cc55a59cb6630d34251404d42e707bf",
           "after": "613e75b46582c685399951d4f6ee088a2a620ad336a24ea90c6f5ac28909e626"
         },
         "test_punish_the_craven_native_fall_back": {
           "before": null,
-          "after": "98789134d54ff281ee3767b17676512926e214155ecbcb0b18aac7b495a478a7"
+          "after": "73931336f9cb9a5cd335ada5b1c4d031aa06ee6da0895803b496f12b3729a31c"
         }
       }
     },
@@ -382,11 +456,11 @@
     },
     "tools/performance_paid_fall_back.py": {
       "before_sha256": null,
-      "after_sha256": "5d7ec93c48ff0c7886c359e52964698d255807a9688a7c9da860a76e26af61fb",
+      "after_sha256": "ee40e5ea97552897321699fe81024fae9e02d3093e28c21e4242cf5daf55064f",
       "owners": {
         "@module": {
           "before": null,
-          "after": "fa2a7bf32a1d9e385addcd1b16cafe9c869eced47e110313fd5a78d59a9b45f4"
+          "after": "b64c7d24d05b878345ed990309cb005791c2451078305a5e1cb41a9b458b70d5"
         },
         "_sha": {
           "before": null,
@@ -665,6 +739,16 @@
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
       "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
     },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
     "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
       "category": "rule_semantics",
       "operations": [
@@ -676,10 +760,41 @@
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
       "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
     },
+    "src/warhammer40k_core/engine/phases/movement_model.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
     "src/warhammer40k_core/engine/phases/movement_resolution_flow.py": {
       "category": "rule_semantics",
       "operations": [
         "gore-hungry-onslaught-phase-opportunities",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/primary_mission_boundary_state.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
+    "src/warhammer40k_core/engine/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-begets-skulls-charge-preselection",
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
@@ -700,9 +815,23 @@
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
       "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
     },
+    "src/warhammer40k_core/engine/stratagems_model.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-begets-skulls-charge-preselection",
+        "gore-hungry-onslaught-source-backed-terrain",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Resolve the Vessels of Wrath condition through the existing shared paid Fall Back and hazard services.",
+      "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
+      "unchanged_work": "Path geometry, hazard dice and mortal-wound allocation keep their established algorithms, while the new effect binds one modifier and the core test boundary."
+    },
     "src/warhammer40k_core/engine/stratagems_targeting.py": {
       "category": "rule_semantics",
       "operations": [
+        "blood-begets-skulls-charge-preselection",
+        "gore-hungry-onslaught-source-backed-terrain",
         "paid-fall-back-reaction-source"
       ],
       "selected_families": [],

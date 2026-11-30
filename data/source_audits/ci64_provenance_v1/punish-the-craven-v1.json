@@ -6,8 +6,8 @@
     "fingerprint": "19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5"
   },
   "manifest": {
-    "sha256": "54b030f3df38addcfbe79d2dab01c2f6da62d405aa370afb5e8c27be0ad0ad29",
-    "fingerprint": "6101550aaa0f32f63e1a64367036eb795d5e09dfa5656153b7f914e2a6cd7975"
+    "sha256": "7635d18f7aaeddd39f9b5084c29c57ce76aab6cc864b0b8f9a3ca4bfc0b5281b",
+    "fingerprint": "c6e00c4d99264c94a09900673e58250b4e07c606714cf68f0d5224f8e8db3145"
   },
   "sources": {
     "warhammer40k_core/engine/battle_shock_continuation_restore.py": {
@@ -26,20 +26,45 @@
       "sha256": "d589ab90a9266d8a98b2dbeabc6b2d67f400e48baa0495dcd6126ff71486842b"
     },
     "warhammer40k_core/engine/forced_desperate_escape_stratagem_source.py": null,
+    "warhammer40k_core/engine/game_state.py": {
+      "byte_length": 305966,
+      "path": "warhammer40k_core/engine/game_state.py",
+      "sha256": "2eef7264dfcba837690a48b393d19b62a6e4787cb7abacc05e8ef385afb6ec8f"
+    },
     "warhammer40k_core/engine/phases/movement_action_decisions.py": {
       "byte_length": 62977,
       "path": "warhammer40k_core/engine/phases/movement_action_decisions.py",
       "sha256": "a079b5db1c0cfcd4a23d157c798077497c6aa5ae46d4818bee8a147b1067d30e"
+    },
+    "warhammer40k_core/engine/phases/movement_model.py": {
+      "byte_length": 51442,
+      "path": "warhammer40k_core/engine/phases/movement_model.py",
+      "sha256": "ad94a094a621af14506f5eed35e7266d4fb62899bb1148cd0dcc51493d9ac515"
     },
     "warhammer40k_core/engine/phases/movement_resolution_flow.py": {
       "byte_length": 64736,
       "path": "warhammer40k_core/engine/phases/movement_resolution_flow.py",
       "sha256": "48aa7f0c5b814fd5320facb8fbcc4a576ae9dfd184c34a746dba725b667e4f31"
     },
+    "warhammer40k_core/engine/primary_mission_boundary_state.py": {
+      "byte_length": 18511,
+      "path": "warhammer40k_core/engine/primary_mission_boundary_state.py",
+      "sha256": "3c3c9c3529bb81a9d3afd4fe1a12e6c566ac69d9ff3ab5d02b79fa4985009a3a"
+    },
+    "warhammer40k_core/engine/stratagems.py": {
+      "byte_length": 13960,
+      "path": "warhammer40k_core/engine/stratagems.py",
+      "sha256": "48124618d293605c5e531f7e9bfe985da8a3fd0f14b6a0fd8e7a32fa45f18c04"
+    },
     "warhammer40k_core/engine/stratagems_eligibility.py": {
       "byte_length": 60857,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
       "sha256": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f"
+    },
+    "warhammer40k_core/engine/stratagems_model.py": {
+      "byte_length": 60116,
+      "path": "warhammer40k_core/engine/stratagems_model.py",
+      "sha256": "0dc01ad2f92bb9cd432148b1b6b2f80911c23410190467f32e53984c63a3d720"
     },
     "warhammer40k_core/engine/stratagems_targeting.py": {
       "byte_length": 61971,
@@ -55,9 +80,9 @@
   "tests": {
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
       "mode": "100644",
-      "blob_sha1": "c3ad38bd7cbae15f06cbd33654f331b616fc0921",
-      "sha256": "723eda8f138d2bea9243b1052b9861be618833e193a6f92777794f96c43568db",
-      "bytes": 124593
+      "blob_sha1": "0846ba42589e11b8b694d22f87d424d83c802446",
+      "sha256": "ca0b9163d96a0285b07a996bc204167f3d12d6e5e73accff1476e70b74425d1a",
+      "bytes": 132657
     }
   },
   "source_tools": {

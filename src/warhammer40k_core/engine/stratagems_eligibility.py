@@ -208,6 +208,10 @@ def _handler_unavailable_reason(
                     state=state,
                     player_id=context.player_id,
                     context=context,
+                    canonical=(
+                        definition.target_spec.target_policy_id
+                        == CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID
+                    ),
                 )
                 else "no_eligible_engaged_unit"
             )
@@ -1260,13 +1264,13 @@ def _enumerated_target_bindings(
             for view in placed_alive_rules_unit_views(state=state)
             if view.owner_player_id == player_id
         )
-    elif target_spec.target_policy_id == ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID:
+    elif target_spec.target_policy_id == CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID:
         if context is None:
             return ()
         unit_candidates = (
             (player_id, unit_id)
             for unit_id in _engaged_fall_back_target_unit_ids(
-                state=state, player_id=player_id, context=context
+                state=state, player_id=player_id, context=context, canonical=True
             )
         )
     elif target_spec.target_policy_id == CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID:

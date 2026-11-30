@@ -1505,7 +1505,7 @@ class GameState:
         )
         self.fell_back_unit_states = _validate_fell_back_unit_states(
             self.fell_back_unit_states,
-            player_ids=self.player_ids,
+            state=self,
         )
         validate_phase_movement_state(self)
         self.normal_move_states = _validate_normal_move_states(
@@ -4643,6 +4643,7 @@ class GameState:
             is not None
         ):
             raise GameLifecycleError("FellBackUnitState already exists for unit and turn.")
+        _validate_fell_back_roll_ownership(game=self, fell_back=state)
         self.fell_back_unit_states.append(state)
         self.fell_back_unit_states.sort(
             key=lambda stored: (
@@ -6281,10 +6282,22 @@ def _validate_advanced_unit_states(
     )
 
 
+def _validate_fell_back_roll_ownership(*, game: GameState, fell_back: FellBackUnitState) -> None:
+    from warhammer40k_core.engine.rules_units import rules_unit_identity_ids
+
+    # The move is keyed by its rules unit; each hazard retains its model's physical unit.
+    physical_ids = {roll.requirement.unit_instance_id for roll in fell_back.desperate_escape_rolls}
+    if physical_ids <= {fell_back.unit_instance_id}:
+        return
+    identity_ids = rules_unit_identity_ids(state=game, unit_instance_id=fell_back.unit_instance_id)
+    if identity_ids[0] != fell_back.unit_instance_id or not physical_ids.issubset(identity_ids):
+        raise GameLifecycleError("FellBackUnitState roll unit drift.")
+
+
 def _validate_fell_back_unit_states(
     values: object,
     *,
-    player_ids: tuple[str, ...],
+    state: GameState,
 ) -> list[FellBackUnitState]:
     if not isinstance(values, list):
         raise GameLifecycleError("GameState fell_back_unit_states must be a list.")
@@ -6295,8 +6308,9 @@ def _validate_fell_back_unit_states(
             raise GameLifecycleError(
                 "GameState fell_back_unit_states must contain FellBackUnitState values."
             )
-        if value.player_id not in player_ids:
+        if value.player_id not in state.player_ids:
             raise GameLifecycleError("FellBackUnitState player_id is not in this game.")
+        _validate_fell_back_roll_ownership(game=state, fell_back=value)
         key = (value.battle_round, value.player_id, value.unit_instance_id)
         if key in seen:
             raise GameLifecycleError("GameState fell_back_unit_states must be unique.")

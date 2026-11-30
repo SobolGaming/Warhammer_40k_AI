@@ -842,8 +842,6 @@ class FellBackUnitState:
                 raise GameLifecycleError("FellBackUnitState roll player_id drift.")
             if requirement.battle_round != self.battle_round:
                 raise GameLifecycleError("FellBackUnitState roll battle_round drift.")
-            if requirement.unit_instance_id != self.unit_instance_id:
-                raise GameLifecycleError("FellBackUnitState roll unit drift.")
         object.__setattr__(
             self,
             "can_shoot",

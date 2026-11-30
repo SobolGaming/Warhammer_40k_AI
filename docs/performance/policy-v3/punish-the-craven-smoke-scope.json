@@ -3,11 +3,15 @@
   "changes": {
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "before_sha256": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f",
-      "after_sha256": "3d3d52e474b1fe4fc9b812964140540e97f26357db12dc0323dc0dc257791b72",
+      "after_sha256": "8a7e17db37f35b0300c21dede7d053fabec6e6aab8222b9bfeec20c1f6da28a5",
       "owners": {
         "_enumerated_target_bindings": {
           "before": "6522d52ee002c4786f48eb52388ab3065a9a0e3b82c6c559476c82400f53ccf0",
-          "after": "4c2e7e2517beb41da5777beb4604e0867567aca9f41d4515233d3085e698b465"
+          "after": "48f1968b2b62ca04772b9f422536483800a85bce0ae40ca3a802de08d5085fac"
+        },
+        "_handler_unavailable_reason": {
+          "before": "ab6439129d420bd68614945c8922892d2f0b14bade6b40b8675a3e78d5b072a3",
+          "after": "077ca9ee1f806641ee2b909abfc5f787ce7694ea7955770186f70bae8a3896e4"
         }
       }
     },

@@ -4,7 +4,7 @@ from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.stratagems import (
-    ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+    CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     StratagemAvailabilityKind,
@@ -94,7 +94,7 @@ def _punish_the_craven_record() -> StratagemCatalogRecord:
             target_spec=StratagemTargetSpec(
                 target_kind=StratagemTargetKind.FRIENDLY_UNIT,
                 enumerable=True,
-                target_policy_id=ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+                target_policy_id=CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
                 required_keywords=("CHARACTER",),
                 required_faction_keywords=(source.WORLD_EATERS_FACTION_KEYWORD,),
             ),

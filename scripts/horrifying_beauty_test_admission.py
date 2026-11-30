@@ -35,7 +35,7 @@ DARK_MASTER_RECEIPT_SHA256 = "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0
 DARK_MASTER_OWNER = "tests/factions/chaos_daemons/integration/test_dark_master.py"
 CRAVEN_BASE = "9d94bcb583b798979766738cc8697fc0ed03d3d0"
 CRAVEN_RECEIPT = "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.json"
-CRAVEN_RECEIPT_SHA256 = "b48f186971787cc697c2f3fe6cb9ab24bd25900f7ebd692c7f32651f29dba45e"
+CRAVEN_RECEIPT_SHA256 = "7b69db351d81329af7f73c3122185fbab2d0eee4e33d11f83964b55e853d193f"
 CRAVEN_OWNER = "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
 CRAVEN_TOOL = "tools/generate_berzerkers_development_catalog.py"
 
