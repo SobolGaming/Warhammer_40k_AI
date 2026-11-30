@@ -1089,6 +1089,15 @@ class GameLifecycle:
             handler=lifecycle._charge_phase_handler,
         )
         refreshed_bundle = lifecycle._runtime_content_bundle
+        from warhammer40k_core.engine.stratagems_generic_persisted import (
+            validate_restored_mortal_feel_no_pain_effects,
+        )
+
+        validate_restored_mortal_feel_no_pain_effects(
+            state=lifecycle._require_state(),
+            decisions=lifecycle.decision_controller,
+            bundle=refreshed_bundle,
+        )
         validate_pending_battlefield_request_consistency(
             state=lifecycle._require_state(),
             pending_request=lifecycle._pending_decision_request(),
@@ -2726,6 +2735,8 @@ class GameLifecycle:
                 runtime_content_bundle.shooting_unit_selected_grant_hook_registry
             ),
         )
+        if _mw_model.is_mortal_wound_resolution_request(record.request):
+            return self._apply_attack_sequence_decision(record, result)
         if self._result_resolves_active_reaction_frame(result):
             follow_up_request = self._pending_decision_request()
             if follow_up_request is not None and (
@@ -2950,7 +2961,12 @@ class GameLifecycle:
         )
         catalog_rules = CatalogDatasheetRuleRuntime(ability_indexes, armies)
         catalog_rules.record_static_sources(state=state)
+        from warhammer40k_core.engine.mortal_wound_stratagems import MortalWoundStratagemRuntime
+
         self._runtime_content_bundle = bundle
+        self.decision_controller.mortal_wound_stratagem_runtime = MortalWoundStratagemRuntime(
+            bundle.stratagem_indexes_by_player_id, bundle.stratagem_cost_modifier_registry
+        )
         self._setup_flow = replace(
             self._setup_flow,
             runtime_modifier_registry=bundle.runtime_modifier_registry,
@@ -3217,6 +3233,8 @@ class GameLifecycle:
                 ),
                 resolve_unaffordable_cost_increase_as_used=cost_increase_unaffordable,
             )
+            if _mw_model.is_mortal_wound_resolution_request(source_record.request):
+                return self._apply_attack_sequence_decision(source_record, source_result)
             if self._result_resolves_active_reaction_frame(result):
                 follow_up_request = self._pending_decision_request()
                 if follow_up_request is not None and is_command_reroll_decision_request(
@@ -3360,6 +3378,8 @@ class GameLifecycle:
             STRATAGEM_WINDOW_DECLINED_EVENT_TYPE,
             stratagem_window_decline_event_payload(request=record.request, result=result),
         )
+        if _mw_model.is_mortal_wound_resolution_request(record.request):
+            return self._apply_attack_sequence_decision(record, result)
         if self._result_resolves_active_reaction_frame(result):
             if self._fight_interrupt_activation_is_active():
                 status = self.advance_until_decision_or_terminal()

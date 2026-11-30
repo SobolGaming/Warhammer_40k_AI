@@ -3,13 +3,16 @@ from __future__ import annotations
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import Self, TypedDict
+from typing import TYPE_CHECKING, Self, TypedDict
 
 from warhammer40k_core.engine.decision_queue import DecisionQueue, DecisionQueuePayload
 from warhammer40k_core.engine.decision_record import DecisionRecord, DecisionRecordPayload
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import EventLog, EventRecordPayload
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.mortal_wound_stratagems import MortalWoundStratagemRuntime
 
 
 class DecisionControllerPayload(TypedDict):
@@ -34,6 +37,9 @@ class DecisionController:
     queue: DecisionQueue = field(default_factory=DecisionQueue)
     event_log: EventLog = field(default_factory=EventLog)
     _records: list[DecisionRecord] = field(default_factory=_new_decision_records)
+    mortal_wound_stratagem_runtime: MortalWoundStratagemRuntime | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
     _prepared_movement: _PreparedMovementResult | None = field(
         default=None, init=False, repr=False, compare=False
     )

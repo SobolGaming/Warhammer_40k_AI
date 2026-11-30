@@ -57,6 +57,7 @@ from warhammer40k_core.engine.return_on_death import (
 from warhammer40k_core.engine.rules_units import (
     current_rules_unit_views_for_canonical_identity,
     rules_unit_identities_share_lineage,
+    rules_unit_view_from_armies,
 )
 from warhammer40k_core.engine.transports import (
     TRANSPORT_HAZARD_MORTAL_WOUNDS_EVENT_TYPE,
@@ -329,6 +330,48 @@ def historical_rules_unit_model_ids(
         for model_id, component_unit_id in model_unit_by_id.items()
         if component_unit_id in component_ids
     )
+
+
+def battle_rules_unit_model_ids_before_event(
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    unit_instance_id: str,
+    event_index: int,
+) -> tuple[str, ...]:
+    """Recover a canonical battle unit's roster, including destroyed models."""
+    from warhammer40k_core.engine.model_ownership_history import historical_physical_unit_id
+
+    if type(event_index) is not int or not 0 <= event_index < len(event_records):
+        raise GameLifecycleError("Battle rules-unit model history boundary is invalid.")
+    view = rules_unit_view_from_armies(
+        armies=tuple(state.army_definitions),
+        unit_instance_id=unit_instance_id,
+    )
+    if view.unit_instance_id != unit_instance_id:
+        raise GameLifecycleError("Battle rules-unit model history requires a canonical target.")
+
+    # Attachments and setup splits retain their battle identities through casualties.
+    # Catalog updates can still add or prune models from their physical components.
+    component_ids = set(view.component_unit_instance_ids)
+    current_ids = {model.model_instance_id for model in view.own_models}
+    catalog_history = _catalog_history(state=state, event_records=event_records)
+    later_pruned_ids = {
+        model_id
+        for replacement in catalog_history.replacements
+        if replacement.event_index >= event_index and replacement.unit_instance_id in component_ids
+        for model_id in replacement.pruned_model_instance_ids
+        if historical_physical_unit_id(state=state, model_instance_id=model_id)
+        == replacement.unit_instance_id
+    }
+    later_created_ids = {
+        model.model_instance_id
+        for materialization in catalog_history.materializations
+        if materialization.event_index >= event_index
+        and materialization.source_unit_instance_id in component_ids
+        for model in materialization.models
+    }
+    return tuple(sorted((current_ids | later_pruned_ids) - later_created_ids))
 
 
 def _authority_mutations_by_event_index(
@@ -1366,6 +1409,7 @@ def _transition_payload(value: object, field_name: str) -> BattlefieldTransition
 
 __all__ = (
     "ModelAuthorityTimeline",
+    "battle_rules_unit_model_ids_before_event",
     "build_model_authority_timeline",
     "historical_rules_unit_model_ids",
 )

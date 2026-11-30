@@ -60,6 +60,7 @@ COMPARISON_ONLY_SCOPE_BASES = (
     scopes.FORGEFIEND_LOS_BASE,
     scopes.BERZERKERS_BASE,
     scopes.EXALTED_FLAMER_BASE,
+    scopes.SCORN_THE_WITCH_BASE,
 )
 
 # Current source-only admission: historical base metadata remains exact and immutable.

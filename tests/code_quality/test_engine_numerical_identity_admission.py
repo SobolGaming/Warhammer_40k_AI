@@ -1160,6 +1160,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         "data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json"
     )
     choice_source = "src/warhammer40k_core/engine/primary_mission_state_validation.py"
+    scorn = beauty.scorn_the_witch_admission(ROOT)
     for name in (
         attack_count.RECEIPT,
         attack_count.SOURCE,
@@ -1174,7 +1175,13 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     ):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / name).read_bytes())
+        # Reconstruct the archived Primary choice checkpoint without the Scorn successor.
+        archived = (
+            scorn.base_manifest
+            if name == MANIFEST and scorn is not None
+            else (ROOT / name).read_bytes()
+        )
+        destination.write_bytes(archived)
     assert attack_count.ranged_attack_count_test_addition(tmp_path) is not None
     for name, error in (
         (attack_count.RECEIPT, "source bytes differ"),
@@ -1397,7 +1404,10 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         if berzerkers_source is not None:
             assert berzerkers_source["before"] == expected
             expected = berzerkers_source["after"]
-        assert expected == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+        if scorn is not None and source in scorn.sources:
+            assert scorn.sources[source] == expected
+        else:
+            assert expected == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
     shooting_reroll_owner, fight_reroll_owner = selection.MONSTER_MASH_ATTACK_REROLL_OWNERS
     for attack_reroll_owner in selection.MONSTER_MASH_ATTACK_REROLL_OWNERS:
         assert attack_reroll_owner in active_files

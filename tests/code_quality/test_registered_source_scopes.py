@@ -912,10 +912,17 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     forgefiend = scopes.registered_scope(scopes.FORGEFIEND_LOS_BASE)
     current = json.loads((ROOT / inputs.MAP_PATH).read_bytes())["families"][inputs.FAMILY]
     exalted = scopes.registered_scope(scopes.EXALTED_FLAMER_BASE)
+    scorn = scopes.registered_scope(scopes.SCORN_THE_WITCH_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": exalted.spec_path,
+        "role_specification": scorn.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=scorn.base)["base"] == scorn.base
+    assert scorn.harness == exalted.harness
+    assert scorn.required == exalted.required
+    assert "src/warhammer40k_core/engine/mortal_wound_stratagems.py" in scorn.new_treatment
+    assert provenance.registered_provenance_context(scorn.spec_path) is not None
+    assert provenance.registered_provenance_context(scorn.report_path) is not None
     assert exalted.harness == active.harness
     assert scopes.read_role_spec(ROOT, scope_base=exalted.base)["base"] == exalted.base
     assert "tools/generate_ability_support_matrix.py" in exalted.treatment
@@ -1030,6 +1037,9 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
         raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),
         raw.replace(b"    scopes.BERZERKERS_BASE,\n", b"    scopes.BERZERKERS_BASE,\n" * 2),
         raw.replace(b"    scopes.EXALTED_FLAMER_BASE,\n", b"    scopes.EXALTED_FLAMER_BASE,\n" * 2),
+        raw.replace(
+            b"    scopes.SCORN_THE_WITCH_BASE,\n", b"    scopes.SCORN_THE_WITCH_BASE,\n" * 2
+        ),
         raw.replace(
             b"    scopes.NUMERICAL_IDENTITY_BASE,\n", b"    scopes.NUMERICAL_IDENTITY_BASE,\n" * 2
         ),

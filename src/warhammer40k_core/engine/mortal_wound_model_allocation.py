@@ -613,9 +613,12 @@ def is_mortal_wound_model_request(request: object) -> bool:
 
 def is_mortal_wound_resolution_request(request: object) -> bool:
     from warhammer40k_core.engine.damage_allocation import is_mortal_wound_feel_no_pain_request
+    from warhammer40k_core.engine.mortal_wound_stratagems import is_mortal_wound_stratagem_request
 
-    return is_mortal_wound_model_request(request) or (
-        type(request) is DecisionRequest and is_mortal_wound_feel_no_pain_request(request)
+    return (
+        is_mortal_wound_model_request(request)
+        or is_mortal_wound_stratagem_request(request)
+        or (type(request) is DecisionRequest and is_mortal_wound_feel_no_pain_request(request))
     )
 
 
@@ -627,8 +630,9 @@ def mortal_wound_resolution_progress(
     request: DecisionRequest,
 ) -> MortalWoundApplicationProgress:
     from warhammer40k_core.engine.damage_allocation import is_mortal_wound_feel_no_pain_request
+    from warhammer40k_core.engine.mortal_wound_stratagems import is_mortal_wound_stratagem_request
 
-    if is_mortal_wound_model_request(request):
+    if is_mortal_wound_model_request(request) or is_mortal_wound_stratagem_request(request):
         payload = _payload_object(request.payload)
         progress_payload = payload.get("mortal_wound_progress")
         if not isinstance(progress_payload, dict):
@@ -690,6 +694,22 @@ def continue_mortal_wound_application(
                 progress=completed,
                 application=completed.to_application(),
             )
+        stratagem_runtime = decisions.mortal_wound_stratagem_runtime
+        if (
+            stratagem_runtime is not None
+            and current.remaining_mortal_wounds == current.mortal_wounds
+        ):
+            from warhammer40k_core.engine.mortal_wound_stratagems import (
+                mortal_wound_stratagem_window_was_resolved,
+            )
+
+            stratagem_request = stratagem_runtime.request(
+                state=state, request_id=request_id, progress=current
+            )
+            if stratagem_request is not None and not mortal_wound_stratagem_window_was_resolved(
+                decisions=decisions, progress=current
+            ):
+                return MortalWoundRoutingResult(progress=current, request=stratagem_request)
         legal_model_ids, priority_tier = mortal_wound_priority_selection(
             state=state,
             target_unit_instance_id=current.target_unit_instance_id,
@@ -1108,7 +1128,18 @@ def resolve_mortal_wound_decision(
     logical_death_recorder: MortalWoundLogicalDeathRecorder | None = None,
 ) -> MortalWoundRoutingResult:
     from warhammer40k_core.engine.damage_allocation import is_mortal_wound_feel_no_pain_request
+    from warhammer40k_core.engine.mortal_wound_stratagems import is_mortal_wound_stratagem_request
 
+    if is_mortal_wound_stratagem_request(request):
+        return continue_mortal_wound_application(
+            state=state,
+            decisions=decisions,
+            request_id=next_request_id,
+            progress=mortal_wound_resolution_progress(request),
+            dice_manager=dice_manager,
+            remove_destroyed_models=remove_destroyed_models,
+            logical_death_recorder=logical_death_recorder,
+        )
     if is_mortal_wound_model_request(request):
         return resolve_mortal_wound_model_decision(
             state=state,

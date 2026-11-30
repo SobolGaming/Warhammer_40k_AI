@@ -1,0 +1,133 @@
+{
+  "schema": "finite-scorn-the-witch-v1",
+  "base": "8b1c68e1a6ec6b359d0cf2baf26429e5a0f49c82",
+  "base_manifest": {
+    "sha256": "817d166df77ff360ca3d99a9a4b784e5ee7454dc61735df0a23d61cf3678f6e7",
+    "fingerprint": "a927d59e16adb35f4862f6fd6d6749cf58c462440fde60591d60e4cf0de7a0e2"
+  },
+  "manifest": {
+    "sha256": "b4e4c8872b2a8ff5cb1d5476f44daeb55c61fd1456b45573415ab7c6a070ef75",
+    "fingerprint": "fc11b8e237854b17f6a7cd11885bcee1667fe2d396786063e1d86eeb2d326f13"
+  },
+  "sources": {
+    "warhammer40k_core/engine/decision_controller.py": {
+      "byte_length": 5823,
+      "path": "warhammer40k_core/engine/decision_controller.py",
+      "sha256": "8750769077f0909200040abeb7d39a57c8476062eb25588a3ec49162cc1fc9b1"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py": {
+      "byte_length": 5058,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py",
+      "sha256": "4ac7bed135330d7fefc455511cb875dc5092a02adb2ad54592150ce1d91b3e9d"
+    },
+    "warhammer40k_core/engine/fight_model_authority_history.py": {
+      "byte_length": 55189,
+      "path": "warhammer40k_core/engine/fight_model_authority_history.py",
+      "sha256": "e150e8db6bc50be3dce3c323e006b1874e54665d6c785dff81828f75b36c6c60"
+    },
+    "warhammer40k_core/engine/lifecycle.py": {
+      "byte_length": 157333,
+      "path": "warhammer40k_core/engine/lifecycle.py",
+      "sha256": "4c34edbe76a7e950d85ed3437018c0ebf9512c23b4f733ce9c2be01dad618eec"
+    },
+    "warhammer40k_core/engine/lifecycle_attack_prevalidation.py": {
+      "byte_length": 16060,
+      "path": "warhammer40k_core/engine/lifecycle_attack_prevalidation.py",
+      "sha256": "0be3202cf9ab7566aba104bc3f96dc05c8507035a3b29e55719325c99fda57e5"
+    },
+    "warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
+      "byte_length": 3094,
+      "path": "warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py",
+      "sha256": "75f0fdf16e9d993475558f3ffd3986470a558e5d3222f8c9ef3e18dcc097998a"
+    },
+    "warhammer40k_core/engine/mortal_wound_allocation_permissions.py": {
+      "byte_length": 7588,
+      "path": "warhammer40k_core/engine/mortal_wound_allocation_permissions.py",
+      "sha256": "5150a0930ac75f4a569b1027e3489295c09e54a1edd13ef2a2ec2f68bba80558"
+    },
+    "warhammer40k_core/engine/mortal_wound_application_authority.py": {
+      "byte_length": 59036,
+      "path": "warhammer40k_core/engine/mortal_wound_application_authority.py",
+      "sha256": "0ba3e36b905953ff44b46767edaf86992a32c13d1124401020651d93d348ad62"
+    },
+    "warhammer40k_core/engine/mortal_wound_model_allocation.py": {
+      "byte_length": 53762,
+      "path": "warhammer40k_core/engine/mortal_wound_model_allocation.py",
+      "sha256": "31f2092d5d96a7b6bfd3639a7a398486dc6495fe0c98c485f52b162a37ba1084"
+    },
+    "warhammer40k_core/engine/mortal_wound_stratagems.py": null,
+    "warhammer40k_core/engine/phases/fight.py": {
+      "byte_length": 139697,
+      "path": "warhammer40k_core/engine/phases/fight.py",
+      "sha256": "229646f4ca4a7c82e92cdc21efc2f8938e97f9e9915d90e28d83eaae84126a3a"
+    },
+    "warhammer40k_core/engine/phases/shooting_decisions.py": {
+      "byte_length": 35024,
+      "path": "warhammer40k_core/engine/phases/shooting_decisions.py",
+      "sha256": "0a1923e614d34d0883660205c3025faee0930692909581f3b93565b49f97e5ce"
+    },
+    "warhammer40k_core/engine/phases/shooting_handler.py": {
+      "byte_length": 64209,
+      "path": "warhammer40k_core/engine/phases/shooting_handler.py",
+      "sha256": "91d8655257d0faf2519a5b122d917720f0baecd4e8712c0384e18ccac86a0a92"
+    },
+    "warhammer40k_core/engine/retained_destruction_dispatch.py": {
+      "byte_length": 8493,
+      "path": "warhammer40k_core/engine/retained_destruction_dispatch.py",
+      "sha256": "180f699034f27a6896443a92dd5de909cb6fc9f3a2989428c31e2c5de17a2b43"
+    },
+    "warhammer40k_core/engine/stratagem_use_history_authority.py": {
+      "byte_length": 29918,
+      "path": "warhammer40k_core/engine/stratagem_use_history_authority.py",
+      "sha256": "c0a1b820e1ea835c70bee02e8f9dc192735363ed32a6ca296fe165e218392d7e"
+    },
+    "warhammer40k_core/engine/stratagems_generic_persisted.py": {
+      "byte_length": 10937,
+      "path": "warhammer40k_core/engine/stratagems_generic_persisted.py",
+      "sha256": "c09e484e4785ec135e6715335c1eebe1fad4387d2da68892da224a1febe87e7d"
+    },
+    "warhammer40k_core/engine/stratagems_generic_rule_ir.py": {
+      "byte_length": 56103,
+      "path": "warhammer40k_core/engine/stratagems_generic_rule_ir.py",
+      "sha256": "52c0fce8bcb863cb4f706a708af49ceaa090a610f67c1a39a88e89b8e04fa280"
+    },
+    "warhammer40k_core/engine/timing_windows.py": {
+      "byte_length": 14603,
+      "path": "warhammer40k_core/engine/timing_windows.py",
+      "sha256": "09f202580a70e3c181314010ed311f51c0993b42e9970c15edb8ee4296b6edf4"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "byte_length": 32705,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+      "sha256": "1c289adad67e3456a08b1374f9a1dfec2a5fe37d40d1f617743c0b38a4165e00"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "mode": "100644",
+      "blob_sha1": "222d16802235218f9d5a079bdd1e5fd9b38c9989",
+      "sha256": "5350e19b9c6f327c56443e8cb2f0dae658ea6d82e3eccccf980d92a3117a1220",
+      "bytes": 132725
+    },
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py": {
+      "mode": "100644",
+      "blob_sha1": "c844f960455a6cec0edd4183893c5e0da7891171",
+      "sha256": "fbebd518c813d5b4d8768eeb3a2ed5a4631b87385e6c91c1570d937ca4f1166e",
+      "bytes": 38015
+    }
+  },
+  "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "mode": "100644",
+      "blob_sha1": "0846ba42589e11b8b694d22f87d424d83c802446",
+      "sha256": "ca0b9163d96a0285b07a996bc204167f3d12d6e5e73accff1476e70b74425d1a",
+      "bytes": 132657
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "30fe639e2f30e9901ccedd25fbc2770a511ec3bb131464486ba7ed7a7be0443c",
+      "after": "dc472adcb3a33028718609f313b2fc47cff6063bd14bd63dbf460894cf60a3fe"
+    }
+  }
+}

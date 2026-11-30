@@ -1429,7 +1429,11 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
         record.definition.stratagem_id
         for record in index.all_records()
         if record.availability_kind is StratagemAvailabilityKind.DETACHMENT
-    } == {source.ASPIRE_TO_INFAMY_STRATAGEM_ID, source.PUNISH_THE_CRAVEN_STRATAGEM_ID}
+    } == {
+        source.ASPIRE_TO_INFAMY_STRATAGEM_ID,
+        source.PUNISH_THE_CRAVEN_STRATAGEM_ID,
+        source.SCORN_THE_WITCH_STRATAGEM_ID,
+    }
 
     formation_id = "attached-unit:berzerkers-a:exalted-eightbound-1"
     context = StratagemEligibilityContext.from_state(

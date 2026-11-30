@@ -38,6 +38,10 @@ CRAVEN_RECEIPT = "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.jso
 CRAVEN_RECEIPT_SHA256 = "7c53a527a8eb2763e24dcb241325498abccac1e59a1b03287f0294e8d4ce3ff7"
 CRAVEN_OWNER = "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
 CRAVEN_TOOL = "tools/generate_berzerkers_development_catalog.py"
+SCORN_BASE = "8b1c68e1a6ec6b359d0cf2baf26429e5a0f49c82"
+SCORN_RECEIPT = "data/source_audits/ci64_provenance_v1/scorn-the-witch-v1.json"
+SCORN_RECEIPT_SHA256 = "e704913692fe8b93b31394178d7196b0cc01b20a264d89fa9257db2504fb4d9f"
+SCORN_OWNER = "tests/factions/world_eaters/unit/test_scorn_the_witch.py"
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -107,6 +111,7 @@ class _Receipt(TypedDict):
     sources: dict[str, EngineBuildResourcePayload | None]
     tests: dict[str, dict[str, object]]
     source_tools: NotRequired[dict[str, dict[str, str]]]
+    test_preimages: NotRequired[dict[str, dict[str, object]]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,6 +123,25 @@ class FightStartAdmission:
     sources: dict[str, str | None]
     tests: dict[str, dict[str, object]]
     source_preimages: dict[str, str | None]
+    test_preimages: dict[str, dict[str, object]]
+
+
+def scorn_the_witch_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_scorn_the_witch_admission)
+
+
+def _validate_scorn_the_witch_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=SCORN_RECEIPT,
+        receipt_digest=SCORN_RECEIPT_SHA256,
+        name="Scorn the Witch",
+        schema="finite-scorn-the-witch-v1",
+        base=SCORN_BASE,
+        owner=SCORN_OWNER,
+    )
 
 
 def primary_choice_source_runtime_admission(root: Path) -> FightStartAdmission | None:
@@ -129,6 +153,7 @@ def primary_choice_source_runtime_admission(root: Path) -> FightStartAdmission |
         schema="finite-stage4-primary-choice-source-runtime-v1",
         base="9c76b72915cd354b6114be23e2417bd268a77cf0",
         owner=None,
+        successor=scorn_the_witch_admission(root),
     )
 
 
@@ -159,9 +184,9 @@ def fractured_fronts_runtime_admission(root: Path) -> FightStartAdmission | None
 
 
 def punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
-    from scripts.engine_numerical_identity_test_admission import selection_craven_admission
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
-    return selection_craven_admission(root, _validate_punish_the_craven_admission)
+    return selection_fight_start_admission(root, _validate_punish_the_craven_admission)
 
 
 def _validate_punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
@@ -174,6 +199,7 @@ def _validate_punish_the_craven_admission(root: Path) -> FightStartAdmission | N
         base=CRAVEN_BASE,
         owner=CRAVEN_OWNER,
         successor=fractured_fronts_runtime_admission(root),
+        test_successor=scorn_the_witch_admission(root),
     )
 
 
@@ -239,6 +265,7 @@ def _load_admission(
     base: str,
     owner: str | None,
     successor: FightStartAdmission | None = None,
+    test_successor: FightStartAdmission | None = None,
 ) -> FightStartAdmission | None:
     receipt = root / receipt_name
     _selection_no_links(root, receipt)
@@ -250,14 +277,21 @@ def _load_admission(
     if hashlib.sha256(raw).hexdigest() != receipt_digest:
         raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
-    expected_keys = _Receipt.__required_keys__ - {"source_tools"}
-    if base == CRAVEN_BASE:
-        expected_keys = expected_keys | {"source_tools"}
+    expected_keys = _Receipt.__required_keys__ - {"source_tools", "test_preimages"}
+    expected_tests = {owner} if owner is not None else set()
+    if base in (CRAVEN_BASE, SCORN_BASE):
+        expected_keys |= {"source_tools"}
+    if base == SCORN_BASE:
+        expected_keys |= {"test_preimages"}
+        expected_tests.add(CRAVEN_OWNER)
+    test_preimages = data.get("test_preimages", {})
     if (
         data.keys() != expected_keys
         or data["schema"] != schema
         or data["base"] != base
-        or data["tests"].keys() != ({owner} if owner is not None else set())
+        or data["tests"].keys() != expected_tests
+        or test_preimages.keys() != ({CRAVEN_OWNER} if base == SCORN_BASE else set())
+        or any(test_preimages[path] == data["tests"][path] for path in test_preimages)
     ):
         raise SystemExit(f"{name} admission inventory drifted.")
     path = root / MANIFEST
@@ -286,21 +320,26 @@ def _load_admission(
         else:
             retained[relative] = previous
             sources[relative_source] = previous["sha256"]
-    if base == CRAVEN_BASE:
+    if base in (CRAVEN_BASE, SCORN_BASE):
         tools = data.get("source_tools")
         if tools is None or tools.keys() != {CRAVEN_TOOL}:
-            raise SystemExit("Punish the Craven source tool inventory drifted.")
+            raise SystemExit(f"{name} source tool inventory drifted.")
         tool = root / CRAVEN_TOOL
         _selection_no_links(root, tool)
         change = tools[CRAVEN_TOOL]
+        observed = (
+            inherited_preimages[CRAVEN_TOOL]
+            if CRAVEN_TOOL in inherited_preimages
+            else hashlib.sha256(tool.read_bytes()).hexdigest()
+        )
         if (
             change.keys() != {"before", "after"}
             or change["before"] == change["after"]
-            or hashlib.sha256(tool.read_bytes()).hexdigest() != change["after"]
+            or observed != change["after"]
         ):
-            raise SystemExit("Punish the Craven source tool drifted.")
+            raise SystemExit(f"{name} source tool drifted.")
         sources[CRAVEN_TOOL] = change["before"]
-        if successor is not None:
+        if base == CRAVEN_BASE and successor is not None:
             # The earlier pickup receipt needs the verified registry preimage
             # across this intervening transition.
             sources = {**successor.sources, **sources}
@@ -317,14 +356,22 @@ def _load_admission(
     # The reviewed preimages must reconstruct the exact base manifest without
     # relying on a base commit object in a shallow test checkout.
     _checked_manifest(before, data["base_manifest"], name)
+    current_tests = None
+    if test_successor is not None:
+        if any(
+            data["tests"].get(path) != row for path, row in test_successor.test_preimages.items()
+        ):
+            raise SystemExit(f"{name} retained test preimage drifted.")
+        current_tests = test_successor.tests
     return FightStartAdmission(
         raw,
         before,
         data["manifest"]["sha256"],
         data["manifest"]["fingerprint"],
         sources,
-        {} if owner is None else _selection_members(data["tests"], root),
+        {} if owner is None else _selection_members(data["tests"], root, current=current_tests),
         {**inherited_preimages, **sources},
+        test_preimages,
     )
 
 

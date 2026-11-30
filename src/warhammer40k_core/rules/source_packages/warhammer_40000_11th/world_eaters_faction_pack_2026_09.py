@@ -26,6 +26,7 @@ from warhammer40k_core.rules.rule_templates import (
     CHARACTERISTIC_MODIFIER_TEMPLATE_ID,
     DESPERATE_ESCAPE_TEMPLATE_ID,
     DICE_ROLL_MODIFIER_TEMPLATE_ID,
+    GRANT_ABILITY_TEMPLATE_ID,
     OUT_OF_PHASE_ACTION_TEMPLATE_ID,
     REROLL_PERMISSION_TEMPLATE_ID,
     WEAPON_ABILITY_GRANT_TEMPLATE_ID,
@@ -373,6 +374,49 @@ def aspire_to_infamy_rule_ir() -> RuleIR:
                         (Characteristic.ATTACKS, 1),
                         (Characteristic.STRENGTH, 2),
                     )
+                ),
+            ),
+        ),
+    )
+
+
+SCORN_THE_WITCH_STRATAGEM_ID = "scorn-the-witch"
+SCORN_THE_WITCH_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p4:{SCORN_THE_WITCH_STRATAGEM_ID}"
+SCORN_THE_WITCH_CP = 1
+
+
+def scorn_the_witch_rule_ir() -> RuleIR:
+    text = (
+        "In any phase when a friendly World Eaters Character unit without Epic Hero "
+        "suffers a mortal wound, it gains Feel No Pain 4+ against mortal wounds."
+    )
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{SCORN_THE_WITCH_SOURCE_ID}:rule",
+        source_id=SCORN_THE_WITCH_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-september-2026-world-eaters-v1.3",
+        clauses=(
+            RuleClause(
+                clause_id="mortal-feel-no-pain",
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
+                source_span=span,
+                trigger=RuleTrigger(RuleTriggerKind.TIMING_WINDOW, span),
+                target=RuleTargetSpec(RuleTargetKind.THIS_UNIT, span),
+                duration=RuleDuration(
+                    RuleDurationKind.UNTIL_TIMING_ENDPOINT,
+                    span,
+                    (RuleParameter("endpoint", "phase"), RuleParameter("boundary", "end")),
+                ),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.GRANT_ABILITY,
+                        span,
+                        (
+                            RuleParameter("ability", "mortal_feel_no_pain"),
+                            RuleParameter("threshold", 4),
+                        ),
+                    ),
                 ),
             ),
         ),

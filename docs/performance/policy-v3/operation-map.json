@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/scorn-the-witch-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -41461,6 +41461,91 @@
         "validate_forced_desperate_escape_loaded_source_authority",
         "validate_paid_escape_proposal_history",
         "validate_restored_battle_shock_continuations"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "scorn-the-witch-reaction": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py",
+        "src/warhammer40k_core/engine/mortal_wound_application_authority.py",
+        "src/warhammer40k_core/engine/mortal_wound_model_allocation.py",
+        "src/warhammer40k_core/engine/mortal_wound_stratagems.py",
+        "src/warhammer40k_core/engine/phases/shooting_handler.py",
+        "src/warhammer40k_core/engine/retained_destruction_dispatch.py"
+      ],
+      "owners": [
+        "@module",
+        "MortalWoundStratagemRuntime",
+        "MortalWoundStratagemRuntime.request",
+        "ShootingPhaseHandler.apply_decision",
+        "apply_retained_attack_destruction_decision",
+        "is_mortal_wound_resolution_request",
+        "is_mortal_wound_stratagem_request",
+        "is_mortal_wound_stratagem_result",
+        "mortal_wound_resolution_progress",
+        "mortal_wound_stratagem_cost_parent_request",
+        "mortal_wound_stratagem_window_was_resolved",
+        "prevalidate_stratagem_decision",
+        "resolve_mortal_wound_decision",
+        "validate_mortal_wound_application_authority_closure",
+        "validate_mortal_wound_stratagem_request"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "scorn-the-witch-grant-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_use_history_authority.py",
+        "src/warhammer40k_core/engine/stratagems_generic_persisted.py",
+        "src/warhammer40k_core/engine/stratagems_generic_rule_ir.py"
+      ],
+      "owners": [
+        "@module",
+        "_finite_selection",
+        "_mortal_feel_no_pain_effect_id",
+        "_record_generic_rule_ir_stratagem_runtime_effects",
+        "record_generic_mortal_feel_no_pain_effect",
+        "validate_restored_mortal_feel_no_pain_effects"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "scorn-the-witch-source-provider": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py"
+      ],
+      "owners": [
+        "_scorn_the_witch_record"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "scorn-the-witch-test-admission": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/scorn-the-witch-v1.json",
+        "tests/factions/world_eaters/unit/test_scorn_the_witch.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_apply_rage_eternal",
+        "_assert_restored_grant_authority",
+        "_hazardous_checkpoint",
+        "_place",
+        "_reach_hazardous_scorn",
+        "_stage_rage_eternal_casualty",
+        "development_session",
+        "test_paid_cohort_survives_later_catalog_materialization_and_handoff",
+        "test_scorn_resumes_native_hazardous_after_restore_and_replay",
+        "test_scorn_the_witch_interrupts_native_mortal_wound_allocation",
+        "test_scorn_the_witch_resumes_core_explosives_through_the_session"
       ],
       "families": [],
       "sensitive": false,

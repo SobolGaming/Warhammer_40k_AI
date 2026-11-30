@@ -296,9 +296,9 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
     stratagems = by_detachment("Stratagems")
     assert sum(len(_item_names(statuses)) for statuses in stratagems.values()) == 39
     assert stratagems["Vessels of Wrath"] == [
-        "Aspire to Infamy<br>Punish the Craven",
+        "Aspire to Infamy<br>Punish the Craven<br>Scorn the Witch",
         "None",
-        "Scorn the Witch",
+        "None",
     ]
     assert stratagems["Berzerker Warband"][1] == "Frenzied Resilience"
     assert _item_names(stratagems["Brazen Engines"]) == [

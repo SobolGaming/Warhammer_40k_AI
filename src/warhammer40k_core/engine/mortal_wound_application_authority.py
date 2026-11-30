@@ -402,6 +402,9 @@ def validate_mortal_wound_application_authority_closure(
         is_mortal_wound_resolution_request,
         mortal_wound_resolution_progress,
     )
+    from warhammer40k_core.engine.mortal_wound_stratagems import (
+        mortal_wound_stratagem_cost_parent_request,
+    )
 
     if type(pending_decision_requests) is not tuple or any(
         type(request) is not DecisionRequest for request in pending_decision_requests
@@ -411,9 +414,16 @@ def validate_mortal_wound_application_authority_closure(
         )
     pending_application_ids: list[str] = []
     for request in cast(tuple[DecisionRequest, ...], pending_decision_requests):
-        if not is_mortal_wound_resolution_request(request):
+        source_request = (
+            request
+            if is_mortal_wound_resolution_request(request)
+            else mortal_wound_stratagem_cost_parent_request(
+                request=request, event_records=event_records
+            )
+        )
+        if source_request is None:
             continue
-        progress = mortal_wound_resolution_progress(request)
+        progress = mortal_wound_resolution_progress(source_request)
         pending_application_ids.append(progress.application_id)
     event_indexes = {event.event_id: index for index, event in enumerate(event_records)}
     if len(event_indexes) != len(event_records):

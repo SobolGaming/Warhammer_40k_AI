@@ -232,7 +232,10 @@ def fight_attack_sequence_is_active_for_request(
     state: GameState,
     request: DecisionRequest,
 ) -> bool:
-    if request.decision_type not in _asdf.ATTACK_SEQUENCE_DECISION_TYPES:
+    if (
+        request.decision_type not in _asdf.ATTACK_SEQUENCE_DECISION_TYPES
+        and not _mw_model.is_mortal_wound_resolution_request(request)
+    ):
         return False
     fight_state = state.fight_phase_state
     if fight_state is None or fight_state.attack_sequence is None:

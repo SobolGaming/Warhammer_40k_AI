@@ -7,7 +7,6 @@ from warhammer40k_core.engine.damage_allocation import (
     SELECT_FEEL_NO_PAIN_DECISION_TYPE,
 )
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
-    SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
     is_mortal_wound_resolution_request,
     mortal_wound_resolution_source_context,
 )
@@ -190,9 +189,8 @@ def apply_retained_attack_destruction_decision(
     else:
         if result.decision_type == SELECT_DESTRUCTION_REACTION_DECISION_TYPE:
             applier = apply_destruction_reaction_decision
-        elif result.decision_type in (
-            SELECT_FEEL_NO_PAIN_DECISION_TYPE,
-            SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
+        elif result.decision_type == SELECT_FEEL_NO_PAIN_DECISION_TYPE or (
+            is_mortal_wound_resolution_request(request)
         ):
             applier = apply_feel_no_pain_decision
         else:

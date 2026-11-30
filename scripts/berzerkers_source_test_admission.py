@@ -270,10 +270,13 @@ def berzerkers_source_test_addition(
     successors.update(exalted)
     for name, digest in receipt["sources"].items():
         _retained_source(root, name, digest, successors)
-    from scripts.horrifying_beauty_test_admission import punish_the_craven_admission
+    from scripts.horrifying_beauty_test_admission import (
+        punish_the_craven_admission,
+        scorn_the_witch_admission,
+    )
 
-    craven = punish_the_craven_admission(root)
-    tests = None if craven is None else craven.tests
+    admission = scorn_the_witch_admission(root) or punish_the_craven_admission(root)
+    tests = None if admission is None else admission.tests
     return receipt, _selection_members(receipt["added_files"], root, current=tests), raw
 
 

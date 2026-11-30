@@ -594,7 +594,7 @@
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_berzerker_and_jakhal_icons_add_two_dice_only_after_unit_destruction": 3.577,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_blood_surge_requires_an_attack_casualty_and_surviving_source": 24.488,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_bloody_stampede_targets_the_physical_bearer_and_has_one_tiered_d6": 3.27,
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_development_stratagems_offer_one_current_attached_fight_target": 2.887,
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_development_stratagems_offer_one_current_attached_fight_target": 4.153,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_fire_riders_grant_only_the_living_leaders_formation_deep_strike": 2.794,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_furious_onslaught_rerolls_only_against_the_nearest_eligible_ranged_target": 4.843,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_legendary_killer_and_beacons_use_the_native_melee_modifier_scopes": 4.155,
@@ -657,6 +657,14 @@
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py::test_bloodshed_points_add_blessings_roll_dice": 0.827,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py::test_bloodshed_points_require_world_eaters_and_battlefield": 1.474,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py::test_icon_of_khorne_bloodshed_points_require_live_bearer": 1.357,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_paid_cohort_survives_later_catalog_materialization_and_handoff": 7.274,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_resumes_native_hazardous_after_restore_and_replay[False-False]": 6.438,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_resumes_native_hazardous_after_restore_and_replay[True-False]": 8.691,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_resumes_native_hazardous_after_restore_and_replay[True-True]": 6.383,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_interrupts_native_mortal_wound_allocation[False-False]": 8.301,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_interrupts_native_mortal_wound_allocation[True-False]": 1.104,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_interrupts_native_mortal_wound_allocation[True-True]": 1.559,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_resumes_core_explosives_through_the_session": 2.614,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[already-fought]": 1.528,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[miss]": 0.664,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[ranged]": 0.687,
@@ -7002,18 +7010,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 755.817,
-      "10": 755.818,
-      "11": 755.819,
-      "12": 755.817,
-      "2": 755.819,
+      "1": 756.809,
+      "10": 756.81,
+      "11": 756.81,
+      "12": 756.809,
+      "2": 756.81,
       "3": 981.806,
-      "4": 755.817,
-      "5": 755.817,
-      "6": 755.818,
-      "7": 755.817,
-      "8": 755.817,
-      "9": 755.819
+      "4": 756.81,
+      "5": 756.81,
+      "6": 756.809,
+      "7": 756.809,
+      "8": 756.809,
+      "9": 756.809
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -7022,18 +7030,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 3023.269,
-      "10": 3023.272,
-      "11": 3023.275,
-      "12": 3023.269,
-      "2": 3023.276,
+      "1": 3027.237,
+      "10": 3027.24,
+      "11": 3027.239,
+      "12": 3027.238,
+      "2": 3027.239,
       "3": 2577.679,
-      "4": 3023.27,
-      "5": 3023.27,
-      "6": 3023.273,
-      "7": 3023.27,
-      "8": 3023.269,
-      "9": 3023.277
+      "4": 3027.24,
+      "5": 3027.238,
+      "6": 3027.238,
+      "7": 3027.237,
+      "8": 3027.237,
+      "9": 3027.237
     }
   },
   "files": {
@@ -7084,10 +7092,11 @@
     "tests/factions/tau_empire/unit/test_tau_empire_army_rule.py": 12.783,
     "tests/factions/thousand_sons/unit/test_source_overlays.py": 0.065,
     "tests/factions/tyranids/unit/test_tyranids_army_rule.py": 42.072,
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": 401.094,
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": 402.36,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py": 41.78,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py": 26.146,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py": 3.658,
+    "tests/factions/world_eaters/unit/test_scorn_the_witch.py": 42.364,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py": 13.251,
     "tests/factions/world_eaters/unit/test_world_eaters_army_rule.py": 10.842,
     "tests/infrastructure/adapters/test_allocation_coherency.py": 0.135,
@@ -7609,42 +7618,24 @@
   "profiles": [
     {
       "junit_sha256": [
-        "020913256cfadcfc7a882eeab789d7662a0ec18abc6a53e4bda5bb90d406d309",
-        "0ff96b57cca850a16980db84ce22cc388879b5b4c22e6360907db8968b42ea7a",
-        "14c8e310e7051c79f79f9848b247407ad369792cda2bbef4c968667fb343bf62",
-        "2186b20cc9d3b377d1f541264e9ef569224a4e164a387598341e1556e9f0c01d",
-        "2f84b2f972fc5e4eb880580662ebdc6ebad9c5a5cedb74d21786507d41c259f0",
-        "42bbb699ae6cddc32f384f3b02bedb3eda90a1bbb3e0c96eb35a443c4b25d2f3",
-        "42ec1c63765a61791cf4ceb1e4daac3e760d3745599628b74add78b179cd6a32",
-        "51afd47bb302c18c704732bb1d8411169ed3d627fe6f421aa69da3a8c2070c77",
-        "652a944d0fbcb980a75516a262d30074eef0939aa2d60dec19f4c21f9cf78d64",
-        "69c4a72cc2afceae6a2e6471ef4a8b4a70199b59f825fc8c7ec1f6913ec8d182",
-        "798ac811b5feb269b300c41b7f947ef223af184a66c8fefc736fc127463c3a2c",
-        "7e517a4818f239bf8bb3d6c3d5c74bb897be77635cde83e4ee630fb839318532",
-        "87cdc1872bfdb438538b521275d38b0cc88b09f8dad99ad3ab8ad8c238e9262e",
-        "8fced51b3025982945caec1bc398ec3ea67e2144eb3d1beff0d29079531fb7c9",
-        "c516ed4422fbc1b2117d3ef9953fca91cb4c21d21d20f4b06fda020dbc7e816a",
-        "e770890d7291994ae4b2e6e408d76af37e157657762f1fa5eb635e08b8411ab9",
-        "f05e28d07ece7b8cf59f8ebbc92cc3d92e4ae9e4a335cc2bd0aca9029576d1fa",
-        "fba726a63cb0b5323d74d62fa8b31f7aafa971769a7f4896ef2fe5e0e75401d9",
-        "fc1be90c5e015c820dfe21d723a7cd3caf82c8b1e15affda58c655d7d2ee4bab"
+        "7a7d13603693a02224978baa86ff646f09ba253b270ead69c23bda79a5b1c5a4"
       ],
-      "source": "Scheduling-only composition retaining the d19bf7fc6605163ba0850cf1691f0134f8ffcbb0 measured profile and all unchanged weights. Retained provenance: Scheduling-only composition retaining the exact 3709156d3d80b7f1b0dbea80a34dcf235305a4a7 inventory and unchanged weights. Retained provenance: Scheduling-only composition retaining the exact 1afe660c3de53ffd1876aee3d858a8abb97163ed inventory and all unchanged weights. The retained provenance is: Scheduling-only composition of unchanged authenticated JUnit bytes from hosted main run 46213537198 attempt 1 at 4b5ae2fd7edf4a90f3f36bfd7cb7f911a503e569, Ubuntu four workers per shard and isolated mirror, plus 19 Slashing Dive cases on Windows serial without coverage at 286267cdc07fb757d744e70057524b74615f4870. The original runs retain their separate contexts. The normally selected 55-case focused run on Windows Python 3.14.5, without coverage, supplies measurements only for the new Exalted post-shoot suite and the revised Section 25 Enhancement suite. These separate runs are not combined coverage or timing qualification. The three corrected Horrifying Beauty cases use the focused serial Windows Python 3.14.5 run without coverage. All other scheduling weights are retained. The focused measurements are scheduling inputs and do not qualify the complete covered workload. The ten Disease of Mirth tests use the focused WSL2 Python 3.14.5 run without coverage at warhammer40k-core-v2:runtime-tree-sha256-v1:25bb1bb869eacc84c2a1637f4547d13eafbbb367a4163adbc72e435e3f64550c; exact base 16ca80e4cc207626ed75fc3979d6d3b11ea22d95. The other scheduling observations are retained with their original provenance. The four Dark Master tests use the focused serial WSL2 Python 3.14.5 run without coverage at warhammer40k-core-v2:runtime-tree-sha256-v1:19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5; exact base 0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95. The other scheduling observations are retained with their original provenance. The 15 new Punish the Craven nodes are measured on published head d19bf7fc6605163ba0850cf1691f0134f8ffcbb0, exact base c3a7000074b31db1acbb37f321cba36bea2b0d60, with WSL2 Ubuntu Python 3.14.5, four xdist worksteal workers, branch coverage, and the rebuilt hosted 2026-06-14 selected-source index. The retained and focused observations keep their separate contexts and qualify dispatch only.",
-      "test_cases": 6999,
-      "test_files": 473
+      "source": "Retained dispatch profile through 9c76b72915cd354b6114be23e2417bd268a77cf0 composed with fresh admitted Scorn and changed roster-menu observations from local Ubuntu CPython 3.14.5 on warhammer40k-core-v2:runtime-tree-sha256-v1:5e0761dc2a6947ae4d3155528363bb2f18d9f1dcfa08c9476cba2319032d61f7. Tests ran serially without coverage and also verified the retained Fractured Fronts mission test. Unchanged weights retain their prior provenance. The composed weights qualify dispatch only.",
+      "test_cases": 7007,
+      "test_files": 474
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 3023.269,
+      "duration_seconds": 3027.237,
       "shard_id": 1,
-      "test_file_count": 26
+      "test_file_count": 49
     },
     {
-      "duration_seconds": 2565.335,
+      "duration_seconds": 3027.239,
       "shard_id": 2,
-      "test_file_count": 46
+      "test_file_count": 24
     },
     {
       "duration_seconds": 2577.679,
@@ -7652,49 +7643,49 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 3023.27,
+      "duration_seconds": 3027.24,
       "shard_id": 4,
-      "test_file_count": 47
-    },
-    {
-      "duration_seconds": 3023.27,
-      "shard_id": 5,
       "test_file_count": 45
     },
     {
-      "duration_seconds": 3023.273,
+      "duration_seconds": 2569.297,
+      "shard_id": 5,
+      "test_file_count": 51
+    },
+    {
+      "duration_seconds": 3027.238,
       "shard_id": 6,
-      "test_file_count": 46
-    },
-    {
-      "duration_seconds": 3023.27,
-      "shard_id": 7,
-      "test_file_count": 49
-    },
-    {
-      "duration_seconds": 3023.269,
-      "shard_id": 8,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3023.277,
+      "duration_seconds": 3027.237,
+      "shard_id": 7,
+      "test_file_count": 45
+    },
+    {
+      "duration_seconds": 3027.237,
+      "shard_id": 8,
+      "test_file_count": 48
+    },
+    {
+      "duration_seconds": 3027.237,
       "shard_id": 9,
-      "test_file_count": 49
+      "test_file_count": 50
     },
     {
-      "duration_seconds": 3023.272,
+      "duration_seconds": 3027.24,
       "shard_id": 10,
-      "test_file_count": 113
+      "test_file_count": 112
     },
     {
-      "duration_seconds": 3023.275,
+      "duration_seconds": 3027.239,
       "shard_id": 11,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3023.269,
+      "duration_seconds": 3027.238,
       "shard_id": 12,
-      "test_file_count": 48
+      "test_file_count": 46
     }
   ],
   "step5g_partitions": {
@@ -7702,5 +7693,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 35375.728
+  "total_test_duration_seconds": 35419.358
 }

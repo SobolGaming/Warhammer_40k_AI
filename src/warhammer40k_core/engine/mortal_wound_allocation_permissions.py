@@ -49,14 +49,14 @@ def mortal_wound_allocation_permission_effect(
     threshold: int,
     decline_allowed: bool = False,
 ) -> PersistingEffect:
-    """Freeze a provider-authorized living cohort; only the engine records the effect."""
+    """Freeze the targeted formation's physical model identities, including revivable members."""
     if type(state) is not GameState:
         raise GameLifecycleError("Mortal wound allocation permission requires GameState.")
     target = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id)
     phase, turn_player_id = state.current_battle_phase, state.active_player_id
     if phase is None or turn_player_id is None:
         raise GameLifecycleError("Mortal wound allocation permission requires a phase and turn.")
-    model_ids = tuple(sorted(model.model_instance_id for model in target.alive_models()))
+    model_ids = tuple(sorted(model.model_instance_id for model in target.own_models))
     effect = PersistingEffect(
         effect_id=effect_id,
         source_rule_id=source_rule_id,

@@ -128,7 +128,83 @@ EXALTED_FLAMER_BASE = "1afe660c3de53ffd1876aee3d858a8abb97163ed"
 EXALTED_FLAMER_SPEC_PATH = "docs/performance/policy-v3/exalted-flamer-input-roles-v4.json"
 EXALTED_FLAMER_REPORT_PATH = "docs/performance/current/exalted-flamer-external-contract-v4.json"
 
+SCORN_THE_WITCH_BASE = "8b1c68e1a6ec6b359d0cf2baf26429e5a0f49c82"
+SCORN_THE_WITCH_SPEC_PATH = "docs/performance/policy-v3/scorn-the-witch-input-roles-v4.json"
+SCORN_THE_WITCH_REPORT_PATH = "docs/performance/current/scorn-the-witch-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        SCORN_THE_WITCH_BASE,
+        SCORN_THE_WITCH_SPEC_PATH,
+        "6090ea44cf721c2d6ad219f012957d96b273a889e629387679ea3e30f3d99843",
+        "18d5b22259e658692b931997addcb6158cb403df4aaafbd20710f75bb89cadf9",
+        SCORN_THE_WITCH_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/mortal_wound_stratagems.py",
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/decision_controller.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/vessels_of_wrath/stratagems.py",
+                "src/warhammer40k_core/engine/fight_model_authority_history.py",
+                "src/warhammer40k_core/engine/lifecycle.py",
+                "src/warhammer40k_core/engine/lifecycle_attack_prevalidation.py",
+                "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py",
+                "src/warhammer40k_core/engine/mortal_wound_allocation_permissions.py",
+                "src/warhammer40k_core/engine/mortal_wound_application_authority.py",
+                "src/warhammer40k_core/engine/mortal_wound_model_allocation.py",
+                "src/warhammer40k_core/engine/mortal_wound_stratagems.py",
+                "src/warhammer40k_core/engine/phases/fight.py",
+                "src/warhammer40k_core/engine/phases/shooting_decisions.py",
+                "src/warhammer40k_core/engine/phases/shooting_handler.py",
+                "src/warhammer40k_core/engine/retained_destruction_dispatch.py",
+                "src/warhammer40k_core/engine/stratagem_use_history_authority.py",
+                "src/warhammer40k_core/engine/stratagems_generic_persisted.py",
+                "src/warhammer40k_core/engine/stratagems_generic_rule_ir.py",
+                "src/warhammer40k_core/engine/timing_windows.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/scorn-the-witch-v1.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "docs/performance/policy-v3/scorn-the-witch-input-roles-v4.json",
+                "scripts/berzerkers_source_test_admission.py",
+                "scripts/dark_pact_test_admission.py",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_engine_numerical_identity_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tests/factions/world_eaters/unit/test_scorn_the_witch.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         EXALTED_FLAMER_BASE,
         EXALTED_FLAMER_SPEC_PATH,
