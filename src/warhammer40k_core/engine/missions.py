@@ -41,6 +41,7 @@ from warhammer40k_core.engine.scoring import (
 from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
 from warhammer40k_core.rules.mission_pack_import import (
     chapter_approved_2026_27_mission_pack,
+    stage4_pickup_mission_packs,
     warhammer_event_companion_2026_07_mission_pack,
 )
 
@@ -157,6 +158,8 @@ def validate_mission_setup_source_layout(mission_setup: MissionSetup) -> None:
         mission_pack=mission_pack,
     )
     if mission_setup.battlefield_layout_id is None:
+        if mission_pack.is_pickup_layout_pack:
+            raise GameLifecycleError("Pickup mission setup requires its registered battlefield.")
         if any(
             layout.deployment_map_id == mission_setup.deployment_map_id
             and layout.terrain_layout_id == mission_setup.terrain_layout_id
@@ -455,6 +458,7 @@ def supported_mission_packs() -> tuple[MissionPackDefinition, ...]:
     return (
         chapter_approved_2026_27_mission_pack(),
         warhammer_event_companion_2026_07_mission_pack(),
+        *stage4_pickup_mission_packs(),
     )
 
 
