@@ -303,6 +303,14 @@ def _record_generic_rule_ir_stratagem_runtime_effects(
                     rule_result=rule_result,
                     effect_payload=effect_payload,
                 )
+            elif ability == "mortal_feel_no_pain":
+                _persisted.record_generic_mortal_feel_no_pain_effect(
+                    state=state,
+                    decisions=decisions,
+                    context=context,
+                    use_record=use_record,
+                    effect_payload=effect_payload,
+                )
             elif ability == "can_advance_and_charge":
                 _persisted.record_generic_charge_after_advance_effect(
                     state=state,

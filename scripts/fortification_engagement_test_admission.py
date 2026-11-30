@@ -843,6 +843,7 @@ def fortification_test_addition(
         pickup_layout_runtime_admission,
         primary_choice_source_runtime_admission,
         punish_the_craven_admission,
+        scorn_the_witch_admission,
         viewer_marker_runtime_admission,
     )
 
@@ -899,6 +900,20 @@ def fortification_test_addition(
             live_manifest = admission.manifest_sha256
             live_fingerprint = admission.fingerprint
             raw += b"\0" + admission.raw
+        scorn = scorn_the_witch_admission(root)
+        if scorn is not None:
+            if (
+                craven is None
+                or fractured_fronts_runtime is None
+                or viewer_marker_runtime is None
+                or primary_choice_source_runtime is None
+                or successor_tests.keys() & scorn.tests.keys() != scorn.test_preimages.keys()
+            ):
+                raise SystemExit("Scorn the Witch requires the exact admitted roster test.")
+            successor_tests.update(scorn.tests)
+            live_manifest = scorn.manifest_sha256
+            live_fingerprint = scorn.fingerprint
+            raw += b"\0" + scorn.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

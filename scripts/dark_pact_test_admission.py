@@ -89,6 +89,15 @@ def dark_pact_source_successors(
         )
         if LIFECYCLE_SOURCE in final:
             successor_digest = final[LIFECYCLE_SOURCE]["after"]
+    from scripts.horrifying_beauty_test_admission import scorn_the_witch_admission
+
+    scorn = scorn_the_witch_admission(root)
+    if (
+        successor_digest is not None
+        and scorn is not None
+        and scorn.sources.get(LIFECYCLE_SOURCE) == successor_digest
+    ):
+        current_digest = successor_digest
     if (
         not isinstance(row, dict)
         or row.keys() != {"before", "after"}

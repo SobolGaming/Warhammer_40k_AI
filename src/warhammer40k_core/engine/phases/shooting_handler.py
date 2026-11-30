@@ -13,6 +13,8 @@ from warhammer40k_core.engine.selected_target_stratagem_reactions import (
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.mortal_wound_stratagems import is_mortal_wound_stratagem_result
+
 from warhammer40k_core.engine import unit_grant_preparation as preparation_flow
 
 from warhammer40k_core.engine.phases.shooting_imports import *
@@ -1047,7 +1049,9 @@ class ShootingPhaseHandler:
                 decisions=decisions,
             )
             return None
-        if result.decision_type in ATTACK_ALLOCATION_DECISION_TYPES:
+        if result.decision_type in ATTACK_ALLOCATION_DECISION_TYPES or (
+            is_mortal_wound_stratagem_result(decisions=decisions, result=result)
+        ):
             return _apply_attack_sequence_decision(
                 state=state,
                 result=result,

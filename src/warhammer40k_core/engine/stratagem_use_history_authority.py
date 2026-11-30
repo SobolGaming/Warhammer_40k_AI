@@ -360,6 +360,12 @@ def _finite_selection(
         }
     ):
         _validate_reaction_request_payload(request=request, direct_payload=direct_payload)
+    elif frozenset(request_payload) == frozenset({*direct_payload, "mortal_wound_progress"}):
+        from warhammer40k_core.engine.mortal_wound_model_allocation import (
+            mortal_wound_resolution_progress,
+        )
+
+        mortal_wound_resolution_progress(request)
     else:
         raise GameLifecycleError("Finite Stratagem-use request shape drifted.")
     if request_payload.get("finite") is not True:

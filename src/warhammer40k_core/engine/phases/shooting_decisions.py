@@ -7,6 +7,10 @@ from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModif
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.mortal_wound_model_allocation import (
+    is_mortal_wound_resolution_request,
+)
+
 from warhammer40k_core.engine.phases.shooting_imports import *
 from warhammer40k_core.engine.phases.shooting_model import *
 from warhammer40k_core.engine.phases.shooting_handler import *
@@ -635,9 +639,8 @@ def _apply_attack_sequence_decision_to_sequence(
             stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
             runtime_modifier_registry=runtime_modifier_registry,
         )
-    elif result.decision_type in (
-        SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
-        SELECT_FEEL_NO_PAIN_DECISION_TYPE,
+    elif result.decision_type == SELECT_FEEL_NO_PAIN_DECISION_TYPE or (
+        is_mortal_wound_resolution_request(decisions.record_for_result(result).request)
     ):
         updated_sequence, allocated_model_ids, status = apply_feel_no_pain_decision(
             state=state,

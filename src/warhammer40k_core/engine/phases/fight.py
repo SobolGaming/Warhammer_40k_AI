@@ -183,8 +183,9 @@ from warhammer40k_core.engine.finite_decision_validation import (
     invalid_finite_decision_status as _invalid_finite_decision_status,
 )
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
-    SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
+    is_mortal_wound_resolution_request,
 )
+from warhammer40k_core.engine.mortal_wound_stratagems import is_mortal_wound_stratagem_result
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
     PLACEMENT_PROPOSAL_DECISION_TYPE,
@@ -589,7 +590,9 @@ class FightPhaseHandler:
                     result=result,
                 )
                 return None
-        if result.decision_type in ATTACK_ALLOCATION_DECISION_TYPES:
+        if result.decision_type in ATTACK_ALLOCATION_DECISION_TYPES or (
+            is_mortal_wound_stratagem_result(decisions=decisions, result=result)
+        ):
             return _apply_fight_attack_sequence_decision(
                 handler=self,
                 state=state,
@@ -1376,9 +1379,8 @@ def _apply_fight_attack_sequence_decision(
             stratagem_cost_modifier_registry=handler.stratagem_cost_modifier_registry,
             runtime_modifier_registry=handler.runtime_modifier_registry,
         )
-    elif result.decision_type in (
-        SELECT_MORTAL_WOUND_MODEL_DECISION_TYPE,
-        SELECT_FEEL_NO_PAIN_DECISION_TYPE,
+    elif result.decision_type == SELECT_FEEL_NO_PAIN_DECISION_TYPE or (
+        is_mortal_wound_resolution_request(decisions.record_for_result(result).request)
     ):
         updated_sequence, allocated_model_ids, status = apply_feel_no_pain_decision(
             state=state,

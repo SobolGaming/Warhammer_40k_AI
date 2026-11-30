@@ -3415,6 +3415,7 @@ def _world_eaters_detachment_options(
     for module, source_id, status in (
         (vessels_stratagems, september.ASPIRE_TO_INFAMY_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.PUNISH_THE_CRAVEN_SOURCE_ID, "Supported"),
+        (vessels_stratagems, september.SCORN_THE_WITCH_SOURCE_ID, "Supported"),
         (warband_stratagems, september.FRENZIED_RESILIENCE_SOURCE_ID, "Partial"),
     ):
         records = tuple(

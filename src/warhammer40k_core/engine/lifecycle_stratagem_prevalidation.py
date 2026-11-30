@@ -6,6 +6,10 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.mortal_wound_stratagems import (
+    is_mortal_wound_stratagem_request,
+    validate_mortal_wound_stratagem_request,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing_submission_authority import (
     validate_loaded_timing_batch_authority,
@@ -36,6 +40,13 @@ def prevalidate_stratagem_decision(
     if lifecycle._result_resolves_active_reaction_frame(result):
         lifecycle.reaction_queue.validate_result(result)
     try:
+        if is_mortal_wound_stratagem_request(request):
+            validate_mortal_wound_stratagem_request(
+                state=state, decisions=lifecycle.decision_controller, request=request
+            )
+            invalid = lifecycle._pre_validate_attack_sequence_decision(request, result)
+            if invalid is not None:
+                return invalid
         batch = validate_pending_timing_stratagem_request(
             decisions=lifecycle.decision_controller,
             request=request,

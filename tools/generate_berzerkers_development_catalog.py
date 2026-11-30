@@ -203,6 +203,7 @@ def build_catalog_package(
         pack.VESSELS_OF_WRATH_ID: (
             pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
             pack.PUNISH_THE_CRAVEN_STRATAGEM_ID,
+            pack.SCORN_THE_WITCH_STRATAGEM_ID,
         ),
     }
     stratagems = (
@@ -219,6 +220,13 @@ def build_catalog_package(
             source_id=pack.PUNISH_THE_CRAVEN_SOURCE_ID,
             command_point_cost=pack.PUNISH_THE_CRAVEN_CP,
             timing_tags=("movement",),
+        ),
+        StratagemDefinition(
+            stratagem_id=pack.SCORN_THE_WITCH_STRATAGEM_ID,
+            name="Scorn the Witch",
+            source_id=pack.SCORN_THE_WITCH_SOURCE_ID,
+            command_point_cost=pack.SCORN_THE_WITCH_CP,
+            timing_tags=("any_phase",),
         ),
     )
     detachments = tuple(

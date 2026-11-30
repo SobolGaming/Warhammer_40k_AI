@@ -2641,6 +2641,11 @@ Phase 13C implements these defender-visible attack-resolution decisions:
   submissions reject before queue pop and before mutation. Accepted selections
   resume the same grouped save/damage resolver, and the save and damage events
   for that die carry the selected model ID.
+- A paid reaction to a unit suffering mortal wounds uses the existing finite
+  `use_stratagem` options. The engine retains the pending application in the
+  request's `mortal_wound_progress` and validates the target, owner and packet
+  before accepting the choice. Either a use or a decline resumes the original
+  application before model selection and Feel No Pain resolution.
 - `select_mortal_wound_model`: finite controlling-player choice emitted before
   each mortal wound is resolved when more than one living model shares the
   first applicable 06.02 priority tier. Option IDs are the sorted current legal

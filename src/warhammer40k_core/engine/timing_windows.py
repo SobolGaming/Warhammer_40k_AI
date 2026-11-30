@@ -48,6 +48,7 @@ class TimingTriggerKind(StrEnum):
     AFTER_UNIT_ATTACKS_RESOLVED = "after_unit_attacks_resolved"
     AFTER_MODEL_ATTACKS_RESOLVED = "after_model_attacks_resolved"
     AFTER_DICE_ROLL = "after_dice_roll"
+    UNIT_SUFFERS_MORTAL_WOUND = "unit_suffers_mortal_wound"
     MORTAL_WOUND_ALLOCATED = "mortal_wound_allocated"
 
 

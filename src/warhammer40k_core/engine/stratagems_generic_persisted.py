@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.charge_effects import CHARGE_AFTER_ADVANCE_EFFECT_KIND
@@ -16,10 +16,218 @@ from warhammer40k_core.engine.stratagems_model import (
 )
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.rule_execution import RuleExecutionResult
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)
+
+
+MORTAL_FEEL_NO_PAIN_REGISTERED_EVENT = "generic_stratagem_mortal_feel_no_pain_registered"
+
+
+def validate_restored_mortal_feel_no_pain_effects(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    bundle: RuntimeContentBundle | None,
+) -> None:
+    """Reconcile active grants with paid use history and the loaded RuleIR."""
+    from warhammer40k_core.engine.battle_shock_stratagem_authority import (
+        historical_stratagem_generic_rule_execution_result,
+    )
+    from warhammer40k_core.engine.boundary_sequencing import boundary_context
+    from warhammer40k_core.engine.effects import EffectError, PersistingEffectPayload
+    from warhammer40k_core.engine.fight_model_authority_history import (
+        battle_rules_unit_model_ids_before_event,
+    )
+    from warhammer40k_core.engine.mortal_wound_allocation_permissions import (
+        MORTAL_WOUND_ALLOCATION_PERMISSION_KIND,
+        validate_mortal_wound_allocation_permission,
+    )
+    from warhammer40k_core.engine.stratagem_use_history_authority import (
+        validate_finite_stratagem_use_history,
+        validate_loaded_stratagem_use_provider,
+    )
+    from warhammer40k_core.engine.stratagems_model import GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
+    from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+
+    if bundle is None:
+        return
+    records = {
+        (player_id, record.definition.stratagem_id): record
+        for player_id, index in bundle.stratagem_indexes_by_player_id.items()
+        for record in index.records_for(TimingTriggerKind.UNIT_SUFFERS_MORTAL_WOUND)
+        if record.definition.handler_id == GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
+    }
+    if not records:
+        return
+    source_ids = {record.definition.source_id for record in records.values()}
+    events = decisions.event_log.records
+    phase = state.current_battle_phase
+    resolved_phase_index = -1
+    if phase is not None:
+        window = boundary_context(state, TimingTriggerKind.END_PHASE).timing_window.to_payload()
+        resolved_phase_index = max(
+            (
+                index
+                for index, event in enumerate(events)
+                if event.event_type == "timing_window_resolved"
+                and isinstance(event.payload, dict)
+                and event.payload.get("timing_window") == window
+            ),
+            default=-1,
+        )
+    active_journal_uses = {
+        use_id
+        for event in events[resolved_phase_index + 1 :]
+        if event.event_type == "stratagem_used"
+        and isinstance(payload := event.payload, dict)
+        and type(use_id := payload.get("use_id")) is str
+        and type(source_id := payload.get("source_id")) is str
+        and source_id in source_ids
+        and payload.get("effects_resolved") is True
+        and payload.get("battle_round") == state.battle_round
+        and payload.get("phase") == phase
+        and payload.get("active_player_id") == state.active_player_id
+    }
+    expected: list[PersistingEffect] = []
+    for use in state.stratagem_use_records:
+        if (
+            not use.effects_resolved
+            or use.battle_round != state.battle_round
+            or use.phase != phase
+            or use.active_player_id != state.active_player_id
+            or (use.player_id, use.stratagem_id) not in records
+        ):
+            continue
+        history = validate_finite_stratagem_use_history(
+            state=state,
+            event_records=events,
+            decision_records=decisions.records,
+            use_record=use,
+            mutation_index=len(events),
+        )
+        validate_loaded_stratagem_use_provider(
+            authority=history,
+            runtime_content_bundle=bundle,
+            built_in_handler_ids=frozenset({GENERIC_RULE_IR_STRATAGEM_HANDLER_ID}),
+        )
+        if history.used_event_index < resolved_phase_index:
+            continue
+        active_journal_uses.discard(use.use_id)
+        grants = tuple(
+            effect
+            for effect in historical_stratagem_generic_rule_execution_result(
+                state=state, history=history
+            ).effect_payloads
+            if _rule_effect_parameter(effect, "ability") == "mortal_feel_no_pain"
+        )
+        if not grants:
+            continue
+        registrations = tuple(
+            event.payload
+            for event in events[history.used_event_index + 1 :]
+            if event.event_type == MORTAL_FEEL_NO_PAIN_REGISTERED_EVENT
+            and isinstance(event.payload, dict)
+            and event.payload.get("stratagem_use_id") == use.use_id
+        )
+        if len(grants) != 1 or len(registrations) != 1:
+            raise GameLifecycleError("Mortal-wound Feel No Pain registration authority drift.")
+        permission_payload = registrations[0].get("permission")
+        if not isinstance(permission_payload, dict):
+            raise GameLifecycleError("Mortal-wound Feel No Pain registration lacks a permission.")
+        try:
+            permission = PersistingEffect.from_payload(
+                cast(PersistingEffectPayload, permission_payload)
+            )
+        except (KeyError, EffectError) as exc:
+            raise GameLifecycleError("Mortal-wound Feel No Pain permission is invalid.") from exc
+        parameters = validate_mortal_wound_allocation_permission(permission)
+        unit_id = _single_target_unit_id(use)
+        if (
+            permission.effect_id != _mortal_feel_no_pain_effect_id(use, unit_id)
+            or permission.source_rule_id != _rule_effect_source_id(grants[0])
+            or permission.owner_player_id != use.player_id
+            or permission.target_unit_instance_ids != (unit_id,)
+            or permission.started_battle_round != use.battle_round
+            or permission.started_phase != use.phase
+            or permission.expiration
+            != _expiration_for_rule_effect_payload(
+                effect_payload=grants[0], context=history.context, use_record=use
+            )
+            or parameters["occasion_id"] != use.timing_window_id
+            or parameters["threshold"] != _rule_effect_parameter(grants[0], "threshold")
+            or parameters["decline_allowed"] is not False
+            or parameters["target_model_instance_ids"]
+            != list(
+                battle_rules_unit_model_ids_before_event(
+                    state=state,
+                    event_records=events,
+                    unit_instance_id=unit_id,
+                    event_index=history.used_event_index,
+                )
+            )
+        ):
+            raise GameLifecycleError("Mortal-wound Feel No Pain grant source authority drift.")
+        expected.append(permission)
+    if active_journal_uses:
+        raise GameLifecycleError("Active mortal-wound Feel No Pain use history is missing.")
+    stored = tuple(
+        effect
+        for effect in state.persisting_effects
+        if effect.source_rule_id in source_ids
+        and isinstance(effect.effect_payload, dict)
+        and effect.effect_payload.get("effect_kind") == MORTAL_WOUND_ALLOCATION_PERMISSION_KIND
+    )
+    if sorted(stored, key=lambda effect: effect.effect_id) != sorted(
+        expected, key=lambda effect: effect.effect_id
+    ):
+        raise GameLifecycleError("Active mortal-wound Feel No Pain grants drifted.")
+
+
+def _mortal_feel_no_pain_effect_id(use: StratagemUseRecord, unit_id: str) -> str:
+    return f"{use.use_id}:mortal-feel-no-pain:{unit_id}"
+
+
+def record_generic_mortal_feel_no_pain_effect(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    context: StratagemEligibilityContext,
+    use_record: StratagemUseRecord,
+    effect_payload: dict[str, JsonValue],
+) -> None:
+    from warhammer40k_core.engine.mortal_wound_allocation_permissions import (
+        mortal_wound_allocation_permission_effect,
+    )
+
+    unit_id = _single_target_unit_id(use_record)
+    threshold = _rule_effect_parameter(effect_payload, "threshold")
+    if type(threshold) is not int or context.timing_window_id is None:
+        raise GameLifecycleError(
+            "Mortal-wound Feel No Pain requires a threshold and timing window."
+        )
+    effect = mortal_wound_allocation_permission_effect(
+        state=state,
+        effect_id=_mortal_feel_no_pain_effect_id(use_record, unit_id),
+        source_rule_id=_rule_effect_source_id(effect_payload),
+        target_unit_instance_id=unit_id,
+        occasion_id=context.timing_window_id,
+        threshold=threshold,
+    )
+    if effect.expiration != _expiration_for_rule_effect_payload(
+        effect_payload=effect_payload, context=context, use_record=use_record
+    ):
+        raise GameLifecycleError("Mortal-wound Feel No Pain must expire at phase end.")
+    state.record_persisting_effect(effect)
+    decisions.event_log.append(
+        MORTAL_FEEL_NO_PAIN_REGISTERED_EVENT,
+        {
+            "stratagem_use_id": use_record.use_id,
+            "permission": validate_json_value(effect.to_payload()),
+        },
+    )
 
 
 def record_generic_charge_after_advance_effect(

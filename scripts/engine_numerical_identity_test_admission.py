@@ -616,8 +616,12 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         disease_of_mirth_admission,
         horrifying_beauty_admission,
         punish_the_craven_admission,
+        scorn_the_witch_admission,
     )
 
+    scorn = scorn_the_witch_admission(root)
+    if scorn is not None and scorn.sources.get(name) == digest:
+        return
     craven = punish_the_craven_admission(root)
     if craven is not None and craven.sources.get(name) == digest:
         return
@@ -1780,30 +1784,32 @@ def combined_charge_runtime(root: Path, flight_raw: bytes, retry_raw: bytes) -> 
     return fingerprint
 
 
-_craven_admissions: ContextVar[dict[Path, FightStartAdmission | None] | None] = ContextVar(
-    "craven_admissions", default=None
-)
+_fight_start_admissions: ContextVar[
+    dict[tuple[Path, Callable[[Path], FightStartAdmission | None]], FightStartAdmission | None]
+    | None
+] = ContextVar("fight_start_admissions", default=None)
 
 
 @contextmanager
-def _craven_admission_scope() -> Generator[None]:
-    """Give each exact movement selection its own lazily validated receipt."""
-    with _craven_admissions.set({}):
+def _fight_start_admission_scope() -> Generator[None]:
+    """Give each exact movement selection its own lazily validated receipts."""
+    with _fight_start_admissions.set({}):
         yield
 
 
-def selection_craven_admission(
+def selection_fight_start_admission(
     root: Path, validate: Callable[[Path], FightStartAdmission | None]
 ) -> FightStartAdmission | None:
-    admitted = _craven_admissions.get()
+    admitted = _fight_start_admissions.get()
     if admitted is None:
         return validate(root)
-    if root not in admitted:
-        admitted[root] = validate(root)
-    return admitted[root]
+    key = (root, validate)
+    if key not in admitted:
+        admitted[key] = validate(root)
+    return admitted[key]
 
 
-@_craven_admission_scope()
+@_fight_start_admission_scope()
 def exact_movement_test_transition(
     root: Path, retained_cutover_sha256: str
 ) -> TestTransition | None:
