@@ -50,7 +50,7 @@ VESSELS_ENHANCEMENTS_RECEIPT_SHA256 = (
 VESSELS_ENHANCEMENTS_OWNER = "tests/factions/world_eaters/unit/test_vessels_enhancements.py"
 RELENTLESS_RAGE_BASE = "30680ff56752a021f8d53131200a1caa33aa9141"
 RELENTLESS_RAGE_RECEIPT = "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json"
-RELENTLESS_RAGE_RECEIPT_SHA256 = "0c5b3276b665350c3aa2b04c3b0ee5beac01daf13895b5ab653566f2f6c87617"
+RELENTLESS_RAGE_RECEIPT_SHA256 = "2c19ac50ae5639b6bb21912ebc58b58095b82762d6dc05d0b1da3aac7557ffab"
 RELENTLESS_RAGE_OWNER = "tests/factions/world_eaters/unit/test_relentless_rage.py"
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (

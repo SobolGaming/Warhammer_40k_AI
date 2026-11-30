@@ -6,16 +6,37 @@
     "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
   },
   "manifest": {
-    "fingerprint": "c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530",
-    "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
+    "fingerprint": "0fb3f62e37c1b1cb6368539752fa9961e547a624ae282814fa58d7a5cea115f9",
+    "sha256": "ea2dd203ae27168f004219c0b4d97a0ea6156c96f1919b7374eb1cede0d3bf86"
   },
-  "sources": {},
+  "sources": {
+    "warhammer40k_core/engine/detachment_weapon_characteristic.py": {
+      "byte_length": 2366,
+      "path": "warhammer40k_core/engine/detachment_weapon_characteristic.py",
+      "sha256": "3f1a9b8dd6a1455d1a179a4bff57411a817789bd5efb48f0196de527309ebca9"
+    },
+    "warhammer40k_core/engine/faction_content/bundle.py": {
+      "byte_length": 84280,
+      "path": "warhammer40k_core/engine/faction_content/bundle.py",
+      "sha256": "2a996e91d9f1d98c143f5bd036cd8161e4cf1b28651c285a16c1e7d54268aa28"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py": {
+      "byte_length": 1197,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py",
+      "sha256": "54f5764d4e957f1beeb2c5f828b5f26ead6f2d885966b1e071f8b34c79593073"
+    },
+    "warhammer40k_core/engine/runtime_modifiers.py": {
+      "byte_length": 56756,
+      "path": "warhammer40k_core/engine/runtime_modifiers.py",
+      "sha256": "876b2bcf0c91c89c8b379dcc59a40d2b75add5459f839b4b5125bc7eb0adeef1"
+    }
+  },
   "tests": {
     "tests/factions/world_eaters/unit/test_relentless_rage.py": {
       "mode": "100644",
-      "blob_sha1": "1bdb2b5829cff6b69a212b4a7ab54b4fa7c9a47f",
-      "sha256": "215d77f04549eec0bc51493df5f052f235c50ddc5262ba692e4d94aed7bf0387",
-      "bytes": 9792
+      "blob_sha1": "4d0ec6f9f403c7fab5071d197695b04d14cb6b33",
+      "sha256": "79da9f30a6e2ed4699058f0393cdbf26b179a35a4c2f013790dd6d2e95ac9c3a",
+      "bytes": 11758
     }
   },
   "source_tools": {

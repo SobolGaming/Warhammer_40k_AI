@@ -657,7 +657,9 @@
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py::test_bloodshed_points_add_blessings_roll_dice": 0.827,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py::test_bloodshed_points_require_world_eaters_and_battlefield": 1.474,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py::test_icon_of_khorne_bloodshed_points_require_live_bearer": 1.357,
-    "tests/factions/world_eaters/unit/test_relentless_rage.py::test_relentless_rage_resolves_native_fight_on_the_opponents_turn": 47.934,
+    "tests/factions/world_eaters/unit/test_relentless_rage.py::test_native_relentless_rage_uses_the_selected_detachment_rule[predecessor-with-marker]": 39.172,
+    "tests/factions/world_eaters/unit/test_relentless_rage.py::test_native_relentless_rage_uses_the_selected_detachment_rule[september-without-marker]": 53.745,
+    "tests/factions/world_eaters/unit/test_relentless_rage.py::test_relentless_rage_resolves_native_fight_on_the_opponents_turn": 47.071,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_paid_cohort_survives_later_catalog_materialization_and_handoff": 7.274,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_resumes_native_hazardous_after_restore_and_replay[False-False]": 6.438,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_resumes_native_hazardous_after_restore_and_replay[True-False]": 8.691,
@@ -7017,18 +7019,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 764.433,
-      "10": 764.433,
-      "11": 764.433,
-      "12": 764.433,
-      "2": 764.433,
+      "1": 766.525,
+      "10": 766.525,
+      "11": 766.525,
+      "12": 766.525,
+      "2": 766.525,
       "3": 981.806,
-      "4": 764.433,
-      "5": 764.433,
-      "6": 764.433,
-      "7": 764.433,
-      "8": 764.433,
-      "9": 764.434
+      "4": 766.525,
+      "5": 766.525,
+      "6": 766.525,
+      "7": 766.525,
+      "8": 766.525,
+      "9": 766.526
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -7037,18 +7039,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 3057.731,
-      "10": 3057.731,
-      "11": 3057.732,
-      "12": 3057.732,
-      "2": 3057.731,
+      "1": 3066.1,
+      "10": 3066.1,
+      "11": 3066.1,
+      "12": 3066.1,
+      "2": 3066.101,
       "3": 2577.679,
-      "4": 3057.731,
-      "5": 3057.731,
-      "6": 3057.734,
-      "7": 3057.732,
-      "8": 3057.732,
-      "9": 3057.736
+      "4": 3066.101,
+      "5": 3066.1,
+      "6": 3066.1,
+      "7": 3066.1,
+      "8": 3066.101,
+      "9": 3066.104
     }
   },
   "files": {
@@ -7103,7 +7105,7 @@
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py": 41.78,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py": 26.146,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py": 3.658,
-    "tests/factions/world_eaters/unit/test_relentless_rage.py": 47.934,
+    "tests/factions/world_eaters/unit/test_relentless_rage.py": 139.988,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py": 42.364,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py": 13.251,
     "tests/factions/world_eaters/unit/test_vessels_enhancements.py": 287.499,
@@ -7629,24 +7631,24 @@
       "junit_sha256": [
         "b623e81b7a17ff5771697074687b52fb708ef3a69d00908a9344cb55a84b4b75",
         "7248f60dd069c9509ea501ed46ee446cb11483178eb34f4ffea0f815e2d54396",
-        "9d94c6323245c7c1dd9d1590962e3755b0b3a39b6c2648f72ad6b28ca3f4fce9"
+        "d9e098476ea41583320dd74650db92e252f48fd1caaee432ba0684389af262b7"
       ],
-      "source": "Retained dispatch weights from 30680ff56752a021f8d53131200a1caa33aa9141 plus its new Relentless Rage Fight regression measured in an admitted focused Windows CPython 3.14.5 JUnit run. These weights qualify dispatch only.",
-      "test_cases": 7014,
+      "source": "Retained dispatch weights from 30680ff56752a021f8d53131200a1caa33aa9141 plus three Relentless Rage Fight regressions measured in an admitted focused Windows CPython 3.14.5 JUnit run. These weights qualify dispatch only.",
+      "test_cases": 7016,
       "test_files": 476
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 2599.79,
+      "duration_seconds": 3066.1,
       "shard_id": 1,
-      "test_file_count": 50
+      "test_file_count": 49
     },
     {
-      "duration_seconds": 3057.731,
+      "duration_seconds": 3066.101,
       "shard_id": 2,
-      "test_file_count": 30
+      "test_file_count": 29
     },
     {
       "duration_seconds": 2577.679,
@@ -7654,47 +7656,47 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 3057.731,
+      "duration_seconds": 3066.101,
       "shard_id": 4,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3057.731,
+      "duration_seconds": 2608.159,
       "shard_id": 5,
       "test_file_count": 49
     },
     {
-      "duration_seconds": 3057.734,
+      "duration_seconds": 3066.1,
       "shard_id": 6,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3057.732,
+      "duration_seconds": 3066.1,
       "shard_id": 7,
       "test_file_count": 48
     },
     {
-      "duration_seconds": 3057.732,
+      "duration_seconds": 3066.101,
       "shard_id": 8,
-      "test_file_count": 47
+      "test_file_count": 49
     },
     {
-      "duration_seconds": 3057.736,
+      "duration_seconds": 3066.104,
       "shard_id": 9,
       "test_file_count": 50
     },
     {
-      "duration_seconds": 3057.731,
+      "duration_seconds": 3066.1,
       "shard_id": 10,
-      "test_file_count": 100
+      "test_file_count": 99
     },
     {
-      "duration_seconds": 3057.732,
+      "duration_seconds": 3066.1,
       "shard_id": 11,
-      "test_file_count": 48
+      "test_file_count": 49
     },
     {
-      "duration_seconds": 3057.732,
+      "duration_seconds": 3066.1,
       "shard_id": 12,
       "test_file_count": 50
     }
@@ -7704,5 +7706,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 35754.791
+  "total_test_duration_seconds": 35846.845
 }

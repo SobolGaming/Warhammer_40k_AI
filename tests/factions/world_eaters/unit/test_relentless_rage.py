@@ -49,7 +49,58 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 def test_relentless_rage_resolves_native_fight_on_the_opponents_turn(
     development_session: LocalGameSession,
 ) -> None:
-    lifecycle = development_session.fork().lifecycle
+    _assert_native_fight(development_session, attack_bonus=1)
+
+
+@pytest.mark.parametrize(
+    "september_rule",
+    [
+        pytest.param(False, id="predecessor-with-marker"),
+        pytest.param(True, id="september-without-marker"),
+    ],
+)
+def test_native_relentless_rage_uses_the_selected_detachment_rule(
+    development_session: LocalGameSession,
+    september_rule: bool,
+) -> None:
+    config = development_session.lifecycle.config
+    catalog = config.army_catalog
+    source = world_eaters_faction_pack_2026_09
+    if september_rule:
+        # Remove the broad marker while retaining the actual datasheet rules and profiles.
+        catalog = replace(
+            catalog,
+            datasheets=tuple(
+                replace(
+                    sheet,
+                    source_ids=tuple(
+                        identifier
+                        for identifier in sheet.source_ids
+                        if identifier != source.SOURCE_PACKAGE_ID
+                    ),
+                )
+                for sheet in catalog.datasheets
+            ),
+        )
+    else:
+        # The predecessor catalog used the detachment construction provenance here.
+        catalog = replace(
+            catalog,
+            detachments=tuple(
+                replace(detachment, rule_source_ids=detachment.source_ids)
+                if detachment.detachment_id == source.BERZERKER_WARBAND_ID
+                else detachment
+                for detachment in catalog.detachments
+            ),
+        )
+    session = LocalGameSession()
+    session.start(replace(config, army_catalog=catalog))
+    pending_request(session)
+    _assert_native_fight(session, attack_bonus=int(september_rule))
+
+
+def _assert_native_fight(opening: LocalGameSession, *, attack_bonus: int) -> None:
+    lifecycle = opening.fork().lifecycle
     state = lifecycle.state
     assert state is not None
     source_id = world_eaters_faction_pack_2026_09.RELENTLESS_RAGE_SOURCE_ID
@@ -58,7 +109,7 @@ def test_relentless_rage_resolves_native_fight_on_the_opponents_turn(
         for row in lifecycle.config.army_catalog.detachments
         if row.detachment_id == world_eaters_faction_pack_2026_09.BERZERKER_WARBAND_ID
     )
-    assert warband.rule_source_ids == (source_id,)
+    assert (source_id in warband.rule_source_ids) is bool(attack_bonus)
     assert state.battlefield_state is not None
     board = state.battlefield_state
     assert state.mission_setup is not None
@@ -178,13 +229,13 @@ def test_relentless_rage_resolves_native_fight_on_the_opponents_turn(
                 )
                 base = base_profiles[profile.profile_id]
                 assert base.attack_profile.fixed_attacks is not None
-                attacks = base.attack_profile.fixed_attacks + 1
+                attacks = base.attack_profile.fixed_attacks + attack_bonus
                 assert profile.attack_profile.fixed_attacks == attacks
                 assert row["fixed_attacks"] == attacks
                 assert profile.strength == base.strength
-                assert [modifier.source_id for modifier in profile.attack_profile.modifiers] == [
-                    source_id
-                ]
+                assert [modifier.source_id for modifier in profile.attack_profile.modifiers] == (
+                    [source_id] if attack_bonus else []
+                )
                 offered_profiles[profile.profile_id] = attacks
         submit_fixture_request(session, request)
         if any(
@@ -206,6 +257,8 @@ def test_relentless_rage_resolves_native_fight_on_the_opponents_turn(
     )
     pools = cast(list[dict[str, JsonValue]], commit["attack_pools"])
     assert pools
+    (horn,) = (pool for pool in pools if pool["wargear_id"] == "000002623:bladed-horn")
+    assert horn["attacks"] == 4 + attack_bonus
     for pool in pools:
         profile = WeaponProfile.from_payload(cast(WeaponProfilePayload, pool["weapon_profile"]))
         attacks = offered_profiles[profile.profile_id]

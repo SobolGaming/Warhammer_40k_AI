@@ -18,7 +18,6 @@ def runtime_contribution() -> RuntimeContentContribution:
                 faction_keyword=source.WORLD_EATERS_FACTION_KEYWORD,
                 detachment_id=source.BERZERKER_WARBAND_ID,
                 source_id=source.RELENTLESS_RAGE_SOURCE_ID,
-                required_datasheet_source_id=source.SOURCE_PACKAGE_ID,
                 weapon_scope=source.RELENTLESS_RAGE_WEAPON_SCOPE,
                 characteristic=source.RELENTLESS_RAGE_CHARACTERISTIC,
                 delta=source.RELENTLESS_RAGE_DELTA,
