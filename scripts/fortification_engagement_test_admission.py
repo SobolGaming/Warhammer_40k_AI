@@ -839,8 +839,10 @@ def fortification_test_addition(
         dark_master_admission,
         disease_of_mirth_admission,
         horrifying_beauty_admission,
+        pickup_layout_runtime_admission,
     )
 
+    pickup_layout_runtime = pickup_layout_runtime_admission(root)
     horrifying_beauty = horrifying_beauty_admission(root)
     disease_of_mirth = disease_of_mirth_admission(root)
     dark_master = dark_master_admission(root)
@@ -863,7 +865,7 @@ def fortification_test_addition(
             "fingerprint": live_fingerprint,
         }:
             raise SystemExit("Live runtime differs from its exact successor.")
-        for admission in (horrifying_beauty, disease_of_mirth, dark_master):
+        for admission in (horrifying_beauty, disease_of_mirth, dark_master, pickup_layout_runtime):
             if admission is None:
                 continue
             if successor_tests.keys() & admission.tests.keys():

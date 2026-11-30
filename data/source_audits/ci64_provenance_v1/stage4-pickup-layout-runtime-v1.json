@@ -1,0 +1,42 @@
+{
+  "schema": "finite-stage4-pickup-layout-runtime-v1",
+  "base": "00769a90e7e0c23afda7281de42d5b2ddf65f71c",
+  "base_manifest": {
+    "sha256": "640124556d12a4e4a336b48fe2e846185c3432d672b8bfd83658a40d3b0e4b12",
+    "fingerprint": "19f2243bee712b9bd87717833bce211411c5eecf46b2128bca633524f931bfd5"
+  },
+  "manifest": {
+    "sha256": "dcda3ac235e9a507f9b5923b744b82aa4207a872b6be1ea5e1378efeae2770ca",
+    "fingerprint": "de0f15ae2173d0744a565c79ddb606bc1d38eb9bc86991ee7608e096bdd00fa7"
+  },
+  "sources": {
+    "warhammer40k_core/core/mission_matrix.py": {
+      "byte_length": 6636,
+      "path": "warhammer40k_core/core/mission_matrix.py",
+      "sha256": "7014c2bfa8c46d2e69875c7d2bee9a67594e2816f686289a85778c6b3bbfe983"
+    },
+    "warhammer40k_core/core/missions.py": {
+      "byte_length": 138976,
+      "path": "warhammer40k_core/core/missions.py",
+      "sha256": "fc0c87a7236ea21fbc31ca9b186d6caada8b12f12eb2c7aba359a7070c489d29"
+    },
+    "warhammer40k_core/engine/mission_state_validation.py": {
+      "byte_length": 3939,
+      "path": "warhammer40k_core/engine/mission_state_validation.py",
+      "sha256": "5d7aee429218b97d8685ad5d52ea45a4d9ff2ddc5aa5c0b640347400b584aaa9"
+    },
+    "warhammer40k_core/engine/missions.py": {
+      "byte_length": 29023,
+      "path": "warhammer40k_core/engine/missions.py",
+      "sha256": "32225288c9516810907434fbb39ef97764816747722b74f36c5ec4509366e9f8"
+    },
+    "warhammer40k_core/rules/mission_pack_import.py": {
+      "byte_length": 30345,
+      "path": "warhammer40k_core/rules/mission_pack_import.py",
+      "sha256": "1f3d3df6ccff744e8e98de13be243da1f85beff39242dfa2607f3956968904e1"
+    },
+    "warhammer40k_core/rules/stage4_pickup_layout_registry.json": null,
+    "warhammer40k_core/rules/stage4_pickup_layouts.py": null
+  },
+  "tests": {}
+}

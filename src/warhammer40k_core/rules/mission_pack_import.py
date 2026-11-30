@@ -43,6 +43,10 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     event_companion_2026_06 as event_source_data,
 )
+from warhammer40k_core.rules.stage4_pickup_layouts import (
+    load_pickup_releases,
+    pickup_pack_from_release,
+)
 
 CHAPTER_APPROVED_2026_27_SOURCE_ID = source_data.SOURCE_PACKAGE_ID
 CHAPTER_APPROVED_2026_27_SOURCE_VERSION = source_data.SOURCE_VERSION
@@ -309,6 +313,30 @@ def _deployment_maps(
     source_id: str,
 ) -> tuple[DeploymentMapDefinition, ...]:
     return tuple(_deployment_map_from_battlefield_layout(row, source_id=source_id) for row in rows)
+
+
+@cache
+def stage4_pickup_mission_packs() -> tuple[MissionPackDefinition, ...]:
+    releases = load_pickup_releases()
+    if not releases:
+        return ()
+    base = warhammer_event_companion_2026_07_mission_pack()
+    packs: list[MissionPackDefinition] = []
+    for release in releases:
+        layouts = tuple(record.layout for record in release.records)
+        packs.append(
+            pickup_pack_from_release(
+                base=base,
+                release=release,
+                deployment_maps=_deployment_maps_from_typed_battlefield_layouts(
+                    typed_battlefield_layouts=layouts,
+                ),
+                terrain_layouts=_terrain_layouts_from_typed_battlefield_layouts(
+                    typed_battlefield_layouts=layouts,
+                ),
+            )
+        )
+    return tuple(packs)
 
 
 def _chapter_approved_typed_event_layouts(

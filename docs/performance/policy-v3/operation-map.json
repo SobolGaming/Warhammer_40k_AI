@@ -37308,7 +37308,39 @@
         "scripts/stage4_native_admission.py",
         "scripts/stage4_native_admission_checks.py",
         "scripts/stage4_matched_scoring.py",
-        "scripts/stage4_matched_scoring_checks.py"
+        "scripts/stage4_matched_scoring_checks.py",
+        "scripts/stage4_pickup_protocol.py",
+        "scripts/stage4_pickup_layout_checks.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "stage4-pickup-layout-test-admission": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/stage4-pickup-layout-runtime-v1.json",
+        "scripts/horrifying_beauty_test_admission.py",
+        "scripts/fortification_engagement_test_admission.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "stage4-pickup-layout-registration": {
+      "paths": [
+        "src/warhammer40k_core/core/mission_matrix.py",
+        "src/warhammer40k_core/core/missions.py",
+        "src/warhammer40k_core/engine/mission_state_validation.py",
+        "src/warhammer40k_core/engine/missions.py",
+        "src/warhammer40k_core/rules/mission_pack_import.py",
+        "src/warhammer40k_core/rules/stage4_pickup_layouts.py",
+        "src/warhammer40k_core/rules/stage4_pickup_layout_registry.json"
       ],
       "owners": [
         "*"

@@ -113,6 +113,18 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
 
 
+def pickup_layout_runtime_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name="data/source_audits/ci64_provenance_v1/stage4-pickup-layout-runtime-v1.json",
+        receipt_digest="23987c9b1be5f0a5e84f8bf9ffc8d9302ecb1c99578f366e404f6bd9bbe882ba",
+        name="Stage 4 pickup layout",
+        schema="finite-stage4-pickup-layout-runtime-v1",
+        base="00769a90e7e0c23afda7281de42d5b2ddf65f71c",
+        owner=None,
+    )
+
+
 def dark_master_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -122,6 +134,7 @@ def dark_master_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-dark-master-shadow-v1",
         base=DARK_MASTER_BASE,
         owner=DARK_MASTER_OWNER,
+        successor=pickup_layout_runtime_admission(root),
     )
 
 
@@ -159,7 +172,7 @@ def _load_admission(
     name: str,
     schema: str,
     base: str,
-    owner: str,
+    owner: str | None,
     successor: FightStartAdmission | None = None,
 ) -> FightStartAdmission | None:
     receipt = root / receipt_name
@@ -176,7 +189,7 @@ def _load_admission(
         data.keys() != _Receipt.__required_keys__
         or data["schema"] != schema
         or data["base"] != base
-        or data["tests"].keys() != {owner}
+        or data["tests"].keys() != ({owner} if owner is not None else set())
     ):
         raise SystemExit(f"{name} admission inventory drifted.")
     path = root / MANIFEST
@@ -223,7 +236,7 @@ def _load_admission(
         data["manifest"]["sha256"],
         data["manifest"]["fingerprint"],
         sources,
-        _selection_members(data["tests"], root),
+        {} if owner is None else _selection_members(data["tests"], root),
     )
 
 

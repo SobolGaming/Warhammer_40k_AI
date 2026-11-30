@@ -23,6 +23,11 @@ from warhammer40k_core.core.mission_definition_validation import (
 )
 from warhammer40k_core.core.mission_errors import MissionPackError as MissionPackError
 from warhammer40k_core.core.mission_matrix import (
+    PICKUP_LAYOUT_PACK_PREFIX,
+    PICKUP_LAYOUT_SOURCE_SCHEMA,
+    validate_primary_mission_matrix_dispositions,
+)
+from warhammer40k_core.core.mission_matrix import (
     ForceDispositionDefinition as ForceDispositionDefinition,
 )
 from warhammer40k_core.core.mission_matrix import (
@@ -1987,6 +1992,7 @@ class MissionPackDefinition:
             challenger_cards=challenger_cards,
         )
         _validate_primary_mission_matrix_references(
+            pickup_layout_pack=self.is_pickup_layout_pack,
             force_dispositions=force_dispositions,
             primary_mission_matrix_cells=primary_mission_matrix_cells,
             primary_missions=primary_missions,
@@ -2026,6 +2032,13 @@ class MissionPackDefinition:
         object.__setattr__(self, "force_dispositions", force_dispositions)
         object.__setattr__(self, "primary_mission_matrix_cells", primary_mission_matrix_cells)
         object.__setattr__(self, "mission_pool_entries", mission_pool_entries)
+
+    @property
+    def is_pickup_layout_pack(self) -> bool:
+        return (
+            self.source_package.imported_at_schema_version == PICKUP_LAYOUT_SOURCE_SCHEMA
+            and self.mission_pack_id.startswith(PICKUP_LAYOUT_PACK_PREFIX)
+        )
 
     def deployment_map(self, deployment_map_id: str) -> DeploymentMapDefinition:
         requested_id = _validate_identifier("deployment_map_id", deployment_map_id)
@@ -2156,13 +2169,14 @@ class MissionPackDefinition:
 
     @classmethod
     def from_payload(cls, payload: MissionPackDefinitionPayload) -> Self:
+        source = MissionSourcePackageDefinition.from_payload(payload["source_package"])
         return cls(
             mission_pack_id=payload["mission_pack_id"],
             name=payload["name"],
             source_version=payload["source_version"],
             source_id=payload["source_id"],
             requires_complete_battlefield_graph=payload["requires_complete_battlefield_graph"],
-            source_package=MissionSourcePackageDefinition.from_payload(payload["source_package"]),
+            source_package=source,
             sequence=ChapterApprovedMissionSequence.from_payload(payload["sequence"]),
             deployment_maps=tuple(
                 DeploymentMapDefinition.from_payload(deployment_map)
@@ -2205,7 +2219,13 @@ class MissionPackDefinition:
                 for disposition in payload["force_dispositions"]
             ),
             primary_mission_matrix_cells=tuple(
-                PrimaryMissionMatrixCell.from_payload(cell)
+                PrimaryMissionMatrixCell.from_payload(
+                    cell,
+                    variable_layout_count=(
+                        source.imported_at_schema_version == PICKUP_LAYOUT_SOURCE_SCHEMA
+                        and source.mission_pack_id.startswith(PICKUP_LAYOUT_PACK_PREFIX)
+                    ),
+                )
                 for cell in payload["primary_mission_matrix_cells"]
             ),
             mission_pool_entries=tuple(
@@ -2726,51 +2746,23 @@ def _validate_deck_references(
 
 def _validate_primary_mission_matrix_references(
     *,
+    pickup_layout_pack: bool,
     force_dispositions: tuple[ForceDispositionDefinition, ...],
     primary_mission_matrix_cells: tuple[PrimaryMissionMatrixCell, ...],
     primary_missions: tuple[PrimaryMissionDefinition, ...],
     battlefield_layouts: tuple[BattlefieldLayoutDefinition, ...],
     exact_battlefield_graph_required: bool,
 ) -> None:
-    disposition_ids = {disposition.force_disposition_id for disposition in force_dispositions}
     primary_mission_ids = {mission.primary_mission_id for mission in primary_missions}
     battlefield_layout_ids = {layout.battlefield_layout_id for layout in battlefield_layouts}
-    expected_cells = {
-        (player_disposition_id, opponent_disposition_id)
-        for player_disposition_id in disposition_ids
-        for opponent_disposition_id in disposition_ids
-    }
-    actual_cells = {
-        (cell.player_force_disposition_id, cell.opponent_force_disposition_id)
-        for cell in primary_mission_matrix_cells
-    }
-    unknown_disposition_ids = {
-        disposition_id
-        for cell in primary_mission_matrix_cells
-        for disposition_id in (
-            cell.player_force_disposition_id,
-            cell.opponent_force_disposition_id,
-        )
-        if disposition_id not in disposition_ids
-    }
-    if unknown_disposition_ids:
-        raise MissionPackError(
-            "PrimaryMissionMatrixCell references unknown force dispositions: "
-            f"{', '.join(sorted(unknown_disposition_ids))}."
-        )
-    missing_cells = expected_cells - actual_cells
-    if missing_cells:
-        missing_text = ", ".join(
-            f"{player_id}/{opponent_id}" for player_id, opponent_id in sorted(missing_cells)
-        )
-        raise MissionPackError(f"Primary mission matrix is missing cells: {missing_text}.")
-    extra_cells = actual_cells - expected_cells
-    if extra_cells:
-        extra_text = ", ".join(
-            f"{player_id}/{opponent_id}" for player_id, opponent_id in sorted(extra_cells)
-        )
-        raise MissionPackError(f"Primary mission matrix has unexpected cells: {extra_text}.")
+    validate_primary_mission_matrix_dispositions(
+        force_dispositions=force_dispositions,
+        primary_mission_matrix_cells=primary_mission_matrix_cells,
+        pickup_layout_pack=pickup_layout_pack,
+    )
     for cell in primary_mission_matrix_cells:
+        if not pickup_layout_pack and len(cell.battlefield_layout_ids) != 3:
+            raise MissionPackError("PrimaryMissionMatrixCell requires exactly three layouts.")
         if exact_battlefield_graph_required:
             _validate_known_ids(
                 "PrimaryMissionMatrixCell battlefield_layout_ids",
@@ -2787,10 +2779,10 @@ def _validate_primary_mission_matrix_references(
         for cell in primary_mission_matrix_cells
     }
     for cell in primary_mission_matrix_cells:
-        reverse = cells_by_disposition_pair[
+        reverse = cells_by_disposition_pair.get(
             (cell.opponent_force_disposition_id, cell.player_force_disposition_id)
-        ]
-        if cell.battlefield_layout_ids != reverse.battlefield_layout_ids:
+        )
+        if reverse is None or cell.battlefield_layout_ids != reverse.battlefield_layout_ids:
             raise MissionPackError(
                 "Opposite PrimaryMissionMatrixCell directions must reference identical layouts."
             )

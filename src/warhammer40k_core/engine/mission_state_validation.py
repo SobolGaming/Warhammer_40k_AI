@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from warhammer40k_core.core.mission_matrix import PICKUP_LAYOUT_PACK_PREFIX
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.battlefield_state import BattlefieldRuntimeState
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.missions import (
     canonical_layoutless_mission_setup_from_source,
+    mission_pack_for_id,
     validate_mission_setup_source_layout,
 )
 from warhammer40k_core.engine.objective_control_sources import (
@@ -29,6 +31,12 @@ def validate_game_config_mission_setup(
     if mission_setup is None:
         return
     validate_mission_setup_source_layout(mission_setup)
+    if mission_setup.mission_pack_id.startswith(
+        PICKUP_LAYOUT_PACK_PREFIX
+    ) and ruleset_descriptor != _linked_pickup_profile(ruleset_descriptor.rules_overlay_ids):
+        raise GameLifecycleError(
+            "Pickup layout requires its registered linked terrain ruleset profile."
+        )
     if mission_setup.objective_terrain_areas and not source_linked_terrain_objectives_supported(
         ruleset_descriptor
     ):
@@ -92,11 +100,22 @@ def validate_recorded_mission_setup(
     )
 
 
+def _linked_pickup_profile(rules_overlay_ids: tuple[str, ...]) -> RulesetDescriptor:
+    descriptor = RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27()
+    return replace(descriptor, rules_overlay_ids=rules_overlay_ids, descriptor_hash="")
+
+
 def runtime_ruleset_descriptor_for_mission_setup(
     mission_setup: MissionSetup | None,
     *,
     rules_overlay_ids: tuple[str, ...],
 ) -> RulesetDescriptor:
+    if mission_setup is not None and mission_setup.mission_pack_id.startswith(
+        PICKUP_LAYOUT_PACK_PREFIX
+    ):
+        if not mission_pack_for_id(mission_setup.mission_pack_id).is_pickup_layout_pack:
+            raise GameLifecycleError("Unregistered pickup layout ruleset profile.")
+        return _linked_pickup_profile(rules_overlay_ids)
     if mission_setup is not None and (
         mission_setup.mission_pack_id
         in {
