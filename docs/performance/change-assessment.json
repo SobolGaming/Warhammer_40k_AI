@@ -773,6 +773,16 @@
         }
       }
     },
+    "tools/generate_faction_content_scaffold.py": {
+      "after_sha256": "7cb21984a30c70dedc9c0418eae2ec3b4386a1026ad731251314783f2def2d6f",
+      "before_sha256": "03bff143da8da90bb8159b8af1923baa62273775f1fee2a9aad66dff20eb5501",
+      "owners": {
+        "@module": {
+          "after": "beef916f43c0e00938efd900f9ebfd1b980d5967888874298614d58ba4fe6448",
+          "before": "166584d81f585d8fb33c5891be0ddea7733eaa6d6c11582cb8e0e1fdd41e94a3"
+        }
+      }
+    },
     "tools/performance_tool_inputs_v4.py": {
       "after_sha256": "380a5420f226f79c38b190636526979841c274bd29328241315ac6923d383bd6",
       "before_sha256": "6c02aed02a85ee900ab021d0201d9e7cda8613519ba665f5c784b016cf8ccc8c",
@@ -1386,6 +1396,16 @@
       ],
       "source_obligation": "September 2026 World Eaters Faction Pack v1.3, page 4, and the pinned October 2026 MFM v1.6 require the two enhancement effects and their respective 30- and 10-point costs.",
       "unchanged_work": "The selected source rows, bridge, geometry and points resolution retain their existing entry points."
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "rationale": "Register the existing Vessels enhancements contribution ID in the scaffold tool so verification recognizes the implemented module.",
+      "selected_families": [],
+      "source_obligation": "The September 2026 World Eaters faction pack requires the already implemented Archslaughterer and Gateways to Glory enhancements in Vessels of Wrath.",
+      "unchanged_work": "This development registry correction leaves the packaged engine, game rules, generated scaffolds, and verification logic unchanged."
     },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
