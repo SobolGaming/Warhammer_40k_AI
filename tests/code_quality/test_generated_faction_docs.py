@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from functools import cache
 from pathlib import Path
 
@@ -11,13 +12,16 @@ from tools.generate_ability_support_matrix import (
     FACTION_SUPPORT_SECTION_TITLES,
     DatasheetSupportRow,
     _faction_support_markdown,  # pyright: ignore[reportPrivateUsage]
+    _world_eaters_detachment_options,  # pyright: ignore[reportPrivateUsage]
     datasheet_support_rows,
     faction_support_markdown_files,
 )
 from tools.maulerfiend_cross_faction_support import maulerfiend_cross_faction_support
 
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_coverage_2026_27,
     faction_detachments_2026_27,
+    mfm_2026_10,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,9 +58,13 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
     document = _generated_faction_documents()[filename]
 
     assert "## At a glance" in document
-    assert "Implemented / executable" in document
     assert "Partial" in document
-    assert "Source-only" in document
+    if filename == "world-eaters.md":
+        assert "**Supported**" in document
+        assert "**Missing**" in document
+    else:
+        assert "Implemented / executable" in document
+        assert "Source-only" in document
     assert "This is not a full-game support claim." in document
     assert "Phase 17O capabilities" in document
     assert "## Datasheet component coverage" in document
@@ -117,46 +125,179 @@ def test_world_eaters_document_uses_supplied_component_evidence() -> None:
     with_evidence = _generated_faction_documents()["world-eaters.md"]
     without_evidence = _world_eaters_report_without_local_abilities(())
 
-    def catalog_rows(document: str) -> dict[str, str]:
-        coverage = document.split("## Datasheet component coverage\n", 1)[1]
-        world_eaters = coverage.split("### Exact catalog ability evidence\n", 1)[0]
-        khorne = coverage.split("### Khorne\n", 1)[1].split("\n## ", 1)[0]
-        rows = [
-            line.split(" | ")[0].removeprefix("| ")
-            for section in (world_eaters, khorne)
-            for line in section.splitlines()
-            if line.startswith("| ") and "(`" in line
-        ]
-        ids = [row.rsplit("(`", 1)[1].removesuffix("`)") for row in rows]
-        assert len(ids) == len(set(ids)) == 30
-        return dict(zip(ids, rows, strict=True))
+    def catalog_rows(document: str) -> dict[str, list[str]]:
+        coverage = document.split("## Datasheet component coverage\n", 1)[1].split("\n## ", 1)[0]
+        return {
+            name: [source, readiness, supported, gaps, catalog]
+            for name, source, readiness, supported, gaps, catalog in _table_rows(coverage)
+            if name != "Datasheet"
+        }
 
-    reviewed_ids = {row.datasheet_id for row in faction_pack_datasheet_review("world-eaters").rows}
-    assert catalog_rows(with_evidence).keys() == catalog_rows(without_evidence).keys()
-    assert catalog_rows(with_evidence).keys() == reviewed_ids
-    assert "| Chaos Spawn (`000002633`) |" in without_evidence
-    assert "| Defiler (`000004207`) | complete pdf | No component evidence |" in without_evidence
-    defiler_binding = (
-        "| Defiler (`000004207`) | Blessings of Khorne (`000008428`) | "
-        "`faction` | `engine_consumed`"
+    with_catalog = catalog_rows(with_evidence)
+    without_catalog = catalog_rows(without_evidence)
+    review = faction_pack_datasheet_review("world-eaters")
+    assert len(with_catalog) == 30
+    assert (
+        with_catalog.keys() == without_catalog.keys() == {row.datasheet_name for row in review.rows}
     )
-    assert defiler_binding not in without_evidence
-    assert defiler_binding in with_evidence
+    assert "Structured; interaction gaps" in with_catalog["Defiler"][-1]
+    assert without_catalog["Defiler"][-1] == "No exact World Eaters catalog component evidence."
+    assert "Deadly Demise" in with_catalog["Defiler"][2]
+    assert "Deadly Demise" not in without_catalog["Defiler"][2]
 
-    roster_and_shared_proofs = {
-        "000002633": "To Slake its Rage grants Advance-and-Charge (`engine_consumed`)",
-        "000002640": "Firing Deck 2",
-        "000002627": "Blood Surge offers a D6+2 move",
-        "000002623": "Fire Riders grants the led formation Deep Strike and movement transit",
+    for name, proof in {
+        "Chaos Rhino": "Firing Deck 2",
+        "Khorne Berzerkers": "Blood Surge offers a D6+2 move",
+        "Lord Invocatus": "Fire Riders grants the led formation Deep Strike and movement transit",
+    }.items():
+        _, readiness, supported, _, catalog = with_catalog[name]
+        assert readiness == "Provisional native execution"
+        assert proof in supported
+        assert "Admitted for the v995 loadout" in catalog
+
+    assert with_catalog["Chaos Spawn"][1:] == [
+        "Partial",
+        "To Slake its Rage (Advance-and-Charge)",
+        "Full source and interaction review remains open.",
+        "No exact World Eaters catalog component evidence.",
+    ]
+    _, readiness, supported, gaps, catalog = with_catalog["Skarbrand"]
+    assert readiness == "Partial"
+    assert "Murderlust (Advance-and-Charge)" in supported
+    assert "Rage Embodied (Aura) (compiled IR, execution unverified)" in gaps
+    assert "Khorne Daemonkin mustering unverified" in catalog
+    assert not re.search(r"\b\d{9}\b", with_evidence)
+
+
+def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
+    document = _generated_faction_documents()["world-eaters.md"]
+    snapshot = document.split("## Semantic Support Snapshot\n", 1)[1].split("\n## ", 1)[0]
+    sections = dict(section.split("\n", 1) for section in snapshot.split("\n### ")[1:])
+    assert tuple(sections) == (
+        "Detachments",
+        "Detachment rules",
+        "Enhancements",
+        "Stratagems",
+        "Unit Datasheets",
+    )
+
+    detachments = {
+        row.detachment_id: row.name
+        for row in faction_detachments_2026_27.detachment_rows()
+        if row.faction_id == "world-eaters"
     }
-    for datasheet_id, proof in roster_and_shared_proofs.items():
-        row = next(
-            line
-            for line in with_evidence.splitlines()
-            if line.startswith("| ") and f"(`{datasheet_id}`) |" in line
+    overview = _table_rows(sections["Detachments"])
+    assert overview[0] == ["Supported", "Partial", "Missing"]
+    assert len(overview) == 2
+    assert len(detachments) == 8
+    assert set(_item_names(overview[1])) == set(detachments.values())
+    assert overview[1][:2] == ["Vessels of Wrath", "Berzerker Warband"]
+
+    def by_detachment(section: str) -> dict[str, list[str]]:
+        rows = _table_rows(sections[section])
+        assert rows[0] == ["Detachment", "Supported", "Partial", "Missing"]
+        assert [row[0] for row in rows[1:]] == sorted(detachments.values())
+        return {name: statuses for name, *statuses in rows[1:]}
+
+    rules = by_detachment("Detachment rules")
+    assert rules["Berzerker Warband"] == ["None", "Relentless Rage", "None"]
+    assert rules["Vessels of Wrath"] == ["Wrath of Khorne", "None", "None"]
+    assert rules["Khorne Daemonkin"] == ["None", "None", "Restrictions<br>Blood Tithe"]
+
+    enhancements = by_detachment("Enhancements")
+    points = mfm_2026_10.faction_record("world-eaters")
+    assert sum(len(_item_names(statuses)) for statuses in enhancements.values()) == 26
+    for detachment in points.detachments:
+        assert sorted(_item_names(enhancements[detachments[detachment.detachment_id]])) == sorted(
+            row.name for row in detachment.enhancements
         )
-        assert "| No component evidence |" in row
-        assert proof in row
+
+    stratagems = by_detachment("Stratagems")
+    assert sum(len(_item_names(statuses)) for statuses in stratagems.values()) == 39
+    assert stratagems["Vessels of Wrath"] == [
+        "Aspire to Infamy",
+        "None",
+        "Punish the Craven<br>Scorn the Witch",
+    ]
+    assert stratagems["Berzerker Warband"][1] == "Frenzied Resilience"
+    assert _item_names(stratagems["Brazen Engines"]) == [
+        "Apoplectic Clarity",
+        "Goaded to Fury",
+        "Trail of Destruction",
+    ]
+    assert _item_names(stratagems["Butchers of Khorne"]) == [
+        "A Trophy for the Throne",
+        "Focused Ferocity",
+        "Wrath Beyond Reason",
+    ]
+    reprinted = {"Brazen Engines", "Butchers of Khorne", "Vessels of Wrath"}
+    for name in set(stratagems) - reprinted:
+        assert {item.casefold() for item in _item_names(stratagems[name])} == {
+            row.rule_name.casefold()
+            for row in faction_coverage_2026_27.coverage_rows()
+            if row.faction_id == "world-eaters"
+            and row.detachment_name == name
+            and row.coverage_kind
+            is faction_coverage_2026_27.Phase17ECoverageKind.DETACHMENT_STRATAGEM
+        }
+
+    datasheets = _table_rows(sections["Unit Datasheets"])
+    assert datasheets[0] == [
+        "Group",
+        "All listed clauses consumed",
+        "Provisional native execution",
+        "Partial",
+        "Missing",
+    ]
+    assert len(datasheets) == 3
+    names = [name for row in datasheets[1:] for name in _item_names(row[1:])]
+    assert len(names) == len(set(names)) == 30
+    assert set(names) == {
+        row.datasheet_name for row in faction_pack_datasheet_review("world-eaters").rows
+    }
+    assert len(_item_names([datasheets[1][2]])) == 11
+
+    details = document.split("## Detachment Rule Support\n", 1)[1].split("\n## ", 1)[0]
+    rule_rows = _table_rows(details)
+    assert rule_rows[0] == [
+        "Detachment",
+        "Rule status",
+        "Runtime evidence",
+        "Focused tests",
+        "What remains / notes",
+    ]
+    assert [row[0] for row in rule_rows[1:]] == sorted(detachments.values())
+    assert "Full Fight-phase and opponent-control cases remain open" in details
+    assert "Reborn in Blood sequencing" in details
+
+
+def test_world_eaters_document_rejects_missing_stratagem_references() -> None:
+    detachments = {
+        row.detachment_id: row.name
+        for row in faction_detachments_2026_27.detachment_rows()
+        if row.faction_id == "world-eaters"
+    }
+    stratagems = tuple(
+        row
+        for row in faction_coverage_2026_27.coverage_rows()
+        if row.faction_id == "world-eaters"
+        and row.coverage_kind is faction_coverage_2026_27.Phase17ECoverageKind.DETACHMENT_STRATAGEM
+        and row.rule_name != "FRENZIED RESILIENCE"
+    )
+    with pytest.raises(ValueError, match="native Stratagem evidence has no current inventory item"):
+        _world_eaters_detachment_options("world-eaters", detachments, (), stratagems)
+
+
+def _table_rows(markdown: str) -> list[list[str]]:
+    return [
+        line.removeprefix("| ").removesuffix(" |").split(" | ")
+        for line in markdown.splitlines()
+        if line.startswith("| ") and not line.startswith("| ---")
+    ]
+
+
+def _item_names(cells: list[str]) -> list[str]:
+    return [item for cell in cells if cell != "None" for item in cell.split("<br>")]
 
 
 def _world_eaters_report_without_local_abilities(

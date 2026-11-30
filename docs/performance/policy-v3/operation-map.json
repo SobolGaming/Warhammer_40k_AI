@@ -40898,6 +40898,20 @@
       ],
       "sensitive": false
     },
+    "world-eaters-support-report": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_world_eaters_datasheet_tables",
+        "_world_eaters_detachment_options",
+        "_world_eaters_status_table",
+        "_world_eaters_support_markdown"
+      ],
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "sensitive": false
+    },
     "faction-report-ability-reference-resolution": {
       "families": [],
       "mandatory": true,
