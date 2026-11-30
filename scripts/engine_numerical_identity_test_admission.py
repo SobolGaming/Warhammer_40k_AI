@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import TYPE_CHECKING, TypedDict, cast
 
 from scripts.behavioral_selection_members import (
     _selection_members,
@@ -44,6 +47,9 @@ from scripts.precision_profile_test_admission import ADDITION as PROFILE_ADDITIO
 from scripts.precision_profile_test_admission import ADDITION_SHA256 as PROFILE_SHA256
 from scripts.symbolic_milli_inch_test_admission import ADDITION as SYMBOLIC_ADDITION
 from scripts.symbolic_milli_inch_test_admission import ADDITION_SHA256 as SYMBOLIC_SHA256
+
+if TYPE_CHECKING:
+    from scripts.horrifying_beauty_test_admission import FightStartAdmission
 
 ADDITION = "data/source_audits/ci64_provenance_v1/engine-numerical-identity-test-transition-v1.json"
 ADDITION_SHA256 = "4ab08b326285715c00a3bd10aabca1f6572da4fdfa55958309a2e2a215668bb8"
@@ -1774,6 +1780,30 @@ def combined_charge_runtime(root: Path, flight_raw: bytes, retry_raw: bytes) -> 
     return fingerprint
 
 
+_craven_admissions: ContextVar[dict[Path, FightStartAdmission | None] | None] = ContextVar(
+    "craven_admissions", default=None
+)
+
+
+@contextmanager
+def _craven_admission_scope() -> Generator[None]:
+    """Give each exact movement selection its own lazily validated receipt."""
+    with _craven_admissions.set({}):
+        yield
+
+
+def selection_craven_admission(
+    root: Path, validate: Callable[[Path], FightStartAdmission | None]
+) -> FightStartAdmission | None:
+    admitted = _craven_admissions.get()
+    if admitted is None:
+        return validate(root)
+    if root not in admitted:
+        admitted[root] = validate(root)
+    return admitted[root]
+
+
+@_craven_admission_scope()
 def exact_movement_test_transition(
     root: Path, retained_cutover_sha256: str
 ) -> TestTransition | None:

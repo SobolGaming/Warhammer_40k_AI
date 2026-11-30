@@ -120,6 +120,12 @@ class FightStartAdmission:
 
 
 def punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_craven_admission
+
+    return selection_craven_admission(root, _validate_punish_the_craven_admission)
+
+
+def _validate_punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
         receipt_name=CRAVEN_RECEIPT,

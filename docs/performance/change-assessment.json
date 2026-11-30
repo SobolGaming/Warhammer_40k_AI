@@ -214,6 +214,16 @@
         }
       }
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "before_sha256": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a",
+      "after_sha256": "b3cc62a016fad2ef38078b72050649b5b8d0c6f1be561649bc1580c37cef749b",
+      "owners": {
+        "@document": {
+          "before": "939b537439ac974608406867a5f89461ce4e3d19ef841fafd62b8de0fe8db83a",
+          "after": "b3cc62a016fad2ef38078b72050649b5b8d0c6f1be561649bc1580c37cef749b"
+        }
+      }
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "before_sha256": "80b52dbd2aff6ba3229ea2100a70dad773bb0c6072a4277d3bbf8e67e0b7aea9",
       "after_sha256": "465793fbc4e7afc92447e7ca7c009df18c08e68f626c5edbbd8945270be244c1",
@@ -290,11 +300,27 @@
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "before_sha256": "019aeb4c97207c08c7db7d93992e143312cb30458988463d9e421f863c9e590e",
-      "after_sha256": "6ed6284ce9314ced345a4f7fb70feb29614c58eef955a8dd175d59412ccdc105",
+      "after_sha256": "2d3073cefc39317c9d102505084bb7bba6281e345106996cacd6ac46d7ec9d96",
       "owners": {
+        "@module": {
+          "before": "c2ed7ff2650dfd0af531a475b4669e2f818a31d0390f684362ef13d3cc0f7bed",
+          "after": "36d2d638778ec17d399f5ebe2d5f8e756ddda9af56827c0e856c4256716f9467"
+        },
+        "_craven_admission_scope": {
+          "before": null,
+          "after": "ecbce639629ef8e3c4b04f5e423c49a86b13ade56dff8358e5a1143c9ec44b90"
+        },
         "_retained_source": {
           "before": "668be37737e23921457c830c45b1126324a9aa5eb10644988adfe20734ad4261",
           "after": "8de44aa16a5a7ba0bd91853a159f7cb102c6e6debe60665c7709e3dd9ca0e85e"
+        },
+        "exact_movement_test_transition": {
+          "before": "ff30917932837f4adde153c8d679ff48e4049da5546d734bd089018fb6bb549c",
+          "after": "4d14ca31f8d4d8749e40938fb87a88d369bd507a2ad03c9f7586b4d8f161ea9c"
+        },
+        "selection_craven_admission": {
+          "before": null,
+          "after": "817b333a63d9499d79fa65592244c4af63389744d3aa834e0e3917919f0d7c6b"
         }
       }
     },
@@ -314,7 +340,7 @@
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "before_sha256": "908a724af038ba6364a088ed1c83068dde1b32af58a4e47d16bbc9593d17c3e1",
-      "after_sha256": "666076ae12ac8b55818a35ae6442ce1b41623e7632ba7237d8cb1ee1e098dcd0",
+      "after_sha256": "71d9cc45636ba32376107a6ae40234b52198d672e020e209a00a1990e4230b4f",
       "owners": {
         "@module": {
           "before": "5445da19e2a0458204a3b91792823c1b550cebbdd5bae68a5bf4a46a4c7a69b8",
@@ -328,13 +354,17 @@
           "before": "65832d89d3de402b4a53d18f86cf7b0dee4c6081238661e46412f7734ed06d78",
           "after": "9363c76afb822d7fa692b20fa1df187d9b57d58f5521c1b878f663aea4d19973"
         },
+        "_validate_punish_the_craven_admission": {
+          "before": null,
+          "after": "962e392810610fb11b84f893f66b39a4453fce1eaa77ecfd1c96d77a8eba3a11"
+        },
         "pickup_layout_runtime_admission": {
           "before": "15233037bce4e4aba9d5e58976e358cbbe567600c74a9bc918cef6235f66751b",
           "after": "8fb36f184842f177629e1087402cfbd05c6b8015b7aa7cfab0d162026bc568ca"
         },
         "punish_the_craven_admission": {
           "before": null,
-          "after": "0771b84ea6fb9b5a3caea86e6b135b6d40060d45e468b63d3b3b61d98d31387c"
+          "after": "d594b7d6bc771e1a8e66fa4ebe43cc8e82a2142b4e6f71485fc6ec00ba1cd786"
         }
       }
     },
@@ -558,8 +588,12 @@
     },
     "tests/code_quality/test_engine_numerical_identity_admission.py": {
       "before_sha256": "9ee540f4fdcb8aa1f518e9ceb47f063efb3324ea0e3c4d4fe83fb6afb5a0bd67",
-      "after_sha256": "5a7d857e2c82ded5f7bea1dfb2e80103fa1dba6b44a4b322f5ca3b8817d26e21",
+      "after_sha256": "2ff2da46b42bd0e85021550aa3bbf4105b5d4f37120020c4de5e77e532e7ae14",
       "owners": {
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "before": "6f701679107984288e38d87add649a64393c4518c7e54d4d27b686c5b7c25d71",
+          "after": "51b1bed1e0630b001bce1ea2bc66d4e5d912047bc3a7a2a7ccb9017ac14cb7a5"
+        },
         "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
           "before": "e353e16a34d1dd15c3ac3f6f509947769bdf82fd5ee84bc5354ed18eb5b68f48",
           "after": "be2eb00684715d9dc148c64423c68cb85b1a2ad37d81fd65f679a4a65ef8aa7e"
@@ -884,6 +918,14 @@
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
       "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Regenerate the support matrix to include the implemented Punish the Craven RuleIR entry.",
+      "source_obligation": "The matrix is generated from the current ability-support catalog.",
+      "unchanged_work": "The documentation renderer records the existing support entry."
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
       "operations": [
@@ -956,17 +998,33 @@
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
+        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
+        "cavalcade-authority-admission",
+        "close-quarters-test-admission",
+        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source",
+        "phase-end-healing-test-admission",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "rationale": "Bind the reviewed Punish the Craven preimages to the native roster and reuse one authenticated receipt inside each movement selection.",
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
-      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+      "unchanged_work": "Each fresh selection authenticates the receipt, runtime manifests, source preimages, and admitted roster cases."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -990,9 +1048,9 @@
         "stage4-pickup-layout-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Bind native roster regression cases and source preimages to the exact base and current runtime.",
+      "rationale": "Bind the reviewed Punish the Craven preimages to the native roster and reuse one authenticated receipt inside each movement selection.",
       "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind cost, eligibility, hazard consequences and timing.",
-      "unchanged_work": "The existing test scheduler, benchmark inputs, timing limits and movement geometry workloads retain their established execution."
+      "unchanged_work": "Each fresh selection authenticates the receipt, runtime manifests, source preimages, and admitted roster cases."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1175,7 +1233,7 @@
         "wrath-undeniable-test-admission"
       ],
       "selected_families": [],
-      "rationale": "Authenticate retained gameplay source hashes and stage the historical Dark Master fixture at its exact revision.",
+      "rationale": "Authenticate historical and live source preimages and assert that a fresh behavioral selection validates the Punish the Craven receipt once.",
       "source_obligation": "Bind the successor to the existing finite source receipt and preserve exact closure for earlier fixture stages.",
       "unchanged_work": "Keep all historical source fingerprints, live source checks, and benchmark workloads."
     },

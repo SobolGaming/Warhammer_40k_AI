@@ -1810,9 +1810,15 @@ def test_shroud_transition_rejects_drift_in_the_current_manifest(tmp_path: Path)
         shroud.shroud_of_flies_test_successor(tmp_path)
 
 
-def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) -> None:
+def test_fortification_transition_rejects_source_and_case_drift(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     from scripts import congruent_ellipse_los_test_admission as ellipse
     from scripts import exalted_flamer_test_admission as exalted
+    from scripts import horrifying_beauty_test_admission as fight_start
+    from scripts.horrifying_beauty_test_admission import (
+        _validate_punish_the_craven_admission,  # pyright: ignore[reportPrivateUsage]
+    )
 
     predecessor = _record(shroud.RECEIPT)
     parameters = {
@@ -1870,7 +1876,16 @@ def test_fortification_transition_rejects_source_and_case_drift(tmp_path: Path) 
     assert addition is not None
     receipt, suites, _ = addition
     assert suites.keys() == {fortification.OWNER, berzerkers.OWNER}
-    selected = sharding.behavioral_selection(ROOT)
+    validated_roots: list[Path] = []
+
+    def count_validation(root: Path) -> fight_start.FightStartAdmission | None:
+        validated_roots.append(root)
+        return _validate_punish_the_craven_admission(root)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(fight_start, "_validate_punish_the_craven_admission", count_validation)
+        selected = sharding.behavioral_selection(ROOT)
+    assert validated_roots == [ROOT]
     assert fortification.OWNER in selected.active_files
     assert fortification.TYPING_INACTIVE_OWNER in selected.inactive_files
     previous = _record(fortification.RECEIPT)
