@@ -86,9 +86,9 @@
   "tests": {
     "tests/factions/world_eaters/unit/test_vessels_enhancements.py": {
       "mode": "100644",
-      "blob_sha1": "d36b09040a40bcaf07b7e0a297210c2003761b2d",
-      "sha256": "497f221cd5b7fe383481559cbf91a1cae1722f5082897e47ba8de4635594fb0b",
-      "bytes": 43737
+      "blob_sha1": "fbe46da9d190b25e639094f8d8d8a12894e18295",
+      "sha256": "9c928c329aaeed46658e68fe5ee02ba20c81788f6b23cd74878e1cf68963976e",
+      "bytes": 43834
     }
   }
 }

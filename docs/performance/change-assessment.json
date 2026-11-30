@@ -202,11 +202,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/vessels-enhancements-v1.json": {
-      "after_sha256": "4da3c77642eead20f35a6c1f7a171cfeefe9f6cb06f654a6365966d9b54a5bdb",
+      "after_sha256": "88b858e5e4d267b0a695111d6f94a0ba05efd248d7ee9644b3dd55fdb46413bf",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4da3c77642eead20f35a6c1f7a171cfeefe9f6cb06f654a6365966d9b54a5bdb",
+          "after": "88b858e5e4d267b0a695111d6f94a0ba05efd248d7ee9644b3dd55fdb46413bf",
           "before": null
         }
       }
@@ -336,11 +336,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "e000e8270d2be7657eb8aa5f0aca915dde6f8fc6f4bef1af7810c4b42ab4cb6d",
+      "after_sha256": "108dcb7b08fb94489f6c8eab06107d1108c72ea7ce8bf5ba924bbeedf9b296f1",
       "before_sha256": "859616c7193e7462ee7a192ff94e7a621041374eb9ee7dcf2aff03681d1bfa55",
       "owners": {
         "@module": {
-          "after": "b96f1054960908e93de1399c231770058b6ec55d287600991bb572b05bab978c",
+          "after": "7c99eb3179798ecd8a16d8013da12582d4349e981db7b67c18718f981687a426",
           "before": "53501294aa50ce9cf551f61021bf3b48ec09d883ad65024ec0d14d5c61b91e54"
         },
         "_load_admission": {
@@ -648,11 +648,11 @@
       }
     },
     "tests/factions/world_eaters/unit/test_vessels_enhancements.py": {
-      "after_sha256": "497f221cd5b7fe383481559cbf91a1cae1722f5082897e47ba8de4635594fb0b",
+      "after_sha256": "9c928c329aaeed46658e68fe5ee02ba20c81788f6b23cd74878e1cf68963976e",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "1c078b8e01a4410c016a1972425244146677429020b22187ce8efe2904182b51",
+          "after": "385d87900a12d6dc8a5265a32adfff28be1a2f57bd74b8ab27e4d1c1d0ec36d1",
           "before": null
         },
         "_assert_keyword_grant_authentication": {

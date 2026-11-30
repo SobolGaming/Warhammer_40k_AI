@@ -36,11 +36,11 @@ from warhammer40k_core.core.ruleset_descriptor import (
     RulesetDescriptor,
     TerrainFeatureKind,
 )
+from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
 from warhammer40k_core.core.weapon_profiles import RangeProfileKind, WeaponKeyword
 from warhammer40k_core.engine.army_mustering import (
     ArmyMusterRequest,
     EnhancementAssignment,
-    UnitMusterSelection,
     WarlordSelection,
     validate_roster_legality,
 )
@@ -69,7 +69,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters 
 from warhammer40k_core.engine.fight_resolution import fight_movement_maximum_distance_inches
 from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.lifecycle import GameLifecycle
-from warhammer40k_core.engine.list_validation import ModelProfileSelection
+from warhammer40k_core.engine.list_validation import UnitMusterSelection
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.movement_legality import MovementLegalityContext
 from warhammer40k_core.engine.movement_proposals import ProposalKind
@@ -86,10 +86,10 @@ from warhammer40k_core.engine.runtime_modifiers import (
     ChargeRollModifierContext,
     WeaponProfileModifierContext,
 )
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.terrain import (
-    TerrainDisplayGeometry,
     TerrainFeatureDefinition,
     TerrainFloorDefinition,
     TerrainWallDefinition,

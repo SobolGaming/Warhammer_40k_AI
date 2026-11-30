@@ -45,7 +45,7 @@ SCORN_OWNER = "tests/factions/world_eaters/unit/test_scorn_the_witch.py"
 VESSELS_ENHANCEMENTS_BASE = "978b41c9c4789e2591a95c0219a4fc6d8bad338d"
 VESSELS_ENHANCEMENTS_RECEIPT = "data/source_audits/ci64_provenance_v1/vessels-enhancements-v1.json"
 VESSELS_ENHANCEMENTS_RECEIPT_SHA256 = (
-    "4da3c77642eead20f35a6c1f7a171cfeefe9f6cb06f654a6365966d9b54a5bdb"
+    "88b858e5e4d267b0a695111d6f94a0ba05efd248d7ee9644b3dd55fdb46413bf"
 )
 VESSELS_ENHANCEMENTS_OWNER = "tests/factions/world_eaters/unit/test_vessels_enhancements.py"
 
