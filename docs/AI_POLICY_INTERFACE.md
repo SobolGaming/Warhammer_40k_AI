@@ -3586,3 +3586,12 @@ A separate opponent-response test would need a pinned common Player B choice
 window, legal actor-issued responses on each authenticated fork, a fixed
 response selection policy and common later endpoint, and an explicit metric
 for the response. Review and freeze that protocol before any such runs.
+
+### Historical Screen vs. Hold freeze
+
+[Draft #787](https://github.com/SobolGaming/Warhammer_40k_AI/pull/787) records an
+earlier registered-layout study. Its [protocol](https://github.com/SobolGaming/Warhammer_40k_AI/blob/aded541a12e9e6d80ec83a09c6574f26f135fedc/docs/stage4-authored-screen-hold.md),
+[candidate manifest](https://github.com/SobolGaming/Warhammer_40k_AI/blob/aded541a12e9e6d80ec83a09c6574f26f135fedc/docs/stage4-authored-screen-hold-candidates.json),
+and [admission driver](https://github.com/SobolGaming/Warhammer_40k_AI/blob/aded541a12e9e6d80ec83a09c6574f26f135fedc/scripts/stage4_native_preflight.py)
+are pinned to the published revision. That admission ended with an intake
+shortfall before a cohort was locked or scored.
