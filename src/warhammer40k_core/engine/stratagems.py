@@ -35,6 +35,7 @@ from warhammer40k_core.engine.stratagems_validation import *
 bind_stratagems_modules()
 
 __all__ = (
+    "CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID",
     "COMMAND_REROLL_AFFECTED_UNIT_CONTEXT_KEY",
     "COMMAND_REROLL_DICE_CONTEXT_KEY",
     "CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID",

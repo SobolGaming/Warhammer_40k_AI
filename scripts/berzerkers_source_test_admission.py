@@ -180,7 +180,7 @@ def berzerkers_retained_source_successors(
         GAMEPLAY_BUDGET_SHA256,
         GROTESQUE_REGENERATION_SHA256,
         SKULLS_BEGET_BLOOD_TRANSITION_SHA256,
-        _checked_bytes,  # pyright: ignore[reportPrivateUsage]
+        _retained_source,  # pyright: ignore[reportPrivateUsage]
     )
     from scripts.fortification_engagement_test_admission import RETRY_RECEIPT_SHA256
 
@@ -220,7 +220,7 @@ def berzerkers_retained_source_successors(
         after = receipt["sources"][source]
         if history[predecessor_sha256][source] != before or after == before:
             raise SystemExit("Berzerkers retained source preimage differs.")
-        _checked_bytes(root, source, after)
+        _retained_source(root, source, after, {})
         successors[source] = {"before": before, "after": after}
     return successors
 
@@ -270,7 +270,11 @@ def berzerkers_source_test_addition(
     successors.update(exalted)
     for name, digest in receipt["sources"].items():
         _retained_source(root, name, digest, successors)
-    return receipt, _selection_members(receipt["added_files"], root), raw
+    from scripts.horrifying_beauty_test_admission import punish_the_craven_admission
+
+    craven = punish_the_craven_admission(root)
+    tests = None if craven is None else craven.tests
+    return receipt, _selection_members(receipt["added_files"], root, current=tests), raw
 
 
 def berzerkers_rangers_test_successor(

@@ -15,6 +15,10 @@ from warhammer40k_core.engine.battle_shock_resolution import (
     is_battle_shock_reroll_request,
 )
 from warhammer40k_core.engine.decision_result import DecisionResultPayload
+from warhammer40k_core.engine.forced_desperate_escape_stratagem_source import (
+    AFTER_MOVE,
+    BATTLE_SHOCK_TIMING,
+)
 from warhammer40k_core.engine.desperate_escape import (
     DESPERATE_ESCAPE_BATTLE_SHOCK_SOURCE_KIND,
 )
@@ -594,30 +598,30 @@ def _apply_movement_proposal_decision(
                 ability_index=ability_index,
                 runtime_modifier_registry=runtime_modifier_registry,
             )
-        if fall_back_mode is FallBackModeKind.DESPERATE_ESCAPE:
-            if forced_desperate_escape_sources:
-                begin_desperate_escape_battle_shock_continuation(
-                    state=state,
-                    continuation=PendingDesperateEscapeBattleShockContinuation(
-                        source_kind=(
-                            DesperateEscapeBattleShockContinuationSourceKind.FORCED_PRE_MOVE
-                        ),
-                        continuation_phase=(
-                            DesperateEscapeBattleShockContinuationPhase.AWAITING_BATTLE_SHOCK
-                        ),
-                        canonical_unit_instance_id=fall_back_result.unit_instance_id,
-                        movement_proposal_request_id=proposal_request.request_id,
-                        action_result=action_result,
-                        fall_back_result=fall_back_result,
-                        fall_back_applied_event_id=None,
-                        movement_payload=None,
-                        transition_batch=None,
-                        battle_shock_request_id=(
-                            f"forced-desperate-escape:{state.battle_round:02d}:"
-                            f"{fall_back_result.unit_instance_id}"
-                        ),
+        if fall_back_mode is FallBackModeKind.DESPERATE_ESCAPE and any(
+            source.get(BATTLE_SHOCK_TIMING) != AFTER_MOVE
+            for source in forced_desperate_escape_sources
+        ):
+            begin_desperate_escape_battle_shock_continuation(
+                state=state,
+                continuation=PendingDesperateEscapeBattleShockContinuation(
+                    source_kind=(DesperateEscapeBattleShockContinuationSourceKind.FORCED_PRE_MOVE),
+                    continuation_phase=(
+                        DesperateEscapeBattleShockContinuationPhase.AWAITING_BATTLE_SHOCK
                     ),
-                )
+                    canonical_unit_instance_id=fall_back_result.unit_instance_id,
+                    movement_proposal_request_id=proposal_request.request_id,
+                    action_result=action_result,
+                    fall_back_result=fall_back_result,
+                    fall_back_applied_event_id=None,
+                    movement_payload=None,
+                    transition_batch=None,
+                    battle_shock_request_id=(
+                        f"forced-desperate-escape:{state.battle_round:02d}:"
+                        f"{fall_back_result.unit_instance_id}"
+                    ),
+                ),
+            )
             battle_shock_status = _resolve_forced_desperate_escape_battle_shock(
                 state=state,
                 decisions=decisions,

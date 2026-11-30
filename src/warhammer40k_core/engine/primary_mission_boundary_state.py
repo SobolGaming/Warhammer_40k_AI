@@ -239,10 +239,11 @@ def primary_mission_boundary_state_from_checkpoint(
         AdvancedUnitState.from_payload(cast(AdvancedUnitStatePayload, _json_object(value)))
         for value in checkpoint.advanced_unit_state_jsons
     ]
-    clone.fell_back_unit_states = [
-        FellBackUnitState.from_payload(cast(FellBackUnitStatePayload, _json_object(value)))
-        for value in checkpoint.fell_back_unit_state_jsons
-    ]
+    clone.fell_back_unit_states = []
+    for value in checkpoint.fell_back_unit_state_jsons:
+        clone.record_fell_back_unit_state(
+            FellBackUnitState.from_payload(cast(FellBackUnitStatePayload, _json_object(value)))
+        )
     clone.shooting_phase_state = (
         ShootingPhaseState(
             battle_round=checkpoint.battle_round,

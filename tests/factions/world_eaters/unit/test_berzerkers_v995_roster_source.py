@@ -1429,7 +1429,7 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
         record.definition.stratagem_id
         for record in index.all_records()
         if record.availability_kind is StratagemAvailabilityKind.DETACHMENT
-    } == {source.ASPIRE_TO_INFAMY_STRATAGEM_ID}
+    } == {source.ASPIRE_TO_INFAMY_STRATAGEM_ID, source.PUNISH_THE_CRAVEN_STRATAGEM_ID}
 
     formation_id = "attached-unit:berzerkers-a:exalted-eightbound-1"
     context = StratagemEligibilityContext.from_state(
@@ -2692,3 +2692,431 @@ def test_fire_riders_grant_only_the_living_leaders_formation_deep_strike(
     assert reserve is not None
     assert reserve.reserve_kind is ReserveKind.DEEP_STRIKE
     assert reserve.status is ReserveStatus.IN_RESERVES
+
+
+def _cavalcade_vs_berzerkers_retreat_session(
+    development_session: LocalGameSession,
+) -> LocalGameSession:
+    from tests.support.cavalcade_v995 import ROOT
+
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        chaos_daemons_cavalcade_2026_11,
+    )
+
+    world_eaters = development_session.lifecycle.config
+    package = chaos_daemons_cavalcade_2026_11.catalog_package()
+    daemons = package.army_catalog
+    world_catalog = world_eaters.army_catalog
+    assert world_catalog is not None
+    assert world_eaters.model_geometries is not None
+    catalog = replace(
+        world_catalog,
+        datasheets=(*world_catalog.datasheets, *daemons.datasheets),
+        wargear=(*world_catalog.wargear, *daemons.wargear),
+        factions=(*world_catalog.factions, *daemons.factions),
+        army_rules=(*world_catalog.army_rules, *daemons.army_rules),
+        detachments=(*world_catalog.detachments, *daemons.detachments),
+        enhancements=(*world_catalog.enhancements, *daemons.enhancements),
+        stratagems=(*world_catalog.stratagems, *daemons.stratagems),
+        source_ids=tuple(dict.fromkeys((*world_catalog.source_ids, *daemons.source_ids))),
+        model_keyword_assignments=(
+            *world_catalog.model_keyword_assignments,
+            *daemons.model_keyword_assignments,
+        ),
+    )
+    daemon_list = load_player_army_list(
+        ROOT / "data/army_lists/cavalcade-shadow-bloodthirster.json"
+    )
+    daemon_request = army_muster_request_from_player_army_list(
+        catalog=catalog,
+        army_list=daemon_list,
+        points_source_package=mfm_2026_10.source_package(),
+        army_id="cavalcade-a",
+        player_id="player-a",
+    )
+    session = LocalGameSession()
+    session.start(
+        replace(
+            world_eaters,
+            army_catalog=catalog,
+            army_muster_requests=(daemon_request, world_eaters.army_muster_requests[1]),
+            model_geometries=(*world_eaters.model_geometries, *package.model_geometries),
+        )
+    )
+    assert session.advance_until_decision_or_terminal().status_kind is (
+        LifecycleStatusKind.WAITING_FOR_DECISION
+    )
+    return session
+
+
+@pytest.mark.parametrize(
+    ("variant", "enemy_name", "shocked", "expected_mortals"),
+    [
+        ("paid", "goremongers", False, None),
+        ("paid", "goremongers", True, None),
+        ("paid", "exalted-eightbound-1", False, None),
+        ("paid", "exalted-eightbound-1", True, None),
+        ("paid", "exalted-eightbound-1", True, 0),
+        ("cavalcade", "exalted-eightbound-1", False, 0),
+        ("cavalcade", "chaos-rhino", False, 0),
+        ("paid", "chaos-rhino", False, 0),
+        ("paid", "chaos-rhino", True, 3),
+        ("paid", "angron", True, 3),
+        ("decline", "chaos-rhino", False, 0),
+        ("no_cp", "chaos-rhino", False, 0),
+        ("no_detachment", "chaos-rhino", False, 0),
+        ("no_character", "chaos-rhino", False, 0),
+        ("no_engaged_character", "chaos-rhino", False, 0),
+    ],
+)
+def test_punish_the_craven_native_fall_back(
+    development_session: LocalGameSession,
+    variant: str,
+    enemy_name: str,
+    shocked: bool,
+    expected_mortals: int | None,
+) -> None:
+    from tests.support.private_randomness import fixture_private_rng_seed
+    from tests.support.section09_fixtures import (
+        anchor_hazard_scene,
+        events,
+        finish_hazard_choices,
+        propose,
+    )
+
+    from warhammer40k_core.engine.damage_allocation import (
+        MortalWoundApplication,
+        MortalWoundApplicationPayload,
+    )
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.forced_desperate_escape_history_authority import (
+        validate_paid_escape_proposal_history,
+    )
+    from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.movement_proposals import (
+        MovementProposalPayload,
+        MovementProposalRequest,
+    )
+    from warhammer40k_core.engine.phases.movement import (
+        DesperateEscapeRoll,
+        DesperateEscapeRollPayload,
+        FellBackUnitState,
+    )
+    from warhammer40k_core.engine.phases.movement_handler import MovementPhaseHandler
+    from warhammer40k_core.engine.stratagems import (
+        DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        STRATAGEM_DECISION_TYPE,
+    )
+    from warhammer40k_core.geometry.pathing import PathWitness
+
+    attached_enemy = enemy_name == "exalted-eightbound-1"
+    kickoff = (
+        _cavalcade_vs_berzerkers_retreat_session(development_session)
+        if variant == "cavalcade"
+        else development_session.fork()
+    )
+    state = kickoff.lifecycle.state
+    assert state is not None
+    config = kickoff.lifecycle.config
+    seed: int | None = {"chaos-rhino": 5, "angron": 3}.get(enemy_name)
+    if enemy_name == "goremongers" and shocked:
+        seed = 18
+    if attached_enemy:
+        seed = 9 if shocked and expected_mortals is None else 454
+    if seed is not None:
+        state.private_rng_seed = fixture_private_rng_seed(f"craven-heavy:{seed}")
+        config = replace(config, private_rng_seed=state.private_rng_seed)
+    state.stage = GameLifecycleStage.BATTLE
+    state.setup_step_index = None
+    state.battle_round = 1
+    state.active_player_id = "player-b"
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.MOVEMENT)
+    assert state.mission_setup is not None
+    state.mission_setup = replace(
+        state.mission_setup,
+        battlefield_layout_id=None,
+        terrain_features=(),
+        terrain_areas=(),
+        objective_terrain_areas=(),
+    )
+    assert state.battlefield_state is not None
+    state.replace_battlefield_state(replace(state.battlefield_state, terrain_features=()))
+    if variant == "no_detachment":
+        army = state.army_definitions[0]
+        assert army.player_id == "player-a"
+        state.army_definitions[0] = replace(
+            army,
+            detachment_selection=replace(
+                army.detachment_selection, detachment_ids=("berzerker-warband",)
+            ),
+        )
+    lifecycle = GameLifecycle(
+        state=state,
+        _config=config,
+        _movement_phase_handler=MovementPhaseHandler(
+            ruleset_descriptor=config.ruleset_descriptor, army_catalog=config.army_catalog
+        ),
+    )
+    lifecycle._refresh_runtime_content_bundle_if_armies_mustered()  # pyright: ignore[reportPrivateUsage]
+    session = LocalGameSession(lifecycle)
+    if variant != "no_cp":
+        state.gain_command_points(
+            player_id="player-a",
+            amount=1,
+            source_id="craven-fixture-cp",
+            source_kind=CommandPointSourceKind.OTHER,
+            cap_exempt=True,
+        )
+    leader_id = "berzerkers-a:lord-invocatus"
+    guard_id = "berzerkers-a:khorne-berzerkers-2"
+    formation_id = f"attached-unit:{guard_id}"
+    enemy_component_id = f"berzerkers-b:{enemy_name}"
+    enemy_id = f"attached-unit:{enemy_component_id}" if attached_enemy else enemy_component_id
+    enemy_component_ids = {enemy_component_id}
+    enemy_leader_id = "berzerkers-b:slaughterbound"
+    enemy_army = state.army_definition_for_player("player-b")
+    assert enemy_army is not None
+    enemy = enemy_army.unit_by_id(enemy_component_id)
+    enemy_positions = tuple(
+        (21.0 + 1.5 * (i % 4), 16.0 - 1.5 * (i // 4)) for i, _ in enumerate(enemy.own_models)
+    )
+    if attached_enemy:
+        enemy_positions = ((21.0, 16.0), (22.8, 16.0), (24.6, 16.0))
+        enemy_component_ids.add(enemy_leader_id)
+        _place_rule_test_unit(state, unit_id=enemy_leader_id, positions=((22.8, 14.0),))
+    _place_rule_test_unit(state, unit_id=enemy_component_id, positions=enemy_positions)
+    bloodcrushers_id = "cavalcade-a:bloodcrushers-1"
+    if variant == "cavalcade":
+        _place_rule_test_unit(
+            state,
+            unit_id=bloodcrushers_id,
+            positions=tuple((19.5 + 3.5 * (i % 3), 19.6 + 3.5 * (i // 3)) for i in range(6)),
+        )
+        friendly_ids = {bloodcrushers_id}
+    else:
+        # Engagement is with a bodyguard model. The attached Epic Hero supplies CHARACTER.
+        front_y = 18.8 if enemy_name == "goremongers" or attached_enemy else 19.3
+        formation_x = 4.0 if variant in ("no_character", "no_engaged_character") else 17.6
+        _place_rule_test_unit(state, unit_id=leader_id, positions=((formation_x + 3.4, 24.4),))
+        _place_rule_test_unit(
+            state,
+            unit_id=guard_id,
+            positions=tuple(
+                (formation_x + 1.7 * (i % 5), front_y + 1.7 * (i // 5)) for i in range(10)
+            ),
+        )
+        jakhals_id = "berzerkers-a:jakhals"
+        jakhals_x = 18.0 if variant == "no_character" else 28.0
+        _place_rule_test_unit(
+            state,
+            unit_id=jakhals_id,
+            positions=tuple((jakhals_x + 1.5 * (i % 5), 19.1 + 1.5 * (i // 5)) for i in range(10)),
+        )
+        friendly_ids = {leader_id, guard_id, jakhals_id}
+    embarked_model_ids = set(state.embarked_model_ids())
+    other_units = (
+        unit
+        for army in state.army_definitions
+        for unit in army.units
+        if unit.unit_instance_id not in friendly_ids | enemy_component_ids
+        and not embarked_model_ids.intersection(unit.own_model_ids())
+    )
+    for slot, unit in enumerate(other_units):
+        x, y = 4.0 + 8.0 * (slot % 5), 30.0 + 6.0 * (slot // 5)
+        _place_rule_test_unit(
+            state,
+            unit_id=unit.unit_instance_id,
+            positions=tuple(
+                (x + 1.5 * (i % 4), y + 1.5 * (i // 4)) for i, _ in enumerate(unit.own_models)
+            ),
+        )
+    if shocked:
+        state.battle_shocked_unit_ids.append(enemy_id)
+
+    anchor_hazard_scene(session)
+    status = lifecycle._movement_phase_handler.begin_phase(  # pyright: ignore[reportPrivateUsage]
+        state=state, decisions=lifecycle.decision_controller
+    )
+    request = status.decision_request
+    assert request is not None
+    assert request.actor_id == "player-b"
+    status = session.submit_option(
+        request_id=request.request_id, option_id=enemy_id, result_id="craven-select"
+    )
+    request = status.decision_request
+    assert request is not None
+    if variant == "no_engaged_character":
+        assert all(not choice.option_id.startswith("fall_back") for choice in request.options)
+        return
+    status = session.submit_option(
+        request_id=request.request_id,
+        option_id=f"fall_back:{'desperate_escape' if shocked else 'ordered_retreat'}",
+        result_id="craven-fall-back",
+    )
+    request = status.decision_request
+    assert request is not None, status
+    cp_before = state.command_point_total("player-a")
+    if variant == "cavalcade":
+        if attached_enemy:
+            assert request.decision_type != STRATAGEM_DECISION_TYPE
+            assert request.actor_id == "player-b"
+            assert (
+                MovementProposalRequest.from_decision_request_payload(
+                    request.payload
+                ).unit_instance_id
+                == enemy_id
+            )
+            assert cp_before == 1
+            assert not state.stratagem_use_records
+        else:
+            assert request.decision_type == STRATAGEM_DECISION_TYPE
+            assert request.actor_id == "player-a"
+            assert {choice.option_id for choice in request.options} == {
+                "use-stratagem:chaos-daemons:cavalcade-of-chaos:inescapable-manifestations"
+                f":target:{bloodcrushers_id}",
+                DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            }
+        return
+    source = world_eaters_faction_pack_2026_09
+    if variant in ("paid", "decline"):
+        assert request.decision_type == STRATAGEM_DECISION_TYPE
+        assert request.actor_id == "player-a"
+        option = f"use-stratagem:{source.PUNISH_THE_CRAVEN_STRATAGEM_ID}:target:{formation_id}"
+        assert {choice.option_id for choice in request.options} == {
+            option,
+            DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        }
+        status = session.submit_option(
+            request_id=request.request_id,
+            option_id=option if variant == "paid" else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id="craven-choice",
+        )
+        request = status.decision_request
+        assert request is not None, status
+    assert request.decision_type != STRATAGEM_DECISION_TYPE
+    assert request.actor_id == "player-b"
+    movement = MovementProposalRequest.from_decision_request_payload(request.payload)
+    context = movement.context
+    assert context is not None
+    assert state.command_point_total("player-a") == cp_before - (variant == "paid")
+    if variant != "paid":
+        assert context["fall_back_mode"] == "ordered_retreat"
+        assert "forced_desperate_escape_sources" not in context
+        return
+
+    assert context["fall_back_mode"] == "desperate_escape"
+    assert context["forced_desperate_escape_source_rule_ids"] == [
+        source.PUNISH_THE_CRAVEN_SOURCE_ID
+    ]
+    (use,) = state.stratagem_use_records
+    assert use.targeted_unit_instance_ids == (formation_id,)
+    if enemy_name == "chaos-rhino" and not shocked:
+        validate_paid_escape_proposal_history(
+            state=state,
+            event_records=lifecycle.decision_controller.event_log.records,
+            decision_records=lifecycle.decision_controller.records,
+            runtime_content_bundle=lifecycle._require_runtime_content_bundle(),  # pyright: ignore[reportPrivateUsage]
+        )
+    if attached_enemy:
+        assert movement.movement_phase_action == "fall_back"
+        assert state.battlefield_state is not None
+        placements = tuple(
+            model
+            for component_id in sorted(enemy_component_ids)
+            for model in state.battlefield_state.unit_placement_by_id(component_id).model_placements
+        )
+        witness = PathWitness.for_paths(
+            tuple(
+                (
+                    model.model_instance_id,
+                    (model.pose, Pose.at(model.pose.position.x, model.pose.position.y - 5.0)),
+                )
+                for model in placements
+            )
+        )
+        outcome = session.submit_parameterized_payload(
+            request_id=request.request_id,
+            result_id="craven-path",
+            payload=validate_json_value(
+                MovementProposalPayload(
+                    proposal_request_id=request.request_id,
+                    proposal_kind=movement.proposal_kind,
+                    unit_instance_id=enemy_id,
+                    movement_phase_action="fall_back",
+                    movement_mode="fall_back",
+                    fall_back_mode="desperate_escape",
+                    witness=witness,
+                ).to_payload()
+            ),
+        )
+    else:
+        ends = tuple(Pose.at(x, y - 5.0) for x, y in enemy_positions)
+        outcome = propose(session, request, enemy, ends, result_id="craven-path")
+    assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome
+    outcome = finish_hazard_choices(session, outcome)
+    assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome
+    rolls = [
+        DesperateEscapeRoll.from_payload(
+            cast(DesperateEscapeRollPayload, event["desperate_escape_roll"])
+        )
+        for event in events(session, "desperate_escape_roll_resolved")
+    ]
+    model_owners = {
+        model.model_instance_id: component_id
+        for component_id in enemy_component_ids
+        for model in enemy_army.unit_by_id(component_id).own_models
+    }
+    assert {
+        roll.requirement.model_instance_id: roll.requirement.unit_instance_id for roll in rolls
+    } == model_owners
+    fell_back = state.fell_back_unit_state_for_unit(
+        player_id="player-b", battle_round=1, unit_instance_id=enemy_id
+    )
+    assert fell_back is not None
+    assert set(fell_back.desperate_escape_rolls) == set(rolls)
+    assert FellBackUnitState.from_payload(fell_back.to_payload()) == fell_back
+    assert not events(session, "forced_desperate_escape_battle_shock_requested")
+    if not shocked:
+        game_events = lifecycle.decision_controller.event_log.records
+        moved = next(
+            i for i, e in enumerate(game_events) if e.event_type == "fall_back_move_applied"
+        )
+        test = next(
+            i for i, e in enumerate(game_events) if e.event_type == "battle_shock_test_requested"
+        )
+        assert moved < test
+        request_payload = game_events[test].payload
+        assert isinstance(request_payload, dict)
+        assert request_payload["unit_instance_id"] == enemy_id
+    else:
+        assert not events(session, "battle_shock_test_requested")
+    raw_values = tuple(roll.roll_state.original_result.values[0] for roll in rolls)
+    if not (attached_enemy and expected_mortals == 0):
+        assert 3 in raw_values, raw_values
+    assert [roll.is_failed for roll in rolls] == [
+        raw <= (3 if shocked else 2) for raw in raw_values
+    ]
+    (army,) = (a for a in state.army_definitions if a.player_id == "player-b")
+    remaining = army.unit_by_id(enemy_component_id)
+    wounds_lost = sum(model.current_wounds for model in enemy.own_models) - sum(
+        model.current_wounds for model in remaining.own_models
+    )
+    if attached_enemy:
+        original_leader = enemy_army.unit_by_id(enemy_leader_id)
+        current_leader = army.unit_by_id(enemy_leader_id)
+        assert current_leader.own_models == original_leader.own_models
+        if shocked and expected_mortals is None:
+            (hazard,) = events(session, "desperate_escape_hazard_mortals_resolved")
+            application = MortalWoundApplication.from_payload(
+                cast(MortalWoundApplicationPayload, hazard["mortal_application"])
+            )
+            assert application.target_unit_instance_id == enemy_id
+            assert application.applications
+            for damage in application.applications:
+                assert damage.target_unit_instance_id == enemy_id
+                assert model_owners[damage.model_instance_id] == enemy_component_id
+                assert damage.wounds_lost > 0
+    if expected_mortals is None:
+        assert wounds_lost == sum(roll.is_failed for roll in rolls)
+    else:
+        assert wounds_lost == expected_mortals

@@ -41,6 +41,9 @@ def fools_flight_smoke_operations(
 
 def fools_flight_policy_predecessor(raw: bytes) -> bytes:
     """Recover the exact unchanged Dark Pact policy before replaying its proof."""
+    from tools.performance_paid_fall_back import paid_fall_back_policy_predecessor
+
+    raw = paid_fall_back_policy_predecessor(raw)
     if not any(part in raw for part in _INSERTIONS):
         return raw
     if _sha(raw) != _POLICY_AFTER or any(raw.count(part) != 1 for part in _INSERTIONS):

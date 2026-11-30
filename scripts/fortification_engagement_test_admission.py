@@ -635,7 +635,7 @@ def fortification_historical_source_successors(
     """Admit current owner bytes against the exact historical receipt that pinned them."""
     from scripts.engine_numerical_identity_test_admission import (
         DAEMONIC_TERROR_TRANSITION_SHA256,
-        _checked_bytes,  # pyright: ignore[reportPrivateUsage]
+        _retained_source,  # pyright: ignore[reportPrivateUsage]
     )
 
     loaded = _fortification_receipt(root)
@@ -660,7 +660,7 @@ def fortification_historical_source_successors(
         after = receipt["sources"][name]
         if before == after:
             raise SystemExit("Fortification retry source successor did not change: " + name)
-        _checked_bytes(root, name, after)
+        _retained_source(root, name, after, {})
         successors[name] = {"before": before, "after": after}
     return successors
 
@@ -840,6 +840,7 @@ def fortification_test_addition(
         disease_of_mirth_admission,
         horrifying_beauty_admission,
         pickup_layout_runtime_admission,
+        punish_the_craven_admission,
     )
 
     pickup_layout_runtime = pickup_layout_runtime_admission(root)
@@ -874,6 +875,14 @@ def fortification_test_addition(
             raw += b"\0" + admission.raw
             live_manifest = admission.manifest_sha256
             live_fingerprint = admission.fingerprint
+        craven = punish_the_craven_admission(root)
+        if craven is not None:
+            if not craven.tests.keys() <= successor_tests.keys():
+                raise SystemExit("Punish the Craven requires the exact admitted roster test.")
+            successor_tests.update(craven.tests)
+            live_manifest = craven.manifest_sha256
+            live_fingerprint = craven.fingerprint
+            raw += b"\0" + craven.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

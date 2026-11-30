@@ -1,0 +1,35 @@
+{
+  "base": "6b9cfb8ebb00d74b2dd23212dffbab7a60a20025",
+  "changes": {
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "before_sha256": "057d5e5abf6930471e9575d78ae41311d4bcce0ea978fb57e20022209a4eb88f",
+      "after_sha256": "8a7e17db37f35b0300c21dede7d053fabec6e6aab8222b9bfeec20c1f6da28a5",
+      "owners": {
+        "_enumerated_target_bindings": {
+          "before": "6522d52ee002c4786f48eb52388ab3065a9a0e3b82c6c559476c82400f53ccf0",
+          "after": "48f1968b2b62ca04772b9f422536483800a85bce0ae40ca3a802de08d5085fac"
+        },
+        "_handler_unavailable_reason": {
+          "before": "ab6439129d420bd68614945c8922892d2f0b14bade6b40b8675a3e78d5b072a3",
+          "after": "077ca9ee1f806641ee2b909abfc5f787ce7694ea7955770186f70bae8a3896e4"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before_sha256": "bcc22002ffd31d363c5dd9f1397f521737a559ecaf9126658084a9dd7d163890",
+      "after_sha256": "30fe639e2f30e9901ccedd25fbc2770a511ec3bb131464486ba7ed7a7be0443c",
+      "owners": {
+        "build_catalog_package": {
+          "before": "9a680736fbf6736bf66bb771267f52995b2a9879caf04e90b28cf3f10a174fb1",
+          "after": "74735bca0db15da880782c9b25a7b9134a6c6abdecb961f1a672e1733b90d914"
+        }
+      }
+    }
+  },
+  "operations": {
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": "order135-visibility-hot-consumers",
+    "tools/generate_berzerkers_development_catalog.py": "berzerkers-v995-faction-catalog-generator"
+  },
+  "source_obligation": "September World Eaters Faction Pack page 4 and Core Rules 06.03 and 09.07 bind the exact target, cost, hazard modifier and test timing.",
+  "unchanged_work": "The target menu adds a bounded branch backed by physical Engagement Range and the existing rules-unit keyword checks. The source catalog adds the reviewed Stratagem to its existing options. LOS candidate enumeration, geometry, external contract generation and the measured generator/checker case retain their existing code paths."
+}

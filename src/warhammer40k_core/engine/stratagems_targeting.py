@@ -433,7 +433,10 @@ def _target_binding_error(
             context=context,
             target_binding=target_binding,
         )
-    if target_spec.target_policy_id == ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID:
+    if target_spec.target_policy_id in {
+        ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+        CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+    }:
         if context is None:
             return None
         return _engaged_with_fall_back_unit_target_context_error(
@@ -441,6 +444,10 @@ def _target_binding_error(
             player_id=player_id,
             context=context,
             target_binding=target_binding,
+            canonical=(
+                target_spec.target_policy_id
+                == CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID
+            ),
         )
     if target_spec.target_policy_id == "command_reroll_unit":
         if context is None:
@@ -1300,6 +1307,7 @@ def _engaged_with_fall_back_unit_target_context_error(
     player_id: str,
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding,
+    canonical: bool,
 ) -> str | None:
     if context.trigger_kind not in {
         TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_SELECTED_TO_FALL_BACK,
@@ -1311,7 +1319,8 @@ def _engaged_with_fall_back_unit_target_context_error(
     fall_back_unit_id = _fall_back_unit_id_or_none(context)
     if fall_back_unit_id is None:
         return "missing_fall_back_unit_context"
-    fall_back_owner = _unit_owner(state=state, unit_instance_id=fall_back_unit_id)
+    owner = _rules_unit_owner if canonical else _unit_owner
+    fall_back_owner = owner(state=state, unit_instance_id=fall_back_unit_id)
     if fall_back_owner is None:
         return "unknown_fall_back_unit"
     if fall_back_owner == player_id:
@@ -1321,6 +1330,7 @@ def _engaged_with_fall_back_unit_target_context_error(
         state=state,
         player_id=player_id,
         context=context,
+        canonical=canonical,
     ):
         return "unit_not_engaged_with_fall_back_unit"
     return None
@@ -1341,6 +1351,7 @@ def _engaged_fall_back_target_unit_ids(
     state: GameState,
     player_id: str,
     context: StratagemEligibilityContext,
+    canonical: bool,
 ) -> tuple[str, ...]:
     fall_back_unit_id = _fall_back_unit_id_or_none(context)
     if fall_back_unit_id is None:
@@ -1349,23 +1360,38 @@ def _engaged_fall_back_target_unit_ids(
         state=state,
         player_id=player_id,
         context=context,
+        canonical=canonical,
     )
     if snapshotted_unit_ids:
         return snapshotted_unit_ids
     if context.trigger_kind is TimingTriggerKind.AFTER_ENEMY_UNIT_ENDS_MOVE:
         return ()
-    return tuple(
-        sorted(
-            unit.unit_instance_id
-            for army in state.army_definitions
-            if army.player_id == player_id
-            for unit in army.units
-            if _units_are_engaged(
-                state=state,
-                first_unit_instance_id=unit.unit_instance_id,
-                second_unit_instance_id=fall_back_unit_id,
+    if not canonical:
+        return tuple(
+            sorted(
+                unit.unit_instance_id
+                for army in state.army_definitions
+                if army.player_id == player_id
+                for unit in army.units
+                if _units_are_engaged(
+                    state=state,
+                    first_unit_instance_id=unit.unit_instance_id,
+                    second_unit_instance_id=fall_back_unit_id,
+                )
             )
         )
+    if state.battlefield_state is None:
+        return ()
+    from warhammer40k_core.engine.physical_engagement import (
+        current_physically_engaged_enemy_rules_unit_ids,
+    )
+
+    return tuple(
+        unit_id
+        for unit_id in current_physically_engaged_enemy_rules_unit_ids(
+            state=state, unit_instance_id=fall_back_unit_id
+        )
+        if _rules_unit_owner(state=state, unit_instance_id=unit_id) == player_id
     )
 
 
@@ -1374,6 +1400,7 @@ def _snapshotted_engaged_fall_back_target_unit_ids(
     state: GameState,
     player_id: str,
     context: StratagemEligibilityContext,
+    canonical: bool,
 ) -> tuple[str, ...]:
     trigger_payload = context.trigger_payload
     if not isinstance(trigger_payload, dict):
@@ -1385,11 +1412,12 @@ def _snapshotted_engaged_fall_back_target_unit_ids(
     )
     if not unit_ids:
         return ()
+    owner = _rules_unit_owner if canonical else _unit_owner
     return tuple(
         sorted(
             unit_id
             for unit_id in unit_ids
-            if _unit_owner(state=state, unit_instance_id=unit_id) == player_id
+            if owner(state=state, unit_instance_id=unit_id) == player_id
         )
     )
 

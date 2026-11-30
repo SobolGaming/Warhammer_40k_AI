@@ -6,7 +6,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import NotRequired, TypedDict, cast
 
 from scripts.behavioral_selection_members import (
     _selection_members,  # pyright: ignore[reportPrivateUsage]
@@ -33,6 +33,11 @@ DARK_MASTER_BASE = "0735816f1e3bcfb11bc1d5386461a4aa6cf3ac95"
 DARK_MASTER_RECEIPT = "data/source_audits/ci64_provenance_v1/dark-master-shadow-v1.json"
 DARK_MASTER_RECEIPT_SHA256 = "1cb82bfc614191c263f040613729f45f2457d1d575b081cab0bf3d019e5d4070"
 DARK_MASTER_OWNER = "tests/factions/chaos_daemons/integration/test_dark_master.py"
+CRAVEN_BASE = "6b9cfb8ebb00d74b2dd23212dffbab7a60a20025"
+CRAVEN_RECEIPT = "data/source_audits/ci64_provenance_v1/punish-the-craven-v1.json"
+CRAVEN_RECEIPT_SHA256 = "7c53a527a8eb2763e24dcb241325498abccac1e59a1b03287f0294e8d4ce3ff7"
+CRAVEN_OWNER = "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
+CRAVEN_TOOL = "tools/generate_berzerkers_development_catalog.py"
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -101,6 +106,7 @@ class _Receipt(TypedDict):
     manifest: _ManifestIdentity
     sources: dict[str, EngineBuildResourcePayload | None]
     tests: dict[str, dict[str, object]]
+    source_tools: NotRequired[dict[str, dict[str, str]]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,6 +119,24 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
 
 
+def punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_craven_admission
+
+    return selection_craven_admission(root, _validate_punish_the_craven_admission)
+
+
+def _validate_punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=CRAVEN_RECEIPT,
+        receipt_digest=CRAVEN_RECEIPT_SHA256,
+        name="Punish the Craven",
+        schema="finite-punish-the-craven-v1",
+        base=CRAVEN_BASE,
+        owner=CRAVEN_OWNER,
+    )
+
+
 def pickup_layout_runtime_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -122,6 +146,7 @@ def pickup_layout_runtime_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-stage4-pickup-layout-runtime-v1",
         base="00769a90e7e0c23afda7281de42d5b2ddf65f71c",
         owner=None,
+        successor=punish_the_craven_admission(root),
     )
 
 
@@ -185,8 +210,11 @@ def _load_admission(
     if hashlib.sha256(raw).hexdigest() != receipt_digest:
         raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
+    expected_keys = _Receipt.__required_keys__ - {"source_tools"}
+    if base == CRAVEN_BASE:
+        expected_keys = expected_keys | {"source_tools"}
     if (
-        data.keys() != _Receipt.__required_keys__
+        data.keys() != expected_keys
         or data["schema"] != schema
         or data["base"] != base
         or data["tests"].keys() != ({owner} if owner is not None else set())
@@ -217,6 +245,20 @@ def _load_admission(
         else:
             retained[relative] = previous
             sources[relative_source] = previous["sha256"]
+    if base == CRAVEN_BASE:
+        tools = data.get("source_tools")
+        if tools is None or tools.keys() != {CRAVEN_TOOL}:
+            raise SystemExit("Punish the Craven source tool inventory drifted.")
+        tool = root / CRAVEN_TOOL
+        _selection_no_links(root, tool)
+        change = tools[CRAVEN_TOOL]
+        if (
+            change.keys() != {"before", "after"}
+            or change["before"] == change["after"]
+            or hashlib.sha256(tool.read_bytes()).hexdigest() != change["after"]
+        ):
+            raise SystemExit("Punish the Craven source tool drifted.")
+        sources[CRAVEN_TOOL] = change["before"]
     fingerprint = data["base_manifest"]["fingerprint"]
     before = canonical_engine_build_manifest_text(
         {
