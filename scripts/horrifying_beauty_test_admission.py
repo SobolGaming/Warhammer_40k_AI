@@ -119,6 +119,18 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
 
 
+def viewer_marker_runtime_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name="data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json",
+        receipt_digest="f47788fa4de34a54026a89f1c936414e94c9c914fa2f6d7922a2aff8d0359baf",
+        name="Stage 4 viewer marker",
+        schema="finite-stage4-viewer-marker-runtime-v1",
+        base="13b1f6fac2546df626b077bf4795f6620581430f",
+        owner=None,
+    )
+
+
 def fractured_fronts_runtime_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -128,6 +140,7 @@ def fractured_fronts_runtime_admission(root: Path) -> FightStartAdmission | None
         schema="finite-stage4-fractured-fronts-runtime-v1",
         base="a82b1485ad273587c7bf77da4d6240bc6d625ab6",
         owner=None,
+        successor=viewer_marker_runtime_admission(root),
     )
 
 

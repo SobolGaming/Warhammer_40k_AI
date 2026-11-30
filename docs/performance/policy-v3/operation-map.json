@@ -35853,7 +35853,8 @@
         "src/warhammer40k_core/adapters/session_protocol.py",
         "src/warhammer40k_core/adapters/session_revision.py",
         "src/warhammer40k_core/adapters/session_recovery.py",
-        "src/warhammer40k_core/adapters/decisions.py"
+        "src/warhammer40k_core/adapters/decisions.py",
+        "docs/performance/current/stage4-viewer-marker-player-boundary.json"
       ],
       "owners": [
         "*"
@@ -37325,6 +37326,7 @@
         "data/source_audits/ci64_provenance_v1/stage4-pickup-layout-runtime-v1.json",
         "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json",
         "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-mission-pack-test-v1.json",
+        "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json",
         "scripts/horrifying_beauty_test_admission.py",
         "scripts/fortification_engagement_test_admission.py"
       ],

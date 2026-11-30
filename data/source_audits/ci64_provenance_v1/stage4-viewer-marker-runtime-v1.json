@@ -1,0 +1,20 @@
+{
+  "schema": "finite-stage4-viewer-marker-runtime-v1",
+  "base": "13b1f6fac2546df626b077bf4795f6620581430f",
+  "base_manifest": {
+    "sha256": "fb5eadb608a969fea7fecb2a634ea635fafeddf6362c71c47127e2c9fdd2ad17",
+    "fingerprint": "e7a5ca5ce4eb62ece9e112ab3f00870cfa4d5985a90f22865493f8fac0622309"
+  },
+  "manifest": {
+    "sha256": "5112ec35928b924066ffc18e38c977cd043acbf24ef3f0589fade560231d1fc5",
+    "fingerprint": "856c255db25b8a4a0f152417dcd9e79ad4caca7119d1aee9505c08c6dcdfc3d8"
+  },
+  "sources": {
+    "warhammer40k_core/adapters/redaction.py": {
+      "byte_length": 50291,
+      "path": "warhammer40k_core/adapters/redaction.py",
+      "sha256": "1e546ba726c5093771fd298ee62842094ae8b25d5ce09f372d414dd0e58f57d0"
+    }
+  },
+  "tests": {}
+}

@@ -842,6 +842,7 @@ def fortification_test_addition(
         horrifying_beauty_admission,
         pickup_layout_runtime_admission,
         punish_the_craven_admission,
+        viewer_marker_runtime_admission,
     )
 
     pickup_layout_runtime = pickup_layout_runtime_admission(root)
@@ -885,10 +886,13 @@ def fortification_test_addition(
             live_fingerprint = craven.fingerprint
             raw += b"\0" + craven.raw
         fractured_fronts_runtime = fractured_fronts_runtime_admission(root)
-        if fractured_fronts_runtime is not None:
-            live_manifest = fractured_fronts_runtime.manifest_sha256
-            live_fingerprint = fractured_fronts_runtime.fingerprint
-            raw += b"\0" + fractured_fronts_runtime.raw
+        viewer_marker_runtime = viewer_marker_runtime_admission(root)
+        for admission in (fractured_fronts_runtime, viewer_marker_runtime):
+            if admission is None:
+                continue
+            live_manifest = admission.manifest_sha256
+            live_fingerprint = admission.fingerprint
+            raw += b"\0" + admission.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

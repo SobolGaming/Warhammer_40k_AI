@@ -69,6 +69,7 @@ def ranged_attack_count_test_addition(
     from scripts.engine_numerical_identity_test_admission import (
         _checked_bytes,  # pyright: ignore[reportPrivateUsage]
     )
+    from scripts.horrifying_beauty_test_admission import viewer_marker_runtime_admission
 
     paths = (RECEIPT, SOURCE, OWNER, *VIEWER_SOURCES)
     for name in paths:
@@ -89,10 +90,17 @@ def ranged_attack_count_test_addition(
     ):
         raise SystemExit("Ranged attack-count test admission inventory differs.")
     _checked_bytes(root, SOURCE, record["gathering_source_sha256"])
+    marker_runtime = viewer_marker_runtime_admission(root)
     for name, change in record["viewer_sources"].items():
         if set(change) != {"before", "after"}:
             raise SystemExit("Ranged attack-count viewer transition requires exact source digests.")
-        _checked_bytes(root, name, change["after"])
+        if marker_runtime is not None and name in marker_runtime.sources:
+            if marker_runtime.sources[name] != change["after"]:
+                raise SystemExit(
+                    "Ranged attack-count viewer transition predecessor differs: " + name
+                )
+        else:
+            _checked_bytes(root, name, change["after"])
     return record, _selection_members(record["added_files"], root), raw
 
 
