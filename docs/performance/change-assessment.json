@@ -251,6 +251,46 @@
         }
       }
     },
+    "docs/performance/current/vessels-enhancements-external-contract-v4.json": {
+      "after_sha256": "5111aa0c210e116e6ac477068d4b1a62aa794ebf0c68e44fbad404a3e38216b5",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5111aa0c210e116e6ac477068d4b1a62aa794ebf0c68e44fbad404a3e38216b5",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/vessels-enhancements-fight.json": {
+      "after_sha256": "42014cc6e5a94fde551fab81116fb5f9686c78507229fdea3cb856f3b6b26a32",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "42014cc6e5a94fde551fab81116fb5f9686c78507229fdea3cb856f3b6b26a32",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/vessels-enhancements-movement.json": {
+      "after_sha256": "132b3cc89a9125f6acc5da5a8ad5e9090a1eaeac9d7e3920602b2edfbcc87d57",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "132b3cc89a9125f6acc5da5a8ad5e9090a1eaeac9d7e3920602b2edfbcc87d57",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/vessels-enhancements-reconstruction.json": {
+      "after_sha256": "304dd8d8c906abb901f0c72ff7f889f458df7749dc806a51105ba4f29fbbdb97",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "304dd8d8c906abb901f0c72ff7f889f458df7749dc806a51105ba4f29fbbdb97",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1",
       "before_sha256": "e266fd06e7a98ae730dc9d4ffb59510980a74c19a0a0db4479706de82760edd9",
@@ -1022,6 +1062,38 @@
       "category": "governance",
       "operations": [],
       "rationale": "Record source-aligned implementation and fixture coverage in the existing World Eaters matrix.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/vessels-enhancements-external-contract-v4.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve this fresh, exact-base measured workload and its complete original samples.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/vessels-enhancements-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve this fresh, exact-base measured workload and its complete original samples.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/vessels-enhancements-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve this fresh, exact-base measured workload and its complete original samples.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/vessels-enhancements-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Preserve this fresh, exact-base measured workload and its complete original samples.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
