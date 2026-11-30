@@ -6,8 +6,8 @@
     "fingerprint": "fc11b8e237854b17f6a7cd11885bcee1667fe2d396786063e1d86eeb2d326f13"
   },
   "manifest": {
-    "sha256": "5e1340b1c533cd63d258e1466aa743f1c856b4bf6770e25dfe2c891044a3bdef",
-    "fingerprint": "982b13e3734846ff4e804d9ea83994285d9ddeddb8c75449e34746057a1aeb8b"
+    "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6",
+    "fingerprint": "c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530"
   },
   "sources": {
     "warhammer40k_core/engine/army_muster_consistency.py": {

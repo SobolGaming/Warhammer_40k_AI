@@ -550,7 +550,13 @@ def restore_mustered_enhancement_keyword_grants(
     from warhammer40k_core.engine.faction_content.runtime import (
         build_runtime_content_bundle_for_armies,
     )
+    from warhammer40k_core.engine.game_state import GameState
 
+    # Evaluate setup grants in their mustered rules state. The caller then replays
+    # authenticated split decisions with these grants before comparing the live army.
+    muster_state = GameState.from_config(config)
+    for army in armies:
+        muster_state.record_army_definition(army)
     bundle = build_runtime_content_bundle_for_armies(config=config, armies=armies)
     registry = bundle.enhancement_effect_registry
     reconstructed: list[JsonValue] = []
@@ -559,7 +565,7 @@ def restore_mustered_enhancement_keyword_grants(
         updated = army
         for assignment in army.enhancement_assignments:
             context = EnhancementEffectContext(
-                state=state,
+                state=muster_state,
                 army=updated,
                 assignment=assignment,
                 target_unit=_unit_for_assignment(updated, assignment=assignment),

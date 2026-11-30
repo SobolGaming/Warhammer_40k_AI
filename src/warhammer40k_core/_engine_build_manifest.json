@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:982b13e3734846ff4e804d9ea83994285d9ddeddb8c75449e34746057a1aeb8b",
-  "fingerprint": "982b13e3734846ff4e804d9ea83994285d9ddeddb8c75449e34746057a1aeb8b",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530",
+  "fingerprint": "c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530",
   "resource_count": 3344,
   "resources": [
     {
@@ -2705,9 +2705,9 @@
       "sha256": "66e1fa7fba929393baea11f29bb13d333f3485eee77742d30ad2c149a28575ac"
     },
     {
-      "byte_length": 33942,
+      "byte_length": 34303,
       "path": "warhammer40k_core/engine/enhancement_effects.py",
-      "sha256": "b946ea3b2f807a90f59424c08fb97eebd4f8a356f39935edc31711c9fc4fab95"
+      "sha256": "dbdeefaa1789d51688d1b1597b1fd4991cfdbbfb3d05a366fe47aa09b1e2595a"
     },
     {
       "byte_length": 7927,

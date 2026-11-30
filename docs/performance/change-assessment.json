@@ -122,91 +122,91 @@
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "ec2fbd15010e49861abc7df4e22cd00c4d844da4d4d5298677848ae804e1e6fc",
+      "after_sha256": "60b82207e4c8b0cef24f1bf95cb5ad9b9318f81c51cdac1e8c9980e78e43f91d",
       "before_sha256": "273a90c37b3664adb7f35e765bf7b0b43a664c8b6604224e73fb7b2588120376",
       "owners": {
         "@document": {
-          "after": "ec2fbd15010e49861abc7df4e22cd00c4d844da4d4d5298677848ae804e1e6fc",
+          "after": "60b82207e4c8b0cef24f1bf95cb5ad9b9318f81c51cdac1e8c9980e78e43f91d",
           "before": "273a90c37b3664adb7f35e765bf7b0b43a664c8b6604224e73fb7b2588120376"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "0b115d8616e1e97a508e9fdf4e05a6af332baef64dac12fd94911395fc9f5c3b",
+      "after_sha256": "7b72a997bac4a5974d152065a2a6a33e2fa32cf0b6a38e7dccf4982df2086cde",
       "before_sha256": "f80c0fe49ee4575e70dd82d9c30f2f5d94a0e2ff4b4977f30810d649719b4462",
       "owners": {
         "@document": {
-          "after": "0b115d8616e1e97a508e9fdf4e05a6af332baef64dac12fd94911395fc9f5c3b",
+          "after": "7b72a997bac4a5974d152065a2a6a33e2fa32cf0b6a38e7dccf4982df2086cde",
           "before": "f80c0fe49ee4575e70dd82d9c30f2f5d94a0e2ff4b4977f30810d649719b4462"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "9ceb18c5037d6cb04ccd59bebd6d1d45aa0b410f5fbdb7c96606f22014b3c3fc",
+      "after_sha256": "0eb925e3d2109fd1604c20ead46217341a8ec96e632978c0a01ccb1665a5c3ff",
       "before_sha256": "32eb16f5e3a9ae54b5e7351d140a0ca1d57a23365c3eb1253306e09e18d917a8",
       "owners": {
         "@document": {
-          "after": "9ceb18c5037d6cb04ccd59bebd6d1d45aa0b410f5fbdb7c96606f22014b3c3fc",
+          "after": "0eb925e3d2109fd1604c20ead46217341a8ec96e632978c0a01ccb1665a5c3ff",
           "before": "32eb16f5e3a9ae54b5e7351d140a0ca1d57a23365c3eb1253306e09e18d917a8"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "768f218f5d48cef96c437487eb63912eb100517dd02d912bcf2bf31b4e7568ee",
+      "after_sha256": "546fa4ef24160aca1d89cdfb411361bc11b64ca4c6bce96a3a11fd859d35b3f0",
       "before_sha256": "48833e0dcbc5b4c295c9b29fb889de4b7d8bd8c65757264f04c74bd9a88e3935",
       "owners": {
         "@document": {
-          "after": "768f218f5d48cef96c437487eb63912eb100517dd02d912bcf2bf31b4e7568ee",
+          "after": "546fa4ef24160aca1d89cdfb411361bc11b64ca4c6bce96a3a11fd859d35b3f0",
           "before": "48833e0dcbc5b4c295c9b29fb889de4b7d8bd8c65757264f04c74bd9a88e3935"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "9ee0413e5ac0ae94d7dbd7d7cbb4ced513f22e4f105da51057b7416e74783efd",
+      "after_sha256": "c698393c5a0338f5e2a54d546c08ef83f7d0f452d5ffa3a70d47194a6ba86c40",
       "before_sha256": "ccfeed8c37bc4ab905dcb8bda548b3ccc3d8292f47446543dab39b5a24a94df1",
       "owners": {
         "@document": {
-          "after": "9ee0413e5ac0ae94d7dbd7d7cbb4ced513f22e4f105da51057b7416e74783efd",
+          "after": "c698393c5a0338f5e2a54d546c08ef83f7d0f452d5ffa3a70d47194a6ba86c40",
           "before": "ccfeed8c37bc4ab905dcb8bda548b3ccc3d8292f47446543dab39b5a24a94df1"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "23647f883ad63118a82812b67abb12055c00fb5e21ba6eccae29f9052dc9e9cd",
+      "after_sha256": "1d80947b73cdde03f87fee33e2c6db5a001de7d1fb7332afdc9122d4e1aa80f8",
       "before_sha256": "15f24cb62ef3e83e12b181a20eb6a053fc242c34e3e9617094fe23c775b2d197",
       "owners": {
         "@document": {
-          "after": "23647f883ad63118a82812b67abb12055c00fb5e21ba6eccae29f9052dc9e9cd",
+          "after": "1d80947b73cdde03f87fee33e2c6db5a001de7d1fb7332afdc9122d4e1aa80f8",
           "before": "15f24cb62ef3e83e12b181a20eb6a053fc242c34e3e9617094fe23c775b2d197"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "e9cc2ed6404165720055f4cb0cbab28a0efa69de1c7360c22c6750d0e576a21c",
+      "after_sha256": "61592854e480569230477e9d945d606512adb109d837c5975c326b564eb83619",
       "before_sha256": "347c2be53b468b7bc93594bb03af1de1b31cf7b9b0c4098f488f43daafb5b58c",
       "owners": {
         "@document": {
-          "after": "e9cc2ed6404165720055f4cb0cbab28a0efa69de1c7360c22c6750d0e576a21c",
+          "after": "61592854e480569230477e9d945d606512adb109d837c5975c326b564eb83619",
           "before": "347c2be53b468b7bc93594bb03af1de1b31cf7b9b0c4098f488f43daafb5b58c"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "50999600daa6f18a3f72652fc4cfafa5b90eb1daefbb06a685790ab310c8feff",
+      "after_sha256": "3e2e35d69e94752b670b91611fed108b4cd727564ef6ac5e3a74e0bb3ce30227",
       "before_sha256": "3a3258d358ef024de72a7b77114aee6f2f768c06e639ff372fa7955b85dccfea",
       "owners": {
         "@document": {
-          "after": "50999600daa6f18a3f72652fc4cfafa5b90eb1daefbb06a685790ab310c8feff",
+          "after": "3e2e35d69e94752b670b91611fed108b4cd727564ef6ac5e3a74e0bb3ce30227",
           "before": "3a3258d358ef024de72a7b77114aee6f2f768c06e639ff372fa7955b85dccfea"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/vessels-enhancements-v1.json": {
-      "after_sha256": "88b858e5e4d267b0a695111d6f94a0ba05efd248d7ee9644b3dd55fdb46413bf",
+      "after_sha256": "cab9b588e1d129441771e1c35cdec35bcfb14cb3eeff29d692790f88a868d529",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "88b858e5e4d267b0a695111d6f94a0ba05efd248d7ee9644b3dd55fdb46413bf",
+          "after": "cab9b588e1d129441771e1c35cdec35bcfb14cb3eeff29d692790f88a868d529",
           "before": null
         }
       }
@@ -336,11 +336,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "108dcb7b08fb94489f6c8eab06107d1108c72ea7ce8bf5ba924bbeedf9b296f1",
+      "after_sha256": "6ab8fe399887941e5e907071c8245e45844c1fdb8334434501ac7dafd7500166",
       "before_sha256": "859616c7193e7462ee7a192ff94e7a621041374eb9ee7dcf2aff03681d1bfa55",
       "owners": {
         "@module": {
-          "after": "7c99eb3179798ecd8a16d8013da12582d4349e981db7b67c18718f981687a426",
+          "after": "06f822cfb3e633cb860dc933bcd2d4226645435a80d40105c0316f10c3939bfa",
           "before": "53501294aa50ce9cf551f61021bf3b48ec09d883ad65024ec0d14d5c61b91e54"
         },
         "_load_admission": {
@@ -362,11 +362,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "5e1340b1c533cd63d258e1466aa743f1c856b4bf6770e25dfe2c891044a3bdef",
+      "after_sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6",
       "before_sha256": "b4e4c8872b2a8ff5cb1d5476f44daeb55c61fd1456b45573415ab7c6a070ef75",
       "owners": {
         "@document": {
-          "after": "5e1340b1c533cd63d258e1466aa743f1c856b4bf6770e25dfe2c891044a3bdef",
+          "after": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6",
           "before": "b4e4c8872b2a8ff5cb1d5476f44daeb55c61fd1456b45573415ab7c6a070ef75"
         }
       }
@@ -484,7 +484,7 @@
       }
     },
     "src/warhammer40k_core/engine/enhancement_effects.py": {
-      "after_sha256": "b946ea3b2f807a90f59424c08fb97eebd4f8a356f39935edc31711c9fc4fab95",
+      "after_sha256": "dbdeefaa1789d51688d1b1597b1fd4991cfdbbfb3d05a366fe47aa09b1e2595a",
       "before_sha256": "eec6375fa971380343c49cc32d6870076905fe63fa6eb73e2fd490156dd4e730",
       "owners": {
         "@module": {
@@ -492,7 +492,7 @@
           "before": "e92de0823bdc251882f15b405df287953489d881ab20c602bd2a294552a20894"
         },
         "restore_mustered_enhancement_keyword_grants": {
-          "after": "f33457d1844ef9d6c2f4fa5522f68d51d169e3f38b1a6dbed412c7ad166af11f",
+          "after": "4899cd03ffe49a0e449969d5f6eeb57c8501ef4829d06bcc920f00a4fb3c2ac8",
           "before": null
         }
       }
@@ -1251,12 +1251,12 @@
         "terminal-enhancement-restore",
         "vessels-enhancement-restore"
       ],
-      "rationale": "Restore reconstructs the expected per-model keyword grants and checks complete receipts against muster authority.",
+      "rationale": "Authenticate setup keyword receipts against exact muster rules units before the existing canonical split decision and event replay verifies the live army.",
       "selected_families": [
         "reconstruction"
       ],
       "source_obligation": "September 2026 World Eaters Faction Pack v1.3, page 4, and the pinned October 2026 MFM v1.6 require the two enhancement effects and their respective 30- and 10-point costs.",
-      "unchanged_work": "Once armies are mustered, validation reconstructs expected grants from assignments even when no keyword receipt was recorded."
+      "unchanged_work": "Preserve the live enhancement-effect target check and strict keyword payload matching, including absent receipts, while replaying historical setup grants."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
       "category": "hot_query_or_data_structure",
@@ -1434,5 +1434,5 @@
       "unchanged_work": "This registry and role manifest run during evidence validation, outside the measured gameplay."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:982b13e3734846ff4e804d9ea83994285d9ddeddb8c75449e34746057a1aeb8b"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530"
 }
