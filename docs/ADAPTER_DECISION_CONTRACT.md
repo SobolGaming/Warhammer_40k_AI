@@ -1722,6 +1722,14 @@ when a source scope exists; a present value must be a nonempty string. Its
 content hash covers every serialized field. Omitting the absent scope preserves
 checkpoint identity at boundaries without a modifier evaluation.
 
+In adapter events, the standalone boundary checkpoint and the checkpoint
+nested in a primary scoring commit always project an empty
+`active_primary_marker_jsons` list, including for administrators. The
+projected checkpoint ID and hash commit to the redacted payload. Viewers
+receive public markers through structured mission progress and ordinary
+mission events. Private persistence and replay retain the complete marker
+witnesses and their authoritative checkpoint identity.
+
 `request_mission_action_start` is an internal engine request-construction helper,
 used by isolated owner tests and an already-authenticated explicit continuation.
 It is not a separate adapter entry command. An adapter starts Actions through

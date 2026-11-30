@@ -12,8 +12,16 @@ from tests.shared.category_migration.phase11e_mission_scoring_cleanup_mission_li
 )
 
 from scripts import stage4_native_admission as native
+from warhammer40k_core.adapters.access_control import (
+    ROLE_POLICY_BY_ROLE,
+    PrincipalRole,
+    ViewerContext,
+)
+from warhammer40k_core.adapters.event_stream import EventStreamCursor
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.adapters.viewer_identity import ViewerIdentityError
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext
+from warhammer40k_core.engine.event_log import canonical_json
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -21,6 +29,20 @@ from warhammer40k_core.engine.phase import (
     LifecycleStatus,
     LifecycleStatusKind,
 )
+from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+    capture_primary_mission_boundary_checkpoint,
+    record_primary_mission_boundary_checkpoint,
+)
+from warhammer40k_core.engine.primary_mission_boundary_checkpoint_evidence import (
+    PRIMARY_MISSION_BOUNDARY_CHECKPOINT_EVENT,
+    PrimaryMissionBoundaryCheckpoint,
+)
+from warhammer40k_core.engine.primary_mission_choices import _new_marker
+from warhammer40k_core.engine.primary_mission_state import MarkerAnchorKind
+from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
+    PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT,
+)
+from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
 def _noncandidate_inputs():
@@ -115,6 +137,110 @@ def _native_mission_offer() -> tuple[LocalGameSession, PlayerDecisionContext]:
     assert context.route.decision_type == native.START_MISSION_ACTION_DECISION_TYPE
     assert context.route.actor_id == "player-a"
     return session, context
+
+
+def test_native_actor_projection_redacts_primary_marker_checkpoint_authority() -> None:
+    session, _ = _native_mission_offer()
+    state = session.lifecycle.state
+    assert state is not None
+    log = session.lifecycle.decision_controller.event_log
+    source_event = log.append("synthetic_primary_marker_source", {})
+    marker = _new_marker(
+        state=state,
+        owner_player_id="player-b",
+        mission_id="synthetic-primary",
+        source_rule_id="synthetic-rule",
+        source_descriptor_id="synthetic-descriptor",
+        marker_kind="operation",
+        anchor_kind=MarkerAnchorKind.OBJECTIVE,
+        objective_marker_id="synthetic-objective",
+        terrain_feature_id=None,
+        source_event_id=source_event.event_id,
+        source_result_id="synthetic-marker-result",
+    )
+    state.primary_mission_progress_state = state.primary_mission_progress_state.add_marker(marker)
+    before = native.bench.actor(session)
+    [public_marker] = before.observation["primary_mission_progress_state"]["markers"]
+    assert public_marker["marker_id"] == marker.marker_id
+    assert public_marker["source_event_id"].startswith("view-event-")
+    registry = RuntimeModifierRegistry()
+    record_primary_mission_boundary_checkpoint(
+        state=state,
+        event_log=log,
+        boundary_kind="action_request",
+        player_id="player-a",
+        runtime_modifier_registry=registry,
+    )
+    boundary_event = log.records[-1]
+    scoring_checkpoint = capture_primary_mission_boundary_checkpoint(
+        state=state,
+        boundary_kind="primary_scoring_commit",
+        player_id="player-a",
+        runtime_modifier_registry=registry,
+    )
+    scoring_event = log.append(
+        PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT,
+        {
+            "objective_control_record_id": "synthetic-objective-control-record",
+            "scoring_boundary_kind": "ordinary",
+            "scoring_player_id": "player-a",
+            "checkpoint": scoring_checkpoint.to_payload(),
+        },
+    )
+
+    after = native.bench.actor(session)
+    assert after.observation == before.observation
+    assert native._ordinary(after) == native._ordinary(before)
+
+    role = PrincipalRole.ADMINISTRATOR
+    admin = ViewerContext(
+        principal_id="synthetic-admin",
+        role=role,
+        viewer_player_id=None,
+        policy=ROLE_POLICY_BY_ROLE[role],
+    )
+    for viewer in (ViewerContext.for_player("player-a"), admin):
+        events = session.events_since_for_context(EventStreamCursor(), viewer=viewer)["events"]
+        projected_boundary, projected_commit = events[-2:]
+        assert projected_boundary["event_type"] == PRIMARY_MISSION_BOUNDARY_CHECKPOINT_EVENT
+        assert projected_commit["event_type"] == PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT
+        assert all(row["event_id"].startswith("view-event-") for row in events[-2:])
+        assert marker.source_event_id not in canonical_json(events[-2:])
+        assert marker.marker_id not in canonical_json(events[-2:])
+
+        commit_payload = projected_commit["payload"]
+        assert isinstance(commit_payload, dict)
+        for public, private in (
+            (
+                projected_boundary["payload"],
+                PrimaryMissionBoundaryCheckpoint.from_payload(boundary_event.payload),
+            ),
+            (commit_payload["checkpoint"], scoring_checkpoint),
+        ):
+            projected = PrimaryMissionBoundaryCheckpoint.from_payload(public)
+            assert projected.active_primary_marker_jsons == ()
+            assert private.active_primary_marker_jsons == (canonical_json(marker.to_payload()),)
+            assert projected.checkpoint_hash != private.checkpoint_hash
+
+    opponent_events = session.events_since_for_context(
+        EventStreamCursor(), viewer=ViewerContext.for_player("player-b")
+    )["events"]
+    assert not {
+        PRIMARY_MISSION_BOUNDARY_CHECKPOINT_EVENT,
+        PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT,
+    }.intersection(row["event_type"] for row in opponent_events)
+    assert scoring_event.payload == {
+        "objective_control_record_id": "synthetic-objective-control-record",
+        "scoring_boundary_kind": "ordinary",
+        "scoring_player_id": "player-a",
+        "checkpoint": scoring_checkpoint.to_payload(),
+    }
+
+    log.append("synthetic_undeclared_identity", {"undeclared": marker.source_event_id})
+    with pytest.raises(
+        ViewerIdentityError, match="undeclared authoritative identity field: undeclared"
+    ):
+        native.bench.actor(session)
 
 
 def test_native_actor_declines_mission_action_without_scoring() -> None:
