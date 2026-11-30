@@ -10,6 +10,8 @@ Warhammer 40,000 11th Edition. The Berzerkers development catalog uses the [Sept
 
 ## July 22, 2026 Source Status
 
+<!-- july-source-package -->
+
 The [July Faction Pack](../../data/raw/faction_packs/eng_22-07_warhammer_40,000_faction_pack_world_eaters-5g8k1b5jg0-3ttsio6riy.pdf) is the baseline for the [faction-pack source review](../../data/source_manifests/faction_pack_datasheet_review_v1.json). The September pack supersedes it where the rules changed.
 
 ## Faction Pack Review

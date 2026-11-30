@@ -26,21 +26,21 @@
     },
     "docs/factions/report_sources/world-eaters.md": {
       "before_sha256": null,
-      "after_sha256": "e599ba80d243a3176d5abdb81a8ccf6b747b20e28a75cbc1b9a0ffe28a34cc89",
+      "after_sha256": "8a97317212b2ca54e10769945174c618f10c11fc70c7ad499e0470d9feb5124a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e599ba80d243a3176d5abdb81a8ccf6b747b20e28a75cbc1b9a0ffe28a34cc89"
+          "after": "8a97317212b2ca54e10769945174c618f10c11fc70c7ad499e0470d9feb5124a"
         }
       }
     },
     "docs/factions/world-eaters.md": {
       "before_sha256": "4d7fc997b9ea2b3a49d260145fd19c8f04d908fbc25f2e08faab58710d0b79d9",
-      "after_sha256": "25d983cd84aadde412e8ec956b78dde927110417512f8e8380b6f24876afbf09",
+      "after_sha256": "e20d7a212a2c106d687bba8bfd3345fc79fb8b729713d82f9fce4540ade64726",
       "owners": {
         "@document": {
           "before": "4d7fc997b9ea2b3a49d260145fd19c8f04d908fbc25f2e08faab58710d0b79d9",
-          "after": "25d983cd84aadde412e8ec956b78dde927110417512f8e8380b6f24876afbf09"
+          "after": "e20d7a212a2c106d687bba8bfd3345fc79fb8b729713d82f9fce4540ade64726"
         }
       }
     },
@@ -78,7 +78,7 @@
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "c717321bcc2657637715fe830e157cc1811646463ba0460dca2c285114c496e6",
-      "after_sha256": "d2381baf6a10cf09daa3c38231db4c10060704594a8cf3d6bb37d0c9d795565e",
+      "after_sha256": "df8229d7a38698c492497b8f7e83535b7e1ffc5eb9cefbd6be966caf9b8d7f51",
       "owners": {
         "_faction_datasheet_support_markdown": {
           "before": "20b0dd85f136e13468df4b603c4bdf6b27c0faec9b1505eb09872eca640d948d",
@@ -86,7 +86,7 @@
         },
         "_faction_support_markdown": {
           "before": "9a7225faa5efea11938e49f089366e839fe19d034b27e0717ba221397d3936ff",
-          "after": "54c90c9d301130ddf517ac3548616a67c6c2408bc41f0fbadb20c8e6ea30dbbf"
+          "after": "f881c5e8425b639c818b7bb5cbd6009917b7e819be5c026546046454015be31c"
         },
         "_resolve_datasheet_ability_coverage": {
           "before": null,
@@ -154,7 +154,7 @@
       ],
       "selected_families": [],
       "rationale": "Joins each reviewed World Eaters source ID to catalog, semantic, and v995 roster evidence while requiring exact coverage references on present components.",
-      "source_obligation": "The report ties the July source review and exact coverage rows to the September Faction Pack amendments, October points, and the retained v995 development audit.",
+      "source_obligation": "Preserve the registered July package marker alongside exact source review and the distinct September, October, and v995 evidence.",
       "unchanged_work": "The catalog builder, global machine evidence, other faction renderers, runtime packages, and measured engine workloads retain their existing execution paths."
     }
   },

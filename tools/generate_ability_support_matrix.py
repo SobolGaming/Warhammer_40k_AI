@@ -3390,6 +3390,7 @@ def _faction_support_markdown(
                 )
 
         sections = {
+            "<!-- july-source-package -->": [f"Current source package: `{pdf_record.package_id}`."],
             "<!-- detachment-support -->": detachment_lines,
             "<!-- datasheet-support -->": datasheet_lines,
             "<!-- khorne-support -->": khorne_lines,
