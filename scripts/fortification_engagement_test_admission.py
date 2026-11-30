@@ -841,6 +841,7 @@ def fortification_test_addition(
         fractured_fronts_runtime_admission,
         horrifying_beauty_admission,
         pickup_layout_runtime_admission,
+        primary_choice_source_runtime_admission,
         punish_the_craven_admission,
         viewer_marker_runtime_admission,
     )
@@ -887,7 +888,12 @@ def fortification_test_addition(
             raw += b"\0" + craven.raw
         fractured_fronts_runtime = fractured_fronts_runtime_admission(root)
         viewer_marker_runtime = viewer_marker_runtime_admission(root)
-        for admission in (fractured_fronts_runtime, viewer_marker_runtime):
+        primary_choice_source_runtime = primary_choice_source_runtime_admission(root)
+        for admission in (
+            fractured_fronts_runtime,
+            viewer_marker_runtime,
+            primary_choice_source_runtime,
+        ):
             if admission is None:
                 continue
             live_manifest = admission.manifest_sha256

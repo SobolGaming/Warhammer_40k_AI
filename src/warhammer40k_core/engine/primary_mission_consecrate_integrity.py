@@ -11,6 +11,10 @@ from warhammer40k_core.engine.mission_action_policies import (
     primary_mission_choice_rule_for_id,
     primary_mission_state_rule_for_id,
 )
+from warhammer40k_core.engine.missions import (
+    mission_pack_for_id,
+    primary_mission_uses_source_package,
+)
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
     ObjectiveControlTiming,
@@ -321,9 +325,13 @@ def _validate_choice_identity(
         raise GameLifecycleError("Consecrate choice identity or battle context drifted.")
     if (
         state.mission_setup is None
-        or state.mission_setup.source_id != descriptor.source_package_id
         or state.mission_setup.primary_mission_id_for_player(choice.player_id)
         != descriptor.primary_mission_id
+        or not primary_mission_uses_source_package(
+            mission_pack_for_id(state.mission_setup.mission_pack_id),
+            primary_mission_id=descriptor.primary_mission_id,
+            source_package_id=descriptor.source_package_id,
+        )
     ):
         raise GameLifecycleError("Consecrate choice mission assignment drifted.")
 

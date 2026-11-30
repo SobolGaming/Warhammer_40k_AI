@@ -37327,6 +37327,7 @@
         "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json",
         "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-mission-pack-test-v1.json",
         "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json",
+        "data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json",
         "scripts/horrifying_beauty_test_admission.py",
         "scripts/fortification_engagement_test_admission.py"
       ],
@@ -37343,6 +37344,8 @@
         "src/warhammer40k_core/core/missions.py",
         "src/warhammer40k_core/engine/mission_state_validation.py",
         "src/warhammer40k_core/engine/missions.py",
+        "src/warhammer40k_core/engine/primary_mission_consecrate_integrity.py",
+        "src/warhammer40k_core/engine/primary_mission_state_validation.py",
         "src/warhammer40k_core/rules/mission_pack_import.py",
         "src/warhammer40k_core/rules/stage4_pickup_layouts.py",
         "src/warhammer40k_core/rules/stage4_pickup_layout_registry.json",
