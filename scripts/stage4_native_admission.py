@@ -81,6 +81,7 @@ ORDINARY_PATH_REJECTIONS = frozenset(
         TerrainEndpointViolationCode.ENDS_MID_CLIMB,
     }
 )
+PREFIX_PATH_REJECTIONS = ORDINARY_PATH_REJECTIONS | {"enemy_engagement_range_end_forbidden"}
 
 _DECISION_IDS = ("request_id", "result_id")
 _SOURCE_IDS = ("source_decision_request_id", "source_decision_result_id")
@@ -335,9 +336,8 @@ def _submit(
         ):
             diagnostics["rejection_kind"] = "movement_proposal_invalid"
             code = status.payload.get("violation_code")
-            if isinstance(code, str) and (
-                code in PATH_REJECTION_CODES or code in ORDINARY_PATH_REJECTIONS
-            ):
+            path_rejections = ORDINARY_PATH_REJECTIONS if immediate else PREFIX_PATH_REJECTIONS
+            if isinstance(code, str) and (code in PATH_REJECTION_CODES or code in path_rejections):
                 diagnostics["rejection_code"] = code
         if applied:
             reason = "immediate_advance_failed" if immediate else "prefix_advance_failed"

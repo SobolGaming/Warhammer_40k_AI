@@ -87,9 +87,10 @@ def _control_layout(
 def _control_release(
     layout_id: str = "take-and-hold-vs-take-and-hold-layout-1",
     dispositions: tuple[str, str] = ("take-and-hold", "take-and-hold"),
+    prefix_control: bool = False,
 ) -> dict:
     pack = warhammer_event_companion_2026_07_mission_pack()
-    return {
+    release = {
         "schema": pickup.PICKUP_LAYOUT_SOURCE_SCHEMA,
         "release_id": CONTROL_RELEASE,
         "author": "Excluded historical control",
@@ -110,6 +111,12 @@ def _control_release(
             }
         ],
     }
+    if prefix_control:
+        record = release["records"][0]
+        layout = record["layout"]
+        # Preserve the linked objective areas and leave the route clear of Solid terrain.
+        layout["terrain_feature_placements"] = layout["terrain_feature_placements"][:1]
+    return release
 
 
 def _payload(data: dict) -> bytes:
@@ -344,7 +351,7 @@ def test_pickup_import_binds_each_primary_choice_to_its_definition(registered_co
         )
 
 
-def _native_recipe(source: pickup.PickupLayout) -> dict:
+def _native_recipe(source: pickup.PickupLayout, *, reject_prefix: bool = False) -> dict:
     _, row, game, _ = _noncandidate_inputs()
     row.pop("a2_screen")
     row.update(
@@ -353,6 +360,15 @@ def _native_recipe(source: pickup.PickupLayout) -> dict:
         primary_mission_choices=[],
         screen_filter={"direction": [0, -1], "route_cosine_min": 0.999, "native_probe_cap": 2},
     )
+    if reject_prefix:
+        # Each vehicle moves less than 10 inches. B ends 1.60 inches from E base to base.
+        row.update(
+            profiles_s_e_b=["L", "V", "V"],
+            deployment_s_e_b=[[13, 43], [19.25, 42.5], [24.75, 17.5]],
+            a1_ally=[20.25, 33],
+            b1_opponent=[22.25, 27],
+        )
+        game["profiles"].append({"symbol": "V", "native_sheet_profile": "core-vehicle-monster"})
     return {
         "schema": preflight.RECIPE,
         "record_id": source.record_id,
@@ -749,18 +765,20 @@ def test_intake_cli_keeps_private_origins_out_of_output(
 
 
 @pytest.mark.parametrize(
-    "drift",
+    ("drift", "registered_control"),
     [
-        None,
-        "recipe",
-        "challenger",
-        "response-rules",
-        "runner",
-        "config",
-        "probe-cap",
-        "tactical",
-        "other-fixed",
+        (None, ()),
+        ("prefix-route", ("take-and-hold-vs-take-and-hold-layout-1", ("take-and-hold",) * 2, True)),
+        ("recipe", ()),
+        ("challenger", ()),
+        ("response-rules", ()),
+        ("runner", ()),
+        ("config", ()),
+        ("probe-cap", ()),
+        ("tactical", ()),
+        ("other-fixed", ()),
     ],
+    indirect=["registered_control"],
 )
 def test_preflight_hashes_actual_frozen_inputs(
     registered_control, tmp_path: Path, monkeypatch, drift
@@ -781,6 +799,40 @@ def test_preflight_hashes_actual_frozen_inputs(
     history, history_sha = write(tmp_path / "history", _HISTORY)
     rules, rules_sha = write(tmp_path / "responses", {"control": "response rules"})
     recipe = _native_recipe(source)
+    if drift == "prefix-route":
+        # Run the real worker on the excluded control, leaving the later record statically excluded.
+        first = replace(source, record_id="first-rejected-control")
+        release = replace(release, records=(first, source))
+        recipe_key = protocol._recipe_keys
+        monkeypatch.setattr(
+            protocol,
+            "_recipe_keys",
+            lambda planned, *args: (
+                frozenset({("lineage", first.record_id)})
+                if planned["record_id"] == first.record_id
+                else recipe_key(planned, *args)
+            ),
+        )
+        monkeypatch.setenv("STAGE4_EXCLUDED_CONTROL_REGISTRY", str(pickup.REGISTRY))
+        monkeypatch.setattr(preflight, "_native_attempt", _excluded_control_worker)
+        rejecting_recipe = _native_recipe(first, reject_prefix=True)
+        seed = protocol.SEEDS[0]
+        config = preflight._config(release.pack_id, first, rejecting_recipe, seed)
+        _, _, proof = matched.native.admit_seed(
+            config,
+            rejecting_recipe["row"],
+            rejecting_recipe["game"],
+            matched.CAPS,
+            seed,
+            rejecting_recipe["config_sha256"][seed],
+            on_origin=lambda _: pytest.fail("Rejected control reached an origin"),
+            strict_errors=True,
+        )
+        assert proof["reason"] == "prefix_submission_rejected", proof
+        diagnostics = proof["diagnostics"]
+        for key in ("stage", "rejection_status", "rejection_kind", "rejection_code"):
+            assert diagnostics[key] == _PREFIX_REJECTION[key], proof
+        assert diagnostics["failing_request"]["actor_id"] == matched.native.bench.B
     if drift == "config":
         recipe["config_sha256"][protocol.SEEDS[1]] = "1" * 64
     if drift == "probe-cap":
@@ -795,10 +847,14 @@ def test_preflight_hashes_actual_frozen_inputs(
             preflight, "_run_seed", lambda *args: pytest.fail("Seed worker launched")
         )
     recipe_path, recipe_sha = write(recipe_dir / f"{source.record_id}.json", recipe)
+    planned = [{**_recipe(source), "recipe_sha256": recipe_sha}]
+    if drift == "prefix-route":
+        _, rejected_sha = write(recipe_dir / f"{first.record_id}.json", rejecting_recipe)
+        planned.insert(0, {**_recipe(first), "recipe_sha256": rejected_sha})
     plan, plan_sha = write(
         tmp_path / "plan",
         {
-            **_plan(release, [{**_recipe(source), "recipe_sha256": recipe_sha}]),
+            **_plan(release, planned),
             "challenger_sha256": challenger_sha,
             "historical_sha256": history_sha,
         },
@@ -844,6 +900,25 @@ def test_preflight_hashes_actual_frozen_inputs(
         assert all(
             attempt["reason"] == "static_overlap" for attempt in receipt["records"][0]["attempts"]
         )
+    elif drift == "prefix-route":
+        receipt, lock = run()
+        assert lock["status"] == "intake_shortfall"
+        assert lock["canonical_receipt_sha256"] == _digest(receipt)
+        assert lock["quarantined"] == [source.record_id]
+        rejected, later = receipt["records"]
+        assert rejected["record_id"] == first.record_id
+        assert rejected["attempts"] == [
+            {
+                "seed": seed,
+                "status": "ineligible",
+                "origin": None,
+                "reason": "native_path_rejected",
+                "commitments": None,
+            }
+            for seed in protocol.SEEDS
+        ]
+        assert later["record_id"] == source.record_id
+        assert [attempt["reason"] for attempt in later["attempts"]] == ["static_overlap"] * 2
     elif drift in {"probe-cap", "tactical", "other-fixed"}:
         message = (
             "Frozen Screen probe cap must be one or two"
@@ -866,6 +941,15 @@ def test_preflight_hashes_actual_frozen_inputs(
     assert not list(private.iterdir())
 
 
+_PREFIX_REJECTION = {
+    "stage": "prefix",
+    "rejection_status": "invalid",
+    "failing_request": {"decision_type": "submit_movement_proposal"},
+    "rejection_kind": "movement_proposal_invalid",
+    "rejection_code": "enemy_engagement_range_end_forbidden",
+}
+
+
 @pytest.mark.parametrize(
     ("reason", "diagnostics", "expected"),
     [
@@ -874,15 +958,30 @@ def test_preflight_hashes_actual_frozen_inputs(
         ("screen_filter_empty", {}, "screen_filter_empty"),
         (
             "prefix_submission_rejected",
-            {"rejection_kind": "movement_proposal_invalid", "rejection_code": "terrain_collision"},
+            {**_PREFIX_REJECTION, "rejection_code": "terrain_collision"},
             "native_path_rejected",
         ),
         (
             "prefix_submission_rejected",
-            {"rejection_kind": "movement_proposal_invalid", "rejection_code": "group_mismatch"},
+            {**_PREFIX_REJECTION, "rejection_code": "group_mismatch"},
             None,
         ),
-        ("immediate_submission_rejected", {}, None),
+        ("prefix_submission_rejected", _PREFIX_REJECTION, "native_path_rejected"),
+        ("prefix_submission_rejected", {**_PREFIX_REJECTION, "rejection_code": "unknown"}, None),
+        ("prefix_submission_rejected", {**_PREFIX_REJECTION, "rejection_status": "blocked"}, None),
+        ("prefix_submission_rejected", {**_PREFIX_REJECTION, "stage": "immediate"}, None),
+        (
+            "prefix_submission_rejected",
+            {**_PREFIX_REJECTION, "failing_request": {"decision_type": "select_movement_unit"}},
+            None,
+        ),
+        (
+            "prefix_submission_rejected",
+            {**_PREFIX_REJECTION, "rejection_kind": "stale_decision"},
+            None,
+        ),
+        ("immediate_submission_rejected", _PREFIX_REJECTION, None),
+        ("prefix_advance_failed", _PREFIX_REJECTION, None),
         ("GameLifecycleError", {}, None),
     ],
 )
@@ -902,14 +1001,20 @@ def test_native_dispositions_allow_only_ordinary_reason_codes(
 
 
 @pytest.mark.parametrize(
-    ("direction", "reason", "expected_probes"),
+    ("direction", "violation", "reason", "expected_probes"),
     [
-        ([1, 0], "native_path_rejected", ["a-first", "b-second"]),
-        ([-1, 0], "screen_filter_empty", []),
+        ([1, 0], "terrain_collision", "native_path_rejected", ["a-first", "b-second"]),
+        ([-1, 0], "terrain_collision", "screen_filter_empty", []),
+        (
+            [1, 0],
+            "enemy_engagement_range_end_forbidden",
+            "unexpected_screen_probe_rejection",
+            ["a-first"],
+        ),
     ],
 )
 def test_generated_screen_probes_only_the_bounded_filtered_paths(
-    monkeypatch, direction, reason, expected_probes
+    monkeypatch, direction, violation, reason, expected_probes
 ) -> None:
     native = matched.native
     moves = {
@@ -930,7 +1035,7 @@ def test_generated_screen_probes_only_the_bounded_filtered_paths(
     def trial(session, context, raw, key):
         assert raw is moves
         probes.append(key)
-        return None if key == "c-legal-third" else "terrain_collision"
+        return None if key == "c-legal-third" else violation
 
     monkeypatch.setattr(native.bench, "raw_moves", lambda context: moves)
     monkeypatch.setattr(native.bench, "trial", trial)
