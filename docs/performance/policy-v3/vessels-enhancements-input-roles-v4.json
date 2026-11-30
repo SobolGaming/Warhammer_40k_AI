@@ -10,6 +10,7 @@
     "tests/code_quality/test_registered_source_scopes.py": "This independently checks historical input identity and the current role selection.",
     "tests/daemons_native_source_preservation.py": "This independently authenticates prior historical source bytes through the Vessels addition.",
     "tests/factions/world_eaters/unit/test_vessels_enhancements.py": "The focused gameplay observations run independently of the timed contract testcase.",
+    "tools/generate_faction_content_scaffold.py": "This development-only scaffold registry verifies contribution identity outside the measured external contract workload.",
     "tools/performance_tool_inputs_v4.py": "The registry validates the paired Git and working inventories before measurement.",
     "tools/source_scope_provenance.py": "Source history independently verifies exact comparison and role records."
   },

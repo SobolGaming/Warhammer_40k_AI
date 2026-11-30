@@ -144,8 +144,8 @@ _SCOPES = (
     ReviewedScope(
         VESSELS_ENHANCEMENTS_BASE,
         VESSELS_ENHANCEMENTS_SPEC_PATH,
-        "aa2053637e361ca15fd99f8a314df8fd6d18257802929020785605973af1e80a",
-        "e27ad0159ca107562e815805724bbc1d7b7a34c62d291e3036cb3ffb3637b099",
+        "589d84d2e2daf78c9bf3303175df1beb910e8af17fbc0716e32ff9996e237efd",
+        "126f4a899ab5445e340b530786570f9aa468a3064c9f6335cc703babee7e408f",
         VESSELS_ENHANCEMENTS_REPORT_PATH,
         frozenset(
             {
@@ -196,6 +196,7 @@ _SCOPES = (
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
                 "tests/factions/world_eaters/unit/test_vessels_enhancements.py",
+                "tools/generate_faction_content_scaffold.py",
                 "tools/performance_tool_inputs_v4.py",
                 "tools/source_scope_provenance.py",
             }

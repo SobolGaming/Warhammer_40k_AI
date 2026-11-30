@@ -302,11 +302,11 @@
       }
     },
     "docs/performance/policy-v3/vessels-enhancements-input-roles-v4.json": {
-      "after_sha256": "aa2053637e361ca15fd99f8a314df8fd6d18257802929020785605973af1e80a",
+      "after_sha256": "589d84d2e2daf78c9bf3303175df1beb910e8af17fbc0716e32ff9996e237efd",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "aa2053637e361ca15fd99f8a314df8fd6d18257802929020785605973af1e80a",
+          "after": "589d84d2e2daf78c9bf3303175df1beb910e8af17fbc0716e32ff9996e237efd",
           "before": null
         }
       }
@@ -784,11 +784,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "380a5420f226f79c38b190636526979841c274bd29328241315ac6923d383bd6",
+      "after_sha256": "02f63b3cfad70df66498197c4b355fe51609d0ffc9c34c0b18fd45ecdd4e6a29",
       "before_sha256": "6c02aed02a85ee900ab021d0201d9e7cda8613519ba665f5c784b016cf8ccc8c",
       "owners": {
         "@module": {
-          "after": "8c4ab3f1cd4ae0226883efecff7d27ddfa5ee8d79c26b204854b3d9239c3c56e",
+          "after": "2237e7e995ed083eeff48581fde86c9b758acdc7247c621a16702a6f4f76b015",
           "before": "d7cf8c65a2001cc72880f0e751368f4ddd8c989b863bd08badce9ca212d7c9e2"
         }
       }
