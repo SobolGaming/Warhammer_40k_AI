@@ -1,4 +1,9 @@
 {
   "schema": "stage4-pickup-layout-registry-v2",
-  "releases": []
+  "releases": [
+    {
+      "release_id": "fractured-fronts-2026-11-30-v2",
+      "sha256": "de2e62eaab0de58933bed5ab262b34653139d81c5a121a96fd55ceb3354906ee"
+    }
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "schema": "finite-stage4-fractured-fronts-runtime-v1",
+  "base": "a82b1485ad273587c7bf77da4d6240bc6d625ab6",
+  "base_manifest": {
+    "sha256": "80aa1669e2da6574c4d0cc2b8de88e03981473b38a0cc51b587fe6a93088690d",
+    "fingerprint": "0b29edeb33334128f3200e14aeebf9f8d326964b542e6a804a2886f58f4e1237"
+  },
+  "manifest": {
+    "sha256": "fb5eadb608a969fea7fecb2a634ea635fafeddf6362c71c47127e2c9fdd2ad17",
+    "fingerprint": "e7a5ca5ce4eb62ece9e112ab3f00870cfa4d5985a90f22865493f8fac0622309"
+  },
+  "sources": {
+    "warhammer40k_core/rules/stage4_pickup_layout_fractured-fronts-2026-11-30-v2.json": null,
+    "warhammer40k_core/rules/stage4_pickup_layout_registry.json": {
+      "byte_length": 69,
+      "path": "warhammer40k_core/rules/stage4_pickup_layout_registry.json",
+      "sha256": "56fc89f263b8eaf2992cbec6fbc4895e88d4395d233bc2d6403de8a38b47c397"
+    }
+  },
+  "tests": {}
+}

@@ -59,6 +59,7 @@ ORDINARY_INELIGIBILITY = frozenset(
         "origin_oc_or_controller_mismatch",
         "wrong_origin_contributors",
         "issued_hold_or_screen_missing",
+        "screen_filter_empty",
         "native_path_rejected",
         "prefix_submission_cap",
         "seed_wall_cap",

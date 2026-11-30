@@ -1,8 +1,8 @@
 # Stage 4 prospective pickup-layout protocol v2
 
-Status: layout-source and intake infrastructure. The production registry starts
-empty. Board authorship, input publication, candidate preflight, cohort lock and
-scoring are separate steps.
+Status: Fractured Fronts v2 is registered for a bounded development study.
+Board authorship, input publication, candidate preflight, cohort lock and scoring
+are separate steps.
 
 The [October study](AI_IMPLEMENTATION_PLAN.md#first-prospective-movement-policy-comparison)
 keeps its registered page scope, original schema and historical receipts. This
@@ -48,6 +48,35 @@ Use the registered pack ID and pool in the normal MissionSetup constructor.
 Explicit linked-profile config validation and the replay source package digest
 bind gameplay to that exact import.
 
+### Fractured Fronts source scope
+
+OpenAI Codex authored the original Fractured Fronts pickup geometry and handed
+it off locally on 2026-11-30. Its sealed v2 release contains 20 boards and uses
+the pinned July 2026 Event Companion v1.1 import for the ordered Primary
+assignments and scoring rules. The import SHA-256 is
+'4832f73e470caa4d0906fef06af3f05f53b00a68bbfdbb3d2c639eec6e323fb0'.
+The deployment and territory polygons, objective locations
+and scenery placements come from the author. The stock terrain components
+retain their source identities. The source scope covers original pickup
+geometry and the pinned July missions. Exact event-diagram reproduction
+and exact publisher pickup Deployment-card placement fall outside that scope.
+Twelve boards use one central objective where the corresponding event diagrams
+use two. The central footprints on Lantern Verge and Ossuary Yard miss the
+board midpoint. The audit verified the directional scoring and placement
+predicates in the pinned mission source and available previews. The complete
+pickup Deployment cards were unavailable to the audit.
+
+- Registered v2 SHA-256
+  'de2e62eaab0de58933bed5ab262b34653139d81c5a121a96fd55ceb3354906ee'.
+- Sealed v1 parent SHA-256
+  'caa1cdf7db580260ebb1eddbeaee679ad97586d63f7c398395aa18b8b3181710'.
+- v2 author validation note SHA-256
+  '090304b345ae140c7dbae3f01282ebdb1e55376c92a31111ec19eed94e1de8e4'.
+
+The correction changes ten corner labels on five boards and updates the
+release-derived identifiers. Geometry, scoring assignments, placements,
+objectives and links are identical. Both seals represent one source lineage.
+
 ## Before any attempt
 
 Freeze one recipe and predetermined target per release record in source order.
@@ -87,6 +116,46 @@ objective and route ancestry. Keep all variants, side swaps, repeated seeds
 and related setups in one component. Any unresolved lineage is removed
 before committing the plan.
 
+### Freeze inputs for the native preflight
+
+Publish these exact artifacts and their digests before authorizing an attempt.
+
+- The v2 intake plan, the complete historical inventory and the challenger
+  artifact. The plan names the SHA-256 of each actual native recipe in release
+  order. Save each recipe as '<record_id>.json' in the recipe directory.
+- The fixed continuation rules covering E's follow-through and both B
+  responses, route filters, other choices and the boundary. Freeze the rules
+  as an artifact and pin its raw SHA-256. Preflight authenticates those bytes.
+- The 'stage4-pickup-preflight-freeze-v2' object with 'plan_sha256',
+  'engine_build_id', 'uv_lock_sha256', 'runner_sha256',
+  'response_rules_sha256', 'seeds', 'responses', 'horizon' and 'caps'.
+  Compute 'runner_sha256' with '_runner_digest()' from
+  'scripts.stage4_pickup_preflight'. It binds the actual runner inputs,
+  including the path generator entry and the immediate action rules.
+  The caps object supplies 'prefix_submissions_per_seed',
+  'immediate_submissions_per_fork' (2), 'wall_seconds_per_seed',
+  'continuation_submissions_per_arm' and 'wall_seconds_per_pair'.
+  Supply the reviewed freeze digest out of band with the plan, release and
+  historical digests.
+
+Each 'stage4-pickup-native-recipe-v2' object has 'record_id', 'row', 'game'
+and 'config_sha256'. The row supplies the source layout ID as 'family',
+'attacker_player_id', 'force_dispositions_a_b', 'profiles_s_e_b',
+'deployment_s_e_b', 'a1_ally', 'b1_opponent', 'target_objective_id',
+'proposed_origin', 'expected_a2_controller', 'expected_a2_contact_oc_a_b',
+'primary_mission_choices' and 'screen_filter'. Null denotes an omitted
+prefix move. Each declared Primary choice supplies 'actor_id', 'choice_kind',
+'window' and 'selected_target_ids'. Use 'start_battle' for Locate and Deny
+setup or 'command' with the exact 'battle_round' for Punishment.
+The Screen filter supplies 'direction', 'route_cosine_min' and
+'native_probe_cap', which must be one or two. It probes actor-visible
+generated Normal Move proposals in the frozen directional-filter order and
+commits the first native accept. The game object supplies 'profiles' (pairs
+of 'symbol' and 'native_sheet_profile'), 'turn_order' (A then B) and
+'fixed_secondaries' ('fixed:assassination:bring_it_down'). The config digest
+map binds each exact seed to the payload digest
+of the complete native 'GameConfig'.
+
 ## Outcome-free preflight and lock
 
 Use ordinary native setup and actor-issued choices from the same source
@@ -113,8 +182,10 @@ authenticated commitments it reached. Use only the following reason codes:
 
 - 'origin_type_ineligible', 'origin_oc_or_controller_mismatch', and
   'wrong_origin_contributors' for verified origin eligibility failures.
-- 'issued_hold_or_screen_missing' and 'native_path_rejected' for the
-  corresponding verified native choice or route failures.
+- 'issued_hold_or_screen_missing' when either native action is absent.
+  'screen_filter_empty' when zero generated proposals pass the Screen
+  filter. 'native_path_rejected' when the native engine rejects a frozen
+  prefix route or every Screen proposal tried within the frozen cap.
 - 'prefix_submission_cap' and 'seed_wall_cap' when the frozen cap is reached.
 
 A static exclusion uses 'static_overlap' and has no played history. Preserve
@@ -123,9 +194,11 @@ or replay failures, unknown failures, and malformed or unclassified rows block
 the entire lock. The verifier accepts no outcome fields.
 
 Require eight disjoint components across eight distinct unordered Force
-Disposition pairings. Held has one side with positive visible contact OC
-and control. Empty has no visible contact OC and no controller. Contested
-has positive visible contact OC from both sides. Require agreement across
+Disposition pairings. Held has positive visible contact OC and control on
+one side. E is the sole positive contributor for A-held origins, and B is
+the sole positive contributor for B-held origins. Empty has no visible
+contact OC and no controller. Contested has positive visible contact OC
+from E and B. Require agreement across
 seeds and at least two families in each category. Order by immutable record
 ID and select the lexicographically first eligible eight. Retain all
 exclusions and attempts. A native checkpoint identity reused across eligible
@@ -146,6 +219,21 @@ PYTHONPATH=src:. uv run --no-sync python -B -m scripts.stage4_pickup_protocol \
   --release-sha256 "$release_sha" --plan "$plan" --plan-sha256 "$plan_sha" \
   --historical "$historical" --historical-sha256 "$historical_sha"
 # Add --receipt "$receipt" --private-origins "$private_origins" to validate and lock.
+~~~
+
+Once the freeze has independent approval, the native entry point rehashes
+every recipe, the challenger, response rules, build and other frozen inputs
+before the first prefix. Provide an existing operator-only directory outside
+the checkout. The command emits the receipt and v2 lock decision together,
+with the freeze digest, only after their validation.
+
+~~~sh
+PYTHONPATH=src:. uv run --no-sync python -B -m scripts.stage4_pickup_preflight \
+  --release-sha256 "$release_sha" --freeze "$freeze" --freeze-sha256 "$freeze_sha" \
+  --plan "$plan" --plan-sha256 "$plan_sha" \
+  --historical "$historical" --historical-sha256 "$historical_sha" \
+  --challenger "$challenger" --response-rules "$response_rules" \
+  --recipes "$recipes" --private-origins "$private_origins"
 ~~~
 
 ## Frozen comparison

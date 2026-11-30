@@ -37310,7 +37310,8 @@
         "scripts/stage4_matched_scoring.py",
         "scripts/stage4_matched_scoring_checks.py",
         "scripts/stage4_pickup_protocol.py",
-        "scripts/stage4_pickup_layout_checks.py"
+        "scripts/stage4_pickup_layout_checks.py",
+        "scripts/stage4_pickup_preflight.py"
       ],
       "owners": [
         "*"
@@ -37322,6 +37323,7 @@
     "stage4-pickup-layout-test-admission": {
       "paths": [
         "data/source_audits/ci64_provenance_v1/stage4-pickup-layout-runtime-v1.json",
+        "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json",
         "scripts/horrifying_beauty_test_admission.py",
         "scripts/fortification_engagement_test_admission.py"
       ],
@@ -37340,7 +37342,8 @@
         "src/warhammer40k_core/engine/missions.py",
         "src/warhammer40k_core/rules/mission_pack_import.py",
         "src/warhammer40k_core/rules/stage4_pickup_layouts.py",
-        "src/warhammer40k_core/rules/stage4_pickup_layout_registry.json"
+        "src/warhammer40k_core/rules/stage4_pickup_layout_registry.json",
+        "src/warhammer40k_core/rules/stage4_pickup_layout_fractured-fronts-2026-11-30-v2.json"
       ],
       "owners": [
         "*"

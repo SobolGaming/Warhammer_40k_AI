@@ -119,6 +119,18 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
 
 
+def fractured_fronts_runtime_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name="data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json",
+        receipt_digest="f959c4d36521e4848796f482116acd223b3ff8f2aa59d4e0838fd0d63d07b309",
+        name="Stage 4 Fractured Fronts",
+        schema="finite-stage4-fractured-fronts-runtime-v1",
+        base="a82b1485ad273587c7bf77da4d6240bc6d625ab6",
+        owner=None,
+    )
+
+
 def punish_the_craven_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_craven_admission
 
@@ -134,6 +146,7 @@ def _validate_punish_the_craven_admission(root: Path) -> FightStartAdmission | N
         schema="finite-punish-the-craven-v1",
         base=CRAVEN_BASE,
         owner=CRAVEN_OWNER,
+        successor=fractured_fronts_runtime_admission(root),
     )
 
 
@@ -259,6 +272,10 @@ def _load_admission(
         ):
             raise SystemExit("Punish the Craven source tool drifted.")
         sources[CRAVEN_TOOL] = change["before"]
+        if successor is not None:
+            # The earlier pickup receipt needs the verified registry preimage
+            # across this intervening transition.
+            sources = {**successor.sources, **sources}
     fingerprint = data["base_manifest"]["fingerprint"]
     before = canonical_engine_build_manifest_text(
         {

@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0b29edeb33334128f3200e14aeebf9f8d326964b542e6a804a2886f58f4e1237",
-  "fingerprint": "0b29edeb33334128f3200e14aeebf9f8d326964b542e6a804a2886f58f4e1237",
-  "resource_count": 3341,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e7a5ca5ce4eb62ece9e112ab3f00870cfa4d5985a90f22865493f8fac0622309",
+  "fingerprint": "e7a5ca5ce4eb62ece9e112ab3f00870cfa4d5985a90f22865493f8fac0622309",
+  "resource_count": 3342,
   "resources": [
     {
       "byte_length": 113,
@@ -16540,9 +16540,14 @@
       "sha256": "2ad98d38b5fef3c12ad311c335b82a3025b0d2fff1d7f6c6fca544d8bae23a4b"
     },
     {
-      "byte_length": 69,
+      "byte_length": 1079092,
+      "path": "warhammer40k_core/rules/stage4_pickup_layout_fractured-fronts-2026-11-30-v2.json",
+      "sha256": "de2e62eaab0de58933bed5ab262b34653139d81c5a121a96fd55ceb3354906ee"
+    },
+    {
+      "byte_length": 221,
       "path": "warhammer40k_core/rules/stage4_pickup_layout_registry.json",
-      "sha256": "56fc89f263b8eaf2992cbec6fbc4895e88d4395d233bc2d6403de8a38b47c397"
+      "sha256": "87c0a26b0289607eff2e34bf26e8b1f64f2627704b4dcf31fd18d33fee4f5255"
     },
     {
       "byte_length": 11324,
