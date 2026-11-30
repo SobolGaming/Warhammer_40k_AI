@@ -140,7 +140,7 @@ def test_identity_transition_preserves_original_recipe_and_speedup_evidence(
     assert selection.OWNER in added
 
 
-def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> None:
+def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_path: Path) -> None:
     active_files = sharding.behavioral_selection(ROOT).active_files
     assert selection.OWNER in active_files
     assert selection.STAGE2_FIGHT_OWNER in active_files
@@ -1148,10 +1148,41 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort() -> No
     assert set(attack_record["viewer_sources"]) == set(attack_count.VIEWER_SOURCES)
     for name in attack_count.VIEWER_SOURCES:
         before = subprocess.check_output(["git", "show", attack_count.BASE + ":" + name], cwd=ROOT)
+        after = subprocess.check_output(["git", "show", defender.BASE + ":" + name], cwd=ROOT)
         assert attack_record["viewer_sources"][name] == {
             "before": hashlib.sha256(before).hexdigest(),
-            "after": hashlib.sha256((ROOT / name).read_bytes()).hexdigest(),
+            "after": hashlib.sha256(after).hexdigest(),
         }
+    # The historical bytes above and the live successor are separate attestations.
+    assert attack_count.ranged_attack_count_test_addition(ROOT) is not None
+    marker_receipt = "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json"
+    for name in (
+        attack_count.RECEIPT,
+        attack_count.SOURCE,
+        attack_count.OWNER,
+        *attack_count.VIEWER_SOURCES,
+        marker_receipt,
+        MANIFEST,
+    ):
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((ROOT / name).read_bytes())
+    assert attack_count.ranged_attack_count_test_addition(tmp_path) is not None
+    for name, error in (
+        (attack_count.RECEIPT, "source bytes differ"),
+        (marker_receipt, "Stage 4 viewer marker admission source receipt drifted"),
+        (
+            "src/warhammer40k_core/adapters/redaction.py",
+            "Stage 4 viewer marker runtime source drifted",
+        ),
+        (MANIFEST, "Stage 4 viewer marker runtime manifest identity drifted"),
+    ):
+        target = tmp_path / name
+        intact = target.read_bytes()
+        target.write_bytes(intact + b"\n")
+        with pytest.raises(SystemExit, match=error):
+            attack_count.ranged_attack_count_test_addition(tmp_path)
+        target.write_bytes(intact)
     assert attack_count.OWNER in active_files
     assert sum(attack_count.OWNER in group for group in groups) == 1
     assert attack_record["added_cases"] == [

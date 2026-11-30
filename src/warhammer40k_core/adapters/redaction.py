@@ -914,17 +914,19 @@ def _viewer_safe_primary_mission_boundary_checkpoint_payload(
 ) -> JsonValue:
     if type(checkpoint) is not PrimaryMissionBoundaryCheckpoint:
         raise GameLifecycleError("Checkpoint redaction requires a typed checkpoint.")
-    if viewer.policy.omniscient:
-        return checkpoint.to_payload()
-    if not viewer.owns_player(checkpoint.player_id):
+    if not (viewer.policy.omniscient or viewer.owns_player(checkpoint.player_id)):
         raise GameLifecycleError(
             "Primary mission boundary checkpoint viewer does not own the checkpoint."
         )
     public_payload = checkpoint.to_payload()
-    public_payload.pop("active_secondary_mission_card_jsons", None)
-    public_payload.pop("completed_mission_action_state_jsons", None)
-    public_payload.pop("primary_unit_destruction_state_jsons", None)
-    public_payload.pop("starting_strength_record_jsons", None)
+    # The checkpoint holds opaque marker authority, including source references.
+    # Public markers are projected separately as structured mission progress.
+    public_payload["active_primary_marker_jsons"] = []
+    if not viewer.policy.omniscient:
+        public_payload.pop("active_secondary_mission_card_jsons", None)
+        public_payload.pop("completed_mission_action_state_jsons", None)
+        public_payload.pop("primary_unit_destruction_state_jsons", None)
+        public_payload.pop("starting_strength_record_jsons", None)
     public_payload.pop("checkpoint_id")
     public_payload.pop("checkpoint_hash")
     digest = canonical_payload_sha256(public_payload)
