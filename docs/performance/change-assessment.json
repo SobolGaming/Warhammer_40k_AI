@@ -2,7 +2,7 @@
   "policy": "rules-engine-performance-v3",
   "base": "a82b1485ad273587c7bf77da4d6240bc6d625ab6",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e7a5ca5ce4eb62ece9e112ab3f00870cfa4d5985a90f22865493f8fac0622309",
-  "operation_map_sha256": "9153a969d5bb92f2aa874be023881778b3f2b998ab66dbe971f17bee568faf61",
+  "operation_map_sha256": "e765b8af6e717294aed51bcbcc37e3d94e314e086f7c05b2ba4d48b3bed57829",
   "changes": {
     "contracts/examples/persistence/session-persistence.json": {
       "before_sha256": "76ba0afb3316b84130529a6181b434e180075a4d5ca82bc1706d83446a203561",
@@ -84,6 +84,16 @@
         }
       }
     },
+    "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-mission-pack-test-v1.json": {
+      "before_sha256": null,
+      "after_sha256": "8c5f3deb06cd6fda35764a549f7d9c6f6bc3bd390eca415f3fe9562b74f1b060",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "8c5f3deb06cd6fda35764a549f7d9c6f6bc3bd390eca415f3fe9562b74f1b060"
+        }
+      }
+    },
     "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json": {
       "before_sha256": null,
       "after_sha256": "f959c4d36521e4848796f482116acd223b3ff8f2aa59d4e0838fd0d63d07b309",
@@ -96,11 +106,11 @@
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "54a8e81d04ae802af41de1437183be87c97863920dd63c0eab1ff3c804fc7441",
-      "after_sha256": "ad4aafb1b710ac29a3cb189c4cb039e3907ff8ce0d493af711e6c1e65cec7344",
+      "after_sha256": "eb35be311169b5dfbb1ece5aa6e35e2251093a9b815940ecdfaead19e3817d30",
       "owners": {
         "@document": {
           "before": "54a8e81d04ae802af41de1437183be87c97863920dd63c0eab1ff3c804fc7441",
-          "after": "ad4aafb1b710ac29a3cb189c4cb039e3907ff8ce0d493af711e6c1e65cec7344"
+          "after": "eb35be311169b5dfbb1ece5aa6e35e2251093a9b815940ecdfaead19e3817d30"
         }
       }
     },
@@ -111,6 +121,20 @@
         "@document": {
           "before": "a480ccddcd540d1980fd10a59b9c14b7dfbdc7bd6416b6860d56b08b7de63e4b",
           "after": "14c89c99122f1eddc88cee38859f392d0cef82498404e5d85de4c6158207f8ba"
+        }
+      }
+    },
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "before_sha256": "2d3073cefc39317c9d102505084bb7bba6281e345106996cacd6ac46d7ec9d96",
+      "after_sha256": "648536e1787394653d336070b341fa2797baf51bb5ed5ddf81df08a7eeb7757c",
+      "owners": {
+        "_fractured_fronts_mission_pack_test_successor": {
+          "before": null,
+          "after": "9eeb9a1abe9dba9b00227f65302604c3029fbd3e0113dc8552fc57cb5fe6eaa6"
+        },
+        "exact_movement_test_transition": {
+          "before": "4d14ca31f8d4d8749e40938fb87a88d369bd507a2ad03c9f7586b4d8f161ea9c",
+          "after": "7ee798a7df3a368c1084f040ddc20b937e085d10f617ad868b28bdd526474228"
         }
       }
     },
@@ -351,6 +375,16 @@
           "after": "87c0a26b0289607eff2e34bf26e8b1f64f2627704b4dcf31fd18d33fee4f5255"
         }
       }
+    },
+    "tests/infrastructure/missions/unit/test_mission_pack.py": {
+      "before_sha256": "adfe31cbe36c2a657466861485e207a45518fb7ff72228b7a068bdac560bf1a2",
+      "after_sha256": "fdd111a0a78fe3cb1fc7975f9e89c8b737775f74cb079973bd555cf84d9b6f84",
+      "owners": {
+        "test_supported_mission_pack_builders_cache_only_immutable_definition_graphs": {
+          "before": "69933bd6b0eb5d92230c3c1221ccb34d92861eb3fefc9698da25117cff412449",
+          "after": "0a6668f01a066a2007b514425ec49fb472300c409c533d19c24cee127fbb74db"
+        }
+      }
     }
   },
   "rows": {
@@ -450,6 +484,16 @@
       "source_obligation": "Publish the exact runtime identity used for setup, session persistence and replay.",
       "unchanged_work": "The underlying contract schemas, prior layout packages and established example drivers retain their behavior."
     },
+    "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-mission-pack-test-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-pickup-layout-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the corrected inventory assertion to its historical preimage and the registered release.",
+      "source_obligation": "Record the existing test member mode, byte length, Git blob ID and SHA-256 before and after the correction.",
+      "unchanged_work": "The receipt keeps the same active test file, test node, and runtime manifest for this release."
+    },
     "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json": {
       "category": "rule_semantics",
       "operations": [
@@ -478,6 +522,34 @@
       "rationale": "Documents the sealed author source, bounded freeze inputs and the specific operation owners for the local tooling.",
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "bounded-charge-flight-wall-proof",
+        "cavalcade-authority-admission",
+        "close-quarters-test-admission",
+        "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
+        "phase-end-healing-test-admission",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "stage2-strict-replay-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Admit exactly one mission-pack assertion update in the existing active behavioral selection.",
+      "source_obligation": "Verify the retired cutover byte record, the registered Fractured Fronts receipt and the exact replacement test bytes.",
+      "unchanged_work": "The selected node, the measured dispatch profile, and the prior admission checks remain in force."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "measured_workload",
@@ -574,6 +646,16 @@
       "rationale": "Registers the sealed 20-board Fractured Fronts v2 data through the existing pickup mission loader.",
       "source_obligation": "Bind original pickup layouts and exact directional mission source to the immutable release digest.",
       "unchanged_work": "The existing setup, terrain, replay and scoring implementations are reused. First pickup lookup materializes the registered pack."
+    },
+    "tests/infrastructure/missions/unit/test_mission_pack.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-infrastructure-missions-unit-test_mission_pack.py"
+      ],
+      "selected_families": [],
+      "rationale": "Assert the exact registered pack inventory while keeping default order, lookup identity and historical rejection checks.",
+      "source_obligation": "The registered release inventory adds Fractured Fronts v2 after the Chapter Approved and July Event Companion packs.",
+      "unchanged_work": "The existing test owner and callable identity remain, and all production mission builders and dispatch inputs retain their implementation."
     }
   },
   "milestone": "ordinary",

@@ -105,15 +105,22 @@ from tests.shared.category_migration.phase11a_mission_pack import (
 def test_supported_mission_pack_builders_cache_only_immutable_definition_graphs() -> None:
     chapter_pack = chapter_approved_2026_27_mission_pack()
     event_pack = warhammer_event_companion_2026_07_mission_pack()
+    pickup_pack = mission_pack_for_id("stage4-pickup-layout:fractured-fronts-2026-11-30-v2")
     inventory = supported_mission_packs()
 
     assert chapter_approved_2026_27_mission_pack() is chapter_pack
     assert warhammer_event_companion_2026_07_mission_pack() is event_pack
-    assert inventory == (chapter_pack, event_pack)
+    assert inventory == (chapter_pack, event_pack, pickup_pack)
     assert inventory[0] is chapter_pack
     assert inventory[1] is event_pack
+    assert inventory[2] is pickup_pack
+    assert pickup_pack.is_pickup_layout_pack
     assert mission_pack_for_id(chapter_pack.mission_pack_id) is chapter_pack
     assert mission_pack_for_id(event_pack.mission_pack_id) is event_pack
+
+    for unsupported in ("stage4-pickup-layout:fractured-fronts-2026-11-30-v1", "unsupported-pack"):
+        with pytest.raises(GameLifecycleError, match="Unsupported mission pack"):
+            mission_pack_for_id(unsupported)
 
     with pytest.raises(FrozenInstanceError):
         type(event_pack).__setattr__(event_pack, "name", "mutated")

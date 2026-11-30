@@ -2956,7 +2956,57 @@ def exact_movement_test_transition(
         updated[TERRAIN_COVER_OWNER] = cover[0]["test"]["after"]
     if ellipse is not None and (cover is None or shalaxi is None):
         raise SystemExit("Congruent ellipse LOS tests require both exact predecessors.")
+    pickup_tests, pickup_raw = _fractured_fronts_mission_pack_test_successor(
+        root, retained_cutover_sha256
+    )
+    if pickup_tests:
+        if fortification is None or pickup_tests.keys() & (
+            updated.keys() | added.keys() | additions.keys()
+        ):
+            raise SystemExit("Fractured Fronts mission-pack test lacks its exact predecessor.")
+        updated.update(pickup_tests)
+        raw += b"\0" + pickup_raw
     return updated, {**added, **additions}, retained_raw + b"\0" + raw
+
+
+def _fractured_fronts_mission_pack_test_successor(
+    root: Path, retained_cutover_sha256: str
+) -> tuple[TestSuccessors, bytes]:
+    from scripts.build_test_shards import CUTOVER_PATH
+
+    receipt = (
+        "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-mission-pack-test-v1.json"
+    )
+    _selection_no_links(root, root / receipt)
+    if not (root / receipt).exists():
+        return {}, b""
+    raw = _checked_bytes(
+        root, receipt, "8c5f3deb06cd6fda35764a549f7d9c6f6bc3bd390eca415f3fe9562b74f1b060"
+    )
+    record = json.loads(raw, object_pairs_hook=_selection_object)
+    owner = "tests/infrastructure/missions/unit/test_mission_pack.py"
+    if (
+        record.keys() != {"schema", "base", "runtime_receipt_sha256", "tests"}
+        or record["schema"] != "finite-stage4-fractured-fronts-mission-pack-test-v1"
+        or record["base"] != "a82b1485ad273587c7bf77da4d6240bc6d625ab6"
+        or record["tests"].keys() != {owner}
+    ):
+        raise SystemExit("Fractured Fronts mission-pack test receipt inventory drifted.")
+    _checked_bytes(
+        root,
+        "data/source_audits/ci64_provenance_v1/stage4-fractured-fronts-runtime-v1.json",
+        record["runtime_receipt_sha256"],
+    )
+    retained = _checked_bytes(root, CUTOVER_PATH, retained_cutover_sha256)
+    before = json.loads(retained, object_pairs_hook=_selection_object)["active_files"][owner]
+    change = record["tests"][owner]
+    if (
+        change.keys() != {"before", "after"}
+        or change["before"] != before
+        or change["after"] == before
+    ):
+        raise SystemExit("Fractured Fronts mission-pack test cutover preimage differs.")
+    return _selection_members({owner: change["after"]}, root), raw
 
 
 def _round4_malice_bearer_successor(

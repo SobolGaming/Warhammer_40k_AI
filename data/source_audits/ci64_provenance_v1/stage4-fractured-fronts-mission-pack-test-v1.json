@@ -1,0 +1,21 @@
+{
+  "schema": "finite-stage4-fractured-fronts-mission-pack-test-v1",
+  "base": "a82b1485ad273587c7bf77da4d6240bc6d625ab6",
+  "runtime_receipt_sha256": "f959c4d36521e4848796f482116acd223b3ff8f2aa59d4e0838fd0d63d07b309",
+  "tests": {
+    "tests/infrastructure/missions/unit/test_mission_pack.py": {
+      "before": {
+        "blob_sha1": "f177a26ce2bbbb6d6474316d9eed32655e0a1a63",
+        "bytes": 42162,
+        "mode": "100644",
+        "sha256": "adfe31cbe36c2a657466861485e207a45518fb7ff72228b7a068bdac560bf1a2"
+      },
+      "after": {
+        "blob_sha1": "07f79e90d6852aa03018d1e6ca226eb0b286644c",
+        "bytes": 42587,
+        "mode": "100644",
+        "sha256": "fdd111a0a78fe3cb1fc7975f9e89c8b737775f74cb079973bd555cf84d9b6f84"
+      }
+    }
+  }
+}
