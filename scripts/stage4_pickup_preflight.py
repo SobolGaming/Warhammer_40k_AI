@@ -21,6 +21,7 @@ from warhammer40k_core.build_identity import current_engine_build_id
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.missions import mission_pack_for_id
+from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.rules.stage4_pickup_layouts import (
     PickupLayout,
     PickupLayoutRelease,
@@ -246,10 +247,15 @@ def _disposition(proof: Row) -> Disposition:
     require(proof["status"] == "ineligible", "Unknown native admission status.")
     reason = proof["reason"]
     diagnostics = proof["diagnostics"]
+    failing_request = diagnostics.get("failing_request")
     if (
         reason == "prefix_submission_rejected"
+        and diagnostics.get("stage") == "prefix"
+        and diagnostics.get("rejection_status") == LifecycleStatusKind.INVALID.value
+        and isinstance(failing_request, dict)
+        and failing_request.get("decision_type") == native.CHILD
         and diagnostics.get("rejection_kind") == "movement_proposal_invalid"
-        and diagnostics.get("rejection_code") in native.ORDINARY_PATH_REJECTIONS
+        and diagnostics.get("rejection_code") in native.PREFIX_PATH_REJECTIONS
     ):
         reason = "native_path_rejected"
     require(
