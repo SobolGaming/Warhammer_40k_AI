@@ -89,7 +89,7 @@ Provisional native execution covers selected v995 loadouts. Partial means some c
 
 | Group | All listed clauses consumed | Provisional native execution | Partial | Missing |
 | --- | --- | --- | --- | --- |
-| World Eaters | None | Angron<br>Chaos Rhino<br>Eightbound<br>Exalted Eightbound<br>Forgefiend<br>Goremongers<br>Jakhals<br>Khorne Berzerkers<br>Khârn The Betrayer<br>Lord Invocatus<br>Slaughterbound | Chaos Predator Annihilator<br>Chaos Spawn<br>Daemon Prince of Khorne<br>Defiler<br>Maulerfiend | Chaos Land Raider<br>Chaos Predator Destructor<br>Chaos Terminators<br>Daemon Prince of Khorne with Wings<br>Helbrute<br>Heldrake<br>Khorne Lord of Skulls<br>Lord on Juggernaut<br>Master of Executions |
+| World Eaters | None | Angron<br>Chaos Rhino<br>Eightbound<br>Exalted Eightbound<br>Forgefiend<br>Goremongers<br>Jakhals<br>Khorne Berzerkers<br>Khârn The Betrayer<br>Lord Invocatus<br>Slaughterbound | Chaos Predator Annihilator<br>Chaos Spawn<br>Daemon Prince of Khorne<br>Defiler<br>Master of Executions<br>Maulerfiend | Chaos Land Raider<br>Chaos Predator Destructor<br>Chaos Terminators<br>Daemon Prince of Khorne with Wings<br>Helbrute<br>Heldrake<br>Khorne Lord of Skulls<br>Lord on Juggernaut |
 | Khorne daemons | None | None | Bloodcrushers<br>Bloodletters<br>Flesh Hounds<br>Skarbrand | Bloodthirster |
 
 ## Detachment Rule Support
@@ -147,7 +147,7 @@ The source basis column records the July treatment. The native cases use the sel
 | Khârn The Betrayer | Unchanged predecessor | Provisional native execution | Legendary Killer mandatory melee rerolls, The Betrayer at Charge end and Berzerker Frenzy's first-destruction return. | Failed return and repeat-destruction controls remain open for the exact roster. | Admitted for the v995 loadout with development geometry. |
 | Lord Invocatus | Unchanged predecessor | Provisional native execution | Fire Riders grants the led formation Deep Strike and movement transit. Bloody Stampede uses Invocatus as the source. | Evidence covers the submitted Berzerker formation. | Admitted for the v995 loadout with development geometry. |
 | Lord on Juggernaut | Unchanged predecessor | Missing | None | Aggressive Advance (execution unverified)<br>Crush All Who Stand Before Us (execution unverified) | No exact World Eaters catalog component evidence. |
-| Master of Executions | Unchanged predecessor | Missing | None | Forwards, for Blood! (execution unverified)<br>A Worthy Skull (execution unverified) | No exact World Eaters catalog component evidence. |
+| Master of Executions | Unchanged predecessor | Partial | A Worthy Skull (shared melee Hit and Wound rerolls against CHARACTER units) | Forwards, for Blood! (execution unverified)<br>A Worthy Skull (1 CP effect unverified) | No exact World Eaters catalog component evidence. |
 | Maulerfiend | Rules update | Partial | The Scent of Blood<br>Savage Exaltation<br>Deadly Demise<br>Blessings of Khorne | Full source and interaction review remains open. | Structured; interaction gaps. Outside the v995 catalog. |
 | Slaughterbound | Rules update | Provisional native execution | Lord of the Eightbound, Rage Eternal and Possessed Lord. | The submitted attached unit has Deep Strike and is ineligible for a Scout move. | Admitted for the v995 loadout with development geometry. |
 

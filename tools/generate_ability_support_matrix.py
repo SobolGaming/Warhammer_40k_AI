@@ -3615,16 +3615,31 @@ def _world_eaters_datasheet_tables(
             for member in members
             if member.execution_status is SemanticExecutionStatus.ENGINE_CONSUMED
         )
-        gaps = [
-            member.rule_name
-            + (
-                " (compiled IR, execution unverified)"
+        gaps: list[str] = []
+        for member in members:
+            if member.execution_status is SemanticExecutionStatus.ENGINE_CONSUMED:
+                continue
+            # The audit rolls up whole abilities and collects consumers even from
+            # unsupported clauses. Match the reviewed text and both reroll consumers
+            # before crediting the independently consumed A Worthy Skull clause.
+            if (
+                member.rule_id == "000002626:4"
+                and member.normalized_text_hash
+                == "985dceea0b6bb8a6563e73e0abf86bacaa702cdadeef2ec79245d7ff8538f9b2"
+                and member.runtime_consumer_ids
+                == ("catalog-ir:hit-roll-reroll", "catalog-ir:wound-roll-reroll")
+            ):
+                supported[
+                    "A Worthy Skull (shared melee Hit and Wound rerolls against CHARACTER units)"
+                ] = None
+                gaps.append("A Worthy Skull (1 CP effect unverified)")
+                continue
+            qualifier = (
+                "compiled IR, execution unverified"
                 if member.execution_status is SemanticExecutionStatus.GENERIC_IR_EXECUTABLE
-                else " (execution unverified)"
+                else "execution unverified"
             )
-            for member in members
-            if member.execution_status is not SemanticExecutionStatus.ENGINE_CONSUMED
-        ]
+            gaps.append(f"{member.rule_name} ({qualifier})")
         component = component_by_id.get(datasheet_id)
         if component is not None:
             for coverage_id in component.ability_coverage_row_ids:
@@ -3641,7 +3656,7 @@ def _world_eaters_datasheet_tables(
             evidence, gap = v995_datasheets[datasheet_id]
             catalog = "Admitted for the v995 loadout with development geometry."
         else:
-            status = "Partial" if supported or component is not None else "Missing"
+            status = "Partial" if supported else "Missing"
             evidence = _markdown_line_list(supported)
             gap = (
                 _markdown_line_list(gaps)

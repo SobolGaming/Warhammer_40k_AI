@@ -6,21 +6,21 @@
   "changes": {
     "ci/quality_shards/all.txt": {
       "before_sha256": "192b11d1ff5b2402dcd4d7342c1fdc80a447b0ed8ac1e0e01c13d1290adb6818",
-      "after_sha256": "cee1462a3a0fe73e7ce5c253fdca233eb4950b242f725ec83ba1dec6cee63781",
+      "after_sha256": "e7cc1b9123f569c8fbfdd473073f9c9b13f40dfb21114808c680917f9e4f5432",
       "owners": {
         "@document": {
           "before": "192b11d1ff5b2402dcd4d7342c1fdc80a447b0ed8ac1e0e01c13d1290adb6818",
-          "after": "cee1462a3a0fe73e7ce5c253fdca233eb4950b242f725ec83ba1dec6cee63781"
+          "after": "e7cc1b9123f569c8fbfdd473073f9c9b13f40dfb21114808c680917f9e4f5432"
         }
       }
     },
     "ci/quality_shards/shard-1.txt": {
       "before_sha256": "a48598d3a54f4e4c406b67e96fead64f467425314cd2e22ec29883aaa0f550f4",
-      "after_sha256": "18a25b3f732e76261b8dc5320c1ba5605f84cc062987f608ef7a7a129b0d6b7a",
+      "after_sha256": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64",
       "owners": {
         "@document": {
           "before": "a48598d3a54f4e4c406b67e96fead64f467425314cd2e22ec29883aaa0f550f4",
-          "after": "18a25b3f732e76261b8dc5320c1ba5605f84cc062987f608ef7a7a129b0d6b7a"
+          "after": "92759435f2e09233872b94e8c79b703ef71e325adb8d992062c5485dda533d64"
         }
       }
     },
@@ -36,11 +36,11 @@
     },
     "docs/factions/world-eaters.md": {
       "before_sha256": "e20d7a212a2c106d687bba8bfd3345fc79fb8b729713d82f9fce4540ade64726",
-      "after_sha256": "917b2fad6c1610277eff7d93f4e7383a1b1e749a7a7a82948d5c25d552164556",
+      "after_sha256": "cf233619a0f3aa554ccdc044d1b0000951c54fcdf2133df53bfb34b50c8db33c",
       "owners": {
         "@document": {
           "before": "e20d7a212a2c106d687bba8bfd3345fc79fb8b729713d82f9fce4540ade64726",
-          "after": "917b2fad6c1610277eff7d93f4e7383a1b1e749a7a7a82948d5c25d552164556"
+          "after": "cf233619a0f3aa554ccdc044d1b0000951c54fcdf2133df53bfb34b50c8db33c"
         }
       }
     },
@@ -56,11 +56,11 @@
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "before_sha256": "8f5220578d2392e5fdc2e445d530108ec85910ff755107ebefe46de5a1a3aeb4",
-      "after_sha256": "d74bcdf278790e267a11a4462a48aaba2a104da29a90d09587d678f2f9622022",
+      "after_sha256": "7edc6b50844eccb3e0ba2149ba270c7965c6e0e43c974784d34451b07dfe8541",
       "owners": {
         "@module": {
           "before": "65d7ba04fc7dd3250ed0836c503ce980d6e5bf9e9aa71562f21a41711b5a1797",
-          "after": "0cfb4da15cab99cfe2185bbf20cf0614d796fd14e9fb2550f6932d331e07a9c0"
+          "after": "8c20b1fa92e2440c7b128d603b776c3789c54d88428abb2fce1b4cda9573f179"
         },
         "_item_names": {
           "before": null,
@@ -74,23 +74,31 @@
           "before": "a928dfd8dd588d1652bb67231b2a3117c67153b7d36256ecc97920332f9bef4d",
           "after": "7813bab960a40788837b7c2fd71a56f1d66ca6adb40a3d065096647c25b02785"
         },
+        "test_world_eaters_document_credits_only_consumed_split_clauses": {
+          "before": null,
+          "after": "0de940cf05820391c447e6701db7ea3fd253c4b1688eac86e04daa2516fbdfb9"
+        },
+        "test_world_eaters_document_keeps_catalog_only_datasheets_missing": {
+          "before": null,
+          "after": "7c923fc3bcce19c13af69a4bf3282ae3cbca9d434d1963fa5f000df2a6f4d473"
+        },
         "test_world_eaters_document_rejects_missing_stratagem_references": {
           "before": null,
           "after": "5dd377b200bea7edc9dcaad291dd4044c7920bb9c931ae6ad69ce06b7b713cb9"
         },
         "test_world_eaters_document_uses_supplied_component_evidence": {
           "before": "104617548093c0b39c1a3b21d206a8198f92668935c54bc018fce1e8649b1c09",
-          "after": "398bd6bedae309b5d20614302c355c0e4d3deb630175e533112f1f201a8955fd"
+          "after": "c556b0a762c7f64b6f559d07de1028b544bdfa195b47aceda3d47af18147c103"
         },
         "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
           "before": null,
-          "after": "a64728bba018c28a65dc46aa0cd661ef8dc69e789eb0542b4c78092a75645428"
+          "after": "67047645fe1c54e7a80e7b6f59c1f52b369895a478fb4c45c0f9412061286f05"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "df8229d7a38698c492497b8f7e83535b7e1ffc5eb9cefbd6be966caf9b8d7f51",
-      "after_sha256": "a2c8a442c00d24460ca7b9142fd02f62b131b6b0f0491542d2c1255973703ca8",
+      "after_sha256": "494bca93bd5882b594bb919b0c6805839899533ffb5dfb998d22e2519f09f1d0",
       "owners": {
         "_faction_support_markdown": {
           "before": "f881c5e8425b639c818b7bb5cbd6009917b7e819be5c026546046454015be31c",
@@ -98,7 +106,7 @@
         },
         "_world_eaters_datasheet_tables": {
           "before": null,
-          "after": "cd6a39ad4eb5d13eb12b2c2c6c6879cd4b36d0e4a2260f6e542ea5783a3849f3"
+          "after": "7a3781f88d113e8d5cb3c97f590eaac9ef815cdadf90d4ed66d38bc9ea3357c1"
         },
         "_world_eaters_detachment_options": {
           "before": null,
@@ -162,7 +170,7 @@
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Guards report format, full inventory, exact reference failures and the separation of shared mechanics from roster admission.",
+      "rationale": "Checks report format, inventory, exact references, split-clause execution, and catalog-only readiness.",
       "source_obligation": null,
       "unchanged_work": null
     },

@@ -1,14 +1,22 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from functools import cache
 from pathlib import Path
 
 import pytest
 from tools.canonical_json_hash import canonical_json_sha256
-from tools.cross_source_semantic_equivalence import cross_source_semantic_audit
+from tools.cross_source_semantic_equivalence import (
+    DEFAULT_SOURCE_JSON_DIR,
+    _compile_source_text,  # pyright: ignore[reportPrivateUsage]
+    _current_datasheet_ability_source_text,  # pyright: ignore[reportPrivateUsage]
+    _load_artifact,  # pyright: ignore[reportPrivateUsage]
+    cross_source_semantic_audit,
+)
 from tools.faction_pack_datasheet_review import faction_pack_datasheet_review
 from tools.generate_ability_support_matrix import (
+    DATASHEET_SUPPORT_CATALOG_ONLY,
     FACTION_SUPPORT_SECTION_TITLES,
     DatasheetSupportRow,
     _faction_support_markdown,  # pyright: ignore[reportPrivateUsage]
@@ -18,6 +26,10 @@ from tools.generate_ability_support_matrix import (
 )
 from tools.maulerfiend_cross_faction_support import maulerfiend_cross_faction_support
 
+from warhammer40k_core.engine.ability_coverage import (
+    AbilityCoverageSupportStage,
+    ability_clause_coverage_rows_for_rule_ir,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_detachments_2026_27,
@@ -121,6 +133,36 @@ def test_world_eaters_document_rejects_missing_ability_references() -> None:
         _world_eaters_report_without_local_abilities((defiler,))
 
 
+def test_world_eaters_document_keeps_catalog_only_datasheets_missing() -> None:
+    component = next(
+        row
+        for row in datasheet_support_rows()
+        if row.faction_id == "world-eaters" and row.datasheet_id == "000004207"
+    )
+    terminators = replace(
+        component,
+        datasheet_id="000002629",
+        datasheet_name="Chaos Terminators",
+        overall=DATASHEET_SUPPORT_CATALOG_ONLY,
+        ability_coverage_row_ids=(),
+    )
+    document = _world_eaters_report_without_local_abilities((terminators,))
+
+    detail = next(row for row in _table_rows(document) if row[0] == "Chaos Terminators")
+    assert detail == [
+        "Chaos Terminators",
+        "Rules update",
+        "Missing",
+        "None",
+        "Bloody Fury (compiled IR, execution unverified)",
+        "Catalog-only. Outside the v995 catalog.",
+    ]
+    snapshot = document.split("### Unit Datasheets\n", 1)[1].split("\n## ", 1)[0]
+    _, _, _, partial, missing = _table_rows(snapshot)[1]
+    assert "Chaos Terminators" in _item_names([missing])
+    assert "Chaos Terminators" not in _item_names([partial])
+
+
 def test_world_eaters_document_uses_supplied_component_evidence() -> None:
     with_evidence = _generated_faction_documents()["world-eaters.md"]
     without_evidence = _world_eaters_report_without_local_abilities(())
@@ -161,12 +203,51 @@ def test_world_eaters_document_uses_supplied_component_evidence() -> None:
         "Full source and interaction review remains open.",
         "No exact World Eaters catalog component evidence.",
     ]
+    assert with_catalog["Master of Executions"] == without_catalog["Master of Executions"]
     _, readiness, supported, gaps, catalog = with_catalog["Skarbrand"]
     assert readiness == "Partial"
     assert "Murderlust (Advance-and-Charge)" in supported
     assert "Rage Embodied (Aura) (compiled IR, execution unverified)" in gaps
     assert "Khorne Daemonkin mustering unverified" in catalog
     assert not re.search(r"\b\d{9}\b", with_evidence)
+
+
+def test_world_eaters_document_credits_only_consumed_split_clauses() -> None:
+    artifact = _load_artifact(source_json_dir=DEFAULT_SOURCE_JSON_DIR, table="Datasheets_abilities")
+    ability_ids = {"000002626:3", "000002626:4"}
+    stages: dict[str, tuple[AbilityCoverageSupportStage, ...]] = {}
+    for row in artifact.rows:
+        if row.source_row_id not in ability_ids:
+            continue
+        source_text = _current_datasheet_ability_source_text(row)
+        rule_ir, _ = _compile_source_text(
+            member_id=f"datasheet-ability:{row.source_row_id}",
+            source_text=source_text,
+            source_row_id=row.source_row_id,
+        )
+        name = row.runtime_fields_payload()["name"]
+        stages[name] = tuple(
+            clause.support_stage
+            for clause in ability_clause_coverage_rows_for_rule_ir(
+                source_ability_id=row.stable_source_id(), ability_name=name, rule_ir=rule_ir
+            )
+        )
+    assert stages == {
+        "A Worthy Skull": (
+            AbilityCoverageSupportStage.ENGINE_CONSUMED,
+            AbilityCoverageSupportStage.IR_COMPILED_UNSUPPORTED,
+        ),
+        "Forwards, for Blood!": (AbilityCoverageSupportStage.IR_COMPILED_UNSUPPORTED,),
+    }
+
+    document = _generated_faction_documents()["world-eaters.md"]
+    detail = next(row for row in _table_rows(document) if row[0] == "Master of Executions")
+    assert detail[2:] == [
+        "Partial",
+        "A Worthy Skull (shared melee Hit and Wound rerolls against CHARACTER units)",
+        "Forwards, for Blood! (execution unverified)<br>A Worthy Skull (1 CP effect unverified)",
+        "No exact World Eaters catalog component evidence.",
+    ]
 
 
 def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
@@ -256,6 +337,8 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
         row.datasheet_name for row in faction_pack_datasheet_review("world-eaters").rows
     }
     assert len(_item_names([datasheets[1][2]])) == 11
+    assert "Master of Executions" in _item_names([datasheets[1][3]])
+    assert "Master of Executions" not in _item_names([datasheets[1][4]])
 
     details = document.split("## Detachment Rule Support\n", 1)[1].split("\n## ", 1)[0]
     rule_rows = _table_rows(details)
