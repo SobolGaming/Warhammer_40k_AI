@@ -948,7 +948,7 @@ def _validate_action_deferral(
         ),
         None,
     )
-    checkpoint_action_ids = (
+    checkpoint_action_ids: set[str] = (
         set()
         if authority is None
         else {

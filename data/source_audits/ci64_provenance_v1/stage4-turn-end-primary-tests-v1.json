@@ -1,7 +1,7 @@
 {
   "schema": "finite-stage4-turn-end-primary-tests-v1",
   "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
-  "runtime_receipt_sha256": "29efc08e203418dc203c351969d116fb643df3f57a7973ceb44450969d8f09f5",
+  "runtime_receipt_sha256": "38ce6ec1b4b76561d718bbceeda5dcc68b724169b617ba195be21c77b560b025",
   "tests": {
     "tests/rules/section07/test_mission_boundary.py": {
       "before": {

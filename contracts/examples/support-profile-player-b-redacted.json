@@ -823,8 +823,8 @@
         "identity_id": "https://warhammer40k-core.local/contracts/v5/capability-manifest.schema.json"
       },
       "engine_build": {
-        "identity_hash": "fc97de9c9a84098afb31813d98470312e46dce3d1a9559aa470ce7f749e1e59e",
-        "identity_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dc387d78ffd94a7f908e39aea28925a91001f253fcf35537916ce7daa431017b"
+        "identity_hash": "236acf5f98f8ed38fbc746787f772eb1c754746ed16d5b4bd6d56d8c63a8c2ce",
+        "identity_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b97b32acc8d432c81500a94d8c3cc15b727cbd254c353a744d4ec8ff67b6e127"
       },
       "mission_pack": {
         "identity_hash": "9117008793f0e1db3924e9d42088440dbe81753420abcb2f4ece4662260e2109",
