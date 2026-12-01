@@ -1,5 +1,5 @@
 {
-  "base": "30680ff56752a021f8d53131200a1caa33aa9141",
+  "base": "ea66b90cd85e3e05ea070e7f108695dd2bf7b41a",
   "changes": {
     "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json": {
       "after_sha256": "f4aced8cac7280876d37e51b80022c44c0eac0e5d4c01f6a2c7fd1e63ef0d601",
@@ -12,18 +12,18 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "3398bb2243da400bae21353238f93e27c2d444edeb2946fc24f94b5bc37db026",
-      "before_sha256": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1",
+      "after_sha256": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
+      "before_sha256": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
       "owners": {
         "@document": {
-          "after": "3398bb2243da400bae21353238f93e27c2d444edeb2946fc24f94b5bc37db026",
-          "before": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1"
+          "after": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
+          "before": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "bcd0afa0493c6c1814455b6979da91d30d97a6c6e09e7705d9fa133d551ec269",
-      "before_sha256": "968cb545336c5f0fabcedac73f7409e7b3b68a026f182904c539301bbac47635",
+      "after_sha256": "10f59889f1563d375dbc0e3365aa87b86895df1972f873903129d6bb38bb68b8",
+      "before_sha256": "5a24cf8224e7ebecf9f52061f7c52b80c51cc7227671e260508784869696c853",
       "owners": {
         "@module": {
           "after": "439e08ae54cccae35617439c1450c94e43e85076082a41790ad3fd61f0b417a6",
@@ -53,7 +53,7 @@
   "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "bc5f1541d1823a6dfd1550f8496df767c38957d49ac3787092d13aa51e03b287",
+  "operation_map_sha256": "dced515c78fea7904fd5855319b0f4d4ea988421fd53c41b9818b28a4dc89e00",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json": {
@@ -117,5 +117,5 @@
       "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289"
 }

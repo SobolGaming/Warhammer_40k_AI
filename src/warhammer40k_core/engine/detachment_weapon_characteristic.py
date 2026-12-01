@@ -22,7 +22,6 @@ def detachment_weapon_characteristic_binding(
     faction_keyword: str,
     detachment_id: str,
     source_id: str,
-    required_datasheet_source_id: str,
     weapon_scope: str,
     characteristic: Characteristic,
     delta: int,
@@ -47,8 +46,7 @@ def detachment_weapon_characteristic_binding(
             or army.detachment_selection.faction_id != faction_id
             or detachment_id not in army.detachment_selection.detachment_ids
             or not any(
-                required_datasheet_source_id in component.unit.datasheet_source_ids
-                and unit_has_faction_keyword(component.unit, faction_keyword)
+                unit_has_faction_keyword(component.unit, faction_keyword)
                 for component in unit.rules_present_components
             )
         ):
@@ -64,4 +62,5 @@ def detachment_weapon_characteristic_binding(
         modifier_id=modifier_id,
         source_id=source_id,
         handler=apply,
+        required_detachment_id=detachment_id,
     )

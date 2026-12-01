@@ -720,6 +720,7 @@ class WeaponProfileModifierBinding:
     modifier_id: str
     source_id: str
     handler: WeaponProfileModifierHandler
+    required_detachment_id: str | None = None
 
     def __post_init__(self) -> None:
         _validate_modifier_binding(
@@ -728,6 +729,10 @@ class WeaponProfileModifierBinding:
             source_id=self.source_id,
             handler=self.handler,
         )
+        detachment_id = self.required_detachment_id
+        if detachment_id is not None:
+            detachment_id = _validate_identifier("required_detachment_id", detachment_id)
+            object.__setattr__(self, "required_detachment_id", detachment_id)
 
 
 @dataclass(frozen=True, slots=True)

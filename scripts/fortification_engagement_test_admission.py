@@ -843,6 +843,7 @@ def fortification_test_addition(
         pickup_layout_runtime_admission,
         primary_choice_source_runtime_admission,
         punish_the_craven_admission,
+        relentless_rage_admission,
         scorn_the_witch_admission,
         vessels_enhancements_admission,
         viewer_marker_runtime_admission,
@@ -923,6 +924,14 @@ def fortification_test_addition(
             live_manifest = vessels.manifest_sha256
             live_fingerprint = vessels.fingerprint
             raw += b"\0" + vessels.raw
+        relentless_rage = relentless_rage_admission(root)
+        if relentless_rage is not None:
+            if vessels is None or successor_tests.keys() & relentless_rage.tests.keys():
+                raise SystemExit("Relentless Rage requires the exact Vessels predecessor.")
+            successor_tests.update(relentless_rage.tests)
+            live_manifest = relentless_rage.manifest_sha256
+            live_fingerprint = relentless_rage.fingerprint
+            raw += b"\0" + relentless_rage.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

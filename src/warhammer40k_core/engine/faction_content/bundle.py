@@ -1709,9 +1709,18 @@ class RuntimeContentBundle:
                 lambda contribution: contribution.charge_roll_modifier_bindings,
             ),
             weapon_profile_modifier_bindings=catalog_rules.weapon_profile_modifier_bindings()
-            + _contribution_values(
-                validated_contributions,
-                lambda contribution: contribution.weapon_profile_modifier_bindings,
+            + tuple(
+                binding
+                for binding in _contribution_values(
+                    validated_contributions,
+                    lambda contribution: contribution.weapon_profile_modifier_bindings,
+                )
+                if binding.required_detachment_id is None
+                or any(
+                    detachment.detachment_id == binding.required_detachment_id
+                    and binding.source_id in detachment.rule_source_ids
+                    for detachment in catalog.detachments
+                )
             )
             + generic_rule_lifecycle_hooks.weapon_profile_modifier_bindings(
                 activation=activation,
