@@ -3037,7 +3037,7 @@ def _stage4_turn_end_primary_test_successor(
     if runtime is None and not (root / receipt).exists():
         return {}, b""
     raw = _checked_bytes(
-        root, receipt, "600a8bcab564c16ab012f7568b533ebdc72529cce71209594f379815d93246b2"
+        root, receipt, "a61454e92976be68c45977137a725717ac87686acbd0efce409e9720f5b3405b"
     )
     record = json.loads(raw, object_pairs_hook=_selection_object)
     owners = {

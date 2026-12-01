@@ -10,8 +10,9 @@ from warhammer40k_core.core.descriptor_hash import (
 )
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.actions import MissionActionStatus
-from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.event_log import EventRecord, validate_json_value
+from warhammer40k_core.engine.decision_record import DecisionRecord, DecisionRecordPayload
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
+from warhammer40k_core.engine.event_log import EventLog, EventRecord, validate_json_value
 from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_scoring_action_conditions import (
@@ -473,14 +474,104 @@ def defer_primary_scoring_boundary_for_actions(
     validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
 
 
+def require_primary_scoring_wait_consumed(
+    *, state: GameState, record: ObjectiveControlRecord, event_log: EventLog | None
+) -> None:
+    """Keep a queue-owned scoring boundary intact until its native decision is consumed."""
+    waiting = next(
+        (
+            row
+            for row in state.primary_scoring_boundary_lifecycles
+            if row.objective_control_record_id == record.record_id
+            and row.status is PrimaryScoringBoundaryStatus.PENDING
+        ),
+        None,
+    )
+    if waiting is None:
+        return
+    request_id = waiting.pending_decision_request_id
+    pending_window = waiting.pending_window
+    if request_id is None or pending_window is None or event_log is None:
+        raise GameLifecycleError(
+            "Primary scoring requires the pending boundary decision to resolve."
+        )
+    events = event_log.records
+    for index, event in enumerate(events):
+        body = event.payload
+        if event.event_type != "decision_recorded" or not isinstance(body, dict):
+            continue
+        request = body.get("request")
+        if not isinstance(request, dict) or request.get("request_id") != request_id:
+            continue
+        try:
+            decision = DecisionRecord.from_payload(cast(DecisionRecordPayload, body))
+        except (DecisionError, KeyError, TypeError) as exc:
+            raise GameLifecycleError(
+                "Primary scoring wait has an invalid decision receipt."
+            ) from exc
+        _validate_pending_window_decision_authority(
+            pending_window=pending_window,
+            queue_head=decision.request,
+            event_records=events[:index],
+        )
+        if pending_window == PRIMARY_SCORING_PENDING_WINDOW_COHERENCY_CASUALTY:
+            _require_applied_coherency_wait(
+                state=state, decision=decision, events=events[index + 1 :]
+            )
+        return
+    raise GameLifecycleError("Primary scoring requires the pending boundary decision to resolve.")
+
+
+def _require_applied_coherency_wait(
+    *, state: GameState, decision: DecisionRecord, events: tuple[EventRecord, ...]
+) -> None:
+    from warhammer40k_core.engine.coherency_cleanup_decisions import COHERENCY_CASUALTY_EVENT
+
+    cleanup = next(
+        (
+            row
+            for row in state.end_turn_cleanup_states
+            if row.cleanup_id == decision.request.request_id and not row.completes_boundary
+        ),
+        None,
+    )
+    if cleanup is None or cleanup.removed_model_instance_ids != (
+        decision.result.selected_option_id,
+    ):
+        raise GameLifecycleError(
+            "Primary scoring requires the pending coherency casualty to apply."
+        )
+    expected = {
+        "cleanup_id": cleanup.cleanup_id,
+        "decision_record_id": decision.record_id,
+        "cleanup": cleanup.to_payload(),
+    }
+    if (
+        sum(
+            event.event_type == COHERENCY_CASUALTY_EVENT and event.payload == expected
+            for event in events
+        )
+        != 1
+    ):
+        raise GameLifecycleError(
+            "Primary scoring requires the pending coherency casualty to apply."
+        )
+
+
 def retain_end_of_battle_primary_boundaries(
-    *, state: GameState, record: ObjectiveControlRecord, policies: MissionScoringPolicies
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    policies: MissionScoringPolicies,
+    event_log: EventLog,
 ) -> None:
     """Keep the final checkpoint saveable between a direct Secondary and battle end."""
+    require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
     existing = {
         (row.scoring_boundary_kind, row.scoring_player_id)
         for row in state.primary_scoring_boundary_lifecycles
         if row.objective_control_record_id == record.record_id
+        and row.status is not PrimaryScoringBoundaryStatus.PENDING
     }
     waiting = tuple(
         PrimaryScoringBoundaryLifecycle.create(
@@ -502,9 +593,17 @@ def retain_end_of_battle_primary_boundaries(
         if kind is PrimaryScoringBoundaryKind.END_OF_BATTLE and (kind, player_id) not in existing
     )
     if waiting:
-        state.replace_primary_scoring_boundary_lifecycles(
-            _sorted_lifecycles((*state.primary_scoring_boundary_lifecycles, *waiting))
+        waiting_players = {row.scoring_player_id for row in waiting}
+        retained = tuple(
+            row
+            for row in state.primary_scoring_boundary_lifecycles
+            if not (
+                row.objective_control_record_id == record.record_id
+                and row.scoring_boundary_kind is PrimaryScoringBoundaryKind.END_OF_BATTLE
+                and row.scoring_player_id in waiting_players
+            )
         )
+        state.replace_primary_scoring_boundary_lifecycles(_sorted_lifecycles((*retained, *waiting)))
         validate_primary_scoring_boundary_lifecycles(state=state)
 
 
@@ -1265,6 +1364,7 @@ __all__ = (
     "defer_primary_scoring_boundary_for_actions",
     "mark_pending_primary_scoring_boundaries",
     "pending_primary_scoring_boundary_keys",
+    "require_primary_scoring_wait_consumed",
     "resolve_primary_scoring_boundary_lifecycle",
     "retain_end_of_battle_primary_boundaries",
     "validate_pending_primary_scoring_boundary_restore_authority",

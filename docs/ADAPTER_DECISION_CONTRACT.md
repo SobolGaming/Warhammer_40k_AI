@@ -1913,6 +1913,14 @@ These rows require the same current Objective Control checkpoint and a
 committed Secondary. A full save must also contain the matching Objective
 Control event. The rows remain available after ordinary Primary settles and
 can award points only when end-of-battle Primary commits.
+External Contract 49 exposes both deferred states in
+`replay-artifact-v39-primary-boundaries`. Only `action_deferred` carries
+`pending_action_ids`. Both states carry no decision or scoring commit fields.
+The replay loader authenticates the exact checkpoint, journal, and Action IDs.
+Direct final-turn Secondary scoring requires the queued boundary decision to
+be consumed. For coherency, the casualty receipt must also
+show the choice applied. The consumed final boundary then waits in
+`battle_end_deferred`, and ordinary Primary settles before final scoring.
 
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission

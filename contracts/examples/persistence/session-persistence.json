@@ -34,7 +34,7 @@
       }
     ]
   },
-  "content_hash": "8aeb75abe343851656b0aa50151532815f05e642ee3ba6f0e82663a620f9f704",
+  "content_hash": "2af3627bfbaa38611d1f7f949fbc422c32f1e0443f2613a2845f7b47ccde50f6",
   "cursor_codec": {
     "cursors": [
       {
@@ -92,21 +92,21 @@
     ],
     "secret_hex": "636f72652d76322d636f6e74726163742d70657273697374656e63652d637572736f722d6b6579"
   },
-  "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fba51459d6a0ead84bc482f2517f931a8093065b7719e2969619c902aee4822d",
+  "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:33e11ed4e1acb884373f16d022b9e82aa13cca446fe8992bd027d7191ff2f814",
   "engine_version": "0.1.0",
   "event_retention_limit": 4096,
-  "external_contract_version": "48.0.0",
+  "external_contract_version": "49.0.0",
   "game_session_index": [
     {
       "game_id": "phase18l-contract-persistence",
       "session_id": "session-phase18l-contract-persistence"
     }
   ],
-  "schema_version": "session-persistence-v39-contract48",
+  "schema_version": "session-persistence-v40-contract49",
   "sessions": [
     {
       "adapter_session": {
-        "content_hash": "9bd8f8492dcb27f66b58e0573c889f9ed5b863700476d2debebfb153d6f920aa",
+        "content_hash": "00803231bfbf7242ac34fb2344a1e5cf27b42f0bd041d18525bd1b5af88ed28f",
         "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "event_log_hash": "0d15f64d60e629fbb38e466e875b4859668f00c0a15e034b5574b19969d829fa",
         "initial_replay_lifecycle": {
@@ -22775,7 +22775,7 @@
             "seed": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
           },
           "projection_checkpoints": [],
-          "schema_version": "replay-artifact-v38-numerical-identity",
+          "schema_version": "replay-artifact-v39-primary-boundaries",
           "source_identity": {
             "catalog_hash": "d919008fb1caec80042499fc0dc728c71330c5e38f4976fb8cc630bb49aee3de",
             "catalog_id": "phase9a-canonical",
@@ -22879,7 +22879,7 @@
             "session": {
               "catalog_id": "phase9a-canonical",
               "created_at": "2026-08-21T16:00:00Z",
-              "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fba51459d6a0ead84bc482f2517f931a8093065b7719e2969619c902aee4822d",
+              "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:33e11ed4e1acb884373f16d022b9e82aa13cca446fe8992bd027d7191ff2f814",
               "engine_version": "0.1.0",
               "event_cursor": "R97RlvsNI8EpiCMW-Y9YNGJ9DH1YJDI8d4l7LDLm4YGGbWSxCk0_pnCphM70Vyiw",
               "game_id": "phase18l-contract-persistence",
@@ -22902,7 +22902,7 @@
                 "version": "core-v2-setup-prebattle-ui-smoke"
               },
               "schema_version": "session-metadata-v47-contract",
-              "server_contract_version": "48.0.0",
+              "server_contract_version": "49.0.0",
               "session_id": "session-phase18l-contract-persistence",
               "session_revision": 1,
               "session_state": "active",
@@ -22926,7 +22926,7 @@
       "cursor_registry_finalized": false,
       "event_retention_limit": 4096,
       "game_id": "phase18l-contract-persistence",
-      "history_head": "9bce91da3ff76bb58b499057f0ec0b1bb4f72e4d4a8fdb8fbe014ad4f1cb2d35",
+      "history_head": "08cd71cc22c6c58e5924c962b2175ddbd9774a00389c98f668fb0b478e79ab8a",
       "last_activity_at": "2026-08-21T16:00:00Z",
       "lifecycle_status": {
         "decision_request": {
@@ -22999,7 +22999,7 @@
         {
           "authoritative_session_hash": "ddd00a7cba13ccbd5321bd76c5050f104c12b5f4094da1e5d3b3fd108fb0277a",
           "authoritative_state_hash": "f365b3560b9907d8fd7db57ccc5e20f7ed353a15475941bc39e1cd0275956be7",
-          "checkpoint_hash": "7a5ff159aec9461e64751dc2b7d039b3ca8512aed37db52f5fa688f9cbc407ca",
+          "checkpoint_hash": "13b2a3cee7c6d43b00e793a4f619bbeb203522decaa4e19234efbb41be4db469",
           "closed": false,
           "decision_count": 0,
           "decision_records_hash": "bb1abcdc69a9d832cbef84467ab747b2f5f0fff5460be869066cfb1a6949990a",
@@ -23015,7 +23015,7 @@
           },
           "previous_revision_commitment": null,
           "response_hash": null,
-          "revision_commitment": "bd34537e9fc206ac2444c63a6f448610e87a4aaaf215769bffbb9b43d9c70c8a",
+          "revision_commitment": "07c217bb963d9cafb06f079e8092c286a33b5d97aa9dcab190ed52d943916b68",
           "rng_draw_count": 0,
           "rng_history_count": 1,
           "rng_history_hash": "377e21c59b89d2ef484c26d8eb2766b4b105449d15ca905b972a8733722aab9c",
@@ -23029,7 +23029,7 @@
         {
           "authoritative_session_hash": "8635775287d84aa963eb2c53bf0424b848dd9e8d1b5eb3e40fdc719f1dbb1ceb",
           "authoritative_state_hash": "e023f442d6747d4ef2757ea1a46614016530f2bee5952b940aec2a796be4a222",
-          "checkpoint_hash": "fd8d70e0949942cd384cfe45fed3f75c9c73c1f64ad01a6a3873ac5c598bffe6",
+          "checkpoint_hash": "10a956da47cb64c32bde762ae7e9851687867dd0c024a5955a3be4f486d40de1",
           "closed": false,
           "decision_count": 0,
           "decision_records_hash": "bb1abcdc69a9d832cbef84467ab747b2f5f0fff5460be869066cfb1a6949990a",
@@ -23048,7 +23048,7 @@
             },
             "token": "k9X2Vf4pj8WfT3NRiiscBE4O7730Y6dN0-Fr-kDbFH2ixk7IQcyDvuPI-YuPUVoF"
           },
-          "journal_entry_hash": "96809b44deccdda1b76be18cad0c910f0f37c9e3120700efb07b1f55edf1ed85",
+          "journal_entry_hash": "685929b0fbe61bdbc074fb495db39af92b7df5ada9a4bce4668378045bef1f50",
           "origin": {
             "command_envelope": {
               "command_id": "phase18l-contract-start-000001",
@@ -23065,9 +23065,9 @@
             "operation": "start_session",
             "origin_kind": "protocol_command"
           },
-          "previous_revision_commitment": "bd34537e9fc206ac2444c63a6f448610e87a4aaaf215769bffbb9b43d9c70c8a",
-          "response_hash": "9c62bf8832979ae51277586aa45f166b78c9d8a203d7ecd0c0fbc4aab8a20a05",
-          "revision_commitment": "9bce91da3ff76bb58b499057f0ec0b1bb4f72e4d4a8fdb8fbe014ad4f1cb2d35",
+          "previous_revision_commitment": "07c217bb963d9cafb06f079e8092c286a33b5d97aa9dcab190ed52d943916b68",
+          "response_hash": "ce2a41aee8242ba04aaa1395a25313d65ecd9d5bc03cfa16585aafe22eaf947f",
+          "revision_commitment": "08cd71cc22c6c58e5924c962b2175ddbd9774a00389c98f668fb0b478e79ab8a",
           "rng_draw_count": 0,
           "rng_history_count": 10,
           "rng_history_hash": "1a9ee08fc21e8e69edf35eb06fa2eac2c747d6b450f272be600aa2fdebca3305",
@@ -23095,7 +23095,7 @@
       "revision_snapshots": [
         {
           "adapter_session": {
-            "content_hash": "bef0f230b924e1e02515a8685abb7b43b7832e065f7829a35af799871fe6dc05",
+            "content_hash": "5b038e716154e217cede31b842f1dd3a3f667623ba915739aaa65056ed7af287",
             "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
             "event_log_hash": "8870eafd6b2187f1ace98b8ac3ea2fcd596eee8c0023e513dd4d63c113fec2fa",
             "initial_replay_lifecycle": null,
@@ -28048,7 +28048,7 @@
                 "seed": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
               },
               "projection_checkpoints": [],
-              "schema_version": "replay-artifact-v38-numerical-identity",
+              "schema_version": "replay-artifact-v39-primary-boundaries",
               "source_identity": {
                 "catalog_hash": "d919008fb1caec80042499fc0dc728c71330c5e38f4976fb8cc630bb49aee3de",
                 "catalog_id": "phase9a-canonical",
@@ -28107,7 +28107,7 @@
         },
         {
           "adapter_session": {
-            "content_hash": "9bd8f8492dcb27f66b58e0573c889f9ed5b863700476d2debebfb153d6f920aa",
+            "content_hash": "00803231bfbf7242ac34fb2344a1e5cf27b42f0bd041d18525bd1b5af88ed28f",
             "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
             "event_log_hash": "0d15f64d60e629fbb38e466e875b4859668f00c0a15e034b5574b19969d829fa",
             "initial_replay_lifecycle": {
@@ -50776,7 +50776,7 @@
                 "seed": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
               },
               "projection_checkpoints": [],
-              "schema_version": "replay-artifact-v38-numerical-identity",
+              "schema_version": "replay-artifact-v39-primary-boundaries",
               "source_identity": {
                 "catalog_hash": "d919008fb1caec80042499fc0dc728c71330c5e38f4976fb8cc630bb49aee3de",
                 "catalog_id": "phase9a-canonical",

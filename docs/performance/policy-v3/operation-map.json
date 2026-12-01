@@ -347,7 +347,11 @@
       ],
       "owners": [
         "@module",
+        "_CheckpointSchemaValidator",
+        "_CheckpointSchemaValidator.validate",
+        "_assert_checkpoint_replay_contract",
         "_checkpoint_end_awards",
+        "_checkpoint_replay_validator",
         "_complete_checkpoint_action",
         "_mission_timing_context",
         "_rehash_primary_lifecycle",
@@ -359,6 +363,7 @@
         "test_direct_phase_advance_requires_dependent_turn_end_action",
         "test_prerequisite_keeps_independent_rules_in_the_same_timing_tier",
         "test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload",
+        "test_secondary_preserves_native_coherency_wait_authority",
         "test_state_backed_secondary_can_commit_before_dependent_primary",
         "test_timing_batch_rejects_cycles_on_open_and_restore",
         "test_turn_end_settles_zero_after_unsuccessful_secure_asset"
@@ -41989,6 +41994,7 @@
         "_content_payload",
         "_has_committed_secondary_at_record",
         "_payload_object",
+        "_require_applied_coherency_wait",
         "_status_from_token",
         "_validate_action_deferral",
         "_validate_pending_objective_control_events",
@@ -41997,6 +42003,7 @@
         "defer_primary_scoring_boundary_for_actions",
         "mark_pending_primary_scoring_boundaries",
         "pending_primary_scoring_boundary_keys",
+        "require_primary_scoring_wait_consumed",
         "retain_end_of_battle_primary_boundaries",
         "validate_pending_primary_scoring_boundary_restore_authority",
         "validate_primary_scoring_boundary_lifecycles",
@@ -42007,6 +42014,26 @@
         "reconstruction"
       ],
       "sensitive": true,
+      "mandatory": true
+    },
+    "stage4-turn-end-primary-replay-contract": {
+      "paths": [
+        "conformance/typescript/src/contract.ts",
+        "contracts/compatibility/49.0.0-shape.json",
+        "contracts/examples/replay-metadata.json",
+        "contracts/migrations/48-to-49.md",
+        "contracts/schemas/replay-metadata.schema.json",
+        "contracts/schemas/session-metadata.schema.json",
+        "contracts/schemas/session-persistence.schema.json",
+        "src/warhammer40k_core/adapters/external_contract.py",
+        "src/warhammer40k_core/engine/replay.py"
+      ],
+      "owners": [
+        "@document",
+        "@module"
+      ],
+      "families": [],
+      "sensitive": false,
       "mandatory": true
     }
   },

@@ -71,7 +71,7 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json"
 )
 STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
-    "04fa63f7ad62b6ddafb295bcd5ed812a0bbe3eb2382b20c406b7819dfaa15ba9"
+    "bc97a1af8925b3f907e854e0b55d978d823e52e5c6609090a5d4ecabc1459de9"
 )
 
 
@@ -450,7 +450,10 @@ def _load_admission(
     sources: dict[str, str | None] = {}
     inherited_preimages = {} if successor is None else successor.source_preimages
     for relative, previous in data["sources"].items():
-        relative_source = "src/" + relative
+        if relative.startswith("warhammer40k_core/contracts/schemas/"):
+            relative_source = relative.removeprefix("warhammer40k_core/")
+        else:
+            relative_source = "src/" + relative
         path = root / relative_source
         _selection_no_links(root, path)
         current = live.get(relative)

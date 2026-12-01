@@ -1,34 +1,54 @@
 """Actual mission discovery and commit at the turn boundary, with full source layout."""
 
+import json
 from copy import deepcopy
 from dataclasses import replace
 from functools import partial
+from pathlib import Path
+from typing import Protocol, cast
 
 import pytest
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import ValidationError
+from referencing import Resource
+from referencing.jsonschema import DRAFT202012, EMPTY_REGISTRY, Schema
 
 from tests import phase17n_primary_mission_helpers as action_fixtures
 from tests.phase11c_command_phase_helpers import (
     battle_state,
     default_unit_selection,
+    destroy_models_with_recorded_mortal_wounds,
+    phase11c_config,
     with_model_offsets,
 )
-from tests.setup_completion_helpers import record_primary_turn_start_evidence_for_fixture
+from tests.phase17n_step6g_secondary_certification_helpers import seed_completed_fight_phase
+from tests.setup_completion_helpers import (
+    record_current_battlefield_placements_for_fixture,
+    record_primary_turn_start_evidence_for_fixture,
+)
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section07_fixtures import boundary_state
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
 from warhammer40k_core.core.missions import ObjectiveMarkerRole
 from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatus
+from warhammer40k_core.engine.coherency_cleanup_decisions import (
+    SELECT_COHERENCY_CASUALTY_DECISION_TYPE,
+    apply_coherency_result,
+)
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.game_state import GameState, SecondaryMissionMode
-from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.lifecycle import GameLifecycle, GameLifecyclePayload
 from warhammer40k_core.engine.mission_decisions import request_mission_action_start
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_turn_end_sequencing import (
     mission_turn_end_candidates,
     request_mission_turn_end_rules,
 )
-from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
+from warhammer40k_core.engine.objective_control import (
+    ObjectiveControlRecord,
+    ObjectiveControlTiming,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.primary_mission_action_interruptions import (
     interrupt_mission_actions_for_battle_shock,
@@ -45,6 +65,7 @@ from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryStatus,
 )
 from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScoringBoundaryKind
+from warhammer40k_core.engine.replay import ReplayArtifact, ReplayArtifactError
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.scoring import SecondaryMissionCardMode, SecondaryMissionCardState
 from warhammer40k_core.engine.sequencing import SequencingRuleOrigin
@@ -405,8 +426,11 @@ def test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload(
     setup = _round_checkpoint_lifecycle(
         monkeypatch, battle_round, last_player, attacker_disposition, action_id, registry
     )
-    original = setup.to_payload()
     terminal = battle_round == 5 and last_player
+    replay_schema = _checkpoint_replay_validator() if terminal else None
+    original = setup.to_payload()
+    if replay_schema is not None:
+        _assert_checkpoint_replay_contract(setup, original, replay_schema)
 
     def resume(*, save_each_stage: bool) -> GameLifecycle:
         game = GameLifecycle.from_payload(deepcopy(original))
@@ -450,6 +474,8 @@ def test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload(
                     _score_checkpoint_primary(game, record, registry, end_of_battle=True)
                 assert game.to_payload() == before
             if save_each_stage:
+                if replay_schema is not None:
+                    _assert_checkpoint_replay_contract(game, before, replay_schema)
                 game = GameLifecycle.from_payload(deepcopy(before))
                 assert game.to_payload() == before
 
@@ -473,6 +499,8 @@ def test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload(
             assert _checkpoint_end_awards(game) == (end_award,)
             if save_each_stage:
                 saved = game.to_payload()
+                assert replay_schema is not None
+                _assert_checkpoint_replay_contract(game, saved, replay_schema)
                 game = GameLifecycle.from_payload(deepcopy(saved))
                 assert game.to_payload() == saved
         return game
@@ -519,6 +547,117 @@ def test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload(
         assert _checkpoint_end_awards(action_first) == (end_award,)
 
 
+@pytest.mark.parametrize(
+    ("attacker_disposition", "action_id", "end_award"),
+    [
+        pytest.param("take-and-hold", "secure-asset", ("player-a", 5), id="secure-asset"),
+        pytest.param("purge-the-foe", "maintain-control", ("player-b", 10), id="vital-link"),
+    ],
+)
+def test_secondary_preserves_native_coherency_wait_authority(
+    monkeypatch: pytest.MonkeyPatch,
+    attacker_disposition: str,
+    action_id: str,
+    end_award: tuple[str, int],
+) -> None:
+    registry = RuntimeModifierRegistry.empty()
+    setup = _round_checkpoint_lifecycle(
+        monkeypatch, 5, True, attacker_disposition, action_id, registry, with_fight_casualty=True
+    )
+    assert GameLifecycle.from_payload(setup.to_payload()).to_payload() == setup.to_payload()
+    request = setup.advance_until_decision_or_terminal().decision_request
+    assert request is not None
+    assert request.decision_type == SELECT_COHERENCY_CASUALTY_DECISION_TYPE
+    assert request.actor_id == "player-a"
+    live_wait = setup.to_payload()
+    replay_schema = _checkpoint_replay_validator()
+    _assert_checkpoint_replay_contract(setup, live_wait, replay_schema)
+
+    def run(*, reload_each_stage: bool) -> GameLifecycle:
+        game = GameLifecycle.from_payload(deepcopy(live_wait))
+        state = game.state
+        assert state is not None
+        assert game.to_payload() == live_wait
+        assert game.pending_decision_request() == request
+        assert all(
+            row.status is PrimaryScoringBoundaryStatus.PENDING
+            and row.pending_decision_request_id == request.request_id
+            for row in state.primary_scoring_boundary_lifecycles
+        )
+        record = next(
+            row
+            for row in state.objective_control_records
+            if row.timing is ObjectiveControlTiming.TURN_END
+        )
+
+        def refuse_early_battle_end() -> None:
+            before = game.to_payload()
+            with pytest.raises(GameLifecycleError, match="requires ordinary Primary settlement"):
+                _score_checkpoint_primary(game, record, registry, end_of_battle=True)
+            assert game.to_payload() == before
+            assert not _checkpoint_end_awards(game)
+
+        refuse_early_battle_end()
+        with pytest.raises(GameLifecycleError, match="pending boundary decision to resolve"):
+            _score_checkpoint_secondary(game, registry)
+        assert game.to_payload() == live_wait
+
+        decisions = game.decision_controller
+        casualty = state.army_definitions[0].units[0].own_model_ids()[-1]
+        decision = decisions.submit_result(
+            DecisionResult.for_request(
+                result_id="final-fight-coherency-casualty",
+                request=request,
+                selected_option_id=casualty,
+            )
+        )
+        with pytest.raises(GameLifecycleError, match="pending coherency casualty to apply"):
+            _score_checkpoint_secondary(game, registry)
+        apply_coherency_result(state=state, decisions=decisions, record=decision)
+        assert not decisions.queue.pending_requests
+        assert state.mission_action_states[0].status is MissionActionStatus.STARTED
+        refuse_early_battle_end()
+        secondary = _score_checkpoint_secondary(game, registry)
+        assert {row.status for row in state.primary_scoring_boundary_lifecycles} == {
+            PrimaryScoringBoundaryStatus.ACTION_DEFERRED,
+            PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
+        }
+        assert all(
+            row.pending_decision_request_id is None
+            for row in state.primary_scoring_boundary_lifecycles
+        )
+
+        def check_checkpoint() -> None:
+            nonlocal game
+            before = game.to_payload()
+            assert _score_checkpoint_secondary(game, registry) == secondary
+            assert game.to_payload() == before
+            if reload_each_stage:
+                _assert_checkpoint_replay_contract(game, before, replay_schema)
+                game = GameLifecycle.from_payload(deepcopy(before))
+                assert game.to_payload() == before
+
+        refuse_early_battle_end()
+        check_checkpoint()
+        _complete_checkpoint_action(game, record, registry)
+        refuse_early_battle_end()
+        check_checkpoint()
+        _score_checkpoint_primary(game, record, registry, end_of_battle=False)
+        assert not _checkpoint_end_awards(game)
+        check_checkpoint()
+        _score_checkpoint_primary(game, record, registry, end_of_battle=True)
+        assert _checkpoint_end_awards(game) == (end_award,)
+        check_checkpoint()
+        return game
+
+    resumed = run(reload_each_stage=True)
+    uninterrupted = run(reload_each_stage=False)
+    assert resumed.to_payload() == uninterrupted.to_payload()
+    assert resumed.state is not None
+    ledger = resumed.state.victory_point_ledger_for_player("player-b")
+    assert [tx.amount for tx in ledger.transactions if tx.source_id == "display-of-might"] == [2]
+
+
 def _round_checkpoint_lifecycle(
     monkeypatch: pytest.MonkeyPatch,
     battle_round: int,
@@ -526,7 +665,13 @@ def _round_checkpoint_lifecycle(
     attacker_disposition: str,
     action_id: str,
     registry: RuntimeModifierRegistry,
+    *,
+    with_fight_casualty: bool = False,
 ) -> GameLifecycle:
+    player_b_units = (
+        default_unit_selection("intercessor-unit-3"),
+        default_unit_selection("intercessor-unit-4"),
+    )
     with monkeypatch.context() as fixture:
         fixture.setattr(
             action_fixtures,
@@ -543,10 +688,7 @@ def _round_checkpoint_lifecycle(
             active_player_id="player-b",
             phase=BattlePhase.SHOOTING,
             battle_round=battle_round,
-            player_b_units=(
-                default_unit_selection("intercessor-unit-3"),
-                default_unit_selection("intercessor-unit-4"),
-            ),
+            player_b_units=player_b_units,
         )
     if not last_player:
         state.turn_order = ("player-b", "player-a")
@@ -575,11 +717,12 @@ def _round_checkpoint_lifecycle(
     for unit, marker in zip(
         (army_a.units[0], *army_b.units), (b_home, central, a_home), strict=True
     ):
+        offsets = ((0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (0.0, 1.0), (1.0, 1.0))
+        if with_fight_casualty and unit == army_a.units[0]:
+            offsets = ((-4.0, 0.0), (-2.0, 0.0), (0.0, 0.0), (2.0, 0.0), (4.0, 0.0))
         board = board.with_unit_placement(
             with_model_offsets(
-                board.unit_placement_by_id(unit.unit_instance_id),
-                marker,
-                offsets=((0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (0.0, 1.0), (1.0, 1.0)),
+                board.unit_placement_by_id(unit.unit_instance_id), marker, offsets=offsets
             )
         )
     state.battlefield_state = board
@@ -591,7 +734,10 @@ def _round_checkpoint_lifecycle(
             source_result_id="final-scoring-display-of-might-fixture",
         )
     )
-    decisions = record_primary_turn_start_evidence_for_fixture(state)
+    decisions = DecisionController()
+    if with_fight_casualty:
+        record_current_battlefield_placements_for_fixture(state, decisions=decisions)
+    record_primary_turn_start_evidence_for_fixture(state, decisions=decisions)
     game = GameLifecycle(state=state, decision_controller=decisions)
     status = request_mission_action_start(
         state=state,
@@ -617,7 +763,103 @@ def _round_checkpoint_lifecycle(
         )
     )
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    if with_fight_casualty:
+        enemy = army_a.units[0]
+        destroy_models_with_recorded_mortal_wounds(
+            state=state,
+            decisions=decisions,
+            unit_instance_id=enemy.unit_instance_id,
+            model_instance_ids=(enemy.own_model_ids()[3],),
+            application_id="final-turn-coherency-bridge",
+            destroying_player_id="player-b",
+        )
+        seed_completed_fight_phase(state)
+    if battle_round == 5 and last_player:
+        config = phase11c_config(game_id=state.game_id, player_b_units=player_b_units)
+        requests = tuple(
+            replace(
+                request,
+                force_disposition_id=mission.primary_mission_assignment_for_player(
+                    request.player_id
+                ).force_disposition_id,
+            )
+            for request in config.army_muster_requests
+        )
+        (detachment,) = config.army_catalog.detachments
+        detachment = replace(
+            detachment,
+            force_disposition_ids=(*detachment.force_disposition_ids, "priority-assets"),
+        )
+        game._config = replace(  # pyright: ignore[reportPrivateUsage]
+            config,
+            army_catalog=replace(config.army_catalog, detachments=(detachment,)),
+            army_muster_requests=requests,
+            mission_setup=mission,
+        )
+        return GameLifecycle.from_payload(game.to_payload())
     return game
+
+
+class _CheckpointSchemaValidator(Protocol):
+    def validate(self, instance: object) -> None: ...
+
+
+def _checkpoint_replay_validator() -> _CheckpointSchemaValidator:
+    directory = Path(__file__).resolve().parents[3] / "contracts" / "schemas"
+    registry = EMPTY_REGISTRY
+    for path in sorted(directory.glob("*.schema.json")):
+        schema = cast(dict[str, object], json.loads(path.read_bytes()))
+        schema_id = schema["$id"]
+        assert isinstance(schema_id, str)
+        registry = registry.with_resource(
+            schema_id,
+            Resource.from_contents(schema, default_specification=DRAFT202012),
+        )
+    replay_schema = cast(
+        Schema, json.loads((directory / "replay-metadata.schema.json").read_bytes())
+    )
+    return cast(_CheckpointSchemaValidator, Draft202012Validator(replay_schema, registry=registry))
+
+
+def _assert_checkpoint_replay_contract(
+    game: GameLifecycle, saved: GameLifecyclePayload, validator: _CheckpointSchemaValidator
+) -> None:
+    artifact = ReplayArtifact.capture(
+        artifact_id="final-primary-checkpoint",
+        initial_lifecycle_payload=saved,
+        final_lifecycle=game,
+    ).to_payload()
+    validator.validate(artifact)
+    assert ReplayArtifact.from_payload(artifact).to_payload() == artifact
+
+    rows = artifact["initial_lifecycle"]["state"]["primary_scoring_boundary_lifecycles"]
+    for index, row in enumerate(rows):
+        status = row["status"]
+        if status not in {"action_deferred", "battle_end_deferred"}:
+            continue
+        tampered = deepcopy(artifact)
+        altered = tampered["initial_lifecycle"]["state"]["primary_scoring_boundary_lifecycles"][
+            index
+        ]
+        altered["scoring_commit_checkpoint_id"] = "invented-checkpoint"
+        with pytest.raises(ValidationError):
+            validator.validate(tampered)
+        altered["scoring_commit_checkpoint_id"] = None
+        if status == "action_deferred":
+            altered["pending_action_ids"] = []
+        else:
+            altered["pending_action_ids"] = ["invented-action"]
+        with pytest.raises(ValidationError):
+            validator.validate(tampered)
+        if status == "action_deferred":
+            altered["pending_action_ids"] = ["another-checkpoint-action"]
+        else:
+            del altered["pending_action_ids"]
+            altered["scoring_player_id"] = "some-other-player"
+        _rehash_primary_lifecycle(altered)
+        validator.validate(tampered)
+        with pytest.raises(ReplayArtifactError, match="lifecycle payload is invalid"):
+            ReplayArtifact.from_payload(tampered)
 
 
 def _score_checkpoint_secondary(

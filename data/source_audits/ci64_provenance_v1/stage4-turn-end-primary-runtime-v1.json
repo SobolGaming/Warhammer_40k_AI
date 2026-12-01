@@ -6,10 +6,30 @@
     "fingerprint": "a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b"
   },
   "manifest": {
-    "sha256": "46ddbde3ebfe2f957df15871eaa471f8332d66134112b8e215c5cb1e8ee4331f",
-    "fingerprint": "fba51459d6a0ead84bc482f2517f931a8093065b7719e2969619c902aee4822d"
+    "sha256": "93a62788c7aca7caf46bdb7237015d00486b8cbb46b47ad7bd9f66a2fdd62946",
+    "fingerprint": "33e11ed4e1acb884373f16d022b9e82aa13cca446fe8992bd027d7191ff2f814"
   },
   "sources": {
+    "warhammer40k_core/adapters/external_contract.py": {
+      "byte_length": 6331,
+      "path": "warhammer40k_core/adapters/external_contract.py",
+      "sha256": "199aa7a3fceb8f00ae56cbec1050d3f82dabd05013e166692126fe12a1c29153"
+    },
+    "warhammer40k_core/contracts/schemas/replay-metadata.schema.json": {
+      "byte_length": 32908,
+      "path": "warhammer40k_core/contracts/schemas/replay-metadata.schema.json",
+      "sha256": "c58997bf59ab3002e165de8bf11b261d4015d7a18d6a8833f3e6b20b2f6a171b"
+    },
+    "warhammer40k_core/contracts/schemas/session-metadata.schema.json": {
+      "byte_length": 3393,
+      "path": "warhammer40k_core/contracts/schemas/session-metadata.schema.json",
+      "sha256": "8b753c0193476a8654582541e776285187f30009297d2830a3f9289315045a7c"
+    },
+    "warhammer40k_core/contracts/schemas/session-persistence.schema.json": {
+      "byte_length": 18208,
+      "path": "warhammer40k_core/contracts/schemas/session-persistence.schema.json",
+      "sha256": "0e14295d77582e16640045a237b05c8651a6cb50f48d778c8f1d12f2b70126de"
+    },
     "warhammer40k_core/engine/game_state.py": {
       "byte_length": 306792,
       "path": "warhammer40k_core/engine/game_state.py",
@@ -39,6 +59,11 @@
       "byte_length": 41475,
       "path": "warhammer40k_core/engine/primary_scoring_boundary_lifecycle.py",
       "sha256": "cfa1e61880a767ff76dbab73cb84448a8591beac1a420c0e03740f63ea308d85"
+    },
+    "warhammer40k_core/engine/replay.py": {
+      "byte_length": 56410,
+      "path": "warhammer40k_core/engine/replay.py",
+      "sha256": "a47d3588f5f073347ca2096fc038c06027bbd6d1c3050e0f418aaa01825efbcc"
     },
     "warhammer40k_core/engine/secondary_scoring_state_evidence.py": {
       "byte_length": 32188,

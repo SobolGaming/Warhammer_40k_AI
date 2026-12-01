@@ -1298,14 +1298,14 @@ export interface components {
             /** @enum {string} */
             scoring_boundary_kind: "ordinary" | "end_of_battle";
             /** @enum {string} */
-            status: "pending" | "resolved";
+            status: "pending" | "action_deferred" | "battle_end_deferred" | "resolved"; pending_action_ids?: string[];
             pending_window: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             pending_decision_request_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             scoring_commit_checkpoint_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             scoring_commit_checkpoint_hash: null | string;
             evidence_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             primary_transaction_ids: string[]; lifecycle_id: string; lifecycle_hash: string;
-        };
+        } & (unknown & unknown & unknown);
         "replay-metadata--destruction_provenance.schema": {
             attack_context_id: components["schemas"]["replay-metadata--nullable_identifier.schema"];
             /** @enum {string} */
@@ -1382,7 +1382,7 @@ export interface components {
             initial_rng_state: Record<string, never>;
             projection_checkpoints: components["schemas"]["replay-metadata--projection_checkpoint.schema"][];
             /** @constant */
-            schema_version: "replay-artifact-v38-numerical-identity";
+            schema_version: "replay-artifact-v39-primary-boundaries";
             source_identity: components["schemas"]["replay-metadata--source_identity.schema"];
         };
         /** CORE V2 FiniteOptionSubmissionPayload */

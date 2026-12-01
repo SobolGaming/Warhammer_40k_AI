@@ -27,6 +27,7 @@ from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
 from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryStatus,
     defer_primary_scoring_boundary_for_actions,
+    require_primary_scoring_wait_consumed,
     retain_end_of_battle_primary_boundaries,
     validate_primary_scoring_boundary_lifecycles,
 )
@@ -120,6 +121,12 @@ def score_secondary_mission_from_state(
     )
     record = proposal.retained_record
     policy = mission_scoring_policies_from_setup(state.mission_setup)
+    battle_end_policies = (
+        policy
+        if record.active_player_id == state.turn_order[-1]
+        and record.battle_round == policy.game_length_battle_rounds
+        else None
+    )
     source_kind = (
         VictoryPointSourceKind.FIXED_SECONDARY
         if requested_mode is SecondaryMissionCardMode.FIXED
@@ -133,6 +140,8 @@ def score_secondary_mission_from_state(
         policies=policy,
     ):
         return card_state
+    if battle_end_policies is not None:
+        require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
     snapshot = capture_mission_scoring_aggregate(state=state, event_log=event_log)
     try:
         commit_canonical_objective_control_proposal(
@@ -165,12 +174,7 @@ def score_secondary_mission_from_state(
             card_state=card_state,
             record=record,
             deferred_primary_action_ids=tuple(sorted(pending_actions)),
-            battle_end_policies=(
-                policy
-                if record.active_player_id == state.turn_order[-1]
-                and record.battle_round == policy.game_length_battle_rounds
-                else None
-            ),
+            battle_end_policies=battle_end_policies,
         )
     except GameLifecycleError:
         restore_mission_scoring_aggregate(state=state, event_log=event_log, snapshot=snapshot)
@@ -235,7 +239,7 @@ def score_selected_secondary_mission_at_boundary(
             )
         if battle_end_policies is not None:
             retain_end_of_battle_primary_boundaries(
-                state=state, record=record, policies=battle_end_policies
+                state=state, record=record, policies=battle_end_policies, event_log=event_log
             )
         if card_state.mode is SecondaryMissionCardMode.TACTICAL:
             _consume_tactical_achievements_for_card(state=state, card_state=card_state)
