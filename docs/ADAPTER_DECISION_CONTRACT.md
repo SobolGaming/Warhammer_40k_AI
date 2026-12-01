@@ -1929,7 +1929,8 @@ proves the last applied receipt at the same turn boundary. A native mission menu
 owns its exact Action, Primary, and Secondary candidates until each resolves
 through the recorded selection. Whole-boundary scoring and raw phase advancement
 wait for that menu to finish. Phase advancement uses the controller's journal
-throughout when the caller omits a separate journal argument.
+throughout when the caller omits a separate journal argument. A direct scorer
+resuming a deferred checkpoint supplies the journal that owns that turn.
 
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission

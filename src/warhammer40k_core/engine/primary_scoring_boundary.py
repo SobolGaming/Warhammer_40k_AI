@@ -97,7 +97,6 @@ def score_primary_player_boundary(
     end_of_battle: bool,
     event_log: EventLog | None = None,
     runtime_modifier_registry: RuntimeModifierRegistry | None = None,
-    allow_selected: bool = False,
 ) -> None:
     """Commit the selected player's mission with its own authenticated checkpoint."""
     from warhammer40k_core.engine.game_state import GameState
@@ -183,7 +182,7 @@ def score_primary_player_boundary(
                 if end_of_battle
                 else (primary_scoring_participant_id(scoring_player_id, record.record_id),)
             ),
-            allow_selected=allow_selected,
+            allow_selected=not end_of_battle,
         )
     if end_of_battle:
         require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)

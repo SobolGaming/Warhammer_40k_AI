@@ -117,8 +117,20 @@ def require_mission_sequence_authority(
         }
         if (event_log is None and record is None and current_records) or any(
             row.objective_control_record_id in current_records
-            and row.status is PrimaryScoringBoundaryStatus.PENDING
-            and row.pending_window == PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END
+            and (
+                (
+                    row.status is PrimaryScoringBoundaryStatus.PENDING
+                    and row.pending_window == PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END
+                )
+                or (
+                    event_log is None
+                    and row.status
+                    in {
+                        PrimaryScoringBoundaryStatus.ACTION_DEFERRED,
+                        PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
+                    }
+                )
+            )
             for row in state.primary_scoring_boundary_lifecycles
         ):
             raise GameLifecycleError(

@@ -277,7 +277,6 @@ def mission_turn_end_candidates(
                     end_of_battle=False,
                     event_log=decisions.event_log,
                     runtime_modifier_registry=runtime_modifier_registry,
-                    allow_selected=True,
                 ),
             )
         )

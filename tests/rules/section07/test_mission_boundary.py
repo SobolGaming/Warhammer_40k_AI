@@ -275,6 +275,16 @@ def test_state_backed_secondary_can_commit_before_dependent_primary(
         assert score_display_of_might() == scored
         assert state.to_payload() == saved
         assert decisions.to_payload() == before_retry
+        with pytest.raises(GameLifecycleError, match="requires its active mission sequence"):
+            score_primary_player_boundary(
+                state=state,
+                record=record,
+                scoring_player_id="player-b",
+                end_of_battle=False,
+                runtime_modifier_registry=registry,
+            )
+        assert state.to_payload() == saved
+        assert decisions.to_payload() == before_retry
         assert (
             request_mission_turn_end_rules(
                 state=state, decisions=decisions, runtime_modifier_registry=registry
@@ -907,6 +917,14 @@ def test_fixed_secondary_keeps_native_menu_ownership(
             with pytest.raises(GameLifecycleError, match="owned by its active mission sequence"):
                 operation()
             assert lifecycle.to_payload() == snapshot
+        with pytest.raises(GameLifecycleError, match="requires its active mission sequence"):
+            score_primary_player_boundary(
+                state=state,
+                record=record,
+                scoring_player_id="player-b",
+                end_of_battle=False,
+            )
+        assert lifecycle.to_payload() == snapshot
         disjoint = next(
             card
             for card in state.secondary_mission_card_states
@@ -916,10 +934,11 @@ def test_fixed_secondary_keeps_native_menu_ownership(
         assert lifecycle.to_payload() == snapshot
         assert GameLifecycle.from_payload(deepcopy(snapshot)).to_payload() == snapshot
 
+    after_action_menu: GameLifecyclePayload | None = None
+
     def run(order: tuple[str, ...], *, reload_each_stage: bool) -> GameLifecycle:
+        nonlocal after_action_menu
         branch = GameLifecycle.from_payload(deepcopy(saved))
-        if reload_each_stage:
-            reject_direct_calls(branch, action_started=True)
         for index, candidate in enumerate(order):
             current = branch.pending_decision_request()
             assert current is not None
@@ -933,15 +952,25 @@ def test_fixed_secondary_keeps_native_menu_ownership(
                 )
             )
             if candidate == "primary-action:" and reload_each_stage:
-                reject_direct_calls(branch, action_started=False)
+                checkpoint = branch.to_payload()
+                if after_action_menu is None:
+                    reject_direct_calls(branch, action_started=False)
+                    after_action_menu = checkpoint
+                else:
+                    assert checkpoint == after_action_menu
             if reload_each_stage:
                 checkpoint = branch.to_payload()
                 branch = GameLifecycle.from_payload(deepcopy(checkpoint))
                 assert branch.to_payload() == checkpoint
         return branch
 
-    native_outcomes = []
-    for order in (("engage-on-all-fronts",), ("primary-action:", "primary-scoring:")):
+    reject_direct_calls(GameLifecycle.from_payload(deepcopy(saved)), action_started=True)
+    native_outcomes: set[tuple[tuple[str, int], ...]] = set()
+    for order in (
+        ("engage-on-all-fronts",),
+        ("primary-action:", "primary-scoring:"),
+        ("primary-action:", "engage-on-all-fronts"),
+    ):
         uninterrupted = run(order, reload_each_stage=False)
         resumed = run(order, reload_each_stage=True)
         assert resumed.to_payload() == uninterrupted.to_payload()
@@ -951,7 +980,7 @@ def test_fixed_secondary_keeps_native_menu_ownership(
         assert state.mission_action_states[0].status is MissionActionStatus.COMPLETED
         awards = state.victory_point_ledger_for_player("player-b").transactions
         assert [tx.amount for tx in awards if tx.source_id == "engage-on-all-fronts"] == [2]
-        native_outcomes.append(sorted((tx.source_id, tx.amount) for tx in awards))
+        native_outcomes.add(tuple(sorted((tx.source_id, tx.amount) for tx in awards)))
         replay = ReplayArtifact.capture(
             artifact_id="round-four-native-menu",
             initial_lifecycle_payload=saved,
@@ -960,7 +989,7 @@ def test_fixed_secondary_keeps_native_menu_ownership(
         _checkpoint_replay_validator().validate(replay)
         replay_result = ReplayRunner.from_payload(replay).run()
         assert replay_result.status is ReplayRunStatus.REPRODUCED, replay_result
-    assert native_outcomes[0] == native_outcomes[1]
+    assert len(native_outcomes) == 1
 
 
 def _round_checkpoint_lifecycle(

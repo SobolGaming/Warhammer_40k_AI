@@ -6,8 +6,8 @@
     "fingerprint": "a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b"
   },
   "manifest": {
-    "sha256": "2e508d0e65205a888ba9cad8816d7c963f63c04c5a819e7f845dcfc21a123f92",
-    "fingerprint": "8d5263a88e4653768d89c668b7b893b92bfacc877989c9fe10b9bf359af8f968"
+    "sha256": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
+    "fingerprint": "954414ba235f1e5f5515d4b251e671c3d1358386a5e58411e1f23863c8129915"
   },
   "sources": {
     "warhammer40k_core/adapters/external_contract.py": {

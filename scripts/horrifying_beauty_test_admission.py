@@ -71,7 +71,7 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json"
 )
 STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
-    "329a1bb4191faee0c502087c6823eb641496b6fe9e4bf59edbb164b4c0477178"
+    "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
 

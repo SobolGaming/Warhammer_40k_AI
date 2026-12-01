@@ -1,7 +1,7 @@
 {
   "schema": "finite-stage4-turn-end-primary-tests-v1",
   "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
-  "runtime_receipt_sha256": "329a1bb4191faee0c502087c6823eb641496b6fe9e4bf59edbb164b4c0477178",
+  "runtime_receipt_sha256": "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d",
   "tests": {
     "tests/rules/section07/test_mission_boundary.py": {
       "before": {
@@ -12,9 +12,9 @@
       },
       "after": {
         "mode": "100644",
-        "blob_sha1": "5dd30af2ab12446a635e97cadcaa65b0c21e91e6",
-        "sha256": "e2323cb6fc777f8faf6a61c423e9d0d009228b5aaba2cc7cccd6a176476a5527",
-        "bytes": 57358
+        "blob_sha1": "60d76270567e58b634c42cf947296f896fbfcff4",
+        "sha256": "149510009fdd41f80dda75a40ffd0c229d4808946543659c8779e93a4684af57",
+        "bytes": 58571
       }
     },
     "tests/rules/section07/test_mission_order.py": {
