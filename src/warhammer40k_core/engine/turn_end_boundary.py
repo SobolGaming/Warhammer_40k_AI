@@ -59,26 +59,46 @@ def require_turn_end_mission_ready(*, state: GameState, event_log: EventLog | No
             )
 
 
+def mission_action_participant_id(action_id: str, *, primary: bool) -> str:
+    kind = "primary" if primary else "secondary"
+    return f"{kind}-action:{action_id}"
+
+
+def primary_scoring_participant_id(player_id: str, record_id: str) -> str:
+    return f"primary-scoring:{player_id}:{record_id}"
+
+
 def secondary_scoring_participant_id(player_id: str, secondary_id: str, record_id: str) -> str:
     return f"secondary-scoring:{player_id}:{secondary_id}:{record_id}"
 
 
-def require_secondary_mission_sequence_authority(
+def require_mission_sequence_authority(
     *,
     state: GameState,
-    record: ObjectiveControlRecord,
     event_log: EventLog | None,
-    player_id: str,
-    secondary_id: str,
-    allow_selected: bool,
+    record: ObjectiveControlRecord | None = None,
+    participant_ids: tuple[str, ...] | None = None,
+    allow_selected: bool = False,
 ) -> None:
-    """An open native mission batch owns its exact Secondary participant."""
+    """Preserve the native menu's unresolved candidates, including deferred rules."""
     if (
-        state.current_battle_phase is not BattlePhase.FIGHT
-        or record.timing is not ObjectiveControlTiming.TURN_END
-        or record.battle_round != state.battle_round
-        or record.active_player_id != state.active_player_id
+        state.stage is not GameLifecycleStage.BATTLE
+        or state.current_battle_phase is not BattlePhase.FIGHT
+        or state.battle_phase_index != len(state.battle_phase_sequence) - 1
+        or state.mission_setup is None
     ):
+        return
+
+    def current_turn_end(candidate: ObjectiveControlRecord) -> bool:
+        return (
+            candidate.game_id == state.game_id
+            and candidate.timing is ObjectiveControlTiming.TURN_END
+            and candidate.phase == BattlePhase.FIGHT.value
+            and candidate.battle_round == state.battle_round
+            and candidate.active_player_id == state.active_player_id
+        )
+
+    if record is not None and not current_turn_end(record):
         return
     from warhammer40k_core.engine.mission_turn_end_sequencing import mission_turn_end_context
     from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
@@ -90,24 +110,35 @@ def require_secondary_mission_sequence_authority(
     context = mission_turn_end_context(state)
     batch = _latest_timing_batch(event_log=event_log, conflict_id=context.conflict_id)
     if batch is None:
-        if any(
-            row.objective_control_record_id == record.record_id
+        current_records = {
+            candidate.record_id
+            for candidate in state.objective_control_records
+            if current_turn_end(candidate)
+        }
+        if (event_log is None and record is None and current_records) or any(
+            row.objective_control_record_id in current_records
             and row.status is PrimaryScoringBoundaryStatus.PENDING
             and row.pending_window == PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END
             for row in state.primary_scoring_boundary_lifecycles
         ):
             raise GameLifecycleError(
-                "Secondary scoring requires its active mission sequence authority."
+                "Turn-end resolution requires its active mission sequence authority."
             )
         return
-    identifier = secondary_scoring_participant_id(player_id, secondary_id, record.record_id)
-    if identifier in batch.completed_participant_ids or not any(
-        member.participant_id == identifier
-        for member in (*batch.participants, *batch.deferred_participants)
-    ):
+
+    unfinished = {
+        member.participant_id for member in (*batch.participants, *batch.deferred_participants)
+    }.difference(batch.completed_participant_ids)
+    owned = unfinished if participant_ids is None else unfinished.intersection(participant_ids)
+    if not owned:
         return
-    if not allow_selected or batch.selected_participant_id != identifier:
-        raise GameLifecycleError("Secondary scoring is owned by its active mission sequence.")
+    if (
+        not allow_selected
+        or record is None
+        or batch.selected_participant_id is None
+        or owned != {batch.selected_participant_id}
+    ):
+        raise GameLifecycleError("Turn-end resolution is owned by its active mission sequence.")
     require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
 
 

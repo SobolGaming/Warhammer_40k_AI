@@ -121,18 +121,19 @@ def score_secondary_mission_from_state(
     )
     record = proposal.retained_record
     from warhammer40k_core.engine.turn_end_boundary import (
-        require_secondary_mission_sequence_authority,
+        require_mission_sequence_authority,
         require_turn_end_mission_ready,
+        secondary_scoring_participant_id,
     )
 
     require_turn_end_mission_ready(state=state, event_log=event_log)
-    require_secondary_mission_sequence_authority(
+    require_mission_sequence_authority(
         state=state,
         record=record,
         event_log=event_log,
-        player_id=player_id,
-        secondary_id=secondary_mission_id,
-        allow_selected=False,
+        participant_ids=(
+            secondary_scoring_participant_id(player_id, secondary_mission_id, record.record_id),
+        ),
     )
     policy = mission_scoring_policies_from_setup(state.mission_setup)
     battle_end_policies = (
@@ -209,17 +210,21 @@ def score_selected_secondary_mission_at_boundary(
     """Commit exactly the selected card; other mission owners retain their turn."""
     from warhammer40k_core.engine.secondary_scoring_boundary import secondary_card_boundary_award
     from warhammer40k_core.engine.turn_end_boundary import (
-        require_secondary_mission_sequence_authority,
+        require_mission_sequence_authority,
         require_turn_end_mission_ready,
+        secondary_scoring_participant_id,
     )
 
     require_turn_end_mission_ready(state=state, event_log=event_log)
-    require_secondary_mission_sequence_authority(
+    require_mission_sequence_authority(
         state=state,
         record=record,
         event_log=event_log,
-        player_id=card_state.player_id,
-        secondary_id=card_state.secondary_mission_id,
+        participant_ids=(
+            secondary_scoring_participant_id(
+                card_state.player_id, card_state.secondary_mission_id, record.record_id
+            ),
+        ),
         allow_selected=True,
     )
     if (

@@ -60,6 +60,10 @@ def score_turn_end_mission_scoring_boundary(
         raise GameLifecycleError("Turn-end mission scoring requires an ObjectiveControlRecord.")
     if type(end_of_battle) is not bool:
         raise GameLifecycleError("Turn-end mission scoring end_of_battle must be a bool.")
+    if record.timing is ObjectiveControlTiming.TURN_END:
+        from warhammer40k_core.engine.turn_end_boundary import require_mission_sequence_authority
+
+        require_mission_sequence_authority(state=state, record=record, event_log=event_log)
     score_primary_objective_control_boundary(
         state=state,
         record=record,
@@ -133,20 +137,25 @@ def score_or_record_secondary_card(
     record: ObjectiveControlRecord,
     card: SecondaryMissionCardState,
     event_log: EventLog | None = None,
+    allow_selected: bool = False,
 ) -> None:
     from warhammer40k_core.engine.turn_end_boundary import (
-        require_secondary_mission_sequence_authority,
+        require_mission_sequence_authority,
         require_turn_end_mission_ready,
+        secondary_scoring_participant_id,
     )
 
     require_turn_end_mission_ready(state=state, event_log=event_log)
-    require_secondary_mission_sequence_authority(
+    require_mission_sequence_authority(
         state=state,
         record=record,
         event_log=event_log,
-        player_id=card.player_id,
-        secondary_id=card.secondary_mission_id,
-        allow_selected=True,
+        participant_ids=(
+            secondary_scoring_participant_id(
+                card.player_id, card.secondary_mission_id, record.record_id
+            ),
+        ),
+        allow_selected=allow_selected,
     )
     discovered = secondary_card_boundary_award(state=state, record=record, card=card)
     if discovered is None:

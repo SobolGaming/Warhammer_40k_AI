@@ -97,6 +97,7 @@ def score_primary_player_boundary(
     end_of_battle: bool,
     event_log: EventLog | None = None,
     runtime_modifier_registry: RuntimeModifierRegistry | None = None,
+    allow_selected: bool = False,
 ) -> None:
     """Commit the selected player's mission with its own authenticated checkpoint."""
     from warhammer40k_core.engine.game_state import GameState
@@ -166,9 +167,24 @@ def score_primary_player_boundary(
                 "End-of-battle Primary scoring requires ordinary Primary settlement."
             )
     if record.timing is ObjectiveControlTiming.TURN_END:
-        from warhammer40k_core.engine.turn_end_boundary import require_turn_end_mission_ready
+        from warhammer40k_core.engine.turn_end_boundary import (
+            primary_scoring_participant_id,
+            require_mission_sequence_authority,
+            require_turn_end_mission_ready,
+        )
 
         require_turn_end_mission_ready(state=state, event_log=event_log)
+        require_mission_sequence_authority(
+            state=state,
+            record=record,
+            event_log=event_log,
+            participant_ids=(
+                None
+                if end_of_battle
+                else (primary_scoring_participant_id(scoring_player_id, record.record_id),)
+            ),
+            allow_selected=allow_selected,
+        )
     if end_of_battle:
         require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
     elif pending_primary_scoring_action_ids(

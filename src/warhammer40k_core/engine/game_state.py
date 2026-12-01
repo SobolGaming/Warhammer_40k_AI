@@ -2107,15 +2107,14 @@ class GameState:
             raise GameLifecycleError("GameState active player is required during battle.")
         from warhammer40k_core.engine.turn_end_boundary import (
             expire_completed_phase_effects,
+            require_mission_sequence_authority,
             require_turn_end_mission_ready,
         )
 
-        require_turn_end_mission_ready(
-            state=self,
-            event_log=decisions.event_log
-            if event_log is None and decisions is not None
-            else event_log,
-        )
+        if event_log is None and decisions is not None:
+            event_log = decisions.event_log
+        require_turn_end_mission_ready(state=self, event_log=event_log)
+        require_mission_sequence_authority(state=self, event_log=event_log)
         if (
             completed_phase is BattlePhase.FIGHT
             and self.battle_phase_index + 1 == len(self.battle_phase_sequence)

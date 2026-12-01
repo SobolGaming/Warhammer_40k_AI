@@ -1926,7 +1926,10 @@ Actions, scoring, or Fight advancement. A coherency receipt only settles its
 own removal. The current board may still require another choice before the
 native queue has offered it. Replay may retain this interval when the journal
 proves the last applied receipt at the same turn boundary. A native mission menu
-owns the exact Secondary card it offers until that participant is resolved.
+owns its exact Action, Primary, and Secondary candidates until each resolves
+through the recorded selection. Whole-boundary scoring and raw phase advancement
+wait for that menu to finish. Phase advancement uses the controller's journal
+throughout when the caller omits a separate journal argument.
 
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission

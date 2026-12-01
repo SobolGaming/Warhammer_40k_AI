@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2d60eb3d37c4c015e122096ba8f49c6f8111bb0003a4e7e4e1282f87c5d9b9da",
-  "fingerprint": "2d60eb3d37c4c015e122096ba8f49c6f8111bb0003a4e7e4e1282f87c5d9b9da",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:8d5263a88e4653768d89c668b7b893b92bfacc877989c9fe10b9bf359af8f968",
+  "fingerprint": "8d5263a88e4653768d89c668b7b893b92bfacc877989c9fe10b9bf359af8f968",
   "resource_count": 3345,
   "resources": [
     {
@@ -10695,9 +10695,9 @@
       "sha256": "546b87af37cf2ab8707ec2acdfc3e96f84b062fcc73ba046b28e44770c8d49df"
     },
     {
-      "byte_length": 308053,
+      "byte_length": 308146,
       "path": "warhammer40k_core/engine/game_state.py",
-      "sha256": "769e218afee3080312631e931b3774c6e7367f8ad3204a261f84a27bb1db2fe7"
+      "sha256": "f29955a2e120a96db26a09cda6a2c7e48f63360015f87704dde0e0be286e89fb"
     },
     {
       "byte_length": 11809,
@@ -11220,9 +11220,9 @@
       "sha256": "2df8a6ffa1fc61530f45020d5a521b29ff768410cb84212e5feb09f6c544256b"
     },
     {
-      "byte_length": 19384,
+      "byte_length": 19552,
       "path": "warhammer40k_core/engine/mission_scoring_transaction.py",
-      "sha256": "b2b07ff5d862de7833c380514fc12da3c0ce201ffd1f0f06688b732eb6a7a431"
+      "sha256": "6e50cd3d490a1ee84b4554bf982619fd4ec923fda44edef104048138f01daf5a"
     },
     {
       "byte_length": 57191,
@@ -11245,9 +11245,9 @@
       "sha256": "e0c0b1fc5fa2f77cf1d510dd16548b3c5e7632af9255ab7086c0e3453a75564c"
     },
     {
-      "byte_length": 16983,
+      "byte_length": 17105,
       "path": "warhammer40k_core/engine/mission_turn_end_sequencing.py",
-      "sha256": "78177a74e578ce4fe5175b748228a1fb872d40f3be871d041ff3292263961c16"
+      "sha256": "15a14c4ab6f4120cffbb4e7c7cf70e059c0e0f41b02e980625f3614f7fdac1d5"
     },
     {
       "byte_length": 29744,
@@ -12165,9 +12165,9 @@
       "sha256": "cceab0062e470dc0a8cc4597533a5e5e5c255150395b5a38c523f933a1ed36d0"
     },
     {
-      "byte_length": 12051,
+      "byte_length": 12722,
       "path": "warhammer40k_core/engine/primary_mission_action_resolution.py",
-      "sha256": "b265536f259635ebe2ab4ca0d513fe13797b0cca7e396e1c7a35d3a70b045bb0"
+      "sha256": "e712f750c2dd6e6da28f6b6c8e888485d67a86b6eae1bcf5df40a6539d99acb3"
     },
     {
       "byte_length": 11496,
@@ -12335,9 +12335,9 @@
       "sha256": "aaa431698fbc06a78927e58a797fd416217fb1a54096e7e78dd5af0aaa5d903b"
     },
     {
-      "byte_length": 10053,
+      "byte_length": 10577,
       "path": "warhammer40k_core/engine/primary_scoring_boundary.py",
-      "sha256": "0d02f67d864a27d770aa3dab6cd40c229b487d9f4413771d9dacd1e5aa22c87e"
+      "sha256": "4a7a6844bde4346beef7d85d0085bbcbd17c09dc723a1d4e41217109f8de4b8a"
     },
     {
       "byte_length": 4892,
@@ -13070,9 +13070,9 @@
       "sha256": "bbae808ffadb583b2da8276550c17ffb8c4e368577ec105bdeb362be95cdeb6d"
     },
     {
-      "byte_length": 8161,
+      "byte_length": 8556,
       "path": "warhammer40k_core/engine/secondary_mission_action_resolution.py",
-      "sha256": "dc6078644c08b092f1acc585cfee9a3d12859734e4f8e262798b0d5683470a58"
+      "sha256": "1a6ce6ce0953cbebf13a30d5ee6ab258d61f2eeaf793b625627624d6e4ad8f36"
     },
     {
       "byte_length": 18270,
@@ -13095,9 +13095,9 @@
       "sha256": "529a9c4ce8d783b08e1fd12559f7a9495f18858ea4dc64ace677b1e9894613c5"
     },
     {
-      "byte_length": 10754,
+      "byte_length": 11160,
       "path": "warhammer40k_core/engine/secondary_scoring_boundary.py",
-      "sha256": "775d9a074041df5b291c6f83e7ba806491165ccc914c15c0308abecab470d3e3"
+      "sha256": "ca6776bc15f628c91cbbe3d5dd7a78d78acd8d6375d1b6f24ecfff724a25af67"
     },
     {
       "byte_length": 31633,
@@ -13780,9 +13780,9 @@
       "sha256": "56bbcd87260c17637c38023dac15f4f8e1a4d6be18106437d92cd24b125bab7c"
     },
     {
-      "byte_length": 10121,
+      "byte_length": 11251,
       "path": "warhammer40k_core/engine/turn_end_boundary.py",
-      "sha256": "1dae63be53b8c65bdb73938a310f169363ff127e1ce8af2d7a77d2f3ba663ca7"
+      "sha256": "613360eb3b783e3bd82d2316f033b4152308777b3d677d8147e31867c4aae3ed"
     },
     {
       "byte_length": 9856,

@@ -1,6 +1,7 @@
 """Actual mission discovery and commit at the turn boundary, with full source layout."""
 
 import json
+from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import replace
 from functools import partial
@@ -52,9 +53,13 @@ from warhammer40k_core.engine.mission_decisions import (
     request_mission_action_opportunity,
     request_mission_action_start,
 )
+from warhammer40k_core.engine.mission_scoring_transaction import (
+    score_selected_secondary_mission_at_boundary,
+)
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_turn_end_sequencing import (
     mission_turn_end_candidates,
+    mission_turn_end_record,
     request_mission_turn_end_rules,
 )
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
@@ -68,6 +73,7 @@ from warhammer40k_core.engine.primary_mission_action_interruptions import (
     interrupt_mission_actions_for_battle_shock,
 )
 from warhammer40k_core.engine.primary_mission_action_resolution import (
+    resolve_primary_mission_action_at_turn_end,
     resolve_primary_mission_actions_at_turn_end,
 )
 from warhammer40k_core.engine.primary_scoring_boundary import (
@@ -82,9 +88,18 @@ from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScori
 from warhammer40k_core.engine.primary_victory_point_policy import (
     validate_victory_point_ledger_policy,
 )
-from warhammer40k_core.engine.replay import ReplayArtifact, ReplayArtifactError
+from warhammer40k_core.engine.replay import (
+    ReplayArtifact,
+    ReplayArtifactError,
+    ReplayRunner,
+    ReplayRunStatus,
+)
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.scoring import SecondaryMissionCardMode, SecondaryMissionCardState
+from warhammer40k_core.engine.secondary_scoring_boundary import (
+    score_or_record_secondary_card,
+    score_turn_end_mission_scoring_boundary,
+)
 from warhammer40k_core.engine.sequencing import SequencingRuleOrigin
 
 
@@ -673,6 +688,38 @@ def test_secondary_preserves_native_coherency_wait_authority(
         assert next_coherency_request(state=state) is None
         assert bool(state.mission_action_states) is not decline_action
         checkpoint()
+        if decline_action and reload_each_stage:
+            settled = game.to_payload()
+            advanced_payloads = []
+            exported = []
+            for implicit in (False, True):
+                branch = GameLifecycle.from_payload(deepcopy(settled))
+                branch_state = branch.state
+                assert branch_state is not None
+                controller = branch.decision_controller
+                assert (
+                    branch_state.advance_to_next_battle_phase(
+                        decisions=controller,
+                        runtime_modifier_registry=registry,
+                        event_log=None if implicit else controller.event_log,
+                    )
+                    is BattlePhase.FIGHT
+                )
+                advanced = branch.to_payload()
+                assert GameLifecycle.from_payload(deepcopy(advanced)).to_payload() == advanced
+                advanced_payloads.append(advanced)
+                artifact = ReplayArtifact.capture(
+                    artifact_id="settled-coherency-journal",
+                    initial_lifecycle_payload=advanced,
+                    final_lifecycle=branch,
+                ).to_payload()
+                replay_schema.validate(artifact)
+                assert (
+                    ReplayRunner.from_payload(artifact).run().status is ReplayRunStatus.REPRODUCED
+                )
+                exported.append(artifact)
+            assert advanced_payloads[0] == advanced_payloads[1]
+            assert exported[0] == exported[1]
         secondary = _score_checkpoint_secondary(game, registry)
         expected_status = (
             PrimaryScoringBoundaryStatus.RESOLVED
@@ -781,35 +828,139 @@ def test_fixed_secondary_keeps_native_menu_ownership(
     request = game.advance_until_decision_or_terminal().decision_request
     assert request is not None
     assert request.decision_type == "resolve_sequencing_order"
-    option = next(
-        option for option in request.options if "engage-on-all-fronts" in option.option_id
-    )
     assert any("primary-action:" in item.option_id for item in request.options)
+    assert any("engage-on-all-fronts" in item.option_id for item in request.options)
     saved = game.to_payload()
-    restored = GameLifecycle.from_payload(deepcopy(saved))
-    assert restored.to_payload() == saved
-    state = restored.state
-    assert state is not None
-    with pytest.raises(GameLifecycleError, match="owned by its active mission sequence"):
-        state.score_secondary_mission_from_state(
-            player_id="player-b",
-            secondary_mission_id="engage-on-all-fronts",
-            mode=SecondaryMissionCardMode.FIXED,
-            phase=BattlePhase.FIGHT,
-            event_log=restored.decision_controller.event_log,
-            runtime_modifier_registry=registry,
+    assert GameLifecycle.from_payload(deepcopy(saved)).to_payload() == saved
+
+    def reject_direct_calls(lifecycle: GameLifecycle, *, action_started: bool) -> None:
+        state = lifecycle.state
+        assert state is not None
+        record = mission_turn_end_record(state)
+        controller = lifecycle.decision_controller
+        journal = controller.event_log
+        snapshot = lifecycle.to_payload()
+        card = next(
+            card
+            for card in state.secondary_mission_card_states
+            if card.player_id == "player-b" and card.secondary_mission_id == "engage-on-all-fronts"
         )
-    assert restored.to_payload() == saved
-    result = DecisionResult.for_request(
-        result_id="round-four-native-fixed-secondary",
-        request=request,
-        selected_option_id=option.option_id,
-    )
-    assert restored.submit_decision(result) == game.submit_decision(result)
-    assert restored.to_payload() == game.to_payload()
-    assert GameLifecycle.from_payload(restored.to_payload()).to_payload() == restored.to_payload()
-    awards = state.victory_point_ledger_for_player("player-b").transactions
-    assert [tx.amount for tx in awards if tx.source_id == "engage-on-all-fronts"] == [2]
+        operations: list[Callable[[], object]] = [
+            partial(
+                state.score_secondary_mission_from_state,
+                player_id="player-b",
+                secondary_mission_id="engage-on-all-fronts",
+                mode=SecondaryMissionCardMode.FIXED,
+                phase=BattlePhase.FIGHT,
+                event_log=journal,
+                runtime_modifier_registry=registry,
+            ),
+            partial(
+                score_or_record_secondary_card,
+                state=state,
+                record=record,
+                card=card,
+                event_log=journal,
+            ),
+            partial(
+                score_selected_secondary_mission_at_boundary,
+                state=state,
+                record=record,
+                card_state=card,
+                event_log=journal,
+            ),
+            partial(
+                score_primary_player_boundary,
+                state=state,
+                record=record,
+                scoring_player_id="player-b",
+                end_of_battle=False,
+                event_log=journal,
+            ),
+            partial(_score_checkpoint_primary, lifecycle, record, registry, end_of_battle=False),
+            partial(
+                score_turn_end_mission_scoring_boundary,
+                state=state,
+                record=record,
+                end_of_battle=False,
+                event_log=journal,
+            ),
+            partial(state.advance_to_next_battle_phase, decisions=controller),
+            partial(state.advance_to_next_battle_phase, decisions=controller, event_log=journal),
+        ]
+        if action_started:
+            operations.extend(
+                (
+                    partial(_complete_checkpoint_action, lifecycle, record, registry),
+                    partial(
+                        resolve_primary_mission_action_at_turn_end,
+                        state=state,
+                        decisions=controller,
+                        action_id=state.mission_action_states[0].action_id,
+                        completed_phase=BattlePhase.FIGHT,
+                        turn_end_record=record,
+                        runtime_modifier_registry=registry,
+                    ),
+                )
+            )
+        for operation in operations:
+            with pytest.raises(GameLifecycleError, match="owned by its active mission sequence"):
+                operation()
+            assert lifecycle.to_payload() == snapshot
+        disjoint = next(
+            card
+            for card in state.secondary_mission_card_states
+            if card.player_id == "player-b" and card.secondary_mission_id == "assassination"
+        )
+        score_or_record_secondary_card(state=state, record=record, card=disjoint, event_log=journal)
+        assert lifecycle.to_payload() == snapshot
+        assert GameLifecycle.from_payload(deepcopy(snapshot)).to_payload() == snapshot
+
+    def run(order: tuple[str, ...], *, reload_each_stage: bool) -> GameLifecycle:
+        branch = GameLifecycle.from_payload(deepcopy(saved))
+        if reload_each_stage:
+            reject_direct_calls(branch, action_started=True)
+        for index, candidate in enumerate(order):
+            current = branch.pending_decision_request()
+            assert current is not None
+            assert current.decision_type == "resolve_sequencing_order"
+            selected = next(option for option in current.options if candidate in option.option_id)
+            branch.submit_decision(
+                DecisionResult.for_request(
+                    result_id=f"round-four-native-mission-{index}",
+                    request=current,
+                    selected_option_id=selected.option_id,
+                )
+            )
+            if candidate == "primary-action:" and reload_each_stage:
+                reject_direct_calls(branch, action_started=False)
+            if reload_each_stage:
+                checkpoint = branch.to_payload()
+                branch = GameLifecycle.from_payload(deepcopy(checkpoint))
+                assert branch.to_payload() == checkpoint
+        return branch
+
+    native_outcomes = []
+    for order in (("engage-on-all-fronts",), ("primary-action:", "primary-scoring:")):
+        uninterrupted = run(order, reload_each_stage=False)
+        resumed = run(order, reload_each_stage=True)
+        assert resumed.to_payload() == uninterrupted.to_payload()
+        state = resumed.state
+        assert state is not None
+        assert state.active_player_id == "player-a"
+        assert state.mission_action_states[0].status is MissionActionStatus.COMPLETED
+        awards = state.victory_point_ledger_for_player("player-b").transactions
+        assert [tx.amount for tx in awards if tx.source_id == "engage-on-all-fronts"] == [2]
+        native_outcomes.append(sorted((tx.source_id, tx.amount) for tx in awards))
+        replay = ReplayArtifact.capture(
+            artifact_id="round-four-native-menu",
+            initial_lifecycle_payload=saved,
+            final_lifecycle=resumed,
+        ).to_payload()
+        _checkpoint_replay_validator().validate(replay)
+        replay_result = ReplayRunner.from_payload(replay).run()
+        assert replay_result.status is ReplayRunStatus.REPRODUCED, replay_result
+    assert native_outcomes[0] == native_outcomes[1]
 
 
 def _round_checkpoint_lifecycle(
