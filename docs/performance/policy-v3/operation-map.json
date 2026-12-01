@@ -38303,6 +38303,7 @@
       "paths": [
         "scripts/speedup_test_admission.py",
         "data/source_audits/ci64_provenance_v1/speedup-test-transition-v1.json",
+        "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json",
         "tests/support/cross_worker_fixture_cache.py",
         "tests/conftest.py",
         "tests/s25_native_profile_helpers.py",

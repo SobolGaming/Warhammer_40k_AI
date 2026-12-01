@@ -1,7 +1,6 @@
 """Strict admission of the exact app export; no roster or geometry exemptions."""
 
 import json
-import time
 from dataclasses import replace
 from pathlib import Path
 from typing import TypedDict, cast
@@ -42,6 +41,7 @@ from warhammer40k_core.adapters.session_recovery import (
 )
 from warhammer40k_core.adapters.setup_smoke import canonical_setup_prebattle_smoke_config
 from warhammer40k_core.adapters.viewer_identity import ViewerIdentityError, ViewerIdentityMap
+from warhammer40k_core.ai import runner as runner_module
 from warhammer40k_core.ai.player_policy import (
     CandidateExhaustedError,
     PlayerDecisionContext,
@@ -775,16 +775,25 @@ def test_player_runner_time_limit_is_an_error_before_policy_execution() -> None:
     assert session.decision_record_count() == 0
 
 
-def test_player_runner_expired_policy_choice_is_never_submitted() -> None:
+def test_player_runner_expired_policy_choice_is_never_submitted(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     session = _strict_mirror_session()
+    runner_time = 0.0
 
-    class SlowPolicy(_ProbePolicy):
+    def runner_clock() -> float:
+        return runner_time
+
+    monkeypatch.setattr(runner_module, "perf_counter", runner_clock)
+
+    class ExpiringPolicy(_ProbePolicy):
         def choose(self, context: PlayerDecisionContext) -> PolicyAction:
+            nonlocal runner_time
             action = super().choose(context)
-            time.sleep(10.01)
+            runner_time = 10.01
             return action
 
-    policy = SlowPolicy()
+    policy = ExpiringPolicy()
     with pytest.raises(RunnerError, match="elapsed-time progress limit") as caught:
         BoundedPolicyRunner(
             session=session,
@@ -794,6 +803,7 @@ def test_player_runner_expired_policy_choice_is_never_submitted() -> None:
     assert len(policy.contexts) == 1
     assert len(caught.value.report.decisions) == 1
     assert not caught.value.report.decisions[0].accepted
+    assert caught.value.report.decisions[0].submission_outcome == "not_submitted"
     assert session.decision_record_count() == 0
 
 

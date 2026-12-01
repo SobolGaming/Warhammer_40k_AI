@@ -64,6 +64,13 @@ EXACT_MOVEMENT_ADDITION = (
 )
 EXACT_MOVEMENT_SHA256 = "ada2ae25f047f949b9faf3b2c33d7cc590b4c6bc9f22911dc8acb8b5ec5e4b2b"
 EXACT_MOVEMENT_OWNER = "tests/rules/section01/test_exact_movement.py"
+RUNNER_POLICY_TIMEOUT_TRANSITION = (
+    "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json"
+)
+RUNNER_POLICY_TIMEOUT_SHA256 = "f4aced8cac7280876d37e51b80022c44c0eac0e5d4c01f6a2c7fd1e63ef0d601"
+RUNNER_POLICY_TIMEOUT_OWNER = (
+    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py"
+)
 _EXACT_MOVEMENT_SOURCES = (
     "src/warhammer40k_core/engine/exact_movement.py",
     "src/warhammer40k_core/geometry/exact_path.py",
@@ -3583,10 +3590,31 @@ def _identity_test_transition(
         "updated_files": speedup["updated_files"],
     }:
         raise SystemExit("Numerical identity predecessor speedup metadata differs.")
+    timeout_path = root / RUNNER_POLICY_TIMEOUT_TRANSITION
+    _selection_no_links(root, timeout_path)
+    timeout_tests: TestSuccessors = {}
+    timeout_raw = b""
+    if timeout_path.exists():
+        receipt = _checked_bytes(
+            root, RUNNER_POLICY_TIMEOUT_TRANSITION, RUNNER_POLICY_TIMEOUT_SHA256
+        )
+        timeout = json.loads(receipt, object_pairs_hook=_selection_object)
+        if timeout != {
+            "schema": "finite-runner-policy-timeout-test-transition-v1",
+            "owner": RUNNER_POLICY_TIMEOUT_OWNER,
+            "before": speedup["updated_files"][RUNNER_POLICY_TIMEOUT_OWNER],
+            "after": timeout.get("after"),
+        }:
+            raise SystemExit("Runner policy timeout test transition differs.")
+        timeout_tests[RUNNER_POLICY_TIMEOUT_OWNER] = timeout["after"]
+        timeout_raw = b"\0" + receipt
     updated.update(
-        _selection_members(speedup["updated_files"], root, current={**current_updated, **tests})
+        _selection_members(
+            speedup["updated_files"], root, current={**current_updated, **tests, **timeout_tests}
+        )
     )
     updated.update(current_updated)
+    updated.update(timeout_tests)
     retained = _selection_members(foundation["added_files"], root)
     retained.update(_selection_members(profile["added_files"], root, current=tests))
     retained.update(_selection_members(symbolic["added_files"], root))
@@ -3618,6 +3646,7 @@ def _identity_test_transition(
         + contact_raw
         + b"\0"
         + speedup_raw
+        + timeout_raw
         + b"\0"
         + raw,
     )

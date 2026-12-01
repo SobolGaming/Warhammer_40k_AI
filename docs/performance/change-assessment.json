@@ -1,717 +1,70 @@
 {
-  "base": "30680ff56752a021f8d53131200a1caa33aa9141",
+  "base": "ea66b90cd85e3e05ea070e7f108695dd2bf7b41a",
   "changes": {
-    "ci/test_shards/durations.json": {
-      "after_sha256": "56e636300bb261996d1690da68eef3745b33615f4356c2e5f552a7b7125aded9",
-      "before_sha256": "5f8544088a0e96f4248f91c870790857811884254fa70412e1e10c15916c1cd3",
-      "owners": {
-        "@document": {
-          "after": "56e636300bb261996d1690da68eef3745b33615f4356c2e5f552a7b7125aded9",
-          "before": "5f8544088a0e96f4248f91c870790857811884254fa70412e1e10c15916c1cd3"
-        }
-      }
-    },
-    "ci/test_shards/shard-1.txt": {
-      "after_sha256": "6117e9524190574c1338871eb4fdaab3d98e92adfdd47897b05844a4776cc477",
-      "before_sha256": "9951272396f0787c6fc0c764cd9f15fd384fa00b002090aa1bccbbb9582bbb85",
-      "owners": {
-        "@document": {
-          "after": "6117e9524190574c1338871eb4fdaab3d98e92adfdd47897b05844a4776cc477",
-          "before": "9951272396f0787c6fc0c764cd9f15fd384fa00b002090aa1bccbbb9582bbb85"
-        }
-      }
-    },
-    "ci/test_shards/shard-10.txt": {
-      "after_sha256": "ebed5efe9a368e74056c518dceda00978e83b5817f5a7dab47821728c830d2f5",
-      "before_sha256": "79a274c30433a909038f41e806099e68d0154829f26aaf3893d6bbd421f14901",
-      "owners": {
-        "@document": {
-          "after": "ebed5efe9a368e74056c518dceda00978e83b5817f5a7dab47821728c830d2f5",
-          "before": "79a274c30433a909038f41e806099e68d0154829f26aaf3893d6bbd421f14901"
-        }
-      }
-    },
-    "ci/test_shards/shard-11.txt": {
-      "after_sha256": "a2ac701d98f08bb550e2f7e4eb25d99421dfc6d4a5556745b331b63a39ffd350",
-      "before_sha256": "274d95a87be99ac7181633074fc32754f7741bbaf38e32619a8fb5f160e44580",
-      "owners": {
-        "@document": {
-          "after": "a2ac701d98f08bb550e2f7e4eb25d99421dfc6d4a5556745b331b63a39ffd350",
-          "before": "274d95a87be99ac7181633074fc32754f7741bbaf38e32619a8fb5f160e44580"
-        }
-      }
-    },
-    "ci/test_shards/shard-12.txt": {
-      "after_sha256": "c17fc0917bc76548b02a5f736283a6ea685529760e63cdc875f33f80447f2df1",
-      "before_sha256": "65fa0be32c8c33f43317e244a54068cbd1788ae57d86edcb5c9689c9e3f9deef",
-      "owners": {
-        "@document": {
-          "after": "c17fc0917bc76548b02a5f736283a6ea685529760e63cdc875f33f80447f2df1",
-          "before": "65fa0be32c8c33f43317e244a54068cbd1788ae57d86edcb5c9689c9e3f9deef"
-        }
-      }
-    },
-    "ci/test_shards/shard-2.txt": {
-      "after_sha256": "d0ff50066cf94a08215c919af216304bc21a927b5f7fc421c92477712a861073",
-      "before_sha256": "c30b36f1e486575b574c3f6810bdee113e1658e505fd319af21154d48f35bb0f",
-      "owners": {
-        "@document": {
-          "after": "d0ff50066cf94a08215c919af216304bc21a927b5f7fc421c92477712a861073",
-          "before": "c30b36f1e486575b574c3f6810bdee113e1658e505fd319af21154d48f35bb0f"
-        }
-      }
-    },
-    "ci/test_shards/shard-4.txt": {
-      "after_sha256": "75f62308519baefb4fdabf2e28875f276fab1da2402f11e1ba4743e557769d51",
-      "before_sha256": "f1da1beb65c970251a9579aa35499180bb23052cf40db8fd8b5baf8cfb637479",
-      "owners": {
-        "@document": {
-          "after": "75f62308519baefb4fdabf2e28875f276fab1da2402f11e1ba4743e557769d51",
-          "before": "f1da1beb65c970251a9579aa35499180bb23052cf40db8fd8b5baf8cfb637479"
-        }
-      }
-    },
-    "ci/test_shards/shard-5.txt": {
-      "after_sha256": "ddbf6936789993defe9d863d9e7b1d4236173867650157cbeef0d052c67da517",
-      "before_sha256": "8f46cbc17372dbe93c1299f5e5452984b770d469dc93475e796e2e54ca37ccfc",
-      "owners": {
-        "@document": {
-          "after": "ddbf6936789993defe9d863d9e7b1d4236173867650157cbeef0d052c67da517",
-          "before": "8f46cbc17372dbe93c1299f5e5452984b770d469dc93475e796e2e54ca37ccfc"
-        }
-      }
-    },
-    "ci/test_shards/shard-6.txt": {
-      "after_sha256": "891fb1c6faf46a332f794c64c83d04cf198ecdf411e7142bc692b48291fdb8e6",
-      "before_sha256": "7c871e9c8ad64c0e8c46f10fb656cebc420a24d472dddd971df238a9d33a30da",
-      "owners": {
-        "@document": {
-          "after": "891fb1c6faf46a332f794c64c83d04cf198ecdf411e7142bc692b48291fdb8e6",
-          "before": "7c871e9c8ad64c0e8c46f10fb656cebc420a24d472dddd971df238a9d33a30da"
-        }
-      }
-    },
-    "ci/test_shards/shard-7.txt": {
-      "after_sha256": "8a14f743a7fa90a1622bacd528726a45f67b53f063582ebe7cfc9cdf57c6f9c9",
-      "before_sha256": "737b20ee9c2a0e40f7f0b0db689cf098edd2848f71d86825e3315971544ad776",
-      "owners": {
-        "@document": {
-          "after": "8a14f743a7fa90a1622bacd528726a45f67b53f063582ebe7cfc9cdf57c6f9c9",
-          "before": "737b20ee9c2a0e40f7f0b0db689cf098edd2848f71d86825e3315971544ad776"
-        }
-      }
-    },
-    "ci/test_shards/shard-8.txt": {
-      "after_sha256": "bbb9b795e885522333eb405c21472715770e1277f1284fbf675f4eb2e8f3bbec",
-      "before_sha256": "0cf2fef10f930b415afc5f2c416c5197513452ec69f98533f90975d42c949115",
-      "owners": {
-        "@document": {
-          "after": "bbb9b795e885522333eb405c21472715770e1277f1284fbf675f4eb2e8f3bbec",
-          "before": "0cf2fef10f930b415afc5f2c416c5197513452ec69f98533f90975d42c949115"
-        }
-      }
-    },
-    "ci/test_shards/shard-9.txt": {
-      "after_sha256": "c5a0c9b6a98e36f86665668e3769a85d8fbbaea6bdc63917352c2c32459d34c4",
-      "before_sha256": "e9810f0b8562f016c9b9a49c0c8b3ede5185df3a4911ea9947ad7cbe357c79e0",
-      "owners": {
-        "@document": {
-          "after": "c5a0c9b6a98e36f86665668e3769a85d8fbbaea6bdc63917352c2c32459d34c4",
-          "before": "e9810f0b8562f016c9b9a49c0c8b3ede5185df3a4911ea9947ad7cbe357c79e0"
-        }
-      }
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "e37c226c59115ceb7b2cfb493fbccdb785ccfca29b0b82be4d655fb49246e100",
-      "before_sha256": "60b82207e4c8b0cef24f1bf95cb5ad9b9318f81c51cdac1e8c9980e78e43f91d",
-      "owners": {
-        "@document": {
-          "after": "e37c226c59115ceb7b2cfb493fbccdb785ccfca29b0b82be4d655fb49246e100",
-          "before": "60b82207e4c8b0cef24f1bf95cb5ad9b9318f81c51cdac1e8c9980e78e43f91d"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "8e99598208ee9d9516ce517fec43259177a2ec95cf534e64235613a5e94e6eb0",
-      "before_sha256": "7b72a997bac4a5974d152065a2a6a33e2fa32cf0b6a38e7dccf4982df2086cde",
-      "owners": {
-        "@document": {
-          "after": "8e99598208ee9d9516ce517fec43259177a2ec95cf534e64235613a5e94e6eb0",
-          "before": "7b72a997bac4a5974d152065a2a6a33e2fa32cf0b6a38e7dccf4982df2086cde"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "b23ae1613cd4a68ed47c0f907ccb0247c4204e1098fe3d0979287b001af746e2",
-      "before_sha256": "0eb925e3d2109fd1604c20ead46217341a8ec96e632978c0a01ccb1665a5c3ff",
-      "owners": {
-        "@document": {
-          "after": "b23ae1613cd4a68ed47c0f907ccb0247c4204e1098fe3d0979287b001af746e2",
-          "before": "0eb925e3d2109fd1604c20ead46217341a8ec96e632978c0a01ccb1665a5c3ff"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "43e89b3db7a2c84d74a34a6a352b5c0a4392356600df69036ff9402256ddcd0c",
-      "before_sha256": "546fa4ef24160aca1d89cdfb411361bc11b64ca4c6bce96a3a11fd859d35b3f0",
-      "owners": {
-        "@document": {
-          "after": "43e89b3db7a2c84d74a34a6a352b5c0a4392356600df69036ff9402256ddcd0c",
-          "before": "546fa4ef24160aca1d89cdfb411361bc11b64ca4c6bce96a3a11fd859d35b3f0"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "a5e7ca878ba45afb2cfabda23436426f30c352fea5084d77cd8153077b9f29c9",
-      "before_sha256": "c698393c5a0338f5e2a54d546c08ef83f7d0f452d5ffa3a70d47194a6ba86c40",
-      "owners": {
-        "@document": {
-          "after": "a5e7ca878ba45afb2cfabda23436426f30c352fea5084d77cd8153077b9f29c9",
-          "before": "c698393c5a0338f5e2a54d546c08ef83f7d0f452d5ffa3a70d47194a6ba86c40"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "ead1fbd7e77cf207ad51f7c6f7371b9b518df141e7913f8c5ac3956cd2d8036e",
-      "before_sha256": "1d80947b73cdde03f87fee33e2c6db5a001de7d1fb7332afdc9122d4e1aa80f8",
-      "owners": {
-        "@document": {
-          "after": "ead1fbd7e77cf207ad51f7c6f7371b9b518df141e7913f8c5ac3956cd2d8036e",
-          "before": "1d80947b73cdde03f87fee33e2c6db5a001de7d1fb7332afdc9122d4e1aa80f8"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "after_sha256": "741a745b4e3f48d1dce438c38c5fe62c17036b019f24421318213457e38108af",
-      "before_sha256": "61592854e480569230477e9d945d606512adb109d837c5975c326b564eb83619",
-      "owners": {
-        "@document": {
-          "after": "741a745b4e3f48d1dce438c38c5fe62c17036b019f24421318213457e38108af",
-          "before": "61592854e480569230477e9d945d606512adb109d837c5975c326b564eb83619"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "after_sha256": "0eebba0d58d82e5862b2337778759beeafa44ef06b9109e290922b14e458cff4",
-      "before_sha256": "3e2e35d69e94752b670b91611fed108b4cd727564ef6ac5e3a74e0bb3ce30227",
-      "owners": {
-        "@document": {
-          "after": "0eebba0d58d82e5862b2337778759beeafa44ef06b9109e290922b14e458cff4",
-          "before": "3e2e35d69e94752b670b91611fed108b4cd727564ef6ac5e3a74e0bb3ce30227"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json": {
-      "after_sha256": "46559d0530593211ab707ef102be47a3ec78f688371fa74f0c5dc0692da7099a",
+    "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json": {
+      "after_sha256": "f4aced8cac7280876d37e51b80022c44c0eac0e5d4c01f6a2c7fd1e63ef0d601",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "46559d0530593211ab707ef102be47a3ec78f688371fa74f0c5dc0692da7099a",
-          "before": null
-        }
-      }
-    },
-    "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "206a5c0363fe53d514e55dff949830a86e01a466cb0f0a84d07b679139e6bc27",
-      "before_sha256": "829f9b7ae021c42adbd2544c292807f54b37df3099e724687f1a64e7d6084657",
-      "owners": {
-        "@document": {
-          "after": "206a5c0363fe53d514e55dff949830a86e01a466cb0f0a84d07b679139e6bc27",
-          "before": "829f9b7ae021c42adbd2544c292807f54b37df3099e724687f1a64e7d6084657"
-        }
-      }
-    },
-    "docs/performance/current/relentless-rage-external-contract-v4.json": {
-      "after_sha256": "9c662b3fd28661c5378f141bd3d172b476982d5e47f6ee6975121e822637d565",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "9c662b3fd28661c5378f141bd3d172b476982d5e47f6ee6975121e822637d565",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/relentless-rage-fight.json": {
-      "after_sha256": "e0e6b4ee270311f50671b6a52fa7e8780d764a37a6d7fd56093d7e4d20ec98ed",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "e0e6b4ee270311f50671b6a52fa7e8780d764a37a6d7fd56093d7e4d20ec98ed",
+          "after": "f4aced8cac7280876d37e51b80022c44c0eac0e5d4c01f6a2c7fd1e63ef0d601",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
-      "before_sha256": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1",
+      "after_sha256": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
+      "before_sha256": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
       "owners": {
         "@document": {
-          "after": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
-          "before": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1"
-        }
-      }
-    },
-    "docs/performance/policy-v3/relentless-rage-input-roles-v4.json": {
-      "after_sha256": "eb1125aea3784172149941840b41b7fea441c3e8b2a563247dd8d4417de83051",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "eb1125aea3784172149941840b41b7fea441c3e8b2a563247dd8d4417de83051",
-          "before": null
+          "after": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
+          "before": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "5a24cf8224e7ebecf9f52061f7c52b80c51cc7227671e260508784869696c853",
-      "before_sha256": "968cb545336c5f0fabcedac73f7409e7b3b68a026f182904c539301bbac47635",
-      "owners": {
-        "_retained_source": {
-          "after": "d1118efb268303dd4ea40d5fcc42329c874e5d81776ba12a01b61d7ba16ac60b",
-          "before": "40577f683251d89c30d176fcf6dbdc40b623180a573b8ffecc120aabb1fbbc46"
-        }
-      }
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "6757af6c99c30e9c3b9bcee9b0f1d04731cc5e31cf4e3a045543652a14a02efe",
-      "before_sha256": "a8ec5e78733f00b1bcb3db5b33107041e6ceead2d77e6f5f79978d60647630b4",
-      "owners": {
-        "fortification_test_addition": {
-          "after": "65131674e8c7304667293ce238cf2463d2049aaf7face532b94c18853834b2f4",
-          "before": "88d20de1b2ad5b7cd211337fb7d0d8cd83dfd6f22067a2a917b975e220bc6694"
-        }
-      }
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "44c7bcc1d268ff9b48ad597b554329854f83e9326e5e6558dfff6e5579b5cf91",
-      "before_sha256": "6ab8fe399887941e5e907071c8245e45844c1fdb8334434501ac7dafd7500166",
+      "after_sha256": "10f59889f1563d375dbc0e3365aa87b86895df1972f873903129d6bb38bb68b8",
+      "before_sha256": "5a24cf8224e7ebecf9f52061f7c52b80c51cc7227671e260508784869696c853",
       "owners": {
         "@module": {
-          "after": "79dab3e536a1b37d7c2b900a0ece57c5bc330fbdbb13fb7f0c46afef84f9ae1d",
-          "before": "06f822cfb3e633cb860dc933bcd2d4226645435a80d40105c0316f10c3939bfa"
+          "after": "439e08ae54cccae35617439c1450c94e43e85076082a41790ad3fd61f0b417a6",
+          "before": "90de728db4603cae6012109a66eb63fad3e91be7dc815833cc32c46ffb5b1592"
         },
-        "_load_admission": {
-          "after": "61a986a4bf3edce3e9da578f52af38a158e26e8285d57c53298ea9099377babe",
-          "before": "3166e29ddc9150d038955bc985d9429f7f5b8552e7fa5779f965405387eec94d"
-        },
-        "_validate_relentless_rage_admission": {
-          "after": "88651b7aea3d8ab45f99fae0c50e0232edcaa82be30ffe3fb5905757a69b2034",
-          "before": null
-        },
-        "_validate_vessels_enhancements_admission": {
-          "after": "d20b89763e3bda5c9228f80dd95d9500bb4079fc912baa9f42ec5210d599a286",
-          "before": "b62bd4ff773e74e28427b538a1bd6ee697e2c8a304db2f84d82ba337d4c2f041"
-        },
-        "relentless_rage_admission": {
-          "after": "cb4074a220aca16096023a1d0f2af8ac5408d185e220de7bd0559ad0d90c0c36",
-          "before": null
+        "_identity_test_transition": {
+          "after": "359af604f8fa150299c1e19bc6ddccf631e0599a4f41d7d25c633f59cd753fe8",
+          "before": "9608193b2dd37c376ba5a011033eace81f9125efae9ca34af77ca1e9c7e205fe"
         }
       }
     },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4",
-      "before_sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6",
-      "owners": {
-        "@document": {
-          "after": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4",
-          "before": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/detachment_weapon_characteristic.py": {
-      "after_sha256": "5a76fc20d2fd4dbe9ada8b2b76a50ece527a53f5d8eb22fceac1cd1b570a5d49",
-      "before_sha256": "3f1a9b8dd6a1455d1a179a4bff57411a817789bd5efb48f0196de527309ebca9",
-      "owners": {
-        "detachment_weapon_characteristic_binding": {
-          "after": "38cdaa9aaa1cf8e80ced35685c21aa52777aa7f7f9522229e67c4d1b5df58420",
-          "before": "c469e9cf80f8be0a1fb4f18d8993b4a85eb11ba28b8050a6d5be35135e755d46"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
-      "after_sha256": "92303f1ae005fe082eb9252ce688775f39a57183e57af794a960e7de93181a48",
-      "before_sha256": "2a996e91d9f1d98c143f5bd036cd8161e4cf1b28651c285a16c1e7d54268aa28",
-      "owners": {
-        "RuntimeContentBundle.from_contributions": {
-          "after": "a4741ff8ab135a1e3376b62d6d3fca764cd4d9e3bc40a60b2dfa4c3933d93e02",
-          "before": "b8fc334cddd72932eea09ec2af8dde60c85e2cbf9c0824c0c4dc2057f21503ac"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py": {
-      "after_sha256": "bfd0303191ca9c761cbc364066bbbe75688bcb5d69275106c25bbae3e3db0860",
-      "before_sha256": "54f5764d4e957f1beeb2c5f828b5f26ead6f2d885966b1e071f8b34c79593073",
-      "owners": {
-        "runtime_contribution": {
-          "after": "1548b783aa0f6cf0bed717ceeb1b3ad0bcce7ac841834878d2ea8401ce6255bf",
-          "before": "f70ab921f6906dd2b1729eefc9885fc2ec1550e39635935f2bc91224a5b3ecc8"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/runtime_modifiers.py": {
-      "after_sha256": "4341015078e2bf565bff9ba1a5357b315cda3b3dd43fd66543065589bc8d3a18",
-      "before_sha256": "876b2bcf0c91c89c8b379dcc59a40d2b75add5459f839b4b5125bc7eb0adeef1",
-      "owners": {
-        "WeaponProfileModifierBinding": {
-          "after": "c4db482c9ca0ebc09e73500690f5e6fa8f2f21447bea409a500c847c94353729",
-          "before": "8030541581744e8b2e296673551a58a19676a2d1bc1e2dc0df567903ed4284bd"
-        },
-        "WeaponProfileModifierBinding.__post_init__": {
-          "after": "942784de021248232d6423079c5bbb860dae312a022210502bdfbedc796b9c74",
-          "before": "84f85034eba92982ac800a8fb46b48451c7f229d04ecaf3ce62b8bf4026c5919"
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "991a54dc5b486efc401a9e2ec385b3b9219b783f6672a6ab6cda1647dccef82b",
-      "before_sha256": "cda24ed81e94ecfdb40fcf714ee89809920401e7949cc46dc2b5af8b1b02a558",
-      "owners": {
-        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
-          "after": "7e286541de015818a6254455fb08e0f7c61128a25f96e4a91a9a4cad4ba5fedd",
-          "before": "98cc8b16c863f11a54cfdda9e74cc480d894b1ef00475dae13d579d780bdb6e0"
-        },
-        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "a41bdc3943086a41fd65f9299804e1570f2e5e13ae420a1bcae09b0994288ee0",
-          "before": "f0e27a2ec6c00f5c2c795315814738a32de732ee2158c4bb5207b1a39ef52310"
-        }
-      }
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "b331ddecbc38f5fa6603538c5fbf6d21f97a8e10b3b077caddbbfb640527d785",
-      "before_sha256": "3fccf7980ba21dd45ec2b8e975c49c87356b356cee3f83756f25813298a15cc7",
-      "owners": {
-        "before_pr2_comparison_provenance": {
-          "after": "91294fe182e207e8230d9288732d8d21bb3a57c3f2527e7d1f5c4ae94613366e",
-          "before": "4d58d857dcd9aa9bb2b9c0513be8fc4be0b60f7543b68169d6ca57f2d6ce4653"
-        }
-      }
-    },
-    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": {
-      "after_sha256": "fa657e4495a64b4171c42603b24bf63e6c32da08fd2da15aeda24986f9abf9e8",
-      "before_sha256": null,
+    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": {
+      "after_sha256": "b31021aea919c7f38ac80c64877f505dc3c2ab60a40710e5963ee4b5e37dea26",
+      "before_sha256": "17e55e2ddeccca6917f20a6a6737f8bafa8e21fea1a2e37e0ef93279797bf4fd",
       "owners": {
         "@module": {
-          "after": "d7dbf4669c3040dcfe13940dd8a644719901b8b95a97db80f40d711b2dff995a",
-          "before": null
+          "after": "ba209765106f48dd688136be2bdcaced6bf284b91a986fbd8619bd48d2befde6",
+          "before": "ec4574007de6ea17b9209d8c67be2607881f89939e0c769ade978a95d0524b64"
         },
-        "development_session": {
-          "after": "6945a096a3931e3b1dfc63fdb0430e68e636199563116deca9b6be66ad0947f5",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_relentless_rage.py": {
-      "after_sha256": "9a4b52cf8edf409683a093e5f1ad14ac1885090a7ca3be77c80c0d6d437b08b5",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "33fe3942d56a953eeb423563ea05c10841cc2902c55ae371c979e4a5e8ffeb27",
-          "before": null
-        },
-        "_assert_native_fight": {
-          "after": "3741596982a80581fff9df77b814037e2ac87d640e5776bf5a975db0b1ef66d6",
-          "before": null
-        },
-        "test_native_relentless_rage_uses_the_selected_detachment_rule": {
-          "after": "81d6a0b63ac9e9290e292a90616e2ed8a61bc92e4d61b228ce057f9722535426",
-          "before": null
-        },
-        "test_relentless_rage_resolves_native_fight_on_the_opponents_turn": {
-          "after": "32d2a4c099c07492180bb7972c31a8de5cf929bef5ff26117c1d5b2c9bceabb7",
-          "before": null
-        }
-      }
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "61434aaf006af53698b2522b23e4a3c093c800df5c17796458b52deb371d2f59",
-      "before_sha256": "5e3b0438d1c0e0ba3bc25ac645403edb4cb71f79976f77a227af9c6c131a0743",
-      "owners": {
-        "build_catalog_package": {
-          "after": "5c3a5cb9541aa5d4cf951cad5cbe9146669f66412d3f5b703212a69943d812d2",
-          "before": "13756a8487176e597bbe78b4a35f6ff8f283e6258765ef3177968e3a3cdc5732"
-        }
-      }
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "006e813ec84e501853aa781595d31b4f2a564be5f8eed4048a6538626e2d3d27",
-      "before_sha256": "02f63b3cfad70df66498197c4b355fe51609d0ffc9c34c0b18fd45ecdd4e6a29",
-      "owners": {
-        "@module": {
-          "after": "2dc2931ed59ed2ebccb03a887f47db055564d5f4281f6a6185ebfe8ffeba833e",
-          "before": "2237e7e995ed083eeff48581fde86c9b758acdc7247c621a16702a6f4f76b015"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "576e91c6eaf33a4effe99d2c7378337b85a070c8aeb28d77368d2a84e939a8e9",
-      "before_sha256": "18c6ba747f0c6d843184991be91a70342f4e283708ecbf6f56921bd011f019be",
-      "owners": {
-        "@module": {
-          "after": "652a24b120483c4b995869fcd50875d77998dd15c785c4368c6a477f6f19fca4",
-          "before": "70707cb93622731eb4fc06f8de6ccd5d97f1f20c2a02ac14c343518128169909"
+        "test_player_runner_expired_policy_choice_is_never_submitted": {
+          "after": "00b4f4a0d4ebd94a3b8ed1ad58fba7f1d9e5e4a2f96017acdd5bd18ffb716f07",
+          "before": "4113f75fab3fed435f418318ce7d6d60e8846a695e51267e97259bb47804cd62"
         }
       }
     }
   },
-  "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/relentless-rage-external-contract-v4.json",
-    "fight": "docs/performance/current/relentless-rage-fight.json"
-  },
+  "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "b53b60f39d873c31e061a6f6ca7f2d751065b846460a14048b937aa80ac7c58f",
+  "operation_map_sha256": "dced515c78fea7904fd5855319b0f4d4ea988421fd53c41b9818b28a4dc89e00",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "ci/test_shards/durations.json": {
+    "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "mfm-current-behavior-profile"
+        "speedup-test-admission"
       ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
+      "rationale": "Record the exact before and after bytes of the one revised Cavalcade regression file.",
       "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-1.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-10.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-11.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-12.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-2.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-4.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-5.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-6.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-7.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-8.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "ci/test_shards/shard-9.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Admit the native Relentless Rage controls to the existing behavioral shard inventory using the recorded durations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The suite retains twelve physical shards and the existing test cases."
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/examples/support-profile.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "contracts/manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
-    },
-    "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "relentless-rage-source-receipt"
-      ],
-      "rationale": "Authenticate the finite Relentless Rage source receipt and admit its native regression cases.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The existing admission chain still authenticates historical cases before the measured workloads."
-    },
-    "docs/factions/audit/berzerkers-v995.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Document the published rule, selected detachment authority and native replay observations.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The audit describes the existing native entry points and the unchanged embarked 1,985-point roster."
-    },
-    "docs/performance/current/relentless-rage-external-contract-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record reviewed roles or measured evidence for the existing exact-base qualification.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/relentless-rage-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record reviewed roles or measured evidence for the existing exact-base qualification.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
+      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -719,196 +72,49 @@
         "berzerkers-v995-finite-scope-control-operation-map",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Register exact Relentless Rage owners and select the reviewed external-contract role specification.",
+      "rationale": "Map only the new test checksum receipt to the existing speedup test admission operation.",
       "selected_families": [],
-      "source_obligation": "The performance policy requires reviewed paths and owners, exact-base input identity and preservation of prior scope bytes.",
-      "unchanged_work": "The operation map retains both mandatory families, their workloads, sample counts and relative budget profiles."
-    },
-    "docs/performance/policy-v3/relentless-rage-input-roles-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record reviewed roles or measured evidence for the existing exact-base qualification.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
+      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
+        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
-        "engine-numerical-identity-admission",
-        "paid-fall-back-reaction-source",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
-      ],
-      "rationale": "Authenticate the finite Relentless Rage source receipt and admit its native regression cases.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The existing admission chain still authenticates historical cases before the measured workloads."
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "paid-fall-back-reaction-source",
-        "stage4-pickup-layout-test-admission"
-      ],
-      "rationale": "Authenticate the finite Relentless Rage source receipt and admit its native regression cases.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The existing admission chain still authenticates historical cases before the measured workloads."
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-test-admission",
-        "disease-of-mirth-test-admission",
-        "horrifying-beauty-horrifying-beauty-test-admission",
-        "paid-fall-back-reaction-source",
-        "stage4-pickup-layout-test-admission"
-      ],
-      "rationale": "Authenticate the finite Relentless Rage source receipt and admit its native regression cases.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The existing admission chain still authenticates historical cases before the measured workloads."
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
         "cavalcade-authority-admission",
+        "close-quarters-test-admission",
+        "daemonic-terror-ordered-retreat",
+        "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source",
-        "phase-end-healing-source-and-report"
+        "phase-end-healing-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "stage2-strict-replay-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "wrath-undeniable-test-admission"
       ],
-      "rationale": "Refresh the generated examples and manifest for the source-authoritative Relentless Rage runtime identity.",
+      "rationale": "Admit the hash-pinned successor through the existing fail-closed test selection validator.",
       "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The contract schema and existing example paths are unchanged and each native parity run verifies the same complete tree."
+      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
+      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
     },
-    "src/warhammer40k_core/engine/detachment_weapon_characteristic.py": {
+    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-detachment-weapon-statistic"
+        "cavalcade-v995-roster-admission",
+        "covered-native-checkpoint-cohort"
       ],
-      "rationale": "Bind the melee characteristic modifier to the detachment rule source and retain attack ownership checks.",
-      "selected_families": [
-        "fight"
-      ],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The existing weapon-profile callback traverses rule-present components and applies only to friendly melee attack profiles."
-    },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemonic-terror-ordered-retreat"
-      ],
-      "rationale": "Publish detachment modifiers only when the selected catalog detachment contains their source rule.",
+      "rationale": "Make the policy expiry regression exercise the actual callback without a wall-clock sleep.",
       "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The source check runs during bundle construction and keeps the existing binding dispatch in combat."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-detachment-source-configuration"
-      ],
-      "rationale": "Expose the published Relentless Rage modifier through the Warband runtime contribution.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The detachment contributes through the existing runtime bundle and attack resolution protocol."
-    },
-    "src/warhammer40k_core/engine/runtime_modifiers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "relentless-rage-modifier-binding"
-      ],
-      "rationale": "Carry the required detachment identifier on the existing weapon modifier binding.",
-      "selected_families": [],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "The binding validates the optional identifier once and preserves the existing handler interface."
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
-        "engine-numerical-identity-scope-controls"
-      ],
-      "rationale": "Verify the live Relentless Rage route, unchanged harness and dependencies, and duplicate registration rejection.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The performance policy requires reviewed paths and owners, exact-base input identity and preservation of prior scope bytes.",
-      "unchanged_work": "Existing historical tests retain their predecessor assertions and the measured external-contract testcase is unchanged."
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
-        "private-rng-owner-fac356e49e4b8510"
-      ],
-      "rationale": "Authenticate the new registry bytes and invert the exact addition before the prior provenance proofs.",
-      "selected_families": [],
-      "source_obligation": "The performance policy requires reviewed paths and owners, exact-base input identity and preservation of prior scope bytes.",
-      "unchanged_work": "The historical hashes, byte projections and test workloads remain in force for all preceding scopes."
-    },
-    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "relentless-rage-native-fixture"
-      ],
-      "rationale": "Use named module-scoped support for the native Relentless Rage source tests.",
-      "selected_families": [],
-      "source_obligation": "Use the exact submitted roster and starting Rhino cargo for the September source controls.",
-      "unchanged_work": "The fixture retains the existing strict setup, native entry points and benchmark workload."
-    },
-    "tests/factions/world_eaters/unit/test_relentless_rage.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "relentless-rage-native-evidence"
-      ],
-      "rationale": "Prove native Fight attack pools and exact replay against the selected detachment source.",
-      "selected_families": [],
-      "source_obligation": "The September 2026 World Eaters Faction Pack v1.3, page 7, adds one melee attack for friendly World Eaters under Relentless Rage.",
-      "unchanged_work": "The native proof exercises the ordinary session entry points and keeps the pinned Fight benchmark fixture intact."
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-faction-catalog-generator",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Put the September Relentless Rage source on the Berzerker Warband detachment in the existing development catalog.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The selected Berzerker Warband detachment row must carry the authoritative September Relentless Rage source.",
-      "unchanged_work": "Catalog generation retains the existing resolver and the external-contract testcase retains its exact fixture and output checks."
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
-        "supported-vyper-exact-base-performance-admission"
-      ],
-      "rationale": "Register the exact Relentless Rage base, role specification bytes and closed workload roles.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The performance policy requires reviewed paths and owners, exact-base input identity and preservation of prior scope bytes.",
-      "unchanged_work": "The shared workload harness and common dependencies preserve their existing exact byte checks."
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-source-scope-provenance",
-        "registered-source-provenance-projection"
-      ],
-      "rationale": "Route the Relentless Rage specification and report through the existing comparison-only provenance registry.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The performance policy requires reviewed paths and owners, exact-base input identity and preservation of prior scope bytes.",
-      "unchanged_work": "Every predecessor scope retains its existing role and report routes and the projection validation stays fail-closed."
+      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
+      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
     }
   },
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289"
