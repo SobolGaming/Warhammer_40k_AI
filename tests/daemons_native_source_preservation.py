@@ -94,6 +94,17 @@ def before_daemons_registry(value: dict[str, Any]) -> dict[str, Any]:
 def before_pr2_comparison_provenance(raw: bytes) -> bytes:
     """Authenticate only the additive PR2 comparison registration before older proofs."""
     # Source-data projection only: preserve every original PR2 and older proof.
+    addition = b"    scopes.BERZERKERS_WRATH_BASE,\n"
+    if addition in raw:
+        if raw.count(addition) != 1 or sha256(raw).hexdigest() != (
+            "a99a934e25b85ad1bf7f2882d8465431509190b16974ad8da83a9c6f982306a9"
+        ):
+            raise ValueError("Exact registered edition provenance inputs changed.")
+        raw = raw.replace(addition, b"", 1)
+        if sha256(raw).hexdigest() != (
+            "6d8deb55c6075b2be6a6bdcd7e1456d49941bec4ea9f73d18615cd355f422975"
+        ):
+            raise ValueError("Exact registered edition provenance inputs changed.")
     addition = b"    scopes.GOADED_TO_FURY_BASE,\n"
     if addition in raw:
         if raw.count(addition) != 1 or sha256(raw).hexdigest() != (

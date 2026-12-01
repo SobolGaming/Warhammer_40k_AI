@@ -64,6 +64,7 @@ COMPARISON_ONLY_SCOPE_BASES = (
     scopes.VESSELS_ENHANCEMENTS_BASE,
     scopes.RELENTLESS_RAGE_BASE,
     scopes.GOADED_TO_FURY_BASE,
+    scopes.BERZERKERS_WRATH_BASE,
 )
 
 # Current source-only admission: historical base metadata remains exact and immutable.
