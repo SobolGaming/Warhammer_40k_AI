@@ -331,6 +331,8 @@ def _finite_selection(
     StratagemTargetBinding,
     JsonValue,
 ]:
+    from warhammer40k_core.engine.shooting_surge_distance import SURGE_PARTICIPANT_KEY
+
     request = record.request
     result = record.result
     if (
@@ -347,8 +349,12 @@ def _finite_selection(
     }
     if frozenset(request_payload) == frozenset(direct_payload):
         pass
-    elif frozenset(request_payload) == frozenset({*direct_payload, "timing_participant_id"}):
-        if type(request_payload["timing_participant_id"]) is not str:
+    elif (
+        direct_payload.keys() <= request_payload.keys()
+        and len(extra := request_payload.keys() - direct_payload.keys()) == 1
+        and extra <= {"timing_participant_id", SURGE_PARTICIPANT_KEY}
+    ):
+        if type(request_payload[next(iter(extra))]) is not str:
             raise GameLifecycleError("Finite Stratagem-use timing participant is malformed.")
     elif frozenset(request_payload) == frozenset(
         {

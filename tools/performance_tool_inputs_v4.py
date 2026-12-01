@@ -148,7 +148,76 @@ GOADED_TO_FURY_BASE = "f8ab43f3d54bc711eb4221ec15638b675a15e907"
 GOADED_TO_FURY_SPEC_PATH = "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json"
 GOADED_TO_FURY_REPORT_PATH = "docs/performance/current/goaded-to-fury-external-contract-v4.json"
 
+BERZERKERS_WRATH_BASE = "c056bce480fca53fef2ff260d857bf0e150774e0"
+BERZERKERS_WRATH_SPEC_PATH = "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json"
+BERZERKERS_WRATH_REPORT_PATH = "docs/performance/current/berzerkers-wrath-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        BERZERKERS_WRATH_BASE,
+        BERZERKERS_WRATH_SPEC_PATH,
+        "93818e5027d6c34a959575e9ca51659585e31c372db583dafaf8ea09473a9a51",
+        "e5af2e51e745fe3275aeabd53016805d2d7b5fa88478fb9d56d55d3589aeea76",
+        BERZERKERS_WRATH_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/shooting_surge_distance.py",
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+                "src/warhammer40k_core/engine/lifecycle.py",
+                "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py",
+                "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py",
+                "src/warhammer40k_core/engine/phases/shooting_reactions.py",
+                "src/warhammer40k_core/engine/phases/shooting_surge_candidates.py",
+                "src/warhammer40k_core/engine/rule_trigger_runtime.py",
+                "src/warhammer40k_core/engine/sequencing_submission_authority.py",
+                "src/warhammer40k_core/engine/shooting_surge_distance.py",
+                "src/warhammer40k_core/engine/stratagem_timing_candidates.py",
+                "src/warhammer40k_core/engine/stratagem_use_history_authority.py",
+                "src/warhammer40k_core/engine/surge_authority.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/berzerkers-wrath-v1.json",
+                "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/berzerkers_source_test_admission.py",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_engine_numerical_identity_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_wrath.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         GOADED_TO_FURY_BASE,
         GOADED_TO_FURY_SPEC_PATH,

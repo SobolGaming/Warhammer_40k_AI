@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -265,6 +265,101 @@
     }
   },
   "operations": {
+    "berzerkers-wrath-berzerkers-wrath-v1": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/berzerkers-wrath-v1.json"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-wrath-lifecycle-stratagem-prevalidation": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "validate_loaded_stratagem_request",
+        "validate_restored_shooting_surge_stratagem"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-wrath-shooting-reactions": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "_eligible_triggered_movement_units_from_shooting_grants"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_reactions.py"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-wrath-shooting-surge-distance": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "FixedShootingSurgeDistance",
+        "distance_use_for_surge",
+        "distance_window_id",
+        "fixed_shooting_surge_distance",
+        "shooting_surge_distance_offer",
+        "validate_fixed_shooting_surge_request",
+        "validate_restored_shooting_surge_distances"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/shooting_surge_distance.py"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-wrath-stratagem-timing-candidates": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "validate_timing_stratagem_source"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_timing_candidates.py"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-wrath-surge-authority": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "validate_restored_surge"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/surge_authority.py"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-wrath-test-berzerkers-wrath": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_checkpoint",
+        "_fire_at",
+        "_restored",
+        "_surge_event",
+        "_surge_rolls",
+        "shooting_session",
+        "test_berzerkers_wrath_pays_once_replaces_the_roll_and_replays",
+        "test_berzerkers_wrath_requires_cp_and_a_native_surge_grant"
+      ],
+      "paths": [
+        "tests/factions/world_eaters/unit/test_berzerkers_wrath.py"
+      ],
+      "sensitive": false
+    },
     "goaded-to-fury-rule-binding": {
       "paths": [
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py",

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from functools import partial
 
 from warhammer40k_core.core.ruleset_descriptor import MovementMode
 from warhammer40k_core.engine.attack_sequence import AttackSequence
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import (
     DestructionAttackKind,
     DestructionSourceKind,
@@ -34,9 +36,18 @@ from warhammer40k_core.engine.shooting_end_surge_hooks import (
     ShootingEndSurgeGrant,
     ShootingEndSurgeHookRegistry,
 )
+from warhammer40k_core.engine.shooting_surge_distance import (
+    DISTANCE_USE_KEY,
+    distance_use_for_surge,
+    fixed_shooting_surge_distance,
+    shooting_surge_distance_offer,
+)
+from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
+from warhammer40k_core.engine.stratagems import StratagemCatalogIndex
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.triggered_movement import (
     TriggeredMovementDescriptor,
+    TriggeredMovementKind,
 )
 from warhammer40k_core.engine.triggered_movement_selection import (
     triggered_movement_unit_selection_request,
@@ -48,6 +59,8 @@ def surge_candidates(
     state: GameState,
     decisions: DecisionController,
     registry: ShootingEndSurgeHookRegistry,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
     completed_sequence: AttackSequence,
     completed_event_id: str,
 ) -> tuple[TimingRuleCandidate, ...]:
@@ -89,6 +102,21 @@ def surge_candidates(
             participant_id = f"shooting-end-surge:{player_id}:{source_id}"
             if unit_scope:
                 participant_id = f"{participant_id}:{unit_scope}"
+            offer = (
+                shooting_surge_distance_offer(
+                    state=state,
+                    decisions=decisions,
+                    index=stratagem_index,
+                    cost_modifiers=cost_modifiers,
+                    sequence=completed_sequence,
+                    event_id=completed_event_id,
+                    player_id=player_id,
+                    participant_id=participant_id,
+                    grant=grants[0],
+                )
+                if len(grants) == 1 and grants[0].movement_kind is TriggeredMovementKind.SURGE
+                else None
+            )
             candidates.append(
                 TimingRuleCandidate(
                     participant=SequencingParticipant(
@@ -109,7 +137,9 @@ def surge_candidates(
                         completed_event_id=completed_event_id,
                         grants=grants,
                         hit_target_ids=hit_target_ids,
+                        offer=offer,
                     ),
+                    request_template=offer,
                 )
             )
     return tuple(candidates)
@@ -124,19 +154,48 @@ def _activate(
     completed_event_id: str,
     grants: tuple[ShootingEndSurgeGrant, ...],
     hit_target_ids: tuple[str, ...],
+    offer: DecisionRequest | None,
 ) -> LifecycleStatus:
+    if offer is not None:
+        request = replace(offer, request_id=state.next_decision_request_id())
+        decisions.request_decision(request)
+        return LifecycleStatus.waiting_for_decision(
+            stage=state.stage,
+            decision_request=request,
+            payload={"phase_body_status": "shooting_end_surge_distance_choice_pending"},
+        )
     if len({grant.movement_kind for grant in grants}) != 1:
         raise GameLifecycleError("Shooting-end grants must share one movement kind.")
     shooting_player_id = completed_sequence.attacker_player_id
     max_distance_bonus_inches = reactions._shooting_end_surge_grant_distance_bonus(grants)
-    roll_state = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll(
-        reactions._shooting_end_surge_distance_roll_spec(
-            source_rule_id=grants[0].source_id,
+    use = (
+        distance_use_for_surge(
+            state=state,
+            event_id=completed_event_id,
             player_id=reacting_player_id,
-            shooting_unit_instance_id=completed_sequence.attacking_unit_instance_id,
-            trigger_event_id=completed_event_id,
+            source_rule_id=grants[0].source_id,
+            unit_id=grants[0].unit_instance_id,
         )
+        if len(grants) == 1 and grants[0].movement_kind is TriggeredMovementKind.SURGE
+        else None
     )
+    if use is None:
+        roll_state = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll(
+            reactions._shooting_end_surge_distance_roll_spec(
+                source_rule_id=grants[0].source_id,
+                player_id=reacting_player_id,
+                shooting_unit_instance_id=completed_sequence.attacking_unit_instance_id,
+                trigger_event_id=completed_event_id,
+            )
+        )
+        max_distance_inches = float(roll_state.current_total + max_distance_bonus_inches)
+    else:
+        distance = fixed_shooting_surge_distance(use.effect_payload)
+        if distance is None:
+            raise GameLifecycleError("Shooting Surge use lacks a fixed distance.")
+        roll_state = None
+        max_distance_bonus_inches = 0
+        max_distance_inches = float(distance.inches)
     descriptor = TriggeredMovementDescriptor(
         movement_kind=grants[0].movement_kind,
         source_rule_id=grants[0].source_id,
@@ -146,7 +205,7 @@ def _activate(
             source_step="just_after_enemy_unit_has_shot",
             source_event_id=completed_event_id,
         ),
-        max_distance_inches=float(roll_state.current_total + max_distance_bonus_inches),
+        max_distance_inches=max_distance_inches,
         movement_mode=MovementMode.NORMAL,
         allow_battle_shocked=False,
         allow_within_engagement_range=False,
@@ -176,7 +235,8 @@ def _activate(
                 "shooting_unit_instance_id": completed_sequence.attacking_unit_instance_id,
                 "trigger_event_id": completed_event_id,
                 "hit_target_unit_instance_ids": list(hit_target_ids),
-                "surge_distance_roll": roll_state.to_payload(),
+                "surge_distance_roll": None if roll_state is None else roll_state.to_payload(),
+                **({} if use is None else {DISTANCE_USE_KEY: use.use_id}),
                 "max_distance_bonus_inches": max_distance_bonus_inches,
                 "descriptor": descriptor.to_payload(),
                 "grants": [grant.to_payload() for grant in grants],

@@ -41,6 +41,7 @@ from warhammer40k_core.engine.battle_shock_outcome_triggers import (
     resolve_battle_shock_trigger,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rule_trigger_state import (
@@ -253,6 +254,7 @@ def validate_trigger_order_candidates(
     batch: TimingBatch,
     runtime_bundle_provider: Callable[[], RuntimeContentBundle],
     shooting_handler_provider: Callable[[], ShootingPhaseHandler],
+    selected_request: DecisionRequest | None = None,
 ) -> None:
     if batch.context.timing_window.descriptor.trigger_kind not in (
         TimingTriggerKind.AFTER_UNIT_DESTROYED,
@@ -331,6 +333,15 @@ def validate_trigger_order_candidates(
         for participant in batch.eligible_participants()
     ):
         raise GameLifecycleError("Sequencing request source candidate authority drift.")
+    if selected_request is not None:
+        from warhammer40k_core.engine.timing_request_candidates import (
+            selected_timing_request_is_current,
+        )
+
+        if not selected_timing_request_is_current(
+            decisions=decisions, context=authority, request=selected_request, candidates=candidates
+        ):
+            raise GameLifecycleError("Selected timing request differs from its native options.")
 
 
 def _loaded_move_reactions(

@@ -6603,6 +6603,17 @@ the existing optional `select_triggered_movement` decision with an engine-rolled
 D6 budget and a granting Stratagem use. Applying the move requires a
 `surge_move` proposal with a `PathWitness`.
 
+## Replacing a Shooting Surge distance roll
+
+A source-backed distance replacement opens an ordinary finite `use_stratagem`
+decision inside the selected Shooting Surge timing participant, before the
+distance roll. The request carries `shooting_surge_participant_id` and the
+Stratagem context identifies the completed attack and eligible reacting unit.
+The engine authenticates the option and CP spend. Accepting Berzerker's Wrath
+feeds the same optional `select_triggered_movement` decision an 8-inch budget.
+Declining the Stratagem preserves the ordinary distance roll. Both routes use
+the original nearest-target choice and a witnessed `surge_move` proposal.
+
 ## Order 52: Surge targets and phase movement authority (contract 23)
 
 The existing `select_triggered_movement` family enumerates Surge unit/target

@@ -676,7 +676,7 @@ def _request_shooting_end_surge_if_available(
 def _eligible_triggered_movement_units_from_shooting_grants(
     *,
     grants: tuple[ShootingEndSurgeGrant, ...],
-    roll_state: DiceRollState,
+    roll_state: DiceRollState | None,
     distance_bonus_inches: int,
 ) -> tuple[TriggeredMovementEligibleUnit, ...]:
     return tuple(
@@ -690,9 +690,13 @@ def _eligible_triggered_movement_units_from_shooting_grants(
                 roll_state if grant.distance_reroll_permission is not None else None
             ),
             distance_roll_bonus_inches=(
-                distance_bonus_inches if grant.distance_reroll_permission is not None else 0
+                distance_bonus_inches
+                if roll_state is not None and grant.distance_reroll_permission is not None
+                else 0
             ),
-            distance_reroll_permission=grant.distance_reroll_permission,
+            distance_reroll_permission=(
+                grant.distance_reroll_permission if roll_state is not None else None
+            ),
         )
         for grant in grants
     )

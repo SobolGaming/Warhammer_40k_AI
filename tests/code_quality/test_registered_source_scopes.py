@@ -916,10 +916,18 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     vessels = scopes.registered_scope(scopes.VESSELS_ENHANCEMENTS_BASE)
     relentless_rage = scopes.registered_scope(scopes.RELENTLESS_RAGE_BASE)
     goaded_to_fury = scopes.registered_scope(scopes.GOADED_TO_FURY_BASE)
+    wrath = scopes.registered_scope(scopes.BERZERKERS_WRATH_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": goaded_to_fury.spec_path,
+        "role_specification": wrath.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=wrath.base)["base"] == wrath.base
+    assert wrath.harness == goaded_to_fury.harness
+    assert wrath.required == goaded_to_fury.required
+    assert wrath.derived == goaded_to_fury.derived
+    assert wrath.new_treatment == {"src/warhammer40k_core/engine/shooting_surge_distance.py"}
+    assert provenance.registered_provenance_context(wrath.spec_path) is not None
+    assert provenance.registered_provenance_context(wrath.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=goaded_to_fury.base)["base"] == (
         goaded_to_fury.base
     )

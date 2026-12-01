@@ -633,6 +633,9 @@
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_submitted_roster_strictly_musters_with_provisional_geometry": 0.09,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_wrath_of_khorne_fight_grants_are_exclusive_character_only_and_activation_scoped": 4.123,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py::test_wrathful_presence_binds_one_mode_and_rerolls_at_most_six_existing_dice": 3.767,
+    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py::test_berzerkers_wrath_pays_once_replaces_the_roll_and_replays": 60.348,
+    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py::test_berzerkers_wrath_requires_cp_and_a_native_surge_grant[no-cp]": 3.899,
+    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py::test_berzerkers_wrath_requires_cp_and_a_native_surge_grant[no-surge-target]": 7.491,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py::test_attached_blessing_selection_targets_one_rules_unit_and_all_component_models[decapitating_strikes]": 2.027,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py::test_attached_blessing_selection_targets_one_rules_unit_and_all_component_models[martial_excellence]": 4.076,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py::test_attached_blessing_selection_targets_one_rules_unit_and_all_component_models[rage_fuelled_invigoration]": 10.522,
@@ -7026,18 +7029,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 768.513,
-      "10": 768.514,
-      "11": 768.513,
-      "12": 768.513,
-      "2": 768.515,
+      "1": 770.144,
+      "10": 770.144,
+      "11": 770.144,
+      "12": 770.145,
+      "2": 770.144,
       "3": 981.806,
-      "4": 768.513,
-      "5": 768.514,
-      "6": 768.515,
-      "7": 768.514,
-      "8": 768.515,
-      "9": 768.513
+      "4": 770.144,
+      "5": 770.144,
+      "6": 770.144,
+      "7": 770.144,
+      "8": 770.145,
+      "9": 770.144
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -7046,18 +7049,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 3074.052,
-      "10": 3074.057,
-      "11": 3074.052,
-      "12": 3074.053,
-      "2": 3074.061,
+      "1": 3080.576,
+      "10": 3080.576,
+      "11": 3080.576,
+      "12": 3080.579,
+      "2": 3080.576,
       "3": 2577.679,
-      "4": 3074.052,
-      "5": 3074.054,
-      "6": 3074.06,
-      "7": 3074.056,
-      "8": 3074.06,
-      "9": 3074.052
+      "4": 3080.576,
+      "5": 3080.578,
+      "6": 3080.576,
+      "7": 3080.577,
+      "8": 3080.581,
+      "9": 3080.576
     }
   },
   "files": {
@@ -7109,6 +7112,7 @@
     "tests/factions/thousand_sons/unit/test_source_overlays.py": 0.065,
     "tests/factions/tyranids/unit/test_tyranids_army_rule.py": 42.072,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": 402.36,
+    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py": 71.738,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py": 41.78,
     "tests/factions/world_eaters/unit/test_goaded_to_fury.py": 87.502,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py": 26.146,
@@ -7640,24 +7644,25 @@
         "b623e81b7a17ff5771697074687b52fb708ef3a69d00908a9344cb55a84b4b75",
         "7248f60dd069c9509ea501ed46ee446cb11483178eb34f4ffea0f815e2d54396",
         "d9e098476ea41583320dd74650db92e252f48fd1caaee432ba0684389af262b7",
-        "94136b414228bc9b2afb4916c5dd2fd759e05b2782181c832bd230db6c568cbc"
+        "94136b414228bc9b2afb4916c5dd2fd759e05b2782181c832bd230db6c568cbc",
+        "9e89c4b3ac00803bc453fccff38239d187533e6623e100a11ec57a45816fefb1"
       ],
-      "source": "Retained dispatch weights from f8ab43f3d54bc711eb4221ec15638b675a15e907 plus seven Goaded to Fury regressions measured in an admitted focused Windows CPython 3.14.5 JUnit run. These weights qualify dispatch only.",
-      "test_cases": 7023,
-      "test_files": 477
+      "source": "Retained dispatch weights from 94de55b09cad4e27730612e25e97efeca1f0dfdb plus 3 Berzerker's Wrath regressions measured in an admitted focused Windows CPython 3.14.5 JUnit run. These weights qualify dispatch only.",
+      "test_cases": 7026,
+      "test_files": 478
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 2616.111,
+      "duration_seconds": 2622.635,
       "shard_id": 1,
-      "test_file_count": 50
+      "test_file_count": 51
     },
     {
-      "duration_seconds": 3074.061,
+      "duration_seconds": 3080.576,
       "shard_id": 2,
-      "test_file_count": 30
+      "test_file_count": 31
     },
     {
       "duration_seconds": 2577.679,
@@ -7665,49 +7670,49 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 3074.052,
+      "duration_seconds": 3080.576,
       "shard_id": 4,
-      "test_file_count": 50
-    },
-    {
-      "duration_seconds": 3074.054,
-      "shard_id": 5,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3074.06,
-      "shard_id": 6,
+      "duration_seconds": 3080.578,
+      "shard_id": 5,
       "test_file_count": 48
     },
     {
-      "duration_seconds": 3074.056,
+      "duration_seconds": 3080.576,
+      "shard_id": 6,
+      "test_file_count": 49
+    },
+    {
+      "duration_seconds": 3080.577,
       "shard_id": 7,
       "test_file_count": 48
     },
     {
-      "duration_seconds": 3074.06,
+      "duration_seconds": 3080.581,
       "shard_id": 8,
-      "test_file_count": 47
+      "test_file_count": 48
     },
     {
-      "duration_seconds": 3074.052,
+      "duration_seconds": 3080.576,
       "shard_id": 9,
       "test_file_count": 52
     },
     {
-      "duration_seconds": 3074.057,
+      "duration_seconds": 3080.576,
       "shard_id": 10,
-      "test_file_count": 95
+      "test_file_count": 94
     },
     {
-      "duration_seconds": 3074.052,
+      "duration_seconds": 3080.576,
       "shard_id": 11,
-      "test_file_count": 49
+      "test_file_count": 51
     },
     {
-      "duration_seconds": 3074.053,
+      "duration_seconds": 3080.579,
       "shard_id": 12,
-      "test_file_count": 51
+      "test_file_count": 49
     }
   ],
   "step5g_partitions": {
@@ -7715,5 +7720,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 35934.347
+  "total_test_duration_seconds": 36006.085
 }

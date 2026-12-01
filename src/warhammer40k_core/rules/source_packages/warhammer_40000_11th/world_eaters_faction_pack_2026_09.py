@@ -39,6 +39,17 @@ WORLD_EATERS_FACTION_ID = "world-eaters"
 WORLD_EATERS_FACTION_KEYWORD = "WORLD EATERS"
 
 BERZERKER_WARBAND_ID = "berzerker-warband"
+BLOOD_SURGE_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p8:blood-surge"
+
+# Andrzej identified the supplied 40k.app six-card set as App-data v995
+# (Library libfile_ef16d640e74081918d4fe43f08dcd59b). Its card matches the
+# separate unversioned screenshot (libfile_97fcaef4d36c8191b15c907d7b80e7b0).
+# September p. 7 independently supplies the target and replacement effect.
+BERZERKERS_WRATH_STRATAGEM_ID = "berzerkers-wrath"
+BERZERKERS_WRATH_SOURCE_ID = (
+    f"40k.app:approved-card:world-eaters:berzerker-warband:{BERZERKERS_WRATH_STRATAGEM_ID}"
+)
+BERZERKERS_WRATH_CP = 1
 RELENTLESS_RAGE_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p7:relentless-rage"
 RELENTLESS_RAGE_WEAPON_SCOPE = "melee"
 RELENTLESS_RAGE_CHARACTERISTIC = Characteristic.ATTACKS
@@ -172,8 +183,41 @@ def goaded_to_fury_rule_ir() -> RuleIR:
     )
 
 
+def berzerkers_wrath_rule_ir() -> RuleIR:
+    text = (
+        "When the targeted unit makes its Surge move, replace the distance roll "
+        "with up to 8 inches."
+    )
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{BERZERKERS_WRATH_SOURCE_ID}:rule",
+        source_id=BERZERKERS_WRATH_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-40k-app-berzerkers-wrath-card",
+        clauses=(
+            RuleClause(
+                clause_id="replace-shooting-surge-distance",
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
+                source_span=span,
+                target=RuleTargetSpec(RuleTargetKind.FRIENDLY_UNIT, span),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.GRANT_ABILITY,
+                        span,
+                        (
+                            RuleParameter("ability", "fixed_shooting_surge_distance"),
+                            RuleParameter("distance_inches", 8),
+                            RuleParameter("replaced_source_id", BLOOD_SURGE_SOURCE_ID),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+
 def blood_surge_rule_ir() -> RuleIR:
-    source_id = f"{SOURCE_PACKAGE_ID}:p8:blood-surge"
+    source_id = BLOOD_SURGE_SOURCE_ID
     text = (
         "After enemy shooting destroys a model in this unit in the opposing Shooting phase, "
         "this unit can make a Surge move up to D6+2 inches."
