@@ -1,0 +1,16 @@
+{
+  "after": {
+    "blob_sha1": "a33f541257b10ea553f45958a3575a7237822004",
+    "bytes": 67915,
+    "mode": "100644",
+    "sha256": "b31021aea919c7f38ac80c64877f505dc3c2ab60a40710e5963ee4b5e37dea26"
+  },
+  "before": {
+    "blob_sha1": "e7c682e61c1c15a490e5a7cc5a51b523763c362b",
+    "bytes": 67554,
+    "mode": "100644",
+    "sha256": "17e55e2ddeccca6917f20a6a6737f8bafa8e21fea1a2e37e0ef93279797bf4fd"
+  },
+  "owner": "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py",
+  "schema": "finite-runner-policy-timeout-test-transition-v1"
+}
