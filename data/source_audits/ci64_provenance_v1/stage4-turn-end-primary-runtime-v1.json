@@ -6,8 +6,8 @@
     "fingerprint": "a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b"
   },
   "manifest": {
-    "sha256": "342fd559c8ca010070cbc9fec8b78ce7ea651b9ba012a020780a161644639791",
-    "fingerprint": "b97b32acc8d432c81500a94d8c3cc15b727cbd254c353a744d4ec8ff67b6e127"
+    "sha256": "46ddbde3ebfe2f957df15871eaa471f8332d66134112b8e215c5cb1e8ee4331f",
+    "fingerprint": "fba51459d6a0ead84bc482f2517f931a8093065b7719e2969619c902aee4822d"
   },
   "sources": {
     "warhammer40k_core/engine/game_state.py": {

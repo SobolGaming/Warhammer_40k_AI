@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.event_log import EventLog, EventRecord
+from warhammer40k_core.engine.mission_scoring_policies import MissionScoringPolicies
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
@@ -26,6 +27,7 @@ from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
 from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryStatus,
     defer_primary_scoring_boundary_for_actions,
+    retain_end_of_battle_primary_boundaries,
     validate_primary_scoring_boundary_lifecycles,
 )
 from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScoringBoundaryKind
@@ -163,6 +165,12 @@ def score_secondary_mission_from_state(
             card_state=card_state,
             record=record,
             deferred_primary_action_ids=tuple(sorted(pending_actions)),
+            battle_end_policies=(
+                policy
+                if record.active_player_id == state.turn_order[-1]
+                and record.battle_round == policy.game_length_battle_rounds
+                else None
+            ),
         )
     except GameLifecycleError:
         restore_mission_scoring_aggregate(state=state, event_log=event_log, snapshot=snapshot)
@@ -178,6 +186,7 @@ def score_selected_secondary_mission_at_boundary(
     card_state: SecondaryMissionCardState,
     record: ObjectiveControlRecord,
     deferred_primary_action_ids: tuple[str, ...] = (),
+    battle_end_policies: MissionScoringPolicies | None = None,
 ) -> SecondaryMissionCardState:
     """Commit exactly the selected card; other mission owners retain their turn."""
     from warhammer40k_core.engine.secondary_scoring_boundary import secondary_card_boundary_award
@@ -223,6 +232,10 @@ def score_selected_secondary_mission_at_boundary(
         if deferred_primary_action_ids:
             defer_primary_scoring_boundary_for_actions(
                 state=state, record=record, action_ids=deferred_primary_action_ids
+            )
+        if battle_end_policies is not None:
+            retain_end_of_battle_primary_boundaries(
+                state=state, record=record, policies=battle_end_policies
             )
         if card_state.mode is SecondaryMissionCardMode.TACTICAL:
             _consume_tactical_achievements_for_card(state=state, card_state=card_state)
@@ -332,8 +345,6 @@ def _validate_secondary_primary_closure(
     record: ObjectiveControlRecord,
     policies: object,
 ) -> None:
-    from warhammer40k_core.engine.mission_scoring_policies import MissionScoringPolicies
-
     if type(policies) is not MissionScoringPolicies:
         raise GameLifecycleError("Secondary scoring Primary closure requires scoring policies.")
     required = required_primary_scoring_boundaries(

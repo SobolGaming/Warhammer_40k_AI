@@ -13,6 +13,7 @@ from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
     required_primary_scoring_boundaries,
 )
 from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
+    PrimaryScoringBoundaryStatus,
     resolve_primary_scoring_boundary_lifecycle,
 )
 from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
@@ -147,6 +148,29 @@ def score_primary_player_boundary(
         state=state, policy=policies.policy_for_player(scoring_player_id), record=record
     ):
         return
+
+    if end_of_battle:
+        required_ordinary_players = {
+            player_id
+            for kind, player_id in required_boundaries
+            if kind is PrimaryScoringBoundaryKind.ORDINARY
+        }
+        retained = tuple(
+            row
+            for row in state.primary_scoring_boundary_lifecycles
+            if row.objective_control_record_id == record.record_id
+        )
+        if any(
+            row.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED for row in retained
+        ) and required_ordinary_players - {
+            row.scoring_player_id
+            for row in retained
+            if row.scoring_boundary_kind is PrimaryScoringBoundaryKind.ORDINARY
+            and row.status is PrimaryScoringBoundaryStatus.RESOLVED
+        }:
+            raise GameLifecycleError(
+                "End-of-battle Primary scoring requires ordinary Primary settlement."
+            )
 
     scoring_commit_checkpoint = bound_primary_scoring_commit_checkpoint(
         state=state,

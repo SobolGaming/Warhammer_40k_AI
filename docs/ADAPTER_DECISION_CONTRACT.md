@@ -1907,6 +1907,13 @@ Reissuing the same Secondary award in either state returns the existing card.
 Direct Fight-to-Command advancement requires the pending Action to resolve
 before mutating the turn boundary.
 
+At the last player's final-turn checkpoint, a direct Secondary commit also
+retains every required end-of-battle Primary row in `battle_end_deferred`.
+These rows require the same current Objective Control checkpoint and a
+committed Secondary. A full save must also contain the matching Objective
+Control event. The rows remain available after ordinary Primary settles and
+can award points only when end-of-battle Primary commits.
+
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission
 phase-end or turn-end rules await ordering. It retains the exact

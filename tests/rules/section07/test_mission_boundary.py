@@ -1,24 +1,34 @@
 """Actual mission discovery and commit at the turn boundary, with full source layout."""
 
+from copy import deepcopy
 from dataclasses import replace
 from functools import partial
 
 import pytest
 
 from tests import phase17n_primary_mission_helpers as action_fixtures
-from tests.phase11c_command_phase_helpers import battle_state, with_model_offsets
+from tests.phase11c_command_phase_helpers import (
+    battle_state,
+    default_unit_selection,
+    with_model_offsets,
+)
+from tests.setup_completion_helpers import record_primary_turn_start_evidence_for_fixture
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section07_fixtures import boundary_state
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
 from warhammer40k_core.core.missions import ObjectiveMarkerRole
 from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatus
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.game_state import GameState, SecondaryMissionMode
+from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.mission_decisions import request_mission_action_start
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_turn_end_sequencing import (
     mission_turn_end_candidates,
     request_mission_turn_end_rules,
 )
+from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.primary_mission_action_interruptions import (
     interrupt_mission_actions_for_battle_shock,
@@ -26,11 +36,15 @@ from warhammer40k_core.engine.primary_mission_action_interruptions import (
 from warhammer40k_core.engine.primary_mission_action_resolution import (
     resolve_primary_mission_actions_at_turn_end,
 )
-from warhammer40k_core.engine.primary_scoring_boundary import score_primary_player_boundary
+from warhammer40k_core.engine.primary_scoring_boundary import (
+    score_primary_objective_control_boundary,
+    score_primary_player_boundary,
+)
 from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryLifecyclePayload,
     PrimaryScoringBoundaryStatus,
 )
+from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScoringBoundaryKind
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.scoring import SecondaryMissionCardMode, SecondaryMissionCardState
 from warhammer40k_core.engine.sequencing import SequencingRuleOrigin
@@ -361,6 +375,308 @@ def test_direct_phase_advance_requires_dependent_turn_end_action(
     ] == awards
     saved = state.to_payload()
     assert GameState.from_payload(saved).to_payload() == saved
+
+
+@pytest.mark.parametrize(
+    ("battle_round", "last_player"),
+    [
+        pytest.param(2, False, id="earlier-first"),
+        pytest.param(2, True, id="earlier-last"),
+        pytest.param(5, False, id="final-first"),
+        pytest.param(5, True, id="final-last"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("attacker_disposition", "action_id", "end_award"),
+    [
+        pytest.param("take-and-hold", "secure-asset", ("player-a", 5), id="secure-asset"),
+        pytest.param("purge-the-foe", "maintain-control", ("player-b", 10), id="vital-link"),
+    ],
+)
+def test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload(
+    monkeypatch: pytest.MonkeyPatch,
+    battle_round: int,
+    last_player: bool,
+    attacker_disposition: str,
+    action_id: str,
+    end_award: tuple[str, int],
+) -> None:
+    registry = RuntimeModifierRegistry.empty()
+    setup = _round_checkpoint_lifecycle(
+        monkeypatch, battle_round, last_player, attacker_disposition, action_id, registry
+    )
+    original = setup.to_payload()
+    terminal = battle_round == 5 and last_player
+
+    def resume(*, save_each_stage: bool) -> GameLifecycle:
+        game = GameLifecycle.from_payload(deepcopy(original))
+        assert game.to_payload() == original
+        state = game.state
+        assert state is not None
+        scored = _score_checkpoint_secondary(game, registry)
+        record = state.objective_control_records[-1]
+
+        def check_stage(*, primary_committed: bool) -> None:
+            nonlocal game
+            state = game.state
+            assert state is not None
+            before = game.to_payload()
+            assert _score_checkpoint_secondary(game, registry) == scored
+            assert game.to_payload() == before
+            assert not _checkpoint_end_awards(game)
+            ordinary = next(
+                row
+                for row in state.primary_scoring_boundary_lifecycles
+                if row.scoring_boundary_kind is PrimaryScoringBoundaryKind.ORDINARY
+            )
+            assert ordinary.status is (
+                PrimaryScoringBoundaryStatus.RESOLVED
+                if primary_committed
+                else PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+            )
+            final_rows = tuple(
+                row
+                for row in state.primary_scoring_boundary_lifecycles
+                if row.scoring_boundary_kind is PrimaryScoringBoundaryKind.END_OF_BATTLE
+            )
+            assert bool(final_rows) is terminal
+            assert all(
+                row.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED for row in final_rows
+            )
+            if terminal and not primary_committed:
+                with pytest.raises(
+                    GameLifecycleError, match="requires ordinary Primary settlement"
+                ):
+                    _score_checkpoint_primary(game, record, registry, end_of_battle=True)
+                assert game.to_payload() == before
+            if save_each_stage:
+                game = GameLifecycle.from_payload(deepcopy(before))
+                assert game.to_payload() == before
+
+        check_stage(primary_committed=False)
+        _complete_checkpoint_action(game, record, registry)
+        check_stage(primary_committed=False)
+        _score_checkpoint_primary(game, record, registry, end_of_battle=False)
+        check_stage(primary_committed=True)
+        if terminal:
+            if save_each_stage:
+                incomplete = game.to_payload()
+                incomplete["state"]["primary_scoring_boundary_lifecycles"] = [
+                    row
+                    for row in incomplete["state"]["primary_scoring_boundary_lifecycles"]
+                    if row["scoring_boundary_kind"]
+                    != PrimaryScoringBoundaryKind.END_OF_BATTLE.value
+                ]
+                with pytest.raises(GameLifecycleError, match="lifecycle registry is incomplete"):
+                    GameLifecycle.from_payload(incomplete)
+            _score_checkpoint_primary(game, record, registry, end_of_battle=True)
+            assert _checkpoint_end_awards(game) == (end_award,)
+            if save_each_stage:
+                saved = game.to_payload()
+                game = GameLifecycle.from_payload(deepcopy(saved))
+                assert game.to_payload() == saved
+        return game
+
+    restored = resume(save_each_stage=True)
+    uninterrupted = resume(save_each_stage=False)
+    assert restored.to_payload() == uninterrupted.to_payload()
+    state = restored.state
+    assert state is not None
+    transactions = state.victory_point_ledger_for_player("player-b").transactions
+    assert [
+        (tx.source_id, tx.amount) for tx in transactions if tx.source_id == "display-of-might"
+    ] == [("display-of-might", 2)]
+    ordinary = tuple(
+        tx
+        for tx in transactions
+        if tx.source_id.startswith("primary-") and tx.scoring_timing != "end_of_battle"
+    )
+    assert sorted(tx.amount for tx in ordinary) == (
+        ([4, 4] if battle_round == 5 else [4])
+        if action_id == "secure-asset"
+        else ([1, 2, 4, 4] if battle_round == 5 else [1, 2])
+    )
+
+    if terminal:
+        # The other direct route can already have ordinary Primary settled when Secondary commits.
+        action_first = GameLifecycle.from_payload(deepcopy(original))
+        first_state = action_first.state
+        assert first_state is not None
+        (action,) = first_state.mission_action_states
+        record = action_fixtures.phase17n_action_turn_end_record(
+            state=first_state,
+            decisions=action_first.decision_controller,
+            controlled_target_id=action.target_id,
+            action=action,
+        )
+        _complete_checkpoint_action(action_first, record, registry)
+        _score_checkpoint_secondary(action_first, registry)
+        saved = action_first.to_payload()
+        action_first = GameLifecycle.from_payload(deepcopy(saved))
+        assert action_first.to_payload() == saved
+        assert not _checkpoint_end_awards(action_first)
+        _score_checkpoint_primary(action_first, record, registry, end_of_battle=True)
+        assert _checkpoint_end_awards(action_first) == (end_award,)
+
+
+def _round_checkpoint_lifecycle(
+    monkeypatch: pytest.MonkeyPatch,
+    battle_round: int,
+    last_player: bool,
+    attacker_disposition: str,
+    action_id: str,
+    registry: RuntimeModifierRegistry,
+) -> GameLifecycle:
+    with monkeypatch.context() as fixture:
+        fixture.setattr(
+            action_fixtures,
+            "battle_state",
+            partial(battle_state, player_b_secondary=SecondaryMissionMode.TACTICAL),
+        )
+        mission = action_fixtures.phase17n_event_setup(
+            layout_id=f"{attacker_disposition}-vs-priority-assets-layout-1",
+            attacker_force_disposition_id=attacker_disposition,
+            defender_force_disposition_id="priority-assets",
+        )
+        state = action_fixtures.phase17n_state_with_setup(
+            setup=mission,
+            active_player_id="player-b",
+            phase=BattlePhase.SHOOTING,
+            battle_round=battle_round,
+            player_b_units=(
+                default_unit_selection("intercessor-unit-3"),
+                default_unit_selection("intercessor-unit-4"),
+            ),
+        )
+    if not last_player:
+        state.turn_order = ("player-b", "player-a")
+        cursor = state.prebattle_alternation_cursor
+        assert cursor is not None
+        assert cursor.resolved_action_count == 0
+        state.prebattle_alternation_cursor = replace(cursor, ordered_player_ids=state.turn_order)
+    board = state.battlefield_state
+    assert board is not None
+    central = next(
+        marker
+        for marker in mission.objective_markers
+        if marker.objective_role is ObjectiveMarkerRole.CENTRAL
+    )
+    a_home = next(
+        marker
+        for marker in mission.objective_markers
+        if marker.objective_role is ObjectiveMarkerRole.ATTACKER_HOME
+    )
+    b_home = next(
+        marker
+        for marker in mission.objective_markers
+        if marker.objective_role is ObjectiveMarkerRole.DEFENDER_HOME
+    )
+    army_a, army_b = state.army_definitions
+    for unit, marker in zip(
+        (army_a.units[0], *army_b.units), (b_home, central, a_home), strict=True
+    ):
+        board = board.with_unit_placement(
+            with_model_offsets(
+                board.unit_placement_by_id(unit.unit_instance_id),
+                marker,
+                offsets=((0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (0.0, 1.0), (1.0, 1.0)),
+            )
+        )
+    state.battlefield_state = board
+    state.record_secondary_mission_card_state(
+        SecondaryMissionCardState.active_tactical(
+            player_id="player-b",
+            secondary_mission_id="display-of-might",
+            battle_round=battle_round,
+            source_result_id="final-scoring-display-of-might-fixture",
+        )
+    )
+    decisions = record_primary_turn_start_evidence_for_fixture(state)
+    game = GameLifecycle(state=state, decision_controller=decisions)
+    status = request_mission_action_start(
+        state=state,
+        decisions=decisions,
+        player_id="player-b",
+        mission_action_id=action_id,
+        runtime_modifier_registry=registry,
+    )
+    request = status.decision_request
+    assert request is not None
+    option = next(
+        option
+        for option in request.options
+        if isinstance(option.payload, dict)
+        and option.payload.get("unit_instance_id") == army_b.units[0].unit_instance_id
+        and option.payload.get("target_id") == central.objective_marker_id
+    )
+    game.submit_decision(
+        DecisionResult.for_request(
+            result_id="final-checkpoint-action",
+            request=request,
+            selected_option_id=option.option_id,
+        )
+    )
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    return game
+
+
+def _score_checkpoint_secondary(
+    game: GameLifecycle, registry: RuntimeModifierRegistry
+) -> SecondaryMissionCardState:
+    state = game.state
+    assert state is not None
+    return state.score_secondary_mission_from_state(
+        player_id="player-b",
+        secondary_mission_id="display-of-might",
+        mode=SecondaryMissionCardMode.TACTICAL,
+        phase=BattlePhase.FIGHT,
+        event_log=game.decision_controller.event_log,
+        runtime_modifier_registry=registry,
+    )
+
+
+def _complete_checkpoint_action(
+    game: GameLifecycle, record: ObjectiveControlRecord, registry: RuntimeModifierRegistry
+) -> None:
+    state = game.state
+    assert state is not None
+    (completed,) = resolve_primary_mission_actions_at_turn_end(
+        state=state,
+        decisions=game.decision_controller,
+        completed_phase=BattlePhase.FIGHT,
+        turn_end_record=record,
+        runtime_modifier_registry=registry,
+    )
+    assert completed.status is MissionActionStatus.COMPLETED
+
+
+def _score_checkpoint_primary(
+    game: GameLifecycle,
+    record: ObjectiveControlRecord,
+    registry: RuntimeModifierRegistry,
+    *,
+    end_of_battle: bool,
+) -> None:
+    state = game.state
+    assert state is not None
+    score_primary_objective_control_boundary(
+        state=state,
+        record=record,
+        end_of_battle=end_of_battle,
+        event_log=game.decision_controller.event_log,
+        runtime_modifier_registry=registry,
+    )
+
+
+def _checkpoint_end_awards(game: GameLifecycle) -> tuple[tuple[str, int], ...]:
+    state = game.state
+    assert state is not None
+    return tuple(
+        (ledger.player_id, transaction.amount)
+        for ledger in state.victory_point_ledgers
+        for transaction in ledger.transactions
+        if transaction.scoring_timing == "end_of_battle"
+    )
 
 
 def test_declined_maintain_control_preserves_vital_link_objective_score() -> None:

@@ -25,6 +25,7 @@ from warhammer40k_core.engine.scoring import VictoryPointSourceKind
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.mission_scoring_policies import MissionScoringPolicies
 
 
 PRIMARY_SCORING_BOUNDARY_LIFECYCLE_SCHEMA = "primary-scoring-boundary-lifecycle-v2"
@@ -60,6 +61,7 @@ _PENDING_WINDOW_PROVENANCE_EVENT_TYPES = {
 class PrimaryScoringBoundaryStatus(StrEnum):
     PENDING = "pending"
     ACTION_DEFERRED = "action_deferred"
+    BATTLE_END_DEFERRED = "battle_end_deferred"
     RESOLVED = "resolved"
 
 
@@ -223,6 +225,20 @@ class PrimaryScoringBoundaryLifecycle:
             return
         if action_ids:
             raise GameLifecycleError("Only Action-deferred Primary scoring can retain Action IDs.")
+        if self.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED:
+            if (
+                self.scoring_boundary_kind is not PrimaryScoringBoundaryKind.END_OF_BATTLE
+                or self.pending_window is not None
+                or self.pending_decision_request_id is not None
+                or self.scoring_commit_checkpoint_id is not None
+                or self.scoring_commit_checkpoint_hash is not None
+                or self.evidence_id is not None
+                or self.primary_transaction_ids
+            ):
+                raise GameLifecycleError(
+                    "Battle-end deferred Primary scoring lifecycle fields are inconsistent."
+                )
+            return
         if self.status is PrimaryScoringBoundaryStatus.PENDING:
             if (
                 self.pending_window not in LEGAL_PRIMARY_SCORING_PENDING_WINDOWS
@@ -457,6 +473,41 @@ def defer_primary_scoring_boundary_for_actions(
     validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
 
 
+def retain_end_of_battle_primary_boundaries(
+    *, state: GameState, record: ObjectiveControlRecord, policies: MissionScoringPolicies
+) -> None:
+    """Keep the final checkpoint saveable between a direct Secondary and battle end."""
+    existing = {
+        (row.scoring_boundary_kind, row.scoring_player_id)
+        for row in state.primary_scoring_boundary_lifecycles
+        if row.objective_control_record_id == record.record_id
+    }
+    waiting = tuple(
+        PrimaryScoringBoundaryLifecycle.create(
+            objective_control_record_id=record.record_id,
+            objective_control_record_hash=_record_hash(record),
+            scoring_boundary_kind=kind,
+            scoring_player_id=player_id,
+            status=PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
+            pending_window=None,
+            pending_decision_request_id=None,
+            scoring_commit_checkpoint_id=None,
+            scoring_commit_checkpoint_hash=None,
+            evidence_id=None,
+            primary_transaction_ids=(),
+        )
+        for kind, player_id in required_primary_scoring_boundaries(
+            policies=policies, record=record, turn_order=state.turn_order
+        )
+        if kind is PrimaryScoringBoundaryKind.END_OF_BATTLE and (kind, player_id) not in existing
+    )
+    if waiting:
+        state.replace_primary_scoring_boundary_lifecycles(
+            _sorted_lifecycles((*state.primary_scoring_boundary_lifecycles, *waiting))
+        )
+        validate_primary_scoring_boundary_lifecycles(state=state)
+
+
 def mark_pending_primary_scoring_boundaries(
     *,
     state: GameState,
@@ -495,14 +546,18 @@ def mark_pending_primary_scoring_boundaries(
         raise GameLifecycleError(
             "Primary scoring boundary remains unclosed after the lifecycle has advanced."
         )
-    action_rows = tuple(
+    deferred_rows = tuple(
         row
         for row in state.primary_scoring_boundary_lifecycles
-        if row.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+        if row.status
+        in {
+            PrimaryScoringBoundaryStatus.ACTION_DEFERRED,
+            PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
+        }
     )
-    action_keys = {
+    deferred_keys = {
         (row.objective_control_record_id, row.scoring_boundary_kind, row.scoring_player_id)
-        for row in action_rows
+        for row in deferred_rows
     }
     records_by_id = {record.record_id: record for record in state.objective_control_records}
     pending_rows = tuple(
@@ -514,12 +569,12 @@ def mark_pending_primary_scoring_boundaries(
             pending_decision_request_id=request_id,
         )
         for record_id, kind, player_id in sorted(
-            unresolved - action_keys,
+            unresolved - deferred_keys,
             key=lambda item: (item[0], item[1].value, item[2]),
         )
     )
     state.replace_primary_scoring_boundary_lifecycles(
-        _sorted_lifecycles((*resolved_rows, *action_rows, *pending_rows))
+        _sorted_lifecycles((*resolved_rows, *deferred_rows, *pending_rows))
     )
     validate_primary_scoring_boundary_lifecycles(state=state)
 
@@ -646,6 +701,15 @@ def validate_primary_scoring_boundary_lifecycles(
             _validate_pending_matches_current_battle(state=state, record=record)
             if row.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED:
                 _validate_action_deferral(state=state, record=record, row=row)
+            if row.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED and not (
+                _has_committed_secondary_at_record(
+                    state=state, record=record, record_hash=row.objective_control_record_hash
+                )
+            ):
+                raise GameLifecycleError(
+                    "Deferred end-of-battle Primary scoring requires a committed "
+                    "Secondary at this checkpoint."
+                )
             if row.pending_window is not None:
                 pending_windows.add(row.pending_window)
             if row.pending_decision_request_id is not None:
@@ -721,6 +785,37 @@ def validate_pending_primary_scoring_boundary_restore_authority(
         raise GameLifecycleError(
             "Pending Primary scoring restore requires typed pending decision requests."
         )
+    battle_end_rows = tuple(
+        row
+        for row in state.primary_scoring_boundary_lifecycles
+        if row.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED
+    )
+    if battle_end_rows:
+        from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
+            PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT,
+        )
+
+        _validate_pending_objective_control_events(
+            state=state,
+            event_records=event_records,
+            record_ids={row.objective_control_record_id for row in battle_end_rows},
+        )
+        waiting = {
+            (row.objective_control_record_id, row.scoring_player_id) for row in battle_end_rows
+        }
+        if any(
+            event.event_type == PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT
+            and isinstance(event.payload, dict)
+            and event.payload.get("scoring_boundary_kind")
+            == PrimaryScoringBoundaryKind.END_OF_BATTLE.value
+            and any(
+                event.payload.get("objective_control_record_id") == record_id
+                and event.payload.get("scoring_player_id") == player_id
+                for record_id, player_id in waiting
+            )
+            for event in event_records
+        ):
+            raise GameLifecycleError("Deferred end-of-battle Primary has already committed.")
     pending_rows = tuple(
         row
         for row in state.primary_scoring_boundary_lifecycles
@@ -754,7 +849,16 @@ def validate_pending_primary_scoring_boundary_restore_authority(
         queue_head=queue_head,
         event_records=event_records,
     )
-    record_ids = {row.objective_control_record_id for row in pending_rows}
+    _validate_pending_objective_control_events(
+        state=state,
+        event_records=event_records,
+        record_ids={row.objective_control_record_id for row in pending_rows},
+    )
+
+
+def _validate_pending_objective_control_events(
+    *, state: GameState, event_records: tuple[EventRecord, ...], record_ids: set[str]
+) -> None:
     for record_id in record_ids:
         matches = tuple(
             event
@@ -918,9 +1022,6 @@ def _validate_action_deferral(
     from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
         mission_action_prior_uses_from_checkpoint,
     )
-    from warhammer40k_core.engine.secondary_scoring_state_evidence import (
-        SECONDARY_SCORING_STATE_EVIDENCE_ID_KEY,
-    )
 
     if state.mission_setup is None:
         raise GameLifecycleError("Action-deferred Primary scoring requires a mission.")
@@ -961,26 +1062,45 @@ def _validate_action_deferral(
         raise GameLifecycleError(
             "Action-deferred Primary scoring requires exact checkpoint Actions."
         )
-    secondary_evidence_ids = tuple(
-        evidence.evidence_id
-        for evidence in state.secondary_scoring_state_evidence_records
-        if evidence.objective_control_record_id == record.record_id
-        and evidence.objective_control_record_hash == row.objective_control_record_hash
-        and evidence.active_player_id == row.scoring_player_id
-        and evidence.deferred_primary_action_ids == row.pending_action_ids
-    )
-    if not any(
-        tx.source_kind
-        in {VictoryPointSourceKind.FIXED_SECONDARY, VictoryPointSourceKind.TACTICAL_SECONDARY}
-        and isinstance(tx.metadata, dict)
-        and tx.metadata.get(SECONDARY_SCORING_STATE_EVIDENCE_ID_KEY) in secondary_evidence_ids
-        for ledger in state.victory_point_ledgers
-        for tx in ledger.transactions
+    if not _has_committed_secondary_at_record(
+        state=state,
+        record=record,
+        record_hash=row.objective_control_record_hash,
+        action_ids=row.pending_action_ids,
     ):
         raise GameLifecycleError(
             "Action-deferred Primary scoring requires a Secondary commit "
             "bound to these pending Actions."
         )
+
+
+def _has_committed_secondary_at_record(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    record_hash: str,
+    action_ids: tuple[str, ...] | None = None,
+) -> bool:
+    from warhammer40k_core.engine.secondary_scoring_state_evidence import (
+        SECONDARY_SCORING_STATE_EVIDENCE_ID_KEY,
+    )
+
+    evidence_ids = tuple(
+        evidence.evidence_id
+        for evidence in state.secondary_scoring_state_evidence_records
+        if evidence.objective_control_record_id == record.record_id
+        and evidence.objective_control_record_hash == record_hash
+        and evidence.active_player_id == record.active_player_id
+        and (action_ids is None or evidence.deferred_primary_action_ids == action_ids)
+    )
+    return any(
+        tx.source_kind
+        in {VictoryPointSourceKind.FIXED_SECONDARY, VictoryPointSourceKind.TACTICAL_SECONDARY}
+        and isinstance(tx.metadata, dict)
+        and tx.metadata.get(SECONDARY_SCORING_STATE_EVIDENCE_ID_KEY) in evidence_ids
+        for ledger in state.victory_point_ledgers
+        for tx in ledger.transactions
+    )
 
 
 def _validate_pending_matches_current_battle(
@@ -1109,6 +1229,8 @@ def _status_from_token(value: object) -> PrimaryScoringBoundaryStatus:
         return PrimaryScoringBoundaryStatus.PENDING
     if value == PrimaryScoringBoundaryStatus.ACTION_DEFERRED.value:
         return PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+    if value == PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED.value:
+        return PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED
     if value == PrimaryScoringBoundaryStatus.RESOLVED.value:
         return PrimaryScoringBoundaryStatus.RESOLVED
     raise GameLifecycleError("Primary scoring boundary lifecycle status is invalid.")
@@ -1144,6 +1266,7 @@ __all__ = (
     "mark_pending_primary_scoring_boundaries",
     "pending_primary_scoring_boundary_keys",
     "resolve_primary_scoring_boundary_lifecycle",
+    "retain_end_of_battle_primary_boundaries",
     "validate_pending_primary_scoring_boundary_restore_authority",
     "validate_primary_scoring_boundary_lifecycles",
 )
