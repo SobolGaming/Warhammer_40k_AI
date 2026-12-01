@@ -45,6 +45,7 @@ from warhammer40k_core.engine.mission_turn_end_sequencing import (
     mission_turn_end_candidates,
     request_mission_turn_end_rules,
 )
+from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
     ObjectiveControlTiming,
@@ -65,6 +66,9 @@ from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryStatus,
 )
 from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScoringBoundaryKind
+from warhammer40k_core.engine.primary_victory_point_policy import (
+    validate_victory_point_ledger_policy,
+)
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayArtifactError
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.scoring import SecondaryMissionCardMode, SecondaryMissionCardState
@@ -656,6 +660,35 @@ def test_secondary_preserves_native_coherency_wait_authority(
     assert resumed.state is not None
     ledger = resumed.state.victory_point_ledger_for_player("player-b")
     assert [tx.amount for tx in ledger.transactions if tx.source_id == "display-of-might"] == [2]
+    if action_id == "maintain-control":
+        state = resumed.state
+        assert state.mission_setup is not None
+        policies = mission_scoring_policies_from_setup(state.mission_setup)
+        buckets = validate_victory_point_ledger_policy(
+            policy=policies.policy_for_player("player-b"),
+            ledger=ledger,
+            objective_control_records=state.objective_control_records,
+            primary_scoring_state_evidence_records=state.primary_scoring_state_evidence_records,
+            turn_order=state.turn_order,
+        )
+        primary = tuple(tx for tx in ledger.transactions if tx.source_id == "primary-vital-link")
+        (final,) = tuple(tx for tx in primary if tx.scoring_timing == "end_of_battle")
+        ordinary = tuple(tx for tx in primary if tx.scoring_timing == "turn_end")
+        assert all(tx.battle_round == 5 for tx in ordinary)
+        assert sum(tx.amount for tx in ordinary) == 11
+        assert isinstance(ordinary[-1].metadata, dict)
+        round_audit = ordinary[-1].metadata["vp_cap_audit"]
+        assert isinstance(round_audit, dict)
+        assert round_audit["primary_battle_round_cap"] == 15
+        assert round_audit["primary_battle_round_points_after"] == 11
+        assert buckets.end_of_battle_transaction_ids == {final.transaction_id}
+        assert final.amount == 10
+        assert isinstance(final.metadata, dict)
+        assert final.metadata["scoring_rule_id"] == "vital-link-opponent-home-end-battle"
+        final_audit = final.metadata["vp_cap_audit"]
+        assert isinstance(final_audit, dict)
+        assert "primary_battle_round_cap" not in final_audit
+        assert final_audit["applied_amount"] == 10
 
 
 def _round_checkpoint_lifecycle(
