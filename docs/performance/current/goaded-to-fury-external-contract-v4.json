@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289",
     "samples": {
       "orphan-write-independent-check": [
-        96.365,
-        96.24,
-        96.498
+        95.733,
+        95.598,
+        95.587
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
@@ -1153,14 +1153,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:028fc5eac122c729c7cf86ee42fb4df808b88b9445b3ae30e5646dc86f782719",
     "samples": {
       "orphan-write-independent-check": [
-        96.63,
-        96.702,
-        96.394
+        95.673,
+        95.666,
+        95.593
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "fbe62e3b18bbd4a9e33b964b50e733f0c05073bb250a094dcb24a21ca1da4ad8",
+  "head_input_digest": "7c0768da89cdcc0e9423dfc6fdb5010511cef56dea70ea19d89522d9cdc9771a",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:028fc5eac122c729c7cf86ee42fb4df808b88b9445b3ae30e5646dc86f782719",
   "historical_failures": [],
   "input_binding": {
@@ -7851,7 +7851,7 @@
       },
       "sha256": "e97c2a680c270c05ce91b2cf61349e5a225c8b6aa9acf6cecfd402b32475f60e"
     },
-    "head_input_digest": "fbe62e3b18bbd4a9e33b964b50e733f0c05073bb250a094dcb24a21ca1da4ad8",
+    "head_input_digest": "7c0768da89cdcc0e9423dfc6fdb5010511cef56dea70ea19d89522d9cdc9771a",
     "role_spec_sha256": "6c1308e891ccc92c7172aa64a8bb4462eec6b324b29144c8719c111d214f7435",
     "schema": "tool-input-roles-v4",
     "sides": {
@@ -14591,7 +14591,7 @@
           "data/source_audits/ci64_provenance_v1/goaded-to-fury-v1.json": "9c2cc28e88722d8881ba9c28baf76a86c21e77e7e3bbc0c34a03a0653573710d",
           "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json": "f99c3ed6868c0a25af77fb53b7cf7e99533dc74e82ec1aa812f331f4ae5ef865",
           "docs/performance/policy-v3/operation-map.json": "d9fa784e73f4abc7a8fab91831b6cb3046eda7c8945dbb15abce98badec2ecc1",
-          "scripts/engine_numerical_identity_test_admission.py": "8ccd54c1a0d0b6a5c6fd50c6c599f34b76ccedb453786ecd59b8b417a1c252ca",
+          "scripts/engine_numerical_identity_test_admission.py": "c0f255aa75cd058d3ffe341c0bac8fe70c02f64ccf15d6b970c377aaa9266334",
           "scripts/fortification_engagement_test_admission.py": "d6e2165dccbe3c60d237c70ff2f2df2fa96b2cfc7241656d52749213bf7d2d94",
           "scripts/horrifying_beauty_test_admission.py": "2a3728140aaf69bc2fcfa33d44783302cb7093dd2d6fcc0b2141bd40a164d33c",
           "tests/code_quality/test_generated_faction_docs.py": "e20acdeedbf10c04c6b4dad2a3cada2f78698d7f97ca1277b19891b9bdeec5d5",
@@ -16112,7 +16112,7 @@
           "scripts/current_shard_assignment.py": "2143efda0b5ce1a9d8bf7ba497d6b761c8938317498fd65b93a66ecbaff1666a",
           "scripts/current_shard_compatibility.py": "cd7c3e7c2b5e2e1630594e6ac2684cb91004604f361cb55140051ea62a5377a1",
           "scripts/dark_pact_test_admission.py": "68f07f047951572dc10aacee2b7ca4ea07e689999e89833786307cc67b9fdb99",
-          "scripts/engine_numerical_identity_test_admission.py": "8ccd54c1a0d0b6a5c6fd50c6c599f34b76ccedb453786ecd59b8b417a1c252ca",
+          "scripts/engine_numerical_identity_test_admission.py": "c0f255aa75cd058d3ffe341c0bac8fe70c02f64ccf15d6b970c377aaa9266334",
           "scripts/exact_contact_shard_admission.py": "6926a296a31c521987fb6e16ed3f488a98dae44b7c469882a0314d654734dae6",
           "scripts/exact_contact_test_admission.py": "107edd97bb551e2f55a1114237ad03105b164397ae45c1e11b43adc974cabb60",
           "scripts/exalted_flamer_test_admission.py": "e2c10b2979d5160773db32038131330b686b90be73fa0f9da023d451f4123d08",
@@ -21317,8 +21317,8 @@
           "tools/wahapedia_fetch.py": "9c605d9c3af086dc92e0663a4783dfdb426ac3268701a007fbe6f23fa503f7d3",
           "uv.lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71"
         },
-        "inventory_sha256": "e409e2995c1ea09e2c404379add86c16e6cbc684e4ba9047a8cf1e95df1aa5a5",
-        "revision": "be39c83bc5809b19723181e235606804392b66f5"
+        "inventory_sha256": "56c21d1eed5e29e36bd4783c49941b4d8f9707e30dc83b34fec8f69d3acbe508",
+        "revision": "c48aef7058bf0b6870040831f1b43c601f854485"
       }
     }
   },

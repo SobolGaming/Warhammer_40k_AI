@@ -252,21 +252,21 @@
       }
     },
     "docs/performance/current/goaded-to-fury-external-contract-v4.json": {
-      "after_sha256": "85656ce34c5e89b288713bdb4ea055950ab5c3df127cf032847998808e31f0da",
+      "after_sha256": "c20751c686df04b808e5e80865b31f9e19b1a33a2c7f75a994a4838cac116674",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "85656ce34c5e89b288713bdb4ea055950ab5c3df127cf032847998808e31f0da",
+          "after": "c20751c686df04b808e5e80865b31f9e19b1a33a2c7f75a994a4838cac116674",
           "before": null
         }
       }
     },
     "docs/performance/current/goaded-to-fury-visibility.json": {
-      "after_sha256": "933c9877d377acfb80ec9e94aff3ad6e7f0f9d701e83c1ad02f5484fe0dfd2d7",
+      "after_sha256": "3461a84f3cab0eff573c85a06dd511e3ba6f5c0c871d3f5701c1616fb0c2541e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "933c9877d377acfb80ec9e94aff3ad6e7f0f9d701e83c1ad02f5484fe0dfd2d7",
+          "after": "3461a84f3cab0eff573c85a06dd511e3ba6f5c0c871d3f5701c1616fb0c2541e",
           "before": null
         }
       }
