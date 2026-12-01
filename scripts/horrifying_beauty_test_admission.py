@@ -50,8 +50,10 @@ VESSELS_ENHANCEMENTS_RECEIPT_SHA256 = (
 VESSELS_ENHANCEMENTS_OWNER = "tests/factions/world_eaters/unit/test_vessels_enhancements.py"
 RELENTLESS_RAGE_BASE = "30680ff56752a021f8d53131200a1caa33aa9141"
 RELENTLESS_RAGE_RECEIPT = "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json"
-RELENTLESS_RAGE_RECEIPT_SHA256 = "2c19ac50ae5639b6bb21912ebc58b58095b82762d6dc05d0b1da3aac7557ffab"
+RELENTLESS_RAGE_RECEIPT_SHA256 = "46559d0530593211ab707ef102be47a3ec78f688371fa74f0c5dc0692da7099a"
 RELENTLESS_RAGE_OWNER = "tests/factions/world_eaters/unit/test_relentless_rage.py"
+RELENTLESS_RAGE_FIXTURE = "tests/factions/world_eaters/berzerkers_v995_fixtures.py"
+RELENTLESS_RAGE_FIXTURE_SHA256 = "fa657e4495a64b4171c42603b24bf63e6c32da08fd2da15aeda24986f9abf9e8"
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -143,7 +145,11 @@ def relentless_rage_admission(root: Path) -> FightStartAdmission | None:
 
 
 def _validate_relentless_rage_admission(root: Path) -> FightStartAdmission | None:
-    return _load_admission(
+    from scripts.engine_numerical_identity_test_admission import (
+        _checked_bytes,  # pyright: ignore[reportPrivateUsage]
+    )
+
+    admission = _load_admission(
         root,
         receipt_name=RELENTLESS_RAGE_RECEIPT,
         receipt_digest=RELENTLESS_RAGE_RECEIPT_SHA256,
@@ -152,6 +158,9 @@ def _validate_relentless_rage_admission(root: Path) -> FightStartAdmission | Non
         base=RELENTLESS_RAGE_BASE,
         owner=RELENTLESS_RAGE_OWNER,
     )
+    if admission is not None:
+        _checked_bytes(root, RELENTLESS_RAGE_FIXTURE, RELENTLESS_RAGE_FIXTURE_SHA256)
+    return admission
 
 
 def vessels_enhancements_admission(root: Path) -> FightStartAdmission | None:

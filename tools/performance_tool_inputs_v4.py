@@ -148,8 +148,8 @@ _SCOPES = (
     ReviewedScope(
         RELENTLESS_RAGE_BASE,
         RELENTLESS_RAGE_SPEC_PATH,
-        "688f264140e13de7839bc2c77ae590c20d036767572d01d49e84ac7a3faf2201",
-        "8e4a82f7d9cbd8c599f8f7cbe47b750d6e74f7f8976d813752a0d11fa8aa0836",
+        "eb1125aea3784172149941840b41b7fea441c3e8b2a563247dd8d4417de83051",
+        "0801423932100962cd6507ef9e6775bd49e67d7509e435716d9b57709ad1ad84",
         RELENTLESS_RAGE_REPORT_PATH,
         frozenset(),
         frozenset(
@@ -184,6 +184,7 @@ _SCOPES = (
                 "scripts/horrifying_beauty_test_admission.py",
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/berzerkers_v995_fixtures.py",
                 "tests/factions/world_eaters/unit/test_relentless_rage.py",
                 "tools/performance_tool_inputs_v4.py",
                 "tools/source_scope_provenance.py",

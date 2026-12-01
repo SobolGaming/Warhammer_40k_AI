@@ -5,17 +5,8 @@ from dataclasses import replace
 from typing import cast
 
 import pytest
-from tests.factions.world_eaters.unit.test_berzerkers_v995_roster_source import (
-    development_package as development_package,
-)
-from tests.factions.world_eaters.unit.test_berzerkers_v995_roster_source import (
+from tests.factions.world_eaters.berzerkers_v995_fixtures import (
     development_session as development_session,
-)
-from tests.factions.world_eaters.unit.test_berzerkers_v995_roster_source import (
-    retained_source_rows as retained_source_rows,
-)
-from tests.factions.world_eaters.unit.test_berzerkers_v995_roster_source import (
-    roster as roster,
 )
 from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
 from tests.setup_completion_helpers import record_primary_turn_start_evidence_for_fixture

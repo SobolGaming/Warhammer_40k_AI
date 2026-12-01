@@ -288,6 +288,18 @@
       ],
       "sensitive": false
     },
+    "relentless-rage-native-fixture": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "development_session"
+      ],
+      "paths": [
+        "tests/factions/world_eaters/berzerkers_v995_fixtures.py"
+      ],
+      "sensitive": false
+    },
     "relentless-rage-native-evidence": {
       "families": [],
       "mandatory": true,

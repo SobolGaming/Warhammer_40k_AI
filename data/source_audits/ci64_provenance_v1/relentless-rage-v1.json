@@ -6,8 +6,8 @@
     "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
   },
   "manifest": {
-    "fingerprint": "0fb3f62e37c1b1cb6368539752fa9961e547a624ae282814fa58d7a5cea115f9",
-    "sha256": "ea2dd203ae27168f004219c0b4d97a0ea6156c96f1919b7374eb1cede0d3bf86"
+    "fingerprint": "c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289",
+    "sha256": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4"
   },
   "sources": {
     "warhammer40k_core/engine/detachment_weapon_characteristic.py": {
@@ -34,9 +34,9 @@
   "tests": {
     "tests/factions/world_eaters/unit/test_relentless_rage.py": {
       "mode": "100644",
-      "blob_sha1": "4d0ec6f9f403c7fab5071d197695b04d14cb6b33",
-      "sha256": "79da9f30a6e2ed4699058f0393cdbf26b179a35a4c2f013790dd6d2e95ac9c3a",
-      "bytes": 11758
+      "blob_sha1": "75c0de7e0a51db1265dad424ca1347988f45cd86",
+      "sha256": "9a4b52cf8edf409683a093e5f1ad14ac1885090a7ca3be77c80c0d6d437b08b5",
+      "bytes": 11371
     }
   },
   "source_tools": {

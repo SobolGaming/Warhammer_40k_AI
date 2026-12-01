@@ -9,6 +9,7 @@
     "scripts/horrifying_beauty_test_admission.py": "This admission script validates the Relentless Rage evidence before timing.",
     "tests/code_quality/test_registered_source_scopes.py": "These tests verify the current role selection and protect historical input identities.",
     "tests/daemons_native_source_preservation.py": "These source history checks authenticate prior bytes through the additive scope registration.",
+    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": "The module-scoped native setup runs independently of the timed external-contract testcase.",
     "tests/factions/world_eaters/unit/test_relentless_rage.py": "The native gameplay regressions run independently of the timed external-contract testcase.",
     "tools/performance_tool_inputs_v4.py": "The scope registry validates both Git and physical input inventories before measurement.",
     "tools/source_scope_provenance.py": "Source history verifies the exact comparison and role specification paths."

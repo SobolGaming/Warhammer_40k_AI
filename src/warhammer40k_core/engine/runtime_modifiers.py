@@ -729,12 +729,10 @@ class WeaponProfileModifierBinding:
             source_id=self.source_id,
             handler=self.handler,
         )
-        if self.required_detachment_id is not None:
-            object.__setattr__(
-                self,
-                "required_detachment_id",
-                _validate_identifier("required_detachment_id", self.required_detachment_id),
-            )
+        detachment_id = self.required_detachment_id
+        if detachment_id is not None:
+            detachment_id = _validate_identifier("required_detachment_id", detachment_id)
+            object.__setattr__(self, "required_detachment_id", detachment_id)
 
 
 @dataclass(frozen=True, slots=True)
