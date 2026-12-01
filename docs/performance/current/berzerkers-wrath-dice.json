@@ -96,7 +96,7 @@
     },
     "workload_sha256": "fc4fe1423d4864d251bf8f5b2c1eaf305b4f21a358cc668c8b5a20c166f75daf"
   },
-  "head_input_digest": "ec26394fe474bff3a2fa8446e344acf29c5aee9eabf00f1d24ffbc2d2058008b",
+  "head_input_digest": "7217576553d343416c97202a775154f37dff1480549c83e80f1719208842209e",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",

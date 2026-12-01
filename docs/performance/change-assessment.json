@@ -211,6 +211,16 @@
         }
       }
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "after_sha256": "57eb31efef1dc90b27ad2cde559167748b83323d2d3f329b1e39d15eee4a8b88",
+      "before_sha256": "19cc5b457a8770289a6fd8a30f48866fc8a0835cbc4ad9ad04d4274761ff3031",
+      "owners": {
+        "@document": {
+          "after": "57eb31efef1dc90b27ad2cde559167748b83323d2d3f329b1e39d15eee4a8b88",
+          "before": "19cc5b457a8770289a6fd8a30f48866fc8a0835cbc4ad9ad04d4274761ff3031"
+        }
+      }
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "after_sha256": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4",
       "before_sha256": "bcc208e620e152033fdb296e090335fffe4d8a802afbeab094245186d56835d6",
@@ -252,61 +262,61 @@
       }
     },
     "docs/performance/current/berzerkers-wrath-dice.json": {
-      "after_sha256": "2ec98c95a1e15ee4c5f2fac42d2387f99c68fe841ee89f389c5ccc572e0b3f6e",
+      "after_sha256": "814e9b7c2f3a8c16e9fcf9fb6403fc7b393410e57bdc41a4a7daeeda11bc2f86",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2ec98c95a1e15ee4c5f2fac42d2387f99c68fe841ee89f389c5ccc572e0b3f6e",
+          "after": "814e9b7c2f3a8c16e9fcf9fb6403fc7b393410e57bdc41a4a7daeeda11bc2f86",
           "before": null
         }
       }
     },
     "docs/performance/current/berzerkers-wrath-dice_sustained.json": {
-      "after_sha256": "8252f8c1055dfeceef0066b720699bb661aca1f6ebb39fa3adc3da28a2414651",
+      "after_sha256": "3ea3cff46261a40627f74804a32e6217b642afdb18abbd93f14120fb620193e7",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8252f8c1055dfeceef0066b720699bb661aca1f6ebb39fa3adc3da28a2414651",
+          "after": "3ea3cff46261a40627f74804a32e6217b642afdb18abbd93f14120fb620193e7",
           "before": null
         }
       }
     },
     "docs/performance/current/berzerkers-wrath-external-contract-v4.json": {
-      "after_sha256": "cbbf1d165226478951f359be7e5fddde99fd49d9753726e394270b3f0d06447d",
+      "after_sha256": "27037d90a5b3760e95fd333ffc90fc4a3a525c599b35562095ca6331a1f07151",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "cbbf1d165226478951f359be7e5fddde99fd49d9753726e394270b3f0d06447d",
+          "after": "27037d90a5b3760e95fd333ffc90fc4a3a525c599b35562095ca6331a1f07151",
           "before": null
         }
       }
     },
     "docs/performance/current/berzerkers-wrath-movement.json": {
-      "after_sha256": "980e88f75811ef8268af17b9cc08b5cdb6bc3ac8a8025ad006ccdb7209be44d0",
+      "after_sha256": "ea9731c4b61cda002f55cbcdad288beb4782a226e6606c5505072b8f07b8293a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "980e88f75811ef8268af17b9cc08b5cdb6bc3ac8a8025ad006ccdb7209be44d0",
+          "after": "ea9731c4b61cda002f55cbcdad288beb4782a226e6606c5505072b8f07b8293a",
           "before": null
         }
       }
     },
     "docs/performance/current/berzerkers-wrath-reconstruction.json": {
-      "after_sha256": "b341f3f988da5113d5b1ec477a3a3b0fb6d289edaad935745d0d1904cb5f9019",
+      "after_sha256": "3d519b14e029a34856125f6fc3699c8e085d4c83073acc2388de98bb1ed40f50",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b341f3f988da5113d5b1ec477a3a3b0fb6d289edaad935745d0d1904cb5f9019",
+          "after": "3d519b14e029a34856125f6fc3699c8e085d4c83073acc2388de98bb1ed40f50",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json": {
-      "after_sha256": "7bd063ed7234376ad4655a292a9461ae534d24e6966e7ec2413ea59f7e6eed9c",
+      "after_sha256": "93818e5027d6c34a959575e9ca51659585e31c372db583dafaf8ea09473a9a51",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7bd063ed7234376ad4655a292a9461ae534d24e6966e7ec2413ea59f7e6eed9c",
+          "after": "93818e5027d6c34a959575e9ca51659585e31c372db583dafaf8ea09473a9a51",
           "before": null
         }
       }
@@ -601,6 +611,16 @@
         }
       }
     },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "487959c317b20a4229d7e23bc25939a0725f926ea7cefff99a18c1108ba894d2",
+      "before_sha256": "417d92d46988107bad14533f04ca9c38a8e7c6c53395efafbd086f406136ab40",
+      "owners": {
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "after": "b6ca19344701cb899187f5fa952a44fdd302b9a0e5ea6c62275770bc994e2e0f",
+          "before": "d3a909993cb5ffa8ad4aff41bd72332c37e6d66e466bdacdc13fb2ef1455609b"
+        }
+      }
+    },
     "tests/code_quality/test_generated_faction_docs.py": {
       "after_sha256": "f55cf930d3a51dbcf213e62658005e14bd313779f7a0ccb2c148731e1f57f9a6",
       "before_sha256": "e20acdeedbf10c04c6b4dad2a3cada2f78698d7f97ca1277b19891b9bdeec5d5",
@@ -708,11 +728,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "627a841736b045eded5756fb1a1857e50ae48d3d2ac9677e18fe1a37ffe2fa75",
+      "after_sha256": "22f5e09ff2b952b9551e92f10b76450c6570deaaa2ba941712196ac912733dd1",
       "before_sha256": "7355ace85005cf8a402a1db5eca3d2296ab696a235a61ecdaecabf3f8c6cba6c",
       "owners": {
         "@module": {
-          "after": "3d244c00c6e5b89b22a659d18b4ba8b5a3cd9596087bcfc4b44c441602c836d9",
+          "after": "97608d5cec4c590d1c39831bf94ae1fbda12c468cacf5bd329067d7f2c893927",
           "before": "7455a103150a022c8e30b7d1ef74a14388a25895f2a1ecbaa222f06d18341a95"
         }
       }
@@ -965,6 +985,14 @@
       "selected_families": [],
       "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
       "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -1266,6 +1294,28 @@
         "goaded-to-fury-rule-binding",
         "paid-fall-back-reaction-source",
         "source-record"
+      ],
+      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "selected_families": [],
+      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
+      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
       ],
       "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
       "selected_families": [],
