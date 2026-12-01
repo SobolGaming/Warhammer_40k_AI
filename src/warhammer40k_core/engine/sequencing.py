@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import StrEnum
 from itertools import permutations
-from typing import Self, TypedDict, cast
+from typing import NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -51,6 +51,7 @@ class SequencingParticipantPayload(TypedDict):
     label: str | None
     secret: bool
     payload: JsonValue
+    prerequisite_for: NotRequired[str]
 
 
 class SequencingConflictContextPayload(TypedDict):
@@ -94,6 +95,7 @@ class SequencingParticipant:
     payload: JsonValue = None
     label: str | None = field(default=None, compare=False)
     secret: bool = False
+    prerequisite_for: str | None = None
 
     def __post_init__(self) -> None:
         if type(self.requirement) is not SequencingRequirement:
@@ -125,9 +127,15 @@ class SequencingParticipant:
             _validate_identifier("SequencingParticipant label", self.label)
         if type(self.secret) is not bool:
             raise GameLifecycleError("Sequencing participant secrecy must be a bool.")
+        if self.prerequisite_for is not None:
+            _validate_identifier(
+                "Sequencing participant prerequisite target", self.prerequisite_for
+            )
+            if self.prerequisite_for == self.participant_id:
+                raise GameLifecycleError("Sequencing participant cannot be its own prerequisite.")
 
     def to_payload(self) -> SequencingParticipantPayload:
-        return {
+        payload: SequencingParticipantPayload = {
             "participant_id": self.participant_id,
             "player_id": self.player_id,
             "source_rule_id": self.source_rule_id,
@@ -137,6 +145,9 @@ class SequencingParticipant:
             "secret": self.secret,
             "payload": self.payload,
         }
+        if self.prerequisite_for is not None:
+            payload["prerequisite_for"] = self.prerequisite_for
+        return payload
 
     @classmethod
     def from_payload(cls, payload: SequencingParticipantPayload) -> Self:
@@ -149,6 +160,7 @@ class SequencingParticipant:
             label=payload["label"],
             secret=payload["secret"],
             payload=payload["payload"],
+            prerequisite_for=payload.get("prerequisite_for"),
         )
 
 

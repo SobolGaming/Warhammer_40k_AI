@@ -14,6 +14,9 @@ from warhammer40k_core.engine.objective_control_boundary_proposal import (
     propose_canonical_objective_control_boundary,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.primary_scoring_action_conditions import (
+    pending_primary_scoring_action_ids,
+)
 from warhammer40k_core.engine.primary_scoring_boundary import (
     score_primary_objective_control_boundary,
 )
@@ -340,7 +343,15 @@ def _validate_secondary_primary_closure(
                 "State-backed secondary scoring found unexpected Primary evidence."
             )
         return
-    if {evidence.scoring_player_id for evidence in ordinary_evidence} != required_players:
+    evidenced_players = {evidence.scoring_player_id for evidence in ordinary_evidence}
+    deferred_players = {
+        player_id
+        for player_id in required_players - evidenced_players
+        if pending_primary_scoring_action_ids(
+            state=state, policy=policies.policy_for_player(player_id), record=record
+        )
+    }
+    if evidenced_players | deferred_players != required_players:
         raise GameLifecycleError(
             "State-backed secondary scoring found a Secondary award without Primary evidence."
         )
@@ -353,7 +364,7 @@ def _validate_secondary_primary_closure(
         and row.status is PrimaryScoringBoundaryStatus.RESOLVED
         and row.evidence_id in evidence_ids
     )
-    if len(resolved) != len(required_players):
+    if len(resolved) != len(evidenced_players):
         raise GameLifecycleError(
             "State-backed secondary scoring found a Secondary award without "
             "a resolved Primary lifecycle."

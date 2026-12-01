@@ -1,0 +1,45 @@
+{
+  "schema": "finite-stage4-turn-end-primary-runtime-v1",
+  "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
+  "base_manifest": {
+    "sha256": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f",
+    "fingerprint": "a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b"
+  },
+  "manifest": {
+    "sha256": "156d99ac26fb17d4a0224148d1804e8ac558358d4736ae30a780008109b54ea8",
+    "fingerprint": "ee42a371ba805d28163fe9b68c3b87322632d876eb0dafaf7df88a9281d3e732"
+  },
+  "sources": {
+    "warhammer40k_core/engine/mission_scoring_transaction.py": {
+      "byte_length": 16286,
+      "path": "warhammer40k_core/engine/mission_scoring_transaction.py",
+      "sha256": "264cca3309724e279952b802c294b9624077ed4b31ea4a5e2f84235cf29eb193"
+    },
+    "warhammer40k_core/engine/mission_turn_end_sequencing.py": {
+      "byte_length": 15977,
+      "path": "warhammer40k_core/engine/mission_turn_end_sequencing.py",
+      "sha256": "efa4010cc1cf2d32a9f962b78f3546215d9e9e7e3f721bc8d2bd45518bfd3f0b"
+    },
+    "warhammer40k_core/engine/primary_scoring_action_conditions.py": {
+      "byte_length": 7768,
+      "path": "warhammer40k_core/engine/primary_scoring_action_conditions.py",
+      "sha256": "3efe57117cfc914acfe00a510dc7d4691e7bc7027a0dddc7c454db8fb1bcc772"
+    },
+    "warhammer40k_core/engine/primary_scoring_boundary.py": {
+      "byte_length": 8552,
+      "path": "warhammer40k_core/engine/primary_scoring_boundary.py",
+      "sha256": "25752dee774603a5e55a6cea1dde70c2aae242eb997ffba97e83f7242359a9e6"
+    },
+    "warhammer40k_core/engine/sequencing.py": {
+      "byte_length": 34598,
+      "path": "warhammer40k_core/engine/sequencing.py",
+      "sha256": "c9a0e9e2cc205d99efa49cd60d52c2804b4dc6bd871ea0670a5a80542b7b17c6"
+    },
+    "warhammer40k_core/engine/timing_batch_state.py": {
+      "byte_length": 7688,
+      "path": "warhammer40k_core/engine/timing_batch_state.py",
+      "sha256": "f84f093496ff5f68d3bb043bd3352262c8f793f9350d61c54ad7a6f165dc6d76"
+    }
+  },
+  "tests": {}
+}

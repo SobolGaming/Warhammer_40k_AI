@@ -1,0 +1,35 @@
+{
+  "schema": "finite-stage4-turn-end-primary-tests-v1",
+  "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
+  "runtime_receipt_sha256": "99647cde75551952b9bb926ad1c810dc27e190e86015c4468233e0392952a3a5",
+  "tests": {
+    "tests/rules/section07/test_mission_boundary.py": {
+      "before": {
+        "mode": "100644",
+        "blob_sha1": "066468175198ee4dccba44214782e253517615f5",
+        "sha256": "2cb283bcd4df0f6286fc5efb025d2de5164aac4ad8fa9a06ecefdbf9fe8a2b03",
+        "bytes": 2595
+      },
+      "after": {
+        "mode": "100644",
+        "blob_sha1": "fd351492f3dd08d9d7d9030140573fde8c530ee2",
+        "sha256": "117a93ab86830827afe8d777779490cb0589fa27cb42daa246dfcc60cc560025",
+        "bytes": 12857
+      }
+    },
+    "tests/rules/section07/test_mission_order.py": {
+      "before": {
+        "mode": "100644",
+        "blob_sha1": "ff8f2987ec49e7206022d2103f5657a847f0d24d",
+        "sha256": "b1a6e33ee20df5deabae1e90507b77c63f23f14d7148c0f8d48f666387a8874c",
+        "bytes": 3805
+      },
+      "after": {
+        "mode": "100644",
+        "blob_sha1": "1eebfeecc0093bba31df768e8bb4782ef92d0302",
+        "sha256": "8547b39b768463854831e7577fcdbc55a1d19b90a0c7633dd475c2d7c2e61b40",
+        "bytes": 6358
+      }
+    }
+  }
+}

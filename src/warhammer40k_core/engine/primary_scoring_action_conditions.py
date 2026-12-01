@@ -4,17 +4,22 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.mission_setup import MissionSetup
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.primary_scoring_conditions import primary_score_count_evidence
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.actions import MissionActionState
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
+    from warhammer40k_core.engine.scoring import MissionScoringPolicy
 
 COMMIT_SABOTAGE_ACTION_ID = "commit-sabotage"
 EXTRACT_INTELLIGENCE_ACTION_ID = "extract-intelligence"
 SECURE_ASSET_ACTION_ID = "secure-asset"
 SENSOR_SWEEP_EXTRACT_ACTION_ID = "sensor-sweep-extract-relic"
 VANGUARD_OPERATION_ACTION_ID = "vanguard-operation"
+_SECURED_ASSET_THIS_TURN = "friendly_unit_secured_asset_this_turn"
 
 PRIMARY_SCORING_ACTION_CONDITIONS = frozenset(
     {
@@ -23,7 +28,7 @@ PRIMARY_SCORING_ACTION_CONDITIONS = frozenset(
         "each_sabotage_unit_within_objective_range_in_opponent_territory_this_turn",
         "friendly_unit_performed_sensor_sweep_this_turn",
         "friendly_unit_performed_vanguard_operation_this_turn",
-        "friendly_unit_secured_asset_this_turn",
+        _SECURED_ASSET_THIS_TURN,
     }
 )
 _EACH_UNIT_ACTION_CONDITIONS = frozenset(
@@ -46,8 +51,67 @@ _CONDITION_MISSION_ACTION_IDS = {
     ),
     "friendly_unit_performed_sensor_sweep_this_turn": SENSOR_SWEEP_EXTRACT_ACTION_ID,
     "friendly_unit_performed_vanguard_operation_this_turn": VANGUARD_OPERATION_ACTION_ID,
-    "friendly_unit_secured_asset_this_turn": SECURE_ASSET_ACTION_ID,
+    _SECURED_ASSET_THIS_TURN: SECURE_ASSET_ACTION_ID,
 }
+
+
+def pending_primary_scoring_action_ids(
+    *,
+    state: GameState,
+    policy: MissionScoringPolicy,
+    record: ObjectiveControlRecord,
+) -> tuple[str, ...]:
+    """Identify unresolved Actions that supply a scoring condition at this checkpoint."""
+    from warhammer40k_core.engine.primary_mission_action_resolution import (
+        pending_primary_mission_actions_at_turn_end,
+    )
+    from warhammer40k_core.engine.primary_scoring_operation_marker_conditions import (
+        EACH_FRIENDLY_OPERATION_MARKER_WITHIN_CONTROLLED_CENTRAL_RANGE,
+        MAINTAIN_CONTROL_ACTION_ID,
+    )
+    from warhammer40k_core.engine.primary_scoring_turn_scope import (
+        primary_scoring_rule_applies_at_record,
+    )
+
+    if (
+        record.timing is not ObjectiveControlTiming.TURN_END
+        or state.current_battle_phase is not BattlePhase.FIGHT
+        or record.game_id != state.game_id
+        or record.battle_round != state.battle_round
+        or record.active_player_id != state.active_player_id
+        or policy.player_id != record.active_player_id
+        or record not in state.objective_control_records
+    ):
+        return ()
+    pending = pending_primary_mission_actions_at_turn_end(state)
+    if not pending:
+        return ()
+    action_by_condition = {
+        _SECURED_ASSET_THIS_TURN: SECURE_ASSET_ACTION_ID,
+        EACH_FRIENDLY_OPERATION_MARKER_WITHIN_CONTROLLED_CENTRAL_RANGE: MAINTAIN_CONTROL_ACTION_ID,
+    }
+    applicable_action_ids = {
+        action_id
+        for rule in policy.primary_scoring_rules
+        if (action_id := action_by_condition.get(rule.condition)) is not None
+        and primary_scoring_rule_applies_at_record(
+            timing=rule.timing,
+            condition=rule.condition,
+            record=record,
+            scoring_player_id=policy.player_id,
+            primary_scoring_phase=policy.primary_scoring_phase,
+            primary_scoring_timing=policy.primary_scoring_timing,
+            game_length_battle_rounds=policy.game_length_battle_rounds,
+            end_of_battle=False,
+        )
+    }
+    return tuple(
+        action.action_id
+        for action in pending
+        if action.mission_action_id in applicable_action_ids
+        and action.mission_id == policy.primary_mission_id
+        and action.scoring_source_id == policy.primary_mission_id
+    )
 
 
 def evaluate_action_scoring_condition(
@@ -174,4 +238,5 @@ __all__ = (
     "SENSOR_SWEEP_EXTRACT_ACTION_ID",
     "VANGUARD_OPERATION_ACTION_ID",
     "evaluate_action_scoring_condition",
+    "pending_primary_scoring_action_ids",
 )

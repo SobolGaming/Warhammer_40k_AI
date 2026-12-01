@@ -633,9 +633,13 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         punish_the_craven_admission,
         relentless_rage_admission,
         scorn_the_witch_admission,
+        stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
     )
 
+    primary_action = stage4_turn_end_primary_runtime_admission(root)
+    if primary_action is not None and primary_action.sources.get(name) == digest:
+        return
     berzerkers_wrath = berzerkers_wrath_admission(root)
     if berzerkers_wrath is not None and berzerkers_wrath.sources.get(name) == digest:
         return
@@ -3004,7 +3008,65 @@ def exact_movement_test_transition(
             raise SystemExit("Fractured Fronts mission-pack test lacks its exact predecessor.")
         updated.update(pickup_tests)
         raw += b"\0" + pickup_raw
+    stage4_turn_end_primary_tests, stage4_turn_end_primary_raw = (
+        _stage4_turn_end_primary_test_successor(root, retained_cutover_sha256)
+    )
+    if stage4_turn_end_primary_tests:
+        if fortification is None or stage4_turn_end_primary_tests.keys() & (
+            updated.keys() | added.keys() | additions.keys()
+        ):
+            raise SystemExit("Stage 4 Turn-End Primary tests overlap the retained selection.")
+        updated.update(stage4_turn_end_primary_tests)
+        raw += b"\0" + stage4_turn_end_primary_raw
     return updated, {**added, **additions}, retained_raw + b"\0" + raw
+
+
+def _stage4_turn_end_primary_test_successor(
+    root: Path, retained_cutover_sha256: str
+) -> tuple[TestSuccessors, bytes]:
+    from scripts.build_test_shards import CUTOVER_PATH
+    from scripts.horrifying_beauty_test_admission import (
+        STAGE4_TURN_END_PRIMARY_RUNTIME_BASE,
+        STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256,
+        stage4_turn_end_primary_runtime_admission,
+    )
+
+    receipt = "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json"
+    _selection_no_links(root, root / receipt)
+    runtime = stage4_turn_end_primary_runtime_admission(root)
+    if runtime is None and not (root / receipt).exists():
+        return {}, b""
+    raw = _checked_bytes(
+        root, receipt, "b041416f4d94e683a7f46dcb5b5d44bf3b0b1b8a4f856548bd727d387fd010ed"
+    )
+    record = json.loads(raw, object_pairs_hook=_selection_object)
+    owners = {
+        "tests/rules/section07/test_mission_boundary.py",
+        "tests/rules/section07/test_mission_order.py",
+    }
+    if (
+        runtime is None
+        or record.keys() != {"schema", "base", "runtime_receipt_sha256", "tests"}
+        or record["schema"] != "finite-stage4-turn-end-primary-tests-v1"
+        or record["base"] != STAGE4_TURN_END_PRIMARY_RUNTIME_BASE
+        or record["runtime_receipt_sha256"] != STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256
+        or record["tests"].keys() != owners
+    ):
+        raise SystemExit("Stage 4 Turn-End Primary test receipt inventory drifted.")
+
+    retained = _checked_bytes(root, CUTOVER_PATH, retained_cutover_sha256)
+    before = json.loads(retained, object_pairs_hook=_selection_object)["active_files"]
+    after = {}
+    for owner in owners:
+        change = record["tests"][owner]
+        if (
+            change.keys() != {"before", "after"}
+            or change["before"] != before[owner]
+            or change["after"] == before[owner]
+        ):
+            raise SystemExit(f"Stage 4 Turn-End Primary test predecessor differs: {owner}")
+        after[owner] = change["after"]
+    return _selection_members(after, root), raw
 
 
 def _fractured_fronts_mission_pack_test_successor(

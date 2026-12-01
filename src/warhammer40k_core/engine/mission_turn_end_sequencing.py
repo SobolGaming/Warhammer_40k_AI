@@ -29,6 +29,9 @@ from warhammer40k_core.engine.primary_mission_choices import (
     consecrate_choice_request_for_designation,
     pending_consecration_designations,
 )
+from warhammer40k_core.engine.primary_scoring_action_conditions import (
+    pending_primary_scoring_action_ids,
+)
 from warhammer40k_core.engine.primary_scoring_boundary import score_primary_player_boundary
 from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
     required_primary_scoring_boundaries,
@@ -188,6 +191,9 @@ def mission_turn_end_candidates(
     pending_action_ids = {
         action.action_id for action in pending_primary_mission_actions_at_turn_end(state)
     }
+    primary_action_prerequisites = pending_primary_scoring_action_ids(
+        state=state, policy=policies.policy_for_player(record.active_player_id), record=record
+    )
     for action in state.mission_action_states:
         if action.action_id not in pending_action_ids and not (
             action.status is MissionActionStatus.COMPLETED
@@ -213,6 +219,11 @@ def mission_turn_end_candidates(
                     requirement=SequencingRequirement.MANDATORY,
                     origin=SequencingRuleOrigin.MISSION,
                     payload={"action_id": action.action_id},
+                    prerequisite_for=(
+                        _primary_scoring_participant_id(action.player_id, record.record_id)
+                        if action.action_id in primary_action_prerequisites
+                        else None
+                    ),
                 ),
                 activate=partial(
                     _resolve_action,
@@ -240,7 +251,7 @@ def mission_turn_end_candidates(
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(
-                    participant_id=f"primary-scoring:{player_id}:{record.record_id}",
+                    participant_id=_primary_scoring_participant_id(player_id, record.record_id),
                     player_id=player_id,
                     source_rule_id=primary_policy.source_id,
                     requirement=SequencingRequirement.MANDATORY,
@@ -330,6 +341,10 @@ def mission_turn_end_candidates(
             )
         )
     return tuple(candidates)
+
+
+def _primary_scoring_participant_id(player_id: str, record_id: str) -> str:
+    return f"primary-scoring:{player_id}:{record_id}"
 
 
 def _resolve_action(

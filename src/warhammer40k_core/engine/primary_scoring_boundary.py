@@ -6,6 +6,9 @@ from warhammer40k_core.engine.event_log import EventLog
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.primary_scoring_action_conditions import (
+    pending_primary_scoring_action_ids,
+)
 from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
     required_primary_scoring_boundaries,
 )
@@ -139,6 +142,11 @@ def score_primary_player_boundary(
 
     if (boundary_kind, scoring_player_id) not in required_boundaries:
         raise GameLifecycleError("Primary scoring player has no rule at this boundary.")
+
+    if not end_of_battle and pending_primary_scoring_action_ids(
+        state=state, policy=policies.policy_for_player(scoring_player_id), record=record
+    ):
+        return
 
     scoring_commit_checkpoint = bound_primary_scoring_commit_checkpoint(
         state=state,

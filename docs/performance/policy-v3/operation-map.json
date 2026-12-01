@@ -265,6 +265,103 @@
     }
   },
   "operations": {
+    "stage4-turn-end-primary-eligibility": {
+      "paths": [
+        "src/warhammer40k_core/engine/mission_scoring_transaction.py",
+        "src/warhammer40k_core/engine/mission_turn_end_sequencing.py",
+        "src/warhammer40k_core/engine/primary_scoring_action_conditions.py",
+        "src/warhammer40k_core/engine/primary_scoring_boundary.py"
+      ],
+      "owners": [
+        "@module",
+        "_primary_scoring_participant_id",
+        "_validate_secondary_primary_closure",
+        "mission_turn_end_candidates",
+        "pending_primary_scoring_action_ids",
+        "score_primary_player_boundary"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "stage4-turn-end-primary-timing-payload": {
+      "paths": [
+        "src/warhammer40k_core/engine/sequencing.py",
+        "src/warhammer40k_core/engine/timing_batch_state.py"
+      ],
+      "owners": [
+        "@module",
+        "SequencingParticipant",
+        "SequencingParticipant.__post_init__",
+        "SequencingParticipant.from_payload",
+        "SequencingParticipant.to_payload",
+        "SequencingParticipantPayload",
+        "TimingBatch.__post_init__",
+        "TimingBatch._ready_participants",
+        "TimingBatch.eligible_participants"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "stage4-turn-end-primary-admission": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json",
+        "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json",
+        "scripts/engine_numerical_identity_test_admission.py",
+        "scripts/fortification_engagement_test_admission.py",
+        "scripts/horrifying_beauty_test_admission.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_check_retained_source_preimage",
+        "_exact_movement_test_transition",
+        "_stage4_turn_end_primary_test_successor",
+        "_validate_berzerkers_wrath_admission",
+        "_validate_stage4_turn_end_primary_runtime_admission",
+        "exact_movement_test_transition",
+        "fortification_test_addition",
+        "stage4_turn_end_primary_runtime_admission"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "stage4-turn-end-primary-regressions": {
+      "paths": [
+        "tests/rules/section07/test_mission_boundary.py",
+        "tests/rules/section07/test_mission_order.py"
+      ],
+      "owners": [
+        "@module",
+        "test_declined_maintain_control_preserves_vital_link_objective_score",
+        "test_prerequisite_keeps_independent_rules_in_the_same_timing_tier",
+        "test_state_backed_secondary_can_commit_before_dependent_primary",
+        "test_turn_end_settles_zero_after_unsuccessful_secure_asset"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "stage4-turn-end-primary-measurements": {
+      "paths": [
+        "docs/performance/current/stage4-turn-end-primary-objective-control.json",
+        "docs/performance/current/stage4-turn-end-primary-reconstruction.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "berzerkers-wrath-berzerkers-wrath-v1": {
       "families": [],
       "mandatory": true,

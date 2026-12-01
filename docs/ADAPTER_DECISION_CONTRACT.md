@@ -1890,6 +1890,15 @@ and rules made ineligible by earlier resolution retain internal transition
 records. A batch's selected rule must finish its nested resolution decisions
 before the next rule can be chosen.
 
+Within the End of Turn mission tier, the engine retains two source-specific
+prerequisites for a player's Primary scoring checkpoint. Secure Asset supplies
+its completion condition. Maintain Control supplies Vital Link's Operation
+marker bonus, which scores separately from central objective control at the
+same checkpoint. The Action row's optional `prerequisite_for` identifies that retained
+scoring participant. When the Action resolves, the scoring participant becomes
+eligible in its normal tier alongside independent rules. The card text and
+Core 16.01, 07.02 and 01.03.02 support this ordering.
+
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission
 phase-end or turn-end rules await ordering. It retains the exact
