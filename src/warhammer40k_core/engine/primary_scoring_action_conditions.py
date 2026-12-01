@@ -59,32 +59,56 @@ def pending_primary_scoring_action_ids(
     *,
     state: GameState,
     policy: MissionScoringPolicy,
-    record: ObjectiveControlRecord,
+    record: ObjectiveControlRecord | None = None,
 ) -> tuple[str, ...]:
-    """Identify unresolved Actions that supply a scoring condition at this checkpoint."""
-    from warhammer40k_core.engine.primary_mission_action_resolution import (
-        pending_primary_mission_actions_at_turn_end,
+    """Identify unresolved Actions at the current turn's scoring checkpoint."""
+    from warhammer40k_core.engine.actions import MissionActionStatus
+
+    return tuple(
+        action.action_id
+        for action in primary_scoring_dependency_actions(state=state, policy=policy, record=record)
+        if action.status is MissionActionStatus.STARTED
     )
+
+
+def primary_scoring_dependency_actions(
+    *,
+    state: GameState,
+    policy: MissionScoringPolicy,
+    record: ObjectiveControlRecord | None = None,
+) -> tuple[MissionActionState, ...]:
+    """Identify this turn's source-bound dependencies, including finished Actions."""
     from warhammer40k_core.engine.primary_scoring_operation_marker_conditions import (
         EACH_FRIENDLY_OPERATION_MARKER_WITHIN_CONTROLLED_CENTRAL_RANGE,
         MAINTAIN_CONTROL_ACTION_ID,
     )
-    from warhammer40k_core.engine.primary_scoring_turn_scope import (
-        primary_scoring_rule_applies_at_record,
-    )
+    from warhammer40k_core.engine.primary_scoring_timing import primary_scoring_timing_applies
 
     if (
+        state.current_battle_phase is not BattlePhase.FIGHT
+        or policy.player_id != state.active_player_id
+    ):
+        return ()
+    if record is not None and (
         record.timing is not ObjectiveControlTiming.TURN_END
-        or state.current_battle_phase is not BattlePhase.FIGHT
+        or record.phase != BattlePhase.FIGHT.value
         or record.game_id != state.game_id
         or record.battle_round != state.battle_round
-        or record.active_player_id != state.active_player_id
-        or policy.player_id != record.active_player_id
+        or record.active_player_id != policy.player_id
         or record not in state.objective_control_records
     ):
         return ()
-    pending = pending_primary_mission_actions_at_turn_end(state)
-    if not pending:
+    candidates = tuple(
+        action
+        for action in state.mission_action_states
+        if action.player_id == policy.player_id
+        and action.battle_round_started == state.battle_round
+        and action.completion_timing == "turn_end"
+        and action.mission_action_id in {SECURE_ASSET_ACTION_ID, MAINTAIN_CONTROL_ACTION_ID}
+        and action.mission_id == policy.primary_mission_id
+        and action.scoring_source_id == policy.primary_mission_id
+    )
+    if not candidates:
         return ()
     action_by_condition = {
         _SECURED_ASSET_THIS_TURN: SECURE_ASSET_ACTION_ID,
@@ -94,11 +118,11 @@ def pending_primary_scoring_action_ids(
         action_id
         for rule in policy.primary_scoring_rules
         if (action_id := action_by_condition.get(rule.condition)) is not None
-        and primary_scoring_rule_applies_at_record(
+        and primary_scoring_timing_applies(
             timing=rule.timing,
-            condition=rule.condition,
-            record=record,
-            scoring_player_id=policy.player_id,
+            battle_round=state.battle_round,
+            phase=BattlePhase.FIGHT.value,
+            objective_control_timing=ObjectiveControlTiming.TURN_END,
             primary_scoring_phase=policy.primary_scoring_phase,
             primary_scoring_timing=policy.primary_scoring_timing,
             game_length_battle_rounds=policy.game_length_battle_rounds,
@@ -106,11 +130,7 @@ def pending_primary_scoring_action_ids(
         )
     }
     return tuple(
-        action.action_id
-        for action in pending
-        if action.mission_action_id in applicable_action_ids
-        and action.mission_id == policy.primary_mission_id
-        and action.scoring_source_id == policy.primary_mission_id
+        action for action in candidates if action.mission_action_id in applicable_action_ids
     )
 
 
@@ -239,4 +259,5 @@ __all__ = (
     "VANGUARD_OPERATION_ACTION_ID",
     "evaluate_action_scoring_condition",
     "pending_primary_scoring_action_ids",
+    "primary_scoring_dependency_actions",
 )

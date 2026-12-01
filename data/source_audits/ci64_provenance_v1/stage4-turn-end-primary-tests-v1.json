@@ -1,7 +1,7 @@
 {
   "schema": "finite-stage4-turn-end-primary-tests-v1",
   "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
-  "runtime_receipt_sha256": "99647cde75551952b9bb926ad1c810dc27e190e86015c4468233e0392952a3a5",
+  "runtime_receipt_sha256": "4f379709970070f89f937d845a89a6ae4180e70bb6321e6c065972dbdbc2cbea",
   "tests": {
     "tests/rules/section07/test_mission_boundary.py": {
       "before": {
@@ -12,9 +12,9 @@
       },
       "after": {
         "mode": "100644",
-        "blob_sha1": "fd351492f3dd08d9d7d9030140573fde8c530ee2",
-        "sha256": "117a93ab86830827afe8d777779490cb0589fa27cb42daa246dfcc60cc560025",
-        "bytes": 12857
+        "blob_sha1": "7caefac831e8d16369d092bc751b858cea02548a",
+        "sha256": "db5d73b2bb9f91eb549d567d74e6d4cc754e90bb17959e70c2433b4ae9fcacf6",
+        "bytes": 18974
       }
     },
     "tests/rules/section07/test_mission_order.py": {
@@ -26,9 +26,9 @@
       },
       "after": {
         "mode": "100644",
-        "blob_sha1": "1eebfeecc0093bba31df768e8bb4782ef92d0302",
-        "sha256": "8547b39b768463854831e7577fcdbc55a1d19b90a0c7633dd475c2d7c2e61b40",
-        "bytes": 6358
+        "blob_sha1": "ea39d9b62b6d84aebba75f94bc7d6b6ee6f14d54",
+        "sha256": "6bc8c21cf411e0769f6c21a476aaf095f23315e08f91e76a7a0011510144aef3",
+        "bytes": 7545
       }
     }
   }

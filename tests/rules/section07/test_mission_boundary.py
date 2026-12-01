@@ -1,5 +1,6 @@
 """Actual mission discovery and commit at the turn boundary, with full source layout."""
 
+from dataclasses import replace
 from functools import partial
 
 import pytest
@@ -8,16 +9,17 @@ from tests import phase17n_primary_mission_helpers as action_fixtures
 from tests.phase11c_command_phase_helpers import battle_state, with_model_offsets
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section07_fixtures import boundary_state
+from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
 from warhammer40k_core.core.missions import ObjectiveMarkerRole
-from warhammer40k_core.engine.actions import MissionActionStatus
+from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatus
 from warhammer40k_core.engine.decision_controller import DecisionController
-from warhammer40k_core.engine.game_state import SecondaryMissionMode
+from warhammer40k_core.engine.game_state import GameState, SecondaryMissionMode
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_turn_end_sequencing import (
     mission_turn_end_candidates,
     request_mission_turn_end_rules,
 )
-from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.primary_mission_action_interruptions import (
     interrupt_mission_actions_for_battle_shock,
 )
@@ -25,6 +27,10 @@ from warhammer40k_core.engine.primary_mission_action_resolution import (
     resolve_primary_mission_actions_at_turn_end,
 )
 from warhammer40k_core.engine.primary_scoring_boundary import score_primary_player_boundary
+from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
+    PrimaryScoringBoundaryLifecyclePayload,
+    PrimaryScoringBoundaryStatus,
+)
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.scoring import SecondaryMissionCardMode, SecondaryMissionCardState
 from warhammer40k_core.engine.sequencing import SequencingRuleOrigin
@@ -104,15 +110,8 @@ def test_state_backed_secondary_can_commit_before_dependent_primary(
         "battle_state",
         partial(battle_state, player_b_secondary=SecondaryMissionMode.TACTICAL),
     )
-    state, decisions, pending, objective_id = (
-        action_fixtures.phase17n_started_primary_action_fixture(
-            layout_id=f"{attacker_disposition}-vs-priority-assets-layout-1",
-            attacker_force_disposition_id=attacker_disposition,
-            defender_force_disposition_id="priority-assets",
-            player_id="player-b",
-            mission_action_id=action_id,
-            current_phase=BattlePhase.FIGHT,
-        )
+    state, decisions, pending, objective_id = _restorable_started_action(
+        attacker_disposition, action_id
     )
     assert not state.primary_mission_progress_state.markers
     registry = RuntimeModifierRegistry.empty()
@@ -179,7 +178,11 @@ def test_state_backed_secondary_can_commit_before_dependent_primary(
     assert score_display_of_might() == scored
     if not action_first:
         assert not state.primary_scoring_state_evidence_records
-        assert not state.primary_scoring_boundary_lifecycles
+        (deferred,) = state.primary_scoring_boundary_lifecycles
+        assert deferred.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+        assert deferred.pending_action_ids == (pending.action_id,)
+        (secondary_evidence,) = state.secondary_scoring_state_evidence_records
+        assert secondary_evidence.deferred_primary_action_ids == deferred.pending_action_ids
         assert not any(
             event.event_type == "primary_scoring_commit_checkpoint_recorded"
             for event in decisions.event_log.records
@@ -188,15 +191,29 @@ def test_state_backed_secondary_can_commit_before_dependent_primary(
             (tx.source_id, tx.amount)
             for tx in state.victory_point_ledger_for_player("player-b").transactions[initial:]
         ] == [("display-of-might", 2)]
+        saved = state.to_payload()
+        state = GameState.from_payload(saved)
+        assert state.to_payload() == saved
+        tampered = state.to_payload()
+        (row,) = tampered["primary_scoring_boundary_lifecycles"]
+        row["pending_action_ids"] = ["another-checkpoint-action"]
+        _rehash_primary_lifecycle(row)
+        with pytest.raises(GameLifecycleError, match="requires exact checkpoint Actions"):
+            GameState.from_payload(tampered)
+        resolve_action()
+        saved = state.to_payload()
+        state = GameState.from_payload(saved)
+        assert state.to_payload() == saved
+        before_retry = decisions.to_payload()
+        assert score_display_of_might() == scored
+        assert state.to_payload() == saved
+        assert decisions.to_payload() == before_retry
         assert (
             request_mission_turn_end_rules(
                 state=state, decisions=decisions, runtime_modifier_registry=registry
             )
             is None
         )
-        (finished,) = state.mission_action_states
-        assert finished.action_id == pending.action_id
-        assert finished.status is MissionActionStatus.COMPLETED
 
     score_primary_player_boundary(
         state=state,
@@ -206,12 +223,54 @@ def test_state_backed_secondary_can_commit_before_dependent_primary(
         event_log=decisions.event_log,
         runtime_modifier_registry=registry,
     )
+    saved = state.to_payload()
+    state = GameState.from_payload(saved)
+    assert state.to_payload() == saved
     assert score_display_of_might() == scored
+    assert state.to_payload() == saved
     transactions = state.victory_point_ledger_for_player("player-b").transactions[initial:]
     secondary_award = [("display-of-might", 2)]
     assert [(tx.source_id, tx.amount) for tx in transactions] == (
         primary_awards + secondary_award if action_first else secondary_award + primary_awards
     )
+    if action_first:
+        forged = state.to_payload()
+        forged["primary_scoring_state_evidence_records"] = []
+        for ledger_payload in forged["victory_point_ledgers"]:
+            ledger_payload["transactions"] = [
+                tx for tx in ledger_payload["transactions"] if tx["source_kind"] != "primary"
+            ]
+            ledger_payload["victory_points"] = sum(
+                tx["amount"] for tx in ledger_payload["transactions"]
+            )
+        retained_ledger = next(
+            ledger
+            for ledger in forged["victory_point_ledgers"]
+            if ledger["player_id"] == "player-b"
+        )
+        (retained_tx,) = retained_ledger["transactions"]
+        tx_id = f"victory-point:player-b:round-{retained_tx['battle_round']:02d}:000001"
+        retained_tx["transaction_id"] = tx_id
+        retained_card = next(
+            card
+            for card in forged["secondary_mission_card_states"]
+            if card["player_id"] == "player-b"
+            and card["secondary_mission_id"] == "display-of-might"
+        )
+        retained_card["scored_transaction_id"] = tx_id
+        (row,) = forged["primary_scoring_boundary_lifecycles"]
+        row["status"] = PrimaryScoringBoundaryStatus.ACTION_DEFERRED.value
+        row["pending_action_ids"] = [pending.action_id]
+        row["evidence_id"] = None
+        row["scoring_commit_checkpoint_id"] = None
+        row["scoring_commit_checkpoint_hash"] = None
+        row["primary_transaction_ids"] = []
+        _rehash_primary_lifecycle(row)
+        with pytest.raises(
+            GameLifecycleError, match="Secondary commit bound to these pending Actions"
+        ):
+            GameState.from_payload(forged)
+
     if action_id == "maintain-control":
         (marker,) = state.primary_mission_progress_state.markers
         assert marker.source_action_id == pending.action_id
@@ -221,6 +280,87 @@ def test_state_backed_secondary_can_commit_before_dependent_primary(
         ]
         assert isinstance(bonus.metadata, dict)
         assert bonus.metadata["operation_marker_ids"] == [marker.marker_id]
+
+
+def _rehash_primary_lifecycle(row: PrimaryScoringBoundaryLifecyclePayload) -> None:
+    digest = canonical_payload_sha256(
+        {key: value for key, value in row.items() if key not in {"lifecycle_id", "lifecycle_hash"}}
+    )
+    row["lifecycle_id"] = f"primary-scoring-boundary-lifecycle:{digest}"
+    row["lifecycle_hash"] = digest
+
+
+def _restorable_started_action(
+    attacker_disposition: str, action_id: str
+) -> tuple[GameState, DecisionController, MissionActionState, str]:
+    state, decisions, action, objective_id = (
+        action_fixtures.phase17n_started_primary_action_fixture(
+            layout_id=f"{attacker_disposition}-vs-priority-assets-layout-1",
+            attacker_force_disposition_id=attacker_disposition,
+            defender_force_disposition_id="priority-assets",
+            player_id="player-b",
+            mission_action_id=action_id,
+            current_phase=BattlePhase.FIGHT,
+        )
+    )
+    mission = state.mission_setup
+    assert mission is not None
+    state.army_definitions = [
+        replace(
+            army,
+            force_disposition_id=mission.primary_mission_assignment_for_player(
+                army.player_id
+            ).force_disposition_id,
+        )
+        for army in state.army_definitions
+    ]
+    return state, decisions, action, objective_id
+
+
+@pytest.mark.parametrize(
+    ("attacker_disposition", "action_id", "awards"),
+    [
+        pytest.param("take-and-hold", "secure-asset", [4], id="secure-asset"),
+        pytest.param("purge-the-foe", "maintain-control", [2, 1], id="vital-link"),
+    ],
+)
+def test_direct_phase_advance_requires_dependent_turn_end_action(
+    attacker_disposition: str, action_id: str, awards: list[int]
+) -> None:
+    state, decisions, action, _ = _restorable_started_action(attacker_disposition, action_id)
+    registry = RuntimeModifierRegistry.empty()
+    initial = state.to_payload(), decisions.to_payload()
+    assert GameState.from_payload(initial[0]).to_payload() == initial[0]
+    with pytest.raises(GameLifecycleError, match="pending Primary Mission Action"):
+        state.advance_to_next_battle_phase(
+            decisions=decisions, event_log=decisions.event_log, runtime_modifier_registry=registry
+        )
+    assert (state.to_payload(), decisions.to_payload()) == initial
+    record = state.prepare_current_turn_end_boundary(
+        completed_phase=BattlePhase.FIGHT, runtime_modifier_registry=registry
+    )
+    (completed,) = resolve_primary_mission_actions_at_turn_end(
+        state=state,
+        decisions=decisions,
+        completed_phase=BattlePhase.FIGHT,
+        turn_end_record=record,
+        runtime_modifier_registry=registry,
+    )
+    assert completed.action_id == action.action_id
+    assert completed.status is MissionActionStatus.COMPLETED
+    assert (
+        state.advance_to_next_battle_phase(
+            decisions=decisions, event_log=decisions.event_log, runtime_modifier_registry=registry
+        )
+        is BattlePhase.FIGHT
+    )
+    assert state.active_player_id == "player-a"
+    assert state.current_battle_phase is BattlePhase.COMMAND
+    assert [
+        tx.amount for tx in state.victory_point_ledger_for_player("player-b").transactions
+    ] == awards
+    saved = state.to_payload()
+    assert GameState.from_payload(saved).to_payload() == saved
 
 
 def test_declined_maintain_control_preserves_vital_link_objective_score() -> None:

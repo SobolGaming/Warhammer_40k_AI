@@ -108,24 +108,7 @@ def test_nonmission_rules_finish_before_both_players_mission_rules(
 def test_prerequisite_keeps_independent_rules_in_the_same_timing_tier(
     order: tuple[str, str, str],
 ) -> None:
-    window = TimingWindow(
-        window_id="s07:mission-batch",
-        game_id="s07",
-        battle_round=2,
-        active_player_id="owner",
-        descriptor=TimingWindowDescriptor(
-            descriptor_id="s07:mission-batch:timing",
-            trigger_kind=TimingTriggerKind.END_TURN,
-            source_rule_id="s07:mission-batch:timing",
-        ),
-    )
-    context = SequencingConflictContext(
-        conflict_id=window.window_id,
-        game_id=window.game_id,
-        timing_window=window,
-        player_ids=("owner", "opponent"),
-        active_player_id=window.active_player_id,
-    )
+    context = _mission_timing_context()
     batch = TimingBatch.open(
         context=context,
         participants=tuple(
@@ -157,3 +140,47 @@ def test_prerequisite_keeps_independent_rules_in_the_same_timing_tier(
     assert batch.current_batch_complete
     assert batch.generation == 0
     assert batch.release_deferred() is None
+
+
+def test_timing_batch_rejects_cycles_on_open_and_restore() -> None:
+    context = _mission_timing_context()
+    participants = tuple(
+        SequencingParticipant(
+            participant_id=identifier,
+            player_id="owner",
+            source_rule_id=f"s07:mission-batch:{identifier}",
+            requirement=SequencingRequirement.MANDATORY,
+            origin=SequencingRuleOrigin.MISSION,
+            prerequisite_for=target,
+        )
+        for identifier, target in (("one", "two"), ("two", None), ("independent", None))
+    )
+    batch = TimingBatch.open(context=context, participants=participants)
+    cyclic = replace(participants[1], prerequisite_for="one")
+    with pytest.raises(GameLifecycleError, match="cannot contain a cycle"):
+        TimingBatch.open(context=context, participants=(participants[0], cyclic, participants[2]))
+    payload = batch.to_payload()
+    payload["participants"][1] = cyclic.to_payload()
+    with pytest.raises(GameLifecycleError, match="cannot contain a cycle"):
+        TimingBatch.from_payload(payload)
+
+
+def _mission_timing_context() -> SequencingConflictContext:
+    window = TimingWindow(
+        window_id="s07:mission-batch",
+        game_id="s07",
+        battle_round=2,
+        active_player_id="owner",
+        descriptor=TimingWindowDescriptor(
+            descriptor_id="s07:mission-batch:timing",
+            trigger_kind=TimingTriggerKind.END_TURN,
+            source_rule_id="s07:mission-batch:timing",
+        ),
+    )
+    return SequencingConflictContext(
+        conflict_id=window.window_id,
+        game_id=window.game_id,
+        timing_window=window,
+        player_ids=("owner", "opponent"),
+        active_player_id=window.active_player_id,
+    )

@@ -1899,6 +1899,14 @@ scoring participant. When the Action resolves, the scoring participant becomes
 eligible in its normal tier alongside independent rules. The card text and
 Core 16.01, 07.02 and 01.03.02 support this ordering.
 
+A direct state-backed Secondary commit can leave this ordinary Primary boundary
+in `action_deferred`. The retained Objective Control checkpoint and the
+Secondary scoring evidence bind the exact pending Action IDs. The save remains
+valid after those Actions resolve while Primary awaits its normal commit.
+Reissuing the same Secondary award in either state returns the existing card.
+Direct Fight-to-Command advancement requires the pending Action to resolve
+before mutating the turn boundary.
+
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission
 phase-end or turn-end rules await ordering. It retains the exact

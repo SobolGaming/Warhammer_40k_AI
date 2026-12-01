@@ -49,14 +49,14 @@ class TimingBatch:
         participants_by_id = {
             participant.participant_id: participant for participant in self.participants
         }
-        for participant in self.participants:
-            if participant.prerequisite_for is None:
-                continue
-            target = participants_by_id.get(participant.prerequisite_for)
-            if target is None or sequencing_tier(target, context=self.context) != sequencing_tier(
-                participant, context=self.context
-            ):
-                raise GameLifecycleError("Timing prerequisites must link rules in one batch tier.")
+        self._validate_prerequisites(participants_by_id)
+        if self.deferred_participants:
+            self._validate_prerequisites(
+                {
+                    participant.participant_id: participant
+                    for participant in self.deferred_participants
+                }
+            )
         if (
             type(self.completed_participant_ids) is not tuple
             or any(type(identifier) is not str for identifier in self.completed_participant_ids)
@@ -79,6 +79,27 @@ class TimingBatch:
                 participant.participant_id for participant in self.eligible_participants()
             }:
                 raise GameLifecycleError("Timing batch selected participant is not eligible.")
+
+    def _validate_prerequisites(self, participants_by_id: dict[str, SequencingParticipant]) -> None:
+        prerequisites = {
+            identifier: participant.prerequisite_for
+            for identifier, participant in participants_by_id.items()
+            if participant.prerequisite_for is not None
+        }
+        for source, target in prerequisites.items():
+            if target not in participants_by_id or sequencing_tier(
+                participants_by_id[source], context=self.context
+            ) != sequencing_tier(participants_by_id[target], context=self.context):
+                raise GameLifecycleError("Timing prerequisites must link rules in one batch tier.")
+        checked: set[str] = set()
+        for source in prerequisites:
+            path: set[str] = set()
+            while source in prerequisites and source not in checked:
+                if source in path:
+                    raise GameLifecycleError("Timing prerequisites cannot contain a cycle.")
+                path.add(source)
+                source = prerequisites[source]
+            checked.update(path)
 
     @classmethod
     def open(

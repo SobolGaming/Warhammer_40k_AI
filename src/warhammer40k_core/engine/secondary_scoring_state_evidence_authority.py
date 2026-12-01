@@ -276,6 +276,7 @@ def validate_secondary_scoring_state_evidence_authority(
         record=record,
         context=context,
         award=award,
+        deferred_primary_action_ids=evidence.deferred_primary_action_ids,
     )
     if evidence != expected:
         raise GameLifecycleError(

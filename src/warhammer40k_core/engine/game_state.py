@@ -2105,6 +2105,28 @@ class GameState:
         completed_player_id = self.active_player_id
         if completed_player_id is None:
             raise GameLifecycleError("GameState active player is required during battle.")
+        if (
+            completed_phase is BattlePhase.FIGHT
+            and self.battle_phase_index + 1 == len(self.battle_phase_sequence)
+            and self.mission_setup is not None
+            and any(
+                action.status is MissionActionStatus.STARTED
+                and action.player_id == completed_player_id
+                and action.battle_round_started == self.battle_round
+                for action in self.mission_action_states
+            )
+        ):
+            from warhammer40k_core.engine.primary_scoring_action_conditions import (
+                pending_primary_scoring_action_ids,
+            )
+
+            policies = mission_scoring_policies_from_setup(self.mission_setup)
+            if pending_primary_scoring_action_ids(
+                state=self, policy=policies.policy_for_player(completed_player_id)
+            ):
+                raise GameLifecycleError(
+                    "Resolve the pending Primary Mission Action before advancing the turn."
+                )
         phase_end_record = self.determine_current_phase_end_objective_control(
             decisions=decisions,
             runtime_modifier_registry=runtime_modifier_registry,

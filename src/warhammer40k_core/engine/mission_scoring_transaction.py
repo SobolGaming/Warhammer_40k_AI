@@ -25,6 +25,8 @@ from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
 )
 from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryStatus,
+    defer_primary_scoring_boundary_for_actions,
+    validate_primary_scoring_boundary_lifecycles,
 )
 from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScoringBoundaryKind
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
@@ -152,11 +154,15 @@ def score_secondary_mission_from_state(
             event_log=event_log,
             runtime_modifier_registry=runtime_modifier_registry,
         )
+        pending_actions = pending_primary_scoring_action_ids(
+            state=state, policy=policy.policy_for_player(record.active_player_id), record=record
+        )
         result = score_selected_secondary_mission_at_boundary(
             state=state,
             event_log=event_log,
             card_state=card_state,
             record=record,
+            deferred_primary_action_ids=tuple(sorted(pending_actions)),
         )
     except GameLifecycleError:
         restore_mission_scoring_aggregate(state=state, event_log=event_log, snapshot=snapshot)
@@ -171,6 +177,7 @@ def score_selected_secondary_mission_at_boundary(
     event_log: EventLog,
     card_state: SecondaryMissionCardState,
     record: ObjectiveControlRecord,
+    deferred_primary_action_ids: tuple[str, ...] = (),
 ) -> SecondaryMissionCardState:
     """Commit exactly the selected card; other mission owners retain their turn."""
     from warhammer40k_core.engine.secondary_scoring_boundary import secondary_card_boundary_award
@@ -198,6 +205,7 @@ def score_selected_secondary_mission_at_boundary(
             record=record,
             context=condition_context,
             award=required_award,
+            deferred_primary_action_ids=deferred_primary_action_ids,
         )
         award = bind_state_backed_secondary_scoring_commit(
             bind_secondary_scoring_state_evidence(required_award, evidence),
@@ -212,6 +220,11 @@ def score_selected_secondary_mission_at_boundary(
             scored = card_state.score(transaction_id=transaction.transaction_id)
             state.replace_secondary_mission_card_state(scored)
             result = scored
+        if deferred_primary_action_ids:
+            defer_primary_scoring_boundary_for_actions(
+                state=state, record=record, action_ids=deferred_primary_action_ids
+            )
+        if card_state.mode is SecondaryMissionCardMode.TACTICAL:
             _consume_tactical_achievements_for_card(state=state, card_state=card_state)
     except GameLifecycleError:
         restore_mission_scoring_aggregate(state=state, event_log=event_log, snapshot=snapshot)
@@ -344,17 +357,19 @@ def _validate_secondary_primary_closure(
             )
         return
     evidenced_players = {evidence.scoring_player_id for evidence in ordinary_evidence}
-    deferred_players = {
-        player_id
-        for player_id in required_players - evidenced_players
-        if pending_primary_scoring_action_ids(
-            state=state, policy=policies.policy_for_player(player_id), record=record
-        )
-    }
-    if evidenced_players | deferred_players != required_players:
-        raise GameLifecycleError(
-            "State-backed secondary scoring found a Secondary award without Primary evidence."
-        )
+    if evidenced_players != required_players:
+        validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
+        deferred_players = {
+            row.scoring_player_id
+            for row in state.primary_scoring_boundary_lifecycles
+            if row.objective_control_record_id == record.record_id
+            and row.scoring_boundary_kind is PrimaryScoringBoundaryKind.ORDINARY
+            and row.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+        }
+        if evidenced_players | deferred_players != required_players:
+            raise GameLifecycleError(
+                "State-backed secondary scoring found a Secondary award without Primary evidence."
+            )
     evidence_ids = {evidence.evidence_id for evidence in ordinary_evidence}
     resolved = tuple(
         row
