@@ -13,6 +13,7 @@ from warhammer40k_core.engine.stratagems import (
     JUST_SHOT_UNIT_CONTEXT_KEY,
     StratagemEligibilityContext,
 )
+from warhammer40k_core.engine.stratagems_model import TARGETED_UNIT_CONTEXT_KEY
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 
@@ -63,7 +64,16 @@ def shooting_completion_candidates(
                 ),
                 "attack_sequence_id": sequence.sequence_id,
                 "attack_sequence_completed_event_id": completed_event_id,
-                **({} if friendly else {"shooting_player_id": sequence.attacker_player_id}),
+                **(
+                    {}
+                    if friendly
+                    else {
+                        "shooting_player_id": sequence.attacker_player_id,
+                        TARGETED_UNIT_CONTEXT_KEY: list(
+                            reactions._target_unit_ids_for_attack_sequence(sequence)
+                        ),
+                    }
+                ),
             },
         )
         candidates.extend(

@@ -6592,6 +6592,17 @@ movement choices and their existing unit/model references.
 
 See [contract migration 21 to 22](https://github.com/SobolGaming/Warhammer_40k_AI/blob/9fba7dc56d9093d76bdc65019859f8904a888c53/contracts/migrations/21-to-22.md).
 
+## Post-shooting Stratagem targets
+
+For an enemy unit that has finished shooting, the existing finite
+`use_stratagem` context carries `targeted_unit_instance_ids` from the completed
+attack sequence. This includes declared targets of missed shots. The existing
+hit and destruction lists still record their own outcomes. Goaded to Fury
+binds one eligible friendly unit in the ordinary 1 CP option. Accepting opens
+the existing optional `select_triggered_movement` decision with an engine-rolled
+D6 budget and a granting Stratagem use. Applying the move requires a
+`surge_move` proposal with a `PathWitness`.
+
 ## Order 52: Surge targets and phase movement authority (contract 23)
 
 The existing `select_triggered_movement` family enumerates Surge unit/target

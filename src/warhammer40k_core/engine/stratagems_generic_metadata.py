@@ -43,6 +43,7 @@ TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
     "target_required_reinforcement_arrival_this_turn"
 )
 TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY = "target_required_trigger_context_list_key"
+TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY = "target_requires_surge_eligibility"
 REQUIRED_TRIGGER_CONTEXT_KEYS_KEY = "required_trigger_context_keys"
 REQUIRED_NON_EMPTY_TRIGGER_CONTEXT_KEYS_KEY = "required_non_empty_trigger_context_keys"
 

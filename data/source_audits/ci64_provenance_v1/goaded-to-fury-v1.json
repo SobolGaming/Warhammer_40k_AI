@@ -1,0 +1,58 @@
+{
+  "schema": "finite-goaded-to-fury-v1",
+  "base": "f8ab43f3d54bc711eb4221ec15638b675a15e907",
+  "base_manifest": {
+    "fingerprint": "c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289",
+    "sha256": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4"
+  },
+  "manifest": {
+    "fingerprint": "028fc5eac122c729c7cf86ee42fb4df808b88b9445b3ae30e5646dc86f782719",
+    "sha256": "b19b1dd3cae2736369b1aea29278817c70e1ffcc019a84619be56ba6788fbbff"
+  },
+  "sources": {
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py": {
+      "byte_length": 799,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py",
+      "sha256": "91faf3bad88a62b1f54243ec54d3fe4940cbf53a45c9556ae355ffcad51e10d6"
+    },
+    "warhammer40k_core/engine/phases/shooting_completion_candidates.py": {
+      "byte_length": 3830,
+      "path": "warhammer40k_core/engine/phases/shooting_completion_candidates.py",
+      "sha256": "373413f297da8b528c693059f1bc7667c5f1209a7a575c1a9f0231b3bf9266d2"
+    },
+    "warhammer40k_core/engine/stratagems_eligibility.py": {
+      "byte_length": 61435,
+      "path": "warhammer40k_core/engine/stratagems_eligibility.py",
+      "sha256": "8a7e17db37f35b0300c21dede7d053fabec6e6aab8222b9bfeec20c1f6da28a5"
+    },
+    "warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "byte_length": 19670,
+      "path": "warhammer40k_core/engine/stratagems_generic_metadata.py",
+      "sha256": "91b3d851b28b1457cdafcde4a6688e8188fca724fed0c967579f8bb611958e94"
+    },
+    "warhammer40k_core/engine/stratagems_model.py": {
+      "byte_length": 60275,
+      "path": "warhammer40k_core/engine/stratagems_model.py",
+      "sha256": "0babfb75131e67efd2cda9c764fc7017713f23e5eb27d48765d2370fc4f00cdb"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "byte_length": 34365,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+      "sha256": "d889c09e26f61aa8b68aa1662475e426c1b5a8723408215d7f84631d9b9262ce"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py": {
+      "mode": "100644",
+      "blob_sha1": "565d0c30b32d4ba186fb4bbafcbf0cb8c097997c",
+      "sha256": "728925f9863e329fe5055744e63601bba3c5ae494321f1bafc807496ce927365",
+      "bytes": 17639
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "61434aaf006af53698b2522b23e4a3c093c800df5c17796458b52deb371d2f59",
+      "after": "b48e32a07d7fedb8dbe213749e53b24df39bafd494f1af45a7e41097f2985db1"
+    }
+  }
+}

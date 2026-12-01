@@ -618,9 +618,16 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         if successors[name]["before"] != digest:
             raise SystemExit("Gameplay movement budget source preimage differs: " + name)
         return
+    with _fight_start_admission_scope():
+        _check_retained_source_preimage(root, name, digest)
+
+
+def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
+    """Verify a source while sharing the receipt chain for this lookup."""
     from scripts.horrifying_beauty_test_admission import (
         dark_master_admission,
         disease_of_mirth_admission,
+        goaded_to_fury_admission,
         horrifying_beauty_admission,
         punish_the_craven_admission,
         relentless_rage_admission,
@@ -628,6 +635,9 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         vessels_enhancements_admission,
     )
 
+    goaded_to_fury = goaded_to_fury_admission(root)
+    if goaded_to_fury is not None and goaded_to_fury.sources.get(name) == digest:
+        return
     relentless_rage = relentless_rage_admission(root)
     if relentless_rage is not None and relentless_rage.sources.get(name) == digest:
         return
@@ -1807,7 +1817,10 @@ _fight_start_admissions: ContextVar[
 
 @contextmanager
 def _fight_start_admission_scope() -> Generator[None]:
-    """Give each exact movement selection its own lazily validated receipts."""
+    """Share lazily validated receipts within one admission operation."""
+    if _fight_start_admissions.get() is not None:
+        yield
+        return
     with _fight_start_admissions.set({}):
         yield
 

@@ -49,6 +49,12 @@ MEET_ANY_CHALLENGE_RANGE_INCHES = 8
 MEET_ANY_CHALLENGE_TRIGGER_ACTIONS = frozenset({"set_up", "normal_move", "advance", "fall_back"})
 
 
+BRAZEN_ENGINES_ID = "brazen-engines"
+GOADED_TO_FURY_STRATAGEM_ID = "goaded-to-fury"
+GOADED_TO_FURY_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p2:{GOADED_TO_FURY_STRATAGEM_ID}"
+GOADED_TO_FURY_CP = 1
+
+
 VESSELS_OF_WRATH_ID = "vessels-of-wrath"
 WRATH_OF_KHORNE_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p4:wrath-of-khorne"
 WRATH_OF_KHORNE_RULE_ID = f"{WRATH_OF_KHORNE_SOURCE_ID}:choice"
@@ -132,6 +138,38 @@ def loping_speed_rule_ir() -> RuleIR:
     if not rule_ir.is_supported:
         raise ValueError("The September Loping Speed clause requires a supported rule.")
     return rule_ir
+
+
+def goaded_to_fury_rule_ir() -> RuleIR:
+    text = "The targeted friendly Daemon Vehicle unit can make a Surge move of up to D6 inches."
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{GOADED_TO_FURY_SOURCE_ID}:rule",
+        source_id=GOADED_TO_FURY_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-september-2026-world-eaters-v1.3",
+        clauses=(
+            RuleClause(
+                clause_id="targeted-vehicle-surge",
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
+                source_span=span,
+                target=RuleTargetSpec(RuleTargetKind.FRIENDLY_UNIT, span),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.GRANT_ABILITY,
+                        span,
+                        (
+                            RuleParameter("ability", "triggered_normal_move"),
+                            RuleParameter("movement_kind", "surge"),
+                            RuleParameter("roll_sides", 6),
+                            RuleParameter("source_step", "just_after_enemy_unit_has_shot"),
+                            RuleParameter("one_per_phase", True),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
 
 
 def blood_surge_rule_ir() -> RuleIR:

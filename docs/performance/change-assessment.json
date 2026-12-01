@@ -1,70 +1,848 @@
 {
-  "base": "ea66b90cd85e3e05ea070e7f108695dd2bf7b41a",
+  "base": "f8ab43f3d54bc711eb4221ec15638b675a15e907",
   "changes": {
-    "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json": {
-      "after_sha256": "f4aced8cac7280876d37e51b80022c44c0eac0e5d4c01f6a2c7fd1e63ef0d601",
+    "ci/test_shards/durations.json": {
+      "after_sha256": "632e3a45ed0020b8b5d35c8f7db6a902eb79538e7845a8072adcc6dfd82f505a",
+      "before_sha256": "56e636300bb261996d1690da68eef3745b33615f4356c2e5f552a7b7125aded9",
+      "owners": {
+        "@document": {
+          "after": "632e3a45ed0020b8b5d35c8f7db6a902eb79538e7845a8072adcc6dfd82f505a",
+          "before": "56e636300bb261996d1690da68eef3745b33615f4356c2e5f552a7b7125aded9"
+        }
+      }
+    },
+    "ci/test_shards/shard-1.txt": {
+      "after_sha256": "1187815796e17971c19241d38c5fd4cb96fc9e768b22761a2528cda393ff11a6",
+      "before_sha256": "6117e9524190574c1338871eb4fdaab3d98e92adfdd47897b05844a4776cc477",
+      "owners": {
+        "@document": {
+          "after": "1187815796e17971c19241d38c5fd4cb96fc9e768b22761a2528cda393ff11a6",
+          "before": "6117e9524190574c1338871eb4fdaab3d98e92adfdd47897b05844a4776cc477"
+        }
+      }
+    },
+    "ci/test_shards/shard-10.txt": {
+      "after_sha256": "813e04f993140b56bfe595cba55adce0a932681d7c5fb14d4f0da2d970628fb0",
+      "before_sha256": "ebed5efe9a368e74056c518dceda00978e83b5817f5a7dab47821728c830d2f5",
+      "owners": {
+        "@document": {
+          "after": "813e04f993140b56bfe595cba55adce0a932681d7c5fb14d4f0da2d970628fb0",
+          "before": "ebed5efe9a368e74056c518dceda00978e83b5817f5a7dab47821728c830d2f5"
+        }
+      }
+    },
+    "ci/test_shards/shard-11.txt": {
+      "after_sha256": "679ee58c958b42215d4099c279dd98bcea8405c1e02878f475187bf8bfd22741",
+      "before_sha256": "a2ac701d98f08bb550e2f7e4eb25d99421dfc6d4a5556745b331b63a39ffd350",
+      "owners": {
+        "@document": {
+          "after": "679ee58c958b42215d4099c279dd98bcea8405c1e02878f475187bf8bfd22741",
+          "before": "a2ac701d98f08bb550e2f7e4eb25d99421dfc6d4a5556745b331b63a39ffd350"
+        }
+      }
+    },
+    "ci/test_shards/shard-12.txt": {
+      "after_sha256": "7306d2ffdcee22ea623e61b9c605dd96f86311fcdd5b6e25ce69645887b0178c",
+      "before_sha256": "c17fc0917bc76548b02a5f736283a6ea685529760e63cdc875f33f80447f2df1",
+      "owners": {
+        "@document": {
+          "after": "7306d2ffdcee22ea623e61b9c605dd96f86311fcdd5b6e25ce69645887b0178c",
+          "before": "c17fc0917bc76548b02a5f736283a6ea685529760e63cdc875f33f80447f2df1"
+        }
+      }
+    },
+    "ci/test_shards/shard-2.txt": {
+      "after_sha256": "aa3d0ccfb31d3b7043917c36711d153a3277ecb9535960daced64a709e859643",
+      "before_sha256": "d0ff50066cf94a08215c919af216304bc21a927b5f7fc421c92477712a861073",
+      "owners": {
+        "@document": {
+          "after": "aa3d0ccfb31d3b7043917c36711d153a3277ecb9535960daced64a709e859643",
+          "before": "d0ff50066cf94a08215c919af216304bc21a927b5f7fc421c92477712a861073"
+        }
+      }
+    },
+    "ci/test_shards/shard-4.txt": {
+      "after_sha256": "d202323b4e1c1bf5ef77ee5c6c0c471722fe0dba5708d20370f6aeb56a8d4b4c",
+      "before_sha256": "75f62308519baefb4fdabf2e28875f276fab1da2402f11e1ba4743e557769d51",
+      "owners": {
+        "@document": {
+          "after": "d202323b4e1c1bf5ef77ee5c6c0c471722fe0dba5708d20370f6aeb56a8d4b4c",
+          "before": "75f62308519baefb4fdabf2e28875f276fab1da2402f11e1ba4743e557769d51"
+        }
+      }
+    },
+    "ci/test_shards/shard-5.txt": {
+      "after_sha256": "c8d0ba4134e4b871f063c70ccf1ab483757c3a2fd7158fc9199dfe37923c3194",
+      "before_sha256": "ddbf6936789993defe9d863d9e7b1d4236173867650157cbeef0d052c67da517",
+      "owners": {
+        "@document": {
+          "after": "c8d0ba4134e4b871f063c70ccf1ab483757c3a2fd7158fc9199dfe37923c3194",
+          "before": "ddbf6936789993defe9d863d9e7b1d4236173867650157cbeef0d052c67da517"
+        }
+      }
+    },
+    "ci/test_shards/shard-6.txt": {
+      "after_sha256": "99090f89b601c41f69a4345815296eaa0677f89de6199120264236a641ec1d2c",
+      "before_sha256": "891fb1c6faf46a332f794c64c83d04cf198ecdf411e7142bc692b48291fdb8e6",
+      "owners": {
+        "@document": {
+          "after": "99090f89b601c41f69a4345815296eaa0677f89de6199120264236a641ec1d2c",
+          "before": "891fb1c6faf46a332f794c64c83d04cf198ecdf411e7142bc692b48291fdb8e6"
+        }
+      }
+    },
+    "ci/test_shards/shard-7.txt": {
+      "after_sha256": "fa30222aee8deaaeac20491246eb5763bef5e2fc8f5e6eafe4da321631a380a7",
+      "before_sha256": "8a14f743a7fa90a1622bacd528726a45f67b53f063582ebe7cfc9cdf57c6f9c9",
+      "owners": {
+        "@document": {
+          "after": "fa30222aee8deaaeac20491246eb5763bef5e2fc8f5e6eafe4da321631a380a7",
+          "before": "8a14f743a7fa90a1622bacd528726a45f67b53f063582ebe7cfc9cdf57c6f9c9"
+        }
+      }
+    },
+    "ci/test_shards/shard-8.txt": {
+      "after_sha256": "f7609eb32124ec2eece58104c19e1842a40314e1e8e3c3a9ba75fed26b375ac3",
+      "before_sha256": "bbb9b795e885522333eb405c21472715770e1277f1284fbf675f4eb2e8f3bbec",
+      "owners": {
+        "@document": {
+          "after": "f7609eb32124ec2eece58104c19e1842a40314e1e8e3c3a9ba75fed26b375ac3",
+          "before": "bbb9b795e885522333eb405c21472715770e1277f1284fbf675f4eb2e8f3bbec"
+        }
+      }
+    },
+    "ci/test_shards/shard-9.txt": {
+      "after_sha256": "7b304a3763f61473fd80fd9fac3b4c388c41c945127cc38d4a9df7689fc8e274",
+      "before_sha256": "c5a0c9b6a98e36f86665668e3769a85d8fbbaea6bdc63917352c2c32459d34c4",
+      "owners": {
+        "@document": {
+          "after": "7b304a3763f61473fd80fd9fac3b4c388c41c945127cc38d4a9df7689fc8e274",
+          "before": "c5a0c9b6a98e36f86665668e3769a85d8fbbaea6bdc63917352c2c32459d34c4"
+        }
+      }
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "after_sha256": "52267dd47414d042b370ae6601f8f4903f425bf48148f163e86800eee2f64d3b",
+      "before_sha256": "e37c226c59115ceb7b2cfb493fbccdb785ccfca29b0b82be4d655fb49246e100",
+      "owners": {
+        "@document": {
+          "after": "52267dd47414d042b370ae6601f8f4903f425bf48148f163e86800eee2f64d3b",
+          "before": "e37c226c59115ceb7b2cfb493fbccdb785ccfca29b0b82be4d655fb49246e100"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "after_sha256": "f0e20dc6c011786d7cbf6e68e97bb81365fc4f7b432de64b357ec4d3a1852b0b",
+      "before_sha256": "8e99598208ee9d9516ce517fec43259177a2ec95cf534e64235613a5e94e6eb0",
+      "owners": {
+        "@document": {
+          "after": "f0e20dc6c011786d7cbf6e68e97bb81365fc4f7b432de64b357ec4d3a1852b0b",
+          "before": "8e99598208ee9d9516ce517fec43259177a2ec95cf534e64235613a5e94e6eb0"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "after_sha256": "5daeebf45b6dfe63522034fa18094130d2afccc1be3dec052e7ce4ac24f846d1",
+      "before_sha256": "b23ae1613cd4a68ed47c0f907ccb0247c4204e1098fe3d0979287b001af746e2",
+      "owners": {
+        "@document": {
+          "after": "5daeebf45b6dfe63522034fa18094130d2afccc1be3dec052e7ce4ac24f846d1",
+          "before": "b23ae1613cd4a68ed47c0f907ccb0247c4204e1098fe3d0979287b001af746e2"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "after_sha256": "d7233e873d71c8c03eb81f0bd1ab38133419f37700c43c6396e4764d1f5e752b",
+      "before_sha256": "43e89b3db7a2c84d74a34a6a352b5c0a4392356600df69036ff9402256ddcd0c",
+      "owners": {
+        "@document": {
+          "after": "d7233e873d71c8c03eb81f0bd1ab38133419f37700c43c6396e4764d1f5e752b",
+          "before": "43e89b3db7a2c84d74a34a6a352b5c0a4392356600df69036ff9402256ddcd0c"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "after_sha256": "f269199ef95e60eb1fba0d76be2bf28ba21a7e3232460b8f947cc882782c0d8f",
+      "before_sha256": "a5e7ca878ba45afb2cfabda23436426f30c352fea5084d77cd8153077b9f29c9",
+      "owners": {
+        "@document": {
+          "after": "f269199ef95e60eb1fba0d76be2bf28ba21a7e3232460b8f947cc882782c0d8f",
+          "before": "a5e7ca878ba45afb2cfabda23436426f30c352fea5084d77cd8153077b9f29c9"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "after_sha256": "fa253d15964d0b57f55a0c98b784a508d11f9f90eab3e759e4cdb6eeba1df27c",
+      "before_sha256": "ead1fbd7e77cf207ad51f7c6f7371b9b518df141e7913f8c5ac3956cd2d8036e",
+      "owners": {
+        "@document": {
+          "after": "fa253d15964d0b57f55a0c98b784a508d11f9f90eab3e759e4cdb6eeba1df27c",
+          "before": "ead1fbd7e77cf207ad51f7c6f7371b9b518df141e7913f8c5ac3956cd2d8036e"
+        }
+      }
+    },
+    "contracts/examples/support-profile.json": {
+      "after_sha256": "23593634555f8a6ee094f0791a231ddea639a39d957cdc28050c3da3ba747fbf",
+      "before_sha256": "741a745b4e3f48d1dce438c38c5fe62c17036b019f24421318213457e38108af",
+      "owners": {
+        "@document": {
+          "after": "23593634555f8a6ee094f0791a231ddea639a39d957cdc28050c3da3ba747fbf",
+          "before": "741a745b4e3f48d1dce438c38c5fe62c17036b019f24421318213457e38108af"
+        }
+      }
+    },
+    "contracts/manifest.json": {
+      "after_sha256": "32047ebbf90cedea614ef857c9f52f3b664891cc03f6d2aa66c2cf9b660c1f7b",
+      "before_sha256": "0eebba0d58d82e5862b2337778759beeafa44ef06b9109e290922b14e458cff4",
+      "owners": {
+        "@document": {
+          "after": "32047ebbf90cedea614ef857c9f52f3b664891cc03f6d2aa66c2cf9b660c1f7b",
+          "before": "0eebba0d58d82e5862b2337778759beeafa44ef06b9109e290922b14e458cff4"
+        }
+      }
+    },
+    "data/source_audits/ci64_provenance_v1/goaded-to-fury-v1.json": {
+      "after_sha256": "9c2cc28e88722d8881ba9c28baf76a86c21e77e7e3bbc0c34a03a0653573710d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f4aced8cac7280876d37e51b80022c44c0eac0e5d4c01f6a2c7fd1e63ef0d601",
+          "after": "9c2cc28e88722d8881ba9c28baf76a86c21e77e7e3bbc0c34a03a0653573710d",
+          "before": null
+        }
+      }
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "after_sha256": "19cc5b457a8770289a6fd8a30f48866fc8a0835cbc4ad9ad04d4274761ff3031",
+      "before_sha256": "9820d4f753cea7b71edbd07ba6210bcf548c35e99ca8839932ab052c4b073a70",
+      "owners": {
+        "@document": {
+          "after": "19cc5b457a8770289a6fd8a30f48866fc8a0835cbc4ad9ad04d4274761ff3031",
+          "before": "9820d4f753cea7b71edbd07ba6210bcf548c35e99ca8839932ab052c4b073a70"
+        }
+      }
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "after_sha256": "bcc208e620e152033fdb296e090335fffe4d8a802afbeab094245186d56835d6",
+      "before_sha256": "a76ea89ae7551ca3cea259725a7c7e14b042969342844277a9f1f9e9b9b4730a",
+      "owners": {
+        "@document": {
+          "after": "bcc208e620e152033fdb296e090335fffe4d8a802afbeab094245186d56835d6",
+          "before": "a76ea89ae7551ca3cea259725a7c7e14b042969342844277a9f1f9e9b9b4730a"
+        }
+      }
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "after_sha256": "6603fd026b16c958ea96e8593a2eb389c16e3b6ac062d121cb32b3cf063d29d0",
+      "before_sha256": "9fd5d09c5f3188350720d267f8dde2e6b822a9d9094c3066e0845189b90882cd",
+      "owners": {
+        "@document": {
+          "after": "6603fd026b16c958ea96e8593a2eb389c16e3b6ac062d121cb32b3cf063d29d0",
+          "before": "9fd5d09c5f3188350720d267f8dde2e6b822a9d9094c3066e0845189b90882cd"
+        }
+      }
+    },
+    "docs/factions/world-eaters.md": {
+      "after_sha256": "4d2492d0946ab5dd4e3e41eddc83235582b9a38012a1b1f635ebe9a02186d6aa",
+      "before_sha256": "09cc4c73f05061e1a2c30040a54b5ec24ae062e34db5445d57c6039038f4f3ef",
+      "owners": {
+        "@document": {
+          "after": "4d2492d0946ab5dd4e3e41eddc83235582b9a38012a1b1f635ebe9a02186d6aa",
+          "before": "09cc4c73f05061e1a2c30040a54b5ec24ae062e34db5445d57c6039038f4f3ef"
+        }
+      }
+    },
+    "docs/performance/current/goaded-to-fury-external-contract-v4.json": {
+      "after_sha256": "c20751c686df04b808e5e80865b31f9e19b1a33a2c7f75a994a4838cac116674",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c20751c686df04b808e5e80865b31f9e19b1a33a2c7f75a994a4838cac116674",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/goaded-to-fury-visibility.json": {
+      "after_sha256": "3461a84f3cab0eff573c85a06dd511e3ba6f5c0c871d3f5701c1616fb0c2541e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "3461a84f3cab0eff573c85a06dd511e3ba6f5c0c871d3f5701c1616fb0c2541e",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json": {
+      "after_sha256": "f99c3ed6868c0a25af77fb53b7cf7e99533dc74e82ec1aa812f331f4ae5ef865",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "f99c3ed6868c0a25af77fb53b7cf7e99533dc74e82ec1aa812f331f4ae5ef865",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
-      "before_sha256": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
+      "after_sha256": "d9fa784e73f4abc7a8fab91831b6cb3046eda7c8945dbb15abce98badec2ecc1",
+      "before_sha256": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
       "owners": {
         "@document": {
-          "after": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5",
-          "before": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8"
+          "after": "d9fa784e73f4abc7a8fab91831b6cb3046eda7c8945dbb15abce98badec2ecc1",
+          "before": "b25f6ae24d13ed9d19f0441d78670e5d78ddbd60139b1c650aa3cbea137f02b5"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "10f59889f1563d375dbc0e3365aa87b86895df1972f873903129d6bb38bb68b8",
-      "before_sha256": "5a24cf8224e7ebecf9f52061f7c52b80c51cc7227671e260508784869696c853",
+      "after_sha256": "c0f255aa75cd058d3ffe341c0bac8fe70c02f64ccf15d6b970c377aaa9266334",
+      "before_sha256": "10f59889f1563d375dbc0e3365aa87b86895df1972f873903129d6bb38bb68b8",
       "owners": {
-        "@module": {
-          "after": "439e08ae54cccae35617439c1450c94e43e85076082a41790ad3fd61f0b417a6",
-          "before": "90de728db4603cae6012109a66eb63fad3e91be7dc815833cc32c46ffb5b1592"
+        "_check_retained_source_preimage": {
+          "after": "39573c0725f94b5383ea4100ba3eea15768f6bba1f2c7009f95e226545f8b1bf",
+          "before": null
         },
-        "_identity_test_transition": {
-          "after": "359af604f8fa150299c1e19bc6ddccf631e0599a4f41d7d25c633f59cd753fe8",
-          "before": "9608193b2dd37c376ba5a011033eace81f9125efae9ca34af77ca1e9c7e205fe"
+        "_fight_start_admission_scope": {
+          "after": "9676a7dadc004616a47d585e1d179ebf09952cac3cfda995cf29d670c39f8e5d",
+          "before": "14908691b1b42359a3ee68f5e3de1b89b333d9341faa92c08e46b2ef7d23659c"
+        },
+        "_retained_source": {
+          "after": "1c385dfd7c95c12cb7edd77bf6a85e651b5511e6d2c3be61023981f458b9fa98",
+          "before": "d1118efb268303dd4ea40d5fcc42329c874e5d81776ba12a01b61d7ba16ac60b"
         }
       }
     },
-    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": {
-      "after_sha256": "b31021aea919c7f38ac80c64877f505dc3c2ab60a40710e5963ee4b5e37dea26",
-      "before_sha256": "17e55e2ddeccca6917f20a6a6737f8bafa8e21fea1a2e37e0ef93279797bf4fd",
+    "scripts/fortification_engagement_test_admission.py": {
+      "after_sha256": "d6e2165dccbe3c60d237c70ff2f2df2fa96b2cfc7241656d52749213bf7d2d94",
+      "before_sha256": "6757af6c99c30e9c3b9bcee9b0f1d04731cc5e31cf4e3a045543652a14a02efe",
+      "owners": {
+        "fortification_test_addition": {
+          "after": "c096e02dee9bcaca369ed4a145de4993262d48737d35a2fcbc83e93ca80c89b8",
+          "before": "65131674e8c7304667293ce238cf2463d2049aaf7face532b94c18853834b2f4"
+        }
+      }
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "after_sha256": "2a3728140aaf69bc2fcfa33d44783302cb7093dd2d6fcc0b2141bd40a164d33c",
+      "before_sha256": "44c7bcc1d268ff9b48ad597b554329854f83e9326e5e6558dfff6e5579b5cf91",
       "owners": {
         "@module": {
-          "after": "ba209765106f48dd688136be2bdcaced6bf284b91a986fbd8619bd48d2befde6",
-          "before": "ec4574007de6ea17b9209d8c67be2607881f89939e0c769ade978a95d0524b64"
+          "after": "75ae420934f471b0b5231c203784caa013382f523bc812993535df8caa162511",
+          "before": "79dab3e536a1b37d7c2b900a0ece57c5bc330fbdbb13fb7f0c46afef84f9ae1d"
         },
-        "test_player_runner_expired_policy_choice_is_never_submitted": {
-          "after": "00b4f4a0d4ebd94a3b8ed1ad58fba7f1d9e5e4a2f96017acdd5bd18ffb716f07",
-          "before": "4113f75fab3fed435f418318ce7d6d60e8846a695e51267e97259bb47804cd62"
+        "_load_admission": {
+          "after": "acec5e22f55debc4e58717017452b4cc3c28cd6459698439dc32d9001a7f702a",
+          "before": "61a986a4bf3edce3e9da578f52af38a158e26e8285d57c53298ea9099377babe"
+        },
+        "_validate_goaded_to_fury_admission": {
+          "after": "c9565209a23a9ecb5fa25c64afc08c2c401b559c060a6701d7f6976a93d6eebe",
+          "before": null
+        },
+        "_validate_relentless_rage_admission": {
+          "after": "e75fc8b5643e2ab8b50e6288e3fbe361e139e4e2e7fb9b3f7d6cea941bc0f0a6",
+          "before": "88651b7aea3d8ab45f99fae0c50e0232edcaa82be30ffe3fb5905757a69b2034"
+        },
+        "goaded_to_fury_admission": {
+          "after": "27b101fccb22964e4e9e4cb3779707c1034d9b5cedaffd2efd646fc9dda2314c",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "after_sha256": "b19b1dd3cae2736369b1aea29278817c70e1ffcc019a84619be56ba6788fbbff",
+      "before_sha256": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4",
+      "owners": {
+        "@document": {
+          "after": "b19b1dd3cae2736369b1aea29278817c70e1ffcc019a84619be56ba6788fbbff",
+          "before": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py": {
+      "after_sha256": "2c912aacc637b9021a284b4d1eb5d9ea2563db550e9d5cd6295cc49b70787d88",
+      "before_sha256": "91faf3bad88a62b1f54243ec54d3fe4940cbf53a45c9556ae355ffcad51e10d6",
+      "owners": {
+        "@module": {
+          "after": "45a1abd4451a37e93c47c533fd7d3237aaac34a0d52837cf370c3c981b405785",
+          "before": "786944792f3e9605d38b74970c13a4c77eb0b6e78940b8fa64cc064e069bbbdd"
+        },
+        "runtime_contribution": {
+          "after": "bf14647c08227c0f033a9b113f61734343166cf34966bf04530d75062f8bff35",
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py": {
+      "after_sha256": "02230907de9edcf6426fca38f5f35b1354d4f830220c4d95c503e35897b7a747",
+      "before_sha256": "373413f297da8b528c693059f1bc7667c5f1209a7a575c1a9f0231b3bf9266d2",
+      "owners": {
+        "@module": {
+          "after": "02d57509fe9c60c8b81542db60ad134b31913a15c0a0fa7d847ca05965c6073c",
+          "before": "c96691719bba295012f25e55cb90d6c45ce1b2f4d51c213757b853aa989ed8b0"
+        },
+        "shooting_completion_candidates": {
+          "after": "cd6ba2645802153ac54ed5c2208082b940d0557af401c03a43034030c6652eed",
+          "before": "7df0e409cd38d4ebaa4552ad950f6dc7a117929132296014c2fd155423d25084"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "after_sha256": "7715b939ee2245ecc51f5020cedcb61f19edaeb8d7b1eae3e3172f9914273e71",
+      "before_sha256": "8a7e17db37f35b0300c21dede7d053fabec6e6aab8222b9bfeec20c1f6da28a5",
+      "owners": {
+        "@module": {
+          "after": "2355969f30c0cc547a6cc168b92ee6b5ac3e18f6867ae2ab2646b6a2a3fd6671",
+          "before": "188cfa3fa90719e2d464198859184e1dabacd2d8721ae6a77dcad8bf495e7f01"
+        },
+        "_generic_rule_ir_stratagem_unavailable_reason": {
+          "after": "b4febf6e09ef7587c517766c230c1e2bb0f977a833027196811b3e8b0af2311f",
+          "before": "f2224abbdc719c94c458d86eef4cc4694527dc0ab3499f642c68149ff3b55ab2"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "after_sha256": "0f82e17a77eac80149a89f76ff2c071bd895a9830c76e0ac21ee16157b561f16",
+      "before_sha256": "91b3d851b28b1457cdafcde4a6688e8188fca724fed0c967579f8bb611958e94",
+      "owners": {
+        "@module": {
+          "after": "2aa403a1270b259199a8b8bf520e5b5130f9d04c00455226643de14353c6331d",
+          "before": "e7a0115264a9165c89537872ad2a9a8885e0f12c2237aa8b4d840136b6fbc568"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_model.py": {
+      "after_sha256": "ce8d9b0e86f1af3bbb53d2e0ceea8d162364b8c6b32c83d6f14650372b104ec5",
+      "before_sha256": "0babfb75131e67efd2cda9c764fc7017713f23e5eb27d48765d2370fc4f00cdb",
+      "owners": {
+        "@module": {
+          "after": "d707f42f6a47075e132e12416088509890d933607b88eaeb3b462423b8cbdd19",
+          "before": "803f00416889f23b0159aa8fa4b341bb8d9a37c884e41effcd3dac6e5b7fa233"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "after_sha256": "ac593669037a6ab1475f44f38455a7ee50c153808c027bb47c66dd3bca9f99a2",
+      "before_sha256": "d889c09e26f61aa8b68aa1662475e426c1b5a8723408215d7f84631d9b9262ce",
+      "owners": {
+        "@module": {
+          "after": "a21f70f0c206c5f1cd89785ec76d41b2fb1594d27ab097c7c3e9d587f81ff3fb",
+          "before": "291a593f6ba71578863b34ac195a988946c251f1e28b3763fc40b81c8438e455"
+        },
+        "goaded_to_fury_rule_ir": {
+          "after": "04ebbe8508c36d8ee958db86bce7af6957671e9bdc6e97cd4a7d263aa250c3a0",
+          "before": null
+        }
+      }
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "after_sha256": "e20acdeedbf10c04c6b4dad2a3cada2f78698d7f97ca1277b19891b9bdeec5d5",
+      "before_sha256": "7b29c1c1ac69aa3d6b42903e2cf2ceee9cc9c67f67d513e2ef18ed0f8948679f",
+      "owners": {
+        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
+          "after": "d1735bde1da5016db138ac6d0ceef248a0629d2171bc84ce6b11b756a53b73e2",
+          "before": "0f62c48feb67f570f477289a1318cfb7a72d5ba3def4ec1b7ca568f8787818c5"
+        }
+      }
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "after_sha256": "d76330179b35f7d230fd636b5b5f0dfbefac903f0ff9127b38dd02c947ab2077",
+      "before_sha256": "991a54dc5b486efc401a9e2ec385b3b9219b783f6672a6ab6cda1647dccef82b",
+      "owners": {
+        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
+          "after": "1682c6fee0cb5512e281a46d746d625a2cb30061ed24bfb909f36ee6f4970450",
+          "before": "7e286541de015818a6254455fb08e0f7c61128a25f96e4a91a9a4cad4ba5fedd"
+        },
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
+          "after": "4e945d5572219038f4d7ae3035dc24aa9b46721398c98fc37e9991b4c058dd67",
+          "before": "a41bdc3943086a41fd65f9299804e1570f2e5e13ae420a1bcae09b0994288ee0"
+        }
+      }
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "after_sha256": "a41107e98143aa91c3e5d409fef90c6a8ec861f63d1cb71bd8378af1ca46b3d1",
+      "before_sha256": "b331ddecbc38f5fa6603538c5fbf6d21f97a8e10b3b077caddbbfb640527d785",
+      "owners": {
+        "before_pr2_comparison_provenance": {
+          "after": "cdf9b0e1dcd88bed42ffb35abb99170ecde271446c95d37303956119fb93afcd",
+          "before": "91294fe182e207e8230d9288732d8d21bb3a57c3f2527e7d1f5c4ae94613366e"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py": {
+      "after_sha256": "728925f9863e329fe5055744e63601bba3c5ae494321f1bafc807496ce927365",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "4b7c810e8dbe163a1b5a730d42bb512ce004f8d863d046ed80f3a1a944dd8777",
+          "before": null
+        },
+        "_restored": {
+          "after": "6ced2ff899ba440da94bc94cafc5f6dadb7dfc67d2d8c82be9f3219a258f38de",
+          "before": null
+        },
+        "_shoot": {
+          "after": "267be61a9260bb1f1e62788293ac17179d67e7a54bcac316a31a3c308ccc0a6c",
+          "before": null
+        },
+        "_shooting_checkpoint": {
+          "after": "28a86579d870241fdb5a7e0dc558c04b28643e910311e28d5c0ed90881aa2bd3",
+          "before": null
+        },
+        "opening": {
+          "after": "e54e581aaa819ea5682ffad8984857057b346199b223245dd6e7fbc0db82dab9",
+          "before": null
+        },
+        "test_goaded_to_fury_uses_targeting_even_without_damage_and_replays": {
+          "after": "4c6e8a4586cf6ec0116213b1fc0fc24efec4fc894aa1fb90a87fe8e5950bda9c",
+          "before": null
+        },
+        "test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury": {
+          "after": "30fda8183f02f6797995c62ef41d847a904c2fa438e443906707d8d7270fd7ec",
+          "before": null
+        }
+      }
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "after_sha256": "5c0e4b3f46c5b8a3a5e5d071c21d4160139c6e7bc5aa5589c433169029707efb",
+      "before_sha256": "9bb24ff74a12a655ad91afa417550e10669256361f2a6c3e849ac7930a3c6d8e",
+      "owners": {
+        "_world_eaters_detachment_options": {
+          "after": "8216346a18614c040eca6199b6dfce172ea15deac7c14c8c28b7a37ca79571d0",
+          "before": "53a43d2fc63793844cd70721ab5d4501a8c4b8d5dfce19e320494558b76f7fdc"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after_sha256": "b48e32a07d7fedb8dbe213749e53b24df39bafd494f1af45a7e41097f2985db1",
+      "before_sha256": "61434aaf006af53698b2522b23e4a3c093c800df5c17796458b52deb371d2f59",
+      "owners": {
+        "build_catalog_package": {
+          "after": "572f5a15f8df17c9190295e262e70f88e4e9a1079ad41e4e297cee1712645d6d",
+          "before": "5c3a5cb9541aa5d4cf951cad5cbe9146669f66412d3f5b703212a69943d812d2"
+        }
+      }
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "after_sha256": "d0d8a88f00b7481f87ab9767e48a25da68bedb16718e8b3de3abddbca5443aac",
+      "before_sha256": "7cb21984a30c70dedc9c0418eae2ec3b4386a1026ad731251314783f2def2d6f",
+      "owners": {
+        "@module": {
+          "after": "3faada24b370e833ec2b5c82c952db0719b66a799488520b0c54bde770d6ad7b",
+          "before": "beef916f43c0e00938efd900f9ebfd1b980d5967888874298614d58ba4fe6448"
+        }
+      }
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "after_sha256": "7355ace85005cf8a402a1db5eca3d2296ab696a235a61ecdaecabf3f8c6cba6c",
+      "before_sha256": "006e813ec84e501853aa781595d31b4f2a564be5f8eed4048a6538626e2d3d27",
+      "owners": {
+        "@module": {
+          "after": "7455a103150a022c8e30b7d1ef74a14388a25895f2a1ecbaa222f06d18341a95",
+          "before": "2dc2931ed59ed2ebccb03a887f47db055564d5f4281f6a6185ebfe8ffeba833e"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "6d8deb55c6075b2be6a6bdcd7e1456d49941bec4ea9f73d18615cd355f422975",
+      "before_sha256": "576e91c6eaf33a4effe99d2c7378337b85a070c8aeb28d77368d2a84e939a8e9",
+      "owners": {
+        "@module": {
+          "after": "40be346d8058cc5445649dad400ab9835d792a9adf59e3b4ca07505cd85ebf4e",
+          "before": "652a24b120483c4b995869fcd50875d77998dd15c785c4368c6a477f6f19fca4"
         }
       }
     }
   },
-  "comparisons": {},
+  "comparisons": {
+    "external_contract_source_reuse": "docs/performance/current/goaded-to-fury-external-contract-v4.json",
+    "visibility": "docs/performance/current/goaded-to-fury-visibility.json"
+  },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "dced515c78fea7904fd5855319b0f4d4ea988421fd53c41b9818b28a4dc89e00",
+  "operation_map_sha256": "8f41d5a0ed4b9251b99db022f9e92c4860d21fcb12dd28abb2bd4b08a5f4ebfd",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "data/source_audits/ci64_provenance_v1/runner-policy-timeout-test-transition-v1.json": {
+    "ci/test_shards/durations.json": {
       "category": "rule_semantics",
       "operations": [
-        "speedup-test-admission"
+        "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the exact before and after bytes of the one revised Cavalcade regression file.",
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
       "selected_families": [],
-      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
-      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-1.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-10.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-11.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-12.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-2.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-4.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-5.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-6.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-7.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-8.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "ci/test_shards/shard-9.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Admit the seven independently JUnit-measured native Goaded to Fury regressions and rebalance the retained twelve-shard dispatch profile.",
+      "selected_families": [],
+      "source_obligation": "Retain the complete behavioral selection and preserve every predecessor node's measurement and the new JUnit digest.",
+      "unchanged_work": "The pytest workload implementations, dispatch strategy, worker limits and branch-coverage policy are unchanged by the inventory adjustment."
+    },
+    "contracts/examples/persistence/session-persistence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/examples/support-profile.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "contracts/manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Regenerate the committed session and support examples plus their manifest from the candidate engine fingerprint.",
+      "selected_families": [],
+      "source_obligation": "The published example build identifiers and content hashes must resolve to the new packaged source, including the new faction record.",
+      "unchanged_work": "The schema, external API version, generator algorithm, replay history machinery and contract workload remain the same."
+    },
+    "data/source_audits/ci64_provenance_v1/goaded-to-fury-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-source-receipt"
+      ],
+      "rationale": "Record the exact predecessor build, source preimages and native regression file for the fail-closed behavioral selector.",
+      "selected_families": [],
+      "source_obligation": "Bind the added Forgefiend file and changed development-catalog bytes to the verified current runtime.",
+      "unchanged_work": "No historical receipt, selected predecessor test or engine behavior is edited by the admission document."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Document declared targets in the existing enemy Shooting completion context and their use by the paid reaction.",
+      "selected_families": [],
+      "source_obligation": "Adapters use the existing finite Stratagem choice and witnessed Surge proposal with context derived from the completed attack sequence.",
+      "unchanged_work": "The existing selection and proposal kinds, player authority and schema validation remain in force."
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
+    },
+    "docs/factions/world-eaters.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
+    },
+    "docs/performance/current/goaded-to-fury-external-contract-v4.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
+    },
+    "docs/performance/current/goaded-to-fury-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
+    },
+    "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -72,50 +850,236 @@
         "berzerkers-v995-finite-scope-control-operation-map",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Map only the new test checksum receipt to the existing speedup test admission operation.",
+      "rationale": "Map the new rule and receipt owners explicitly and bind the existing contract comparison family to the reviewed live-main source scope.",
       "selected_families": [],
-      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
-      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
+      "source_obligation": "The changed owner inventory and source roles are authenticated against the actual base and candidate independently.",
+      "unchanged_work": "Existing sensitive selectors, workload definitions, sample counts, regression budgets and historical evidence keep their original semantics."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
-        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source",
-        "phase-end-healing-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "wrath-undeniable-test-admission"
+        "stage3-defender-coherency-test-admission"
       ],
-      "rationale": "Admit the hash-pinned successor through the existing fail-closed test selection validator.",
+      "rationale": "Authenticate the native regression through finite behavioral selection and share validated successor receipts for the duration of each retained-source lookup.",
       "selected_families": [],
-      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
-      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
+      "source_obligation": "Verify the exact new source and test receipt while retaining every predecessor preimage and selected test.",
+      "unchanged_work": "The production runtime, historical test receipts, default phase orchestration and benchmark workloads are outside the change to this admission helper."
     },
-    "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py": {
+    "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
-        "cavalcade-v995-roster-admission",
-        "covered-native-checkpoint-cohort"
+        "bounded-casualty-policy",
+        "paid-fall-back-reaction-source",
+        "stage4-pickup-layout-test-admission"
       ],
-      "rationale": "Make the policy expiry regression exercise the actual callback without a wall-clock sleep.",
+      "rationale": "Authenticate the new native regression through the existing finite behavioral test selection and runtime successor chain.",
       "selected_families": [],
-      "source_obligation": "Retain the real callback regression and validate the exact historical checksum and successor bytes.",
-      "unchanged_work": "The runtime source, performance workload drivers, fixtures, dependencies and budgets keep their existing bytes."
+      "source_obligation": "Verify the exact new source and test receipt while retaining every predecessor preimage and selected test.",
+      "unchanged_work": "The production runtime, historical test receipts, default phase orchestration and benchmark workloads are outside the change to this admission helper."
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "dark-master-test-admission",
+        "disease-of-mirth-test-admission",
+        "horrifying-beauty-horrifying-beauty-test-admission",
+        "paid-fall-back-reaction-source",
+        "stage4-pickup-layout-test-admission"
+      ],
+      "rationale": "Authenticate the new native regression through the existing finite behavioral test selection and runtime successor chain.",
+      "selected_families": [],
+      "source_obligation": "Verify the exact new source and test receipt while retaining every predecessor preimage and selected test.",
+      "unchanged_work": "The production runtime, historical test receipts, default phase orchestration and benchmark workloads are outside the change to this admission helper."
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-authority-admission",
+        "paid-fall-back-reaction-source",
+        "phase-end-healing-source-and-report"
+      ],
+      "rationale": "Record the packaged source digest produced by the Goaded to Fury runtime, source pack and shared trigger additions.",
+      "selected_families": [],
+      "source_obligation": "Runtime and external identities must authenticate the new packaged files while preserving the same manifest version.",
+      "unchanged_work": "The artifact generator, byte hashing algorithm and identity validation code are unchanged."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-rule-binding"
+      ],
+      "rationale": "Register the September Goaded to Fury record for the Brazen Engines detachment through the generic paid Stratagem handler.",
+      "selected_families": [],
+      "source_obligation": "Use the opponent's Shooting completion window, a targeted unengaged non-Titanic Daemon Vehicle, 1 CP and an optional D6 Surge.",
+      "unchanged_work": "The other Brazen Engines rules, the original Warband and Vessels roster and the shared Surge path solver remain outside the detachment change."
+    },
+    "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-rule-binding"
+      ],
+      "rationale": "Expose the sorted distinct declared targets from the completed attack pools to the existing enemy-unit-has-shot context.",
+      "selected_families": [],
+      "source_obligation": "The publisher keys the reaction to targeting, so the context must include a Forgefiend even when every attack misses.",
+      "unchanged_work": "Attack resolution, the hit and destruction lists, visibility searches and non-Surge movement algorithms keep the same authority."
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "gore-hungry-onslaught-source-backed-terrain",
+        "order135-visibility-hot-consumers",
+        "paid-fall-back-reaction-source",
+        "skulls-beget-blood-shooting-resolution"
+      ],
+      "rationale": "Apply the shared Surge eligibility predicate after the source-defined target list gate when a Stratagem grants a Surge.",
+      "selected_families": [
+        "visibility"
+      ],
+      "source_obligation": "Reject ineligible Surge targets before payment, while the existing generic CP, keyword and canonical target gates still apply.",
+      "unchanged_work": "Existing visibility, closest-target and path-search algorithms are unchanged. The registered visibility family still supplies matched measurements."
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order135-visibility-hot-consumers",
+        "skulls-beget-blood-shooting-resolution"
+      ],
+      "rationale": "Name the structured eligibility metadata used by optional paid Surge Stratagems.",
+      "selected_families": [
+        "visibility"
+      ],
+      "source_obligation": "Catalog records opt into the shared predicate through its canonical key and retain a fail-closed typed value.",
+      "unchanged_work": "Existing generic metadata values and visibility operations are unchanged. The sensitive owner mapping still requires a matched visibility report."
+    },
+    "src/warhammer40k_core/engine/stratagems_model.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-begets-skulls-charge-preselection",
+        "gore-hungry-onslaught-source-backed-terrain",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Define the declared-target context key for the existing Shooting completion Stratagem records.",
+      "selected_families": [],
+      "source_obligation": "The recorded list binds eligible targets to the completed declaration rather than successful hits or casualties.",
+      "unchanged_work": "The Stratagem decision family, CP ledger, and other context keys retain their existing types and meanings."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-rule-binding",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Encode the September World Eaters publisher's Goaded to Fury effect as a generic optional D6 Surge grant.",
+      "selected_families": [],
+      "source_obligation": "Use the exact versioned page-2 rule and stable source identifier with the existing paid Stratagem record.",
+      "unchanged_work": "Other source rules, moved-unit history and physical Surge legality are governed by their existing implementations."
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Refresh the maintained faction status, comparison evidence or its verification for the bounded Goaded to Fury change.",
+      "selected_families": [],
+      "source_obligation": "Describe and verify the exact implemented scope and preserve its source, roster and performance evidence.",
+      "unchanged_work": "The associated documentation and evidence do not change engine execution or performance policy thresholds."
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
+        "engine-numerical-identity-scope-controls"
+      ],
+      "rationale": "Register and exercise the exact Goaded to Fury comparison scope and authenticate the preexisting scope registration bytes.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Bind real benchmark inputs to the exact main ancestor and ensure scope registration cannot silently change historical evidence.",
+      "unchanged_work": "The prior role specifications, immutable qualified reports, test selectors and benchmark implementations retain their prior bytes."
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "private-rng-owner-fac356e49e4b8510"
+      ],
+      "rationale": "Register and exercise the exact Goaded to Fury comparison scope and authenticate the preexisting scope registration bytes.",
+      "selected_families": [],
+      "source_obligation": "Bind real benchmark inputs to the exact main ancestor and ensure scope registration cannot silently change historical evidence.",
+      "unchanged_work": "The prior role specifications, immutable qualified reports, test selectors and benchmark implementations retain their prior bytes."
+    },
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-native-evidence"
+      ],
+      "rationale": "Exercise the real Shooting and Surge facades with stock Forgefiends and a compact, separately mustered Brazen Engines test roster.",
+      "selected_families": [],
+      "source_obligation": "Verify a missed shot, CP accounting, eligibility, rejected movement, restore, exact replay and isolation from Warband and Vessels.",
+      "unchanged_work": "The original 1,985-point roster file and its Kh\u00e2rn/Rhino opening are preserved, and the tests do not modify production data."
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-support-report"
+      ],
+      "rationale": "Read the exact Brazen Engines source contribution to display the Goaded to Fury stratagem status.",
+      "selected_families": [],
+      "source_obligation": "Credit the implemented option while the two unimplemented stratagems retain their existing status.",
+      "unchanged_work": "The scoped documentation row does not change datasheets, roster selection or full-game support."
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-faction-catalog-generator",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Admit the source-complete Stratagem for a separately selected Brazen Engines development catalog.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Bind the rule to its 1 CP September source with the existing stock Forgefiend and preserve the original roster.",
+      "unchanged_work": "The matched external-contract case measures the affected catalog owner on both revisions. Existing v995 equipment, points and assembly are preserved."
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "rationale": "Register the implemented stratagem module's contribution ID in the scaffold generator's declared identity table.",
+      "selected_families": [],
+      "source_obligation": "The generator and runtime-structure selector must agree on the Brazen Engines Stratagem contribution identity.",
+      "unchanged_work": "No compiled engine source, faction rule or original roster is altered by registering the tooling identity."
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "supported-vyper-exact-base-performance-admission"
+      ],
+      "rationale": "Register and exercise the exact Goaded to Fury comparison scope and authenticate the preexisting scope registration bytes.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Bind real benchmark inputs to the exact main ancestor and ensure scope registration cannot silently change historical evidence.",
+      "unchanged_work": "The prior role specifications, immutable qualified reports, test selectors and benchmark implementations retain their prior bytes."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "registered-source-provenance-projection"
+      ],
+      "rationale": "Register and exercise the exact Goaded to Fury comparison scope and authenticate the preexisting scope registration bytes.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Bind real benchmark inputs to the exact main ancestor and ensure scope registration cannot silently change historical evidence.",
+      "unchanged_work": "The prior role specifications, immutable qualified reports, test selectors and benchmark implementations retain their prior bytes."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:028fc5eac122c729c7cf86ee42fb4df808b88b9445b3ae30e5646dc86f782719"
 }

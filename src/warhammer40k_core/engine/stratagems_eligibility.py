@@ -28,6 +28,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY,
     TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
+    TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
     companion_selection_error,
     companion_unit_id_or_none,
     objective_selection_error,
@@ -654,6 +655,14 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         )
         if target_unit_id not in allowed_unit_ids:
             return "target_unit_not_in_trigger_context"
+    if target_unit_id is not None and _optional_generic_metadata_bool(
+        effect_payload, key=TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY
+    ):
+        from warhammer40k_core.engine.surge_movement import surge_ineligibility
+
+        surge_error = surge_ineligibility(state, target_unit_id)
+        if surge_error is not None:
+            return surge_error
     if (
         _optional_generic_metadata_bool(
             effect_payload,

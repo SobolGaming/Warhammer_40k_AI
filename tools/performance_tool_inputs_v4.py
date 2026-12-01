@@ -144,7 +144,63 @@ RELENTLESS_RAGE_BASE = "30680ff56752a021f8d53131200a1caa33aa9141"
 RELENTLESS_RAGE_SPEC_PATH = "docs/performance/policy-v3/relentless-rage-input-roles-v4.json"
 RELENTLESS_RAGE_REPORT_PATH = "docs/performance/current/relentless-rage-external-contract-v4.json"
 
+GOADED_TO_FURY_BASE = "f8ab43f3d54bc711eb4221ec15638b675a15e907"
+GOADED_TO_FURY_SPEC_PATH = "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json"
+GOADED_TO_FURY_REPORT_PATH = "docs/performance/current/goaded-to-fury-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        GOADED_TO_FURY_BASE,
+        GOADED_TO_FURY_SPEC_PATH,
+        "f99c3ed6868c0a25af77fb53b7cf7e99533dc74e82ec1aa812f331f4ae5ef865",
+        "6c1308e891ccc92c7172aa64a8bb4462eec6b324b29144c8719c111d214f7435",
+        GOADED_TO_FURY_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py",
+                "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py",
+                "src/warhammer40k_core/engine/stratagems_eligibility.py",
+                "src/warhammer40k_core/engine/stratagems_generic_metadata.py",
+                "src/warhammer40k_core/engine/stratagems_model.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/goaded-to-fury-v1.json",
+                "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_goaded_to_fury.py",
+                "tools/generate_faction_content_scaffold.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         RELENTLESS_RAGE_BASE,
         RELENTLESS_RAGE_SPEC_PATH,

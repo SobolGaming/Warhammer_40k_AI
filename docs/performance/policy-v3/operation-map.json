@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/relentless-rage-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/goaded-to-fury-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -265,6 +265,50 @@
     }
   },
   "operations": {
+    "goaded-to-fury-rule-binding": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py",
+        "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py"
+      ],
+      "owners": [
+        "@module",
+        "goaded_to_fury_rule_ir",
+        "runtime_contribution",
+        "shooting_completion_candidates"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "goaded-to-fury-source-receipt": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/goaded-to-fury-v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "goaded-to-fury-native-evidence": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_goaded_to_fury.py"
+      ],
+      "owners": [
+        "@module",
+        "_restored",
+        "_shoot",
+        "_shooting_checkpoint",
+        "opening",
+        "test_goaded_to_fury_uses_targeting_even_without_damage_and_replays",
+        "test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "relentless-rage-source-receipt": {
       "families": [],
       "mandatory": true,

@@ -3378,6 +3378,9 @@ def _world_eaters_detachment_options(
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband import (  # noqa: E501
         stratagems as warband_stratagems,
     )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.brazen_engines import (  # noqa: E501
+        stratagems as brazen_stratagems,
+    )
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath import (  # noqa: E501
         enhancements as vessels_enhancements,
     )
@@ -3419,6 +3422,7 @@ def _world_eaters_detachment_options(
     # The native bindings are version-scoped in the linked v995 audit.
     native_stratagems: dict[tuple[str, str], tuple[str, str, str]] = {}
     for module, source_id, status in (
+        (brazen_stratagems, september.GOADED_TO_FURY_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.ASPIRE_TO_INFAMY_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.PUNISH_THE_CRAVEN_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.SCORN_THE_WITCH_SOURCE_ID, "Supported"),

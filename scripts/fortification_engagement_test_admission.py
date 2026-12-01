@@ -839,6 +839,7 @@ def fortification_test_addition(
         dark_master_admission,
         disease_of_mirth_admission,
         fractured_fronts_runtime_admission,
+        goaded_to_fury_admission,
         horrifying_beauty_admission,
         pickup_layout_runtime_admission,
         primary_choice_source_runtime_admission,
@@ -932,6 +933,14 @@ def fortification_test_addition(
             live_manifest = relentless_rage.manifest_sha256
             live_fingerprint = relentless_rage.fingerprint
             raw += b"\0" + relentless_rage.raw
+        goaded_to_fury = goaded_to_fury_admission(root)
+        if goaded_to_fury is not None:
+            if relentless_rage is None or successor_tests.keys() & goaded_to_fury.tests.keys():
+                raise SystemExit("Goaded to Fury requires the exact Relentless Rage predecessor.")
+            successor_tests.update(goaded_to_fury.tests)
+            live_manifest = goaded_to_fury.manifest_sha256
+            live_fingerprint = goaded_to_fury.fingerprint
+            raw += b"\0" + goaded_to_fury.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
