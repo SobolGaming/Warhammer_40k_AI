@@ -122,91 +122,91 @@
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "98cf6a4819769de2e8e45c3cba8b3c791942664e71de8dffe0e324bb6c448f02",
+      "after_sha256": "e37c226c59115ceb7b2cfb493fbccdb785ccfca29b0b82be4d655fb49246e100",
       "before_sha256": "60b82207e4c8b0cef24f1bf95cb5ad9b9318f81c51cdac1e8c9980e78e43f91d",
       "owners": {
         "@document": {
-          "after": "98cf6a4819769de2e8e45c3cba8b3c791942664e71de8dffe0e324bb6c448f02",
+          "after": "e37c226c59115ceb7b2cfb493fbccdb785ccfca29b0b82be4d655fb49246e100",
           "before": "60b82207e4c8b0cef24f1bf95cb5ad9b9318f81c51cdac1e8c9980e78e43f91d"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "4b0f3f74711dae8621c6c14a6930127bd6e01ff4f565547eeea7809fdc20d82e",
+      "after_sha256": "8e99598208ee9d9516ce517fec43259177a2ec95cf534e64235613a5e94e6eb0",
       "before_sha256": "7b72a997bac4a5974d152065a2a6a33e2fa32cf0b6a38e7dccf4982df2086cde",
       "owners": {
         "@document": {
-          "after": "4b0f3f74711dae8621c6c14a6930127bd6e01ff4f565547eeea7809fdc20d82e",
+          "after": "8e99598208ee9d9516ce517fec43259177a2ec95cf534e64235613a5e94e6eb0",
           "before": "7b72a997bac4a5974d152065a2a6a33e2fa32cf0b6a38e7dccf4982df2086cde"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "d5121f37e62085ec6e9a8ba62695b354e1f9ba1148636e077447231c6db25cc8",
+      "after_sha256": "b23ae1613cd4a68ed47c0f907ccb0247c4204e1098fe3d0979287b001af746e2",
       "before_sha256": "0eb925e3d2109fd1604c20ead46217341a8ec96e632978c0a01ccb1665a5c3ff",
       "owners": {
         "@document": {
-          "after": "d5121f37e62085ec6e9a8ba62695b354e1f9ba1148636e077447231c6db25cc8",
+          "after": "b23ae1613cd4a68ed47c0f907ccb0247c4204e1098fe3d0979287b001af746e2",
           "before": "0eb925e3d2109fd1604c20ead46217341a8ec96e632978c0a01ccb1665a5c3ff"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "23d6fa7027dcc2d735066ef09b5d5463b130889873238bbbc8fb2735fcbfc291",
+      "after_sha256": "43e89b3db7a2c84d74a34a6a352b5c0a4392356600df69036ff9402256ddcd0c",
       "before_sha256": "546fa4ef24160aca1d89cdfb411361bc11b64ca4c6bce96a3a11fd859d35b3f0",
       "owners": {
         "@document": {
-          "after": "23d6fa7027dcc2d735066ef09b5d5463b130889873238bbbc8fb2735fcbfc291",
+          "after": "43e89b3db7a2c84d74a34a6a352b5c0a4392356600df69036ff9402256ddcd0c",
           "before": "546fa4ef24160aca1d89cdfb411361bc11b64ca4c6bce96a3a11fd859d35b3f0"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "f87936db0db111a566f98953805d0952cf67456188cde26a4d49bd3d78664f83",
+      "after_sha256": "a5e7ca878ba45afb2cfabda23436426f30c352fea5084d77cd8153077b9f29c9",
       "before_sha256": "c698393c5a0338f5e2a54d546c08ef83f7d0f452d5ffa3a70d47194a6ba86c40",
       "owners": {
         "@document": {
-          "after": "f87936db0db111a566f98953805d0952cf67456188cde26a4d49bd3d78664f83",
+          "after": "a5e7ca878ba45afb2cfabda23436426f30c352fea5084d77cd8153077b9f29c9",
           "before": "c698393c5a0338f5e2a54d546c08ef83f7d0f452d5ffa3a70d47194a6ba86c40"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "716551534c9b1d8cc155c4a8c8f8c518b94900de2c459beef8a81d3f47cd2163",
+      "after_sha256": "ead1fbd7e77cf207ad51f7c6f7371b9b518df141e7913f8c5ac3956cd2d8036e",
       "before_sha256": "1d80947b73cdde03f87fee33e2c6db5a001de7d1fb7332afdc9122d4e1aa80f8",
       "owners": {
         "@document": {
-          "after": "716551534c9b1d8cc155c4a8c8f8c518b94900de2c459beef8a81d3f47cd2163",
+          "after": "ead1fbd7e77cf207ad51f7c6f7371b9b518df141e7913f8c5ac3956cd2d8036e",
           "before": "1d80947b73cdde03f87fee33e2c6db5a001de7d1fb7332afdc9122d4e1aa80f8"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "d24942ab265ffda6dd811eface65492f3df8b290cfb6ec0c315b3001edf5f50d",
+      "after_sha256": "741a745b4e3f48d1dce438c38c5fe62c17036b019f24421318213457e38108af",
       "before_sha256": "61592854e480569230477e9d945d606512adb109d837c5975c326b564eb83619",
       "owners": {
         "@document": {
-          "after": "d24942ab265ffda6dd811eface65492f3df8b290cfb6ec0c315b3001edf5f50d",
+          "after": "741a745b4e3f48d1dce438c38c5fe62c17036b019f24421318213457e38108af",
           "before": "61592854e480569230477e9d945d606512adb109d837c5975c326b564eb83619"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "bcd4a7d2ba4e84e107bca245603d83b961e890b65f529269de9a97b3d448a762",
+      "after_sha256": "0eebba0d58d82e5862b2337778759beeafa44ef06b9109e290922b14e458cff4",
       "before_sha256": "3e2e35d69e94752b670b91611fed108b4cd727564ef6ac5e3a74e0bb3ce30227",
       "owners": {
         "@document": {
-          "after": "bcd4a7d2ba4e84e107bca245603d83b961e890b65f529269de9a97b3d448a762",
+          "after": "0eebba0d58d82e5862b2337778759beeafa44ef06b9109e290922b14e458cff4",
           "before": "3e2e35d69e94752b670b91611fed108b4cd727564ef6ac5e3a74e0bb3ce30227"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/relentless-rage-v1.json": {
-      "after_sha256": "2c19ac50ae5639b6bb21912ebc58b58095b82762d6dc05d0b1da3aac7557ffab",
+      "after_sha256": "46559d0530593211ab707ef102be47a3ec78f688371fa74f0c5dc0692da7099a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2c19ac50ae5639b6bb21912ebc58b58095b82762d6dc05d0b1da3aac7557ffab",
+          "after": "46559d0530593211ab707ef102be47a3ec78f688371fa74f0c5dc0692da7099a",
           "before": null
         }
       }
@@ -222,41 +222,41 @@
       }
     },
     "docs/performance/current/relentless-rage-external-contract-v4.json": {
-      "after_sha256": "c64eb72b22d4fbf9ad6b146532a7d0f96b2a2c9fe452aba59aa800912f337c9a",
+      "after_sha256": "9c662b3fd28661c5378f141bd3d172b476982d5e47f6ee6975121e822637d565",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c64eb72b22d4fbf9ad6b146532a7d0f96b2a2c9fe452aba59aa800912f337c9a",
+          "after": "9c662b3fd28661c5378f141bd3d172b476982d5e47f6ee6975121e822637d565",
           "before": null
         }
       }
     },
     "docs/performance/current/relentless-rage-fight.json": {
-      "after_sha256": "5e6b097e914bd787ed83386c85389bcfa422dd822839054e5aea0aafc12969f1",
+      "after_sha256": "e0e6b4ee270311f50671b6a52fa7e8780d764a37a6d7fd56093d7e4d20ec98ed",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5e6b097e914bd787ed83386c85389bcfa422dd822839054e5aea0aafc12969f1",
+          "after": "e0e6b4ee270311f50671b6a52fa7e8780d764a37a6d7fd56093d7e4d20ec98ed",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "addb270567805dc2cac5a2f3c64612cd179646e21b0b76d49eabdbf1a99cc59f",
+      "after_sha256": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
       "before_sha256": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1",
       "owners": {
         "@document": {
-          "after": "addb270567805dc2cac5a2f3c64612cd179646e21b0b76d49eabdbf1a99cc59f",
+          "after": "e9f60e992e27cb9ed843b268ba2ca5ecceeab0e94bea7ed949c4d5fe1132e5f8",
           "before": "cc3e029b87638f9a260da9baa49684ef6b664dc50b5d0806e442ac56f50beaf1"
         }
       }
     },
     "docs/performance/policy-v3/relentless-rage-input-roles-v4.json": {
-      "after_sha256": "688f264140e13de7839bc2c77ae590c20d036767572d01d49e84ac7a3faf2201",
+      "after_sha256": "eb1125aea3784172149941840b41b7fea441c3e8b2a563247dd8d4417de83051",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "688f264140e13de7839bc2c77ae590c20d036767572d01d49e84ac7a3faf2201",
+          "after": "eb1125aea3784172149941840b41b7fea441c3e8b2a563247dd8d4417de83051",
           "before": null
         }
       }
@@ -282,11 +282,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "c7c0e0ea7f57181d8480f183e13dff27b27e69a20e2cbbae6e37e619686067f5",
+      "after_sha256": "44c7bcc1d268ff9b48ad597b554329854f83e9326e5e6558dfff6e5579b5cf91",
       "before_sha256": "6ab8fe399887941e5e907071c8245e45844c1fdb8334434501ac7dafd7500166",
       "owners": {
         "@module": {
-          "after": "39531580d6a70621c74767d567f04e1da217b1117067262ba2710bb5b49e9b67",
+          "after": "79dab3e536a1b37d7c2b900a0ece57c5bc330fbdbb13fb7f0c46afef84f9ae1d",
           "before": "06f822cfb3e633cb860dc933bcd2d4226645435a80d40105c0316f10c3939bfa"
         },
         "_load_admission": {
@@ -294,7 +294,7 @@
           "before": "3166e29ddc9150d038955bc985d9429f7f5b8552e7fa5779f965405387eec94d"
         },
         "_validate_relentless_rage_admission": {
-          "after": "8dad8d8b555510a97607f24bb7651fef45733ed6621580305bce08c04f9c9cec",
+          "after": "88651b7aea3d8ab45f99fae0c50e0232edcaa82be30ffe3fb5905757a69b2034",
           "before": null
         },
         "_validate_vessels_enhancements_admission": {
@@ -308,11 +308,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "ea2dd203ae27168f004219c0b4d97a0ea6156c96f1919b7374eb1cede0d3bf86",
+      "after_sha256": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4",
       "before_sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6",
       "owners": {
         "@document": {
-          "after": "ea2dd203ae27168f004219c0b4d97a0ea6156c96f1919b7374eb1cede0d3bf86",
+          "after": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4",
           "before": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
         }
       }
@@ -348,7 +348,7 @@
       }
     },
     "src/warhammer40k_core/engine/runtime_modifiers.py": {
-      "after_sha256": "8837a540a2dd543ef0dc9c2c68b665889018bb61d81d18958491c5fddd5a592f",
+      "after_sha256": "4341015078e2bf565bff9ba1a5357b315cda3b3dd43fd66543065589bc8d3a18",
       "before_sha256": "876b2bcf0c91c89c8b379dcc59a40d2b75add5459f839b4b5125bc7eb0adeef1",
       "owners": {
         "WeaponProfileModifierBinding": {
@@ -356,7 +356,7 @@
           "before": "8030541581744e8b2e296673551a58a19676a2d1bc1e2dc0df567903ed4284bd"
         },
         "WeaponProfileModifierBinding.__post_init__": {
-          "after": "da8ae38860bff43707a4eb1dec341feebbe01bf75fcc88506dbd8d1155a61ab8",
+          "after": "942784de021248232d6423079c5bbb860dae312a022210502bdfbedc796b9c74",
           "before": "84f85034eba92982ac800a8fb46b48451c7f229d04ecaf3ce62b8bf4026c5919"
         }
       }
@@ -385,12 +385,26 @@
         }
       }
     },
-    "tests/factions/world_eaters/unit/test_relentless_rage.py": {
-      "after_sha256": "79da9f30a6e2ed4699058f0393cdbf26b179a35a4c2f013790dd6d2e95ac9c3a",
+    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": {
+      "after_sha256": "fa657e4495a64b4171c42603b24bf63e6c32da08fd2da15aeda24986f9abf9e8",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "80fa8176f22f11d37cf26208f6ce42277027c19e65313e17fb7557d45b653828",
+          "after": "d7dbf4669c3040dcfe13940dd8a644719901b8b95a97db80f40d711b2dff995a",
+          "before": null
+        },
+        "development_session": {
+          "after": "6945a096a3931e3b1dfc63fdb0430e68e636199563116deca9b6be66ad0947f5",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_relentless_rage.py": {
+      "after_sha256": "9a4b52cf8edf409683a093e5f1ad14ac1885090a7ca3be77c80c0d6d437b08b5",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "33fe3942d56a953eeb423563ea05c10841cc2902c55ae371c979e4a5e8ffeb27",
           "before": null
         },
         "_assert_native_fight": {
@@ -418,11 +432,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "ee36e4a965034f7d2d759eb88eeb37345611bc075bf7d73c6ff920cee3e79f94",
+      "after_sha256": "006e813ec84e501853aa781595d31b4f2a564be5f8eed4048a6538626e2d3d27",
       "before_sha256": "02f63b3cfad70df66498197c4b355fe51609d0ffc9c34c0b18fd45ecdd4e6a29",
       "owners": {
         "@module": {
-          "after": "f622329d0add516d4f6e03bb8209f7468a2ca761383a584ab843af67e3d00d8d",
+          "after": "2dc2931ed59ed2ebccb03a887f47db055564d5f4281f6a6185ebfe8ffeba833e",
           "before": "2237e7e995ed083eeff48581fde86c9b758acdc7247c621a16702a6f4f76b015"
         }
       }
@@ -444,7 +458,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "55936e7b15dd3d762458efa89bf99ccc7b5e3d4a4a9c7172985f9dbd51f96ecc",
+  "operation_map_sha256": "b53b60f39d873c31e061a6f6ca7f2d751065b846460a14048b937aa80ac7c58f",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -837,6 +851,16 @@
       "source_obligation": "The performance policy requires reviewed paths and owners, exact-base input identity and preservation of prior scope bytes.",
       "unchanged_work": "The historical hashes, byte projections and test workloads remain in force for all preceding scopes."
     },
+    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "relentless-rage-native-fixture"
+      ],
+      "rationale": "Use named module-scoped support for the native Relentless Rage source tests.",
+      "selected_families": [],
+      "source_obligation": "Use the exact submitted roster and starting Rhino cargo for the September source controls.",
+      "unchanged_work": "The fixture retains the existing strict setup, native entry points and benchmark workload."
+    },
     "tests/factions/world_eaters/unit/test_relentless_rage.py": {
       "category": "rule_semantics",
       "operations": [
@@ -887,5 +911,5 @@
       "unchanged_work": "Every predecessor scope retains its existing role and report routes and the projection validation stays fail-closed."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0fb3f62e37c1b1cb6368539752fa9961e547a624ae282814fa58d7a5cea115f9"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289"
 }
