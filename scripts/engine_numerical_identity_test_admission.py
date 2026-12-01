@@ -2828,7 +2828,9 @@ def exact_movement_test_transition(
             raise SystemExit("Normal Move tests overlap predecessor tests.")
         additions.update(normal_tests)
         raw += b"\0" + normal_move.raw
-    origin_successor = None if charge_cp is None else charge_cp[0]["origin_test"]
+    origin_successor: dict[str, dict[str, object]] | None = (
+        None if charge_cp is None else charge_cp[0]["origin_test"]
+    )
     if counter_receipt is not None:
         if origin_successor is None:
             raise SystemExit("Counteroffensive Fight types require the Charge CP origin test.")
@@ -2848,7 +2850,7 @@ def exact_movement_test_transition(
             raise SystemExit("Move-crossing Normal Move origin fixture preimage differs.")
         origin_successor = {
             "before": origin_successor["before"],
-            "after": crossing_origin["after"],
+            "after": cast(dict[str, object], crossing_origin["after"]),
         }
     from scripts.exalted_flamer_test_admission import (
         enhancements_test_successor,
@@ -2856,6 +2858,16 @@ def exact_movement_test_transition(
     )
 
     exalted, _ = exalted_flamer_receipt(root)
+    stage4_turn_end_primary_tests, stage4_origin, stage4_turn_end_primary_raw = (
+        _stage4_turn_end_primary_test_successor(root, retained_cutover_sha256)
+    )
+    if stage4_origin is not None:
+        if origin_successor is None or stage4_origin["before"] != origin_successor["after"]:
+            raise SystemExit("Stage 4 Normal Move origin fixture preimage differs.")
+        origin_successor = {
+            "before": origin_successor["before"],
+            "after": stage4_origin["after"],
+        }
     origin = normal_move_origin_test_addition(
         root, predecessor=normal_move, runtime=runtime, successor=origin_successor
     )
@@ -3008,12 +3020,12 @@ def exact_movement_test_transition(
             raise SystemExit("Fractured Fronts mission-pack test lacks its exact predecessor.")
         updated.update(pickup_tests)
         raw += b"\0" + pickup_raw
-    stage4_turn_end_primary_tests, stage4_turn_end_primary_raw = (
-        _stage4_turn_end_primary_test_successor(root, retained_cutover_sha256)
-    )
     if stage4_turn_end_primary_tests:
-        if fortification is None or stage4_turn_end_primary_tests.keys() & (
-            updated.keys() | added.keys() | additions.keys()
+        if (
+            fortification is None
+            or origin is None
+            or stage4_turn_end_primary_tests.keys()
+            & (updated.keys() | added.keys() | additions.keys())
         ):
             raise SystemExit("Stage 4 Turn-End Primary tests overlap the retained selection.")
         updated.update(stage4_turn_end_primary_tests)
@@ -3023,7 +3035,7 @@ def exact_movement_test_transition(
 
 def _stage4_turn_end_primary_test_successor(
     root: Path, retained_cutover_sha256: str
-) -> tuple[TestSuccessors, bytes]:
+) -> tuple[TestSuccessors, dict[str, dict[str, object]] | None, bytes]:
     from scripts.build_test_shards import CUTOVER_PATH
     from scripts.horrifying_beauty_test_admission import (
         STAGE4_TURN_END_PRIMARY_RUNTIME_BASE,
@@ -3035,19 +3047,25 @@ def _stage4_turn_end_primary_test_successor(
     _selection_no_links(root, root / receipt)
     runtime = stage4_turn_end_primary_runtime_admission(root)
     if runtime is None and not (root / receipt).exists():
-        return {}, b""
+        return {}, None, b""
     raw = _checked_bytes(
-        root, receipt, "69d7b10b5d21f5c41e7bc339e36e39341655c7827a13957ba199d25abf0aadf8"
+        root, receipt, "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e"
     )
     record = json.loads(raw, object_pairs_hook=_selection_object)
     owners = {
+        "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py",
+        "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py",
         "tests/rules/section07/test_mission_boundary.py",
         "tests/rules/section07/test_mission_order.py",
     }
+    origin = cast(dict[str, dict[str, object]] | None, record.get("origin_test"))
     if (
         runtime is None
-        or record.keys() != {"schema", "base", "runtime_receipt_sha256", "tests"}
+        or record.keys() != {"schema", "base", "runtime_receipt_sha256", "tests", "origin_test"}
         or record["schema"] != "finite-stage4-turn-end-primary-tests-v1"
+        or not isinstance(origin, dict)
+        or origin.keys() != {"before", "after"}
+        or origin["before"] == origin["after"]
         or record["base"] != STAGE4_TURN_END_PRIMARY_RUNTIME_BASE
         or record["runtime_receipt_sha256"] != STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256
         or record["tests"].keys() != owners
@@ -3056,7 +3074,7 @@ def _stage4_turn_end_primary_test_successor(
 
     retained = _checked_bytes(root, CUTOVER_PATH, retained_cutover_sha256)
     before = json.loads(retained, object_pairs_hook=_selection_object)["active_files"]
-    after = {}
+    after: TestSuccessors = {}
     for owner in owners:
         change = record["tests"][owner]
         if (
@@ -3066,7 +3084,7 @@ def _stage4_turn_end_primary_test_successor(
         ):
             raise SystemExit(f"Stage 4 Turn-End Primary test predecessor differs: {owner}")
         after[owner] = change["after"]
-    return _selection_members(after, root), raw
+    return _selection_members(after, root), origin, raw
 
 
 def _fractured_fronts_mission_pack_test_successor(

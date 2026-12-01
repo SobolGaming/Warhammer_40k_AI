@@ -3,6 +3,34 @@
   "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
   "runtime_receipt_sha256": "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d",
   "tests": {
+    "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
+      "before": {
+        "blob_sha1": "c3103aa1ed58cde1a1eeee3252999f37199dee4d",
+        "bytes": 49440,
+        "mode": "100644",
+        "sha256": "da23a8edfc11c789d96a0e4150d6b9551f335d66bb8f2f6152adb8250aa66e17"
+      },
+      "after": {
+        "mode": "100644",
+        "blob_sha1": "f9b841ab7ea539cc6c2e904e90fa649570eb4443",
+        "sha256": "35d86d7cab77e9e9aaf25ceb233d91026aa9db347ca5e78e3113f3eca71aba12",
+        "bytes": 51218
+      }
+    },
+    "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py": {
+      "before": {
+        "blob_sha1": "2dfb4720276148a6b3c31576c7e6a9514a079bbe",
+        "bytes": 17058,
+        "mode": "100644",
+        "sha256": "e0c73a86ca4f8430331b24fb85748cff5c85c3189ad1592e313b1e3d360bbc12"
+      },
+      "after": {
+        "mode": "100644",
+        "blob_sha1": "6b91d0a08264ea5f3c743ae8f3f7bb2a57a22f72",
+        "sha256": "707051902c6779c1b9d23f02be201c4e18372762ccbafa9f79f68ee00b0b6f04",
+        "bytes": 17188
+      }
+    },
     "tests/rules/section07/test_mission_boundary.py": {
       "before": {
         "mode": "100644",
@@ -12,9 +40,9 @@
       },
       "after": {
         "mode": "100644",
-        "blob_sha1": "60d76270567e58b634c42cf947296f896fbfcff4",
-        "sha256": "149510009fdd41f80dda75a40ffd0c229d4808946543659c8779e93a4684af57",
-        "bytes": 58571
+        "blob_sha1": "faf81f1fb73bbbd774cc2cf86f6123739b827985",
+        "sha256": "6c5619cac0098552e9db46b44529610dfea4be0a8d8322c11e96fb5bd0bc1a73",
+        "bytes": 58655
       }
     },
     "tests/rules/section07/test_mission_order.py": {
@@ -30,6 +58,20 @@
         "sha256": "6bc8c21cf411e0769f6c21a476aaf095f23315e08f91e76a7a0011510144aef3",
         "bytes": 7545
       }
+    }
+  },
+  "origin_test": {
+    "before": {
+      "mode": "100644",
+      "blob_sha1": "487343ed97688c997ee7affa30c14ea41c24939c",
+      "sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473",
+      "bytes": 11818
+    },
+    "after": {
+      "mode": "100644",
+      "blob_sha1": "1bb969a24225699b6f83de88dc8633235f536600",
+      "sha256": "276d349f2322a2e65f068e6a94651fd1e88c7002f134037e23b32d0fc820a76f",
+      "bytes": 11818
     }
   }
 }

@@ -91,6 +91,7 @@ from warhammer40k_core.engine.primary_victory_point_policy import (
 from warhammer40k_core.engine.replay import (
     ReplayArtifact,
     ReplayArtifactError,
+    ReplayArtifactPayload,
     ReplayRunner,
     ReplayRunStatus,
 )
@@ -700,8 +701,8 @@ def test_secondary_preserves_native_coherency_wait_authority(
         checkpoint()
         if decline_action and reload_each_stage:
             settled = game.to_payload()
-            advanced_payloads = []
-            exported = []
+            advanced_payloads: list[GameLifecyclePayload] = []
+            exported: list[ReplayArtifactPayload] = []
             for implicit in (False, True):
                 branch = GameLifecycle.from_payload(deepcopy(settled))
                 branch_state = branch.state
