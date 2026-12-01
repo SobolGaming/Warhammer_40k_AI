@@ -1,763 +1,492 @@
 {
-  "base": "c056bce480fca53fef2ff260d857bf0e150774e0",
+  "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad",
-      "before_sha256": "632e3a45ed0020b8b5d35c8f7db6a902eb79538e7845a8072adcc6dfd82f505a",
+      "after_sha256": "f2f7878f7512896b12d893cedae94806c78f61445ab7d465f82afc0c36541d8a",
+      "before_sha256": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad",
       "owners": {
         "@document": {
-          "after": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad",
-          "before": "632e3a45ed0020b8b5d35c8f7db6a902eb79538e7845a8072adcc6dfd82f505a"
+          "after": "f2f7878f7512896b12d893cedae94806c78f61445ab7d465f82afc0c36541d8a",
+          "before": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e",
-      "before_sha256": "1187815796e17971c19241d38c5fd4cb96fc9e768b22761a2528cda393ff11a6",
+      "after_sha256": "3bbf250c2168018131f8946024d721ca155a9d6904b9ef39b550a04ff59bb8ad",
+      "before_sha256": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e",
       "owners": {
         "@document": {
-          "after": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e",
-          "before": "1187815796e17971c19241d38c5fd4cb96fc9e768b22761a2528cda393ff11a6"
+          "after": "3bbf250c2168018131f8946024d721ca155a9d6904b9ef39b550a04ff59bb8ad",
+          "before": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1",
-      "before_sha256": "813e04f993140b56bfe595cba55adce0a932681d7c5fb14d4f0da2d970628fb0",
+      "after_sha256": "a6a63b88eee0fabcde8d3c46f2441b692c27900a7aa3cc58af22738ba9b2564d",
+      "before_sha256": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1",
       "owners": {
         "@document": {
-          "after": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1",
-          "before": "813e04f993140b56bfe595cba55adce0a932681d7c5fb14d4f0da2d970628fb0"
+          "after": "a6a63b88eee0fabcde8d3c46f2441b692c27900a7aa3cc58af22738ba9b2564d",
+          "before": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23",
-      "before_sha256": "679ee58c958b42215d4099c279dd98bcea8405c1e02878f475187bf8bfd22741",
+      "after_sha256": "4cc8f5a56c4b6479d4cd6778535ce6906bf9224fa6cc86f199b3a8c2d9f3ee31",
+      "before_sha256": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23",
       "owners": {
         "@document": {
-          "after": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23",
-          "before": "679ee58c958b42215d4099c279dd98bcea8405c1e02878f475187bf8bfd22741"
+          "after": "4cc8f5a56c4b6479d4cd6778535ce6906bf9224fa6cc86f199b3a8c2d9f3ee31",
+          "before": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb",
-      "before_sha256": "7306d2ffdcee22ea623e61b9c605dd96f86311fcdd5b6e25ce69645887b0178c",
+      "after_sha256": "519d20ba4c851daca6085a645dd5c86c4c84e88a58bd51a817efe48c5ed18911",
+      "before_sha256": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb",
       "owners": {
         "@document": {
-          "after": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb",
-          "before": "7306d2ffdcee22ea623e61b9c605dd96f86311fcdd5b6e25ce69645887b0178c"
+          "after": "519d20ba4c851daca6085a645dd5c86c4c84e88a58bd51a817efe48c5ed18911",
+          "before": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671",
-      "before_sha256": "aa3d0ccfb31d3b7043917c36711d153a3277ecb9535960daced64a709e859643",
+      "after_sha256": "c40ad6c20d48577699c30c51f6982169f97219e108e0779500921a5b9767ea32",
+      "before_sha256": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671",
       "owners": {
         "@document": {
-          "after": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671",
-          "before": "aa3d0ccfb31d3b7043917c36711d153a3277ecb9535960daced64a709e859643"
+          "after": "c40ad6c20d48577699c30c51f6982169f97219e108e0779500921a5b9767ea32",
+          "before": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671"
+        }
+      }
+    },
+    "ci/test_shards/shard-3.txt": {
+      "after_sha256": "9f4a5b17a0623daebd0e4698ab9ba4403b163150e065bf9356c6a91e8f3003f7",
+      "before_sha256": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb",
+      "owners": {
+        "@document": {
+          "after": "9f4a5b17a0623daebd0e4698ab9ba4403b163150e065bf9356c6a91e8f3003f7",
+          "before": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc",
-      "before_sha256": "d202323b4e1c1bf5ef77ee5c6c0c471722fe0dba5708d20370f6aeb56a8d4b4c",
+      "after_sha256": "163948b33ac35e3f31e59cdcf391ca1b5056946dfc5aaa367b5ef6fcc65ecec4",
+      "before_sha256": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc",
       "owners": {
         "@document": {
-          "after": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc",
-          "before": "d202323b4e1c1bf5ef77ee5c6c0c471722fe0dba5708d20370f6aeb56a8d4b4c"
+          "after": "163948b33ac35e3f31e59cdcf391ca1b5056946dfc5aaa367b5ef6fcc65ecec4",
+          "before": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe",
-      "before_sha256": "c8d0ba4134e4b871f063c70ccf1ab483757c3a2fd7158fc9199dfe37923c3194",
+      "after_sha256": "36f82e3e49bc477546166fc6fa36298c761b48bd28c3c9d57c1aa68d45ef3e88",
+      "before_sha256": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe",
       "owners": {
         "@document": {
-          "after": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe",
-          "before": "c8d0ba4134e4b871f063c70ccf1ab483757c3a2fd7158fc9199dfe37923c3194"
+          "after": "36f82e3e49bc477546166fc6fa36298c761b48bd28c3c9d57c1aa68d45ef3e88",
+          "before": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0",
-      "before_sha256": "99090f89b601c41f69a4345815296eaa0677f89de6199120264236a641ec1d2c",
+      "after_sha256": "fdf55756e6b7f1f14d4bab922ed4aa78b5e2e2f925757b3d705a8842f43447e4",
+      "before_sha256": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0",
       "owners": {
         "@document": {
-          "after": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0",
-          "before": "99090f89b601c41f69a4345815296eaa0677f89de6199120264236a641ec1d2c"
+          "after": "fdf55756e6b7f1f14d4bab922ed4aa78b5e2e2f925757b3d705a8842f43447e4",
+          "before": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679",
-      "before_sha256": "fa30222aee8deaaeac20491246eb5763bef5e2fc8f5e6eafe4da321631a380a7",
+      "after_sha256": "52c9ac9b237a93af59f2db7d86b354becee7d5867c62d435d707739cc51ad9c3",
+      "before_sha256": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679",
       "owners": {
         "@document": {
-          "after": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679",
-          "before": "fa30222aee8deaaeac20491246eb5763bef5e2fc8f5e6eafe4da321631a380a7"
+          "after": "52c9ac9b237a93af59f2db7d86b354becee7d5867c62d435d707739cc51ad9c3",
+          "before": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48",
-      "before_sha256": "f7609eb32124ec2eece58104c19e1842a40314e1e8e3c3a9ba75fed26b375ac3",
+      "after_sha256": "a290f342ad38cbbcefacd2d3905ba4b66dd0c3b95f19f2872d6f231e6bd92723",
+      "before_sha256": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48",
       "owners": {
         "@document": {
-          "after": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48",
-          "before": "f7609eb32124ec2eece58104c19e1842a40314e1e8e3c3a9ba75fed26b375ac3"
+          "after": "a290f342ad38cbbcefacd2d3905ba4b66dd0c3b95f19f2872d6f231e6bd92723",
+          "before": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b",
-      "before_sha256": "7b304a3763f61473fd80fd9fac3b4c388c41c945127cc38d4a9df7689fc8e274",
+      "after_sha256": "bf3be2d6ba2ad7163c6ff2cc2e8662da92b704a6530c45ede2a39616fc14cf62",
+      "before_sha256": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b",
       "owners": {
         "@document": {
-          "after": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b",
-          "before": "7b304a3763f61473fd80fd9fac3b4c388c41c945127cc38d4a9df7689fc8e274"
+          "after": "bf3be2d6ba2ad7163c6ff2cc2e8662da92b704a6530c45ede2a39616fc14cf62",
+          "before": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1",
-      "before_sha256": "52267dd47414d042b370ae6601f8f4903f425bf48148f163e86800eee2f64d3b",
+      "after_sha256": "953f55c68be9093eda8ab786443184918e1aeb9f5de777a6edd82b1cc6a0cda3",
+      "before_sha256": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1",
       "owners": {
         "@document": {
-          "after": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1",
-          "before": "52267dd47414d042b370ae6601f8f4903f425bf48148f163e86800eee2f64d3b"
+          "after": "953f55c68be9093eda8ab786443184918e1aeb9f5de777a6edd82b1cc6a0cda3",
+          "before": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b",
-      "before_sha256": "f0e20dc6c011786d7cbf6e68e97bb81365fc4f7b432de64b357ec4d3a1852b0b",
+      "after_sha256": "bbd5267cd2827c500a26b2eba08a1ceb11bd6e808c2a9acde23e97e5ca160f47",
+      "before_sha256": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b",
       "owners": {
         "@document": {
-          "after": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b",
-          "before": "f0e20dc6c011786d7cbf6e68e97bb81365fc4f7b432de64b357ec4d3a1852b0b"
+          "after": "bbd5267cd2827c500a26b2eba08a1ceb11bd6e808c2a9acde23e97e5ca160f47",
+          "before": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908",
-      "before_sha256": "5daeebf45b6dfe63522034fa18094130d2afccc1be3dec052e7ce4ac24f846d1",
+      "after_sha256": "23d6ebffbc88c19e2eaa834f47201d8693d01d68fbce6f05ef53a2286b5f6c2e",
+      "before_sha256": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908",
       "owners": {
         "@document": {
-          "after": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908",
-          "before": "5daeebf45b6dfe63522034fa18094130d2afccc1be3dec052e7ce4ac24f846d1"
+          "after": "23d6ebffbc88c19e2eaa834f47201d8693d01d68fbce6f05ef53a2286b5f6c2e",
+          "before": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1",
-      "before_sha256": "d7233e873d71c8c03eb81f0bd1ab38133419f37700c43c6396e4764d1f5e752b",
+      "after_sha256": "05142c1afd95b0e3542d3b4886bdde7a0cf67ce2238b3a25b14b8bb22dd31098",
+      "before_sha256": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1",
       "owners": {
         "@document": {
-          "after": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1",
-          "before": "d7233e873d71c8c03eb81f0bd1ab38133419f37700c43c6396e4764d1f5e752b"
+          "after": "05142c1afd95b0e3542d3b4886bdde7a0cf67ce2238b3a25b14b8bb22dd31098",
+          "before": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c",
-      "before_sha256": "f269199ef95e60eb1fba0d76be2bf28ba21a7e3232460b8f947cc882782c0d8f",
+      "after_sha256": "28dd111901e3cabf0230384167ce57c845b503e132145d3df6bf5ed0827a6f5a",
+      "before_sha256": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c",
       "owners": {
         "@document": {
-          "after": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c",
-          "before": "f269199ef95e60eb1fba0d76be2bf28ba21a7e3232460b8f947cc882782c0d8f"
+          "after": "28dd111901e3cabf0230384167ce57c845b503e132145d3df6bf5ed0827a6f5a",
+          "before": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef",
-      "before_sha256": "fa253d15964d0b57f55a0c98b784a508d11f9f90eab3e759e4cdb6eeba1df27c",
+      "after_sha256": "9e7b1c2ff4bf99893eebd8061cb72ed3914bf9c8daa75088b68068957c3412ac",
+      "before_sha256": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef",
       "owners": {
         "@document": {
-          "after": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef",
-          "before": "fa253d15964d0b57f55a0c98b784a508d11f9f90eab3e759e4cdb6eeba1df27c"
+          "after": "9e7b1c2ff4bf99893eebd8061cb72ed3914bf9c8daa75088b68068957c3412ac",
+          "before": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9",
-      "before_sha256": "23593634555f8a6ee094f0791a231ddea639a39d957cdc28050c3da3ba747fbf",
+      "after_sha256": "3337b2f881411524263b2c307bdf24ba1386c0880183986f08bc26648d5c4739",
+      "before_sha256": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9",
       "owners": {
         "@document": {
-          "after": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9",
-          "before": "23593634555f8a6ee094f0791a231ddea639a39d957cdc28050c3da3ba747fbf"
+          "after": "3337b2f881411524263b2c307bdf24ba1386c0880183986f08bc26648d5c4739",
+          "before": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8",
-      "before_sha256": "32047ebbf90cedea614ef857c9f52f3b664891cc03f6d2aa66c2cf9b660c1f7b",
+      "after_sha256": "eb9be50b1a9f36a39429dca70636c502759910e48d7e704e2a2ccc655d9023a1",
+      "before_sha256": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8",
       "owners": {
         "@document": {
-          "after": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8",
-          "before": "32047ebbf90cedea614ef857c9f52f3b664891cc03f6d2aa66c2cf9b660c1f7b"
+          "after": "eb9be50b1a9f36a39429dca70636c502759910e48d7e704e2a2ccc655d9023a1",
+          "before": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/berzerkers-wrath-v1.json": {
-      "after_sha256": "2aec633619724edcfde262af4da7c064b7a01dbf12e05939b2bb8927b65c0780",
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
+      "after_sha256": "99647cde75551952b9bb926ad1c810dc27e190e86015c4468233e0392952a3a5",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2aec633619724edcfde262af4da7c064b7a01dbf12e05939b2bb8927b65c0780",
+          "after": "99647cde75551952b9bb926ad1c810dc27e190e86015c4468233e0392952a3a5",
           "before": null
         }
       }
     },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "57eb31efef1dc90b27ad2cde559167748b83323d2d3f329b1e39d15eee4a8b88",
-      "before_sha256": "19cc5b457a8770289a6fd8a30f48866fc8a0835cbc4ad9ad04d4274761ff3031",
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json": {
+      "after_sha256": "b041416f4d94e683a7f46dcb5b5d44bf3b0b1b8a4f856548bd727d387fd010ed",
+      "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "57eb31efef1dc90b27ad2cde559167748b83323d2d3f329b1e39d15eee4a8b88",
-          "before": "19cc5b457a8770289a6fd8a30f48866fc8a0835cbc4ad9ad04d4274761ff3031"
+          "after": "b041416f4d94e683a7f46dcb5b5d44bf3b0b1b8a4f856548bd727d387fd010ed",
+          "before": null
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4",
-      "before_sha256": "bcc208e620e152033fdb296e090335fffe4d8a802afbeab094245186d56835d6",
+      "after_sha256": "241b270989fcdf257d6f3746ef00c7d8db8049097cdacb42672c926731cd694d",
+      "before_sha256": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4",
       "owners": {
         "@document": {
-          "after": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4",
-          "before": "bcc208e620e152033fdb296e090335fffe4d8a802afbeab094245186d56835d6"
+          "after": "241b270989fcdf257d6f3746ef00c7d8db8049097cdacb42672c926731cd694d",
+          "before": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4"
         }
       }
     },
-    "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "c6b43232e694a00df31378e1b5cc615c9837ca20fc31f29766cbcde159f66790",
-      "before_sha256": "206a5c0363fe53d514e55dff949830a86e01a466cb0f0a84d07b679139e6bc27",
-      "owners": {
-        "@document": {
-          "after": "c6b43232e694a00df31378e1b5cc615c9837ca20fc31f29766cbcde159f66790",
-          "before": "206a5c0363fe53d514e55dff949830a86e01a466cb0f0a84d07b679139e6bc27"
-        }
-      }
-    },
-    "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "0f0742876dab2525a6b1a2ac3c3d6513145feef044ee0659234f6cca4480201f",
-      "before_sha256": "6603fd026b16c958ea96e8593a2eb389c16e3b6ac062d121cb32b3cf063d29d0",
-      "owners": {
-        "@document": {
-          "after": "0f0742876dab2525a6b1a2ac3c3d6513145feef044ee0659234f6cca4480201f",
-          "before": "6603fd026b16c958ea96e8593a2eb389c16e3b6ac062d121cb32b3cf063d29d0"
-        }
-      }
-    },
-    "docs/factions/world-eaters.md": {
-      "after_sha256": "aececeb51f4abff3baaab7a8ae03e3c6325329e3d9b28e851bf1fd20f684a35a",
-      "before_sha256": "4d2492d0946ab5dd4e3e41eddc83235582b9a38012a1b1f635ebe9a02186d6aa",
-      "owners": {
-        "@document": {
-          "after": "aececeb51f4abff3baaab7a8ae03e3c6325329e3d9b28e851bf1fd20f684a35a",
-          "before": "4d2492d0946ab5dd4e3e41eddc83235582b9a38012a1b1f635ebe9a02186d6aa"
-        }
-      }
-    },
-    "docs/performance/current/berzerkers-wrath-dice.json": {
-      "after_sha256": "814e9b7c2f3a8c16e9fcf9fb6403fc7b393410e57bdc41a4a7daeeda11bc2f86",
+    "docs/performance/current/stage4-turn-end-primary-objective-control.json": {
+      "after_sha256": "7a586d9baabd6dbc098a8e50b8c00ad0e985af98cd631f088081b83bcb127304",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "814e9b7c2f3a8c16e9fcf9fb6403fc7b393410e57bdc41a4a7daeeda11bc2f86",
+          "after": "7a586d9baabd6dbc098a8e50b8c00ad0e985af98cd631f088081b83bcb127304",
           "before": null
         }
       }
     },
-    "docs/performance/current/berzerkers-wrath-dice_sustained.json": {
-      "after_sha256": "3ea3cff46261a40627f74804a32e6217b642afdb18abbd93f14120fb620193e7",
+    "docs/performance/current/stage4-turn-end-primary-reconstruction.json": {
+      "after_sha256": "9a5faa9cce6ea3fff11265c872c3a5371dbf9fb050ec6e7c4e35d3d9fe411fef",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3ea3cff46261a40627f74804a32e6217b642afdb18abbd93f14120fb620193e7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/berzerkers-wrath-external-contract-v4.json": {
-      "after_sha256": "27037d90a5b3760e95fd333ffc90fc4a3a525c599b35562095ca6331a1f07151",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "27037d90a5b3760e95fd333ffc90fc4a3a525c599b35562095ca6331a1f07151",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/berzerkers-wrath-movement.json": {
-      "after_sha256": "ea9731c4b61cda002f55cbcdad288beb4782a226e6606c5505072b8f07b8293a",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "ea9731c4b61cda002f55cbcdad288beb4782a226e6606c5505072b8f07b8293a",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/berzerkers-wrath-reconstruction.json": {
-      "after_sha256": "3d519b14e029a34856125f6fc3699c8e085d4c83073acc2388de98bb1ed40f50",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "3d519b14e029a34856125f6fc3699c8e085d4c83073acc2388de98bb1ed40f50",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json": {
-      "after_sha256": "93818e5027d6c34a959575e9ca51659585e31c372db583dafaf8ea09473a9a51",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "93818e5027d6c34a959575e9ca51659585e31c372db583dafaf8ea09473a9a51",
+          "after": "9a5faa9cce6ea3fff11265c872c3a5371dbf9fb050ec6e7c4e35d3d9fe411fef",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d",
-      "before_sha256": "aa296ae01b3d2926432d1c994c56f3bbdd63ac9c9f6c474a9dd3204aa076c6c5",
+      "after_sha256": "11e8ff700b51fae5e9c72b6cde65225d544081c3bd6534e51afe49aee95d8fc4",
+      "before_sha256": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d",
       "owners": {
         "@document": {
-          "after": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d",
-          "before": "aa296ae01b3d2926432d1c994c56f3bbdd63ac9c9f6c474a9dd3204aa076c6c5"
-        }
-      }
-    },
-    "scripts/berzerkers_source_test_admission.py": {
-      "after_sha256": "98d09a0b463d94d4cd41e8e3342157387e48b8ef99510cbca1284b908eb7a45f",
-      "before_sha256": "a2a54ebdce32e6e917d4fe25a940eb3b0fa3455d0a7043eab97881a129a0f967",
-      "owners": {
-        "berzerkers_source_test_addition": {
-          "after": "cc97b5b52c5c08523221220994ff8031ea5fe5c2c121e764a6f77897f8a967f9",
-          "before": "65990fead5b53a35afe0c97d66731922f50a34a5aeba3a3a6f50d40bf164029e"
+          "after": "11e8ff700b51fae5e9c72b6cde65225d544081c3bd6534e51afe49aee95d8fc4",
+          "before": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "efe0fc28ecb725b17f988280da6d9b948f13797b1a46456aa55295ebb55b67f0",
-      "before_sha256": "c0f255aa75cd058d3ffe341c0bac8fe70c02f64ccf15d6b970c377aaa9266334",
+      "after_sha256": "385c80cc55e43dd71de109b154ca2095f3f6cee4a6503eead697a566af8b924c",
+      "before_sha256": "efe0fc28ecb725b17f988280da6d9b948f13797b1a46456aa55295ebb55b67f0",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "a8698e76b92b1f3116f56c49f3475a34b4fb528d7b92670802fd6ba6f0d2f9c7",
-          "before": "39573c0725f94b5383ea4100ba3eea15768f6bba1f2c7009f95e226545f8b1bf"
+          "after": "c59c0258232de6f8ab89f47371225e909e026ac817060728f53f836544f07707",
+          "before": "a8698e76b92b1f3116f56c49f3475a34b4fb528d7b92670802fd6ba6f0d2f9c7"
+        },
+        "_stage4_turn_end_primary_test_successor": {
+          "after": "a1bd109e892e5667d05186cf1b09385e2f95f214fb2bf8c25242c7edcaa7a9e6",
+          "before": null
+        },
+        "exact_movement_test_transition": {
+          "after": "8646adc788f9ebc9b4552835502c0922a223b41d99f23c48fc66f92692a971c0",
+          "before": "3a5c7a542a8b40e3c622b19882f7c99dd3cd337b1dccdbb220d6556678334630"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "90f1781323677b6d84d9a3a200aa5135562c9cda9d93dca2b54254f360d7663e",
-      "before_sha256": "d6e2165dccbe3c60d237c70ff2f2df2fa96b2cfc7241656d52749213bf7d2d94",
+      "after_sha256": "57878e597a7503450d72c44ab9ab4f24235f5da9fd2aebc3667f3d741814926d",
+      "before_sha256": "90f1781323677b6d84d9a3a200aa5135562c9cda9d93dca2b54254f360d7663e",
       "owners": {
         "fortification_test_addition": {
-          "after": "cddec34f10588200387aee2d34fd7a7fe69f3ab636aa310e7980e31ee2a1832b",
-          "before": "c096e02dee9bcaca369ed4a145de4993262d48737d35a2fcbc83e93ca80c89b8"
+          "after": "9a4018449b375d54cdd3d831e1325c005a69781693e0ba98e54a8666d2d1b613",
+          "before": "cddec34f10588200387aee2d34fd7a7fe69f3ab636aa310e7980e31ee2a1832b"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "355729084cd3c69c951e4f3581b594920e21948b7558822ae73b370677f29812",
-      "before_sha256": "2a3728140aaf69bc2fcfa33d44783302cb7093dd2d6fcc0b2141bd40a164d33c",
+      "after_sha256": "0f338e16d0ff69cd19a0cf56a55b19a71f29175e85869580cc464baab80dff34",
+      "before_sha256": "355729084cd3c69c951e4f3581b594920e21948b7558822ae73b370677f29812",
       "owners": {
         "@module": {
-          "after": "3888e8eb8f2ac230e722f9dd944e10f5e7620fe7e71d1e717051704e4c609cf9",
-          "before": "75ae420934f471b0b5231c203784caa013382f523bc812993535df8caa162511"
-        },
-        "FightStartAdmission": {
-          "after": "833fe4851edbbabe8c6c726113151affafdfccbb88ea3fc8c4ff4ffc2a72884f",
-          "before": "667e54f9f26bbeee1d6da7a2da48782dfc2c86091f8548cdc0b086ccbcb2b5ea"
-        },
-        "_load_admission": {
-          "after": "a78cf73d2c23df63ff466dcb61f4ba516d41d94ece8330a90e40e3e1af687cec",
-          "before": "acec5e22f55debc4e58717017452b4cc3c28cd6459698439dc32d9001a7f702a"
+          "after": "4654701309e445c6adfa934714817a77a6f28f1bc84b1ea0fe75bba046c08c09",
+          "before": "3888e8eb8f2ac230e722f9dd944e10f5e7620fe7e71d1e717051704e4c609cf9"
         },
         "_validate_berzerkers_wrath_admission": {
-          "after": "0e7fccad3616fab8229ca1c6553acad76d070dc9842e85379219f098a042876e",
+          "after": "24c66a640e9a50243eac33751de9d3c9b111b5b5ce9703e1a1139640ac1519cd",
+          "before": "0e7fccad3616fab8229ca1c6553acad76d070dc9842e85379219f098a042876e"
+        },
+        "_validate_stage4_turn_end_primary_runtime_admission": {
+          "after": "1f0876a725d80a759d13bd4c0e7a1911a1ba1775cf9be461b3902b0c71001c65",
           "before": null
         },
-        "_validate_goaded_to_fury_admission": {
-          "after": "2a92a33147f1bca46f28e850a259fd9caa1ec88152eceadbf365f2dfabe49596",
-          "before": "c9565209a23a9ecb5fa25c64afc08c2c401b559c060a6701d7f6976a93d6eebe"
-        },
-        "_validate_scorn_the_witch_admission": {
-          "after": "c080f3fbeb007dc393566358c5cf9afab80f1693e3d4f7021e6b316f3c3fe3b8",
-          "before": "164a1d773bf3b89837683577422a2c0f1e4b817e94f4e0bd52b6fa6759b8a917"
-        },
-        "berzerkers_wrath_admission": {
-          "after": "25d9c3d87117bacd3bc4da624d2cc90df6a166a686b2f1ac59dd701ed6ce7c5d",
+        "stage4_turn_end_primary_runtime_admission": {
+          "after": "134afbb526af437830282e82e25bd79a2424c23b1e7cdd078205b68ad5bdfb9e",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f",
-      "before_sha256": "b19b1dd3cae2736369b1aea29278817c70e1ffcc019a84619be56ba6788fbbff",
+      "after_sha256": "156d99ac26fb17d4a0224148d1804e8ac558358d4736ae30a780008109b54ea8",
+      "before_sha256": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f",
       "owners": {
         "@document": {
-          "after": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f",
-          "before": "b19b1dd3cae2736369b1aea29278817c70e1ffcc019a84619be56ba6788fbbff"
+          "after": "156d99ac26fb17d4a0224148d1804e8ac558358d4736ae30a780008109b54ea8",
+          "before": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
-      "after_sha256": "62f061aa44f29cb99af0c2d88d5d839d6b325c08b8e4a575e77a66292c7f3635",
-      "before_sha256": "e391eff77cb3a57c2ce4e4610fc60244a598c73cc1d76454517c52557c9a8063",
+    "src/warhammer40k_core/engine/mission_scoring_transaction.py": {
+      "after_sha256": "7dabfc99db8306e04718d03d33a44445c77aca7cb5ddcb9fbc4d1a183b0b8dd6",
+      "before_sha256": "264cca3309724e279952b802c294b9624077ed4b31ea4a5e2f84235cf29eb193",
       "owners": {
         "@module": {
-          "after": "3066c54354063ff2ea24f46ae264a81df3ad75b5fc664e8f18147b37441ac879",
-          "before": "978584e113cbc21bdd87b500e5ff7694c621402f173e3661c31096b9666904a7"
+          "after": "e7c4be556ce42fd0b13d3d190f1779936416cf1b8c957a616663e2b3be22ca49",
+          "before": "a02f48b59a3827400c3b2d31a1dfc5ef4b22b09514106f9c1e2ea41ed031a0f4"
         },
-        "runtime_contribution": {
-          "after": "e4a6faee9cf8c0986458274125ec729ba5e579351a2b9b988a82d9f4d90871ea",
-          "before": "c27579c35e2f68fce673d38192de1de84618b2e5b6ebe7cef0bd4ecae28593ba"
+        "_validate_secondary_primary_closure": {
+          "after": "792ceeaa558e32659a9b47ca547154cabd091a94e1b8bb2d4f140b22fc7de193",
+          "before": "31804204ec7c0c7459c4b239e67897d912cf31a67c4268a01c58d7d9b82104b6"
         }
       }
     },
-    "src/warhammer40k_core/engine/lifecycle.py": {
-      "after_sha256": "f7ad6c43ad516ed0c343cc5499b9f8e1393ef917d2c9f2c83daa14a685c4227e",
-      "before_sha256": "f38bfaf5145fa66c8ebc003bb5f60a41a657d1ca3c4181f7c91a53a35b48371b",
-      "owners": {
-        "GameLifecycle.from_payload": {
-          "after": "ebb71e68f10996e5c781b5c6789a9e4b3b0456b17c9cb7bddb99a64ce21fd3f3",
-          "before": "db7ad73179c1e20f6dc018a6a52f9bb7b198fd220464629cddbb438f54dc1cd9"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
-      "after_sha256": "33c9966cbc59a34f83a3ff4331c9359a275d5dc412f006dbdd1d3452958dd135",
-      "before_sha256": "d756a7e352e31eb153d9c255b7e672c32acd271d297d3f74da187d8ab6f2c468",
+    "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
+      "after_sha256": "3773697d1eb6c9ff1e77a9e08548a94bbfeb553ee0fc437f1e07e4770b279283",
+      "before_sha256": "efa4010cc1cf2d32a9f962b78f3546215d9e9e7e3f721bc8d2bd45518bfd3f0b",
       "owners": {
         "@module": {
-          "after": "a6243d4192189bef3085be4c338374405462dd63a00f448407cdcfb5a69ea433",
-          "before": "2d6a2f3d16a6bb9cdc3ebc700964e14f4a22febb2fb04f464e093c825853587b"
+          "after": "f3ed5352aeb7030e8c5a97e7ea870e8f40700bd048644023c1234fa82e1555a7",
+          "before": "23f189731e970b7094f65e85433cd6cc8774360a344f6a9f512dd1349d7efe1f"
         },
-        "prevalidate_stratagem_decision": {
-          "after": "e9f177c46dfb7c9f89f87c0ae815d980816a22c434bd59c95400c820c07faf50",
-          "before": "616a9970b9d28a6bce698358d0742fd4759b0dfec5c291b23211b9d41bbf8bc6"
-        },
-        "validate_loaded_stratagem_request": {
-          "after": "37e67e5a11395f3638b4e48855dd8697c24f43d1e0d5fcde3bed54a5b3f8b57e",
+        "_primary_scoring_participant_id": {
+          "after": "82db5d38b62187d0cd602e5c9d537ccd6d3199e68ee6c891806caee28049c343",
           "before": null
         },
-        "validate_restored_shooting_surge_stratagem": {
-          "after": "a272f6dd4ca3b66183218f286d603aa9ddbbc1803959914cdda7d5bf0b30cc0e",
-          "before": null
+        "mission_turn_end_candidates": {
+          "after": "3b8bac7c597f6ecef5b26c308c672ceae514d50da0fc5a4571e09286dd206ea6",
+          "before": "dbdc1b58a2ff8f0bf9377c6030daaeba53e6c832252414d3b21c1fa657deacde"
         }
       }
     },
-    "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py": {
-      "after_sha256": "a94a5485196d14f968e6a64ec3a06f01806ccb5b3aa902f4ba4a63a4c61ecf80",
-      "before_sha256": "02230907de9edcf6426fca38f5f35b1354d4f830220c4d95c503e35897b7a747",
-      "owners": {
-        "shooting_completion_candidates": {
-          "after": "d03a0c0f99e79791aff7e90f301ea11ff96a2479d132bfa2e84148983e4d7595",
-          "before": "cd6ba2645802153ac54ed5c2208082b940d0557af401c03a43034030c6652eed"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_reactions.py": {
-      "after_sha256": "0ae57c7af460d10a3e1400c47f026db273459d2e84e5d72c10843206863e49e7",
-      "before_sha256": "e0d55bf098b2a9362d96ab3fd8dee839d93ddd978347ea3927beb93be241ca54",
-      "owners": {
-        "_eligible_triggered_movement_units_from_shooting_grants": {
-          "after": "2f556886e6e10661dfa9f463fa75ed7e13df07ee25902f25a5fc6c45464f3dca",
-          "before": "3ad6010fd2d2a5fc873070245dac2b72edc22046d5c83448eb802ac6d8ec6e78"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_surge_candidates.py": {
-      "after_sha256": "788ba06caec71db5ce58aebd27be264155bce4c726b763449e8e0af101f35ce3",
-      "before_sha256": "eac2a4daece9e94a0fd2e03fb7a82c068566f121c60906862a0740ee3e72e51f",
+    "src/warhammer40k_core/engine/primary_scoring_action_conditions.py": {
+      "after_sha256": "ce55d1647a42c74bd642c57d823b1754676feedfb6755cda74a180d516761f05",
+      "before_sha256": "3efe57117cfc914acfe00a510dc7d4691e7bc7027a0dddc7c454db8fb1bcc772",
       "owners": {
         "@module": {
-          "after": "fbb79dfb7c1aa4974b642d033ef5d1c0d1caf3b275743fe5af104b00e7afe5dc",
-          "before": "ede4ca92d65d45bf63972b507f6c841ea9b1467a15cfc0bcaeb422c627442229"
+          "after": "253f0b91987102c831964b52a4f4162460853479253296e641f3b6ee6265f46a",
+          "before": "2f977544cf7cb4c8615a13d93fbd66cdc62f4313ec406817af79e4a64b25ae57"
         },
-        "_activate": {
-          "after": "7f72a12de07f3184be31220025c99bd07ceca613740c45a92d1ae358db03c9e2",
-          "before": "fe857915a3bd67b6a91c9dc11121193852863f7b71673ea6ad649e0c2b61aafa"
-        },
-        "surge_candidates": {
-          "after": "f76273f944dee87f97538cb3f5a0ad9e930c0cf7693b49b17254b06b5252c093",
-          "before": "66c42d96aa4d3f9aaa7a6fcb7dbd4be9fc692e4a51a53e3746641260470fada5"
+        "pending_primary_scoring_action_ids": {
+          "after": "cacc906e68c825f1c1adaa74bb5ac86c0965615350c04c81a3ed3f33d9ddcbaf",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/rule_trigger_runtime.py": {
-      "after_sha256": "d56ba2d0b87c2f439dffac75a8c8ba60565de3218a1432e30c7056fefef60e48",
-      "before_sha256": "9091e5c5b7ac64122158ed6c7e7c181af9beb42119b8ed37dedf35f41a821524",
+    "src/warhammer40k_core/engine/primary_scoring_boundary.py": {
+      "after_sha256": "a5c51b62fb2268fef4fc65b9ab18aa632f2919d79a61a8beb9a5eb1fe642671d",
+      "before_sha256": "25752dee774603a5e55a6cea1dde70c2aae242eb997ffba97e83f7242359a9e6",
       "owners": {
         "@module": {
-          "after": "f36c72d62e981bc08f19cf5a7995b32cf9a6e2340bc3de60805dd9b2c5fa66ee",
-          "before": "dbc6bb304b1967be82d09c02a3f3488b13e6a3b06d82c1bc25def734f18f92df"
+          "after": "26398f02f993fd35c09456d012c6f150ec7b251b9abbbaf70b3ae22545eef914",
+          "before": "1ac12a053f55e452eeb101c41f5436827d7ff562d4a45883e30e8484d4dd29a5"
         },
-        "validate_trigger_order_candidates": {
-          "after": "37ae297515dcce7f28e9fc4c192136298d8425e894d5bc3128fe1a5effa923ec",
-          "before": "1a536631d7296b88356e6f49d74632a020fc68581768b1b102479cd6984ba73f"
+        "score_primary_player_boundary": {
+          "after": "75df663e403ddcd8dcf7dca5a956cad7eb9265d7d6ed478d6cec2bc443acba80",
+          "before": "a95ac1e359f1dfc35dc8451c13ec3cb52ffecc25b5577719a402d4807516d6bb"
         }
       }
     },
-    "src/warhammer40k_core/engine/sequencing_submission_authority.py": {
-      "after_sha256": "b4bd62ca0e43bf58887c380f80e8ccd47b1b04c22249807631ff89d031caaf18",
-      "before_sha256": "3ddd4a109df2e0a0fdb3f75ab4edc34f9fdb6dd5bd7298265cabc44b2f5a8960",
-      "owners": {
-        "validate_loaded_timing_batch_authority": {
-          "after": "21bae850f3c4fc82ca7064f8638babd0198338af816dab0f24f51fd45e546d63",
-          "before": "364c428a8200e69b4c0aa8c782fdd78b881a137a2ed049373c37e86487d498f4"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/shooting_surge_distance.py": {
-      "after_sha256": "6e6f0d6b09a1c071ab693a3e01deff6dc635b56a4db054b1f9736d06291048b9",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/sequencing.py": {
+      "after_sha256": "59e4312fa33a963390a3287dabc06a63afc579418fa0677917f49fa6637374bc",
+      "before_sha256": "c9a0e9e2cc205d99efa49cd60d52c2804b4dc6bd871ea0670a5a80542b7b17c6",
       "owners": {
         "@module": {
-          "after": "3b7150b328e65e078ccfb54cffbd5b201fb1fe3f3e8605d171f09411089e12bf",
-          "before": null
+          "after": "54ac949f62bf9fc911bd6996e3c6f7122a72172e7248c288e6f642583b65ff4e",
+          "before": "fb3256e01fabc4c82570e2a75631b4b246fd203a5a8936ef7b4ec55fc822c14d"
         },
-        "FixedShootingSurgeDistance": {
-          "after": "58be805cfc70fa30cad2f70506828fa0e81f06166d790f7535441869296a48a1",
-          "before": null
+        "SequencingParticipant": {
+          "after": "baa7e7e05cf8f41be671a5830d9768dd46184d5898caa6bd2775e15b7cc65c1c",
+          "before": "13d3c74efea88c593327a9a7c7e33bab0261383dc0c089968b613de77474eedb"
         },
-        "distance_use_for_surge": {
-          "after": "650ed1672a844b595880fcb8f7907d6e368803886912a2fd5819afdb37bdfd76",
-          "before": null
+        "SequencingParticipant.__post_init__": {
+          "after": "a990a429ab4128a456201ab1590b6de21291f520e358273e42bfbecc3d2f6dd4",
+          "before": "f42217acb2a2f63a182fa23305562f85dd333b17d126fff9a8bd3b9eed73fa5f"
         },
-        "distance_window_id": {
-          "after": "9831c2eca93ce8c9c40b7e8c46f5f4a8f12f1a280d4fe0e37bed5b19c4f10994",
-          "before": null
+        "SequencingParticipant.from_payload": {
+          "after": "0d6889e2043ef2bcb60ed5622cf29634ec183a36263add47b2fe4119df6bf3c6",
+          "before": "6b99d18826ce11e57d4918cc08b93e98af6b5c9cd492a45ef5e2a8f5dd3c91b4"
         },
-        "fixed_shooting_surge_distance": {
-          "after": "d53ff3eff5fc8099c305348fa28952bc1b7e98afa878b50d3c78b98e92e431cd",
-          "before": null
+        "SequencingParticipant.to_payload": {
+          "after": "f07a94d293b740bdbeec28bde669f5c64a12148279022407c87b62324c4879b3",
+          "before": "e612078c933008d3225081491fda5fb313c671fa3aabd528e504b5f78d6e5672"
         },
-        "shooting_surge_distance_offer": {
-          "after": "71a731b8a4d1d5613544db6fd56e2639bc46744516dbde16f84c205206b72037",
-          "before": null
-        },
-        "validate_fixed_shooting_surge_request": {
-          "after": "febe4799a469f5bd22b28713cb7bb2f22bc560eadc499337fd3d1ffe95c16647",
-          "before": null
-        },
-        "validate_restored_shooting_surge_distances": {
-          "after": "e3d7d0f614791dcb96ceae2f2dd561625c9526c14028a1124c2484bcf220fbc7",
-          "before": null
+        "SequencingParticipantPayload": {
+          "after": "1cc886aa344416a1ada33a2215de9d3ae50fd005f3e471aa9de75077247bcd3f",
+          "before": "168d5a8704e3ca45757af03599570783a54f0137557c98c832c061acaea5df32"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagem_timing_candidates.py": {
-      "after_sha256": "7a3b5ae7b8431c50b8b12ae69913caa75e4680aefeee82f996982f2f4805478e",
-      "before_sha256": "8204b6787723ecf776e1f754db796bada5df9e4aafd94980ba47604def47d488",
+    "src/warhammer40k_core/engine/timing_batch_state.py": {
+      "after_sha256": "2e6b4e6d7a7bff7f9c5e4cafabcb7ad24623e3c2d4290dad5b979dc3e09030cb",
+      "before_sha256": "f84f093496ff5f68d3bb043bd3352262c8f793f9350d61c54ad7a6f165dc6d76",
       "owners": {
         "@module": {
-          "after": "4ad60ae6a35f64a21fc8bb5685da8285dbb1a4fdb9494b25f05b421bad2ba665",
-          "before": "01d208151b0265bd4fe59575593d36c3328be50e9399fbb5043ab2b1a70e0407"
+          "after": "50aa2999fb49a19a92e1ba97485b648db91ce5d8a94fab809287920ac468a036",
+          "before": "7332e4badadaf07a514c8e490b276c7e820a09620ab1994478d25c8fec886855"
         },
-        "validate_timing_stratagem_source": {
-          "after": "dfe8d241003ed7ec82ac4b0ef86ca3bba6fe3599b433a24af8a482aa29a59715",
-          "before": "4d929c91408f31d005e836cc028fe27e41732c29765b3d49bc20843316f1e110"
+        "TimingBatch.__post_init__": {
+          "after": "56df26607bab7d49b78787f13229f30df72a46e9145851a4e8ff14747ca0c2dc",
+          "before": "3496bfae1f6eaf43f0081c97db4fdcb3a8d4074b840c76684f00cb822c69de93"
+        },
+        "TimingBatch._ready_participants": {
+          "after": "92e2c1af7765826bc864aec383941b1ce54caddd549d52f48630561cdb2c11b9",
+          "before": null
+        },
+        "TimingBatch.eligible_participants": {
+          "after": "a7483e3e43befb8433517fb71143aa8e0828d14fac3bfbf72f60a93023a7c72a",
+          "before": "3028003878699a11bf19865f1787851dd50603f1df32cdeb6d6abeecb9380b5f"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagem_use_history_authority.py": {
-      "after_sha256": "dcb8c07d36fe75f0e4f732c675dd36e1e30d9102f1610c0005b0da00dc285b8b",
-      "before_sha256": "c0edd76967b8cd253ab7714e098b856f8a364e93eeebe1f9bb011fd36f1c2234",
-      "owners": {
-        "_finite_selection": {
-          "after": "5b7e14468b1bbc9d2a564de712ea09e6b8d874b62a090216b4e5b856639a75d5",
-          "before": "1841b0ba21ae289d0f5897761686b2c5422a79eff141ea3dd2195842455d6f72"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/surge_authority.py": {
-      "after_sha256": "f2d17ddb6bfafa334761a2fdcb169087ed903aaabe32c258b88915e3c9872702",
-      "before_sha256": "5e77a805dcaf376fea102d573f21f727ecb8042ebf8127b05c2aa6be77c64226",
+    "tests/rules/section07/test_mission_boundary.py": {
+      "after_sha256": "117a93ab86830827afe8d777779490cb0589fa27cb42daa246dfcc60cc560025",
+      "before_sha256": "2cb283bcd4df0f6286fc5efb025d2de5164aac4ad8fa9a06ecefdbf9fe8a2b03",
       "owners": {
         "@module": {
-          "after": "c5f77383f9f8dc55e4d6f850138b39efe3b25956fc39bb9c4c2565526d13c4c7",
-          "before": "4b3dade5e931f60e5545c00c1da8c6e40a159eadf8a56588e4b6c7b92967c638"
+          "after": "a8a1d4f9e723f32ec6d086eabed02b948e5fbc68fc15b5a0b5d247f201dfad93",
+          "before": "788fa0b86962722729bf4ec5653a0993d52b65b45fd4fa19c425bbd05afb01ff"
         },
-        "validate_restored_surge": {
-          "after": "0479cff1b859e9bda7cc0ef976c30ea9874aa03928f1d84a53e206deafdf53f0",
-          "before": "2243e77e119873a99339fa807c79998a6e5fd8ab3befcd0bc388e593bdc014a8"
+        "test_declined_maintain_control_preserves_vital_link_objective_score": {
+          "after": "f1b8f03c7896173fd415551767b4cd4ad9a307ab500f12492bc02464334b52ee",
+          "before": null
         },
-        "validate_surge_request": {
-          "after": "82b36e24751420c8200fcff467d4293638210b48ee583d33ac428bd356f6aa79",
-          "before": "5884553722637566cacec8b920e6b48646fdcd08c76428fd198692ce0b352b45"
+        "test_state_backed_secondary_can_commit_before_dependent_primary": {
+          "after": "351ac0349a360b9a370726dfa719b562384e231c9f6dcd3a6a0f82e360436a98",
+          "before": null
+        },
+        "test_turn_end_settles_zero_after_unsuccessful_secure_asset": {
+          "after": "6c2fae90faad44f255e88dd157825bad2a76887df4ac515673386d5963b29ca1",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "after_sha256": "d94a76a4b7e870f949439e381a7f5cc1e64792ccf369924fdf5112da9e2107e4",
-      "before_sha256": "ac593669037a6ab1475f44f38455a7ee50c153808c027bb47c66dd3bca9f99a2",
+    "tests/rules/section07/test_mission_order.py": {
+      "after_sha256": "8547b39b768463854831e7577fcdbc55a1d19b90a0c7633dd475c2d7c2e61b40",
+      "before_sha256": "b1a6e33ee20df5deabae1e90507b77c63f23f14d7148c0f8d48f666387a8874c",
       "owners": {
         "@module": {
-          "after": "bb43b26c9baa63ca261156329f739b2441be1a84065a9e02135c0e8f82baf9e8",
-          "before": "a21f70f0c206c5f1cd89785ec76d41b2fb1594d27ab097c7c3e9d587f81ff3fb"
+          "after": "134c67c0a230da5635d55cf473697ac54d720dac655235582cbc7d31e45bc1ce",
+          "before": "cb2b89d5a4adeb4878cba1f9d7127880c60bdc6c4c8106d94d0349d6a49c67da"
         },
-        "berzerkers_wrath_rule_ir": {
-          "after": "114db6d4e2fe094c8bff7be7d0840ef57212e35a5820b696c20c1781710a23b5",
+        "test_prerequisite_keeps_independent_rules_in_the_same_timing_tier": {
+          "after": "958183e2c73bb34f1825dbd913550347865ea96111a194777a6b63c07f550fa6",
           "before": null
-        },
-        "blood_surge_rule_ir": {
-          "after": "3e566406f09445f820e7746818770bdf20b57763c69fd559bc5433d8cdda4e93",
-          "before": "4b5518ebfe67f603f2d5adc3a37adec8f4d65622237a318e9a5be3c1d1497691"
-        }
-      }
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "487959c317b20a4229d7e23bc25939a0725f926ea7cefff99a18c1108ba894d2",
-      "before_sha256": "417d92d46988107bad14533f04ca9c38a8e7c6c53395efafbd086f406136ab40",
-      "owners": {
-        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "after": "b6ca19344701cb899187f5fa952a44fdd302b9a0e5ea6c62275770bc994e2e0f",
-          "before": "d3a909993cb5ffa8ad4aff41bd72332c37e6d66e466bdacdc13fb2ef1455609b"
-        }
-      }
-    },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "f55cf930d3a51dbcf213e62658005e14bd313779f7a0ccb2c148731e1f57f9a6",
-      "before_sha256": "e20acdeedbf10c04c6b4dad2a3cada2f78698d7f97ca1277b19891b9bdeec5d5",
-      "owners": {
-        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "after": "b536306ed0efa938399bb7b99970aa4cfaf72db64924e5abc75c1f160b3ada1a",
-          "before": "d1735bde1da5016db138ac6d0ceef248a0629d2171bc84ce6b11b756a53b73e2"
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "a2f1f48a30b1360ad6a7a96020755701798724d808c90ad778f31656399e3066",
-      "before_sha256": "d76330179b35f7d230fd636b5b5f0dfbefac903f0ff9127b38dd02c947ab2077",
-      "owners": {
-        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "df775fad9981a47f5e10d9fe22b0fb28fcb19e47e80556ce4b2e8ff67d9d1bbd",
-          "before": "4e945d5572219038f4d7ae3035dc24aa9b46721398c98fc37e9991b4c058dd67"
-        }
-      }
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "83fdfd48229a374ba6a1b4bb131851c28b7377d1795d951463dd286c47313af5",
-      "before_sha256": "a41107e98143aa91c3e5d409fef90c6a8ec861f63d1cb71bd8378af1ca46b3d1",
-      "owners": {
-        "before_pr2_comparison_provenance": {
-          "after": "c134e3759257b6f859f441181e08e0d78b5b65f405399e9026f5858bbbbf8e21",
-          "before": "cdf9b0e1dcd88bed42ffb35abb99170ecde271446c95d37303956119fb93afcd"
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "53b5953edb43cf0d4454a0b0750f976397bb07c27de6a9379eae903bdfd77f7e",
-      "before_sha256": "5350e19b9c6f327c56443e8cb2f0dae658ea6d82e3eccccf980d92a3117a1220",
-      "owners": {
-        "test_development_stratagems_offer_one_current_attached_fight_target": {
-          "after": "6afa39788cc3dc659f3b7d2db03d617ffef78b9a7b64cd41ff46a026bd9f525f",
-          "before": "a8c47d6ab95ed9e263c60874ac4545d99077d6a440df8418cfec1fc476da93e1"
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py": {
-      "after_sha256": "0300fbb80805aa20c7b840d9314be81009cd48d92f6bf411f0a7bf041c03daff",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "817967f9531478a4a4243c858398bda10dfbf78e38f8fee42240712345802654",
-          "before": null
-        },
-        "_checkpoint": {
-          "after": "16a9e47e018abccd5214c6dc7a713a1f1937f20d60a7d38511b56276a9a5e6ce",
-          "before": null
-        },
-        "_fire_at": {
-          "after": "a742f73397fda646f7b8597e135ac395a6bfc626bd943e107055d3ae5a78b0d3",
-          "before": null
-        },
-        "_restored": {
-          "after": "de2d78be1d27258c8c05b56d82037a8a16d0c53200533655715a25360b685fbf",
-          "before": null
-        },
-        "_surge_event": {
-          "after": "04c70d68a3134353d125a276a70962fb793a534b7ce47d3e2af8cf33fe75f071",
-          "before": null
-        },
-        "_surge_rolls": {
-          "after": "0dcc692988f518453d26c55f654a0f1e7ad276f08bf5ad5f0cebb445684a9713",
-          "before": null
-        },
-        "shooting_session": {
-          "after": "4f98cf09c2a824e83ee9cf9c1d201b5f195a3f35d609f5e2e9dd92f890f77615",
-          "before": null
-        },
-        "test_berzerkers_wrath_pays_once_replaces_the_roll_and_replays": {
-          "after": "2c0247ea4124161f77c74c2d3ec4f271622c024460a90e375cd457528a4b2a47",
-          "before": null
-        },
-        "test_berzerkers_wrath_requires_cp_and_a_native_surge_grant": {
-          "after": "75d394d1919e822b3bd8f705347c350dfa58e525aaecfb7fcb06509c0a73aafb",
-          "before": null
-        }
-      }
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "b29970dc96dc2a247779b0934bc776fe89d955bc3dd4ce09b96db436d4f0c688",
-      "before_sha256": "5c0e4b3f46c5b8a3a5e5d071c21d4160139c6e7bc5aa5589c433169029707efb",
-      "owners": {
-        "_world_eaters_datasheet_tables": {
-          "after": "3c8e997ed2bea9b38b9010de3d380a2308b2a7d09ba0e6038c12c33ff7536dc4",
-          "before": "7a3781f88d113e8d5cb3c97f590eaac9ef815cdadf90d4ed66d38bc9ea3357c1"
-        },
-        "_world_eaters_detachment_options": {
-          "after": "bdfcf21a426d8a4788e31d7cbe9856b5bfe1f931dbc2ac9a5ffd5556bdacf6a1",
-          "before": "8216346a18614c040eca6199b6dfce172ea15deac7c14c8c28b7a37ca79571d0"
-        }
-      }
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "5c00a459d97598b1b5d84e9d52e73765d6f4bf4aa2c702e9975e0c670560d6b9",
-      "before_sha256": "b48e32a07d7fedb8dbe213749e53b24df39bafd494f1af45a7e41097f2985db1",
-      "owners": {
-        "build_catalog_package": {
-          "after": "9e81e4848c7a0a85634ec869a1890b11a27282ee670a88183ed931d9f175800f",
-          "before": "572f5a15f8df17c9190295e262e70f88e4e9a1079ad41e4e297cee1712645d6d"
-        }
-      }
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "22f5e09ff2b952b9551e92f10b76450c6570deaaa2ba941712196ac912733dd1",
-      "before_sha256": "7355ace85005cf8a402a1db5eca3d2296ab696a235a61ecdaecabf3f8c6cba6c",
-      "owners": {
-        "@module": {
-          "after": "97608d5cec4c590d1c39831bf94ae1fbda12c468cacf5bd329067d7f2c893927",
-          "before": "7455a103150a022c8e30b7d1ef74a14388a25895f2a1ecbaa222f06d18341a95"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "a99a934e25b85ad1bf7f2882d8465431509190b16974ad8da83a9c6f982306a9",
-      "before_sha256": "6d8deb55c6075b2be6a6bdcd7e1456d49941bec4ea9f73d18615cd355f422975",
-      "owners": {
-        "@module": {
-          "after": "e150a76f8a9abf4d951428629d511e9bd7f74f2dc3e8e71c314dddbd88bc334d",
-          "before": "40be346d8058cc5445649dad400ab9835d792a9adf59e3b4ca07505cd85ebf4e"
         }
       }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/berzerkers-wrath-dice.json",
-    "dice_sustained": "docs/performance/current/berzerkers-wrath-dice_sustained.json",
-    "external_contract_source_reuse": "docs/performance/current/berzerkers-wrath-external-contract-v4.json",
-    "movement": "docs/performance/current/berzerkers-wrath-movement.json",
-    "reconstruction": "docs/performance/current/berzerkers-wrath-reconstruction.json"
+    "objective_control": "docs/performance/current/stage4-turn-end-primary-objective-control.json",
+    "reconstruction": "docs/performance/current/stage4-turn-end-primary-reconstruction.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "b830a34c283c8665af96026c02686e7ae90449ac8d37115a2d14f2dda6e28cbb",
+  "operation_map_sha256": "a2cde2b18b4017ef4982ab782ba6ccaec1051528870f1c5758e4c7b3ed9b7c8f",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -765,120 +494,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+    },
+    "ci/test_shards/shard-3.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -887,10 +626,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -899,10 +638,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -911,10 +650,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -923,10 +662,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -935,10 +674,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -947,10 +686,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -959,10 +698,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -971,28 +710,30 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
-    "data/source_audits/ci64_provenance_v1/berzerkers-wrath-v1.json": {
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-wrath-berzerkers-wrath-v1"
+        "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-admission"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -1000,84 +741,30 @@
         "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Document the scoped timing prerequisite and the native authority for independent ordering and scoring.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The documented adapter contract still uses the existing select-next decision and ordinary score continuation."
     },
-    "docs/factions/audit/berzerkers-v995.md": {
+    "docs/performance/current/stage4-turn-end-primary-objective-control.json": {
       "category": "rule_semantics",
       "operations": [
-        "paid-fall-back-reaction-source"
+        "stage4-turn-end-primary-measurements"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Record the exact-base isolated timing observations from the original fixed workload and sample count.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The matched driver and its measured fixture bytes, validation, sample count and budgets are unchanged."
     },
-    "docs/factions/report_sources/world-eaters.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
+    "docs/performance/current/stage4-turn-end-primary-reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-measurements"
+      ],
+      "rationale": "Record the exact-base isolated timing observations from the original fixed workload and sample count.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/world-eaters.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/berzerkers-wrath-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/berzerkers-wrath-dice_sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/berzerkers-wrath-external-contract-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/berzerkers-wrath-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/berzerkers-wrath-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The matched driver and its measured fixture bytes, validation, sample count and budgets are unchanged."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -1085,47 +772,52 @@
         "berzerkers-v995-finite-scope-control-operation-map",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Classify the exact Stage 4 changed owners and preserve all standing performance family obligations.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "scripts/berzerkers_source_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-roster-regression-admission-berzerkers-source-test-admission",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the registered workloads, benchmark implementations, budgets and earlier operation classifications."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
+        "cavalcade-authority-admission",
+        "close-quarters-test-admission",
         "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
+        "phase-end-healing-test-admission",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "stage4-turn-end-primary-admission",
+        "wrath-undeniable-test-admission"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
         "bounded-casualty-policy",
         "paid-fall-back-reaction-source",
-        "stage4-pickup-layout-test-admission"
+        "stage4-pickup-layout-test-admission",
+        "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1134,12 +826,13 @@
         "disease-of-mirth-test-admission",
         "horrifying-beauty-horrifying-beauty-test-admission",
         "paid-fall-back-reaction-source",
-        "stage4-pickup-layout-test-admission"
+        "stage4-pickup-layout-test-admission",
+        "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1148,282 +841,113 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+    "src/warhammer40k_core/engine/mission_scoring_transaction.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-detachment-stratagem-menu-source"
+        "stage4-turn-end-primary-eligibility"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/lifecycle.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "order135-gathered-attack-steps",
-        "serialization-replay"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
       "selected_families": [
-        "dice",
-        "dice_sustained",
+        "objective_control",
         "reconstruction"
       ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
-    "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
+    "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-wrath-lifecycle-stratagem-prevalidation",
-        "scorn-the-witch-reaction"
+        "cumulative-exact-026",
+        "stage4-turn-end-primary-eligibility"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/phases/shooting_completion_candidates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "goaded-to-fury-rule-binding"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/phases/shooting_reactions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-wrath-shooting-reactions"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/phases/shooting_surge_candidates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-ordered-shooting-end-surge-candidates",
-        "cumulative-exact-034"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
       "selected_families": [
-        "dice",
-        "movement",
+        "objective_control",
         "reconstruction"
       ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
-    "src/warhammer40k_core/engine/rule_trigger_runtime.py": {
+    "src/warhammer40k_core/engine/primary_scoring_action_conditions.py": {
       "category": "rule_semantics",
       "operations": [
-        "attack-reroll-casualty-order",
-        "lhykhis-exact-b3bbabdda8f5de9c"
+        "stage4-turn-end-primary-eligibility"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/sequencing_submission_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "order121-command-abilities-timing"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/shooting_surge_distance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-wrath-shooting-surge-distance"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/stratagem_timing_candidates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-wrath-stratagem-timing-candidates"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "src/warhammer40k_core/engine/stratagem_use_history_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "scorn-the-witch-grant-history"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
       "selected_families": [
+        "objective_control",
         "reconstruction"
       ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
-    "src/warhammer40k_core/engine/surge_authority.py": {
+    "src/warhammer40k_core/engine/primary_scoring_boundary.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-wrath-surge-authority",
-        "private-rng-owner-0583599968c8259b"
+        "stage4-turn-end-primary-eligibility"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "selected_families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "category": "rule_semantics",
+    "src/warhammer40k_core/engine/sequencing.py": {
+      "category": "serialization_or_replay_work",
       "operations": [
-        "goaded-to-fury-rule-binding",
-        "paid-fall-back-reaction-source",
-        "source-record"
+        "cumulative-exact-043",
+        "stage4-turn-end-primary-timing-payload"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "counteroffensive-fight-type",
-        "engine-numerical-identity-admission",
-        "native-ranged-attack-count-reroll",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "skulls-beget-blood-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
+      "rationale": "Persist the same-tier Action prerequisite and validate it during active and replayed selections.",
+      "selected_families": [
+        "objective_control",
+        "reconstruction"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Maintains review documentation, exact comparison evidence or its validation.",
-      "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "rule_semantics",
+    "src/warhammer40k_core/engine/timing_batch_state.py": {
+      "category": "serialization_or_replay_work",
       "operations": [
-        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
-        "engine-numerical-identity-scope-controls"
+        "stage4-turn-end-primary-timing-payload"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Persist the same-tier Action prerequisite and validate it during active and replayed selections.",
       "selected_families": [
-        "external_contract_source_reuse"
+        "objective_control",
+        "reconstruction"
       ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "tests/daemons_native_source_preservation.py": {
+    "tests/rules/section07/test_mission_boundary.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
-        "private-rng-owner-fac356e49e4b8510"
+        "qualification40-exact-36d557c8dab9377e",
+        "stage4-turn-end-primary-regressions"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+    "tests/rules/section07/test_mission_order.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
-        "paid-fall-back-reaction-source"
+        "qualification40-exact-85745e70a9d56ae3",
+        "stage4-turn-end-primary-regressions"
       ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-wrath-test-berzerkers-wrath"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-support-report"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-faction-catalog-generator",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
-        "supported-vyper-exact-base-performance-admission"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-source-scope-provenance",
-        "registered-source-provenance-projection"
-      ],
-      "rationale": "Implements or authenticates the optional paid replacement of one existing Shooting Surge distance.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Use the owner-identified v995 card and the authenticated casualty-backed Blood Surge occurrence.",
-      "unchanged_work": "Retains the ordinary attack, path witness and Surge continuation with the existing movement algorithm."
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ee42a371ba805d28163fe9b68c3b87322632d876eb0dafaf7df88a9281d3e732"
 }
