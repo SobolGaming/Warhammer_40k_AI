@@ -292,11 +292,19 @@
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "8ccd54c1a0d0b6a5c6fd50c6c599f34b76ccedb453786ecd59b8b417a1c252ca",
+      "after_sha256": "c0f255aa75cd058d3ffe341c0bac8fe70c02f64ccf15d6b970c377aaa9266334",
       "before_sha256": "10f59889f1563d375dbc0e3365aa87b86895df1972f873903129d6bb38bb68b8",
       "owners": {
+        "_check_retained_source_preimage": {
+          "after": "39573c0725f94b5383ea4100ba3eea15768f6bba1f2c7009f95e226545f8b1bf",
+          "before": null
+        },
+        "_fight_start_admission_scope": {
+          "after": "9676a7dadc004616a47d585e1d179ebf09952cac3cfda995cf29d670c39f8e5d",
+          "before": "14908691b1b42359a3ee68f5e3de1b89b333d9341faa92c08e46b2ef7d23659c"
+        },
         "_retained_source": {
-          "after": "82ab0bc7f1ee4bfa35c09953ffee563678d997405be64b3b0febb7c8b4fed837",
+          "after": "1c385dfd7c95c12cb7edd77bf6a85e651b5511e6d2c3be61023981f458b9fa98",
           "before": "d1118efb268303dd4ea40d5fcc42329c874e5d81776ba12a01b61d7ba16ac60b"
         }
       }
@@ -857,7 +865,7 @@
         "stage3-bolt-of-change-test-admission",
         "stage3-defender-coherency-test-admission"
       ],
-      "rationale": "Authenticate the new native regression through the existing finite behavioral test selection and runtime successor chain.",
+      "rationale": "Authenticate the native regression through finite behavioral selection and share validated successor receipts for the duration of each retained-source lookup.",
       "selected_families": [],
       "source_obligation": "Verify the exact new source and test receipt while retaining every predecessor preimage and selected test.",
       "unchanged_work": "The production runtime, historical test receipts, default phase orchestration and benchmark workloads are outside the change to this admission helper."
