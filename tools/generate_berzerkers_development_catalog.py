@@ -249,7 +249,11 @@ def build_catalog_package(
                 if row.detachment_id == pack.VESSELS_OF_WRATH_ID
                 else ()
             ),
-            rule_source_ids=row.source_ids,
+            rule_source_ids=(
+                (pack.RELENTLESS_RAGE_SOURCE_ID,)
+                if row.detachment_id == pack.BERZERKER_WARBAND_ID
+                else row.source_ids
+            ),
             stratagem_ids=adopted_stratagem_ids[row.detachment_id],
             source_ids=row.source_ids,
         )

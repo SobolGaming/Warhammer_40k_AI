@@ -1,0 +1,48 @@
+{
+  "schema": "finite-relentless-rage-v1",
+  "base": "30680ff56752a021f8d53131200a1caa33aa9141",
+  "base_manifest": {
+    "fingerprint": "c2a1e68991f68118ef838d5ee5f11122505eb41088f606c28b8dc840eee99530",
+    "sha256": "0920506c77a4492216c8f001e6503a36efd90ca3adc89b34626a2c61c51d2fe6"
+  },
+  "manifest": {
+    "fingerprint": "c401422d3c9c52111dbbce5a60d94013b5b4733ac8944eb50afc8a1621f88289",
+    "sha256": "e15fff4f16961ca0b2a10ba4674ca8385437d4e28ecfeacf335f23b25bd873f4"
+  },
+  "sources": {
+    "warhammer40k_core/engine/detachment_weapon_characteristic.py": {
+      "byte_length": 2366,
+      "path": "warhammer40k_core/engine/detachment_weapon_characteristic.py",
+      "sha256": "3f1a9b8dd6a1455d1a179a4bff57411a817789bd5efb48f0196de527309ebca9"
+    },
+    "warhammer40k_core/engine/faction_content/bundle.py": {
+      "byte_length": 84280,
+      "path": "warhammer40k_core/engine/faction_content/bundle.py",
+      "sha256": "2a996e91d9f1d98c143f5bd036cd8161e4cf1b28651c285a16c1e7d54268aa28"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py": {
+      "byte_length": 1197,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/rule.py",
+      "sha256": "54f5764d4e957f1beeb2c5f828b5f26ead6f2d885966b1e071f8b34c79593073"
+    },
+    "warhammer40k_core/engine/runtime_modifiers.py": {
+      "byte_length": 56756,
+      "path": "warhammer40k_core/engine/runtime_modifiers.py",
+      "sha256": "876b2bcf0c91c89c8b379dcc59a40d2b75add5459f839b4b5125bc7eb0adeef1"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_relentless_rage.py": {
+      "mode": "100644",
+      "blob_sha1": "75c0de7e0a51db1265dad424ca1347988f45cd86",
+      "sha256": "9a4b52cf8edf409683a093e5f1ad14ac1885090a7ca3be77c80c0d6d437b08b5",
+      "bytes": 11371
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "5e3b0438d1c0e0ba3bc25ac645403edb4cb71f79976f77a227af9c6c131a0743",
+      "after": "61434aaf006af53698b2522b23e4a3c093c800df5c17796458b52deb371d2f59"
+    }
+  }
+}

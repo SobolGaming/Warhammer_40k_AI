@@ -616,10 +616,14 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         disease_of_mirth_admission,
         horrifying_beauty_admission,
         punish_the_craven_admission,
+        relentless_rage_admission,
         scorn_the_witch_admission,
         vessels_enhancements_admission,
     )
 
+    relentless_rage = relentless_rage_admission(root)
+    if relentless_rage is not None and relentless_rage.sources.get(name) == digest:
+        return
     vessels = vessels_enhancements_admission(root)
     if vessels is not None and vessels.sources.get(name) == digest:
         return
