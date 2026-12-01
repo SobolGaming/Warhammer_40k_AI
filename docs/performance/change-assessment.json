@@ -1,62 +1,121 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "68efddd3037883d9afb4a3469228c8861987c4e1",
+  "base": "94de55b09cad4e27730612e25e97efeca1f0dfdb",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:028fc5eac122c729c7cf86ee42fb4df808b88b9445b3ae30e5646dc86f782719",
-  "operation_map_sha256": "8f41d5a0ed4b9251b99db022f9e92c4860d21fcb12dd28abb2bd4b08a5f4ebfd",
+  "operation_map_sha256": "8039429c6461baa9b9ca01ab23167eb2a4302dc05d77e3f8f4fa80fe09f3d2bb",
   "changes": {
-    "docs/AI_IMPLEMENTATION_PLAN.md": {
-      "before_sha256": "823fa7166ff8e8a64ff6485f2514e04a99e21656a103171852e4d404eb12a63c",
-      "after_sha256": "8b2a5be2ab80047f1c20498d87fe9ece0c5164baaece1241156b106b69cda19c",
+    "docs/performance/policy-v3/operation-map.json": {
+      "before_sha256": "d9fa784e73f4abc7a8fab91831b6cb3046eda7c8945dbb15abce98badec2ecc1",
+      "after_sha256": "aa296ae01b3d2926432d1c994c56f3bbdd63ac9c9f6c474a9dd3204aa076c6c5",
       "owners": {
         "@document": {
-          "before": "823fa7166ff8e8a64ff6485f2514e04a99e21656a103171852e4d404eb12a63c",
-          "after": "8b2a5be2ab80047f1c20498d87fe9ece0c5164baaece1241156b106b69cda19c"
+          "before": "d9fa784e73f4abc7a8fab91831b6cb3046eda7c8945dbb15abce98badec2ecc1",
+          "after": "aa296ae01b3d2926432d1c994c56f3bbdd63ac9c9f6c474a9dd3204aa076c6c5"
         }
       }
     },
-    "docs/stage4-fractured-fronts-v2-feasibility.md": {
+    "scripts/stage4_objective_contact.py": {
       "before_sha256": null,
-      "after_sha256": "f07ac46442c09e66ca49d4c0b368f0e5d677921e23e915d7a52cc32764f3c3d7",
+      "after_sha256": "e73fae5a811639d0696420e274e5d00d09f1d307a4d57955a212077fead69440",
       "owners": {
-        "@document": {
+        "@module": {
           "before": null,
-          "after": "f07ac46442c09e66ca49d4c0b368f0e5d677921e23e915d7a52cc32764f3c3d7"
+          "after": "95e170966c8dee1a3d6cda1275ccbcaed6864d03076826d8eca12abd31a3f26f"
+        },
+        "ContactOrdering": {
+          "before": null,
+          "after": "5dfc75a11a0e131d0f0169b1268c26085e988ebd5c992bc2993daf2142834320"
+        },
+        "main": {
+          "before": null,
+          "after": "2aaca66f2028c877b11cc587e9d6df963b5ddd561c5738d87f3cce48f53f32df"
+        },
+        "order_objective_contacts": {
+          "before": null,
+          "after": "ccd7cc750506aade9b88ce2e07b293446630399765a4be990cceae9b2b2ea803"
+        },
+        "probe_objective_contacts": {
+          "before": null,
+          "after": "94408783cde44c168483eaefacb2f27e7e38414f872e125d43c60f0a6761b1bd"
         }
       }
     },
-    "docs/stage4-fractured-fronts-v2-receipt.json": {
+    "scripts/stage4_objective_contact_checks.py": {
       "before_sha256": null,
-      "after_sha256": "a8b07cb62efc6378be26a05cf91c02a3e196cd2a703ff0f269187a68d41f043b",
+      "after_sha256": "035ba0265b7d7a2c186fc56bb320e18da11305beae5f588d78c018f591931d3f",
       "owners": {
-        "@document": {
+        "@module": {
           "before": null,
-          "after": "a8b07cb62efc6378be26a05cf91c02a3e196cd2a703ff0f269187a68d41f043b"
+          "after": "aa12901c8d6505f427e86babdbc727a469d06d857f418040b6540d8be8ed94ac"
+        },
+        "_context": {
+          "before": null,
+          "after": "65d8dd878f7c188b674715a8104c844ea0545cdae0810b18f7815e2b1fc8a1a8"
+        },
+        "_menu": {
+          "before": null,
+          "after": "ad7521dfdb643065019c22d607bc65e9f552489b455c8dafb9432e12a27b638b"
+        },
+        "test_contact_rank_uses_clearance_oc_distance_and_stable_ties": {
+          "before": null,
+          "after": "276c211477fd2d660983b6f076859de521b849a9786edea2b2e0336375ae4eb2"
+        },
+        "test_missing_body_geometry_disables_clearance_for_the_whole_offer": {
+          "before": null,
+          "after": "e538340e7c11836f8c21ab00efb620d024aa342515ffaf11dd40506bba65f96d"
+        },
+        "test_missing_terrain_uses_contact_only_order": {
+          "before": null,
+          "after": "4a606717d54cb356a0d00d51ec3ba6eb60a3257ec8472a6bdc76033e219e04a2"
+        },
+        "test_opt_in_caller_sends_ordered_ids_to_the_two_native_trials": {
+          "before": null,
+          "after": "e308e353b12edfde19355ba74dd97960ec243ff86c393a7c3b14cc98dcae008b"
+        },
+        "test_unavailable_contact_inputs_retain_original_order": {
+          "before": null,
+          "after": "9afb2b77f2940741028ca56ff149c3d377b225fb5909929099e34e44b58e6bc7"
+        },
+        "test_visible_body_overhang_downranks_a_clear_measurement_shape": {
+          "before": null,
+          "after": "486706a0eeddaf04c76a8711312281aea64f41a3d30992af7bbaab789e8f4cea"
+        },
+        "visible_offer": {
+          "before": null,
+          "after": "6abea73229885770ca690e44c3bb7e299844598a69b8ae8f5da8df8f3ecd6cd9"
         }
       }
     }
   },
   "rows": {
-    "docs/AI_IMPLEMENTATION_PLAN.md": {
-      "category": "governance",
-      "operations": [],
+    "docs/performance/policy-v3/operation-map.json": {
+      "category": "measured_workload",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-operation-map",
+        "paid-fall-back-reaction-source"
+      ],
       "selected_families": [],
-      "rationale": "Links the completed Fractured Fronts v2 feasibility evidence from the maintained plan.",
+      "rationale": "Registers the opt-in objective contact probe and its focused checks under the existing development scenario workload.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/stage4-fractured-fronts-v2-feasibility.md": {
-      "category": "governance",
-      "operations": [],
+    "scripts/stage4_objective_contact.py": {
+      "category": "measured_workload",
+      "operations": [
+        "stage4-benchmark-entry-reproducer"
+      ],
       "selected_families": [],
-      "rationale": "Reports the fixed-horizon descriptive feasibility outcomes and their scope.",
+      "rationale": "Adds opt-in actor-visible ordering and uses the existing capped native movement probes on disposable forks. Engine search, normal candidate generation, and the standard scenario entry point retain their existing workload.",
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/stage4-fractured-fronts-v2-receipt.json": {
-      "category": "governance",
-      "operations": [],
+    "scripts/stage4_objective_contact_checks.py": {
+      "category": "measured_workload",
+      "operations": [
+        "stage4-benchmark-entry-reproducer"
+      ],
       "selected_families": [],
-      "rationale": "Binds the registered inputs, intake dispositions and retained terminal outcomes in a compact reproduction receipt.",
+      "rationale": "Checks visible ordering and missing inputs, and exercises the two native attempts from a canonical movement offer.",
       "source_obligation": null,
       "unchanged_work": null
     }
