@@ -156,8 +156,8 @@ _SCOPES = (
     ReviewedScope(
         BERZERKERS_WRATH_BASE,
         BERZERKERS_WRATH_SPEC_PATH,
-        "7bd063ed7234376ad4655a292a9461ae534d24e6966e7ec2413ea59f7e6eed9c",
-        "8cc984c0c20c952458681bfe4a493ecb4eaca4f7f6ecb6101be907678d625b6a",
+        "93818e5027d6c34a959575e9ca51659585e31c372db583dafaf8ea09473a9a51",
+        "e5af2e51e745fe3275aeabd53016805d2d7b5fa88478fb9d56d55d3589aeea76",
         BERZERKERS_WRATH_REPORT_PATH,
         frozenset(
             {
@@ -205,6 +205,7 @@ _SCOPES = (
                 "scripts/engine_numerical_identity_test_admission.py",
                 "scripts/fortification_engagement_test_admission.py",
                 "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_engine_numerical_identity_admission.py",
                 "tests/code_quality/test_generated_faction_docs.py",
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
