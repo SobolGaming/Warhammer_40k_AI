@@ -1404,10 +1404,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         if berzerkers_source is not None:
             assert berzerkers_source["before"] == expected
             expected = berzerkers_source["after"]
-        if scorn is not None and source in scorn.sources:
-            assert scorn.sources[source] == expected
-        else:
-            assert expected == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+        selection._retained_source(  # pyright: ignore[reportPrivateUsage]
+            ROOT, source, expected, {}
+        )
     shooting_reroll_owner, fight_reroll_owner = selection.MONSTER_MASH_ATTACK_REROLL_OWNERS
     for attack_reroll_owner in selection.MONSTER_MASH_ATTACK_REROLL_OWNERS:
         assert attack_reroll_owner in active_files
