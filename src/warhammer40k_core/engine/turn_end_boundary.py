@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.effects import EffectExpirationBoundary
+from warhammer40k_core.engine.event_log import EventLog
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
     ObjectiveControlTiming,
@@ -15,6 +16,120 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.timing_batch_state import TimingBatch
+
+
+def require_turn_end_mission_ready(*, state: GameState, event_log: EventLog | None) -> None:
+    """Keep mission resolution behind the current Fight and turn-end non-mission rules."""
+    if (
+        state.stage is not GameLifecycleStage.BATTLE
+        or state.current_battle_phase is not BattlePhase.FIGHT
+        or state.battle_phase_index != len(state.battle_phase_sequence) - 1
+        or state.mission_setup is None
+    ):
+        return
+
+    from warhammer40k_core.engine.boundary_sequencing import boundary_context
+    from warhammer40k_core.engine.coherency_cleanup_decisions import next_coherency_request
+    from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
+        require_primary_scoring_wait_consumed,
+    )
+    from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+
+    for record in state.objective_control_records:
+        if (
+            record.battle_round == state.battle_round
+            and record.active_player_id == state.active_player_id
+            and record.phase == BattlePhase.FIGHT.value
+            and record.timing in {ObjectiveControlTiming.PHASE_END, ObjectiveControlTiming.TURN_END}
+        ):
+            require_primary_scoring_wait_consumed(
+                state=state, record=record, event_log=event_log, include_mission_wait=False
+            )
+    if state.battlefield_state is not None and next_coherency_request(state=state) is not None:
+        raise GameLifecycleError(
+            "Turn-end mission resolution requires coherency cleanup to finish."
+        )
+    for trigger in (TimingTriggerKind.END_PHASE, TimingTriggerKind.END_TURN):
+        context = boundary_context(state, trigger)
+        batch = _latest_timing_batch(event_log=event_log, conflict_id=context.conflict_id)
+        if batch is not None and (not batch.current_batch_complete or batch.deferred_participants):
+            raise GameLifecycleError(
+                "Turn-end mission resolution requires earlier non-mission rules to finish."
+            )
+
+
+def secondary_scoring_participant_id(player_id: str, secondary_id: str, record_id: str) -> str:
+    return f"secondary-scoring:{player_id}:{secondary_id}:{record_id}"
+
+
+def require_secondary_mission_sequence_authority(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    event_log: EventLog | None,
+    player_id: str,
+    secondary_id: str,
+    allow_selected: bool,
+) -> None:
+    """An open native mission batch owns its exact Secondary participant."""
+    if (
+        state.current_battle_phase is not BattlePhase.FIGHT
+        or record.timing is not ObjectiveControlTiming.TURN_END
+        or record.battle_round != state.battle_round
+        or record.active_player_id != state.active_player_id
+    ):
+        return
+    from warhammer40k_core.engine.mission_turn_end_sequencing import mission_turn_end_context
+    from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
+        PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END,
+        PrimaryScoringBoundaryStatus,
+        require_primary_scoring_wait_consumed,
+    )
+
+    context = mission_turn_end_context(state)
+    batch = _latest_timing_batch(event_log=event_log, conflict_id=context.conflict_id)
+    if batch is None:
+        if any(
+            row.objective_control_record_id == record.record_id
+            and row.status is PrimaryScoringBoundaryStatus.PENDING
+            and row.pending_window == PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END
+            for row in state.primary_scoring_boundary_lifecycles
+        ):
+            raise GameLifecycleError(
+                "Secondary scoring requires its active mission sequence authority."
+            )
+        return
+    identifier = secondary_scoring_participant_id(player_id, secondary_id, record.record_id)
+    if identifier in batch.completed_participant_ids or not any(
+        member.participant_id == identifier
+        for member in (*batch.participants, *batch.deferred_participants)
+    ):
+        return
+    if not allow_selected or batch.selected_participant_id != identifier:
+        raise GameLifecycleError("Secondary scoring is owned by its active mission sequence.")
+    require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
+
+
+def _latest_timing_batch(*, event_log: EventLog | None, conflict_id: str) -> TimingBatch | None:
+    if event_log is None:
+        return None
+    from warhammer40k_core.engine.timing_batch_runtime import (
+        TIMING_BATCH_EVENT_TYPE,
+        timing_batch_from_event,
+    )
+
+    for event in reversed(event_log.records):
+        payload = event.payload
+        if event.event_type != TIMING_BATCH_EVENT_TYPE or not isinstance(payload, dict):
+            continue
+        batch = payload.get("batch")
+        if not isinstance(batch, dict):
+            continue
+        context = batch.get("context")
+        if isinstance(context, dict) and context.get("conflict_id") == conflict_id:
+            return timing_batch_from_event(event)
+    return None
 
 
 def determine_turn_end_control(

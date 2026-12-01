@@ -12,7 +12,7 @@ from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.actions import MissionActionStatus
 from warhammer40k_core.engine.decision_record import DecisionRecord, DecisionRecordPayload
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
-from warhammer40k_core.engine.event_log import EventLog, EventRecord, validate_json_value
+from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_scoring_action_conditions import (
@@ -475,7 +475,11 @@ def defer_primary_scoring_boundary_for_actions(
 
 
 def require_primary_scoring_wait_consumed(
-    *, state: GameState, record: ObjectiveControlRecord, event_log: EventLog | None
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    event_log: EventLog | None,
+    include_mission_wait: bool = True,
 ) -> None:
     """Keep a queue-owned scoring boundary intact until its native decision is consumed."""
     waiting = next(
@@ -484,18 +488,36 @@ def require_primary_scoring_wait_consumed(
             for row in state.primary_scoring_boundary_lifecycles
             if row.objective_control_record_id == record.record_id
             and row.status is PrimaryScoringBoundaryStatus.PENDING
+            and (
+                include_mission_wait
+                or row.pending_window
+                not in {
+                    PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END,
+                    PRIMARY_SCORING_PENDING_WINDOW_PRIMARY_MISSION_CHOICE,
+                }
+            )
         ),
         None,
     )
     if waiting is None:
         return
+    _require_scoring_wait_receipt(
+        state=state, waiting=waiting, events=None if event_log is None else event_log.records
+    )
+
+
+def _require_scoring_wait_receipt(
+    *,
+    state: GameState,
+    waiting: PrimaryScoringBoundaryLifecycle,
+    events: tuple[EventRecord, ...] | None,
+) -> None:
     request_id = waiting.pending_decision_request_id
     pending_window = waiting.pending_window
-    if request_id is None or pending_window is None or event_log is None:
+    if request_id is None or pending_window is None or events is None:
         raise GameLifecycleError(
             "Primary scoring requires the pending boundary decision to resolve."
         )
-    events = event_log.records
     for index, event in enumerate(events):
         body = event.payload
         if event.event_type != "decision_recorded" or not isinstance(body, dict):
@@ -535,24 +557,40 @@ def _require_applied_coherency_wait(
         ),
         None,
     )
-    if cleanup is None or cleanup.removed_model_instance_ids != (
-        decision.result.selected_option_id,
+    if (
+        cleanup is None
+        or cleanup.game_id != state.game_id
+        or cleanup.battle_round != state.battle_round
+        or cleanup.active_player_id != state.active_player_id
+        or state.current_battle_phase is None
+        or cleanup.phase != state.current_battle_phase.value
+        or cleanup.removed_model_instance_ids != (decision.result.selected_option_id,)
     ):
         raise GameLifecycleError(
             "Primary scoring requires the pending coherency casualty to apply."
         )
-    expected = {
-        "cleanup_id": cleanup.cleanup_id,
-        "decision_record_id": decision.record_id,
-        "cleanup": cleanup.to_payload(),
-    }
-    if (
-        sum(
-            event.event_type == COHERENCY_CASUALTY_EVENT and event.payload == expected
-            for event in events
-        )
-        != 1
-    ):
+    expected = validate_json_value(
+        {
+            "cleanup_id": cleanup.cleanup_id,
+            "decision_record_id": decision.record_id,
+            "cleanup": cleanup.to_payload(),
+        }
+    )
+    receipts: list[JsonValue] = []
+    for event in events:
+        body = event.payload
+        if event.event_type != COHERENCY_CASUALTY_EVENT or not isinstance(body, dict):
+            continue
+        history = body.get("cleanup")
+        if (
+            isinstance(history, dict)
+            and history.get("game_id") == cleanup.game_id
+            and history.get("battle_round") == cleanup.battle_round
+            and history.get("active_player_id") == cleanup.active_player_id
+            and history.get("phase") == cleanup.phase
+        ):
+            receipts.append(body)
+    if not receipts or receipts[-1] != expected or receipts.count(expected) != 1:
         raise GameLifecycleError(
             "Primary scoring requires the pending coherency casualty to apply."
         )
@@ -931,23 +969,27 @@ def validate_pending_primary_scoring_boundary_restore_authority(
     pending_request_id = next(iter(request_ids))
     if pending_request_id is None:
         raise GameLifecycleError("Pending Primary scoring restore requires a decision request.")
-    if not pending_decision_requests:
-        raise GameLifecycleError(
-            "Pending Primary scoring boundary has no corresponding queue authority."
-        )
-    queue_head = pending_decision_requests[0]
-    if queue_head.request_id != pending_request_id:
-        raise GameLifecycleError(
-            "Pending Primary scoring boundary request does not match the queue head."
-        )
     pending_window = next(iter(windows))
     if pending_window is None:
         raise GameLifecycleError("Pending Primary scoring restore requires a pending window.")
-    _validate_pending_window_decision_authority(
-        pending_window=pending_window,
-        queue_head=queue_head,
-        event_records=event_records,
-    )
+    if pending_decision_requests:
+        queue_head = pending_decision_requests[0]
+        if queue_head.request_id != pending_request_id:
+            raise GameLifecycleError(
+                "Pending Primary scoring boundary request does not match the queue head."
+            )
+        _validate_pending_window_decision_authority(
+            pending_window=pending_window,
+            queue_head=queue_head,
+            event_records=event_records,
+        )
+    elif pending_window == PRIMARY_SCORING_PENDING_WINDOW_COHERENCY_CASUALTY:
+        # One native casualty may already be applied while the next is not enqueued.
+        _require_scoring_wait_receipt(state=state, waiting=pending_rows[0], events=event_records)
+    else:
+        raise GameLifecycleError(
+            "Pending Primary scoring boundary has no corresponding queue authority."
+        )
     _validate_pending_objective_control_events(
         state=state,
         event_records=event_records,

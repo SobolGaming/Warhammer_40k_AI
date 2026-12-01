@@ -69,7 +69,7 @@ def score_turn_end_mission_scoring_boundary(
     )
     if end_of_battle or record.timing is not ObjectiveControlTiming.TURN_END:
         return
-    _score_secondary_objective_control_boundary(state=state, record=record)
+    _score_secondary_objective_control_boundary(state=state, record=record, event_log=event_log)
 
 
 def next_pending_tactical_secondary_achievement(
@@ -103,6 +103,7 @@ def _score_secondary_objective_control_boundary(
     *,
     state: GameState,
     record: ObjectiveControlRecord,
+    event_log: EventLog | None,
 ) -> None:
     if state.mission_setup is None:
         raise GameLifecycleError("Secondary boundary scoring requires MissionSetup.")
@@ -122,6 +123,7 @@ def _score_secondary_objective_control_boundary(
                 state=state,
                 record=record,
                 card=card,
+                event_log=event_log,
             )
 
 
@@ -130,7 +132,22 @@ def score_or_record_secondary_card(
     state: GameState,
     record: ObjectiveControlRecord,
     card: SecondaryMissionCardState,
+    event_log: EventLog | None = None,
 ) -> None:
+    from warhammer40k_core.engine.turn_end_boundary import (
+        require_secondary_mission_sequence_authority,
+        require_turn_end_mission_ready,
+    )
+
+    require_turn_end_mission_ready(state=state, event_log=event_log)
+    require_secondary_mission_sequence_authority(
+        state=state,
+        record=record,
+        event_log=event_log,
+        player_id=card.player_id,
+        secondary_id=card.secondary_mission_id,
+        allow_selected=True,
+    )
     discovered = secondary_card_boundary_award(state=state, record=record, card=card)
     if discovered is None:
         return

@@ -1921,6 +1921,12 @@ Direct final-turn Secondary scoring requires the queued boundary decision to
 be consumed. For coherency, the casualty receipt must also
 show the choice applied. The consumed final boundary then waits in
 `battle_end_deferred`, and ordinary Primary settles before final scoring.
+Native phase-end and turn-end non-mission rules must finish before mission
+Actions, scoring, or Fight advancement. A coherency receipt only settles its
+own removal. The current board may still require another choice before the
+native queue has offered it. Replay may retain this interval when the journal
+proves the last applied receipt at the same turn boundary. A native mission menu
+owns the exact Secondary card it offers until that participant is resolved.
 
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission

@@ -301,6 +301,9 @@ def _validate_boundary(
         or turn_end_record.timing is not ObjectiveControlTiming.TURN_END
     ):
         raise GameLifecycleError("Primary Action turn-end objective record drifted.")
+    from warhammer40k_core.engine.turn_end_boundary import require_turn_end_mission_ready
+
+    require_turn_end_mission_ready(state=state, event_log=decisions.event_log)
 
 
 def _active_player_id(state: GameState) -> str:

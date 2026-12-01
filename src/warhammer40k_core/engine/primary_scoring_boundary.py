@@ -4,7 +4,10 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.event_log import EventLog
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
-from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
+from warhammer40k_core.engine.objective_control import (
+    ObjectiveControlRecord,
+    ObjectiveControlTiming,
+)
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_scoring_action_conditions import (
     pending_primary_scoring_action_ids,
@@ -145,11 +148,6 @@ def score_primary_player_boundary(
     if (boundary_kind, scoring_player_id) not in required_boundaries:
         raise GameLifecycleError("Primary scoring player has no rule at this boundary.")
 
-    if not end_of_battle and pending_primary_scoring_action_ids(
-        state=state, policy=policies.policy_for_player(scoring_player_id), record=record
-    ):
-        return
-
     if end_of_battle:
         required_ordinary_players = {
             player_id
@@ -167,7 +165,16 @@ def score_primary_player_boundary(
             raise GameLifecycleError(
                 "End-of-battle Primary scoring requires ordinary Primary settlement."
             )
+    if record.timing is ObjectiveControlTiming.TURN_END:
+        from warhammer40k_core.engine.turn_end_boundary import require_turn_end_mission_ready
+
+        require_turn_end_mission_ready(state=state, event_log=event_log)
+    if end_of_battle:
         require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
+    elif pending_primary_scoring_action_ids(
+        state=state, policy=policies.policy_for_player(scoring_player_id), record=record
+    ):
+        return
 
     scoring_commit_checkpoint = bound_primary_scoring_commit_checkpoint(
         state=state,

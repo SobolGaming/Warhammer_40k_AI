@@ -29,17 +29,29 @@ from tests.setup_completion_helpers import (
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section07_fixtures import boundary_state
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
-from warhammer40k_core.core.missions import ObjectiveMarkerRole
+from warhammer40k_core.core.missions import ObjectiveMarkerDefinition, ObjectiveMarkerRole
 from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatus
 from warhammer40k_core.engine.coherency_cleanup_decisions import (
     SELECT_COHERENCY_CASUALTY_DECISION_TYPE,
     apply_coherency_result,
+    next_coherency_request,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.game_state import GameState, SecondaryMissionMode
+from warhammer40k_core.engine.game_state import (
+    GameState,
+    SecondaryMissionChoice,
+    SecondaryMissionMode,
+)
 from warhammer40k_core.engine.lifecycle import GameLifecycle, GameLifecyclePayload
-from warhammer40k_core.engine.mission_decisions import request_mission_action_start
+from warhammer40k_core.engine.list_validation import UnitMusterSelection
+from warhammer40k_core.engine.mission_decisions import (
+    DECLINE_MISSION_ACTION_START_OPTION_ID,
+    apply_mission_decision,
+    request_mission_action_opportunity,
+    request_mission_action_start,
+)
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_turn_end_sequencing import (
     mission_turn_end_candidates,
@@ -51,6 +63,7 @@ from warhammer40k_core.engine.objective_control import (
     ObjectiveControlTiming,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.phases.shooting import ShootingPhaseState
 from warhammer40k_core.engine.primary_mission_action_interruptions import (
     interrupt_mission_actions_for_battle_shock,
 )
@@ -552,6 +565,11 @@ def test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload(
 
 
 @pytest.mark.parametrize(
+    ("battle_round", "decline_action"),
+    [(2, False), (5, False), (5, True)],
+    ids=["earlier", "final", "final-declined"],
+)
+@pytest.mark.parametrize(
     ("attacker_disposition", "action_id", "end_award"),
     [
         pytest.param("take-and-hold", "secure-asset", ("player-a", 5), id="secure-asset"),
@@ -563,10 +581,19 @@ def test_secondary_preserves_native_coherency_wait_authority(
     attacker_disposition: str,
     action_id: str,
     end_award: tuple[str, int],
+    battle_round: int,
+    decline_action: bool,
 ) -> None:
     registry = RuntimeModifierRegistry.empty()
     setup = _round_checkpoint_lifecycle(
-        monkeypatch, 5, True, attacker_disposition, action_id, registry, with_fight_casualty=True
+        monkeypatch,
+        battle_round,
+        True,
+        attacker_disposition,
+        action_id,
+        registry,
+        with_fight_casualty=True,
+        decline_action=decline_action,
     )
     assert GameLifecycle.from_payload(setup.to_payload()).to_payload() == setup.to_payload()
     request = setup.advance_until_decision_or_terminal().decision_request
@@ -576,6 +603,7 @@ def test_secondary_preserves_native_coherency_wait_authority(
     live_wait = setup.to_payload()
     replay_schema = _checkpoint_replay_validator()
     _assert_checkpoint_replay_contract(setup, live_wait, replay_schema)
+    final_round = battle_round == 5
 
     def run(*, reload_each_stage: bool) -> GameLifecycle:
         game = GameLifecycle.from_payload(deepcopy(live_wait))
@@ -583,11 +611,6 @@ def test_secondary_preserves_native_coherency_wait_authority(
         assert state is not None
         assert game.to_payload() == live_wait
         assert game.pending_decision_request() == request
-        assert all(
-            row.status is PrimaryScoringBoundaryStatus.PENDING
-            and row.pending_decision_request_id == request.request_id
-            for row in state.primary_scoring_boundary_lifecycles
-        )
         record = next(
             row
             for row in state.objective_control_records
@@ -595,63 +618,92 @@ def test_secondary_preserves_native_coherency_wait_authority(
         )
 
         def refuse_early_battle_end() -> None:
-            before = game.to_payload()
-            with pytest.raises(GameLifecycleError, match="requires ordinary Primary settlement"):
-                _score_checkpoint_primary(game, record, registry, end_of_battle=True)
-            assert game.to_payload() == before
-            assert not _checkpoint_end_awards(game)
+            if final_round:
+                before = game.to_payload()
+                with pytest.raises(
+                    GameLifecycleError, match="requires ordinary Primary settlement"
+                ):
+                    _score_checkpoint_primary(game, record, registry, end_of_battle=True)
+                assert game.to_payload() == before
+                assert not _checkpoint_end_awards(game)
 
-        refuse_early_battle_end()
-        with pytest.raises(GameLifecycleError, match="pending boundary decision to resolve"):
-            _score_checkpoint_secondary(game, registry)
-        assert game.to_payload() == live_wait
+        def require_no_mission_mutation(reason: str) -> None:
+            _assert_turn_end_calls_blocked(game, record, registry, reason)
+            refuse_early_battle_end()
 
-        decisions = game.decision_controller
-        casualty = state.army_definitions[0].units[0].own_model_ids()[-1]
-        decision = decisions.submit_result(
-            DecisionResult.for_request(
-                result_id="final-fight-coherency-casualty",
-                request=request,
-                selected_option_id=casualty,
+        def checkpoint() -> None:
+            nonlocal game, state
+            if reload_each_stage:
+                saved = game.to_payload()
+                if final_round:
+                    _assert_checkpoint_replay_contract(game, saved, replay_schema)
+                game = GameLifecycle.from_payload(deepcopy(saved))
+                assert game.to_payload() == saved
+                state = game.state
+                assert state is not None
+
+        def apply_choice(wanted: DecisionRequest, option_id: str) -> None:
+            assert state is not None
+            decisions = game.decision_controller
+            decision = decisions.submit_result(
+                DecisionResult.for_request(
+                    result_id=f"coherency-{option_id}",
+                    request=wanted,
+                    selected_option_id=option_id,
+                )
             )
-        )
-        with pytest.raises(GameLifecycleError, match="pending coherency casualty to apply"):
-            _score_checkpoint_secondary(game, registry)
-        apply_coherency_result(state=state, decisions=decisions, record=decision)
-        assert not decisions.queue.pending_requests
-        assert state.mission_action_states[0].status is MissionActionStatus.STARTED
-        refuse_early_battle_end()
+            require_no_mission_mutation("pending coherency casualty to apply")
+            apply_coherency_result(state=state, decisions=decisions, record=decision)
+            assert not decisions.queue.pending_requests
+
+        require_no_mission_mutation("pending boundary decision to resolve")
+        apply_choice(request, request.options[0].option_id)
+        next_request = next_coherency_request(state=state)
+        assert next_request is not None
+        assert next_request != request
+        require_no_mission_mutation("coherency cleanup to finish")
+        checkpoint()
+        continued = game.advance_until_decision_or_terminal().decision_request
+        assert continued == next_request
+        require_no_mission_mutation("pending boundary decision to resolve")
+        checkpoint()
+        assert state is not None
+        last_model = state.army_definitions[0].units[0].own_model_ids()[-1]
+        apply_choice(next_request, last_model)
+        assert next_coherency_request(state=state) is None
+        assert bool(state.mission_action_states) is not decline_action
+        checkpoint()
         secondary = _score_checkpoint_secondary(game, registry)
-        assert {row.status for row in state.primary_scoring_boundary_lifecycles} == {
-            PrimaryScoringBoundaryStatus.ACTION_DEFERRED,
-            PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
-        }
+        expected_status = (
+            PrimaryScoringBoundaryStatus.RESOLVED
+            if decline_action
+            else PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+        )
+        expected_statuses = {expected_status}
+        if final_round:
+            expected_statuses.add(PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED)
+        assert {
+            row.status for row in state.primary_scoring_boundary_lifecycles
+        } == expected_statuses
         assert all(
             row.pending_decision_request_id is None
             for row in state.primary_scoring_boundary_lifecycles
         )
-
-        def check_checkpoint() -> None:
-            nonlocal game
-            before = game.to_payload()
-            assert _score_checkpoint_secondary(game, registry) == secondary
-            assert game.to_payload() == before
-            if reload_each_stage:
-                _assert_checkpoint_replay_contract(game, before, replay_schema)
-                game = GameLifecycle.from_payload(deepcopy(before))
-                assert game.to_payload() == before
-
-        refuse_early_battle_end()
-        check_checkpoint()
-        _complete_checkpoint_action(game, record, registry)
-        refuse_early_battle_end()
-        check_checkpoint()
+        checkpoint()
+        if not decline_action:
+            _complete_checkpoint_action(game, record, registry)
+            refuse_early_battle_end()
+            checkpoint()
         _score_checkpoint_primary(game, record, registry, end_of_battle=False)
         assert not _checkpoint_end_awards(game)
-        check_checkpoint()
-        _score_checkpoint_primary(game, record, registry, end_of_battle=True)
-        assert _checkpoint_end_awards(game) == (end_award,)
-        check_checkpoint()
+        checkpoint()
+        if final_round:
+            _score_checkpoint_primary(game, record, registry, end_of_battle=True)
+            assert _checkpoint_end_awards(game) == (end_award,)
+            checkpoint()
+        before_retry = game.to_payload()
+        assert _score_checkpoint_secondary(game, registry) == secondary
+        assert game.to_payload() == before_retry
         return game
 
     resumed = run(reload_each_stage=True)
@@ -660,7 +712,7 @@ def test_secondary_preserves_native_coherency_wait_authority(
     assert resumed.state is not None
     ledger = resumed.state.victory_point_ledger_for_player("player-b")
     assert [tx.amount for tx in ledger.transactions if tx.source_id == "display-of-might"] == [2]
-    if action_id == "maintain-control":
+    if final_round and action_id == "maintain-control":
         state = resumed.state
         assert state.mission_setup is not None
         policies = mission_scoring_policies_from_setup(state.mission_setup)
@@ -677,7 +729,7 @@ def test_secondary_preserves_native_coherency_wait_authority(
         (final,) = tuple(tx for tx in primary if tx.scoring_timing == "end_of_battle")
         ordinary = tuple(tx for tx in primary if tx.scoring_timing == "turn_end")
         assert all(tx.battle_round == 5 for tx in ordinary)
-        assert sum(tx.amount for tx in ordinary) == 11
+        assert sum(tx.amount for tx in ordinary) == (10 if decline_action else 11)
         assert {tx.transaction_id for tx in ordinary} == (
             {tx.transaction_id for tx in primary} - buckets.end_of_battle_transaction_ids
         )
@@ -685,6 +737,79 @@ def test_secondary_preserves_native_coherency_wait_authority(
         assert final.amount == 10
         assert isinstance(final.metadata, dict)
         assert final.metadata["scoring_rule_id"] == "vital-link-opponent-home-end-battle"
+
+
+def _assert_turn_end_calls_blocked(
+    game: GameLifecycle,
+    record: ObjectiveControlRecord,
+    registry: RuntimeModifierRegistry,
+    reason: str,
+) -> None:
+    state = game.state
+    assert state is not None
+    saved = game.to_payload()
+    operations = (
+        partial(_score_checkpoint_secondary, game, registry),
+        partial(_complete_checkpoint_action, game, record, registry),
+        partial(_score_checkpoint_primary, game, record, registry, end_of_battle=False),
+        partial(
+            request_mission_turn_end_rules,
+            state=state,
+            decisions=game.decision_controller,
+            runtime_modifier_registry=registry,
+        ),
+        partial(state.advance_to_next_battle_phase, decisions=game.decision_controller),
+    )
+    for operation in operations:
+        with pytest.raises(GameLifecycleError, match=reason):
+            operation()
+        assert game.to_payload() == saved
+
+
+@pytest.mark.parametrize(
+    ("attacker_disposition", "action_id"),
+    [("take-and-hold", "secure-asset"), ("purge-the-foe", "maintain-control")],
+    ids=["secure-asset", "vital-link"],
+)
+def test_fixed_secondary_keeps_native_menu_ownership(
+    monkeypatch: pytest.MonkeyPatch, attacker_disposition: str, action_id: str
+) -> None:
+    registry = RuntimeModifierRegistry.empty()
+    game = _round_checkpoint_lifecycle(
+        monkeypatch, 4, True, attacker_disposition, action_id, registry, fixed_engage=True
+    )
+    request = game.advance_until_decision_or_terminal().decision_request
+    assert request is not None
+    assert request.decision_type == "resolve_sequencing_order"
+    option = next(
+        option for option in request.options if "engage-on-all-fronts" in option.option_id
+    )
+    assert any("primary-action:" in item.option_id for item in request.options)
+    saved = game.to_payload()
+    restored = GameLifecycle.from_payload(deepcopy(saved))
+    assert restored.to_payload() == saved
+    state = restored.state
+    assert state is not None
+    with pytest.raises(GameLifecycleError, match="owned by its active mission sequence"):
+        state.score_secondary_mission_from_state(
+            player_id="player-b",
+            secondary_mission_id="engage-on-all-fronts",
+            mode=SecondaryMissionCardMode.FIXED,
+            phase=BattlePhase.FIGHT,
+            event_log=restored.decision_controller.event_log,
+            runtime_modifier_registry=registry,
+        )
+    assert restored.to_payload() == saved
+    result = DecisionResult.for_request(
+        result_id="round-four-native-fixed-secondary",
+        request=request,
+        selected_option_id=option.option_id,
+    )
+    assert restored.submit_decision(result) == game.submit_decision(result)
+    assert restored.to_payload() == game.to_payload()
+    assert GameLifecycle.from_payload(restored.to_payload()).to_payload() == restored.to_payload()
+    awards = state.victory_point_ledger_for_player("player-b").transactions
+    assert [tx.amount for tx in awards if tx.source_id == "engage-on-all-fronts"] == [2]
 
 
 def _round_checkpoint_lifecycle(
@@ -696,11 +821,18 @@ def _round_checkpoint_lifecycle(
     registry: RuntimeModifierRegistry,
     *,
     with_fight_casualty: bool = False,
+    decline_action: bool = False,
+    fixed_engage: bool = False,
 ) -> GameLifecycle:
-    player_b_units = (
+    player_b_units: tuple[UnitMusterSelection, ...] = (
         default_unit_selection("intercessor-unit-3"),
         default_unit_selection("intercessor-unit-4"),
     )
+    if fixed_engage:
+        player_b_units += (
+            default_unit_selection("intercessor-unit-5"),
+            default_unit_selection("intercessor-unit-6"),
+        )
     with monkeypatch.context() as fixture:
         fixture.setattr(
             action_fixtures,
@@ -743,9 +875,18 @@ def _round_checkpoint_lifecycle(
         if marker.objective_role is ObjectiveMarkerRole.DEFENDER_HOME
     )
     army_a, army_b = state.army_definitions
-    for unit, marker in zip(
-        (army_a.units[0], *army_b.units), (b_home, central, a_home), strict=True
-    ):
+    positions: tuple[ObjectiveMarkerDefinition, ...] = (b_home, central, a_home)
+    if fixed_engage:
+        width, depth = board.battlefield_width_inches, board.battlefield_depth_inches
+        positions = (
+            b_home,
+            central,
+            *(
+                replace(central, x_inches=width * x, y_inches=depth * y)
+                for x, y in ((0.2, 0.2), (0.8, 0.2), (0.2, 0.8))
+            ),
+        )
+    for unit, marker in zip((army_a.units[0], *army_b.units), positions, strict=True):
         offsets = ((0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (0.0, 1.0), (1.0, 1.0))
         if with_fight_casualty and unit == army_a.units[0]:
             offsets = ((-4.0, 0.0), (-2.0, 0.0), (0.0, 0.0), (2.0, 0.0), (4.0, 0.0))
@@ -755,42 +896,81 @@ def _round_checkpoint_lifecycle(
             )
         )
     state.battlefield_state = board
-    state.record_secondary_mission_card_state(
-        SecondaryMissionCardState.active_tactical(
-            player_id="player-b",
-            secondary_mission_id="display-of-might",
-            battle_round=battle_round,
-            source_result_id="final-scoring-display-of-might-fixture",
+    if fixed_engage:
+        state.secondary_mission_choices = [
+            choice for choice in state.secondary_mission_choices if choice.player_id != "player-b"
+        ]
+        state.record_secondary_mission_choice(
+            SecondaryMissionChoice(
+                player_id="player-b",
+                mode=SecondaryMissionMode.FIXED,
+                fixed_mission_ids=("assassination", "engage-on-all-fronts"),
+            )
         )
-    )
+    else:
+        state.record_secondary_mission_card_state(
+            SecondaryMissionCardState.active_tactical(
+                player_id="player-b",
+                secondary_mission_id="display-of-might",
+                battle_round=battle_round,
+                source_result_id="final-scoring-display-of-might-fixture",
+            )
+        )
     decisions = DecisionController()
     if with_fight_casualty:
         record_current_battlefield_placements_for_fixture(state, decisions=decisions)
     record_primary_turn_start_evidence_for_fixture(state, decisions=decisions)
     game = GameLifecycle(state=state, decision_controller=decisions)
-    status = request_mission_action_start(
-        state=state,
-        decisions=decisions,
-        player_id="player-b",
-        mission_action_id=action_id,
-        runtime_modifier_registry=registry,
-    )
+    if decline_action:
+        state.replace_shooting_phase_state(
+            ShootingPhaseState(battle_round=battle_round, active_player_id="player-b")
+        )
+        status = request_mission_action_opportunity(
+            state=state,
+            decisions=decisions,
+            player_id="player-b",
+            runtime_modifier_registry=registry,
+        )
+        assert status is not None
+    else:
+        status = request_mission_action_start(
+            state=state,
+            decisions=decisions,
+            player_id="player-b",
+            mission_action_id=action_id,
+            runtime_modifier_registry=registry,
+        )
     request = status.decision_request
     assert request is not None
     option = next(
         option
         for option in request.options
-        if isinstance(option.payload, dict)
-        and option.payload.get("unit_instance_id") == army_b.units[0].unit_instance_id
-        and option.payload.get("target_id") == central.objective_marker_id
-    )
-    game.submit_decision(
-        DecisionResult.for_request(
-            result_id="final-checkpoint-action",
-            request=request,
-            selected_option_id=option.option_id,
+        if (
+            option.option_id == DECLINE_MISSION_ACTION_START_OPTION_ID
+            if decline_action
+            else isinstance(option.payload, dict)
+            and option.payload.get("unit_instance_id") == army_b.units[0].unit_instance_id
+            and option.payload.get("target_id") == central.objective_marker_id
         )
     )
+    result = DecisionResult.for_request(
+        result_id="checkpoint-action-choice", request=request, selected_option_id=option.option_id
+    )
+    if decline_action:
+        accepted = decisions.submit_result(result)
+        apply_mission_decision(
+            state=state,
+            request=accepted.request,
+            result=result,
+            decisions=decisions,
+            runtime_modifier_registry=registry,
+        )
+        assert state.shooting_phase_state is not None
+        assert state.shooting_phase_state.mission_action_opportunity_declined
+        assert not state.mission_action_states
+        state.replace_shooting_phase_state(None)
+    else:
+        game.submit_decision(result)
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
     if with_fight_casualty:
         enemy = army_a.units[0]
@@ -802,8 +982,9 @@ def _round_checkpoint_lifecycle(
             application_id="final-turn-coherency-bridge",
             destroying_player_id="player-b",
         )
+    if with_fight_casualty or fixed_engage:
         seed_completed_fight_phase(state)
-    if battle_round == 5 and last_player:
+    if (battle_round == 5 and last_player) or with_fight_casualty or fixed_engage:
         config = phase11c_config(game_id=state.game_id, player_b_units=player_b_units)
         requests = tuple(
             replace(

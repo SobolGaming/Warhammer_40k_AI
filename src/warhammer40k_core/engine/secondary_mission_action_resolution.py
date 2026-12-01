@@ -54,6 +54,9 @@ def resolve_secondary_mission_action_at_turn_end(
         or turn_end_record not in state.objective_control_records
     ):
         raise GameLifecycleError("Secondary Action completion requires its retained turn boundary.")
+    from warhammer40k_core.engine.turn_end_boundary import require_turn_end_mission_ready
+
+    require_turn_end_mission_ready(state=state, event_log=decisions.event_log)
     pending = tuple(
         a for a in pending_secondary_mission_actions_at_turn_end(state) if a.action_id == action_id
     )

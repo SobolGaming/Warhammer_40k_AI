@@ -66,6 +66,10 @@ from warhammer40k_core.engine.timing_rule_candidates import (
     resolve_timing_rule_candidates,
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.turn_end_boundary import (
+    require_turn_end_mission_ready,
+    secondary_scoring_participant_id,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.core_sequencing_2026_09 import (
     END_TURN_MISSION_ORDER_SOURCE_ID,
 )
@@ -112,6 +116,7 @@ def request_mission_turn_end_rules(
     decisions: DecisionController,
     runtime_modifier_registry: RuntimeModifierRegistry,
 ) -> LifecycleStatus | None:
+    require_turn_end_mission_ready(state=state, event_log=decisions.event_log)
     outcome = resolve_timing_rule_candidates(
         decisions=decisions,
         context=mission_turn_end_context(state),
@@ -320,7 +325,9 @@ def mission_turn_end_candidates(
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(
-                    participant_id=f"secondary-scoring:{card.player_id}:{card.secondary_mission_id}:{record.record_id}",
+                    participant_id=secondary_scoring_participant_id(
+                        card.player_id, card.secondary_mission_id, record.record_id
+                    ),
                     player_id=card.player_id,
                     source_rule_id=source_ids[0],
                     requirement=(
@@ -379,7 +386,9 @@ def _resolve_secondary(
     record: ObjectiveControlRecord,
     card: SecondaryMissionCardState,
 ) -> LifecycleStatus | None:
-    score_or_record_secondary_card(state=state, record=record, card=card)
+    score_or_record_secondary_card(
+        state=state, record=record, card=card, event_log=decisions.event_log
+    )
     if card.mode is SecondaryMissionCardMode.FIXED:
         return None
     contexts = tuple(
