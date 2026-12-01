@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:90574819b3b90a5158604c3f4c012abb8292a00b0586b72f571212e2cf3bb6d9",
-  "fingerprint": "90574819b3b90a5158604c3f4c012abb8292a00b0586b72f571212e2cf3bb6d9",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:dc387d78ffd94a7f908e39aea28925a91001f253fcf35537916ce7daa431017b",
+  "fingerprint": "dc387d78ffd94a7f908e39aea28925a91001f253fcf35537916ce7daa431017b",
   "resource_count": 3345,
   "resources": [
     {
@@ -11222,7 +11222,7 @@
     {
       "byte_length": 17707,
       "path": "warhammer40k_core/engine/mission_scoring_transaction.py",
-      "sha256": "9244a0dbe9f4b31278f1544f419df40aa6472793ad02c42cad9dba754497923a"
+      "sha256": "3230ec8e875ca56c6cfb652ff54e3066a2de7013e14f22f86135185e8fe9079a"
     },
     {
       "byte_length": 57191,

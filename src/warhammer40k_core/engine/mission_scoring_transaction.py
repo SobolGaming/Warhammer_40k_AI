@@ -358,7 +358,6 @@ def _validate_secondary_primary_closure(
         return
     evidenced_players = {evidence.scoring_player_id for evidence in ordinary_evidence}
     if evidenced_players != required_players:
-        validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
         deferred_players = {
             row.scoring_player_id
             for row in state.primary_scoring_boundary_lifecycles
@@ -370,6 +369,7 @@ def _validate_secondary_primary_closure(
             raise GameLifecycleError(
                 "State-backed secondary scoring found a Secondary award without Primary evidence."
             )
+        validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
     evidence_ids = {evidence.evidence_id for evidence in ordinary_evidence}
     resolved = tuple(
         row
