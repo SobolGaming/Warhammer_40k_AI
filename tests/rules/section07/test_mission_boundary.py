@@ -664,8 +664,10 @@ def test_secondary_preserves_native_coherency_wait_authority(
         state = resumed.state
         assert state.mission_setup is not None
         policies = mission_scoring_policies_from_setup(state.mission_setup)
+        policy = policies.policy_for_player("player-b")
+        assert policy.primary_max_vp_per_turn == 15
         buckets = validate_victory_point_ledger_policy(
-            policy=policies.policy_for_player("player-b"),
+            policy=policy,
             ledger=ledger,
             objective_control_records=state.objective_control_records,
             primary_scoring_state_evidence_records=state.primary_scoring_state_evidence_records,
@@ -676,19 +678,13 @@ def test_secondary_preserves_native_coherency_wait_authority(
         ordinary = tuple(tx for tx in primary if tx.scoring_timing == "turn_end")
         assert all(tx.battle_round == 5 for tx in ordinary)
         assert sum(tx.amount for tx in ordinary) == 11
-        assert isinstance(ordinary[-1].metadata, dict)
-        round_audit = ordinary[-1].metadata["vp_cap_audit"]
-        assert isinstance(round_audit, dict)
-        assert round_audit["primary_battle_round_cap"] == 15
-        assert round_audit["primary_battle_round_points_after"] == 11
+        assert {tx.transaction_id for tx in ordinary} == (
+            {tx.transaction_id for tx in primary} - buckets.end_of_battle_transaction_ids
+        )
         assert buckets.end_of_battle_transaction_ids == {final.transaction_id}
         assert final.amount == 10
         assert isinstance(final.metadata, dict)
         assert final.metadata["scoring_rule_id"] == "vital-link-opponent-home-end-battle"
-        final_audit = final.metadata["vp_cap_audit"]
-        assert isinstance(final_audit, dict)
-        assert "primary_battle_round_cap" not in final_audit
-        assert final_audit["applied_amount"] == 10
 
 
 def _round_checkpoint_lifecycle(

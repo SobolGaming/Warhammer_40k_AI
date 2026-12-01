@@ -12,9 +12,9 @@
       },
       "after": {
         "mode": "100644",
-        "blob_sha1": "be124ac272408a3b09c623dcb3373fff2bc8c583",
-        "sha256": "a1f030cb0549dc66b2000f2678be90ff0d408a94b5f12bbbd6b904c985810eeb",
-        "bytes": 43755
+        "blob_sha1": "27234abd952237e95f91404344705dab7a303dd9",
+        "sha256": "f98a77d8f56118dbb94396ac677dd48438f80987273a2763441ac9b3599d8bc9",
+        "bytes": 43489
       }
     },
     "tests/rules/section07/test_mission_order.py": {
