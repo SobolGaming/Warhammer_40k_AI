@@ -55,6 +55,12 @@ RELENTLESS_RAGE_OWNER = "tests/factions/world_eaters/unit/test_relentless_rage.p
 RELENTLESS_RAGE_FIXTURE = "tests/factions/world_eaters/berzerkers_v995_fixtures.py"
 RELENTLESS_RAGE_FIXTURE_SHA256 = "fa657e4495a64b4171c42603b24bf63e6c32da08fd2da15aeda24986f9abf9e8"
 
+GOADED_TO_FURY_BASE = "f8ab43f3d54bc711eb4221ec15638b675a15e907"
+GOADED_TO_FURY_RECEIPT = "data/source_audits/ci64_provenance_v1/goaded-to-fury-v1.json"
+GOADED_TO_FURY_RECEIPT_SHA256 = "9c2cc28e88722d8881ba9c28baf76a86c21e77e7e3bbc0c34a03a0653573710d"
+GOADED_TO_FURY_OWNER = "tests/factions/world_eaters/unit/test_goaded_to_fury.py"
+
+
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
 )
@@ -138,6 +144,24 @@ class FightStartAdmission:
     test_preimages: dict[str, dict[str, object]]
 
 
+def goaded_to_fury_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_goaded_to_fury_admission)
+
+
+def _validate_goaded_to_fury_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=GOADED_TO_FURY_RECEIPT,
+        receipt_digest=GOADED_TO_FURY_RECEIPT_SHA256,
+        name="Goaded to Fury",
+        schema="finite-goaded-to-fury-v1",
+        base=GOADED_TO_FURY_BASE,
+        owner=GOADED_TO_FURY_OWNER,
+    )
+
+
 def relentless_rage_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -157,6 +181,7 @@ def _validate_relentless_rage_admission(root: Path) -> FightStartAdmission | Non
         schema="finite-relentless-rage-v1",
         base=RELENTLESS_RAGE_BASE,
         owner=RELENTLESS_RAGE_OWNER,
+        successor=goaded_to_fury_admission(root),
     )
     if admission is not None:
         _checked_bytes(root, RELENTLESS_RAGE_FIXTURE, RELENTLESS_RAGE_FIXTURE_SHA256)
@@ -341,6 +366,7 @@ def _load_admission(
         SCORN_BASE,
         VESSELS_ENHANCEMENTS_BASE,
         RELENTLESS_RAGE_BASE,
+        GOADED_TO_FURY_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}

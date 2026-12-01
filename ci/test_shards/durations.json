@@ -649,6 +649,13 @@
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py::test_rage_fuelled_invigoration_moves_beyond_three_inches[consolidate]": 3.439,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py::test_rage_fuelled_invigoration_moves_beyond_three_inches[pile_in]": 1.429,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py::test_unbridled_bloodlust_charge_finishes_witnessed_move": 0.833,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_goaded_to_fury_uses_targeting_even_without_damage_and_replays[brazen]": 54.58,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_goaded_to_fury_uses_targeting_even_without_damage_and_replays[original]": 5.58,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury[daemon-without-vehicle]": 5.478,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury[engaged]": 5.517,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury[no-cp]": 5.433,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury[titanic-daemon-vehicle]": 5.403,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py::test_unqualified_shooting_target_cannot_pay_for_goaded_to_fury[vehicle-without-daemon]": 5.511,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py::test_attached_leader_kill_credits_bodyguard_icon_once_and_spends[False]": 9.023,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py::test_attached_leader_kill_credits_bodyguard_icon_once_and_spends[True]": 4.579,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py::test_icon_credit_preserves_casualty_order_after_bodyguard_destruction[False]": 5.839,
@@ -7019,18 +7026,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 766.525,
-      "10": 766.525,
-      "11": 766.525,
-      "12": 766.525,
-      "2": 766.525,
+      "1": 768.513,
+      "10": 768.514,
+      "11": 768.513,
+      "12": 768.513,
+      "2": 768.515,
       "3": 981.806,
-      "4": 766.525,
-      "5": 766.525,
-      "6": 766.525,
-      "7": 766.525,
-      "8": 766.525,
-      "9": 766.526
+      "4": 768.513,
+      "5": 768.514,
+      "6": 768.515,
+      "7": 768.514,
+      "8": 768.515,
+      "9": 768.513
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -7039,18 +7046,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 3066.1,
-      "10": 3066.1,
-      "11": 3066.1,
-      "12": 3066.1,
-      "2": 3066.101,
+      "1": 3074.052,
+      "10": 3074.057,
+      "11": 3074.052,
+      "12": 3074.053,
+      "2": 3074.061,
       "3": 2577.679,
-      "4": 3066.101,
-      "5": 3066.1,
-      "6": 3066.1,
-      "7": 3066.1,
-      "8": 3066.101,
-      "9": 3066.104
+      "4": 3074.052,
+      "5": 3074.054,
+      "6": 3074.06,
+      "7": 3074.056,
+      "8": 3074.06,
+      "9": 3074.052
     }
   },
   "files": {
@@ -7103,6 +7110,7 @@
     "tests/factions/tyranids/unit/test_tyranids_army_rule.py": 42.072,
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": 402.36,
     "tests/factions/world_eaters/unit/test_blessings_gameplay.py": 41.78,
+    "tests/factions/world_eaters/unit/test_goaded_to_fury.py": 87.502,
     "tests/factions/world_eaters/unit/test_icon_gameplay.py": 26.146,
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py": 3.658,
     "tests/factions/world_eaters/unit/test_relentless_rage.py": 139.988,
@@ -7631,24 +7639,25 @@
       "junit_sha256": [
         "b623e81b7a17ff5771697074687b52fb708ef3a69d00908a9344cb55a84b4b75",
         "7248f60dd069c9509ea501ed46ee446cb11483178eb34f4ffea0f815e2d54396",
-        "d9e098476ea41583320dd74650db92e252f48fd1caaee432ba0684389af262b7"
+        "d9e098476ea41583320dd74650db92e252f48fd1caaee432ba0684389af262b7",
+        "94136b414228bc9b2afb4916c5dd2fd759e05b2782181c832bd230db6c568cbc"
       ],
-      "source": "Retained dispatch weights from 30680ff56752a021f8d53131200a1caa33aa9141 plus three Relentless Rage Fight regressions measured in an admitted focused Windows CPython 3.14.5 JUnit run. These weights qualify dispatch only.",
-      "test_cases": 7016,
-      "test_files": 476
+      "source": "Retained dispatch weights from f8ab43f3d54bc711eb4221ec15638b675a15e907 plus seven Goaded to Fury regressions measured in an admitted focused Windows CPython 3.14.5 JUnit run. These weights qualify dispatch only.",
+      "test_cases": 7023,
+      "test_files": 477
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 3066.1,
+      "duration_seconds": 2616.111,
       "shard_id": 1,
-      "test_file_count": 49
+      "test_file_count": 50
     },
     {
-      "duration_seconds": 3066.101,
+      "duration_seconds": 3074.061,
       "shard_id": 2,
-      "test_file_count": 29
+      "test_file_count": 30
     },
     {
       "duration_seconds": 2577.679,
@@ -7656,49 +7665,49 @@
       "test_file_count": 1
     },
     {
-      "duration_seconds": 3066.101,
+      "duration_seconds": 3074.052,
       "shard_id": 4,
-      "test_file_count": 47
+      "test_file_count": 50
     },
     {
-      "duration_seconds": 2608.159,
+      "duration_seconds": 3074.054,
       "shard_id": 5,
-      "test_file_count": 49
-    },
-    {
-      "duration_seconds": 3066.1,
-      "shard_id": 6,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 3066.1,
+      "duration_seconds": 3074.06,
+      "shard_id": 6,
+      "test_file_count": 48
+    },
+    {
+      "duration_seconds": 3074.056,
       "shard_id": 7,
       "test_file_count": 48
     },
     {
-      "duration_seconds": 3066.101,
+      "duration_seconds": 3074.06,
       "shard_id": 8,
-      "test_file_count": 49
+      "test_file_count": 47
     },
     {
-      "duration_seconds": 3066.104,
+      "duration_seconds": 3074.052,
       "shard_id": 9,
-      "test_file_count": 50
+      "test_file_count": 52
     },
     {
-      "duration_seconds": 3066.1,
+      "duration_seconds": 3074.057,
       "shard_id": 10,
-      "test_file_count": 99
+      "test_file_count": 95
     },
     {
-      "duration_seconds": 3066.1,
+      "duration_seconds": 3074.052,
       "shard_id": 11,
       "test_file_count": 49
     },
     {
-      "duration_seconds": 3066.1,
+      "duration_seconds": 3074.053,
       "shard_id": 12,
-      "test_file_count": 50
+      "test_file_count": 51
     }
   ],
   "step5g_partitions": {
@@ -7706,5 +7715,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 35846.845
+  "total_test_duration_seconds": 35934.347
 }

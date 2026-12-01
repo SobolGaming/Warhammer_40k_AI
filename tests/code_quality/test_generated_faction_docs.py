@@ -301,10 +301,10 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
         "None",
     ]
     assert stratagems["Berzerker Warband"][1] == "Frenzied Resilience"
-    assert _item_names(stratagems["Brazen Engines"]) == [
-        "Apoplectic Clarity",
+    assert stratagems["Brazen Engines"] == [
         "Goaded to Fury",
-        "Trail of Destruction",
+        "None",
+        "Apoplectic Clarity<br>Trail of Destruction",
     ]
     assert _item_names(stratagems["Butchers of Khorne"]) == [
         "A Trophy for the Throne",

@@ -206,13 +206,14 @@ def build_catalog_package(
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
         pack.BERZERKER_WARBAND_ID: (),
+        pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
         pack.VESSELS_OF_WRATH_ID: (
             pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
             pack.PUNISH_THE_CRAVEN_STRATAGEM_ID,
             pack.SCORN_THE_WITCH_STRATAGEM_ID,
         ),
     }
-    stratagems = (
+    stratagems: tuple[StratagemDefinition, ...] = (
         StratagemDefinition(
             stratagem_id=pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
             name="Aspire to Infamy",
@@ -235,6 +236,16 @@ def build_catalog_package(
             timing_tags=("any_phase",),
         ),
     )
+    if pack.BRAZEN_ENGINES_ID in detachment_ids:
+        stratagems += (
+            StratagemDefinition(
+                stratagem_id=pack.GOADED_TO_FURY_STRATAGEM_ID,
+                name="Goaded to Fury",
+                source_id=pack.GOADED_TO_FURY_SOURCE_ID,
+                command_point_cost=pack.GOADED_TO_FURY_CP,
+                timing_tags=("shooting",),
+            ),
+        )
     detachments = tuple(
         DetachmentDefinition(
             canonical_detachment_id=row.detachment_id,

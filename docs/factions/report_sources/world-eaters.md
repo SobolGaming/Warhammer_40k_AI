@@ -58,6 +58,8 @@ Stratagem in this scope. Prince datasheet coverage is tracked separately.
 
 Includes 39 named Stratagems across the current inventories. The Berzerkers v995 tests verify Punish the Craven for 1 CP when an enemy engaged with Lord Invocatus’s attached Berzerkers selects Fall Back in its Movement phase. The enemy must use Desperate Escape. The tests cover an attached enemy, the −1 hazard modifier for an already Battle-shocked unit, and the Battle-shock test after an unshocked unit completes its move. [Punish the Craven evidence](audit/berzerkers-v995.md#punish-the-craven)
 
+Goaded to Fury is supported in a separate Brazen Engines development roster with a native Forgefiend. After an enemy unit finishes shooting in its Shooting phase, the 1 CP option can target a surviving, unengaged, non-Titanic Daemon Vehicle that it targeted. The hit and casualty results do not gate the option. The effect uses the shared optional D6 Surge path. [September pack, p. 2](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=2), [40k.app indexed detachment](https://www.40k.app/factions/world-eaters/detachments/brazen-engines)
+
 Frenzied Resilience has a provisional native Fight replay. The v995 catalog withholds it pending version-matched timing and cost. [Pending Stratagem audit](audit/berzerkers-v995.md#pending-optional-stratagems)
 
 <!-- stratagems -->

@@ -621,6 +621,7 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
     from scripts.horrifying_beauty_test_admission import (
         dark_master_admission,
         disease_of_mirth_admission,
+        goaded_to_fury_admission,
         horrifying_beauty_admission,
         punish_the_craven_admission,
         relentless_rage_admission,
@@ -628,6 +629,9 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
         vessels_enhancements_admission,
     )
 
+    goaded_to_fury = goaded_to_fury_admission(root)
+    if goaded_to_fury is not None and goaded_to_fury.sources.get(name) == digest:
+        return
     relentless_rage = relentless_rage_admission(root)
     if relentless_rage is not None and relentless_rage.sources.get(name) == digest:
         return
