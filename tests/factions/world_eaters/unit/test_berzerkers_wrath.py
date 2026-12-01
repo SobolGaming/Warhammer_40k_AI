@@ -55,6 +55,7 @@ BERZERKERS = "berzerkers-a:khorne-berzerkers-2"
 INVOCATUS = "berzerkers-a:lord-invocatus"
 FORMATION = f"attached-unit:{BERZERKERS}"
 SHOOTER = "berzerkers-b:forgefiend-1"
+NEAREST_ENEMY = "berzerkers-b:chaos-rhino"
 PLAYER = "player-a"
 
 
@@ -116,14 +117,15 @@ def _checkpoint(opening: LocalGameSession, *, command_points: int) -> GameLifecy
     state.mission_setup = mission
     board = replace(state.battlefield_state, battlefield_width_inches=120.0, terrain_features=())
     fixed_positions = {
-        BERZERKERS: (41.0, 26.0),
-        INVOCATUS: (42.0, 25.0),
-        SHOOTER: (54.0, 25.0),
+        BERZERKERS: (41.0, 25.5),
+        INVOCATUS: (32.25, 26.0),
+        SHOOTER: (62.0, 11.0),
         "berzerkers-a:jakhals": (42.0, 40.0),
         "berzerkers-a:angron": (7.0, 48.0),
         "berzerkers-a:chaos-rhino": (15.0, 44.0),
         "berzerkers-b:angron": (108.0, 48.0),
-        "berzerkers-b:chaos-rhino": (102.0, 37.0),
+        # A flat facing lets each survivor's straight path attain maximum approach.
+        NEAREST_ENEMY: (58.0, 26.0),
     }
     embarked = set(state.embarked_model_ids())
     assert len(embarked) == 22
@@ -321,7 +323,7 @@ def test_berzerkers_wrath_pays_once_replaces_the_roll_and_replays(
     assert fixed["descriptor"]["source_rule_id"] == source.BLOOD_SURGE_SOURCE_ID
     assert pending_request(session).decision_type == SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE
     session = _restored(session)
-    choose(session, pending_request(session), f"surge:{FORMATION}:target:{SHOOTER}")
+    choose(session, pending_request(session), f"surge:{FORMATION}:target:{NEAREST_ENEMY}")
 
     request = pending_request(session)
     state = session.lifecycle.state
@@ -332,18 +334,53 @@ def test_berzerkers_wrath_pays_once_replaces_the_roll_and_replays(
         for unit_id in (BERZERKERS, INVOCATUS)
         for model in state.battlefield_state.unit_placement_by_id(unit_id).model_placements
     )
-    over_budget = PathWitness.for_paths(
-        tuple(
-            (
-                model.model_instance_id,
-                (model.pose, Pose.at(model.pose.position.x + 8.25, model.pose.position.y)),
+
+    def advance(distance: float) -> PathWitness:
+        return PathWitness.for_paths(
+            tuple(
+                (
+                    model.model_instance_id,
+                    (model.pose, Pose.at(model.pose.position.x + distance, model.pose.position.y)),
+                )
+                # Earlier models occupy their final poses in later path checks.
+                for model in sorted(models, key=lambda model: -model.pose.position.x)
             )
-            for model in models
         )
-    )
-    rejected = submit_surge(session, request, over_budget, result_id="wrath:over-budget")
+
+    rejected = submit_surge(session, request, advance(8.25), result_id="wrath:over-budget")
     assert rejected.status_kind is LifecycleStatusKind.INVALID
-    assert len(state.stratagem_use_records) == 1
+    assert "movement_distance_exceeded" in str(rejected.to_payload())
+    request = pending_request(session)
+    legal = advance(8)
+    applied = submit_surge(session, request, legal, result_id="wrath:at-cap")
+    if applied.status_kind is LifecycleStatusKind.INVALID:
+        assert isinstance(applied.payload, dict)
+        keys = ("coherency_result", "restriction_violations", "surge_model_endpoints")
+        pytest.fail(json.dumps({key: applied.payload.get(key) for key in keys}))
+
+    assert state.battlefield_state is not None
+    committed = {
+        model.model_instance_id: model.pose
+        for unit_id in (BERZERKERS, INVOCATUS)
+        for model in state.battlefield_state.unit_placement_by_id(unit_id).model_placements
+    }
+    assert committed == {
+        model.model_instance_id: legal.final_pose_for_model(model.model_instance_id)
+        for model in models
+    }
+    (resolved,) = (
+        event
+        for event in session.lifecycle.decision_controller.event_log.records
+        if event.event_type == "triggered_movement_resolved"
+    )
+    assert isinstance(resolved.payload, dict)
+    assert resolved.payload["unit_instance_id"] == FORMATION
+    assert resolved.payload["surge_target_unit_instance_id"] == NEAREST_ENEMY
+    assert resolved.payload["result_id"] == "wrath:at-cap"
+    assert state.stratagem_use_records == [use]
+    assert state.command_point_total(PLAYER) == 0
+    assert _surge_rolls(session) == 0
+    session = _restored(session)
 
     for branch, label in ((session, "paid"), (declined, "declined")):
         artifact = ReplayArtifact.capture(

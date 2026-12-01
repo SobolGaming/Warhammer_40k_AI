@@ -75,9 +75,9 @@
   "tests": {
     "tests/factions/world_eaters/unit/test_berzerkers_wrath.py": {
       "mode": "100644",
-      "blob_sha1": "a53992bed20bc6c73ad8742ac89b60e9893ea7c4",
-      "sha256": "c078f3bedfa1f36858d48ec70765611a810b7d993ce487ca1eda00235fa3d65f",
-      "bytes": 15477
+      "blob_sha1": "52ddbde8c00e4ff2e88330c122c3b1493304c9f5",
+      "sha256": "0300fbb80805aa20c7b840d9314be81009cd48d92f6bf411f0a7bf041c03daff",
+      "bytes": 17241
     },
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
       "mode": "100644",

@@ -62,7 +62,7 @@ GOADED_TO_FURY_OWNER = "tests/factions/world_eaters/unit/test_goaded_to_fury.py"
 
 BERZERKERS_WRATH_BASE = "94de55b09cad4e27730612e25e97efeca1f0dfdb"
 BERZERKERS_WRATH_RECEIPT = "data/source_audits/ci64_provenance_v1/berzerkers-wrath-v1.json"
-BERZERKERS_WRATH_RECEIPT_SHA256 = "e5daf5a50b60228172946dd073662e381328d817e4fc9684ea601a8a78e8272c"
+BERZERKERS_WRATH_RECEIPT_SHA256 = "2aec633619724edcfde262af4da7c064b7a01dbf12e05939b2bb8927b65c0780"
 BERZERKERS_WRATH_OWNER = "tests/factions/world_eaters/unit/test_berzerkers_wrath.py"
 
 
