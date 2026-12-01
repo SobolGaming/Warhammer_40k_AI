@@ -37513,7 +37513,9 @@
         "scripts/stage4_matched_scoring_checks.py",
         "scripts/stage4_pickup_protocol.py",
         "scripts/stage4_pickup_layout_checks.py",
-        "scripts/stage4_pickup_preflight.py"
+        "scripts/stage4_pickup_preflight.py",
+        "scripts/stage4_objective_contact.py",
+        "scripts/stage4_objective_contact_checks.py"
       ],
       "owners": [
         "*"
