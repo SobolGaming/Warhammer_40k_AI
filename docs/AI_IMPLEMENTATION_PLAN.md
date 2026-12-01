@@ -2234,14 +2234,14 @@ October intake and its historical receipts under their original authority.
 The successor retains the A2 Hold/Screen choice, two original seeds, two
 opponent policies, A3 Movement horizon, eight disjoint matchup families
 and the frozen actor-visible challenger versus both constant policies.
-The population is authored pickup boards. A future result applies to
-that population and local horizon.
+The population is authored pickup boards. The results apply to that
+population and local horizon.
 
-The source registry, pinned author brief and outcome-free intake verifier
-provide the prerequisite. Authoring, independent source and recipe review,
-native preflight, cohort lock, and the matched comparison still remain.
-The first bounded comparison would leave any confirmatory superiority claim
-to a separate prospective cohort.
+The [Fractured Fronts v2 feasibility report](stage4-fractured-fronts-v2-feasibility.md)
+and [compact receipt](stage4-fractured-fronts-v2-receipt.json) record the
+completed eight-family feasibility comparison. All 32 pairs and 64 endpoint
+replays passed with zero post-lock exclusions. The challenger tied both
+constant policies on the registered local VP metric. A superiority claim requires a separate prospective cohort.
 
 ## 7. Performance and evaluation before scaling
 
