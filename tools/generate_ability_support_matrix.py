@@ -3426,6 +3426,7 @@ def _world_eaters_detachment_options(
         (vessels_stratagems, september.ASPIRE_TO_INFAMY_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.PUNISH_THE_CRAVEN_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.SCORN_THE_WITCH_SOURCE_ID, "Supported"),
+        (warband_stratagems, september.BERZERKERS_WRATH_SOURCE_ID, "Supported"),
         (warband_stratagems, september.FRENZIED_RESILIENCE_SOURCE_ID, "Partial"),
     ):
         records = tuple(
@@ -3555,8 +3556,9 @@ def _world_eaters_datasheet_tables(
         ),
         "000002627": (
             "Blood Surge offers a D6+2 move after a qualifying shooting casualty. "
+            "Berzerker's Wrath can replace the roll with an 8-inch limit for 1 CP. "
             "Murderous Charge and Icon of Khorne have focused cases.",
-            "The paid fixed-distance Berzerker's Wrath interaction remains open.",
+            "Broader interactions and other loadouts remain open.",
         ),
         "000002628": (
             "Objective Ravaged and Icon of Khorne Bloodshed points.",

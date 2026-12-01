@@ -276,7 +276,7 @@ def berzerkers_source_test_addition(
     )
 
     admission = scorn_the_witch_admission(root) or punish_the_craven_admission(root)
-    tests = None if admission is None else admission.tests
+    tests = None if admission is None else {**admission.tests, **admission.live_tests}
     return receipt, _selection_members(receipt["added_files"], root, current=tests), raw
 
 

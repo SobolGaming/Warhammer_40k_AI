@@ -93,6 +93,8 @@ def shooting_completion_candidates(
             state=state,
             decisions=decisions,
             registry=handler.shooting_end_surge_hooks,
+            stratagem_index=handler.stratagem_index,
+            cost_modifiers=handler.stratagem_cost_modifier_registry,
             completed_sequence=sequence,
             completed_event_id=completed_event_id,
         )

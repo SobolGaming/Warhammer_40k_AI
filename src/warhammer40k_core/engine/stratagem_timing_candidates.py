@@ -10,6 +10,13 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import EventRecord, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
+from warhammer40k_core.engine.shooting_surge_distance import (
+    SURGE_ELIGIBLE_UNITS_KEY,
+    SURGE_PARTICIPANT_KEY,
+    SURGE_SOURCE_KEY,
+    distance_window_id,
+    fixed_shooting_surge_distance,
+)
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagems import (
     StratagemCatalogIndex,
@@ -127,6 +134,55 @@ def validate_timing_stratagem_source(
     selected = tuple(
         batch for batch in batches.values() if batch.selected_participant_id is not None
     )
+    if (distance := fixed_shooting_surge_distance(record.definition.effect_payload)) is not None:
+        trigger = context.trigger_payload
+        if not isinstance(trigger, dict) or set(payload) != {
+            "stratagem_context",
+            "finite",
+            SURGE_PARTICIPANT_KEY,
+        }:
+            raise GameLifecycleError("Shooting Surge distance choice lacks its trigger context.")
+        targets = trigger.get(SURGE_ELIGIBLE_UNITS_KEY)
+        event_id = trigger.get("attack_sequence_completed_event_id")
+        if (
+            not isinstance(targets, list)
+            or len(targets) != 1
+            or not isinstance(unit_id := targets[0], str)
+            or not isinstance(event_id, str)
+            or trigger.get(SURGE_SOURCE_KEY) != distance.source_rule_id
+            or context.timing_window_id
+            != distance_window_id(
+                event_id=event_id,
+                player_id=context.player_id,
+                source_rule_id=distance.source_rule_id,
+                unit_id=unit_id,
+            )
+            or not selected
+        ):
+            raise GameLifecycleError(
+                "Shooting Surge distance choice escaped its source occurrence."
+            )
+        current = selected[-1]
+        identifier = payload[SURGE_PARTICIPANT_KEY]
+        if (
+            current.context.timing_window.trigger_event_id != event_id
+            or current.selected_participant_id != identifier
+            or not any(
+                participant.participant_id == identifier
+                and participant.source_rule_id == distance.source_rule_id
+                and participant.player_id == context.player_id
+                for participant in current.participants
+            )
+        ):
+            raise GameLifecycleError("Shooting Surge distance choice lost its native participant.")
+        history = timing_batches_from_records(
+            events=events[:requested_index], records=decisions, context=current.context
+        )
+        if not history or history[-1] != current:
+            raise GameLifecycleError("Shooting Surge distance choice timing history drifted.")
+        return current
+    if SURGE_PARTICIPANT_KEY in payload:
+        raise GameLifecycleError("Shooting Surge distance choice lacks a replacement rule.")
     identifier = payload.get("timing_participant_id")
     if identifier is None:
         if any(batch.selected_participant_id == expected.participant_id for batch in selected):

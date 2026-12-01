@@ -14,6 +14,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing_submission_authority import (
     validate_loaded_timing_batch_authority,
 )
+from warhammer40k_core.engine.shooting_surge_distance import SURGE_PARTICIPANT_KEY
 from warhammer40k_core.engine.stratagem_timing_candidates import (
     validate_pending_timing_stratagem_request,
 )
@@ -47,20 +48,7 @@ def prevalidate_stratagem_decision(
             invalid = lifecycle._pre_validate_attack_sequence_decision(request, result)
             if invalid is not None:
                 return invalid
-        batch = validate_pending_timing_stratagem_request(
-            decisions=lifecycle.decision_controller,
-            request=request,
-        )
-        if batch is not None:
-            validate_loaded_timing_batch_authority(
-                state=state,
-                decisions=lifecycle.decision_controller,
-                batch=batch,
-                config=lifecycle._require_config(),
-                reaction_queue=lifecycle.reaction_queue,
-                runtime_bundle_provider=lifecycle._require_runtime_content_bundle,
-                shooting_handler_provider=lambda: lifecycle._shooting_phase_handler,
-            )
+        validate_loaded_stratagem_request(lifecycle, request)
     except (
         DecisionError,
         GameLifecycleError,
@@ -85,3 +73,33 @@ def prevalidate_stratagem_decision(
         decisions=lifecycle.decision_controller,
         stratagem_cost_modifier_registry=lifecycle._require_runtime_content_bundle().stratagem_cost_modifier_registry,
     )
+
+
+def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
+    batch = validate_pending_timing_stratagem_request(
+        decisions=lifecycle.decision_controller, request=request
+    )
+    if batch is not None:
+        nested_surge = (
+            isinstance(request.payload, dict) and SURGE_PARTICIPANT_KEY in request.payload
+        )
+        validate_loaded_timing_batch_authority(
+            state=lifecycle._require_state(),
+            decisions=lifecycle.decision_controller,
+            batch=batch,
+            config=lifecycle._require_config(),
+            reaction_queue=lifecycle.reaction_queue,
+            runtime_bundle_provider=lifecycle._require_runtime_content_bundle,
+            shooting_handler_provider=lambda: lifecycle._shooting_phase_handler,
+            selected_request=request if nested_surge else None,
+        )
+
+
+def validate_restored_shooting_surge_stratagem(lifecycle: GameLifecycle) -> None:
+    request = lifecycle._pending_decision_request()
+    if (
+        request is not None
+        and isinstance(request.payload, dict)
+        and SURGE_PARTICIPANT_KEY in request.payload
+    ):
+        validate_loaded_stratagem_request(lifecycle, request)

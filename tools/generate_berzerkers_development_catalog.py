@@ -205,7 +205,7 @@ def build_catalog_package(
     # The shared activation inventory also contains the superseded Vessels and
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
-        pack.BERZERKER_WARBAND_ID: (),
+        pack.BERZERKER_WARBAND_ID: (pack.BERZERKERS_WRATH_STRATAGEM_ID,),
         pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
         pack.VESSELS_OF_WRATH_ID: (
             pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
@@ -236,6 +236,16 @@ def build_catalog_package(
             timing_tags=("any_phase",),
         ),
     )
+    if pack.BERZERKER_WARBAND_ID in detachment_ids:
+        stratagems += (
+            StratagemDefinition(
+                stratagem_id=pack.BERZERKERS_WRATH_STRATAGEM_ID,
+                name="Berzerker's Wrath",
+                source_id=pack.BERZERKERS_WRATH_SOURCE_ID,
+                command_point_cost=pack.BERZERKERS_WRATH_CP,
+                timing_tags=("shooting",),
+            ),
+        )
     if pack.BRAZEN_ENGINES_ID in detachment_ids:
         stratagems += (
             StratagemDefinition(

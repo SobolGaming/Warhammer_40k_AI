@@ -1067,8 +1067,12 @@ class GameLifecycle:
         validate_restored_movement(
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )
+        from warhammer40k_core.engine.lifecycle_stratagem_prevalidation import (
+            validate_restored_shooting_surge_stratagem,
+        )
         from warhammer40k_core.engine.surge_authority import validate_restored_surge
 
+        validate_restored_shooting_surge_stratagem(lifecycle)
         validate_restored_surge(
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )

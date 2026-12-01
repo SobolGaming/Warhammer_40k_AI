@@ -60,6 +60,11 @@ GOADED_TO_FURY_RECEIPT = "data/source_audits/ci64_provenance_v1/goaded-to-fury-v
 GOADED_TO_FURY_RECEIPT_SHA256 = "9c2cc28e88722d8881ba9c28baf76a86c21e77e7e3bbc0c34a03a0653573710d"
 GOADED_TO_FURY_OWNER = "tests/factions/world_eaters/unit/test_goaded_to_fury.py"
 
+BERZERKERS_WRATH_BASE = "94de55b09cad4e27730612e25e97efeca1f0dfdb"
+BERZERKERS_WRATH_RECEIPT = "data/source_audits/ci64_provenance_v1/berzerkers-wrath-v1.json"
+BERZERKERS_WRATH_RECEIPT_SHA256 = "e5daf5a50b60228172946dd073662e381328d817e4fc9684ea601a8a78e8272c"
+BERZERKERS_WRATH_OWNER = "tests/factions/world_eaters/unit/test_berzerkers_wrath.py"
+
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -142,6 +147,25 @@ class FightStartAdmission:
     tests: dict[str, dict[str, object]]
     source_preimages: dict[str, str | None]
     test_preimages: dict[str, dict[str, object]]
+    live_tests: dict[str, dict[str, object]]
+
+
+def berzerkers_wrath_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_berzerkers_wrath_admission)
+
+
+def _validate_berzerkers_wrath_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=BERZERKERS_WRATH_RECEIPT,
+        receipt_digest=BERZERKERS_WRATH_RECEIPT_SHA256,
+        name="Berzerker's Wrath",
+        schema="finite-berzerkers-wrath-v1",
+        base=BERZERKERS_WRATH_BASE,
+        owner=BERZERKERS_WRATH_OWNER,
+    )
 
 
 def goaded_to_fury_admission(root: Path) -> FightStartAdmission | None:
@@ -159,6 +183,7 @@ def _validate_goaded_to_fury_admission(root: Path) -> FightStartAdmission | None
         schema="finite-goaded-to-fury-v1",
         base=GOADED_TO_FURY_BASE,
         owner=GOADED_TO_FURY_OWNER,
+        successor=berzerkers_wrath_admission(root),
     )
 
 
@@ -223,6 +248,7 @@ def _validate_scorn_the_witch_admission(root: Path) -> FightStartAdmission | Non
         base=SCORN_BASE,
         owner=SCORN_OWNER,
         successor=vessels_enhancements_admission(root),
+        test_successor=berzerkers_wrath_admission(root),
     )
 
 
@@ -360,17 +386,19 @@ def _load_admission(
         raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
     expected_keys = _Receipt.__required_keys__ - {"source_tools", "test_preimages"}
-    expected_tests = {owner} if owner is not None else set()
+    expected_tests: set[str] = {owner} if owner is not None else set()
     tracks_berzerkers_catalog_tool = base in (
         CRAVEN_BASE,
         SCORN_BASE,
         VESSELS_ENHANCEMENTS_BASE,
         RELENTLESS_RAGE_BASE,
         GOADED_TO_FURY_BASE,
+        BERZERKERS_WRATH_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
-    if base == SCORN_BASE:
+    has_roster_test_preimage = base in {SCORN_BASE, BERZERKERS_WRATH_BASE}
+    if has_roster_test_preimage:
         expected_keys |= {"test_preimages"}
         expected_tests.add(CRAVEN_OWNER)
     test_preimages = data.get("test_preimages", {})
@@ -379,7 +407,7 @@ def _load_admission(
         or data["schema"] != schema
         or data["base"] != base
         or data["tests"].keys() != expected_tests
-        or test_preimages.keys() != ({CRAVEN_OWNER} if base == SCORN_BASE else set())
+        or test_preimages.keys() != ({CRAVEN_OWNER} if has_roster_test_preimage else set())
         or any(test_preimages[path] == data["tests"][path] for path in test_preimages)
     ):
         raise SystemExit(f"{name} admission inventory drifted.")
@@ -451,7 +479,7 @@ def _load_admission(
             data["tests"].get(path) != row for path, row in test_successor.test_preimages.items()
         ):
             raise SystemExit(f"{name} retained test preimage drifted.")
-        current_tests = test_successor.tests
+        current_tests = {**test_successor.tests, **test_successor.live_tests}
     return FightStartAdmission(
         raw,
         before,
@@ -461,6 +489,7 @@ def _load_admission(
         {} if owner is None else _selection_members(data["tests"], root, current=current_tests),
         {**inherited_preimages, **sources},
         test_preimages,
+        {} if current_tests is None else current_tests,
     )
 
 

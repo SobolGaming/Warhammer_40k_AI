@@ -60,6 +60,7 @@ def validate_loaded_timing_batch_authority(
     reaction_queue: ReactionQueue,
     runtime_bundle_provider: Callable[[], RuntimeContentBundle],
     shooting_handler_provider: Callable[[], ShootingPhaseHandler],
+    selected_request: DecisionRequest | None = None,
 ) -> None:
     from warhammer40k_core.engine.boundary_rule_authority import (
         BOUNDARY_ORDER_TRIGGERS,
@@ -103,6 +104,7 @@ def validate_loaded_timing_batch_authority(
             batch=batch,
             runtime_bundle_provider=runtime_bundle_provider,
             shooting_handler_provider=shooting_handler_provider,
+            selected_request=selected_request,
         )
 
 

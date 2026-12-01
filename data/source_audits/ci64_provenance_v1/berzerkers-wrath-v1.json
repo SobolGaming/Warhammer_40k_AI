@@ -1,0 +1,103 @@
+{
+  "schema": "finite-berzerkers-wrath-v1",
+  "base": "94de55b09cad4e27730612e25e97efeca1f0dfdb",
+  "base_manifest": {
+    "fingerprint": "028fc5eac122c729c7cf86ee42fb4df808b88b9445b3ae30e5646dc86f782719",
+    "sha256": "b19b1dd3cae2736369b1aea29278817c70e1ffcc019a84619be56ba6788fbbff"
+  },
+  "manifest": {
+    "fingerprint": "a94dde0d6ee0a6f0e9397df68b1576ea2a13f94c63a44c0504646e446f38de1b",
+    "sha256": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f"
+  },
+  "sources": {
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "byte_length": 2848,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+      "sha256": "e391eff77cb3a57c2ce4e4610fc60244a598c73cc1d76454517c52557c9a8063"
+    },
+    "warhammer40k_core/engine/lifecycle.py": {
+      "byte_length": 158438,
+      "path": "warhammer40k_core/engine/lifecycle.py",
+      "sha256": "f38bfaf5145fa66c8ebc003bb5f60a41a657d1ca3c4181f7c91a53a35b48371b"
+    },
+    "warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
+      "byte_length": 3606,
+      "path": "warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py",
+      "sha256": "d756a7e352e31eb153d9c255b7e672c32acd271d297d3f74da187d8ab6f2c468"
+    },
+    "warhammer40k_core/engine/phases/shooting_completion_candidates.py": {
+      "byte_length": 4204,
+      "path": "warhammer40k_core/engine/phases/shooting_completion_candidates.py",
+      "sha256": "02230907de9edcf6426fca38f5f35b1354d4f830220c4d95c503e35897b7a747"
+    },
+    "warhammer40k_core/engine/phases/shooting_reactions.py": {
+      "byte_length": 42381,
+      "path": "warhammer40k_core/engine/phases/shooting_reactions.py",
+      "sha256": "e0d55bf098b2a9362d96ab3fd8dee839d93ddd978347ea3927beb93be241ca54"
+    },
+    "warhammer40k_core/engine/phases/shooting_surge_candidates.py": {
+      "byte_length": 10547,
+      "path": "warhammer40k_core/engine/phases/shooting_surge_candidates.py",
+      "sha256": "eac2a4daece9e94a0fd2e03fb7a82c068566f121c60906862a0740ee3e72e51f"
+    },
+    "warhammer40k_core/engine/rule_trigger_runtime.py": {
+      "byte_length": 17341,
+      "path": "warhammer40k_core/engine/rule_trigger_runtime.py",
+      "sha256": "9091e5c5b7ac64122158ed6c7e7c181af9beb42119b8ed37dedf35f41a821524"
+    },
+    "warhammer40k_core/engine/sequencing_submission_authority.py": {
+      "byte_length": 6765,
+      "path": "warhammer40k_core/engine/sequencing_submission_authority.py",
+      "sha256": "3ddd4a109df2e0a0fdb3f75ab4edc34f9fdb6dd5bd7298265cabc44b2f5a8960"
+    },
+    "warhammer40k_core/engine/shooting_surge_distance.py": null,
+    "warhammer40k_core/engine/stratagem_timing_candidates.py": {
+      "byte_length": 9253,
+      "path": "warhammer40k_core/engine/stratagem_timing_candidates.py",
+      "sha256": "8204b6787723ecf776e1f754db796bada5df9e4aafd94980ba47604def47d488"
+    },
+    "warhammer40k_core/engine/stratagem_use_history_authority.py": {
+      "byte_length": 30196,
+      "path": "warhammer40k_core/engine/stratagem_use_history_authority.py",
+      "sha256": "c0edd76967b8cd253ab7714e098b856f8a364e93eeebe1f9bb011fd36f1c2234"
+    },
+    "warhammer40k_core/engine/surge_authority.py": {
+      "byte_length": 17287,
+      "path": "warhammer40k_core/engine/surge_authority.py",
+      "sha256": "5e77a805dcaf376fea102d573f21f727ecb8042ebf8127b05c2aa6be77c64226"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "byte_length": 35860,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+      "sha256": "ac593669037a6ab1475f44f38455a7ee50c153808c027bb47c66dd3bca9f99a2"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerkers_wrath.py": {
+      "mode": "100644",
+      "blob_sha1": "a53992bed20bc6c73ad8742ac89b60e9893ea7c4",
+      "sha256": "c078f3bedfa1f36858d48ec70765611a810b7d993ce487ca1eda00235fa3d65f",
+      "bytes": 15477
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "mode": "100644",
+      "blob_sha1": "90582c007864c18675f58f819188f3a4fd94d37e",
+      "sha256": "53b5953edb43cf0d4454a0b0750f976397bb07c27de6a9379eae903bdfd77f7e",
+      "bytes": 132771
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "b48e32a07d7fedb8dbe213749e53b24df39bafd494f1af45a7e41097f2985db1",
+      "after": "5c00a459d97598b1b5d84e9d52e73765d6f4bf4aa2c702e9975e0c670560d6b9"
+    }
+  },
+  "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "mode": "100644",
+      "blob_sha1": "222d16802235218f9d5a079bdd1e5fd9b38c9989",
+      "sha256": "5350e19b9c6f327c56443e8cb2f0dae658ea6d82e3eccccf980d92a3117a1220",
+      "bytes": 132725
+    }
+  }
+}

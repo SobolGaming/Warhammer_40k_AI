@@ -30,7 +30,7 @@ The [July source review manifest](../../data/source_manifests/faction_pack_datas
 
 The [Berzerkers v995 roster](../../data/army_lists/berzerkers.json) is a 1,985-point Strike Force with Purge the Foe, Berzerker Warband and Vessels of Wrath (2 + 1 Detachment Points). Native setup covers 15 selections, 57 models and three Leader attachments. Khârn and ten Berzerkers start in the Rhino. Lord Invocatus and the Slaughterbound lead the other two formations, and Angron is Warlord.
 
-The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
+The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Berzerker's Wrath for Berzerker Warband and Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
 
 ### Detachments
 
@@ -84,11 +84,11 @@ Includes 39 named Stratagems across the current inventories. The Berzerkers v995
 
 Goaded to Fury is supported in a separate Brazen Engines development roster with a native Forgefiend. After an enemy unit finishes shooting in its Shooting phase, the 1 CP option can target a surviving, unengaged, non-Titanic Daemon Vehicle that it targeted. The hit and casualty results do not gate the option. The effect uses the shared optional D6 Surge path. [September pack, p. 2](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=2), [40k.app indexed detachment](https://www.40k.app/factions/world-eaters/detachments/brazen-engines)
 
-Frenzied Resilience has a provisional native Fight replay. The v995 catalog withholds it pending version-matched timing and cost. [Pending Stratagem audit](audit/berzerkers-v995.md#pending-optional-stratagems)
+Frenzied Resilience has a provisional native Fight replay. Its separate development intake remains pending. [Pending Stratagem audit](audit/berzerkers-v995.md#pending-optional-stratagems)
 
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
-| Berzerker Warband | None | Frenzied Resilience | APOPLECTIC FRENZY<br>BERZERKER'S WRATH<br>BLOOD OFFERING<br>HACK AND SLASH<br>SKULLS FOR THE SKULL THRONE! |
+| Berzerker Warband | Berzerker's Wrath | Frenzied Resilience | APOPLECTIC FRENZY<br>BLOOD OFFERING<br>HACK AND SLASH<br>SKULLS FOR THE SKULL THRONE! |
 | Brazen Engines | Goaded to Fury | None | Apoplectic Clarity<br>Trail of Destruction |
 | Butchers of Khorne | None | None | A Trophy for the Throne<br>Focused Ferocity<br>Wrath Beyond Reason |
 | Cult of Blood | None | None | BLOODTHIRSTY HORDE<br>BLOODY VENGEANCE<br>BRAZEN IDOL<br>DRAWN TO THE SLAUGHTER<br>FAIL NOT THE BLOOD GOD<br>IN THE SHADOW OF BRASS IDOLS |
@@ -129,7 +129,7 @@ The review covers 25 World Eaters datasheets and five retained Khorne daemon row
 
 ## Secondary-reference Audit
 
-The [40k.app source register](../FACTION_AUDIT_SOURCES.md) records the retained mirror observations. Direct v995 detachment retrieval remains unverified. September supplies all three Vessels of Wrath Stratagems and corrects the target and effect of Berzerker's Wrath. Its trigger and cost still need version-matched evidence. [Source and implementation gaps](audit/berzerkers-v995.md#pending-optional-stratagems)
+The [40k.app source register](../FACTION_AUDIT_SOURCES.md) records the retained mirror observations. Andrzej identified the submitted 40k.app Berzerker Warband card set as v995. Its Berzerker's Wrath card provides the timing and 1 CP cost, and September independently confirms the target and effect. Direct retrieval of the v995 detachment archive remains unverified. [Source and implementation gaps](audit/berzerkers-v995.md#pending-optional-stratagems)
 
 ## Datasheet component coverage
 
@@ -156,7 +156,7 @@ The source basis column records the July treatment. The native cases use the sel
 | Helbrute | Rules update | Missing | None | Devoted to Destruction (execution unverified)<br>Frenzy (execution unverified) | No exact World Eaters catalog component evidence. |
 | Heldrake | Rules update | Missing | None | Airborne Predator (compiled IR, execution unverified) | No exact World Eaters catalog component evidence. |
 | Jakhals | Rules update | Provisional native execution | Objective Ravaged and Icon of Khorne Bloodshed points. | Broader objective scoring and other loadouts remain open. | Admitted for the v995 loadout with development geometry. |
-| Khorne Berzerkers | Rules update | Provisional native execution | Blood Surge offers a D6+2 move after a qualifying shooting casualty. Murderous Charge and Icon of Khorne have focused cases. | The paid fixed-distance Berzerker's Wrath interaction remains open. | Admitted for the v995 loadout with development geometry. |
+| Khorne Berzerkers | Rules update | Provisional native execution | Blood Surge offers a D6+2 move after a qualifying shooting casualty. Berzerker's Wrath can replace the roll with an 8-inch limit for 1 CP. Murderous Charge and Icon of Khorne have focused cases. | Broader interactions and other loadouts remain open. | Admitted for the v995 loadout with development geometry. |
 | Khorne Lord of Skulls | Rules update | Missing | None | Idol of Blessed Blood (execution unverified)<br>Super-heavy War Engine (execution unverified) | No exact World Eaters catalog component evidence. |
 | Khârn The Betrayer | Unchanged predecessor | Provisional native execution | Legendary Killer mandatory melee rerolls, The Betrayer at Charge end and Berzerker Frenzy's first-destruction return. | Failed return and repeat-destruction controls remain open for the exact roster. | Admitted for the v995 loadout with development geometry. |
 | Lord Invocatus | Unchanged predecessor | Provisional native execution | Fire Riders grants the led formation Deep Strike and movement transit. Bloody Stampede uses Invocatus as the source. | Evidence covers the submitted Berzerker formation. | Admitted for the v995 loadout with development geometry. |

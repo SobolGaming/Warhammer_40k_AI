@@ -14,6 +14,10 @@ from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue,
 from warhammer40k_core.engine.movement_proposals import MovementProposalRequest
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phase_movement_history import surge_locked
+from warhammer40k_core.engine.shooting_surge_distance import (
+    validate_fixed_shooting_surge_request,
+    validate_restored_shooting_surge_distances,
+)
 from warhammer40k_core.engine.surge_choices import selected_surge_target, surge_choice_context
 from warhammer40k_core.engine.surge_movement import surge_ineligibility, validate_surge_target
 from warhammer40k_core.engine.triggered_movement import (
@@ -150,6 +154,8 @@ def validate_surge_request(
     ):
         return
     require_surge_trigger(state=state, decisions=decisions, descriptor=descriptor)
+    if request.decision_type == SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE:
+        validate_fixed_shooting_surge_request(state=state, decisions=decisions, request=request)
     selections: tuple[dict[str, JsonValue], ...]
     if proposal or request.decision_type != SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE:
         selections = (
@@ -395,3 +401,4 @@ def validate_restored_surge(*, state: GameState, decisions: DecisionController) 
     for request in decisions.queue.pending_requests:
         validate_surge_request(state=state, decisions=decisions, request=request)
     validate_surge_history(state=state, decisions=decisions)
+    validate_restored_shooting_surge_distances(state=state, decisions=decisions)

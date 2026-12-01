@@ -26,7 +26,7 @@ The [July source review manifest](../../data/source_manifests/faction_pack_datas
 
 The [Berzerkers v995 roster](../../data/army_lists/berzerkers.json) is a 1,985-point Strike Force with Purge the Foe, Berzerker Warband and Vessels of Wrath (2 + 1 Detachment Points). Native setup covers 15 selections, 57 models and three Leader attachments. Khârn and ten Berzerkers start in the Rhino. Lord Invocatus and the Slaughterbound lead the other two formations, and Angron is Warlord.
 
-The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
+The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Berzerker's Wrath for Berzerker Warband and Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
 
 ### Detachments
 
@@ -60,7 +60,7 @@ Includes 39 named Stratagems across the current inventories. The Berzerkers v995
 
 Goaded to Fury is supported in a separate Brazen Engines development roster with a native Forgefiend. After an enemy unit finishes shooting in its Shooting phase, the 1 CP option can target a surviving, unengaged, non-Titanic Daemon Vehicle that it targeted. The hit and casualty results do not gate the option. The effect uses the shared optional D6 Surge path. [September pack, p. 2](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=2), [40k.app indexed detachment](https://www.40k.app/factions/world-eaters/detachments/brazen-engines)
 
-Frenzied Resilience has a provisional native Fight replay. The v995 catalog withholds it pending version-matched timing and cost. [Pending Stratagem audit](audit/berzerkers-v995.md#pending-optional-stratagems)
+Frenzied Resilience has a provisional native Fight replay. Its separate development intake remains pending. [Pending Stratagem audit](audit/berzerkers-v995.md#pending-optional-stratagems)
 
 <!-- stratagems -->
 
@@ -84,7 +84,7 @@ The review covers 25 World Eaters datasheets and five retained Khorne daemon row
 
 ## Secondary-reference Audit
 
-The [40k.app source register](../FACTION_AUDIT_SOURCES.md) records the retained mirror observations. Direct v995 detachment retrieval remains unverified. September supplies all three Vessels of Wrath Stratagems and corrects the target and effect of Berzerker's Wrath. Its trigger and cost still need version-matched evidence. [Source and implementation gaps](audit/berzerkers-v995.md#pending-optional-stratagems)
+The [40k.app source register](../FACTION_AUDIT_SOURCES.md) records the retained mirror observations. Andrzej identified the submitted 40k.app Berzerker Warband card set as v995. Its Berzerker's Wrath card provides the timing and 1 CP cost, and September independently confirms the target and effect. Direct retrieval of the v995 detachment archive remains unverified. [Source and implementation gaps](audit/berzerkers-v995.md#pending-optional-stratagems)
 
 ## Datasheet component coverage
 

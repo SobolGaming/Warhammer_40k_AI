@@ -3,6 +3,7 @@
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.shooting_surge_distance import SURGE_ELIGIBLE_UNITS_KEY
 from warhammer40k_core.engine.stratagems import (
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     SELECTED_TARGET_UNIT_TARGET_POLICY_ID,
@@ -14,6 +15,12 @@ from warhammer40k_core.engine.stratagems import (
     StratagemTargetSpec,
     StratagemTimingDescriptor,
 )
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    REQUIRED_TRIGGER_CONTEXT_KEYS_KEY,
+    TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
+    TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
+)
+from warhammer40k_core.engine.stratagems_model import CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as source,
@@ -27,6 +34,45 @@ def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
         stratagem_records=(
+            StratagemCatalogRecord(
+                record_id=source.BERZERKERS_WRATH_SOURCE_ID,
+                definition=StratagemDefinition(
+                    stratagem_id=source.BERZERKERS_WRATH_STRATAGEM_ID,
+                    name="Berzerker's Wrath",
+                    source_id=source.BERZERKERS_WRATH_SOURCE_ID,
+                    command_point_cost=source.BERZERKERS_WRATH_CP,
+                    category=StratagemCategory.STRATEGIC_PLOY,
+                    when_descriptor="Opponent's Shooting phase, just after an enemy unit has shot.",
+                    target_descriptor=(
+                        "One Khorne Berzerkers unit eligible for Blood Surge from those attacks."
+                    ),
+                    effect_descriptor=(
+                        "Replace the distance roll for that Surge move with up to 8 inches."
+                    ),
+                    restrictions_descriptor="Berzerker Warband Stratagem.",
+                    timing=StratagemTimingDescriptor(
+                        trigger_kind=TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT,
+                        phase=BattlePhase.SHOOTING,
+                    ),
+                    target_spec=StratagemTargetSpec(
+                        target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+                        target_policy_id=CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+                        required_faction_keywords=(source.WORLD_EATERS_FACTION_KEYWORD,),
+                    ),
+                    handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
+                    effect_payload=validate_json_value(
+                        {
+                            "rule_ir": source.berzerkers_wrath_rule_ir().to_payload(),
+                            "requires_opponent_turn": True,
+                            REQUIRED_TRIGGER_CONTEXT_KEYS_KEY: [SURGE_ELIGIBLE_UNITS_KEY],
+                            TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY: SURGE_ELIGIBLE_UNITS_KEY,
+                            TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY: True,
+                        }
+                    ),
+                ),
+                availability_kind=StratagemAvailabilityKind.DETACHMENT,
+                detachment_id=source.BERZERKER_WARBAND_ID,
+            ),
             StratagemCatalogRecord(
                 record_id=source.FRENZIED_RESILIENCE_SOURCE_ID,
                 definition=StratagemDefinition(

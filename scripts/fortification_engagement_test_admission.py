@@ -836,6 +836,7 @@ def fortification_test_addition(
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
     from scripts.horrifying_beauty_test_admission import (
+        berzerkers_wrath_admission,
         dark_master_admission,
         disease_of_mirth_admission,
         fractured_fronts_runtime_admission,
@@ -941,6 +942,18 @@ def fortification_test_addition(
             live_manifest = goaded_to_fury.manifest_sha256
             live_fingerprint = goaded_to_fury.fingerprint
             raw += b"\0" + goaded_to_fury.raw
+        berzerkers_wrath = berzerkers_wrath_admission(root)
+        if berzerkers_wrath is not None:
+            if (
+                goaded_to_fury is None
+                or successor_tests.keys() & berzerkers_wrath.tests.keys()
+                != berzerkers_wrath.test_preimages.keys()
+            ):
+                raise SystemExit("Berzerker's Wrath requires the exact Goaded to Fury predecessor.")
+            successor_tests.update(berzerkers_wrath.tests)
+            live_manifest = berzerkers_wrath.manifest_sha256
+            live_fingerprint = berzerkers_wrath.fingerprint
+            raw += b"\0" + berzerkers_wrath.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
