@@ -1,0 +1,165 @@
+{
+  "schema": "stage4-fractured-fronts-v2-feasibility-receipt-v1",
+  "status": "complete",
+  "engine": {
+    "commit": "978b41c9c4789e2591a95c0219a4fc6d8bad338d",
+    "tree": "cb11b69b69036a7a65e2feffe41331a74c11c5f9",
+    "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:fc11b8e237854b17f6a7cd11885bcee1667fe2d396786063e1d86eeb2d326f13"
+  },
+  "scorer": {
+    "commit": "07eff948eb243d8c8d42962056664f888765e02e",
+    "tree": "d14d27ff5c6e6d1e0e35dda87d7903d2323daecb"
+  },
+  "sha256": {
+    "registered_intake": "ff65871b1bad298e775c0612038d22424e62ab1d7b590cf0af6db760556391c7",
+    "intake_plan": "8e3254b4e8a85594d27bda455378861e4425cd79ae877dbdd3cea734cac7faa0",
+    "intake_freeze": "465dd89e7f6480d6e3b9a6f13d40e09ba2dba98cbde3a2ee4bb4ad3a83a20b90",
+    "design_manifest": "fbd266d08fed263ffea0a38a20d93a16dba7d63c3f87915a765c2a1c38ea69e3",
+    "response_rules": "fb39fa8dd807ea78f135d18812bde92592f9c8d9195deb3527c2e63990cc5522",
+    "challenger": "efc2d75f6ae93494e83daa13d0f55e5ad4686ec810759f805e7fd668d1ba9014",
+    "dependency_lock": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "eligibility_receipt": "d9fbeec30049f4deb4fd8b8a52a0e8f97316ae42bb9e615f9e91c8ea460b49e0",
+    "cohort_lock": "54d8ce5b8b55566b0c78e6b4081bc16a6f617320673158a2288ec8824520410c",
+    "scoring_freeze": "5191a2900ed86098f344921564c887f9958b53c681d74e80db09304bce4a73de",
+    "ordered_blocks": "23614b27ef8d28d3ba746b6731749b127f85054489dff091bd77fdb6ee3144fe",
+    "terminal": "a9bbe65f643074ab6d5fd543bdd8b75d726d91b72707c8de8ad9e2ddcd0c81b3",
+    "result": "a922436dd5abf85e4ddd87cb2696b415fc344bcd8761faa5efb16536ee63f229",
+    "release": "de2e62eaab0de58933bed5ab262b34653139d81c5a121a96fd55ceb3354906ee",
+    "candidate_generator": "a3c6c07ad8134788908e04cc2bac661b680a224d2e0b8dadc3b50b8ee36a38f4",
+    "canonical_eligibility_receipt": "abf0ea58e309a1da6566310c16ab6e79ff3da6c299d1f488284295c2cbc3e2e4",
+    "preflight_runner": "7ec6f1d4124e865c9d0ea9db909aa3d6df0aef89a0587eb13ef3fa1644e56dfd",
+    "scoring_runner": "4d402e22c1c77986c8b68be81d4af2313c3deabfa5ae6a518b9d9c79a34bf368"
+  },
+  "timing_utc": {
+    "first_intake_attempt": "2026-11-30T16:04:36+00:00",
+    "scoring_started": "2026-11-30T17:16:55.612478+00:00",
+    "terminal": "2026-11-30T18:38:51.638500+00:00"
+  },
+  "horizon": [
+    3,
+    "player-a",
+    "movement",
+    "select_movement_unit"
+  ],
+  "startup_seeds": [
+    "bf94e14ae8d21e91d0fe4eb3cd6009ffcb81f5421d1f8e9d79c68c4568d62af7",
+    "976fdb90266ed19d8857742ae957fc9d8d4d0212483ccb3b89cdd0e7e3bf228d"
+  ],
+  "registered_caps": {
+    "prefix_submissions_per_seed": 96,
+    "immediate_submissions_per_fork": 2,
+    "wall_seconds_per_seed": 180,
+    "continuation_submissions_per_arm": 96,
+    "wall_seconds_per_pair": 360
+  },
+  "intake": {
+    "attempts": 40,
+    "eligible_seeds": 34,
+    "qualifying_families": 17,
+    "seed_dispositions_by_family": {
+      "ash-weir": ["seed_wall_cap", "seed_wall_cap"],
+      "breach-court": ["eligible", "eligible"],
+      "broken-relay": ["native_path_rejected", "native_path_rejected"],
+      "cinder-quay": ["eligible", "eligible"],
+      "copper-orchard": ["eligible", "eligible"],
+      "dust-crossing": ["eligible", "eligible"],
+      "ferric-basin": ["eligible", "eligible"],
+      "floodmark": ["eligible", "eligible"],
+      "foundry-crown": ["eligible", "eligible"],
+      "glass-spillway": ["eligible", "eligible"],
+      "iron-sill": ["eligible", "eligible"],
+      "lantern-verge": ["eligible", "eligible"],
+      "obsidian-switch": ["eligible", "eligible"],
+      "ossuary-yard": ["eligible", "eligible"],
+      "quarry-teeth": ["eligible", "eligible"],
+      "quiet-bastion": ["eligible", "eligible"],
+      "riven-causeway": ["eligible", "eligible"],
+      "signal-kiln": ["eligible", "eligible"],
+      "spindle-arch": ["native_path_rejected", "native_path_rejected"],
+      "vacant-exchange": ["eligible", "eligible"]
+    },
+    "ash_weir_elapsed_seconds_by_seed": [
+      180.323,
+      180.293
+    ],
+    "locked_families": [
+      "breach-court",
+      "cinder-quay",
+      "copper-orchard",
+      "dust-crossing",
+      "ferric-basin",
+      "floodmark",
+      "glass-spillway",
+      "ossuary-yard"
+    ]
+  },
+  "paired_blocks": 32,
+  "exact_in_run_replays": 64,
+  "post_lock_exclusions": 0,
+  "screen_probes": {
+    "native_accepts": 32,
+    "native_rejects": 0,
+    "cap_losses": 0
+  },
+  "excluded_issued_options": [
+    "advance"
+  ],
+  "draw_evidence": {
+    "arms_per_response_per_seed": 16,
+    "endpoint_draws_per_arm": 0,
+    "post_origin_draws_per_arm": 0
+  },
+  "response_patterns_for_b_in_each_arm": {
+    "issued_hold": {
+      "b_action": "hold",
+      "cap_losses": 0,
+      "probes": []
+    },
+    "preferred": {
+      "b_action": "normal_move",
+      "cap_losses": 2,
+      "probes": [
+        [
+          "preferred",
+          null
+        ]
+      ]
+    },
+    "fallback": {
+      "b_action": "hold",
+      "cap_losses": 2,
+      "probes": [
+        [
+          "preferred",
+          "enemy_engagement_range_transit_forbidden"
+        ],
+        [
+          "alternate",
+          "enemy_vehicle_monster_transit_forbidden"
+        ]
+      ]
+    }
+  },
+  "family_row_fields": [
+    "family",
+    "origin",
+    "a_primary",
+    "b_primary",
+    "challenger",
+    "passive_a_b_gain",
+    "active_a_b_gain",
+    "passive_b_response",
+    "active_b_response"
+  ],
+  "family_row_scope": "Each row applies to both seeds and its gains and B responses apply to both arms.",
+  "family_rows": [
+    ["breach-court", "empty", "primary-reconnaissance-sweep", "primary-purge-and-secure", "hold", [3, 0], [3, 0], "issued_hold", "fallback"],
+    ["cinder-quay", "held", "primary-delaying-action", "primary-punishment", "screen", [4, 0], [4, 0], "issued_hold", "preferred"],
+    ["copper-orchard", "held", "primary-consecrate", "primary-triangulation", "screen", [8, 0], [8, 0], "issued_hold", "preferred"],
+    ["dust-crossing", "empty", "primary-smoke-and-mirrors", "primary-surveil-the-foe", "hold", [4, 5], [4, 5], "issued_hold", "preferred"],
+    ["ferric-basin", "contested", "primary-vital-link", "primary-destroyers-wrath", "hold", [0, 0], [8, 0], "issued_hold", "preferred"],
+    ["floodmark", "held", "primary-secure-asset", "primary-inescapable-dominion", "screen", [4, 0], [4, 0], "issued_hold", "preferred"],
+    ["glass-spillway", "empty", "primary-vanguard-operation", "primary-search-and-scour", "hold", [4, 0], [4, 0], "issued_hold", "preferred"],
+    ["ossuary-yard", "contested", "primary-unstoppable-force", "primary-immovable-object", "hold", [0, 0], [4, 0], "issued_hold", "preferred"]
+  ]
+}
