@@ -2,287 +2,397 @@
   "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "60ef2a5646447bb1359bb8e238173ec0752cb40c98f5ee1c8905b134a84a748e",
+      "after_sha256": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e",
       "before_sha256": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad",
       "owners": {
         "@document": {
-          "after": "60ef2a5646447bb1359bb8e238173ec0752cb40c98f5ee1c8905b134a84a748e",
+          "after": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e",
           "before": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "7975545fdbb884997a6bd522472abd18edd569d4e8c75b42517bbe1b7a330075",
+      "after_sha256": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7",
       "before_sha256": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e",
       "owners": {
         "@document": {
-          "after": "7975545fdbb884997a6bd522472abd18edd569d4e8c75b42517bbe1b7a330075",
+          "after": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7",
           "before": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "c05fd7cf250e0004380ecd2a941f0f53017480ea97ba5eb628b3a38a5ebf663a",
+      "after_sha256": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa",
       "before_sha256": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1",
       "owners": {
         "@document": {
-          "after": "c05fd7cf250e0004380ecd2a941f0f53017480ea97ba5eb628b3a38a5ebf663a",
+          "after": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa",
           "before": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "3758e91186984082da9434c8717f839f70828e446dcb8d7f4e59822ce6b59a9f",
+      "after_sha256": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd",
       "before_sha256": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23",
       "owners": {
         "@document": {
-          "after": "3758e91186984082da9434c8717f839f70828e446dcb8d7f4e59822ce6b59a9f",
+          "after": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd",
           "before": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "d1db009a641e47d1b26404288b9e540135e8b7cdca11a2b0e9dcf0ea8f0c1347",
+      "after_sha256": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3",
       "before_sha256": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb",
       "owners": {
         "@document": {
-          "after": "d1db009a641e47d1b26404288b9e540135e8b7cdca11a2b0e9dcf0ea8f0c1347",
+          "after": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3",
           "before": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "aa045f1299381d87ed3a017dc809032cf7b70052d58646f36247a00c468f570d",
+      "after_sha256": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b",
       "before_sha256": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671",
       "owners": {
         "@document": {
-          "after": "aa045f1299381d87ed3a017dc809032cf7b70052d58646f36247a00c468f570d",
+          "after": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b",
           "before": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "842539958310c7695d5c71b7050daf45f44e68c0743a7510bd23cd94eb350a23",
+      "after_sha256": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052",
       "before_sha256": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb",
       "owners": {
         "@document": {
-          "after": "842539958310c7695d5c71b7050daf45f44e68c0743a7510bd23cd94eb350a23",
+          "after": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052",
           "before": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "1a8a18f17f41a911dd207db0f81f09c15ea3e09bd178b25d8bccb47b78459fca",
+      "after_sha256": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d",
       "before_sha256": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc",
       "owners": {
         "@document": {
-          "after": "1a8a18f17f41a911dd207db0f81f09c15ea3e09bd178b25d8bccb47b78459fca",
+          "after": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d",
           "before": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "3a2c5e16691839f4f0ef4d5a79b61f0c31cbf77584627da4268a0f62f9448b69",
+      "after_sha256": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4",
       "before_sha256": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe",
       "owners": {
         "@document": {
-          "after": "3a2c5e16691839f4f0ef4d5a79b61f0c31cbf77584627da4268a0f62f9448b69",
+          "after": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4",
           "before": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "d2f0528d9d71d6974fb1f83d1318d0488887f2e4263dece96f5611e6db41cab7",
+      "after_sha256": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e",
       "before_sha256": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0",
       "owners": {
         "@document": {
-          "after": "d2f0528d9d71d6974fb1f83d1318d0488887f2e4263dece96f5611e6db41cab7",
+          "after": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e",
           "before": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "b000918e8f43a0fd23cf80010ae9a254b3ae162b5877d092e48f18624399be9e",
+      "after_sha256": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a",
       "before_sha256": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679",
       "owners": {
         "@document": {
-          "after": "b000918e8f43a0fd23cf80010ae9a254b3ae162b5877d092e48f18624399be9e",
+          "after": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a",
           "before": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "d89642241bffe1439eec8546c75c620995c8d1e74056cc3219e48f06f21aafcd",
+      "after_sha256": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d",
       "before_sha256": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48",
       "owners": {
         "@document": {
-          "after": "d89642241bffe1439eec8546c75c620995c8d1e74056cc3219e48f06f21aafcd",
+          "after": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d",
           "before": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "2c7d36cc4d9fd55de2a7d42957c36e46a9cc0f2327c0b45fb90b2cb66879a30a",
+      "after_sha256": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95",
       "before_sha256": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b",
       "owners": {
         "@document": {
-          "after": "2c7d36cc4d9fd55de2a7d42957c36e46a9cc0f2327c0b45fb90b2cb66879a30a",
+          "after": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95",
           "before": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b"
         }
       }
     },
+    "conformance/typescript/src/contract.ts": {
+      "after_sha256": "15903fb510005331c1cb3be357f1f9fc10ce304a7812f11b5aeda9071b6d945d",
+      "before_sha256": "cb63f3646adb94eb0c1eb7bf6e3c6624840c24b597cfcea504f3d49e50ef4a87",
+      "owners": {
+        "@document": {
+          "after": "15903fb510005331c1cb3be357f1f9fc10ce304a7812f11b5aeda9071b6d945d",
+          "before": "cb63f3646adb94eb0c1eb7bf6e3c6624840c24b597cfcea504f3d49e50ef4a87"
+        }
+      }
+    },
+    "conformance/typescript/src/generated/openapi.ts": {
+      "after_sha256": "a15f2d9ca9c61dd1bc5d8d03a0d23608e00f8b163453797bda298e739843e806",
+      "before_sha256": "9149f4ea5575faf732f82fb274e77f9e39b529065cfa13952824248117038cf7",
+      "owners": {
+        "@document": {
+          "after": "a15f2d9ca9c61dd1bc5d8d03a0d23608e00f8b163453797bda298e739843e806",
+          "before": "9149f4ea5575faf732f82fb274e77f9e39b529065cfa13952824248117038cf7"
+        }
+      }
+    },
+    "contracts/README.md": {
+      "after_sha256": "6d3c4b6560b2093fe4333f0f057dda61870f59593b76fd56242a6e77999e4fa1",
+      "before_sha256": "ade8403fcb85629c23f4c0708b3d8bb23f24ede9d36a492040c55d2ef365a2b5",
+      "owners": {
+        "@document": {
+          "after": "6d3c4b6560b2093fe4333f0f057dda61870f59593b76fd56242a6e77999e4fa1",
+          "before": "ade8403fcb85629c23f4c0708b3d8bb23f24ede9d36a492040c55d2ef365a2b5"
+        }
+      }
+    },
+    "contracts/compatibility-policy.md": {
+      "after_sha256": "cbb69f76c8d6c2429a20dd78e25c2f28535f00aacea93e01bb06aeb1c72b869b",
+      "before_sha256": "f2a68ee3ddc3244bdaddc8f3e550c94fd2797ffa242aadee995363db50abf8b3",
+      "owners": {
+        "@document": {
+          "after": "cbb69f76c8d6c2429a20dd78e25c2f28535f00aacea93e01bb06aeb1c72b869b",
+          "before": "f2a68ee3ddc3244bdaddc8f3e550c94fd2797ffa242aadee995363db50abf8b3"
+        }
+      }
+    },
+    "contracts/compatibility/49.0.0-shape.json": {
+      "after_sha256": "c4fa20068ae4ca022855f851e427dee3764be193e587eec0e61c78685020255f",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "c4fa20068ae4ca022855f851e427dee3764be193e587eec0e61c78685020255f",
+          "before": null
+        }
+      }
+    },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "01703234ef7f0985bf1d995bf7010b35793864c2f8889d092d7b2c305a42a7e0",
+      "after_sha256": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc",
       "before_sha256": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1",
       "owners": {
         "@document": {
-          "after": "01703234ef7f0985bf1d995bf7010b35793864c2f8889d092d7b2c305a42a7e0",
+          "after": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc",
           "before": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1"
         }
       }
     },
+    "contracts/examples/replay-metadata.json": {
+      "after_sha256": "e09e91b688fe65e6cefd7e80cae023d3f2047517492890ad46c087ab2b1e6e07",
+      "before_sha256": "a70cdbe8741b2126711aa975b8f15c720a409749b60cf09f761a1e862aaa82bd",
+      "owners": {
+        "@document": {
+          "after": "e09e91b688fe65e6cefd7e80cae023d3f2047517492890ad46c087ab2b1e6e07",
+          "before": "a70cdbe8741b2126711aa975b8f15c720a409749b60cf09f761a1e862aaa82bd"
+        }
+      }
+    },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "596d289acc6cbe5c3e5887a911ed232819b6804a7eac24af28d55b72030cd585",
+      "after_sha256": "59eba04e1352987dbe47c3598d83961b6318636b67ce32606740131e2857027b",
       "before_sha256": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b",
       "owners": {
         "@document": {
-          "after": "596d289acc6cbe5c3e5887a911ed232819b6804a7eac24af28d55b72030cd585",
+          "after": "59eba04e1352987dbe47c3598d83961b6318636b67ce32606740131e2857027b",
           "before": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "94e74f486f2ba21b29538f5d21945e1aa9bdbcd73973c6059bbd07c7cfc2a022",
+      "after_sha256": "0ff278b2f5b435a070c8005bbbf95c32748c9c10e9bb3c07295050f680dad230",
       "before_sha256": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908",
       "owners": {
         "@document": {
-          "after": "94e74f486f2ba21b29538f5d21945e1aa9bdbcd73973c6059bbd07c7cfc2a022",
+          "after": "0ff278b2f5b435a070c8005bbbf95c32748c9c10e9bb3c07295050f680dad230",
           "before": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "e486b2e4cfc2156560efc3649d117c1c571454f0fc6842896288d5b38487fe7e",
+      "after_sha256": "5c2d767612f8102d405fc080929b0a0452a9b66bf94034d6c0668f293697bdca",
       "before_sha256": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1",
       "owners": {
         "@document": {
-          "after": "e486b2e4cfc2156560efc3649d117c1c571454f0fc6842896288d5b38487fe7e",
+          "after": "5c2d767612f8102d405fc080929b0a0452a9b66bf94034d6c0668f293697bdca",
           "before": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "15c12a383b377f6aa804d12b2bdd2d7fc038e149dfe26d7ea27ac115551bd5a2",
+      "after_sha256": "f5ddd8435020bc6a813e3a348818dbff0c1693bb0d9545c4d2ff14a630691f8f",
       "before_sha256": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c",
       "owners": {
         "@document": {
-          "after": "15c12a383b377f6aa804d12b2bdd2d7fc038e149dfe26d7ea27ac115551bd5a2",
+          "after": "f5ddd8435020bc6a813e3a348818dbff0c1693bb0d9545c4d2ff14a630691f8f",
           "before": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "08369370b7f1b36a899133a69fcb75cef45a0cfa060757ab105d373f8b81df36",
+      "after_sha256": "dc265788b06303ac8db3d2a3ce314dbf2c965b2066fb4316830569ed27ee93c4",
       "before_sha256": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef",
       "owners": {
         "@document": {
-          "after": "08369370b7f1b36a899133a69fcb75cef45a0cfa060757ab105d373f8b81df36",
+          "after": "dc265788b06303ac8db3d2a3ce314dbf2c965b2066fb4316830569ed27ee93c4",
           "before": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "7b6c1718b704c2b08c7493c398ef89753bdb556eb9c05f5065e45e3a3b854224",
+      "after_sha256": "8dfa2e4024fb7a7a89c9e2fcf7c3b89e91ff7cb79c439f635b9d1f154a41c47c",
       "before_sha256": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9",
       "owners": {
         "@document": {
-          "after": "7b6c1718b704c2b08c7493c398ef89753bdb556eb9c05f5065e45e3a3b854224",
+          "after": "8dfa2e4024fb7a7a89c9e2fcf7c3b89e91ff7cb79c439f635b9d1f154a41c47c",
           "before": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "31d7b7ac93078a68f9541cd3612170b2be0b40634c6e2722e48f3769f1ab8460",
+      "after_sha256": "9d1404fee7aa77f79be5258c29541b6fd77c5639ec16b88cf08428f95d4c4541",
       "before_sha256": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8",
       "owners": {
         "@document": {
-          "after": "31d7b7ac93078a68f9541cd3612170b2be0b40634c6e2722e48f3769f1ab8460",
+          "after": "9d1404fee7aa77f79be5258c29541b6fd77c5639ec16b88cf08428f95d4c4541",
           "before": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
-      "after_sha256": "38ce6ec1b4b76561d718bbceeda5dcc68b724169b617ba195be21c77b560b025",
+    "contracts/migrations/48-to-49.md": {
+      "after_sha256": "8dd588459762bae02f76190ec494c562353e4bd83d35c2fe7989b2400f8c4a96",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "38ce6ec1b4b76561d718bbceeda5dcc68b724169b617ba195be21c77b560b025",
+          "after": "8dd588459762bae02f76190ec494c562353e4bd83d35c2fe7989b2400f8c4a96",
+          "before": null
+        }
+      }
+    },
+    "contracts/openapi.yaml": {
+      "after_sha256": "60923253f71f29a859b2b1f2fc3ba699c6a58ee4c18a7b8619fd153573ad402d",
+      "before_sha256": "c181dbac547f2edba72387a6b1e5e3a405308ea9278d8f66e3a2c05fdd7d2282",
+      "owners": {
+        "@document": {
+          "after": "60923253f71f29a859b2b1f2fc3ba699c6a58ee4c18a7b8619fd153573ad402d",
+          "before": "c181dbac547f2edba72387a6b1e5e3a405308ea9278d8f66e3a2c05fdd7d2282"
+        }
+      }
+    },
+    "contracts/schemas/replay-metadata.schema.json": {
+      "after_sha256": "df5c509c83b5f485c6f2dc005f6469763a4b626e3563e728bb78a2e0524698a7",
+      "before_sha256": "c58997bf59ab3002e165de8bf11b261d4015d7a18d6a8833f3e6b20b2f6a171b",
+      "owners": {
+        "@document": {
+          "after": "df5c509c83b5f485c6f2dc005f6469763a4b626e3563e728bb78a2e0524698a7",
+          "before": "c58997bf59ab3002e165de8bf11b261d4015d7a18d6a8833f3e6b20b2f6a171b"
+        }
+      }
+    },
+    "contracts/schemas/session-metadata.schema.json": {
+      "after_sha256": "5ae9591aa730098d87f69bdc2b49b854dc0b9fb0eb52b933eefde11fee9aade9",
+      "before_sha256": "8b753c0193476a8654582541e776285187f30009297d2830a3f9289315045a7c",
+      "owners": {
+        "@document": {
+          "after": "5ae9591aa730098d87f69bdc2b49b854dc0b9fb0eb52b933eefde11fee9aade9",
+          "before": "8b753c0193476a8654582541e776285187f30009297d2830a3f9289315045a7c"
+        }
+      }
+    },
+    "contracts/schemas/session-persistence.schema.json": {
+      "after_sha256": "7e50fc2d452bb91cab64fdb2acf4988d733599fa5069f060d9f9b79e2ab98878",
+      "before_sha256": "0e14295d77582e16640045a237b05c8651a6cb50f48d778c8f1d12f2b70126de",
+      "owners": {
+        "@document": {
+          "after": "7e50fc2d452bb91cab64fdb2acf4988d733599fa5069f060d9f9b79e2ab98878",
+          "before": "0e14295d77582e16640045a237b05c8651a6cb50f48d778c8f1d12f2b70126de"
+        }
+      }
+    },
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
+      "after_sha256": "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d",
           "before": null
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json": {
-      "after_sha256": "dad9f45124784dfb5495af20cd185779b836b88c8ed524bbad7637a63ac1cebe",
+      "after_sha256": "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "dad9f45124784dfb5495af20cd185779b836b88c8ed524bbad7637a63ac1cebe",
+          "after": "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e",
           "before": null
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "54ec8bb8862c4d1a83e94f1250380ff7aa464936e344cd96ca27bfb70228915e",
+      "after_sha256": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d",
       "before_sha256": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4",
       "owners": {
         "@document": {
-          "after": "54ec8bb8862c4d1a83e94f1250380ff7aa464936e344cd96ca27bfb70228915e",
+          "after": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d",
           "before": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4"
         }
       }
     },
     "docs/performance/current/stage4-turn-end-primary-fight.json": {
-      "after_sha256": "08ab33e5a56e778d9c1519ce52e33dd510e5c123833baf9adde04d05849cbac0",
+      "after_sha256": "27d4014a7b19e4ca38138e4593d680bc7ebbecd553d86a8863deee16bbfa8e63",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "08ab33e5a56e778d9c1519ce52e33dd510e5c123833baf9adde04d05849cbac0",
+          "after": "27d4014a7b19e4ca38138e4593d680bc7ebbecd553d86a8863deee16bbfa8e63",
           "before": null
         }
       }
     },
     "docs/performance/current/stage4-turn-end-primary-objective-control.json": {
-      "after_sha256": "16724e59ad2093b8af2f89d3d1fa86cbbfb308cc42d7319bf54ea49add7e898a",
+      "after_sha256": "73c0436f9b5ae7de6cd7a27f92f93593721c40872211c0858414432022d20f42",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "16724e59ad2093b8af2f89d3d1fa86cbbfb308cc42d7319bf54ea49add7e898a",
+          "after": "73c0436f9b5ae7de6cd7a27f92f93593721c40872211c0858414432022d20f42",
           "before": null
         }
       }
     },
     "docs/performance/current/stage4-turn-end-primary-reconstruction.json": {
-      "after_sha256": "695575d349bdb8eabd5f273eb8beda687c20eeec5377f7f1a683f0410bfd5509",
+      "after_sha256": "df81a588c44462bb781eed8e304b9441f85883d00d26ca60234fa00e400f7e51",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "695575d349bdb8eabd5f273eb8beda687c20eeec5377f7f1a683f0410bfd5509",
+          "after": "df81a588c44462bb781eed8e304b9441f85883d00d26ca60234fa00e400f7e51",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "a765e17762d645d42e911842be33dde33a068ad8b815a2c5795ba277ae306655",
+      "after_sha256": "961b1d6a5b92c7e398144fbeaa8b4149f7b85d15491e3e9bd5ffdc775f1da9dd",
       "before_sha256": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d",
       "owners": {
         "@document": {
-          "after": "a765e17762d645d42e911842be33dde33a068ad8b815a2c5795ba277ae306655",
+          "after": "961b1d6a5b92c7e398144fbeaa8b4149f7b85d15491e3e9bd5ffdc775f1da9dd",
           "before": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "a716cfa147bd8984d7a593e94b6b61962c7d41c8dad26139f864e99f716ed44c",
+      "after_sha256": "1460f8673826d3e708f022f0ff4395897a3cd54fcc0af87dbbeb9ed856ee9384",
       "before_sha256": "efe0fc28ecb725b17f988280da6d9b948f13797b1a46456aa55295ebb55b67f0",
       "owners": {
         "_check_retained_source_preimage": {
@@ -290,11 +400,11 @@
           "before": "a8698e76b92b1f3116f56c49f3475a34b4fb528d7b92670802fd6ba6f0d2f9c7"
         },
         "_stage4_turn_end_primary_test_successor": {
-          "after": "a7606d0906b6bd13c5a610654f7800f8f23fc6e56293da3bd5dbbd7788941eb9",
+          "after": "a6644e66d199267f558a3c1f9013572c6c58ccf3ad1b18271575214d9e060e47",
           "before": null
         },
         "exact_movement_test_transition": {
-          "after": "8646adc788f9ebc9b4552835502c0922a223b41d99f23c48fc66f92692a971c0",
+          "after": "13d2ad33ea4be942b4aad3fb1657a836bb16f197bc9eabd46671e45e8cdfcf05",
           "before": "3a5c7a542a8b40e3c622b19882f7c99dd3cd337b1dccdbb220d6556678334630"
         }
       }
@@ -310,12 +420,16 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "ce4ef9539880576a25d7fd402e8b8c35ebef11259ab6a6a6842f23900b05bf25",
+      "after_sha256": "30074edd6e78ee6fb3f082e1c08c488fbbf601ff821aa8b6827b2641d0c79759",
       "before_sha256": "355729084cd3c69c951e4f3581b594920e21948b7558822ae73b370677f29812",
       "owners": {
         "@module": {
-          "after": "a2011c93c724efb9f85eaad31a5e73fe7c595715f24dc07ee0212750f03de588",
+          "after": "63701018cae3e5f997b75fc9db835924704126f2614b327dd5c7d7c2d89d9cb5",
           "before": "3888e8eb8f2ac230e722f9dd944e10f5e7620fe7e71d1e717051704e4c609cf9"
+        },
+        "_load_admission": {
+          "after": "13f49adccc9098cae6609c2a42ea86f0fda2474ac8a42bca6b745c96b19ee1f3",
+          "before": "a78cf73d2c23df63ff466dcb61f4ba516d41d94ece8330a90e40e3e1af687cec"
         },
         "_validate_berzerkers_wrath_admission": {
           "after": "24c66a640e9a50243eac33751de9d3c9b111b5b5ce9703e1a1139640ac1519cd",
@@ -332,62 +446,102 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "342fd559c8ca010070cbc9fec8b78ce7ea651b9ba012a020780a161644639791",
+      "after_sha256": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
       "before_sha256": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f",
       "owners": {
         "@document": {
-          "after": "342fd559c8ca010070cbc9fec8b78ce7ea651b9ba012a020780a161644639791",
+          "after": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
           "before": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f"
         }
       }
     },
+    "src/warhammer40k_core/adapters/external_contract.py": {
+      "after_sha256": "2ca046a6b11befee4e7c70455840b453b76a6f94d12ed15e9908abf4deeddb86",
+      "before_sha256": "199aa7a3fceb8f00ae56cbec1050d3f82dabd05013e166692126fe12a1c29153",
+      "owners": {
+        "@module": {
+          "after": "38f1b3b3b256053891b2d06f0f2ce28eeb3e4a8ba01d8c5c8dffe8c7db631b02",
+          "before": "4d0db5ee29647a52973d0488e5a6de2e876c198a385475d08889b82c66dd6038"
+        }
+      }
+    },
     "src/warhammer40k_core/engine/game_state.py": {
-      "after_sha256": "5f603db76644cdf3d3439e6fde913bb39bafc23629be8e3c393d2fff80a7eaf6",
+      "after_sha256": "f29955a2e120a96db26a09cda6a2c7e48f63360015f87704dde0e0be286e89fb",
       "before_sha256": "92543cbbe1adc4f4bce42c01d587eefa106cb5816b2f422c833998cf92507896",
       "owners": {
         "GameState.advance_to_next_battle_phase": {
-          "after": "6bdeab058dd562c878cf28fd9de667ff5ca5f28fb1cdfb5861463580bd0b34ef",
+          "after": "d49bdd8f10187e2d61b426f0bd2743f072043ae6c126f393ac8d0cd8bd1fcd25",
           "before": "df0778d660badeb75ac557d4cedbbced22d2ef0493dd4c9e461e2202cc9f773c"
         }
       }
     },
     "src/warhammer40k_core/engine/mission_scoring_transaction.py": {
-      "after_sha256": "3230ec8e875ca56c6cfb652ff54e3066a2de7013e14f22f86135185e8fe9079a",
+      "after_sha256": "6e50cd3d490a1ee84b4554bf982619fd4ec923fda44edef104048138f01daf5a",
       "before_sha256": "264cca3309724e279952b802c294b9624077ed4b31ea4a5e2f84235cf29eb193",
       "owners": {
         "@module": {
-          "after": "12a43c4b24329a5de1d41063f0a1088666e0d72ad949998f5203404978b47572",
+          "after": "aab2324155462e868677cb5129374f6f43f1c753a9e086fc3ba149718b896771",
           "before": "a02f48b59a3827400c3b2d31a1dfc5ef4b22b09514106f9c1e2ea41ed031a0f4"
         },
         "_validate_secondary_primary_closure": {
-          "after": "7b2f8b09fa97df2e8b3eaa55ee5db0c70740478f7921951a56f2a3e0d5eaa7b9",
+          "after": "58db9d5d9a0e438d33a907b60f9eb06851f18fe3614c9c42ee21d1d63a98dd22",
           "before": "31804204ec7c0c7459c4b239e67897d912cf31a67c4268a01c58d7d9b82104b6"
         },
         "score_secondary_mission_from_state": {
-          "after": "2050c4f6c67659189a6e3fe58c5321098d130430a2320ec0541c9f5754762700",
+          "after": "8843583f413876356e17df493380c7e4a4a759ea53e3a878c6f6d18284dff8ec",
           "before": "76eecdef077247e51df620f981d4dedb82f870a46d73ff0ad752816527eadc15"
         },
         "score_selected_secondary_mission_at_boundary": {
-          "after": "02117e84ab07314542b17451890e83df1c61f52fb5c6ed2f51314a39267e007a",
+          "after": "85fa747b2ae11c5a3fd605c89f26787c92d35e2578f201fbed9294ce7c7db00f",
           "before": "869c35a3aca4b6ecce6b3777f34ff53a97e622394bfc5adb8022347fc8c749d6"
         }
       }
     },
     "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
-      "after_sha256": "3773697d1eb6c9ff1e77a9e08548a94bbfeb553ee0fc437f1e07e4770b279283",
+      "after_sha256": "e951ed430b9eeb306cb1baee9338553cbad0d839f2454c9eeb8a0124103e448d",
       "before_sha256": "efa4010cc1cf2d32a9f962b78f3546215d9e9e7e3f721bc8d2bd45518bfd3f0b",
       "owners": {
         "@module": {
-          "after": "f3ed5352aeb7030e8c5a97e7ea870e8f40700bd048644023c1234fa82e1555a7",
+          "after": "c8be67664f27382238413537e1137ce72346818f753253d29894604e4d39a57e",
           "before": "23f189731e970b7094f65e85433cd6cc8774360a344f6a9f512dd1349d7efe1f"
         },
-        "_primary_scoring_participant_id": {
-          "after": "82db5d38b62187d0cd602e5c9d537ccd6d3199e68ee6c891806caee28049c343",
-          "before": null
+        "_resolve_action": {
+          "after": "a065fca4b006a7dcb32cdcaa1dcc510edd8eea67216d6891f5fd824d25c8704d",
+          "before": "a02b03b0af0d79c9fda51d6e511584ff9fbe96c1077968c7abd211b80e5fc073"
+        },
+        "_resolve_secondary": {
+          "after": "4a6d8148ba0df357d3420d8e656de389d0879dacc7faff904b03cf46441fe49b",
+          "before": "b75b5a2be2752b3b44ce68a6ce51681d75bb9dc81728df847923fe047b2b6ddf"
         },
         "mission_turn_end_candidates": {
-          "after": "3b8bac7c597f6ecef5b26c308c672ceae514d50da0fc5a4571e09286dd206ea6",
+          "after": "58bd3e98d0c27c75be1f6e433969a069c11477bfb5af8594e152b7a7c2293dab",
           "before": "dbdc1b58a2ff8f0bf9377c6030daaeba53e6c832252414d3b21c1fa657deacde"
+        },
+        "request_mission_turn_end_rules": {
+          "after": "d44bdb71663b7edc2393da5fd9a8fa8142bf410337a7c5b60a0483803ff6107a",
+          "before": "a83140844edc8b2b9817306a682182347bf981e6780929420e36232bad5ee599"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_resolution.py": {
+      "after_sha256": "e712f750c2dd6e6da28f6b6c8e888485d67a86b6eae1bcf5df40a6539d99acb3",
+      "before_sha256": "38c48332cf8aaa245a2d8fbe66ff21fc842acdf8bb302fc75dd5b699d0257e24",
+      "owners": {
+        "@module": {
+          "after": "99b0e301ff3052a76fca50d9bea57f756f37a43b86587ac6ba9eaad1f0f8c217",
+          "before": "0aa29309c3e64396fb6b07b0c3ae887ce9c99087fe1549e316baa85e3e8a8900"
+        },
+        "_validate_boundary": {
+          "after": "bf52185b187afca866ab4c00eb597473d9f51530acbfbe84c41016c7f64bfa0f",
+          "before": "2190830b0ff1fa722c9576c06a51cd307d8eeb7dafc4bceb3f95deae0412402a"
+        },
+        "resolve_primary_mission_action_at_turn_end": {
+          "after": "9cf967cd1525841e68f99467ff36723be7a3beac46607da2b73126d1c49aebd8",
+          "before": "22d1036401765a598705dc0b35e9339805018703993b0b1a719f41f9d0e9b744"
+        },
+        "resolve_primary_mission_actions_at_turn_end": {
+          "after": "4ba3493fa029cf38abde601940d7c20822dc027b9808eb40b5aeea8ebc4c6c64",
+          "before": "3cca1148f595a260b29ca5eb63124407d4fa2ce6fa6b8940813d66f9f0c4b648"
         }
       }
     },
@@ -410,25 +564,25 @@
       }
     },
     "src/warhammer40k_core/engine/primary_scoring_boundary.py": {
-      "after_sha256": "a5c51b62fb2268fef4fc65b9ab18aa632f2919d79a61a8beb9a5eb1fe642671d",
+      "after_sha256": "e852edb901a11fcba1d3fb9180655cdd110b0306b73857ad633b7aa1dca5d4ff",
       "before_sha256": "25752dee774603a5e55a6cea1dde70c2aae242eb997ffba97e83f7242359a9e6",
       "owners": {
         "@module": {
-          "after": "26398f02f993fd35c09456d012c6f150ec7b251b9abbbaf70b3ae22545eef914",
+          "after": "15e34af1cbb90989d67e193ad060f9c3c18ddb0b24c74279891e9c0f3fde3539",
           "before": "1ac12a053f55e452eeb101c41f5436827d7ff562d4a45883e30e8484d4dd29a5"
         },
         "score_primary_player_boundary": {
-          "after": "75df663e403ddcd8dcf7dca5a956cad7eb9265d7d6ed478d6cec2bc443acba80",
+          "after": "f9fe0ed1b1fa76bdba36599edabf985a0403e36904062b472aea617e4795a588",
           "before": "a95ac1e359f1dfc35dc8451c13ec3cb52ffecc25b5577719a402d4807516d6bb"
         }
       }
     },
     "src/warhammer40k_core/engine/primary_scoring_boundary_lifecycle.py": {
-      "after_sha256": "474e666fdfc60d4001de3729201d63dfd802aaa2b9fcc2bb8334fb07c483166a",
+      "after_sha256": "9d8722048533aec1888728ccfa952853755693a3a323e14533a939dc18f1200d",
       "before_sha256": "cfa1e61880a767ff76dbab73cb84448a8591beac1a420c0e03740f63ea308d85",
       "owners": {
         "@module": {
-          "after": "263a4f8d550dd10fec2880b314f36e70bd14186b149ec1876ba0d0cebe2b1831",
+          "after": "498cce80edddecd9661e3af85478d9517aa0889c2f92371248ecf31ee560980d",
           "before": "b82f4f52485268f3495c9d74260f529a61aac225c95907a85acec7d04618dcc1"
         },
         "PrimaryScoringBoundaryLifecycle": {
@@ -440,7 +594,7 @@
           "before": "7d69980590d88cbd9d7a135fc1bdd2acb63807083ad198adcffba9ebb6111ee0"
         },
         "PrimaryScoringBoundaryLifecycle._validate_status_fields": {
-          "after": "4f425748cc5b66f2d9a12284e95cb36fc93016b2c2fa41ef1c2f5fbebd4794e8",
+          "after": "8306633c71f56494346269581a7e4143422157f767853b1c3f14a7880f26b4fa",
           "before": "2496bfbd24105e6d3efa88a4aa84f0107f45f3f7b1aad1c8fa5061dda66ab54a"
         },
         "PrimaryScoringBoundaryLifecycle.create": {
@@ -456,23 +610,39 @@
           "before": "b62e8c68daef40c0af05003e6edfd5e4b9ea73eb4f75df10504f800d85dbeb32"
         },
         "PrimaryScoringBoundaryStatus": {
-          "after": "3fdf61a31ac58af2147cb496bf70a852d6b62dc357ae0d0ccc7155c2fd430b47",
+          "after": "31e8f753333a8315d01fc8fffc3a7793e7bc6fff60e805066d50a0d221ded8f1",
           "before": "ec722b0bf110ddb244f5210f909d2df07ed228822fcc7268cfc5dd3bd2ccf77f"
         },
         "_content_payload": {
           "after": "5064f9303a2368ad4245ed21fc01452c5c57243fa670ffa2e94518e464824fa9",
           "before": "6910b89b8f7f89b12d539072d0accc4c9ffdfd8b09c762f6720fdc493e0daf37"
         },
+        "_has_committed_secondary_at_record": {
+          "after": "a032196fcf9a75a87ac825131301b6368e4c8909a737ae8210f87c1b0afda3e1",
+          "before": null
+        },
         "_payload_object": {
           "after": "b37b249c90a056fbd1eb62f0d73a55aff69c0a292d83b1a22abf391eafc6e71e",
           "before": "b78056dd8846966a474fc4a84da41748ba9c28640278a3c85c6bb728d8ddfe93"
         },
+        "_require_applied_coherency_wait": {
+          "after": "da7f2de894804b0462b8cbf147c307f9a7d4033d4df0ee0abc04cab17f4942c6",
+          "before": null
+        },
+        "_require_scoring_wait_receipt": {
+          "after": "a9eaa2c122a1c8045b952b2980a5280c9606da330e292728eeee0515ebfc68a3",
+          "before": null
+        },
         "_status_from_token": {
-          "after": "d09722a94b5368b7925ed749949da5bf99201663375487995abb98e72a753df4",
+          "after": "402ca87ba8c6f6b5457bf001e664ea7655a5a6009100b23de09e2010d1aa2186",
           "before": "16d2616d7e1dcf3ac68beaf22a9542d2c10df9b378f539595eb5084940d6e532"
         },
         "_validate_action_deferral": {
-          "after": "9999d1e83492d8529c8deebb0481200804ab6960aad9b4416b0eb7113b6db4b3",
+          "after": "08dd95cf683657f39dbce96ae0ff7c74e3d714eefe6d49b9dfbf305da4ac4b8f",
+          "before": null
+        },
+        "_validate_pending_objective_control_events": {
+          "after": "733ec09e80f79952c5a57b223af11721f0be98a666cabdc98fbb9856841b4235",
           "before": null
         },
         "defer_primary_scoring_boundary_for_actions": {
@@ -480,20 +650,66 @@
           "before": null
         },
         "mark_pending_primary_scoring_boundaries": {
-          "after": "33331665221aa1aea8e2358c603789c49a065b2ea9deb0fd30b9367a43664545",
+          "after": "dc4a1e204421ff6fffca1ed3694fbcdff885fbd62952c7eee40aa6fe17590bb7",
           "before": "bd5addd1b791fad95f32e90f89d8715449e101bfddf5a9cdf92ccbc38f1182b4"
         },
         "pending_primary_scoring_boundary_keys": {
           "after": "847a6b94e0db2a24fd43b614be90887463e3c5cdbaff120fd75c7946b6e55cdf",
           "before": "1f4dfc9bae5649700d64ceecb8f1539eb9106feca84a28007de5e76520d07d95"
         },
+        "require_primary_scoring_wait_consumed": {
+          "after": "7efec2f774c9c0399f84e6a2c46793285e129928febf17c5dc9ac22b04c6bade",
+          "before": null
+        },
+        "retain_end_of_battle_primary_boundaries": {
+          "after": "7f51377100815c52d81fbd37c6120008f23305eb4c9f3853d059d8ec4fc2d6da",
+          "before": null
+        },
         "validate_pending_primary_scoring_boundary_restore_authority": {
-          "after": "f6066b758b762244f2c55c9347814db5fb79f2003dc01327aad7b5f27337e1c9",
+          "after": "121ecd3f7171077b07932c9bde95ffffb00c170e0a8fcd0eb17cbc8253d7ff69",
           "before": "adfeda732e294a151b0ed352541d317a9bc36865e1513f3151a98996c93860f7"
         },
         "validate_primary_scoring_boundary_lifecycles": {
-          "after": "7a5c318f39b59a3264115b052a845af874e25ece5f849fb67d6aa36dbf5c4a70",
+          "after": "6e584c18d463b57be1c5250c0f27090f004afee16c9da0a009a5bd003c7a5d39",
           "before": "17f4e0ae982a043b792c93cad5b7d6394e5a59104949c7820ddbf5626edb5e27"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/replay.py": {
+      "after_sha256": "4141e8b1170a8f9493a710c6365c41d4bca5d758dfde9c5ac437c7c525f4d347",
+      "before_sha256": "a47d3588f5f073347ca2096fc038c06027bbd6d1c3050e0f418aaa01825efbcc",
+      "owners": {
+        "@module": {
+          "after": "b954a31b7b39cd31debbdbce4fda6c676da9ccee191a469f9175c51f935a0c0a",
+          "before": "dbba5aa7abb90947aa4700a19dd870f87821879253c862e187ffac06b97559c8"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/secondary_mission_action_resolution.py": {
+      "after_sha256": "1a6ce6ce0953cbebf13a30d5ee6ab258d61f2eeaf793b625627624d6e4ad8f36",
+      "before_sha256": "4dec1e87cf8335b7dd184ee52514beb462aca0bdeedb127aef95f330c39ba3ba",
+      "owners": {
+        "resolve_secondary_mission_action_at_turn_end": {
+          "after": "48b856333d69b73a645f43b4765d442a2eac4dc38388ae462d19864ddcdf75b2",
+          "before": "02b0af072b7962666f5435b3a1e1b750474eaa8274c5aa9abcb3cccf4bfd9d2a"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/secondary_scoring_boundary.py": {
+      "after_sha256": "ca6776bc15f628c91cbbe3d5dd7a78d78acd8d6375d1b6f24ecfff724a25af67",
+      "before_sha256": "6816d6a58158d73f21a87d4189f8496c7fd78ee5aafaeb0defcb76e431797898",
+      "owners": {
+        "_score_secondary_objective_control_boundary": {
+          "after": "9000a39dee78a61b26f55d754dd128d5606f61b0998a2197b4550ce1f038fdeb",
+          "before": "6cae322a3b296431a43262bc367b5ebf1be4b659cf87ffef9429a00af950006e"
+        },
+        "score_or_record_secondary_card": {
+          "after": "07004649ab73c855e158e1522b6bc43df609564003fc862c3005f711c6ad53a0",
+          "before": "3d6445b33b0fc5570341a9eba3089cf67a94f41956fd8a9b9881ed37882eb271"
+        },
+        "score_turn_end_mission_scoring_boundary": {
+          "after": "d79f495f969c6b95f729d83da4fb6bf350d99dd170df7af34ca5d623f1ee658a",
+          "before": "009a7f029c4e62c96d7b0834fe63f8b4cd74bef58d2417732ad7c2cf4c3adca1"
         }
       }
     },
@@ -605,13 +821,99 @@
         }
       }
     },
+    "src/warhammer40k_core/engine/turn_end_boundary.py": {
+      "after_sha256": "24d55b3f715539b9e77933a93743243ab10fd201434765bdebc95b80691fcbda",
+      "before_sha256": "5b1c73075f67cf06f8db5d83c88e0d019aaeb124bcc04fc07e6266b0f0918964",
+      "owners": {
+        "@module": {
+          "after": "ea4fcc25a5142d60aba17348637dcd353aae4b1c01766cd552e109921fc1a312",
+          "before": "61e582ea9f35a32860821d57776bd94dc7d7a118608898069ccde6ee8da12170"
+        },
+        "_latest_timing_batch": {
+          "after": "dcaffc5e6dee475ca12cad0359e54a2e38ca1d89d72bc00d90a2b2ce2c01ed41",
+          "before": null
+        },
+        "mission_action_participant_id": {
+          "after": "e6fd21be340c5cb2ada7aa4a28f7bfdb80e59b4536d034291bdbf99ad8059fce",
+          "before": null
+        },
+        "primary_scoring_participant_id": {
+          "after": "3e90f97f07ff0e17b94e83b086446fa555430d40d41cf0bc9946a004e4d0323c",
+          "before": null
+        },
+        "require_mission_sequence_authority": {
+          "after": "129776642aa5b7b14b4b84880f6c594e856e24939ddea23723008d2d22de0e4e",
+          "before": null
+        },
+        "require_turn_end_mission_ready": {
+          "after": "bd5258593e4c987234959dad91a7a7bd267f23f00e442392109f08f1fecb8d7c",
+          "before": null
+        },
+        "secondary_scoring_participant_id": {
+          "after": "55d39d18a574dc50ac47b81b09b1efd2bbd63867d9278126bd5473ba1d39652a",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
+      "after_sha256": "35d86d7cab77e9e9aaf25ceb233d91026aa9db347ca5e78e3113f3eca71aba12",
+      "before_sha256": "da23a8edfc11c789d96a0e4150d6b9551f335d66bb8f2f6152adb8250aa66e17",
+      "owners": {
+        "test_gate_of_infinity_arrival_retains_attached_identity_and_replay": {
+          "after": "2587ef7f03361ae3605f97cc4aebe4e779a29a189966682e1b3d6f4f1d5156a6",
+          "before": "94d824ca5827066f48202d4300b65872099974c2e5227a1c9b6ea332575b101a"
+        },
+        "test_gate_of_infinity_can_be_used_after_attached_component_loss": {
+          "after": "85425df4a527f3486be7e9d03ce4bdc0b905594dcf7b61776d3bc1031632b5ff",
+          "before": "f4eb336fbf2f8728fced8c27944ee0fb2c960713305051b0ce09af7e936b0eee"
+        }
+      }
+    },
+    "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py": {
+      "after_sha256": "707051902c6779c1b9d23f02be201c4e18372762ccbafa9f79f68ee00b0b6f04",
+      "before_sha256": "e0c73a86ca4f8430331b24fb85748cff5c85c3189ad1592e313b1e3d360bbc12",
+      "owners": {
+        "test_phase17n_step5b_end_of_battle_marker_thresholds": {
+          "after": "fa59a55f4ee094c86900fe168b75b778e243e7fa4ae6d2d3259eabfc13fcac1e",
+          "before": "47d3bae40ce152a933b6423a04eb53a22d820ee644375310f965d12e4ba7a65b"
+        }
+      }
+    },
     "tests/rules/section07/test_mission_boundary.py": {
-      "after_sha256": "db5d73b2bb9f91eb549d567d74e6d4cc754e90bb17959e70c2433b4ae9fcacf6",
+      "after_sha256": "6c5619cac0098552e9db46b44529610dfea4be0a8d8322c11e96fb5bd0bc1a73",
       "before_sha256": "2cb283bcd4df0f6286fc5efb025d2de5164aac4ad8fa9a06ecefdbf9fe8a2b03",
       "owners": {
         "@module": {
-          "after": "5a0990f9c9fb780a0d0c43c3b628eecb875825c13a2030bc4a48b81cc824491a",
+          "after": "0b3ca7fb26a9632fb8d6cdba949766c58d2da91f67d0dae148dd877d3e3dfa22",
           "before": "788fa0b86962722729bf4ec5653a0993d52b65b45fd4fa19c425bbd05afb01ff"
+        },
+        "_CheckpointSchemaValidator": {
+          "after": "71093436453ef46a0dcba90c76526a4d57c0278b273843b11b1998e44c3705dc",
+          "before": null
+        },
+        "_CheckpointSchemaValidator.validate": {
+          "after": "72ed920c0b556e3a3f84e958514dd241edbc5d4274c737fdd58e7b30402d4151",
+          "before": null
+        },
+        "_assert_checkpoint_replay_contract": {
+          "after": "5181415342c8dffa7197cc160e3f98ca11c022dc42c723f9b06b1029b980e2a9",
+          "before": null
+        },
+        "_assert_turn_end_calls_blocked": {
+          "after": "c3b56a3768808c8647aa96ce7370eb9857795919f4dad7cd5cd454ca34d06899",
+          "before": null
+        },
+        "_checkpoint_end_awards": {
+          "after": "9ffe2658dab11e1b7f4e3c7c0c248f794f1d52bdec3c663b2c3433230c72d415",
+          "before": null
+        },
+        "_checkpoint_replay_validator": {
+          "after": "2bbb647ff1bed2a6f3e21bc85017f2afa53e8cad7f2e07a3c24c51cdd1d48033",
+          "before": null
+        },
+        "_complete_checkpoint_action": {
+          "after": "609093608a2c506f12d9971a69cd759cd9ba91848d3bea57c8e8e202c67b8d3b",
+          "before": null
         },
         "_rehash_primary_lifecycle": {
           "after": "5841a81cf42486b49bb94333907922948d1f0b19295ada88cbb4f523d8ec00ea",
@@ -619,6 +921,18 @@
         },
         "_restorable_started_action": {
           "after": "622957943fc15dcb4e65560cc37dda501fcef01f479d46fcd2d5288c793e2da7",
+          "before": null
+        },
+        "_round_checkpoint_lifecycle": {
+          "after": "09a848fc3a205b3158f60c894e563c2b70cf21c3a25378f95a09901c3a6caf40",
+          "before": null
+        },
+        "_score_checkpoint_primary": {
+          "after": "5fb3440d3df4ec9d0703c73888e1e8cab4570eaa94fe9b148c00c1dc3ef08626",
+          "before": null
+        },
+        "_score_checkpoint_secondary": {
+          "after": "e7251bd024abf1a2d6c282705836e7ea10a444926b50000e7027047f5e68b08e",
           "before": null
         },
         "test_declined_maintain_control_preserves_vital_link_objective_score": {
@@ -629,8 +943,20 @@
           "after": "fbd3bc419a0ceb3e384957e0b7a53f833d12f192a704b508af0a513d8519261e",
           "before": null
         },
+        "test_fixed_secondary_keeps_native_menu_ownership": {
+          "after": "2695863f5ce969dce027c68a6a4c89564be475535a8fa5fe14e8fde9c0f312a3",
+          "before": null
+        },
+        "test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload": {
+          "after": "8ad7b4fc09fbf1cc981f679d5d7aa30fa2cddf911d5723efb31ca65d25487a10",
+          "before": null
+        },
+        "test_secondary_preserves_native_coherency_wait_authority": {
+          "after": "4e5bcd2e0682766915daea4984d1e5a11ec2df619441c769768ec1fc97437660",
+          "before": null
+        },
         "test_state_backed_secondary_can_commit_before_dependent_primary": {
-          "after": "fb62e7fda48154ef87fa05910545c72dc2489e39df11087eb7c3e8454975d42f",
+          "after": "e564da099b2eba6fdd69255bebc060ced61087cf35d8be74d4d22ad511f9c8a0",
           "before": null
         },
         "test_turn_end_settles_zero_after_unsuccessful_secure_asset": {
@@ -660,6 +986,16 @@
           "before": null
         }
       }
+    },
+    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+      "after_sha256": "276d349f2322a2e65f068e6a94651fd1e88c7002f134037e23b32d0fc820a76f",
+      "before_sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473",
+      "owners": {
+        "@module": {
+          "after": "02483a561c06c7ce995c13dcf53c45b022a06a42018c0849770ad95e8e7cdb58",
+          "before": "cd25c065adf0cc8f1406640e5509095e5c940ae68a150b77af4b68b2166ac6d5"
+        }
+      }
     }
   },
   "comparisons": {
@@ -669,7 +1005,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "5afb39c6a11474b2bb9e52f1f1ac415ab639065d67057d8d2176d2ba33bee95c",
+  "operation_map_sha256": "16f231a8d749a72e9c0e74a305f45d6b5c79136ea06352f1c9331615601560d1",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -802,6 +1138,57 @@
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
       "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
     },
+    "conformance/typescript/src/contract.ts": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication",
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+    },
+    "conformance/typescript/src/generated/openapi.ts": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication"
+      ],
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "contracts/README.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication"
+      ],
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "contracts/compatibility-policy.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication"
+      ],
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "contracts/compatibility/49.0.0-shape.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
       "operations": [
@@ -812,7 +1199,17 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "contracts/examples/replay-metadata.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -824,7 +1221,7 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -836,7 +1233,7 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -848,7 +1245,7 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -860,7 +1257,7 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -872,7 +1269,7 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -884,7 +1281,7 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -896,7 +1293,59 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "contracts/migrations/48-to-49.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+    },
+    "contracts/openapi.yaml": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication"
+      ],
+      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "contracts/schemas/replay-metadata.schema.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+    },
+    "contracts/schemas/session-metadata.schema.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication",
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+    },
+    "contracts/schemas/session-persistence.schema.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication",
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
     },
     "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
       "category": "rule_semantics",
@@ -1037,7 +1486,18 @@
       "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing schema versions and external example generator; generated identity bytes bind the new runtime."
+      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+    },
+    "src/warhammer40k_core/adapters/external_contract.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "issue588-contract-publication",
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
     },
     "src/warhammer40k_core/engine/game_state.py": {
       "category": "rule_semantics",
@@ -1069,13 +1529,24 @@
       "category": "rule_semantics",
       "operations": [
         "cumulative-exact-026",
-        "stage4-turn-end-primary-eligibility"
+        "stage4-turn-end-primary-eligibility",
+        "stage4-turn-end-prior-rule-authority"
       ],
       "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
       "selected_families": [
         "objective_control",
         "reconstruction"
       ],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+    },
+    "src/warhammer40k_core/engine/primary_mission_action_resolution.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-prior-rule-authority"
+      ],
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
       "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
@@ -1109,7 +1580,8 @@
       "category": "serialization_or_replay_work",
       "operations": [
         "cumulative-exact-036",
-        "stage4-turn-end-primary-state-backed-save"
+        "stage4-turn-end-primary-state-backed-save",
+        "stage4-turn-end-prior-rule-authority"
       ],
       "rationale": "Persist the scoped Action prerequisite and authorize it in the saved board and timing state.",
       "selected_families": [
@@ -1119,6 +1591,40 @@
       ],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "src/warhammer40k_core/engine/replay.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-primary-replay-contract"
+      ],
+      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+    },
+    "src/warhammer40k_core/engine/secondary_mission_action_resolution.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cumulative-exact-041",
+        "stage4-turn-end-prior-rule-authority"
+      ],
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "selected_families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+    },
+    "src/warhammer40k_core/engine/secondary_scoring_boundary.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-prior-rule-authority"
+      ],
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
     "src/warhammer40k_core/engine/secondary_scoring_state_evidence.py": {
       "category": "serialization_or_replay_work",
@@ -1173,6 +1679,36 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "src/warhammer40k_core/engine/turn_end_boundary.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage4-turn-end-prior-rule-authority"
+      ],
+      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+    },
+    "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-3f0b8f4b28a196b2"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
+    "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-infrastructure-missions-unit-test_step5b_marker_conditions.py"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
     "tests/rules/section07/test_mission_boundary.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1194,7 +1730,17 @@
       "selected_families": [],
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
       "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
+    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage2-screen-movement-candidates"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b97b32acc8d432c81500a94d8c3cc15b727cbd254c353a744d4ec8ff67b6e127"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:954414ba235f1e5f5515d4b251e671c3d1358386a5e58411e1f23863c8129915"
 }
