@@ -19,7 +19,11 @@ from tests.support.section04_fixtures import (
 from tools.generate_berzerkers_development_catalog import ROSTER_PATH
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
-from warhammer40k_core.engine.army_mustering import EnhancementAssignment, WarlordSelection
+from warhammer40k_core.engine.army_mustering import (
+    ArmyMusterRequest,
+    EnhancementAssignment,
+    WarlordSelection,
+)
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldPlacementKind,
     BattlefieldTransitionBatch,
@@ -83,7 +87,7 @@ def test_native_allocated_damage_and_replay(
     declare_shooting(session, request, weapons, [target] * len(weapons))
     finish_attacks(session)
 
-    damage_rows = []
+    damage_rows: list[dict[str, JsonValue]] = []
     for event in session.lifecycle.decision_controller.event_log.records:
         if event.event_type != "attack_sequence_step" or not isinstance(event.payload, dict):
             continue
@@ -126,7 +130,7 @@ def _shooting_checkpoint(
         if row.enhancement_id == "helm-of-brazen-ire"
     )
     warlord = WarlordSelection(LEADER_PROFILE, 1, LEADER, "helm-test:warlord")
-    requests = []
+    requests: list[ArmyMusterRequest] = []
     for suffix, selected_ids in (
         ("a", {LEADER, FORGEFIEND}),
         ("b", {LEADER, BODYGUARD} if attached else {LEADER}),

@@ -76,7 +76,7 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
 
 HELM_OF_BRAZEN_IRE_BASE = "5a6156f9113ebfea86a605a7470828de5dbb65ce"
 HELM_OF_BRAZEN_IRE_RECEIPT = "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json"
-HELM_OF_BRAZEN_IRE_SHA256 = "1e4d57bcc20eb7983e7271a20d967bccbd51b7e9d5f4fd91546b10da7a13e167"
+HELM_OF_BRAZEN_IRE_SHA256 = "8dc907031f5d2d7f86c9adb9fb59cdf2d7dd593e206f94b28f03e25e2f9aa36f"
 HELM_OF_BRAZEN_IRE_OWNER = "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py"
 
 BLOOD_OFFERING_BASE = "26ff6991e64a778ddf18a537c0f1aa0a055e1939"
