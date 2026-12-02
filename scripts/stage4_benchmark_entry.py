@@ -6,9 +6,11 @@ import argparse
 import json
 import subprocess
 import sys
+from collections.abc import Callable
 from dataclasses import replace
 from math import hypot, isclose, sqrt
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 from shapely.geometry import LineString, Point, Polygon
@@ -71,6 +73,7 @@ ISSUED_CHOICES = {
 type Row = dict[str, Any]
 type Raw = dict[str, tuple[PolicyAction, Row]]
 type Areas = dict[str, list[Polygon]]
+type WestFollowPolicy = Callable[[LocalGameSession, PlayerDecisionContext, str], Row]
 
 
 class BenchmarkGap(RuntimeError):
@@ -350,9 +353,16 @@ def capped(
     raw: Raw,
     order: list[str],
     cap: int,
+    *,
+    stop_on_accept: bool = False,
 ) -> list[list[str | None]]:
     before = payload_digest(session.lifecycle.to_payload())
-    result = [[key, trial(session, context, raw, key)] for key in order[:cap]]
+    result: list[list[str | None]] = []
+    for key in order[:cap]:
+        code = trial(session, context, raw, key)
+        result.append([key, code])
+        if stop_on_accept and code is None:
+            break
     require(
         payload_digest(session.lifecycle.to_payload()) == before, "Probe mutated its live parent."
     )
@@ -641,6 +651,7 @@ def advance(
     *,
     audit: bool = False,
     live_menus: list[Row] | None = None,
+    follow_policy: WestFollowPolicy | None = None,
 ) -> Row:
     moves = schedule(fixture, case)
     seen = set()
@@ -698,8 +709,16 @@ def advance(
             key = (rnd, unit)
             if live_menus is not None and unit in (SCREEN, ALLY):
                 if key in moves:
-                    _, (_, dx, dy) = moves[key]
-                    west_live_choice(session, c, areas, case, live_menus, (dx, dy))
+                    role, plan = moves[key]
+                    if role == "follow" and follow_policy is not None:
+                        (target,) = fixture["targets"]
+                        (objective_id,) = (key for key in areas if key.endswith(target))
+                        menu = follow_policy(session, c, objective_id)
+                        live_menus.append(menu)
+                        emit({"event": "policy_follow_through", "case": case, **menu})
+                    else:
+                        _, dx, dy = plan
+                        west_live_choice(session, c, areas, case, live_menus, (dx, dy))
                     seen.add(key)
                 else:
                     commit(session, c, finite(c, HOLD))
@@ -771,7 +790,7 @@ def scoring_oc(state: Row, targets: list[str]) -> list[list[list[int]]]:
     return values
 
 
-def strict_checkpoint(session: LocalGameSession) -> Row:
+def strict_checkpoint(session: LocalGameSession, *, timings: Row | None = None) -> Row:
     cp = session.to_persistence_payload()
     actor_views = views(session)
     restored = LocalGameSession.from_persistence_payload(cp)
@@ -779,7 +798,10 @@ def strict_checkpoint(session: LocalGameSession) -> Row:
         restored.to_persistence_payload() == cp and views(restored) == actor_views,
         "Strict restore altered history or an actor view.",
     )
+    started = perf_counter()
     replay = ReplayRunner.from_payload(cp["replay_artifact"]).run()
+    if timings is not None:
+        timings["replay_seconds"] = perf_counter() - started
     require(
         replay.reproduced_exactly and replay.final_event_log_hash == cp["event_log_hash"],
         "Independent endpoint replay drifted.",
@@ -1041,10 +1063,16 @@ def emit(entry: Row) -> None:
     print(json.dumps({"group": WEST_GROUP, **entry}), flush=True)
 
 
-def reproduce_west_cooperation(fixture: Row) -> None:
+def reproduce_west_cooperation(
+    fixture: Row, *, follow_policy: WestFollowPolicy | None = None
+) -> None:
     """Rebuild one archived development origin and execute four matched arms."""
     result: Row = {
-        "schema": "stage4-west-cooperation-2x2-v1",
+        "schema": (
+            "stage4-west-policy-follow-through-v1"
+            if follow_policy is not None
+            else "stage4-west-cooperation-2x2-v1"
+        ),
         "group": WEST_GROUP,
         "partition": "development",
         "status": "unobserved",
@@ -1060,13 +1088,17 @@ def reproduce_west_cooperation(fixture: Row) -> None:
     try:
         require(fixture["group"] == WEST_GROUP, "Archived West group drifted.")
         common, areas, stem = start_fixture(fixture)
-        saved = strict_checkpoint(common)
         require(
-            [common.decision_record_count(), saved["content_hash"]]
-            == [fixture["origin"][0], fixture["origin"][2]]
+            common.decision_record_count() == fixture["origin"][0]
             and stem["menus"] == fixture["menus"]["stem"],
-            "The reconstructed West checkpoint or stem menus differ from the archive.",
+            "The reconstructed West stem differs from the archive.",
         )
+        saved = strict_checkpoint(common)
+        if follow_policy is None:
+            require(
+                saved["content_hash"] == fixture["origin"][2],
+                "The reconstructed West checkpoint differs from the archive.",
+            )
         require(
             saved["rng_state"]["seed"] == SEED and saved["rng_state"]["draw_count"] == 0,
             "The shared origin missed the fixed zero-draw boundary.",
@@ -1084,9 +1116,13 @@ def reproduce_west_cooperation(fixture: Row) -> None:
 
     admitted = {}
     for case, arm in result["arms"].items():
+        if follow_policy is not None:
+            emit({"event": "arm_started", "case": case, "stage": "preflight"})
         try:
             branch = common.fork()
-            advance(branch, fixture, areas, case, live_menus=arm["menus"])
+            advance(
+                branch, fixture, areas, case, live_menus=arm["menus"], follow_policy=follow_policy
+            )
             admitted[case] = branch
             arm["native_preflight"] = "passed"
         except errors as error:
@@ -1102,9 +1138,11 @@ def reproduce_west_cooperation(fixture: Row) -> None:
 
     for case, branch in admitted.items():
         arm = result["arms"][case]
+        if follow_policy is not None:
+            emit({"event": "arm_started", "case": case, "stage": "horizon"})
         try:
             advance(branch, fixture, areas, "finish")
-            cp = strict_checkpoint(branch)
+            cp = strict_checkpoint(branch, timings=arm if follow_policy is not None else None)
             require(
                 cp["rng_state"]["seed"] == SEED and cp["rng_state"]["draw_count"] == 0,
                 "The endpoint missed the fixed zero-draw boundary.",
@@ -1119,6 +1157,7 @@ def reproduce_west_cooperation(fixture: Row) -> None:
                 "status": arm["status"],
                 "gain_vp": arm.get("gain_vp"),
                 "gap": arm.get("gap"),
+                **({"replay_seconds": arm.get("replay_seconds")} if follow_policy else {}),
             }
         )
 
@@ -1136,13 +1175,17 @@ def reproduce_west_cooperation(fixture: Row) -> None:
             ally_gain_after_screen=after_screen,
             interaction=after_screen - after_hold,
         )
-    if result["status"] == "unobserved":
+    if follow_policy is not None:
         emit(result)
-    require(
-        result == json.loads(WEST_RECEIPT.read_text(encoding="utf-8")),
-        "West cooperation result did not reproduce the sealed four-arm receipt.",
-    )
-    emit(result)
+        require(result["status"] == "observed", "West policy follow-through was unobserved.")
+    else:
+        if result["status"] == "unobserved":
+            emit(result)
+        require(
+            result == json.loads(WEST_RECEIPT.read_text(encoding="utf-8")),
+            "West cooperation result did not reproduce the sealed four-arm receipt.",
+        )
+        emit(result)
 
 
 def main() -> None:

@@ -1,18 +1,25 @@
-"""Opt-in Stage 4 ordering for ordinary movement toward a linked objective."""
+"""Opt-in Stage 4 movement ordering and West policy follow-through evaluation."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 from dataclasses import dataclass, replace
 from math import hypot
 from pathlib import Path
+from time import perf_counter
 from typing import Literal, cast
 
 from scripts import stage4_benchmark_entry as bench
 from scripts.stage4_tactical_features import _linked_objectives, _model_geometry
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext
+from warhammer40k_core.ai.screen_movement_candidates import (
+    ScreenMovementGap,
+    ScreenMovementGapReason,
+)
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
     ProposalKind,
@@ -146,13 +153,35 @@ def order_objective_contacts(
     )
 
 
-def probe_objective_contacts(session: LocalGameSession, *, objective_id: str) -> bench.Row:
-    """Run the opt-in probe on the pending actor request with the existing native cap."""
-    context = bench.actor(session)
-    raw = bench.raw_moves(context)
+def _probe_objective_contacts(
+    session: LocalGameSession,
+    context: PlayerDecisionContext,
+    *,
+    objective_id: str,
+    stop_on_accept: bool = False,
+) -> tuple[bench.Raw, bench.Row]:
+    generation_gap = None
+    generation_started = perf_counter()
+    try:
+        raw = bench.raw_moves(context)
+    except ScreenMovementGap as error:
+        if not stop_on_accept or error.reason is not ScreenMovementGapReason.NO_TRANSLATION:
+            raise
+        generation_gap = error.reason.value
+        raw = {}
+    ranking_started = perf_counter()
     order = order_objective_contacts(context, raw, objective_id=objective_id)
-    verdicts = bench.capped(session, context, raw, list(order.candidate_ids), bench.WEST_LIVE_CAP)
-    return {
+    validation_started = perf_counter()
+    verdicts = bench.capped(
+        session,
+        context,
+        raw,
+        list(order.candidate_ids),
+        bench.WEST_LIVE_CAP,
+        stop_on_accept=stop_on_accept,
+    )
+    validation_finished = perf_counter()
+    receipt = {
         "objective_id": objective_id,
         "actor_id": context.route.actor_id,
         "request_id": context.request["request_id"],
@@ -163,13 +192,142 @@ def probe_objective_contacts(session: LocalGameSession, *, objective_id: str) ->
         "native_attempt_cap": bench.WEST_LIVE_CAP,
         "native_probes": [{"id": key, "violation_code": code} for key, code in verdicts],
     }
+    if stop_on_accept:
+        receipt.update(
+            candidate_generation_seconds=ranking_started - generation_started,
+            candidate_ranking_seconds=validation_started - ranking_started,
+            native_validation_seconds=validation_finished - validation_started,
+        )
+    if generation_gap is not None:
+        receipt["generation_gap"] = generation_gap
+    return raw, receipt
+
+
+def probe_objective_contacts(session: LocalGameSession, *, objective_id: str) -> bench.Row:
+    """Run the opt-in probe on the pending actor request with the existing native cap."""
+    _, receipt = _probe_objective_contacts(session, bench.actor(session), objective_id=objective_id)
+    return receipt
+
+
+def west_policy_follow(
+    session: LocalGameSession, action_offer: PlayerDecisionContext, objective_id: str
+) -> bench.Row:
+    """Play E's first native-accepted candidate or take its issued Hold."""
+    bench.require(
+        action_offer.route.actor_id == bench.A
+        and action_offer.route.stage == "battle"
+        and action_offer.route.battle_phase == "movement"
+        and action_offer.route.decision_type == bench.MOVE_ACTION
+        and action_offer.request["payload"]["unit_instance_id"] == bench.ALLY,
+        "West follow-through requires A's E movement action.",
+    )
+    normal = bench.finite(action_offer, bench.NORMAL)
+    scratch = session.fork()
+    bench.commit(scratch, action_offer, normal)
+    proposal_offer = bench.actor(scratch)
+    bench.require(
+        proposal_offer.route.actor_id == bench.A
+        and proposal_offer.route.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
+        and proposal_offer.request["payload"]["proposal_request"]["unit_instance_id"] == bench.ALLY,
+        "The native proposal was not issued to A's E unit.",
+    )
+    raw, receipt = _probe_objective_contacts(
+        scratch, proposal_offer, objective_id=objective_id, stop_on_accept=True
+    )
+    selected = next(
+        (row["id"] for row in receipt["native_probes"] if row["violation_code"] is None), None
+    )
+    commit_seconds = None
+    if selected is None:
+        bench.commit(session, action_offer, bench.finite(action_offer, bench.HOLD))
+    else:
+        bench.commit(session, action_offer, normal)
+        live_offer = bench.actor(session)
+        started = perf_counter()
+        bench.commit(session, live_offer, raw[selected][0])
+        commit_seconds = perf_counter() - started
+    return {
+        **receipt,
+        "unit_id": bench.ALLY,
+        "action_request_id": action_offer.request["request_id"],
+        "candidate_count": len(raw),
+        "selected_id": selected,
+        "live_decision": bench.HOLD if selected is None else bench.NORMAL,
+        "native_commit_seconds": commit_seconds,
+    }
+
+
+def _run_west_policy_worker() -> None:
+    command = [
+        sys.executable,
+        "-B",
+        "-m",
+        "scripts.stage4_objective_contact",
+        "--west-policy",
+        "--worker",
+    ]
+    cap = bench.WEST_COOPERATION_SECONDS
+    worker_timed_out = False
+    try:
+        result = subprocess.run(command, stdout=subprocess.PIPE, check=False, timeout=cap)
+        output, exit_code = result.stdout, result.returncode
+    except subprocess.TimeoutExpired as exc:
+        output, exit_code = exc.output or b"", 1
+        worker_timed_out = True
+
+    completed = 0
+    active_arm: str | None = None
+    # A timeout may interrupt the last JSON line.
+    for line in output.split(b"\n")[:-1]:
+        row = json.loads(line)
+        print(line.decode("utf-8").rstrip(), flush=True)
+        event = row.get("event")
+        if event == "arm_started":
+            active_arm = row["case"]
+        elif event in {"preflight", "endpoint"}:
+            active_arm = None
+            if event == "endpoint" and row["status"] == "observed":
+                completed += 1
+    timed_out_arm = active_arm if worker_timed_out else None
+    bench.emit(
+        {
+            "event": "worker_summary",
+            "wall_cap_seconds": cap,
+            "completed_arms": completed,
+            "timed_out_arms": int(timed_out_arm is not None),
+            "timed_out_arm": timed_out_arm,
+            "other_unobserved_arms": len(bench.WEST_COOPERATION_CASES)
+            - completed
+            - int(timed_out_arm is not None),
+            "worker_timeouts": int(worker_timed_out),
+        }
+    )
+    if exit_code:
+        raise SystemExit(exit_code)
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", required=True, type=Path, help="Native session checkpoint.")
-    parser.add_argument("--objective-id", required=True, help="Actor-visible linked objective ID.")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--checkpoint", type=Path, help="Native session checkpoint.")
+    mode.add_argument("--west-policy", action="store_true", help="Evaluate the matched West arms.")
+    parser.add_argument("--objective-id", help="Actor-visible linked objective ID.")
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.west_policy:
+        if args.objective_id is not None:
+            parser.error("--objective-id requires --checkpoint")
+        if args.worker:
+            data = json.loads(bench.RECEIPT.read_bytes())
+            bench.check_receipt(data)
+            bench.reproduce_west_cooperation(
+                data["fixtures"]["west"], follow_policy=west_policy_follow
+            )
+        else:
+            _run_west_policy_worker()
+        return
+    if args.objective_id is None or args.worker:
+        parser.error("--checkpoint requires --objective-id and runs without --worker")
     payload = json.loads(args.checkpoint.read_bytes())
     session = LocalGameSession.from_persistence_payload(payload)
     print(json.dumps(probe_objective_contacts(session, objective_id=args.objective_id), indent=2))

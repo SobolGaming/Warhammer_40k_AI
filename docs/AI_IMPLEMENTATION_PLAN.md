@@ -1587,6 +1587,29 @@ a +5 VP interaction. Expansion 2 accounted for every VP award. The
 origin and all four endpoints passed exact persistence and strict replay.
 All arms retained 12 models and 34 wounds, with zero active RNG draws.
 
+#### West policy follow-through
+
+Run the opt-in development evaluation on the same four West arms.
+
+```sh
+PYTHONPATH=src:. uv run --no-sync python -B -m scripts.stage4_objective_contact --west-policy
+```
+
+Both E follow-through arms rank the generated Normal Move menu from E's
+acting-player view. The selector probes at most two candidates on disposable
+forks and submits the first native-accepted proposal to E's live request.
+When neither candidate passes, E uses its issued Hold. Both omission arms
+use the issued Hold without running the selector. The four arms share the
+West stem, S and B controls, A4 horizon, native VP ledger and strict replay.
+The evaluation records its common strict-replay checkpoint on the current
+runtime and verifies the archived stem's move menus and decision count.
+
+The worker reports each policy menu's generated count and separate times for
+candidate generation, ranking, native validation, and live proposal commit,
+plus independent replay time per endpoint. The 1,200-second worker cap
+reports completed arms, the active arm if it timed out, and other
+unobserved arms separately.
+
 ### Split central objective cooperation pilot
 
 The [four-arm receipt](stage4-split-objective-receipt.json) covers Disruption

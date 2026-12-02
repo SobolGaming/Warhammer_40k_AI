@@ -12,10 +12,15 @@ from scripts import stage4_benchmark_entry as bench
 from scripts.stage4_objective_contact import (
     order_objective_contacts,
     probe_objective_contacts,
+    west_policy_follow,
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.adapters.projection import PROJECTION_SCHEMA_VERSION, GameViewPayload
 from warhammer40k_core.ai.player_policy import PlayerDecisionContext
+from warhammer40k_core.ai.screen_movement_candidates import (
+    ScreenMovementGap,
+    ScreenMovementGapReason,
+)
 from warhammer40k_core.core.army_catalog import BaseSizeDefinition
 from warhammer40k_core.core.ruleset_descriptor import TerrainFeatureKind
 from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
@@ -266,30 +271,37 @@ def test_missing_body_geometry_disables_clearance_for_the_whole_offer(
     )
 
 
-@pytest.mark.integration
-def test_opt_in_caller_sends_ordered_ids_to_the_two_native_trials(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+@pytest.fixture(scope="module")
+def west_e_action() -> tuple[LocalGameSession, str]:
     fixture = json.loads(bench.RECEIPT.read_bytes())["fixtures"]["west"]
     session, _, _ = bench.start_fixture(fixture)
     screen = bench.actor(session)
     bench.commit(session, screen, bench.finite(screen, bench.HOLD))
     selection = bench.actor(session)
     bench.commit(session, selection, bench.finite(selection, bench.ALLY))
-    finite = bench.actor(session)
-    bench.commit(session, finite, bench.finite(finite, bench.NORMAL))
     config = session.lifecycle.config
     assert config is not None
     assert config.mission_setup is not None
     mission = config.mission_setup
-    context = bench.actor(session)
-    raw = bench.raw_moves(context)
     (target,) = fixture["targets"]
     (objective_id,) = (
         link.objective_marker_id
         for link in mission.objective_terrain_areas
         if link.objective_marker_id.endswith(target)
     )
+    return session, objective_id
+
+
+@pytest.mark.integration
+def test_opt_in_caller_probes_and_commits_first_native_acceptance(
+    west_e_action: tuple[LocalGameSession, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    origin, objective_id = west_e_action
+    session = origin.fork()
+    finite = bench.actor(session)
+    bench.commit(session, finite, bench.finite(finite, bench.NORMAL))
+    context = bench.actor(session)
+    raw = bench.raw_moves(context)
     order = order_objective_contacts(context, raw, objective_id=objective_id)
     assert order.candidate_ids[:2] != tuple(raw)[:2]
     observed: list[tuple[str, str | None]] = []
@@ -317,3 +329,64 @@ def test_opt_in_caller_sends_ordered_ids_to_the_two_native_trials(
         {"id": key, "violation_code": code} for key, code in observed
     ]
     assert session.lifecycle.to_payload() == before
+    assert "candidate_generation_seconds" not in receipt
+    assert "candidate_ranking_seconds" not in receipt
+
+    first = next(index for index, (_, code) in enumerate(observed) if code is None)
+    expected = observed[: first + 1]
+    observed.clear()
+    live = origin.fork()
+    action_offer = bench.actor(live)
+    count = live.decision_record_count()
+    chosen = west_policy_follow(live, action_offer, objective_id)
+    assert observed == expected
+    assert chosen["selected_id"] == expected[-1][0]
+    assert chosen["actor_id"] == bench.A
+    assert chosen["unit_id"] == bench.ALLY
+    assert chosen["action_request_id"] == action_offer.request["request_id"]
+    assert chosen["request_id"] == context.request["request_id"]
+    assert chosen["actor_view_sha256"] == context.observation_hash
+    assert chosen["candidate_count"] == len(raw)
+    assert chosen["candidate_generation_seconds"] >= 0
+    assert chosen["candidate_ranking_seconds"] >= 0
+    assert chosen["native_validation_seconds"] >= 0
+    assert chosen["native_commit_seconds"] >= 0
+
+    finite_record, move_record = live.lifecycle.decision_controller.records[count:]
+    assert finite_record.result.selected_option_id == bench.NORMAL
+    assert move_record.request.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
+    assert move_record.request.actor_id == move_record.result.actor_id == bench.A
+    actual = move_record.result.payload
+    expected_proposal = raw[chosen["selected_id"]][1]
+    assert isinstance(actual, dict)
+    assert actual["witness"] == expected_proposal["witness"]
+    assert bench.battlefield(live) != bench.battlefield(origin)
+
+
+@pytest.mark.integration
+def test_west_policy_uses_issued_hold_without_a_candidate(
+    west_e_action: tuple[LocalGameSession, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    origin, objective_id = west_e_action
+    live = origin.fork()
+    action_offer = bench.actor(live)
+    before = bench.battlefield(live)
+    count = live.decision_record_count()
+
+    def no_translation(context: PlayerDecisionContext) -> bench.Raw:
+        assert context.route.actor_id == bench.A
+        raise ScreenMovementGap(ScreenMovementGapReason.NO_TRANSLATION)
+
+    monkeypatch.setattr(bench, "raw_moves", no_translation)
+
+    chosen = west_policy_follow(live, action_offer, objective_id)
+
+    assert chosen["generation_gap"] == ScreenMovementGapReason.NO_TRANSLATION.value
+    assert chosen["candidate_count"] == 0
+    assert chosen["native_probes"] == []
+    assert chosen["selected_id"] is None
+    assert chosen["native_commit_seconds"] is None
+    (record,) = live.lifecycle.decision_controller.records[count:]
+    assert record.result.actor_id == bench.A
+    assert record.result.selected_option_id == bench.HOLD
+    assert bench.battlefield(live) == before
