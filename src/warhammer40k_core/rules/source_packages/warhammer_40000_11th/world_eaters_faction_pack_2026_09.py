@@ -961,6 +961,7 @@ def punish_the_craven_rule_ir() -> RuleIR:
     )
 
 
+BLOOD_OFFERING_CP = 1
 BLOOD_OFFERING_STRATAGEM_ID = "000008431002"
 BLOOD_OFFERING_SOURCE_ID = "40k.app:995:world-eaters:berzerker-warband:blood-offering"
 

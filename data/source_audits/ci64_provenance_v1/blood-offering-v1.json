@@ -5,10 +5,16 @@
     "sha256": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44"
   },
   "manifest": {
-    "fingerprint": "2ca7995c94d3c7af7cbec0e527f09501411806db53344b07d627738698ba1cc8",
-    "sha256": "01653e04cd81fdb2987617960c68b7f503a6c1b11c32d0270932a571a47f7619"
+    "fingerprint": "d2f60c1ff7608b27f2b68745ccb409e4d0c9c26299c7788ee8fe1311e87053b3",
+    "sha256": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee"
   },
   "schema": "finite-blood-offering-v1",
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after": "e8ebc5bff654b07e7baf4cf03284baa5db4b84f1e5c4d0b4f313c181c5b905bf",
+      "before": "e18c23eb78eb87245a8270358447c8995672533cbafcd56a9d59a76f2f790791"
+    }
+  },
   "sources": {
     "warhammer40k_core/engine/destroyed_unit_objective_evidence.py": null,
     "warhammer40k_core/engine/faction_content/bundle.py": {
@@ -68,12 +74,26 @@
       "sha256": "59c66a9f233bc1a3fa0f7ae553947d456d3d49960e0860814ef80341b530f91f"
     }
   },
-  "tests": {
-    "tests/factions/world_eaters/unit/test_blood_offering.py": {
-      "blob_sha1": "f8ab48d2383d0b025e2975029b106b6f262097ed",
-      "bytes": 22352,
+  "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "c58e7dd689f3949c01cc7ff7cb6c3090ab6ace24",
+      "bytes": 132820,
       "mode": "100644",
-      "sha256": "1a7d89e27664dabfbd1936a38afecfd75be4cd2f6f048b75c0bb0ab178dfd261"
+      "sha256": "dd236fdf032455418035d9070029e4b5d48bb2ae9466e40abff36611b164661d"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "3c66a98a8adbb584eed7ae9366c0b78d263859b2",
+      "bytes": 134513,
+      "mode": "100644",
+      "sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a"
+    },
+    "tests/factions/world_eaters/unit/test_blood_offering.py": {
+      "blob_sha1": "ec7a613acb904d1ea9055026027c085039a5deb7",
+      "bytes": 21951,
+      "mode": "100644",
+      "sha256": "726548621494c95fc0689e9125521e5dc656b636b3c15f7b709815c207cb7f4e"
     }
   }
 }

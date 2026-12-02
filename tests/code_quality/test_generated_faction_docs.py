@@ -316,7 +316,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
         "None",
     ]
     assert stratagems["Berzerker Warband"][:2] == [
-        "Berzerker's Wrath<br>Frenzied Resilience",
+        "Berzerker's Wrath<br>Blood Offering<br>Frenzied Resilience",
         "None",
     ]
     assert stratagems["Brazen Engines"] == [

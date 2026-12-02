@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2ca7995c94d3c7af7cbec0e527f09501411806db53344b07d627738698ba1cc8",
-  "fingerprint": "2ca7995c94d3c7af7cbec0e527f09501411806db53344b07d627738698ba1cc8",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d2f60c1ff7608b27f2b68745ccb409e4d0c9c26299c7788ee8fe1311e87053b3",
+  "fingerprint": "d2f60c1ff7608b27f2b68745ccb409e4d0c9c26299c7788ee8fe1311e87053b3",
   "resource_count": 3349,
   "resources": [
     {
@@ -10185,9 +10185,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 8135,
+      "byte_length": 8158,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py",
-      "sha256": "1446cbb0fa915e2bcb4ee6d6e722b2dda658519711756ef8e54bdfba41cf3939"
+      "sha256": "a6007b151f52a3bb4cff663f5aeaa4e6971a31e7de194c31587c3174a3629b46"
     },
     {
       "byte_length": 1045,
@@ -16545,9 +16545,9 @@
       "sha256": "fba3e7213f7a76fbf8f57e187c7e1c717629127fd305edff5106d15c6f3406bc"
     },
     {
-      "byte_length": 39339,
+      "byte_length": 39361,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
-      "sha256": "f3bf1708057c4631efb50844c6f9694d588ba8f663ad517d2e919eb06815aa46"
+      "sha256": "a40a5c7910b167d4e134eed67a164ee2b7f1c22097bc39025f990c34cfc8f3be"
     },
     {
       "byte_length": 6583,

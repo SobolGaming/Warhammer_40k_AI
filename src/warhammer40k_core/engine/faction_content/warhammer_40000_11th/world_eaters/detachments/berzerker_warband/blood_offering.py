@@ -54,7 +54,7 @@ def blood_offering_record() -> StratagemCatalogRecord:
             stratagem_id=source.BLOOD_OFFERING_STRATAGEM_ID,
             name="Blood Offering",
             source_id=source.BLOOD_OFFERING_SOURCE_ID,
-            command_point_cost=1,
+            command_point_cost=source.BLOOD_OFFERING_CP,
             category=StratagemCategory.EPIC_DEED,
             when_descriptor="Either player's turn, just after a friendly unit is destroyed.",
             target_descriptor="A destroyed friendly World Eaters unit in objective range.",

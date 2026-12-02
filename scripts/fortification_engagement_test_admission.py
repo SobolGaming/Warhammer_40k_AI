@@ -1003,7 +1003,15 @@ def fortification_test_addition(
             raw += b"\0" + secured.raw
         blood_offering = blood_offering_admission(root)
         if blood_offering is not None:
-            if secured is None or successor_tests.keys() & blood_offering.tests.keys():
+            if (
+                secured is None
+                or successor_tests.keys() & blood_offering.tests.keys()
+                != blood_offering.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in blood_offering.test_preimages.items()
+                )
+            ):
                 raise SystemExit(
                     "Blood Offering requires the exact Secured objective expiry predecessor."
                 )

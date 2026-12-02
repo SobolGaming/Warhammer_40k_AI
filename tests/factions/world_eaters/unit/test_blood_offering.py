@@ -15,7 +15,6 @@ from tools.generate_berzerkers_development_catalog import (
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
-from warhammer40k_core.core.detachment import StratagemDefinition
 from warhammer40k_core.core.ruleset_descriptor import TerrainFeatureKind
 from warhammer40k_core.core.terrain_areas import TerrainAreaClassification
 from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
@@ -82,10 +81,10 @@ def _checkpoint(
     fixture_detachment = replace(
         detachment,
         force_disposition_ids=("purge-the-foe", "take-and-hold"),
-        stratagem_ids=(
-            (*detachment.stratagem_ids, source.BLOOD_OFFERING_STRATAGEM_ID)
-            if enabled
-            else detachment.stratagem_ids
+        stratagem_ids=tuple(
+            stratagem_id
+            for stratagem_id in detachment.stratagem_ids
+            if enabled or stratagem_id != source.BLOOD_OFFERING_STRATAGEM_ID
         ),
     )
     # The split-pool and out-of-range controls also use a declared favorable attack matchup.
@@ -116,16 +115,6 @@ def _checkpoint(
             if item.wargear_id == "000002638:hades-autocannon" and (duplicate or not in_range)
             else item
             for item in catalog.wargear
-        ),
-        stratagems=(
-            *catalog.stratagems,
-            StratagemDefinition(
-                stratagem_id=source.BLOOD_OFFERING_STRATAGEM_ID,
-                name="Blood Offering",
-                source_id=source.BLOOD_OFFERING_SOURCE_ID,
-                command_point_cost=1,
-                timing_tags=("any_phase",),
-            ),
         ),
     )
     definitions = Section02Definitions(replace(package, army_catalog=fixture_catalog), 0.0)

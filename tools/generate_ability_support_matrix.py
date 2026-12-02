@@ -3434,6 +3434,7 @@ def _world_eaters_detachment_options(
         (vessels_stratagems, september.PUNISH_THE_CRAVEN_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.SCORN_THE_WITCH_SOURCE_ID, "Supported"),
         (warband_stratagems, september.BERZERKERS_WRATH_SOURCE_ID, "Supported"),
+        (warband_stratagems, september.BLOOD_OFFERING_SOURCE_ID, "Supported"),
         (warband_stratagems, september.FRENZIED_RESILIENCE_SOURCE_ID, "Supported"),
     ):
         records = tuple(

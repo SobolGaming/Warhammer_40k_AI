@@ -76,7 +76,7 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
 
 BLOOD_OFFERING_BASE = "26ff6991e64a778ddf18a537c0f1aa0a055e1939"
 BLOOD_OFFERING_RUNTIME_RECEIPT = "data/source_audits/ci64_provenance_v1/blood-offering-v1.json"
-BLOOD_OFFERING_RUNTIME_SHA256 = "1c9d2598e3e484afca036926c8bcf236fe3379b776c5d773b4e1766322bae16c"
+BLOOD_OFFERING_RUNTIME_SHA256 = "8ab8ab330ae585567ab6559b84e7ac3f3f2172292f4f3586a36c7ce1e7f41281"
 BLOOD_OFFERING_OWNER = "tests/factions/world_eaters/unit/test_blood_offering.py"
 
 SECURED_OBJECTIVE_EXPIRY_BASE = "397b919752a5c78b20fb20b47dcaf8c4042ff03d"
@@ -257,6 +257,7 @@ def _validate_world_eaters_fight_admission(root: Path) -> FightStartAdmission | 
         base=WORLD_EATERS_FIGHT_BASE,
         owner=FRENZIED_RESILIENCE_OWNER,
         successor=berzerker_glaive_admission(root),
+        test_successor=blood_offering_admission(root),
     )
 
 
@@ -529,10 +530,16 @@ def _load_admission(
         BERZERKERS_WRATH_BASE,
         WORLD_EATERS_FIGHT_BASE,
         BERZERKER_GLAIVE_BASE,
+        BLOOD_OFFERING_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
-    has_roster_test_preimage = base in {SCORN_BASE, BERZERKERS_WRATH_BASE, WORLD_EATERS_FIGHT_BASE}
+    has_roster_test_preimage = base in {
+        SCORN_BASE,
+        BERZERKERS_WRATH_BASE,
+        WORLD_EATERS_FIGHT_BASE,
+        BLOOD_OFFERING_BASE,
+    }
     if has_roster_test_preimage:
         expected_keys |= {"test_preimages"}
         expected_tests.add(CRAVEN_OWNER)

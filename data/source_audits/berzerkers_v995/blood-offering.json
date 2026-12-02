@@ -1,5 +1,5 @@
 {
-  "status": "source_only",
+  "status": "engine_consumed",
   "source_id": "40k.app:995:world-eaters:berzerker-warband:blood-offering",
   "card": {
     "data_version": 995,

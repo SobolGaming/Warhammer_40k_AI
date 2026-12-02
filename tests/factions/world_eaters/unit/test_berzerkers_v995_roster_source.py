@@ -613,6 +613,41 @@ def development_session(
     return session
 
 
+def test_submitted_roster_exposes_native_blood_offering_in_the_game_catalog(
+    development_session: LocalGameSession,
+) -> None:
+    from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+
+    session = development_session
+    source = world_eaters_faction_pack_2026_09
+    catalog = session.rules_catalog_view()
+    warband = catalog["detachment_display_by_id"][source.BERZERKER_WARBAND_ID]
+    vessels = catalog["detachment_display_by_id"][source.VESSELS_OF_WRATH_ID]
+    assert source.BLOOD_OFFERING_STRATAGEM_ID in warband["stratagem_ids"]
+    assert source.BLOOD_OFFERING_STRATAGEM_ID not in vessels["stratagem_ids"]
+    card = catalog["stratagem_display_by_id"][source.BLOOD_OFFERING_STRATAGEM_ID]
+    assert card["display_name"] == "Blood Offering"
+    assert card["command_point_cost"] == 1
+    assert card["source_id"] == source.BLOOD_OFFERING_SOURCE_ID
+    assert card["timing_tags"] == ["any_phase"]
+
+    state = session.lifecycle.state
+    assert state is not None
+    bundle = build_runtime_content_bundle_for_armies(
+        config=session.lifecycle.config, armies=tuple(state.army_definitions)
+    )
+    for army in state.army_definitions:
+        index = bundle.stratagem_indexes_by_player_id[army.player_id]
+        (reaction,) = (
+            record.definition
+            for record in index.records_for(TimingTriggerKind.AFTER_UNIT_DESTROYED)
+            if record.definition.stratagem_id == source.BLOOD_OFFERING_STRATAGEM_ID
+        )
+        assert reaction.command_point_cost == card["command_point_cost"]
+        assert reaction.source_id == card["source_id"]
+        assert reaction.timing.phase is None
+
+
 def test_submitted_roster_forms_rhino_cargo_in_native_purge_the_foe_setup(
     development_session: LocalGameSession,
 ) -> None:
@@ -1432,6 +1467,7 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
     } == {
         source.ASPIRE_TO_INFAMY_STRATAGEM_ID,
         source.BERZERKERS_WRATH_STRATAGEM_ID,
+        source.BLOOD_OFFERING_STRATAGEM_ID,
         source.FRENZIED_RESILIENCE_STRATAGEM_ID,
         source.PUNISH_THE_CRAVEN_STRATAGEM_ID,
         source.SCORN_THE_WITCH_STRATAGEM_ID,
