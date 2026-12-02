@@ -15,6 +15,9 @@ from scripts.behavioral_selection_members import (
 from scripts.berzerkers_source_test_admission import RECEIPT as BERZERKERS_RECEIPT
 from scripts.casualty_policy_admission import casualty_policy_runtime
 from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
+from scripts.engine_numerical_identity_test_admission import (
+    _fight_start_admission_scope,  # pyright: ignore[reportPrivateUsage]
+)
 from scripts.milli_inch_test_admission import MANIFEST
 from scripts.terrain_cover_test_admission import terrain_cover_test_successor
 
@@ -665,6 +668,7 @@ def fortification_historical_source_successors(
     return successors
 
 
+@_fight_start_admission_scope()
 def fortification_test_addition(
     root: Path,
     *,
