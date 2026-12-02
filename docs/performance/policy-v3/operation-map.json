@@ -265,6 +265,94 @@
     }
   },
   "operations": {
+    "blood-offering-destruction-occurrence": {
+      "paths": [
+        "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py",
+        "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py",
+        "src/warhammer40k_core/engine/model_destruction_triggers.py",
+        "src/warhammer40k_core/engine/stratagems_generic_metadata.py",
+        "src/warhammer40k_core/engine/stratagems_generic_persisted.py",
+        "src/warhammer40k_core/engine/unit_destroyed_hooks.py"
+      ],
+      "owners": [
+        "@module",
+        "DestroyedUnitObjectiveEvidence",
+        "DestroyedUnitObjectiveEvidence.to_context_payload",
+        "UnitDestroyedContext",
+        "UnitDestroyedContext.__post_init__",
+        "UnitDestroyedHookBinding",
+        "UnitDestroyedHookBinding.__post_init__",
+        "UnitDestroyedHookRegistry",
+        "UnitDestroyedHookRegistry.candidates_for",
+        "UnitDestroyedHookRegistry.from_bindings",
+        "UnitDestroyedHookRegistry.record_occurrence",
+        "_previous_phase_context",
+        "_previous_phase_end_record",
+        "_single_source_index",
+        "blood_offering_candidates",
+        "blood_offering_record",
+        "controlled_objective_effect_selection_ids_for_binding",
+        "destroyed_unit_context",
+        "destroyed_unit_objective_evidence",
+        "record_generic_sticky_objective_control_state",
+        "validate_destruction_request_authority",
+        "validate_historical_destroyed_unit_objective_choice"
+      ],
+      "families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "blood-offering-fall-back-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_mission_boundary_unit_history_authority.py",
+        "src/warhammer40k_core/engine/primary_mission_event_decision_authority.py"
+      ],
+      "owners": [
+        "@module",
+        "_movement_history_ids",
+        "validate_primary_mission_movement_event_decision_authority"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "blood-offering-catalog-and-admission": {
+      "paths": [
+        "data/source_audits/berzerkers_v995/blood-offering.json",
+        "data/source_audits/ci64_provenance_v1/blood-offering-v1.json",
+        "docs/ABILITY_SUPPORT_MATRIX_V2.md",
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+        "tests/factions/world_eaters/unit/test_blood_offering.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_advance_to_death",
+        "_answer_unrelated_choice",
+        "_checkpoint",
+        "_submit_lethal_escape",
+        "_terrain_objective",
+        "native_package",
+        "test_blood_offering_does_not_offer_without_both_authorities_and_cp",
+        "test_blood_offering_native_death_accept_decline_restore_and_replay",
+        "test_blood_offering_native_desperate_escape_uses_pre_removal_range",
+        "test_blood_offering_terrain_and_duplicate",
+        "test_development_stratagems_offer_one_current_attached_fight_target",
+        "test_fully_destroyed_fall_back_completes_without_persisting_movement_state",
+        "test_submitted_roster_exposes_native_blood_offering_in_the_game_catalog"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "secured-objective-resolution": {
       "paths": [
         "src/warhammer40k_core/engine/objective_control.py",
