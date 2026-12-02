@@ -328,12 +328,14 @@
         "@module",
         "_check_retained_source_preimage",
         "_exact_movement_test_transition",
+        "Stage4TurnEndPrimaryTestReceipt",
         "_stage4_turn_end_primary_test_successor",
         "_validate_berzerkers_wrath_admission",
         "_validate_stage4_turn_end_primary_runtime_admission",
         "exact_movement_test_transition",
         "fortification_test_addition",
-        "stage4_turn_end_primary_runtime_admission"
+        "stage4_turn_end_primary_runtime_admission",
+        "stage4_turn_end_primary_test_receipt"
       ],
       "families": [],
       "sensitive": false,
@@ -37535,6 +37537,7 @@
         "@module",
         "FixtureEdit",
         "FixtureRecord",
+        "_stage4_grey_knights_predecessor",
         "private_rng_fixture_predecessor",
         "private_rng_fixture_records"
       ],

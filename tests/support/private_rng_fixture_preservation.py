@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 from typing import Any, TypedDict, cast
 
+ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "data/source_audits/private_rng_fixture_preimages_v1.json"
 EVIDENCE_SHA256 = "9ac0a8797daf82c33832d94d81a93592b9ca9ffc1a6a746b626c4ffe0fb57fba"
 BASE = "2b640ffca912f72d74e3b08cec0c0c4b12ce776a"
@@ -29,7 +31,7 @@ class FixtureRecord(TypedDict):
 
 
 def private_rng_fixture_records() -> dict[str, FixtureRecord]:
-    raw = (Path(__file__).resolve().parents[2] / EVIDENCE).read_bytes()
+    raw = (ROOT / EVIDENCE).read_bytes()
     if hashlib.sha256(raw).hexdigest() != EVIDENCE_SHA256:
         raise ValueError("Private RNG fixture evidence bytes drifted.")
     value = cast(dict[str, Any], json.loads(raw))
@@ -72,7 +74,7 @@ def private_rng_fixture_records() -> dict[str, FixtureRecord]:
     return records
 
 
-def private_rng_fixture_predecessor(relative: str, current: bytes) -> bytes:
+def private_rng_fixture_predecessor(relative: str, current: bytes, *, root: Path = ROOT) -> bytes:
     """Reconstruct exactly pinned test evidence, preserving every unrelated byte."""
     records = private_rng_fixture_records()
     if relative not in records:
@@ -82,7 +84,9 @@ def private_rng_fixture_predecessor(relative: str, current: bytes) -> bytes:
     if digest == record["before_sha256"]:
         return current
     if digest != record["after_sha256"]:
-        raise ValueError("Private RNG fixture successor bytes drifted: " + relative)
+        current = _stage4_grey_knights_predecessor(root, relative, digest, record["after_sha256"])
+        if hashlib.sha256(current).hexdigest() != record["after_sha256"]:
+            raise ValueError("Private RNG fixture successor bytes drifted: " + relative)
     predecessor = current
     for edit in reversed(record["edits"]):
         added = edit["added"].encode()
@@ -95,3 +99,27 @@ def private_rng_fixture_predecessor(relative: str, current: bytes) -> bytes:
     if hashlib.sha256(predecessor).hexdigest() != record["before_sha256"]:
         raise ValueError("Private RNG fixture predecessor bytes drifted: " + relative)
     return predecessor
+
+
+def _stage4_grey_knights_predecessor(
+    root: Path, relative: str, successor_digest: str, predecessor_digest: str
+) -> bytes:
+    from scripts.engine_numerical_identity_test_admission import (
+        STAGE4_GREY_KNIGHTS_OWNER,
+        stage4_turn_end_primary_test_receipt,
+    )
+
+    drift = "Private RNG fixture successor bytes drifted: " + relative
+    if relative != STAGE4_GREY_KNIGHTS_OWNER:
+        raise ValueError(drift)
+    try:
+        transition, _ = stage4_turn_end_primary_test_receipt(root)
+    except SystemExit as error:
+        raise ValueError(drift) from error
+    change = transition["tests"][relative]
+    if (
+        successor_digest != change["after"]["sha256"]
+        or predecessor_digest != change["before"]["sha256"]
+    ):
+        raise ValueError(drift)
+    return subprocess.check_output(["git", "show", f"{transition['base']}:{relative}"], cwd=root)

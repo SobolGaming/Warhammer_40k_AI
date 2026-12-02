@@ -3033,6 +3033,33 @@ def exact_movement_test_transition(
     return updated, {**added, **additions}, retained_raw + b"\0" + raw
 
 
+STAGE4_TURN_END_PRIMARY_TEST_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json"
+)
+STAGE4_GREY_KNIGHTS_OWNER = "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py"
+
+
+class Stage4TurnEndPrimaryTestReceipt(TypedDict):
+    schema: str
+    base: str
+    runtime_receipt_sha256: str
+    tests: dict[str, dict[str, dict[str, object]]]
+    origin_test: dict[str, dict[str, object]]
+
+
+def stage4_turn_end_primary_test_receipt(
+    root: Path,
+) -> tuple[Stage4TurnEndPrimaryTestReceipt, bytes]:
+    raw = _checked_bytes(
+        root,
+        STAGE4_TURN_END_PRIMARY_TEST_RECEIPT,
+        "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e",
+    )
+    return cast(
+        Stage4TurnEndPrimaryTestReceipt, json.loads(raw, object_pairs_hook=_selection_object)
+    ), raw
+
+
 def _stage4_turn_end_primary_test_successor(
     root: Path, retained_cutover_sha256: str
 ) -> tuple[TestSuccessors, dict[str, dict[str, object]] | None, bytes]:
@@ -3043,22 +3070,19 @@ def _stage4_turn_end_primary_test_successor(
         stage4_turn_end_primary_runtime_admission,
     )
 
-    receipt = "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json"
-    _selection_no_links(root, root / receipt)
+    receipt = root / STAGE4_TURN_END_PRIMARY_TEST_RECEIPT
+    _selection_no_links(root, receipt)
     runtime = stage4_turn_end_primary_runtime_admission(root)
-    if runtime is None and not (root / receipt).exists():
+    if runtime is None and not receipt.exists():
         return {}, None, b""
-    raw = _checked_bytes(
-        root, receipt, "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e"
-    )
-    record = json.loads(raw, object_pairs_hook=_selection_object)
+    record, raw = stage4_turn_end_primary_test_receipt(root)
     owners = {
-        "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py",
+        STAGE4_GREY_KNIGHTS_OWNER,
         "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py",
         "tests/rules/section07/test_mission_boundary.py",
         "tests/rules/section07/test_mission_order.py",
     }
-    origin = cast(dict[str, dict[str, object]] | None, record.get("origin_test"))
+    origin = record.get("origin_test")
     if (
         runtime is None
         or record.keys() != {"schema", "base", "runtime_receipt_sha256", "tests", "origin_test"}

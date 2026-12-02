@@ -382,30 +382,42 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "961b1d6a5b92c7e398144fbeaa8b4149f7b85d15491e3e9bd5ffdc775f1da9dd",
+      "after_sha256": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c",
       "before_sha256": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d",
       "owners": {
         "@document": {
-          "after": "961b1d6a5b92c7e398144fbeaa8b4149f7b85d15491e3e9bd5ffdc775f1da9dd",
+          "after": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c",
           "before": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "1460f8673826d3e708f022f0ff4395897a3cd54fcc0af87dbbeb9ed856ee9384",
+      "after_sha256": "0614476ad957d3f4e28af0485fd21458070390ae41f375d3a446696a356ef7a5",
       "before_sha256": "efe0fc28ecb725b17f988280da6d9b948f13797b1a46456aa55295ebb55b67f0",
       "owners": {
+        "@module": {
+          "after": "df7a1b472e7784971d1b4d0a8f8cb522d79a9cac768462d62a1dd26c122c1eac",
+          "before": "439e08ae54cccae35617439c1450c94e43e85076082a41790ad3fd61f0b417a6"
+        },
+        "Stage4TurnEndPrimaryTestReceipt": {
+          "after": "ca43ee5da79355d7f3a30fd63dc88e0dab57361c3780ca4d01d1f2676d7e84f5",
+          "before": null
+        },
         "_check_retained_source_preimage": {
           "after": "c59c0258232de6f8ab89f47371225e909e026ac817060728f53f836544f07707",
           "before": "a8698e76b92b1f3116f56c49f3475a34b4fb528d7b92670802fd6ba6f0d2f9c7"
         },
         "_stage4_turn_end_primary_test_successor": {
-          "after": "a6644e66d199267f558a3c1f9013572c6c58ccf3ad1b18271575214d9e060e47",
+          "after": "c7c2e9615b8b21260023531892e6e9e6d4bcbf154513550ff5d30ea0c59126f5",
           "before": null
         },
         "exact_movement_test_transition": {
           "after": "13d2ad33ea4be942b4aad3fb1657a836bb16f197bc9eabd46671e45e8cdfcf05",
           "before": "3a5c7a542a8b40e3c622b19882f7c99dd3cd337b1dccdbb220d6556678334630"
+        },
+        "stage4_turn_end_primary_test_receipt": {
+          "after": "27511c34efba6052b9df5b5ba3d535baddd4f33ce2cb0ffabaa454a341054fa8",
+          "before": null
         }
       }
     },
@@ -855,6 +867,26 @@
         }
       }
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "after_sha256": "efe9ef1f90c58f48df0a30f4113cf16475d675b0ce3fd13bbba23a6310b9cbfe",
+      "before_sha256": "815674dc7766829bcd898f14c13601ac65d0e75e3fd35ed93fe00607a24fd78c",
+      "owners": {
+        "test_private_seed_inactive_api_maintenance_preserves_native_source": {
+          "after": "2e80dfabdbf359d582c6f6576988c3a38d1745bb2385cb0c2982f2b6fa526814",
+          "before": "98185311b3f51fc7fc0b4f2f3d24cdabaa55450e85c2d80522f6f3c04eadff7d"
+        }
+      }
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "6ab50a935ec02a9edef8a1181736e823bb7300797ab9174c3943f1d0de02393d",
+      "before_sha256": "487959c317b20a4229d7e23bc25939a0725f926ea7cefff99a18c1108ba894d2",
+      "owners": {
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "after": "2e7c0518c5853ec9828e9d0af2720989c96c4abdfcccf2c472691bd3a9c45214",
+          "before": "b6ca19344701cb899187f5fa952a44fdd302b9a0e5ea6c62275770bc994e2e0f"
+        }
+      }
+    },
     "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
       "after_sha256": "35d86d7cab77e9e9aaf25ceb233d91026aa9db347ca5e78e3113f3eca71aba12",
       "before_sha256": "da23a8edfc11c789d96a0e4150d6b9551f335d66bb8f2f6152adb8250aa66e17",
@@ -996,6 +1028,38 @@
           "before": "cd25c065adf0cc8f1406640e5509095e5c940ae68a150b77af4b68b2166ac6d5"
         }
       }
+    },
+    "tests/support/faction_layout_preservation.py": {
+      "after_sha256": "d921504311876e7088c4b862ccb2d1e44685f0222d5f0c06b3bc5295e983e73b",
+      "before_sha256": "15048b9609f1dc19a44cb8e843648d4bb1dc08eab35636d1b2d28f83a9afbe53",
+      "owners": {
+        "verify_layout_original": {
+          "after": "abef1b15b0056bac5f53518e6df73be145052bbca49fe55995201707e6306c41",
+          "before": "bf722a77b30db49a3ab3bdeab3f268dce37fc68038f7965ae74623c39564f96e"
+        }
+      }
+    },
+    "tests/support/private_rng_fixture_preservation.py": {
+      "after_sha256": "58f58da6a15ce9b85c55621e44530c8beb5faa638b2fd806b0aa5abe6e85b257",
+      "before_sha256": "d748b16149b417c8cb6ea19afbf180ab0f16c74bff8b5a900a92b33d8d5ccdf1",
+      "owners": {
+        "@module": {
+          "after": "94c53d82583c5c3cea3522df83d8a7a89798ce81041ca3b2e05e0f141209d528",
+          "before": "8d9f42aa17f23266f8fba5dd7b14290dd035c0370e7928a6c66098746b7f6f8a"
+        },
+        "_stage4_grey_knights_predecessor": {
+          "after": "019aa8d882ea64ed62bd0959d5ba098301e29c6cb8908ee6c62bdd6a461e230b",
+          "before": null
+        },
+        "private_rng_fixture_predecessor": {
+          "after": "7c5404e248c54d759654ab9ac49b158e36b9835ca16539d71532169e52c5bb2b",
+          "before": "d45fb2f10d6f0c79e04c6de8f5e912e3549d24a7e8fcd46baca92f11cb58a94a"
+        },
+        "private_rng_fixture_records": {
+          "after": "e91ca539fb093017faebb1074035f22e5b95ac0d2af7a405262f5f9f6470f8d9",
+          "before": "a4963a20f75fc232f0816ed7f9ef5a09802fb7081f9ba2e7f7b265b8b3bacc8f"
+        }
+      }
     }
   },
   "comparisons": {
@@ -1005,7 +1069,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "16f231a8d749a72e9c0e74a305f45d6b5c79136ea06352f1c9331615601560d1",
+  "operation_map_sha256": "fa3d373544ddfafb71bf3c898a8d877b41877183d016bdf27d93a48847dbec24",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -1422,13 +1486,16 @@
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
+        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
         "cavalcade-authority-admission",
         "close-quarters-test-admission",
+        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
         "gore-hungry-onslaught-predecessor-admission",
         "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source",
         "phase-end-healing-test-admission",
         "pre-roll-charge-flight-test-admission",
         "round4-battle-shock-event-wounds",
@@ -1689,6 +1756,39 @@
       "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
       "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "private-rng-owner-ba23d3523caa6166",
+        "round4-battle-shock-event-wounds"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
     "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1735,6 +1835,27 @@
       "category": "rule_semantics",
       "operations": [
         "stage2-screen-movement-candidates"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
+    "tests/support/faction_layout_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-c51c9fa6ee134bd8",
+        "supported-world-eaters-archive-binding-maintenance"
+      ],
+      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "selected_families": [],
+      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
+      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+    },
+    "tests/support/private_rng_fixture_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "private-rng-owner-c6512a8b8ee3d0e9"
       ],
       "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
       "selected_families": [],

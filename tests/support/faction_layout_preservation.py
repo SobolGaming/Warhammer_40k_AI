@@ -120,7 +120,7 @@ def verify_layout_original(root: Path, relative: str) -> tuple[bytes, LayoutReco
         content = _read(root, name)
         if hashlib.sha256(content).hexdigest() != expected:
             try:
-                content = private_rng_fixture_predecessor(name, content)
+                content = private_rng_fixture_predecessor(name, content, root=root)
             except ValueError as error:
                 raise ValueError(
                     "Faction layout private RNG fixture bytes drifted: " + name

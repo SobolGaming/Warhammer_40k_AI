@@ -36,6 +36,8 @@ def test_private_seed_inactive_api_maintenance_preserves_native_source(tmp_path:
     from scripts.engine_numerical_identity_test_admission import (
         ROUND4_BATTLE_SHOCK_BASE,
         ROUND4_BATTLE_SHOCK_OWNER,
+        STAGE4_GREY_KNIGHTS_OWNER,
+        STAGE4_TURN_END_PRIMARY_TEST_RECEIPT,
     )
     from scripts.milli_inch_test_admission import RETAINED_CUTOVER_SHA256
 
@@ -94,6 +96,23 @@ def test_private_seed_inactive_api_maintenance_preserves_native_source(tmp_path:
             with pytest.raises(ValueError, match="fixture successor bytes drifted"):
                 private_rng_fixture_predecessor(relative, altered)
     assert private_rng_fixture_predecessor("tests/unknown.py", b"unknown") == b"unknown"
+
+    archive = "tests/unit/test_phase17g_grey_knights_army_rule.py"
+    reference = "test_gate_of_infinity_runtime_contribution_registers_turn_end_hook"
+    assert migration.live_test_reference(ROOT, f"{archive}::{reference}") == (
+        f"{STAGE4_GREY_KNIGHTS_OWNER}::{reference}"
+    )
+    assert migration.read_historical_test_bytes(ROOT, archive)
+
+    receipt = tmp_path / STAGE4_TURN_END_PRIMARY_TEST_RECEIPT
+    receipt.parent.mkdir(parents=True)
+    receipt.write_bytes((ROOT / STAGE4_TURN_END_PRIMARY_TEST_RECEIPT).read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="fixture successor bytes drifted"):
+        private_rng_fixture_predecessor(
+            STAGE4_GREY_KNIGHTS_OWNER,
+            (ROOT / STAGE4_GREY_KNIGHTS_OWNER).read_bytes(),
+            root=tmp_path,
+        )
 
 
 def _manifest() -> migration.MigrationManifest:
