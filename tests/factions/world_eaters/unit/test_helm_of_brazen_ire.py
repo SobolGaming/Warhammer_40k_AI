@@ -137,6 +137,7 @@ def _shooting_checkpoint(
             row for row in original.units if row.selection.unit_selection_id in selected_ids
         )
         if equipped and suffix == "b":
+            assert helm.points is not None
             enhancement_ids = (helm.enhancement_id,)
             units = (
                 replace(units[0], declared_points=units[0].declared_points + helm.points),

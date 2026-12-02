@@ -44,10 +44,10 @@
   },
   "tests": {
     "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py": {
-      "blob_sha1": "852539800a4b22e4e402d362ed7788875af1bee1",
-      "bytes": 10573,
+      "blob_sha1": "b45b17a07aafe191c0c374b00d3ff575d2b5f3ff",
+      "bytes": 10616,
       "mode": "100644",
-      "sha256": "af31dcf68bb0a1d674838a9efefbdad6d223c02c65d0fdf01a1d644a7da75ae5"
+      "sha256": "0237b1004d734e05c696ef90b439ee3d5cc6a5daba5ae9f90f1ec66fc464a32e"
     }
   }
 }
