@@ -1,6 +1,136 @@
 {
   "base": "4b428b6e05d1778e1714da6225e4956c15042ebe",
   "changes": {
+    "ci/test_shards/durations.json": {
+      "after_sha256": "590beaabe8f8fbe7823e785a670b422e638772d946dd0c9255581a24e59dfdcf",
+      "before_sha256": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e",
+      "owners": {
+        "@document": {
+          "after": "590beaabe8f8fbe7823e785a670b422e638772d946dd0c9255581a24e59dfdcf",
+          "before": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e"
+        }
+      }
+    },
+    "ci/test_shards/shard-1.txt": {
+      "after_sha256": "d334d85c544650739e10a48aedd83396dd599b0cd5508caea51f4adff8c0b91b",
+      "before_sha256": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7",
+      "owners": {
+        "@document": {
+          "after": "d334d85c544650739e10a48aedd83396dd599b0cd5508caea51f4adff8c0b91b",
+          "before": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7"
+        }
+      }
+    },
+    "ci/test_shards/shard-10.txt": {
+      "after_sha256": "7b0e6b307da8666eb93a27dfd4cfd1c89b10df6dd77997bfeb8b14ceb2481fe8",
+      "before_sha256": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa",
+      "owners": {
+        "@document": {
+          "after": "7b0e6b307da8666eb93a27dfd4cfd1c89b10df6dd77997bfeb8b14ceb2481fe8",
+          "before": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa"
+        }
+      }
+    },
+    "ci/test_shards/shard-11.txt": {
+      "after_sha256": "0811afac3638f691072407749162c532c747a145a2cec02f17bfe2d896b4006e",
+      "before_sha256": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd",
+      "owners": {
+        "@document": {
+          "after": "0811afac3638f691072407749162c532c747a145a2cec02f17bfe2d896b4006e",
+          "before": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd"
+        }
+      }
+    },
+    "ci/test_shards/shard-12.txt": {
+      "after_sha256": "8460506bff9ba1c5b95a713798172e561535128482b85ef555e329e97b563ec8",
+      "before_sha256": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3",
+      "owners": {
+        "@document": {
+          "after": "8460506bff9ba1c5b95a713798172e561535128482b85ef555e329e97b563ec8",
+          "before": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3"
+        }
+      }
+    },
+    "ci/test_shards/shard-2.txt": {
+      "after_sha256": "384552251f41aad4358f0380748e9597098a2dfa0ef8afa304f625279ee3efac",
+      "before_sha256": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b",
+      "owners": {
+        "@document": {
+          "after": "384552251f41aad4358f0380748e9597098a2dfa0ef8afa304f625279ee3efac",
+          "before": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b"
+        }
+      }
+    },
+    "ci/test_shards/shard-3.txt": {
+      "after_sha256": "2c8a2ffe4006c1531c87189b72ed9473b0f80b3c9e5a5c5db93fbd7fe05e0ac8",
+      "before_sha256": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052",
+      "owners": {
+        "@document": {
+          "after": "2c8a2ffe4006c1531c87189b72ed9473b0f80b3c9e5a5c5db93fbd7fe05e0ac8",
+          "before": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052"
+        }
+      }
+    },
+    "ci/test_shards/shard-4.txt": {
+      "after_sha256": "6131794d167d2826a05b3cd843f4a997158278754498c3cb0a4bc6ddfc5c4002",
+      "before_sha256": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d",
+      "owners": {
+        "@document": {
+          "after": "6131794d167d2826a05b3cd843f4a997158278754498c3cb0a4bc6ddfc5c4002",
+          "before": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d"
+        }
+      }
+    },
+    "ci/test_shards/shard-5.txt": {
+      "after_sha256": "7cc29f2a54ddd2220365f1751119ad9d8687bc5d7cd5d7ef886ea43cb915b88a",
+      "before_sha256": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4",
+      "owners": {
+        "@document": {
+          "after": "7cc29f2a54ddd2220365f1751119ad9d8687bc5d7cd5d7ef886ea43cb915b88a",
+          "before": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4"
+        }
+      }
+    },
+    "ci/test_shards/shard-6.txt": {
+      "after_sha256": "e6f44b3088d6211e453e7d184c3d47c5aa87299595a77d5caa4e4e5a1c8bef1b",
+      "before_sha256": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e",
+      "owners": {
+        "@document": {
+          "after": "e6f44b3088d6211e453e7d184c3d47c5aa87299595a77d5caa4e4e5a1c8bef1b",
+          "before": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e"
+        }
+      }
+    },
+    "ci/test_shards/shard-7.txt": {
+      "after_sha256": "7ec32c50e8607cc4eff8e421653cd70a7f8d820069df572c23f80940f38f56b0",
+      "before_sha256": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a",
+      "owners": {
+        "@document": {
+          "after": "7ec32c50e8607cc4eff8e421653cd70a7f8d820069df572c23f80940f38f56b0",
+          "before": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a"
+        }
+      }
+    },
+    "ci/test_shards/shard-8.txt": {
+      "after_sha256": "c13f576a7b0b71c908a513248d951b5197ac4a268602f81534baadb433f68c34",
+      "before_sha256": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d",
+      "owners": {
+        "@document": {
+          "after": "c13f576a7b0b71c908a513248d951b5197ac4a268602f81534baadb433f68c34",
+          "before": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d"
+        }
+      }
+    },
+    "ci/test_shards/shard-9.txt": {
+      "after_sha256": "764020304775030c82913b26ecdabf3825882952f3f3610bc42e9b467438fd7e",
+      "before_sha256": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95",
+      "owners": {
+        "@document": {
+          "after": "764020304775030c82913b26ecdabf3825882952f3f3610bc42e9b467438fd7e",
+          "before": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95"
+        }
+      }
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "after_sha256": "4effcf186309bb6624166b3b17aba0f7ffb53c7ca9c75bbdbd1168ea794612ac",
       "before_sha256": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc",
@@ -82,11 +212,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json": {
-      "after_sha256": "2473e87e6e844441e0c46424af96fc2d64ee623bfedf496ed7f5c87ea69505dc",
+      "after_sha256": "dc567b2e4e49e82fd52ff092732fd2ad7ff18337dfb6b91050a5ad6de8eb7328",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2473e87e6e844441e0c46424af96fc2d64ee623bfedf496ed7f5c87ea69505dc",
+          "after": "dc567b2e4e49e82fd52ff092732fd2ad7ff18337dfb6b91050a5ad6de8eb7328",
           "before": null
         }
       }
@@ -122,41 +252,41 @@
       }
     },
     "docs/performance/current/world-eaters-fight-external-contract-v4.json": {
-      "after_sha256": "e87c2016d45dba590571ab6787251126968107a8bc8cfc32bf45e6c5d625eac9",
+      "after_sha256": "170b12397a3b2e64c3fe0f819ad6522f00ae3c6fabef1028827bc7f91d744cef",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "e87c2016d45dba590571ab6787251126968107a8bc8cfc32bf45e6c5d625eac9",
+          "after": "170b12397a3b2e64c3fe0f819ad6522f00ae3c6fabef1028827bc7f91d744cef",
           "before": null
         }
       }
     },
     "docs/performance/current/world-eaters-fight-phase.json": {
-      "after_sha256": "dbceb8d771b9b046b920f820da050b28e74f77009d95c8fcadd0ac067cf3232f",
+      "after_sha256": "e4f28e4cac9eace18f8f8ef434ef149072b31bf9f7b81b6c126ea256170dbdbf",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "dbceb8d771b9b046b920f820da050b28e74f77009d95c8fcadd0ac067cf3232f",
+          "after": "e4f28e4cac9eace18f8f8ef434ef149072b31bf9f7b81b6c126ea256170dbdbf",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "5e42b2d09e3fd85c825432e0aa2736a7656d81c38f54310e8436e99c33f7ddaf",
+      "after_sha256": "620bd6a3b28c0a398f43c67dc86bf015ee6d32a1801a559566a544e795b4ef6d",
       "before_sha256": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c",
       "owners": {
         "@document": {
-          "after": "5e42b2d09e3fd85c825432e0aa2736a7656d81c38f54310e8436e99c33f7ddaf",
+          "after": "620bd6a3b28c0a398f43c67dc86bf015ee6d32a1801a559566a544e795b4ef6d",
           "before": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c"
         }
       }
     },
     "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json": {
-      "after_sha256": "46ae57ce021d8966e1eb3af6fb615eb41364a49ceb2311f1bf94e21a74c7d677",
+      "after_sha256": "d29784db6e1ece3f444823d26b5f52066ddb6168ee188543c5f6d91c85481fd9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "46ae57ce021d8966e1eb3af6fb615eb41364a49ceb2311f1bf94e21a74c7d677",
+          "after": "d29784db6e1ece3f444823d26b5f52066ddb6168ee188543c5f6d91c85481fd9",
           "before": null
         }
       }
@@ -172,21 +302,21 @@
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "f652b7667ac1101603436b9b33a4962ac3fcc59fee7c81ebb280bcc779745b3a",
+      "after_sha256": "0500c2d06b38ff78e000a895b4ce07097f76ba1aded6767318aada23cc984577",
       "before_sha256": "57878e597a7503450d72c44ab9ab4f24235f5da9fd2aebc3667f3d741814926d",
       "owners": {
         "fortification_test_addition": {
-          "after": "5bac2219ec3068c0b7137f8db22fdca2f171527d686d12d9889b75c2b88876e0",
+          "after": "8957a4e105d536d9f1b8e8b10bc5af7cf51019847d24597057bd585f66d8f075",
           "before": "9a4018449b375d54cdd3d831e1325c005a69781693e0ba98e54a8666d2d1b613"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "7a7fcaa24bd119b736debdfc0c7cb93b829fa3d008756e16f5d031584a853b40",
+      "after_sha256": "6daf09fcf270e1baf448067ab03a2244bdc212a09bf0b3da462300bcd45d937b",
       "before_sha256": "30074edd6e78ee6fb3f082e1c08c488fbbf601ff821aa8b6827b2641d0c79759",
       "owners": {
         "@module": {
-          "after": "ce1aa8bc8f069f5ef76493c0a78c4d1f03520a6683a6ecf306aa6bd946cb3f3b",
+          "after": "df961379ab0e758f9abb8529bd71d10c9449a62a0746b507742b3c7595197309",
           "before": "63701018cae3e5f997b75fc9db835924704126f2614b327dd5c7d7c2d89d9cb5"
         },
         "_load_admission": {
@@ -202,7 +332,7 @@
           "before": "1f0876a725d80a759d13bd4c0e7a1911a1ba1775cf9be461b3902b0c71001c65"
         },
         "_validate_world_eaters_fight_admission": {
-          "after": "a500e659063143163a7e898cd1554e421d32ed92494d8c9531baaec427aef7fc",
+          "after": "3b66fcb439f58d4169e7da6b468ac4493c42eebed6a9507dc705749992223fa9",
           "before": null
         },
         "world_eaters_fight_admission": {
@@ -337,6 +467,36 @@
         }
       }
     },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "after_sha256": "4d9e0ee7d032bd1fd3ee4349137ba4624e890668742e4c3517fcf411c323d1cf",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "78643b3d7e6857e3c175dd0009e95eba9b36749494b3affeb93805db5a5e93f9",
+          "before": null
+        },
+        "_declare_attacks": {
+          "after": "c617faa27db371e2dc7e85f945dbbc3aa1ac70a52f6d77b6d531b1cf9677448c",
+          "before": null
+        },
+        "_normal_damage": {
+          "after": "76f1e8e2f236d214f215fa6d491ecb7854f71c6386e105eda4852fc2905e1b06",
+          "before": null
+        },
+        "_resolve_fight_request": {
+          "after": "b97013e04ebdafad7301824187df290fd77b51cd411556e1e45f60bcc2f6106a",
+          "before": null
+        },
+        "_start_fight": {
+          "after": "31156517228896c6782806509478db2e8c9659b1c125787e6004f613c53921fd",
+          "before": null
+        },
+        "test_stock_frenzied_resilience_protects_both_fight_activations": {
+          "after": "ab26bc0032f077376e911d64cf2a033f53838f6f5c7ffb13c8af1f10346518ba",
+          "before": null
+        }
+      }
+    },
     "tools/generate_ability_support_matrix.py": {
       "after_sha256": "0ad806bd9904de694af1747ed1bacc83ccc02b3e79a9a69b4319f23a3c883bb8",
       "before_sha256": "b29970dc96dc2a247779b0934bc776fe89d955bc3dd4ce09b96db436d4f0c688",
@@ -362,11 +522,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "38f60a4abc8d0f3f6d2aa7f3cc0376def36ea0f8d52d72c2c977db853ecf7f65",
+      "after_sha256": "625817ec7da740e6aee75dad7532b88ce0b38c1828e3be5618e9388fe2a045e4",
       "before_sha256": "22f5e09ff2b952b9551e92f10b76450c6570deaaa2ba941712196ac912733dd1",
       "owners": {
         "@module": {
-          "after": "d222707260e1f316b79bcd3ef3c8fbe08051dff5ad789eb1e0bcd31bd90f524e",
+          "after": "11bedc0fba7bb99a0c768c60a899414bd36711614c8e29fdb3eb46fb4775e37f",
           "before": "97608d5cec4c590d1c39831bf94ae1fbda12c468cacf5bd329067d7f2c893927"
         }
       }
@@ -388,9 +548,139 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "5f5ee3d66ad2bc999960302d4e6d6fed531735aca0661db6bb9e6136772605d5",
+  "operation_map_sha256": "96ca2c93cb61bb71c75f58291b0e3d524175ab1077f833b66633e46667eb0831",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/test_shards/durations.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-1.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-10.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-11.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-12.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-2.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-3.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-4.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-5.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-6.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-7.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-8.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
+    "ci/test_shards/shard-9.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
       "operations": [
@@ -738,6 +1028,16 @@
       "operations": [
         "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
         "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
       ],
       "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [],
