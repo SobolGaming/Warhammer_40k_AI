@@ -4,7 +4,6 @@ from __future__ import annotations
 # pyright: reportPrivateUsage=false
 from warhammer40k_core.engine.battle_round_hooks import (
     BattleRoundStartRequestContext,
-    _battle_round_sequencing_context,
 )
 from warhammer40k_core.engine.boundary_rule_flow import compose_core_end_rule_registry
 from warhammer40k_core.engine.boundary_sequencing import boundary_context, start_turn_context
@@ -84,8 +83,10 @@ def validate_boundary_order_candidates(
         )
     elif kind is TimingTriggerKind.START_BATTLE_ROUND:
         context = BattleRoundStartRequestContext(state=state, decisions=decisions)
-        authority = _battle_round_sequencing_context(context)
-        candidates = bundle.battle_round_start_hook_registry.candidates_for(context)
+        authority = batch.context
+        candidates = bundle.battle_round_start_hook_registry.sequencing_candidates_for(
+            context, authority
+        )
     elif kind is TimingTriggerKind.START_PHASE and phase is BattlePhase.COMMAND:
         authority = command_start_timing_context(
             state, battle_round=state.battle_round, active_player_id=active

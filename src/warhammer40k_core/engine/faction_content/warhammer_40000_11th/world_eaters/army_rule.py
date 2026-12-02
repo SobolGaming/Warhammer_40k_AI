@@ -189,7 +189,7 @@ def runtime_contribution() -> RuntimeContentContribution:
         world_eaters_faction_pack_2026_09 as wrathful_source,
     )
 
-    from . import wrathful_presence
+    from . import blessings_reroll, wrathful_presence
 
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
@@ -199,6 +199,7 @@ def runtime_contribution() -> RuntimeContentContribution:
                 source_id=SOURCE_RULE_ID,
                 request_handler=blessings_selection_request,
                 candidate_handler=round_sequencing_candidates,
+                continuation_candidate_handler=blessings_reroll.sequencing_candidates,
                 result_handler=apply_blessings_selection_result,
             ),
         ),
