@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import TYPE_CHECKING, Self, TypedDict, cast
+from typing import TYPE_CHECKING, NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256, validate_sha256_hex
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -78,6 +78,7 @@ class SecondaryScoringStateEvidencePayload(TypedDict):
     scoring_rule_source_ids: list[str]
     evidence_id: str
     evidence_hash: str
+    deferred_primary_action_ids: NotRequired[list[str]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -107,6 +108,7 @@ class SecondaryScoringStateEvidence:
     scoring_rule_source_ids: tuple[str, ...]
     evidence_id: str
     evidence_hash: str
+    deferred_primary_action_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if self.schema_version != SECONDARY_SCORING_STATE_EVIDENCE_SCHEMA:
@@ -203,6 +205,11 @@ class SecondaryScoringStateEvidence:
             "evidence_id",
             _validate_identifier("SecondaryScoringStateEvidence evidence_id", self.evidence_id),
         )
+        action_ids = _identifier_tuple(
+            "deferred_primary_action_ids", self.deferred_primary_action_ids
+        )
+        if action_ids != tuple(sorted(set(action_ids))):
+            raise GameLifecycleError("Secondary evidence deferred Primary Action IDs drifted.")
         expected_hash = canonical_payload_sha256(self._content_payload())
         if self.evidence_hash != expected_hash:
             raise GameLifecycleError("Secondary scoring state evidence hash drifted.")
@@ -216,7 +223,7 @@ class SecondaryScoringStateEvidence:
         return payload
 
     def to_payload(self) -> SecondaryScoringStateEvidencePayload:
-        return {
+        payload: SecondaryScoringStateEvidencePayload = {
             "schema_version": self.schema_version,
             "game_id": self.game_id,
             "scoring_player_id": self.scoring_player_id,
@@ -251,10 +258,18 @@ class SecondaryScoringStateEvidence:
             "evidence_id": self.evidence_id,
             "evidence_hash": self.evidence_hash,
         }
+        if self.deferred_primary_action_ids:
+            payload["deferred_primary_action_ids"] = list(self.deferred_primary_action_ids)
+        return payload
 
     @classmethod
     def from_payload(cls, payload: SecondaryScoringStateEvidencePayload) -> Self:
         occupancy_payload = payload["occupancy"]
+        action_ids = payload.get("deferred_primary_action_ids", [])
+        if "deferred_primary_action_ids" in payload and (
+            type(action_ids) is not list or not action_ids
+        ):
+            raise GameLifecycleError("Secondary evidence deferred Primary Action IDs are invalid.")
         return cls(
             schema_version=payload["schema_version"],
             game_id=payload["game_id"],
@@ -302,6 +317,7 @@ class SecondaryScoringStateEvidence:
             scoring_rule_source_ids=tuple(payload["scoring_rule_source_ids"]),
             evidence_id=payload["evidence_id"],
             evidence_hash=payload["evidence_hash"],
+            deferred_primary_action_ids=tuple(action_ids),
         )
 
     @classmethod
@@ -330,6 +346,7 @@ class SecondaryScoringStateEvidence:
         scoring_rule_ids: tuple[str, ...],
         scoring_rule_conditions: tuple[str, ...],
         scoring_rule_source_ids: tuple[str, ...],
+        deferred_primary_action_ids: tuple[str, ...] = (),
     ) -> Self:
         occupancy_payload = None if occupancy is None else occupancy.to_payload()
         validated_selection = (
@@ -364,6 +381,8 @@ class SecondaryScoringStateEvidence:
             "scoring_rule_conditions": list(scoring_rule_conditions),
             "scoring_rule_source_ids": list(scoring_rule_source_ids),
         }
+        if deferred_primary_action_ids:
+            content["deferred_primary_action_ids"] = list(deferred_primary_action_ids)
         evidence_hash = canonical_payload_sha256(content)
         return cls(
             schema_version=SECONDARY_SCORING_STATE_EVIDENCE_SCHEMA,
@@ -391,6 +410,7 @@ class SecondaryScoringStateEvidence:
             scoring_rule_source_ids=scoring_rule_source_ids,
             evidence_id=f"{_EVIDENCE_ID_PREFIX}:{evidence_hash}",
             evidence_hash=evidence_hash,
+            deferred_primary_action_ids=deferred_primary_action_ids,
         )
 
 
@@ -401,6 +421,7 @@ def build_secondary_scoring_state_evidence(
     record: ObjectiveControlRecord,
     context: SecondaryScoringConditionContext,
     award: VictoryPointAward,
+    deferred_primary_action_ids: tuple[str, ...] = (),
 ) -> SecondaryScoringStateEvidence:
     metadata = award.metadata
     if not isinstance(metadata, dict):
@@ -446,6 +467,7 @@ def build_secondary_scoring_state_evidence(
             metadata.get("scoring_rule_source_ids"),
             "scoring_rule_source_ids",
         ),
+        deferred_primary_action_ids=deferred_primary_action_ids,
     )
 
 
@@ -456,6 +478,7 @@ def capture_secondary_scoring_state_evidence(
     record: ObjectiveControlRecord,
     context: SecondaryScoringConditionContext,
     award: VictoryPointAward,
+    deferred_primary_action_ids: tuple[str, ...] = (),
 ) -> SecondaryScoringStateEvidence:
     evidence = build_secondary_scoring_state_evidence(
         state=state,
@@ -463,6 +486,7 @@ def capture_secondary_scoring_state_evidence(
         record=record,
         context=context,
         award=award,
+        deferred_primary_action_ids=deferred_primary_action_ids,
     )
     from warhammer40k_core.engine.secondary_scoring_state_evidence_authority import (
         validate_secondary_scoring_state_evidence_authority,

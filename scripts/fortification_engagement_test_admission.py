@@ -847,6 +847,7 @@ def fortification_test_addition(
         punish_the_craven_admission,
         relentless_rage_admission,
         scorn_the_witch_admission,
+        stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
         viewer_marker_runtime_admission,
     )
@@ -954,6 +955,15 @@ def fortification_test_addition(
             live_manifest = berzerkers_wrath.manifest_sha256
             live_fingerprint = berzerkers_wrath.fingerprint
             raw += b"\0" + berzerkers_wrath.raw
+        primary_action = stage4_turn_end_primary_runtime_admission(root)
+        if primary_action is not None:
+            if berzerkers_wrath is None:
+                raise SystemExit(
+                    "Stage 4 Turn-End Primary requires the exact Berzerker's Wrath predecessor."
+                )
+            live_manifest = primary_action.manifest_sha256
+            live_fingerprint = primary_action.fingerprint
+            raw += b"\0" + primary_action.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

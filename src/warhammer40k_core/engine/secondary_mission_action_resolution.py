@@ -43,6 +43,7 @@ def resolve_secondary_mission_action_at_turn_end(
     decisions: DecisionController,
     action_id: str,
     turn_end_record: ObjectiveControlRecord,
+    allow_selected: bool = False,
 ) -> None:
     if (
         state.current_battle_phase is not BattlePhase.FIGHT
@@ -54,11 +55,25 @@ def resolve_secondary_mission_action_at_turn_end(
         or turn_end_record not in state.objective_control_records
     ):
         raise GameLifecycleError("Secondary Action completion requires its retained turn boundary.")
+    from warhammer40k_core.engine.turn_end_boundary import (
+        mission_action_participant_id,
+        require_mission_sequence_authority,
+        require_turn_end_mission_ready,
+    )
+
+    require_turn_end_mission_ready(state=state, event_log=decisions.event_log)
     pending = tuple(
         a for a in pending_secondary_mission_actions_at_turn_end(state) if a.action_id == action_id
     )
     if len(pending) != 1:
         raise GameLifecycleError("Selected secondary Action is not pending at this boundary.")
+    require_mission_sequence_authority(
+        state=state,
+        event_log=decisions.event_log,
+        record=turn_end_record,
+        participant_ids=(mission_action_participant_id(action_id, primary=False),),
+        allow_selected=allow_selected,
+    )
     action = pending[0]
     source = mission_action_for_state(state=state, mission_action_id=action.mission_action_id)
     # The current delayed secondary family records an objective effect, which is

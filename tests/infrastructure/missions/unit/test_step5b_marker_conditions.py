@@ -406,6 +406,11 @@ def test_phase17n_step5b_end_of_battle_marker_thresholds() -> None:
     score_primary_objective_control_boundary(
         state=state,
         record=record,
+        end_of_battle=False,
+    )
+    score_primary_objective_control_boundary(
+        state=state,
+        record=record,
         end_of_battle=True,
     )
     awards = _primary_awards_by_condition(state, player_id="player-a")

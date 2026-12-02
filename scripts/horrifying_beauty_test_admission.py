@@ -66,6 +66,15 @@ BERZERKERS_WRATH_RECEIPT_SHA256 = "2aec633619724edcfde262af4da7c064b7a01dbf12e05
 BERZERKERS_WRATH_OWNER = "tests/factions/world_eaters/unit/test_berzerkers_wrath.py"
 
 
+STAGE4_TURN_END_PRIMARY_RUNTIME_BASE = "41ed220a9bf2f3d7b3f438c8345f47f0effbf410"
+STAGE4_TURN_END_PRIMARY_RUNTIME_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json"
+)
+STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
+    "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
+)
+
+
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
 )
@@ -150,6 +159,26 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def stage4_turn_end_primary_runtime_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(
+        root, _validate_stage4_turn_end_primary_runtime_admission
+    )
+
+
+def _validate_stage4_turn_end_primary_runtime_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=STAGE4_TURN_END_PRIMARY_RUNTIME_RECEIPT,
+        receipt_digest=STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256,
+        name="Stage 4 Turn-End Primary",
+        schema="finite-stage4-turn-end-primary-runtime-v1",
+        base=STAGE4_TURN_END_PRIMARY_RUNTIME_BASE,
+        owner=None,
+    )
+
+
 def berzerkers_wrath_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -165,6 +194,7 @@ def _validate_berzerkers_wrath_admission(root: Path) -> FightStartAdmission | No
         schema="finite-berzerkers-wrath-v1",
         base=BERZERKERS_WRATH_BASE,
         owner=BERZERKERS_WRATH_OWNER,
+        successor=stage4_turn_end_primary_runtime_admission(root),
     )
 
 
@@ -420,7 +450,10 @@ def _load_admission(
     sources: dict[str, str | None] = {}
     inherited_preimages = {} if successor is None else successor.source_preimages
     for relative, previous in data["sources"].items():
-        relative_source = "src/" + relative
+        if relative.startswith("warhammer40k_core/contracts/schemas/"):
+            relative_source = relative.removeprefix("warhammer40k_core/")
+        else:
+            relative_source = "src/" + relative
         path = root / relative_source
         _selection_no_links(root, path)
         current = live.get(relative)

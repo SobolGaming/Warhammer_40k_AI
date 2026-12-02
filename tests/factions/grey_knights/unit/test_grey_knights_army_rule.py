@@ -487,6 +487,14 @@ def test_gate_of_infinity_can_be_used_after_attached_component_loss(
     )
     from tests.mission_action_history_helpers import finish_primary_turn_end_for_fixture
 
+    assert (
+        army_rule.gate_of_infinity_turn_end_request(
+            TurnEndRequestContext(
+                state=state, decisions=decisions, completed_phase=BattlePhase.FIGHT
+            )
+        )
+        is None
+    )
     finish_primary_turn_end_for_fixture(state=state, decisions=decisions)
 
     reserve_state = state.reserve_state_for_unit(attached_id)
@@ -668,6 +676,14 @@ def test_gate_of_infinity_arrival_retains_attached_identity_and_replay() -> None
     )
     from tests.mission_action_history_helpers import finish_primary_turn_end_for_fixture
 
+    assert (
+        army_rule.gate_of_infinity_turn_end_request(
+            TurnEndRequestContext(
+                state=state, decisions=decisions, completed_phase=BattlePhase.FIGHT
+            )
+        )
+        is None
+    )
     finish_primary_turn_end_for_fixture(state=state, decisions=decisions)
     _arrive_rules_unit_from_strategic_reserves(
         state=state,
@@ -705,6 +721,39 @@ def test_gate_of_infinity_arrival_retains_attached_identity_and_replay() -> None
         ),
         battle_round=2,
         result_id_prefix="gate-attached-arrival",
+    )
+    from warhammer40k_core.engine.faction_content.unit_move_completed import (
+        move_completion_rule_registry,
+    )
+    from warhammer40k_core.engine.move_completion_triggers import (
+        move_context_for_trigger,
+        resolve_move_trigger,
+    )
+    from warhammer40k_core.engine.rule_trigger_state import RuleTriggerKind, rule_trigger_history
+    from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
+    from warhammer40k_core.engine.unit_move_completed_hooks import (
+        UnitMoveCompletedMortalWoundHookRegistry,
+    )
+
+    (arrival_trigger,) = rule_trigger_history(decisions).ready()
+    assert arrival_trigger.kind is RuleTriggerKind.MOVE_COMPLETION
+    arrival_context = move_context_for_trigger(
+        state=state,
+        decisions=decisions,
+        trigger=arrival_trigger,
+        runtime_modifiers=RuntimeModifierRegistry.empty(),
+        ability_indexes={},
+    )
+    assert (
+        resolve_move_trigger(
+            context=arrival_context,
+            trigger=arrival_trigger,
+            mortal_wound_hooks=UnitMoveCompletedMortalWoundHookRegistry.empty(),
+            battle_shock_move_hooks=None,
+            battle_shock_hooks=None,
+            additional_candidates=move_completion_rule_registry().candidates_for,
+        )
+        is None
     )
     state.movement_phase_state = None
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)

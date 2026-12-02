@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.event_log import EventLog, EventRecord
+from warhammer40k_core.engine.mission_scoring_policies import MissionScoringPolicies
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlRecord,
@@ -14,6 +15,9 @@ from warhammer40k_core.engine.objective_control_boundary_proposal import (
     propose_canonical_objective_control_boundary,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.primary_scoring_action_conditions import (
+    pending_primary_scoring_action_ids,
+)
 from warhammer40k_core.engine.primary_scoring_boundary import (
     score_primary_objective_control_boundary,
 )
@@ -22,6 +26,10 @@ from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
 )
 from warhammer40k_core.engine.primary_scoring_boundary_lifecycle import (
     PrimaryScoringBoundaryStatus,
+    defer_primary_scoring_boundary_for_actions,
+    require_primary_scoring_wait_consumed,
+    retain_end_of_battle_primary_boundaries,
+    validate_primary_scoring_boundary_lifecycles,
 )
 from warhammer40k_core.engine.primary_scoring_state_evidence import PrimaryScoringBoundaryKind
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
@@ -112,7 +120,28 @@ def score_secondary_mission_from_state(
         runtime_modifier_registry=runtime_modifier_registry,
     )
     record = proposal.retained_record
+    from warhammer40k_core.engine.turn_end_boundary import (
+        require_mission_sequence_authority,
+        require_turn_end_mission_ready,
+        secondary_scoring_participant_id,
+    )
+
+    require_turn_end_mission_ready(state=state, event_log=event_log)
+    require_mission_sequence_authority(
+        state=state,
+        record=record,
+        event_log=event_log,
+        participant_ids=(
+            secondary_scoring_participant_id(player_id, secondary_mission_id, record.record_id),
+        ),
+    )
     policy = mission_scoring_policies_from_setup(state.mission_setup)
+    battle_end_policies = (
+        policy
+        if record.active_player_id == state.turn_order[-1]
+        and record.battle_round == policy.game_length_battle_rounds
+        else None
+    )
     source_kind = (
         VictoryPointSourceKind.FIXED_SECONDARY
         if requested_mode is SecondaryMissionCardMode.FIXED
@@ -126,6 +155,8 @@ def score_secondary_mission_from_state(
         policies=policy,
     ):
         return card_state
+    if battle_end_policies is not None:
+        require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
     snapshot = capture_mission_scoring_aggregate(state=state, event_log=event_log)
     try:
         commit_canonical_objective_control_proposal(
@@ -149,11 +180,16 @@ def score_secondary_mission_from_state(
             event_log=event_log,
             runtime_modifier_registry=runtime_modifier_registry,
         )
+        pending_actions = pending_primary_scoring_action_ids(
+            state=state, policy=policy.policy_for_player(record.active_player_id), record=record
+        )
         result = score_selected_secondary_mission_at_boundary(
             state=state,
             event_log=event_log,
             card_state=card_state,
             record=record,
+            deferred_primary_action_ids=tuple(sorted(pending_actions)),
+            battle_end_policies=battle_end_policies,
         )
     except GameLifecycleError:
         restore_mission_scoring_aggregate(state=state, event_log=event_log, snapshot=snapshot)
@@ -168,10 +204,29 @@ def score_selected_secondary_mission_at_boundary(
     event_log: EventLog,
     card_state: SecondaryMissionCardState,
     record: ObjectiveControlRecord,
+    deferred_primary_action_ids: tuple[str, ...] = (),
+    battle_end_policies: MissionScoringPolicies | None = None,
 ) -> SecondaryMissionCardState:
     """Commit exactly the selected card; other mission owners retain their turn."""
     from warhammer40k_core.engine.secondary_scoring_boundary import secondary_card_boundary_award
+    from warhammer40k_core.engine.turn_end_boundary import (
+        require_mission_sequence_authority,
+        require_turn_end_mission_ready,
+        secondary_scoring_participant_id,
+    )
 
+    require_turn_end_mission_ready(state=state, event_log=event_log)
+    require_mission_sequence_authority(
+        state=state,
+        record=record,
+        event_log=event_log,
+        participant_ids=(
+            secondary_scoring_participant_id(
+                card_state.player_id, card_state.secondary_mission_id, record.record_id
+            ),
+        ),
+        allow_selected=True,
+    )
     if (
         _card_for_state_backed_scoring(
             state=state,
@@ -195,6 +250,7 @@ def score_selected_secondary_mission_at_boundary(
             record=record,
             context=condition_context,
             award=required_award,
+            deferred_primary_action_ids=deferred_primary_action_ids,
         )
         award = bind_state_backed_secondary_scoring_commit(
             bind_secondary_scoring_state_evidence(required_award, evidence),
@@ -209,6 +265,15 @@ def score_selected_secondary_mission_at_boundary(
             scored = card_state.score(transaction_id=transaction.transaction_id)
             state.replace_secondary_mission_card_state(scored)
             result = scored
+        if deferred_primary_action_ids:
+            defer_primary_scoring_boundary_for_actions(
+                state=state, record=record, action_ids=deferred_primary_action_ids
+            )
+        if battle_end_policies is not None:
+            retain_end_of_battle_primary_boundaries(
+                state=state, record=record, policies=battle_end_policies, event_log=event_log
+            )
+        if card_state.mode is SecondaryMissionCardMode.TACTICAL:
             _consume_tactical_achievements_for_card(state=state, card_state=card_state)
     except GameLifecycleError:
         restore_mission_scoring_aggregate(state=state, event_log=event_log, snapshot=snapshot)
@@ -316,8 +381,6 @@ def _validate_secondary_primary_closure(
     record: ObjectiveControlRecord,
     policies: object,
 ) -> None:
-    from warhammer40k_core.engine.mission_scoring_policies import MissionScoringPolicies
-
     if type(policies) is not MissionScoringPolicies:
         raise GameLifecycleError("Secondary scoring Primary closure requires scoring policies.")
     required = required_primary_scoring_boundaries(
@@ -340,10 +403,20 @@ def _validate_secondary_primary_closure(
                 "State-backed secondary scoring found unexpected Primary evidence."
             )
         return
-    if {evidence.scoring_player_id for evidence in ordinary_evidence} != required_players:
-        raise GameLifecycleError(
-            "State-backed secondary scoring found a Secondary award without Primary evidence."
-        )
+    evidenced_players = {evidence.scoring_player_id for evidence in ordinary_evidence}
+    if evidenced_players != required_players:
+        deferred_players = {
+            row.scoring_player_id
+            for row in state.primary_scoring_boundary_lifecycles
+            if row.objective_control_record_id == record.record_id
+            and row.scoring_boundary_kind is PrimaryScoringBoundaryKind.ORDINARY
+            and row.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+        }
+        if evidenced_players | deferred_players != required_players:
+            raise GameLifecycleError(
+                "State-backed secondary scoring found a Secondary award without Primary evidence."
+            )
+        validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
     evidence_ids = {evidence.evidence_id for evidence in ordinary_evidence}
     resolved = tuple(
         row
@@ -353,7 +426,7 @@ def _validate_secondary_primary_closure(
         and row.status is PrimaryScoringBoundaryStatus.RESOLVED
         and row.evidence_id in evidence_ids
     )
-    if len(resolved) != len(required_players):
+    if len(resolved) != len(evidenced_players):
         raise GameLifecycleError(
             "State-backed secondary scoring found a Secondary award without "
             "a resolved Primary lifecycle."

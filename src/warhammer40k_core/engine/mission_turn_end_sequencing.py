@@ -29,6 +29,9 @@ from warhammer40k_core.engine.primary_mission_choices import (
     consecrate_choice_request_for_designation,
     pending_consecration_designations,
 )
+from warhammer40k_core.engine.primary_scoring_action_conditions import (
+    pending_primary_scoring_action_ids,
+)
 from warhammer40k_core.engine.primary_scoring_boundary import score_primary_player_boundary
 from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
     required_primary_scoring_boundaries,
@@ -63,6 +66,12 @@ from warhammer40k_core.engine.timing_rule_candidates import (
     resolve_timing_rule_candidates,
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.turn_end_boundary import (
+    mission_action_participant_id,
+    primary_scoring_participant_id,
+    require_turn_end_mission_ready,
+    secondary_scoring_participant_id,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.core_sequencing_2026_09 import (
     END_TURN_MISSION_ORDER_SOURCE_ID,
 )
@@ -109,6 +118,7 @@ def request_mission_turn_end_rules(
     decisions: DecisionController,
     runtime_modifier_registry: RuntimeModifierRegistry,
 ) -> LifecycleStatus | None:
+    require_turn_end_mission_ready(state=state, event_log=decisions.event_log)
     outcome = resolve_timing_rule_candidates(
         decisions=decisions,
         context=mission_turn_end_context(state),
@@ -169,7 +179,7 @@ def mission_turn_end_candidates(
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(
-                    participant_id=f"secondary-action:{action.action_id}",
+                    participant_id=mission_action_participant_id(action.action_id, primary=False),
                     player_id=action.player_id,
                     source_rule_id=source.source_id,
                     requirement=SequencingRequirement.MANDATORY,
@@ -182,12 +192,16 @@ def mission_turn_end_candidates(
                     decisions=decisions,
                     action_id=action.action_id,
                     turn_end_record=record,
+                    allow_selected=True,
                 ),
             )
         )
     pending_action_ids = {
         action.action_id for action in pending_primary_mission_actions_at_turn_end(state)
     }
+    primary_action_prerequisites = pending_primary_scoring_action_ids(
+        state=state, policy=policies.policy_for_player(record.active_player_id), record=record
+    )
     for action in state.mission_action_states:
         if action.action_id not in pending_action_ids and not (
             action.status is MissionActionStatus.COMPLETED
@@ -207,12 +221,17 @@ def mission_turn_end_candidates(
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(
-                    participant_id=f"primary-action:{action.action_id}",
+                    participant_id=mission_action_participant_id(action.action_id, primary=True),
                     player_id=action.player_id,
                     source_rule_id=policy.source_id,
                     requirement=SequencingRequirement.MANDATORY,
                     origin=SequencingRuleOrigin.MISSION,
                     payload={"action_id": action.action_id},
+                    prerequisite_for=(
+                        primary_scoring_participant_id(action.player_id, record.record_id)
+                        if action.action_id in primary_action_prerequisites
+                        else None
+                    ),
                 ),
                 activate=partial(
                     _resolve_action,
@@ -240,7 +259,7 @@ def mission_turn_end_candidates(
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(
-                    participant_id=f"primary-scoring:{player_id}:{record.record_id}",
+                    participant_id=primary_scoring_participant_id(player_id, record.record_id),
                     player_id=player_id,
                     source_rule_id=primary_policy.source_id,
                     requirement=SequencingRequirement.MANDATORY,
@@ -309,7 +328,9 @@ def mission_turn_end_candidates(
         candidates.append(
             TimingRuleCandidate(
                 participant=SequencingParticipant(
-                    participant_id=f"secondary-scoring:{card.player_id}:{card.secondary_mission_id}:{record.record_id}",
+                    participant_id=secondary_scoring_participant_id(
+                        card.player_id, card.secondary_mission_id, record.record_id
+                    ),
                     player_id=card.player_id,
                     source_rule_id=source_ids[0],
                     requirement=(
@@ -351,6 +372,7 @@ def _resolve_action(
             completed_phase=BattlePhase.FIGHT,
             turn_end_record=record,
             runtime_modifier_registry=runtime_modifier_registry,
+            allow_selected=True,
         )
     return primary_action_completion_choice_request(
         state=state, decisions=decisions, action_id=action_id
@@ -364,7 +386,9 @@ def _resolve_secondary(
     record: ObjectiveControlRecord,
     card: SecondaryMissionCardState,
 ) -> LifecycleStatus | None:
-    score_or_record_secondary_card(state=state, record=record, card=card)
+    score_or_record_secondary_card(
+        state=state, record=record, card=card, event_log=decisions.event_log, allow_selected=True
+    )
     if card.mode is SecondaryMissionCardMode.FIXED:
         return None
     contexts = tuple(

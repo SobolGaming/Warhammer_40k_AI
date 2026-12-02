@@ -26818,7 +26818,7 @@
     "seed": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
   },
   "projection_checkpoints": [],
-  "schema_version": "replay-artifact-v38-numerical-identity",
+  "schema_version": "replay-artifact-v39-primary-boundaries",
   "source_identity": {
     "catalog_hash": "d919008fb1caec80042499fc0dc728c71330c5e38f4976fb8cc630bb49aee3de",
     "catalog_id": "phase9a-canonical",

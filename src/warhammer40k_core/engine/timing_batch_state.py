@@ -10,6 +10,7 @@ from warhammer40k_core.engine.sequencing import (
     SequencingParticipant,
     SequencingParticipantPayload,
     eligible_sequencing_participants,
+    sequencing_tier,
 )
 
 
@@ -45,19 +46,27 @@ class TimingBatch:
         all_participants = self.participants + self.deferred_participants
         # Shared source/owner/duplicate validation applies before a batch can be restored.
         eligible_sequencing_participants(context=self.context, participants=all_participants)
-        participant_ids = tuple(participant.participant_id for participant in self.participants)
+        participants_by_id = {
+            participant.participant_id: participant for participant in self.participants
+        }
+        self._validate_prerequisites(participants_by_id)
+        if self.deferred_participants:
+            self._validate_prerequisites(
+                {
+                    participant.participant_id: participant
+                    for participant in self.deferred_participants
+                }
+            )
         if (
             type(self.completed_participant_ids) is not tuple
             or any(type(identifier) is not str for identifier in self.completed_participant_ids)
             or len(set(self.completed_participant_ids)) != len(self.completed_participant_ids)
-            or not set(self.completed_participant_ids).issubset(participant_ids)
+            or not set(self.completed_participant_ids).issubset(participants_by_id)
         ):
             raise GameLifecycleError("Timing batch completed prefix is invalid.")
         remaining = self.participants
         for identifier in self.completed_participant_ids:
-            eligible = eligible_sequencing_participants(
-                context=self.context, participants=remaining
-            )
+            eligible = self._ready_participants(remaining)
             if identifier not in {participant.participant_id for participant in eligible}:
                 raise GameLifecycleError("Timing batch completed prefix violates tier authority.")
             remaining = tuple(
@@ -70,6 +79,27 @@ class TimingBatch:
                 participant.participant_id for participant in self.eligible_participants()
             }:
                 raise GameLifecycleError("Timing batch selected participant is not eligible.")
+
+    def _validate_prerequisites(self, participants_by_id: dict[str, SequencingParticipant]) -> None:
+        prerequisites = {
+            identifier: participant.prerequisite_for
+            for identifier, participant in participants_by_id.items()
+            if participant.prerequisite_for is not None
+        }
+        for source, target in prerequisites.items():
+            if target not in participants_by_id or sequencing_tier(
+                participants_by_id[source], context=self.context
+            ) != sequencing_tier(participants_by_id[target], context=self.context):
+                raise GameLifecycleError("Timing prerequisites must link rules in one batch tier.")
+        checked: set[str] = set()
+        for source in prerequisites:
+            path: set[str] = set()
+            while source in prerequisites and source not in checked:
+                if source in path:
+                    raise GameLifecycleError("Timing prerequisites cannot contain a cycle.")
+                path.add(source)
+                source = prerequisites[source]
+            checked.update(path)
 
     @classmethod
     def open(
@@ -91,9 +121,25 @@ class TimingBatch:
             for participant in self.participants
             if participant.participant_id not in self.completed_participant_ids
         )
+        return self._ready_participants(remaining)
+
+    def _ready_participants(
+        self, remaining: tuple[SequencingParticipant, ...]
+    ) -> tuple[SequencingParticipant, ...]:
         if not remaining:
             return ()
-        return eligible_sequencing_participants(context=self.context, participants=remaining)
+        tier = eligible_sequencing_participants(context=self.context, participants=remaining)
+        blocked_ids = {
+            participant.prerequisite_for
+            for participant in tier
+            if participant.prerequisite_for is not None
+        }
+        ready = tuple(
+            participant for participant in tier if participant.participant_id not in blocked_ids
+        )
+        if not ready:
+            raise GameLifecycleError("Timing tier is blocked by prerequisites.")
+        return ready
 
     def select(self, participant_id: str) -> Self:
         if self.selected_participant_id is not None:

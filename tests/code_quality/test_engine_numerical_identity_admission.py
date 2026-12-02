@@ -1290,10 +1290,18 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert origin["runtime_fingerprint"] == normal_move["runtime_fingerprint"]
     origin_owner = ground_charge.NORMAL_MOVE_ORIGIN_OWNER
     assert charge_cp["origin_test"]["before"] == origin["added_files"][origin_owner]
-    crossing_origin = _record(selection.MOVE_CROSSING_RECEIPT)["origin_test"]
+    crossing, _ = selection.move_crossing_receipt(ROOT)
+    crossing_origin = cast(dict[str, dict[str, object]], crossing["origin_test"])
     assert crossing_origin["before"] == origin_after
+    stage4, _ = selection.stage4_turn_end_primary_test_receipt(ROOT)
+    stage4_origin = stage4["origin_test"]
+    assert crossing_origin["after"] == stage4_origin["before"]
+    archived_origin = subprocess.check_output(
+        ["git", "show", f"{stage4['base']}:{origin_owner}"], cwd=ROOT
+    )
+    assert crossing_origin["after"]["sha256"] == hashlib.sha256(archived_origin).hexdigest()
     assert (
-        crossing_origin["after"]["sha256"]
+        stage4_origin["after"]["sha256"]
         == hashlib.sha256((ROOT / origin_owner).read_bytes()).hexdigest()
     )
     assert origin["added_cases"] == [

@@ -2,17 +2,22 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import TYPE_CHECKING, Self, TypedDict, cast
+from typing import TYPE_CHECKING, NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.descriptor_hash import (
     canonical_payload_sha256,
     validate_sha256_hex,
 )
 from warhammer40k_core.core.validation import IdentifierValidator
-from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.event_log import EventRecord, validate_json_value
+from warhammer40k_core.engine.actions import MissionActionStatus
+from warhammer40k_core.engine.decision_record import DecisionRecord, DecisionRecordPayload
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
+from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.primary_scoring_action_conditions import (
+    primary_scoring_dependency_actions,
+)
 from warhammer40k_core.engine.primary_scoring_boundary_inventory import (
     required_primary_scoring_boundaries,
 )
@@ -21,6 +26,7 @@ from warhammer40k_core.engine.scoring import VictoryPointSourceKind
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.mission_scoring_policies import MissionScoringPolicies
 
 
 PRIMARY_SCORING_BOUNDARY_LIFECYCLE_SCHEMA = "primary-scoring-boundary-lifecycle-v2"
@@ -55,6 +61,8 @@ _PENDING_WINDOW_PROVENANCE_EVENT_TYPES = {
 
 class PrimaryScoringBoundaryStatus(StrEnum):
     PENDING = "pending"
+    ACTION_DEFERRED = "action_deferred"
+    BATTLE_END_DEFERRED = "battle_end_deferred"
     RESOLVED = "resolved"
 
 
@@ -73,6 +81,7 @@ class PrimaryScoringBoundaryLifecyclePayload(TypedDict):
     primary_transaction_ids: list[str]
     lifecycle_id: str
     lifecycle_hash: str
+    pending_action_ids: NotRequired[list[str]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,6 +102,7 @@ class PrimaryScoringBoundaryLifecycle:
     primary_transaction_ids: tuple[str, ...]
     lifecycle_id: str
     lifecycle_hash: str
+    pending_action_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -197,6 +207,39 @@ class PrimaryScoringBoundaryLifecycle:
         self._validate_status_fields()
 
     def _validate_status_fields(self) -> None:
+        action_ids = _identifier_tuple("pending_action_ids", self.pending_action_ids)
+        if self.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED:
+            if (
+                self.scoring_boundary_kind is not PrimaryScoringBoundaryKind.ORDINARY
+                or not action_ids
+                or action_ids != tuple(sorted(set(action_ids)))
+                or self.pending_window is not None
+                or self.pending_decision_request_id is not None
+                or self.scoring_commit_checkpoint_id is not None
+                or self.scoring_commit_checkpoint_hash is not None
+                or self.evidence_id is not None
+                or self.primary_transaction_ids
+            ):
+                raise GameLifecycleError(
+                    "Action-deferred Primary scoring lifecycle fields are inconsistent."
+                )
+            return
+        if action_ids:
+            raise GameLifecycleError("Only Action-deferred Primary scoring can retain Action IDs.")
+        if self.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED:
+            if (
+                self.scoring_boundary_kind is not PrimaryScoringBoundaryKind.END_OF_BATTLE
+                or self.pending_window is not None
+                or self.pending_decision_request_id is not None
+                or self.scoring_commit_checkpoint_id is not None
+                or self.scoring_commit_checkpoint_hash is not None
+                or self.evidence_id is not None
+                or self.primary_transaction_ids
+            ):
+                raise GameLifecycleError(
+                    "Battle-end deferred Primary scoring lifecycle fields are inconsistent."
+                )
+            return
         if self.status is PrimaryScoringBoundaryStatus.PENDING:
             if (
                 self.pending_window not in LEGAL_PRIMARY_SCORING_PENDING_WINDOWS
@@ -302,6 +345,7 @@ class PrimaryScoringBoundaryLifecycle:
         scoring_commit_checkpoint_hash: str | None,
         evidence_id: str | None,
         primary_transaction_ids: tuple[str, ...],
+        pending_action_ids: tuple[str, ...] = (),
     ) -> Self:
         content = _content_payload(
             schema_version=PRIMARY_SCORING_BOUNDARY_LIFECYCLE_SCHEMA,
@@ -316,6 +360,7 @@ class PrimaryScoringBoundaryLifecycle:
             scoring_commit_checkpoint_hash=scoring_commit_checkpoint_hash,
             evidence_id=evidence_id,
             primary_transaction_ids=primary_transaction_ids,
+            pending_action_ids=pending_action_ids,
         )
         digest = canonical_payload_sha256(content)
         return cls(
@@ -333,6 +378,7 @@ class PrimaryScoringBoundaryLifecycle:
             primary_transaction_ids=primary_transaction_ids,
             lifecycle_id=f"{_PRIMARY_SCORING_BOUNDARY_LIFECYCLE_ID_PREFIX}:{digest}",
             lifecycle_hash=digest,
+            pending_action_ids=pending_action_ids,
         )
 
     def _content_payload(self) -> dict[str, object]:
@@ -349,6 +395,7 @@ class PrimaryScoringBoundaryLifecycle:
             scoring_commit_checkpoint_hash=self.scoring_commit_checkpoint_hash,
             evidence_id=self.evidence_id,
             primary_transaction_ids=self.primary_transaction_ids,
+            pending_action_ids=self.pending_action_ids,
         )
 
     def to_payload(self) -> PrimaryScoringBoundaryLifecyclePayload:
@@ -362,6 +409,11 @@ class PrimaryScoringBoundaryLifecycle:
     @classmethod
     def from_payload(cls, payload: object) -> Self:
         raw = _payload_object(payload)
+        pending_action_ids = raw.get("pending_action_ids", [])
+        if not isinstance(pending_action_ids, list) or (
+            "pending_action_ids" in raw and not pending_action_ids
+        ):
+            raise GameLifecycleError("Primary scoring lifecycle pending Action IDs are invalid.")
         return cls(
             schema_version=cast(str, raw["schema_version"]),
             objective_control_record_id=cast(str, raw["objective_control_record_id"]),
@@ -379,7 +431,218 @@ class PrimaryScoringBoundaryLifecycle:
             ),
             lifecycle_id=cast(str, raw["lifecycle_id"]),
             lifecycle_hash=cast(str, raw["lifecycle_hash"]),
+            pending_action_ids=tuple(cast(list[str], pending_action_ids)),
         )
+
+
+def defer_primary_scoring_boundary_for_actions(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    action_ids: tuple[str, ...],
+) -> None:
+    """Bind a bundled Secondary commit's open ordinary Primary boundary to its Actions."""
+    if any(
+        state.mission_action_state_by_id(action_id).status is not MissionActionStatus.STARTED
+        for action_id in action_ids
+    ):
+        raise GameLifecycleError("A new Primary scoring deferral requires unresolved Actions.")
+    row = PrimaryScoringBoundaryLifecycle.create(
+        objective_control_record_id=record.record_id,
+        objective_control_record_hash=_record_hash(record),
+        scoring_boundary_kind=PrimaryScoringBoundaryKind.ORDINARY,
+        scoring_player_id=record.active_player_id,
+        status=PrimaryScoringBoundaryStatus.ACTION_DEFERRED,
+        pending_window=None,
+        pending_decision_request_id=None,
+        scoring_commit_checkpoint_id=None,
+        scoring_commit_checkpoint_hash=None,
+        evidence_id=None,
+        primary_transaction_ids=(),
+        pending_action_ids=tuple(sorted(action_ids)),
+    )
+    retained = tuple(
+        stored
+        for stored in state.primary_scoring_boundary_lifecycles
+        if not (
+            stored.objective_control_record_id == record.record_id
+            and stored.scoring_boundary_kind is row.scoring_boundary_kind
+            and stored.scoring_player_id == row.scoring_player_id
+        )
+    )
+    state.replace_primary_scoring_boundary_lifecycles(_sorted_lifecycles((*retained, row)))
+    validate_primary_scoring_boundary_lifecycles(state=state, require_complete_inventory=False)
+
+
+def require_primary_scoring_wait_consumed(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    event_log: EventLog | None,
+    include_mission_wait: bool = True,
+) -> None:
+    """Keep a queue-owned scoring boundary intact until its native decision is consumed."""
+    waiting = next(
+        (
+            row
+            for row in state.primary_scoring_boundary_lifecycles
+            if row.objective_control_record_id == record.record_id
+            and row.status is PrimaryScoringBoundaryStatus.PENDING
+            and (
+                include_mission_wait
+                or row.pending_window
+                not in {
+                    PRIMARY_SCORING_PENDING_WINDOW_MISSION_TURN_END,
+                    PRIMARY_SCORING_PENDING_WINDOW_PRIMARY_MISSION_CHOICE,
+                }
+            )
+        ),
+        None,
+    )
+    if waiting is None:
+        return
+    _require_scoring_wait_receipt(
+        state=state, waiting=waiting, events=None if event_log is None else event_log.records
+    )
+
+
+def _require_scoring_wait_receipt(
+    *,
+    state: GameState,
+    waiting: PrimaryScoringBoundaryLifecycle,
+    events: tuple[EventRecord, ...] | None,
+) -> None:
+    request_id = waiting.pending_decision_request_id
+    pending_window = waiting.pending_window
+    if request_id is None or pending_window is None or events is None:
+        raise GameLifecycleError(
+            "Primary scoring requires the pending boundary decision to resolve."
+        )
+    for index, event in enumerate(events):
+        body = event.payload
+        if event.event_type != "decision_recorded" or not isinstance(body, dict):
+            continue
+        request = body.get("request")
+        if not isinstance(request, dict) or request.get("request_id") != request_id:
+            continue
+        try:
+            decision = DecisionRecord.from_payload(cast(DecisionRecordPayload, body))
+        except (DecisionError, KeyError, TypeError) as exc:
+            raise GameLifecycleError(
+                "Primary scoring wait has an invalid decision receipt."
+            ) from exc
+        _validate_pending_window_decision_authority(
+            pending_window=pending_window,
+            queue_head=decision.request,
+            event_records=events[:index],
+        )
+        if pending_window == PRIMARY_SCORING_PENDING_WINDOW_COHERENCY_CASUALTY:
+            _require_applied_coherency_wait(
+                state=state, decision=decision, events=events[index + 1 :]
+            )
+        return
+    raise GameLifecycleError("Primary scoring requires the pending boundary decision to resolve.")
+
+
+def _require_applied_coherency_wait(
+    *, state: GameState, decision: DecisionRecord, events: tuple[EventRecord, ...]
+) -> None:
+    from warhammer40k_core.engine.coherency_cleanup_decisions import COHERENCY_CASUALTY_EVENT
+
+    cleanup = next(
+        (
+            row
+            for row in state.end_turn_cleanup_states
+            if row.cleanup_id == decision.request.request_id and not row.completes_boundary
+        ),
+        None,
+    )
+    if (
+        cleanup is None
+        or cleanup.game_id != state.game_id
+        or cleanup.battle_round != state.battle_round
+        or cleanup.active_player_id != state.active_player_id
+        or state.current_battle_phase is None
+        or cleanup.phase != state.current_battle_phase.value
+        or cleanup.removed_model_instance_ids != (decision.result.selected_option_id,)
+    ):
+        raise GameLifecycleError(
+            "Primary scoring requires the pending coherency casualty to apply."
+        )
+    expected = validate_json_value(
+        {
+            "cleanup_id": cleanup.cleanup_id,
+            "decision_record_id": decision.record_id,
+            "cleanup": cleanup.to_payload(),
+        }
+    )
+    receipts: list[JsonValue] = []
+    for event in events:
+        body = event.payload
+        if event.event_type != COHERENCY_CASUALTY_EVENT or not isinstance(body, dict):
+            continue
+        history = body.get("cleanup")
+        if (
+            isinstance(history, dict)
+            and history.get("game_id") == cleanup.game_id
+            and history.get("battle_round") == cleanup.battle_round
+            and history.get("active_player_id") == cleanup.active_player_id
+            and history.get("phase") == cleanup.phase
+        ):
+            receipts.append(body)
+    if not receipts or receipts[-1] != expected or receipts.count(expected) != 1:
+        raise GameLifecycleError(
+            "Primary scoring requires the pending coherency casualty to apply."
+        )
+
+
+def retain_end_of_battle_primary_boundaries(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    policies: MissionScoringPolicies,
+    event_log: EventLog,
+) -> None:
+    """Keep the final checkpoint saveable between a direct Secondary and battle end."""
+    require_primary_scoring_wait_consumed(state=state, record=record, event_log=event_log)
+    existing = {
+        (row.scoring_boundary_kind, row.scoring_player_id)
+        for row in state.primary_scoring_boundary_lifecycles
+        if row.objective_control_record_id == record.record_id
+        and row.status is not PrimaryScoringBoundaryStatus.PENDING
+    }
+    waiting = tuple(
+        PrimaryScoringBoundaryLifecycle.create(
+            objective_control_record_id=record.record_id,
+            objective_control_record_hash=_record_hash(record),
+            scoring_boundary_kind=kind,
+            scoring_player_id=player_id,
+            status=PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
+            pending_window=None,
+            pending_decision_request_id=None,
+            scoring_commit_checkpoint_id=None,
+            scoring_commit_checkpoint_hash=None,
+            evidence_id=None,
+            primary_transaction_ids=(),
+        )
+        for kind, player_id in required_primary_scoring_boundaries(
+            policies=policies, record=record, turn_order=state.turn_order
+        )
+        if kind is PrimaryScoringBoundaryKind.END_OF_BATTLE and (kind, player_id) not in existing
+    )
+    if waiting:
+        waiting_players = {row.scoring_player_id for row in waiting}
+        retained = tuple(
+            row
+            for row in state.primary_scoring_boundary_lifecycles
+            if not (
+                row.objective_control_record_id == record.record_id
+                and row.scoring_boundary_kind is PrimaryScoringBoundaryKind.END_OF_BATTLE
+                and row.scoring_player_id in waiting_players
+            )
+        )
+        state.replace_primary_scoring_boundary_lifecycles(_sorted_lifecycles((*retained, *waiting)))
+        validate_primary_scoring_boundary_lifecycles(state=state)
 
 
 def mark_pending_primary_scoring_boundaries(
@@ -420,6 +683,19 @@ def mark_pending_primary_scoring_boundaries(
         raise GameLifecycleError(
             "Primary scoring boundary remains unclosed after the lifecycle has advanced."
         )
+    deferred_rows = tuple(
+        row
+        for row in state.primary_scoring_boundary_lifecycles
+        if row.status
+        in {
+            PrimaryScoringBoundaryStatus.ACTION_DEFERRED,
+            PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED,
+        }
+    )
+    deferred_keys = {
+        (row.objective_control_record_id, row.scoring_boundary_kind, row.scoring_player_id)
+        for row in deferred_rows
+    }
     records_by_id = {record.record_id: record for record in state.objective_control_records}
     pending_rows = tuple(
         PrimaryScoringBoundaryLifecycle.pending(
@@ -430,12 +706,12 @@ def mark_pending_primary_scoring_boundaries(
             pending_decision_request_id=request_id,
         )
         for record_id, kind, player_id in sorted(
-            unresolved,
+            unresolved - deferred_keys,
             key=lambda item: (item[0], item[1].value, item[2]),
         )
     )
     state.replace_primary_scoring_boundary_lifecycles(
-        _sorted_lifecycles((*resolved_rows, *pending_rows))
+        _sorted_lifecycles((*resolved_rows, *deferred_rows, *pending_rows))
     )
     validate_primary_scoring_boundary_lifecycles(state=state)
 
@@ -497,7 +773,7 @@ def pending_primary_scoring_boundary_keys(
     return frozenset(
         (row.objective_control_record_id, row.scoring_boundary_kind, row.scoring_player_id)
         for row in state.primary_scoring_boundary_lifecycles
-        if row.status is PrimaryScoringBoundaryStatus.PENDING
+        if row.status is not PrimaryScoringBoundaryStatus.RESOLVED
     )
 
 
@@ -554,12 +830,23 @@ def validate_primary_scoring_boundary_lifecycles(
                 "Primary scoring boundary lifecycle is not required for the stored record."
             )
         evidence = evidence_by_key.get(key)
-        if row.status is PrimaryScoringBoundaryStatus.PENDING:
+        if row.status is not PrimaryScoringBoundaryStatus.RESOLVED:
             if evidence is not None:
                 raise GameLifecycleError(
                     "Pending Primary scoring boundary must not have committed evidence."
                 )
             _validate_pending_matches_current_battle(state=state, record=record)
+            if row.status is PrimaryScoringBoundaryStatus.ACTION_DEFERRED:
+                _validate_action_deferral(state=state, record=record, row=row)
+            if row.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED and not (
+                _has_committed_secondary_at_record(
+                    state=state, record=record, record_hash=row.objective_control_record_hash
+                )
+            ):
+                raise GameLifecycleError(
+                    "Deferred end-of-battle Primary scoring requires a committed "
+                    "Secondary at this checkpoint."
+                )
             if row.pending_window is not None:
                 pending_windows.add(row.pending_window)
             if row.pending_decision_request_id is not None:
@@ -635,14 +922,43 @@ def validate_pending_primary_scoring_boundary_restore_authority(
         raise GameLifecycleError(
             "Pending Primary scoring restore requires typed pending decision requests."
         )
+    battle_end_rows = tuple(
+        row
+        for row in state.primary_scoring_boundary_lifecycles
+        if row.status is PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED
+    )
+    if battle_end_rows:
+        from warhammer40k_core.engine.primary_scoring_commit_checkpoint import (
+            PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT,
+        )
+
+        _validate_pending_objective_control_events(
+            state=state,
+            event_records=event_records,
+            record_ids={row.objective_control_record_id for row in battle_end_rows},
+        )
+        waiting = {
+            (row.objective_control_record_id, row.scoring_player_id) for row in battle_end_rows
+        }
+        if any(
+            event.event_type == PRIMARY_SCORING_COMMIT_CHECKPOINT_EVENT
+            and isinstance(event.payload, dict)
+            and event.payload.get("scoring_boundary_kind")
+            == PrimaryScoringBoundaryKind.END_OF_BATTLE.value
+            and any(
+                event.payload.get("objective_control_record_id") == record_id
+                and event.payload.get("scoring_player_id") == player_id
+                for record_id, player_id in waiting
+            )
+            for event in event_records
+        ):
+            raise GameLifecycleError("Deferred end-of-battle Primary has already committed.")
     pending_rows = tuple(
         row
         for row in state.primary_scoring_boundary_lifecycles
         if row.status is PrimaryScoringBoundaryStatus.PENDING
     )
     if not pending_rows:
-        if pending_primary_scoring_boundary_keys(state=state):
-            raise GameLifecycleError("Pending Primary scoring boundary registry drifted.")
         return
     request_ids = {row.pending_decision_request_id for row in pending_rows}
     windows = {row.pending_window for row in pending_rows}
@@ -653,24 +969,37 @@ def validate_pending_primary_scoring_boundary_restore_authority(
     pending_request_id = next(iter(request_ids))
     if pending_request_id is None:
         raise GameLifecycleError("Pending Primary scoring restore requires a decision request.")
-    if not pending_decision_requests:
-        raise GameLifecycleError(
-            "Pending Primary scoring boundary has no corresponding queue authority."
-        )
-    queue_head = pending_decision_requests[0]
-    if queue_head.request_id != pending_request_id:
-        raise GameLifecycleError(
-            "Pending Primary scoring boundary request does not match the queue head."
-        )
     pending_window = next(iter(windows))
     if pending_window is None:
         raise GameLifecycleError("Pending Primary scoring restore requires a pending window.")
-    _validate_pending_window_decision_authority(
-        pending_window=pending_window,
-        queue_head=queue_head,
+    if pending_decision_requests:
+        queue_head = pending_decision_requests[0]
+        if queue_head.request_id != pending_request_id:
+            raise GameLifecycleError(
+                "Pending Primary scoring boundary request does not match the queue head."
+            )
+        _validate_pending_window_decision_authority(
+            pending_window=pending_window,
+            queue_head=queue_head,
+            event_records=event_records,
+        )
+    elif pending_window == PRIMARY_SCORING_PENDING_WINDOW_COHERENCY_CASUALTY:
+        # One native casualty may already be applied while the next is not enqueued.
+        _require_scoring_wait_receipt(state=state, waiting=pending_rows[0], events=event_records)
+    else:
+        raise GameLifecycleError(
+            "Pending Primary scoring boundary has no corresponding queue authority."
+        )
+    _validate_pending_objective_control_events(
+        state=state,
         event_records=event_records,
+        record_ids={row.objective_control_record_id for row in pending_rows},
     )
-    record_ids = {row.objective_control_record_id for row in pending_rows}
+
+
+def _validate_pending_objective_control_events(
+    *, state: GameState, event_records: tuple[EventRecord, ...], record_ids: set[str]
+) -> None:
     for record_id in record_ids:
         matches = tuple(
             event
@@ -824,6 +1153,97 @@ def _required_boundary_keys(
     }
 
 
+def _validate_action_deferral(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    row: PrimaryScoringBoundaryLifecycle,
+) -> None:
+    from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
+    from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+        mission_action_prior_uses_from_checkpoint,
+    )
+
+    if state.mission_setup is None:
+        raise GameLifecycleError("Action-deferred Primary scoring requires a mission.")
+    policy = mission_scoring_policies_from_setup(state.mission_setup).policy_for_player(
+        row.scoring_player_id
+    )
+    actions = primary_scoring_dependency_actions(state=state, policy=policy, record=record)
+    applicable_ids = {
+        action.action_id
+        for action in actions
+        if action.status is not MissionActionStatus.COMPLETED
+        or (
+            action.completed_battle_round == record.battle_round
+            and action.completed_phase == record.phase
+        )
+    }
+    started_ids = {
+        action.action_id for action in actions if action.status is MissionActionStatus.STARTED
+    }
+    authority = next(
+        (
+            value
+            for value in state.objective_control_record_authorities
+            if value.objective_control_record_id == record.record_id
+        ),
+        None,
+    )
+    checkpoint_action_ids: set[str] = (
+        set()
+        if authority is None
+        else {
+            entry.action_id
+            for entry in mission_action_prior_uses_from_checkpoint(authority.boundary_checkpoint)
+        }
+    )
+    pending_ids = set(row.pending_action_ids)
+    if not started_ids <= pending_ids or not pending_ids <= applicable_ids & checkpoint_action_ids:
+        raise GameLifecycleError(
+            "Action-deferred Primary scoring requires exact checkpoint Actions."
+        )
+    if not _has_committed_secondary_at_record(
+        state=state,
+        record=record,
+        record_hash=row.objective_control_record_hash,
+        action_ids=row.pending_action_ids,
+    ):
+        raise GameLifecycleError(
+            "Action-deferred Primary scoring requires a Secondary commit "
+            "bound to these pending Actions."
+        )
+
+
+def _has_committed_secondary_at_record(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    record_hash: str,
+    action_ids: tuple[str, ...] | None = None,
+) -> bool:
+    from warhammer40k_core.engine.secondary_scoring_state_evidence import (
+        SECONDARY_SCORING_STATE_EVIDENCE_ID_KEY,
+    )
+
+    evidence_ids = tuple(
+        evidence.evidence_id
+        for evidence in state.secondary_scoring_state_evidence_records
+        if evidence.objective_control_record_id == record.record_id
+        and evidence.objective_control_record_hash == record_hash
+        and evidence.active_player_id == record.active_player_id
+        and (action_ids is None or evidence.deferred_primary_action_ids == action_ids)
+    )
+    return any(
+        tx.source_kind
+        in {VictoryPointSourceKind.FIXED_SECONDARY, VictoryPointSourceKind.TACTICAL_SECONDARY}
+        and isinstance(tx.metadata, dict)
+        and tx.metadata.get(SECONDARY_SCORING_STATE_EVIDENCE_ID_KEY) in evidence_ids
+        for ledger in state.victory_point_ledgers
+        for tx in ledger.transactions
+    )
+
+
 def _validate_pending_matches_current_battle(
     *,
     state: GameState,
@@ -897,8 +1317,9 @@ def _content_payload(
     scoring_commit_checkpoint_hash: str | None,
     evidence_id: str | None,
     primary_transaction_ids: tuple[str, ...],
+    pending_action_ids: tuple[str, ...],
 ) -> dict[str, object]:
-    return {
+    content: dict[str, object] = {
         "schema_version": schema_version,
         "objective_control_record_id": objective_control_record_id,
         "objective_control_record_hash": objective_control_record_hash,
@@ -912,6 +1333,9 @@ def _content_payload(
         "evidence_id": evidence_id,
         "primary_transaction_ids": list(primary_transaction_ids),
     }
+    if pending_action_ids:
+        content["pending_action_ids"] = list(pending_action_ids)
+    return content
 
 
 def _payload_object(payload: object) -> dict[str, object]:
@@ -919,7 +1343,7 @@ def _payload_object(payload: object) -> dict[str, object]:
         raise GameLifecycleError("Primary scoring boundary lifecycle payload must be an object.")
     raw = cast(dict[str, object], payload)
     expected = tuple(PrimaryScoringBoundaryLifecyclePayload.__annotations__)
-    missing = [key for key in expected if key not in raw]
+    missing = [key for key in expected if key not in raw and key != "pending_action_ids"]
     if missing:
         raise GameLifecycleError(
             f"Primary scoring boundary lifecycle payload missing field: {missing[0]}."
@@ -944,6 +1368,10 @@ def _boundary_kind_from_token(value: object) -> PrimaryScoringBoundaryKind:
 def _status_from_token(value: object) -> PrimaryScoringBoundaryStatus:
     if value == PrimaryScoringBoundaryStatus.PENDING.value:
         return PrimaryScoringBoundaryStatus.PENDING
+    if value == PrimaryScoringBoundaryStatus.ACTION_DEFERRED.value:
+        return PrimaryScoringBoundaryStatus.ACTION_DEFERRED
+    if value == PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED.value:
+        return PrimaryScoringBoundaryStatus.BATTLE_END_DEFERRED
     if value == PrimaryScoringBoundaryStatus.RESOLVED.value:
         return PrimaryScoringBoundaryStatus.RESOLVED
     raise GameLifecycleError("Primary scoring boundary lifecycle status is invalid.")
@@ -975,9 +1403,12 @@ __all__ = (
     "PrimaryScoringBoundaryLifecycle",
     "PrimaryScoringBoundaryLifecyclePayload",
     "PrimaryScoringBoundaryStatus",
+    "defer_primary_scoring_boundary_for_actions",
     "mark_pending_primary_scoring_boundaries",
     "pending_primary_scoring_boundary_keys",
+    "require_primary_scoring_wait_consumed",
     "resolve_primary_scoring_boundary_lifecycle",
+    "retain_end_of_battle_primary_boundaries",
     "validate_pending_primary_scoring_boundary_restore_authority",
     "validate_primary_scoring_boundary_lifecycles",
 )

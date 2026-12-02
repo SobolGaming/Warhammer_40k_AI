@@ -1,11 +1,14 @@
 # CORE V2 external contract
 
-The current language-neutral bundle is Contract **48.0.0**. Start with
+The current language-neutral bundle is Contract **49.0.0**. Start with
 `openapi.yaml`, the canonical schemas and schema-validated examples. The
 [adapter decision contract](../docs/ADAPTER_DECISION_CONTRACT.md) defines current
 choice, projection, visibility and replay semantics. The
 [compatibility policy](compatibility-policy.md) preserves released baselines and
 all deployment-retention obligations.
+
+Contract 49 describes authenticated pending Primary scoring boundaries in exported
+replay artifacts. See [migration 48 to 49](migrations/48-to-49.md).
 
 Contract 47 requires the explicit legacy numerical identity in new config and
 saved state, rejects incompatible pose/path fields, and versions native

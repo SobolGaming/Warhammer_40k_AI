@@ -33,6 +33,11 @@ from warhammer40k_core.engine.primary_mission_state import (
     primary_mission_marker_id,
 )
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
+from warhammer40k_core.engine.turn_end_boundary import (
+    mission_action_participant_id,
+    require_mission_sequence_authority,
+    require_turn_end_mission_ready,
+)
 
 
 def pending_primary_mission_actions_at_turn_end(state: GameState) -> tuple[MissionActionState, ...]:
@@ -64,9 +69,18 @@ def resolve_primary_mission_actions_at_turn_end(
         completed_phase=completed_phase,
         turn_end_record=turn_end_record,
     )
+    pending = pending_primary_mission_actions_at_turn_end(state)
+    require_mission_sequence_authority(
+        state=state,
+        event_log=decisions.event_log,
+        record=turn_end_record,
+        participant_ids=tuple(
+            mission_action_participant_id(action.action_id, primary=True) for action in pending
+        ),
+    )
     return tuple(
         resolved
-        for action in pending_primary_mission_actions_at_turn_end(state)
+        for action in pending
         for resolved in resolve_primary_mission_action_at_turn_end(
             state=state,
             decisions=decisions,
@@ -86,6 +100,7 @@ def resolve_primary_mission_action_at_turn_end(
     completed_phase: BattlePhase,
     turn_end_record: ObjectiveControlRecord,
     runtime_modifier_registry: RuntimeModifierRegistry,
+    allow_selected: bool = False,
 ) -> tuple[MissionActionState, ...]:
     _validate_boundary(
         state=state,
@@ -100,6 +115,13 @@ def resolve_primary_mission_action_at_turn_end(
     )
     if len(pending) != 1:
         raise GameLifecycleError("Selected Primary Action is not pending at this boundary.")
+    require_mission_sequence_authority(
+        state=state,
+        event_log=decisions.event_log,
+        record=turn_end_record,
+        participant_ids=(mission_action_participant_id(action_id, primary=True),),
+        allow_selected=allow_selected,
+    )
     vanguard_checkpoint = (
         record_primary_mission_boundary_checkpoint(
             state=state,
@@ -301,6 +323,7 @@ def _validate_boundary(
         or turn_end_record.timing is not ObjectiveControlTiming.TURN_END
     ):
         raise GameLifecycleError("Primary Action turn-end objective record drifted.")
+    require_turn_end_mission_ready(state=state, event_log=decisions.event_log)
 
 
 def _active_player_id(state: GameState) -> str:

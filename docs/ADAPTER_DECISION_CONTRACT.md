@@ -1890,6 +1890,48 @@ and rules made ineligible by earlier resolution retain internal transition
 records. A batch's selected rule must finish its nested resolution decisions
 before the next rule can be chosen.
 
+Within the End of Turn mission tier, the engine retains two source-specific
+prerequisites for a player's Primary scoring checkpoint. Secure Asset supplies
+its completion condition. Maintain Control supplies Vital Link's Operation
+marker bonus, which scores separately from central objective control at the
+same checkpoint. The Action row's optional `prerequisite_for` identifies that retained
+scoring participant. When the Action resolves, the scoring participant becomes
+eligible in its normal tier alongside independent rules. The card text and
+Core 16.01, 07.02 and 01.03.02 support this ordering.
+
+A direct state-backed Secondary commit can leave this ordinary Primary boundary
+in `action_deferred`. The retained Objective Control checkpoint and the
+Secondary scoring evidence bind the exact pending Action IDs. The save remains
+valid after those Actions resolve while Primary awaits its normal commit.
+Reissuing the same Secondary award in either state returns the existing card.
+Direct Fight-to-Command advancement requires the pending Action to resolve
+before mutating the turn boundary.
+
+At the last player's final-turn checkpoint, a direct Secondary commit also
+retains every required end-of-battle Primary row in `battle_end_deferred`.
+These rows require the same current Objective Control checkpoint and a
+committed Secondary. A full save must also contain the matching Objective
+Control event. The rows remain available after ordinary Primary settles and
+can award points only when end-of-battle Primary commits.
+External Contract 49 exposes both deferred states in
+`replay-artifact-v39-primary-boundaries`. Only `action_deferred` carries
+`pending_action_ids`. Both states carry no decision or scoring commit fields.
+The replay loader authenticates the exact checkpoint, journal, and Action IDs.
+Direct final-turn Secondary scoring requires the queued boundary decision to
+be consumed. For coherency, the casualty receipt must also
+show the choice applied. The consumed final boundary then waits in
+`battle_end_deferred`, and ordinary Primary settles before final scoring.
+Native phase-end and turn-end non-mission rules must finish before mission
+Actions, scoring, or Fight advancement. A coherency receipt only settles its
+own removal. The current board may still require another choice before the
+native queue has offered it. Replay may retain this interval when the journal
+proves the last applied receipt at the same turn boundary. A native mission menu
+owns its exact Action, Primary, and Secondary candidates until each resolves
+through the recorded selection. Whole-boundary scoring and raw phase advancement
+wait for that menu to finish. Phase advancement uses the controller's journal
+throughout when the caller omits a separate journal argument. A direct scorer
+resuming a deferred checkpoint supplies the journal that owns that turn.
+
 The existing private Primary pending window `turn_end_faction_rule_required`
 also admits a native `resolve_sequencing_order` request while non-mission
 phase-end or turn-end rules await ordering. It retains the exact

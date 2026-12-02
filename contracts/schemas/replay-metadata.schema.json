@@ -22,7 +22,7 @@
       "items": {"$ref": "#/$defs/projection_checkpoint"},
       "type": "array"
     },
-    "schema_version": {"const": "replay-artifact-v38-numerical-identity", "type": "string"},
+    "schema_version": {"const": "replay-artifact-v39-primary-boundaries", "type": "string"},
     "source_identity": {"$ref": "#/$defs/source_identity"}
   },
   "required": [
@@ -393,8 +393,14 @@
           "type": "string"
         },
         "status": {
-          "enum": ["pending", "resolved"],
+          "enum": ["pending", "action_deferred", "battle_end_deferred", "resolved"],
           "type": "string"
+        },
+        "pending_action_ids": {
+          "items": {"minLength": 1, "type": "string"},
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
         },
         "pending_window": {"$ref": "#/$defs/nullable_identifier"},
         "pending_decision_request_id": {"$ref": "#/$defs/nullable_identifier"},
@@ -432,6 +438,35 @@
         "primary_transaction_ids",
         "lifecycle_id",
         "lifecycle_hash"
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "action_deferred"}}},
+          "then": {
+            "properties": {"scoring_boundary_kind": {"const": "ordinary"}},
+            "required": ["pending_action_ids"]
+          },
+          "else": {"not": {"required": ["pending_action_ids"]}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "battle_end_deferred"}}},
+          "then": {"properties": {"scoring_boundary_kind": {"const": "end_of_battle"}}}
+        },
+        {
+          "if": {
+            "properties": {"status": {"enum": ["action_deferred", "battle_end_deferred"]}}
+          },
+          "then": {
+            "properties": {
+              "pending_window": {"type": "null"},
+              "pending_decision_request_id": {"type": "null"},
+              "scoring_commit_checkpoint_id": {"type": "null"},
+              "scoring_commit_checkpoint_hash": {"type": "null"},
+              "evidence_id": {"type": "null"},
+              "primary_transaction_ids": {"maxItems": 0}
+            }
+          }
+        }
       ],
       "type": "object"
     },
