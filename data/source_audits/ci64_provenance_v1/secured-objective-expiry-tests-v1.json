@@ -5,10 +5,10 @@
   "tests": {
     "tests/rules/section14/test_secured.py": {
       "after": {
-        "blob_sha1": "16d023abcca4944e9581246e25fdb1c3968dd885",
-        "bytes": 19738,
+        "blob_sha1": "030c9fd0d2ea2b690b7d6343fb0560081ccee72e",
+        "bytes": 19810,
         "mode": "100644",
-        "sha256": "122b9e2c45dde45d8a6caa4d98eb6998cf405d693d684ace4f4fad6cde2eb548"
+        "sha256": "b78fbe08ee2dd5ad1ffa863268bed8984315b1efe3e33124716d374e10cea66e"
       },
       "before": {
         "blob_sha1": "a127d39945e38ee0f7a3b618acb5590bf69fb4b6",

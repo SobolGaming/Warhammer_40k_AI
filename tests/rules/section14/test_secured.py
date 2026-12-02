@@ -3,6 +3,7 @@
 import json
 from collections.abc import Callable
 from dataclasses import replace
+from typing import cast
 
 import pytest
 from tools.generate_berzerkers_development_catalog import (
@@ -19,6 +20,7 @@ from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.datasheet import (
     CatalogAbilitySourceKind,
     CatalogAbilitySupport,
+    CatalogJsonObject,
     DatasheetAbilityDescriptor,
 )
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
@@ -411,7 +413,7 @@ def _objective_ravaged_scene() -> tuple[Scene, GameLifecyclePayload]:
         support=CatalogAbilitySupport.GENERIC_RULE_IR,
         source_kind=CatalogAbilitySourceKind.DATASHEET,
         effect_description=text,
-        rule_ir_payload=rule.to_payload(),
+        rule_ir_payload=cast(CatalogJsonObject, rule.to_payload()),
     )
     definitions = Section02Definitions(
         replace(

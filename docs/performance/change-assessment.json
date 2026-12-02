@@ -222,11 +222,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json": {
-      "after_sha256": "4d80fea54b6c72fb34b10ece5dd1d966573e7811803771a503555f2d6dc76c0e",
+      "after_sha256": "b0a781da2681c5d8222915be3f157d186a752696bd4b293b0bfd85f8765170b2",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4d80fea54b6c72fb34b10ece5dd1d966573e7811803771a503555f2d6dc76c0e",
+          "after": "b0a781da2681c5d8222915be3f157d186a752696bd4b293b0bfd85f8765170b2",
           "before": null
         }
       }
@@ -282,11 +282,11 @@
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "371f07c248b7102c303accda8bfc41c84173cecbfaee35bd501ef5c005921b94",
+      "after_sha256": "6df52db96310c0b90411efef8a8ae9a850fa54392f9b37993b745d2a8be98eea",
       "before_sha256": "030ddebcbde49d034faad05ce29749b3826c29ab235d86f8de63cc96b6410234",
       "owners": {
         "@module": {
-          "after": "143985d23c4fe1d31775a284cbe9fe077b261cac8ed8a99a6ffb8af9d7c30b22",
+          "after": "1813e76f3c7567a104d31e4e07624c423cd20cc9301fd823674235c5cc5aa00c",
           "before": "df7a1b472e7784971d1b4d0a8f8cb522d79a9cac768462d62a1dd26c122c1eac"
         },
         "_check_retained_source_preimage": {
@@ -486,11 +486,11 @@
       }
     },
     "tests/rules/section14/test_secured.py": {
-      "after_sha256": "122b9e2c45dde45d8a6caa4d98eb6998cf405d693d684ace4f4fad6cde2eb548",
+      "after_sha256": "b78fbe08ee2dd5ad1ffa863268bed8984315b1efe3e33124716d374e10cea66e",
       "before_sha256": "d13c1ce41dab8dd43212a29054365d49f496d8ab92ec1614495233cb9ff95d6c",
       "owners": {
         "@module": {
-          "after": "8b2f66c351d32b26ea7b56569138bae5203d6f19da767e231f6d0792954b912e",
+          "after": "faf0f65e62e29a49ed3a714639d6800cce142e40edeb73ab8e63a577dab5f20b",
           "before": "9f0f35c774889a0a2fe57d2b9d8708b45f7ba92442c75a74b8bb684c0ffd50fe"
         },
         "_advance_ravaged_scene": {
@@ -498,7 +498,7 @@
           "before": null
         },
         "_objective_ravaged_scene": {
-          "after": "da2221a1ed6de780397e8f4df46ec757a939b581e56aeb6e4446fd1eff632e39",
+          "after": "af112efc63bebe2a0694a75cbdfdf702f676505e879339cce35fb67a6a22e649",
           "before": null
         },
         "_restored_sticky_inventory": {
