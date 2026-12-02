@@ -1,536 +1,787 @@
 {
-  "base": "397b919752a5c78b20fb20b47dcaf8c4042ff03d",
+  "base": "26ff6991e64a778ddf18a537c0f1aa0a055e1939",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "e5aba303b65a6c229c7f7dd3df575732adaa042b338baadc5e77be1ea7f70e4a",
-      "before_sha256": "9bb9e747869d774d1cac4a886776512a35670f52cf96f252e772129a4629538c",
+      "after_sha256": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527",
+      "before_sha256": "e5aba303b65a6c229c7f7dd3df575732adaa042b338baadc5e77be1ea7f70e4a",
       "owners": {
         "@document": {
-          "after": "e5aba303b65a6c229c7f7dd3df575732adaa042b338baadc5e77be1ea7f70e4a",
-          "before": "9bb9e747869d774d1cac4a886776512a35670f52cf96f252e772129a4629538c"
+          "after": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527",
+          "before": "e5aba303b65a6c229c7f7dd3df575732adaa042b338baadc5e77be1ea7f70e4a"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "0ac531b804de13b33249267addd8c467ea901b59bd9f7fbf4344b469c9a2b88b",
-      "before_sha256": "6ad31ab4a6c3c1370a4920b6531bfadfc74bc25136ce150b855d38f3866444d1",
+      "after_sha256": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c",
+      "before_sha256": "0ac531b804de13b33249267addd8c467ea901b59bd9f7fbf4344b469c9a2b88b",
       "owners": {
         "@document": {
-          "after": "0ac531b804de13b33249267addd8c467ea901b59bd9f7fbf4344b469c9a2b88b",
-          "before": "6ad31ab4a6c3c1370a4920b6531bfadfc74bc25136ce150b855d38f3866444d1"
+          "after": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c",
+          "before": "0ac531b804de13b33249267addd8c467ea901b59bd9f7fbf4344b469c9a2b88b"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "9d58b3c7ad39d90ca759adb5b27377a65ed688366db4e648c5aea3d2da721330",
-      "before_sha256": "1d593118f6414a51f04cfa10e0639525ba25a2ce7ef0c6739a6d3ee1c9ae5628",
+      "after_sha256": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a",
+      "before_sha256": "9d58b3c7ad39d90ca759adb5b27377a65ed688366db4e648c5aea3d2da721330",
       "owners": {
         "@document": {
-          "after": "9d58b3c7ad39d90ca759adb5b27377a65ed688366db4e648c5aea3d2da721330",
-          "before": "1d593118f6414a51f04cfa10e0639525ba25a2ce7ef0c6739a6d3ee1c9ae5628"
+          "after": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a",
+          "before": "9d58b3c7ad39d90ca759adb5b27377a65ed688366db4e648c5aea3d2da721330"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "e09af1e50bc62ba096fc298385e5bafb385a84cfd6245229444958c09eec321f",
-      "before_sha256": "d0cb8360cfeb9cb39b7bb8d8fa906267136f82032e707f51abdaa4ca4c128e4b",
+      "after_sha256": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5",
+      "before_sha256": "e09af1e50bc62ba096fc298385e5bafb385a84cfd6245229444958c09eec321f",
       "owners": {
         "@document": {
-          "after": "e09af1e50bc62ba096fc298385e5bafb385a84cfd6245229444958c09eec321f",
-          "before": "d0cb8360cfeb9cb39b7bb8d8fa906267136f82032e707f51abdaa4ca4c128e4b"
+          "after": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5",
+          "before": "e09af1e50bc62ba096fc298385e5bafb385a84cfd6245229444958c09eec321f"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "8e02b61e76a8e8204d8336636c4c7828eae980836b06d0df08626089707d2d54",
-      "before_sha256": "79f12ba46d64ab9f848a69dc13c4c7c8d902214f4b11c021c7d5f1450e07d2f1",
+      "after_sha256": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843",
+      "before_sha256": "8e02b61e76a8e8204d8336636c4c7828eae980836b06d0df08626089707d2d54",
       "owners": {
         "@document": {
-          "after": "8e02b61e76a8e8204d8336636c4c7828eae980836b06d0df08626089707d2d54",
-          "before": "79f12ba46d64ab9f848a69dc13c4c7c8d902214f4b11c021c7d5f1450e07d2f1"
+          "after": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843",
+          "before": "8e02b61e76a8e8204d8336636c4c7828eae980836b06d0df08626089707d2d54"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
-      "before_sha256": "69594e01863022363fc4db1c3a6d10ee67beec6585415f0730055eedb9cf749d",
+      "after_sha256": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4",
+      "before_sha256": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
       "owners": {
         "@document": {
-          "after": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
-          "before": "69594e01863022363fc4db1c3a6d10ee67beec6585415f0730055eedb9cf749d"
+          "after": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4",
+          "before": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "d6c714cf46938f2d98bf68f10d6f0d9a0b0023c9f747bd6351949c97672e7000",
-      "before_sha256": "e94e58cc59c7a2814d3e0a0f82caf7280454ab449f7bfb83c4d294b884297ba7",
+      "after_sha256": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d",
+      "before_sha256": "d6c714cf46938f2d98bf68f10d6f0d9a0b0023c9f747bd6351949c97672e7000",
       "owners": {
         "@document": {
-          "after": "d6c714cf46938f2d98bf68f10d6f0d9a0b0023c9f747bd6351949c97672e7000",
-          "before": "e94e58cc59c7a2814d3e0a0f82caf7280454ab449f7bfb83c4d294b884297ba7"
+          "after": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d",
+          "before": "d6c714cf46938f2d98bf68f10d6f0d9a0b0023c9f747bd6351949c97672e7000"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "740b6ee7bb644bdf29c0d749a501da9900005e98a4e3092a0b6ea46302bf532e",
-      "before_sha256": "69015e9b97b790311af47508e9dcb13de195817f1575c6b8fd642a7b6ec2372b",
+      "after_sha256": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73",
+      "before_sha256": "740b6ee7bb644bdf29c0d749a501da9900005e98a4e3092a0b6ea46302bf532e",
       "owners": {
         "@document": {
-          "after": "740b6ee7bb644bdf29c0d749a501da9900005e98a4e3092a0b6ea46302bf532e",
-          "before": "69015e9b97b790311af47508e9dcb13de195817f1575c6b8fd642a7b6ec2372b"
+          "after": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73",
+          "before": "740b6ee7bb644bdf29c0d749a501da9900005e98a4e3092a0b6ea46302bf532e"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "57a7f4d529f508359359774834e2ac4bc75bd4c561649f4904bdc5bc16fdebad",
-      "before_sha256": "0707a626e2743bc60f1c87a029e215068454b79cdb66d6ce620068b87fe72229",
+      "after_sha256": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a",
+      "before_sha256": "57a7f4d529f508359359774834e2ac4bc75bd4c561649f4904bdc5bc16fdebad",
       "owners": {
         "@document": {
-          "after": "57a7f4d529f508359359774834e2ac4bc75bd4c561649f4904bdc5bc16fdebad",
-          "before": "0707a626e2743bc60f1c87a029e215068454b79cdb66d6ce620068b87fe72229"
+          "after": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a",
+          "before": "57a7f4d529f508359359774834e2ac4bc75bd4c561649f4904bdc5bc16fdebad"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "c776a1e15f2810298414869e104444be691c7ea12d0f23166c6efcc6f90596de",
-      "before_sha256": "d088612261d93679bfed6e45291b71cd07701765cbf5f1e7f33705376a00acd6",
+      "after_sha256": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971",
+      "before_sha256": "c776a1e15f2810298414869e104444be691c7ea12d0f23166c6efcc6f90596de",
       "owners": {
         "@document": {
-          "after": "c776a1e15f2810298414869e104444be691c7ea12d0f23166c6efcc6f90596de",
-          "before": "d088612261d93679bfed6e45291b71cd07701765cbf5f1e7f33705376a00acd6"
+          "after": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971",
+          "before": "c776a1e15f2810298414869e104444be691c7ea12d0f23166c6efcc6f90596de"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "dfa674261322f957230216b222c19f55b6a14a02a54a6fc44f17d1b14d134922",
-      "before_sha256": "52f0626faa3332035682f00c25fe9eb0064a12b704795a235b3bc1a372879cfc",
+      "after_sha256": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c",
+      "before_sha256": "dfa674261322f957230216b222c19f55b6a14a02a54a6fc44f17d1b14d134922",
       "owners": {
         "@document": {
-          "after": "dfa674261322f957230216b222c19f55b6a14a02a54a6fc44f17d1b14d134922",
-          "before": "52f0626faa3332035682f00c25fe9eb0064a12b704795a235b3bc1a372879cfc"
+          "after": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c",
+          "before": "dfa674261322f957230216b222c19f55b6a14a02a54a6fc44f17d1b14d134922"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "9a8fd35a40da5849306afae14d0e3622660ee0be68b1d4f040d2ff61ba504586",
-      "before_sha256": "cb2aa0e86fc1228de9231ce581dd81d92927c36a275f833da28e3bb25659b3e7",
+      "after_sha256": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720",
+      "before_sha256": "9a8fd35a40da5849306afae14d0e3622660ee0be68b1d4f040d2ff61ba504586",
       "owners": {
         "@document": {
-          "after": "9a8fd35a40da5849306afae14d0e3622660ee0be68b1d4f040d2ff61ba504586",
-          "before": "cb2aa0e86fc1228de9231ce581dd81d92927c36a275f833da28e3bb25659b3e7"
+          "after": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720",
+          "before": "9a8fd35a40da5849306afae14d0e3622660ee0be68b1d4f040d2ff61ba504586"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "1206068df559bcdc2b3966b1540e74fa313a73e7885c9aecf9f6e364b0c51b73",
-      "before_sha256": "2c8023791f223fc575412dbe8f6920bff35f71f8318f239a67b1516e63186d1f",
+      "after_sha256": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854",
+      "before_sha256": "1206068df559bcdc2b3966b1540e74fa313a73e7885c9aecf9f6e364b0c51b73",
       "owners": {
         "@document": {
-          "after": "1206068df559bcdc2b3966b1540e74fa313a73e7885c9aecf9f6e364b0c51b73",
-          "before": "2c8023791f223fc575412dbe8f6920bff35f71f8318f239a67b1516e63186d1f"
+          "after": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854",
+          "before": "1206068df559bcdc2b3966b1540e74fa313a73e7885c9aecf9f6e364b0c51b73"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5",
-      "before_sha256": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c",
+      "after_sha256": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed",
+      "before_sha256": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5",
       "owners": {
         "@document": {
-          "after": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5",
-          "before": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c"
+          "after": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed",
+          "before": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c",
-      "before_sha256": "323635df54f8581d01073e4e93c00696d32b4a8ba251e1f1e3c43977a1ab9ead",
+      "after_sha256": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81",
+      "before_sha256": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c",
       "owners": {
         "@document": {
-          "after": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c",
-          "before": "323635df54f8581d01073e4e93c00696d32b4a8ba251e1f1e3c43977a1ab9ead"
+          "after": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81",
+          "before": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86",
-      "before_sha256": "28dfbbf611e0097a842afcacb7ecb6c00273b93472e0d027c2fcf8c8b32cadf0",
+      "after_sha256": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9",
+      "before_sha256": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86",
       "owners": {
         "@document": {
-          "after": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86",
-          "before": "28dfbbf611e0097a842afcacb7ecb6c00273b93472e0d027c2fcf8c8b32cadf0"
+          "after": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9",
+          "before": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2",
-      "before_sha256": "a266836487dc18b0cebc7e28e37871c365afa81789bf4245c143ed85aeda5ba8",
+      "after_sha256": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17",
+      "before_sha256": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2",
       "owners": {
         "@document": {
-          "after": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2",
-          "before": "a266836487dc18b0cebc7e28e37871c365afa81789bf4245c143ed85aeda5ba8"
+          "after": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17",
+          "before": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c",
-      "before_sha256": "49a5f766c94cb5ec49525a63f30d3c866f5dd4c386a60fb28d51adea885652ed",
+      "after_sha256": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc",
+      "before_sha256": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c",
       "owners": {
         "@document": {
-          "after": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c",
-          "before": "49a5f766c94cb5ec49525a63f30d3c866f5dd4c386a60fb28d51adea885652ed"
+          "after": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc",
+          "before": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c",
-      "before_sha256": "d1b82a278f9c3115f38a6d393eb417b0ac1e4a2ab302e0ed715ef8d7d349f613",
+      "after_sha256": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77",
+      "before_sha256": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c",
       "owners": {
         "@document": {
-          "after": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c",
-          "before": "d1b82a278f9c3115f38a6d393eb417b0ac1e4a2ab302e0ed715ef8d7d349f613"
+          "after": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77",
+          "before": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa",
-      "before_sha256": "e228788e84932582bd76ea677a6c5e5de14713d9daaa05c50f1f7b13082064dd",
+      "after_sha256": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63",
+      "before_sha256": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa",
       "owners": {
         "@document": {
-          "after": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa",
-          "before": "e228788e84932582bd76ea677a6c5e5de14713d9daaa05c50f1f7b13082064dd"
+          "after": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63",
+          "before": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786",
-      "before_sha256": "3ce62a0c4ef9955b24838a2e3b2cead122886c28b3d5d01295b047a561f1273b",
+      "after_sha256": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f",
+      "before_sha256": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786",
       "owners": {
         "@document": {
-          "after": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786",
-          "before": "3ce62a0c4ef9955b24838a2e3b2cead122886c28b3d5d01295b047a561f1273b"
+          "after": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f",
+          "before": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json": {
-      "after_sha256": "85c213408c53a81d2b07260df423c2667dca1b4dc33e79caff52410e12887991",
+    "data/source_audits/berzerkers_v995/blood-offering.json": {
+      "after_sha256": "8dea2497f4213f45fd01b9ecd6676f3d7cc22688624178ba0158dce978c7a0e6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "85c213408c53a81d2b07260df423c2667dca1b4dc33e79caff52410e12887991",
+          "after": "8dea2497f4213f45fd01b9ecd6676f3d7cc22688624178ba0158dce978c7a0e6",
           "before": null
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json": {
-      "after_sha256": "5d8f10f8cd0cf05853d0879a06165841993d21a308112b06893e37d141fd7cfb",
+    "data/source_audits/ci64_provenance_v1/blood-offering-v1.json": {
+      "after_sha256": "48e23cc1d5f72c0cc63d6800002e9c193614929ec03df6a877a8a8a49906d4af",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5d8f10f8cd0cf05853d0879a06165841993d21a308112b06893e37d141fd7cfb",
+          "after": "48e23cc1d5f72c0cc63d6800002e9c193614929ec03df6a877a8a8a49906d4af",
           "before": null
         }
       }
     },
-    "docs/performance/current/secured-objective-fight.json": {
-      "after_sha256": "57b50b56b40b9f363aa436a3f87b266a1fdba83919674692c0b43bf6641e326c",
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "after_sha256": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff",
+      "before_sha256": "da1d871023815342d0189e5c5ee07b319ccbdc6dba7acb58a4e9a2d6631b5a1b",
+      "owners": {
+        "@document": {
+          "after": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff",
+          "before": "da1d871023815342d0189e5c5ee07b319ccbdc6dba7acb58a4e9a2d6631b5a1b"
+        }
+      }
+    },
+    "docs/factions/audit/berzerkers-v995.md": {
+      "after_sha256": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4",
+      "before_sha256": "2b170fea235c6a193bafef84481b3ff21ecc739fd10d7b18313914176f4601ae",
+      "owners": {
+        "@document": {
+          "after": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4",
+          "before": "2b170fea235c6a193bafef84481b3ff21ecc739fd10d7b18313914176f4601ae"
+        }
+      }
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "after_sha256": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a",
+      "before_sha256": "7eade72434a32f203d4817091789b23bc09b0936ec814d0f3c3e89d7c6138aca",
+      "owners": {
+        "@document": {
+          "after": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a",
+          "before": "7eade72434a32f203d4817091789b23bc09b0936ec814d0f3c3e89d7c6138aca"
+        }
+      }
+    },
+    "docs/factions/world-eaters.md": {
+      "after_sha256": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772",
+      "before_sha256": "280652c4750687373b1c31aad776877d3cf3dba673bc608a7c3678f3afe169ff",
+      "owners": {
+        "@document": {
+          "after": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772",
+          "before": "280652c4750687373b1c31aad776877d3cf3dba673bc608a7c3678f3afe169ff"
+        }
+      }
+    },
+    "docs/performance/current/blood-offering-external-contract-source-reuse.json": {
+      "after_sha256": "bc9b31e0c093a7a0d47f11a8eff16be1cc3171ef4ec7c8b369fe4ea76395aa96",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "57b50b56b40b9f363aa436a3f87b266a1fdba83919674692c0b43bf6641e326c",
+          "after": "bc9b31e0c093a7a0d47f11a8eff16be1cc3171ef4ec7c8b369fe4ea76395aa96",
           "before": null
         }
       }
     },
-    "docs/performance/current/secured-objective-objective-control.json": {
-      "after_sha256": "d40952f8ca5242bcbd608f69e53d17af3448a633d03545fb472ecb4867d42119",
+    "docs/performance/current/blood-offering-fight.json": {
+      "after_sha256": "21ca5dd7f00496a3dac42e884ee6cf76154de5d577a0a0ea5d5731d2c900dd4d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "d40952f8ca5242bcbd608f69e53d17af3448a633d03545fb472ecb4867d42119",
+          "after": "21ca5dd7f00496a3dac42e884ee6cf76154de5d577a0a0ea5d5731d2c900dd4d",
           "before": null
         }
       }
     },
-    "docs/performance/current/secured-objective-reconstruction.json": {
-      "after_sha256": "0703dcc4c7179ec820bea6713a8255728e0117ea4e5833ee3b3579a6df3b050a",
+    "docs/performance/current/blood-offering-movement.json": {
+      "after_sha256": "8ad86c7d4d041a3f121bd6b8941e2bdf41d1c3d8f5e5532d6be39c5ff2bc7dfb",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0703dcc4c7179ec820bea6713a8255728e0117ea4e5833ee3b3579a6df3b050a",
+          "after": "8ad86c7d4d041a3f121bd6b8941e2bdf41d1c3d8f5e5532d6be39c5ff2bc7dfb",
           "before": null
         }
       }
     },
-    "docs/performance/current/secured-objective-shock-reconstruction.json": {
-      "after_sha256": "d3df8cb61717d076c2571c9302e3118243e988fdebaa0fb9fe5917b57d1e2879",
+    "docs/performance/current/blood-offering-objective-control.json": {
+      "after_sha256": "19e16864f3ff2afd985875bec989c8eaf307f0f0380ae44a60a786aeb3919930",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "d3df8cb61717d076c2571c9302e3118243e988fdebaa0fb9fe5917b57d1e2879",
+          "after": "19e16864f3ff2afd985875bec989c8eaf307f0f0380ae44a60a786aeb3919930",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/blood-offering-reconstruction.json": {
+      "after_sha256": "ba200c84310b803378f81de18ce7f2ba3a940fe6fd2154be207463abd7a53416",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "ba200c84310b803378f81de18ce7f2ba3a940fe6fd2154be207463abd7a53416",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/blood-offering-shock-reconstruction.json": {
+      "after_sha256": "1fab91bcf187ffd8f15b4c17f0b05ceb5634e6ed144fa41fccda68b22b6802ae",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "1fab91bcf187ffd8f15b4c17f0b05ceb5634e6ed144fa41fccda68b22b6802ae",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/blood-offering-visibility.json": {
+      "after_sha256": "2cfef57a362ace34d50828638a6ed21c9193571091dcff6974c462b95f049823",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "2cfef57a362ace34d50828638a6ed21c9193571091dcff6974c462b95f049823",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/policy-v3/blood-offering-input-roles-v4.json": {
+      "after_sha256": "a4533522d8d4f66c4863f024a1d51f7653e7bc8b42f095c1478ef0ca1fed07b9",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a4533522d8d4f66c4863f024a1d51f7653e7bc8b42f095c1478ef0ca1fed07b9",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "eb402c2d503078f052e768d3ec129b3538655540de97ca58750910e3d0b656ef",
-      "before_sha256": "8a077fc9667c99ca2efbdb8735bd4a39c11257d4df2a636ee437bc4f0a46a529",
+      "after_sha256": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8",
+      "before_sha256": "eb402c2d503078f052e768d3ec129b3538655540de97ca58750910e3d0b656ef",
       "owners": {
         "@document": {
-          "after": "eb402c2d503078f052e768d3ec129b3538655540de97ca58750910e3d0b656ef",
-          "before": "8a077fc9667c99ca2efbdb8735bd4a39c11257d4df2a636ee437bc4f0a46a529"
+          "after": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8",
+          "before": "eb402c2d503078f052e768d3ec129b3538655540de97ca58750910e3d0b656ef"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "f42414ceb1b6e0aa4f46942345bc2e78ff620da7bc70df073a9c33e6061971fa",
-      "before_sha256": "030ddebcbde49d034faad05ce29749b3826c29ab235d86f8de63cc96b6410234",
+      "after_sha256": "21ef23344780ec231950187119afebd1f3a6b748556478473fbcc5cea7c0a90f",
+      "before_sha256": "f42414ceb1b6e0aa4f46942345bc2e78ff620da7bc70df073a9c33e6061971fa",
       "owners": {
-        "@module": {
-          "after": "8f284322c53d81a62ad32beb60d3a99d806c209436458c94038d7b9435b44bb0",
-          "before": "df7a1b472e7784971d1b4d0a8f8cb522d79a9cac768462d62a1dd26c122c1eac"
-        },
         "_check_retained_source_preimage": {
-          "after": "73e023ed0db924e4ae60fff406fc12551c0eb39f67a7ffe62a46810d583c5ad9",
-          "before": "afc0ebea709543c3b852c10fd9598c7eba7d6e3c9cc367c0a9796ef193431805"
-        },
-        "_secured_objective_expiry_test_successor": {
-          "after": "814774dd3dc4eb4b4588011ea195a954779718444dd34eea5aacb3534f156069",
-          "before": null
-        },
-        "exact_movement_test_transition": {
-          "after": "1569fd246d5a2168d678a421dbbc8a8d12d5b495e0fab339393e221cebae210a",
-          "before": "13d2ad33ea4be942b4aad3fb1657a836bb16f197bc9eabd46671e45e8cdfcf05"
+          "after": "b2f27e10f442965ac39d05ad209ef13d7278faf9a16933a730d6d1e8cd75e9da",
+          "before": "73e023ed0db924e4ae60fff406fc12551c0eb39f67a7ffe62a46810d583c5ad9"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "48cf120437c2d4f9acb69444e9eba7e47b1be524d9eadebae7dbb72f54bb6b41",
-      "before_sha256": "c9e5b5193b53f8f935969660cef2191720fa31ad21f7e02611c264e3b6d34548",
+      "after_sha256": "7817002ff1cf94180dd662db8a510d8b8afb021734fe4a9f9a7c1659bd3cc332",
+      "before_sha256": "48cf120437c2d4f9acb69444e9eba7e47b1be524d9eadebae7dbb72f54bb6b41",
       "owners": {
         "fortification_test_addition": {
-          "after": "064c59decd3d79453618942420e6a90d45026538bcb9dcfc92199bb643ab29fc",
-          "before": "04eaa4ff5e1b9cd0af4b8a51ba75ccae3cf19e4d57913f007b5ad8347e2efd70"
+          "after": "86bf2b189a617c4f4dc6606c2af4a12fe9972c895f0a76538f1decb48cd4e747",
+          "before": "064c59decd3d79453618942420e6a90d45026538bcb9dcfc92199bb643ab29fc"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "fc746e8b3bb0e2cdcde0c14e181e22a585e643918c061d5e836f8fd21b51c6eb",
-      "before_sha256": "ba19fef4f86b20d13d22d90f580099083146cacc14bc93592ada99de8eb93f9b",
+      "after_sha256": "65c39d584ecd45790bdf47a12936d90c76260bbe380b0e01388d8834b2125c81",
+      "before_sha256": "fc746e8b3bb0e2cdcde0c14e181e22a585e643918c061d5e836f8fd21b51c6eb",
       "owners": {
         "@module": {
-          "after": "8a737aaeab20b674ecfa44af2c7c45c1d1f2d97a4dc116e6777dedebedead5f0",
-          "before": "9b73cd7b33fcfcc1d84bfd74d66221a9a1492e805e438535eb7af8a69148a46e"
+          "after": "b5f0b72d546540ee6624dde5dad937433cf86452744577783977d83675e5d639",
+          "before": "8a737aaeab20b674ecfa44af2c7c45c1d1f2d97a4dc116e6777dedebedead5f0"
         },
-        "_validate_berzerker_glaive_admission": {
-          "after": "3562e834a527a618827404a5f138de2001059a8effa803e104258b9af370e8eb",
-          "before": "d1b1c7409fcefe4ffb25a6dd576a8394af3b355ec84598851780072af20e1fc7"
+        "_load_admission": {
+          "after": "cb70e55ae31006f80812af7928456073db623ce584f80a0fa0083b609ed886cd",
+          "before": "445167f6d362554a2afe49ea665b1bd5e4f433167b9301df6b8482c0b7a3bba8"
         },
-        "_validate_secured_objective_expiry_runtime": {
-          "after": "a982d7016abc24e9a553418d05b9c162b56e46647e6c03a5e1812babec804500",
+        "_validate_blood_offering_admission": {
+          "after": "917d18b69bb1ae015bd8749529b374cc619344db23bdc2b63414fe3ea41b8fe1",
           "before": null
         },
-        "secured_objective_expiry_runtime_admission": {
-          "after": "0f78c51ee874622d362354e0bee22dab26d77f61709cab0d3df26401f81e523d",
+        "_validate_secured_objective_expiry_runtime": {
+          "after": "3404b9b33626ba89e8c8491fd8b448fe00684c1e0523d6f98410a77f318742ff",
+          "before": "a982d7016abc24e9a553418d05b9c162b56e46647e6c03a5e1812babec804500"
+        },
+        "_validate_world_eaters_fight_admission": {
+          "after": "ffc98b8f7a1536b8b0c535010ffceccb8fd88f3a0e56ad6e8f40451600dcfe17",
+          "before": "4809c066568871babdc0129253baf63def4ad72865e7a7904728feb48ec65d87"
+        },
+        "blood_offering_admission": {
+          "after": "7a3e8f0aee1fe86c06f8964ebf809488015e290326ec9901aea08e572f8bf29f",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44",
-      "before_sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da",
+      "after_sha256": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee",
+      "before_sha256": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44",
       "owners": {
         "@document": {
-          "after": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44",
-          "before": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da"
+          "after": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee",
+          "before": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
-      "after_sha256": "893fd6d270d55aacb9bd2d6938fb980d1a1ae5d51656ebfe7d9c024adf59380f",
-      "before_sha256": "66cd120be9a8df1daee1f2d1006964d32d2b44622e602d9b1bb4f47390aeb2f7",
-      "owners": {
-        "_objective_controlled_by_player": {
-          "after": "79591f1193cc2981126ce2ca4909c0cbd338ac087f17f1f079b8978109840ba0",
-          "before": "3dae9534c6b79a85aae680f4c5f03c38777a3f86ef8acfda530a0f35c9747932"
-        },
-        "shadow_regions_for_player": {
-          "after": "3d3d71a5c9830b63726cfba4dba84d6a6d5432065a41a59e5fce326df031b398",
-          "before": "cc8a64f020cfc97f36af3d77bcaa0491abe7a0ee7f313e5cbcdbcd63e6a0a576"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/objective_control.py": {
-      "after_sha256": "087fde0861c21d50a16ad1941c51113047e0048b7f7046788f1844532c9ceb28",
-      "before_sha256": "9453456a5104692b10eb33387734828f57fae35171a95836b50cbeaf4b8ca4a6",
-      "owners": {
-        "_validate_result_status": {
-          "after": "db97a36d8405336ca9161f4d9ce9f1d20776631f45f823ea5f9f9520ad6896c3",
-          "before": "51d2a0eb89493db94fd9c7bca070d8b361841c0577485c873c82516edb66b9ae"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/objective_control_boundary_history_integrity.py": {
-      "after_sha256": "306726403a83c59d47e5a11dd0c08273be0a464ee4daa59394eaf09611cffea2",
-      "before_sha256": "d3fecb756341ef818094c40622b1f51aa41b564ce9866722f5d1b068d3a2378c",
+    "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py": {
+      "after_sha256": "a2e8f767d6e697b98c32eba8993e8d93512e20bdd50a9e3857b3664c60299322",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "937bd8d81f305e52936db7cc3523ae6c880cdd61586bded717aa1c1483be92c2",
-          "before": "8cc8cca28070651548b38f2a3ddfbd4c3c48d6d80f7f193f91796b81686fc560"
-        },
-        "require_phase_end_registration_window": {
-          "after": "5798b74269ba7f0ab2e9083bb82b9bc2db52ff8d0673711e6b98c942ff5a5221",
+          "after": "2bcb053e18f21b8aa129556cd8458bce21ca01b9b05f19f665fec9f8490d5aa3",
           "before": null
+        },
+        "DestroyedUnitObjectiveEvidence": {
+          "after": "5f7f6d604fd33264394a9e3ae3afa711583545d4d08ed7c2412673e09680864f",
+          "before": null
+        },
+        "DestroyedUnitObjectiveEvidence.to_context_payload": {
+          "after": "a63e85bf75e360c24e78d6594dc317c095cec65f4982476e3f7be973127e16e7",
+          "before": null
+        },
+        "_previous_phase_context": {
+          "after": "bc6f54d99deb1d1b29dcc4f0a7b67fbbf93e961975659fbf49a8b329176d883b",
+          "before": null
+        },
+        "_previous_phase_end_record": {
+          "after": "fbf67b7bb1fdd155fc93f8b950a961184b2942488f750d32dff804409009377e",
+          "before": null
+        },
+        "_single_source_index": {
+          "after": "49d56b0d29434c105b256981df060014b0f518028c6e51e0a802d81956fc6a89",
+          "before": null
+        },
+        "destroyed_unit_objective_evidence": {
+          "after": "44b134fc6f4a789f762e996fbea479a924810d0396f0b5fabe47e47c3db247b9",
+          "before": null
+        },
+        "validate_historical_destroyed_unit_objective_choice": {
+          "after": "581cf95e8b39a18be0194ded65641214f7eaa6c2a74f27755ac107967604b4cd",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/bundle.py": {
+      "after_sha256": "fa7af97594cc346f22094dfdef62134f96fe825df5419b816f8b6bebd90403c3",
+      "before_sha256": "92303f1ae005fe082eb9252ce688775f39a57183e57af794a960e7de93181a48",
+      "owners": {
+        "RuntimeContentBundle.from_contributions": {
+          "after": "800747be0bd0216f1b4c32b151c698ecfb6de7aaf8a240056e63811d7b828cdf",
+          "before": "a4741ff8ab135a1e3376b62d6d3fca764cd4d9e3bc40a60b2dfa4c3933d93e02"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py": {
+      "after_sha256": "a6007b151f52a3bb4cff663f5aeaa4e6971a31e7de194c31587c3174a3629b46",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "24a217f7e01d796b10ddbb801bfc53d56cf39761c906c9d797346fa08089af7e",
+          "before": null
+        },
+        "blood_offering_candidates": {
+          "after": "0ca7f2599fc5fb4cef8507acd644f5cf6a4115750f757006054bcd48947df1d5",
+          "before": null
+        },
+        "blood_offering_record": {
+          "after": "7714f98e0b9d20b8e95a8dc60003444b739c425cbb0bcfbd153c98564f160184",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "after_sha256": "11b5ee976473a0ffdaf7b6bbc94f5ca164c97dfd16dd2c0883e3a5cea0a238c5",
+      "before_sha256": "05916cec7f65657d0d3dfcd1e77c833b163dc23a5d38f59911307d9c33800a7c",
+      "owners": {
+        "@module": {
+          "after": "c4c5b46702e907ec43379ea266137bae29cff5fca87759b0ea40c8426e517d0a",
+          "before": "b8acad2117331c2a5ae00cb756c1693052d25174a9d0af1a0f81e1edd7da30e0"
+        },
+        "runtime_contribution": {
+          "after": "885531fe4a96414f4cc9b259c98fa5654584007de9a7e87b37f233debfa59a77",
+          "before": "c376206b93bfda0718132110369a97129cdf1383c5730d0abaf5fc8aa4d600c1"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
+      "after_sha256": "899030d79bfc1f3db0a4edb175c906b78495358b9b9af0399dd4575fa6a4d931",
+      "before_sha256": "73fdfc0e3de8a6f1b64861514a43308ab20dc1f4814a7c796695e80b9ff159d5",
+      "owners": {
+        "validate_destruction_request_authority": {
+          "after": "fa651da6940e9d16d5feed4ecefb5b0c0317cf968245575b9ea2e3fef7050341",
+          "before": "95afd68b1858220679ee669626189822fccc847b552e829992f441767d105564"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
+      "after_sha256": "24196e67e8145472ceb7ae0ad86cf2b6a6ab8d16b92a85ed75e9ffa88ac29241",
+      "before_sha256": "4ecbf49f3164ccf586522575cbb10f2ff367853d58cb2eb5c0bdef90b8ab0521",
+      "owners": {
+        "destroyed_unit_context": {
+          "after": "41e3259142283c26632d94598fd2cee522e83992062f1c4523abe1abb524e0d9",
+          "before": "96779e537817a88d8d1829d475cd739f39dc0bb0f0114e4ca8ba1e284b9d44cc"
         }
       }
     },
     "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "after_sha256": "62fc888780d8fe644d1881b2cbff947f7cd6091dae6f4d7846312a14f16f9723",
-      "before_sha256": "441d4f8b53e3878a60b09bc27a7d99ccd1c337bb8a397067da293ea6a3b1b4a6",
+      "after_sha256": "18dd8288d82cec0ba29bdf7e431bb2fed1867614f5d4e2b327eb5a4c8bbf55a5",
+      "before_sha256": "62fc888780d8fe644d1881b2cbff947f7cd6091dae6f4d7846312a14f16f9723",
       "owners": {
-        "@module": {
-          "after": "11137f7995c7bab7f51df5eed32002cf60109819ea2835a25d3ab35cf30c9bbc",
-          "before": "9ec65edaafca2f27900dd62b5ab10b482f4bd18d69ae63cc19b6db53ac2da596"
-        },
-        "_fight_opening_sticky_states": {
-          "after": null,
-          "before": "d5853320fd4caf61cf1f406923937a543b3309e0309242d55d4d480a07bd10ed"
-        },
-        "_sticky_objective_state_history": {
-          "after": "fb34283fc4f11960db39609d45a29d7a5a739583447a16856d9b7e7f661fab1d",
-          "before": null
-        },
-        "_validate_current_sticky_state_event_authority": {
-          "after": null,
-          "before": "e7826210c1ae3fd72f5ed139ac84d61437bf7bc41b11174607148245f8903956"
-        },
         "_validate_generic_stratagem_sticky_event": {
-          "after": "69f5c1d3d7fcc4ec4de5aca77c059898a8007c8ac358527632884f027797cb75",
-          "before": "fbb05f7fba42641cfe311a9805569949f13324646c5e02e10b7c575cd9f26dc6"
-        },
-        "_validate_phase_hook_sticky_event": {
-          "after": "33ff81bc5ef9edb5bd58ad908d0fbb92021f74546f0e658363d25f1321077f00",
-          "before": "56e9e951991917e5aa90f447f2bdf5fc1e9753e43662783a0843583b09d41b5e"
-        },
-        "_validate_phase_hook_sticky_semantics": {
-          "after": "d10459efb6ed4d993ea3ec664947a54940d48ad37ccb12a69f537efc9805e971",
-          "before": "3aa6e1b981f906d214b6cbb371b29d6c611cb3bdddc0d0bf02756923bb3777ac"
-        },
-        "_validate_sticky_control_overlay": {
-          "after": "70e596f391360a92dab8e159738c27397f11b9cd38a10954d11db7302df454b2",
-          "before": null
-        },
-        "_validate_sticky_state_event_authority": {
-          "after": null,
-          "before": "57356cc7675a7729b194e98da221617d21a95ec14a0c13ecff8cd97d0c28b120"
-        },
-        "_validate_sticky_witness_event_authority": {
-          "after": null,
-          "before": "284f499bbfb44fcd1aba5e1005ad2a44d23888beb886cee806364afb68908ab8"
-        },
-        "sticky_objective_states_before_boundary": {
-          "after": "9ef0a80dd973c8641d30d9a5f1ff4aaf110fcac52627f2ee8c6d6cdd06f1de02",
-          "before": "3021e402192ea48d0db286f5dcc81d1e74e6fb6a24ea2e12095bf596dbb38208"
-        },
-        "validate_objective_control_record_authority": {
-          "after": "37e95274f35233aa04d7fa528e6b16af3577290722f7cd3688381081bd781839",
-          "before": "51027f1a02b4e5b9e8c3365af345e2e6ee16e7d994c82b44004dc1f16048a6c4"
+          "after": "639941e36a2561e0b3c55513f50e30fa7720f23c83394e5ae8beee485aeab047",
+          "before": "69f5c1d3d7fcc4ec4de5aca77c059898a8007c8ac358527632884f027797cb75"
         },
         "validate_objective_control_record_authority_lifecycle_integrity": {
-          "after": "f920ee9f32c890f9095fc3800485d35c8e4f1981709f44ecfaf1d22a25f27837",
-          "before": "2477b1e5873840bf1c52af9b25927c561b3ef42fd9e0bdbbeeb30d1df033c2a0"
+          "after": "adb523729fc982c345d0a14f1f60e15b11d49fe9ea8a697c514e9152c4a4163c",
+          "before": "f920ee9f32c890f9095fc3800485d35c8e4f1981709f44ecfaf1d22a25f27837"
         }
       }
     },
-    "src/warhammer40k_core/engine/sticky_objective_control.py": {
-      "after_sha256": "c3d432bd5deae9dea7c20f8209a8d886c8cd2e8bc894a290fb283146ce9e3983",
-      "before_sha256": "db3c26483e5b56500eeceb6bf6ab07b20d83d1de9af033af6b186b4b0fb6456e",
+    "src/warhammer40k_core/engine/primary_mission_boundary_unit_history_authority.py": {
+      "after_sha256": "3c9e4e46d583f0abf62dee489d0f7ef1adf254cf78368243af39fc9dc20a1178",
+      "before_sha256": "32c9a1bcd870b526ce470f811b65ba4a0a57fec97dfcac775ce7f19bd1649118",
+      "owners": {
+        "_movement_history_ids": {
+          "after": "7bdbbaf3ed550c7b785755e2bcc06d5b613800cf6427bcc421e26ea86b3c22d3",
+          "before": "19bc0c81ed30980de5268c38464d261629befe191ef7e973caa2744c6f530e2a"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/primary_mission_event_decision_authority.py": {
+      "after_sha256": "0aaba87eb6e7c1c86a4b946a26b2df80bbb927aa6656b58f6231864789664067",
+      "before_sha256": "13cc506e875ad2cb974bb919f939c4abfbf54bb72d4ae95b7cb89ea34a098f15",
       "owners": {
         "@module": {
-          "after": "c564a511305654b82e8d0383453ab758d765895071c8195e4ffa416abe23192f",
-          "before": "394da490d047bafacd02078778703d3a8c5e0f381cb8d19781b2862ff344ecd7"
+          "after": "3731f64075e8bd48d41792c60498431222f62f14bb736e3bd06591151a5d0ebb",
+          "before": "e3531747c96ea8050c0bc52e970a375291a5d0a387a011d5db1f0c6cc41d4d71"
         },
-        "_opponent_outcontrols_at_phase_end": {
-          "after": "de8a30ec5091d7a21b1f748276352ae75e7cc9c7f03d7187cae836b96b027df6",
-          "before": null
-        },
-        "_result_with_sticky_control": {
-          "after": "b3c6e8b63507efb39ed5c2cd53822adfedd8f0a6707b20b788725b0c08252ca7",
-          "before": "5960b09c9369e5b10915667ca2b207f5a78656ebb1bcb9f566a987ae1efcf04b"
-        },
-        "_score_for_player": {
-          "after": null,
-          "before": "a21d3b4b7c8ec7fb5b6988b5bb8c7df78855c9c15aa88d1365087807fdec159b"
-        },
-        "_scored_opponent_ids": {
-          "after": null,
-          "before": "a23fa5c8ad9e0267bbc3edf5e81f89b6d00f260bb1072e609aa3e4e0ce9288ad"
-        },
-        "apply_sticky_objective_control": {
-          "after": "372ce563b4c068715a9e211cf0d632544778074275358da6323ef5aa1e91963e",
-          "before": "a8908b29d8a8d029e30c8790bac5e1bdc001d613973565b5fcfe9c30a2f6198c"
-        },
-        "sticky_objective_control_state_is_expired": {
-          "after": "da5889e1b4c41322ec6ae6ae066c079b8af0487503983b53d78e90df857da396",
-          "before": "05996e85c2458f1acb9bed1d851e65bda75e24b7e57d731b3243dab1418e1df7"
+        "validate_primary_mission_movement_event_decision_authority": {
+          "after": "c98bf637fd053b4699ce1c0f36908abab4c3dcebf8c21bed730dd641de4442ff",
+          "before": "397c6225da6c7c9c3b0c9b850f5d1ff5351606e60dd3f90a22b810f5cc43d986"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagems_targeting.py": {
-      "after_sha256": "6d3cf3130280b0680c191d2e9ce92a75276f40703f38bd0ef44d6a957dd6d1b4",
-      "before_sha256": "7a35088b4616592367033b7115fa8ede82fb2ac73eb97ddf68b131cf3c875839",
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "after_sha256": "91118207ef11ea364dcc5c38e72990103d91a3661c5c9a3224a1d3530fe409b3",
+      "before_sha256": "0f82e17a77eac80149a89f76ff2c071bd895a9830c76e0ac21ee16157b561f16",
       "owners": {
-        "_controlled_objective_marker_ids_for_target": {
-          "after": "d553fe5f0e459b772e37a7681d0925196c3159433a0b4cf1054b63d7017880b8",
-          "before": "b78f8ca452198862f4e52873f96936b448fb7309344c247096f10453a9eb6347"
+        "controlled_objective_effect_selection_ids_for_binding": {
+          "after": "661f19d95e6c6385553aa2ed4462c25702e67d50f33a87a4484181ef380e3507",
+          "before": "b0d0ad75055a745c469d4ed04784759231223ee01c12df3c559e830a29986054"
         }
       }
     },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "ddf4dac46f07cf776b4c7ed5520bc3bebdc992882041d79e9bed4b56f8376114",
-      "before_sha256": "6ab50a935ec02a9edef8a1181736e823bb7300797ab9174c3943f1d0de02393d",
+    "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
+      "after_sha256": "6d2a316baba07c32b02c59ad07d10c3b243be973f762777bd84f45a0e99c78f5",
+      "before_sha256": "5033f71d97e34b607e5cf1bfad74de20aa9d0baa901311807fce9043dee5e99a",
       "owners": {
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "after": "21d519091a8420d7780aaa416c48902c5df81fb9a17fd368f0513da48e4770ff",
-          "before": "51b1bed1e0630b001bce1ea2bc66d4e5d912047bc3a7a2a7ccb9017ac14cb7a5"
+        "record_generic_sticky_objective_control_state": {
+          "after": "4371c085065ec9c17cfbb83a1b092e5a5b06737851e261af4306fde4871e9203",
+          "before": "21bf8f9a987cc19b7e8599e9e27be176ea376acededfc2c5cf0e438da3ec44ed"
         }
       }
     },
-    "tests/rules/section14/test_secured.py": {
-      "after_sha256": "b78fbe08ee2dd5ad1ffa863268bed8984315b1efe3e33124716d374e10cea66e",
-      "before_sha256": "d13c1ce41dab8dd43212a29054365d49f496d8ab92ec1614495233cb9ff95d6c",
+    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": {
+      "after_sha256": "6ce8c9d76dbf1c2edca802118d74c8d53a31ce5c5aa02407df537510a5402f92",
+      "before_sha256": "3f536d5c5b3e43d52b9cc90b36b47c5830b7f3c6fc671c9efb016a10fe50a2b2",
+      "owners": {
+        "UnitDestroyedContext": {
+          "after": "021a40484c83d12ad0501d740851a114f1ae0f0332a2231a4d05c6f76b60c3fa",
+          "before": "8767ab61f478fdf1564371e902d1d39b8d9fd4b7fab4c4f6f38cac9808b9edc1"
+        },
+        "UnitDestroyedContext.__post_init__": {
+          "after": "ceb91b4cdf5416e5e89e89c03fe300a49cd309294d0b8625283360cd7a1cc82f",
+          "before": "7288099e8f119b6335b7841f054938c9aaab8f602afd26cefa6474ac76bead1f"
+        },
+        "UnitDestroyedHookBinding": {
+          "after": "0612a6c9f119ddb972d7bf42efe6eb08e1cc0675a0eca87bc4f3deb9f41f94ab",
+          "before": "9af72303730288f19a80d405cd752af28cdf74de41092d094cf5ecebde28d928"
+        },
+        "UnitDestroyedHookBinding.__post_init__": {
+          "after": "f45a1f968c955b165587959f523e958efe2bcf7244a8f54b649bf243667bfdd6",
+          "before": "420ba930fb7ad70db7fe5bbbd39d2fe0558baee693d88a09dc795b43886bfd4e"
+        },
+        "UnitDestroyedHookRegistry": {
+          "after": "7176048d14c705e8e7f79c6bf6694a03aa5c49748afe4deba5cc169587b2882a",
+          "before": "abc15eb274ee0c0f667252bb1c9b0e05764984a8eca70e4c28612c7645670236"
+        },
+        "UnitDestroyedHookRegistry.candidates_for": {
+          "after": "f962b6599323c2cce9edd797b96950392392aec9bd45fd372c2afeec3741cab4",
+          "before": "754fbdcf55576bedae3b08d4992aa55f2c0dc368e1847bd2b78952622da50d3a"
+        },
+        "UnitDestroyedHookRegistry.from_bindings": {
+          "after": "004456497882189431ce32af40db2398dcee72baf5f710a3aaf937c1df32203f",
+          "before": "6b74cf273a72bb7a266c7236a0fe495bdd1c132527d3704b8dcb8212491bf51f"
+        },
+        "UnitDestroyedHookRegistry.record_occurrence": {
+          "after": "159c6fb690e52adb415fe63171f87f96b598a4e2627a2ffc7ccc3ca302d7e6a1",
+          "before": "4f8618ec1b28e3219f4dabac6bca526f496e5b070c3611c407c571a6b2d0c265"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "after_sha256": "a40a5c7910b167d4e134eed67a164ee2b7f1c22097bc39025f990c34cfc8f3be",
+      "before_sha256": "59c66a9f233bc1a3fa0f7ae553947d456d3d49960e0860814ef80341b530f91f",
       "owners": {
         "@module": {
-          "after": "faf0f65e62e29a49ed3a714639d6800cce142e40edeb73ab8e63a577dab5f20b",
-          "before": "9f0f35c774889a0a2fe57d2b9d8708b45f7ba92442c75a74b8bb684c0ffd50fe"
+          "after": "50179a062b160eef571297d53c926e86f03165b73e6b9a5ccbcfba21ae401156",
+          "before": "18d54790615faa04558d4a08abfd449dcc73fce3e395fcf76772d3cb8db71d98"
         },
-        "_advance_ravaged_scene": {
-          "after": "8dcf02c60c5a6ccceb2fddd7b3aec1721d10d91753bcd755772d952f31245d7e",
+        "blood_offering_rule_ir": {
+          "after": "e8311ffb8b0af0e150ed95ffde5dabd1bb4fc38a0c7483c77d49a70ab02c075e",
+          "before": null
+        }
+      }
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "after_sha256": "aebc22760e8cf8afb3430d75ce8135d320bfc745f0c06a4f8dc8e06db101c993",
+      "before_sha256": "03f6ae480ac19b39883f561b79fba2cdce5b387075306a09f98cd1560afc6c92",
+      "owners": {
+        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
+          "after": "26011d1b16ac04ecb491efbc520f6f4bdb0f5e725ad53d80e1c3ef882e77ef0a",
+          "before": "389e46a3c7783a0dfa2073132f8ad9ed9ca2de1bcf29e240e9dca30e1032577c"
+        }
+      }
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "after_sha256": "ad3f2b5e2a3d730fca342ab379e91cb4ba13463ef4ba6837bd69099cc3bccadd",
+      "before_sha256": "9e6d04e684fbb565ba5f2034b49da0c608a847c9749969936f4b5177b6d7067a",
+      "owners": {
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
+          "after": "6f30199ac759ee59f6ba87594ba5b3628e4116e9b4c77637154480889691671a",
+          "before": "aeec76a37264acb667b5ead8aa0d89d0993a5b5cccf2e0d7134c78f5c6c72690"
+        }
+      }
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "after_sha256": "659fc79222d77e0e493f3c4c775152fbca29cecef1483446848e6b53625522d0",
+      "before_sha256": "9040ee01c9458fd43c897641dc9f51622fe387ae0bdd3c1d89e3428b7df9f106",
+      "owners": {
+        "before_pr2_comparison_provenance": {
+          "after": "8512df863d528d5b613da447389160ef8c4f9a8f17778ae0893960b81b8756be",
+          "before": "f6424f19e1502f872202c3d844ff836c5ef289a41285ca69a7ea9fa7da443f89"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "after_sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a",
+      "before_sha256": "dd236fdf032455418035d9070029e4b5d48bb2ae9466e40abff36611b164661d",
+      "owners": {
+        "test_development_stratagems_offer_one_current_attached_fight_target": {
+          "after": "b4c14a4e538b0c9c2d0a69899c38a8f9fcc423c0014d5be9a32a7a56803aa252",
+          "before": "2233c1b2242672129ef4fafb32d14605be7d795846a51eff510845fd09a7aa7b"
+        },
+        "test_submitted_roster_exposes_native_blood_offering_in_the_game_catalog": {
+          "after": "e557f3dd1de9ddfbf17c4eb254c34f694ae40a31d531871a992d3c03705756cb",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_blood_offering.py": {
+      "after_sha256": "95d7701df15f128a104de1474935836749d284485c7278704a087f13682823fe",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "a833b0bf8c28864b654a04959e174f80109374108c4cd67dd0344b8d65a71fef",
           "before": null
         },
-        "_objective_ravaged_scene": {
-          "after": "af112efc63bebe2a0694a75cbdfdf702f676505e879339cce35fb67a6a22e649",
+        "_advance_to_death": {
+          "after": "2d609fe61ddc4846fb303b5732752ff94846689b81f870a41f3d3486d3789374",
           "before": null
         },
-        "_restored_sticky_inventory": {
-          "after": "705a19dc7617aedc8c123284b482baa9272460101d2a05684daac8a80f700a6a",
+        "_answer_unrelated_choice": {
+          "after": "a944580dc0695a7351c27bd7a7de6445fd8ffaecf160b75226c6731909706b19",
           "before": null
         },
-        "test_native_objective_ravaged_expires_at_phase_end_after_turn_end": {
-          "after": "16816f417a0edef3404cc865cd348f67ba4053f40b4fe7ea75fd912e60143ea1",
+        "_checkpoint": {
+          "after": "a14f7c7b2d1e4f604458cf1bb3459429899c7190a0ec7e24934503c25d520ab9",
           "before": null
+        },
+        "_submit_lethal_escape": {
+          "after": "854f7f2393baea571314b8e4708c9983a7a5e9ba2046f93456c6f72529d1a4a0",
+          "before": null
+        },
+        "_terrain_objective": {
+          "after": "9d66d764cd5a96fd17c7b54445f5c0a5740003d53a81ec60080a98a407ad3700",
+          "before": null
+        },
+        "native_package": {
+          "after": "c7215b2eaf6b4fa423ccac1a6a1926e9e27752c2d16f286ab3a46a6cfb095ab5",
+          "before": null
+        },
+        "test_blood_offering_does_not_offer_without_both_authorities_and_cp": {
+          "after": "596ac7823c91e7d4234dce43b33dd218fcc3b7cb6ef3063ddebf18c011e52134",
+          "before": null
+        },
+        "test_blood_offering_native_death_accept_decline_restore_and_replay": {
+          "after": "44be76690f6677d7c623ce42392dbacae5e9008ab5e4436a128744fa6ac4dd4d",
+          "before": null
+        },
+        "test_blood_offering_native_desperate_escape_uses_pre_removal_range": {
+          "after": "75b6ddb6f6380e3f3060d23ae6ad9c71dd79022ae3077ddc558cfed244aa5057",
+          "before": null
+        },
+        "test_blood_offering_terrain_and_duplicate": {
+          "after": "1a40f7be173a1f0f937b6c6f42d1d524776e911328e8e2a9cbdae3c166a1c8ba",
+          "before": null
+        },
+        "test_fully_destroyed_fall_back_completes_without_persisting_movement_state": {
+          "after": "f7e665026fff3b44f07ed55a61bda0f070ce59851f350bd1f20932bf61d91015",
+          "before": null
+        }
+      }
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "after_sha256": "5ff25233b17b059a6cc76286b1d361eb2b65959107793406aafebcf0f5a41fef",
+      "before_sha256": "5721c2440199a9034ace52e1541222b3a15cab6ae20ce25b344ad4f437d5bc3c",
+      "owners": {
+        "_world_eaters_detachment_options": {
+          "after": "91bb394e38c2e6ce70721c7e96b49a463a293a40f779a386441adf789f578401",
+          "before": "cb2f396fb153d39b05374fb5154c5d99b44155fc19e1d95f62e072af255b21fe"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after_sha256": "e8ebc5bff654b07e7baf4cf03284baa5db4b84f1e5c4d0b4f313c181c5b905bf",
+      "before_sha256": "e18c23eb78eb87245a8270358447c8995672533cbafcd56a9d59a76f2f790791",
+      "owners": {
+        "build_catalog_package": {
+          "after": "85b02fdcfe968ac410085ad95d45d83532d27ecaf90b03f170450ad4a9c48a27",
+          "before": "0663bfb20cee283500b80af1b8fdd3cb294dd31e2b5f2f71ed6d2c1a84b94d75"
+        }
+      }
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "after_sha256": "dea9f0ec10747f9ea7c94f183d7b65a73808c57f73fb63255a153ddf2d931685",
+      "before_sha256": "17818a40dbefa6eae073461e6a11b567cf7b99cdb8688c4f79dba37b69430403",
+      "owners": {
+        "@module": {
+          "after": "904c20dd61aaaf54917677e650f67ec0f31d91add0ddfd51d46aec00bc692349",
+          "before": "920d546e40ad0167c6e11db637084d065d5929d3960b0a411bbd17a1fd7b358d"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "87bb8cd316b713cda9772be2bf15d090b515a9d3e1d0d71c3ce7fd033cad3a5d",
+      "before_sha256": "7570cbdb3756d3b29ae025977e6be3cb0f60aa352318e35752ce52083e02f5b1",
+      "owners": {
+        "@module": {
+          "after": "e9fd4b63f06aa699d46d43960c69587b076d59a37227922c0e9e5b6780dfbaac",
+          "before": "1240a6fd1dfbf00d4d53d915b5e2d20094cd88c2a38abafc79eee6749494a03f"
         }
       }
     }
   },
   "comparisons": {
-    "fight": "docs/performance/current/secured-objective-fight.json",
-    "objective_control": "docs/performance/current/secured-objective-objective-control.json",
-    "reconstruction": "docs/performance/current/secured-objective-reconstruction.json",
-    "shock_reconstruction": "docs/performance/current/secured-objective-shock-reconstruction.json"
+    "external_contract_source_reuse": "docs/performance/current/blood-offering-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/blood-offering-fight.json",
+    "movement": "docs/performance/current/blood-offering-movement.json",
+    "objective_control": "docs/performance/current/blood-offering-objective-control.json",
+    "reconstruction": "docs/performance/current/blood-offering-reconstruction.json",
+    "shock_reconstruction": "docs/performance/current/blood-offering-shock-reconstruction.json",
+    "visibility": "docs/performance/current/blood-offering-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "626ad901899577edd9f070afcbee599880d7741d0817286a92dda3bc0dfa0ff0",
+  "operation_map_sha256": "f12f0bfc327f430cf27d4defa3beab26a5d37c3edb3d97a73753cd85ef412295",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -538,130 +789,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
+      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -670,10 +921,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -682,10 +933,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -694,10 +945,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -706,10 +957,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -718,10 +969,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -730,10 +981,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -742,10 +993,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -754,59 +1005,132 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
+      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
     },
-    "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json": {
+    "data/source_audits/berzerkers_v995/blood-offering.json": {
       "category": "rule_semantics",
       "operations": [
-        "secured-objective-receipts"
+        "blood-offering-catalog-and-admission"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
-    "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json": {
+    "data/source_audits/ci64_provenance_v1/blood-offering-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "secured-objective-receipts"
+        "blood-offering-catalog-and-admission"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
-    "docs/performance/current/secured-objective-fight.json": {
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "docs/factions/audit/berzerkers-v995.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "docs/factions/world-eaters.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "docs/performance/current/blood-offering-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the exact-base matched timing evidence and approved operation mapping for this change.",
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/secured-objective-objective-control.json": {
+    "docs/performance/current/blood-offering-fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the exact-base matched timing evidence and approved operation mapping for this change.",
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/secured-objective-reconstruction.json": {
+    "docs/performance/current/blood-offering-movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the exact-base matched timing evidence and approved operation mapping for this change.",
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/secured-objective-shock-reconstruction.json": {
+    "docs/performance/current/blood-offering-objective-control.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the exact-base matched timing evidence and approved operation mapping for this change.",
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/blood-offering-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/blood-offering-shock-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/blood-offering-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/policy-v3/blood-offering-input-roles-v4.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Register the exact contract comparison and confirm existing scope and benchmark controls are preserved.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -818,42 +1142,25 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
-        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
-        "paid-fall-back-reaction-source",
-        "phase-end-healing-test-admission",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
         "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "stage4-turn-end-primary-admission",
-        "wrath-undeniable-test-admission"
+        "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -863,10 +1170,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -879,10 +1186,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -891,113 +1198,299 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Refresh the existing generated contract examples and runtime manifest with the current engine identity.",
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The contract schema, example generation, and packaging commands retain their existing interfaces and work."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
+    "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py": {
       "category": "rule_semantics",
       "operations": [
-        "fight-opening-objective-control-authority",
-        "secured-objective-mid-phase-query"
+        "blood-offering-destruction-occurrence"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
       "selected_families": [
         "fight",
-        "shock_reconstruction"
-      ],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
-    },
-    "src/warhammer40k_core/engine/objective_control.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "secured-objective-resolution"
-      ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
-      "selected_families": [
-        "objective_control"
-      ],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
-    },
-    "src/warhammer40k_core/engine/objective_control_boundary_history_integrity.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "secured-objective-restore"
-      ],
-      "rationale": "Authenticate native registration at its source window and derive the active inventory from recorded phase-end checkpoints.",
-      "selected_families": [
+        "objective_control",
         "reconstruction"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/engine/faction_content/bundle.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemonic-terror-ordered-retreat"
+      ],
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence"
+      ],
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-detachment-stratagem-menu-source",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence"
+      ],
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence"
+      ],
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
     },
     "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "category": "serialization_or_replay_work",
+      "category": "rule_semantics",
       "operations": [
         "fight-battle-shock-shadow-source-parity",
         "fight-opening-objective-control-authority",
         "secured-objective-restore"
       ],
-      "rationale": "Authenticate native registration at its source window and derive the active inventory from recorded phase-end checkpoints.",
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
       "selected_families": [
         "fight",
         "reconstruction",
         "shock_reconstruction"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
     },
-    "src/warhammer40k_core/engine/sticky_objective_control.py": {
+    "src/warhammer40k_core/engine/primary_mission_boundary_unit_history_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "secured-objective-resolution"
+        "blood-offering-fall-back-history",
+        "order135-visibility-hot-consumers"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Use the validated movement witness to distinguish a completed movement from an activation that ends with the unit destroyed.",
       "selected_families": [
-        "objective_control"
+        "movement",
+        "reconstruction",
+        "visibility"
       ],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "A unit removed by Desperate Escape completes its activation without producing a Fall Back movement witness.",
+      "unchanged_work": "Successful Fall Back witnesses and the existing primary mission history validation are retained."
     },
-    "src/warhammer40k_core/engine/stratagems_targeting.py": {
+    "src/warhammer40k_core/engine/primary_mission_event_decision_authority.py": {
       "category": "rule_semantics",
       "operations": [
-        "secured-objective-resolution"
+        "blood-offering-fall-back-history"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Use the validated movement witness to distinguish a completed movement from an activation that ends with the unit destroyed.",
       "selected_families": [
-        "objective_control"
+        "movement",
+        "reconstruction"
       ],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "A unit removed by Desperate Escape completes its activation without producing a Fall Back movement witness.",
+      "unchanged_work": "Successful Fall Back witnesses and the existing primary mission history validation are retained."
     },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
       "category": "rule_semantics",
       "operations": [
-        "bounded-charge-flight-wall-proof",
-        "engine-numerical-identity-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
+        "blood-offering-destruction-occurrence",
+        "order135-visibility-hot-consumers"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
-      "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction",
+        "visibility"
+      ],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
     },
-    "tests/rules/section14/test_secured.py": {
+    "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
       "category": "rule_semantics",
       "operations": [
-        "qualification40-exact-68180bb5830dae13",
-        "secured-objective-native-regression"
+        "blood-offering-destruction-occurrence"
       ],
-      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence"
+      ],
+      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
+      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-rule-binding",
+        "paid-fall-back-reaction-source",
+        "source-record",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
       "selected_families": [],
-      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
-      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "speedup-test-admission",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
+        "engine-numerical-identity-scope-controls",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "private-rng-owner-fac356e49e4b8510",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
+        "blood-offering-catalog-and-admission",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tests/factions/world_eaters/unit/test_blood_offering.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-support-report"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-faction-catalog-generator",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "supported-vyper-exact-base-performance-admission",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "registered-source-provenance-projection",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
+      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a7c4b5234e7fc2bbccdcda9235fe03dec6fac092aabcbd10b135126a36fb91c9"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d2f60c1ff7608b27f2b68745ccb409e4d0c9c26299c7788ee8fe1311e87053b3"
 }

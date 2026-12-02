@@ -162,7 +162,67 @@ BERZERKER_GLAIVE_BASE = "76161c445f62a3ee1717f7b91cae7839be4f12ac"
 BERZERKER_GLAIVE_SPEC_PATH = "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json"
 BERZERKER_GLAIVE_REPORT_PATH = "docs/performance/current/berzerker-glaive-external-contract-v4.json"
 
+BLOOD_OFFERING_BASE = "26ff6991e64a778ddf18a537c0f1aa0a055e1939"
+BLOOD_OFFERING_SPEC_PATH = "docs/performance/policy-v3/blood-offering-input-roles-v4.json"
+BLOOD_OFFERING_REPORT_PATH = (
+    "docs/performance/current/blood-offering-external-contract-source-reuse.json"
+)
+
 _SCOPES = (
+    ReviewedScope(
+        BLOOD_OFFERING_BASE,
+        BLOOD_OFFERING_SPEC_PATH,
+        "a4533522d8d4f66c4863f024a1d51f7653e7bc8b42f095c1478ef0ca1fed07b9",
+        "bf758fe3c302bb67d615ba467684ea3270dd7c4e72f83dc409aabbf5d684a2f2",
+        BLOOD_OFFERING_REPORT_PATH,
+        frozenset(
+            {
+                "data/source_audits/berzerkers_v995/blood-offering.json",
+                "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/berzerkers_v995/blood-offering.json",
+                "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py",
+                "src/warhammer40k_core/engine/faction_content/bundle.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+                "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py",
+                "src/warhammer40k_core/engine/model_destruction_triggers.py",
+                "src/warhammer40k_core/engine/objective_control_record_authority.py",
+                "src/warhammer40k_core/engine/primary_mission_boundary_unit_history_authority.py",
+                "src/warhammer40k_core/engine/primary_mission_event_decision_authority.py",
+                "src/warhammer40k_core/engine/stratagems_generic_metadata.py",
+                "src/warhammer40k_core/engine/stratagems_generic_persisted.py",
+                "src/warhammer40k_core/engine/unit_destroyed_hooks.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/blood-offering-v1.json",
+                BLOOD_OFFERING_SPEC_PATH,
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tests/factions/world_eaters/unit/test_blood_offering.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         BERZERKER_GLAIVE_BASE,
         BERZERKER_GLAIVE_SPEC_PATH,

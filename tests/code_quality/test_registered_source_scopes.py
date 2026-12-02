@@ -919,10 +919,24 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     wrath = scopes.registered_scope(scopes.BERZERKERS_WRATH_BASE)
     fight = scopes.registered_scope(scopes.WORLD_EATERS_FIGHT_BASE)
     glaive = scopes.registered_scope(scopes.BERZERKER_GLAIVE_BASE)
+    blood_offering = scopes.registered_scope(scopes.BLOOD_OFFERING_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": glaive.spec_path,
+        "role_specification": blood_offering.spec_path,
     }
+    assert (
+        scopes.read_role_spec(ROOT, scope_base=blood_offering.base)["base"] == blood_offering.base
+    )
+    assert blood_offering.harness == glaive.harness
+    assert blood_offering.required == glaive.required
+    assert blood_offering.derived == glaive.derived
+    assert blood_offering.new_treatment == {
+        "data/source_audits/berzerkers_v995/blood-offering.json",
+        "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py",
+    }
+    assert provenance.registered_provenance_context(blood_offering.spec_path) is not None
+    assert provenance.registered_provenance_context(blood_offering.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=glaive.base)["base"] == glaive.base
     assert glaive.harness == fight.harness
     assert glaive.required == fight.required

@@ -296,7 +296,22 @@ def record_generic_sticky_objective_control_state(
     objective_id = objective_marker_id_or_none(use_record.effect_selection)
     if objective_id is None:
         raise GameLifecycleError("Generic sticky objective control requires objective selection.")
+    from warhammer40k_core.engine.destroyed_unit_objective_evidence import (
+        DESTRUCTION_OBJECTIVE_EVIDENCE_KEY,
+    )
+
     target_unit_id = _single_target_unit_id(use_record)
+    effect_kind = _required_rule_effect_string_parameter(effect_payload, "sticky_effect_kind")
+    source_payload: dict[str, JsonValue] = {}
+    trigger = context.trigger_payload
+    if isinstance(trigger, dict) and DESTRUCTION_OBJECTIVE_EVIDENCE_KEY in trigger:
+        source_payload[DESTRUCTION_OBJECTIVE_EVIDENCE_KEY] = trigger[
+            DESTRUCTION_OBJECTIVE_EVIDENCE_KEY
+        ]
+    elif effect_kind != "secured":
+        source_payload["shadow_of_chaos_aura_inches"] = _required_rule_effect_number_parameter(
+            effect_payload, "shadow_of_chaos_aura_inches"
+        )
     sticky_state = StickyObjectiveControlState(
         state_id=f"{use_record.use_id}:sticky-objective:{objective_id}",
         game_id=state.game_id,
@@ -310,18 +325,12 @@ def record_generic_sticky_objective_control_state(
         originating_unit_instance_id=target_unit_id,
         destroyed_unit_instance_id=target_unit_id,
         replay_payload={
-            "effect_kind": _required_rule_effect_string_parameter(
-                effect_payload,
-                "sticky_effect_kind",
-            ),
+            "effect_kind": effect_kind,
             "stratagem_id": use_record.stratagem_id,
             "stratagem_use_id": use_record.use_id,
             "target_unit_instance_id": target_unit_id,
             "objective_id": objective_id,
-            "shadow_of_chaos_aura_inches": _required_rule_effect_number_parameter(
-                effect_payload,
-                "shadow_of_chaos_aura_inches",
-            ),
+            **source_payload,
             "generic_rule_execution_result": validate_json_value(rule_result.to_payload()),
             "generic_rule_effect": validate_json_value(effect_payload),
         },

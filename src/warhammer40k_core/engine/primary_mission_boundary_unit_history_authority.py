@@ -80,7 +80,7 @@ def _movement_history_ids(
         if event.event_type != "movement_activation_completed":
             continue
         payload = _event_payload(event, context="movement activation")
-        validate_primary_mission_movement_event_decision_authority(
+        movement = validate_primary_mission_movement_event_decision_authority(
             event_records=event_records,
             decision_records=decision_records,
             mutation_index=event_index,
@@ -100,7 +100,8 @@ def _movement_history_ids(
         )
         if action == "advance":
             advanced.add(unit_id)
-        elif action == "fall_back":
+        elif action == "fall_back" and movement is not None and movement.witness is not None:
+            # Lethal Desperate Escape completes the activation with no surviving movement.
             fell_back.add(unit_id)
     return advanced, fell_back
 

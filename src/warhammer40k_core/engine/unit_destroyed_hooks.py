@@ -66,6 +66,7 @@ class UnitDestroyedContext:
     destroyed_player_id: str
     sequencing_active_player_id: str
     authoritative_request_id: str | None = None
+    allows_self_destruction: bool = False
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.game_state import GameState
@@ -103,7 +104,12 @@ class UnitDestroyedContext:
             raise GameLifecycleError(
                 "Unit destruction requires explicit sequencing active-player authority."
             )
-        if self.destroying_player_id == self.destroyed_player_id:
+        if type(self.allows_self_destruction) is not bool:
+            raise GameLifecycleError("Unit destruction self-destruction authority must be bool.")
+        if (
+            not self.allows_self_destruction
+            and self.destroying_player_id == self.destroyed_player_id
+        ):
             raise GameLifecycleError("UnitDestroyedContext requires enemy destruction.")
 
     def issue_request_id(self) -> str:
@@ -121,10 +127,20 @@ class UnitDestroyedHookBinding:
     maintenance_handler: UnitDestroyedHandler | None = None
     model_maintenance_handler: Callable[[ModelDestroyedContext], None] | None = None
     candidate_handler: UnitDestroyedCandidateHandler | None = None
+    includes_self_destruction: bool = False
+    required_stratagem_id: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
+        if self.required_stratagem_id is not None:
+            object.__setattr__(
+                self,
+                "required_stratagem_id",
+                _validate_identifier("required_stratagem_id", self.required_stratagem_id),
+            )
+        if type(self.includes_self_destruction) is not bool:
+            raise GameLifecycleError("Unit-destroyed self-destruction scope must be bool.")
         if (
             self.maintenance_handler is None
             and self.candidate_handler is None
@@ -143,6 +159,7 @@ class UnitDestroyedHookBinding:
 @dataclass(frozen=True, slots=True)
 class UnitDestroyedHookRegistry:
     bindings: tuple[UnitDestroyedHookBinding, ...]
+    active_stratagem_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "bindings", _validate_bindings(self.bindings))
@@ -152,8 +169,13 @@ class UnitDestroyedHookRegistry:
         return cls(bindings=())
 
     @classmethod
-    def from_bindings(cls, bindings: tuple[UnitDestroyedHookBinding, ...]) -> Self:
-        return cls(bindings=bindings)
+    def from_bindings(
+        cls,
+        bindings: tuple[UnitDestroyedHookBinding, ...],
+        *,
+        active_stratagem_ids: tuple[str, ...] = (),
+    ) -> Self:
+        return cls(bindings=bindings, active_stratagem_ids=active_stratagem_ids)
 
     def all_bindings(self) -> tuple[UnitDestroyedHookBinding, ...]:
         return self.bindings
@@ -174,7 +196,10 @@ class UnitDestroyedHookRegistry:
             raise GameLifecycleError("Unit-destroyed hooks require context.")
         pending = context.decisions.queue.pending_requests
         for binding in self.bindings:
-            if binding.maintenance_handler is not None:
+            if binding.maintenance_handler is not None and (
+                binding.includes_self_destruction
+                or context.destroying_player_id != context.destroyed_player_id
+            ):
                 binding.maintenance_handler(context)
         if context.decisions.queue.pending_requests != pending:
             raise GameLifecycleError("Occurrence maintenance cannot request player choices.")
@@ -185,7 +210,15 @@ class UnitDestroyedHookRegistry:
         before = context.state.to_payload(), context.decisions.event_log.records
         candidates: list[TimingRuleCandidate] = []
         for binding in self.bindings:
-            if binding.candidate_handler is None:
+            if binding.candidate_handler is None or (
+                not binding.includes_self_destruction
+                and context.destroying_player_id == context.destroyed_player_id
+            ):
+                continue
+            if (
+                binding.required_stratagem_id is not None
+                and binding.required_stratagem_id not in self.active_stratagem_ids
+            ):
                 continue
             found = binding.candidate_handler(context)
             if type(found) is not tuple or any(

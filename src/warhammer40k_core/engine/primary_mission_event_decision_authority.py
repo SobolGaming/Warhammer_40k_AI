@@ -14,6 +14,7 @@ from warhammer40k_core.engine.charge_move_event_authority import (
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.movement_decision_authority import (
+    MovementCompletionAuthority,
     validate_movement_completion_decision_authority,
     validated_movement_transition,
 )
@@ -53,7 +54,7 @@ def validate_primary_mission_movement_event_decision_authority(
     decision_records: tuple[DecisionRecord, ...],
     mutation_index: int,
     payload: dict[str, JsonValue],
-) -> None:
+) -> MovementCompletionAuthority | None:
     proposal = validate_movement_completion_decision_authority(
         event_records=event_records,
         decision_records=decision_records,
@@ -61,7 +62,7 @@ def validate_primary_mission_movement_event_decision_authority(
         payload=payload,
     )
     if proposal is None:
-        return
+        return None
     _validate_prior_fall_back_application(
         event_records=event_records,
         mutation_index=mutation_index,
@@ -72,6 +73,7 @@ def validate_primary_mission_movement_event_decision_authority(
         action=_payload_string(payload, "movement_phase_action"),
         witness=proposal.witness,
     )
+    return proposal
 
 
 def validate_primary_mission_shooting_event_decision_authority(

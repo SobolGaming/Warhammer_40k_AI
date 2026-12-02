@@ -627,6 +627,7 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
     from scripts.horrifying_beauty_test_admission import (
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
+        blood_offering_admission,
         dark_master_admission,
         disease_of_mirth_admission,
         goaded_to_fury_admission,
@@ -640,6 +641,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    blood_offering = blood_offering_admission(root)
+    if blood_offering is not None and blood_offering.sources.get(name) == digest:
+        return
     secured = secured_objective_expiry_runtime_admission(root)
     if secured is not None and secured.sources.get(name) == digest:
         return

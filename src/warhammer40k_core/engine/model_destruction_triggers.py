@@ -144,8 +144,6 @@ def destroyed_unit_context(
     if len(owners) != 1:
         raise GameLifecycleError("Destroyed logical unit requires exactly one owner.")
     owner = next(iter(owners))
-    if destroyer == owner:
-        return None
     return UnitDestroyedContext(
         state=state,
         decisions=decisions,
@@ -155,6 +153,7 @@ def destroyed_unit_context(
         destroying_player_id=destroyer,
         destroyed_unit_instance_id=unit_id,
         destroyed_player_id=owner,
+        allows_self_destruction=destroyer == owner,
         sequencing_active_player_id=cast(str, state.effective_active_player_id()),
     )
 

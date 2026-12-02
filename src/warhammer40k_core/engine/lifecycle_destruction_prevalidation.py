@@ -26,7 +26,14 @@ def validate_destruction_request_authority(
     request: DecisionRequest,
     runtime_bundle_provider: Callable[[], RuntimeContentBundle],
 ) -> None:
-    if request.decision_type not in (
+    payload = request.payload
+    stratagem_context = payload.get("stratagem_context") if isinstance(payload, dict) else None
+    destruction_stratagem = (
+        request.decision_type == "use_stratagem"
+        and isinstance(stratagem_context, dict)
+        and stratagem_context.get("trigger_kind") == TimingTriggerKind.AFTER_UNIT_DESTROYED.value
+    )
+    if not destruction_stratagem and request.decision_type not in (
         SELECT_CULT_AMBUSH_RESURGENCE_DECISION_TYPE,
         SELECT_TRACKED_TARGET_DECISION_TYPE,
     ):

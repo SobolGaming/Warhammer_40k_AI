@@ -74,6 +74,11 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+BLOOD_OFFERING_BASE = "26ff6991e64a778ddf18a537c0f1aa0a055e1939"
+BLOOD_OFFERING_RUNTIME_RECEIPT = "data/source_audits/ci64_provenance_v1/blood-offering-v1.json"
+BLOOD_OFFERING_RUNTIME_SHA256 = "48e23cc1d5f72c0cc63d6800002e9c193614929ec03df6a877a8a8a49906d4af"
+BLOOD_OFFERING_OWNER = "tests/factions/world_eaters/unit/test_blood_offering.py"
+
 SECURED_OBJECTIVE_EXPIRY_BASE = "397b919752a5c78b20fb20b47dcaf8c4042ff03d"
 SECURED_OBJECTIVE_EXPIRY_RUNTIME_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json"
@@ -180,6 +185,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def blood_offering_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_blood_offering_admission)
+
+
+def _validate_blood_offering_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=BLOOD_OFFERING_RUNTIME_RECEIPT,
+        receipt_digest=BLOOD_OFFERING_RUNTIME_SHA256,
+        name="Blood Offering",
+        schema="finite-blood-offering-v1",
+        base=BLOOD_OFFERING_BASE,
+        owner=BLOOD_OFFERING_OWNER,
+    )
+
+
 def secured_objective_expiry_runtime_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -195,6 +218,7 @@ def _validate_secured_objective_expiry_runtime(root: Path) -> FightStartAdmissio
         schema="finite-secured-objective-expiry-runtime-v1",
         base=SECURED_OBJECTIVE_EXPIRY_BASE,
         owner=None,
+        successor=blood_offering_admission(root),
     )
 
 
@@ -233,6 +257,7 @@ def _validate_world_eaters_fight_admission(root: Path) -> FightStartAdmission | 
         base=WORLD_EATERS_FIGHT_BASE,
         owner=FRENZIED_RESILIENCE_OWNER,
         successor=berzerker_glaive_admission(root),
+        test_successor=blood_offering_admission(root),
     )
 
 
@@ -505,10 +530,16 @@ def _load_admission(
         BERZERKERS_WRATH_BASE,
         WORLD_EATERS_FIGHT_BASE,
         BERZERKER_GLAIVE_BASE,
+        BLOOD_OFFERING_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
-    has_roster_test_preimage = base in {SCORN_BASE, BERZERKERS_WRATH_BASE, WORLD_EATERS_FIGHT_BASE}
+    has_roster_test_preimage = base in {
+        SCORN_BASE,
+        BERZERKERS_WRATH_BASE,
+        WORLD_EATERS_FIGHT_BASE,
+        BLOOD_OFFERING_BASE,
+    }
     if has_roster_test_preimage:
         expected_keys |= {"test_preimages"}
         expected_tests.add(CRAVEN_OWNER)

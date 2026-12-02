@@ -217,6 +217,7 @@ def build_catalog_package(
     adopted_stratagem_ids = {
         pack.BERZERKER_WARBAND_ID: (
             pack.BERZERKERS_WRATH_STRATAGEM_ID,
+            pack.BLOOD_OFFERING_STRATAGEM_ID,
             pack.FRENZIED_RESILIENCE_STRATAGEM_ID,
         ),
         pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
@@ -250,7 +251,7 @@ def build_catalog_package(
         ),
     )
     if pack.BERZERKER_WARBAND_ID in detachment_ids:
-        # Frenzied Resilience is backed by the owner-identified v995 card.
+        # The Warband timings use the owner-identified v995 cards.
         stratagems += (
             StratagemDefinition(
                 stratagem_id=pack.BERZERKERS_WRATH_STRATAGEM_ID,
@@ -258,6 +259,13 @@ def build_catalog_package(
                 source_id=pack.BERZERKERS_WRATH_SOURCE_ID,
                 command_point_cost=pack.BERZERKERS_WRATH_CP,
                 timing_tags=("shooting",),
+            ),
+            StratagemDefinition(
+                stratagem_id=pack.BLOOD_OFFERING_STRATAGEM_ID,
+                name="Blood Offering",
+                source_id=pack.BLOOD_OFFERING_SOURCE_ID,
+                command_point_cost=pack.BLOOD_OFFERING_CP,
+                timing_tags=("any_phase",),
             ),
             StratagemDefinition(
                 stratagem_id=pack.FRENZIED_RESILIENCE_STRATAGEM_ID,

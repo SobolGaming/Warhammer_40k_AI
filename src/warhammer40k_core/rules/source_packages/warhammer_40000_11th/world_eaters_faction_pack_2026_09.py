@@ -959,3 +959,39 @@ def punish_the_craven_rule_ir() -> RuleIR:
             ),
         ),
     )
+
+
+BLOOD_OFFERING_CP = 1
+BLOOD_OFFERING_STRATAGEM_ID = "000008431002"
+BLOOD_OFFERING_SOURCE_ID = "40k.app:995:world-eaters:berzerker-warband:blood-offering"
+
+
+def blood_offering_rule_ir() -> RuleIR:
+    text = "Secure one objective you controlled at the preceding phase end."
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{BLOOD_OFFERING_SOURCE_ID}:rule",
+        source_id=BLOOD_OFFERING_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-40k-app-v995-blood-offering",
+        clauses=(
+            RuleClause(
+                clause_id=f"{BLOOD_OFFERING_SOURCE_ID}:effect",
+                source_span=span,
+                target=RuleTargetSpec(kind=RuleTargetKind.THIS_UNIT, source_span=span),
+                effects=(
+                    RuleEffectSpec(
+                        kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
+                        source_span=span,
+                        parameters=(
+                            RuleParameter("status", "sticky_objective_control"),
+                            RuleParameter(
+                                "objective_selection", "selected_controlled_objective_marker"
+                            ),
+                            RuleParameter("sticky_effect_kind", "secured"),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )

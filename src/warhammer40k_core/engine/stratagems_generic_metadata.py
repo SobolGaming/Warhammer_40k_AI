@@ -352,10 +352,22 @@ def controlled_objective_effect_selection_ids_for_binding(
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding,
 ) -> tuple[str, ...]:
+    from warhammer40k_core.engine.destroyed_unit_objective_evidence import (
+        DESTRUCTION_OBJECTIVE_EVIDENCE_KEY,
+    )
     from warhammer40k_core.engine.stratagems_targeting import (
         _controlled_objective_marker_ids_for_target,
     )
+    from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 
+    trigger = context.trigger_payload
+    if (
+        context.trigger_kind is TimingTriggerKind.AFTER_UNIT_DESTROYED
+        and isinstance(trigger, dict)
+        and isinstance(evidence := trigger.get(DESTRUCTION_OBJECTIVE_EVIDENCE_KEY), dict)
+        and isinstance(ids := evidence.get("objective_ids"), list)
+    ):
+        return tuple(_validate_identifier(OBJECTIVE_MARKER_CONTEXT_KEY, row) for row in ids)
     return _controlled_objective_marker_ids_for_target(
         state=state,
         player_id=context.player_id,
