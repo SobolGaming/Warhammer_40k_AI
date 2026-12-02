@@ -242,31 +242,31 @@
       }
     },
     "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json": {
-      "after_sha256": "3cde7438408b2dfef0ed8f088ac61ec9c8e71f7287d151b61191c713131fdbcb",
+      "after_sha256": "3ce21009b4496468478c5a53ab48e421068d4f6d83b3e34f103525a486ec82aa",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3cde7438408b2dfef0ed8f088ac61ec9c8e71f7287d151b61191c713131fdbcb",
+          "after": "3ce21009b4496468478c5a53ab48e421068d4f6d83b3e34f103525a486ec82aa",
           "before": null
         }
       }
     },
     "docs/performance/current/helm-of-brazen-ire-fight.json": {
-      "after_sha256": "62607e9df77798dd938c792fb49aff59a345b2753ca3edc7a54651252752e51c",
+      "after_sha256": "f6c5eb5416822e369d3f90a059c36a0103b737e465a5eb7dc8b1135807539abd",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "62607e9df77798dd938c792fb49aff59a345b2753ca3edc7a54651252752e51c",
+          "after": "f6c5eb5416822e369d3f90a059c36a0103b737e465a5eb7dc8b1135807539abd",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json": {
-      "after_sha256": "1cbb8e94c87ab61a50b255735c7fd1df338ca5cde825a963457fc9c9157aa75a",
+      "after_sha256": "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "1cbb8e94c87ab61a50b255735c7fd1df338ca5cde825a963457fc9c9157aa75a",
+          "after": "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
           "before": null
         }
       }
@@ -292,11 +292,15 @@
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "326fd0dfee1e4251bdda3a8e0ad486b514e9a8aea1d6c5b7d63330296de28204",
+      "after_sha256": "19c7e0584d12ed037cc7240213fd16f9dd6cb8e31b6789cd945b2522732e670d",
       "before_sha256": "7817002ff1cf94180dd662db8a510d8b8afb021734fe4a9f9a7c1659bd3cc332",
       "owners": {
+        "@module": {
+          "after": "7a12495226aa173a60ce66a8b100f8bb065d14093e34271dd2654db20fd89216",
+          "before": "b3714f073b46a4f055db0cc58bfb70264331a7e37876aa317d8c0f40292790c3"
+        },
         "fortification_test_addition": {
-          "after": "c2eeb12871a1541cb89834fff4cd1ffb5c9aa09fdb4b19203885d316d81d6bcd",
+          "after": "adaa93eddc848ec7cfaff04eba9888a3270d9a68d7f4643fc2ab1034102cbc6b",
           "before": "86bf2b189a617c4f4dc6606c2af4a12fe9972c895f0a76538f1decb48cd4e747"
         }
       }
@@ -427,6 +431,16 @@
         }
       }
     },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "ecfd78356e46b838650fab779397e1d47ece77b0f0a3e9eb96b737d51d36e605",
+      "before_sha256": "ddf4dac46f07cf776b4c7ed5520bc3bebdc992882041d79e9bed4b56f8376114",
+      "owners": {
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "after": "d9fc2fd057c5b3f08360c0c8a1b26c6d7fdad2ae4f65e8706c906f73ba4dd5e8",
+          "before": "21d519091a8420d7780aaa416c48902c5df81fb9a17fd368f0513da48e4770ff"
+        }
+      }
+    },
     "tests/code_quality/test_registered_source_scopes.py": {
       "after_sha256": "5f75a3c7344b8c2706bb490631e8d159a71c139d6c0898e00ac881078034c5fc",
       "before_sha256": "ad3f2b5e2a3d730fca342ab379e91cb4ba13463ef4ba6837bd69099cc3bccadd",
@@ -490,11 +504,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "944df3d461008628978a7ab2ddc5e50961ba116dd4ba905473bb4c584fff17e8",
+      "after_sha256": "59ca88d4196dca024fe096382932b8bcb1147dc133b5afc2ee459ded837dc900",
       "before_sha256": "dea9f0ec10747f9ea7c94f183d7b65a73808c57f73fb63255a153ddf2d931685",
       "owners": {
         "@module": {
-          "after": "172bea871c3f04732824c07241ee9049864b7b02229da5e3e435f61c11c80726",
+          "after": "ba4da0de99d40b6eed51369647570313519a2061a9cdbd033855d25d8153b883",
           "before": "904c20dd61aaaf54917677e650f67ec0f31d91add0ddfd51d46aec00bc692349"
         }
       }
@@ -834,10 +848,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Share authenticated fight-start receipts only within one Fortification admission.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "Revalidate each new admission and preserve all retained source and mutation checks.",
+      "unchanged_work": "Preserve native behavior, test membership and hosted quality evidence controls."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -920,6 +934,19 @@
       "selected_families": [],
       "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
       "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "engine-numerical-identity-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission"
+      ],
+      "rationale": "Share authenticated fight-start receipts only within one Fortification admission.",
+      "selected_families": [],
+      "source_obligation": "Revalidate each new admission and preserve all retained source and mutation checks.",
+      "unchanged_work": "Preserve native behavior, test membership and hosted quality evidence controls."
     },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
