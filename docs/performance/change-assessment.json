@@ -1,92 +1,143 @@
 {
-  "base": "5ab3964b91f9c1932948cc5ebbe65ff0b27e01c1",
+  "policy": "rules-engine-performance-v3",
+  "base": "0122898d1a7276898ebeb8296bfedb66967ab5ca",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f",
+  "operation_map_sha256": "45e1fb30e587405d2cc3e192988279ea1664f61114dadf17ca194f3e0de58518",
   "changes": {
-    "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "c809967c14931d9e28095c66b77d3d35d7b4664c3b9a719fd4ebd0b3ad6bcffb",
-      "before_sha256": "620bd6a3b28c0a398f43c67dc86bf015ee6d32a1801a559566a544e795b4ef6d",
+    "docs/AI_IMPLEMENTATION_PLAN.md": {
+      "before_sha256": "8b2a5be2ab80047f1c20498d87fe9ece0c5164baaece1241156b106b69cda19c",
+      "after_sha256": "75b617e6ece87f4b50edfcc7bd255e6f10101a0e638e9b3955a21fe0b281d760",
       "owners": {
         "@document": {
-          "after": "c809967c14931d9e28095c66b77d3d35d7b4664c3b9a719fd4ebd0b3ad6bcffb",
-          "before": "620bd6a3b28c0a398f43c67dc86bf015ee6d32a1801a559566a544e795b4ef6d"
+          "before": "8b2a5be2ab80047f1c20498d87fe9ece0c5164baaece1241156b106b69cda19c",
+          "after": "75b617e6ece87f4b50edfcc7bd255e6f10101a0e638e9b3955a21fe0b281d760"
         }
       }
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "03f6ae480ac19b39883f561b79fba2cdce5b387075306a09f98cd1560afc6c92",
-      "before_sha256": "6d773a22682d6f285fb4a3db0f894b0d945b6eb78600c2b83d3bd66bc08d3d26",
+    "scripts/stage4_benchmark_entry.py": {
+      "before_sha256": "4b311d136dc1ae076460599a4961306c9f94858e8262549f6f14486a693fc2f8",
+      "after_sha256": "01333d68bbc9780e8a6e9ed3ea588ceb6adf51ba7f4e6174e7097106eb08bab5",
       "owners": {
         "@module": {
-          "after": "dbb08abda57deb5664d5fd447743d41ba7a6a9c125b66e826b86234fdaa99f49",
-          "before": "8c20b1fa92e2440c7b128d603b776c3789c54d88428abb2fce1b4cda9573f179"
+          "before": "48b29fb49af6486839cf3d5ae2224da77c707c4fc31c2390af86aa2ffa5a29d4",
+          "after": "ca333bee639aedd24bf0b681121468469cfd9f259031840efcad6865f53c3975"
         },
-        "_generated_faction_documents": {
-          "after": null,
-          "before": "137fd04b9d0a3737512a9e75898289595bffae4271f181c1654544e8093b5bcd"
+        "advance": {
+          "before": "aae752d59e99a35dc9a7c060ef9e835246c076ceb1e9f30e83f6c9e949b13639",
+          "after": "71d84bba41dbafabe106edb6adcbd3b3dd322f0ee4a32d6da5726573f5798e26"
         },
-        "generated_faction_documents": {
-          "after": "27ecc614ed933ddfb6f676c32853b5381df9687b9acd4ceb26c89c476f595be7",
-          "before": null
+        "capped": {
+          "before": "066ab8c1cc3b0ea5975ee6e887f890309addf36661db30bbff4c93876f344d14",
+          "after": "b671d10ef71fe0de1a4d3169caa8932b89776fe8208f706e647a4db90c64b18a"
         },
-        "test_chaos_daemons_document_scopes_checked_in_roster_evidence": {
-          "after": "a57882f8049599186e2e980349d4e56987738914c75158162390c8023d80c462",
-          "before": "d70229c2c90bfab2eac392f493d05925a94b1f5017d544cc01dac107c37820bb"
+        "reproduce_west_cooperation": {
+          "before": "9405658bc5200e26120a0f3b3547427ee3969d4087fa9497d4f41e646cd3e001",
+          "after": "db34b3506a8d88597620018106b63c1d267869f6d3af3ac02477288c0876f776"
         },
-        "test_generated_faction_documents_are_current": {
-          "after": "511a7e1c49353be7ad775628eb5e3c89ef9d38a7c32144fe5e7dcd863f90a0ea",
-          "before": "b659901d9155fccaad0480eb1b71d48acfe398346022c6f2ba041461cc5f0de7"
+        "strict_checkpoint": {
+          "before": "d7852f4e5c7caf0b1e96de80cfa16e8a748786c690f979729c052917a0084d96",
+          "after": "d53b07a465add6a734e1982ef5d853410ebbaf3f5d5ece806734997640872f56"
+        }
+      }
+    },
+    "scripts/stage4_objective_contact.py": {
+      "before_sha256": "e73fae5a811639d0696420e274e5d00d09f1d307a4d57955a212077fead69440",
+      "after_sha256": "31438257d6dd4fb682b2af001e389aae1048720fb06d572ba30fb9d0bc3d6817",
+      "owners": {
+        "@module": {
+          "before": "95e170966c8dee1a3d6cda1275ccbcaed6864d03076826d8eca12abd31a3f26f",
+          "after": "8d49ac2e631963fc58035a1cc42c85cdfc7b5169e490af4841d4beec96be032d"
         },
-        "test_generated_faction_documents_separate_component_evidence_from_game_support": {
-          "after": "9a38d7e32f4622a86f9294aff53224d69c45e7277e086122bb8f43447d528f4f",
-          "before": "7813bab960a40788837b7c2fd71a56f1d66ca6adb40a3d065096647c25b02785"
+        "_probe_objective_contacts": {
+          "before": null,
+          "after": "0041200b4d47681f103423546a47b0b16d7dd8615e56f785759328e09cf5d2d0"
         },
-        "test_generated_faction_documents_share_one_section_structure": {
-          "after": "fca9aa941caa2773868a8ea2e6e89305ee7d46ef80d78548737225b53fb98472",
-          "before": "ee96f1c62488edc9571290a26c749c35bde9d5261fd9e6585320ab61d6ea818a"
+        "_run_west_policy_worker": {
+          "before": null,
+          "after": "0639e66cd1ddc3577e836735e84c6ea92170ff2105f270e6ae8f69d323eef9ba"
         },
-        "test_world_eaters_document_credits_only_consumed_split_clauses": {
-          "after": "023bd00f010d43bb3749d314effb9c4db2dc8862d1d2bf8dbff9fe8f35c683ff",
-          "before": "0de940cf05820391c447e6701db7ea3fd253c4b1688eac86e04daa2516fbdfb9"
+        "main": {
+          "before": "2aaca66f2028c877b11cc587e9d6df963b5ddd561c5738d87f3cce48f53f32df",
+          "after": "6d368ea9182d6fe81992359eed7b04c37f29e60fddcb0421a40ec4f80f77635e"
         },
-        "test_world_eaters_document_uses_supplied_component_evidence": {
-          "after": "c9cac75b9751c33427ef711a6c0852d6c572f5237f1beb53fc89f13c9d52d3c3",
-          "before": "c556b0a762c7f64b6f559d07de1028b544bdfa195b47aceda3d47af18147c103"
+        "probe_objective_contacts": {
+          "before": "94408783cde44c168483eaefacb2f27e7e38414f872e125d43c60f0a6761b1bd",
+          "after": "a64e04e0f26b16c1a8e017dfa64e20fa1cb48d6dcc1db074edc51f890b621efc"
         },
-        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "after": "389e46a3c7783a0dfa2073132f8ad9ed9ca2de1bcf29e240e9dca30e1032577c",
-          "before": "d759bcd47b11f8559202c18c6ac1f08eb92845f803e2dabd09ec0e03b1069f0f"
+        "west_policy_follow": {
+          "before": null,
+          "after": "7f56d9630aeaaea97a4a2c7b0236f81454511cefc466d5aa2af6d0ca9138fd89"
+        }
+      }
+    },
+    "scripts/stage4_objective_contact_checks.py": {
+      "before_sha256": "035ba0265b7d7a2c186fc56bb320e18da11305beae5f588d78c018f591931d3f",
+      "after_sha256": "947e2d0432906db33e22001aa655dcf52dfc1bb9d4486d8eae5024d8b95007c9",
+      "owners": {
+        "@module": {
+          "before": "aa12901c8d6505f427e86babdbc727a469d06d857f418040b6540d8be8ed94ac",
+          "after": "d22271eedba24c9ad78f3964e614c200f1e4e5d8cbbb1a3673d09fda05643969"
+        },
+        "test_opt_in_caller_probes_and_commits_first_native_acceptance": {
+          "before": null,
+          "after": "cc3030cb1750c60bfa397cabe72ea4e0e9929829b6cf91ef5216de540d56cd0b"
+        },
+        "test_opt_in_caller_sends_ordered_ids_to_the_two_native_trials": {
+          "before": "e308e353b12edfde19355ba74dd97960ec243ff86c393a7c3b14cc98dcae008b",
+          "after": null
+        },
+        "test_west_policy_uses_issued_hold_without_a_candidate": {
+          "before": null,
+          "after": "bb60d52197b66006c9812321056b1a7b4644da89a96dd601d2834b864198e9f0"
+        },
+        "west_e_action": {
+          "before": null,
+          "after": "8d8d083430686605aed372ae9ca117b536b3a85862bafc4b1a46a2403876d833"
         }
       }
     }
   },
-  "comparisons": {},
-  "full_game": null,
-  "milestone": "ordinary",
-  "operation_map_sha256": "45e1fb30e587405d2cc3e192988279ea1664f61114dadf17ca194f3e0de58518",
-  "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/performance/policy-v3/operation-map.json": {
+    "docs/AI_IMPLEMENTATION_PLAN.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Documents the opt-in West evaluation, its actor-bound move selection and bounded observations.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "scripts/stage4_benchmark_entry.py": {
       "category": "measured_workload",
       "operations": [
-        "berzerkers-v995-finite-scope-control-operation-map",
-        "paid-fall-back-reaction-source",
-        "world-eaters-fight-qualification"
+        "stage4-benchmark-entry-reproducer"
       ],
-      "rationale": "Register the existing generated faction document tests under the CI test speedup operation.",
       "selected_families": [],
+      "rationale": "Reuses the native West origin, scoring and replay path for one opt-in development workload.",
       "source_obligation": null,
-      "unchanged_work": "Retain every existing path, owner, operation and comparison obligation."
+      "unchanged_work": null
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "category": "cache_policy",
+    "scripts/stage4_objective_contact.py": {
+      "category": "measured_workload",
       "operations": [
-        "speedup-test-admission",
-        "world-eaters-fight-source-and-audit"
+        "stage4-benchmark-entry-reproducer"
       ],
-      "rationale": "Share a real deterministic render across pytest workers in one invocation to avoid repeating the most expensive quality fixture.",
       "selected_families": [],
+      "rationale": "Times candidate generation and ranking separately in the opt-in West harness. The actor-view ranker probes at most two candidates per E request and commits the first native-accepted movement proposal through the player facade.",
       "source_obligation": null,
-      "unchanged_work": "Keep every collected test and assertion, renderer input and ordering, CI deadline, and receipt check."
+      "unchanged_work": null
+    },
+    "scripts/stage4_objective_contact_checks.py": {
+      "category": "measured_workload",
+      "operations": [
+        "stage4-benchmark-entry-reproducer"
+      ],
+      "selected_families": [],
+      "rationale": "Checks separate candidate timing fields, native selection, actor and request identity, recorded movement, and the issued Hold on the generator's typed no-translation gap.",
+      "source_obligation": null,
+      "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f"
+  "milestone": "ordinary",
+  "comparisons": {},
+  "full_game": null
 }
