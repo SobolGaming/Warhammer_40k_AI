@@ -122,7 +122,7 @@ def _resolve_fight_request(session: LocalGameSession, request: DecisionRequest) 
 
     option_ids = [option.option_id for option in request.options]
     if request.decision_type == "select_fight_activation":
-        preferred = (FIRST_ATTACKER, LATER_ATTACKER)
+        preferred: tuple[str, ...] = (FIRST_ATTACKER, LATER_ATTACKER)
         if request.actor_id == DEFENDER:
             preferred = (UNPROTECTED,)
         for unit in preferred:
