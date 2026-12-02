@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import replace
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path
 from typing import cast
 
@@ -28,8 +28,9 @@ from tools.generate_ability_support_matrix import (
     DatasheetSupportRow,
     MusteringSupportRow,
     RuntimeContentSemanticCoveragePayload,
-    ability_support_matrix_rows,
-    datasheet_support_rows,
+    _ability_support_catalog_package,  # pyright: ignore[reportPrivateUsage]
+    _ability_support_matrix_rows_from_package,  # pyright: ignore[reportPrivateUsage]
+    _datasheet_support_rows_from_package,  # pyright: ignore[reportPrivateUsage]
     datasheet_support_rows_payload,
     mustering_support_rows,
     mustering_support_rows_payload,
@@ -57,6 +58,7 @@ from warhammer40k_core.engine.semantic_equivalence import (
     SemanticSupportTransfer,
     load_cross_source_semantic_audit,
 )
+from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
 from warhammer40k_core.rules.wahapedia_schema import (
     WahapediaJsonArtifact,
     WahapediaJsonArtifactPayload,
@@ -78,7 +80,9 @@ _GENERATED_ARTIFACTS = (
 
 
 @pytest.mark.parametrize("relative_path", _GENERATED_ARTIFACTS)
-def test_generated_ability_support_artifacts_are_current(relative_path: str) -> None:
+def test_generated_ability_support_artifacts_are_current(
+    relative_path: str, support_inputs: _GeneratedSupportInputs
+) -> None:
     path = ROOT / relative_path
     expected = (
         cast(object, json.loads(path.read_text(encoding="utf-8")))
@@ -86,49 +90,66 @@ def test_generated_ability_support_artifacts_are_current(relative_path: str) -> 
         else path.read_text(encoding="utf-8")
     )
 
-    assert _generated_artifact(relative_path) == expected
+    assert _generated_artifact(relative_path, support_inputs) == expected
 
 
-def _generated_artifact(relative_path: str) -> object:
+def _generated_artifact(relative_path: str, support_inputs: _GeneratedSupportInputs) -> object:
     if relative_path.endswith("ability_coverage_rows.json"):
-        return ability_coverage_rows_payload(_ability_rows())
+        return ability_coverage_rows_payload(support_inputs.ability_rows)
     if relative_path.endswith("ability_support_category_rows.json"):
-        return ability_coverage_category_rows_payload(_category_rows())
+        return ability_coverage_category_rows_payload(support_inputs.category_rows)
     if relative_path.endswith("datasheet_support_rows.json"):
-        return datasheet_support_rows_payload(_datasheet_support_rows())
+        return datasheet_support_rows_payload(support_inputs.datasheet_rows)
     if relative_path.endswith("mustering_support_rows.json"):
         return mustering_support_rows_payload(_mustering_support_rows())
     if relative_path.endswith("runtime_content_semantic_coverage.json"):
         return _runtime_semantic_payload()
     if relative_path.endswith("maulerfiend_cross_faction_support.json"):
-        return _maulerfiend_support_payload()
+        return support_inputs.maulerfiend_payload
     if relative_path.endswith("cross_source_semantic_equivalence.json"):
         return _semantic_audit().to_payload()
     if relative_path == "docs/ABILITY_SUPPORT_MATRIX_V2.md":
         return support_matrix_markdown(
-            ability_coverage_category_rows_payload(_category_rows()),
-            ability_rows=ability_coverage_rows_payload(_ability_rows()),
+            ability_coverage_category_rows_payload(support_inputs.category_rows),
+            ability_rows=ability_coverage_rows_payload(support_inputs.ability_rows),
             runtime_semantic_coverage=_runtime_semantic_payload(),
-            maulerfiend_support=_maulerfiend_support_payload(),
+            maulerfiend_support=support_inputs.maulerfiend_payload,
         )
     if relative_path == "docs/CROSS_SOURCE_SEMANTIC_EQUIVALENCE.md":
         return semantic_equivalence_markdown(_semantic_audit())
     raise AssertionError(f"Unknown generated support artifact: {relative_path}.")
 
 
-@cache
-def _ability_rows() -> tuple[AbilityCoverageRow, ...]:
-    return ability_support_matrix_rows()
+class _GeneratedSupportInputs:
+    @cached_property
+    def package(self) -> CanonicalCatalogPackage:
+        return _ability_support_catalog_package()
+
+    @cached_property
+    def ability_rows(self) -> tuple[AbilityCoverageRow, ...]:
+        return _ability_support_matrix_rows_from_package(self.package)
+
+    @cached_property
+    def category_rows(self) -> tuple[AbilityCoverageCategoryRow, ...]:
+        return ability_coverage_category_rows(self.ability_rows)
+
+    @cached_property
+    def datasheet_rows(self) -> tuple[DatasheetSupportRow, ...]:
+        return _datasheet_support_rows_from_package(
+            package=self.package, ability_rows=self.ability_rows
+        )
+
+    @cached_property
+    def maulerfiend_payload(self) -> MaulerfiendCrossFactionSupportPayload:
+        return maulerfiend_cross_faction_support(
+            datasheet_support_rows=self.datasheet_rows,
+            semantic_audit=_semantic_audit(),
+        )
 
 
-@cache
-def _category_rows() -> tuple[AbilityCoverageCategoryRow, ...]:
-    return ability_coverage_category_rows(_ability_rows())
-
-
-@cache
-def _datasheet_support_rows() -> tuple[DatasheetSupportRow, ...]:
-    return datasheet_support_rows()
+@pytest.fixture(scope="session")
+def support_inputs() -> _GeneratedSupportInputs:
+    return _GeneratedSupportInputs()
 
 
 @cache
@@ -144,14 +165,6 @@ def _runtime_semantic_payload() -> RuntimeContentSemanticCoveragePayload:
 @cache
 def _semantic_audit() -> CrossSourceSemanticAudit:
     return cross_source_semantic_audit()
-
-
-@cache
-def _maulerfiend_support_payload() -> MaulerfiendCrossFactionSupportPayload:
-    return maulerfiend_cross_faction_support(
-        datasheet_support_rows=_datasheet_support_rows(),
-        semantic_audit=_semantic_audit(),
-    )
 
 
 def test_cross_source_semantic_audit_default_paths_are_platform_neutral() -> None:
@@ -422,8 +435,10 @@ def test_cross_source_semantic_audit_uses_exact_other_maulerfiend_static_rule_ir
     assert member.runtime_consumer_ids == runtime_consumer_ids
 
 
-def test_maulerfiend_cross_faction_report_separates_generic_and_local_support() -> None:
-    payload = _maulerfiend_support_payload()
+def test_maulerfiend_cross_faction_report_separates_generic_and_local_support(
+    support_inputs: _GeneratedSupportInputs,
+) -> None:
+    payload = support_inputs.maulerfiend_payload
     rows_by_key = {row["key"]: row for row in payload["rows"]}
 
     assert set(rows_by_key) == {
@@ -527,11 +542,13 @@ def test_maulerfiend_cross_faction_report_separates_generic_and_local_support() 
 
 
 @pytest.mark.parametrize("drift", ["current_name", "historical_name", "datasheet_id", "faction_id"])
-def test_current_vyper_report_preserves_source_identity_guard(drift: str) -> None:
+def test_current_vyper_report_preserves_source_identity_guard(
+    drift: str, support_inputs: _GeneratedSupportInputs
+) -> None:
     semantic = next(
         row for row in aeldari_datasheet_semantic_coverage().rows if row.datasheet_id == "000000605"
     )
-    support = next(row for row in _datasheet_support_rows() if row.datasheet_id == "000000605")
+    support = next(row for row in support_inputs.datasheet_rows if row.datasheet_id == "000000605")
     assert semantic.datasheet_name == "Vypers"
     assert support.datasheet_name == "Vyper"
     _catalog_blocker_description(semantic_row=semantic, support_row=support)
