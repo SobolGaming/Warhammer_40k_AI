@@ -172,6 +172,11 @@ def _session(
         for suffix, roster in (("a", player_a), ("b", bare))
     )
     (bearer_points,) = (row for row in requests[0].unit_points if row.unit_selection_id == _BEARER)
+    bearer_enhancements = tuple(
+        row
+        for row in requests[0].enhancement_point_values
+        if row.target_unit_selection_id == _BEARER
+    )
     session = LocalGameSession()
     session.start(
         GameConfig(
@@ -187,8 +192,10 @@ def _session(
             reserve_unit_points=(
                 ReserveUnitPointValue(
                     unit_instance_id=f"favoured-a:{_BEARER}",
-                    points=bearer_points.points + price_row.points,
-                    source_id=f"{bearer_points.source_id};{price_row.source_id}",
+                    points=bearer_points.points + sum(row.points for row in bearer_enhancements),
+                    source_id=";".join(
+                        (bearer_points.source_id, *(row.source_id for row in bearer_enhancements))
+                    ),
                 ),
             ),
             player_ids=("player-a", "player-b"),
