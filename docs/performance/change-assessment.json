@@ -352,31 +352,31 @@
       }
     },
     "docs/performance/current/stage4-turn-end-primary-fight.json": {
-      "after_sha256": "27d4014a7b19e4ca38138e4593d680bc7ebbecd553d86a8863deee16bbfa8e63",
+      "after_sha256": "abd2b6f67632f7420b477589e150976a69de3d80f8d5e92964dc1117aa301464",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "27d4014a7b19e4ca38138e4593d680bc7ebbecd553d86a8863deee16bbfa8e63",
+          "after": "abd2b6f67632f7420b477589e150976a69de3d80f8d5e92964dc1117aa301464",
           "before": null
         }
       }
     },
     "docs/performance/current/stage4-turn-end-primary-objective-control.json": {
-      "after_sha256": "73c0436f9b5ae7de6cd7a27f92f93593721c40872211c0858414432022d20f42",
+      "after_sha256": "25cae268ee1ad736d6c820b1319e4ba5da4cbbd0a4d68d0e72bd12187fd46dfe",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "73c0436f9b5ae7de6cd7a27f92f93593721c40872211c0858414432022d20f42",
+          "after": "25cae268ee1ad736d6c820b1319e4ba5da4cbbd0a4d68d0e72bd12187fd46dfe",
           "before": null
         }
       }
     },
     "docs/performance/current/stage4-turn-end-primary-reconstruction.json": {
-      "after_sha256": "df81a588c44462bb781eed8e304b9441f85883d00d26ca60234fa00e400f7e51",
+      "after_sha256": "d1706a87f0e31032d5f5016078b3dd4ccaa87f2225daab4f5a743064e9e2d429",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "df81a588c44462bb781eed8e304b9441f85883d00d26ca60234fa00e400f7e51",
+          "after": "d1706a87f0e31032d5f5016078b3dd4ccaa87f2225daab4f5a743064e9e2d429",
           "before": null
         }
       }
