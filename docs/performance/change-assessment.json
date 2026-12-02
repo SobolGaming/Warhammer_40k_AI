@@ -1,6 +1,136 @@
 {
   "base": "397b919752a5c78b20fb20b47dcaf8c4042ff03d",
   "changes": {
+    "ci/test_shards/durations.json": {
+      "after_sha256": "79ff117af6dcba6428e98ddd6485604de3a6937da674ff95fa8249d2fed671dd",
+      "before_sha256": "9bb9e747869d774d1cac4a886776512a35670f52cf96f252e772129a4629538c",
+      "owners": {
+        "@document": {
+          "after": "79ff117af6dcba6428e98ddd6485604de3a6937da674ff95fa8249d2fed671dd",
+          "before": "9bb9e747869d774d1cac4a886776512a35670f52cf96f252e772129a4629538c"
+        }
+      }
+    },
+    "ci/test_shards/shard-1.txt": {
+      "after_sha256": "5c346afbe30cf16f97af051c1cc617b449086f999882a4fbf239b881740f26e1",
+      "before_sha256": "6ad31ab4a6c3c1370a4920b6531bfadfc74bc25136ce150b855d38f3866444d1",
+      "owners": {
+        "@document": {
+          "after": "5c346afbe30cf16f97af051c1cc617b449086f999882a4fbf239b881740f26e1",
+          "before": "6ad31ab4a6c3c1370a4920b6531bfadfc74bc25136ce150b855d38f3866444d1"
+        }
+      }
+    },
+    "ci/test_shards/shard-10.txt": {
+      "after_sha256": "cf44e4ba2b023cfb051deb8e761bad021bf22f55b2ad761b7944842a98bdc7b1",
+      "before_sha256": "1d593118f6414a51f04cfa10e0639525ba25a2ce7ef0c6739a6d3ee1c9ae5628",
+      "owners": {
+        "@document": {
+          "after": "cf44e4ba2b023cfb051deb8e761bad021bf22f55b2ad761b7944842a98bdc7b1",
+          "before": "1d593118f6414a51f04cfa10e0639525ba25a2ce7ef0c6739a6d3ee1c9ae5628"
+        }
+      }
+    },
+    "ci/test_shards/shard-11.txt": {
+      "after_sha256": "cbeb29ccdc5ce3db1721b17cd80917bea8bd4faec170a25cf5fd85674a5ac92c",
+      "before_sha256": "d0cb8360cfeb9cb39b7bb8d8fa906267136f82032e707f51abdaa4ca4c128e4b",
+      "owners": {
+        "@document": {
+          "after": "cbeb29ccdc5ce3db1721b17cd80917bea8bd4faec170a25cf5fd85674a5ac92c",
+          "before": "d0cb8360cfeb9cb39b7bb8d8fa906267136f82032e707f51abdaa4ca4c128e4b"
+        }
+      }
+    },
+    "ci/test_shards/shard-12.txt": {
+      "after_sha256": "663d6744cb434b9db8c8658f6aa6a0b0d60b1563951b86c1bb1c6bef8c6903e9",
+      "before_sha256": "79f12ba46d64ab9f848a69dc13c4c7c8d902214f4b11c021c7d5f1450e07d2f1",
+      "owners": {
+        "@document": {
+          "after": "663d6744cb434b9db8c8658f6aa6a0b0d60b1563951b86c1bb1c6bef8c6903e9",
+          "before": "79f12ba46d64ab9f848a69dc13c4c7c8d902214f4b11c021c7d5f1450e07d2f1"
+        }
+      }
+    },
+    "ci/test_shards/shard-2.txt": {
+      "after_sha256": "7dd1153b598ca8c7baee42984fbe35ce193f45d1251c06907e7458ad5cbcbb8c",
+      "before_sha256": "69594e01863022363fc4db1c3a6d10ee67beec6585415f0730055eedb9cf749d",
+      "owners": {
+        "@document": {
+          "after": "7dd1153b598ca8c7baee42984fbe35ce193f45d1251c06907e7458ad5cbcbb8c",
+          "before": "69594e01863022363fc4db1c3a6d10ee67beec6585415f0730055eedb9cf749d"
+        }
+      }
+    },
+    "ci/test_shards/shard-3.txt": {
+      "after_sha256": "415c195a5f94270bfcca1498cd7dc91dc1f601480060671948b3ffd894ca832d",
+      "before_sha256": "e94e58cc59c7a2814d3e0a0f82caf7280454ab449f7bfb83c4d294b884297ba7",
+      "owners": {
+        "@document": {
+          "after": "415c195a5f94270bfcca1498cd7dc91dc1f601480060671948b3ffd894ca832d",
+          "before": "e94e58cc59c7a2814d3e0a0f82caf7280454ab449f7bfb83c4d294b884297ba7"
+        }
+      }
+    },
+    "ci/test_shards/shard-4.txt": {
+      "after_sha256": "fe46a581edf0cb244013b441098c44028699aff0823defca4024607a6250240f",
+      "before_sha256": "69015e9b97b790311af47508e9dcb13de195817f1575c6b8fd642a7b6ec2372b",
+      "owners": {
+        "@document": {
+          "after": "fe46a581edf0cb244013b441098c44028699aff0823defca4024607a6250240f",
+          "before": "69015e9b97b790311af47508e9dcb13de195817f1575c6b8fd642a7b6ec2372b"
+        }
+      }
+    },
+    "ci/test_shards/shard-5.txt": {
+      "after_sha256": "329e17952ba1dd6940fa720e0f711cd8baca7b2862741e1208596cd04e484b54",
+      "before_sha256": "0707a626e2743bc60f1c87a029e215068454b79cdb66d6ce620068b87fe72229",
+      "owners": {
+        "@document": {
+          "after": "329e17952ba1dd6940fa720e0f711cd8baca7b2862741e1208596cd04e484b54",
+          "before": "0707a626e2743bc60f1c87a029e215068454b79cdb66d6ce620068b87fe72229"
+        }
+      }
+    },
+    "ci/test_shards/shard-6.txt": {
+      "after_sha256": "0dc31a4d7688b5a1bc16c56929003a8416092d082c7d92c49a2a57df7b8e67ca",
+      "before_sha256": "d088612261d93679bfed6e45291b71cd07701765cbf5f1e7f33705376a00acd6",
+      "owners": {
+        "@document": {
+          "after": "0dc31a4d7688b5a1bc16c56929003a8416092d082c7d92c49a2a57df7b8e67ca",
+          "before": "d088612261d93679bfed6e45291b71cd07701765cbf5f1e7f33705376a00acd6"
+        }
+      }
+    },
+    "ci/test_shards/shard-7.txt": {
+      "after_sha256": "f067a02349bb985b2ed3fa7580834b9852e8ff0c36c76c1b4b82d7e52bfdbcdb",
+      "before_sha256": "52f0626faa3332035682f00c25fe9eb0064a12b704795a235b3bc1a372879cfc",
+      "owners": {
+        "@document": {
+          "after": "f067a02349bb985b2ed3fa7580834b9852e8ff0c36c76c1b4b82d7e52bfdbcdb",
+          "before": "52f0626faa3332035682f00c25fe9eb0064a12b704795a235b3bc1a372879cfc"
+        }
+      }
+    },
+    "ci/test_shards/shard-8.txt": {
+      "after_sha256": "e8f0fc581af9412c2a6354ad2f1cfeeda7705217687d10a71be74a8025c06570",
+      "before_sha256": "cb2aa0e86fc1228de9231ce581dd81d92927c36a275f833da28e3bb25659b3e7",
+      "owners": {
+        "@document": {
+          "after": "e8f0fc581af9412c2a6354ad2f1cfeeda7705217687d10a71be74a8025c06570",
+          "before": "cb2aa0e86fc1228de9231ce581dd81d92927c36a275f833da28e3bb25659b3e7"
+        }
+      }
+    },
+    "ci/test_shards/shard-9.txt": {
+      "after_sha256": "07177d0c5ebb95a9b0b010aa987cf598bc3113970b592e12de581168a2eba853",
+      "before_sha256": "2c8023791f223fc575412dbe8f6920bff35f71f8318f239a67b1516e63186d1f",
+      "owners": {
+        "@document": {
+          "after": "07177d0c5ebb95a9b0b010aa987cf598bc3113970b592e12de581168a2eba853",
+          "before": "2c8023791f223fc575412dbe8f6920bff35f71f8318f239a67b1516e63186d1f"
+        }
+      }
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "after_sha256": "c2df12dd3f42c51333b6c874bc64482c36cf7b9378fcbcb6a8a692032c8ee227",
       "before_sha256": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c",
@@ -393,6 +523,136 @@
   "operation_map_sha256": "626ad901899577edd9f070afcbee599880d7741d0817286a92dda3bc0dfa0ff0",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/test_shards/durations.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-1.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-10.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-11.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-12.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-2.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-3.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-4.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-5.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-6.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-7.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-8.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
+    "ci/test_shards/shard-9.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerate deterministic twelve-shard allocation from the complete current covered profile.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The prior raw profile is preserved in Git history. Every selected case and the existing cohort rules are retained."
+    },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
       "operations": [
