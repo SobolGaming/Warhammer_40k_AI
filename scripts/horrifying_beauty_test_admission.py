@@ -79,7 +79,7 @@ SECURED_OBJECTIVE_EXPIRY_RUNTIME_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json"
 )
 SECURED_OBJECTIVE_EXPIRY_RUNTIME_SHA256 = (
-    "21ba9d2b088294780b3e3fbdb4a9a1c558b7db8fd131eeb1d62168cd3abe3d1c"
+    "85c213408c53a81d2b07260df423c2667dca1b4dc33e79caff52410e12887991"
 )
 
 BERZERKER_GLAIVE_BASE = "76161c445f62a3ee1717f7b91cae7839be4f12ac"

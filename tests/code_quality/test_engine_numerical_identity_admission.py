@@ -2128,11 +2128,14 @@ def test_fortification_transition_rejects_source_and_case_drift(
     assert (tmp_path / MANIFEST).read_bytes() == disease.base_manifest
     dark_master = beauty.dark_master_admission(ROOT)
     assert dark_master is not None
-    for name in (beauty.DISEASE_RECEIPT, *disease.sources, *disease.tests):
+    # Use one archived runtime for the Disease receipt, its members, and its manifest.
+    for name in (beauty.DISEASE_RECEIPT, *disease.sources, *disease.tests, MANIFEST):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((ROOT / name).read_bytes())
-    (tmp_path / MANIFEST).write_bytes(dark_master.base_manifest)
+        destination.write_bytes(
+            subprocess.check_output(["git", "show", f"{beauty.DARK_MASTER_BASE}:{name}"], cwd=ROOT)
+        )
+    assert (tmp_path / MANIFEST).read_bytes() == dark_master.base_manifest
     disease_stage = fortification.fortification_test_addition(tmp_path, **parameters)
     assert disease_stage is not None
     disease_receipt, disease_suites, disease_raw = disease_stage
@@ -2146,6 +2149,11 @@ def test_fortification_transition_rejects_source_and_case_drift(
         (beauty.DISEASE_RECEIPT, "Disease of Mirth admission source receipt drifted"),
         (
             "src/warhammer40k_core/engine/catalog_fight_start_battle_shock.py",
+            "Disease of Mirth runtime source drifted",
+        ),
+        (
+            "src/warhammer40k_core/engine/faction_content/"
+            "warhammer_40000_11th/chaos_daemons/army_rule.py",
             "Disease of Mirth runtime source drifted",
         ),
         (beauty.DISEASE_OWNER, "Cutover member bytes changed"),

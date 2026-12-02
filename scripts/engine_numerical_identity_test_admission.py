@@ -3059,7 +3059,7 @@ _SECURED_OBJECTIVE_EXPIRY_TEST_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json"
 )
 _SECURED_OBJECTIVE_EXPIRY_TEST_SHA256 = (
-    "b0a781da2681c5d8222915be3f157d186a752696bd4b293b0bfd85f8765170b2"
+    "5d8f10f8cd0cf05853d0879a06165841993d21a308112b06893e37d141fd7cfb"
 )
 
 

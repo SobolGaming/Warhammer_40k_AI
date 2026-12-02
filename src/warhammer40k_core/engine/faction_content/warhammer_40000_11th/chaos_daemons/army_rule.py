@@ -1448,14 +1448,12 @@ def _objective_controlled_by_player(
         phase=state.current_battle_phase or BattlePhase.COMMAND,
         ruleset_descriptor=state.runtime_ruleset_descriptor(),
     )
-    objective_record = apply_sticky_objective_control(
+    record = apply_sticky_objective_control(
         record=resolve_objective_control(objective_context),
         states=tuple(state.sticky_objective_control_states),
         check_expiry=False,
     )
-    result = objective_record.result_by_objective_id(
-        _validate_identifier("objective_id", objective_id)
-    )
+    result = record.result_by_objective_id(_validate_identifier("objective_id", objective_id))
     if result.status is ObjectiveControlStatus.UNSUPPORTED:
         raise GameLifecycleError("Shadow of Chaos cannot use unsupported objective control.")
     return (

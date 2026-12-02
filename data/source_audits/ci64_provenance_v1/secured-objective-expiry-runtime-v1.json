@@ -5,8 +5,8 @@
     "sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da"
   },
   "manifest": {
-    "fingerprint": "d3bd71fd724a34a0ef5a36a5102708d0ea8df65516df1d4171c67a93f35a8c61",
-    "sha256": "91b7e9e1e955a6f67ff60e400a1573946a68af0a57bae01e51c710facf1833c2"
+    "fingerprint": "a7c4b5234e7fc2bbccdcda9235fe03dec6fac092aabcbd10b135126a36fb91c9",
+    "sha256": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44"
   },
   "schema": "finite-secured-objective-expiry-runtime-v1",
   "sources": {

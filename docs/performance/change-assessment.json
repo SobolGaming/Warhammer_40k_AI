@@ -132,101 +132,101 @@
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "c2df12dd3f42c51333b6c874bc64482c36cf7b9378fcbcb6a8a692032c8ee227",
+      "after_sha256": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5",
       "before_sha256": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c",
       "owners": {
         "@document": {
-          "after": "c2df12dd3f42c51333b6c874bc64482c36cf7b9378fcbcb6a8a692032c8ee227",
+          "after": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5",
           "before": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "add369cdfb75a566b762490bf2c661de3b6af95e753699c4284f3d30ac35effd",
+      "after_sha256": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c",
       "before_sha256": "323635df54f8581d01073e4e93c00696d32b4a8ba251e1f1e3c43977a1ab9ead",
       "owners": {
         "@document": {
-          "after": "add369cdfb75a566b762490bf2c661de3b6af95e753699c4284f3d30ac35effd",
+          "after": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c",
           "before": "323635df54f8581d01073e4e93c00696d32b4a8ba251e1f1e3c43977a1ab9ead"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "4cc6030fc8639f697eda6db44dbc316f2f9352d93f014aba959decda10a4fef3",
+      "after_sha256": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86",
       "before_sha256": "28dfbbf611e0097a842afcacb7ecb6c00273b93472e0d027c2fcf8c8b32cadf0",
       "owners": {
         "@document": {
-          "after": "4cc6030fc8639f697eda6db44dbc316f2f9352d93f014aba959decda10a4fef3",
+          "after": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86",
           "before": "28dfbbf611e0097a842afcacb7ecb6c00273b93472e0d027c2fcf8c8b32cadf0"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "3f76be5595ad6566f225be008a09752ebfb6b41e6ce2a72a4a6c0cd3ba9194cb",
+      "after_sha256": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2",
       "before_sha256": "a266836487dc18b0cebc7e28e37871c365afa81789bf4245c143ed85aeda5ba8",
       "owners": {
         "@document": {
-          "after": "3f76be5595ad6566f225be008a09752ebfb6b41e6ce2a72a4a6c0cd3ba9194cb",
+          "after": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2",
           "before": "a266836487dc18b0cebc7e28e37871c365afa81789bf4245c143ed85aeda5ba8"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "aeebb7b8f8f6864b40d38fa34c196c2b2fc95bb0c65606d6269ca3f258c96a39",
+      "after_sha256": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c",
       "before_sha256": "49a5f766c94cb5ec49525a63f30d3c866f5dd4c386a60fb28d51adea885652ed",
       "owners": {
         "@document": {
-          "after": "aeebb7b8f8f6864b40d38fa34c196c2b2fc95bb0c65606d6269ca3f258c96a39",
+          "after": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c",
           "before": "49a5f766c94cb5ec49525a63f30d3c866f5dd4c386a60fb28d51adea885652ed"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "228a9a2b49e740e0f2097abb1499f2a6e25da0d74873bcbd68804cd616bc715c",
+      "after_sha256": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c",
       "before_sha256": "d1b82a278f9c3115f38a6d393eb417b0ac1e4a2ab302e0ed715ef8d7d349f613",
       "owners": {
         "@document": {
-          "after": "228a9a2b49e740e0f2097abb1499f2a6e25da0d74873bcbd68804cd616bc715c",
+          "after": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c",
           "before": "d1b82a278f9c3115f38a6d393eb417b0ac1e4a2ab302e0ed715ef8d7d349f613"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "33b2e78e0866efde58422f438716443bf2456ae7aed49fd24703722a256a9436",
+      "after_sha256": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa",
       "before_sha256": "e228788e84932582bd76ea677a6c5e5de14713d9daaa05c50f1f7b13082064dd",
       "owners": {
         "@document": {
-          "after": "33b2e78e0866efde58422f438716443bf2456ae7aed49fd24703722a256a9436",
+          "after": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa",
           "before": "e228788e84932582bd76ea677a6c5e5de14713d9daaa05c50f1f7b13082064dd"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "e21d7fbbb0668e3b04e285056356e068c5521c7dae7a4d7d315bebf22927580c",
+      "after_sha256": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786",
       "before_sha256": "3ce62a0c4ef9955b24838a2e3b2cead122886c28b3d5d01295b047a561f1273b",
       "owners": {
         "@document": {
-          "after": "e21d7fbbb0668e3b04e285056356e068c5521c7dae7a4d7d315bebf22927580c",
+          "after": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786",
           "before": "3ce62a0c4ef9955b24838a2e3b2cead122886c28b3d5d01295b047a561f1273b"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json": {
-      "after_sha256": "21ba9d2b088294780b3e3fbdb4a9a1c558b7db8fd131eeb1d62168cd3abe3d1c",
+      "after_sha256": "85c213408c53a81d2b07260df423c2667dca1b4dc33e79caff52410e12887991",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "21ba9d2b088294780b3e3fbdb4a9a1c558b7db8fd131eeb1d62168cd3abe3d1c",
+          "after": "85c213408c53a81d2b07260df423c2667dca1b4dc33e79caff52410e12887991",
           "before": null
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json": {
-      "after_sha256": "b0a781da2681c5d8222915be3f157d186a752696bd4b293b0bfd85f8765170b2",
+      "after_sha256": "5d8f10f8cd0cf05853d0879a06165841993d21a308112b06893e37d141fd7cfb",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b0a781da2681c5d8222915be3f157d186a752696bd4b293b0bfd85f8765170b2",
+          "after": "5d8f10f8cd0cf05853d0879a06165841993d21a308112b06893e37d141fd7cfb",
           "before": null
         }
       }
@@ -282,11 +282,11 @@
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "6df52db96310c0b90411efef8a8ae9a850fa54392f9b37993b745d2a8be98eea",
+      "after_sha256": "f42414ceb1b6e0aa4f46942345bc2e78ff620da7bc70df073a9c33e6061971fa",
       "before_sha256": "030ddebcbde49d034faad05ce29749b3826c29ab235d86f8de63cc96b6410234",
       "owners": {
         "@module": {
-          "after": "1813e76f3c7567a104d31e4e07624c423cd20cc9301fd823674235c5cc5aa00c",
+          "after": "8f284322c53d81a62ad32beb60d3a99d806c209436458c94038d7b9435b44bb0",
           "before": "df7a1b472e7784971d1b4d0a8f8cb522d79a9cac768462d62a1dd26c122c1eac"
         },
         "_check_retained_source_preimage": {
@@ -314,11 +314,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "e0f09cec5e095b23e912411b8289ccbbd9f864b422e6b06f07a420dcdc9bf8d9",
+      "after_sha256": "fc746e8b3bb0e2cdcde0c14e181e22a585e643918c061d5e836f8fd21b51c6eb",
       "before_sha256": "ba19fef4f86b20d13d22d90f580099083146cacc14bc93592ada99de8eb93f9b",
       "owners": {
         "@module": {
-          "after": "4f47abb9d94c3c562002f43ebbe5fb34a276a74dc94053f81bf51f962820b23c",
+          "after": "8a737aaeab20b674ecfa44af2c7c45c1d1f2d97a4dc116e6777dedebedead5f0",
           "before": "9b73cd7b33fcfcc1d84bfd74d66221a9a1492e805e438535eb7af8a69148a46e"
         },
         "_validate_berzerker_glaive_admission": {
@@ -336,21 +336,21 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "91b7e9e1e955a6f67ff60e400a1573946a68af0a57bae01e51c710facf1833c2",
+      "after_sha256": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44",
       "before_sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da",
       "owners": {
         "@document": {
-          "after": "91b7e9e1e955a6f67ff60e400a1573946a68af0a57bae01e51c710facf1833c2",
+          "after": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44",
           "before": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
-      "after_sha256": "220f8210775f6b16ae03e2830bb313d0e74b999dd80365989083934f76e3f2d1",
+      "after_sha256": "893fd6d270d55aacb9bd2d6938fb980d1a1ae5d51656ebfe7d9c024adf59380f",
       "before_sha256": "66cd120be9a8df1daee1f2d1006964d32d2b44622e602d9b1bb4f47390aeb2f7",
       "owners": {
         "_objective_controlled_by_player": {
-          "after": "aab139a589c92133ba011eed0227eee2c9162deb19366f1fe96b4e29cc33280f",
+          "after": "79591f1193cc2981126ce2ca4909c0cbd338ac087f17f1f079b8978109840ba0",
           "before": "3dae9534c6b79a85aae680f4c5f03c38777a3f86ef8acfda530a0f35c9747932"
         },
         "shadow_regions_for_player": {
@@ -482,6 +482,16 @@
         "_controlled_objective_marker_ids_for_target": {
           "after": "d553fe5f0e459b772e37a7681d0925196c3159433a0b4cf1054b63d7017880b8",
           "before": "b78f8ca452198862f4e52873f96936b448fb7309344c247096f10453a9eb6347"
+        }
+      }
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "ddf4dac46f07cf776b4c7ed5520bc3bebdc992882041d79e9bed4b56f8376114",
+      "before_sha256": "6ab50a935ec02a9edef8a1181736e823bb7300797ab9174c3943f1d0de02393d",
+      "owners": {
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "after": "21d519091a8420d7780aaa416c48902c5df81fb9a17fd368f0513da48e4770ff",
+          "before": "51b1bed1e0630b001bce1ea2bc66d4e5d912047bc3a7a2a7ccb9017ac14cb7a5"
         }
       }
     },
@@ -964,6 +974,19 @@
       "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
       "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
     },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "engine-numerical-identity-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission"
+      ],
+      "rationale": "Bind the Secured objective lifetime and native restore proof to the existing source chronology.",
+      "selected_families": [],
+      "source_obligation": "Core Rules 14.03 expires a Secured objective at a real phase end only when the opposing player's Objective Control strictly exceeds the securing player's.",
+      "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
+    },
     "tests/rules/section14/test_secured.py": {
       "category": "rule_semantics",
       "operations": [
@@ -976,5 +999,5 @@
       "unchanged_work": "The native rule windows and underlying scoring ledger are reused without additional player decisions."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d3bd71fd724a34a0ef5a36a5102708d0ea8df65516df1d4171c67a93f35a8c61"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a7c4b5234e7fc2bbccdcda9235fe03dec6fac092aabcbd10b135126a36fb91c9"
 }
