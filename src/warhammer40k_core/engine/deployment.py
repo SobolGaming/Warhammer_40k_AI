@@ -871,7 +871,7 @@ def deployment_unit_views_for_player(
     army = state.army_definition_for_player(requested_player_id)
     if army is None:
         raise GameLifecycleError("Deployment unit options require a mustered army.")
-    unavailable_component_ids = _unavailable_component_unit_ids(state)
+    unavailable_unit_ids = _unavailable_deployment_unit_ids(state)
     deployed_component_ids = _deployed_component_unit_ids(state)
     removed_model_ids = set(
         () if state.battlefield_state is None else state.battlefield_state.removed_model_ids
@@ -880,7 +880,7 @@ def deployment_unit_views_for_player(
     available: list[RulesUnitView] = []
     for view in views:
         component_ids = set(view.component_unit_instance_ids)
-        if component_ids & unavailable_component_ids:
+        if view.unit_instance_id in unavailable_unit_ids or component_ids & unavailable_unit_ids:
             continue
         if component_ids & deployed_component_ids:
             continue
@@ -1275,14 +1275,12 @@ def _deployed_component_unit_ids(state: GameState) -> set[str]:
     }
 
 
-def _unavailable_component_unit_ids(state: GameState) -> set[str]:
-    unavailable = {
-        reserve_state.unit_instance_id
-        for reserve_state in state.reserve_states
-        if reserve_state.is_unarrived
-    }
+def _unavailable_deployment_unit_ids(state: GameState) -> set[str]:
+    """Collect canonical reserve IDs and physical cargo or transport IDs."""
+    unavailable: set[str] = set()
     for reserve_state in state.reserve_states:
         if reserve_state.is_unarrived:
+            unavailable.add(reserve_state.unit_instance_id)
             unavailable.update(reserve_state.embarked_unit_instance_ids)
     for cargo_state in state.transport_cargo_states:
         unavailable.update(cargo_state.embarked_unit_instance_ids)
