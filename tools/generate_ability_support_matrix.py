@@ -3238,10 +3238,11 @@ def _world_eaters_support_markdown(
     rule_evidence = {
         "berzerker-warband": (
             ("Relentless Rage",),
-            "Partial",
+            "Supported",
             "+1 Attack on eligible World Eaters melee profiles, including without a charge.",
-            "Native profile check with Lord Invocatus, pistol and Strength controls.",
-            "Full Fight-phase and opponent-control cases remain open.",
+            "Native Invocatus Fight on either turn, with opponent-only Warband, pistol, "
+            "and Strength controls.",
+            "Evidence covers the v995 development catalog.",
         ),
         "brazen-engines": (
             ("Rampaging Terrors",),
@@ -3427,7 +3428,7 @@ def _world_eaters_detachment_options(
         (vessels_stratagems, september.PUNISH_THE_CRAVEN_SOURCE_ID, "Supported"),
         (vessels_stratagems, september.SCORN_THE_WITCH_SOURCE_ID, "Supported"),
         (warband_stratagems, september.BERZERKERS_WRATH_SOURCE_ID, "Supported"),
-        (warband_stratagems, september.FRENZIED_RESILIENCE_SOURCE_ID, "Partial"),
+        (warband_stratagems, september.FRENZIED_RESILIENCE_SOURCE_ID, "Supported"),
     ):
         records = tuple(
             record

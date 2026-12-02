@@ -1432,6 +1432,7 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
     } == {
         source.ASPIRE_TO_INFAMY_STRATAGEM_ID,
         source.BERZERKERS_WRATH_STRATAGEM_ID,
+        source.FRENZIED_RESILIENCE_STRATAGEM_ID,
         source.PUNISH_THE_CRAVEN_STRATAGEM_ID,
         source.SCORN_THE_WITCH_STRATAGEM_ID,
     }

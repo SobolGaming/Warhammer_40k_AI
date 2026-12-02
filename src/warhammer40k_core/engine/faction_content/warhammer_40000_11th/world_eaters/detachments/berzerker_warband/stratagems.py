@@ -6,7 +6,7 @@ from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.shooting_surge_distance import SURGE_ELIGIBLE_UNITS_KEY
 from warhammer40k_core.engine.stratagems import (
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
-    SELECTED_TARGET_UNIT_TARGET_POLICY_ID,
+    SELECTED_TARGET_UNIT_CONTEXT_KEY,
     StratagemAvailabilityKind,
     StratagemCatalogRecord,
     StratagemCategory,
@@ -31,6 +31,7 @@ CONTRIBUTION_ID = "warhammer_40000_11th:world_eaters:detachment:berzerker_warban
 
 def runtime_contribution() -> RuntimeContentContribution:
     rule = source.frenzied_resilience_rule_ir()
+    selected_target_key = SELECTED_TARGET_UNIT_CONTEXT_KEY
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
         stratagem_records=(
@@ -93,11 +94,17 @@ def runtime_contribution() -> RuntimeContentContribution:
                     ),
                     target_spec=StratagemTargetSpec(
                         target_kind=StratagemTargetKind.FRIENDLY_UNIT,
-                        target_policy_id=SELECTED_TARGET_UNIT_TARGET_POLICY_ID,
+                        target_policy_id=CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
                         required_faction_keywords=(source.WORLD_EATERS_FACTION_KEYWORD,),
                     ),
                     handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
-                    effect_payload=validate_json_value({"rule_ir": rule.to_payload()}),
+                    effect_payload=validate_json_value(
+                        {
+                            "rule_ir": rule.to_payload(),
+                            REQUIRED_TRIGGER_CONTEXT_KEYS_KEY: [selected_target_key],
+                            TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY: selected_target_key,
+                        }
+                    ),
                 ),
                 availability_kind=StratagemAvailabilityKind.DETACHMENT,
                 detachment_id=source.BERZERKER_WARBAND_ID,
