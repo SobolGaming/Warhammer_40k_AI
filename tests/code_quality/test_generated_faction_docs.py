@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import re
 from dataclasses import replace
-from functools import cache
 from pathlib import Path
+from typing import cast
 
 import pytest
 from tools.canonical_json_hash import canonical_json_sha256
@@ -26,10 +26,12 @@ from tools.generate_ability_support_matrix import (
 )
 from tools.maulerfiend_cross_faction_support import maulerfiend_cross_faction_support
 
+from tests.support.cross_worker_fixture_cache import load_or_build_json_fixture
 from warhammer40k_core.engine.ability_coverage import (
     AbilityCoverageSupportStage,
     ability_clause_coverage_rows_for_rule_ir,
 )
+from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_detachments_2026_27,
@@ -44,8 +46,10 @@ FACTION_DOCUMENT_FILENAMES = tuple(
 
 
 @pytest.mark.parametrize("filename", FACTION_DOCUMENT_FILENAMES)
-def test_generated_faction_documents_are_current(filename: str) -> None:
-    generated = _generated_faction_documents()
+def test_generated_faction_documents_are_current(
+    filename: str, generated_faction_documents: dict[str, str]
+) -> None:
+    generated = generated_faction_documents
     committed_filenames = {path.name for path in FACTION_DOCS_DIR.glob("*.md")}
 
     assert tuple(generated) == FACTION_DOCUMENT_FILENAMES
@@ -66,8 +70,9 @@ def test_generated_json_dependency_hashes_ignore_checkout_line_endings(tmp_path:
 @pytest.mark.parametrize("filename", FACTION_DOCUMENT_FILENAMES)
 def test_generated_faction_documents_separate_component_evidence_from_game_support(
     filename: str,
+    generated_faction_documents: dict[str, str],
 ) -> None:
-    document = _generated_faction_documents()[filename]
+    document = generated_faction_documents[filename]
 
     assert "## At a glance" in document
     assert "Partial" in document
@@ -86,8 +91,10 @@ def test_generated_faction_documents_separate_component_evidence_from_game_suppo
 
 
 @pytest.mark.parametrize("filename", FACTION_DOCUMENT_FILENAMES)
-def test_generated_faction_documents_share_one_section_structure(filename: str) -> None:
-    document = _generated_faction_documents()[filename]
+def test_generated_faction_documents_share_one_section_structure(
+    filename: str, generated_faction_documents: dict[str, str]
+) -> None:
+    document = generated_faction_documents[filename]
     section_titles = tuple(
         line.removeprefix("## ") for line in document.splitlines() if line.startswith("## ")
     )
@@ -95,8 +102,10 @@ def test_generated_faction_documents_share_one_section_structure(filename: str) 
     assert section_titles == FACTION_SUPPORT_SECTION_TITLES
 
 
-def test_chaos_daemons_document_scopes_checked_in_roster_evidence() -> None:
-    document = _generated_faction_documents()["chaos-daemons.md"]
+def test_chaos_daemons_document_scopes_checked_in_roster_evidence(
+    generated_faction_documents: dict[str, str],
+) -> None:
+    document = generated_faction_documents["chaos-daemons.md"]
 
     assert "declares 2,000 points in nine units and 39 models" in document
     assert "declared unit prices match the October MFM" in document
@@ -163,8 +172,10 @@ def test_world_eaters_document_keeps_catalog_only_datasheets_missing() -> None:
     assert "Chaos Terminators" not in _item_names([partial])
 
 
-def test_world_eaters_document_uses_supplied_component_evidence() -> None:
-    with_evidence = _generated_faction_documents()["world-eaters.md"]
+def test_world_eaters_document_uses_supplied_component_evidence(
+    generated_faction_documents: dict[str, str],
+) -> None:
+    with_evidence = generated_faction_documents["world-eaters.md"]
     without_evidence = _world_eaters_report_without_local_abilities(())
 
     def catalog_rows(document: str) -> dict[str, list[str]]:
@@ -212,7 +223,9 @@ def test_world_eaters_document_uses_supplied_component_evidence() -> None:
     assert not re.search(r"\b\d{9}\b", with_evidence)
 
 
-def test_world_eaters_document_credits_only_consumed_split_clauses() -> None:
+def test_world_eaters_document_credits_only_consumed_split_clauses(
+    generated_faction_documents: dict[str, str],
+) -> None:
     artifact = _load_artifact(source_json_dir=DEFAULT_SOURCE_JSON_DIR, table="Datasheets_abilities")
     ability_ids = {"000002626:3", "000002626:4"}
     stages: dict[str, tuple[AbilityCoverageSupportStage, ...]] = {}
@@ -240,7 +253,7 @@ def test_world_eaters_document_credits_only_consumed_split_clauses() -> None:
         "Forwards, for Blood!": (AbilityCoverageSupportStage.IR_COMPILED_UNSUPPORTED,),
     }
 
-    document = _generated_faction_documents()["world-eaters.md"]
+    document = generated_faction_documents["world-eaters.md"]
     detail = next(row for row in _table_rows(document) if row[0] == "Master of Executions")
     assert detail[2:] == [
         "Partial",
@@ -250,8 +263,10 @@ def test_world_eaters_document_credits_only_consumed_split_clauses() -> None:
     ]
 
 
-def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
-    document = _generated_faction_documents()["world-eaters.md"]
+def test_world_eaters_snapshot_matches_the_reviewed_inventory(
+    generated_faction_documents: dict[str, str],
+) -> None:
+    document = generated_faction_documents["world-eaters.md"]
     snapshot = document.split("## Semantic Support Snapshot\n", 1)[1].split("\n## ", 1)[0]
     sections = dict(section.split("\n", 1) for section in snapshot.split("\n### ")[1:])
     assert tuple(sections) == (
@@ -407,6 +422,22 @@ def _world_eaters_report_without_local_abilities(
     )
 
 
-@cache
-def _generated_faction_documents() -> dict[str, str]:
-    return faction_support_markdown_files()
+@pytest.fixture(scope="module")
+def generated_faction_documents(
+    tmp_path_factory: pytest.TempPathFactory,
+    pytestconfig: pytest.Config,
+) -> dict[str, str]:
+    def build() -> JsonValue:
+        # Canonical JSON sorts object keys. Pairs retain the renderer's faction order.
+        return [
+            [filename, content] for filename, content in faction_support_markdown_files().items()
+        ]
+
+    return load_or_build_json_fixture(
+        key="generated-faction-documents-v1",
+        source_files=(Path(__file__), ROOT / "tools/generate_ability_support_matrix.py"),
+        tmp_path_factory=tmp_path_factory,
+        pytestconfig=pytestconfig,
+        build_payload=build,
+        restore_value=lambda raw: dict(cast(list[list[str]], raw)),
+    )

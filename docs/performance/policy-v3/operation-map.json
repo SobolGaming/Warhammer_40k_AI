@@ -38642,6 +38642,7 @@
         "tests/support/cross_worker_fixture_cache.py",
         "tests/conftest.py",
         "tests/s25_native_profile_helpers.py",
+        "tests/code_quality/test_generated_faction_docs.py",
         "tests/code_quality/test_performance_policy.py",
         "tests/support/cavalcade_v995.py"
       ],
