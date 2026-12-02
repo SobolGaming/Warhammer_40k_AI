@@ -3,7 +3,7 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "a1eae65b29f5729ac963a8cb44d9009503a2e791b965bb172afe6853d5e257ed",
+    "fixture_sha256": "958971c5abdd4ee8cc80c27fbf4e4794c4824bb197c4dcf924806b6673af8534",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139",
     "samples": {
       "complete-fight-phase": [
-        20.578681356000004,
-        20.275567308000007,
-        20.603147551999996
+        20.394405909,
+        19.66014702000001,
+        19.739584481999998
       ]
     },
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6"
@@ -30,7 +30,7 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "a1eae65b29f5729ac963a8cb44d9009503a2e791b965bb172afe6853d5e257ed",
+    "fixture_sha256": "958971c5abdd4ee8cc80c27fbf4e4794c4824bb197c4dcf924806b6673af8534",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
@@ -43,14 +43,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d3bd71fd724a34a0ef5a36a5102708d0ea8df65516df1d4171c67a93f35a8c61",
     "samples": {
       "complete-fight-phase": [
-        20.67996768400002,
-        19.935947510999995,
-        20.024911922000058
+        19.783070191000036,
+        20.08247305499998,
+        19.899694633000024
       ]
     },
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6"
   },
-  "head_input_digest": "0a648e7d0ff727fe10904cdce8324fcd65029b0491374c3793cba042836926fe",
+  "head_input_digest": "2cee33bffaca7b790c13afbe5267f2e62fab3eef8124bc4bd5d5d291ecc03c4a",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d3bd71fd724a34a0ef5a36a5102708d0ea8df65516df1d4171c67a93f35a8c61",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",
