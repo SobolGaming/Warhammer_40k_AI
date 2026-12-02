@@ -22,6 +22,7 @@ from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.list_validation import UnitMusterSelection
 from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
@@ -118,7 +119,7 @@ def _checkpoint(
         ),
     )
     definitions = Section02Definitions(replace(package, army_catalog=fixture_catalog), 0.0)
-    own = (selection(definitions, target_sheet_id, "victim"),)
+    own: tuple[UnitMusterSelection, ...] = (selection(definitions, target_sheet_id, "victim"),)
     if duplicate:
         own += (selection(definitions, target_sheet_id, "second-victim"),)
     battle = scene(

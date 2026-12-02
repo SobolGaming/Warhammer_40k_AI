@@ -90,10 +90,10 @@
       "sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a"
     },
     "tests/factions/world_eaters/unit/test_blood_offering.py": {
-      "blob_sha1": "ec7a613acb904d1ea9055026027c085039a5deb7",
-      "bytes": 21951,
+      "blob_sha1": "a115f2d5f2dc0eaa5932132a9891ea5e65a6b3f5",
+      "bytes": 22057,
       "mode": "100644",
-      "sha256": "726548621494c95fc0689e9125521e5dc656b636b3c15f7b709815c207cb7f4e"
+      "sha256": "95d7701df15f128a104de1474935836749d284485c7278704a087f13682823fe"
     }
   }
 }
