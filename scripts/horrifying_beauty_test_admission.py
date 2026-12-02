@@ -559,7 +559,12 @@ def _load_admission(
     ).encode()
     # The reviewed preimages must reconstruct the exact base manifest without
     # relying on a base commit object in a shallow test checkout.
-    _checked_manifest(before, data["base_manifest"], name)
+    # The reconstructed bytes are digest-pinned, including the fingerprint just written.
+    if data["base_manifest"] != {
+        "sha256": hashlib.sha256(before).hexdigest(),
+        "fingerprint": fingerprint,
+    }:
+        raise SystemExit(f"{name} runtime manifest identity drifted.")
     current_tests = None
     if test_successor is not None:
         if any(

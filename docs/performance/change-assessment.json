@@ -1,1009 +1,138 @@
 {
-  "base": "76161c445f62a3ee1717f7b91cae7839be4f12ac",
-  "changes": {
-    "ci/test_shards/durations.json": {
-      "after_sha256": "9bb9e747869d774d1cac4a886776512a35670f52cf96f252e772129a4629538c",
-      "before_sha256": "590beaabe8f8fbe7823e785a670b422e638772d946dd0c9255581a24e59dfdcf",
-      "owners": {
-        "@document": {
-          "after": "9bb9e747869d774d1cac4a886776512a35670f52cf96f252e772129a4629538c",
-          "before": "590beaabe8f8fbe7823e785a670b422e638772d946dd0c9255581a24e59dfdcf"
-        }
-      }
-    },
-    "ci/test_shards/shard-1.txt": {
-      "after_sha256": "6ad31ab4a6c3c1370a4920b6531bfadfc74bc25136ce150b855d38f3866444d1",
-      "before_sha256": "d334d85c544650739e10a48aedd83396dd599b0cd5508caea51f4adff8c0b91b",
-      "owners": {
-        "@document": {
-          "after": "6ad31ab4a6c3c1370a4920b6531bfadfc74bc25136ce150b855d38f3866444d1",
-          "before": "d334d85c544650739e10a48aedd83396dd599b0cd5508caea51f4adff8c0b91b"
-        }
-      }
-    },
-    "ci/test_shards/shard-10.txt": {
-      "after_sha256": "1d593118f6414a51f04cfa10e0639525ba25a2ce7ef0c6739a6d3ee1c9ae5628",
-      "before_sha256": "7b0e6b307da8666eb93a27dfd4cfd1c89b10df6dd77997bfeb8b14ceb2481fe8",
-      "owners": {
-        "@document": {
-          "after": "1d593118f6414a51f04cfa10e0639525ba25a2ce7ef0c6739a6d3ee1c9ae5628",
-          "before": "7b0e6b307da8666eb93a27dfd4cfd1c89b10df6dd77997bfeb8b14ceb2481fe8"
-        }
-      }
-    },
-    "ci/test_shards/shard-11.txt": {
-      "after_sha256": "d0cb8360cfeb9cb39b7bb8d8fa906267136f82032e707f51abdaa4ca4c128e4b",
-      "before_sha256": "0811afac3638f691072407749162c532c747a145a2cec02f17bfe2d896b4006e",
-      "owners": {
-        "@document": {
-          "after": "d0cb8360cfeb9cb39b7bb8d8fa906267136f82032e707f51abdaa4ca4c128e4b",
-          "before": "0811afac3638f691072407749162c532c747a145a2cec02f17bfe2d896b4006e"
-        }
-      }
-    },
-    "ci/test_shards/shard-12.txt": {
-      "after_sha256": "79f12ba46d64ab9f848a69dc13c4c7c8d902214f4b11c021c7d5f1450e07d2f1",
-      "before_sha256": "8460506bff9ba1c5b95a713798172e561535128482b85ef555e329e97b563ec8",
-      "owners": {
-        "@document": {
-          "after": "79f12ba46d64ab9f848a69dc13c4c7c8d902214f4b11c021c7d5f1450e07d2f1",
-          "before": "8460506bff9ba1c5b95a713798172e561535128482b85ef555e329e97b563ec8"
-        }
-      }
-    },
-    "ci/test_shards/shard-2.txt": {
-      "after_sha256": "69594e01863022363fc4db1c3a6d10ee67beec6585415f0730055eedb9cf749d",
-      "before_sha256": "384552251f41aad4358f0380748e9597098a2dfa0ef8afa304f625279ee3efac",
-      "owners": {
-        "@document": {
-          "after": "69594e01863022363fc4db1c3a6d10ee67beec6585415f0730055eedb9cf749d",
-          "before": "384552251f41aad4358f0380748e9597098a2dfa0ef8afa304f625279ee3efac"
-        }
-      }
-    },
-    "ci/test_shards/shard-3.txt": {
-      "after_sha256": "e94e58cc59c7a2814d3e0a0f82caf7280454ab449f7bfb83c4d294b884297ba7",
-      "before_sha256": "2c8a2ffe4006c1531c87189b72ed9473b0f80b3c9e5a5c5db93fbd7fe05e0ac8",
-      "owners": {
-        "@document": {
-          "after": "e94e58cc59c7a2814d3e0a0f82caf7280454ab449f7bfb83c4d294b884297ba7",
-          "before": "2c8a2ffe4006c1531c87189b72ed9473b0f80b3c9e5a5c5db93fbd7fe05e0ac8"
-        }
-      }
-    },
-    "ci/test_shards/shard-4.txt": {
-      "after_sha256": "69015e9b97b790311af47508e9dcb13de195817f1575c6b8fd642a7b6ec2372b",
-      "before_sha256": "6131794d167d2826a05b3cd843f4a997158278754498c3cb0a4bc6ddfc5c4002",
-      "owners": {
-        "@document": {
-          "after": "69015e9b97b790311af47508e9dcb13de195817f1575c6b8fd642a7b6ec2372b",
-          "before": "6131794d167d2826a05b3cd843f4a997158278754498c3cb0a4bc6ddfc5c4002"
-        }
-      }
-    },
-    "ci/test_shards/shard-5.txt": {
-      "after_sha256": "0707a626e2743bc60f1c87a029e215068454b79cdb66d6ce620068b87fe72229",
-      "before_sha256": "7cc29f2a54ddd2220365f1751119ad9d8687bc5d7cd5d7ef886ea43cb915b88a",
-      "owners": {
-        "@document": {
-          "after": "0707a626e2743bc60f1c87a029e215068454b79cdb66d6ce620068b87fe72229",
-          "before": "7cc29f2a54ddd2220365f1751119ad9d8687bc5d7cd5d7ef886ea43cb915b88a"
-        }
-      }
-    },
-    "ci/test_shards/shard-6.txt": {
-      "after_sha256": "d088612261d93679bfed6e45291b71cd07701765cbf5f1e7f33705376a00acd6",
-      "before_sha256": "e6f44b3088d6211e453e7d184c3d47c5aa87299595a77d5caa4e4e5a1c8bef1b",
-      "owners": {
-        "@document": {
-          "after": "d088612261d93679bfed6e45291b71cd07701765cbf5f1e7f33705376a00acd6",
-          "before": "e6f44b3088d6211e453e7d184c3d47c5aa87299595a77d5caa4e4e5a1c8bef1b"
-        }
-      }
-    },
-    "ci/test_shards/shard-7.txt": {
-      "after_sha256": "52f0626faa3332035682f00c25fe9eb0064a12b704795a235b3bc1a372879cfc",
-      "before_sha256": "7ec32c50e8607cc4eff8e421653cd70a7f8d820069df572c23f80940f38f56b0",
-      "owners": {
-        "@document": {
-          "after": "52f0626faa3332035682f00c25fe9eb0064a12b704795a235b3bc1a372879cfc",
-          "before": "7ec32c50e8607cc4eff8e421653cd70a7f8d820069df572c23f80940f38f56b0"
-        }
-      }
-    },
-    "ci/test_shards/shard-8.txt": {
-      "after_sha256": "cb2aa0e86fc1228de9231ce581dd81d92927c36a275f833da28e3bb25659b3e7",
-      "before_sha256": "c13f576a7b0b71c908a513248d951b5197ac4a268602f81534baadb433f68c34",
-      "owners": {
-        "@document": {
-          "after": "cb2aa0e86fc1228de9231ce581dd81d92927c36a275f833da28e3bb25659b3e7",
-          "before": "c13f576a7b0b71c908a513248d951b5197ac4a268602f81534baadb433f68c34"
-        }
-      }
-    },
-    "ci/test_shards/shard-9.txt": {
-      "after_sha256": "2c8023791f223fc575412dbe8f6920bff35f71f8318f239a67b1516e63186d1f",
-      "before_sha256": "764020304775030c82913b26ecdabf3825882952f3f3610bc42e9b467438fd7e",
-      "owners": {
-        "@document": {
-          "after": "2c8023791f223fc575412dbe8f6920bff35f71f8318f239a67b1516e63186d1f",
-          "before": "764020304775030c82913b26ecdabf3825882952f3f3610bc42e9b467438fd7e"
-        }
-      }
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c",
-      "before_sha256": "4effcf186309bb6624166b3b17aba0f7ffb53c7ca9c75bbdbd1168ea794612ac",
-      "owners": {
-        "@document": {
-          "after": "f7ea9cb5f1e2af72617ec97b2499276ab8908b7b076652a1eb0ff365feb1df8c",
-          "before": "4effcf186309bb6624166b3b17aba0f7ffb53c7ca9c75bbdbd1168ea794612ac"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "323635df54f8581d01073e4e93c00696d32b4a8ba251e1f1e3c43977a1ab9ead",
-      "before_sha256": "a3678d78f9ecefc4b212e14af2eca0b7c6ba9c48c9cd07644b921b18319abf6d",
-      "owners": {
-        "@document": {
-          "after": "323635df54f8581d01073e4e93c00696d32b4a8ba251e1f1e3c43977a1ab9ead",
-          "before": "a3678d78f9ecefc4b212e14af2eca0b7c6ba9c48c9cd07644b921b18319abf6d"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "28dfbbf611e0097a842afcacb7ecb6c00273b93472e0d027c2fcf8c8b32cadf0",
-      "before_sha256": "0cf535ff69e6e621bc19b3315377e8370e905e542a6f239ad2734bf9d1feb1b5",
-      "owners": {
-        "@document": {
-          "after": "28dfbbf611e0097a842afcacb7ecb6c00273b93472e0d027c2fcf8c8b32cadf0",
-          "before": "0cf535ff69e6e621bc19b3315377e8370e905e542a6f239ad2734bf9d1feb1b5"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "a266836487dc18b0cebc7e28e37871c365afa81789bf4245c143ed85aeda5ba8",
-      "before_sha256": "df54f32ea0ace0bd9e43186c4ce7617d64e2229e3dc93284e33030f044ebd988",
-      "owners": {
-        "@document": {
-          "after": "a266836487dc18b0cebc7e28e37871c365afa81789bf4245c143ed85aeda5ba8",
-          "before": "df54f32ea0ace0bd9e43186c4ce7617d64e2229e3dc93284e33030f044ebd988"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "49a5f766c94cb5ec49525a63f30d3c866f5dd4c386a60fb28d51adea885652ed",
-      "before_sha256": "ea8b341ba6f944f75205bcd8d3af6459cd47254523a40201922db3a170dcd20f",
-      "owners": {
-        "@document": {
-          "after": "49a5f766c94cb5ec49525a63f30d3c866f5dd4c386a60fb28d51adea885652ed",
-          "before": "ea8b341ba6f944f75205bcd8d3af6459cd47254523a40201922db3a170dcd20f"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "d1b82a278f9c3115f38a6d393eb417b0ac1e4a2ab302e0ed715ef8d7d349f613",
-      "before_sha256": "65ddb743c0ad1b7547ac1601ef7d97bb81b504ee2c25f2eef31d376a925f033f",
-      "owners": {
-        "@document": {
-          "after": "d1b82a278f9c3115f38a6d393eb417b0ac1e4a2ab302e0ed715ef8d7d349f613",
-          "before": "65ddb743c0ad1b7547ac1601ef7d97bb81b504ee2c25f2eef31d376a925f033f"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "after_sha256": "e228788e84932582bd76ea677a6c5e5de14713d9daaa05c50f1f7b13082064dd",
-      "before_sha256": "03951b6b70417cfc195279dcd41bfe9847458b7e4b14bb617562b601fe9197b1",
-      "owners": {
-        "@document": {
-          "after": "e228788e84932582bd76ea677a6c5e5de14713d9daaa05c50f1f7b13082064dd",
-          "before": "03951b6b70417cfc195279dcd41bfe9847458b7e4b14bb617562b601fe9197b1"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "after_sha256": "3ce62a0c4ef9955b24838a2e3b2cead122886c28b3d5d01295b047a561f1273b",
-      "before_sha256": "b00a1654d2f372147482c24969098aa5f395f3633d984618ca56de3c188693f1",
-      "owners": {
-        "@document": {
-          "after": "3ce62a0c4ef9955b24838a2e3b2cead122886c28b3d5d01295b047a561f1273b",
-          "before": "b00a1654d2f372147482c24969098aa5f395f3633d984618ca56de3c188693f1"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/berzerker-glaive-v1.json": {
-      "after_sha256": "2e4f8b60383766aff6c242c10edf93eeeb16b5f7fc455a8ee7f0cfaee0035394",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "2e4f8b60383766aff6c242c10edf93eeeb16b5f7fc455a8ee7f0cfaee0035394",
-          "before": null
-        }
-      }
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "da1d871023815342d0189e5c5ee07b319ccbdc6dba7acb58a4e9a2d6631b5a1b",
-      "before_sha256": "57eb31efef1dc90b27ad2cde559167748b83323d2d3f329b1e39d15eee4a8b88",
-      "owners": {
-        "@document": {
-          "after": "da1d871023815342d0189e5c5ee07b319ccbdc6dba7acb58a4e9a2d6631b5a1b",
-          "before": "57eb31efef1dc90b27ad2cde559167748b83323d2d3f329b1e39d15eee4a8b88"
-        }
-      }
-    },
-    "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "7eade72434a32f203d4817091789b23bc09b0936ec814d0f3c3e89d7c6138aca",
-      "before_sha256": "57f6f70b3c0f7b9a38cdc2b76a8c41c8038533768afecf22ae61ec51bbb95d85",
-      "owners": {
-        "@document": {
-          "after": "7eade72434a32f203d4817091789b23bc09b0936ec814d0f3c3e89d7c6138aca",
-          "before": "57f6f70b3c0f7b9a38cdc2b76a8c41c8038533768afecf22ae61ec51bbb95d85"
-        }
-      }
-    },
-    "docs/factions/world-eaters.md": {
-      "after_sha256": "280652c4750687373b1c31aad776877d3cf3dba673bc608a7c3678f3afe169ff",
-      "before_sha256": "0b822329c1635a63a9c3fbf01fce7df6e11d122bf0dd8ae2b92eeddb6eb41db2",
-      "owners": {
-        "@document": {
-          "after": "280652c4750687373b1c31aad776877d3cf3dba673bc608a7c3678f3afe169ff",
-          "before": "0b822329c1635a63a9c3fbf01fce7df6e11d122bf0dd8ae2b92eeddb6eb41db2"
-        }
-      }
-    },
-    "docs/performance/current/berzerker-glaive-external-contract-v4.json": {
-      "after_sha256": "ab2a72f6361bf43f293089f8f6b62feb56c3add0a11b92e2834135deaebd0d14",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "ab2a72f6361bf43f293089f8f6b62feb56c3add0a11b92e2834135deaebd0d14",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/berzerker-glaive-fight.json": {
-      "after_sha256": "797eb2a7bcf9f3e2f78e34d6f41bd4b021e36954ed1664c4c8e982a7c2a5af1c",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "797eb2a7bcf9f3e2f78e34d6f41bd4b021e36954ed1664c4c8e982a7c2a5af1c",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json": {
-      "after_sha256": "1cbbb58d0ff0930fc1f0329c1d3979563b2b698fb73fd64813734c88d400eaf4",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "1cbbb58d0ff0930fc1f0329c1d3979563b2b698fb73fd64813734c88d400eaf4",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b92995c5f562ff55770e55b36a26bad558449a8e98f555c4f3129f51e7f28332",
-      "before_sha256": "c809967c14931d9e28095c66b77d3d35d7b4664c3b9a719fd4ebd0b3ad6bcffb",
-      "owners": {
-        "@document": {
-          "after": "b92995c5f562ff55770e55b36a26bad558449a8e98f555c4f3129f51e7f28332",
-          "before": "c809967c14931d9e28095c66b77d3d35d7b4664c3b9a719fd4ebd0b3ad6bcffb"
-        }
-      }
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "030ddebcbde49d034faad05ce29749b3826c29ab235d86f8de63cc96b6410234",
-      "before_sha256": "9ae92ac39af1233c37b81a5541b99fc9befceb46ccf91a4ad52b68afdb9bc682",
-      "owners": {
-        "_check_retained_source_preimage": {
-          "after": "afc0ebea709543c3b852c10fd9598c7eba7d6e3c9cc367c0a9796ef193431805",
-          "before": "1bc26868587e8c8a0253291a8be2b79528f6213e6017d80e835f39d9107736f8"
-        }
-      }
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "c9e5b5193b53f8f935969660cef2191720fa31ad21f7e02611c264e3b6d34548",
-      "before_sha256": "0500c2d06b38ff78e000a895b4ce07097f76ba1aded6767318aada23cc984577",
-      "owners": {
-        "fortification_test_addition": {
-          "after": "04eaa4ff5e1b9cd0af4b8a51ba75ccae3cf19e4d57913f007b5ad8347e2efd70",
-          "before": "8957a4e105d536d9f1b8e8b10bc5af7cf51019847d24597057bd585f66d8f075"
-        }
-      }
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "47c302ab1af54f8539b5b05eb3af2e37ee40425f4c2b67b99be5097fb3214d53",
-      "before_sha256": "6daf09fcf270e1baf448067ab03a2244bdc212a09bf0b3da462300bcd45d937b",
-      "owners": {
-        "@module": {
-          "after": "9b73cd7b33fcfcc1d84bfd74d66221a9a1492e805e438535eb7af8a69148a46e",
-          "before": "df961379ab0e758f9abb8529bd71d10c9449a62a0746b507742b3c7595197309"
-        },
-        "_load_admission": {
-          "after": "b390b180e083c5e9918c1d19012bf4ee2f0fa712ecdfa0524894ce92dd0bac3e",
-          "before": "39041ab7fd37518bbc99b6fa5bc492cd800cb6681ffd4c07887b1cbf318973b2"
-        },
-        "_validate_berzerker_glaive_admission": {
-          "after": "d1b1c7409fcefe4ffb25a6dd576a8394af3b355ec84598851780072af20e1fc7",
-          "before": null
-        },
-        "_validate_world_eaters_fight_admission": {
-          "after": "4809c066568871babdc0129253baf63def4ad72865e7a7904728feb48ec65d87",
-          "before": "3b66fcb439f58d4169e7da6b468ac4493c42eebed6a9507dc705749992223fa9"
-        },
-        "berzerker_glaive_admission": {
-          "after": "662a1dbb004e6b68a29b19ffcd1df058b6be03c2079bcaff736113a0b3def626",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da",
-      "before_sha256": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593",
-      "owners": {
-        "@document": {
-          "after": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da",
-          "before": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/enhancement_weapon_characteristic.py": {
-      "after_sha256": "078031977fe99c7a8c99e81f5431650c1fa356e45be7f8dee483a790afe6de1e",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "1c75056d065e1edb90ad4ccbe801c910e7d84df7107f8059022db7deb2a594d3",
-          "before": null
-        },
-        "enhancement_weapon_characteristic_binding": {
-          "after": "70a42761ee39c14b0f1fbe8d8417dc17340e3cc2e92fecfa5def07cedadb15dc",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
-      "after_sha256": "a782cb8ba4e597c3acfbed7f5593579b0fda0444a5ca22299d2d6f151ae9462d",
-      "before_sha256": "95b5bf4e5338d99a93720aab3718782f2585059e0827c93f84a6240075108073",
-      "owners": {
-        "@module": {
-          "after": "54c7dfa24201b7a6cdbb707258f932f83cc1650acd648d358806bf0d88dda7c0",
-          "before": "4282839d2cb9d03cd8ffa981cbb29ba3d246182b1a6c8cbfc5787b72f84f8453"
-        },
-        "runtime_contribution": {
-          "after": "2f46eae0f7abfcf0984d3af92323b3f9ba0b00dd932f384ffa7edd5f7bdfb38c",
-          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
-      "after_sha256": "fba3e7213f7a76fbf8f57e187c7e1c717629127fd305edff5106d15c6f3406bc",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "1cd26535921cf0b34390ed7d5b0a0aa02bc572eac09e6dd0303cfd5ecb3217fd",
-          "before": null
-        },
-        "berzerker_glaive_definition": {
-          "after": "553386a8f6c7736c63a2811912975940b852e776c5c575196c27190d7092872b",
-          "before": null
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "9e6d04e684fbb565ba5f2034b49da0c608a847c9749969936f4b5177b6d7067a",
-      "before_sha256": "cf02af864489f419cd44c0acec8724fdd7c798823c976d2cf6285860d35b81af",
-      "owners": {
-        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "aeec76a37264acb667b5ead8aa0d89d0993a5b5cccf2e0d7134c78f5c6c72690",
-          "before": "73c43db0aadc8e2da8b9e67cfb6c457aa0dff9b0030fdaa34934cacbf0a9055a"
-        }
-      }
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "9040ee01c9458fd43c897641dc9f51622fe387ae0bdd3c1d89e3428b7df9f106",
-      "before_sha256": "5e8ab2a5ab681ea8d11409132496abb969f8cd1dd3b816e6e4a59c60c411aa93",
-      "owners": {
-        "before_pr2_comparison_provenance": {
-          "after": "f6424f19e1502f872202c3d844ff836c5ef289a41285ca69a7ea9fa7da443f89",
-          "before": "3b408f256b662cf74a42219f72524bc8809131f5d8a7b81c19a15d2d0dee335e"
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
-      "after_sha256": "75d19027f242b63f2f87bfd5e642579572d375f79b60751d659298949afaa5b7",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "b0875b1a867ce1764768f710891a214763974825c1237adae294466540504d4e",
-          "before": null
-        },
-        "_assert_replay": {
-          "after": "a826276f1221c373fd7d04f2d29147a96e7f9f25037efabc49d4ff6fdc657152",
-          "before": null
-        },
-        "_checkpoint": {
-          "after": "d881f7012db003c54852aaf313b0c018b8f4e1ef35e1ca179306e68bd5c949cc",
-          "before": null
-        },
-        "_completed_pools": {
-          "after": "16fa0e1a3a59ad6e852c5bb48503af9f28ee282c011f68ca24d233960a7615f4",
-          "before": null
-        },
-        "_equip_glaive": {
-          "after": "504ce545c21a44d07f832f0040de186e60bfd81f0c56817a1c70f6fe11500aac",
-          "before": null
-        },
-        "opening": {
-          "after": "a3eafac517f55606f2abb1605e1b8ac98d6a84cedc6ab2dfbedfcab6f8b02333",
-          "before": null
-        },
-        "package": {
-          "after": "0a8f340368d28c1b71015f434633fc598298692c612fcc458b2fcbc31c09117a",
-          "before": null
-        },
-        "roster": {
-          "after": "0c90c573c2999328b2f7d8dcaf185b4b4f353c28d74d2c1452d350568ef16224",
-          "before": null
-        },
-        "test_glaive_does_not_modify_the_bearers_plasma_pistol": {
-          "after": "110162510ea976a4339357fa888bec6cc7f9ba95afc03d110e8933f2060349bc",
-          "before": null
-        },
-        "test_glaive_fight_modifies_only_the_bearers_eligible_weapons": {
-          "after": "ee08f5df5bc0d24a7ec2a8ec562cfef1ec70158ec34eeb1adca269932483b49a",
-          "before": null
-        }
-      }
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "5721c2440199a9034ace52e1541222b3a15cab6ae20ce25b344ad4f437d5bc3c",
-      "before_sha256": "0ad806bd9904de694af1747ed1bacc83ccc02b3e79a9a69b4319f23a3c883bb8",
-      "owners": {
-        "_world_eaters_detachment_options": {
-          "after": "cb2f396fb153d39b05374fb5154c5d99b44155fc19e1d95f62e072af255b21fe",
-          "before": "160cc641d5002207a88083412aa1d4a2334a36dc4b16d6a8ebd4789e7c033e70"
-        }
-      }
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "e18c23eb78eb87245a8270358447c8995672533cbafcd56a9d59a76f2f790791",
-      "before_sha256": "2692dea11dc1a6f344586fa838ccf2061ac675b13920be0fae883cce9231804d",
-      "owners": {
-        "@module": {
-          "after": "6bf2bcc25a352791908e9d05c24b896cbb9dad332bdd99cf8b77026649700041",
-          "before": "142794578ac94d1c27a234210fd0cebf59d91cfac3d87971ba4120e4a57bd0b2"
-        },
-        "build_catalog_package": {
-          "after": "0663bfb20cee283500b80af1b8fdd3cb294dd31e2b5f2f71ed6d2c1a84b94d75",
-          "before": "8f87b8c549bf463fd12a03b19707c18102524e7bc657030521a84be4c1e955fe"
-        }
-      }
-    },
-    "tools/generate_faction_content_scaffold.py": {
-      "after_sha256": "e82c02be83800a2d6d591d4cb14b5b644f0337d8373d80e84c3f7612522f9287",
-      "before_sha256": "d0d8a88f00b7481f87ab9767e48a25da68bedb16718e8b3de3abddbca5443aac",
-      "owners": {
-        "@module": {
-          "after": "4861f71bca6bc4853127f8d7916edca7c218328c87f36cd8036e564d5d99c494",
-          "before": "3faada24b370e833ec2b5c82c952db0719b66a799488520b0c54bde770d6ad7b"
-        }
-      }
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "17818a40dbefa6eae073461e6a11b567cf7b99cdb8688c4f79dba37b69430403",
-      "before_sha256": "625817ec7da740e6aee75dad7532b88ce0b38c1828e3be5618e9388fe2a045e4",
-      "owners": {
-        "@module": {
-          "after": "920d546e40ad0167c6e11db637084d065d5929d3960b0a411bbd17a1fd7b358d",
-          "before": "11bedc0fba7bb99a0c768c60a899414bd36711614c8e29fdb3eb46fb4775e37f"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "7570cbdb3756d3b29ae025977e6be3cb0f60aa352318e35752ce52083e02f5b1",
-      "before_sha256": "3e00878cac385c59a95ec93d9489182cef960052d6026a88c745219bfc6d0fdf",
-      "owners": {
-        "@module": {
-          "after": "1240a6fd1dfbf00d4d53d915b5e2d20094cd88c2a38abafc79eee6749494a03f",
-          "before": "587a6abd95094bde398588d124af25ce2fb34f82d154988dadc8024757697fcd"
-        }
-      }
-    }
-  },
-  "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/berzerker-glaive-external-contract-v4.json",
-    "fight": "docs/performance/current/berzerker-glaive-fight.json"
-  },
-  "full_game": null,
-  "milestone": "ordinary",
-  "operation_map_sha256": "71e95cf57d16ba116ba41372bba4f2ac9c99d31a36dddc55fb09d8af00a4de5d",
   "policy": "rules-engine-performance-v3",
-  "rows": {
-    "ci/test_shards/durations.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-1.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-10.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-11.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-12.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-2.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-3.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-4.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-5.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-6.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-7.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-8.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "ci/test_shards/shard-9.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "Assign the two measured native regression nodes in the ordinary twelve-shard inventory.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Preserve every retained case weight, cohort constraint and the ordinary scheduling algorithm."
-    },
-    "contracts/examples/persistence/session-persistence.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/examples/support-profile.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "contracts/manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "data/source_audits/ci64_provenance_v1/berzerker-glaive-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerker-glaive-finite-admission"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record local source, qualification or generated faction support evidence.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/factions/report_sources/world-eaters.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "docs/factions/world-eaters.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "docs/performance/current/berzerker-glaive-external-contract-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record local source, qualification or generated faction support evidence.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/berzerker-glaive-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record local source, qualification or generated faction support evidence.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record local source, qualification or generated faction support evidence.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
+  "base": "4c69ed11bce7b03bfdde3abbd9bbc5db7d285a25",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139",
+  "operation_map_sha256": "4cc256297678da69bd5120dfdc78b4504a797c850d92b95e9a6cbce3ed1cb57e",
+  "changes": {
     "docs/performance/policy-v3/operation-map.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-operation-map",
-        "paid-fall-back-reaction-source",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "bounded-charge-flight-wall-proof",
-        "engine-numerical-identity-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage4-turn-end-primary-admission"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-casualty-policy",
-        "paid-fall-back-reaction-source",
-        "stage4-pickup-layout-test-admission",
-        "stage4-turn-end-primary-admission"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
+      "before_sha256": "b92995c5f562ff55770e55b36a26bad558449a8e98f555c4f3129f51e7f28332",
+      "after_sha256": "8a077fc9667c99ca2efbdb8735bd4a39c11257d4df2a636ee437bc4f0a46a529",
+      "owners": {
+        "@document": {
+          "before": "b92995c5f562ff55770e55b36a26bad558449a8e98f555c4f3129f51e7f28332",
+          "after": "8a077fc9667c99ca2efbdb8735bd4a39c11257d4df2a636ee437bc4f0a46a529"
+        }
+      }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "dark-master-test-admission",
-        "disease-of-mirth-test-admission",
-        "horrifying-beauty-horrifying-beauty-test-admission",
-        "paid-fall-back-reaction-source",
-        "stage4-pickup-layout-test-admission",
-        "stage4-turn-end-primary-admission",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
+      "before_sha256": "47c302ab1af54f8539b5b05eb3af2e37ee40425f4c2b67b99be5097fb3214d53",
+      "after_sha256": "ba19fef4f86b20d13d22d90f580099083146cacc14bc93592ada99de8eb93f9b",
+      "owners": {
+        "_load_admission": {
+          "before": "b390b180e083c5e9918c1d19012bf4ee2f0fa712ecdfa0524894ce92dd0bac3e",
+          "after": "445167f6d362554a2afe49ea665b1bd5e4f433167b9301df6b8482c0b7a3bba8"
+        }
+      }
     },
-    "src/warhammer40k_core/_engine_build_manifest.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "cavalcade-authority-admission",
-        "paid-fall-back-reaction-source",
-        "phase-end-healing-source-and-report"
-      ],
-      "rationale": "Regenerate runtime identity and its bound external examples for the added modifier.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Preserve the published schemas, sample counts and example generator behavior."
-    },
-    "src/warhammer40k_core/engine/enhancement_weapon_characteristic.py": {
-      "category": "hot_query_or_data_structure",
-      "operations": [
-        "berzerker-glaive-bearer-weapon-characteristics"
-      ],
-      "rationale": "Resolve the assigned physical bearer while constructing melee weapon profiles. Check the registered full Fight workload for indirect per-profile overhead.",
-      "selected_families": [
-        "fight"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerker-glaive-source"
-      ],
-      "rationale": "Bind and report the reviewed enhancement rule through the existing bearer and profile services.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Keep attack sequencing, dice resolution, movement, allocation and persistence on their existing paths."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerker-glaive-source"
-      ],
-      "rationale": "Bind and report the reviewed enhancement rule through the existing bearer and profile services.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Keep attack sequencing, dice resolution, movement, allocation and persistence on their existing paths."
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
-        "engine-numerical-identity-scope-controls",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
-        "private-rng-owner-fac356e49e4b8510",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerker-glaive-native-evidence"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-support-report"
-      ],
-      "rationale": "Bind and report the reviewed enhancement rule through the existing bearer and profile services.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Keep attack sequencing, dice resolution, movement, allocation and persistence on their existing paths."
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-faction-catalog-generator",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind and report the reviewed enhancement rule through the existing bearer and profile services.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Keep attack sequencing, dice resolution, movement, allocation and persistence on their existing paths."
-    },
-    "tools/generate_faction_content_scaffold.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-audit-generate-faction-content-scaffold"
-      ],
-      "rationale": "Bind and report the reviewed enhancement rule through the existing bearer and profile services.",
-      "selected_families": [],
-      "source_obligation": "The approved 40k.app v995 Berzerker Warband card requires +1 Attacks and Damage for the bearer\u00e2\u20ac\u2122s melee weapons except Extra Attacks. The October MFM supplies 35 points.",
-      "unchanged_work": "Keep attack sequencing, dice resolution, movement, allocation and persistence on their existing paths."
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
-        "supported-vyper-exact-base-performance-admission",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-source-scope-provenance",
-        "registered-source-provenance-projection",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Authenticate Glaive source, exact historical predecessors and native attack regressions.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
-      "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
+    "tests/code_quality/test_generated_ability_support_artifacts.py": {
+      "before_sha256": "7ccdf5a775270303cf2c241e713bd02aec24c6920dccde467d05987e6ce10af5",
+      "after_sha256": "fc3276bb24d9bc60aba0b8b8e56e713a85ef83d80433283da9ca2ef80dc2d16d",
+      "owners": {
+        "@module": {
+          "before": "984251a2b848de0928c31834695ff70ee91abb4c118ed9df497a6cf28a44f4ab",
+          "after": "6a2102c6dd3d4d4d378ced00603ec271c6ecb2aa430abdb6716bd6796bfccae4"
+        },
+        "_GeneratedSupportInputs": {
+          "before": null,
+          "after": "c4f93b75824ec1fea34af2fcca3b75fdc6c21f8b29eefdca06f8bfce8a424824"
+        },
+        "_GeneratedSupportInputs.ability_rows": {
+          "before": null,
+          "after": "9b8f1ffafba78cc6296c6560fd141d3bae0c6cb29a18caaa1857bd72bd8589af"
+        },
+        "_GeneratedSupportInputs.category_rows": {
+          "before": null,
+          "after": "6989ce8f264c64b6ded8d42ec9682caa665ad9b0d44dfe35b59f93a56e9623ad"
+        },
+        "_GeneratedSupportInputs.datasheet_rows": {
+          "before": null,
+          "after": "800c6fd7bafe0c777d01725b57cca2949bb1726f4d618e1c2d95948b993c8c58"
+        },
+        "_GeneratedSupportInputs.maulerfiend_payload": {
+          "before": null,
+          "after": "607fbb5be26b28b5f74ebebf15cc6cd163dd85fdc8975b7fc5ae7818759f57aa"
+        },
+        "_GeneratedSupportInputs.package": {
+          "before": null,
+          "after": "b2e094630bd070ee9e4b8f1ded321b07afe61c44cfa6b71cfc2cfab8eedbd775"
+        },
+        "_ability_rows": {
+          "before": "687e601e65ac9bccdd90339d3329f359e198ef803c326cb156e7f10dabb25100",
+          "after": null
+        },
+        "_category_rows": {
+          "before": "96b4d2a88b6bd25e9a6711f47fe7ac2d18c4ed5d48cc6690fe2727d00175cd64",
+          "after": null
+        },
+        "_datasheet_support_rows": {
+          "before": "03c15fe31546e26386d2a356ed6a57f342829d953c75158ced54f632ad6d182a",
+          "after": null
+        },
+        "_generated_artifact": {
+          "before": "27df80901b0a7b3ba4f8f8fac3c4050f15c11e0e9663be17ae15c81ba7f2bb9c",
+          "after": "f515907223dd8912dfa1cc0fed5cd52d52887cc37cdd6b403165f354bcd654b1"
+        },
+        "_maulerfiend_support_payload": {
+          "before": "311180c3a18ff93856ba2396f893d9e5ca9de0124ccc60b82b67f7a06ecf8a40",
+          "after": null
+        },
+        "support_inputs": {
+          "before": null,
+          "after": "8d7584b1931454734d23aa96f7681cbb5875308cb4f2a16b431f3df34ccd9c8b"
+        },
+        "test_current_vyper_report_preserves_source_identity_guard": {
+          "before": "01c55756192be8978c204c07536d92a82185afc86ca988b61202a42ee5d71d0f",
+          "after": "c229523082983c162ede0c6315ed8bea1ec6baec3983e7f5491afc39c893eed8"
+        },
+        "test_generated_ability_support_artifacts_are_current": {
+          "before": "dd775301f6f7e6ce7a57176f52812129a8fd89302b734e3d186592ef98e03df1",
+          "after": "22a0940a0c65baa32e345734744a67da8e1e660717fd9f04e3cb9cfd63cc6908"
+        },
+        "test_maulerfiend_cross_faction_report_separates_generic_and_local_support": {
+          "before": "28e1fe1821324c8440c96899d9d7e02b53bcaae973845677447e28f37f2d76f7",
+          "after": "a5144badac2e562d3c0a2b6b4ff65303f0ed8ed90497c7c4cd11da750ebf01d7"
+        }
+      }
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139"
+  "rows": {
+    "docs/performance/policy-v3/operation-map.json": {
+      "category": "measured_workload",
+      "operations": [
+        "world-eaters-fight-qualification",
+        "berzerkers-v995-finite-scope-control-operation-map",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Map only the changed ability fixture owners that lacked an existing operation. The entry adds no engine operation, performance family or measurement obligation.",
+      "source_obligation": null,
+      "unchanged_work": "Existing operation owners, families and runtime budget thresholds are preserved."
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "category": "measured_workload",
+      "operations": [
+        "stage4-pickup-layout-test-admission",
+        "disease-of-mirth-test-admission",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Authenticate reconstructed test-admission manifest output directly against the pinned SHA-256. Keep strict parsing of incoming manifests and all fresh source and case checks.",
+      "source_obligation": null,
+      "unchanged_work": "The admitted runtime manifest and tracked engine sources match the exact base."
+    },
+    "tests/code_quality/test_generated_ability_support_artifacts.py": {
+      "category": "measured_workload",
+      "operations": [
+        "supported-vyper-source-regression-controls",
+        "quality-shard-4-ability-artifact-inputs"
+      ],
+      "selected_families": [],
+      "rationale": "Reuse one canonical catalog and ability-row derivation per test worker. Every generated artifact comparison still reads its checked-in expected file afresh.",
+      "source_obligation": null,
+      "unchanged_work": "All test names, parameter IDs and artifact equality assertions remain in the workload."
+    }
+  },
+  "milestone": "ordinary",
+  "comparisons": {},
+  "full_game": null
 }
