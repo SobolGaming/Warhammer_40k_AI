@@ -3395,7 +3395,7 @@ def _world_eaters_detachment_options(
         mfm_2026_10,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-        world_eaters_berzerker_warband_enhancements_v995 as glaive_source,
+        world_eaters_berzerker_warband_enhancements_v995 as warband_source,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_faction_pack_2026_09 as september,
@@ -3472,11 +3472,20 @@ def _world_eaters_detachment_options(
             ),
         )
     )
-    glaive = glaive_source.berzerker_glaive_definition()
-    glaive_supported = any(
+    glaive = warband_source.berzerker_glaive_definition()
+    helm = warband_source.helm_of_brazen_ire_definition()
+    warband_runtime = warband_enhancements.runtime_contribution()
+    supported_warband_enhancements: set[str] = set()
+    if any(
         binding.source_id == glaive.source_id
-        for binding in warband_enhancements.runtime_contribution().weapon_profile_modifier_bindings
-    )
+        for binding in warband_runtime.weapon_profile_modifier_bindings
+    ):
+        supported_warband_enhancements.add(glaive.name)
+    if any(
+        modifier.enhancement_id == helm.enhancement_id and modifier.source_id == helm.source_id
+        for modifier in warband_runtime.enhancement_allocated_damage_modifiers
+    ):
+        supported_warband_enhancements.add(helm.name)
     if options.keys() != detachment_names.keys():
         raise ValueError("October World Eaters points do not match the detachment inventory.")
 
@@ -3515,8 +3524,7 @@ def _world_eaters_detachment_options(
                 and option.name.casefold() in native_enhancements
             ) or (
                 detachment_id == september.BERZERKER_WARBAND_ID
-                and option.name == glaive.name
-                and glaive_supported
+                and option.name in supported_warband_enhancements
             ):
                 status = "Supported"
             enhancements.append((detachment, option.name, status))

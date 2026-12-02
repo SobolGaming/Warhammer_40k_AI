@@ -74,6 +74,11 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+HELM_OF_BRAZEN_IRE_BASE = "5a6156f9113ebfea86a605a7470828de5dbb65ce"
+HELM_OF_BRAZEN_IRE_RECEIPT = "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json"
+HELM_OF_BRAZEN_IRE_SHA256 = "11bf08e9af690d9e7dd8d31e520eab79570d9f11bd90dcc8b4c9a4239ea3e799"
+HELM_OF_BRAZEN_IRE_OWNER = "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py"
+
 BLOOD_OFFERING_BASE = "26ff6991e64a778ddf18a537c0f1aa0a055e1939"
 BLOOD_OFFERING_RUNTIME_RECEIPT = "data/source_audits/ci64_provenance_v1/blood-offering-v1.json"
 BLOOD_OFFERING_RUNTIME_SHA256 = "48e23cc1d5f72c0cc63d6800002e9c193614929ec03df6a877a8a8a49906d4af"
@@ -185,6 +190,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def helm_of_brazen_ire_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_helm_of_brazen_ire_admission)
+
+
+def _validate_helm_of_brazen_ire_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=HELM_OF_BRAZEN_IRE_RECEIPT,
+        receipt_digest=HELM_OF_BRAZEN_IRE_SHA256,
+        name="Helm of Brazen Ire",
+        schema="finite-helm-of-brazen-ire-v1",
+        base=HELM_OF_BRAZEN_IRE_BASE,
+        owner=HELM_OF_BRAZEN_IRE_OWNER,
+    )
+
+
 def blood_offering_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -200,6 +223,7 @@ def _validate_blood_offering_admission(root: Path) -> FightStartAdmission | None
         schema="finite-blood-offering-v1",
         base=BLOOD_OFFERING_BASE,
         owner=BLOOD_OFFERING_OWNER,
+        successor=helm_of_brazen_ire_admission(root),
     )
 
 
@@ -531,6 +555,7 @@ def _load_admission(
         WORLD_EATERS_FIGHT_BASE,
         BERZERKER_GLAIVE_BASE,
         BLOOD_OFFERING_BASE,
+        HELM_OF_BRAZEN_IRE_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}

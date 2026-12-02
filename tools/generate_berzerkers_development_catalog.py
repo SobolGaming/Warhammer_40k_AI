@@ -204,7 +204,10 @@ def build_catalog_package(
         else ()
     )
     warband_enhancements = (
-        (world_eaters_berzerker_warband_enhancements_v995.berzerker_glaive_definition(),)
+        (
+            world_eaters_berzerker_warband_enhancements_v995.berzerker_glaive_definition(),
+            world_eaters_berzerker_warband_enhancements_v995.helm_of_brazen_ire_definition(),
+        )
         if pack.BERZERKER_WARBAND_ID in detachment_ids
         else ()
     )

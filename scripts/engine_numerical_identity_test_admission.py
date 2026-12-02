@@ -631,6 +631,7 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         dark_master_admission,
         disease_of_mirth_admission,
         goaded_to_fury_admission,
+        helm_of_brazen_ire_admission,
         horrifying_beauty_admission,
         punish_the_craven_admission,
         relentless_rage_admission,
@@ -641,6 +642,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    helm = helm_of_brazen_ire_admission(root)
+    if helm is not None and helm.sources.get(name) == digest:
+        return
     blood_offering = blood_offering_admission(root)
     if blood_offering is not None and blood_offering.sources.get(name) == digest:
         return

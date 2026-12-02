@@ -29,6 +29,9 @@ from warhammer40k_core.engine.advance_eligibility_hooks import (
     AdvanceEligibilityHookRegistry,
 )
 from warhammer40k_core.engine.advance_hooks import AdvanceMoveHookBinding, AdvanceMoveHookRegistry
+from warhammer40k_core.engine.allocated_attack_damage_modifiers import (
+    EnhancementAllocatedDamageModifier,
+)
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.attack_sequence_completion_hooks import (
     AttackSequenceCompletedHookBinding,
@@ -262,6 +265,7 @@ class RuntimeContentContribution:
     event_handler_bindings: tuple[RuntimeContentEventHandlerBinding, ...] = ()
     hook_bindings: tuple[AnyHookBinding, ...] = ()
     enhancement_effect_bindings: tuple[EnhancementEffectBinding, ...] = ()
+    enhancement_allocated_damage_modifiers: tuple[EnhancementAllocatedDamageModifier, ...] = ()
     stratagem_cost_modifier_bindings: tuple[StratagemCostModifierBinding, ...] = ()
     unit_characteristic_modifier_bindings: tuple[UnitCharacteristicModifierBinding, ...] = ()
     hit_roll_modifier_bindings: tuple[HitRollModifierBinding, ...] = ()
@@ -345,6 +349,7 @@ class RuntimeContentContribution:
         ] = (),
         stratagem_cost_choice_hook_bindings: tuple[StratagemCostChoiceHookBinding, ...] = (),
         enhancement_effect_bindings: tuple[EnhancementEffectBinding, ...] = (),
+        enhancement_allocated_damage_modifiers: tuple[EnhancementAllocatedDamageModifier, ...] = (),
         stratagem_cost_modifier_bindings: tuple[StratagemCostModifierBinding, ...] = (),
         unit_characteristic_modifier_bindings: tuple[UnitCharacteristicModifierBinding, ...] = (),
         hit_roll_modifier_bindings: tuple[HitRollModifierBinding, ...] = (),
@@ -594,6 +599,11 @@ class RuntimeContentContribution:
             ),
         )
         modifier_binding_fields: tuple[tuple[str, object, type[object]], ...] = (
+            (
+                "enhancement_allocated_damage_modifiers",
+                enhancement_allocated_damage_modifiers,
+                EnhancementAllocatedDamageModifier,
+            ),
             (
                 "unit_characteristic_modifier_bindings",
                 unit_characteristic_modifier_bindings,
@@ -1672,7 +1682,13 @@ class RuntimeContentBundle:
                 lambda contribution: contribution.wound_roll_modifier_bindings,
             ),
             allocated_attack_damage_modifier_bindings=(
-                catalog_rules.allocated_attack_damage_modifier_bindings()
+                *catalog_rules.allocated_attack_damage_modifier_bindings(),
+                *(
+                    binding
+                    for contribution in validated_contributions
+                    for modifier in contribution.enhancement_allocated_damage_modifiers
+                    for binding in modifier.bindings_for_activation(activation)
+                ),
             ),
             save_option_modifier_bindings=(
                 catalog_rules.save_option_modifier_bindings()

@@ -168,7 +168,50 @@ BLOOD_OFFERING_REPORT_PATH = (
     "docs/performance/current/blood-offering-external-contract-source-reuse.json"
 )
 
+HELM_OF_BRAZEN_IRE_BASE = "5a6156f9113ebfea86a605a7470828de5dbb65ce"
+HELM_OF_BRAZEN_IRE_SPEC_PATH = "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json"
+HELM_OF_BRAZEN_IRE_REPORT_PATH = (
+    "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json"
+)
+
 _SCOPES = (
+    ReviewedScope(
+        HELM_OF_BRAZEN_IRE_BASE,
+        HELM_OF_BRAZEN_IRE_SPEC_PATH,
+        "1cbb8e94c87ab61a50b255735c7fd1df338ca5cde825a963457fc9c9157aa75a",
+        "52d2fdc6ca8f48904352d73c972fbb976d75b1266ae6cf2f660846614b50af55",
+        HELM_OF_BRAZEN_IRE_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/allocated_attack_damage_modifiers.py",
+                "src/warhammer40k_core/engine/faction_content/bundle.py",
+                "src/warhammer40k_core/engine/faction_content/contribution_combination.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json",
+                "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         BLOOD_OFFERING_BASE,
         BLOOD_OFFERING_SPEC_PATH,

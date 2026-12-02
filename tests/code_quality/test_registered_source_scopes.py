@@ -920,10 +920,18 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     fight = scopes.registered_scope(scopes.WORLD_EATERS_FIGHT_BASE)
     glaive = scopes.registered_scope(scopes.BERZERKER_GLAIVE_BASE)
     blood_offering = scopes.registered_scope(scopes.BLOOD_OFFERING_BASE)
+    helm = scopes.registered_scope(scopes.HELM_OF_BRAZEN_IRE_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": blood_offering.spec_path,
+        "role_specification": helm.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=helm.base)["base"] == helm.base
+    assert helm.harness == blood_offering.harness
+    assert helm.required == blood_offering.required
+    assert helm.derived == blood_offering.derived
+    assert not helm.new_treatment
+    assert provenance.registered_provenance_context(helm.spec_path) is not None
+    assert provenance.registered_provenance_context(helm.report_path) is not None
     assert (
         scopes.read_role_spec(ROOT, scope_base=blood_offering.base)["base"] == blood_offering.base
     )

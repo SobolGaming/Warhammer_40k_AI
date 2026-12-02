@@ -43,7 +43,9 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 Includes the 26 Enhancements and unit Upgrades listed in the October manual.
 
 Berzerker Glaive costs 35 points and adds 1 Attack and 1 Damage to the bearer’s
-melee weapons that lack Extra Attacks. [40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
+melee weapons that lack Extra Attacks. Helm of Brazen Ire costs 30 points and
+subtracts 1 from the Damage characteristic of attacks allocated to the bearer.
+[40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
 
 Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
 and Gateways to Glory (10 points). Archslaughterer offers one optional use per
