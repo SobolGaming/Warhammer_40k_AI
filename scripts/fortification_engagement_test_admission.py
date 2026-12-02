@@ -848,6 +848,7 @@ def fortification_test_addition(
         punish_the_craven_admission,
         relentless_rage_admission,
         scorn_the_witch_admission,
+        secured_objective_expiry_runtime_admission,
         stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
         viewer_marker_runtime_admission,
@@ -992,6 +993,13 @@ def fortification_test_addition(
             live_manifest = glaive.manifest_sha256
             live_fingerprint = glaive.fingerprint
             raw += b"\0" + glaive.raw
+        secured = secured_objective_expiry_runtime_admission(root)
+        if secured is not None:
+            if glaive is None:
+                raise SystemExit("Secured objective expiry requires the exact Glaive predecessor.")
+            live_manifest = secured.manifest_sha256
+            live_fingerprint = secured.fingerprint
+            raw += b"\0" + secured.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

@@ -1231,6 +1231,7 @@ def shadow_regions_for_player(
                 )
             ),
             states=tuple(state.sticky_objective_control_states),
+            check_expiry=False,
         )
     no_mans_land_objective_ids = shadow_objective_authority.no_mans_land_objective_ids(state)
     if shadow_objective_authority.controls_at_least_half(
@@ -1450,6 +1451,7 @@ def _objective_controlled_by_player(
     objective_record = apply_sticky_objective_control(
         record=resolve_objective_control(objective_context),
         states=tuple(state.sticky_objective_control_states),
+        check_expiry=False,
     )
     result = objective_record.result_by_objective_id(
         _validate_identifier("objective_id", objective_id)

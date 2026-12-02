@@ -74,6 +74,14 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+SECURED_OBJECTIVE_EXPIRY_BASE = "397b919752a5c78b20fb20b47dcaf8c4042ff03d"
+SECURED_OBJECTIVE_EXPIRY_RUNTIME_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json"
+)
+SECURED_OBJECTIVE_EXPIRY_RUNTIME_SHA256 = (
+    "71bc121725262af28c742b152f710c0546fbcf475f32c564e03f16028d0b2ea4"
+)
+
 BERZERKER_GLAIVE_BASE = "76161c445f62a3ee1717f7b91cae7839be4f12ac"
 BERZERKER_GLAIVE_RECEIPT = "data/source_audits/ci64_provenance_v1/berzerker-glaive-v1.json"
 BERZERKER_GLAIVE_RECEIPT_SHA256 = "2e4f8b60383766aff6c242c10edf93eeeb16b5f7fc455a8ee7f0cfaee0035394"
@@ -172,6 +180,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def secured_objective_expiry_runtime_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_secured_objective_expiry_runtime)
+
+
+def _validate_secured_objective_expiry_runtime(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=SECURED_OBJECTIVE_EXPIRY_RUNTIME_RECEIPT,
+        receipt_digest=SECURED_OBJECTIVE_EXPIRY_RUNTIME_SHA256,
+        name="Secured objective expiry",
+        schema="finite-secured-objective-expiry-runtime-v1",
+        base=SECURED_OBJECTIVE_EXPIRY_BASE,
+        owner=None,
+    )
+
+
 def berzerker_glaive_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -187,6 +213,7 @@ def _validate_berzerker_glaive_admission(root: Path) -> FightStartAdmission | No
         schema="finite-berzerker-glaive-v1",
         base=BERZERKER_GLAIVE_BASE,
         owner=BERZERKER_GLAIVE_OWNER,
+        successor=secured_objective_expiry_runtime_admission(root),
     )
 
 

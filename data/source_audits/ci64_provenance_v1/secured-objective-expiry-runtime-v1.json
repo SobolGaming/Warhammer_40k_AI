@@ -1,0 +1,40 @@
+{
+  "base": "397b919752a5c78b20fb20b47dcaf8c4042ff03d",
+  "base_manifest": {
+    "fingerprint": "54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139",
+    "sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da"
+  },
+  "manifest": {
+    "fingerprint": "79716c615ad21de5c84faaff8084f0c522c298826242eaaf98b05b4b6e336109",
+    "sha256": "d3530d8caa753a3d477c93a2006ab7e2034154424bb3829ad45d39e47a5f16f1"
+  },
+  "schema": "finite-secured-objective-expiry-runtime-v1",
+  "sources": {
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
+      "byte_length": 75479,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
+      "sha256": "66cd120be9a8df1daee1f2d1006964d32d2b44622e602d9b1bb4f47390aeb2f7"
+    },
+    "warhammer40k_core/engine/objective_control.py": {
+      "byte_length": 54088,
+      "path": "warhammer40k_core/engine/objective_control.py",
+      "sha256": "9453456a5104692b10eb33387734828f57fae35171a95836b50cbeaf4b8ca4a6"
+    },
+    "warhammer40k_core/engine/objective_control_record_authority.py": {
+      "byte_length": 58068,
+      "path": "warhammer40k_core/engine/objective_control_record_authority.py",
+      "sha256": "441d4f8b53e3878a60b09bc27a7d99ccd1c337bb8a397067da293ea6a3b1b4a6"
+    },
+    "warhammer40k_core/engine/sticky_objective_control.py": {
+      "byte_length": 15044,
+      "path": "warhammer40k_core/engine/sticky_objective_control.py",
+      "sha256": "db3c26483e5b56500eeceb6bf6ab07b20d83d1de9af033af6b186b4b0fb6456e"
+    },
+    "warhammer40k_core/engine/stratagems_targeting.py": {
+      "byte_length": 62961,
+      "path": "warhammer40k_core/engine/stratagems_targeting.py",
+      "sha256": "7a35088b4616592367033b7115fa8ede82fb2ac73eb97ddf68b131cf3c875839"
+    }
+  },
+  "tests": {}
+}
