@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f",
-  "fingerprint": "2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f",
-  "resource_count": 3345,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139",
+  "fingerprint": "54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139",
+  "resource_count": 3347,
   "resources": [
     {
       "byte_length": 113,
@@ -2708,6 +2708,11 @@
       "byte_length": 34303,
       "path": "warhammer40k_core/engine/enhancement_effects.py",
       "sha256": "dbdeefaa1789d51688d1b1597b1fd4991cfdbbfb3d05a366fe47aa09b1e2595a"
+    },
+    {
+      "byte_length": 2542,
+      "path": "warhammer40k_core/engine/enhancement_weapon_characteristic.py",
+      "sha256": "078031977fe99c7a8c99e81f5431650c1fa356e45be7f8dee483a790afe6de1e"
     },
     {
       "byte_length": 7927,
@@ -10175,9 +10180,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 892,
+      "byte_length": 1045,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
-      "sha256": "95b5bf4e5338d99a93720aab3718782f2585059e0827c93f84a6240075108073"
+      "sha256": "a782cb8ba4e597c3acfbed7f5593579b0fda0444a5ca22299d2d6f151ae9462d"
     },
     {
       "byte_length": 928,
@@ -16523,6 +16528,11 @@
       "byte_length": 4030,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/wave_serpent_frame_2026_11.py",
       "sha256": "411624bffae2d73b2599510f9183ad72d8d0de65445d71b741b0736b0ccd02a5"
+    },
+    {
+      "byte_length": 1799,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
+      "sha256": "fba3e7213f7a76fbf8f57e187c7e1c717629127fd305edff5106d15c6f3406bc"
     },
     {
       "byte_length": 37961,

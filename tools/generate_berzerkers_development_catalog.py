@@ -43,6 +43,7 @@ from warhammer40k_core.rules.source_catalog import SourceArtifactHash
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_detachments_2026_27,
     mfm_2026_10,
+    world_eaters_berzerker_warband_enhancements_v995,
     world_eaters_faction_pack_2026_09,
     world_eaters_vessels_enhancements_2026_09,
 )
@@ -202,6 +203,15 @@ def build_catalog_package(
         if pack.VESSELS_OF_WRATH_ID in detachment_ids
         else ()
     )
+    warband_enhancements = (
+        (world_eaters_berzerker_warband_enhancements_v995.berzerker_glaive_definition(),)
+        if pack.BERZERKER_WARBAND_ID in detachment_ids
+        else ()
+    )
+    enhancements_by_detachment = {
+        pack.BERZERKER_WARBAND_ID: warband_enhancements,
+        pack.VESSELS_OF_WRATH_ID: vessels_enhancements,
+    }
     # The shared activation inventory also contains the superseded Vessels and
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
@@ -276,10 +286,9 @@ def build_catalog_package(
             detachment_point_cost=row.detachment_point_cost,
             unit_datasheet_ids=retained_source_rows.datasheet_ids,
             force_disposition_ids=(row.force_disposition_id,),
-            enhancement_ids=(
-                tuple(enhancement.enhancement_id for enhancement in vessels_enhancements)
-                if row.detachment_id == pack.VESSELS_OF_WRATH_ID
-                else ()
+            enhancement_ids=tuple(
+                enhancement.enhancement_id
+                for enhancement in enhancements_by_detachment.get(row.detachment_id, ())
             ),
             rule_source_ids=(
                 (pack.RELENTLESS_RAGE_SOURCE_ID,)
@@ -301,7 +310,7 @@ def build_catalog_package(
             catalog,
             factions=(replace(faction, faction_id=roster.faction_id),),
             detachments=detachments,
-            enhancements=(*catalog.enhancements, *vessels_enhancements),
+            enhancements=(*catalog.enhancements, *warband_enhancements, *vessels_enhancements),
             stratagems=(*catalog.stratagems, *stratagems),
         ),
         faction_id=roster.faction_id,

@@ -918,10 +918,22 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     goaded_to_fury = scopes.registered_scope(scopes.GOADED_TO_FURY_BASE)
     wrath = scopes.registered_scope(scopes.BERZERKERS_WRATH_BASE)
     fight = scopes.registered_scope(scopes.WORLD_EATERS_FIGHT_BASE)
+    glaive = scopes.registered_scope(scopes.BERZERKER_GLAIVE_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": fight.spec_path,
+        "role_specification": glaive.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=glaive.base)["base"] == glaive.base
+    assert glaive.harness == fight.harness
+    assert glaive.required == fight.required
+    assert glaive.derived == fight.derived
+    assert glaive.new_treatment == {
+        "src/warhammer40k_core/engine/enhancement_weapon_characteristic.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
+        "world_eaters_berzerker_warband_enhancements_v995.py",
+    }
+    assert provenance.registered_provenance_context(glaive.spec_path) is not None
+    assert provenance.registered_provenance_context(glaive.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=fight.base)["base"] == fight.base
     assert fight.harness == wrath.harness
     assert fight.required == wrath.required

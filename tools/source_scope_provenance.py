@@ -66,6 +66,7 @@ COMPARISON_ONLY_SCOPE_BASES = (
     scopes.GOADED_TO_FURY_BASE,
     scopes.BERZERKERS_WRATH_BASE,
     scopes.WORLD_EATERS_FIGHT_BASE,
+    scopes.BERZERKER_GLAIVE_BASE,
 )
 
 # Current source-only admission: historical base metadata remains exact and immutable.
