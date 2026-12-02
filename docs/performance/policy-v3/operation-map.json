@@ -265,6 +265,95 @@
     }
   },
   "operations": {
+    "secured-objective-resolution": {
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control.py",
+        "src/warhammer40k_core/engine/sticky_objective_control.py",
+        "src/warhammer40k_core/engine/stratagems_targeting.py"
+      ],
+      "owners": [
+        "@module",
+        "_controlled_objective_marker_ids_for_target",
+        "_opponent_outcontrols_at_phase_end",
+        "_result_with_sticky_control",
+        "_score_for_player",
+        "_scored_opponent_ids",
+        "_validate_result_status",
+        "apply_sticky_objective_control",
+        "sticky_objective_control_state_is_expired"
+      ],
+      "families": [
+        "objective_control"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "secured-objective-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_record_authority.py",
+        "src/warhammer40k_core/engine/objective_control_boundary_history_integrity.py"
+      ],
+      "owners": [
+        "@module",
+        "_fight_opening_sticky_states",
+        "_sticky_objective_state_history",
+        "_validate_current_sticky_state_event_authority",
+        "_validate_generic_stratagem_sticky_event",
+        "_validate_phase_hook_sticky_event",
+        "_validate_phase_hook_sticky_semantics",
+        "_validate_sticky_control_overlay",
+        "_validate_sticky_state_event_authority",
+        "_validate_sticky_witness_event_authority",
+        "require_phase_end_registration_window",
+        "sticky_objective_states_before_boundary",
+        "validate_objective_control_record_authority",
+        "validate_objective_control_record_authority_lifecycle_integrity"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "secured-objective-mid-phase-query": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py"
+      ],
+      "owners": [
+        "_objective_controlled_by_player",
+        "shadow_regions_for_player"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "secured-objective-receipts": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json",
+        "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "secured-objective-native-regression": {
+      "paths": [
+        "tests/rules/section14/test_secured.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance_ravaged_scene",
+        "_objective_ravaged_scene",
+        "_restored_sticky_inventory",
+        "test_native_objective_ravaged_expires_at_phase_end_after_turn_end"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "world-eaters-fight-allocated-damage": {
       "paths": [
         "src/warhammer40k_core/engine/attack_damage_modifier_selection.py",

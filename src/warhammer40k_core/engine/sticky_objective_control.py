@@ -12,6 +12,7 @@ from warhammer40k_core.engine.objective_control import (
     ObjectiveControlResult,
     ObjectiveControlScore,
     ObjectiveControlStatus,
+    ObjectiveControlTiming,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
@@ -230,14 +231,20 @@ def apply_sticky_objective_control(
     *,
     record: ObjectiveControlRecord,
     states: tuple[StickyObjectiveControlState, ...],
+    check_expiry: bool = True,
 ) -> ObjectiveControlRecord:
+    """Overlay active Secured owners, evaluating expiry at a phase-end boundary only."""
     if type(record) is not ObjectiveControlRecord:
         raise GameLifecycleError("Sticky objective control requires an ObjectiveControlRecord.")
     active_states = _validate_sticky_states(states)
     if not active_states:
         return record
     updated_results = tuple(
-        _result_with_sticky_control(result=result, states=active_states)
+        _result_with_sticky_control(
+            result=result,
+            states=active_states,
+            timing=record.timing if check_expiry else None,
+        )
         for result in record.results
     )
     return ObjectiveControlRecord(
@@ -266,10 +273,24 @@ def sticky_objective_control_state_is_expired(
     opponent_ids = tuple(player_id for player_id in player_id_tuple if player_id != state.player_id)
     if not opponent_ids:
         raise GameLifecycleError("Sticky objective-control expiry requires an opponent.")
-    result = record.result_by_objective_id(state.objective_id)
-    player_score = _score_for_player(result, state.player_id)
+    return _opponent_outcontrols_at_phase_end(
+        timing=record.timing,
+        result=record.result_by_objective_id(state.objective_id),
+        player_id=state.player_id,
+    )
+
+
+def _opponent_outcontrols_at_phase_end(
+    *,
+    timing: ObjectiveControlTiming | None,
+    result: ObjectiveControlResult,
+    player_id: str,
+) -> bool:
+    if timing is not ObjectiveControlTiming.PHASE_END:
+        return False
+    player_score = next((score.score for score in result.scores if score.player_id == player_id), 0)
     return any(
-        _score_for_player(result, opponent_id) > player_score for opponent_id in opponent_ids
+        score.player_id != player_id and score.score > player_score for score in result.scores
     )
 
 
@@ -277,6 +298,7 @@ def _result_with_sticky_control(
     *,
     result: ObjectiveControlResult,
     states: tuple[StickyObjectiveControlState, ...],
+    timing: ObjectiveControlTiming | None,
 ) -> ObjectiveControlResult:
     if result.status is ObjectiveControlStatus.UNSUPPORTED:
         return result
@@ -287,10 +309,7 @@ def _result_with_sticky_control(
     active_controller_ids = tuple(
         player_id
         for player_id in controller_ids
-        if not any(
-            _score_for_player(result, opponent_id) > _score_for_player(result, player_id)
-            for opponent_id in _scored_opponent_ids(result=result, player_id=player_id)
-        )
+        if not _opponent_outcontrols_at_phase_end(timing=timing, result=result, player_id=player_id)
     )
     if not active_controller_ids:
         return result
@@ -311,25 +330,6 @@ def _result_with_sticky_control(
         contributors=result.contributors,
         unsupported_reason=None,
         retained_control_source_id=source_state.source_rule_id,
-    )
-
-
-def _score_for_player(result: ObjectiveControlResult, player_id: str) -> int:
-    requested_player_id = _validate_identifier("player_id", player_id)
-    for score in result.scores:
-        if score.player_id == requested_player_id:
-            return score.score
-    return 0
-
-
-def _scored_opponent_ids(
-    *,
-    result: ObjectiveControlResult,
-    player_id: str,
-) -> tuple[str, ...]:
-    requested_player_id = _validate_identifier("player_id", player_id)
-    return tuple(
-        sorted(score.player_id for score in result.scores if score.player_id != requested_player_id)
     )
 
 

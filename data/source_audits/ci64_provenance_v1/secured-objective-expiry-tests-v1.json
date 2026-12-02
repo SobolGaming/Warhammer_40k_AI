@@ -1,0 +1,21 @@
+{
+  "base": "397b919752a5c78b20fb20b47dcaf8c4042ff03d",
+  "runtime_receipt_sha256": "85c213408c53a81d2b07260df423c2667dca1b4dc33e79caff52410e12887991",
+  "schema": "finite-secured-objective-expiry-tests-v1",
+  "tests": {
+    "tests/rules/section14/test_secured.py": {
+      "after": {
+        "blob_sha1": "030c9fd0d2ea2b690b7d6343fb0560081ccee72e",
+        "bytes": 19810,
+        "mode": "100644",
+        "sha256": "b78fbe08ee2dd5ad1ffa863268bed8984315b1efe3e33124716d374e10cea66e"
+      },
+      "before": {
+        "blob_sha1": "a127d39945e38ee0f7a3b618acb5590bf69fb4b6",
+        "bytes": 6820,
+        "mode": "100644",
+        "sha256": "d13c1ce41dab8dd43212a29054365d49f496d8ab92ec1614495233cb9ff95d6c"
+      }
+    }
+  }
+}

@@ -634,11 +634,15 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         punish_the_craven_admission,
         relentless_rage_admission,
         scorn_the_witch_admission,
+        secured_objective_expiry_runtime_admission,
         stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
         world_eaters_fight_admission,
     )
 
+    secured = secured_objective_expiry_runtime_admission(root)
+    if secured is not None and secured.sources.get(name) == digest:
+        return
     glaive = berzerker_glaive_admission(root)
     if glaive is not None and glaive.sources.get(name) == digest:
         return
@@ -3038,7 +3042,66 @@ def exact_movement_test_transition(
             raise SystemExit("Stage 4 Turn-End Primary tests overlap the retained selection.")
         updated.update(stage4_turn_end_primary_tests)
         raw += b"\0" + stage4_turn_end_primary_raw
+    secured_tests, secured_raw = _secured_objective_expiry_test_successor(
+        root, retained_cutover_sha256
+    )
+    if secured_tests:
+        if fortification is None or secured_tests.keys() & (
+            updated.keys() | added.keys() | additions.keys()
+        ):
+            raise SystemExit("Secured objective expiry test lacks its exact predecessor.")
+        updated.update(secured_tests)
+        raw += b"\0" + secured_raw
     return updated, {**added, **additions}, retained_raw + b"\0" + raw
+
+
+_SECURED_OBJECTIVE_EXPIRY_TEST_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/secured-objective-expiry-tests-v1.json"
+)
+_SECURED_OBJECTIVE_EXPIRY_TEST_SHA256 = (
+    "5d8f10f8cd0cf05853d0879a06165841993d21a308112b06893e37d141fd7cfb"
+)
+
+
+def _secured_objective_expiry_test_successor(
+    root: Path, retained_cutover_sha256: str
+) -> tuple[TestSuccessors, bytes]:
+    from scripts.build_test_shards import CUTOVER_PATH
+    from scripts.horrifying_beauty_test_admission import (
+        SECURED_OBJECTIVE_EXPIRY_BASE,
+        SECURED_OBJECTIVE_EXPIRY_RUNTIME_SHA256,
+        secured_objective_expiry_runtime_admission,
+    )
+
+    path = root / _SECURED_OBJECTIVE_EXPIRY_TEST_RECEIPT
+    _selection_no_links(root, path)
+    runtime = secured_objective_expiry_runtime_admission(root)
+    if runtime is None and not path.exists():
+        return {}, b""
+    raw = _checked_bytes(
+        root, _SECURED_OBJECTIVE_EXPIRY_TEST_RECEIPT, _SECURED_OBJECTIVE_EXPIRY_TEST_SHA256
+    )
+    record = json.loads(raw, object_pairs_hook=_selection_object)
+    owner = "tests/rules/section14/test_secured.py"
+    if (
+        runtime is None
+        or record.keys() != {"schema", "base", "runtime_receipt_sha256", "tests"}
+        or record["schema"] != "finite-secured-objective-expiry-tests-v1"
+        or record["base"] != SECURED_OBJECTIVE_EXPIRY_BASE
+        or record["runtime_receipt_sha256"] != SECURED_OBJECTIVE_EXPIRY_RUNTIME_SHA256
+        or record["tests"].keys() != {owner}
+    ):
+        raise SystemExit("Secured objective expiry test receipt inventory drifted.")
+    retained = _checked_bytes(root, CUTOVER_PATH, retained_cutover_sha256)
+    before = json.loads(retained, object_pairs_hook=_selection_object)["active_files"][owner]
+    change = record["tests"][owner]
+    if (
+        change.keys() != {"before", "after"}
+        or change["before"] != before
+        or change["after"] == before
+    ):
+        raise SystemExit("Secured objective expiry test predecessor differs.")
+    return _selection_members({owner: change["after"]}, root), raw
 
 
 STAGE4_TURN_END_PRIMARY_TEST_RECEIPT = (

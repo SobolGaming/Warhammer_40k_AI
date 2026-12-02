@@ -557,6 +557,7 @@ def _controlled_objective_marker_ids_for_target(
     record = apply_sticky_objective_control(
         record=record,
         states=tuple(state.sticky_objective_control_states),
+        check_expiry=False,
     )
     candidates = tuple(
         result

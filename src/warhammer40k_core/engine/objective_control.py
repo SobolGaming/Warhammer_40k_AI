@@ -1198,6 +1198,9 @@ def _validate_result_status(result: ObjectiveControlResult) -> None:
             raise GameLifecycleError("Controlled objective results require a controller.")
         if result.controlled_by_player_id not in {score.player_id for score in result.scores}:
             raise GameLifecycleError("Controlled objective controller must have a score.")
+        if result.retained_control_source_id is not None:
+            # Record authority verifies the exact live Secured witness and raw scores.
+            return
         highest_score = max(score.score for score in result.scores)
         controller_score = tuple(
             score.score
@@ -1206,8 +1209,6 @@ def _validate_result_status(result: ObjectiveControlResult) -> None:
         )
         if controller_score != (highest_score,):
             raise GameLifecycleError("Controlled objective controller score must be highest.")
-        if result.retained_control_source_id is not None:
-            return
         if sum(1 for score in result.scores if score.score == highest_score) != 1:
             raise GameLifecycleError("Controlled objective requires a unique highest score.")
         return
