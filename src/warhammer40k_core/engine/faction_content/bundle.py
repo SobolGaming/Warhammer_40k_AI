@@ -1364,7 +1364,8 @@ class RuntimeContentBundle:
                     validated_contributions,
                     lambda contribution: contribution.unit_destroyed_hook_bindings,
                 ),
-            )
+            ),
+            active_stratagem_ids=activation.selected_stratagem_ids,
         )
         advance_eligibility_hook_registry = AdvanceEligibilityHookRegistry.from_bindings(
             (

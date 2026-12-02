@@ -1,0 +1,40 @@
+{
+  "status": "source_only",
+  "source_id": "40k.app:995:world-eaters:berzerker-warband:blood-offering",
+  "card": {
+    "data_version": 995,
+    "library_file_id": "libfile_ef16d640e74081918d4fe43f08dcd59b",
+    "mirror_url": "https://www.40k.app/factions/world-eaters/detachments/berzerker-warband",
+    "version_authority": "user_identified_card",
+    "mirror_scope": "indexed_unversioned_corroboration"
+  },
+  "source_row_id": "stratagem:world-eaters:berzerker-warband:000008431002",
+  "stratagem_id": "000008431002",
+  "name": "Blood Offering",
+  "faction_id": "world-eaters",
+  "detachment_id": "berzerker-warband",
+  "category": "epic_deed",
+  "command_point_cost": 1,
+  "trigger": {
+    "kind": "after_unit_destroyed",
+    "phases": "any",
+    "turns": "either_player"
+  },
+  "target": {
+    "kind": "friendly_unit",
+    "count": 1,
+    "required_faction_keyword": "WORLD EATERS",
+    "allows_just_destroyed": true
+  },
+  "objective_selection": {
+    "count": 1,
+    "proximity_timing": "at_unit_destruction",
+    "owner_timing": "previous_phase_end",
+    "required_owner": "stratagem_player",
+    "terminology_source_id": "gw-11e-core-objectives:objective-marker-terminology-faq"
+  },
+  "control_retention": {
+    "expires_at": "phase_end",
+    "condition": "opponent_strictly_greater_oc"
+  }
+}

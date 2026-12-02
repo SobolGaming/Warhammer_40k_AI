@@ -501,12 +501,23 @@ def validate_objective_control_record_authority_lifecycle_integrity(
                 phase_end_objective_control_hook_registry=phase_end_objective_control_hook_registry,
             )
         else:
-            _validate_generic_stratagem_sticky_event(
+            use, decision = _validate_generic_stratagem_sticky_event(
                 stratagem_use_records=tuple(state.stratagem_use_records),
                 event_records=event_records,
                 decision_records=decision_records,
                 creation_index=index,
                 event=event,
+                witness=witness,
+            )
+            from warhammer40k_core.engine.destroyed_unit_objective_evidence import (
+                validate_historical_destroyed_unit_objective_choice,
+            )
+
+            validate_historical_destroyed_unit_objective_choice(
+                state=state,
+                event_records=event_records[:index],
+                use=use,
+                decision=decision,
                 witness=witness,
             )
         registrations.append(witness)
@@ -862,7 +873,7 @@ def _validate_generic_stratagem_sticky_event(
     creation_index: int,
     event: EventRecord,
     witness: StickyObjectiveControlState,
-) -> None:
+) -> tuple[StratagemUseRecord, DecisionRecord]:
     payload = event.payload
     if not isinstance(payload, dict):
         raise GameLifecycleError(
@@ -924,6 +935,7 @@ def _validate_generic_stratagem_sticky_event(
         raise GameLifecycleError(
             "ObjectiveControlRecord generic Stratagem sticky use lacks decision authority."
         )
+    return use, decisions[0]
 
 
 def _validate_generic_stratagem_sticky_semantics(

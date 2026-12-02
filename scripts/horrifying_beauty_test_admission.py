@@ -74,6 +74,11 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+BLOOD_OFFERING_BASE = "26ff6991e64a778ddf18a537c0f1aa0a055e1939"
+BLOOD_OFFERING_RUNTIME_RECEIPT = "data/source_audits/ci64_provenance_v1/blood-offering-v1.json"
+BLOOD_OFFERING_RUNTIME_SHA256 = "1c9d2598e3e484afca036926c8bcf236fe3379b776c5d773b4e1766322bae16c"
+BLOOD_OFFERING_OWNER = "tests/factions/world_eaters/unit/test_blood_offering.py"
+
 SECURED_OBJECTIVE_EXPIRY_BASE = "397b919752a5c78b20fb20b47dcaf8c4042ff03d"
 SECURED_OBJECTIVE_EXPIRY_RUNTIME_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/secured-objective-expiry-runtime-v1.json"
@@ -180,6 +185,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def blood_offering_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_blood_offering_admission)
+
+
+def _validate_blood_offering_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=BLOOD_OFFERING_RUNTIME_RECEIPT,
+        receipt_digest=BLOOD_OFFERING_RUNTIME_SHA256,
+        name="Blood Offering",
+        schema="finite-blood-offering-v1",
+        base=BLOOD_OFFERING_BASE,
+        owner=BLOOD_OFFERING_OWNER,
+    )
+
+
 def secured_objective_expiry_runtime_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -195,6 +218,7 @@ def _validate_secured_objective_expiry_runtime(root: Path) -> FightStartAdmissio
         schema="finite-secured-objective-expiry-runtime-v1",
         base=SECURED_OBJECTIVE_EXPIRY_BASE,
         owner=None,
+        successor=blood_offering_admission(root),
     )
 
 

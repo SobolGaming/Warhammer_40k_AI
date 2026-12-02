@@ -22,9 +22,12 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
 )
 from warhammer40k_core.engine.stratagems_model import CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedHookBinding
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as source,
 )
+
+from .blood_offering import blood_offering_candidates, blood_offering_record
 
 CONTRIBUTION_ID = "warhammer_40000_11th:world_eaters:detachment:berzerker_warband:stratagems"
 
@@ -34,7 +37,17 @@ def runtime_contribution() -> RuntimeContentContribution:
     selected_target_key = SELECTED_TARGET_UNIT_CONTEXT_KEY
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        unit_destroyed_hook_bindings=(
+            UnitDestroyedHookBinding(
+                hook_id=source.BLOOD_OFFERING_SOURCE_ID,
+                source_id=source.BLOOD_OFFERING_SOURCE_ID,
+                candidate_handler=blood_offering_candidates,
+                includes_self_destruction=True,
+                required_stratagem_id=source.BLOOD_OFFERING_STRATAGEM_ID,
+            ),
+        ),
         stratagem_records=(
+            blood_offering_record(),
             StratagemCatalogRecord(
                 record_id=source.BERZERKERS_WRATH_SOURCE_ID,
                 definition=StratagemDefinition(

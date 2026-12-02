@@ -838,6 +838,7 @@ def fortification_test_addition(
     from scripts.horrifying_beauty_test_admission import (
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
+        blood_offering_admission,
         dark_master_admission,
         disease_of_mirth_admission,
         fractured_fronts_runtime_admission,
@@ -1000,6 +1001,16 @@ def fortification_test_addition(
             live_manifest = secured.manifest_sha256
             live_fingerprint = secured.fingerprint
             raw += b"\0" + secured.raw
+        blood_offering = blood_offering_admission(root)
+        if blood_offering is not None:
+            if secured is None or successor_tests.keys() & blood_offering.tests.keys():
+                raise SystemExit(
+                    "Blood Offering requires the exact Secured objective expiry predecessor."
+                )
+            successor_tests.update(blood_offering.tests)
+            live_manifest = blood_offering.manifest_sha256
+            live_fingerprint = blood_offering.fingerprint
+            raw += b"\0" + blood_offering.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
