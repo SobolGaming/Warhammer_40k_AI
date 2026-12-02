@@ -205,7 +205,10 @@ def build_catalog_package(
     # The shared activation inventory also contains the superseded Vessels and
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
-        pack.BERZERKER_WARBAND_ID: (pack.BERZERKERS_WRATH_STRATAGEM_ID,),
+        pack.BERZERKER_WARBAND_ID: (
+            pack.BERZERKERS_WRATH_STRATAGEM_ID,
+            pack.FRENZIED_RESILIENCE_STRATAGEM_ID,
+        ),
         pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
         pack.VESSELS_OF_WRATH_ID: (
             pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
@@ -237,6 +240,7 @@ def build_catalog_package(
         ),
     )
     if pack.BERZERKER_WARBAND_ID in detachment_ids:
+        # Frenzied Resilience is backed by the owner-identified v995 card.
         stratagems += (
             StratagemDefinition(
                 stratagem_id=pack.BERZERKERS_WRATH_STRATAGEM_ID,
@@ -244,6 +248,13 @@ def build_catalog_package(
                 source_id=pack.BERZERKERS_WRATH_SOURCE_ID,
                 command_point_cost=pack.BERZERKERS_WRATH_CP,
                 timing_tags=("shooting",),
+            ),
+            StratagemDefinition(
+                stratagem_id=pack.FRENZIED_RESILIENCE_STRATAGEM_ID,
+                name="Frenzied Resilience",
+                source_id=pack.FRENZIED_RESILIENCE_SOURCE_ID,
+                command_point_cost=pack.FRENZIED_RESILIENCE_CP,
+                timing_tags=("fight",),
             ),
         )
     if pack.BRAZEN_ENGINES_ID in detachment_ids:
@@ -276,7 +287,11 @@ def build_catalog_package(
                 else row.source_ids
             ),
             stratagem_ids=adopted_stratagem_ids[row.detachment_id],
-            source_ids=row.source_ids,
+            source_ids=(
+                (*row.source_ids, pack.FRENZIED_RESILIENCE_V995_CARD_REFERENCE)
+                if row.detachment_id == pack.BERZERKER_WARBAND_ID
+                else row.source_ids
+            ),
         )
         for row in faction_detachments_2026_27.detachment_rows()
         if row.faction_id == roster.faction_id and row.detachment_id in detachment_ids

@@ -850,6 +850,7 @@ def fortification_test_addition(
         stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
         viewer_marker_runtime_admission,
+        world_eaters_fight_admission,
     )
 
     pickup_layout_runtime = pickup_layout_runtime_admission(root)
@@ -964,6 +965,22 @@ def fortification_test_addition(
             live_manifest = primary_action.manifest_sha256
             live_fingerprint = primary_action.fingerprint
             raw += b"\0" + primary_action.raw
+        world_eaters_fight = world_eaters_fight_admission(root)
+        if world_eaters_fight is not None:
+            if (
+                primary_action is None
+                or successor_tests.keys() & world_eaters_fight.tests.keys()
+                != world_eaters_fight.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in world_eaters_fight.test_preimages.items()
+                )
+            ):
+                raise SystemExit("World Eaters Fight rules require the exact Stage 4 predecessor.")
+            successor_tests.update(world_eaters_fight.tests)
+            live_manifest = world_eaters_fight.manifest_sha256
+            live_fingerprint = world_eaters_fight.fingerprint
+            raw += b"\0" + world_eaters_fight.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

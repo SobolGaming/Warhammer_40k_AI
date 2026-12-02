@@ -194,6 +194,7 @@ def _damage_value(
         allocated_damage_characteristic_operations,
         damage_characteristic_operations,
         damage_value_from_operations,
+        generic_allocated_damage_characteristic_operations,
         select_attack_damage_modifiers,
     )
     from warhammer40k_core.engine.catalog_modifier_ignore import ModifierIgnoreKind
@@ -321,20 +322,24 @@ def _damage_value(
         source_value = modified_roll.final_value
     value = damage_value_from_operations(source_value, operations)
     if allocated_model_instance_id is not None:
-        allocated = runtime_modifiers.allocated_attack_damage_modifiers(
-            AllocatedAttackDamageModifierContext(
-                state=state,
-                source_phase=source_phase,
-                attacking_unit_instance_id=attacking_unit_instance_id,
-                attacker_model_instance_id=attacker_model_instance_id,
-                target_unit_instance_id=target_unit_instance_id,
-                allocated_model_instance_id=allocated_model_instance_id,
-                weapon_profile=weapon_profile,
-                current_value=value,
-            )
+        context = AllocatedAttackDamageModifierContext(
+            state=state,
+            source_phase=source_phase,
+            attacking_unit_instance_id=attacking_unit_instance_id,
+            attacker_model_instance_id=attacker_model_instance_id,
+            target_unit_instance_id=target_unit_instance_id,
+            allocated_model_instance_id=allocated_model_instance_id,
+            weapon_profile=weapon_profile,
+            current_value=value,
         )
+        allocated = runtime_modifiers.allocated_attack_damage_modifiers(context)
         allocated_selection = select(
-            allocated_damage_characteristic_operations(allocated),
+            (
+                *allocated_damage_characteristic_operations(allocated),
+                *generic_allocated_damage_characteristic_operations(
+                    context, attack_strength=attack_strength, target_toughness=target_toughness
+                ),
+            ),
             ModifierIgnoreKind.DAMAGE_CHARACTERISTIC,
             "allocated-damage-characteristic",
         )

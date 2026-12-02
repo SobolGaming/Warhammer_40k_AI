@@ -10,6 +10,7 @@ from warhammer40k_core.core.profile_modifier_trace import CharacteristicModifier
 from warhammer40k_core.core.weapon_profiles import DamageProfile, WeaponProfile
 from warhammer40k_core.engine.catalog_modifier_ignore import ModifierIgnoreKind
 from warhammer40k_core.engine.damage_allocation import SELECT_DAMAGE_ALLOCATION_MODEL_DECISION_TYPE
+from warhammer40k_core.engine.effects import GENERIC_RULE_EFFECT_KIND
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 from warhammer40k_core.engine.modifier_evaluation import (
     ModifierEvaluationResult,
@@ -18,11 +19,17 @@ from warhammer40k_core.engine.modifier_evaluation import (
 )
 from warhammer40k_core.engine.modifier_permission_context import ModifierPermissionAttackContext
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_weapon_selector_applies
 from warhammer40k_core.engine.weapon_abilities import MELTA_RULE_ID
+from warhammer40k_core.rules.rule_ir import APPLY_ON_ATTACK_ALLOCATION_PARAMETER, RuleEffectKind
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.allocated_attack_damage_modifiers import (
+        AllocatedAttackDamageModifierContext,
+    )
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.generic_rule_effect_targets import GenericAttackEffect
     from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
@@ -97,6 +104,61 @@ def select_attack_damage_modifiers[T: Modifier | RollModifier](
 
 def damage_value_from_operations(source: int, modifiers: tuple[Modifier, ...]) -> int:
     return CharacteristicModifierTrace(Characteristic.DAMAGE, source, modifiers).resolve().final
+
+
+def generic_allocated_damage_characteristic_operations(
+    context: AllocatedAttackDamageModifierContext,
+    *,
+    attack_strength: int | None,
+    target_toughness: int | None,
+) -> tuple[Modifier, ...]:
+    """Resolve effects acquired after declaration with the current allocated attack."""
+    if not any(
+        isinstance(payload := effect.effect_payload, dict)
+        and payload.get("effect_kind") == GENERIC_RULE_EFFECT_KIND
+        and isinstance(spec := payload.get("effect"), dict)
+        and spec.get("kind") == RuleEffectKind.MODIFY_CHARACTERISTIC.value
+        and isinstance(parameters := spec.get("parameters"), list)
+        and {"key": APPLY_ON_ATTACK_ALLOCATION_PARAMETER, "value": True} in parameters
+        for effect in context.state.persisting_effects
+    ):
+        return ()
+
+    from warhammer40k_core.engine.generic_rule_attack_hooks import (
+        _matching_generic_attack_effects,
+        generic_characteristic_operations_from_effects,
+    )
+
+    allocated_effects: list[GenericAttackEffect] = []
+    for effect in _matching_generic_attack_effects(
+        state=context.state,
+        attacking_unit_instance_id=context.attacking_unit_instance_id,
+        attacker_model_instance_id=context.attacker_model_instance_id,
+        target_unit_instance_id=context.target_unit_instance_id,
+        source_phase=context.source_phase,
+        weapon_profile=context.weapon_profile,
+        attack_strength=attack_strength,
+        target_toughness=target_toughness,
+        effect_kind=RuleEffectKind.MODIFY_CHARACTERISTIC,
+        legacy_attacker_role_allowed=lambda _candidate: True,
+        legacy_target_role_allowed=lambda _candidate: False,
+    ):
+        if effect.parameters.get(APPLY_ON_ATTACK_ALLOCATION_PARAMETER) is not True:
+            continue
+        if (
+            effect.role != "target"
+            or effect.parameters.get("characteristic") != Characteristic.DAMAGE.value
+        ):
+            raise GameLifecycleError("Attack allocation requires a target-side Damage modifier.")
+        if rule_ir_weapon_selector_applies(
+            parameters=effect.parameters, profile=context.weapon_profile
+        ):
+            allocated_effects.append(effect)
+    return generic_characteristic_operations_from_effects(
+        effects=tuple(allocated_effects),
+        characteristic=Characteristic.DAMAGE,
+        model_instance_id=context.allocated_model_instance_id,
+    )
 
 
 def allocated_damage_characteristic_operations(

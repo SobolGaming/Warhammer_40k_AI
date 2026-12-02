@@ -8,6 +8,7 @@ from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.rules.parsed_tokens import TextSpan, parse_normalized_tokens
 from warhammer40k_core.rules.rule_compiler import compile_normalized_rule_text
 from warhammer40k_core.rules.rule_ir import (
+    APPLY_ON_ATTACK_ALLOCATION_PARAMETER,
     RuleClause,
     RuleCondition,
     RuleConditionKind,
@@ -372,12 +373,15 @@ def murderous_charge_rule_ir() -> RuleIR:
 FRENZIED_RESILIENCE_STRATAGEM_ID = "000008431004"
 FRENZIED_RESILIENCE_SOURCE_ID = "40k.app:world-eaters:berzerker-warband:frenzied-resilience"
 FRENZIED_RESILIENCE_CP = 2
+# Owner-identified 40k.app v995 six-card Berzerker Warband screenshot.
+FRENZIED_RESILIENCE_V995_CARD_REFERENCE = "libfile_ef16d640e74081918d4fe43f08dcd59b"
 
 
 def frenzied_resilience_rule_ir() -> RuleIR:
     text = (
         "In the Fight phase after enemy targets are selected, the chosen defending "
-        "World Eaters unit reduces incoming attack Damage by 1 for the phase."
+        "World Eaters unit reduces Damage by 1 for attacks allocated to its models "
+        "until the end of the phase."
     )
     span = TextSpan(text=text, start=0, end=len(text))
     return RuleIR(
@@ -405,6 +409,7 @@ def frenzied_resilience_rule_ir() -> RuleIR:
                             RuleParameter("attack_role", "target"),
                             RuleParameter("characteristic", Characteristic.DAMAGE.value),
                             RuleParameter("delta", -1),
+                            RuleParameter(APPLY_ON_ATTACK_ALLOCATION_PARAMETER, True),
                         ),
                     ),
                 ),

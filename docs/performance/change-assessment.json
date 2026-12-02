@@ -1,1075 +1,554 @@
 {
-  "base": "41ed220a9bf2f3d7b3f438c8345f47f0effbf410",
+  "base": "4b428b6e05d1778e1714da6225e4956c15042ebe",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e",
-      "before_sha256": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad",
+      "after_sha256": "590beaabe8f8fbe7823e785a670b422e638772d946dd0c9255581a24e59dfdcf",
+      "before_sha256": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e",
       "owners": {
         "@document": {
-          "after": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e",
-          "before": "9edf47f74441fabf28d145a933b34a8f844c0c4708290b07b09f0cd9276549ad"
+          "after": "590beaabe8f8fbe7823e785a670b422e638772d946dd0c9255581a24e59dfdcf",
+          "before": "9eba74b2b437acad585262cb17a0eb13c9f9666f9ed01f3df83121aa6040a86e"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7",
-      "before_sha256": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e",
+      "after_sha256": "d334d85c544650739e10a48aedd83396dd599b0cd5508caea51f4adff8c0b91b",
+      "before_sha256": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7",
       "owners": {
         "@document": {
-          "after": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7",
-          "before": "20265a3ce9e2df21f247eb63f908661e7a41991790fd9ea64e9861d5f1c0ed7e"
+          "after": "d334d85c544650739e10a48aedd83396dd599b0cd5508caea51f4adff8c0b91b",
+          "before": "f2d1a8af6ba842533c5c464349d43ddee0404e4fb6a69fa763b50ba3909c69e7"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa",
-      "before_sha256": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1",
+      "after_sha256": "7b0e6b307da8666eb93a27dfd4cfd1c89b10df6dd77997bfeb8b14ceb2481fe8",
+      "before_sha256": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa",
       "owners": {
         "@document": {
-          "after": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa",
-          "before": "97e7e47ea12e22f802a9a484f55f3c6a8a75ddaab03ae287a425cb198868dae1"
+          "after": "7b0e6b307da8666eb93a27dfd4cfd1c89b10df6dd77997bfeb8b14ceb2481fe8",
+          "before": "4912610e7d4b870def51354d4cc67bc0c524420198bd23fd40499a79df0afafa"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd",
-      "before_sha256": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23",
+      "after_sha256": "0811afac3638f691072407749162c532c747a145a2cec02f17bfe2d896b4006e",
+      "before_sha256": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd",
       "owners": {
         "@document": {
-          "after": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd",
-          "before": "9085fda7391d2afcec5ebed0b7ca8f5620f80a8ebd93836500e0571f8057de23"
+          "after": "0811afac3638f691072407749162c532c747a145a2cec02f17bfe2d896b4006e",
+          "before": "ae93a3bb21c408d5bd7c95207fffa57d9b0152c6f541e97bdf234b9feea954dd"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3",
-      "before_sha256": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb",
+      "after_sha256": "8460506bff9ba1c5b95a713798172e561535128482b85ef555e329e97b563ec8",
+      "before_sha256": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3",
       "owners": {
         "@document": {
-          "after": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3",
-          "before": "1af4bc355e7ed773c31d4ee952c31660071f3b0f8b60c9ea6367b46d0acd75cb"
+          "after": "8460506bff9ba1c5b95a713798172e561535128482b85ef555e329e97b563ec8",
+          "before": "0eac53c611b3fde4a13841ec4226b746431cae52f3de68dca175f20c682235c3"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b",
-      "before_sha256": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671",
+      "after_sha256": "384552251f41aad4358f0380748e9597098a2dfa0ef8afa304f625279ee3efac",
+      "before_sha256": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b",
       "owners": {
         "@document": {
-          "after": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b",
-          "before": "03366fc298508c4be4a5acdb3bc6d3bda308ce9979a8e31bd0464185a612b671"
+          "after": "384552251f41aad4358f0380748e9597098a2dfa0ef8afa304f625279ee3efac",
+          "before": "a5fbb9e9015ada51c71a082eb2a1f6ea79505354b7a629f59bc98eacf1cbe36b"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052",
-      "before_sha256": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb",
+      "after_sha256": "2c8a2ffe4006c1531c87189b72ed9473b0f80b3c9e5a5c5db93fbd7fe05e0ac8",
+      "before_sha256": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052",
       "owners": {
         "@document": {
-          "after": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052",
-          "before": "3b82f861830328943d324dfc00bbe1dacddd782542734ad62309b7ac0b960bcb"
+          "after": "2c8a2ffe4006c1531c87189b72ed9473b0f80b3c9e5a5c5db93fbd7fe05e0ac8",
+          "before": "334617a17a632b82a92a98e5a49247c439491377e2fef0c6217c171b2ac86052"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d",
-      "before_sha256": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc",
+      "after_sha256": "6131794d167d2826a05b3cd843f4a997158278754498c3cb0a4bc6ddfc5c4002",
+      "before_sha256": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d",
       "owners": {
         "@document": {
-          "after": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d",
-          "before": "f551f3ce501aa7cbf053a14c2cc922ab3373804ebc90202920b2fd0b968dedcc"
+          "after": "6131794d167d2826a05b3cd843f4a997158278754498c3cb0a4bc6ddfc5c4002",
+          "before": "234a0567c8ec6719e6ee035f168f8b54a434160d38cd10f9f8bc9451b2dcdf1d"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4",
-      "before_sha256": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe",
+      "after_sha256": "7cc29f2a54ddd2220365f1751119ad9d8687bc5d7cd5d7ef886ea43cb915b88a",
+      "before_sha256": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4",
       "owners": {
         "@document": {
-          "after": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4",
-          "before": "23d4fd4a37c29a3e04c565556a694d8a940ad5746e845679c9795e5f77b48ebe"
+          "after": "7cc29f2a54ddd2220365f1751119ad9d8687bc5d7cd5d7ef886ea43cb915b88a",
+          "before": "58897bf2c9e1242fb683e62d1bc21f5496486f783926e61f28d2ff2e58040da4"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e",
-      "before_sha256": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0",
+      "after_sha256": "e6f44b3088d6211e453e7d184c3d47c5aa87299595a77d5caa4e4e5a1c8bef1b",
+      "before_sha256": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e",
       "owners": {
         "@document": {
-          "after": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e",
-          "before": "8aa700f100dc0eb67d378c56aad12fe687741dadaefc760123f20d45b9b803c0"
+          "after": "e6f44b3088d6211e453e7d184c3d47c5aa87299595a77d5caa4e4e5a1c8bef1b",
+          "before": "99401c09293da552b2d823b6d624f3482ce29c406ab14bf515121f415fcac67e"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a",
-      "before_sha256": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679",
+      "after_sha256": "7ec32c50e8607cc4eff8e421653cd70a7f8d820069df572c23f80940f38f56b0",
+      "before_sha256": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a",
       "owners": {
         "@document": {
-          "after": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a",
-          "before": "5add9445cda11b1178854161eb315433ca4932d5172c7c60d3a13ebdce544679"
+          "after": "7ec32c50e8607cc4eff8e421653cd70a7f8d820069df572c23f80940f38f56b0",
+          "before": "abc62ec181b00c79510e3a7293e8eacea38940f254cb4cb61a3941f09990bf5a"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d",
-      "before_sha256": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48",
+      "after_sha256": "c13f576a7b0b71c908a513248d951b5197ac4a268602f81534baadb433f68c34",
+      "before_sha256": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d",
       "owners": {
         "@document": {
-          "after": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d",
-          "before": "dc0abc8f1d97d167123cb42d2333ab6047240b6d85bad72913efea90eeda0f48"
+          "after": "c13f576a7b0b71c908a513248d951b5197ac4a268602f81534baadb433f68c34",
+          "before": "8b3cbf6e148e42233a2963312d178f74a9f04e3852700c97904797e6c0659a2d"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95",
-      "before_sha256": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b",
+      "after_sha256": "764020304775030c82913b26ecdabf3825882952f3f3610bc42e9b467438fd7e",
+      "before_sha256": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95",
       "owners": {
         "@document": {
-          "after": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95",
-          "before": "aa2f23cae67bce4c19372be8e3e9783d2a87ff9fb38b20905214cb8268bcb25b"
-        }
-      }
-    },
-    "conformance/typescript/src/contract.ts": {
-      "after_sha256": "15903fb510005331c1cb3be357f1f9fc10ce304a7812f11b5aeda9071b6d945d",
-      "before_sha256": "cb63f3646adb94eb0c1eb7bf6e3c6624840c24b597cfcea504f3d49e50ef4a87",
-      "owners": {
-        "@document": {
-          "after": "15903fb510005331c1cb3be357f1f9fc10ce304a7812f11b5aeda9071b6d945d",
-          "before": "cb63f3646adb94eb0c1eb7bf6e3c6624840c24b597cfcea504f3d49e50ef4a87"
-        }
-      }
-    },
-    "conformance/typescript/src/generated/openapi.ts": {
-      "after_sha256": "a15f2d9ca9c61dd1bc5d8d03a0d23608e00f8b163453797bda298e739843e806",
-      "before_sha256": "9149f4ea5575faf732f82fb274e77f9e39b529065cfa13952824248117038cf7",
-      "owners": {
-        "@document": {
-          "after": "a15f2d9ca9c61dd1bc5d8d03a0d23608e00f8b163453797bda298e739843e806",
-          "before": "9149f4ea5575faf732f82fb274e77f9e39b529065cfa13952824248117038cf7"
-        }
-      }
-    },
-    "contracts/README.md": {
-      "after_sha256": "6d3c4b6560b2093fe4333f0f057dda61870f59593b76fd56242a6e77999e4fa1",
-      "before_sha256": "ade8403fcb85629c23f4c0708b3d8bb23f24ede9d36a492040c55d2ef365a2b5",
-      "owners": {
-        "@document": {
-          "after": "6d3c4b6560b2093fe4333f0f057dda61870f59593b76fd56242a6e77999e4fa1",
-          "before": "ade8403fcb85629c23f4c0708b3d8bb23f24ede9d36a492040c55d2ef365a2b5"
-        }
-      }
-    },
-    "contracts/compatibility-policy.md": {
-      "after_sha256": "cbb69f76c8d6c2429a20dd78e25c2f28535f00aacea93e01bb06aeb1c72b869b",
-      "before_sha256": "f2a68ee3ddc3244bdaddc8f3e550c94fd2797ffa242aadee995363db50abf8b3",
-      "owners": {
-        "@document": {
-          "after": "cbb69f76c8d6c2429a20dd78e25c2f28535f00aacea93e01bb06aeb1c72b869b",
-          "before": "f2a68ee3ddc3244bdaddc8f3e550c94fd2797ffa242aadee995363db50abf8b3"
-        }
-      }
-    },
-    "contracts/compatibility/49.0.0-shape.json": {
-      "after_sha256": "c4fa20068ae4ca022855f851e427dee3764be193e587eec0e61c78685020255f",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "c4fa20068ae4ca022855f851e427dee3764be193e587eec0e61c78685020255f",
-          "before": null
+          "after": "764020304775030c82913b26ecdabf3825882952f3f3610bc42e9b467438fd7e",
+          "before": "10232f215200f37f7a0f7bc14a3e970f31706ef608099a80d03857c1575a0d95"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc",
-      "before_sha256": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1",
+      "after_sha256": "4effcf186309bb6624166b3b17aba0f7ffb53c7ca9c75bbdbd1168ea794612ac",
+      "before_sha256": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc",
       "owners": {
         "@document": {
-          "after": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc",
-          "before": "fb7e57e0915424cb3a262287d89ae348d5e950ac19b7896222767d4f13507ce1"
-        }
-      }
-    },
-    "contracts/examples/replay-metadata.json": {
-      "after_sha256": "e09e91b688fe65e6cefd7e80cae023d3f2047517492890ad46c087ab2b1e6e07",
-      "before_sha256": "a70cdbe8741b2126711aa975b8f15c720a409749b60cf09f761a1e862aaa82bd",
-      "owners": {
-        "@document": {
-          "after": "e09e91b688fe65e6cefd7e80cae023d3f2047517492890ad46c087ab2b1e6e07",
-          "before": "a70cdbe8741b2126711aa975b8f15c720a409749b60cf09f761a1e862aaa82bd"
+          "after": "4effcf186309bb6624166b3b17aba0f7ffb53c7ca9c75bbdbd1168ea794612ac",
+          "before": "1c7313ffa2585028d95fb21a2f5f6c1dab3cfd2229c8770547be8ceb75d3b2fc"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "59eba04e1352987dbe47c3598d83961b6318636b67ce32606740131e2857027b",
-      "before_sha256": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b",
+      "after_sha256": "a3678d78f9ecefc4b212e14af2eca0b7c6ba9c48c9cd07644b921b18319abf6d",
+      "before_sha256": "59eba04e1352987dbe47c3598d83961b6318636b67ce32606740131e2857027b",
       "owners": {
         "@document": {
-          "after": "59eba04e1352987dbe47c3598d83961b6318636b67ce32606740131e2857027b",
-          "before": "62ef193567d1734f0d4b2043b2656da285a47a28ac47caac13edaaf45fbf143b"
+          "after": "a3678d78f9ecefc4b212e14af2eca0b7c6ba9c48c9cd07644b921b18319abf6d",
+          "before": "59eba04e1352987dbe47c3598d83961b6318636b67ce32606740131e2857027b"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "0ff278b2f5b435a070c8005bbbf95c32748c9c10e9bb3c07295050f680dad230",
-      "before_sha256": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908",
+      "after_sha256": "0cf535ff69e6e621bc19b3315377e8370e905e542a6f239ad2734bf9d1feb1b5",
+      "before_sha256": "0ff278b2f5b435a070c8005bbbf95c32748c9c10e9bb3c07295050f680dad230",
       "owners": {
         "@document": {
-          "after": "0ff278b2f5b435a070c8005bbbf95c32748c9c10e9bb3c07295050f680dad230",
-          "before": "3fd82332827ea711c7ddd5e85682918cc16b3286541c6049b7bd5ccff78f3908"
+          "after": "0cf535ff69e6e621bc19b3315377e8370e905e542a6f239ad2734bf9d1feb1b5",
+          "before": "0ff278b2f5b435a070c8005bbbf95c32748c9c10e9bb3c07295050f680dad230"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "5c2d767612f8102d405fc080929b0a0452a9b66bf94034d6c0668f293697bdca",
-      "before_sha256": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1",
+      "after_sha256": "df54f32ea0ace0bd9e43186c4ce7617d64e2229e3dc93284e33030f044ebd988",
+      "before_sha256": "5c2d767612f8102d405fc080929b0a0452a9b66bf94034d6c0668f293697bdca",
       "owners": {
         "@document": {
-          "after": "5c2d767612f8102d405fc080929b0a0452a9b66bf94034d6c0668f293697bdca",
-          "before": "fcb6504c492a1851083cfee9af74cb4c73e7dfecec5b060d861c719f1b4e61d1"
+          "after": "df54f32ea0ace0bd9e43186c4ce7617d64e2229e3dc93284e33030f044ebd988",
+          "before": "5c2d767612f8102d405fc080929b0a0452a9b66bf94034d6c0668f293697bdca"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "f5ddd8435020bc6a813e3a348818dbff0c1693bb0d9545c4d2ff14a630691f8f",
-      "before_sha256": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c",
+      "after_sha256": "ea8b341ba6f944f75205bcd8d3af6459cd47254523a40201922db3a170dcd20f",
+      "before_sha256": "f5ddd8435020bc6a813e3a348818dbff0c1693bb0d9545c4d2ff14a630691f8f",
       "owners": {
         "@document": {
-          "after": "f5ddd8435020bc6a813e3a348818dbff0c1693bb0d9545c4d2ff14a630691f8f",
-          "before": "058937e4e2ac81a47590063ad5819e449c94273a3d8d37fbfc6f71ba4c2db16c"
+          "after": "ea8b341ba6f944f75205bcd8d3af6459cd47254523a40201922db3a170dcd20f",
+          "before": "f5ddd8435020bc6a813e3a348818dbff0c1693bb0d9545c4d2ff14a630691f8f"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "dc265788b06303ac8db3d2a3ce314dbf2c965b2066fb4316830569ed27ee93c4",
-      "before_sha256": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef",
+      "after_sha256": "65ddb743c0ad1b7547ac1601ef7d97bb81b504ee2c25f2eef31d376a925f033f",
+      "before_sha256": "dc265788b06303ac8db3d2a3ce314dbf2c965b2066fb4316830569ed27ee93c4",
       "owners": {
         "@document": {
-          "after": "dc265788b06303ac8db3d2a3ce314dbf2c965b2066fb4316830569ed27ee93c4",
-          "before": "e1460fee3aa15a3132bbffe98459cb2f7da4bc208b06612245b8429ae98158ef"
+          "after": "65ddb743c0ad1b7547ac1601ef7d97bb81b504ee2c25f2eef31d376a925f033f",
+          "before": "dc265788b06303ac8db3d2a3ce314dbf2c965b2066fb4316830569ed27ee93c4"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "8dfa2e4024fb7a7a89c9e2fcf7c3b89e91ff7cb79c439f635b9d1f154a41c47c",
-      "before_sha256": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9",
+      "after_sha256": "03951b6b70417cfc195279dcd41bfe9847458b7e4b14bb617562b601fe9197b1",
+      "before_sha256": "8dfa2e4024fb7a7a89c9e2fcf7c3b89e91ff7cb79c439f635b9d1f154a41c47c",
       "owners": {
         "@document": {
-          "after": "8dfa2e4024fb7a7a89c9e2fcf7c3b89e91ff7cb79c439f635b9d1f154a41c47c",
-          "before": "92d594ec192959fb2ed4a41f21b05938a29486a6e822894e2ad8d54c0a8d6db9"
+          "after": "03951b6b70417cfc195279dcd41bfe9847458b7e4b14bb617562b601fe9197b1",
+          "before": "8dfa2e4024fb7a7a89c9e2fcf7c3b89e91ff7cb79c439f635b9d1f154a41c47c"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "9d1404fee7aa77f79be5258c29541b6fd77c5639ec16b88cf08428f95d4c4541",
-      "before_sha256": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8",
+      "after_sha256": "b00a1654d2f372147482c24969098aa5f395f3633d984618ca56de3c188693f1",
+      "before_sha256": "9d1404fee7aa77f79be5258c29541b6fd77c5639ec16b88cf08428f95d4c4541",
       "owners": {
         "@document": {
-          "after": "9d1404fee7aa77f79be5258c29541b6fd77c5639ec16b88cf08428f95d4c4541",
-          "before": "e47300613c43892c33cfa5c9b17a768e3d5d58ebe9009dd15acad3795ea7a8d8"
+          "after": "b00a1654d2f372147482c24969098aa5f395f3633d984618ca56de3c188693f1",
+          "before": "9d1404fee7aa77f79be5258c29541b6fd77c5639ec16b88cf08428f95d4c4541"
         }
       }
     },
-    "contracts/migrations/48-to-49.md": {
-      "after_sha256": "8dd588459762bae02f76190ec494c562353e4bd83d35c2fe7989b2400f8c4a96",
+    "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json": {
+      "after_sha256": "dc567b2e4e49e82fd52ff092732fd2ad7ff18337dfb6b91050a5ad6de8eb7328",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8dd588459762bae02f76190ec494c562353e4bd83d35c2fe7989b2400f8c4a96",
+          "after": "dc567b2e4e49e82fd52ff092732fd2ad7ff18337dfb6b91050a5ad6de8eb7328",
           "before": null
         }
       }
     },
-    "contracts/openapi.yaml": {
-      "after_sha256": "60923253f71f29a859b2b1f2fc3ba699c6a58ee4c18a7b8619fd153573ad402d",
-      "before_sha256": "c181dbac547f2edba72387a6b1e5e3a405308ea9278d8f66e3a2c05fdd7d2282",
+    "docs/factions/audit/berzerkers-v995.md": {
+      "after_sha256": "2b170fea235c6a193bafef84481b3ff21ecc739fd10d7b18313914176f4601ae",
+      "before_sha256": "c6b43232e694a00df31378e1b5cc615c9837ca20fc31f29766cbcde159f66790",
       "owners": {
         "@document": {
-          "after": "60923253f71f29a859b2b1f2fc3ba699c6a58ee4c18a7b8619fd153573ad402d",
-          "before": "c181dbac547f2edba72387a6b1e5e3a405308ea9278d8f66e3a2c05fdd7d2282"
+          "after": "2b170fea235c6a193bafef84481b3ff21ecc739fd10d7b18313914176f4601ae",
+          "before": "c6b43232e694a00df31378e1b5cc615c9837ca20fc31f29766cbcde159f66790"
         }
       }
     },
-    "contracts/schemas/replay-metadata.schema.json": {
-      "after_sha256": "df5c509c83b5f485c6f2dc005f6469763a4b626e3563e728bb78a2e0524698a7",
-      "before_sha256": "c58997bf59ab3002e165de8bf11b261d4015d7a18d6a8833f3e6b20b2f6a171b",
+    "docs/factions/report_sources/world-eaters.md": {
+      "after_sha256": "57f6f70b3c0f7b9a38cdc2b76a8c41c8038533768afecf22ae61ec51bbb95d85",
+      "before_sha256": "0f0742876dab2525a6b1a2ac3c3d6513145feef044ee0659234f6cca4480201f",
       "owners": {
         "@document": {
-          "after": "df5c509c83b5f485c6f2dc005f6469763a4b626e3563e728bb78a2e0524698a7",
-          "before": "c58997bf59ab3002e165de8bf11b261d4015d7a18d6a8833f3e6b20b2f6a171b"
+          "after": "57f6f70b3c0f7b9a38cdc2b76a8c41c8038533768afecf22ae61ec51bbb95d85",
+          "before": "0f0742876dab2525a6b1a2ac3c3d6513145feef044ee0659234f6cca4480201f"
         }
       }
     },
-    "contracts/schemas/session-metadata.schema.json": {
-      "after_sha256": "5ae9591aa730098d87f69bdc2b49b854dc0b9fb0eb52b933eefde11fee9aade9",
-      "before_sha256": "8b753c0193476a8654582541e776285187f30009297d2830a3f9289315045a7c",
+    "docs/factions/world-eaters.md": {
+      "after_sha256": "0b822329c1635a63a9c3fbf01fce7df6e11d122bf0dd8ae2b92eeddb6eb41db2",
+      "before_sha256": "aececeb51f4abff3baaab7a8ae03e3c6325329e3d9b28e851bf1fd20f684a35a",
       "owners": {
         "@document": {
-          "after": "5ae9591aa730098d87f69bdc2b49b854dc0b9fb0eb52b933eefde11fee9aade9",
-          "before": "8b753c0193476a8654582541e776285187f30009297d2830a3f9289315045a7c"
+          "after": "0b822329c1635a63a9c3fbf01fce7df6e11d122bf0dd8ae2b92eeddb6eb41db2",
+          "before": "aececeb51f4abff3baaab7a8ae03e3c6325329e3d9b28e851bf1fd20f684a35a"
         }
       }
     },
-    "contracts/schemas/session-persistence.schema.json": {
-      "after_sha256": "7e50fc2d452bb91cab64fdb2acf4988d733599fa5069f060d9f9b79e2ab98878",
-      "before_sha256": "0e14295d77582e16640045a237b05c8651a6cb50f48d778c8f1d12f2b70126de",
-      "owners": {
-        "@document": {
-          "after": "7e50fc2d452bb91cab64fdb2acf4988d733599fa5069f060d9f9b79e2ab98878",
-          "before": "0e14295d77582e16640045a237b05c8651a6cb50f48d778c8f1d12f2b70126de"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
-      "after_sha256": "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d",
+    "docs/performance/current/world-eaters-fight-external-contract-v4.json": {
+      "after_sha256": "170b12397a3b2e64c3fe0f819ad6522f00ae3c6fabef1028827bc7f91d744cef",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d",
+          "after": "170b12397a3b2e64c3fe0f819ad6522f00ae3c6fabef1028827bc7f91d744cef",
           "before": null
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json": {
-      "after_sha256": "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e",
+    "docs/performance/current/world-eaters-fight-phase.json": {
+      "after_sha256": "e4f28e4cac9eace18f8f8ef434ef149072b31bf9f7b81b6c126ea256170dbdbf",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "627875da3ec492af4356d4d7a669d50f74b91327c17873df7d6703d65412e48e",
-          "before": null
-        }
-      }
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d",
-      "before_sha256": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4",
-      "owners": {
-        "@document": {
-          "after": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d",
-          "before": "8794a4eb2c4c82013402d590fccb5c60076ae13652fed0f493388c7fa1a006f4"
-        }
-      }
-    },
-    "docs/performance/current/stage4-turn-end-primary-fight.json": {
-      "after_sha256": "abd2b6f67632f7420b477589e150976a69de3d80f8d5e92964dc1117aa301464",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "abd2b6f67632f7420b477589e150976a69de3d80f8d5e92964dc1117aa301464",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/stage4-turn-end-primary-objective-control.json": {
-      "after_sha256": "25cae268ee1ad736d6c820b1319e4ba5da4cbbd0a4d68d0e72bd12187fd46dfe",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "25cae268ee1ad736d6c820b1319e4ba5da4cbbd0a4d68d0e72bd12187fd46dfe",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/stage4-turn-end-primary-reconstruction.json": {
-      "after_sha256": "d1706a87f0e31032d5f5016078b3dd4ccaa87f2225daab4f5a743064e9e2d429",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "d1706a87f0e31032d5f5016078b3dd4ccaa87f2225daab4f5a743064e9e2d429",
+          "after": "e4f28e4cac9eace18f8f8ef434ef149072b31bf9f7b81b6c126ea256170dbdbf",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c",
-      "before_sha256": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d",
+      "after_sha256": "620bd6a3b28c0a398f43c67dc86bf015ee6d32a1801a559566a544e795b4ef6d",
+      "before_sha256": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c",
       "owners": {
         "@document": {
-          "after": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c",
-          "before": "1bf49b25971e7b0e813cbed31b8ec9aa701b078e43d9bab852bfcac6002b961d"
+          "after": "620bd6a3b28c0a398f43c67dc86bf015ee6d32a1801a559566a544e795b4ef6d",
+          "before": "ad76395d3ddb1250c4e2779897410808c1547c38c194f6b407a855a07443311c"
+        }
+      }
+    },
+    "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json": {
+      "after_sha256": "d29784db6e1ece3f444823d26b5f52066ddb6168ee188543c5f6d91c85481fd9",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "d29784db6e1ece3f444823d26b5f52066ddb6168ee188543c5f6d91c85481fd9",
+          "before": null
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "0614476ad957d3f4e28af0485fd21458070390ae41f375d3a446696a356ef7a5",
-      "before_sha256": "efe0fc28ecb725b17f988280da6d9b948f13797b1a46456aa55295ebb55b67f0",
+      "after_sha256": "9ae92ac39af1233c37b81a5541b99fc9befceb46ccf91a4ad52b68afdb9bc682",
+      "before_sha256": "0614476ad957d3f4e28af0485fd21458070390ae41f375d3a446696a356ef7a5",
       "owners": {
-        "@module": {
-          "after": "df7a1b472e7784971d1b4d0a8f8cb522d79a9cac768462d62a1dd26c122c1eac",
-          "before": "439e08ae54cccae35617439c1450c94e43e85076082a41790ad3fd61f0b417a6"
-        },
-        "Stage4TurnEndPrimaryTestReceipt": {
-          "after": "ca43ee5da79355d7f3a30fd63dc88e0dab57361c3780ca4d01d1f2676d7e84f5",
-          "before": null
-        },
         "_check_retained_source_preimage": {
-          "after": "c59c0258232de6f8ab89f47371225e909e026ac817060728f53f836544f07707",
-          "before": "a8698e76b92b1f3116f56c49f3475a34b4fb528d7b92670802fd6ba6f0d2f9c7"
-        },
-        "_stage4_turn_end_primary_test_successor": {
-          "after": "c7c2e9615b8b21260023531892e6e9e6d4bcbf154513550ff5d30ea0c59126f5",
-          "before": null
-        },
-        "exact_movement_test_transition": {
-          "after": "13d2ad33ea4be942b4aad3fb1657a836bb16f197bc9eabd46671e45e8cdfcf05",
-          "before": "3a5c7a542a8b40e3c622b19882f7c99dd3cd337b1dccdbb220d6556678334630"
-        },
-        "stage4_turn_end_primary_test_receipt": {
-          "after": "27511c34efba6052b9df5b5ba3d535baddd4f33ce2cb0ffabaa454a341054fa8",
-          "before": null
+          "after": "1bc26868587e8c8a0253291a8be2b79528f6213e6017d80e835f39d9107736f8",
+          "before": "c59c0258232de6f8ab89f47371225e909e026ac817060728f53f836544f07707"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "57878e597a7503450d72c44ab9ab4f24235f5da9fd2aebc3667f3d741814926d",
-      "before_sha256": "90f1781323677b6d84d9a3a200aa5135562c9cda9d93dca2b54254f360d7663e",
+      "after_sha256": "0500c2d06b38ff78e000a895b4ce07097f76ba1aded6767318aada23cc984577",
+      "before_sha256": "57878e597a7503450d72c44ab9ab4f24235f5da9fd2aebc3667f3d741814926d",
       "owners": {
         "fortification_test_addition": {
-          "after": "9a4018449b375d54cdd3d831e1325c005a69781693e0ba98e54a8666d2d1b613",
-          "before": "cddec34f10588200387aee2d34fd7a7fe69f3ab636aa310e7980e31ee2a1832b"
+          "after": "8957a4e105d536d9f1b8e8b10bc5af7cf51019847d24597057bd585f66d8f075",
+          "before": "9a4018449b375d54cdd3d831e1325c005a69781693e0ba98e54a8666d2d1b613"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "30074edd6e78ee6fb3f082e1c08c488fbbf601ff821aa8b6827b2641d0c79759",
-      "before_sha256": "355729084cd3c69c951e4f3581b594920e21948b7558822ae73b370677f29812",
+      "after_sha256": "6daf09fcf270e1baf448067ab03a2244bdc212a09bf0b3da462300bcd45d937b",
+      "before_sha256": "30074edd6e78ee6fb3f082e1c08c488fbbf601ff821aa8b6827b2641d0c79759",
       "owners": {
         "@module": {
-          "after": "63701018cae3e5f997b75fc9db835924704126f2614b327dd5c7d7c2d89d9cb5",
-          "before": "3888e8eb8f2ac230e722f9dd944e10f5e7620fe7e71d1e717051704e4c609cf9"
+          "after": "df961379ab0e758f9abb8529bd71d10c9449a62a0746b507742b3c7595197309",
+          "before": "63701018cae3e5f997b75fc9db835924704126f2614b327dd5c7d7c2d89d9cb5"
         },
         "_load_admission": {
-          "after": "13f49adccc9098cae6609c2a42ea86f0fda2474ac8a42bca6b745c96b19ee1f3",
-          "before": "a78cf73d2c23df63ff466dcb61f4ba516d41d94ece8330a90e40e3e1af687cec"
+          "after": "39041ab7fd37518bbc99b6fa5bc492cd800cb6681ffd4c07887b1cbf318973b2",
+          "before": "13f49adccc9098cae6609c2a42ea86f0fda2474ac8a42bca6b745c96b19ee1f3"
         },
         "_validate_berzerkers_wrath_admission": {
-          "after": "24c66a640e9a50243eac33751de9d3c9b111b5b5ce9703e1a1139640ac1519cd",
-          "before": "0e7fccad3616fab8229ca1c6553acad76d070dc9842e85379219f098a042876e"
+          "after": "42cd034b780dfff84012d5d02843d85c467627fc1757255bb384f9cf2c3d5629",
+          "before": "24c66a640e9a50243eac33751de9d3c9b111b5b5ce9703e1a1139640ac1519cd"
         },
         "_validate_stage4_turn_end_primary_runtime_admission": {
-          "after": "1f0876a725d80a759d13bd4c0e7a1911a1ba1775cf9be461b3902b0c71001c65",
+          "after": "d97c6d1a2462bdf1a616c2ff10ce994f76527a9584102ce08c4567391ca96e7b",
+          "before": "1f0876a725d80a759d13bd4c0e7a1911a1ba1775cf9be461b3902b0c71001c65"
+        },
+        "_validate_world_eaters_fight_admission": {
+          "after": "3b66fcb439f58d4169e7da6b468ac4493c42eebed6a9507dc705749992223fa9",
           "before": null
         },
-        "stage4_turn_end_primary_runtime_admission": {
-          "after": "134afbb526af437830282e82e25bd79a2424c23b1e7cdd078205b68ad5bdfb9e",
+        "world_eaters_fight_admission": {
+          "after": "c0ed29cc935caaff37209b483c1c60c27967df5418cd3cdd0d54d16b448dc944",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
-      "before_sha256": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f",
+      "after_sha256": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593",
+      "before_sha256": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
       "owners": {
         "@document": {
-          "after": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
-          "before": "cf81c4b35dd79680531716af64d92880211b7cc24034bd596aa36d7a06a8863f"
+          "after": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593",
+          "before": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37"
         }
       }
     },
-    "src/warhammer40k_core/adapters/external_contract.py": {
-      "after_sha256": "2ca046a6b11befee4e7c70455840b453b76a6f94d12ed15e9908abf4deeddb86",
-      "before_sha256": "199aa7a3fceb8f00ae56cbec1050d3f82dabd05013e166692126fe12a1c29153",
+    "src/warhammer40k_core/engine/attack_damage_modifier_selection.py": {
+      "after_sha256": "0cc8aab0280889c0e5c04255641337ff6c14416bc13e7156c34434def4862e50",
+      "before_sha256": "d5a9ac63fcb7063afb33d06d039c8df87e25b743b197bcb3a65297420ed6d5dd",
       "owners": {
         "@module": {
-          "after": "38f1b3b3b256053891b2d06f0f2ce28eeb3e4a8ba01d8c5c8dffe8c7db631b02",
-          "before": "4d0db5ee29647a52973d0488e5a6de2e876c198a385475d08889b82c66dd6038"
+          "after": "c7b91f388bcacb55902a6bad6e096e3e7697ced4c039b3b0b790bb9be0781784",
+          "before": "daca727d1b1b470f38f7494058d6f62646f556c54fc590c45af52dee5c9a0e48"
+        },
+        "generic_allocated_damage_characteristic_operations": {
+          "after": "0ac8841ddc2b2546d40ccc85d5d1ce2ed1e7f6cc6d2041f56af948114588faed",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/game_state.py": {
-      "after_sha256": "f29955a2e120a96db26a09cda6a2c7e48f63360015f87704dde0e0be286e89fb",
-      "before_sha256": "92543cbbe1adc4f4bce42c01d587eefa106cb5816b2f422c833998cf92507896",
+    "src/warhammer40k_core/engine/attack_sequence_geometry_targets.py": {
+      "after_sha256": "4051d5ade226f0b1abdd22974e0bf655a666661d58006dd528ca3d76e93ae47d",
+      "before_sha256": "550554909ee838d02a50a99ef05c4b5e55090589942a873c38438da75d5996ee",
       "owners": {
-        "GameState.advance_to_next_battle_phase": {
-          "after": "d49bdd8f10187e2d61b426f0bd2743f072043ae6c126f393ac8d0cd8bd1fcd25",
-          "before": "df0778d660badeb75ac557d4cedbbced22d2ef0493dd4c9e461e2202cc9f773c"
+        "_damage_value": {
+          "after": "2961e0ba013d776efc9c1b676f0fbae6d6066140929c66d9154eff3fddbdcb6a",
+          "before": "a04f12120fc2d9105e0e24cbc3382180a8ac705aa445c9b02b27077fb58835c8"
         }
       }
     },
-    "src/warhammer40k_core/engine/mission_scoring_transaction.py": {
-      "after_sha256": "6e50cd3d490a1ee84b4554bf982619fd4ec923fda44edef104048138f01daf5a",
-      "before_sha256": "264cca3309724e279952b802c294b9624077ed4b31ea4a5e2f84235cf29eb193",
-      "owners": {
-        "@module": {
-          "after": "aab2324155462e868677cb5129374f6f43f1c753a9e086fc3ba149718b896771",
-          "before": "a02f48b59a3827400c3b2d31a1dfc5ef4b22b09514106f9c1e2ea41ed031a0f4"
-        },
-        "_validate_secondary_primary_closure": {
-          "after": "58db9d5d9a0e438d33a907b60f9eb06851f18fe3614c9c42ee21d1d63a98dd22",
-          "before": "31804204ec7c0c7459c4b239e67897d912cf31a67c4268a01c58d7d9b82104b6"
-        },
-        "score_secondary_mission_from_state": {
-          "after": "8843583f413876356e17df493380c7e4a4a759ea53e3a878c6f6d18284dff8ec",
-          "before": "76eecdef077247e51df620f981d4dedb82f870a46d73ff0ad752816527eadc15"
-        },
-        "score_selected_secondary_mission_at_boundary": {
-          "after": "85fa747b2ae11c5a3fd605c89f26787c92d35e2578f201fbed9294ce7c7db00f",
-          "before": "869c35a3aca4b6ecce6b3777f34ff53a97e622394bfc5adb8022347fc8c749d6"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
-      "after_sha256": "e951ed430b9eeb306cb1baee9338553cbad0d839f2454c9eeb8a0124103e448d",
-      "before_sha256": "efa4010cc1cf2d32a9f962b78f3546215d9e9e7e3f721bc8d2bd45518bfd3f0b",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "after_sha256": "05916cec7f65657d0d3dfcd1e77c833b163dc23a5d38f59911307d9c33800a7c",
+      "before_sha256": "62f061aa44f29cb99af0c2d88d5d839d6b325c08b8e4a575e77a66292c7f3635",
       "owners": {
         "@module": {
-          "after": "c8be67664f27382238413537e1137ce72346818f753253d29894604e4d39a57e",
-          "before": "23f189731e970b7094f65e85433cd6cc8774360a344f6a9f512dd1349d7efe1f"
+          "after": "b8acad2117331c2a5ae00cb756c1693052d25174a9d0af1a0f81e1edd7da30e0",
+          "before": "3066c54354063ff2ea24f46ae264a81df3ad75b5fc664e8f18147b37441ac879"
         },
-        "_resolve_action": {
-          "after": "a065fca4b006a7dcb32cdcaa1dcc510edd8eea67216d6891f5fd824d25c8704d",
-          "before": "a02b03b0af0d79c9fda51d6e511584ff9fbe96c1077968c7abd211b80e5fc073"
-        },
-        "_resolve_secondary": {
-          "after": "4a6d8148ba0df357d3420d8e656de389d0879dacc7faff904b03cf46441fe49b",
-          "before": "b75b5a2be2752b3b44ce68a6ce51681d75bb9dc81728df847923fe047b2b6ddf"
-        },
-        "mission_turn_end_candidates": {
-          "after": "58bd3e98d0c27c75be1f6e433969a069c11477bfb5af8594e152b7a7c2293dab",
-          "before": "dbdc1b58a2ff8f0bf9377c6030daaeba53e6c832252414d3b21c1fa657deacde"
-        },
-        "request_mission_turn_end_rules": {
-          "after": "d44bdb71663b7edc2393da5fd9a8fa8142bf410337a7c5b60a0483803ff6107a",
-          "before": "a83140844edc8b2b9817306a682182347bf981e6780929420e36232bad5ee599"
+        "runtime_contribution": {
+          "after": "c376206b93bfda0718132110369a97129cdf1383c5730d0abaf5fc8aa4d600c1",
+          "before": "e4a6faee9cf8c0986458274125ec729ba5e579351a2b9b988a82d9f4d90871ea"
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_mission_action_resolution.py": {
-      "after_sha256": "e712f750c2dd6e6da28f6b6c8e888485d67a86b6eae1bcf5df40a6539d99acb3",
-      "before_sha256": "38c48332cf8aaa245a2d8fbe66ff21fc842acdf8bb302fc75dd5b699d0257e24",
+    "src/warhammer40k_core/engine/generic_rule_attack_hooks.py": {
+      "after_sha256": "7a466e8731b111e064453747603bb270be6580afe4294703014856e05457065d",
+      "before_sha256": "e0e919ce658248f6b1c955863f4a7be1bd0a0f3af0ddff61444f33e4f32bc431",
       "owners": {
         "@module": {
-          "after": "99b0e301ff3052a76fca50d9bea57f756f37a43b86587ac6ba9eaad1f0f8c217",
-          "before": "0aa29309c3e64396fb6b07b0c3ae887ce9c99087fe1549e316baa85e3e8a8900"
+          "after": "98e1f39a52c021188dc88af43b0e6a65cd6dcbbb5b0d6cc79d91332b3be1e62d",
+          "before": "724bd5e2ff0e2ede66545f49076866f42bbff2e55ec5e6ec377f3c489242545f"
         },
-        "_validate_boundary": {
-          "after": "bf52185b187afca866ab4c00eb597473d9f51530acbfbe84c41016c7f64bfa0f",
-          "before": "2190830b0ff1fa722c9576c06a51cd307d8eeb7dafc4bceb3f95deae0412402a"
-        },
-        "resolve_primary_mission_action_at_turn_end": {
-          "after": "9cf967cd1525841e68f99467ff36723be7a3beac46607da2b73126d1c49aebd8",
-          "before": "22d1036401765a598705dc0b35e9339805018703993b0b1a719f41f9d0e9b744"
-        },
-        "resolve_primary_mission_actions_at_turn_end": {
-          "after": "4ba3493fa029cf38abde601940d7c20822dc027b9808eb40b5aeea8ebc4c6c64",
-          "before": "3cca1148f595a260b29ca5eb63124407d4fa2ce6fa6b8940813d66f9f0c4b648"
+        "generic_rule_modified_weapon_profile": {
+          "after": "e8489dcd76cdd2b1782ad8c47a658818cbc0930db500760008f6f7d6b9349e10",
+          "before": "791ea24a860342e3ba70738c7db7c3704034bc7dba9653bf022f87be87d3786e"
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_scoring_action_conditions.py": {
-      "after_sha256": "f85c1fc527a606d1c9b7402987f182be951eb1c160056d9f910d9343c24c4615",
-      "before_sha256": "3efe57117cfc914acfe00a510dc7d4691e7bc7027a0dddc7c454db8fb1bcc772",
+    "src/warhammer40k_core/rules/rule_ir.py": {
+      "after_sha256": "9df178e10b61523d0c3d59843a1adfc0fe387f81e7f0384633df6c2630686d84",
+      "before_sha256": "d22f8248f490578708205120e2d619c6a75dc62fb0656419fe48d64e106825db",
       "owners": {
         "@module": {
-          "after": "24d9d3ba66a53a386b7191d4a6684d95a1b23f25d3ff1de1a6e9d0a15991f282",
-          "before": "2f977544cf7cb4c8615a13d93fbd66cdc62f4313ec406817af79e4a64b25ae57"
-        },
-        "pending_primary_scoring_action_ids": {
-          "after": "c573b211a92f4206e6990ca927f1b9e34d729e7104f643c7f67d033e6e51f78d",
-          "before": null
-        },
-        "primary_scoring_dependency_actions": {
-          "after": "aa7860e15213dd20e3af0b65810104b6de10fe5bc23f25ec4cf4c2766a6bff6f",
-          "before": null
+          "after": "4e40e56a2cbf963f7cd112f4e4aca61cb87e707d98e757ed6c72f111061a82ac",
+          "before": "1dff5e0e15908538852eadf15266c2ac9125c09872fec4cd704931e92727cd4c"
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_scoring_boundary.py": {
-      "after_sha256": "e852edb901a11fcba1d3fb9180655cdd110b0306b73857ad633b7aa1dca5d4ff",
-      "before_sha256": "25752dee774603a5e55a6cea1dde70c2aae242eb997ffba97e83f7242359a9e6",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "after_sha256": "59c66a9f233bc1a3fa0f7ae553947d456d3d49960e0860814ef80341b530f91f",
+      "before_sha256": "d94a76a4b7e870f949439e381a7f5cc1e64792ccf369924fdf5112da9e2107e4",
       "owners": {
         "@module": {
-          "after": "15e34af1cbb90989d67e193ad060f9c3c18ddb0b24c74279891e9c0f3fde3539",
-          "before": "1ac12a053f55e452eeb101c41f5436827d7ff562d4a45883e30e8484d4dd29a5"
+          "after": "18d54790615faa04558d4a08abfd449dcc73fce3e395fcf76772d3cb8db71d98",
+          "before": "bb43b26c9baa63ca261156329f739b2441be1a84065a9e02135c0e8f82baf9e8"
         },
-        "score_primary_player_boundary": {
-          "after": "f9fe0ed1b1fa76bdba36599edabf985a0403e36904062b472aea617e4795a588",
-          "before": "a95ac1e359f1dfc35dc8451c13ec3cb52ffecc25b5577719a402d4807516d6bb"
+        "frenzied_resilience_rule_ir": {
+          "after": "bbb9acb9441284a1dd29a07914f476a86fa4dc41c15a96662047e0317f78e569",
+          "before": "0dd1bb9a4fc6b01b41c91627be9a846b6eb5d805a86011347508970688f0753b"
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_scoring_boundary_lifecycle.py": {
-      "after_sha256": "9d8722048533aec1888728ccfa952853755693a3a323e14533a939dc18f1200d",
-      "before_sha256": "cfa1e61880a767ff76dbab73cb84448a8591beac1a420c0e03740f63ea308d85",
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "after_sha256": "6d773a22682d6f285fb4a3db0f894b0d945b6eb78600c2b83d3bd66bc08d3d26",
+      "before_sha256": "f55cf930d3a51dbcf213e62658005e14bd313779f7a0ccb2c148731e1f57f9a6",
+      "owners": {
+        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
+          "after": "d759bcd47b11f8559202c18c6ac1f08eb92845f803e2dabd09ec0e03b1069f0f",
+          "before": "b536306ed0efa938399bb7b99970aa4cfaf72db64924e5abc75c1f160b3ada1a"
+        }
+      }
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "after_sha256": "cf02af864489f419cd44c0acec8724fdd7c798823c976d2cf6285860d35b81af",
+      "before_sha256": "a2f1f48a30b1360ad6a7a96020755701798724d808c90ad778f31656399e3066",
+      "owners": {
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
+          "after": "73c43db0aadc8e2da8b9e67cfb6c457aa0dff9b0030fdaa34934cacbf0a9055a",
+          "before": "df775fad9981a47f5e10d9fe22b0fb28fcb19e47e80556ce4b2e8ff67d9d1bbd"
+        }
+      }
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "after_sha256": "5e8ab2a5ab681ea8d11409132496abb969f8cd1dd3b816e6e4a59c60c411aa93",
+      "before_sha256": "83fdfd48229a374ba6a1b4bb131851c28b7377d1795d951463dd286c47313af5",
+      "owners": {
+        "before_pr2_comparison_provenance": {
+          "after": "3b408f256b662cf74a42219f72524bc8809131f5d8a7b81c19a15d2d0dee335e",
+          "before": "c134e3759257b6f859f441181e08e0d78b5b65f405399e9026f5858bbbbf8e21"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "after_sha256": "dd236fdf032455418035d9070029e4b5d48bb2ae9466e40abff36611b164661d",
+      "before_sha256": "53b5953edb43cf0d4454a0b0750f976397bb07c27de6a9379eae903bdfd77f7e",
+      "owners": {
+        "test_development_stratagems_offer_one_current_attached_fight_target": {
+          "after": "2233c1b2242672129ef4fafb32d14605be7d795846a51eff510845fd09a7aa7b",
+          "before": "6afa39788cc3dc659f3b7d2db03d617ffef78b9a7b64cd41ff46a026bd9f525f"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "after_sha256": "4d9e0ee7d032bd1fd3ee4349137ba4624e890668742e4c3517fcf411c323d1cf",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "498cce80edddecd9661e3af85478d9517aa0889c2f92371248ecf31ee560980d",
-          "before": "b82f4f52485268f3495c9d74260f529a61aac225c95907a85acec7d04618dcc1"
-        },
-        "PrimaryScoringBoundaryLifecycle": {
-          "after": "f1c140bb7c81337c62ce9464f07ecce3817b0cfb0541ab507793d848c567a121",
-          "before": "dcc62069ffcf719951ce68b09a8d094979c32f0b9ac3a79d41982fbea3791ecd"
-        },
-        "PrimaryScoringBoundaryLifecycle._content_payload": {
-          "after": "e2d89785aa0327f189f9391a6f7b5c086f495fbf7d3fc7cfec1ac3362c18d4ce",
-          "before": "7d69980590d88cbd9d7a135fc1bdd2acb63807083ad198adcffba9ebb6111ee0"
-        },
-        "PrimaryScoringBoundaryLifecycle._validate_status_fields": {
-          "after": "8306633c71f56494346269581a7e4143422157f767853b1c3f14a7880f26b4fa",
-          "before": "2496bfbd24105e6d3efa88a4aa84f0107f45f3f7b1aad1c8fa5061dda66ab54a"
-        },
-        "PrimaryScoringBoundaryLifecycle.create": {
-          "after": "28d6c2ab481cd0c82b46c6ccc306da5d7fcd85e8aee9025ec258c6321bc5c152",
-          "before": "b362548debf890e613baddbfe5716b0877f5afa5eb92a9d990fd6854aca23d7e"
-        },
-        "PrimaryScoringBoundaryLifecycle.from_payload": {
-          "after": "45c49f79f8de0c643bc53628972d2f0607351891d21f474ca813592e84dc95fe",
-          "before": "db2e914c101cad8bae5305c78eb40e929dd91458a3771529289f216ab615becb"
-        },
-        "PrimaryScoringBoundaryLifecyclePayload": {
-          "after": "61f1f03f6af69dc7ef251e77b21d823e1d222dcda8112e790e56aff3cf95ae0b",
-          "before": "b62e8c68daef40c0af05003e6edfd5e4b9ea73eb4f75df10504f800d85dbeb32"
-        },
-        "PrimaryScoringBoundaryStatus": {
-          "after": "31e8f753333a8315d01fc8fffc3a7793e7bc6fff60e805066d50a0d221ded8f1",
-          "before": "ec722b0bf110ddb244f5210f909d2df07ed228822fcc7268cfc5dd3bd2ccf77f"
-        },
-        "_content_payload": {
-          "after": "5064f9303a2368ad4245ed21fc01452c5c57243fa670ffa2e94518e464824fa9",
-          "before": "6910b89b8f7f89b12d539072d0accc4c9ffdfd8b09c762f6720fdc493e0daf37"
-        },
-        "_has_committed_secondary_at_record": {
-          "after": "a032196fcf9a75a87ac825131301b6368e4c8909a737ae8210f87c1b0afda3e1",
+          "after": "78643b3d7e6857e3c175dd0009e95eba9b36749494b3affeb93805db5a5e93f9",
           "before": null
         },
-        "_payload_object": {
-          "after": "b37b249c90a056fbd1eb62f0d73a55aff69c0a292d83b1a22abf391eafc6e71e",
-          "before": "b78056dd8846966a474fc4a84da41748ba9c28640278a3c85c6bb728d8ddfe93"
-        },
-        "_require_applied_coherency_wait": {
-          "after": "da7f2de894804b0462b8cbf147c307f9a7d4033d4df0ee0abc04cab17f4942c6",
+        "_declare_attacks": {
+          "after": "c617faa27db371e2dc7e85f945dbbc3aa1ac70a52f6d77b6d531b1cf9677448c",
           "before": null
         },
-        "_require_scoring_wait_receipt": {
-          "after": "a9eaa2c122a1c8045b952b2980a5280c9606da330e292728eeee0515ebfc68a3",
+        "_normal_damage": {
+          "after": "76f1e8e2f236d214f215fa6d491ecb7854f71c6386e105eda4852fc2905e1b06",
           "before": null
         },
-        "_status_from_token": {
-          "after": "402ca87ba8c6f6b5457bf001e664ea7655a5a6009100b23de09e2010d1aa2186",
-          "before": "16d2616d7e1dcf3ac68beaf22a9542d2c10df9b378f539595eb5084940d6e532"
-        },
-        "_validate_action_deferral": {
-          "after": "08dd95cf683657f39dbce96ae0ff7c74e3d714eefe6d49b9dfbf305da4ac4b8f",
+        "_resolve_fight_request": {
+          "after": "b97013e04ebdafad7301824187df290fd77b51cd411556e1e45f60bcc2f6106a",
           "before": null
         },
-        "_validate_pending_objective_control_events": {
-          "after": "733ec09e80f79952c5a57b223af11721f0be98a666cabdc98fbb9856841b4235",
+        "_start_fight": {
+          "after": "31156517228896c6782806509478db2e8c9659b1c125787e6004f613c53921fd",
           "before": null
         },
-        "defer_primary_scoring_boundary_for_actions": {
-          "after": "56d83eb74088f7dd0f0d58b5dcb9d8d465531c26bb9ebc9398fd5c04937160b7",
+        "test_stock_frenzied_resilience_protects_both_fight_activations": {
+          "after": "ab26bc0032f077376e911d64cf2a033f53838f6f5c7ffb13c8af1f10346518ba",
           "before": null
-        },
-        "mark_pending_primary_scoring_boundaries": {
-          "after": "dc4a1e204421ff6fffca1ed3694fbcdff885fbd62952c7eee40aa6fe17590bb7",
-          "before": "bd5addd1b791fad95f32e90f89d8715449e101bfddf5a9cdf92ccbc38f1182b4"
-        },
-        "pending_primary_scoring_boundary_keys": {
-          "after": "847a6b94e0db2a24fd43b614be90887463e3c5cdbaff120fd75c7946b6e55cdf",
-          "before": "1f4dfc9bae5649700d64ceecb8f1539eb9106feca84a28007de5e76520d07d95"
-        },
-        "require_primary_scoring_wait_consumed": {
-          "after": "7efec2f774c9c0399f84e6a2c46793285e129928febf17c5dc9ac22b04c6bade",
-          "before": null
-        },
-        "retain_end_of_battle_primary_boundaries": {
-          "after": "7f51377100815c52d81fbd37c6120008f23305eb4c9f3853d059d8ec4fc2d6da",
-          "before": null
-        },
-        "validate_pending_primary_scoring_boundary_restore_authority": {
-          "after": "121ecd3f7171077b07932c9bde95ffffb00c170e0a8fcd0eb17cbc8253d7ff69",
-          "before": "adfeda732e294a151b0ed352541d317a9bc36865e1513f3151a98996c93860f7"
-        },
-        "validate_primary_scoring_boundary_lifecycles": {
-          "after": "6e584c18d463b57be1c5250c0f27090f004afee16c9da0a009a5bd003c7a5d39",
-          "before": "17f4e0ae982a043b792c93cad5b7d6394e5a59104949c7820ddbf5626edb5e27"
         }
       }
     },
-    "src/warhammer40k_core/engine/replay.py": {
-      "after_sha256": "4141e8b1170a8f9493a710c6365c41d4bca5d758dfde9c5ac437c7c525f4d347",
-      "before_sha256": "a47d3588f5f073347ca2096fc038c06027bbd6d1c3050e0f418aaa01825efbcc",
+    "tools/generate_ability_support_matrix.py": {
+      "after_sha256": "0ad806bd9904de694af1747ed1bacc83ccc02b3e79a9a69b4319f23a3c883bb8",
+      "before_sha256": "b29970dc96dc2a247779b0934bc776fe89d955bc3dd4ce09b96db436d4f0c688",
+      "owners": {
+        "_world_eaters_detachment_options": {
+          "after": "160cc641d5002207a88083412aa1d4a2334a36dc4b16d6a8ebd4789e7c033e70",
+          "before": "bdfcf21a426d8a4788e31d7cbe9856b5bfe1f931dbc2ac9a5ffd5556bdacf6a1"
+        },
+        "_world_eaters_support_markdown": {
+          "after": "8141ef2f047e46387a0e07f54daf0a16161c5f213d859704dab88aa72afbb3ef",
+          "before": "9ca1bd62e43f30eb29b51373c5acd5fcfabad4098dc9fc9b822e03c5d33afb20"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after_sha256": "2692dea11dc1a6f344586fa838ccf2061ac675b13920be0fae883cce9231804d",
+      "before_sha256": "5c00a459d97598b1b5d84e9d52e73765d6f4bf4aa2c702e9975e0c670560d6b9",
+      "owners": {
+        "build_catalog_package": {
+          "after": "8f87b8c549bf463fd12a03b19707c18102524e7bc657030521a84be4c1e955fe",
+          "before": "9e81e4848c7a0a85634ec869a1890b11a27282ee670a88183ed931d9f175800f"
+        }
+      }
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "after_sha256": "625817ec7da740e6aee75dad7532b88ce0b38c1828e3be5618e9388fe2a045e4",
+      "before_sha256": "22f5e09ff2b952b9551e92f10b76450c6570deaaa2ba941712196ac912733dd1",
       "owners": {
         "@module": {
-          "after": "b954a31b7b39cd31debbdbce4fda6c676da9ccee191a469f9175c51f935a0c0a",
-          "before": "dbba5aa7abb90947aa4700a19dd870f87821879253c862e187ffac06b97559c8"
+          "after": "11bedc0fba7bb99a0c768c60a899414bd36711614c8e29fdb3eb46fb4775e37f",
+          "before": "97608d5cec4c590d1c39831bf94ae1fbda12c468cacf5bd329067d7f2c893927"
         }
       }
     },
-    "src/warhammer40k_core/engine/secondary_mission_action_resolution.py": {
-      "after_sha256": "1a6ce6ce0953cbebf13a30d5ee6ab258d61f2eeaf793b625627624d6e4ad8f36",
-      "before_sha256": "4dec1e87cf8335b7dd184ee52514beb462aca0bdeedb127aef95f330c39ba3ba",
-      "owners": {
-        "resolve_secondary_mission_action_at_turn_end": {
-          "after": "48b856333d69b73a645f43b4765d442a2eac4dc38388ae462d19864ddcdf75b2",
-          "before": "02b0af072b7962666f5435b3a1e1b750474eaa8274c5aa9abcb3cccf4bfd9d2a"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/secondary_scoring_boundary.py": {
-      "after_sha256": "ca6776bc15f628c91cbbe3d5dd7a78d78acd8d6375d1b6f24ecfff724a25af67",
-      "before_sha256": "6816d6a58158d73f21a87d4189f8496c7fd78ee5aafaeb0defcb76e431797898",
-      "owners": {
-        "_score_secondary_objective_control_boundary": {
-          "after": "9000a39dee78a61b26f55d754dd128d5606f61b0998a2197b4550ce1f038fdeb",
-          "before": "6cae322a3b296431a43262bc367b5ebf1be4b659cf87ffef9429a00af950006e"
-        },
-        "score_or_record_secondary_card": {
-          "after": "07004649ab73c855e158e1522b6bc43df609564003fc862c3005f711c6ad53a0",
-          "before": "3d6445b33b0fc5570341a9eba3089cf67a94f41956fd8a9b9881ed37882eb271"
-        },
-        "score_turn_end_mission_scoring_boundary": {
-          "after": "d79f495f969c6b95f729d83da4fb6bf350d99dd170df7af34ca5d623f1ee658a",
-          "before": "009a7f029c4e62c96d7b0834fe63f8b4cd74bef58d2417732ad7c2cf4c3adca1"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/secondary_scoring_state_evidence.py": {
-      "after_sha256": "59b59ae47e6a1cf200f32e4f3712d3157877b5e174d138dcf29c499e7aedda1f",
-      "before_sha256": "b7bbc2e866ed3f160e2d0ea4a765dd3472e23af4bdf34e5e1b48c98dca0bf933",
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "3e00878cac385c59a95ec93d9489182cef960052d6026a88c745219bfc6d0fdf",
+      "before_sha256": "a99a934e25b85ad1bf7f2882d8465431509190b16974ad8da83a9c6f982306a9",
       "owners": {
         "@module": {
-          "after": "43adf49263989f43db40e688211b519b003e16e5547592a213dd8f62e9ae1384",
-          "before": "6355cced8e464518e5e52e3bc1c656f9385d88872850c4001e695ad6dc6382fc"
-        },
-        "SecondaryScoringStateEvidence": {
-          "after": "5730c23b793d74f769bdc782f49ab678cff5fb201858afbd73c59a8112612b9f",
-          "before": "70f8c7bf3230b67bf6c2e401e81336db70cdfbb794765d0684b9cd29a78b1581"
-        },
-        "SecondaryScoringStateEvidence.__post_init__": {
-          "after": "81f9ac435c6ac37b12930165f2bceb43060a99ec6cf377c170c192eb2ab1c282",
-          "before": "c1e79e4dccb2972216f1b866516a222840955faa1152d0582ac0f615d4e3f188"
-        },
-        "SecondaryScoringStateEvidence.create": {
-          "after": "d7886159f2c2f38da7783e04f9a63ae7ca685718c26e55ba61a5a7e79ac5f970",
-          "before": "14332502c0092228cf741dd9a11175afda6c881ce6411593abd3c5b8807f2d7a"
-        },
-        "SecondaryScoringStateEvidence.from_payload": {
-          "after": "ffc1617dc7d18e25133d59c5322438e0859fe923505a5b67371a46366f5fbce7",
-          "before": "b0d8935181c68b9650d8550918f351aef4e7fead2ff1598d1e408f10f99575c0"
-        },
-        "SecondaryScoringStateEvidence.to_payload": {
-          "after": "2547817d8d57885c7c70f88a4227d46dfc1104ce92a78272c1e2c18215415d15",
-          "before": "b96b7d24f3432f6dc7b8e9b643e1125e5fe1a230487bb9b1ee30856a7c3e79b9"
-        },
-        "SecondaryScoringStateEvidencePayload": {
-          "after": "4b4236789dcb1e6d4428cdd0fda382fe63abc86481460902b0a20f3fc3c53c2d",
-          "before": "fbc0352c4b939f478e75fdfdf1b83c6c3c2d40683f271c6aec017f026d8fbe0f"
-        },
-        "build_secondary_scoring_state_evidence": {
-          "after": "bcdea44fa44f2cff8878718a5dfa0bd36de966b7aeed2748bc6e63b2142924de",
-          "before": "7f879e35447993eb837f51726fc650783076752a79cd978d87588953468ae135"
-        },
-        "capture_secondary_scoring_state_evidence": {
-          "after": "56daa6ac58f28f1fccb754221ce1056cc80f0c0ee4c21173bdd839adee50583a",
-          "before": "3d0222d533dbe66220582cdc09af266e84b957a6d473c5534d391c308885ca25"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/secondary_scoring_state_evidence_authority.py": {
-      "after_sha256": "4a4e89c25e52d9471afbadcbaf77d4cd80e0c20f782f3b8704fb5aa5fc07575d",
-      "before_sha256": "898e15b83ad16a8cb403d235670dd8ec02db35d83a8deb7cd871df390611490d",
-      "owners": {
-        "validate_secondary_scoring_state_evidence_authority": {
-          "after": "dd1686100a57093dea134f6ebf5646e04cea62772e16752c6ebfb1781133e75b",
-          "before": "9c5cb34e259adb33f59af57cd67bac12870287a49114867de4ee8233ab38f576"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/sequencing.py": {
-      "after_sha256": "59e4312fa33a963390a3287dabc06a63afc579418fa0677917f49fa6637374bc",
-      "before_sha256": "c9a0e9e2cc205d99efa49cd60d52c2804b4dc6bd871ea0670a5a80542b7b17c6",
-      "owners": {
-        "@module": {
-          "after": "54ac949f62bf9fc911bd6996e3c6f7122a72172e7248c288e6f642583b65ff4e",
-          "before": "fb3256e01fabc4c82570e2a75631b4b246fd203a5a8936ef7b4ec55fc822c14d"
-        },
-        "SequencingParticipant": {
-          "after": "baa7e7e05cf8f41be671a5830d9768dd46184d5898caa6bd2775e15b7cc65c1c",
-          "before": "13d3c74efea88c593327a9a7c7e33bab0261383dc0c089968b613de77474eedb"
-        },
-        "SequencingParticipant.__post_init__": {
-          "after": "a990a429ab4128a456201ab1590b6de21291f520e358273e42bfbecc3d2f6dd4",
-          "before": "f42217acb2a2f63a182fa23305562f85dd333b17d126fff9a8bd3b9eed73fa5f"
-        },
-        "SequencingParticipant.from_payload": {
-          "after": "0d6889e2043ef2bcb60ed5622cf29634ec183a36263add47b2fe4119df6bf3c6",
-          "before": "6b99d18826ce11e57d4918cc08b93e98af6b5c9cd492a45ef5e2a8f5dd3c91b4"
-        },
-        "SequencingParticipant.to_payload": {
-          "after": "f07a94d293b740bdbeec28bde669f5c64a12148279022407c87b62324c4879b3",
-          "before": "e612078c933008d3225081491fda5fb313c671fa3aabd528e504b5f78d6e5672"
-        },
-        "SequencingParticipantPayload": {
-          "after": "1cc886aa344416a1ada33a2215de9d3ae50fd005f3e471aa9de75077247bcd3f",
-          "before": "168d5a8704e3ca45757af03599570783a54f0137557c98c832c061acaea5df32"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/timing_batch_state.py": {
-      "after_sha256": "78e9f02b316ff490dc3b496af6398054285ecd7cb26b0a654b8aa750ea15a1fc",
-      "before_sha256": "f84f093496ff5f68d3bb043bd3352262c8f793f9350d61c54ad7a6f165dc6d76",
-      "owners": {
-        "@module": {
-          "after": "50aa2999fb49a19a92e1ba97485b648db91ce5d8a94fab809287920ac468a036",
-          "before": "7332e4badadaf07a514c8e490b276c7e820a09620ab1994478d25c8fec886855"
-        },
-        "TimingBatch.__post_init__": {
-          "after": "c3220ff568de7a1ee9814b4d70eec147559ce83aca43f03bb1a2903295c6d4e8",
-          "before": "3496bfae1f6eaf43f0081c97db4fdcb3a8d4074b840c76684f00cb822c69de93"
-        },
-        "TimingBatch._ready_participants": {
-          "after": "92e2c1af7765826bc864aec383941b1ce54caddd549d52f48630561cdb2c11b9",
-          "before": null
-        },
-        "TimingBatch._validate_prerequisites": {
-          "after": "ae3bc8dae7b2e78ad7441b46f0647da7efdffc973f22a897db5bc0154d2d9874",
-          "before": null
-        },
-        "TimingBatch.eligible_participants": {
-          "after": "a7483e3e43befb8433517fb71143aa8e0828d14fac3bfbf72f60a93023a7c72a",
-          "before": "3028003878699a11bf19865f1787851dd50603f1df32cdeb6d6abeecb9380b5f"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/turn_end_boundary.py": {
-      "after_sha256": "24d55b3f715539b9e77933a93743243ab10fd201434765bdebc95b80691fcbda",
-      "before_sha256": "5b1c73075f67cf06f8db5d83c88e0d019aaeb124bcc04fc07e6266b0f0918964",
-      "owners": {
-        "@module": {
-          "after": "ea4fcc25a5142d60aba17348637dcd353aae4b1c01766cd552e109921fc1a312",
-          "before": "61e582ea9f35a32860821d57776bd94dc7d7a118608898069ccde6ee8da12170"
-        },
-        "_latest_timing_batch": {
-          "after": "dcaffc5e6dee475ca12cad0359e54a2e38ca1d89d72bc00d90a2b2ce2c01ed41",
-          "before": null
-        },
-        "mission_action_participant_id": {
-          "after": "e6fd21be340c5cb2ada7aa4a28f7bfdb80e59b4536d034291bdbf99ad8059fce",
-          "before": null
-        },
-        "primary_scoring_participant_id": {
-          "after": "3e90f97f07ff0e17b94e83b086446fa555430d40d41cf0bc9946a004e4d0323c",
-          "before": null
-        },
-        "require_mission_sequence_authority": {
-          "after": "129776642aa5b7b14b4b84880f6c594e856e24939ddea23723008d2d22de0e4e",
-          "before": null
-        },
-        "require_turn_end_mission_ready": {
-          "after": "bd5258593e4c987234959dad91a7a7bd267f23f00e442392109f08f1fecb8d7c",
-          "before": null
-        },
-        "secondary_scoring_participant_id": {
-          "after": "55d39d18a574dc50ac47b81b09b1efd2bbd63867d9278126bd5473ba1d39652a",
-          "before": null
-        }
-      }
-    },
-    "tests/code_quality/test_category_migration_preservation.py": {
-      "after_sha256": "efe9ef1f90c58f48df0a30f4113cf16475d675b0ce3fd13bbba23a6310b9cbfe",
-      "before_sha256": "815674dc7766829bcd898f14c13601ac65d0e75e3fd35ed93fe00607a24fd78c",
-      "owners": {
-        "test_private_seed_inactive_api_maintenance_preserves_native_source": {
-          "after": "2e80dfabdbf359d582c6f6576988c3a38d1745bb2385cb0c2982f2b6fa526814",
-          "before": "98185311b3f51fc7fc0b4f2f3d24cdabaa55450e85c2d80522f6f3c04eadff7d"
-        }
-      }
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "6ab50a935ec02a9edef8a1181736e823bb7300797ab9174c3943f1d0de02393d",
-      "before_sha256": "487959c317b20a4229d7e23bc25939a0725f926ea7cefff99a18c1108ba894d2",
-      "owners": {
-        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "after": "2e7c0518c5853ec9828e9d0af2720989c96c4abdfcccf2c472691bd3a9c45214",
-          "before": "b6ca19344701cb899187f5fa952a44fdd302b9a0e5ea6c62275770bc994e2e0f"
-        }
-      }
-    },
-    "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
-      "after_sha256": "35d86d7cab77e9e9aaf25ceb233d91026aa9db347ca5e78e3113f3eca71aba12",
-      "before_sha256": "da23a8edfc11c789d96a0e4150d6b9551f335d66bb8f2f6152adb8250aa66e17",
-      "owners": {
-        "test_gate_of_infinity_arrival_retains_attached_identity_and_replay": {
-          "after": "2587ef7f03361ae3605f97cc4aebe4e779a29a189966682e1b3d6f4f1d5156a6",
-          "before": "94d824ca5827066f48202d4300b65872099974c2e5227a1c9b6ea332575b101a"
-        },
-        "test_gate_of_infinity_can_be_used_after_attached_component_loss": {
-          "after": "85425df4a527f3486be7e9d03ce4bdc0b905594dcf7b61776d3bc1031632b5ff",
-          "before": "f4eb336fbf2f8728fced8c27944ee0fb2c960713305051b0ce09af7e936b0eee"
-        }
-      }
-    },
-    "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py": {
-      "after_sha256": "707051902c6779c1b9d23f02be201c4e18372762ccbafa9f79f68ee00b0b6f04",
-      "before_sha256": "e0c73a86ca4f8430331b24fb85748cff5c85c3189ad1592e313b1e3d360bbc12",
-      "owners": {
-        "test_phase17n_step5b_end_of_battle_marker_thresholds": {
-          "after": "fa59a55f4ee094c86900fe168b75b778e243e7fa4ae6d2d3259eabfc13fcac1e",
-          "before": "47d3bae40ce152a933b6423a04eb53a22d820ee644375310f965d12e4ba7a65b"
-        }
-      }
-    },
-    "tests/rules/section07/test_mission_boundary.py": {
-      "after_sha256": "6c5619cac0098552e9db46b44529610dfea4be0a8d8322c11e96fb5bd0bc1a73",
-      "before_sha256": "2cb283bcd4df0f6286fc5efb025d2de5164aac4ad8fa9a06ecefdbf9fe8a2b03",
-      "owners": {
-        "@module": {
-          "after": "0b3ca7fb26a9632fb8d6cdba949766c58d2da91f67d0dae148dd877d3e3dfa22",
-          "before": "788fa0b86962722729bf4ec5653a0993d52b65b45fd4fa19c425bbd05afb01ff"
-        },
-        "_CheckpointSchemaValidator": {
-          "after": "71093436453ef46a0dcba90c76526a4d57c0278b273843b11b1998e44c3705dc",
-          "before": null
-        },
-        "_CheckpointSchemaValidator.validate": {
-          "after": "72ed920c0b556e3a3f84e958514dd241edbc5d4274c737fdd58e7b30402d4151",
-          "before": null
-        },
-        "_assert_checkpoint_replay_contract": {
-          "after": "5181415342c8dffa7197cc160e3f98ca11c022dc42c723f9b06b1029b980e2a9",
-          "before": null
-        },
-        "_assert_turn_end_calls_blocked": {
-          "after": "c3b56a3768808c8647aa96ce7370eb9857795919f4dad7cd5cd454ca34d06899",
-          "before": null
-        },
-        "_checkpoint_end_awards": {
-          "after": "9ffe2658dab11e1b7f4e3c7c0c248f794f1d52bdec3c663b2c3433230c72d415",
-          "before": null
-        },
-        "_checkpoint_replay_validator": {
-          "after": "2bbb647ff1bed2a6f3e21bc85017f2afa53e8cad7f2e07a3c24c51cdd1d48033",
-          "before": null
-        },
-        "_complete_checkpoint_action": {
-          "after": "609093608a2c506f12d9971a69cd759cd9ba91848d3bea57c8e8e202c67b8d3b",
-          "before": null
-        },
-        "_rehash_primary_lifecycle": {
-          "after": "5841a81cf42486b49bb94333907922948d1f0b19295ada88cbb4f523d8ec00ea",
-          "before": null
-        },
-        "_restorable_started_action": {
-          "after": "622957943fc15dcb4e65560cc37dda501fcef01f479d46fcd2d5288c793e2da7",
-          "before": null
-        },
-        "_round_checkpoint_lifecycle": {
-          "after": "09a848fc3a205b3158f60c894e563c2b70cf21c3a25378f95a09901c3a6caf40",
-          "before": null
-        },
-        "_score_checkpoint_primary": {
-          "after": "5fb3440d3df4ec9d0703c73888e1e8cab4570eaa94fe9b148c00c1dc3ef08626",
-          "before": null
-        },
-        "_score_checkpoint_secondary": {
-          "after": "e7251bd024abf1a2d6c282705836e7ea10a444926b50000e7027047f5e68b08e",
-          "before": null
-        },
-        "test_declined_maintain_control_preserves_vital_link_objective_score": {
-          "after": "f1b8f03c7896173fd415551767b4cd4ad9a307ab500f12492bc02464334b52ee",
-          "before": null
-        },
-        "test_direct_phase_advance_requires_dependent_turn_end_action": {
-          "after": "fbd3bc419a0ceb3e384957e0b7a53f833d12f192a704b508af0a513d8519261e",
-          "before": null
-        },
-        "test_fixed_secondary_keeps_native_menu_ownership": {
-          "after": "2695863f5ce969dce027c68a6a4c89564be475535a8fa5fe14e8fde9c0f312a3",
-          "before": null
-        },
-        "test_secondary_and_primary_checkpoints_survive_full_lifecycle_reload": {
-          "after": "8ad7b4fc09fbf1cc981f679d5d7aa30fa2cddf911d5723efb31ca65d25487a10",
-          "before": null
-        },
-        "test_secondary_preserves_native_coherency_wait_authority": {
-          "after": "4e5bcd2e0682766915daea4984d1e5a11ec2df619441c769768ec1fc97437660",
-          "before": null
-        },
-        "test_state_backed_secondary_can_commit_before_dependent_primary": {
-          "after": "e564da099b2eba6fdd69255bebc060ced61087cf35d8be74d4d22ad511f9c8a0",
-          "before": null
-        },
-        "test_turn_end_settles_zero_after_unsuccessful_secure_asset": {
-          "after": "6c2fae90faad44f255e88dd157825bad2a76887df4ac515673386d5963b29ca1",
-          "before": null
-        }
-      }
-    },
-    "tests/rules/section07/test_mission_order.py": {
-      "after_sha256": "6bc8c21cf411e0769f6c21a476aaf095f23315e08f91e76a7a0011510144aef3",
-      "before_sha256": "b1a6e33ee20df5deabae1e90507b77c63f23f14d7148c0f8d48f666387a8874c",
-      "owners": {
-        "@module": {
-          "after": "134c67c0a230da5635d55cf473697ac54d720dac655235582cbc7d31e45bc1ce",
-          "before": "cb2b89d5a4adeb4878cba1f9d7127880c60bdc6c4c8106d94d0349d6a49c67da"
-        },
-        "_mission_timing_context": {
-          "after": "826e3f32d597155fcd7d90f30022124eb6156ae35abd918edd4b0364eb63e3f9",
-          "before": null
-        },
-        "test_prerequisite_keeps_independent_rules_in_the_same_timing_tier": {
-          "after": "e32e19cc427978ede351f85d05716e0b0a599e7c0c6404a3c7346edce7b6d3b1",
-          "before": null
-        },
-        "test_timing_batch_rejects_cycles_on_open_and_restore": {
-          "after": "353ef2c44f7b6533e962508626b2c8d4f659b4f01235d7056dadaae6c3942d08",
-          "before": null
-        }
-      }
-    },
-    "tests/rules/section09/test_constructed_normal_move_origin.py": {
-      "after_sha256": "276d349f2322a2e65f068e6a94651fd1e88c7002f134037e23b32d0fc820a76f",
-      "before_sha256": "a0b88651a70b0e95c7f51d5d11ca3f8b3dce3fa39e8af42c65c18217f9e58473",
-      "owners": {
-        "@module": {
-          "after": "02483a561c06c7ce995c13dcf53c45b022a06a42018c0849770ad95e8e7cdb58",
-          "before": "cd25c065adf0cc8f1406640e5509095e5c940ae68a150b77af4b68b2166ac6d5"
-        }
-      }
-    },
-    "tests/support/faction_layout_preservation.py": {
-      "after_sha256": "d921504311876e7088c4b862ccb2d1e44685f0222d5f0c06b3bc5295e983e73b",
-      "before_sha256": "15048b9609f1dc19a44cb8e843648d4bb1dc08eab35636d1b2d28f83a9afbe53",
-      "owners": {
-        "verify_layout_original": {
-          "after": "abef1b15b0056bac5f53518e6df73be145052bbca49fe55995201707e6306c41",
-          "before": "bf722a77b30db49a3ab3bdeab3f268dce37fc68038f7965ae74623c39564f96e"
-        }
-      }
-    },
-    "tests/support/private_rng_fixture_preservation.py": {
-      "after_sha256": "58f58da6a15ce9b85c55621e44530c8beb5faa638b2fd806b0aa5abe6e85b257",
-      "before_sha256": "d748b16149b417c8cb6ea19afbf180ab0f16c74bff8b5a900a92b33d8d5ccdf1",
-      "owners": {
-        "@module": {
-          "after": "94c53d82583c5c3cea3522df83d8a7a89798ce81041ca3b2e05e0f141209d528",
-          "before": "8d9f42aa17f23266f8fba5dd7b14290dd035c0370e7928a6c66098746b7f6f8a"
-        },
-        "_stage4_grey_knights_predecessor": {
-          "after": "019aa8d882ea64ed62bd0959d5ba098301e29c6cb8908ee6c62bdd6a461e230b",
-          "before": null
-        },
-        "private_rng_fixture_predecessor": {
-          "after": "7c5404e248c54d759654ab9ac49b158e36b9835ca16539d71532169e52c5bb2b",
-          "before": "d45fb2f10d6f0c79e04c6de8f5e912e3549d24a7e8fcd46baca92f11cb58a94a"
-        },
-        "private_rng_fixture_records": {
-          "after": "e91ca539fb093017faebb1074035f22e5b95ac0d2af7a405262f5f9f6470f8d9",
-          "before": "a4963a20f75fc232f0816ed7f9ef5a09802fb7081f9ba2e7f7b265b8b3bacc8f"
+          "after": "587a6abd95094bde398588d124af25ce2fb34f82d154988dadc8024757697fcd",
+          "before": "e150a76f8a9abf4d951428629d511e9bd7f74f2dc3e8e71c314dddbd88bc334d"
         }
       }
     }
   },
   "comparisons": {
-    "fight": "docs/performance/current/stage4-turn-end-primary-fight.json",
-    "objective_control": "docs/performance/current/stage4-turn-end-primary-objective-control.json",
-    "reconstruction": "docs/performance/current/stage4-turn-end-primary-reconstruction.json"
+    "external_contract_source_reuse": "docs/performance/current/world-eaters-fight-external-contract-v4.json",
+    "fight": "docs/performance/current/world-eaters-fight-phase.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "fa3d373544ddfafb71bf3c898a8d877b41877183d016bdf27d93a48847dbec24",
+  "operation_map_sha256": "96ca2c93cb61bb71c75f58291b0e3d524175ab1077f833b66633e46667eb0831",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -1077,181 +556,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate the existing twelve shard assignments from a complete current covered behavioral profile.",
+      "rationale": "Regenerate all twelve planned shards from the complete passing regression-head covered profile.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains every selected test, the existing cohort constraints and the ordinary scheduling algorithm."
-    },
-    "conformance/typescript/src/contract.ts": {
-      "category": "rule_semantics",
-      "operations": [
-        "issue588-contract-publication",
-        "stage4-turn-end-primary-replay-contract"
-      ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
-    },
-    "conformance/typescript/src/generated/openapi.ts": {
-      "category": "rule_semantics",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
-    },
-    "contracts/README.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
-    },
-    "contracts/compatibility-policy.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "issue588-contract-publication"
-      ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
-    },
-    "contracts/compatibility/49.0.0-shape.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-replay-contract"
-      ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same deterministic planner assigns the isolated mirror cohort and every admitted behavioral node."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -1260,20 +688,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
-    },
-    "contracts/examples/replay-metadata.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-replay-contract"
-      ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -1282,10 +700,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -1294,10 +712,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -1306,10 +724,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -1318,10 +736,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -1330,10 +748,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -1342,10 +760,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -1354,166 +772,108 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
-    "contracts/migrations/48-to-49.md": {
+    "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-primary-replay-contract"
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
-    "contracts/openapi.yaml": {
+    "docs/factions/audit/berzerkers-v995.md": {
       "category": "rule_semantics",
       "operations": [
-        "issue588-contract-publication"
+        "paid-fall-back-reaction-source",
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Reflect the two source-backed Fight rules and their local native behavior in the World Eaters support report.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same support report generator and source inventory continue to cover the other faction and detachment rules."
     },
-    "contracts/schemas/replay-metadata.schema.json": {
+    "docs/factions/report_sources/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-primary-replay-contract"
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "rationale": "Reflect the two source-backed Fight rules and their local native behavior in the World Eaters support report.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same support report generator and source inventory continue to cover the other faction and detachment rules."
     },
-    "contracts/schemas/session-metadata.schema.json": {
+    "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
-        "issue588-contract-publication",
-        "stage4-turn-end-primary-replay-contract"
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "rationale": "Reflect the two source-backed Fight rules and their local native behavior in the World Eaters support report.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same support report generator and source inventory continue to cover the other faction and detachment rules."
     },
-    "contracts/schemas/session-persistence.schema.json": {
+    "docs/performance/current/world-eaters-fight-external-contract-v4.json": {
       "category": "rule_semantics",
       "operations": [
-        "issue588-contract-publication",
-        "stage4-turn-end-primary-replay-contract"
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
+      "rationale": "Record exact-base and candidate observations from the registered serial workload and sample count.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing workload, fixtures, dependencies, completion controls and relative budgets remain in force."
     },
-    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-runtime-v1.json": {
+    "docs/performance/current/world-eaters-fight-phase.json": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-primary-admission"
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "rationale": "Record exact-base and candidate observations from the registered serial workload and sample count.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "data/source_audits/ci64_provenance_v1/stage4-turn-end-primary-tests-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-admission"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "native-ranged-attack-count-reroll",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Document the scoped timing prerequisite and the native authority for independent ordering and scoring.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The documented adapter contract still uses the existing select-next decision and ordinary score continuation."
-    },
-    "docs/performance/current/stage4-turn-end-primary-fight.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-measurements"
-      ],
-      "rationale": "Record the exact-base isolated timing observations from the original fixed workload and sample count.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The matched driver and its measured fixture bytes, validation, sample count and budgets are unchanged."
-    },
-    "docs/performance/current/stage4-turn-end-primary-objective-control.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-measurements"
-      ],
-      "rationale": "Record the exact-base isolated timing observations from the original fixed workload and sample count.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The matched driver and its measured fixture bytes, validation, sample count and budgets are unchanged."
-    },
-    "docs/performance/current/stage4-turn-end-primary-reconstruction.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-measurements"
-      ],
-      "rationale": "Record the exact-base isolated timing observations from the original fixed workload and sample count.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The matched driver and its measured fixture bytes, validation, sample count and budgets are unchanged."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing workload, fixtures, dependencies, completion controls and relative budgets remain in force."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map",
-        "paid-fall-back-reaction-source"
+        "paid-fall-back-reaction-source",
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Classify the exact Stage 4 changed owners and preserve all standing performance family obligations.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the registered workloads, benchmark implementations, budgets and earlier operation classifications."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
+    },
+    "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-begets-skulls-test-admission",
         "bounded-casualty-policy",
         "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
-        "daemonic-terror-ordered-retreat",
         "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
-        "paid-fall-back-reaction-source",
-        "phase-end-healing-test-admission",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "stage2-strict-replay-test-admission",
         "stage3-bolt-of-change-test-admission",
         "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "stage4-turn-end-primary-admission",
-        "wrath-undeniable-test-admission"
+        "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -1523,10 +883,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1536,12 +896,13 @@
         "horrifying-beauty-horrifying-beauty-test-admission",
         "paid-fall-back-reaction-source",
         "stage4-pickup-layout-test-admission",
-        "stage4-turn-end-primary-admission"
+        "stage4-turn-end-primary-admission",
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1550,318 +911,190 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate the build-bound contract examples and runtime inventory from the exact combined source.",
+      "rationale": "Regenerate the engine and contract example identities from the exact World Eaters candidate.",
       "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Retains the existing external example and client generators. Generated identity and version bytes bind the current runtime and contract."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing engine identity generator and external contract schemas and example generator."
     },
-    "src/warhammer40k_core/adapters/external_contract.py": {
+    "src/warhammer40k_core/engine/attack_damage_modifier_selection.py": {
       "category": "rule_semantics",
       "operations": [
-        "issue588-contract-publication",
-        "stage4-turn-end-primary-replay-contract"
+        "world-eaters-fight-allocated-damage"
       ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
-    },
-    "src/warhammer40k_core/engine/game_state.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-eligibility"
-      ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "rationale": "Apply the paid rule to ordinary Damage at allocation so already-declared and later attacks share one effective modifier.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "fight"
       ],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Reuses the target-side modifier index, characteristic operation order, attack pools and ordinary allocation reducer."
     },
-    "src/warhammer40k_core/engine/mission_scoring_transaction.py": {
+    "src/warhammer40k_core/engine/attack_sequence_geometry_targets.py": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-primary-eligibility"
+        "world-eaters-fight-allocated-damage"
       ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "rationale": "Apply the paid rule to ordinary Damage at allocation so already-declared and later attacks share one effective modifier.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "fight"
       ],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Reuses the target-side modifier index, characteristic operation order, attack pools and ordinary allocation reducer."
     },
-    "src/warhammer40k_core/engine/mission_turn_end_sequencing.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
       "category": "rule_semantics",
       "operations": [
-        "cumulative-exact-026",
-        "stage4-turn-end-primary-eligibility",
-        "stage4-turn-end-prior-rule-authority"
+        "berzerkers-v995-detachment-stratagem-menu-source",
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "rationale": "Bind the stock card to the canonical friendly declaration target and its existing phase-end expiry.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Existing target options, Stratagem-use history, CP transactions and effect-lifetime resolver implement the rule."
+    },
+    "src/warhammer40k_core/engine/generic_rule_attack_hooks.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-allocated-damage"
+      ],
+      "rationale": "Apply the paid rule to ordinary Damage at allocation so already-declared and later attacks share one effective modifier.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "fight"
       ],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Reuses the target-side modifier index, characteristic operation order, attack pools and ordinary allocation reducer."
     },
-    "src/warhammer40k_core/engine/primary_mission_action_resolution.py": {
+    "src/warhammer40k_core/rules/rule_ir.py": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-prior-rule-authority"
+        "world-eaters-fight-allocated-damage"
       ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
-    },
-    "src/warhammer40k_core/engine/primary_scoring_action_conditions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-primary-eligibility"
-      ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "rationale": "Apply the paid rule to ordinary Damage at allocation so already-declared and later attacks share one effective modifier.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "fight"
       ],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Reuses the target-side modifier index, characteristic operation order, attack pools and ordinary allocation reducer."
     },
-    "src/warhammer40k_core/engine/primary_scoring_boundary.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-primary-eligibility"
+        "goaded-to-fury-rule-binding",
+        "paid-fall-back-reaction-source",
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "rationale": "Bind the stock card to the canonical friendly declaration target and its existing phase-end expiry.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Existing target options, Stratagem-use history, CP transactions and effect-lifetime resolver implement the rule."
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
+        "engine-numerical-identity-scope-controls",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "external_contract_source_reuse"
       ],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
-    "src/warhammer40k_core/engine/primary_scoring_boundary_lifecycle.py": {
-      "category": "serialization_or_replay_work",
+    "tests/daemons_native_source_preservation.py": {
+      "category": "rule_semantics",
       "operations": [
-        "cumulative-exact-036",
-        "stage4-turn-end-primary-state-backed-save",
-        "stage4-turn-end-prior-rule-authority"
+        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "private-rng-owner-fac356e49e4b8510",
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Persist the scoped Action prerequisite and authorize it in the saved board and timing state.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-support-report"
+      ],
+      "rationale": "Reflect the two source-backed Fight rules and their local native behavior in the World Eaters support report.",
+      "selected_families": [],
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The same support report generator and source inventory continue to cover the other faction and detachment rules."
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-faction-catalog-generator",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Admit the card into the stock v995 development catalog and retain its owner-supplied provenance reference.",
       "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
+        "external_contract_source_reuse"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "Uses the existing deterministic roster generator and effect binding; the contract comparison measures candidate input reuse."
     },
-    "src/warhammer40k_core/engine/replay.py": {
+    "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-primary-replay-contract"
+        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "supported-vyper-exact-base-performance-admission",
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Describe the two authenticated Primary deferral shapes and bind replay and persistence to their current contract version.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses the existing replay and persistence loaders, hashing, schema validator, and contract-generation workflow. The Stage 4 replay changes select the reconstruction workload independently."
-    },
-    "src/warhammer40k_core/engine/secondary_mission_action_resolution.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "cumulative-exact-041",
-        "stage4-turn-end-prior-rule-authority"
-      ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "external_contract_source_reuse"
       ],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     },
-    "src/warhammer40k_core/engine/secondary_scoring_boundary.py": {
+    "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
-        "stage4-turn-end-prior-rule-authority"
+        "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "registered-source-provenance-projection",
+        "world-eaters-fight-qualification"
       ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
-    },
-    "src/warhammer40k_core/engine/secondary_scoring_state_evidence.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "stage4-turn-end-primary-state-backed-save"
-      ],
-      "rationale": "Persist the scoped Action prerequisite and authorize it in the saved board and timing state.",
+      "rationale": "Authenticate or exercise the exact new Fight-rules inputs while retaining historical admission and comparison records.",
       "selected_families": [
-        "objective_control",
-        "reconstruction"
+        "external_contract_source_reuse"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/secondary_scoring_state_evidence_authority.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "stage4-turn-end-primary-state-backed-save"
-      ],
-      "rationale": "Persist the scoped Action prerequisite and authorize it in the saved board and timing state.",
-      "selected_families": [
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/sequencing.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "cumulative-exact-043",
-        "stage4-turn-end-primary-timing-payload"
-      ],
-      "rationale": "Persist the scoped Action prerequisite and authorize it in the saved board and timing state.",
-      "selected_families": [
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/timing_batch_state.py": {
-      "category": "serialization_or_replay_work",
-      "operations": [
-        "stage4-turn-end-primary-timing-payload"
-      ],
-      "rationale": "Persist the scoped Action prerequisite and authorize it in the saved board and timing state.",
-      "selected_families": [
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "src/warhammer40k_core/engine/turn_end_boundary.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage4-turn-end-prior-rule-authority"
-      ],
-      "rationale": "Use the exact pending Action dependency before constructing the affected player's existing scoring checkpoint.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "Reuses existing objective control records, Action terminal resolution, rule evaluation and ledger commits. Independent rules continue through their normal tiers."
-    },
-    "tests/code_quality/test_category_migration_preservation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "private-rng-owner-ba23d3523caa6166",
-        "round4-battle-shock-event-wounds"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "counteroffensive-fight-type",
-        "engine-numerical-identity-admission",
-        "native-ranged-attack-count-reroll",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "skulls-beget-blood-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/factions/grey_knights/unit/test_grey_knights_army_rule.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "qualification40-exact-3f0b8f4b28a196b2"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/infrastructure/missions/unit/test_step5b_marker_conditions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "ci-restructure-tests-infrastructure-missions-unit-test_step5b_marker_conditions.py"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/rules/section07/test_mission_boundary.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "qualification40-exact-36d557c8dab9377e",
-        "stage4-turn-end-primary-regressions"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/rules/section07/test_mission_order.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "qualification40-exact-85745e70a9d56ae3",
-        "stage4-turn-end-primary-regressions"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/rules/section09/test_constructed_normal_move_origin.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "stage2-screen-movement-candidates"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/support/faction_layout_preservation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "qualification40-exact-c51c9fa6ee134bd8",
-        "supported-world-eaters-archive-binding-maintenance"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
-    },
-    "tests/support/private_rng_fixture_preservation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "private-rng-owner-c6512a8b8ee3d0e9"
-      ],
-      "rationale": "Authenticate or exercise the scoped regressions under the retained, exact test selection history.",
-      "selected_families": [],
-      "source_obligation": "11th-edition Core Rules 16.01, 07.02 and 01.03.02, with the Secure Asset completion condition and the Vital Link Operation marker clause.",
-      "unchanged_work": "The runtime and timed benchmark drivers use their existing fixtures; these controls authenticate selection and scoring."
+      "source_obligation": "Owner-supplied v995 Berzerker Warband card fixes the timing, price, friendly target and Fight-phase lifetime.",
+      "unchanged_work": "The existing admission, source-preservation, test scheduling and performance runners retain their original controls."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:954414ba235f1e5f5515d4b251e671c3d1358386a5e58411e1f23863c8129915"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f"
 }

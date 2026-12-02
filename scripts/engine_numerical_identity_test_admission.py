@@ -635,8 +635,12 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         scorn_the_witch_admission,
         stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
+        world_eaters_fight_admission,
     )
 
+    world_eaters_fight = world_eaters_fight_admission(root)
+    if world_eaters_fight is not None and world_eaters_fight.sources.get(name) == digest:
+        return
     primary_action = stage4_turn_end_primary_runtime_admission(root)
     if primary_action is not None and primary_action.sources.get(name) == digest:
         return

@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -265,6 +265,76 @@
     }
   },
   "operations": {
+    "world-eaters-fight-allocated-damage": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_damage_modifier_selection.py",
+        "src/warhammer40k_core/engine/attack_sequence_geometry_targets.py",
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py",
+        "src/warhammer40k_core/rules/rule_ir.py"
+      ],
+      "owners": [
+        "@module",
+        "_damage_value",
+        "generic_allocated_damage_characteristic_operations",
+        "generic_rule_modified_weapon_profile"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "world-eaters-fight-source-and-audit": {
+      "paths": [
+        "docs/factions/audit/berzerkers-v995.md",
+        "docs/factions/report_sources/world-eaters.md",
+        "docs/factions/world-eaters.md",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+        "tests/code_quality/test_generated_faction_docs.py",
+        "tests/factions/world_eaters/unit/test_frenzied_resilience.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_declare_attacks",
+        "_normal_damage",
+        "_resolve_fight_request",
+        "_start_fight",
+        "frenzied_resilience_rule_ir",
+        "runtime_contribution",
+        "test_stock_frenzied_resilience_protects_both_fight_activations",
+        "test_world_eaters_snapshot_matches_the_reviewed_inventory"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "world-eaters-fight-qualification": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json",
+        "docs/performance/current/world-eaters-fight-external-contract-v4.json",
+        "docs/performance/current/world-eaters-fight-phase.json",
+        "docs/performance/policy-v3/operation-map.json",
+        "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json",
+        "scripts/horrifying_beauty_test_admission.py",
+        "tests/code_quality/test_registered_source_scopes.py",
+        "tests/daemons_native_source_preservation.py",
+        "tools/performance_tool_inputs_v4.py",
+        "tools/source_scope_provenance.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "_validate_world_eaters_fight_admission",
+        "before_pr2_comparison_provenance",
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history",
+        "world_eaters_fight_admission"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "stage4-turn-end-primary-eligibility": {
       "paths": [
         "src/warhammer40k_core/engine/game_state.py",

@@ -1,0 +1,72 @@
+{
+  "schema": "finite-world-eaters-fight-rules-v1",
+  "base": "4b428b6e05d1778e1714da6225e4956c15042ebe",
+  "base_manifest": {
+    "sha256": "de9b680c6d4268b4709cdaa01d294a86427c649d41981fd6fb4268b4df473c37",
+    "fingerprint": "954414ba235f1e5f5515d4b251e671c3d1358386a5e58411e1f23863c8129915"
+  },
+  "manifest": {
+    "sha256": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593",
+    "fingerprint": "2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f"
+  },
+  "sources": {
+    "warhammer40k_core/engine/attack_damage_modifier_selection.py": {
+      "byte_length": 5774,
+      "path": "warhammer40k_core/engine/attack_damage_modifier_selection.py",
+      "sha256": "d5a9ac63fcb7063afb33d06d039c8df87e25b743b197bcb3a65297420ed6d5dd"
+    },
+    "warhammer40k_core/engine/attack_sequence_geometry_targets.py": {
+      "byte_length": 25559,
+      "path": "warhammer40k_core/engine/attack_sequence_geometry_targets.py",
+      "sha256": "550554909ee838d02a50a99ef05c4b5e55090589942a873c38438da75d5996ee"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "byte_length": 5497,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+      "sha256": "62f061aa44f29cb99af0c2d88d5d839d6b325c08b8e4a575e77a66292c7f3635"
+    },
+    "warhammer40k_core/engine/generic_rule_attack_hooks.py": {
+      "byte_length": 58549,
+      "path": "warhammer40k_core/engine/generic_rule_attack_hooks.py",
+      "sha256": "e0e919ce658248f6b1c955863f4a7be1bd0a0f3af0ddff61444f33e4f32bc431"
+    },
+    "warhammer40k_core/rules/rule_ir.py": {
+      "byte_length": 33308,
+      "path": "warhammer40k_core/rules/rule_ir.py",
+      "sha256": "d22f8248f490578708205120e2d619c6a75dc62fb0656419fe48d64e106825db"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "byte_length": 37632,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+      "sha256": "d94a76a4b7e870f949439e381a7f5cc1e64792ccf369924fdf5112da9e2107e4"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "mode": "100644",
+      "blob_sha1": "c58e7dd689f3949c01cc7ff7cb6c3090ab6ace24",
+      "sha256": "dd236fdf032455418035d9070029e4b5d48bb2ae9466e40abff36611b164661d",
+      "bytes": 132820
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "mode": "100644",
+      "blob_sha1": "81d4263fa15028e01143637958df7bfc3a3ea170",
+      "sha256": "4d9e0ee7d032bd1fd3ee4349137ba4624e890668742e4c3517fcf411c323d1cf",
+      "bytes": 14134
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "5c00a459d97598b1b5d84e9d52e73765d6f4bf4aa2c702e9975e0c670560d6b9",
+      "after": "2692dea11dc1a6f344586fa838ccf2061ac675b13920be0fae883cce9231804d"
+    }
+  },
+  "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "mode": "100644",
+      "blob_sha1": "90582c007864c18675f58f819188f3a4fd94d37e",
+      "sha256": "53b5953edb43cf0d4454a0b0750f976397bb07c27de6a9379eae903bdfd77f7e",
+      "bytes": 132771
+    }
+  }
+}

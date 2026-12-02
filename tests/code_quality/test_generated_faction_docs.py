@@ -272,7 +272,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
     assert len(overview) == 2
     assert len(detachments) == 8
     assert set(_item_names(overview[1])) == set(detachments.values())
-    assert overview[1][:2] == ["Vessels of Wrath", "Berzerker Warband"]
+    assert overview[1][:2] == ["Berzerker Warband<br>Vessels of Wrath", "None"]
 
     def by_detachment(section: str) -> dict[str, list[str]]:
         rows = _table_rows(sections[section])
@@ -281,7 +281,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
         return {name: statuses for name, *statuses in rows[1:]}
 
     rules = by_detachment("Detachment rules")
-    assert rules["Berzerker Warband"] == ["None", "Relentless Rage", "None"]
+    assert rules["Berzerker Warband"] == ["Relentless Rage", "None", "None"]
     assert rules["Vessels of Wrath"] == ["Wrath of Khorne", "None", "None"]
     assert rules["Khorne Daemonkin"] == ["None", "None", "Restrictions<br>Blood Tithe"]
 
@@ -300,7 +300,10 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
         "None",
         "None",
     ]
-    assert stratagems["Berzerker Warband"][:2] == ["Berzerker's Wrath", "Frenzied Resilience"]
+    assert stratagems["Berzerker Warband"][:2] == [
+        "Berzerker's Wrath<br>Frenzied Resilience",
+        "None",
+    ]
     assert stratagems["Brazen Engines"] == [
         "Goaded to Fury",
         "None",
@@ -350,7 +353,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory() -> None:
         "What remains / notes",
     ]
     assert [row[0] for row in rule_rows[1:]] == sorted(detachments.values())
-    assert "Full Fight-phase and opponent-control cases remain open" in details
+    assert "Native Invocatus Fight on either turn, with opponent-only Warband" in details
     assert "Reborn in Blood sequencing" in details
 
 

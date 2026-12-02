@@ -10,6 +10,8 @@ from typing import Self, TypedDict, cast
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.rules.parsed_tokens import TextSpan, TextSpanPayload
 
+APPLY_ON_ATTACK_ALLOCATION_PARAMETER = "apply_on_attack_allocation"
+
 
 class RuleIRError(ValueError):
     """Raised when Phase 17C rule IR data violates source-boundary invariants."""

@@ -63,7 +63,11 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WoundRollModifierContext,
 )
 from warhammer40k_core.engine.saves import SaveOption
-from warhammer40k_core.rules.rule_ir import RuleEffectKind, RuleTargetKind
+from warhammer40k_core.rules.rule_ir import (
+    APPLY_ON_ATTACK_ALLOCATION_PARAMETER,
+    RuleEffectKind,
+    RuleTargetKind,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -143,6 +147,8 @@ def generic_rule_modified_weapon_profile(context: WeaponProfileModifierContext) 
         legacy_attacker_role_allowed=lambda _candidate: True,
         legacy_target_role_allowed=lambda _candidate: False,
     ):
+        if effect.parameters.get(APPLY_ON_ATTACK_ALLOCATION_PARAMETER) is True:
+            continue
         if _characteristic_parameter(effect.parameters) not in {
             Characteristic.WEAPON_SKILL,
             Characteristic.BALLISTIC_SKILL,
