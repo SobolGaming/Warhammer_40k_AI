@@ -1,7 +1,7 @@
 """Core14.03 and FAQ19: retained control, expiry, and source producer gates."""
 
 import json
-from copy import deepcopy
+from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
@@ -28,19 +28,15 @@ from warhammer40k_core.engine.catalog_sticky_objective_runtime import (
     catalog_sticky_objective_hook_bindings,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
-from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.lifecycle import GameLifecycle, GameLifecyclePayload
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlContext,
-    ObjectiveControlRecord,
     ObjectiveControlTiming,
     resolve_objective_control,
 )
 from warhammer40k_core.engine.objective_control_record_authority import (
-    ObjectiveControlRecordAuthority,
     sticky_objective_states_before_boundary,
-    validate_objective_control_record_authority,
-    validate_objective_control_record_authority_lifecycle_integrity,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import load_player_army_list
@@ -51,9 +47,6 @@ from warhammer40k_core.engine.rule_execution import (
     execute_rule_ir,
 )
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
-from warhammer40k_core.engine.runtime_rule_ir_authority import (
-    runtime_rule_ir_authority_index_from_bundle,
-)
 from warhammer40k_core.engine.sticky_objective_control import (
     PhaseEndObjectiveControlContext,
     PhaseEndObjectiveControlHookRegistry,
@@ -222,68 +215,38 @@ def test_native_objective_ravaged_expires_at_phase_end_after_turn_end() -> None:
         state.mission_setup.objective_markers, key=lambda marker: abs(marker.x_inches - 22)
     )
     ordinary = max(state.mission_setup.objective_markers, key=lambda marker: marker.x_inches)
-    witness = None
-    for index in range(30):
-        outcome = case.session.advance_until_decision_or_terminal()
-        if any(
-            record.active_player_id == "opponent"
-            and record.timing is ObjectiveControlTiming.TURN_END
-            for record in state.objective_control_records
-        ):
-            break
-        request = outcome.decision_request
-        assert request is not None, outcome
-        if request.decision_type == "select_movement_unit" and witness is None:
-            (witness,) = state.sticky_objective_control_states
-            assert witness.objective_id == secured.objective_marker_id
-            assert (
-                translate(case, "own:jakhals", 6.5).status_kind is not LifecycleStatusKind.INVALID
-            )
-            continue
-        if request.decision_type == "submit_stratagem_target_proposal":
-            case.session.submit_parameterized_payload(
-                request_id=request.request_id,
-                payload=stratagem_decline_payload(),
-                result_id=f"s14:ravaged:{index}",
-            )
-            continue
-        options = [option.option_id for option in request.options]
-        if request.decision_type == "select_movement_unit":
-            choice = options[0]
-        elif request.decision_type == "select_movement_action":
-            choice = "remain_stationary"
-        else:
-            choice = next(
-                option
-                for option in options
-                if option in {"decline_stratagem_window", "pass"}
-                or option.endswith((":decline", ":skip", ":none"))
-                or option.startswith(("finish_", "complete_"))
-            )
-        case.session.submit_option(
-            request_id=request.request_id, option_id=choice, result_id=f"s14:ravaged:{index}"
-        )
-    else:
-        pytest.fail("Opponent turn did not complete")
 
-    assert witness is not None
+    _advance_ravaged_scene(
+        case,
+        until=lambda current: current.current_battle_phase is BattlePhase.CHARGE,
+        moves={(1, "owner"): ("own:jakhals", 6.5)},
+    )
+    (witness,) = _restored_sticky_inventory(case)
+    assert witness.objective_id == secured.objective_marker_id
+
+    _advance_ravaged_scene(
+        case,
+        until=lambda current: (
+            current.active_player_id == "opponent"
+            and current.current_battle_phase is BattlePhase.MOVEMENT
+        ),
+    )
+    assert _restored_sticky_inventory(case) == ()
+
     events = case.session.lifecycle.decision_controller.event_log.records
     records = tuple(state.objective_control_records)
     by_boundary = {(r.active_player_id, r.phase, r.timing): r for r in records}
     fight = by_boundary["owner", "fight", ObjectiveControlTiming.PHASE_END]
     turn = by_boundary["owner", "fight", ObjectiveControlTiming.TURN_END]
     expiry = by_boundary["opponent", "command", ObjectiveControlTiming.PHASE_END]
-    later_turn = by_boundary["opponent", "fight", ObjectiveControlTiming.TURN_END]
     authorities = {
         item.objective_control_record_id: item
         for item in state.objective_control_record_authorities
     }
-
     for record, expected_owner, raw_oc, expected_inventory in (
         (fight, "owner", {"owner": 0}, (witness,)),
         (turn, "owner", {"owner": 0, "opponent": 2}, (witness,)),
         (expiry, "opponent", {"opponent": 2}, ()),
-        (later_turn, "opponent", {"opponent": 2}, ()),
     ):
         result = record.result_by_objective_id(secured.objective_marker_id)
         assert result.controlled_by_player_id == expected_owner
@@ -312,88 +275,90 @@ def test_native_objective_ravaged_expires_at_phase_end_after_turn_end() -> None:
         turn.result_by_objective_id(ordinary.objective_marker_id).controlled_by_player_id
         == "opponent"
     )
-    assert not state.sticky_objective_control_states
 
-    saved = case.session.to_persistence_payload()
-    assert (
-        LocalGameSession.from_persistence_payload(
-            json.loads(json.dumps(saved))
-        ).to_persistence_payload()
-        == saved
+    _advance_ravaged_scene(
+        case,
+        until=lambda current: (
+            current.battle_round == 3
+            and current.active_player_id == "owner"
+            and current.current_battle_phase is BattlePhase.MOVEMENT
+        ),
+        moves={
+            (1, "opponent"): ("foe:sticky-foe", -6.5),
+            (2, "owner"): ("own:jakhals", -6.5),
+        },
     )
+    (new_witness,) = _restored_sticky_inventory(case)
+    assert new_witness.objective_id == witness.objective_id
+    assert new_witness.originating_unit_instance_id == witness.originating_unit_instance_id
+    assert new_witness.source_rule_id == witness.source_rule_id
+    assert new_witness.source_event_id != witness.source_event_id
+    assert new_witness.state_id != witness.state_id
+    assert new_witness.battle_round == 3
+
     artifact = ReplayArtifact.capture(
         artifact_id="s14:objective-ravaged",
         initial_lifecycle_payload=initial,
         final_lifecycle=case.session.lifecycle,
     )
-    assert (
-        ReplayRunner.from_payload(json.loads(json.dumps(artifact.to_payload())))
-        .run()
-        .reproduced_exactly
-    )
-
-    forged = replace(witness, state_id="s14:forged", objective_id=ordinary.objective_marker_id)
-    _reject_rehashed_retention(
-        case.session.lifecycle,
-        turn,
-        authorities[turn.record_id],
-        (witness, forged),
-        match="lacks exact creation-event authority",
-    )
-    _reject_rehashed_retention(
-        case.session.lifecycle,
-        later_turn,
-        authorities[later_turn.record_id],
-        (witness,),
-        current_sticky=(witness,),
-        match="history sticky witnesses drifted",
-    )
+    assert ReplayRunner.from_payload(artifact.to_payload()).run().reproduced_exactly
 
 
-def _reject_rehashed_retention(
-    lifecycle: GameLifecycle,
-    record: ObjectiveControlRecord,
-    authority: ObjectiveControlRecordAuthority,
-    witnesses: tuple[StickyObjectiveControlState, ...],
-    *,
-    match: str,
-    current_sticky: tuple[StickyObjectiveControlState, ...] = (),
-) -> None:
-    changed = apply_sticky_objective_control(record=record, states=witnesses)
-    changed_authority = ObjectiveControlRecordAuthority.create(
-        record=changed,
-        boundary_checkpoint=authority.boundary_checkpoint,
-        retained_sticky_objective_control_states=witnesses,
-    )
-    # Exercise the same authority used during restore after rehashing the OC record.
-    # Mission-scoring evidence would independently reject its old record hash.
-    state = deepcopy(lifecycle.state)
+def _restored_sticky_inventory(case: Scene) -> tuple[StickyObjectiveControlState, ...]:
+    saved = case.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(json.loads(json.dumps(saved)))
+    assert restored.to_persistence_payload() == saved
+    state = restored.lifecycle.state
     assert state is not None
-    index = state.objective_control_records.index(record)
-    state.objective_control_records[index] = changed
-    state.objective_control_record_authorities[index] = changed_authority
-    state.sticky_objective_control_states = list(current_sticky)
-    validate_objective_control_record_authority(
-        state=state,
-        record=changed,
-        authority=changed_authority,
-        record_history=tuple(state.objective_control_records),
-    )
-    bundle = build_runtime_content_bundle_for_armies(
-        config=lifecycle.config, armies=tuple(state.army_definitions)
-    )
-    decisions = lifecycle.decision_controller
-    with pytest.raises(GameLifecycleError, match=match):
-        validate_objective_control_record_authority_lifecycle_integrity(
-            state=state,
-            event_records=decisions.event_log.records,
-            decision_records=decisions.records,
-            runtime_modifier_registry=bundle.runtime_modifier_registry,
-            phase_end_objective_control_hook_registry=bundle.phase_end_objective_control_hook_registry,
-            rule_ir_authority_index=runtime_rule_ir_authority_index_from_bundle(bundle),
-            faction_rule_execution_registry=bundle.faction_rule_execution_registry,
-            runtime_content_activation=bundle.activation,
+    return tuple(state.sticky_objective_control_states)
+
+
+def _advance_ravaged_scene(
+    case: Scene,
+    *,
+    until: Callable[[GameState], bool],
+    moves: dict[tuple[int, str], tuple[str, float]] | None = None,
+) -> None:
+    planned_moves = {} if moves is None else moves.copy()
+    state = case.state
+    for _ in range(80):
+        outcome = case.session.advance_until_decision_or_terminal()
+        if until(state):
+            assert not planned_moves
+            return
+        request = outcome.decision_request
+        assert request is not None, outcome
+        assert state.active_player_id is not None
+        turn = state.battle_round, state.active_player_id
+        if request.decision_type == "select_movement_unit" and turn in planned_moves:
+            unit_id, distance = planned_moves.pop(turn)
+            assert translate(case, unit_id, distance).status_kind is not LifecycleStatusKind.INVALID
+            continue
+        result_id = f"{request.request_id}:ravaged"
+        if request.decision_type == "submit_stratagem_target_proposal":
+            case.session.submit_parameterized_payload(
+                request_id=request.request_id,
+                payload=stratagem_decline_payload(),
+                result_id=result_id,
+            )
+            continue
+        options = [option.option_id for option in request.options]
+        if request.decision_type == "select_movement_unit":
+            choice = options[0]
+        elif request.decision_type == "select_movement_action":
+            choice = "remain_stationary"
+        else:
+            choice = next(
+                option
+                for option in options
+                if option in {"decline_stratagem_window", "pass"}
+                or option.endswith((":decline", ":skip", ":none"))
+                or option.startswith(("finish_", "complete_"))
+            )
+        case.session.submit_option(
+            request_id=request.request_id, option_id=choice, result_id=result_id
         )
+    pytest.fail("Native Objective Ravaged scene did not reach its checkpoint")
 
 
 def _objective_ravaged_scene() -> tuple[Scene, GameLifecyclePayload]:

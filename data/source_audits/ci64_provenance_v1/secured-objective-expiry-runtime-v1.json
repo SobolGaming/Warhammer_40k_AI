@@ -5,8 +5,8 @@
     "sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da"
   },
   "manifest": {
-    "fingerprint": "79716c615ad21de5c84faaff8084f0c522c298826242eaaf98b05b4b6e336109",
-    "sha256": "d3530d8caa753a3d477c93a2006ab7e2034154424bb3829ad45d39e47a5f16f1"
+    "fingerprint": "d3bd71fd724a34a0ef5a36a5102708d0ea8df65516df1d4171c67a93f35a8c61",
+    "sha256": "91b7e9e1e955a6f67ff60e400a1573946a68af0a57bae01e51c710facf1833c2"
   },
   "schema": "finite-secured-objective-expiry-runtime-v1",
   "sources": {
@@ -19,6 +19,11 @@
       "byte_length": 54088,
       "path": "warhammer40k_core/engine/objective_control.py",
       "sha256": "9453456a5104692b10eb33387734828f57fae35171a95836b50cbeaf4b8ca4a6"
+    },
+    "warhammer40k_core/engine/objective_control_boundary_history_integrity.py": {
+      "byte_length": 23681,
+      "path": "warhammer40k_core/engine/objective_control_boundary_history_integrity.py",
+      "sha256": "d3fecb756341ef818094c40622b1f51aa41b564ce9866722f5d1b068d3a2378c"
     },
     "warhammer40k_core/engine/objective_control_record_authority.py": {
       "byte_length": 58068,

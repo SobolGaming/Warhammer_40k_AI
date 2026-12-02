@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import partial
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.descriptor_hash import canonical_payload_sha256
@@ -248,6 +249,44 @@ def _canonical_phase_timing_event_matches(
         ):
             matches.append(index)
     return tuple(matches)
+
+
+def require_phase_end_registration_window(
+    *,
+    event_records: tuple[EventRecord, ...],
+    record: ObjectiveControlRecord,
+    registration_index: int,
+) -> None:
+    """Bind a registration to the native window immediately following its OC sample."""
+    matching_window = partial(
+        _canonical_phase_timing_event_matches,
+        event_records=event_records,
+        trigger_kind="end_phase",
+        game_id=record.game_id,
+        battle_round=record.battle_round,
+        active_player_id=record.active_player_id,
+        phase=record.phase,
+    )
+    opened = matching_window(event_type="timing_window_opened")
+    resolved = matching_window(event_type="timing_window_resolved")
+    boundary = _objective_control_boundary_event_index(event_records=event_records, record=record)
+    if (
+        len(opened) != 1
+        or not boundary < opened[0] < registration_index
+        or len(resolved) > 1
+        or (
+            resolved
+            and (
+                registration_index >= resolved[0]
+                or event_records[opened[0]].payload != event_records[resolved[0]].payload
+            )
+        )
+        or any(
+            event.event_type in {_OBJECTIVE_CONTROL_BOUNDARY_EVENT_TYPE, "battle_phase_completed"}
+            for event in event_records[boundary + 1 : registration_index]
+        )
+    ):
+        raise GameLifecycleError("Secured objective registration is outside its phase-end window.")
 
 
 def _validate_objective_control_boundary_event_inventory(
