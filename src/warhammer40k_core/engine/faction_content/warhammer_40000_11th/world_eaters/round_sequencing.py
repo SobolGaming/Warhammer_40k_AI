@@ -66,10 +66,10 @@ def request_for(
         roll_spec = DiceRollSpec(
             expression=DiceExpression(quantity=dice_count, sides=6),
             reason="Blessings of Khorne roll",
-            roll_type="world_eaters_blessings_of_khorne",
+            roll_type=blessings_reroll.BLESSINGS_ROLL_TYPE,
             actor_id=army.player_id,
         )
-        roll_state = blessings_reroll.blessings_roll(context, roll_spec=roll_spec)
+        roll_state = blessings_reroll.round_start_roll(context, roll_spec=roll_spec)
         reroll_request = blessings_reroll.request(
             context, roll_state=roll_state, hook_id=_rules.HOOK_ID
         )
