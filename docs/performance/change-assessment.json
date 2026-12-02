@@ -251,6 +251,26 @@
         }
       }
     },
+    "docs/performance/current/berzerker-glaive-external-contract-v4.json": {
+      "after_sha256": "ab2a72f6361bf43f293089f8f6b62feb56c3add0a11b92e2834135deaebd0d14",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "ab2a72f6361bf43f293089f8f6b62feb56c3add0a11b92e2834135deaebd0d14",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/berzerker-glaive-fight.json": {
+      "after_sha256": "797eb2a7bcf9f3e2f78e34d6f41bd4b021e36954ed1664c4c8e982a7c2a5af1c",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "797eb2a7bcf9f3e2f78e34d6f41bd4b021e36954ed1664c4c8e982a7c2a5af1c",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json": {
       "after_sha256": "1cbbb58d0ff0930fc1f0329c1d3979563b2b698fb73fd64813734c88d400eaf4",
       "before_sha256": null,
@@ -762,6 +782,22 @@
       "selected_families": [],
       "source_obligation": "The checked-in performance policy requires all changed owner mappings and the existing exact-base contract workload for development catalog changes.",
       "unchanged_work": "Retain the same matched workload recipes, selection safeguards, fixtures and budgets."
+    },
+    "docs/performance/current/berzerker-glaive-external-contract-v4.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record local source, qualification or generated faction support evidence.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/berzerker-glaive-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record local source, qualification or generated faction support evidence.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json": {
       "category": "governance",
