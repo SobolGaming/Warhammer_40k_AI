@@ -6,8 +6,8 @@
     "fingerprint": "954414ba235f1e5f5515d4b251e671c3d1358386a5e58411e1f23863c8129915"
   },
   "manifest": {
-    "sha256": "e5c24610063001e55dc9fa14a6b2f0ccd2acc84726fd25350a3152d8317efb45",
-    "fingerprint": "4b28c8f4c3459e8ea30e2518f4f423f9925ce43b558cef752eaab74a739453b7"
+    "sha256": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593",
+    "fingerprint": "2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f"
   },
   "sources": {
     "warhammer40k_core/engine/attack_damage_modifier_selection.py": {

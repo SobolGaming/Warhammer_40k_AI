@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     )
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.generic_rule_effect_targets import GenericAttackEffect
     from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
@@ -124,11 +125,11 @@ def generic_allocated_damage_characteristic_operations(
         return ()
 
     from warhammer40k_core.engine.generic_rule_attack_hooks import (
-        _matching_generic_attack_effects,  # pyright: ignore[reportPrivateUsage]
+        _matching_generic_attack_effects,
         generic_characteristic_operations_from_effects,
     )
 
-    allocated_effects = []
+    allocated_effects: list[GenericAttackEffect] = []
     for effect in _matching_generic_attack_effects(
         state=context.state,
         attacking_unit_instance_id=context.attacking_unit_instance_id,
