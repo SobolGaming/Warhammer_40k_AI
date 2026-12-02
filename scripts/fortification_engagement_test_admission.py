@@ -967,9 +967,14 @@ def fortification_test_addition(
             raw += b"\0" + primary_action.raw
         world_eaters_fight = world_eaters_fight_admission(root)
         if world_eaters_fight is not None:
-            if primary_action is None or any(
-                successor_tests.get(path) != preimage
-                for path, preimage in world_eaters_fight.test_preimages.items()
+            if (
+                primary_action is None
+                or successor_tests.keys() & world_eaters_fight.tests.keys()
+                != world_eaters_fight.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in world_eaters_fight.test_preimages.items()
+                )
             ):
                 raise SystemExit("World Eaters Fight rules require the exact Stage 4 predecessor.")
             successor_tests.update(world_eaters_fight.tests)

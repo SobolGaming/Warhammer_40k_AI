@@ -162,8 +162,8 @@ _SCOPES = (
     ReviewedScope(
         WORLD_EATERS_FIGHT_BASE,
         WORLD_EATERS_FIGHT_SPEC_PATH,
-        "46ae57ce021d8966e1eb3af6fb615eb41364a49ceb2311f1bf94e21a74c7d677",
-        "d75a2be2d42e7b4459d749f7ea7376049386022018f73ba149b7189add4bbb45",
+        "d29784db6e1ece3f444823d26b5f52066ddb6168ee188543c5f6d91c85481fd9",
+        "24ec4a5da3881d92bb7ed969e828baf19670eadef3ca9911a804a2f81696d465",
         WORLD_EATERS_FIGHT_REPORT_PATH,
         frozenset(),
         frozenset(
@@ -203,6 +203,7 @@ _SCOPES = (
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
                 "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tests/factions/world_eaters/unit/test_frenzied_resilience.py",
                 "tools/performance_tool_inputs_v4.py",
                 "tools/source_scope_provenance.py",
             }

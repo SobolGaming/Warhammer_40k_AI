@@ -11,6 +11,7 @@
     "tests/code_quality/test_registered_source_scopes.py": "The scope test audits the current comparison route independently of the timed testcase.",
     "tests/daemons_native_source_preservation.py": "The fixture verifies that the new registration preserves historical provenance.",
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": "The roster menu assertions run independently of the timed contract testcase.",
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": "The tracked native Fight targeting and allocation regression runs outside the timed contract testcase.",
     "tools/performance_tool_inputs_v4.py": "The registry binds the independent comparison inventories before the timed testcase.",
     "tools/source_scope_provenance.py": "The provenance scanner authenticates the registered report independently of the timed testcase."
   },

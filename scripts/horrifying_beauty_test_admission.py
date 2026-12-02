@@ -74,11 +74,12 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+FRENZIED_RESILIENCE_OWNER = "tests/factions/world_eaters/unit/test_frenzied_resilience.py"
 WORLD_EATERS_FIGHT_BASE = "4b428b6e05d1778e1714da6225e4956c15042ebe"
 WORLD_EATERS_FIGHT_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json"
 )
-WORLD_EATERS_FIGHT_SHA256 = "2473e87e6e844441e0c46424af96fc2d64ee623bfedf496ed7f5c87ea69505dc"
+WORLD_EATERS_FIGHT_SHA256 = "5a5a4b4b66f0e03c798e5c5afef3aac5792f8fba8c2fe849d1aea474200d3389"
 
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
@@ -179,7 +180,7 @@ def _validate_world_eaters_fight_admission(root: Path) -> FightStartAdmission | 
         name="World Eaters Fight rules",
         schema="finite-world-eaters-fight-rules-v1",
         base=WORLD_EATERS_FIGHT_BASE,
-        owner=CRAVEN_OWNER,
+        owner=FRENZIED_RESILIENCE_OWNER,
     )
 
 

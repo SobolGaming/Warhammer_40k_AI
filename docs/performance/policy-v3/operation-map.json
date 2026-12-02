@@ -291,13 +291,19 @@
         "docs/factions/world-eaters.md",
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
-        "tests/code_quality/test_generated_faction_docs.py"
+        "tests/code_quality/test_generated_faction_docs.py",
+        "tests/factions/world_eaters/unit/test_frenzied_resilience.py"
       ],
       "owners": [
         "@document",
         "@module",
+        "_declare_attacks",
+        "_normal_damage",
+        "_resolve_fight_request",
+        "_start_fight",
         "frenzied_resilience_rule_ir",
         "runtime_contribution",
+        "test_stock_frenzied_resilience_protects_both_fight_activations",
         "test_world_eaters_snapshot_matches_the_reviewed_inventory"
       ],
       "families": [],

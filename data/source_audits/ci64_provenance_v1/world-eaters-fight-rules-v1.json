@@ -47,6 +47,12 @@
       "blob_sha1": "c58e7dd689f3949c01cc7ff7cb6c3090ab6ace24",
       "sha256": "dd236fdf032455418035d9070029e4b5d48bb2ae9466e40abff36611b164661d",
       "bytes": 132820
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "mode": "100644",
+      "blob_sha1": "e83b87e2f9d17f98a21077842404ee5d5f3db961",
+      "sha256": "7b42cbc263316d6834292a04196783961bf25721d97384f67d0a66f2be1a309b",
+      "bytes": 14117
     }
   },
   "source_tools": {
