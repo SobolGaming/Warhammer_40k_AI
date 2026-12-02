@@ -152,7 +152,64 @@ BERZERKERS_WRATH_BASE = "c056bce480fca53fef2ff260d857bf0e150774e0"
 BERZERKERS_WRATH_SPEC_PATH = "docs/performance/policy-v3/berzerkers-wrath-input-roles-v4.json"
 BERZERKERS_WRATH_REPORT_PATH = "docs/performance/current/berzerkers-wrath-external-contract-v4.json"
 
+WORLD_EATERS_FIGHT_BASE = "4b428b6e05d1778e1714da6225e4956c15042ebe"
+WORLD_EATERS_FIGHT_SPEC_PATH = "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json"
+WORLD_EATERS_FIGHT_REPORT_PATH = (
+    "docs/performance/current/world-eaters-fight-external-contract-v4.json"
+)
+
 _SCOPES = (
+    ReviewedScope(
+        WORLD_EATERS_FIGHT_BASE,
+        WORLD_EATERS_FIGHT_SPEC_PATH,
+        "46ae57ce021d8966e1eb3af6fb615eb41364a49ceb2311f1bf94e21a74c7d677",
+        "d75a2be2d42e7b4459d749f7ea7376049386022018f73ba149b7189add4bbb45",
+        WORLD_EATERS_FIGHT_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/attack_damage_modifier_selection.py",
+                "src/warhammer40k_core/engine/attack_sequence_geometry_targets.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+                "src/warhammer40k_core/engine/generic_rule_attack_hooks.py",
+                "src/warhammer40k_core/rules/rule_ir.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        frozenset(
+            {
+                "contracts/examples/persistence/session-persistence.json",
+                "contracts/examples/sessions/session-command-outcome.json",
+                "contracts/examples/sessions/session-command-started.json",
+                "contracts/examples/sessions/session-metadata-created.json",
+                "contracts/examples/support-profile-player-a-redacted.json",
+                "contracts/examples/support-profile-player-b-redacted.json",
+                "contracts/examples/support-profile.json",
+                "contracts/manifest.json",
+                "src/warhammer40k_core/_engine_build_manifest.json",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         BERZERKERS_WRATH_BASE,
         BERZERKERS_WRATH_SPEC_PATH,

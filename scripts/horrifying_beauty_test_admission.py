@@ -74,6 +74,12 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+WORLD_EATERS_FIGHT_BASE = "4b428b6e05d1778e1714da6225e4956c15042ebe"
+WORLD_EATERS_FIGHT_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/world-eaters-fight-rules-v1.json"
+)
+WORLD_EATERS_FIGHT_SHA256 = "5f8933029590e5b1a1e9222d81714484ffc91b78ad653ab0097d33c38b234d89"
+
 
 DARK_MASTER_BEHAVIOR_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/dark-master-behavior-fix-v1.json"
@@ -159,6 +165,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def world_eaters_fight_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_world_eaters_fight_admission)
+
+
+def _validate_world_eaters_fight_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=WORLD_EATERS_FIGHT_RECEIPT,
+        receipt_digest=WORLD_EATERS_FIGHT_SHA256,
+        name="World Eaters Fight rules",
+        schema="finite-world-eaters-fight-rules-v1",
+        base=WORLD_EATERS_FIGHT_BASE,
+        owner=CRAVEN_OWNER,
+    )
+
+
 def stage4_turn_end_primary_runtime_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -176,6 +200,7 @@ def _validate_stage4_turn_end_primary_runtime_admission(root: Path) -> FightStar
         schema="finite-stage4-turn-end-primary-runtime-v1",
         base=STAGE4_TURN_END_PRIMARY_RUNTIME_BASE,
         owner=None,
+        successor=world_eaters_fight_admission(root),
     )
 
 
@@ -195,6 +220,7 @@ def _validate_berzerkers_wrath_admission(root: Path) -> FightStartAdmission | No
         base=BERZERKERS_WRATH_BASE,
         owner=BERZERKERS_WRATH_OWNER,
         successor=stage4_turn_end_primary_runtime_admission(root),
+        test_successor=world_eaters_fight_admission(root),
     )
 
 
@@ -424,10 +450,11 @@ def _load_admission(
         RELENTLESS_RAGE_BASE,
         GOADED_TO_FURY_BASE,
         BERZERKERS_WRATH_BASE,
+        WORLD_EATERS_FIGHT_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
-    has_roster_test_preimage = base in {SCORN_BASE, BERZERKERS_WRATH_BASE}
+    has_roster_test_preimage = base in {SCORN_BASE, BERZERKERS_WRATH_BASE, WORLD_EATERS_FIGHT_BASE}
     if has_roster_test_preimage:
         expected_keys |= {"test_preimages"}
         expected_tests.add(CRAVEN_OWNER)

@@ -917,10 +917,18 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     relentless_rage = scopes.registered_scope(scopes.RELENTLESS_RAGE_BASE)
     goaded_to_fury = scopes.registered_scope(scopes.GOADED_TO_FURY_BASE)
     wrath = scopes.registered_scope(scopes.BERZERKERS_WRATH_BASE)
+    fight = scopes.registered_scope(scopes.WORLD_EATERS_FIGHT_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": wrath.spec_path,
+        "role_specification": fight.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=fight.base)["base"] == fight.base
+    assert fight.harness == wrath.harness
+    assert fight.required == wrath.required
+    assert fight.derived == wrath.derived
+    assert not fight.new_treatment
+    assert provenance.registered_provenance_context(fight.spec_path) is not None
+    assert provenance.registered_provenance_context(fight.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=wrath.base)["base"] == wrath.base
     assert wrath.harness == goaded_to_fury.harness
     assert wrath.required == goaded_to_fury.required
