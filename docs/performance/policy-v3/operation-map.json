@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/world-eaters-fight-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -42161,6 +42161,65 @@
         "secondary_scoring_participant_id",
         "validate_pending_primary_scoring_boundary_restore_authority",
         "validate_primary_scoring_boundary_lifecycles"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerker-glaive-bearer-weapon-characteristics": {
+      "paths": [
+        "src/warhammer40k_core/engine/enhancement_weapon_characteristic.py"
+      ],
+      "owners": [
+        "@module",
+        "enhancement_weapon_characteristic_binding"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "berzerker-glaive-source": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py"
+      ],
+      "owners": [
+        "@module",
+        "berzerker_glaive_definition",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerker-glaive-finite-admission": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/berzerker-glaive-v1.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "berzerker-glaive-native-evidence": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_berzerker_glaive.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_replay",
+        "_checkpoint",
+        "_completed_pools",
+        "_equip_glaive",
+        "opening",
+        "package",
+        "roster",
+        "test_glaive_does_not_modify_the_bearers_plasma_pistol",
+        "test_glaive_fight_modifies_only_the_bearers_eligible_weapons"
       ],
       "families": [],
       "sensitive": false,

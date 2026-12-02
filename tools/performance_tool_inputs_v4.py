@@ -158,7 +158,52 @@ WORLD_EATERS_FIGHT_REPORT_PATH = (
     "docs/performance/current/world-eaters-fight-external-contract-v4.json"
 )
 
+BERZERKER_GLAIVE_BASE = "76161c445f62a3ee1717f7b91cae7839be4f12ac"
+BERZERKER_GLAIVE_SPEC_PATH = "docs/performance/policy-v3/berzerker-glaive-input-roles-v4.json"
+BERZERKER_GLAIVE_REPORT_PATH = "docs/performance/current/berzerker-glaive-external-contract-v4.json"
+
 _SCOPES = (
+    ReviewedScope(
+        BERZERKER_GLAIVE_BASE,
+        BERZERKER_GLAIVE_SPEC_PATH,
+        "1cbbb58d0ff0930fc1f0329c1d3979563b2b698fb73fd64813734c88d400eaf4",
+        "02d94bc5937764e9e39810025b2822e018a2fe35a151e9e8635007b950480119",
+        BERZERKER_GLAIVE_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/enhancement_weapon_characteristic.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/enhancement_weapon_characteristic.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+                "tools/generate_faction_content_scaffold.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/berzerker-glaive-v1.json",
+                BERZERKER_GLAIVE_SPEC_PATH,
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_berzerker_glaive.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         WORLD_EATERS_FIGHT_BASE,
         WORLD_EATERS_FIGHT_SPEC_PATH,

@@ -57,6 +57,9 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 Includes the 26 Enhancements and unit Upgrades listed in the October manual.
 
+Berzerker Glaive costs 35 points and adds 1 Attack and 1 Damage to the bearer’s
+melee weapons that lack Extra Attacks. [40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
+
 Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
 and Gateways to Glory (10 points). Archslaughterer offers one optional use per
 army in its own Command phase. The attached Slaughterbound fixture verifies
@@ -69,7 +72,7 @@ Stratagem in this scope. Prince datasheet coverage is tracked separately.
 
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
-| Berzerker Warband | None | None | Battle-lust<br>Berzerker Glaive<br>Favoured of Khorne<br>Helm of Brazen Ire |
+| Berzerker Warband | Berzerker Glaive | None | Battle-lust<br>Favoured of Khorne<br>Helm of Brazen Ire |
 | Brazen Engines | None | None | Murder-forged Entity (Upgrade)<br>Talons of Butchery (Upgrade) |
 | Butchers of Khorne | None | None | Gore-stained Veterans (Upgrade)<br>Sanctified in Slaughter (Upgrade) |
 | Cult of Blood | None | None | Brazen Form<br>Butcher Lord<br>Chosen of the Blood God<br>Strategic Slaughter |

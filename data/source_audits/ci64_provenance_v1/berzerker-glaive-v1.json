@@ -1,0 +1,35 @@
+{
+  "schema": "finite-berzerker-glaive-v1",
+  "base": "76161c445f62a3ee1717f7b91cae7839be4f12ac",
+  "base_manifest": {
+    "fingerprint": "2c89592b5a5e0bdbaae72684030a7ae5b24ae348e0a7af0be7b1cc4d2152752f",
+    "sha256": "7a8d8296a5653e1aff1f0a5e00df61c4ca9c8f61aab5c0251620f72c54ea3593"
+  },
+  "manifest": {
+    "fingerprint": "54326933d4e5ca26fa8e336c4889233c1c0a349dc7627d88383eb1701d0da139",
+    "sha256": "f3f04b449a6a2f88b793c44dffe6be62d1d1264ff5dc14327d7f7cf6b91e49da"
+  },
+  "sources": {
+    "warhammer40k_core/engine/enhancement_weapon_characteristic.py": null,
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
+      "byte_length": 892,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
+      "sha256": "95b5bf4e5338d99a93720aab3718782f2585059e0827c93f84a6240075108073"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": null
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
+      "mode": "100644",
+      "blob_sha1": "be229631151742b9bd74e10773ff3ca44983e0cf",
+      "sha256": "75d19027f242b63f2f87bfd5e642579572d375f79b60751d659298949afaa5b7",
+      "bytes": 18448
+    }
+  },
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "before": "2692dea11dc1a6f344586fa838ccf2061ac675b13920be0fae883cce9231804d",
+      "after": "e18c23eb78eb87245a8270358447c8995672533cbafcd56a9d59a76f2f790791"
+    }
+  }
+}

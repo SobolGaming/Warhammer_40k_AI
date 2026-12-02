@@ -625,6 +625,7 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
 def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
     """Verify a source while sharing the receipt chain for this lookup."""
     from scripts.horrifying_beauty_test_admission import (
+        berzerker_glaive_admission,
         berzerkers_wrath_admission,
         dark_master_admission,
         disease_of_mirth_admission,
@@ -638,6 +639,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    glaive = berzerker_glaive_admission(root)
+    if glaive is not None and glaive.sources.get(name) == digest:
+        return
     world_eaters_fight = world_eaters_fight_admission(root)
     if world_eaters_fight is not None and world_eaters_fight.sources.get(name) == digest:
         return

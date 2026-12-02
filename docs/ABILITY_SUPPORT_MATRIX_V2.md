@@ -263,6 +263,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 
 | Hook / consumer | Abilities / rules |
 | --- | --- |
+| `40k.app:995:world-eaters:berzerker-warband:berzerker-glaive:weapon-profile` | Weapon Profile |
 | `army-mustering:required-datasheet-option` | No current generated rows |
 | `catalog-ir:action-battle-shock-permission` | No current generated rows |
 | `catalog-ir:advance-roll-reroll` | Superlative Strategist |

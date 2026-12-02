@@ -74,6 +74,12 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+BERZERKER_GLAIVE_BASE = "76161c445f62a3ee1717f7b91cae7839be4f12ac"
+BERZERKER_GLAIVE_RECEIPT = "data/source_audits/ci64_provenance_v1/berzerker-glaive-v1.json"
+BERZERKER_GLAIVE_RECEIPT_SHA256 = "2e4f8b60383766aff6c242c10edf93eeeb16b5f7fc455a8ee7f0cfaee0035394"
+BERZERKER_GLAIVE_OWNER = "tests/factions/world_eaters/unit/test_berzerker_glaive.py"
+
+
 FRENZIED_RESILIENCE_OWNER = "tests/factions/world_eaters/unit/test_frenzied_resilience.py"
 WORLD_EATERS_FIGHT_BASE = "4b428b6e05d1778e1714da6225e4956c15042ebe"
 WORLD_EATERS_FIGHT_RECEIPT = (
@@ -166,6 +172,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def berzerker_glaive_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_berzerker_glaive_admission)
+
+
+def _validate_berzerker_glaive_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=BERZERKER_GLAIVE_RECEIPT,
+        receipt_digest=BERZERKER_GLAIVE_RECEIPT_SHA256,
+        name="Berzerker Glaive",
+        schema="finite-berzerker-glaive-v1",
+        base=BERZERKER_GLAIVE_BASE,
+        owner=BERZERKER_GLAIVE_OWNER,
+    )
+
+
 def world_eaters_fight_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -181,6 +205,7 @@ def _validate_world_eaters_fight_admission(root: Path) -> FightStartAdmission | 
         schema="finite-world-eaters-fight-rules-v1",
         base=WORLD_EATERS_FIGHT_BASE,
         owner=FRENZIED_RESILIENCE_OWNER,
+        successor=berzerker_glaive_admission(root),
     )
 
 
@@ -452,6 +477,7 @@ def _load_admission(
         GOADED_TO_FURY_BASE,
         BERZERKERS_WRATH_BASE,
         WORLD_EATERS_FIGHT_BASE,
+        BERZERKER_GLAIVE_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}

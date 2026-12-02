@@ -836,6 +836,7 @@ def fortification_test_addition(
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
     from scripts.horrifying_beauty_test_admission import (
+        berzerker_glaive_admission,
         berzerkers_wrath_admission,
         dark_master_admission,
         disease_of_mirth_admission,
@@ -981,6 +982,16 @@ def fortification_test_addition(
             live_manifest = world_eaters_fight.manifest_sha256
             live_fingerprint = world_eaters_fight.fingerprint
             raw += b"\0" + world_eaters_fight.raw
+        glaive = berzerker_glaive_admission(root)
+        if glaive is not None:
+            if world_eaters_fight is None or successor_tests.keys() & glaive.tests.keys():
+                raise SystemExit(
+                    "Berzerker Glaive requires the exact World Eaters Fight predecessor."
+                )
+            successor_tests.update(glaive.tests)
+            live_manifest = glaive.manifest_sha256
+            live_fingerprint = glaive.fingerprint
+            raw += b"\0" + glaive.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

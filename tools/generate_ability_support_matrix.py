@@ -3377,6 +3377,9 @@ def _world_eaters_detachment_options(
     stratagem_rows: tuple[Phase17ECoverageRow, ...],
 ) -> tuple[list[str], list[str]]:
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband import (  # noqa: E501
+        enhancements as warband_enhancements,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband import (  # noqa: E501
         stratagems as warband_stratagems,
     )
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.brazen_engines import (  # noqa: E501
@@ -3390,6 +3393,9 @@ def _world_eaters_detachment_options(
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         mfm_2026_10,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_berzerker_warband_enhancements_v995 as glaive_source,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_faction_pack_2026_09 as september,
@@ -3465,6 +3471,11 @@ def _world_eaters_detachment_options(
             ),
         )
     )
+    glaive = glaive_source.berzerker_glaive_definition()
+    glaive_supported = any(
+        binding.source_id == glaive.source_id
+        for binding in warband_enhancements.runtime_contribution().weapon_profile_modifier_bindings
+    )
     if options.keys() != detachment_names.keys():
         raise ValueError("October World Eaters points do not match the detachment inventory.")
 
@@ -3501,6 +3512,10 @@ def _world_eaters_detachment_options(
             if (
                 detachment_id == september.VESSELS_OF_WRATH_ID
                 and option.name.casefold() in native_enhancements
+            ) or (
+                detachment_id == september.BERZERKER_WARBAND_ID
+                and option.name == glaive.name
+                and glaive_supported
             ):
                 status = "Supported"
             enhancements.append((detachment, option.name, status))
