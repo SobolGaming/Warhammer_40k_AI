@@ -178,8 +178,8 @@ _SCOPES = (
     ReviewedScope(
         HELM_OF_BRAZEN_IRE_BASE,
         HELM_OF_BRAZEN_IRE_SPEC_PATH,
-        "1cbb8e94c87ab61a50b255735c7fd1df338ca5cde825a963457fc9c9157aa75a",
-        "52d2fdc6ca8f48904352d73c972fbb976d75b1266ae6cf2f660846614b50af55",
+        "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
+        "5db4a55d639102d064b9097732cb269ab68367079c751e307b6e2acbb8f6da39",
         HELM_OF_BRAZEN_IRE_REPORT_PATH,
         frozenset(),
         frozenset(
@@ -202,6 +202,7 @@ _SCOPES = (
                 "scripts/engine_numerical_identity_test_admission.py",
                 "scripts/fortification_engagement_test_admission.py",
                 "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_engine_numerical_identity_admission.py",
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
                 "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py",

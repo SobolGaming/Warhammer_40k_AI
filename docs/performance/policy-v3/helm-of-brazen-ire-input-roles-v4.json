@@ -7,6 +7,7 @@
     "scripts/engine_numerical_identity_test_admission.py": "Preserves the reviewed source preimages through the exact successor.",
     "scripts/fortification_engagement_test_admission.py": "Adds the native regression inventory without changing retained selections.",
     "scripts/horrifying_beauty_test_admission.py": "Validates the pinned Helm receipt and the preceding Blood Offering receipt.",
+    "tests/code_quality/test_engine_numerical_identity_admission.py": "Checks inventory and admission drift in the quality lane outside the timed external-contract workload.",
     "tests/code_quality/test_registered_source_scopes.py": "Verifies exact active and historical scope routing outside the timed testcase.",
     "tests/daemons_native_source_preservation.py": "Authenticates the additive registration against its exact predecessor.",
     "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py": "Exercises the new native allocations, catalog control and replay outside the contract testcase.",
