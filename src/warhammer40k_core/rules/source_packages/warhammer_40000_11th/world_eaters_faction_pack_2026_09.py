@@ -370,6 +370,52 @@ def murderous_charge_rule_ir() -> RuleIR:
     )
 
 
+# Apoplectic Frenzy is from the owner-supplied v995 Warband cards
+# (Library libfile_ef16d640e74081918d4fe43f08dcd59b).
+APOPLECTIC_FRENZY_STRATAGEM_ID = "000008431006"
+APOPLECTIC_FRENZY_SOURCE_ID = "40k.app:995:world-eaters:berzerker-warband:apoplectic-frenzy"
+APOPLECTIC_FRENZY_CP = 1
+APOPLECTIC_FRENZY_WHEN = (
+    "Your Movement phase, just after a Khorne Berzerkers unit is selected to Advance."
+)
+APOPLECTIC_FRENZY_TARGET = "That Khorne Berzerkers unit."
+APOPLECTIC_FRENZY_EFFECT = (
+    "Until the end of the turn, that unit can declare a charge after Advancing."
+)
+
+
+def apoplectic_frenzy_rule_ir() -> RuleIR:
+    text = f"{APOPLECTIC_FRENZY_WHEN} {APOPLECTIC_FRENZY_TARGET} {APOPLECTIC_FRENZY_EFFECT}"
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{APOPLECTIC_FRENZY_SOURCE_ID}:rule",
+        source_id=APOPLECTIC_FRENZY_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-40k-app-v995",
+        clauses=(
+            RuleClause(
+                clause_id="charge-after-advance",
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
+                source_span=span,
+                trigger=RuleTrigger(RuleTriggerKind.UNIT_SELECTED, span),
+                target=RuleTargetSpec(RuleTargetKind.THIS_UNIT, span),
+                duration=RuleDuration(
+                    RuleDurationKind.UNTIL_TIMING_ENDPOINT,
+                    span,
+                    (RuleParameter("endpoint", "turn"), RuleParameter("boundary", "end")),
+                ),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.GRANT_ABILITY,
+                        span,
+                        (RuleParameter("ability", "can_advance_and_charge"),),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+
 HACK_AND_SLASH_STRATAGEM_ID = "000008431003"
 HACK_AND_SLASH_SOURCE_ID = "40k.app:world-eaters:berzerker-warband:hack-and-slash"
 HACK_AND_SLASH_CP = 1

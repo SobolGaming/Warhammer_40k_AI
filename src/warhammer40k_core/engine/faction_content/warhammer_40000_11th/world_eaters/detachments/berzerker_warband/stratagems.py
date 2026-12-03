@@ -17,6 +17,7 @@ from warhammer40k_core.engine.stratagems import (
 )
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     REQUIRED_TRIGGER_CONTEXT_KEYS_KEY,
+    SELECTED_TO_ADVANCE_UNIT_IDS_CONTEXT_KEY,
     TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
     TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
@@ -50,6 +51,44 @@ def runtime_contribution() -> RuntimeContentContribution:
         ),
         stratagem_records=(
             blood_offering_record(),
+            StratagemCatalogRecord(
+                record_id=source.APOPLECTIC_FRENZY_SOURCE_ID,
+                definition=StratagemDefinition(
+                    stratagem_id=source.APOPLECTIC_FRENZY_STRATAGEM_ID,
+                    name="Apoplectic Frenzy",
+                    source_id=source.APOPLECTIC_FRENZY_SOURCE_ID,
+                    command_point_cost=source.APOPLECTIC_FRENZY_CP,
+                    category=StratagemCategory.STRATEGIC_PLOY,
+                    when_descriptor=source.APOPLECTIC_FRENZY_WHEN,
+                    target_descriptor=source.APOPLECTIC_FRENZY_TARGET,
+                    effect_descriptor=source.APOPLECTIC_FRENZY_EFFECT,
+                    restrictions_descriptor="Berzerker Warband Stratagem.",
+                    timing=StratagemTimingDescriptor(
+                        trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_ADVANCE,
+                        phase=BattlePhase.MOVEMENT,
+                    ),
+                    target_spec=StratagemTargetSpec(
+                        target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+                        target_policy_id=CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+                        required_keywords=("KHORNE BERZERKERS",),
+                    ),
+                    handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
+                    effect_payload=validate_json_value(
+                        {
+                            "rule_ir": source.apoplectic_frenzy_rule_ir().to_payload(),
+                            "requires_own_turn": True,
+                            REQUIRED_TRIGGER_CONTEXT_KEYS_KEY: [
+                                SELECTED_TO_ADVANCE_UNIT_IDS_CONTEXT_KEY,
+                            ],
+                            TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY: (
+                                SELECTED_TO_ADVANCE_UNIT_IDS_CONTEXT_KEY
+                            ),
+                        }
+                    ),
+                ),
+                availability_kind=StratagemAvailabilityKind.DETACHMENT,
+                detachment_id=source.BERZERKER_WARBAND_ID,
+            ),
             StratagemCatalogRecord(
                 record_id=source.HACK_AND_SLASH_SOURCE_ID,
                 definition=StratagemDefinition(

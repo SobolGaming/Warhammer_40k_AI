@@ -1521,6 +1521,7 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
         for record in index.all_records()
         if record.availability_kind is StratagemAvailabilityKind.DETACHMENT
     } == {
+        source.APOPLECTIC_FRENZY_STRATAGEM_ID,
         source.ASPIRE_TO_INFAMY_STRATAGEM_ID,
         source.BERZERKERS_WRATH_STRATAGEM_ID,
         source.BLOOD_OFFERING_STRATAGEM_ID,

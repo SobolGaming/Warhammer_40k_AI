@@ -840,6 +840,7 @@ def fortification_test_addition(
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
     from scripts.horrifying_beauty_test_admission import (
+        apoplectic_frenzy_admission,
         attached_strategic_reserves_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
@@ -1081,6 +1082,21 @@ def fortification_test_addition(
             live_manifest = hack_and_slash.manifest_sha256
             live_fingerprint = hack_and_slash.fingerprint
             raw += b"\0" + hack_and_slash.raw
+        frenzy = apoplectic_frenzy_admission(root)
+        if frenzy is not None:
+            if (
+                hack_and_slash is None
+                or successor_tests.keys() & frenzy.tests.keys() != frenzy.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in frenzy.test_preimages.items()
+                )
+            ):
+                raise SystemExit("Apoplectic Frenzy requires the exact Hack and Slash predecessor.")
+            successor_tests.update(frenzy.tests)
+            live_manifest = frenzy.manifest_sha256
+            live_fingerprint = frenzy.fingerprint
+            raw += b"\0" + frenzy.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

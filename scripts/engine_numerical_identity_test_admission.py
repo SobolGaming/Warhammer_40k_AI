@@ -625,6 +625,7 @@ def _retained_source(root: Path, name: str, digest: str, successors: SourceSucce
 def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
     """Verify a source while sharing the receipt chain for this lookup."""
     from scripts.horrifying_beauty_test_admission import (
+        apoplectic_frenzy_admission,
         attached_strategic_reserves_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
@@ -645,6 +646,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    frenzy = apoplectic_frenzy_admission(root)
+    if frenzy is not None and frenzy.sources.get(name) == digest:
+        return
     hack_and_slash = hack_and_slash_admission(root)
     if hack_and_slash is not None and hack_and_slash.sources.get(name) == digest:
         return

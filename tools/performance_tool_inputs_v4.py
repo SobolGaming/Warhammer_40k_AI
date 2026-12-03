@@ -180,6 +180,12 @@ FAVOURED_OF_KHORNE_REPORT_PATH = (
     "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json"
 )
 
+APOPLECTIC_FRENZY_BASE = "972b0903bc6d803b63a898b81e2f1ae9d22c92e2"
+APOPLECTIC_FRENZY_SPEC_PATH = "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json"
+APOPLECTIC_FRENZY_REPORT_PATH = (
+    "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json"
+)
+
 HACK_AND_SLASH_BASE = "0bf0fe88b14eb3fecc9168926977b4c8ddea81c7"
 HACK_AND_SLASH_SPEC_PATH = "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json"
 HACK_AND_SLASH_REPORT_PATH = (
@@ -187,6 +193,45 @@ HACK_AND_SLASH_REPORT_PATH = (
 )
 
 _SCOPES = (
+    ReviewedScope(
+        APOPLECTIC_FRENZY_BASE,
+        APOPLECTIC_FRENZY_SPEC_PATH,
+        "205282c297e5489c2ca3042c21cbb8bdb740cecde860b62e51de22abdf51909c",
+        "67956fffb0dd94832d85b26266a6cb037ea811c29dc126b9414121c59c10d3d1",
+        APOPLECTIC_FRENZY_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+                "src/warhammer40k_core/engine/phases/movement_start_candidates.py",
+                "src/warhammer40k_core/engine/stratagems_generic_metadata.py",
+                "src/warhammer40k_core/engine/timing_windows.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json",
+                "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_apoplectic_frenzy.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         HACK_AND_SLASH_BASE,
         HACK_AND_SLASH_SPEC_PATH,

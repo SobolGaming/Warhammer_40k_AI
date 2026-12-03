@@ -923,9 +923,17 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     helm = scopes.registered_scope(scopes.HELM_OF_BRAZEN_IRE_BASE)
     favoured = scopes.registered_scope(scopes.FAVOURED_OF_KHORNE_BASE)
     hack_and_slash = scopes.registered_scope(scopes.HACK_AND_SLASH_BASE)
+    frenzy = scopes.registered_scope(scopes.APOPLECTIC_FRENZY_BASE)
+    assert scopes.read_role_spec(ROOT, scope_base=frenzy.base)["base"] == frenzy.base
+    assert frenzy.harness == hack_and_slash.harness
+    assert frenzy.required == hack_and_slash.required
+    assert frenzy.derived == hack_and_slash.derived
+    assert not frenzy.new_treatment
+    assert provenance.registered_provenance_context(frenzy.spec_path) is not None
+    assert provenance.registered_provenance_context(frenzy.report_path) is not None
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": hack_and_slash.spec_path,
+        "role_specification": frenzy.spec_path,
     }
     assert (
         scopes.read_role_spec(ROOT, scope_base=hack_and_slash.base)["base"] == hack_and_slash.base
