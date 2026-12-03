@@ -26,6 +26,7 @@ from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 
 CHARGE_ROLL_TYPE = "charge_roll"
+CHARGE_ROLL_EXPRESSION = DiceExpression(quantity=2, sides=6)
 CHARGE_MOVE_PENDING_STATUS = "move_pending"
 CHARGE_NO_MOVE_POSSIBLE_STATUS = "no_move_possible"
 
@@ -251,10 +252,7 @@ class ChargeRollRequest:
     @property
     def spec(self) -> DiceRollSpec:
         return DiceRollSpec(
-            expression=DiceExpression(
-                quantity=2,
-                sides=6,
-            ),
+            expression=CHARGE_ROLL_EXPRESSION,
             reason=f"Charge distance for {self.unit_instance_id}",
             roll_type=CHARGE_ROLL_TYPE,
             actor_id=self.player_id,

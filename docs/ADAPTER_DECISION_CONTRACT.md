@@ -6562,6 +6562,12 @@ cost, using the same authority as submission and restore. Dice identity remains 
 and shared viewer-redaction owner cover the public choices and dice events;
 no adapter calculates or applies a reroll itself.
 
+Battle-lust uses the existing finite `select_dice_reroll` family for the
+current rules unit of the living Enhancement bearer. Compatible natural
+permissions share one choice. Declining leaves any eligible Command Re-roll
+window available. The Charge budget records the Battle-lust modifier after the
+dice settle when Unbridled Bloodlust is active for the owning army.
+
 Replay and persistence verification resume automatic engine progress between
 choices and at the recorded tail only while produced events exactly match a
 prefix of that history. A reaction that finishes without another legal Stratagem

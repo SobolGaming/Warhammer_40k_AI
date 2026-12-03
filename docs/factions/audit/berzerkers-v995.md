@@ -98,6 +98,18 @@ Direct retrieval of the archived v995 detachment pages remains unverified. Andrz
 | Warband · Apoplectic Frenzy | Owner-identified v995 six-card set and indexed directory. | In your Movement phase, spend 1 CP just after selecting a friendly Khorne Berzerkers unit to Advance. That unit can declare a Charge after Advancing until turn end. | The native decision opens before the Advance roll and targets the selected rules unit, including an attached formation. Declining spends no CP. The generic permission expires at turn end. The focused cases cover a legal Charge declaration and exact replay. |
 | Warband · Berzerker's Wrath | Owner-identified v995 card and September p. 7. | In the opponent's Shooting phase, immediately after an enemy unit has shot, pay 1 CP to replace one eligible Khorne Berzerkers unit's Surge distance roll with up to 8 inches. | The native Blood Surge grant owns the casualty, eligibility, nearest enemy, movement and per-phase limits. The paid choice precedes the roll and records its exact use and CP transaction. Declining preserves the ordinary D6+2 Surge. In the focused native roster slice, the staged Forgefiend attack opened the paid choice and the surviving Invocatus formation moved eight inches toward the closest enemy Rhino. The session rejected an 8.25-inch proposal, recorded one 1 CP use and zero Surge distance rolls, and restored and replayed the committed move exactly. |
 
+### Battle-lust in the development catalog
+
+Battle-lust costs 20 points and requires a World Eaters bearer. The living
+bearer's rules unit can reroll the whole Charge roll. If the owner activates
+Unbridled Bloodlust for the army, the enhancement adds 1 after any reroll.
+The Blessing and enhancement each contribute their own +1, and the Charge roll
+is capped at 12 inches. The native tests use a Slaughterbound with Exalted
+Eightbound, exercise both reroll choices, and cover a solo bearer and a
+destroyed bearer. The submitted roster remains 1,985 points.
+[40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband),
+[Core Rules](https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf)
+
 ### Native Icon of Khorne continuations
 
 Three focused Fights used the strict submitted roster and staged seven authenticated casualties in an opposing eight-model Goremongers unit. The partial casualties earned no Bloodshed points. Khârn, Invocatus and a regular Jakhal each dealt the final wound in an independent native attack. The casualty carried the correct rules-unit and physical-model IDs. Each attack awarded exactly one point for the surviving Icon in that formation. The Khârn and Jakhal replays each reproduced ten decisions. Invocatus reproduced nine and selected the required Bladed horn alongside his primary weapon. The replay SHA-256 values are db277c08b849586bdf7d1501bd6c1164c70e5527af2f37870889e87334dbd42a for Khârn, a748c1b16fd5c24f463028a47557bab90640b646489bf72df28bed1c59cd2c5a for Invocatus and 774a750285e826db73c21b3207b4de6227d00b5fcbbb4ad0651e216355228ca9 for the Jakhals. The next-roll spending is covered by the separate two-point fixture. [September faction pack, p. 8](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=8)

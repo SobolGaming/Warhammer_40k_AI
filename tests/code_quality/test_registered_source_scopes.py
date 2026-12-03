@@ -931,9 +931,17 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     assert not frenzy.new_treatment
     assert provenance.registered_provenance_context(frenzy.spec_path) is not None
     assert provenance.registered_provenance_context(frenzy.report_path) is not None
+    battle_lust = scopes.registered_scope(scopes.BATTLE_LUST_BASE)
+    assert scopes.read_role_spec(ROOT, scope_base=battle_lust.base)["base"] == battle_lust.base
+    assert battle_lust.harness == frenzy.harness
+    assert battle_lust.required == frenzy.required
+    assert battle_lust.derived == frenzy.derived
+    assert not battle_lust.new_treatment
+    assert provenance.registered_provenance_context(battle_lust.spec_path) is not None
+    assert provenance.registered_provenance_context(battle_lust.report_path) is not None
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": frenzy.spec_path,
+        "role_specification": battle_lust.spec_path,
     }
     assert (
         scopes.read_role_spec(ROOT, scope_base=hack_and_slash.base)["base"] == hack_and_slash.base

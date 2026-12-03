@@ -1,0 +1,58 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "4ec73648197f60ec3dadbe568b08803e44ba345ad76267edb48292bf55ac9cff",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 67359367168,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f338fbb1c6040bc0d62287829b60a1f0701b855d7b2b47c1e6df8ccd57b00a09",
+    "samples": {
+      "complete-fight-phase": [
+        20.192414037999697,
+        20.083777931999066,
+        20.20530848999988
+      ]
+    },
+    "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6"
+  },
+  "base_revision": "efc155e6ace084cccf482f1fa9682868dc708187",
+  "budget_profile": "current-change-relative-v1",
+  "family": "fight",
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "4ec73648197f60ec3dadbe568b08803e44ba345ad76267edb48292bf55ac9cff",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 67359367168,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
+    "samples": {
+      "complete-fight-phase": [
+        20.10196175999954,
+        20.105762354000035,
+        20.22040265400028
+      ]
+    },
+    "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6"
+  },
+  "head_input_digest": "4666d46aa27e33f03724433485fbf433522b8d932dbb8ad4910d8242cf7f1186",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
+  "historical_failures": [],
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "order72-engaging-full-fight-restore-replay-v1"
+}

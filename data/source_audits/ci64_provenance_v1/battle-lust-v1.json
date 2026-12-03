@@ -1,0 +1,73 @@
+{
+  "base": "efc155e6ace084cccf482f1fa9682868dc708187",
+  "base_manifest": {
+    "fingerprint": "f338fbb1c6040bc0d62287829b60a1f0701b855d7b2b47c1e6df8ccd57b00a09",
+    "sha256": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9"
+  },
+  "manifest": {
+    "fingerprint": "74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
+    "sha256": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a"
+  },
+  "schema": "finite-battle-lust-v1",
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after": "62243fa10ebea1af1a8f8ed7759b2e0aa0a217f9c44ee06eb78395d484105708",
+      "before": "6438c62ebe641797409e69c97960e1bb6d37dbca4cb24c80f4404bd34bca9475"
+    }
+  },
+  "sources": {
+    "warhammer40k_core/engine/catalog_charge_roll_modifiers.py": {
+      "byte_length": 15309,
+      "path": "warhammer40k_core/engine/catalog_charge_roll_modifiers.py",
+      "sha256": "aff8374b089e8e8be15204d6f8822d55f80dfded9493e8d557a4e01c46c8e42e"
+    },
+    "warhammer40k_core/engine/catalog_conditional_leader_queries.py": {
+      "byte_length": 16225,
+      "path": "warhammer40k_core/engine/catalog_conditional_leader_queries.py",
+      "sha256": "0a156be0698ff4e0c4fa05794782bf199ede8ca59440dacda299b0bb8ba87dea"
+    },
+    "warhammer40k_core/engine/catalog_rule_consumption.py": {
+      "byte_length": 265071,
+      "path": "warhammer40k_core/engine/catalog_rule_consumption.py",
+      "sha256": "4470c0facbddfc5e7f6cca3b390a2a8a02d52017e33f5dc25cf70c42859a37bb"
+    },
+    "warhammer40k_core/engine/charge_declaration.py": {
+      "byte_length": 21943,
+      "path": "warhammer40k_core/engine/charge_declaration.py",
+      "sha256": "982abdbc9c2fbe425561fab0ed3580b4f33c583bd42b82e08f029294b85b40ad"
+    },
+    "warhammer40k_core/engine/charge_roll_permissions.py": {
+      "byte_length": 3952,
+      "path": "warhammer40k_core/engine/charge_roll_permissions.py",
+      "sha256": "8420e4f729febd14384a664e5e47f804eb44b5dc09e73c51f58b64f2ca860b59"
+    },
+    "warhammer40k_core/engine/enhancement_bearers.py": {
+      "byte_length": 4670,
+      "path": "warhammer40k_core/engine/enhancement_bearers.py",
+      "sha256": "66e1fa7fba929393baea11f29bb13d333f3485eee77742d30ad2c149a28575ac"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
+      "byte_length": 1469,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
+      "sha256": "9c91e779b6c33d1557c6bb8c54a909c73c88abcc2d15a6ab04604669bc928a0f"
+    },
+    "warhammer40k_core/engine/source_backed_rerolls.py": {
+      "byte_length": 16737,
+      "path": "warhammer40k_core/engine/source_backed_rerolls.py",
+      "sha256": "f6cd7535afc2c4630f0aa1aaee74efa115e2ec147df498c6893b69a431042a8d"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
+      "byte_length": 2456,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
+      "sha256": "7a8f8d1fbe38090af2bf3f7f0455e77242ff466af0ddb496ac9d545524a8c83c"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_battle_lust.py": {
+      "blob_sha1": "333bb4359f40ca9e1e067e6de020f4a1b85139d2",
+      "bytes": 19784,
+      "mode": "100644",
+      "sha256": "578dfe3fccc7bc522cbced970888537d3bd4d75421c571fad854734d91db2d82"
+    }
+  }
+}

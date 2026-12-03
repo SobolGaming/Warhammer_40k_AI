@@ -1,613 +1,712 @@
 {
-  "base": "972b0903bc6d803b63a898b81e2f1ae9d22c92e2",
+  "base": "efc155e6ace084cccf482f1fa9682868dc708187",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "e9a1776a8317da2b2f122f11f194f17f66d40721b9623f1d36ddfae3a66d99b5",
-      "before_sha256": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f",
+      "after_sha256": "4ab9a91eda8b133e0f27de60599459b3ec3e873b94b391d47538774c1fdfd54a",
+      "before_sha256": "e9a1776a8317da2b2f122f11f194f17f66d40721b9623f1d36ddfae3a66d99b5",
       "owners": {
         "@document": {
-          "after": "e9a1776a8317da2b2f122f11f194f17f66d40721b9623f1d36ddfae3a66d99b5",
-          "before": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f"
+          "after": "4ab9a91eda8b133e0f27de60599459b3ec3e873b94b391d47538774c1fdfd54a",
+          "before": "e9a1776a8317da2b2f122f11f194f17f66d40721b9623f1d36ddfae3a66d99b5"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "0c13e663daafc984a0e8e294a75789fc9d084aff12e2ec7935d42e0ac8e43fa0",
-      "before_sha256": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296",
+      "after_sha256": "edb7a412577008b3c9fb3d4cfa8edf43a416472b9813fbbfcc23fca964aa1219",
+      "before_sha256": "0c13e663daafc984a0e8e294a75789fc9d084aff12e2ec7935d42e0ac8e43fa0",
       "owners": {
         "@document": {
-          "after": "0c13e663daafc984a0e8e294a75789fc9d084aff12e2ec7935d42e0ac8e43fa0",
-          "before": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296"
+          "after": "edb7a412577008b3c9fb3d4cfa8edf43a416472b9813fbbfcc23fca964aa1219",
+          "before": "0c13e663daafc984a0e8e294a75789fc9d084aff12e2ec7935d42e0ac8e43fa0"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "2dc3c17b20b0df6313b93b82395b0a4d5c49ad6ea73b4dfb5c3d6964b0122f58",
-      "before_sha256": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6",
+      "after_sha256": "dd76146bcaaf47515925877b1c9e1ebe5d49f977c1d923d517f9122e4daa0c34",
+      "before_sha256": "2dc3c17b20b0df6313b93b82395b0a4d5c49ad6ea73b4dfb5c3d6964b0122f58",
       "owners": {
         "@document": {
-          "after": "2dc3c17b20b0df6313b93b82395b0a4d5c49ad6ea73b4dfb5c3d6964b0122f58",
-          "before": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6"
+          "after": "dd76146bcaaf47515925877b1c9e1ebe5d49f977c1d923d517f9122e4daa0c34",
+          "before": "2dc3c17b20b0df6313b93b82395b0a4d5c49ad6ea73b4dfb5c3d6964b0122f58"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "5e9f4cc5e936899ffb7649939fc10a47c3396f26f750952c31b98d3ba306ad77",
-      "before_sha256": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314",
+      "after_sha256": "9c34d545e20fa9a5d31789e649b5f405bf27ac82d8794717bb16b6110a88cb7c",
+      "before_sha256": "5e9f4cc5e936899ffb7649939fc10a47c3396f26f750952c31b98d3ba306ad77",
       "owners": {
         "@document": {
-          "after": "5e9f4cc5e936899ffb7649939fc10a47c3396f26f750952c31b98d3ba306ad77",
-          "before": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314"
+          "after": "9c34d545e20fa9a5d31789e649b5f405bf27ac82d8794717bb16b6110a88cb7c",
+          "before": "5e9f4cc5e936899ffb7649939fc10a47c3396f26f750952c31b98d3ba306ad77"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "88a35059838c9db730a3304ea7c65dcd8d9bdda0a446ecc219ced1d042a268c4",
-      "before_sha256": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0",
+      "after_sha256": "2bf506d1c2e25d7bcbfbf63d3ef8199965bf0b4e68cf22297b816943314e196c",
+      "before_sha256": "88a35059838c9db730a3304ea7c65dcd8d9bdda0a446ecc219ced1d042a268c4",
       "owners": {
         "@document": {
-          "after": "88a35059838c9db730a3304ea7c65dcd8d9bdda0a446ecc219ced1d042a268c4",
-          "before": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0"
+          "after": "2bf506d1c2e25d7bcbfbf63d3ef8199965bf0b4e68cf22297b816943314e196c",
+          "before": "88a35059838c9db730a3304ea7c65dcd8d9bdda0a446ecc219ced1d042a268c4"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "1984a9b78f73e753394bfb6ce738642075149d584fe1f4391194418e9fba0f62",
-      "before_sha256": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c",
+      "after_sha256": "e24c8523dcf6a55034e419529696672bea48301bbe631cedbf3db53e3c252d6d",
+      "before_sha256": "1984a9b78f73e753394bfb6ce738642075149d584fe1f4391194418e9fba0f62",
       "owners": {
         "@document": {
-          "after": "1984a9b78f73e753394bfb6ce738642075149d584fe1f4391194418e9fba0f62",
-          "before": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c"
+          "after": "e24c8523dcf6a55034e419529696672bea48301bbe631cedbf3db53e3c252d6d",
+          "before": "1984a9b78f73e753394bfb6ce738642075149d584fe1f4391194418e9fba0f62"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "6203419a40c7a6b33cde0eeb97341306e0e4bcc3d6c54d8e4cf04032281b56a1",
-      "before_sha256": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636",
+      "after_sha256": "6434628ceb9cb8b36a8d44d7228670ba2b2d8d0f71f4a9b3198add6a850c7d8e",
+      "before_sha256": "6203419a40c7a6b33cde0eeb97341306e0e4bcc3d6c54d8e4cf04032281b56a1",
       "owners": {
         "@document": {
-          "after": "6203419a40c7a6b33cde0eeb97341306e0e4bcc3d6c54d8e4cf04032281b56a1",
-          "before": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636"
+          "after": "6434628ceb9cb8b36a8d44d7228670ba2b2d8d0f71f4a9b3198add6a850c7d8e",
+          "before": "6203419a40c7a6b33cde0eeb97341306e0e4bcc3d6c54d8e4cf04032281b56a1"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "2ca9985605d940bbfed92d319b31a8b36139a184b08b179edac107e7e4db2174",
-      "before_sha256": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be",
+      "after_sha256": "4ecb400f2115c425d73a447c91213be0e449c186f8128f39b0b83b9646e4a264",
+      "before_sha256": "2ca9985605d940bbfed92d319b31a8b36139a184b08b179edac107e7e4db2174",
       "owners": {
         "@document": {
-          "after": "2ca9985605d940bbfed92d319b31a8b36139a184b08b179edac107e7e4db2174",
-          "before": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be"
+          "after": "4ecb400f2115c425d73a447c91213be0e449c186f8128f39b0b83b9646e4a264",
+          "before": "2ca9985605d940bbfed92d319b31a8b36139a184b08b179edac107e7e4db2174"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "38ebc147c0db7ac65350684c27299fc68dfae57418e5a0582d381dc0ecf0d0d8",
-      "before_sha256": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539",
+      "after_sha256": "78e33ebe942993002f298e6c806c2ce5fb1ab5fabcb97ba9f4e268229bfbe491",
+      "before_sha256": "38ebc147c0db7ac65350684c27299fc68dfae57418e5a0582d381dc0ecf0d0d8",
       "owners": {
         "@document": {
-          "after": "38ebc147c0db7ac65350684c27299fc68dfae57418e5a0582d381dc0ecf0d0d8",
-          "before": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539"
+          "after": "78e33ebe942993002f298e6c806c2ce5fb1ab5fabcb97ba9f4e268229bfbe491",
+          "before": "38ebc147c0db7ac65350684c27299fc68dfae57418e5a0582d381dc0ecf0d0d8"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "079ac85ed2ce2a403f9e31be0ffc028db6f774718dbfdee214cca1f6431dcddb",
-      "before_sha256": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795",
+      "after_sha256": "dd787c8ccb1456a9727b49d28faab1b9b267ed6b38aa88c781e7c304fb40a57f",
+      "before_sha256": "079ac85ed2ce2a403f9e31be0ffc028db6f774718dbfdee214cca1f6431dcddb",
       "owners": {
         "@document": {
-          "after": "079ac85ed2ce2a403f9e31be0ffc028db6f774718dbfdee214cca1f6431dcddb",
-          "before": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795"
+          "after": "dd787c8ccb1456a9727b49d28faab1b9b267ed6b38aa88c781e7c304fb40a57f",
+          "before": "079ac85ed2ce2a403f9e31be0ffc028db6f774718dbfdee214cca1f6431dcddb"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "834526e662296bec39d6569f19b65e0686cf6389b65525af4b77423371c3f46e",
-      "before_sha256": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24",
+      "after_sha256": "3fa47b8eb60492f0026b8aa3c19137e948ea6ff19131a46657d4b65b2493f041",
+      "before_sha256": "834526e662296bec39d6569f19b65e0686cf6389b65525af4b77423371c3f46e",
       "owners": {
         "@document": {
-          "after": "834526e662296bec39d6569f19b65e0686cf6389b65525af4b77423371c3f46e",
-          "before": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24"
+          "after": "3fa47b8eb60492f0026b8aa3c19137e948ea6ff19131a46657d4b65b2493f041",
+          "before": "834526e662296bec39d6569f19b65e0686cf6389b65525af4b77423371c3f46e"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "d00f1df73e726f3b288095bfbdb20b24c2dc4839afc9cc7f59eec92028abcc7e",
-      "before_sha256": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3",
+      "after_sha256": "746c23d58037887030809fb7a8886de975da29a1dce5fcda7c4dc01ac47de1af",
+      "before_sha256": "d00f1df73e726f3b288095bfbdb20b24c2dc4839afc9cc7f59eec92028abcc7e",
       "owners": {
         "@document": {
-          "after": "d00f1df73e726f3b288095bfbdb20b24c2dc4839afc9cc7f59eec92028abcc7e",
-          "before": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3"
+          "after": "746c23d58037887030809fb7a8886de975da29a1dce5fcda7c4dc01ac47de1af",
+          "before": "d00f1df73e726f3b288095bfbdb20b24c2dc4839afc9cc7f59eec92028abcc7e"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "abd19023a000052a38e4bbb06deb13993463b175441841f733668b7205409874",
-      "before_sha256": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405",
+      "after_sha256": "9ff3841a52d7416edade2d5af85785b22d38254bca663bde9c5af42959d38163",
+      "before_sha256": "abd19023a000052a38e4bbb06deb13993463b175441841f733668b7205409874",
       "owners": {
         "@document": {
-          "after": "abd19023a000052a38e4bbb06deb13993463b175441841f733668b7205409874",
-          "before": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405"
+          "after": "9ff3841a52d7416edade2d5af85785b22d38254bca663bde9c5af42959d38163",
+          "before": "abd19023a000052a38e4bbb06deb13993463b175441841f733668b7205409874"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "bc68666f242660fab823e06cf11125ae7f6da196b1cb17ac5caf13d135794f55",
-      "before_sha256": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26",
+      "after_sha256": "206dafd376c0d3986e53591c3daa463657dab6d8e9c36985d07dcddbe24cce79",
+      "before_sha256": "bc68666f242660fab823e06cf11125ae7f6da196b1cb17ac5caf13d135794f55",
       "owners": {
         "@document": {
-          "after": "bc68666f242660fab823e06cf11125ae7f6da196b1cb17ac5caf13d135794f55",
-          "before": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26"
+          "after": "206dafd376c0d3986e53591c3daa463657dab6d8e9c36985d07dcddbe24cce79",
+          "before": "bc68666f242660fab823e06cf11125ae7f6da196b1cb17ac5caf13d135794f55"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "79dc364179051452073c8b597ce23564a59ba80df46ca38781c12bb69fd3d92e",
-      "before_sha256": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8",
+      "after_sha256": "aef2e6fe671c59592b54f72067ac7e4f7d788edd4dea12cac7d9f9b1b664acd7",
+      "before_sha256": "79dc364179051452073c8b597ce23564a59ba80df46ca38781c12bb69fd3d92e",
       "owners": {
         "@document": {
-          "after": "79dc364179051452073c8b597ce23564a59ba80df46ca38781c12bb69fd3d92e",
-          "before": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8"
+          "after": "aef2e6fe671c59592b54f72067ac7e4f7d788edd4dea12cac7d9f9b1b664acd7",
+          "before": "79dc364179051452073c8b597ce23564a59ba80df46ca38781c12bb69fd3d92e"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "bdcb00f786c696d9c85b6823166f2cf8da39d069ca84a1c0de1790c25a9a65dd",
-      "before_sha256": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf",
+      "after_sha256": "ec9a349f783bcceb6d7652af955475347d15cb1511c7043fb974ba2b98f8b247",
+      "before_sha256": "bdcb00f786c696d9c85b6823166f2cf8da39d069ca84a1c0de1790c25a9a65dd",
       "owners": {
         "@document": {
-          "after": "bdcb00f786c696d9c85b6823166f2cf8da39d069ca84a1c0de1790c25a9a65dd",
-          "before": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf"
+          "after": "ec9a349f783bcceb6d7652af955475347d15cb1511c7043fb974ba2b98f8b247",
+          "before": "bdcb00f786c696d9c85b6823166f2cf8da39d069ca84a1c0de1790c25a9a65dd"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "7f554b11743e17e9d74ebe4fcc667edef7f8f2cf515ee2d78ce57e91287635b4",
-      "before_sha256": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196",
+      "after_sha256": "e86ef5a2d0f7e8fbe22a13c2cf6b092056ea3883a0a5b1e7432a0caddd89ee98",
+      "before_sha256": "7f554b11743e17e9d74ebe4fcc667edef7f8f2cf515ee2d78ce57e91287635b4",
       "owners": {
         "@document": {
-          "after": "7f554b11743e17e9d74ebe4fcc667edef7f8f2cf515ee2d78ce57e91287635b4",
-          "before": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196"
+          "after": "e86ef5a2d0f7e8fbe22a13c2cf6b092056ea3883a0a5b1e7432a0caddd89ee98",
+          "before": "7f554b11743e17e9d74ebe4fcc667edef7f8f2cf515ee2d78ce57e91287635b4"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "fdd61e697373da3d96332028f447fb9fec0823f3b2a584462b6cbc4b7214c761",
-      "before_sha256": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586",
+      "after_sha256": "b3de01215044d316e268070d21eccc8d669b1d2a5c91da6408ff6e1f8ec1ebb6",
+      "before_sha256": "fdd61e697373da3d96332028f447fb9fec0823f3b2a584462b6cbc4b7214c761",
       "owners": {
         "@document": {
-          "after": "fdd61e697373da3d96332028f447fb9fec0823f3b2a584462b6cbc4b7214c761",
-          "before": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586"
+          "after": "b3de01215044d316e268070d21eccc8d669b1d2a5c91da6408ff6e1f8ec1ebb6",
+          "before": "fdd61e697373da3d96332028f447fb9fec0823f3b2a584462b6cbc4b7214c761"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "44eed00c359dde7e2d313c30a08eab7f1085af75c3cb138576746d842fd14371",
-      "before_sha256": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894",
+      "after_sha256": "1ad0194c69497d5e04e0142c989e542bb8670ddf878ef3141b443094a571d4f8",
+      "before_sha256": "44eed00c359dde7e2d313c30a08eab7f1085af75c3cb138576746d842fd14371",
       "owners": {
         "@document": {
-          "after": "44eed00c359dde7e2d313c30a08eab7f1085af75c3cb138576746d842fd14371",
-          "before": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894"
+          "after": "1ad0194c69497d5e04e0142c989e542bb8670ddf878ef3141b443094a571d4f8",
+          "before": "44eed00c359dde7e2d313c30a08eab7f1085af75c3cb138576746d842fd14371"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "c4ccd4677997bea51cd31fb6aded16939ef3120008b66dd16bb137a94e4036e6",
-      "before_sha256": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341",
+      "after_sha256": "41210de8578f197bf87df75e799002247a23bf06e3e56367ef6a8898ed4cc960",
+      "before_sha256": "c4ccd4677997bea51cd31fb6aded16939ef3120008b66dd16bb137a94e4036e6",
       "owners": {
         "@document": {
-          "after": "c4ccd4677997bea51cd31fb6aded16939ef3120008b66dd16bb137a94e4036e6",
-          "before": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341"
+          "after": "41210de8578f197bf87df75e799002247a23bf06e3e56367ef6a8898ed4cc960",
+          "before": "c4ccd4677997bea51cd31fb6aded16939ef3120008b66dd16bb137a94e4036e6"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "eb5c5fd72ba531df909104553e69a6f431eef08299f0c7efa4899e1c5e1a2d3c",
-      "before_sha256": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3",
+      "after_sha256": "949ed4640d06ef9827482593379e3df53af4eef005bcad01af2a35722ffa0f22",
+      "before_sha256": "eb5c5fd72ba531df909104553e69a6f431eef08299f0c7efa4899e1c5e1a2d3c",
       "owners": {
         "@document": {
-          "after": "eb5c5fd72ba531df909104553e69a6f431eef08299f0c7efa4899e1c5e1a2d3c",
-          "before": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3"
+          "after": "949ed4640d06ef9827482593379e3df53af4eef005bcad01af2a35722ffa0f22",
+          "before": "eb5c5fd72ba531df909104553e69a6f431eef08299f0c7efa4899e1c5e1a2d3c"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json": {
-      "after_sha256": "34e7e73a6769c3d96a298388db62bac4c00881a9121a9337ee0260ac0fd00b6a",
+    "data/source_audits/ci64_provenance_v1/battle-lust-v1.json": {
+      "after_sha256": "9390478782f30034763257d37b95c49c61521810ffc345981028b65da54e4d7d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "34e7e73a6769c3d96a298388db62bac4c00881a9121a9337ee0260ac0fd00b6a",
+          "after": "9390478782f30034763257d37b95c49c61521810ffc345981028b65da54e4d7d",
           "before": null
         }
       }
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "7a7ca9d35f8bbb8dd27686024be1818ef16f401894fbc4fee14a7507198004e8",
-      "before_sha256": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2",
+      "after_sha256": "a568a9c384cc1589036f2b09118ff454debcb70abafe308e82acc3cfafd742e0",
+      "before_sha256": "7a7ca9d35f8bbb8dd27686024be1818ef16f401894fbc4fee14a7507198004e8",
       "owners": {
         "@document": {
-          "after": "7a7ca9d35f8bbb8dd27686024be1818ef16f401894fbc4fee14a7507198004e8",
-          "before": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2"
+          "after": "a568a9c384cc1589036f2b09118ff454debcb70abafe308e82acc3cfafd742e0",
+          "before": "7a7ca9d35f8bbb8dd27686024be1818ef16f401894fbc4fee14a7507198004e8"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "47ef511c70ee5dceab5c012e3f4b6006ba92a0a0512fdca2cdf372516f7b1275",
-      "before_sha256": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
+      "after_sha256": "120eee39343926fd6e7d232e183cdc0905f2656cfe37074137694e3df76bd94b",
+      "before_sha256": "47ef511c70ee5dceab5c012e3f4b6006ba92a0a0512fdca2cdf372516f7b1275",
       "owners": {
         "@document": {
-          "after": "47ef511c70ee5dceab5c012e3f4b6006ba92a0a0512fdca2cdf372516f7b1275",
-          "before": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964"
+          "after": "120eee39343926fd6e7d232e183cdc0905f2656cfe37074137694e3df76bd94b",
+          "before": "47ef511c70ee5dceab5c012e3f4b6006ba92a0a0512fdca2cdf372516f7b1275"
         }
       }
     },
     "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "616615eb1adff8c46ca302a08bfbb1fbeab7ff369735e2ddea74b6fca2ce177f",
-      "before_sha256": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8",
+      "after_sha256": "4ff800f3e949e4763a7c9d574fabff24aac6ff52f0205c7155744f6ab2270892",
+      "before_sha256": "616615eb1adff8c46ca302a08bfbb1fbeab7ff369735e2ddea74b6fca2ce177f",
       "owners": {
         "@document": {
-          "after": "616615eb1adff8c46ca302a08bfbb1fbeab7ff369735e2ddea74b6fca2ce177f",
-          "before": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8"
+          "after": "4ff800f3e949e4763a7c9d574fabff24aac6ff52f0205c7155744f6ab2270892",
+          "before": "616615eb1adff8c46ca302a08bfbb1fbeab7ff369735e2ddea74b6fca2ce177f"
         }
       }
     },
     "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "4d6d3260a31545dfb9dba6d781cb6ccc89de9bcf848f42cc0eeba0a77e69f217",
-      "before_sha256": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2",
+      "after_sha256": "24974ec65fabc7a6ccbebe4df60e186b784ae2e3709ee6cba6d4177df69b8089",
+      "before_sha256": "4d6d3260a31545dfb9dba6d781cb6ccc89de9bcf848f42cc0eeba0a77e69f217",
       "owners": {
         "@document": {
-          "after": "4d6d3260a31545dfb9dba6d781cb6ccc89de9bcf848f42cc0eeba0a77e69f217",
-          "before": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2"
+          "after": "24974ec65fabc7a6ccbebe4df60e186b784ae2e3709ee6cba6d4177df69b8089",
+          "before": "4d6d3260a31545dfb9dba6d781cb6ccc89de9bcf848f42cc0eeba0a77e69f217"
         }
       }
     },
     "docs/factions/world-eaters.md": {
-      "after_sha256": "523616a25188a363aa5d6eda3b64b185e8426d3fb77a0fffb365a2afb4c8ec8f",
-      "before_sha256": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193",
+      "after_sha256": "4f4cf44f94e5047a7bf94a9812ba050625fe46505bd500db95d6192d048ded49",
+      "before_sha256": "523616a25188a363aa5d6eda3b64b185e8426d3fb77a0fffb365a2afb4c8ec8f",
       "owners": {
         "@document": {
-          "after": "523616a25188a363aa5d6eda3b64b185e8426d3fb77a0fffb365a2afb4c8ec8f",
-          "before": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193"
+          "after": "4f4cf44f94e5047a7bf94a9812ba050625fe46505bd500db95d6192d048ded49",
+          "before": "523616a25188a363aa5d6eda3b64b185e8426d3fb77a0fffb365a2afb4c8ec8f"
         }
       }
     },
-    "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json": {
-      "after_sha256": "c33a1854de41fe2c84b63e1d23b51d2075f3b6e9f2e2a2b4acb69d3b4b57962c",
+    "docs/performance/current/battle-lust-external-contract-source-reuse.json": {
+      "after_sha256": "90172460769c0c1d13dc965db83228dcc9794473500ede3b71cfceee0a8751d8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c33a1854de41fe2c84b63e1d23b51d2075f3b6e9f2e2a2b4acb69d3b4b57962c",
+          "after": "90172460769c0c1d13dc965db83228dcc9794473500ede3b71cfceee0a8751d8",
           "before": null
         }
       }
     },
-    "docs/performance/current/apoplectic-frenzy-fight.json": {
-      "after_sha256": "86b175ac969c300e403ee2dfb5aa347a31bbc702d2a1244ce6c4bb06c414cf23",
+    "docs/performance/current/battle-lust-fight.json": {
+      "after_sha256": "f00a81deb9a6869413952b624122bb8eb821247eed94dd87371e584c785129fc",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "86b175ac969c300e403ee2dfb5aa347a31bbc702d2a1244ce6c4bb06c414cf23",
+          "after": "f00a81deb9a6869413952b624122bb8eb821247eed94dd87371e584c785129fc",
           "before": null
         }
       }
     },
-    "docs/performance/current/apoplectic-frenzy-objective-control.json": {
-      "after_sha256": "a7136c3fab90d0c31ae6bcfaa1896c431e7aba2c539a6accf149efb7b28fccec",
+    "docs/performance/current/battle-lust-movement.json": {
+      "after_sha256": "2b97ecd9cf5e7fbc774cd8d1f14f2fc5fbf99c35d5a8e8f55e343228f2bd14eb",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a7136c3fab90d0c31ae6bcfaa1896c431e7aba2c539a6accf149efb7b28fccec",
+          "after": "2b97ecd9cf5e7fbc774cd8d1f14f2fc5fbf99c35d5a8e8f55e343228f2bd14eb",
           "before": null
         }
       }
     },
-    "docs/performance/current/apoplectic-frenzy-reconstruction.json": {
-      "after_sha256": "1cc3eced3b7c00d23bb7464b9f8ca7391f984f61c73c2c150b4a376f4b96fe50",
+    "docs/performance/current/battle-lust-native-charge-rerolls.json": {
+      "after_sha256": "20cd06d04c78145cb26a56d4d690361ccd1e32db0305f4ffd1d20414ffeba746",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "1cc3eced3b7c00d23bb7464b9f8ca7391f984f61c73c2c150b4a376f4b96fe50",
+          "after": "20cd06d04c78145cb26a56d4d690361ccd1e32db0305f4ffd1d20414ffeba746",
           "before": null
         }
       }
     },
-    "docs/performance/current/apoplectic-frenzy-visibility.json": {
-      "after_sha256": "7e0ac1fc2bda9aa95fa7556fb913e7bc73c96b5a7eb5dd220c7214a7f545b817",
+    "docs/performance/policy-v3/battle-lust-input-roles-v4.json": {
+      "after_sha256": "d94a7d945ec1f84ce6af0f1778c9247e23a9934f70fd81b6d71f2a990ec8582a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7e0ac1fc2bda9aa95fa7556fb913e7bc73c96b5a7eb5dd220c7214a7f545b817",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json": {
-      "after_sha256": "205282c297e5489c2ca3042c21cbb8bdb740cecde860b62e51de22abdf51909c",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "205282c297e5489c2ca3042c21cbb8bdb740cecde860b62e51de22abdf51909c",
+          "after": "d94a7d945ec1f84ce6af0f1778c9247e23a9934f70fd81b6d71f2a990ec8582a",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "520b5862516b4684719aef57d63ca1ba88aa7c816b95b3d58e808767b65dfb13",
-      "before_sha256": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25",
+      "after_sha256": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b",
+      "before_sha256": "520b5862516b4684719aef57d63ca1ba88aa7c816b95b3d58e808767b65dfb13",
       "owners": {
         "@document": {
-          "after": "520b5862516b4684719aef57d63ca1ba88aa7c816b95b3d58e808767b65dfb13",
-          "before": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25"
+          "after": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b",
+          "before": "520b5862516b4684719aef57d63ca1ba88aa7c816b95b3d58e808767b65dfb13"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "5314c9f1f5d62d93cb00b7ae274a976590a8774693f4b24844131a181e09ccc7",
-      "before_sha256": "da1fd5b3eb36f25e19e241160d9b3c88758fe16c58f566d45aa71e36cb3aace5",
+      "after_sha256": "bf09c6afbffa0c5e5372133996b6856a6d774d7d0ede5123e3f2502883a97cb7",
+      "before_sha256": "5314c9f1f5d62d93cb00b7ae274a976590a8774693f4b24844131a181e09ccc7",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "ae2163ae817195bfe52c76ec152558c7e327a135f1c72f3f6aa8f44fda63272c",
-          "before": "c4673b67dc6c634148c1889a183f52461bc34542bbda4ed7cf1a3b41c7e7ae21"
+          "after": "7d00e4cb486533c7a5f24685fe5d7b0913ca502ea915e44816d310e354d928a8",
+          "before": "ae2163ae817195bfe52c76ec152558c7e327a135f1c72f3f6aa8f44fda63272c"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "244020e3a12c4590cade2ca9a0ea51971d6a82397d8c3beb44780537913b3a76",
-      "before_sha256": "6b835d57b837d52eaf32ef397d8abfa49eb5d078bdc48c56bee1c1b16207a6d7",
+      "after_sha256": "715ec17969bb421594b42e180192e8acb743fbcf46eb748f3fba3fed6bf14904",
+      "before_sha256": "244020e3a12c4590cade2ca9a0ea51971d6a82397d8c3beb44780537913b3a76",
       "owners": {
         "fortification_test_addition": {
-          "after": "89c4e01755f27103ed72657e848ca187859c0cae948aacaa769b8996fda2631d",
-          "before": "43657a7e7dd9292c38f272e139834c5713e5394033c1147692bb0c2a44280c0f"
+          "after": "e6f95d23d8b19a9f42c838aca186510d453d261db771cc932a6f571ad4e83eb2",
+          "before": "89c4e01755f27103ed72657e848ca187859c0cae948aacaa769b8996fda2631d"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "4c9ab57fc5a92dba2a3bd6881b9b236d170c153eb8e09b20a427ba53ba17d81f",
-      "before_sha256": "9c7d18af229762c0509381edefed272e38e495d613c5e01cdd2768a550c8598c",
+      "after_sha256": "0b5b58cad3b9381d90688cce0f0cc056cd5427c6ad6296666f630e23e6376d15",
+      "before_sha256": "4c9ab57fc5a92dba2a3bd6881b9b236d170c153eb8e09b20a427ba53ba17d81f",
       "owners": {
         "@module": {
-          "after": "99125c5a7a87775f7ee2d13157d8bdac0a2561b5da1c0efbe46af4b52f12fb7d",
-          "before": "0fc972661bdb47a14216aa177ade51d54ccbe2621b879be3637547798bd83d0e"
+          "after": "bf7c866e072022c35e83d82996abf547346a503bc6a98a253d589219cb689161",
+          "before": "99125c5a7a87775f7ee2d13157d8bdac0a2561b5da1c0efbe46af4b52f12fb7d"
         },
         "_load_admission": {
-          "after": "229b4536a4966c0f709ff32aca85c597c63f9d36bf4225405cbaaa7e0a38caa4",
-          "before": "5526b7a765dcdf564382f6c61d6e5ad775a72bc0a4c0361d2f847e5b7cc7cf23"
+          "after": "90ea22e353b51f6d389384e231287fc578faa518ef459b8bca8dafa96c3c18d0",
+          "before": "229b4536a4966c0f709ff32aca85c597c63f9d36bf4225405cbaaa7e0a38caa4"
         },
         "_validate_apoplectic_frenzy_admission": {
-          "after": "fdbcd7751332da99274a4f3729af96ac95b3c6eca484cb9fe16a64b0c84eb19a",
+          "after": "71ec7b3ba1ccafd0e82e83216054d928bc9e513d71399a3664911ae2a0b3a8b7",
+          "before": "fdbcd7751332da99274a4f3729af96ac95b3c6eca484cb9fe16a64b0c84eb19a"
+        },
+        "_validate_battle_lust_admission": {
+          "after": "ab2586761b18c7e467d2e6c987772fccf5b321b90c080ba532f7e9eba60609cf",
           "before": null
         },
-        "_validate_hack_and_slash_admission": {
-          "after": "b5bbdba30f2ca6a996ee0091466c4c9794f341c3e6b4bad352394d34345e9206",
-          "before": "69806cec77d45157896ae457c4f0631398f906eb28878babc704294ceb357314"
+        "battle_lust_admission": {
+          "after": "71d866bb4698a092930e9d8cd4895ed6a72ecf8cd8d94a58760c7415b3bbcbe0",
+          "before": null
+        }
+      }
+    },
+    "scripts/measure_native_charge_rerolls.py": {
+      "after_sha256": "d6c84f7b247b0a9efd64e6e18ca9c4922b4877ce66666a4ee3c78f7e89d0e257",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "568f2147f7113668aae07dd61645713f95f45724198f23bd0a89d1fe42a09daf",
+          "before": null
         },
-        "apoplectic_frenzy_admission": {
-          "after": "5cd384c8deff8ffe765f02f5ba4a3008cc08f5cd1b139f50453d778309f14ae3",
+        "_accept_source_backed_charge_reroll": {
+          "after": "bf73f187d525de5908498fc5eaf538cce1f5227593dc515a560c3bf8e8c9527e",
+          "before": null
+        },
+        "_time": {
+          "after": "532292c78527e31569b687da5b9f905f526a5b905897342d341bc757eda6ff1f",
+          "before": null
+        },
+        "main": {
+          "after": "299da1a32eafbe3abe99f146d1fae9190827addc12c7308fe7e2d2abddefa997",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9",
-      "before_sha256": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d",
+      "after_sha256": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a",
+      "before_sha256": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9",
       "owners": {
         "@document": {
-          "after": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9",
-          "before": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d"
+          "after": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a",
+          "before": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
-      "after_sha256": "43f98e57f6c0980ebb4c0674ce90d74af3c8eae1811b26ac0fb350932190ace4",
-      "before_sha256": "016576ec2f1fb3da54bcb04dcbaaaed719a53d1730ed6499dbc884f15a4364f7",
+    "src/warhammer40k_core/engine/catalog_charge_roll_modifiers.py": {
+      "after_sha256": "6bcc231955478fd1fdf5f83b1fe5ccc294aee278da1d6b6991e6e7be19737d0d",
+      "before_sha256": "aff8374b089e8e8be15204d6f8822d55f80dfded9493e8d557a4e01c46c8e42e",
       "owners": {
         "@module": {
-          "after": "eb9d327908a9033a75344e4cc58d75249e82ee935c39078e31834d0269314b87",
-          "before": "b65bd83b27ea142fad250dda1946bda45749225b082a298164dd1b4e69c1435a"
+          "after": "a7d7785dac47c5dab0e08b0f1b6456bccc86e6e228a6832f8a7d5f395355d52c",
+          "before": "a32a1d4ba225824f898dfc8af599084b0a5d9af69c2744604a579a07625b7515"
         },
-        "runtime_contribution": {
-          "after": "fc36f585afd69ef581bba8a80b727936c05fbf8ec4187f5c72f3ae5ba7a75164",
-          "before": "b7220cd5dd9dce1eab7b55cbc49fd429a57f64f266b99903f456c6a4bf797966"
+        "_enhancement_charge_roll_modifiers": {
+          "after": "473ee56ce34cab4bc19770c10affd1e3b81ac92cf34fe208b4a6c0bffa50a27e",
+          "before": "16151c80d4a6bbc36aa1a6594dc921b8a3f38dd23bbd77195454d372d1a7cbf2"
+        },
+        "enhancement_charge_roll_modifier_binding": {
+          "after": "20fa7f4d53a67c3574aa9e71a32e2bf2c9dcce1882713c3becba816117196a7f",
+          "before": "0c9ba9ad70b284f4d3de53fe0222d904d2e32f98a201b25bd29cae30a3df3dcc"
         }
       }
     },
-    "src/warhammer40k_core/engine/phases/movement_start_candidates.py": {
-      "after_sha256": "7d634cc6e755278748e696e840981d6acccdc141673f099ac4f2aa8b5f6393ac",
-      "before_sha256": "42a16c5d4926785e6b9d36ce3677d6f593de9a6c151ccb41f5aaeb80c625c22c",
+    "src/warhammer40k_core/engine/catalog_conditional_leader_queries.py": {
+      "after_sha256": "907ac31dd28ee59fb3b2517fb63037debef2d0a092ffb5ffbca2303274dbf408",
+      "before_sha256": "0a156be0698ff4e0c4fa05794782bf199ede8ca59440dacda299b0bb8ba87dea",
       "owners": {
-        "@module": {
-          "after": "f4c4149659e529364021ef4f589b2ffb5623d82b8d47789c33a88e69f3679e2e",
-          "before": "b4fac80d75a308b3550380a4f060fb5e73603f32ededab50e338bcaaddf75370"
+        "conditional_leading_roll_reroll_permission": {
+          "after": "f5efb90044d32a1615a10df51edfd1476046e52263349d491595d2f8d06b182b",
+          "before": "2d68489bdb10dac0eba26f711ae9a973d51fea7c00f45085f2342a0d16be8187"
         },
-        "_advance_stratagem_candidates": {
-          "after": "6fdf74f2dd1975470b8d0b6a1428e571b771b980ece5cd82c7c9d707a8ddff30",
+        "conditional_leading_roll_reroll_permissions": {
+          "after": "9802f00c5c3a424bf0f9d12eed9918dc93e812383ef32d194a297edfa710cc2f",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/catalog_rule_consumption.py": {
+      "after_sha256": "c1682c57957907fe113dc3a459345ee8f338b2fa12e887654cae1f976b4d3a47",
+      "before_sha256": "4470c0facbddfc5e7f6cca3b390a2a8a02d52017e33f5dc25cf70c42859a37bb",
+      "owners": {
+        "_catalog_roll_reroll_permission_for_unit": {
+          "after": "a3b0a97a4b15801176cfe69494bdda52209a19688299bea8cd908a0e0ff392e4",
+          "before": "cbfde4685229acb9009d1d517b3064c8df6a1f40610d21c63217cb19e02ef1c0"
+        },
+        "catalog_roll_reroll_permissions": {
+          "after": "e3df24590d5925bd2d83ee3b1690f670b82b2e6ad984f186dfcabf01654c9cbe",
           "before": null
         },
-        "movement_start_candidates": {
-          "after": "8efc77ea4fe789af3480a4d292a72e04e69c952cd69ff8c5f5299edf599a4f17",
-          "before": "5913416f8265a55ed1055e1d87221a60bf49480d9f3ddf3ab7fb25e291613beb"
+        "catalog_unit_roll_reroll_permissions": {
+          "after": "2451c04379a3edc6478595a8fa73813b1014dcee0244e7d218e425538949a7d5",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "after_sha256": "9bd97d92646ecc8e5fa78eac8bafd417b2e0d0d52c618ad72a83962d1fe2f1d9",
-      "before_sha256": "914fd3214c28aa0f3c4173c6b75ede7c6489c3f4061cef7252d92dac4c6c0f2d",
+    "src/warhammer40k_core/engine/charge_declaration.py": {
+      "after_sha256": "83d05af09818c8a670f14b91febc20710c3215f344fd71b3633eb4eed583592b",
+      "before_sha256": "982abdbc9c2fbe425561fab0ed3580b4f33c583bd42b82e08f029294b85b40ad",
       "owners": {
         "@module": {
-          "after": "f331a0f81ff17a6d498b72ef83965d3f924da4006fb70f971ba33343c75f9ce0",
-          "before": "989c196919c554c2fa7a5d2715b2390f38051dc311bde8821cea6c7c4059df44"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/timing_windows.py": {
-      "after_sha256": "e913436df302a6c60c61b94065280f76a51267cbc241654e327e7744d4ff5061",
-      "before_sha256": "80039fe5091a0f518e3cecf1ed6587e3438e9a449b28826b967a7f05fbaaf524",
-      "owners": {
-        "TimingTriggerKind": {
-          "after": "2598c919631e829d7ed5ad279e91a008c726d47a5e3f6cbb1b049b8a0ea84566",
-          "before": "6c42c255de7160e7c2e4ca390b8a3a379c5f15b7fb3c802f23ee0127759af656"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "after_sha256": "a5c4a2e9e8ad972d2decf7a43f3473c05ff04374917aca82358c556f8a9cf664",
-      "before_sha256": "3017ac085c54653ab10921bf1f6d8fb4aafbc5e5a04f9224aaaafffa5469a310",
-      "owners": {
-        "@module": {
-          "after": "fa51053f97fc67863afe3c048ec52e54e6c0676ce49f6df9afdc52b37c0d60f0",
-          "before": "fdbac5c4ac303dd9073b7b83f9f739181c20c79fc2846f700f19dbe9bd18eb6e"
+          "after": "87950f09ce5c12b7877c5be035e1fb6be147d72c6d1730972635d45bb155f598",
+          "before": "fa19d4492a67d6e25a7cb3bf80d08816939b22c9ac2a135273fef085cd39fd63"
         },
-        "apoplectic_frenzy_rule_ir": {
-          "after": "7549662b0e959ff2a1dd76387064857f0746cf081fe73bd463f29c8d9cc2134d",
+        "ChargeRollRequest.spec": {
+          "after": "1979352cc66ddde688d9aa311019db48267a9156205f37ed240262aabaa71aca",
+          "before": "649fdb8a98ad78ced46855f2818fd5689dac626802915eb8cafccda6dee27c85"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/charge_roll_permissions.py": {
+      "after_sha256": "f063e0485a32d61887b1aab0b4af6bea5d7f35fed82e9e5c47330220f418e389",
+      "before_sha256": "8420e4f729febd14384a664e5e47f804eb44b5dc09e73c51f58b64f2ca860b59",
+      "owners": {
+        "@module": {
+          "after": "788ccacd52129ee8569695f9f5a074977521cfcaab1846e70f3ed518988aa90c",
+          "before": "21261d8352380645a23166c0e448d2df1b2d64e35a5c901e3f9e56ff51d4c98d"
+        },
+        "_catalog_enhancement_charge_roll_reroll_permissions": {
+          "after": "dbfe1605be6909269f146dd3831ee3fb3b42183ef6562440dae31ed9ee1a3c3f",
+          "before": null
+        },
+        "charge_reroll_permission_for_unit": {
+          "after": "5fc8864698b7e0e465153c03b1d34d6ae1aaf56b7c65f586383e4c27363f6bd6",
+          "before": "683adc2dd9bebb29ae2143df4c494e9d3916a64394821906578edcdc93197891"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/enhancement_bearers.py": {
+      "after_sha256": "64adf368a8820e443338c4914613630170a64c0743837036f3cbf6384e734fea",
+      "before_sha256": "66e1fa7fba929393baea11f29bb13d333f3485eee77742d30ad2c149a28575ac",
+      "owners": {
+        "@module": {
+          "after": "6512221299c449f9ef4fa8d9c57f201453f17510562b77375e202d8a66d41afb",
+          "before": "64cc783b5285453fc741eb59651ffbb9bc630b616e38bf4928207a0ad63e45fe"
+        },
+        "living_rules_unit_enhancement_ids": {
+          "after": "f294e7473255c93c41574c1e36fcb22c1ca3ef2571beae2e05373dbb7c6eb5e9",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
+      "after_sha256": "0cc06aaf7ac5858e7e743bbfd4664598867492524a8ff4f195776f21bfd8e364",
+      "before_sha256": "9c91e779b6c33d1557c6bb8c54a909c73c88abcc2d15a6ab04604669bc928a0f",
+      "owners": {
+        "@module": {
+          "after": "1d06d2d8fb8aae18f12143c400a602a3cb3edd52e1f6c390f0485c93c444656d",
+          "before": "ae9af38ca36df2ca0f2d1cef6090a96ce45e8a88a1f7cfddf75f741d923d83ec"
+        },
+        "_unbridled_bloodlust_is_active": {
+          "after": "c8a4500511d529c087736f192a81c088d0aaddf49c1bb8e59ed5cb3a06f24c86",
+          "before": null
+        },
+        "runtime_contribution": {
+          "after": "4d3de7bcbe7882e8947682221cd49000fa84f0ed883fa8d4da48963089ecbe35",
+          "before": "8dea221ff20a901b70731da1ba81fd7bbb6bea5233bae907df6f719b81805990"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/source_backed_rerolls.py": {
+      "after_sha256": "ba2ec995807ed572701168281443568487860c8c6c394fcdf8a59522f6c51782",
+      "before_sha256": "f6cd7535afc2c4630f0aa1aaee74efa115e2ec147df498c6893b69a431042a8d",
+      "owners": {
+        "select_source_backed_reroll_permission_context": {
+          "after": "39ba2bbd49deb0f62eea2d8744527f0423ff04fd648a4c99b420d87d8c2344c4",
+          "before": "15c257cbd6070d1390fc20de7cc28970ab280023ed146565186fbbcfb9df1799"
+        },
+        "unique_source_backed_reroll_permission_contexts": {
+          "after": "ae1c9cc3c64c6416b5ff032035eb6972a1a140ec96dfc6292a345e2fd7c3c8d5",
+          "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
+      "after_sha256": "3947cf577fa70eb8088882efa7a940ad2b0806999ccaf0375ba8df5d9f2a838f",
+      "before_sha256": "7a8f8d1fbe38090af2bf3f7f0455e77242ff466af0ddb496ac9d545524a8c83c",
+      "owners": {
+        "@module": {
+          "after": "c56830d0d3c2657374358b94b813ecd2a137d859385ddc008f182e385cf59d39",
+          "before": "0861842535bd62d8d79f2eece40ef3f97d27e4bad014e55ff6ac8e35273dd5ab"
+        },
+        "battle_lust_definition": {
+          "after": "4db695754522dd86d647acc381df93983bd8f8341fc7babf6eb1c0346b8bb341",
+          "before": null
+        },
+        "battle_lust_rule_ir": {
+          "after": "613b97714652df9f5ef76246ae23f3751c4c94688c913e741ca89b46f41b891e",
           "before": null
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "6a1ac2d6290577788d80a4fdecd57a1afa09151b198a37521e3f58e45d79f7b8",
-      "before_sha256": "8f22b41a54992bfa82b665d18938d05b6b2b3898c46b63d57c345d1becea3aa4",
+      "after_sha256": "bc1800eb52beb3baa13d60830a0cbb0280948de75d8ca24c3f26050216d03914",
+      "before_sha256": "6a1ac2d6290577788d80a4fdecd57a1afa09151b198a37521e3f58e45d79f7b8",
       "owners": {
         "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "after": "5984b63ed3bda952988a02bc44a28cf443a9cf00a8b361a3d12518158d08a40a",
-          "before": "6747e13539de861cd250321b0fd12d3203704885c66ff1c71ba370dfefc96972"
+          "after": "b21c21c70f098601bd8e1073c2c0797a0f87fd12ed9613a54ed08b7c564e8989",
+          "before": "5984b63ed3bda952988a02bc44a28cf443a9cf00a8b361a3d12518158d08a40a"
         }
       }
     },
     "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "d4320efada599f35d7a7d63ff5b72b608519ea4496257523a97125e6b99af747",
-      "before_sha256": "4936370855d73d9b397ddbb79c103e3a34ca971e6b7980548022ec162c6a5628",
+      "after_sha256": "e2fc958cc9db9c377f6f43463bd13c93faf5d33ce3b0ba9dec72f67696e2ea26",
+      "before_sha256": "d4320efada599f35d7a7d63ff5b72b608519ea4496257523a97125e6b99af747",
       "owners": {
         "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "b09cec572ee548cdd270f77876b5d5e9cd1ca174aa1b8ca4391914900954ba0d",
-          "before": "d1ff18d472c69d9810185ca5717b76ddd997a1d0422372a364efe8b0a89e607a"
+          "after": "25010e89891d3d39dd845f44fd2a6becca833f62f825402a8097a39f567a35c3",
+          "before": "b09cec572ee548cdd270f77876b5d5e9cd1ca174aa1b8ca4391914900954ba0d"
         }
       }
     },
     "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "bb51186b820f388f6c7c5ee2537199961a411426cfe131be30c098ef3d94f049",
-      "before_sha256": "3ea9d1de9154fb50e7877eaaad93c7eaea82e836dee619010364d2adc0a1149f",
+      "after_sha256": "4f6cd7f789ad565aebe362006cb6da76c4c7afe349ac31e633e9d8c0c89c9047",
+      "before_sha256": "bb51186b820f388f6c7c5ee2537199961a411426cfe131be30c098ef3d94f049",
       "owners": {
         "before_pr2_comparison_provenance": {
-          "after": "20e6bc0954a0a2751d9d6a6e8903f4771a0dec902bc39ed7797c404b75919370",
-          "before": "a62696317dbf5658b1d632f4ba265eb6875bfb2f14361cc8ec4bf697fcfa0a12"
+          "after": "a85ef5d58cc28a96bd7d50c0b77560f3510068c962c0e3afbff7b34268e77f09",
+          "before": "20e6bc0954a0a2751d9d6a6e8903f4771a0dec902bc39ed7797c404b75919370"
         }
       }
     },
-    "tests/factions/world_eaters/unit/test_apoplectic_frenzy.py": {
-      "after_sha256": "e0ca4f7a3d675cd96bcf08482bbbd2359e44e19f9aff6d7fdf0aed24e4a529a8",
+    "tests/factions/world_eaters/unit/test_battle_lust.py": {
+      "after_sha256": "578dfe3fccc7bc522cbced970888537d3bd4d75421c571fad854734d91db2d82",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "b07f2a65fbc4df53d921fd80bb58d2c852f453b6491bb283b2056671a4f8f55b",
+          "after": "d3cf65d4ddca26b6ad671d8324c78a04f8ada6ce83c19ff459c39290d1aa32c2",
           "before": null
         },
-        "_action": {
-          "after": "aebcb08a0a13508fa481ae5be4656b692b4dce1a4560c60b2d5242925286c1c7",
+        "_catalog_reroll_abilities": {
+          "after": "2c1aa7f140328e362cd9fbbb5905dbc5c960efcf52e52031fe4b9f496a61b321",
           "before": null
         },
-        "_battle": {
-          "after": "74f178258a27cea9167f65bf2dc7e32a535448d93e1bc95b31f64f28203f25dd",
+        "_charge_session": {
+          "after": "acde165a12c556215011cea1509a1877c02c53277818c9573b6bb971d43ced68",
           "before": null
         },
-        "_choose": {
-          "after": "42e22b74480c209b055ba683978043629794e6d8cec22a4248e2169731c56eb2",
+        "_decline_command_reroll": {
+          "after": "a0b8b206de41c48310fb23ce3d838824b4626e1a159250fda4fe558c7f01b3d7",
           "before": null
         },
-        "_finish_movement": {
-          "after": "0abad07ac80aa688ff4c9066bec19ae161542ae7774f6c79eba93466a20e3c87",
+        "_grant_conditional_leader_charge_rerolls": {
+          "after": "f856111af18d1629edd95844a7913c99b46e49694ee3ceeb6658c22d6a4c3a83",
           "before": null
         },
-        "_move": {
-          "after": "46f695f56bdce245ba188d71f9affee9ed7441815570358f07b5bbec55c90882",
+        "_grant_persisting_charge_reroll": {
+          "after": "45d462703abae5a2d81dd7f6e98cb1551ea2dc94b7654fae3ec1e034823f1ab3",
           "before": null
         },
-        "_options": {
-          "after": "0d9d12809c8aab5132881ceaae2cd8d36ee484e243fb04e1ddbad5a71acd284a",
+        "_reach_charge": {
+          "after": "99f8b669918b4f5e80c79376164343983ad28474ddfdc688c46cc85eb49408c0",
           "before": null
         },
-        "test_frenzy_grants_attached_unit_a_legal_charge_until_turn_end": {
-          "after": "335c15b9cd2707a2a1f68d03c9916a448a48e8926305abba8a7c8208decf199f",
+        "_resolved_roll": {
+          "after": "05ead2abc983582e0d9731948e9311fb47c74df7c16fb83b03d19e02e9f92cab",
           "before": null
         },
-        "test_frenzy_offers_before_roll_and_decline_preserves_cp": {
-          "after": "3ffedc7de0a7cd956119b89cc9bdbcf8d3ac2dbfee37de0d7e4ca97e4e653fc8",
+        "_select_charger": {
+          "after": "f74629741226f983c3610592cb041782e7c23ffe987247d83809fb60cb4837f6",
           "before": null
         },
-        "test_frenzy_requires_cp_and_own_movement": {
-          "after": "bf94cd2e5a6f2ad1deb73a0c17e24f94851ce5455053dedd92b972e47cebe3e2",
+        "test_battle_lust_attached_charge_whole_roll_choice_and_replay": {
+          "after": "d43d6cdbfc903df86643b9eea82e1f7264bbb5ab8628a7ebe4524c4c2736b233",
           "before": null
         },
-        "test_frenzy_source_target_is_the_friendly_khorne_berzerkers_unit": {
-          "after": "34088812dbc86329dd791263894a1ad65583ee865a2f0c9546258d8db9d26672",
+        "test_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit": {
+          "after": "d0483317d8bd2b2f1c1149a137baa59111f4c7f3839e4cc4af16f40da3585c06",
           "before": null
         },
-        "v995": {
-          "after": "600505fa908f6d113164a203e83eba875abbae5f6dee8e83b6116fc1206fedda",
+        "test_native_catalog_battle_lust_cost_and_bearer_eligibility": {
+          "after": "57b608cf056229f6859ecf0b7be9b8c55a849dc5f308896106da0c166121a43a",
+          "before": null
+        },
+        "test_native_charge_preserves_standalone_one_die_reroll": {
+          "after": "fb006a945e86d8ebe2db05aae680436ccfec49f9a31636d573efd26af9bd268d",
+          "before": null
+        },
+        "test_native_charge_rejects_conflicting_persisting_grants": {
+          "after": "3969a49d6af36ef8f58c38dbe3025749051ef1ec3f7b0e4d0b3b83fcd35a2b1e",
           "before": null
         }
       }
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "3da8b152caa47c09579fb8558118a61614dd30ab97954f2e27248eeaa7aee6c4",
-      "before_sha256": "48e2ab91584c1676d6bbf8b8c02d4ae724a9a1ff9f88d7d33c35024c29684591",
+    "tests/phase15c_fight_order_helpers.py": {
+      "after_sha256": "90dff0028b827cdc7fc2616c5d88a9e0dd44fd2b81a6af67b328438c44d7d525",
+      "before_sha256": "cded3fe1bc843f035624743a3969d1034ef4b9ec15b41e664676b61b4d8dce0d",
       "owners": {
-        "test_development_stratagems_offer_one_current_attached_fight_target": {
-          "after": "107a92e5a254109f62e3d3d072b647ed303b2398c0db2ef25a6a0c81022d7e7e",
-          "before": "fae9529125f7f9480e522a465382e401a3086e9823c66954c38890dac04d1b20"
+        "mustered_armies": {
+          "after": "5a4c8cf46d64112ca480892e98d5985d398923c4e523c0505906c307475627e2",
+          "before": "9c160fc36d064aa45e92311faf61f2942c127d8dad73fc5aa143394110d4e901"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "a547f7ee8c9d924f73252a8ca9c919951af81edfe5399081eb0ef103bc8fa01e",
-      "before_sha256": "96d4854cc92c3b7278ef55f74d27ac0190b5b14dc9252a412d60e13b749806f7",
+      "after_sha256": "aad01f70549d94e0c11486607f6726dad88fea95247f3c061db528742954eaaa",
+      "before_sha256": "a547f7ee8c9d924f73252a8ca9c919951af81edfe5399081eb0ef103bc8fa01e",
       "owners": {
         "_world_eaters_detachment_options": {
-          "after": "2a745f49fd32d0dfcdea582b23716901447b7963a851888ed2fcc329be241faa",
-          "before": "520f62fa87e4b6d28089592803f0f6a3fa1d422572d30d5ed3c6f954d1e07998"
+          "after": "3786021de90e44f298c3a0c896ae5f0509120efb4f9b8e5d03ab29aaf913aa9f",
+          "before": "2a745f49fd32d0dfcdea582b23716901447b7963a851888ed2fcc329be241faa"
         }
       }
     },
     "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "6438c62ebe641797409e69c97960e1bb6d37dbca4cb24c80f4404bd34bca9475",
-      "before_sha256": "ffc16efb46e7cf71fe9a330d0ec74c017c1876fe48d448eec6f26eddbc230f00",
+      "after_sha256": "62243fa10ebea1af1a8f8ed7759b2e0aa0a217f9c44ee06eb78395d484105708",
+      "before_sha256": "6438c62ebe641797409e69c97960e1bb6d37dbca4cb24c80f4404bd34bca9475",
       "owners": {
         "build_catalog_package": {
-          "after": "ae01ad44aba3ff10612b58ba6151fdbdcab744cc3ab211a42705eff8440b24b5",
-          "before": "17d90652cc432fabc071eea05ef3d0d8c8271ed1d9c88d69ee7e744a75560ba4"
+          "after": "e474941fc5740231e6cfe30c6dc4691a22696acd3a83d915c3f3d7dc63302eb2",
+          "before": "ae01ad44aba3ff10612b58ba6151fdbdcab744cc3ab211a42705eff8440b24b5"
         }
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "1ec635528af2fc0c7ef7cd0b56beaef78ff952e919c518b9d47d8fb8dce828ff",
-      "before_sha256": "fa30e2b445975f75b38e2d8445914f13f4229c5927b776bd9a538f9bf8fa5db7",
+      "after_sha256": "3530a599f99ab6ab6f8ca1230f267b09d13da8a992d1b0bc8d7fc3545eebaeaf",
+      "before_sha256": "1ec635528af2fc0c7ef7cd0b56beaef78ff952e919c518b9d47d8fb8dce828ff",
       "owners": {
         "@module": {
-          "after": "5d3afbb0fa21163c16b8796f6f825785d6b643c2698b7d005d811dba97b5b3c2",
-          "before": "82ecc1622a76f774ffb377570c6470c41e1f0250e540309119bcd1ff62095654"
+          "after": "23eeb64a6b2a99978e146343bac9bbe1e7ac42885130f51edb425d015c3c8ec3",
+          "before": "5d3afbb0fa21163c16b8796f6f825785d6b643c2698b7d005d811dba97b5b3c2"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "166885807ade96e6d7aa5f081f34be40d58f0fb41ea59be7ade378f4d34d26c3",
-      "before_sha256": "d3080e69afc6777a73027eececab9937ee790fced6dde75d8567cc8ab6a5f5bb",
+      "after_sha256": "3fae471fb31698fa9c103720e9aff45a37ca0e5f1290d9709c1fe5aa00eb5d7d",
+      "before_sha256": "166885807ade96e6d7aa5f081f34be40d58f0fb41ea59be7ade378f4d34d26c3",
       "owners": {
         "@module": {
-          "after": "e208d4ba8e9e3d1876a2b683f2a7867cce1af0b7a3f59346b68d5e2880a9e828",
-          "before": "1c4f845737d4fd7b2aa1c8b29279f291b4d636977cae10c958cfa1a998d61e6d"
+          "after": "f75b89ee50a9b7de52ea7bbd52081becaf6eab6a5c06b7bba7ffca55e3367985",
+          "before": "e208d4ba8e9e3d1876a2b683f2a7867cce1af0b7a3f59346b68d5e2880a9e828"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json",
-    "fight": "docs/performance/current/apoplectic-frenzy-fight.json",
-    "objective_control": "docs/performance/current/apoplectic-frenzy-objective-control.json",
-    "reconstruction": "docs/performance/current/apoplectic-frenzy-reconstruction.json",
-    "visibility": "docs/performance/current/apoplectic-frenzy-visibility.json"
+    "external_contract_source_reuse": "docs/performance/current/battle-lust-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/battle-lust-fight.json",
+    "movement": "docs/performance/current/battle-lust-movement.json",
+    "native_charge_rerolls": "docs/performance/current/battle-lust-native-charge-rerolls.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "d3c054fc7b6315c2f1b68758bd5a4ed6f7652d4523af3f281a4046a8ec0c2cef",
+  "operation_map_sha256": "46931b719b06bf45b962976108fdc0c005c5b5da87419208cc1fc628413d46d6",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -615,130 +714,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Reschedule the exact admitted behavioral inventory using complete new timings.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Allocate every admitted case from the authenticated serial and parallel reports to the existing schedules.",
+      "unchanged_work": "Twelve shards retain the existing behavioral approval deadlines and combined coverage threshold."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -747,10 +846,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -759,10 +858,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -771,10 +870,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -783,10 +882,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -795,10 +894,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -807,10 +906,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -819,10 +918,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -831,30 +930,30 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
-    "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json": {
+    "data/source_audits/ci64_provenance_v1/battle-lust-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "apoplectic-frenzy-source-and-qualification"
+        "battle-lust-v1-evidence"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "category": "rule_semantics",
       "operations": [
         "blood-offering-catalog-and-admission"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Update maintained World Eaters support and audit references from the source-backed rule.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Document the condition, bearer eligibility and ordinary native decision effects against the reviewed card.",
+      "unchanged_work": "Preserve the original stock 1,985-point submission and existing support descriptions for other rules."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -862,10 +961,10 @@
         "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Update maintained World Eaters support and audit references from the source-backed rule.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Document the condition, bearer eligibility and ordinary native decision effects against the reviewed card.",
+      "unchanged_work": "Preserve the original stock 1,985-point submission and existing support descriptions for other rules."
     },
     "docs/factions/audit/berzerkers-v995.md": {
       "category": "rule_semantics",
@@ -873,20 +972,20 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Update maintained World Eaters support and audit references from the source-backed rule.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Document the condition, bearer eligibility and ordinary native decision effects against the reviewed card.",
+      "unchanged_work": "Preserve the original stock 1,985-point submission and existing support descriptions for other rules."
     },
     "docs/factions/report_sources/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Update maintained World Eaters support and audit references from the source-backed rule.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Document the condition, bearer eligibility and ordinary native decision effects against the reviewed card.",
+      "unchanged_work": "Preserve the original stock 1,985-point submission and existing support descriptions for other rules."
     },
     "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
@@ -894,60 +993,60 @@
         "hack-and-slash-source-and-qualification",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Update maintained World Eaters support and audit references from the source-backed rule.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Document the condition, bearer eligibility and ordinary native decision effects against the reviewed card.",
+      "unchanged_work": "Preserve the original stock 1,985-point submission and existing support descriptions for other rules."
     },
-    "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "docs/performance/current/apoplectic-frenzy-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "docs/performance/current/apoplectic-frenzy-objective-control.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "docs/performance/current/apoplectic-frenzy-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "docs/performance/current/apoplectic-frenzy-visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json": {
+    "docs/performance/current/battle-lust-external-contract-source-reuse.json": {
       "category": "rule_semantics",
       "operations": [
-        "apoplectic-frenzy-source-and-qualification"
+        "battle-lust-external-contract-source-reuse-evidence"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Record real measurements of the selected operation under the existing relative budgets.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind matched samples, runtime identities, workload and dependency bytes to landed #819 and the candidate.",
+      "unchanged_work": "Use serial execution on one host under the current case counts and relative performance budgets."
+    },
+    "docs/performance/current/battle-lust-fight.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-fight-evidence"
+      ],
+      "rationale": "Record real measurements of the selected operation under the existing relative budgets.",
+      "selected_families": [],
+      "source_obligation": "Bind matched samples, runtime identities, workload and dependency bytes to landed #819 and the candidate.",
+      "unchanged_work": "Use serial execution on one host under the current case counts and relative performance budgets."
+    },
+    "docs/performance/current/battle-lust-movement.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-movement-evidence"
+      ],
+      "rationale": "Record real measurements of the selected operation under the existing relative budgets.",
+      "selected_families": [],
+      "source_obligation": "Bind matched samples, runtime identities, workload and dependency bytes to landed #819 and the candidate.",
+      "unchanged_work": "Use serial execution on one host under the current case counts and relative performance budgets."
+    },
+    "docs/performance/current/battle-lust-native-charge-rerolls.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-native-charge-rerolls-evidence"
+      ],
+      "rationale": "Record real measurements of the selected operation under the existing relative budgets.",
+      "selected_families": [],
+      "source_obligation": "Bind matched samples, runtime identities, workload and dependency bytes to landed #819 and the candidate.",
+      "unchanged_work": "Use serial execution on one host under the current case counts and relative performance budgets."
+    },
+    "docs/performance/policy-v3/battle-lust-input-roles-v4.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-comparison-input-roles"
+      ],
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
+      "selected_families": [],
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -956,10 +1055,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -971,10 +1070,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -984,10 +1083,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1000,10 +1099,22 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
+    },
+    "scripts/measure_native_charge_rerolls.py": {
+      "category": "measured_workload",
+      "operations": [
+        "battle-lust-measure-native-charge-rerolls"
+      ],
+      "rationale": "Verify native Charge and preserve independent fixture, Fight and source-admission coverage.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Exercise actual choice, overlap, rejection, checkpoint restore or exact qualification control paths.",
+      "unchanged_work": "Retain existing game inputs and fixture defaults for established tests and comparisons."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1012,71 +1123,123 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Regenerate the stock runtime identity and dependent contract outputs.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Bind the generated examples and persisted envelopes to the exact runtime source.",
+      "unchanged_work": "Public schema shape, fixture roster, requested operations and checkpoint semantics are preserved."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+    "src/warhammer40k_core/engine/catalog_charge_roll_modifiers.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-detachment-stratagem-menu-source",
-        "world-eaters-fight-source-and-audit"
+        "battle-lust-catalog-charge-roll-modifiers",
+        "vessels-enhancement-charge-modifier"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "src/warhammer40k_core/engine/phases/movement_start_candidates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "movement-rule-branch"
-      ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
-    },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence",
-        "order135-visibility-hot-consumers",
-        "skulls-beget-blood-shooting-resolution"
-      ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
       "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction",
-        "visibility"
+        "movement",
+        "native_charge_rerolls"
       ],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
     },
-    "src/warhammer40k_core/engine/timing_windows.py": {
+    "src/warhammer40k_core/engine/catalog_conditional_leader_queries.py": {
       "category": "rule_semantics",
       "operations": [
-        "order117-allocation-permission"
+        "battle-lust-catalog-conditional-leader-queries"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+    "src/warhammer40k_core/engine/catalog_rule_consumption.py": {
       "category": "rule_semantics",
       "operations": [
-        "goaded-to-fury-rule-binding",
-        "paid-fall-back-reaction-source",
-        "source-record",
-        "world-eaters-fight-source-and-audit"
+        "battle-lust-catalog-rule-consumption"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
+    },
+    "src/warhammer40k_core/engine/charge_declaration.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-charge-declaration"
+      ],
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
+    },
+    "src/warhammer40k_core/engine/charge_roll_permissions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-charge-roll-permissions"
+      ],
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
+    },
+    "src/warhammer40k_core/engine/enhancement_bearers.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-enhancement-bearers",
+        "vessels-optional-ability-authority"
+      ],
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-enhancements",
+        "berzerker-glaive-source"
+      ],
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
+    },
+    "src/warhammer40k_core/engine/source_backed_rerolls.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-source-backed-rerolls"
+      ],
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "battle-lust-world-eaters-berzerker-warband-enhancements-v995",
+        "berzerker-glaive-source"
+      ],
+      "rationale": "Qualify the source-backed Battle-lust enhancement and its shared Charge operation.",
+      "selected_families": [
+        "native_charge_rerolls"
+      ],
+      "source_obligation": "Apply the published optional reroll and active Blessing bonus to the living bearer\u2019s rules unit.",
+      "unchanged_work": "Each Charge generates one 2D6 roll, uses the existing modifier pass, and permits at most one reroll."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
@@ -1084,10 +1247,10 @@
         "speedup-test-admission",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Verify native Charge and preserve independent fixture, Fight and source-admission coverage.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Exercise actual choice, overlap, rejection, checkpoint restore or exact qualification control paths.",
+      "unchanged_work": "Retain existing game inputs and fixture defaults for established tests and comparisons."
     },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
@@ -1097,12 +1260,12 @@
         "helm-of-brazen-ire-activation-and-evidence",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Verify native Charge and preserve independent fixture, Fight and source-admission coverage.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Exercise actual choice, overlap, rejection, checkpoint restore or exact qualification control paths.",
+      "unchanged_work": "Retain existing game inputs and fixture defaults for established tests and comparisons."
     },
     "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
@@ -1112,42 +1275,42 @@
         "private-rng-owner-fac356e49e4b8510",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Verify native Charge and preserve independent fixture, Fight and source-admission coverage.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Exercise actual choice, overlap, rejection, checkpoint restore or exact qualification control paths.",
+      "unchanged_work": "Retain existing game inputs and fixture defaults for established tests and comparisons."
     },
-    "tests/factions/world_eaters/unit/test_apoplectic_frenzy.py": {
+    "tests/factions/world_eaters/unit/test_battle_lust.py": {
       "category": "rule_semantics",
       "operations": [
-        "apoplectic-frenzy-source-and-qualification"
+        "battle-lust-test-battle-lust"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Verify native Charge and preserve independent fixture, Fight and source-admission coverage.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Exercise actual choice, overlap, rejection, checkpoint restore or exact qualification control paths.",
+      "unchanged_work": "Retain existing game inputs and fixture defaults for established tests and comparisons."
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+    "tests/phase15c_fight_order_helpers.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
-        "blood-offering-catalog-and-admission",
-        "paid-fall-back-reaction-source"
+        "fixture-fight"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
-      "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "rationale": "Verify native Charge and preserve independent fixture, Fight and source-admission coverage.",
+      "selected_families": [
+        "fight"
+      ],
+      "source_obligation": "Exercise actual choice, overlap, rejection, checkpoint restore or exact qualification control paths.",
+      "unchanged_work": "Retain existing game inputs and fixture defaults for established tests and comparisons."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-support-report"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "tools/generate_berzerkers_development_catalog.py": {
       "category": "rule_semantics",
@@ -1155,12 +1318,12 @@
         "berzerkers-v995-faction-catalog-generator",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
@@ -1170,12 +1333,12 @@
         "supported-vyper-exact-base-performance-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
@@ -1185,13 +1348,13 @@
         "registered-source-provenance-projection",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "rationale": "Authenticate the exact successor and extend the existing proof chain by one source scope.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
-      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+      "source_obligation": "Retain landed #819 history, register the closed changed owner set, and attest the native regression inventory.",
+      "unchanged_work": "Prior source records, original policy thresholds and externally timed workload fixture definitions are retained."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f338fbb1c6040bc0d62287829b60a1f0701b855d7b2b47c1e6df8ccd57b00a09"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5"
 }

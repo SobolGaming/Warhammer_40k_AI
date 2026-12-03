@@ -74,6 +74,11 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
+BATTLE_LUST_RECEIPT = "data/source_audits/ci64_provenance_v1/battle-lust-v1.json"
+BATTLE_LUST_SHA256 = "9390478782f30034763257d37b95c49c61521810ffc345981028b65da54e4d7d"
+BATTLE_LUST_OWNER = "tests/factions/world_eaters/unit/test_battle_lust.py"
+
 APOPLECTIC_FRENZY_BASE = "972b0903bc6d803b63a898b81e2f1ae9d22c92e2"
 APOPLECTIC_FRENZY_RECEIPT = "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json"
 APOPLECTIC_FRENZY_SHA256 = "34e7e73a6769c3d96a298388db62bac4c00881a9121a9337ee0260ac0fd00b6a"
@@ -217,6 +222,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def battle_lust_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_battle_lust_admission)
+
+
+def _validate_battle_lust_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=BATTLE_LUST_RECEIPT,
+        receipt_digest=BATTLE_LUST_SHA256,
+        name="Battle-lust",
+        schema="finite-battle-lust-v1",
+        base=BATTLE_LUST_BASE,
+        owner=BATTLE_LUST_OWNER,
+    )
+
+
 def apoplectic_frenzy_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -232,6 +255,7 @@ def _validate_apoplectic_frenzy_admission(root: Path) -> FightStartAdmission | N
         schema="finite-apoplectic-frenzy-v1",
         base=APOPLECTIC_FRENZY_BASE,
         owner=APOPLECTIC_FRENZY_OWNER,
+        successor=battle_lust_admission(root),
     )
 
 
@@ -674,6 +698,7 @@ def _load_admission(
         FAVOURED_OF_KHORNE_BASE,
         HACK_AND_SLASH_BASE,
         APOPLECTIC_FRENZY_BASE,
+        BATTLE_LUST_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}

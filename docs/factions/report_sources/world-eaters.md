@@ -42,6 +42,12 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 Includes the 26 Enhancements and unit Upgrades listed in the October manual.
 
+Battle-lust costs 20 points. The living World Eaters bearer's unit can reroll
+both Charge dice once. While Unbridled Bloodlust is active for the army,
+Battle-lust adds 1 after any reroll, alongside the Blessing's own +1 and subject
+to the Core Charge cap of 12 inches.
+[40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
+
 Berzerker Glaive costs 35 points and adds 1 Attack and 1 Damage to the bearer’s
 melee weapons that lack Extra Attacks. Helm of Brazen Ire costs 30 points and
 subtracts 1 from the Damage characteristic of attacks allocated to the bearer.

@@ -203,10 +203,20 @@ def source_backed_reroll_permission_contexts_for_unit(
 def select_source_backed_reroll_permission_context(
     candidates: tuple[SourceBackedRerollPermissionContext, ...],
 ) -> SourceBackedRerollPermissionContext | None:
+    return min(
+        unique_source_backed_reroll_permission_contexts(candidates),
+        key=_reroll_permission_candidate_sort_key,
+        default=None,
+    )
+
+
+def unique_source_backed_reroll_permission_contexts(
+    candidates: tuple[SourceBackedRerollPermissionContext, ...],
+) -> tuple[SourceBackedRerollPermissionContext, ...]:
     if type(candidates) is not tuple:
         raise GameLifecycleError("Reroll permission candidates must be a tuple.")
     if not candidates:
-        return None
+        return ()
     unique_by_source_id: dict[str, SourceBackedRerollPermissionContext] = {}
     for candidate in candidates:
         if type(candidate) is not SourceBackedRerollPermissionContext:
@@ -225,7 +235,7 @@ def select_source_backed_reroll_permission_context(
             or permission.eligible_roll_type != first.eligible_roll_type
         ):
             raise GameLifecycleError("Reroll permission candidate request identity drifted.")
-    return min(unique, key=_reroll_permission_candidate_sort_key)
+    return unique
 
 
 def _reroll_permission_candidate_sort_key(

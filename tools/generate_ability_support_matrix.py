@@ -3483,10 +3483,20 @@ def _world_eaters_detachment_options(
             ),
         )
     )
+    battle_lust = warband_source.battle_lust_definition()
     glaive = warband_source.berzerker_glaive_definition()
     helm = warband_source.helm_of_brazen_ire_definition()
     warband_runtime = warband_enhancements.runtime_contribution()
     supported_warband_enhancements: set[str] = set()
+    if any(
+        record.definition.ability_id == battle_lust.enhancement_id
+        and record.definition.source_id == battle_lust.source_id
+        for record in warband_runtime.ability_records
+    ) and any(
+        binding.source_id == battle_lust.source_id
+        for binding in warband_runtime.charge_roll_modifier_bindings
+    ):
+        supported_warband_enhancements.add(battle_lust.name)
     if any(
         binding.source_id == glaive.source_id
         for binding in warband_runtime.weapon_profile_modifier_bindings
