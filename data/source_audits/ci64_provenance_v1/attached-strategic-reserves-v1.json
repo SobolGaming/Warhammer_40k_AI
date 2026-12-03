@@ -1,0 +1,35 @@
+{
+  "base": "cdb3b9c98f852377ccb3ff21177028f34fdd23ed",
+  "base_manifest": {
+    "fingerprint": "550157f203596803c04a8b6665e18d5ec181cbe1e9900b9b638013bfc78e88a4",
+    "sha256": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae"
+  },
+  "manifest": {
+    "fingerprint": "75b5f91caa651efb496d4ca06498863595565072fd025cf096c6872c1b1cf9c2",
+    "sha256": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64"
+  },
+  "schema": "finite-attached-strategic-reserves-v1",
+  "sources": {
+    "warhammer40k_core/engine/deployment.py": {
+      "byte_length": 58291,
+      "path": "warhammer40k_core/engine/deployment.py",
+      "sha256": "e4266d07aaaaac8f7dda6d47b91e322768fa442fcd089bf1d64374110c88875f"
+    }
+  },
+  "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "3c66a98a8adbb584eed7ae9366c0b78d263859b2",
+      "bytes": 134513,
+      "mode": "100644",
+      "sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "df748699cef175f7ea5034d5fe1a95d3ab16bdc5",
+      "bytes": 137457,
+      "mode": "100644",
+      "sha256": "1861a76d36eac898ee84b837f4ab102ee0530630e3afe13b0c7b116467e82ff6"
+    }
+  }
+}

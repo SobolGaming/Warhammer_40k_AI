@@ -74,6 +74,14 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+ATTACHED_STRATEGIC_RESERVES_BASE = "cdb3b9c98f852377ccb3ff21177028f34fdd23ed"
+ATTACHED_STRATEGIC_RESERVES_RECEIPT = (
+    "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json"
+)
+ATTACHED_STRATEGIC_RESERVES_SHA256 = (
+    "414d0145361179c25a6ef0ae3409482264d14ca94465834913462f24fe05e999"
+)
+
 FAVOURED_OF_KHORNE_BASE = "a88e543113836a205c3daff6ebe2591cf0d1c3e2"
 FAVOURED_OF_KHORNE_RECEIPT = "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json"
 FAVOURED_OF_KHORNE_SHA256 = "77a94dfac79093c262433c6e2a6ace869c6c4bc5a35a9464d6f56950ade7d66d"
@@ -200,6 +208,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def attached_strategic_reserves_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_attached_strategic_reserves_admission)
+
+
+def _validate_attached_strategic_reserves_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=ATTACHED_STRATEGIC_RESERVES_RECEIPT,
+        receipt_digest=ATTACHED_STRATEGIC_RESERVES_SHA256,
+        name="Attached Strategic Reserves",
+        schema="finite-attached-strategic-reserves-v1",
+        base=ATTACHED_STRATEGIC_RESERVES_BASE,
+        owner=CRAVEN_OWNER,
+    )
+
+
 def favoured_of_khorne_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -215,6 +241,7 @@ def _validate_favoured_of_khorne_admission(root: Path) -> FightStartAdmission | 
         schema="finite-favoured-of-khorne-v1",
         base=FAVOURED_OF_KHORNE_BASE,
         owner=FAVOURED_OF_KHORNE_OWNER,
+        successor=attached_strategic_reserves_admission(root),
     )
 
 
@@ -253,6 +280,7 @@ def _validate_blood_offering_admission(root: Path) -> FightStartAdmission | None
         base=BLOOD_OFFERING_BASE,
         owner=BLOOD_OFFERING_OWNER,
         successor=helm_of_brazen_ire_admission(root),
+        test_successor=attached_strategic_reserves_admission(root),
     )
 
 
@@ -597,6 +625,7 @@ def _load_admission(
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
     has_roster_test_preimage = base in {
+        ATTACHED_STRATEGIC_RESERVES_BASE,
         SCORN_BASE,
         BERZERKERS_WRATH_BASE,
         WORLD_EATERS_FIGHT_BASE,

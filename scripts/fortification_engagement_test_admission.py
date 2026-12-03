@@ -840,6 +840,7 @@ def fortification_test_addition(
         historical_successors.update(exalted_sources)
         raw += b"\0" + exalted_raw
     from scripts.horrifying_beauty_test_admission import (
+        attached_strategic_reserves_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
         blood_offering_admission,
@@ -1043,6 +1044,24 @@ def fortification_test_addition(
             live_manifest = favoured.manifest_sha256
             live_fingerprint = favoured.fingerprint
             raw += b"\0" + favoured.raw
+        attached_reserves = attached_strategic_reserves_admission(root)
+        if attached_reserves is not None:
+            if (
+                favoured is None
+                or successor_tests.keys() & attached_reserves.tests.keys()
+                != attached_reserves.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in attached_reserves.test_preimages.items()
+                )
+            ):
+                raise SystemExit(
+                    "Attached Strategic Reserves requires the exact Favoured predecessor."
+                )
+            successor_tests.update(attached_reserves.tests)
+            live_manifest = attached_reserves.manifest_sha256
+            live_fingerprint = attached_reserves.fingerprint
+            raw += b"\0" + attached_reserves.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

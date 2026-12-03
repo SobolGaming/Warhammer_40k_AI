@@ -138,9 +138,11 @@ from warhammer40k_core.engine.reactive_transport_disembark import (
     SELECT_REACTIVE_DISEMBARK,
     reactive_disembark_candidates,
 )
+from warhammer40k_core.engine.replay import ReplayRunner, ReplayRunStatus
 from warhammer40k_core.engine.reserves import (
     ReserveKind,
     ReserveStatus,
+    ReserveUnitPointValue,
     apply_reinforcement_placement_to_battlefield,
     resolve_reserve_arrival,
 )
@@ -690,7 +692,13 @@ def test_submitted_roster_forms_rhino_cargo_in_native_purge_the_foe_setup(
 
 @pytest.fixture(scope="module")
 def native_opening_placements(development_session: LocalGameSession) -> LocalGameSession:
-    session = development_session.fork()
+    return _native_opening_placements(development_session.fork())
+
+
+def _native_opening_placements(
+    session: LocalGameSession, *, strategic_reserve_ids: tuple[str, ...] = ()
+) -> LocalGameSession:
+    pending_declarations = iter(strategic_reserve_ids)
     placements: dict[str, set[str]] = {"player-a": set(), "player-b": set()}
     for decision in range(16):
         status = session.advance_until_decision_or_terminal()
@@ -730,6 +738,22 @@ def native_opening_placements(development_session: LocalGameSession) -> LocalGam
             ),
         }
         option = choices[decision_type]
+        if actor == "player-a" and decision_type == "select_reserve_declaration":
+            reserve_id = next(pending_declarations, None)
+            if reserve_id is not None:
+                option = f"declare_strategic_reserves:{reserve_id}"
+        if actor == "player-a" and decision_type == "select_deployment_unit":
+            offered = {choice["option_id"] for choice in public_request["options"]}
+            for reserve_id in strategic_reserve_ids:
+                unavailable_option = f"deploy:{reserve_id}"
+                assert unavailable_option not in offered
+                with pytest.raises(DecisionError, match="not in the finite action space"):
+                    session.submit_viewer_option(
+                        viewer=viewer,
+                        request_id=request_id,
+                        option_id=unavailable_option,
+                        result_id=f"{result_id}:unavailable",
+                    )
         result = session.submit_viewer_option(
             viewer=viewer, request_id=request_id, option_id=option, result_id=result_id
         )
@@ -739,9 +763,23 @@ def native_opening_placements(development_session: LocalGameSession) -> LocalGam
 
 
 def test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately(
-    native_opening_placements: LocalGameSession,
+    development_session: LocalGameSession, roster: PlayerArmyList
 ) -> None:
-    session = native_opening_placements
+    attached_id = "attached-unit:berzerkers-a:exalted-eightbound-1"
+    individual_id = "berzerkers-a:exalted-eightbound-2"
+    reserve_unit_points = tuple(
+        ReserveUnitPointValue(
+            unit_instance_id=f"berzerkers-a:{row.selection.unit_selection_id}",
+            points=row.declared_points,
+            source_id="berzerkers-v995:mfm-2026-10",
+        )
+        for row in roster.units
+    )
+    session = LocalGameSession()
+    session.start(
+        replace(development_session.lifecycle.config, reserve_unit_points=reserve_unit_points)
+    )
+    _native_opening_placements(session, strategic_reserve_ids=(attached_id, individual_id))
     state = session.lifecycle.state
     assert state is not None
     board = state.battlefield_state
@@ -749,6 +787,20 @@ def test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately(
     placed_ids = board.placed_model_ids()
     assert len(placed_ids) == len(set(placed_ids)) == 24
     assert set(state.embarked_model_ids()).isdisjoint(placed_ids)
+    assert len(state.embarked_model_ids()) == 22
+    reserved_model_ids: set[str] = set()
+    for unit_id, model_count, points in ((attached_id, 4, 220), (individual_id, 3, 130)):
+        reserve = state.reserve_state_for_unit(unit_id)
+        assert reserve is not None
+        assert reserve.unit_instance_id == unit_id
+        assert reserve.reserve_kind is ReserveKind.STRATEGIC_RESERVES
+        assert reserve.status is ReserveStatus.IN_RESERVES
+        assert reserve.points_contribution == points
+        view = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+        assert len(view.alive_models()) == model_count
+        reserved_model_ids.update(model.model_instance_id for model in view.alive_models())
+    assert reserved_model_ids == set(state.unarrived_reserve_model_ids())
+    assert reserved_model_ids.isdisjoint(placed_ids)
     for army in state.army_definitions:
         for unit in ("chaos-rhino", "lord-invocatus", "khorne-berzerkers-2"):
             assert set(army.unit_by_id(f"{army.army_id}:{unit}").own_model_ids()) <= set(placed_ids)
@@ -756,6 +808,10 @@ def test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately(
     checkpoint = json.loads(json.dumps(session.to_persistence_payload()))
     restored = LocalGameSession.from_persistence_payload(checkpoint)
     assert restored.to_persistence_payload() == checkpoint
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="berzerkers-native-reserve-deployment")
+    ).run()
+    assert replay.status is ReplayRunStatus.REPRODUCED, replay
 
 
 def _deployment_pose(_index: int, player_id: str, model_id: str) -> Pose:
