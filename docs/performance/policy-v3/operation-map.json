@@ -42615,10 +42615,8 @@
       "mandatory": true,
       "owners": [
         "_catalog_roll_reroll_permission_for_unit",
-        "_catalog_roll_reroll_permissions",
-        "_catalog_unit_roll_reroll_permissions",
-        "catalog_charge_roll_reroll_permissions_for_unit",
-        "catalog_enhancement_charge_roll_reroll_permissions"
+        "catalog_roll_reroll_permissions",
+        "catalog_unit_roll_reroll_permissions"
       ],
       "paths": [
         "src/warhammer40k_core/engine/catalog_rule_consumption.py"
@@ -42646,6 +42644,7 @@
       "mandatory": true,
       "owners": [
         "@module",
+        "_catalog_enhancement_charge_roll_reroll_permissions",
         "charge_reroll_permission_for_unit"
       ],
       "paths": [

@@ -5,8 +5,8 @@
     "sha256": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9"
   },
   "manifest": {
-    "fingerprint": "283f69bcff9b3bf65f4563fd49f379c1e70ae634d64ad9192070e1ac44056414",
-    "sha256": "1d23d50d20af790b1ebe46a8e1510ef7c314d4d323176e47b09aebd0eeb753e2"
+    "fingerprint": "74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
+    "sha256": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a"
   },
   "schema": "finite-battle-lust-v1",
   "source_tools": {

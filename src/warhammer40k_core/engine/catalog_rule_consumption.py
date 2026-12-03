@@ -1377,44 +1377,6 @@ def catalog_charge_roll_reroll_permission_for_unit(
     )
 
 
-def catalog_charge_roll_reroll_permissions_for_unit(
-    *,
-    ability_index: AbilityCatalogIndex,
-    unit: UnitInstance,
-    current_model_instance_ids: tuple[str, ...],
-    player_id: str,
-) -> tuple[RerollPermission, ...]:
-    return _catalog_unit_roll_reroll_permissions(
-        ability_index=ability_index,
-        unit=unit,
-        current_model_instance_ids=current_model_instance_ids,
-        player_id=player_id,
-        roll_type="charge_roll",
-        timing_window="after_charge_roll",
-    )
-
-
-def catalog_enhancement_charge_roll_reroll_permissions(
-    *,
-    ability_index: AbilityCatalogIndex,
-    living_enhancement_ids: frozenset[str],
-    player_id: str,
-) -> tuple[RerollPermission, ...]:
-    records = tuple(
-        record
-        for record in ability_index.records_for(TimingTriggerKind.AFTER_DICE_ROLL)
-        if record.source_kind is AbilitySourceKind.ENHANCEMENT
-        and record.definition.ability_id in living_enhancement_ids
-        and ability_record_is_active_generic_rule_ir(record)
-    )
-    return _catalog_roll_reroll_permissions(
-        records=records,
-        player_id=player_id,
-        roll_type="charge_roll",
-        timing_window="after_charge_roll",
-    )
-
-
 def catalog_wound_roll_reroll_permission_for_attack(
     *,
     ability_index: AbilityCatalogIndex,
@@ -3815,7 +3777,7 @@ def _catalog_roll_reroll_permission_for_unit(
     roll_type: str,
     timing_window: str,
 ) -> RerollPermission | None:
-    permissions = _catalog_unit_roll_reroll_permissions(
+    permissions = catalog_unit_roll_reroll_permissions(
         ability_index=ability_index,
         unit=unit,
         current_model_instance_ids=current_model_instance_ids,
@@ -3828,7 +3790,7 @@ def _catalog_roll_reroll_permission_for_unit(
     return permissions[0] if permissions else None
 
 
-def _catalog_unit_roll_reroll_permissions(
+def catalog_unit_roll_reroll_permissions(
     *,
     ability_index: AbilityCatalogIndex,
     unit: UnitInstance,
@@ -3840,7 +3802,7 @@ def _catalog_unit_roll_reroll_permissions(
     _validate_ability_index(ability_index)
     _validate_unit(unit)
     current_ids = _validate_current_model_instance_ids(current_model_instance_ids)
-    return _catalog_roll_reroll_permissions(
+    return catalog_roll_reroll_permissions(
         records=_unit_scoped_generic_records(
             ability_index=ability_index,
             unit=unit,
@@ -3853,7 +3815,7 @@ def _catalog_unit_roll_reroll_permissions(
     )
 
 
-def _catalog_roll_reroll_permissions(
+def catalog_roll_reroll_permissions(
     *,
     records: tuple[AbilityCatalogRecord, ...],
     player_id: str,

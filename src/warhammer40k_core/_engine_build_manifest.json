@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:283f69bcff9b3bf65f4563fd49f379c1e70ae634d64ad9192070e1ac44056414",
-  "fingerprint": "283f69bcff9b3bf65f4563fd49f379c1e70ae634d64ad9192070e1ac44056414",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
+  "fingerprint": "74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
   "resource_count": 3350,
   "resources": [
     {
@@ -1860,9 +1860,9 @@
       "sha256": "0d22ad3c274431c45376927396bc8356b1c515badca41c821a7b29d126cacd78"
     },
     {
-      "byte_length": 267087,
+      "byte_length": 265872,
       "path": "warhammer40k_core/engine/catalog_rule_consumption.py",
-      "sha256": "d84dd04bb24142cc63098ded06c30abd2a4605ad0b2ca4e973176273a2079598"
+      "sha256": "c1682c57957907fe113dc3a459345ee8f338b2fa12e887654cae1f976b4d3a47"
     },
     {
       "byte_length": 784,
@@ -2185,9 +2185,9 @@
       "sha256": "4125bbc95678e3d7030096758c20c3d480c40882c7cfd76a7f90852cd66f0279"
     },
     {
-      "byte_length": 5736,
+      "byte_length": 6651,
       "path": "warhammer40k_core/engine/charge_roll_permissions.py",
-      "sha256": "df2ad459c9ddd9ef41b4a9ac0264b168c82d1aa9cd6ed3b7718dc6d77a886a2c"
+      "sha256": "f063e0485a32d61887b1aab0b4af6bea5d7f35fed82e9e5c47330220f418e389"
     },
     {
       "byte_length": 2709,

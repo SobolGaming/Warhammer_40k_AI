@@ -3,13 +3,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.dice import RerollPermission
-from warhammer40k_core.engine.abilities import AbilityCatalogIndex
+from warhammer40k_core.engine.abilities import (
+    AbilityCatalogIndex,
+    AbilitySourceKind,
+    ability_record_is_active_generic_rule_ir,
+)
 from warhammer40k_core.engine.catalog_conditional_leader_queries import (
     conditional_leading_roll_reroll_permissions,
 )
 from warhammer40k_core.engine.catalog_rule_consumption import (
-    catalog_charge_roll_reroll_permissions_for_unit,
-    catalog_enhancement_charge_roll_reroll_permissions,
+    catalog_roll_reroll_permissions,
+    catalog_unit_roll_reroll_permissions,
 )
 from warhammer40k_core.engine.catalog_selected_target_charge_effects import (
     catalog_selected_target_charge_reroll_permission_for_unit,
@@ -22,6 +26,7 @@ from warhammer40k_core.engine.source_backed_rerolls import (
     source_backed_reroll_permission_contexts_for_unit,
     unique_source_backed_reroll_permission_contexts,
 )
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_factory import UnitInstance
 
 if TYPE_CHECKING:
@@ -53,16 +58,18 @@ def charge_reroll_permission_for_unit(
             *(
                 permission
                 for component in view.living_components
-                for permission in catalog_charge_roll_reroll_permissions_for_unit(
+                for permission in catalog_unit_roll_reroll_permissions(
                     ability_index=ability_index,
                     unit=component.unit,
                     current_model_instance_ids=current_model_instance_ids_for_charge_unit(
                         state=state, unit=component.unit
                     ),
                     player_id=player_id,
+                    roll_type=CHARGE_ROLL_TYPE,
+                    timing_window="after_charge_roll",
                 )
             ),
-            *catalog_enhancement_charge_roll_reroll_permissions(
+            *_catalog_enhancement_charge_roll_reroll_permissions(
                 ability_index=ability_index,
                 living_enhancement_ids=living_rules_unit_enhancement_ids(state=state, unit=view),
                 player_id=player_id,
@@ -108,6 +115,27 @@ def charge_reroll_permission_for_unit(
     return min(
         permissions,
         key=lambda permission: (not permission.mandatory, permission.source_id),
+    )
+
+
+def _catalog_enhancement_charge_roll_reroll_permissions(
+    *,
+    ability_index: AbilityCatalogIndex,
+    living_enhancement_ids: frozenset[str],
+    player_id: str,
+) -> tuple[RerollPermission, ...]:
+    records = tuple(
+        record
+        for record in ability_index.records_for(TimingTriggerKind.AFTER_DICE_ROLL)
+        if record.source_kind is AbilitySourceKind.ENHANCEMENT
+        and record.definition.ability_id in living_enhancement_ids
+        and ability_record_is_active_generic_rule_ir(record)
+    )
+    return catalog_roll_reroll_permissions(
+        records=records,
+        player_id=player_id,
+        roll_type=CHARGE_ROLL_TYPE,
+        timing_window="after_charge_roll",
     )
 
 
