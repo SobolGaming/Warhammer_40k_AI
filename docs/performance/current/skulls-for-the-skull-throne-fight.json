@@ -16,9 +16,9 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
     "samples": {
       "complete-fight-phase": [
-        21.34009613100011,
-        20.387507169999935,
-        20.36553829400009
+        21.04372269600026,
+        19.80892818099983,
+        19.871689739999965
       ]
     },
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6"
@@ -43,14 +43,14 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1",
     "samples": {
       "complete-fight-phase": [
-        20.457513955999957,
-        20.435283675999926,
-        20.424909616999912
+        19.775175439000122,
+        19.866900750999775,
+        19.90168127600009
       ]
     },
     "workload_sha256": "897e5c098c475f54ba17136f58a4c23df9d00450d7131eb85d1f82e4c3cd7af6"
   },
-  "head_input_digest": "4281358a356ec6b9cc229e9c12fd7ff6f13597bc11947287171dcc5084c3784b",
+  "head_input_digest": "52e5aa896a25fb51ec4bdcdbae72c9403725ff8f12e7707e703c0386b2f8f0ea",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",
