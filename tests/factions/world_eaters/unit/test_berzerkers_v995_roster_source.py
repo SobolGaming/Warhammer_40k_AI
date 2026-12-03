@@ -1529,6 +1529,7 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
         source.HACK_AND_SLASH_STRATAGEM_ID,
         source.PUNISH_THE_CRAVEN_STRATAGEM_ID,
         source.SCORN_THE_WITCH_STRATAGEM_ID,
+        source.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID,
     }
 
     formation_id = "attached-unit:berzerkers-a:exalted-eightbound-1"

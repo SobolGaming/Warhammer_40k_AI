@@ -1,11 +1,14 @@
 from __future__ import annotations
 
-from typing import cast
+from functools import partial
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.model_destruction_cause_authority import (
+    ModelDestructionCauseKind,
     consumed_model_destruction_cause_authority_for_event,
 )
 from warhammer40k_core.engine.model_destruction_primary_events import (
@@ -21,6 +24,12 @@ from warhammer40k_core.engine.rule_trigger_state import (
     rule_trigger_history,
 )
 from warhammer40k_core.engine.rules_units import rules_unit_views_from_armies
+from warhammer40k_core.engine.sequencing import SequencingConflictContext
+from warhammer40k_core.engine.timing_batch_runtime import timing_batches_for_context
+from warhammer40k_core.engine.timing_rule_candidates import (
+    TimingRuleCandidate,
+    resolve_timing_rule_candidates,
+)
 from warhammer40k_core.engine.unit_destroyed_hooks import (
     ModelDestroyedContext,
     UnitDestroyedContext,
@@ -29,6 +38,16 @@ from warhammer40k_core.engine.unit_destroyed_hooks import (
     physical_component_destruction_completion_events_for_phase,
     unit_destruction_completion_events_for_phase,
 )
+from warhammer40k_core.engine.unit_destruction_sequencing import (
+    model_destruction_timing_context,
+    unit_destruction_timing_context,
+)
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+        AttackSequenceCompletedContext,
+    )
+
 
 OCCURRENCE_RECORDED_EVENT = "model_destruction_occurrence_recorded"
 
@@ -104,10 +123,9 @@ def destruction_source_event(
     return event
 
 
-def destroyed_unit_context(
-    *, state: GameState, decisions: DecisionController, trigger: RuleTrigger
+def _destroyed_unit_context(
+    *, state: GameState, decisions: DecisionController, trigger: RuleTrigger, event: EventRecord
 ) -> UnitDestroyedContext | None:
-    event = destruction_source_event(state=state, decisions=decisions, trigger=trigger)
     if not isinstance(trigger.context, dict):
         raise GameLifecycleError("Model destruction context must be an object.")
     phase = BattlePhase(cast(str, trigger.context["phase"]))
@@ -167,7 +185,9 @@ def record_model_destruction_occurrences(
         if trigger.kind is not RuleTriggerKind.MODEL_DESTRUCTION or trigger.trigger_id in recorded:
             continue
         event = destruction_source_event(state=state, decisions=decisions, trigger=trigger)
-        context = destroyed_unit_context(state=state, decisions=decisions, trigger=trigger)
+        context = _destroyed_unit_context(
+            state=state, decisions=decisions, trigger=trigger, event=event
+        )
         phase = state.current_battle_phase
         if phase is None:
             raise GameLifecycleError("Model destruction occurrence requires its source phase.")
@@ -209,6 +229,95 @@ def record_model_destruction_occurrences(
         decisions.event_log.append(OCCURRENCE_RECORDED_EVENT, {"trigger_id": trigger.trigger_id})
 
 
+def model_destruction_sequencing_authority(
+    *, state: GameState, decisions: DecisionController, trigger: RuleTrigger
+) -> tuple[ModelDestroyedContext, UnitDestroyedContext | None, SequencingConflictContext]:
+    event = destruction_source_event(state=state, decisions=decisions, trigger=trigger)
+    unit = _destroyed_unit_context(state=state, decisions=decisions, trigger=trigger, event=event)
+    phase = state.current_battle_phase
+    if phase is None:
+        raise GameLifecycleError("Model destruction requires its source phase.")
+    model = ModelDestroyedContext(
+        state=state,
+        decisions=decisions,
+        phase=phase,
+        event=event,
+    )
+    timing = (
+        model_destruction_timing_context(model)
+        if unit is None
+        else unit_destruction_timing_context(unit)
+    )
+    return model, unit, timing
+
+
+def _attack_sequence_for_casualty(state: GameState, event: EventRecord) -> str | None:
+    cause = consumed_model_destruction_cause_authority_for_event(state=state, event=event)
+    if cause.cause_kind is not ModelDestructionCauseKind.ATTACK_DAMAGE:
+        return None
+    # The attack producer also owns collateral deaths from its nested Deadly Demise.
+    sequence_id = cause.producer_context.get("sequence_id")
+    if type(sequence_id) is not str:
+        raise GameLifecycleError("Attack destruction cause lost its sequence identity.")
+    return sequence_id
+
+
+def model_destroyed_during_attacks(context: ModelDestroyedContext) -> bool:
+    sequence_id = _attack_sequence_for_casualty(context.state, context.event)
+    if sequence_id is None:
+        return False
+    for event in context.decisions.event_log.records:
+        if event == context.event:
+            return True
+        if (
+            event.event_type == "attack_sequence_completed"
+            and isinstance(event.payload, dict)
+            and event.payload.get("sequence_id") == sequence_id
+        ):
+            return False
+    raise GameLifecycleError("Model destruction is absent from the attack history.")
+
+
+def attack_sequence_casualties(
+    context: AttackSequenceCompletedContext,
+) -> tuple[ModelDestroyedContext, ...]:
+    if context.completed_model_instance_ids is not None:
+        return ()
+    phase = context.state.current_battle_phase
+    if phase is None:
+        raise GameLifecycleError("Attack casualties require the current phase.")
+    sequence_id = context.attack_sequence.sequence_id
+    consumed = {
+        event.event_id: event
+        for cause in context.state.model_destruction_cause_authorities
+        if cause.cause_kind is ModelDestructionCauseKind.ATTACK_DAMAGE
+        and cause.producer_context.get("sequence_id") == sequence_id
+        and (event := cause.model_destroyed_event) is not None
+    }
+    if not consumed:
+        return ()
+    casualties: list[ModelDestroyedContext] = []
+    for event in context.decisions.event_log.records:
+        if event.event_id == context.attack_sequence_completed_event_id:
+            return tuple(casualties)
+        if consumed.get(event.event_id) == event:
+            casualties.append(
+                ModelDestroyedContext(
+                    state=context.state, decisions=context.decisions, phase=phase, event=event
+                )
+            )
+    raise GameLifecycleError("Attack casualties require their exact completion boundary.")
+
+
+def destruction_candidates(
+    registry: UnitDestroyedHookRegistry,
+    model: ModelDestroyedContext,
+    unit: UnitDestroyedContext | None,
+) -> tuple[TimingRuleCandidate, ...]:
+    unit_candidates = () if unit is None else registry.candidates_for(unit)
+    return (*unit_candidates, *registry.model_candidates_for(model))
+
+
 def resolve_model_destruction_trigger(
     *,
     state: GameState,
@@ -216,38 +325,45 @@ def resolve_model_destruction_trigger(
     trigger: RuleTrigger,
     registry: UnitDestroyedHookRegistry,
 ) -> LifecycleStatus | None:
-    from warhammer40k_core.engine.unit_destruction_sequencing import (
-        resolve_unit_destroyed_candidates,
-    )
-
     if not release_rule_trigger(decisions=decisions, trigger=trigger):
         from warhammer40k_core.engine.rule_trigger_state import unreleased_rule_trigger_status
 
         return unreleased_rule_trigger_status(
             decisions=decisions, trigger=trigger, stage=state.stage
         )
-    context = destroyed_unit_context(state=state, decisions=decisions, trigger=trigger)
-    status = (
-        None
-        if context is None
-        else resolve_unit_destroyed_candidates(context=context, registry=registry)
+    model, unit, timing = model_destruction_sequencing_authority(
+        state=state, decisions=decisions, trigger=trigger
     )
-    from warhammer40k_core.engine.phase import LifecycleStatusKind
-    from warhammer40k_core.engine.timing_batch_runtime import timing_batches_for_context
-    from warhammer40k_core.engine.unit_destruction_sequencing import unit_destruction_timing_context
-
-    batches = (
-        ()
-        if context is None
-        else timing_batches_for_context(decisions, unit_destruction_timing_context(context))
+    outcome = resolve_timing_rule_candidates(
+        decisions=decisions,
+        context=timing,
+        discover=partial(destruction_candidates, registry, model, unit),
+        next_request_id=state.next_decision_request_id,
     )
-    if status is None or (
-        status.status_kind is LifecycleStatusKind.ADVANCED
-        and batches
-        and batches[-1].current_batch_complete
-    ):
+    if isinstance(outcome, DecisionRequest):
+        decisions.request_decision(outcome)
+        return LifecycleStatus.waiting_for_decision(
+            stage=state.stage,
+            decision_request=outcome,
+            payload={
+                "phase_body_status": (
+                    "model_destroyed_rule_pending"
+                    if unit is None
+                    else "unit_destroyed_rule_pending"
+                )
+            },
+        )
+    if outcome is None:
         complete_rule_trigger(decisions=decisions, trigger=trigger)
-    return status
+        return None
+
+    from warhammer40k_core.engine.phase import LifecycleStatusKind
+
+    if outcome.status_kind is LifecycleStatusKind.ADVANCED:
+        batches = timing_batches_for_context(decisions, timing)
+        if batches and batches[-1].current_batch_complete:
+            complete_rule_trigger(decisions=decisions, trigger=trigger)
+    return outcome
 
 
 def advance_model_destruction_triggers(

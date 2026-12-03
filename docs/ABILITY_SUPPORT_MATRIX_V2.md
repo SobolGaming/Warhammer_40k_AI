@@ -266,6 +266,8 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `40k.app:995:world-eaters:berzerker-warband:battle-lust:charge` | Charge |
 | `40k.app:995:world-eaters:berzerker-warband:berzerker-glaive:weapon-profile` | Weapon Profile |
 | `40k.app:995:world-eaters:berzerker-warband:blood-offering` | Blood Offering |
+| `40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne` | Skulls For The Skull Throne |
+| `40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne:additional-blessings-roll` | Skulls for the Skull Throne! |
 | `army-mustering:required-datasheet-option` | No current generated rows |
 | `catalog-ir:action-battle-shock-permission` | No current generated rows |
 | `catalog-ir:advance-roll-reroll` | Superlative Strategist |

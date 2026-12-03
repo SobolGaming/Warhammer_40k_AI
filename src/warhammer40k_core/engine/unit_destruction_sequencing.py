@@ -3,7 +3,8 @@ from __future__ import annotations
 from functools import partial
 
 from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
+from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing import SequencingConflictContext
 from warhammer40k_core.engine.timing_rule_candidates import resolve_timing_rule_candidates
 from warhammer40k_core.engine.timing_windows import (
@@ -12,6 +13,7 @@ from warhammer40k_core.engine.timing_windows import (
     TimingWindowDescriptor,
 )
 from warhammer40k_core.engine.unit_destroyed_hooks import (
+    ModelDestroyedContext,
     UnitDestroyedContext,
     UnitDestroyedHookRegistry,
 )
@@ -21,10 +23,39 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th.core_sequencin
 
 
 def unit_destruction_timing_context(context: UnitDestroyedContext) -> SequencingConflictContext:
-    state = context.state
-    identifier = f"model-destruction:{context.model_destroyed_event_id}"
-    active = context.sequencing_active_player_id
-    phase = context.completed_phase
+    return _destruction_timing_context(
+        state=context.state,
+        phase=context.completed_phase,
+        active=context.sequencing_active_player_id,
+        source_event_id=context.model_destroyed_event_id,
+        trigger_kind=TimingTriggerKind.AFTER_UNIT_DESTROYED,
+    )
+
+
+def model_destruction_timing_context(
+    context: ModelDestroyedContext,
+) -> SequencingConflictContext:
+    active = context.state.effective_active_player_id()
+    if active is None:
+        raise GameLifecycleError("Model destruction timing requires an active player.")
+    return _destruction_timing_context(
+        state=context.state,
+        phase=context.phase,
+        active=active,
+        source_event_id=context.event.event_id,
+        trigger_kind=TimingTriggerKind.AFTER_MODEL_DESTROYED,
+    )
+
+
+def _destruction_timing_context(
+    *,
+    state: GameState,
+    phase: BattlePhase,
+    active: str,
+    source_event_id: str,
+    trigger_kind: TimingTriggerKind,
+) -> SequencingConflictContext:
+    identifier = f"model-destruction:{source_event_id}"
     return SequencingConflictContext(
         conflict_id=identifier,
         game_id=state.game_id,
@@ -36,10 +67,14 @@ def unit_destruction_timing_context(context: UnitDestroyedContext) -> Sequencing
             battle_round=state.battle_round,
             active_player_id=active,
             phase=phase,
-            trigger_event_id=context.model_destroyed_event_id,
+            trigger_event_id=source_event_id,
             descriptor=TimingWindowDescriptor(
-                descriptor_id="unit-destruction-sequencing",
-                trigger_kind=TimingTriggerKind.AFTER_UNIT_DESTROYED,
+                descriptor_id=(
+                    "unit-destruction-sequencing"
+                    if trigger_kind is TimingTriggerKind.AFTER_UNIT_DESTROYED
+                    else "model-destruction-sequencing"
+                ),
+                trigger_kind=trigger_kind,
                 phase=phase,
                 source_rule_id=RULES_SEQUENCING_SOURCE_ID,
                 source_step="model_destroyed",

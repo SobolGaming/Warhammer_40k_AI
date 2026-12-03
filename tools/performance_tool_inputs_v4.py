@@ -180,6 +180,12 @@ FAVOURED_OF_KHORNE_REPORT_PATH = (
     "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json"
 )
 
+SKULLS_BASE = "2c80edf5d14e8fb9e117d99c45da605bdc18931d"
+SKULLS_SPEC_PATH = "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json"
+SKULLS_REPORT_PATH = (
+    "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json"
+)
+
 BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
 BATTLE_LUST_SPEC_PATH = "docs/performance/policy-v3/battle-lust-input-roles-v4.json"
 BATTLE_LUST_REPORT_PATH = "docs/performance/current/battle-lust-external-contract-source-reuse.json"
@@ -197,6 +203,66 @@ HACK_AND_SLASH_REPORT_PATH = (
 )
 
 _SCOPES = (
+    ReviewedScope(
+        SKULLS_BASE,
+        SKULLS_SPEC_PATH,
+        "03e66222fc54f8c74920316f72d308948fc29014e4210f40cdd2946b5703d102",
+        "f89523f8f791914ac47ade1e1fd1776ac60d1150d8ca3a9c1bf645d76770cf78",
+        SKULLS_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py",
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py",
+                "src/warhammer40k_core/engine/faction_content/bundle.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+                "src/warhammer40k_core/engine/lifecycle.py",
+                "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py",
+                "src/warhammer40k_core/engine/model_destruction_triggers.py",
+                "src/warhammer40k_core/engine/rule_trigger_runtime.py",
+                "src/warhammer40k_core/engine/unit_destroyed_hooks.py",
+                "src/warhammer40k_core/engine/unit_destruction_sequencing.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "src/warhammer40k_core/engine/interaction_metadata.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED
+        | {
+            "contracts/examples/decisions/family-coverage.json",
+            "contracts/examples/decisions/interaction-conformance.json",
+        },
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json",
+                "docs/DECISION_SUBMISSION_CATALOG.md",
+                "docs/performance/policy-v3/operation-map.json",
+                "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_order96_reroll_authority.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/gameplay_helpers.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py",
+                "tests/phase15c_fight_order_helpers.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         BATTLE_LUST_BASE,
         BATTLE_LUST_SPEC_PATH,

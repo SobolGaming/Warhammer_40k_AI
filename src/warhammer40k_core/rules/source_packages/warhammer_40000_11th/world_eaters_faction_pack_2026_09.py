@@ -1085,3 +1085,12 @@ def blood_offering_rule_ir() -> RuleIR:
             ),
         ),
     )
+
+
+# Owner-supplied v995 card, corroborated by the approved Warband mirror. The
+# September publisher update does not amend this card.
+SKULLS_FOR_THE_SKULL_THRONE_SOURCE_ID = (
+    "40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne"
+)
+SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID = "000008431005"
+SKULLS_FOR_THE_SKULL_THRONE_CP = 1

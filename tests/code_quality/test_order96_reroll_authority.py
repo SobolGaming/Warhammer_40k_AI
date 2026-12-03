@@ -17,14 +17,17 @@ ENGINE = ROOT / "src/warhammer40k_core/engine"
 
 
 def test_every_engine_reroll_consumer_has_an_audited_authorizing_decision() -> None:
-    # Both component adapters translate an already accepted player decision.
-    # Command Re-roll uses the CP choice and Blood God's Favour uses the final
-    # battle-round choice plus the previously recorded component indices.
+    # Component adapters translate an already accepted player decision.
+    # Command Re-roll uses the CP choice. Blessings rerolls use the final
+    # round-start or destruction-bound choice plus the recorded component indices.
     expected = {
         ("attack_sequence_dice_rerolls.py", "apply_source_backed_attack_dice_reroll_decision"),
         ("battle_shock_resolution.py", "apply_battle_shock_reroll_resolution_decision"),
         ("charge_roll_flow.py", "_apply_charge_roll_reroll_decision"),
-        ("faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py", "apply_result"),
+        (
+            "faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+            "apply_component_result",
+        ),
         ("phases/movement_resolution_flow.py", "_apply_advance_roll_reroll_decision"),
         ("stratagems_core_handlers.py", "_apply_command_reroll_handler"),
         ("stratagems_core_handlers.py", "apply_command_reroll_decision"),
@@ -57,7 +60,10 @@ def test_every_engine_reroll_consumer_has_an_audited_authorizing_decision() -> N
     assert observed == expected
     assert synthetic == {
         ("stratagems_core_handlers.py", "_apply_command_reroll_handler"),
-        ("faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py", "apply_result"),
+        (
+            "faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+            "apply_component_result",
+        ),
     }
 
 

@@ -1,0 +1,114 @@
+{
+  "base": "2c80edf5d14e8fb9e117d99c45da605bdc18931d",
+  "base_manifest": {
+    "fingerprint": "74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
+    "sha256": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a"
+  },
+  "manifest": {
+    "fingerprint": "7123119ed5b8242ba8d46afb321873de10c7df5ef09860f03620f50c03faa184",
+    "sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280"
+  },
+  "raw_sources": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
+      "after": "43bfbcfdd173182a55ff0dda2755f9b80833d769abad80abb7c2649471a505ea",
+      "before": "8ed5d1022c656789ef2069410bcfc6537f7f9d9147827b60f939e0ce839caf35"
+    }
+  },
+  "schema": "finite-skulls-for-the-skull-throne-v1",
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after": "e7916226bd7fe630b16a26c796a739fbf2ad7ad3d6a232ca43613b87d7e17f68",
+      "before": "62243fa10ebea1af1a8f8ed7759b2e0aa0a217f9c44ee06eb78395d484105708"
+    }
+  },
+  "sources": {
+    "warhammer40k_core/engine/attack_sequence_completion_hooks.py": {
+      "byte_length": 14727,
+      "path": "warhammer40k_core/engine/attack_sequence_completion_hooks.py",
+      "sha256": "d7f3605c09c88002079d8e83db4c7b0a5b868c7932073f4f7f842bf32997f9f5"
+    },
+    "warhammer40k_core/engine/faction_content/bundle.py": {
+      "byte_length": 85553,
+      "path": "warhammer40k_core/engine/faction_content/bundle.py",
+      "sha256": "1c570b5d282f006c0e58dbf074ac72bcccdc7d706d050cb1ac6680fe782f2946"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
+      "byte_length": 45171,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+      "sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
+      "byte_length": 15333,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+      "sha256": "ffd05fa981842609d5352d451315d093c229d32273f4d274f7afd2961ffd1756"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py": null,
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "byte_length": 10726,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+      "sha256": "43f98e57f6c0980ebb4c0674ce90d74af3c8eae1811b26ac0fb350932190ace4"
+    },
+    "warhammer40k_core/engine/interaction_metadata.py": {
+      "byte_length": 37389,
+      "path": "warhammer40k_core/engine/interaction_metadata.py",
+      "sha256": "02a920835fcb3310236ff58efcd9d5fa27689e0aa41b94b1c18ac19852b63b68"
+    },
+    "warhammer40k_core/engine/lifecycle.py": {
+      "byte_length": 158647,
+      "path": "warhammer40k_core/engine/lifecycle.py",
+      "sha256": "f7ad6c43ad516ed0c343cc5499b9f8e1393ef917d2c9f2c83daa14a685c4227e"
+    },
+    "warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
+      "byte_length": 4137,
+      "path": "warhammer40k_core/engine/lifecycle_destruction_prevalidation.py",
+      "sha256": "899030d79bfc1f3db0a4edb175c906b78495358b9b9af0399dd4575fa6a4d931"
+    },
+    "warhammer40k_core/engine/model_destruction_triggers.py": {
+      "byte_length": 13104,
+      "path": "warhammer40k_core/engine/model_destruction_triggers.py",
+      "sha256": "24196e67e8145472ceb7ae0ad86cf2b6a6ab8d16b92a85ed75e9ffa88ac29241"
+    },
+    "warhammer40k_core/engine/rule_trigger_runtime.py": {
+      "byte_length": 17892,
+      "path": "warhammer40k_core/engine/rule_trigger_runtime.py",
+      "sha256": "d56ba2d0b87c2f439dffac75a8c8ba60565de3218a1432e30c7056fefef60e48"
+    },
+    "warhammer40k_core/engine/unit_destroyed_hooks.py": {
+      "byte_length": 54814,
+      "path": "warhammer40k_core/engine/unit_destroyed_hooks.py",
+      "sha256": "6ce8c9d76dbf1c2edca802118d74c8d53a31ce5c5aa02407df537510a5402f92"
+    },
+    "warhammer40k_core/engine/unit_destruction_sequencing.py": {
+      "byte_length": 2750,
+      "path": "warhammer40k_core/engine/unit_destruction_sequencing.py",
+      "sha256": "c8ad7f37c2717024fb1f5ce53484320eecbc7315b18ef162a83590baf315eabd"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "byte_length": 42932,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+      "sha256": "a5c4a2e9e8ad972d2decf7a43f3473c05ff04374917aca82358c556f8a9cf664"
+    }
+  },
+  "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "2b9b3ea77abdfef3e56e7993cacc47765e03812f",
+      "bytes": 158437,
+      "mode": "100644",
+      "sha256": "3da8b152caa47c09579fb8558118a61614dd30ab97954f2e27248eeaa7aee6c4"
+    }
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "blob_sha1": "ad8e15ffb188903943e766d8a0840a1e95837545",
+      "bytes": 158494,
+      "mode": "100644",
+      "sha256": "9dec05ddc1e6898fd1218d068e2795dc84d392919381f3c8a0d6b521759e96ed"
+    },
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
+      "blob_sha1": "1427c9bdb198f32ca4c962544aff1e3a9bbe691e",
+      "bytes": 36141,
+      "mode": "100644",
+      "sha256": "4e48bf9d6b7667334b8acef1a7a13b4524d4cb0b002c76df6d36b7430cdcee65"
+    }
+  }
+}

@@ -30,7 +30,7 @@ The [July source review manifest](../../data/source_manifests/faction_pack_datas
 
 The [Berzerkers v995 roster](../../data/army_lists/berzerkers.json) is a 1,985-point Strike Force with Purge the Foe, Berzerker Warband and Vessels of Wrath (2 + 1 Detachment Points). Native setup covers 15 selections, 57 models and three Leader attachments. Khârn and ten Berzerkers start in the Rhino. Lord Invocatus and the Slaughterbound lead the other two formations, and Angron is Warlord.
 
-The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Berzerker's Wrath, Blood Offering, Frenzied Resilience, Hack and Slash, and Apoplectic Frenzy for Berzerker Warband, and Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
+The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Berzerker's Wrath, Blood Offering, Frenzied Resilience, Hack and Slash, Apoplectic Frenzy, and Skulls for the Skull Throne! for Berzerker Warband, and Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
 
 ### Detachments
 
@@ -69,11 +69,11 @@ subtracts 1 from the Damage characteristic of attacks allocated to the bearer.
 [40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
 
 Favoured of Khorne costs 20 points. A bearer on the battlefield can reroll up to
-two dice from the native battle-round-start Blessings roll. When Angron's Blood
-God's Favour also applies, the owner chooses which optional effect resolves
-first. The effects share one roll, and each die can be rerolled only once. This
-applies the default Core sequencing rules. The per-roll reroll handler is
-reusable. Additional Fight-phase Blessings roll producers are open.
+two dice from each supported pool, including the battle-round-start Blessings
+roll and the separate roll from Skulls for the Skull Throne! in the same round.
+When Angron's Blood God's Favour also applies, the owner chooses which optional
+effect resolves first. Each die can be rerolled only once within its own pool.
+Other additional Blessings roll producers remain open.
 [Berzerker Warband](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband), [Core Concepts](https://www.40k.app/rules/01-core-concepts)
 
 Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
@@ -107,9 +107,11 @@ Frenzied Resilience costs 2 CP in Fight and protects one targeted World Eaters r
 
 Blood Offering costs 1 CP in either player's turn after a friendly World Eaters unit is destroyed. Its player can secure one objective the unit was in range of at destruction and that player controlled at the preceding phase end. Native tests cover attacks, Hazardous, Desperate Escape, and terrain objectives. The objective stays secured until the opponent has strictly greater OC at a phase end. [v995 source and coverage](audit/berzerkers-v995.md#pending-optional-stratagems)
 
+Skulls for the Skull Throne! costs 1 CP in either Fight phase after a friendly World Eaters unit destroys a Character or Monster model. For attacks, the choice follows the entire attack sequence. The destroying unit is the target. The separate Blessings roll can add one Blessing through the end of the round, alongside active Blessings. [Native timing and replay evidence](audit/berzerkers-v995.md#skulls-for-the-skull-throne)
+
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
-| Berzerker Warband | Apoplectic Frenzy<br>Berzerker's Wrath<br>Blood Offering<br>Frenzied Resilience<br>Hack and Slash | None | SKULLS FOR THE SKULL THRONE! |
+| Berzerker Warband | Apoplectic Frenzy<br>Berzerker's Wrath<br>Blood Offering<br>Frenzied Resilience<br>Hack and Slash<br>Skulls for the Skull Throne! | None | None |
 | Brazen Engines | Goaded to Fury | None | Apoplectic Clarity<br>Trail of Destruction |
 | Butchers of Khorne | None | None | A Trophy for the Throne<br>Focused Ferocity<br>Wrath Beyond Reason |
 | Cult of Blood | None | None | BLOODTHIRSTY HORDE<br>BLOODY VENGEANCE<br>BRAZEN IDOL<br>DRAWN TO THE SLAUGHTER<br>FAIL NOT THE BLOOD GOD<br>IN THE SHADOW OF BRASS IDOLS |

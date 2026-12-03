@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/battle-lust-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -277,6 +277,138 @@
     }
   },
   "operations": {
+    "skulls-attack-casualty-and-return-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py",
+        "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py",
+        "src/warhammer40k_core/engine/model_destruction_triggers.py",
+        "src/warhammer40k_core/engine/rule_trigger_runtime.py",
+        "src/warhammer40k_core/engine/unit_destroyed_hooks.py",
+        "src/warhammer40k_core/engine/unit_destruction_sequencing.py"
+      ],
+      "owners": [
+        "@module",
+        "AttackSequenceCompletedHookRegistry",
+        "AttackSequenceCompletedHookRegistry.candidates_for",
+        "AttackSequenceCompletedHookRegistry.from_bindings",
+        "UnitDestroyedHookBinding",
+        "UnitDestroyedHookBinding.__post_init__",
+        "UnitDestroyedHookRegistry._active_model_bindings",
+        "UnitDestroyedHookRegistry.attack_completion_candidates",
+        "UnitDestroyedHookRegistry.model_candidates_for",
+        "_attack_sequence_for_casualty",
+        "_destroyed_unit_context",
+        "_destruction_request_authority",
+        "_destruction_timing_context",
+        "attack_sequence_casualties",
+        "destroyed_unit_context",
+        "destruction_candidates",
+        "model_destroyed_during_attacks",
+        "model_destroyed_rule_dispatch_handler",
+        "model_destruction_sequencing_authority",
+        "model_destruction_timing_context",
+        "record_model_destruction_occurrences",
+        "resolve_model_destruction_trigger",
+        "unit_destruction_timing_context",
+        "validate_destruction_request_authority",
+        "validate_trigger_order_candidates"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "skulls-blessings-roll-and-continuation": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py"
+      ],
+      "owners": [
+        "@module",
+        "_active_blessings_effects_for_player",
+        "_continuation",
+        "_finished",
+        "_last_blessings_selection_event_index",
+        "_queue_continuation",
+        "_record_blessing_consumers",
+        "_request",
+        "_reroll_sources",
+        "_roll",
+        "_selection",
+        "_source_request",
+        "_stratagem_context",
+        "_use_for_window",
+        "active_blessings_for_player",
+        "apply_blessings_selection_result",
+        "apply_component_result",
+        "apply_result",
+        "blessings_selection_options",
+        "blessings_selection_recorded_for_player",
+        "candidates",
+        "component_request",
+        "record_additional_blessing",
+        "request",
+        "reroll_sources",
+        "round_start_roll",
+        "sequencing_candidates",
+        "start_roll",
+        "stratagem_record"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "skulls-interaction-and-contract-examples": {
+      "paths": [
+        "contracts/examples/decisions/family-coverage.json",
+        "contracts/examples/decisions/interaction-conformance.json",
+        "src/warhammer40k_core/engine/interaction_metadata.py"
+      ],
+      "owners": [
+        "@module",
+        "@document"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "skulls-exact-source-and-native-qualification": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json",
+        "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json",
+        "docs/performance/current/skulls-for-the-skull-throne-dice.json",
+        "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json",
+        "docs/performance/current/skulls-for-the-skull-throne-fight.json",
+        "docs/performance/current/skulls-for-the-skull-throne-movement.json",
+        "docs/performance/current/skulls-for-the-skull-throne-objective-control.json",
+        "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json",
+        "docs/performance/policy-v3/operation-map.json",
+        "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json",
+        "scripts/engine_numerical_identity_test_admission.py",
+        "scripts/fortification_engagement_test_admission.py",
+        "scripts/horrifying_beauty_test_admission.py",
+        "tests/code_quality/test_generated_faction_docs.py",
+        "tests/code_quality/test_order96_reroll_authority.py",
+        "tests/daemons_native_source_preservation.py",
+        "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py",
+        "tools/performance_tool_inputs_v4.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
     "apoplectic-frenzy-source-and-qualification": {
       "families": [],
       "mandatory": true,

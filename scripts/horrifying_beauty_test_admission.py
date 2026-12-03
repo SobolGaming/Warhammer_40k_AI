@@ -74,6 +74,11 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+SKULLS_BASE = "2c80edf5d14e8fb9e117d99c45da605bdc18931d"
+SKULLS_RECEIPT = "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json"
+SKULLS_SHA256 = "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b"
+SKULLS_OWNER = "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py"
+
 BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
 BATTLE_LUST_RECEIPT = "data/source_audits/ci64_provenance_v1/battle-lust-v1.json"
 BATTLE_LUST_SHA256 = "9390478782f30034763257d37b95c49c61521810ffc345981028b65da54e4d7d"
@@ -222,6 +227,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def skulls_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_skulls_admission)
+
+
+def _validate_skulls_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=SKULLS_RECEIPT,
+        receipt_digest=SKULLS_SHA256,
+        name="Skulls for the Skull Throne!",
+        schema="finite-skulls-for-the-skull-throne-v1",
+        base=SKULLS_BASE,
+        owner=SKULLS_OWNER,
+    )
+
+
 def battle_lust_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -237,6 +260,7 @@ def _validate_battle_lust_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-battle-lust-v1",
         base=BATTLE_LUST_BASE,
         owner=BATTLE_LUST_OWNER,
+        successor=skulls_admission(root),
     )
 
 
@@ -256,6 +280,7 @@ def _validate_apoplectic_frenzy_admission(root: Path) -> FightStartAdmission | N
         base=APOPLECTIC_FRENZY_BASE,
         owner=APOPLECTIC_FRENZY_OWNER,
         successor=battle_lust_admission(root),
+        test_successor=skulls_admission(root),
     )
 
 
@@ -676,11 +701,12 @@ def _load_admission(
         raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
     expected_keys = _Receipt.__required_keys__ - {"raw_sources", "source_tools", "test_preimages"}
-    if base == FAVOURED_OF_KHORNE_BASE:
+    has_raw_blessings_source = base in (FAVOURED_OF_KHORNE_BASE, SKULLS_BASE)
+    if has_raw_blessings_source:
         expected_keys |= {"raw_sources"}
     raw_sources = data.get("raw_sources", {})
     if raw_sources.keys() != (
-        {FAVOURED_BLESSINGS_REROLL_SOURCE} if base == FAVOURED_OF_KHORNE_BASE else set()
+        {FAVOURED_BLESSINGS_REROLL_SOURCE} if has_raw_blessings_source else set()
     ):
         raise SystemExit(f"{name} raw runtime source inventory drifted.")
     expected_tests: set[str] = {owner} if owner is not None else set()
@@ -699,10 +725,12 @@ def _load_admission(
         HACK_AND_SLASH_BASE,
         APOPLECTIC_FRENZY_BASE,
         BATTLE_LUST_BASE,
+        SKULLS_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
     has_roster_test_preimage = base in {
+        SKULLS_BASE,
         APOPLECTIC_FRENZY_BASE,
         HACK_AND_SLASH_BASE,
         ATTACHED_STRATEGIC_RESERVES_BASE,

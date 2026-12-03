@@ -17,9 +17,13 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, Life
 from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_weapon_selector_applies
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedHookRegistry
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+
+
+_EMPTY_DESTRUCTION_HOOKS = UnitDestroyedHookRegistry.empty()
 
 
 type AttackSequenceCompletedHandler = Callable[
@@ -103,6 +107,7 @@ class AttackSequenceCompletedHookBinding:
 @dataclass(frozen=True, slots=True)
 class AttackSequenceCompletedHookRegistry:
     bindings: tuple[AttackSequenceCompletedHookBinding, ...]
+    destruction_hooks: UnitDestroyedHookRegistry = _EMPTY_DESTRUCTION_HOOKS
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "bindings", _validate_hook_bindings(self.bindings))
@@ -112,8 +117,13 @@ class AttackSequenceCompletedHookRegistry:
         return cls(bindings=())
 
     @classmethod
-    def from_bindings(cls, bindings: tuple[AttackSequenceCompletedHookBinding, ...]) -> Self:
-        return cls(bindings=bindings)
+    def from_bindings(
+        cls,
+        bindings: tuple[AttackSequenceCompletedHookBinding, ...],
+        *,
+        destruction_hooks: UnitDestroyedHookRegistry = _EMPTY_DESTRUCTION_HOOKS,
+    ) -> Self:
+        return cls(bindings=bindings, destruction_hooks=destruction_hooks)
 
     def all_bindings(self) -> tuple[AttackSequenceCompletedHookBinding, ...]:
         return self.bindings
@@ -124,7 +134,14 @@ class AttackSequenceCompletedHookRegistry:
         from warhammer40k_core.engine.hazardous_completion import hazardous_candidates
 
         model_boundary = context.completed_model_instance_ids is not None
-        candidates = [] if model_boundary else list(hazardous_candidates(context))
+        candidates = (
+            []
+            if model_boundary
+            else [
+                *hazardous_candidates(context),
+                *self.destruction_hooks.attack_completion_candidates(context),
+            ]
+        )
         for binding in self.bindings:
             if model_boundary and not binding.supports_model_completion:
                 continue

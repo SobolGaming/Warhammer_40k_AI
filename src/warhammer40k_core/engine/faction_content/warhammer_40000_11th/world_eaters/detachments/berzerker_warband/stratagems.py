@@ -2,6 +2,7 @@
 
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
+from warhammer40k_core.engine.faction_content.stratagem_handlers import StratagemHandlerBinding
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.shooting_surge_distance import SURGE_ELIGIBLE_UNITS_KEY
 from warhammer40k_core.engine.stratagems import (
@@ -30,6 +31,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as source,
 )
 
+from . import skulls_for_the_skull_throne as skulls
 from .blood_offering import blood_offering_candidates, blood_offering_record
 
 CONTRIBUTION_ID = "warhammer_40000_11th:world_eaters:detachment:berzerker_warband:stratagems"
@@ -40,7 +42,18 @@ def runtime_contribution() -> RuntimeContentContribution:
     selected_target_key = SELECTED_TARGET_UNIT_CONTEXT_KEY
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        stratagem_handler_bindings=(
+            StratagemHandlerBinding(handler_id=skulls.HANDLER_ID, handler=skulls.start_roll),
+        ),
         unit_destroyed_hook_bindings=(
+            UnitDestroyedHookBinding(
+                hook_id=skulls.SOURCE_ID,
+                source_id=skulls.SOURCE_ID,
+                model_candidate_handler=skulls.candidates,
+                model_result_handler=skulls.apply_result,
+                required_stratagem_id=skulls.STRATAGEM_ID,
+                model_candidates_after_attack_sequence=True,
+            ),
             UnitDestroyedHookBinding(
                 hook_id=source.BLOOD_OFFERING_SOURCE_ID,
                 source_id=source.BLOOD_OFFERING_SOURCE_ID,
@@ -51,6 +64,7 @@ def runtime_contribution() -> RuntimeContentContribution:
         ),
         stratagem_records=(
             blood_offering_record(),
+            skulls.stratagem_record(),
             StratagemCatalogRecord(
                 record_id=source.APOPLECTIC_FRENZY_SOURCE_ID,
                 definition=StratagemDefinition(

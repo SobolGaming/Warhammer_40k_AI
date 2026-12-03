@@ -14,6 +14,9 @@ from warhammer40k_core.engine.rules_unit_starting_inventory import starting_rule
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+        AttackSequenceCompletedContext,
+    )
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.healing import HealingStep
 
@@ -22,6 +25,10 @@ type UnitDestroyedHandler = Callable[["UnitDestroyedContext"], None]
 type UnitDestroyedCandidateHandler = Callable[
     ["UnitDestroyedContext"], tuple[TimingRuleCandidate, ...]
 ]
+type ModelDestroyedCandidateHandler = Callable[
+    ["ModelDestroyedContext"], tuple[TimingRuleCandidate, ...]
+]
+type ModelDestroyedResultHandler = Callable[["ModelDestroyedContext", DecisionRecord], None]
 type ModelDestroyedEvent = tuple[int, str, dict[str, JsonValue]]
 type ModelRestorationEvent = tuple[int, str, tuple[str, ...]]
 
@@ -127,8 +134,11 @@ class UnitDestroyedHookBinding:
     maintenance_handler: UnitDestroyedHandler | None = None
     model_maintenance_handler: Callable[[ModelDestroyedContext], None] | None = None
     candidate_handler: UnitDestroyedCandidateHandler | None = None
+    model_candidate_handler: ModelDestroyedCandidateHandler | None = None
+    model_result_handler: ModelDestroyedResultHandler | None = None
     includes_self_destruction: bool = False
     required_stratagem_id: str | None = None
+    model_candidates_after_attack_sequence: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -139,18 +149,25 @@ class UnitDestroyedHookBinding:
                 "required_stratagem_id",
                 _validate_identifier("required_stratagem_id", self.required_stratagem_id),
             )
+        if type(self.model_candidates_after_attack_sequence) is not bool or (
+            self.model_candidates_after_attack_sequence and self.model_candidate_handler is None
+        ):
+            raise GameLifecycleError("Attack-bound destruction requires a model candidate handler.")
         if type(self.includes_self_destruction) is not bool:
             raise GameLifecycleError("Unit-destroyed self-destruction scope must be bool.")
         if (
             self.maintenance_handler is None
             and self.candidate_handler is None
             and self.model_maintenance_handler is None
+            and self.model_candidate_handler is None
         ):
             raise GameLifecycleError("Unit-destroyed binding requires maintenance or candidates.")
         for handler in (
             self.maintenance_handler,
             self.candidate_handler,
             self.model_maintenance_handler,
+            self.model_candidate_handler,
+            self.model_result_handler,
         ):
             if handler is not None and not callable(handler):
                 raise GameLifecycleError("Unit-destroyed binding handler must be callable.")
@@ -229,6 +246,71 @@ class UnitDestroyedHookRegistry:
         if (context.state.to_payload(), context.decisions.event_log.records) != before:
             raise GameLifecycleError("Unit-destroyed discovery mutated authoritative state.")
         return tuple(candidates)
+
+    def model_candidates_for(
+        self, context: ModelDestroyedContext, *, after_attack_sequence: bool = False
+    ) -> tuple[TimingRuleCandidate, ...]:
+        from warhammer40k_core.engine.model_destruction_triggers import (
+            model_destroyed_during_attacks,
+        )
+
+        bindings = self._active_model_bindings()
+        during_attacks = (
+            not after_attack_sequence
+            and any(binding.model_candidates_after_attack_sequence for binding in bindings)
+            and model_destroyed_during_attacks(context)
+        )
+        handlers = tuple(
+            binding.model_candidate_handler
+            for binding in bindings
+            if binding.model_candidate_handler is not None
+            and (
+                binding.model_candidates_after_attack_sequence
+                if after_attack_sequence
+                else not (during_attacks and binding.model_candidates_after_attack_sequence)
+            )
+        )
+        if not handlers:
+            return ()
+        before = context.state.to_payload(), context.decisions.event_log.records
+        candidates: list[TimingRuleCandidate] = []
+        for handler in handlers:
+            found = handler(context)
+            if type(found) is not tuple or any(
+                type(value) is not TimingRuleCandidate for value in found
+            ):
+                raise GameLifecycleError("Model-destroyed discovery requires typed candidates.")
+            candidates.extend(found)
+        if (context.state.to_payload(), context.decisions.event_log.records) != before:
+            raise GameLifecycleError("Model-destroyed discovery mutated authoritative state.")
+        return tuple(candidates)
+
+    def _active_model_bindings(self) -> tuple[UnitDestroyedHookBinding, ...]:
+        return tuple(
+            binding
+            for binding in self.bindings
+            if binding.model_candidate_handler is not None
+            and (
+                binding.required_stratagem_id is None
+                or binding.required_stratagem_id in self.active_stratagem_ids
+            )
+        )
+
+    def attack_completion_candidates(
+        self, context: AttackSequenceCompletedContext
+    ) -> tuple[TimingRuleCandidate, ...]:
+        from warhammer40k_core.engine.model_destruction_triggers import attack_sequence_casualties
+
+        if not any(
+            binding.model_candidates_after_attack_sequence
+            for binding in self._active_model_bindings()
+        ):
+            return ()
+        return tuple(
+            candidate
+            for model in attack_sequence_casualties(context)
+            for candidate in self.model_candidates_for(model, after_attack_sequence=True)
+        )
 
     def resolve(self, context: UnitDestroyedContext) -> LifecycleStatus | None:
         from warhammer40k_core.engine.unit_destruction_sequencing import (

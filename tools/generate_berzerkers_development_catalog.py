@@ -227,6 +227,7 @@ def build_catalog_package(
             pack.BLOOD_OFFERING_STRATAGEM_ID,
             pack.FRENZIED_RESILIENCE_STRATAGEM_ID,
             pack.HACK_AND_SLASH_STRATAGEM_ID,
+            pack.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID,
         ),
         pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
         pack.VESSELS_OF_WRATH_ID: (
@@ -261,6 +262,13 @@ def build_catalog_package(
     if pack.BERZERKER_WARBAND_ID in detachment_ids:
         # The Warband timings use the owner-identified v995 cards.
         stratagems += (
+            StratagemDefinition(
+                stratagem_id=pack.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID,
+                name="Skulls for the Skull Throne!",
+                source_id=pack.SKULLS_FOR_THE_SKULL_THRONE_SOURCE_ID,
+                command_point_cost=pack.SKULLS_FOR_THE_SKULL_THRONE_CP,
+                timing_tags=("fight",),
+            ),
             StratagemDefinition(
                 stratagem_id=pack.APOPLECTIC_FRENZY_STRATAGEM_ID,
                 name="Apoplectic Frenzy",

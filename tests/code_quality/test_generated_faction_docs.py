@@ -322,9 +322,9 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     ]
     assert stratagems["Berzerker Warband"] == [
         "Apoplectic Frenzy<br>Berzerker's Wrath<br>Blood Offering<br>Frenzied Resilience"
-        "<br>Hack and Slash",
+        "<br>Hack and Slash<br>Skulls for the Skull Throne!",
         "None",
-        "SKULLS FOR THE SKULL THRONE!",
+        "None",
     ]
     assert stratagems["Brazen Engines"] == [
         "Goaded to Fury",

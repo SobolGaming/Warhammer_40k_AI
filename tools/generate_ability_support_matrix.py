@@ -3447,6 +3447,7 @@ def _world_eaters_detachment_options(
         (warband_stratagems, september.FRENZIED_RESILIENCE_SOURCE_ID, "Supported"),
         (warband_stratagems, september.HACK_AND_SLASH_SOURCE_ID, "Supported"),
         (warband_stratagems, september.APOPLECTIC_FRENZY_SOURCE_ID, "Supported"),
+        (warband_stratagems, september.SKULLS_FOR_THE_SKULL_THRONE_SOURCE_ID, "Supported"),
     ):
         records = tuple(
             record

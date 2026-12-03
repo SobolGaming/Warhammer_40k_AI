@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 
 from warhammer40k_core.core.dice import (
@@ -17,6 +17,7 @@ from warhammer40k_core.engine.battle_round_hooks import (
     BattleRoundStartRequestContext,
     BattleRoundStartResultContext,
 )
+from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.dice import DiceRollManager
@@ -62,7 +63,7 @@ class BlessingsRerollSource:
     label: str
 
 
-def _reroll_sources(state: GameState, *, player_id: str) -> tuple[BlessingsRerollSource, ...]:
+def reroll_sources(state: GameState, *, player_id: str) -> tuple[BlessingsRerollSource, ...]:
     army = state.army_definition_for_player(player_id)
     board = state.battlefield_state
     if army is None or board is None:
@@ -108,7 +109,7 @@ def round_start_roll(
     player_id = roll_spec.actor_id
     if player_id is None:
         raise GameLifecycleError("Blessings roll requires an owning player.")
-    sources = _reroll_sources(context.state, player_id=player_id)
+    sources = reroll_sources(context.state, player_id=player_id)
     # Resume the round-start producer. Source choices and completion use the
     # resulting roll ID, including when more than one source is available.
     prepared = _prepared_roll(context, player_id=player_id, sources=sources)
@@ -162,7 +163,7 @@ def request(
     player_id = spec.actor_id
     if player_id is None or spec.roll_type != BLESSINGS_ROLL_TYPE:
         return None
-    sources = _reroll_sources(context.state, player_id=player_id)
+    sources = reroll_sources(context.state, player_id=player_id)
     if not sources:
         return None
     if len(sources) == 1:
@@ -223,7 +224,7 @@ def sequencing_candidates(
     player_id = spec.actor_id
     if player_id is None or spec.roll_type != BLESSINGS_ROLL_TYPE:
         raise GameLifecycleError("Blessings sequencing requires an owned Blessings roll.")
-    sources = _reroll_sources(context.state, player_id=player_id)
+    sources = reroll_sources(context.state, player_id=player_id)
     if _prepared_roll(
         context, player_id=player_id, sources=sources
     ) != roll or timing != _timing_context(context, roll_state=roll, source_rule_id=SOURCE_RULE_ID):
@@ -265,15 +266,41 @@ def _source_request(
     hook_id: str,
     reroll_source: BlessingsRerollSource,
 ) -> DecisionRequest | None:
+    template = component_request(
+        decisions=context.decisions,
+        roll_state=roll_state,
+        hook_id=hook_id,
+        reroll_source=reroll_source,
+        decision_type=SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
+        request_id="blessings-reroll:template",
+    )
+    return (
+        None
+        if template is None
+        else replace(template, request_id=context.state.next_decision_request_id())
+    )
+
+
+def component_request(
+    *,
+    decisions: DecisionController,
+    roll_state: DiceRollState,
+    hook_id: str,
+    reroll_source: BlessingsRerollSource,
+    decision_type: str,
+    request_id: str,
+    binding: dict[str, JsonValue] | None = None,
+) -> DecisionRequest | None:
     spec = roll_state.original_result.spec
     player_id = spec.actor_id
     if player_id is None or spec.roll_type != BLESSINGS_ROLL_TYPE:
         return None
     roll_id = roll_state.original_result.roll_id
-    finish, selected = _selection(context, roll_id=roll_id, reroll_source=reroll_source)
+    finish, selected = _selection(decisions, roll_id=roll_id, reroll_source=reroll_source)
     if finish:
         return None
     data: dict[str, JsonValue] = {
+        **(binding or {}),
         "hook_id": hook_id,
         "submission_kind": SUBMISSION_KIND,
         "roll_id": roll_id,
@@ -302,8 +329,8 @@ def _source_request(
             if index not in selected and index not in already_rerolled
         )
     return DecisionRequest(
-        request_id=context.state.next_decision_request_id(),
-        decision_type=SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
+        request_id=request_id,
+        decision_type=decision_type,
         actor_id=player_id,
         payload=data,
         options=tuple(options),
@@ -311,45 +338,55 @@ def _source_request(
 
 
 def apply_result(context: BattleRoundStartResultContext) -> None:
-    context.result.validate_for_request(context.request)
-    data = payload_object(context.result.payload)
-    roll_id = payload_string(data, "roll_id")
-    if context.result.selected_option_id != _FINISH:
-        return
-    request_context = BattleRoundStartRequestContext(
-        state=context.state, decisions=context.decisions
+    apply_component_result(
+        state=context.state,
+        decisions=context.decisions,
+        request=context.request,
+        result=context.result,
+        timing_window="battle_round_start",
     )
-    roll = latest_roll_state(decisions=context.decisions, roll_id=roll_id)
+
+
+def apply_component_result(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    request: DecisionRequest,
+    result: DecisionResult,
+    timing_window: str,
+) -> None:
+    result.validate_for_request(request)
+    data = payload_object(result.payload)
+    roll_id = payload_string(data, "roll_id")
+    if result.selected_option_id != _FINISH:
+        return
+    roll = latest_roll_state(decisions=decisions, roll_id=roll_id)
     spec = roll.original_result.spec
     player_id = spec.actor_id
-    if (
-        player_id is None
-        or player_id != context.result.actor_id
-        or spec.roll_type != BLESSINGS_ROLL_TYPE
-    ):
+    if player_id is None or player_id != result.actor_id or spec.roll_type != BLESSINGS_ROLL_TYPE:
         raise GameLifecycleError("Blessings reroll no longer matches its native roll.")
     reroll_source = next(
         (
             item
-            for item in _reroll_sources(context.state, player_id=player_id)
+            for item in reroll_sources(state, player_id=player_id)
             if data.get("source_rule_id") == item.source_rule_id
         ),
         None,
     )
     if reroll_source is None:
         raise GameLifecycleError("Blessings reroll source is no longer eligible.")
-    finished, indices = _selection(request_context, roll_id=roll_id, reroll_source=reroll_source)
+    finished, indices = _selection(decisions, roll_id=roll_id, reroll_source=reroll_source)
     if not finished:
         raise GameLifecycleError("Blessings reroll finish lacks its decision record.")
     if not indices:
         return
-    rng = DiceRollManager(context.state.private_rng_seed, event_log=context.decisions.event_log)
+    rng = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
     native = rng.build_reroll_request(
         roll,
-        request_id=context.request.request_id,
+        request_id=request.request_id,
         permission=RerollPermission(
             source_id=reroll_source.source_rule_id,
-            timing_window="battle_round_start",
+            timing_window=timing_window,
             owning_player_id=player_id,
             eligible_roll_type=roll.original_result.spec.roll_type,
             component_selection_policy=RerollComponentSelectionPolicy.COMPONENT_SELECTION,
@@ -358,7 +395,7 @@ def apply_result(context: BattleRoundStartResultContext) -> None:
     )
     (choice,) = tuple(option for option in native.options if option.option_id != "decline")
     result = DecisionResult.for_request(
-        result_id=context.result.result_id,
+        result_id=result.result_id,
         request=native,
         selected_option_id=choice.option_id,
     )
@@ -366,10 +403,10 @@ def apply_result(context: BattleRoundStartResultContext) -> None:
 
 
 def _selection(
-    context: BattleRoundStartRequestContext, *, roll_id: str, reroll_source: BlessingsRerollSource
+    decisions: DecisionController, *, roll_id: str, reroll_source: BlessingsRerollSource
 ) -> tuple[bool, tuple[int, ...]]:
     selected: list[int] = []
-    for record in context.decisions.records:
+    for record in decisions.records:
         payload = record.result.payload
         if (
             not isinstance(payload, dict)

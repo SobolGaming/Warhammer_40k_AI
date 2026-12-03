@@ -96,6 +96,7 @@ UNBRIDLED_BLOODLUST_RULE_UPDATE_SOURCE = (
     "warhammer_40000_11th:world_eaters:faction_pack:rules_updates:unbridled_bloodlust"
 )
 BLESSINGS_DICE_COUNT = 8
+ADDITIONAL_BLESSINGS_ROLLED_EVENT = "world_eaters_additional_blessings_rolled"
 MAX_BLESSINGS_PER_ROLL = 2
 TOTAL_CARNAGE_TRIGGER_THRESHOLD = 4
 UNBRIDLED_BLOODLUST_CHARGE_MODIFIER_ID = f"{HOOK_ID}:unbridled_bloodlust:charge_roll"
@@ -324,32 +325,7 @@ def apply_blessings_selection_result(context: BattleRoundStartResultContext) -> 
     if result.selected_option_id == OPTION_ID:
         apply_selection(context, army=army)
     context.state.record_persisting_effect(effect)
-    if BlessingOfKhorne.RAGE_FUELLED_INVIGORATION in blessings:
-        # The round blessing must exist before the initial Pile In step.
-        # Fight activation occurs later, during the Fight step; its optional
-        # ability window cannot grant the earlier movement permission.
-        context.state.record_persisting_effect(
-            PersistingEffect(
-                effect_id=f"{effect.effect_id}:rage-fuelled-movement",
-                source_rule_id=SOURCE_RULE_ID,
-                owner_player_id=player_id,
-                target_unit_instance_ids=target_unit_ids,
-                started_battle_round=context.state.battle_round,
-                started_phase=BattlePhaseKind.COMMAND,
-                expiration=effect.expiration,
-                effect_payload={
-                    "effect_kind": FIGHT_ACTIVATION_MOVEMENT_DISTANCE_EFFECT_KIND,
-                    "source_id": SOURCE_RULE_ID,
-                    "pile_in_distance_inches": 6.0,
-                    "consolidate_distance_inches": 6.0,
-                },
-            )
-        )
-    _record_total_carnage_sources(
-        state=context.state,
-        army=army,
-        selected_for_army=BlessingOfKhorne.TOTAL_CARNAGE in blessings,
-    )
+    _record_blessing_consumers(state=context.state, army=army, effect=effect, blessings=blessings)
     context.decisions.event_log.append(
         "world_eaters_blessings_of_khorne_selected",
         {
@@ -370,12 +346,92 @@ def apply_blessings_selection_result(context: BattleRoundStartResultContext) -> 
     return True
 
 
+def record_additional_blessing(
+    state: GameState,
+    *,
+    player_id: str,
+    source_id: str,
+    effect_id: str,
+    roll_id: str,
+    result_id: str,
+    selection: JsonValue,
+) -> PersistingEffect:
+    army = _world_eaters_army_for_player(state, player_id=player_id)
+    if army is None or state.current_battle_phase is not BattlePhase.FIGHT:
+        raise GameLifecycleError("Additional Blessings require a World Eaters army in Fight.")
+    payload = _payload_object(selection)
+    blessings = tuple(
+        _blessing_from_token(token)
+        for token in _payload_string_list(payload, key="selected_blessing_ids")
+    )
+    if len(blessings) != 1 or blessings[0] in active_blessings_for_player(
+        state, player_id=player_id
+    ):
+        raise GameLifecycleError("Additional Blessings require one new Blessing.")
+    effect = PersistingEffect(
+        effect_id=effect_id,
+        source_rule_id=SOURCE_RULE_ID,
+        owner_player_id=player_id,
+        target_unit_instance_ids=round_selection_unit_ids(state, army=army),
+        started_battle_round=state.battle_round,
+        started_phase=BattlePhaseKind.FIGHT,
+        expiration=EffectExpiration.end_battle_round(battle_round=state.battle_round),
+        effect_payload={
+            **payload,
+            "activation_source_id": source_id,
+            "roll_id": roll_id,
+            "result_id": result_id,
+        },
+    )
+    state.record_persisting_effect(effect)
+    _record_blessing_consumers(state=state, army=army, effect=effect, blessings=blessings)
+    return effect
+
+
+def _record_blessing_consumers(
+    *,
+    state: GameState,
+    army: ArmyDefinition,
+    effect: PersistingEffect,
+    blessings: tuple[BlessingOfKhorne, ...],
+) -> None:
+    if BlessingOfKhorne.RAGE_FUELLED_INVIGORATION in blessings:
+        state.record_persisting_effect(
+            PersistingEffect(
+                effect_id=f"{effect.effect_id}:rage-fuelled-movement",
+                source_rule_id=SOURCE_RULE_ID,
+                owner_player_id=army.player_id,
+                target_unit_instance_ids=effect.target_unit_instance_ids,
+                started_battle_round=effect.started_battle_round,
+                started_phase=effect.started_phase,
+                expiration=effect.expiration,
+                effect_payload={
+                    "effect_kind": FIGHT_ACTIVATION_MOVEMENT_DISTANCE_EFFECT_KIND,
+                    "source_id": SOURCE_RULE_ID,
+                    "pile_in_distance_inches": 6.0,
+                    "consolidate_distance_inches": 6.0,
+                },
+            )
+        )
+    if (
+        effect.started_phase is BattlePhaseKind.COMMAND
+        or BlessingOfKhorne.TOTAL_CARNAGE in blessings
+    ):
+        _record_total_carnage_sources(
+            state=state,
+            army=army,
+            selected_for_army=BlessingOfKhorne.TOTAL_CARNAGE in blessings,
+        )
+
+
 def blessings_selection_options(
     *,
     player_id: str,
     battle_round: int,
     dice_values: tuple[int, ...],
     bloodshed_points: int,
+    excluded: tuple[BlessingOfKhorne, ...] = (),
+    maximum_blessings: int = MAX_BLESSINGS_PER_ROLL,
 ) -> tuple[DecisionOption, ...]:
     _validate_identifier("player_id", player_id)
     if type(battle_round) is not int or battle_round <= 0:
@@ -393,12 +449,12 @@ def blessings_selection_options(
             bloodshed_points=bloodshed_points,
         )
     ]
-    single_allocations: dict[BlessingOfKhorne, tuple[int, ...]] = {}
     for definition in BLESSING_DEFINITIONS:
+        if definition.blessing in excluded:
+            continue
         allocation = _first_matching_allocation(values, definition.blessing, used_indices=())
         if allocation is None:
             continue
-        single_allocations[definition.blessing] = allocation
         options.append(
             _blessing_option(
                 player_id=player_id,
@@ -409,6 +465,8 @@ def blessings_selection_options(
                 bloodshed_points=bloodshed_points,
             )
         )
+    if maximum_blessings == 1:
+        return tuple(options[1:] or options)
     for first, second in combinations(tuple(BlessingOfKhorne), 2):
         pair_consumed = _first_disjoint_pair_allocation(values, first=first, second=second)
         if pair_consumed is None:
@@ -434,12 +492,14 @@ def active_blessings_for_player(
     _validate_game_state(state)
     requested_player_id = _validate_identifier("player_id", player_id)
     matching = _active_blessings_effects_for_player(state, player_id=requested_player_id)
-    if not matching:
-        return ()
-    payload = _payload_object(matching[0].effect_payload)
     return tuple(
-        _blessing_from_token(token)
-        for token in _payload_string_list(payload, key="selected_blessing_ids")
+        dict.fromkeys(
+            _blessing_from_token(token)
+            for effect in matching
+            for token in _payload_string_list(
+                _payload_object(effect.effect_payload), key="selected_blessing_ids"
+            )
+        )
     )
 
 
@@ -449,7 +509,10 @@ def blessings_selection_recorded_for_player(
     player_id: str,
 ) -> bool:
     _validate_game_state(state)
-    return bool(_active_blessings_effects_for_player(state, player_id=player_id))
+    return any(
+        effect.started_phase is BattlePhaseKind.COMMAND
+        for effect in _active_blessings_effects_for_player(state, player_id=player_id)
+    )
 
 
 def _active_blessings_effects_for_player(
@@ -470,8 +533,10 @@ def _active_blessings_effects_for_player(
         if payload.get("battle_round") != state.battle_round:
             continue
         matching.append(effect)
-    if len(matching) > 1:
-        raise GameLifecycleError("Blessings of Khorne lookup found multiple active effects.")
+    if sum(effect.started_phase is BattlePhaseKind.COMMAND for effect in matching) > 1:
+        raise GameLifecycleError(
+            "Blessings of Khorne lookup found multiple active effects from round start."
+        )
     return tuple(matching)
 
 
@@ -970,7 +1035,10 @@ def _last_blessings_selection_event_index(
 ) -> int:
     last_index = -1
     for index, record in enumerate(event_log.records):
-        if record.event_type != "world_eaters_blessings_of_khorne_selected":
+        if record.event_type not in (
+            "world_eaters_blessings_of_khorne_selected",
+            ADDITIONAL_BLESSINGS_ROLLED_EVENT,
+        ):
             continue
         payload = record.payload
         if not isinstance(payload, dict):

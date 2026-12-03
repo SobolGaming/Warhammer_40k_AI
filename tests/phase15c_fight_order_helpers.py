@@ -96,6 +96,7 @@ def fight_lifecycle(
     alpha_attachment_declarations: tuple[AttachmentDeclaration, ...] = (),
     enemy_attachment_declarations: tuple[AttachmentDeclaration, ...] = (),
     record_deployment: bool = False,
+    turn_player_id: str = "player-a",
 ) -> tuple[GameLifecycle, dict[str, UnitInstance]]:
     resolved_config = (
         fight_config(
@@ -159,7 +160,7 @@ def fight_lifecycle(
     state.setup_step_index = None
     state.battle_phase_index = state.battle_phase_sequence.index(battle_phase)
     state.battle_round = 1
-    state.active_player_id = "player-a"
+    state.active_player_id = turn_player_id
     for player_id in state.player_ids:
         state.record_secondary_mission_choice(
             SecondaryMissionChoice(
