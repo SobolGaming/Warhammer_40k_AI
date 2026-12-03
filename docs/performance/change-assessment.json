@@ -1,341 +1,606 @@
 {
-  "base": "cdb3b9c98f852377ccb3ff21177028f34fdd23ed",
+  "base": "0bf0fe88b14eb3fecc9168926977b4c8ddea81c7",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64",
-      "before_sha256": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e",
+      "after_sha256": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f",
+      "before_sha256": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64",
       "owners": {
         "@document": {
-          "after": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64",
-          "before": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e"
+          "after": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f",
+          "before": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5",
-      "before_sha256": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19",
+      "after_sha256": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296",
+      "before_sha256": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5",
       "owners": {
         "@document": {
-          "after": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5",
-          "before": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19"
+          "after": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296",
+          "before": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33",
-      "before_sha256": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc",
+      "after_sha256": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6",
+      "before_sha256": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33",
       "owners": {
         "@document": {
-          "after": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33",
-          "before": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc"
+          "after": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6",
+          "before": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1",
-      "before_sha256": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d",
+      "after_sha256": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314",
+      "before_sha256": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1",
       "owners": {
         "@document": {
-          "after": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1",
-          "before": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d"
+          "after": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314",
+          "before": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb",
-      "before_sha256": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008",
+      "after_sha256": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0",
+      "before_sha256": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb",
       "owners": {
         "@document": {
-          "after": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb",
-          "before": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008"
+          "after": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0",
+          "before": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7",
-      "before_sha256": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501",
+      "after_sha256": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c",
+      "before_sha256": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7",
       "owners": {
         "@document": {
-          "after": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7",
-          "before": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501"
+          "after": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c",
+          "before": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9",
-      "before_sha256": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2",
+      "after_sha256": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636",
+      "before_sha256": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9",
       "owners": {
         "@document": {
-          "after": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9",
-          "before": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2"
+          "after": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636",
+          "before": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f",
-      "before_sha256": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3",
+      "after_sha256": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be",
+      "before_sha256": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f",
       "owners": {
         "@document": {
-          "after": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f",
-          "before": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3"
+          "after": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be",
+          "before": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3",
-      "before_sha256": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c",
+      "after_sha256": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539",
+      "before_sha256": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3",
       "owners": {
         "@document": {
-          "after": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3",
-          "before": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c"
+          "after": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539",
+          "before": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4",
-      "before_sha256": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba",
+      "after_sha256": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795",
+      "before_sha256": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4",
       "owners": {
         "@document": {
-          "after": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4",
-          "before": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba"
+          "after": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795",
+          "before": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6",
-      "before_sha256": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90",
+      "after_sha256": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24",
+      "before_sha256": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6",
       "owners": {
         "@document": {
-          "after": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6",
-          "before": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90"
+          "after": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24",
+          "before": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71",
-      "before_sha256": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9",
+      "after_sha256": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3",
+      "before_sha256": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71",
       "owners": {
         "@document": {
-          "after": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71",
-          "before": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9"
+          "after": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3",
+          "before": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5",
-      "before_sha256": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d",
+      "after_sha256": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405",
+      "before_sha256": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5",
       "owners": {
         "@document": {
-          "after": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5",
-          "before": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d"
+          "after": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405",
+          "before": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92",
-      "before_sha256": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2",
+      "after_sha256": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26",
+      "before_sha256": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92",
       "owners": {
         "@document": {
-          "after": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92",
-          "before": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2"
+          "after": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26",
+          "before": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42",
-      "before_sha256": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee",
+      "after_sha256": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8",
+      "before_sha256": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42",
       "owners": {
         "@document": {
-          "after": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42",
-          "before": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee"
+          "after": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8",
+          "before": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3",
-      "before_sha256": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743",
+      "after_sha256": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf",
+      "before_sha256": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3",
       "owners": {
         "@document": {
-          "after": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3",
-          "before": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743"
+          "after": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf",
+          "before": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b",
-      "before_sha256": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5",
+      "after_sha256": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196",
+      "before_sha256": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b",
       "owners": {
         "@document": {
-          "after": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b",
-          "before": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5"
+          "after": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196",
+          "before": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918",
-      "before_sha256": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49",
+      "after_sha256": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586",
+      "before_sha256": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918",
       "owners": {
         "@document": {
-          "after": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918",
-          "before": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49"
+          "after": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586",
+          "before": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e",
-      "before_sha256": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3",
+      "after_sha256": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894",
+      "before_sha256": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e",
       "owners": {
         "@document": {
-          "after": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e",
-          "before": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3"
+          "after": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894",
+          "before": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508",
-      "before_sha256": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75",
+      "after_sha256": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341",
+      "before_sha256": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508",
       "owners": {
         "@document": {
-          "after": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508",
-          "before": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75"
+          "after": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341",
+          "before": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64",
-      "before_sha256": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c",
+      "after_sha256": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3",
+      "before_sha256": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64",
       "owners": {
         "@document": {
-          "after": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64",
-          "before": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c"
+          "after": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3",
+          "before": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json": {
-      "after_sha256": "414d0145361179c25a6ef0ae3409482264d14ca94465834913462f24fe05e999",
+    "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json": {
+      "after_sha256": "36b2700f9e95b02d0b9d59e3ee9fda957e634593bed5f664d605fb5253331c60",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "414d0145361179c25a6ef0ae3409482264d14ca94465834913462f24fe05e999",
+          "after": "36b2700f9e95b02d0b9d59e3ee9fda957e634593bed5f664d605fb5253331c60",
+          "before": null
+        }
+      }
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "after_sha256": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
+      "before_sha256": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
+      "owners": {
+        "@document": {
+          "after": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
+          "before": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed"
+        }
+      }
+    },
+    "docs/factions/audit/berzerkers-v995.md": {
+      "after_sha256": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8",
+      "before_sha256": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4",
+      "owners": {
+        "@document": {
+          "after": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8",
+          "before": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4"
+        }
+      }
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "after_sha256": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2",
+      "before_sha256": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98",
+      "owners": {
+        "@document": {
+          "after": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2",
+          "before": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98"
+        }
+      }
+    },
+    "docs/factions/world-eaters.md": {
+      "after_sha256": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193",
+      "before_sha256": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d",
+      "owners": {
+        "@document": {
+          "after": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193",
+          "before": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d"
+        }
+      }
+    },
+    "docs/performance/current/hack-and-slash-external-contract-source-reuse.json": {
+      "after_sha256": "a62c8ac91ea7a524bd70c88571527c8ed128fa866b717020f42d09eb29cf25bd",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a62c8ac91ea7a524bd70c88571527c8ed128fa866b717020f42d09eb29cf25bd",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/hack-and-slash-fight.json": {
+      "after_sha256": "be0b61936850f4539f1e6dbf04d3aca46bd21566f147449ef43910890e6fb66a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "be0b61936850f4539f1e6dbf04d3aca46bd21566f147449ef43910890e6fb66a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/hack-and-slash-objective-control.json": {
+      "after_sha256": "aca98d5173dc053942e9c44b818a1d6b8f34ae360380358b5d5916c76644bc2a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "aca98d5173dc053942e9c44b818a1d6b8f34ae360380358b5d5916c76644bc2a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/hack-and-slash-precision-grouping.json": {
+      "after_sha256": "a08c1beee632fb4fa86bd005fe0b06c68bc34062c5fb2220070f5128d2fbb2d1",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "a08c1beee632fb4fa86bd005fe0b06c68bc34062c5fb2220070f5128d2fbb2d1",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/hack-and-slash-reconstruction.json": {
+      "after_sha256": "b4a025909e7eb9d2b1ae91d143e0d1ef8af7ef52d147a009e0be72d74c2b8131",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b4a025909e7eb9d2b1ae91d143e0d1ef8af7ef52d147a009e0be72d74c2b8131",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/hack-and-slash-visibility.json": {
+      "after_sha256": "77b8865feeb84d0bbba371b5a07c7e1ffb699236448ad8f3549bf1ede85a121a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "77b8865feeb84d0bbba371b5a07c7e1ffb699236448ad8f3549bf1ede85a121a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json": {
+      "after_sha256": "ca8883e627cee0707ad2624058d9faaf54c2d6a0bb1416897ab37829fdb5a698",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "ca8883e627cee0707ad2624058d9faaf54c2d6a0bb1416897ab37829fdb5a698",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e",
-      "before_sha256": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759",
+      "after_sha256": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25",
+      "before_sha256": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e",
       "owners": {
         "@document": {
-          "after": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e",
-          "before": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759"
+          "after": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25",
+          "before": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "84995c285eb76f3627ad54a1452a232596416bf7d8bbacb485d204a96c058824",
-      "before_sha256": "f52f3d93ed791c6a03743bb23ecd68a9d3c3dbd3a44d6933478957fa71eba4f8",
+      "after_sha256": "da1fd5b3eb36f25e19e241160d9b3c88758fe16c58f566d45aa71e36cb3aace5",
+      "before_sha256": "84995c285eb76f3627ad54a1452a232596416bf7d8bbacb485d204a96c058824",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "732376da62a6fa77a85a15f61b9c9158138f374ae5a57df44dafe488c3a678e9",
-          "before": "be0ce77bcc0285ca4defa1e8fed0a18d39f22e5d0f2f1443172d4452131d1254"
+          "after": "c4673b67dc6c634148c1889a183f52461bc34542bbda4ed7cf1a3b41c7e7ae21",
+          "before": "732376da62a6fa77a85a15f61b9c9158138f374ae5a57df44dafe488c3a678e9"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "9508c840af578a5f0be625b883b1230b9e3b96d3e5bb0d02af2d5c10eb30ed9c",
-      "before_sha256": "d59437f00c2d71f870cfa63ee9b56a5dd3db94cb26710f11ca1ba0b5ee285d81",
+      "after_sha256": "6b835d57b837d52eaf32ef397d8abfa49eb5d078bdc48c56bee1c1b16207a6d7",
+      "before_sha256": "9508c840af578a5f0be625b883b1230b9e3b96d3e5bb0d02af2d5c10eb30ed9c",
       "owners": {
         "fortification_test_addition": {
-          "after": "cd0780ae573418c5ec63343c9df61eb2b947f8c0ec0f8dc96ddd61fc1ab60e11",
-          "before": "86c9651ff3f35f50063e1b99dfb8a065d7f67e9eab4a5f695c3ef1967b1918b6"
+          "after": "43657a7e7dd9292c38f272e139834c5713e5394033c1147692bb0c2a44280c0f",
+          "before": "cd0780ae573418c5ec63343c9df61eb2b947f8c0ec0f8dc96ddd61fc1ab60e11"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "990de56c328775f1612d89f10545249edca203165fc5ad67f6c809b0ca1b8eeb",
-      "before_sha256": "5081dcd20f8d0d90c811e3be964d6d6bb96223f30181576cd3cdd00696d4224b",
+      "after_sha256": "9c7d18af229762c0509381edefed272e38e495d613c5e01cdd2768a550c8598c",
+      "before_sha256": "990de56c328775f1612d89f10545249edca203165fc5ad67f6c809b0ca1b8eeb",
       "owners": {
         "@module": {
-          "after": "2356c894ab0a79152a7af0ddaa68ebe8126de7d45fa952785b260f3f7318be55",
-          "before": "5011663239a522b4df3a9ddc412e492472f589b92a12551512e34b35cb8d94c1"
+          "after": "0fc972661bdb47a14216aa177ade51d54ccbe2621b879be3637547798bd83d0e",
+          "before": "2356c894ab0a79152a7af0ddaa68ebe8126de7d45fa952785b260f3f7318be55"
         },
         "_load_admission": {
-          "after": "ffe9230497a29646a4d07c2272dec1327079745f8e1336064b2e56272107f442",
-          "before": "497335d0f407d6449de913a447ca25fbcf4b52c8add6fdeebd79abdf2e75491d"
+          "after": "5526b7a765dcdf564382f6c61d6e5ad775a72bc0a4c0361d2f847e5b7cc7cf23",
+          "before": "ffe9230497a29646a4d07c2272dec1327079745f8e1336064b2e56272107f442"
         },
         "_validate_attached_strategic_reserves_admission": {
-          "after": "0517c61fe9abfb282347682c5d97f929a9c83a65d59387c32900eb9ad7637980",
+          "after": "a74240492142bde403ee9397a1c3e02de2a3e84726a1d3a66b4cd0a52ba74cfa",
+          "before": "0517c61fe9abfb282347682c5d97f929a9c83a65d59387c32900eb9ad7637980"
+        },
+        "_validate_hack_and_slash_admission": {
+          "after": "69806cec77d45157896ae457c4f0631398f906eb28878babc704294ceb357314",
           "before": null
         },
-        "_validate_blood_offering_admission": {
-          "after": "3c7e7821aca2f0c00d6872257c2364aef1b39801b34e6550ab6fc16bc1e58f80",
-          "before": "a7dea1ca9b0ac849cc2932c0eed2271096f914336eb88e5d6d49327e9ba845eb"
-        },
-        "_validate_favoured_of_khorne_admission": {
-          "after": "64b259b17277167a72f70f304e9b51e1d8873f5ad26f8ae98c69f3803cbc3c50",
-          "before": "aada5ee1616d77b88620df4250ccb030e1e9c8a9014e06eda9508c1a30274f10"
-        },
-        "attached_strategic_reserves_admission": {
-          "after": "3a046deba834cf5971df7b7b60f318fad71183db4555eb69e4d77ecd8e74b38e",
+        "hack_and_slash_admission": {
+          "after": "9e91df16b9dfa153ef33bcf5921fe706dbaa0713298867f02255c15ad1c23bbd",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64",
-      "before_sha256": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae",
+      "after_sha256": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d",
+      "before_sha256": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64",
       "owners": {
         "@document": {
-          "after": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64",
-          "before": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae"
+          "after": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d",
+          "before": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64"
         }
       }
     },
-    "src/warhammer40k_core/engine/deployment.py": {
-      "after_sha256": "87e6a46dd084871ab857ec52bb8966be004eff650db065250a7913ca1bc98678",
-      "before_sha256": "e4266d07aaaaac8f7dda6d47b91e322768fa442fcd089bf1d64374110c88875f",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+      "after_sha256": "016576ec2f1fb3da54bcb04dcbaaaed719a53d1730ed6499dbc884f15a4364f7",
+      "before_sha256": "11b5ee976473a0ffdaf7b6bbc94f5ca164c97dfd16dd2c0883e3a5cea0a238c5",
       "owners": {
-        "_unavailable_component_unit_ids": {
-          "after": null,
-          "before": "86fe998a1e2f1d3425bdd163ac61bd7b9cfdb87dff65978f573a14eccaf51529"
+        "@module": {
+          "after": "b65bd83b27ea142fad250dda1946bda45749225b082a298164dd1b4e69c1435a",
+          "before": "c4c5b46702e907ec43379ea266137bae29cff5fca87759b0ea40c8426e517d0a"
         },
-        "_unavailable_deployment_unit_ids": {
-          "after": "8e9ea925fe310c6b621d117147796e54924232c8cf41b02879c2b565dd449af9",
+        "runtime_contribution": {
+          "after": "b7220cd5dd9dce1eab7b55cbc49fd429a57f64f266b99903f456c6a4bf797966",
+          "before": "885531fe4a96414f4cc9b259c98fa5654584007de9a7e87b37f233debfa59a77"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/phases/fight.py": {
+      "after_sha256": "e9517722ad964e6d1d8b413703fc96b8b200606a44994c404e9083a23d97eaa8",
+      "before_sha256": "1aab12bb23ce32226bcf102e6fcde03b40227379878fb0af22b6b31192d6833f",
+      "owners": {
+        "@module": {
+          "after": "0e6a69180ebcabcc5b064213921728f1aaae38efa22832dfbc5d8fbaf1e099ab",
+          "before": "10cb79bbd3125e3190883c032c102cd189bfba368cdceeaa27e0fdc9c8b9d3f8"
+        },
+        "_active_fight_phase_stratagem_timing_window_id": {
+          "after": "234ccbff2ff5bf7aad308069f53a45f1581b69596a1e0ce88e2604ef25bfe454",
+          "before": "e5ca7c60fc7c1b4ae5df0f58544f62ea0c8e0ae6ff525e5489c6a49f3cb1a148"
+        },
+        "_request_active_fight_phase_stratagem_if_available": {
+          "after": "01804b046a084876618fe5da3c3a7f36c692f13acc6b61d481dee1941aed98af",
+          "before": "bb2bcabaafabab7bb4a7c0d744bceb93b6e7ad48c76279d914842cabdb145c2b"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/sequencing.py": {
+      "after_sha256": "bcc92eb2d1e213e7adef1b9bf1f7a5db9e9aef8da92547bb7167cd87b86bd6f5",
+      "before_sha256": "59e4312fa33a963390a3287dabc06a63afc579418fa0677917f49fa6637374bc",
+      "owners": {
+        "sequencing_player_priority": {
+          "after": "2047f5f3936abd80ae693935c7b6c08761cb71d5298cd6bc76894a99da25692a",
           "before": null
         },
-        "deployment_unit_views_for_player": {
-          "after": "649c401ef4787e9b8dd104b65f2dbcc7b400bac445c097f0625edebdaf900b81",
-          "before": "161f11ba982a09440d56099971bcea98534724b0081661f6456e53e2d2dcbf8f"
+        "sequencing_tier": {
+          "after": "49eb9b16d5b7aba74d0fbbf70cc4c1ed4559876567e7588e10fde1d857443d5c",
+          "before": "2fe43eca7a836556ea01df62028fed28caaeb223f35a5dd54d81f583e9af7132"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "after_sha256": "e5d73dd9073c0533829a1435a0da184fb9397a21de9a4917d20359b5b6ebb25e",
+      "before_sha256": "7715b939ee2245ecc51f5020cedcb61f19edaeb8d7b1eae3e3172f9914273e71",
+      "owners": {
+        "@module": {
+          "after": "d9e41b936024e40a5b9cb85c93ee44da60b54bd76c6402f497e6810867e9f6f4",
+          "before": "2355969f30c0cc547a6cc168b92ee6b5ac3e18f6867ae2ab2646b6a2a3fd6671"
+        },
+        "_generic_rule_ir_stratagem_unavailable_reason": {
+          "after": "b641a84d70cbfaa75017480a42ab61163663bd1ef5d02a66af31cb90999cbd4f",
+          "before": "b4febf6e09ef7587c517766c230c1e2bb0f977a833027196811b3e8b0af2311f"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "after_sha256": "914fd3214c28aa0f3c4173c6b75ede7c6489c3f4061cef7252d92dac4c6c0f2d",
+      "before_sha256": "91118207ef11ea364dcc5c38e72990103d91a3661c5c9a3224a1d3530fe409b3",
+      "owners": {
+        "@module": {
+          "after": "989c196919c554c2fa7a5d2715b2390f38051dc311bde8821cea6c7c4059df44",
+          "before": "2aa403a1270b259199a8b8bf520e5b5130f9d04c00455226643de14353c6331d"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "after_sha256": "3017ac085c54653ab10921bf1f6d8fb4aafbc5e5a04f9224aaaafffa5469a310",
+      "before_sha256": "a40a5c7910b167d4e134eed67a164ee2b7f1c22097bc39025f990c34cfc8f3be",
+      "owners": {
+        "@module": {
+          "after": "fdbac5c4ac303dd9073b7b83f9f739181c20c79fc2846f700f19dbe9bd18eb6e",
+          "before": "50179a062b160eef571297d53c926e86f03165b73e6b9a5ccbcfba21ae401156"
+        },
+        "hack_and_slash_rule_ir": {
+          "after": "5793daf834b17cc4f22922cbb43b307d0136ef3ae83f508c80d4e89daabd69ed",
+          "before": null
+        }
+      }
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "after_sha256": "8f22b41a54992bfa82b665d18938d05b6b2b3898c46b63d57c345d1becea3aa4",
+      "before_sha256": "aebc22760e8cf8afb3430d75ce8135d320bfc745f0c06a4f8dc8e06db101c993",
+      "owners": {
+        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
+          "after": "6747e13539de861cd250321b0fd12d3203704885c66ff1c71ba370dfefc96972",
+          "before": "26011d1b16ac04ecb491efbc520f6f4bdb0f5e725ad53d80e1c3ef882e77ef0a"
+        }
+      }
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "after_sha256": "4936370855d73d9b397ddbb79c103e3a34ca971e6b7980548022ec162c6a5628",
+      "before_sha256": "02cd03a9b35d874985b476c7cfaee82346a2ac2f4a1d770c1109f3e46d76e8b7",
+      "owners": {
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
+          "after": "d1ff18d472c69d9810185ca5717b76ddd997a1d0422372a364efe8b0a89e607a",
+          "before": "9fd375213b2792310bfd6a2e40463176f0e933f60c59d13f1d25994b3c1a8184"
+        }
+      }
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "after_sha256": "3ea9d1de9154fb50e7877eaaad93c7eaea82e836dee619010364d2adc0a1149f",
+      "before_sha256": "90ddcf934a7b2dd62ce80922f293433b22b52a12b3285d0d473b3ddcc6753eaf",
+      "owners": {
+        "before_pr2_comparison_provenance": {
+          "after": "a62696317dbf5658b1d632f4ba265eb6875bfb2f14361cc8ec4bf697fcfa0a12",
+          "before": "2981391910abecf65d68a255ada41bb6865f6c4bfd9595847b139f0245e8bace"
         }
       }
     },
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "1861a76d36eac898ee84b837f4ab102ee0530630e3afe13b0c7b116467e82ff6",
-      "before_sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a",
+      "after_sha256": "48e2ab91584c1676d6bbf8b8c02d4ae724a9a1ff9f88d7d33c35024c29684591",
+      "before_sha256": "1861a76d36eac898ee84b837f4ab102ee0530630e3afe13b0c7b116467e82ff6",
       "owners": {
         "@module": {
-          "after": "fa4464b9d3151d7e4adda7e42098a3e443491b0fd810bbb4e882eee436955bc0",
-          "before": "ec7b69cda2c68c3296b43a399c3e04eccdfb5faf20bdb3283fbb49c1bc47bc9e"
+          "after": "8dcfc76928fb0197335a494f668acad429ca8e3ca885b49717e59ab2f0d9de5e",
+          "before": "fa4464b9d3151d7e4adda7e42098a3e443491b0fd810bbb4e882eee436955bc0"
         },
-        "_native_opening_placements": {
-          "after": "1c1ab23a5dcad146bdfea18b25d7217f9fb3fda3a5aea719ad776e41d0a0047f",
+        "_complete_hack_and_slash_charge": {
+          "after": "876fa18b90f5db75d62de6c5168b44621674f6788e94e8b44c6c073b9cd44338",
           "before": null
         },
-        "native_opening_placements": {
-          "after": "e3975442ec25b8d7ad5e8fa0421f2b715164b11232c59f89f696a3affd25f19c",
-          "before": "9976f91bd0176060f89223b9ae678d582c2a4cfe04ea821ebcdb0ddf0decb4c6"
+        "_hack_and_slash_options": {
+          "after": "2ebb464e5deccbc07365ad2043f15a96dd36ec73d33e76c9e27b95720a2707ba",
+          "before": null
         },
-        "test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately": {
-          "after": "e7d41ab8946c814406153e800e4671ba66bccfe428c26d535a70b19ab65eecd9",
-          "before": "03eb0e10fe20213a4e173b3a5b0b53a72c281aa7a5468fa9ae9fde4b6ebdc355"
+        "_hack_and_slash_session": {
+          "after": "d842f1f9fb9382dae756d4d4d96dcab626a44db9620c8360785db582e5976b5e",
+          "before": null
+        },
+        "test_development_stratagems_offer_one_current_attached_fight_target": {
+          "after": "fae9529125f7f9480e522a465382e401a3086e9823c66954c38890dac04d1b20",
+          "before": "b4c14a4e538b0c9c2d0a69899c38a8f9fcc423c0014d5be9a32a7a56803aa252"
+        },
+        "test_hack_and_slash_later_fight_window_changes_armour_saves_and_expires": {
+          "after": "881c4a41d3674f583226b66cab10c9a916464145821cee2fdcda065dd4274907",
+          "before": null
+        },
+        "test_hack_and_slash_offers_both_players_before_first_fight_selection": {
+          "after": "93fc9b437d3cbeaa163fe2d9ed2b5e79b2dd01f7672d13c7218618d46d49601a",
+          "before": null
+        },
+        "test_hack_and_slash_reopens_after_an_eligible_fight_pass": {
+          "after": "ad423dda184654bd5ffe6346cbf3b4efae7db556816d2a339ce680fca1e96a80",
+          "before": null
+        }
+      }
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "after_sha256": "96d4854cc92c3b7278ef55f74d27ac0190b5b14dc9252a412d60e13b749806f7",
+      "before_sha256": "f7a229daac4867d884436a162e5668a986205e61193aaca3d51e70f3d2eb77a4",
+      "owners": {
+        "_world_eaters_detachment_options": {
+          "after": "520f62fa87e4b6d28089592803f0f6a3fa1d422572d30d5ed3c6f954d1e07998",
+          "before": "f5b3b3866826674eb436eac8b98293975aadef879eaffc4ceded550c144a5f5e"
+        }
+      }
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after_sha256": "ffc16efb46e7cf71fe9a330d0ec74c017c1876fe48d448eec6f26eddbc230f00",
+      "before_sha256": "b35837050787dbdb588397e3a448366c97496a739eea9ad7192edd08edaba4b6",
+      "owners": {
+        "build_catalog_package": {
+          "after": "17d90652cc432fabc071eea05ef3d0d8c8271ed1d9c88d69ee7e744a75560ba4",
+          "before": "2027dfdb33522e34e87ffffe0a6b1875923510d56c380f8eaaa1fd37653bf8c8"
+        }
+      }
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "after_sha256": "fa30e2b445975f75b38e2d8445914f13f4229c5927b776bd9a538f9bf8fa5db7",
+      "before_sha256": "a480f554826e858d08540a047ab3d55945842eb930bd481e8728bc9fdae72fad",
+      "owners": {
+        "@module": {
+          "after": "82ecc1622a76f774ffb377570c6470c41e1f0250e540309119bcd1ff62095654",
+          "before": "0df3d056ebed57e8958009bbb07cc70a6ca07421e5153a2c86afafb11de7aedc"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "after_sha256": "d3080e69afc6777a73027eececab9937ee790fced6dde75d8567cc8ab6a5f5bb",
+      "before_sha256": "720251cc7b47809824d792e8e9f6cf7ec7c6ba0102281357aa4253d500468887",
+      "owners": {
+        "@module": {
+          "after": "1c4f845737d4fd7b2aa1c8b29279f291b4d636977cae10c958cfa1a998d61e6d",
+          "before": "4287b292e3cf8202baf82401c6eef71a77f88839700318fde3e46654f4bc0555"
         }
       }
     }
   },
-  "comparisons": {},
+  "comparisons": {
+    "external_contract_source_reuse": "docs/performance/current/hack-and-slash-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/hack-and-slash-fight.json",
+    "objective_control": "docs/performance/current/hack-and-slash-objective-control.json",
+    "precision_grouping": "docs/performance/current/hack-and-slash-precision-grouping.json",
+    "reconstruction": "docs/performance/current/hack-and-slash-reconstruction.json",
+    "visibility": "docs/performance/current/hack-and-slash-visibility.json"
+  },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "db9957a8d497a143cbd41e04124dd776ab84185bd54bc3d532d4451ddb2c45b4",
+  "operation_map_sha256": "c1aa1b94b3cbfea7c9a97647af9bd806931c8d3114ebb92be85524068ddc11bb",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -343,130 +608,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
+      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -475,10 +740,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -487,10 +752,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -499,10 +764,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -511,10 +776,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -523,10 +788,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -535,10 +800,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -547,10 +812,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -559,20 +824,121 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
-    "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json": {
+    "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "attached-strategic-reserves-deployment"
+        "hack-and-slash-source-and-qualification"
       ],
-      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "docs/factions/audit/berzerkers-v995.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "docs/factions/report_sources/world-eaters.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "docs/factions/world-eaters.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "hack-and-slash-source-and-qualification",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "docs/performance/current/hack-and-slash-external-contract-source-reuse.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/hack-and-slash-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/hack-and-slash-objective-control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/hack-and-slash-precision-grouping.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/hack-and-slash-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/hack-and-slash-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "hack-and-slash-source-and-qualification"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -581,10 +947,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Correct deployment availability and authenticate the native reserved-formation regression.",
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "Deployment still enumerates the same rules-unit views and checks their existing physical components; one set membership per view closes the reserve identity mismatch."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -596,10 +962,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -609,10 +975,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -625,10 +991,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -637,34 +1003,199 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
+      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
     },
-    "src/warhammer40k_core/engine/deployment.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
       "category": "rule_semantics",
       "operations": [
-        "attached-strategic-reserves-deployment"
+        "berzerkers-v995-detachment-stratagem-menu-source",
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Correct deployment availability and authenticate the native reserved-formation regression.",
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "Deployment still enumerates the same rules-unit views and checks their existing physical components; one set membership per view closes the reserve identity mismatch."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "src/warhammer40k_core/engine/phases/fight.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "counteroffensive-fight-type",
+        "dark-pact-timing-scope-042",
+        "fight-rule-branch",
+        "order103-src-warhammer40k_core-engine-phases-fight"
+      ],
+      "rationale": "Resolve eligible pre-selection stratagem decisions in Core sequencing order, then apply the normal Fight alternation.",
+      "selected_families": [
+        "precision_grouping"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Existing opportunity authorization, Fight activation, attack resolution and replay machinery still run. The new pre-selection probe can query both players at a boundary."
+    },
+    "src/warhammer40k_core/engine/sequencing.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "hack-and-slash-fight-timing"
+      ],
+      "rationale": "Resolve eligible pre-selection stratagem decisions in Core sequencing order, then apply the normal Fight alternation.",
+      "selected_families": [
+        "fight"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Existing opportunity authorization, Fight activation, attack resolution and replay machinery still run. The new pre-selection probe can query both players at a boundary."
+    },
+    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "gore-hungry-onslaught-source-backed-terrain",
+        "order135-visibility-hot-consumers",
+        "paid-fall-back-reaction-source",
+        "skulls-beget-blood-shooting-resolution"
+      ],
+      "rationale": "Evaluate the current charge and unselected conditions for the new source-backed generic stratagem.",
+      "selected_families": [
+        "visibility"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Ordinary target and timing validation still use the generic registry. The new predicate reads existing charge and fight-selection facts."
+    },
+    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-destruction-occurrence",
+        "order135-visibility-hot-consumers",
+        "skulls-beget-blood-shooting-resolution"
+      ],
+      "rationale": "Evaluate the current charge and unselected conditions for the new source-backed generic stratagem.",
+      "selected_families": [
+        "fight",
+        "objective_control",
+        "reconstruction",
+        "visibility"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Ordinary target and timing validation still use the generic registry. The new predicate reads existing charge and fight-selection facts."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "goaded-to-fury-rule-binding",
+        "paid-fall-back-reaction-source",
+        "source-record",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "tests/code_quality/test_generated_faction_docs.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "speedup-test-admission",
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+    },
+    "tests/code_quality/test_registered_source_scopes.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
+        "engine-numerical-identity-scope-controls",
+        "helm-of-brazen-ire-activation-and-evidence",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+    },
+    "tests/daemons_native_source_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "helm-of-brazen-ire-activation-and-evidence",
+        "private-rng-owner-fac356e49e4b8510",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
     },
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
       "category": "rule_semantics",
       "operations": [
-        "attached-strategic-reserves-deployment",
         "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
         "blood-offering-catalog-and-admission",
+        "hack-and-slash-source-and-qualification",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Correct deployment availability and authenticate the native reserved-formation regression.",
+      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
       "selected_families": [],
-      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
-      "unchanged_work": "Deployment still enumerates the same rules-unit views and checks their existing physical components; one set membership per view closes the reserve identity mismatch."
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+    },
+    "tools/generate_ability_support_matrix.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "world-eaters-support-report"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "tools/generate_berzerkers_development_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-faction-catalog-generator",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "tools/performance_tool_inputs_v4.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "helm-of-brazen-ire-activation-and-evidence",
+        "supported-vyper-exact-base-performance-admission",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "helm-of-brazen-ire-activation-and-evidence",
+        "registered-source-provenance-projection",
+        "world-eaters-fight-qualification"
+      ],
+      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
+      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:75b5f91caa651efb496d4ca06498863595565072fd025cf096c6872c1b1cf9c2"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:605d7715e1a27b7dd1ee78f6daad57062835ba38c1e0b78a83631c71dc8b284d"
 }
