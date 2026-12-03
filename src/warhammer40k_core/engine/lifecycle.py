@@ -1290,12 +1290,21 @@ class GameLifecycle:
             core_ability_selection_dispatch_handler,
         )
         from warhammer40k_core.engine.dice_extremum import dice_extremum_dispatch_handler
+        from warhammer40k_core.engine.lifecycle_destruction_prevalidation import (
+            model_destroyed_rule_dispatch_handler,
+        )
         from warhammer40k_core.engine.modifier_evaluation_dispatch import (
             modifier_evaluation_dispatch_handler,
         )
 
         return build_decision_dispatch_registry(
             (
+                model_destroyed_rule_dispatch_handler(
+                    state_provider=self._require_state,
+                    decisions=self.decision_controller,
+                    runtime_bundle_provider=self._require_runtime_content_bundle,
+                    advance=self.advance_until_decision_or_terminal,
+                ),
                 modifier_evaluation_dispatch_handler(self),
                 attack_reroll_dispatch_handler(self),
                 dice_extremum_dispatch_handler(

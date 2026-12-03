@@ -393,6 +393,13 @@
         "submission_kind": "finite"
       },
       {
+        "decision_type": "select_model_destroyed_rule_option",
+        "interaction_kinds": [
+          "opportunity_window"
+        ],
+        "submission_kind": "finite"
+      },
+      {
         "decision_type": "select_modifier_ignores",
         "interaction_kinds": [
           "finite_option_list"
@@ -1153,8 +1160,8 @@
         "identity_id": "https://warhammer40k-core.local/contracts/v5/capability-manifest.schema.json"
       },
       "engine_build": {
-        "identity_hash": "0f5fb34578f0dbe100442daba5772f75fc19b57be6bf0ff243c2f39408fbe272",
-        "identity_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5"
+        "identity_hash": "085eaae96b50734973869f2c265b55d2532e6c2fb1206e9040758a6174190cf9",
+        "identity_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1"
       },
       "mission_pack": {
         "identity_hash": "9117008793f0e1db3924e9d42088440dbe81753420abcb2f4ece4662260e2109",
@@ -3839,6 +3846,13 @@
       "decision_type": "select_melee_weapon",
       "interaction_kinds": [
         "finite_option_list"
+      ],
+      "submission_kind": "finite"
+    },
+    {
+      "decision_type": "select_model_destroyed_rule_option",
+      "interaction_kinds": [
+        "opportunity_window"
       ],
       "submission_kind": "finite"
     },

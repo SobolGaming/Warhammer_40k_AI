@@ -939,9 +939,22 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     assert not battle_lust.new_treatment
     assert provenance.registered_provenance_context(battle_lust.spec_path) is not None
     assert provenance.registered_provenance_context(battle_lust.report_path) is not None
+    skulls = scopes.registered_scope(scopes.SKULLS_BASE)
+    assert scopes.read_role_spec(ROOT, scope_base=skulls.base)["base"] == skulls.base
+    assert skulls.harness == battle_lust.harness
+    assert skulls.required == battle_lust.required
+    assert skulls.derived == battle_lust.derived | {
+        "contracts/examples/decisions/family-coverage.json",
+        "contracts/examples/decisions/interaction-conformance.json",
+    }
+    assert skulls.new_treatment == {
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py",
+    }
+    assert provenance.registered_provenance_context(skulls.spec_path) is not None
+    assert provenance.registered_provenance_context(skulls.report_path) is not None
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": battle_lust.spec_path,
+        "role_specification": skulls.spec_path,
     }
     assert (
         scopes.read_role_spec(ROOT, scope_base=hack_and_slash.base)["base"] == hack_and_slash.base

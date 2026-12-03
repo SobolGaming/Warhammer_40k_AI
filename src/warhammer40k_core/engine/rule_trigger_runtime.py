@@ -258,6 +258,7 @@ def validate_trigger_order_candidates(
 ) -> None:
     if batch.context.timing_window.descriptor.trigger_kind not in (
         TimingTriggerKind.AFTER_UNIT_DESTROYED,
+        TimingTriggerKind.AFTER_MODEL_DESTROYED,
         TimingTriggerKind.AFTER_DICE_ROLL,
         TimingTriggerKind.AFTER_UNIT_ATTACKS_RESOLVED,
         TimingTriggerKind.AFTER_MODEL_ATTACKS_RESOLVED,
@@ -276,18 +277,17 @@ def validate_trigger_order_candidates(
         raise GameLifecycleError("Sequencing request has no released source trigger.")
     trigger = triggers[0]
     if trigger.kind is RuleTriggerKind.MODEL_DESTRUCTION:
-        from warhammer40k_core.engine.model_destruction_triggers import destroyed_unit_context
-        from warhammer40k_core.engine.unit_destruction_sequencing import (
-            unit_destruction_timing_context,
+        from warhammer40k_core.engine.model_destruction_triggers import (
+            destruction_candidates,
+            model_destruction_sequencing_authority,
         )
 
-        destruction_context = destroyed_unit_context(
+        model, unit, authority = model_destruction_sequencing_authority(
             state=state, decisions=decisions, trigger=trigger
         )
-        if destruction_context is None:
-            raise GameLifecycleError("Unit sequencing has no destroyed logical unit.")
-        authority = unit_destruction_timing_context(destruction_context)
-        candidates = runtime_bundle.unit_destroyed_hook_registry.candidates_for(destruction_context)
+        candidates = destruction_candidates(
+            runtime_bundle.unit_destroyed_hook_registry, model, unit
+        )
     elif trigger.kind is RuleTriggerKind.ATTACK_COMPLETION:
         context = attack_context_for_trigger(
             state=state,

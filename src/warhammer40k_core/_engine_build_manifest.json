@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
-  "fingerprint": "74b48ff8b7aef1e41176e2100af8a39a0c850cd56cc6272802e049e2af5f83f5",
-  "resource_count": 3350,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1",
+  "fingerprint": "481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1",
+  "resource_count": 3351,
   "resources": [
     {
       "byte_length": 113,
@@ -1175,9 +1175,9 @@
       "sha256": "c93093f2c1d37e6e27ac06136c83aa7794c2a4395e9a1866b7f6eb589ddf1cb5"
     },
     {
-      "byte_length": 14727,
+      "byte_length": 15257,
       "path": "warhammer40k_core/engine/attack_sequence_completion_hooks.py",
-      "sha256": "d7f3605c09c88002079d8e83db4c7b0a5b868c7932073f4f7f842bf32997f9f5"
+      "sha256": "3eff53440c7996348fa3e8f33ee5c39ecd62904bebf8d02b3badf1bba934b2e4"
     },
     {
       "byte_length": 6082,
@@ -2750,9 +2750,9 @@
       "sha256": "b85419723cb71db3385c9f03e5e041caaebe3029be3c1e72564465378ca0bf46"
     },
     {
-      "byte_length": 85553,
+      "byte_length": 85614,
       "path": "warhammer40k_core/engine/faction_content/bundle.py",
-      "sha256": "1c570b5d282f006c0e58dbf074ac72bcccdc7d706d050cb1ac6680fe782f2946"
+      "sha256": "8597a633cf08bdd10beb86396d5160b3b107b8fcb6f7309871d748932174175e"
     },
     {
       "byte_length": 2024,
@@ -10165,14 +10165,14 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 45171,
+      "byte_length": 47392,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
-      "sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9"
+      "sha256": "667fd2cd65e16f5927b8017f348860946936981fd77db063b510381850a939e1"
     },
     {
-      "byte_length": 15333,
+      "byte_length": 16219,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
-      "sha256": "ffd05fa981842609d5352d451315d093c229d32273f4d274f7afd2961ffd1756"
+      "sha256": "3036c6e899654c3061e8baee1b45d9add690bc6f82f4ea56e0ff40953b37cf49"
     },
     {
       "byte_length": 172,
@@ -10205,9 +10205,14 @@
       "sha256": "bfd0303191ca9c761cbc364066bbbe75688bcb5d69275106c25bbae3e3db0860"
     },
     {
-      "byte_length": 10726,
+      "byte_length": 18103,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py",
+      "sha256": "5723f75b52c623305a1f7cf0a12ecc0a508a34c12816cbea5a283252cc139e29"
+    },
+    {
+      "byte_length": 11431,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
-      "sha256": "43f98e57f6c0980ebb4c0674ce90d74af3c8eae1811b26ac0fb350932190ace4"
+      "sha256": "bba0ec14f670481626e071ea74885ea22a842eb710bc922206fa966faeaead31"
     },
     {
       "byte_length": 172,
@@ -10985,9 +10990,9 @@
       "sha256": "9f1b47e0e91af5a7cca4cd278a82bf76f5ca0c5d3e4ee6233b1ff5c6dfa86f53"
     },
     {
-      "byte_length": 37389,
+      "byte_length": 37488,
       "path": "warhammer40k_core/engine/interaction_metadata.py",
-      "sha256": "02a920835fcb3310236ff58efcd9d5fa27689e0aa41b94b1c18ac19852b63b68"
+      "sha256": "280892bcbfa7b44ec06f94044f18ef5938fe38fefb2a967aa224b53a0a48c968"
     },
     {
       "byte_length": 1543,
@@ -11030,9 +11035,9 @@
       "sha256": "cfcdf98b8b1f49bd4b075afbe9b45bb8d2a83ef5a05787b2f508f565187e8d59"
     },
     {
-      "byte_length": 158647,
+      "byte_length": 159128,
       "path": "warhammer40k_core/engine/lifecycle.py",
-      "sha256": "f7ad6c43ad516ed0c343cc5499b9f8e1393ef917d2c9f2c83daa14a685c4227e"
+      "sha256": "c7a3e0f455a59e9ab334972dbc27fe8e0d232bdc3fa7ea8db44eeef04a39d72f"
     },
     {
       "byte_length": 5301,
@@ -11060,9 +11065,9 @@
       "sha256": "f79cd9da5a6969f0cab995553833868e7bba7c0e4b7d00b0cec05ec22f5663ca"
     },
     {
-      "byte_length": 4137,
+      "byte_length": 9276,
       "path": "warhammer40k_core/engine/lifecycle_destruction_prevalidation.py",
-      "sha256": "899030d79bfc1f3db0a4edb175c906b78495358b9b9af0399dd4575fa6a4d931"
+      "sha256": "7a7ea27eaa9e08cdc90e71e26f7eb1efa1433bac5a3fc8d94f953ff2404c8419"
     },
     {
       "byte_length": 6198,
@@ -11330,9 +11335,9 @@
       "sha256": "02a945f2497711bf307c5c6a33485e70e562ca3ae4ebbd85571fc8f337d4ce91"
     },
     {
-      "byte_length": 13104,
+      "byte_length": 17738,
       "path": "warhammer40k_core/engine/model_destruction_triggers.py",
-      "sha256": "24196e67e8145472ceb7ae0ad86cf2b6a6ab8d16b92a85ed75e9ffa88ac29241"
+      "sha256": "8ae62768a69d6b3388c6704016dd4405e5e138a92a6035d6006b47aa21c444e5"
     },
     {
       "byte_length": 2785,
@@ -12945,9 +12950,9 @@
       "sha256": "c4085f624151c8b7bea10b67dcf2165fa99751140db87ec862751aebab79573e"
     },
     {
-      "byte_length": 17892,
+      "byte_length": 17730,
       "path": "warhammer40k_core/engine/rule_trigger_runtime.py",
-      "sha256": "d56ba2d0b87c2f439dffac75a8c8ba60565de3218a1432e30c7056fefef60e48"
+      "sha256": "ca29bcd9df464912c4c65e8a6f92684f624d755c839d3eea71f4e60cb1ac8c15"
     },
     {
       "byte_length": 13562,
@@ -13825,14 +13830,14 @@
       "sha256": "3bcb78ab8d94e3af1221aecf56d29150b60aba35f9fdf07928d71474d4c3da74"
     },
     {
-      "byte_length": 54814,
+      "byte_length": 58465,
       "path": "warhammer40k_core/engine/unit_destroyed_hooks.py",
-      "sha256": "6ce8c9d76dbf1c2edca802118d74c8d53a31ce5c5aa02407df537510a5402f92"
+      "sha256": "eac1a1723d834b1e97a080e267be8e49e0d5eb8d86c56a804df05ae42b81612e"
     },
     {
-      "byte_length": 2750,
+      "byte_length": 3848,
       "path": "warhammer40k_core/engine/unit_destruction_sequencing.py",
-      "sha256": "c8ad7f37c2717024fb1f5ce53484320eecbc7315b18ef162a83590baf315eabd"
+      "sha256": "8de54b935985414c54212661f2cb8746adcaf6f0ad68fdbe950c8dbdbd20fc1d"
     },
     {
       "byte_length": 59175,
@@ -16545,9 +16550,9 @@
       "sha256": "3947cf577fa70eb8088882efa7a940ad2b0806999ccaf0375ba8df5d9f2a838f"
     },
     {
-      "byte_length": 42932,
+      "byte_length": 43280,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
-      "sha256": "a5c4a2e9e8ad972d2decf7a43f3473c05ff04374917aca82358c556f8a9cf664"
+      "sha256": "e632603ac5cfa74d16d4f9c9cddbcc5a196dd3c90b2f209b1956519d46569efb"
     },
     {
       "byte_length": 1404,

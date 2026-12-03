@@ -1559,7 +1559,8 @@ class RuntimeContentBundle:
                     validated_contributions,
                     lambda contribution: contribution.attack_sequence_completed_hook_bindings,
                 ),
-            )
+            ),
+            destruction_hooks=unit_destroyed_hook_registry,
         )
         enhancement_effect_registry = EnhancementEffectRegistry.from_bindings(
             (

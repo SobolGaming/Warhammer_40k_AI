@@ -206,6 +206,7 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
             InteractionKind.ENTITY_SELECTION,
             ("model",),
         ),
+        "select_model_destroyed_rule_option": InteractionSpec(InteractionKind.OPPORTUNITY_WINDOW),
         "select_mortal_wound_model": InteractionSpec(
             InteractionKind.ENTITY_SELECTION,
             ("model",),

@@ -12,6 +12,7 @@ from tests.psychic_modifier_helpers import pending_request, submit_fixture_reque
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
+from warhammer40k_core.core.detachment import StratagemDefinition
 from warhammer40k_core.core.weapon_profiles import AttackProfile, DamageProfile
 from warhammer40k_core.engine.battle_round_hooks import (
     SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
@@ -26,6 +27,9 @@ from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
 from warhammer40k_core.engine.stratagems import stratagem_decline_payload
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_faction_pack_2026_09 as warband_source,
+)
 
 SOURCE = "army-alpha:source"
 ENEMY = "army-beta:enemy"
@@ -36,12 +40,34 @@ def gameplay_session(
     game_id: str,
     enemy_x: float = 12.0,
     lethal: bool = False,
+    melee_attacks: int = 1,
     phase: BattlePhase = BattlePhase.FIGHT,
     enemy_first: bool = False,
     infantry_target: bool = True,
     extra_enemy_x: float | None = None,
+    skulls: bool = False,
+    enemy_bodyguards: bool = False,
+    turn_player_id: str = "player-a",
 ) -> LocalGameSession:
     catalog = _world_eaters_catalog()
+    if skulls:
+        definition = StratagemDefinition(
+            stratagem_id=warband_source.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID,
+            name="Skulls for the Skull Throne!",
+            source_id=warband_source.SKULLS_FOR_THE_SKULL_THRONE_SOURCE_ID,
+            command_point_cost=1,
+            timing_tags=("fight",),
+        )
+        catalog = replace(
+            catalog,
+            stratagems=(*catalog.stratagems, definition),
+            detachments=tuple(
+                replace(row, stratagem_ids=(*row.stratagem_ids, definition.stratagem_id))
+                if row.detachment_id == "berzerker-warband"
+                else row
+                for row in catalog.detachments
+            ),
+        )
     leader = catalog.datasheet_by_id("core-character-leader")
     leader = replace(
         leader,
@@ -64,6 +90,10 @@ def gameplay_session(
             for option in leader.wargear_options
         ),
     )
+    from warhammer40k_core.engine.list_validation import AttachmentDeclaration
+
+    bodyguard = "enemy-bodyguard"
+    enemy_ids = ("enemy",) if extra_enemy_x is None else ("enemy", "next-enemy")
     catalog = replace(
         catalog,
         datasheets=(
@@ -93,7 +123,7 @@ def gameplay_session(
                 weapon_profiles=tuple(
                     replace(
                         profile,
-                        attack_profile=AttackProfile.fixed(1),
+                        attack_profile=AttackProfile.fixed(melee_attacks),
                         skill=CharacteristicValue.from_raw(Characteristic.WEAPON_SKILL, 2),
                         strength=CharacteristicValue.from_raw(Characteristic.STRENGTH, 20),
                         armor_penetration=CharacteristicValue.from_raw(
@@ -111,10 +141,17 @@ def gameplay_session(
     )
     lifecycle, _units = fight_lifecycle(
         alpha_unit_ids=("source",),
-        enemy_unit_ids=("enemy",) if extra_enemy_x is None else ("enemy", "next-enemy"),
+        enemy_unit_ids=(*enemy_ids, bodyguard) if enemy_bodyguards else enemy_ids,
+        enemy_unit_specs={bodyguard: ("core-intercessor-like-infantry", "core-intercessor-like", 5)}
+        if enemy_bodyguards
+        else None,
+        enemy_attachment_declarations=(
+            (AttachmentDeclaration("enemy", bodyguard),) if enemy_bodyguards else ()
+        ),
         origins={
             "source": Pose.at(10, 10),
             "enemy": Pose.at(enemy_x, 10),
+            **({bodyguard: Pose.at(enemy_x + 1.75, 10)} if enemy_bodyguards else {}),
             **({} if extra_enemy_x is None else {"next-enemy": Pose.at(extra_enemy_x, 10)}),
         },
         game_id=game_id,
@@ -132,6 +169,7 @@ def gameplay_session(
         if not enemy_first and phase is BattlePhase.FIGHT
         else (),
         battle_phase=phase,
+        turn_player_id=turn_player_id,
     )
     return LocalGameSession(lifecycle)
 

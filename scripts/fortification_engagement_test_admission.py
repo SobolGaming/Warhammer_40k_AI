@@ -860,6 +860,7 @@ def fortification_test_addition(
         relentless_rage_admission,
         scorn_the_witch_admission,
         secured_objective_expiry_runtime_admission,
+        skulls_admission,
         stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
         viewer_marker_runtime_admission,
@@ -1106,6 +1107,21 @@ def fortification_test_addition(
             live_manifest = battle_lust.manifest_sha256
             live_fingerprint = battle_lust.fingerprint
             raw += b"\0" + battle_lust.raw
+        skulls = skulls_admission(root)
+        if skulls is not None:
+            if (
+                battle_lust is None
+                or successor_tests.keys() & skulls.tests.keys() != skulls.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in skulls.test_preimages.items()
+                )
+            ):
+                raise SystemExit("Skulls requires the exact Battle-lust predecessor.")
+            successor_tests.update(skulls.tests)
+            live_manifest = skulls.manifest_sha256
+            live_fingerprint = skulls.fingerprint
+            raw += b"\0" + skulls.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

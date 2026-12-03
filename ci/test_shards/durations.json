@@ -719,6 +719,15 @@
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_interrupts_native_mortal_wound_allocation[True-False]": 1.946,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_interrupts_native_mortal_wound_allocation[True-True]": 2.379,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py::test_scorn_the_witch_resumes_core_explosives_through_the_session": 4.328,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_fight_casualty_offers_skulls_to_its_destroying_unit[False]": 1.92,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_fight_casualty_offers_skulls_to_its_destroying_unit[True]": 7.163,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_fight_destruction_of_vehicle_model_never_offers_skulls": 1.027,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_native_favoured_rerolls_round_start_and_skulls_in_same_round[blood-gods-favour-first]": 13.359,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_native_favoured_rerolls_round_start_and_skulls_in_same_round[favoured-first]": 13.314,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_nonterminal_character_in_opponents_fight_and_phase_limit": 0.376,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_skulls_triple_six_cannot_return_destroyed_angron": 0.468,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_skulls_waits_for_both_targets_of_a_split_melee_sequence": 5.637,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py::test_slaughterbound_deadly_demise_qualifies_friendly_character": 2.308,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[already-fought]": 1.749,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[miss]": 0.815,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py::test_total_carnage_ineligible_or_failed_trigger_completes_killing_attack[ranged]": 0.323,
@@ -7100,18 +7109,18 @@
   },
   "execution_model": {
     "assignment_wall_lower_bound_seconds": {
-      "1": 501.136,
-      "10": 501.136,
-      "11": 501.136,
-      "12": 501.136,
-      "2": 501.136,
-      "3": 501.136,
-      "4": 501.136,
-      "5": 501.136,
-      "6": 501.136,
-      "7": 501.136,
-      "8": 501.136,
-      "9": 501.137
+      "1": 502.085,
+      "10": 502.085,
+      "11": 502.085,
+      "12": 502.085,
+      "2": 502.086,
+      "3": 502.085,
+      "4": 502.085,
+      "5": 502.085,
+      "6": 502.085,
+      "7": 502.086,
+      "8": 502.085,
+      "9": 502.086
     },
     "cold_shard_assignment": "minimum-unrounded-modeled-test-load-existing-bucket-v1",
     "cold_shard_id": 1,
@@ -7120,18 +7129,18 @@
       "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
     ],
     "shard_worker_seconds": {
-      "1": 2004.543,
-      "10": 2004.543,
-      "11": 2004.545,
-      "12": 2004.543,
-      "2": 2004.544,
-      "3": 2004.543,
-      "4": 2004.543,
-      "5": 2004.543,
-      "6": 2004.545,
-      "7": 2004.543,
-      "8": 2004.544,
-      "9": 2004.546
+      "1": 2008.341,
+      "10": 2008.341,
+      "11": 2008.341,
+      "12": 2008.342,
+      "2": 2008.342,
+      "3": 2008.341,
+      "4": 2008.341,
+      "5": 2008.341,
+      "6": 2008.341,
+      "7": 2008.343,
+      "8": 2008.341,
+      "9": 2008.342
     }
   },
   "files": {
@@ -7197,6 +7206,7 @@
     "tests/factions/world_eaters/unit/test_icon_of_khorne.py": 2.01,
     "tests/factions/world_eaters/unit/test_relentless_rage.py": 127.475,
     "tests/factions/world_eaters/unit/test_scorn_the_witch.py": 58.158,
+    "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": 45.572,
     "tests/factions/world_eaters/unit/test_total_carnage_gameplay.py": 5.393,
     "tests/factions/world_eaters/unit/test_vessels_enhancements.py": 225.462,
     "tests/factions/world_eaters/unit/test_world_eaters_army_rule.py": 8.615,
@@ -7720,74 +7730,75 @@
     {
       "junit_sha256": [
         "4a3d413ee25c67c4106b1657be7a663d152a9b6037e8d8cabfe253e0f4a8434f",
-        "5aca7d4dc07a6bc960771213130a600d0381acb08cc52215a9840fcc2069ba3a"
+        "5aca7d4dc07a6bc960771213130a600d0381acb08cc52215a9840fcc2069ba3a",
+        "6570de66fc5563f6a2174878e4a18568c4b9705d077fa0df11c4fd82db08d62c"
       ],
-      "source": "Local covered WSL2 Dec 3 2026, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31, Python 3.14.5; revision e336c2ef1b330c281ae1e999bb2e58212f0256df, tree f597ff7e08ef7d86c131709c4558a1849c84946a, input digest 4666d46aa27e33f03724433485fbf433522b8d932dbb8ad4910d8242cf7f1186; one serial and 32 parallel workers, approval True, 1376.218s of 1620s, workload exit 0",
-      "test_cases": 7097,
-      "test_files": 485
+      "source": "Local covered WSL2 Dec 3 2026, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31, Python 3.14.5; revision e336c2ef1b330c281ae1e999bb2e58212f0256df, tree f597ff7e08ef7d86c131709c4558a1849c84946a, input digest 4666d46aa27e33f03724433485fbf433522b8d932dbb8ad4910d8242cf7f1186; one serial and 32 parallel workers, approval True, 1376.218s of 1620s, workload exit 0; retained #820 scheduling observations plus nine new native Skulls cases measured serially on WSL2 without coverage, runtime 481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1, scheduling only",
+      "test_cases": 7106,
+      "test_files": 486
     }
   ],
   "shard_count": 12,
   "shards": [
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.341,
       "shard_id": 1,
       "test_file_count": 45
     },
     {
-      "duration_seconds": 1473.85,
+      "duration_seconds": 1477.648,
       "shard_id": 2,
       "test_file_count": 45
     },
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.341,
       "shard_id": 3,
-      "test_file_count": 47
+      "test_file_count": 45
     },
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.341,
       "shard_id": 4,
       "test_file_count": 47
     },
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.341,
       "shard_id": 5,
-      "test_file_count": 47
+      "test_file_count": 48
     },
     {
-      "duration_seconds": 2004.545,
+      "duration_seconds": 2008.341,
       "shard_id": 6,
       "test_file_count": 45
     },
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.343,
       "shard_id": 7,
       "test_file_count": 46
     },
     {
-      "duration_seconds": 2004.544,
+      "duration_seconds": 2008.341,
       "shard_id": 8,
-      "test_file_count": 49
+      "test_file_count": 47
     },
     {
-      "duration_seconds": 2004.546,
+      "duration_seconds": 2008.342,
       "shard_id": 9,
-      "test_file_count": 49
+      "test_file_count": 52
     },
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.341,
       "shard_id": 10,
       "test_file_count": 46
     },
     {
-      "duration_seconds": 2004.545,
+      "duration_seconds": 2008.341,
       "shard_id": 11,
-      "test_file_count": 62
+      "test_file_count": 65
     },
     {
-      "duration_seconds": 2004.543,
+      "duration_seconds": 2008.342,
       "shard_id": 12,
-      "test_file_count": 48
+      "test_file_count": 46
     }
   ],
   "step5g_partitions": {
@@ -7795,5 +7806,5 @@
     "sha256": "b241b31651a8d5d903a2b851583186c276a5ac32fed26de1a1c69b4aa278b711"
   },
   "strategy": "largest-processing-time-by-derived-selector-weight",
-  "total_test_duration_seconds": 23523.831
+  "total_test_duration_seconds": 23569.403
 }

@@ -642,11 +642,15 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         relentless_rage_admission,
         scorn_the_witch_admission,
         secured_objective_expiry_runtime_admission,
+        skulls_admission,
         stage4_turn_end_primary_runtime_admission,
         vessels_enhancements_admission,
         world_eaters_fight_admission,
     )
 
+    skulls = skulls_admission(root)
+    if skulls is not None and skulls.sources.get(name) == digest:
+        return
     battle_lust = battle_lust_admission(root)
     if battle_lust is not None and battle_lust.sources.get(name) == digest:
         return
