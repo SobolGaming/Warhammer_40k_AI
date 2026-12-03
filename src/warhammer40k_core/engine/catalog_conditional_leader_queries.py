@@ -224,6 +224,28 @@ def conditional_leading_roll_reroll_permission(
     eligible_roll_type: str,
     timing_window: str,
 ) -> RerollPermission | None:
+    permissions = conditional_leading_roll_reroll_permissions(
+        state=state,
+        rules_unit_instance_id=rules_unit_instance_id,
+        player_id=player_id,
+        rule_roll_type=rule_roll_type,
+        eligible_roll_type=eligible_roll_type,
+        timing_window=timing_window,
+    )
+    if len(permissions) > 1:
+        raise GameLifecycleError("Multiple conditional leader reroll permissions are available.")
+    return permissions[0] if permissions else None
+
+
+def conditional_leading_roll_reroll_permissions(
+    *,
+    state: GameState,
+    rules_unit_instance_id: str,
+    player_id: str,
+    rule_roll_type: str,
+    eligible_roll_type: str,
+    timing_window: str,
+) -> tuple[RerollPermission, ...]:
     requested_rule_roll_type = _required_string("rule_roll_type", rule_roll_type)
     requested_eligible_roll_type = _required_string(
         "eligible_roll_type",
@@ -256,9 +278,7 @@ def conditional_leading_roll_reroll_permission(
                 component_selection_policy=RerollComponentSelectionPolicy.WHOLE_ROLL,
             )
         )
-    if len(permissions) > 1:
-        raise GameLifecycleError("Multiple conditional leader reroll permissions are available.")
-    return permissions[0] if permissions else None
+    return tuple(permissions)
 
 
 def conditional_faction_resource_refund_roll_payload(

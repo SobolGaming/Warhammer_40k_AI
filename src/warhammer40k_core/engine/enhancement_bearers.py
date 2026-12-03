@@ -11,7 +11,7 @@ from warhammer40k_core.engine.army_mustering import (
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.roster_model_identity import selected_roster_model
-from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.unit_factory import ModelInstance, UnitFactoryError, UnitInstance
 
 if TYPE_CHECKING:
@@ -46,6 +46,18 @@ def runtime_assignment_for_current_bearer(
     if len(matches) != 1:
         raise GameLifecycleError("Enhancement bearer assignment is ambiguous.")
     return matches[0]
+
+
+def living_rules_unit_enhancement_ids(*, state: GameState, unit: RulesUnitView) -> frozenset[str]:
+    army = state.army_definition_for_player(unit.owner_player_id)
+    if army is None:
+        raise GameLifecycleError("Enhancement bearer rules-unit army is missing.")
+    alive_ids = {model.model_instance_id for model in unit.alive_models()}
+    return frozenset(
+        assignment.enhancement_id
+        for assignment in army.enhancement_assignments
+        if enhancement_bearer_model(army, assignment=assignment).model_instance_id in alive_ids
+    )
 
 
 def assigned_enhancement_bearer_model_ids(

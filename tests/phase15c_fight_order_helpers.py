@@ -402,7 +402,9 @@ def unit_selection(
 
 def mustered_armies(config: GameConfig) -> tuple[ArmyDefinition, ...]:
     return tuple(
-        muster_army(catalog=config.army_catalog, request=request)
+        muster_army(
+            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
+        )
         for request in config.army_muster_requests
     )
 

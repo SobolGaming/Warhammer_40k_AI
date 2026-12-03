@@ -842,6 +842,7 @@ def fortification_test_addition(
     from scripts.horrifying_beauty_test_admission import (
         apoplectic_frenzy_admission,
         attached_strategic_reserves_admission,
+        battle_lust_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
         blood_offering_admission,
@@ -1097,6 +1098,14 @@ def fortification_test_addition(
             live_manifest = frenzy.manifest_sha256
             live_fingerprint = frenzy.fingerprint
             raw += b"\0" + frenzy.raw
+        battle_lust = battle_lust_admission(root)
+        if battle_lust is not None:
+            if frenzy is None or successor_tests.keys() & battle_lust.tests.keys():
+                raise SystemExit("Battle-lust requires the exact Apoplectic Frenzy predecessor.")
+            successor_tests.update(battle_lust.tests)
+            live_manifest = battle_lust.manifest_sha256
+            live_fingerprint = battle_lust.fingerprint
+            raw += b"\0" + battle_lust.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

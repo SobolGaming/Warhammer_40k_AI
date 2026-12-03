@@ -627,6 +627,7 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
     from scripts.horrifying_beauty_test_admission import (
         apoplectic_frenzy_admission,
         attached_strategic_reserves_admission,
+        battle_lust_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
         blood_offering_admission,
@@ -646,6 +647,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    battle_lust = battle_lust_admission(root)
+    if battle_lust is not None and battle_lust.sources.get(name) == digest:
+        return
     frenzy = apoplectic_frenzy_admission(root)
     if frenzy is not None and frenzy.sources.get(name) == digest:
         return

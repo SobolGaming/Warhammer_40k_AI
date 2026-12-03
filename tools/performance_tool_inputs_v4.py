@@ -180,6 +180,10 @@ FAVOURED_OF_KHORNE_REPORT_PATH = (
     "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json"
 )
 
+BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
+BATTLE_LUST_SPEC_PATH = "docs/performance/policy-v3/battle-lust-input-roles-v4.json"
+BATTLE_LUST_REPORT_PATH = "docs/performance/current/battle-lust-external-contract-source-reuse.json"
+
 APOPLECTIC_FRENZY_BASE = "972b0903bc6d803b63a898b81e2f1ae9d22c92e2"
 APOPLECTIC_FRENZY_SPEC_PATH = "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json"
 APOPLECTIC_FRENZY_REPORT_PATH = (
@@ -193,6 +197,50 @@ HACK_AND_SLASH_REPORT_PATH = (
 )
 
 _SCOPES = (
+    ReviewedScope(
+        BATTLE_LUST_BASE,
+        BATTLE_LUST_SPEC_PATH,
+        "d94a7d945ec1f84ce6af0f1778c9247e23a9934f70fd81b6d71f2a990ec8582a",
+        "60b1a5ac653c8ba07665d3c9ec1f1e704e76c9ea9ad01d66673a8253bca6831e",
+        BATTLE_LUST_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/catalog_charge_roll_modifiers.py",
+                "src/warhammer40k_core/engine/catalog_conditional_leader_queries.py",
+                "src/warhammer40k_core/engine/catalog_rule_consumption.py",
+                "src/warhammer40k_core/engine/charge_declaration.py",
+                "src/warhammer40k_core/engine/charge_roll_permissions.py",
+                "src/warhammer40k_core/engine/enhancement_bearers.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
+                "src/warhammer40k_core/engine/source_backed_rerolls.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/battle-lust-v1.json",
+                "docs/performance/policy-v3/battle-lust-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "scripts/measure_native_charge_rerolls.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_battle_lust.py",
+                "tests/phase15c_fight_order_helpers.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         APOPLECTIC_FRENZY_BASE,
         APOPLECTIC_FRENZY_SPEC_PATH,

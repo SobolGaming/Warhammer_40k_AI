@@ -5,18 +5,22 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.core.dice import RerollPermission
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.catalog_conditional_leader_queries import (
-    conditional_leading_roll_reroll_permission,
+    conditional_leading_roll_reroll_permissions,
 )
 from warhammer40k_core.engine.catalog_rule_consumption import (
-    catalog_charge_roll_reroll_permission_for_unit,
+    catalog_charge_roll_reroll_permissions_for_unit,
+    catalog_enhancement_charge_roll_reroll_permissions,
 )
 from warhammer40k_core.engine.catalog_selected_target_charge_effects import (
     catalog_selected_target_charge_reroll_permission_for_unit,
 )
+from warhammer40k_core.engine.charge_declaration import CHARGE_ROLL_EXPRESSION, CHARGE_ROLL_TYPE
+from warhammer40k_core.engine.enhancement_bearers import living_rules_unit_enhancement_ids
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.source_backed_rerolls import (
-    source_backed_reroll_permission_for_unit,
+    source_backed_reroll_permission_contexts_for_unit,
+    unique_source_backed_reroll_permission_contexts,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
 
@@ -32,11 +36,24 @@ def charge_reroll_permission_for_unit(
     ability_index: AbilityCatalogIndex,
 ) -> RerollPermission | None:
     view = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
+    if player_id != view.owner_player_id:
+        raise GameLifecycleError("Charge reroll player differs from rules-unit owner.")
+    source_backed = unique_source_backed_reroll_permission_contexts(
+        source_backed_reroll_permission_contexts_for_unit(
+            state=state,
+            player_id=player_id,
+            unit_instance_id=unit_instance_id,
+            roll_type=CHARGE_ROLL_TYPE,
+            timing_window="after_charge_roll",
+        )
+    )
     permissions = tuple(
         permission
         for permission in (
             *(
-                catalog_charge_roll_reroll_permission_for_unit(
+                permission
+                for component in view.living_components
+                for permission in catalog_charge_roll_reroll_permissions_for_unit(
                     ability_index=ability_index,
                     unit=component.unit,
                     current_model_instance_ids=current_model_instance_ids_for_charge_unit(
@@ -44,21 +61,19 @@ def charge_reroll_permission_for_unit(
                     ),
                     player_id=player_id,
                 )
-                for component in view.living_components
+            ),
+            *catalog_enhancement_charge_roll_reroll_permissions(
+                ability_index=ability_index,
+                living_enhancement_ids=living_rules_unit_enhancement_ids(state=state, unit=view),
+                player_id=player_id,
             ),
             catalog_selected_target_charge_reroll_permission_for_unit(
                 state=state,
                 player_id=player_id,
                 unit_instance_id=unit_instance_id,
             ),
-            source_backed_reroll_permission_for_unit(
-                state=state,
-                player_id=player_id,
-                unit_instance_id=unit_instance_id,
-                roll_type="charge_roll",
-                timing_window="after_charge_roll",
-            ),
-            conditional_leading_roll_reroll_permission(
+            *(context.permission for context in source_backed),
+            *conditional_leading_roll_reroll_permissions(
                 state=state,
                 rules_unit_instance_id=unit_instance_id,
                 player_id=player_id,
@@ -69,9 +84,31 @@ def charge_reroll_permission_for_unit(
         )
         if permission is not None
     )
-    if len(permissions) > 1:
-        raise GameLifecycleError("Multiple charge reroll permissions are available.")
-    return permissions[0] if permissions else None
+    if any(
+        permission.owning_player_id != player_id
+        or permission.timing_window != "after_charge_roll"
+        or permission.eligible_roll_type != CHARGE_ROLL_TYPE
+        for permission in permissions
+    ):
+        raise GameLifecycleError("Charge reroll permission owner, timing or roll type drifted.")
+    if len(permissions) < 2:
+        return permissions[0] if permissions else None
+
+    full_selection = (tuple(range(CHARGE_ROLL_EXPRESSION.quantity)),)
+    dice_choices = {
+        full_selection
+        if permission.allowed_component_selections is None
+        else permission.allowed_component_selections
+        for permission in permissions
+    }
+    if len(dice_choices) != 1:
+        raise GameLifecycleError("Charge reroll permissions must offer the same dice choices.")
+    # Equivalent permissions open one window for the same dice. A mandatory
+    # permission takes precedence, otherwise use a stable source for replay.
+    return min(
+        permissions,
+        key=lambda permission: (not permission.mandatory, permission.source_id),
+    )
 
 
 def current_model_instance_ids_for_charge_unit(

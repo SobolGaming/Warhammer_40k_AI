@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from functools import partial
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.core.modifiers import RollModifier
 from warhammer40k_core.core.validation import IdentifierValidator
-from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
+from warhammer40k_core.engine.enhancement_bearers import living_rules_unit_enhancement_ids
 from warhammer40k_core.engine.generic_rule_strength_constraints import (
     TARGET_CONSTRAINT_TARGET_UNIT_BELOW_HALF_STRENGTH,
     TARGET_CONSTRAINT_TARGET_UNIT_BELOW_STARTING_STRENGTH,
@@ -76,19 +76,29 @@ class CatalogChargeRollModifierSource:
 
 
 def enhancement_charge_roll_modifier_binding(
-    *, enhancement_id: str, rule_ir: RuleIR
+    *,
+    enhancement_id: str,
+    rule_ir: RuleIR,
+    army_condition: Callable[[GameState, str], bool] | None = None,
 ) -> ChargeRollModifierBinding:
     return ChargeRollModifierBinding(
         modifier_id=rule_ir.rule_id,
         source_id=rule_ir.source_id,
         handler=partial(
-            _enhancement_charge_roll_modifiers, enhancement_id=enhancement_id, rule_ir=rule_ir
+            _enhancement_charge_roll_modifiers,
+            enhancement_id=enhancement_id,
+            rule_ir=rule_ir,
+            army_condition=army_condition,
         ),
     )
 
 
 def _enhancement_charge_roll_modifiers(
-    context: ChargeRollModifierContext, *, enhancement_id: str, rule_ir: RuleIR
+    context: ChargeRollModifierContext,
+    *,
+    enhancement_id: str,
+    rule_ir: RuleIR,
+    army_condition: Callable[[GameState, str], bool] | None,
 ) -> tuple[RollModifier, ...]:
     if not any(
         assignment.enhancement_id == enhancement_id
@@ -97,11 +107,9 @@ def _enhancement_charge_roll_modifiers(
     ):
         return context.current_roll_modifiers
     view = rules_unit_view_by_id(state=context.state, unit_instance_id=context.unit_instance_id)
-    army = context.state.army_definition_for_player(view.owner_player_id)
-    if army is None:
-        raise GameLifecycleError("Enhancement charge modifier requires a source army.")
-    bearers = assigned_enhancement_bearer_model_ids(army, enhancement_id=enhancement_id)
-    if not any(model.model_instance_id in bearers for model in view.alive_models()):
+    if enhancement_id not in living_rules_unit_enhancement_ids(state=context.state, unit=view):
+        return context.current_roll_modifiers
+    if army_condition is not None and not army_condition(context.state, view.owner_player_id):
         return context.current_roll_modifiers
     return (
         *context.current_roll_modifiers,

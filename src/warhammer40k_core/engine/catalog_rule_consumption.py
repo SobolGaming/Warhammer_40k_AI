@@ -1377,6 +1377,44 @@ def catalog_charge_roll_reroll_permission_for_unit(
     )
 
 
+def catalog_charge_roll_reroll_permissions_for_unit(
+    *,
+    ability_index: AbilityCatalogIndex,
+    unit: UnitInstance,
+    current_model_instance_ids: tuple[str, ...],
+    player_id: str,
+) -> tuple[RerollPermission, ...]:
+    return _catalog_unit_roll_reroll_permissions(
+        ability_index=ability_index,
+        unit=unit,
+        current_model_instance_ids=current_model_instance_ids,
+        player_id=player_id,
+        roll_type="charge_roll",
+        timing_window="after_charge_roll",
+    )
+
+
+def catalog_enhancement_charge_roll_reroll_permissions(
+    *,
+    ability_index: AbilityCatalogIndex,
+    living_enhancement_ids: frozenset[str],
+    player_id: str,
+) -> tuple[RerollPermission, ...]:
+    records = tuple(
+        record
+        for record in ability_index.records_for(TimingTriggerKind.AFTER_DICE_ROLL)
+        if record.source_kind is AbilitySourceKind.ENHANCEMENT
+        and record.definition.ability_id in living_enhancement_ids
+        and ability_record_is_active_generic_rule_ir(record)
+    )
+    return _catalog_roll_reroll_permissions(
+        records=records,
+        player_id=player_id,
+        roll_type="charge_roll",
+        timing_window="after_charge_roll",
+    )
+
+
 def catalog_wound_roll_reroll_permission_for_attack(
     *,
     ability_index: AbilityCatalogIndex,
@@ -3777,26 +3815,60 @@ def _catalog_roll_reroll_permission_for_unit(
     roll_type: str,
     timing_window: str,
 ) -> RerollPermission | None:
+    permissions = _catalog_unit_roll_reroll_permissions(
+        ability_index=ability_index,
+        unit=unit,
+        current_model_instance_ids=current_model_instance_ids,
+        player_id=player_id,
+        roll_type=roll_type,
+        timing_window=timing_window,
+    )
+    if len(permissions) > 1:
+        raise GameLifecycleError("Multiple catalog roll reroll permissions are available.")
+    return permissions[0] if permissions else None
+
+
+def _catalog_unit_roll_reroll_permissions(
+    *,
+    ability_index: AbilityCatalogIndex,
+    unit: UnitInstance,
+    current_model_instance_ids: tuple[str, ...],
+    player_id: str,
+    roll_type: str,
+    timing_window: str,
+) -> tuple[RerollPermission, ...]:
     _validate_ability_index(ability_index)
     _validate_unit(unit)
     current_ids = _validate_current_model_instance_ids(current_model_instance_ids)
-    owning_player_id = _validate_identifier("player_id", player_id)
-    requested_roll_type = _validate_identifier("roll_type", roll_type)
-    requested_timing_window = _validate_identifier("timing_window", timing_window)
+    return _catalog_roll_reroll_permissions(
+        records=_unit_scoped_generic_records(
+            ability_index=ability_index,
+            unit=unit,
+            current_model_instance_ids=current_ids,
+            trigger_kind=TimingTriggerKind.AFTER_DICE_ROLL,
+        ),
+        player_id=_validate_identifier("player_id", player_id),
+        roll_type=_validate_identifier("roll_type", roll_type),
+        timing_window=_validate_identifier("timing_window", timing_window),
+    )
+
+
+def _catalog_roll_reroll_permissions(
+    *,
+    records: tuple[AbilityCatalogRecord, ...],
+    player_id: str,
+    roll_type: str,
+    timing_window: str,
+) -> tuple[RerollPermission, ...]:
     permissions: list[RerollPermission] = []
-    for record in _unit_scoped_generic_records(
-        ability_index=ability_index,
-        unit=unit,
-        current_model_instance_ids=current_ids,
-        trigger_kind=TimingTriggerKind.AFTER_DICE_ROLL,
-    ):
+    for record in records:
         for clause in _clauses_from_record(record):
             if not _clause_targets_roll_reroll_unit(clause):
                 continue
             for effect_index, effect in enumerate(clause.effects):
                 if not _effect_is_roll_reroll_permission(
                     effect,
-                    roll_type=requested_roll_type,
+                    roll_type=roll_type,
                 ):
                     continue
                 permissions.append(
@@ -3804,14 +3876,12 @@ def _catalog_roll_reroll_permission_for_unit(
                         record=record,
                         clause=clause,
                         effect_index=effect_index,
-                        player_id=owning_player_id,
-                        roll_type=requested_roll_type,
-                        timing_window=requested_timing_window,
+                        player_id=player_id,
+                        roll_type=roll_type,
+                        timing_window=timing_window,
                     )
                 )
-    if len(permissions) > 1:
-        raise GameLifecycleError("Multiple catalog roll reroll permissions are available.")
-    return permissions[0] if permissions else None
+    return tuple(permissions)
 
 
 def catalog_leadership_characteristic_for_unit(

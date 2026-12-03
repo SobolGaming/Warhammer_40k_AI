@@ -301,6 +301,11 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert rules["Khorne Daemonkin"] == ["None", "None", "Restrictions<br>Blood Tithe"]
 
     enhancements = by_detachment("Enhancements")
+    assert enhancements["Berzerker Warband"] == [
+        "Battle-lust<br>Berzerker Glaive<br>Helm of Brazen Ire",
+        "Favoured of Khorne",
+        "None",
+    ]
     points = mfm_2026_10.faction_record("world-eaters")
     assert sum(len(_item_names(statuses)) for statuses in enhancements.values()) == 26
     for detachment in points.detachments:

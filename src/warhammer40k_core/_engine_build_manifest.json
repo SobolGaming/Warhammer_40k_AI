@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f338fbb1c6040bc0d62287829b60a1f0701b855d7b2b47c1e6df8ccd57b00a09",
-  "fingerprint": "f338fbb1c6040bc0d62287829b60a1f0701b855d7b2b47c1e6df8ccd57b00a09",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:283f69bcff9b3bf65f4563fd49f379c1e70ae634d64ad9192070e1ac44056414",
+  "fingerprint": "283f69bcff9b3bf65f4563fd49f379c1e70ae634d64ad9192070e1ac44056414",
   "resource_count": 3350,
   "resources": [
     {
@@ -1540,9 +1540,9 @@
       "sha256": "a9fc94cea5fa0215cb685678a56b5876305b0a0f1bf851200f374f0e3e8f69f5"
     },
     {
-      "byte_length": 15309,
+      "byte_length": 15414,
       "path": "warhammer40k_core/engine/catalog_charge_roll_modifiers.py",
-      "sha256": "aff8374b089e8e8be15204d6f8822d55f80dfded9493e8d557a4e01c46c8e42e"
+      "sha256": "6bcc231955478fd1fdf5f83b1fe5ccc294aee278da1d6b6991e6e7be19737d0d"
     },
     {
       "byte_length": 57790,
@@ -1580,9 +1580,9 @@
       "sha256": "79771cdbd382c4963f983a828357d967667a5516f94f0c9dcf3f5f83cc70f7e5"
     },
     {
-      "byte_length": 16225,
+      "byte_length": 16798,
       "path": "warhammer40k_core/engine/catalog_conditional_leader_queries.py",
-      "sha256": "0a156be0698ff4e0c4fa05794782bf199ede8ca59440dacda299b0bb8ba87dea"
+      "sha256": "907ac31dd28ee59fb3b2517fb63037debef2d0a092ffb5ffbca2303274dbf408"
     },
     {
       "byte_length": 12209,
@@ -1860,9 +1860,9 @@
       "sha256": "0d22ad3c274431c45376927396bc8356b1c515badca41c821a7b29d126cacd78"
     },
     {
-      "byte_length": 265071,
+      "byte_length": 267087,
       "path": "warhammer40k_core/engine/catalog_rule_consumption.py",
-      "sha256": "4470c0facbddfc5e7f6cca3b390a2a8a02d52017e33f5dc25cf70c42859a37bb"
+      "sha256": "d84dd04bb24142cc63098ded06c30abd2a4605ad0b2ca4e973176273a2079598"
     },
     {
       "byte_length": 784,
@@ -2085,9 +2085,9 @@
       "sha256": "8582dbe55d5aa3bead36032710443d56f6cacb19e1309a251a7e3e1bff5204d8"
     },
     {
-      "byte_length": 21943,
+      "byte_length": 21944,
       "path": "warhammer40k_core/engine/charge_declaration.py",
-      "sha256": "982abdbc9c2fbe425561fab0ed3580b4f33c583bd42b82e08f029294b85b40ad"
+      "sha256": "83d05af09818c8a670f14b91febc20710c3215f344fd71b3633eb4eed583592b"
     },
     {
       "byte_length": 8325,
@@ -2185,9 +2185,9 @@
       "sha256": "4125bbc95678e3d7030096758c20c3d480c40882c7cfd76a7f90852cd66f0279"
     },
     {
-      "byte_length": 3952,
+      "byte_length": 5736,
       "path": "warhammer40k_core/engine/charge_roll_permissions.py",
-      "sha256": "8420e4f729febd14384a664e5e47f804eb44b5dc09e73c51f58b64f2ca860b59"
+      "sha256": "df2ad459c9ddd9ef41b4a9ac0264b168c82d1aa9cd6ed3b7718dc6d77a886a2c"
     },
     {
       "byte_length": 2709,
@@ -2705,9 +2705,9 @@
       "sha256": "ec4e11c2c8b282f6915d52274515977b38d449b8c4bd8a7a9af1a2ebcbcf3296"
     },
     {
-      "byte_length": 4670,
+      "byte_length": 5244,
       "path": "warhammer40k_core/engine/enhancement_bearers.py",
-      "sha256": "66e1fa7fba929393baea11f29bb13d333f3485eee77742d30ad2c149a28575ac"
+      "sha256": "64adf368a8820e443338c4914613630170a64c0743837036f3cbf6384e734fea"
     },
     {
       "byte_length": 34303,
@@ -10190,9 +10190,9 @@
       "sha256": "a6007b151f52a3bb4cff663f5aeaa4e6971a31e7de194c31587c3174a3629b46"
     },
     {
-      "byte_length": 1469,
+      "byte_length": 3951,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py",
-      "sha256": "9c91e779b6c33d1557c6bb8c54a909c73c88abcc2d15a6ab04604669bc928a0f"
+      "sha256": "0cc06aaf7ac5858e7e743bbfd4664598867492524a8ff4f195776f21bfd8e364"
     },
     {
       "byte_length": 928,
@@ -13320,9 +13320,9 @@
       "sha256": "5cb4d7c5b887bc9b92ba955a9fe35ca08eb83a974820dfcea0255effe64b687f"
     },
     {
-      "byte_length": 16737,
+      "byte_length": 17025,
       "path": "warhammer40k_core/engine/source_backed_rerolls.py",
-      "sha256": "f6cd7535afc2c4630f0aa1aaee74efa115e2ec147df498c6893b69a431042a8d"
+      "sha256": "ba2ec995807ed572701168281443568487860c8c6c394fcdf8a59522f6c51782"
     },
     {
       "byte_length": 8392,
@@ -16540,9 +16540,9 @@
       "sha256": "411624bffae2d73b2599510f9183ad72d8d0de65445d71b741b0736b0ccd02a5"
     },
     {
-      "byte_length": 2456,
+      "byte_length": 5033,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py",
-      "sha256": "7a8f8d1fbe38090af2bf3f7f0455e77242ff466af0ddb496ac9d545524a8c83c"
+      "sha256": "3947cf577fa70eb8088882efa7a940ad2b0806999ccaf0375ba8df5d9f2a838f"
     },
     {
       "byte_length": 42932,

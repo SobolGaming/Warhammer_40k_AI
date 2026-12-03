@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/battle-lust-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -262,6 +262,19 @@
       "samples_per_case": 1,
       "budget_profile": "current-change-relative-v1",
       "workload_id": "numerical-identity-canonical-preflight-v2"
+    },
+    "native_charge_rerolls": {
+      "driver": "scripts/measure_native_charge_rerolls.py",
+      "historical_workload_reference": "tests/unit/test_charge_rerolls.py",
+      "cases": [
+        "ordinary-native-accept",
+        "ordinary-native-decline-command",
+        "heroic-native-accept-restore",
+        "heroic-native-decline-restore"
+      ],
+      "samples_per_case": 3,
+      "budget_profile": "current-change-relative-v1",
+      "workload_id": "native-charge-reroll-choice-restore-replay-v1"
     }
   },
   "operations": {
@@ -42566,6 +42579,245 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "battle-lust-catalog-charge-roll-modifiers": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_enhancement_charge_roll_modifiers",
+        "enhancement_charge_roll_modifier_binding"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_charge_roll_modifiers.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-catalog-conditional-leader-queries": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "conditional_leading_roll_reroll_permission",
+        "conditional_leading_roll_reroll_permissions"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_conditional_leader_queries.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-catalog-rule-consumption": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "_catalog_roll_reroll_permission_for_unit",
+        "_catalog_roll_reroll_permissions",
+        "_catalog_unit_roll_reroll_permissions",
+        "catalog_charge_roll_reroll_permissions_for_unit",
+        "catalog_enhancement_charge_roll_reroll_permissions"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-charge-declaration": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "ChargeRollRequest.spec"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/charge_declaration.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-charge-roll-permissions": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "charge_reroll_permission_for_unit"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/charge_roll_permissions.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-enhancement-bearers": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "living_rules_unit_enhancement_ids"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/enhancement_bearers.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-enhancements": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_unbridled_bloodlust_is_active",
+        "runtime_contribution"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-source-backed-rerolls": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "select_source_backed_reroll_permission_context",
+        "unique_source_backed_reroll_permission_contexts"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/source_backed_rerolls.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-world-eaters-berzerker-warband-enhancements-v995": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "battle_lust_definition",
+        "battle_lust_rule_ir"
+      ],
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-test-battle-lust": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_catalog_reroll_abilities",
+        "_charge_session",
+        "_decline_command_reroll",
+        "_grant_conditional_leader_charge_rerolls",
+        "_grant_persisting_charge_reroll",
+        "_reach_charge",
+        "_resolved_roll",
+        "_select_charger",
+        "test_battle_lust_attached_charge_whole_roll_choice_and_replay",
+        "test_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit",
+        "test_native_catalog_battle_lust_cost_and_bearer_eligibility",
+        "test_native_charge_preserves_standalone_one_die_reroll",
+        "test_native_charge_rejects_conflicting_persisting_grants"
+      ],
+      "paths": [
+        "tests/factions/world_eaters/unit/test_battle_lust.py"
+      ],
+      "sensitive": false
+    },
+    "battle-lust-measure-native-charge-rerolls": {
+      "families": [
+        "native_charge_rerolls"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_time",
+        "main"
+      ],
+      "paths": [
+        "scripts/measure_native_charge_rerolls.py"
+      ],
+      "sensitive": true
+    },
+    "battle-lust-v1-evidence": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/battle-lust-v1.json"
+      ],
+      "sensitive": false
+    },
+    "battle-lust-external-contract-source-reuse-evidence": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "docs/performance/current/battle-lust-external-contract-source-reuse.json"
+      ],
+      "sensitive": false
+    },
+    "battle-lust-native-charge-rerolls-evidence": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "docs/performance/current/battle-lust-native-charge-rerolls.json"
+      ],
+      "sensitive": false
+    },
+    "battle-lust-movement-evidence": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "docs/performance/current/battle-lust-movement.json"
+      ],
+      "sensitive": false
+    },
+    "battle-lust-fight-evidence": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "docs/performance/current/battle-lust-fight.json"
+      ],
+      "sensitive": false
+    },
+    "battle-lust-comparison-input-roles": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "docs/performance/policy-v3/battle-lust-input-roles-v4.json"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
