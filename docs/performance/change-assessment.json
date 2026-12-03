@@ -302,71 +302,71 @@
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json": {
-      "after_sha256": "f9f7462742d0bbcf3cf2d56e869ad91a7abf9b7ffbc0a226e79a5860d2f95a38",
+      "after_sha256": "df69c10b89c4354d79120a70cdca9b3f0fa143f207add8ae94b3bc5ca0d2451e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f9f7462742d0bbcf3cf2d56e869ad91a7abf9b7ffbc0a226e79a5860d2f95a38",
+          "after": "df69c10b89c4354d79120a70cdca9b3f0fa143f207add8ae94b3bc5ca0d2451e",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-dice.json": {
-      "after_sha256": "352a24b7fe71e6155f4503552f72c5c781e32cbb6312361891d1a0441ed29d4e",
+      "after_sha256": "8d0cf39fae60cca2b77ed34a71bd9029bb761d3bbfa339fd887479a5ad96d29a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "352a24b7fe71e6155f4503552f72c5c781e32cbb6312361891d1a0441ed29d4e",
+          "after": "8d0cf39fae60cca2b77ed34a71bd9029bb761d3bbfa339fd887479a5ad96d29a",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json": {
-      "after_sha256": "fdc7a755c7e5102f020a093d0e5379156238cb0f9486b1fc0d88384b36efe5ec",
+      "after_sha256": "2103d5e30a1de9a55a17087d22b89be3bf642bea18a8b879d3ffdabbe441d6ed",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "fdc7a755c7e5102f020a093d0e5379156238cb0f9486b1fc0d88384b36efe5ec",
+          "after": "2103d5e30a1de9a55a17087d22b89be3bf642bea18a8b879d3ffdabbe441d6ed",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-fight.json": {
-      "after_sha256": "345760e2a49eda49e754fdb76c81db6f739b9b707773dbb8c166de686bf50463",
+      "after_sha256": "a15e1b1493d185f5cd728a16e8185ab62421bff9f193d8847b9f49a4e112c7f3",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "345760e2a49eda49e754fdb76c81db6f739b9b707773dbb8c166de686bf50463",
+          "after": "a15e1b1493d185f5cd728a16e8185ab62421bff9f193d8847b9f49a4e112c7f3",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-movement.json": {
-      "after_sha256": "1960ada8a07625b78f49b591c444b2aac43e2a18b76c0b1fb1a88400e4b10652",
+      "after_sha256": "72fad000f052067ab9afaf04576c8ce7d306ae46a9e393813f88a810130f0fbd",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "1960ada8a07625b78f49b591c444b2aac43e2a18b76c0b1fb1a88400e4b10652",
+          "after": "72fad000f052067ab9afaf04576c8ce7d306ae46a9e393813f88a810130f0fbd",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-objective-control.json": {
-      "after_sha256": "b4cd700e9bf1a06c368a7f80e5a82fc60e5bb93b17d5ce5c8eeb42996e72f677",
+      "after_sha256": "3e928bfa5fa9ce36b9506b85e8db683534c674fbe1923acb75852ab890fb70bf",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b4cd700e9bf1a06c368a7f80e5a82fc60e5bb93b17d5ce5c8eeb42996e72f677",
+          "after": "3e928bfa5fa9ce36b9506b85e8db683534c674fbe1923acb75852ab890fb70bf",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json": {
-      "after_sha256": "27742b2acdc1ce29e71862a9d0b01c7a2f01c22da16b273dbe2483037b68591c",
+      "after_sha256": "0cb6bd5ae732dccb8f9defc7ff28441c255ef85c20e03bb0f253fbe200ffaae9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "27742b2acdc1ce29e71862a9d0b01c7a2f01c22da16b273dbe2483037b68591c",
+          "after": "0cb6bd5ae732dccb8f9defc7ff28441c255ef85c20e03bb0f253fbe200ffaae9",
           "before": null
         }
       }
