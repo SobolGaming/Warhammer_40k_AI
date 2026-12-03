@@ -152,91 +152,91 @@
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "ac6e66ebd4307ede43417a7f84035d97363b12cecfcf7c3a31856b25538f5034",
+      "after_sha256": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
       "before_sha256": "206dafd376c0d3986e53591c3daa463657dab6d8e9c36985d07dcddbe24cce79",
       "owners": {
         "@document": {
-          "after": "ac6e66ebd4307ede43417a7f84035d97363b12cecfcf7c3a31856b25538f5034",
+          "after": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
           "before": "206dafd376c0d3986e53591c3daa463657dab6d8e9c36985d07dcddbe24cce79"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "82c17796d74b66ed09ddba52b8e843f129890c7faca98a499aa785cb85e51639",
+      "after_sha256": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
       "before_sha256": "aef2e6fe671c59592b54f72067ac7e4f7d788edd4dea12cac7d9f9b1b664acd7",
       "owners": {
         "@document": {
-          "after": "82c17796d74b66ed09ddba52b8e843f129890c7faca98a499aa785cb85e51639",
+          "after": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
           "before": "aef2e6fe671c59592b54f72067ac7e4f7d788edd4dea12cac7d9f9b1b664acd7"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "b54c1c7176803fd7bfaf02c40729465bee0b9ae649bad3a716df9308d6d48e0d",
+      "after_sha256": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
       "before_sha256": "ec9a349f783bcceb6d7652af955475347d15cb1511c7043fb974ba2b98f8b247",
       "owners": {
         "@document": {
-          "after": "b54c1c7176803fd7bfaf02c40729465bee0b9ae649bad3a716df9308d6d48e0d",
+          "after": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
           "before": "ec9a349f783bcceb6d7652af955475347d15cb1511c7043fb974ba2b98f8b247"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "ad9f94e807ca138846d3dad407620e13228b081dc95842d82728995554710973",
+      "after_sha256": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
       "before_sha256": "e86ef5a2d0f7e8fbe22a13c2cf6b092056ea3883a0a5b1e7432a0caddd89ee98",
       "owners": {
         "@document": {
-          "after": "ad9f94e807ca138846d3dad407620e13228b081dc95842d82728995554710973",
+          "after": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
           "before": "e86ef5a2d0f7e8fbe22a13c2cf6b092056ea3883a0a5b1e7432a0caddd89ee98"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "9cfeff1ec45662398f1e0a274f39b0833f915fbe65065264defd11ae3d771bb0",
+      "after_sha256": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
       "before_sha256": "b3de01215044d316e268070d21eccc8d669b1d2a5c91da6408ff6e1f8ec1ebb6",
       "owners": {
         "@document": {
-          "after": "9cfeff1ec45662398f1e0a274f39b0833f915fbe65065264defd11ae3d771bb0",
+          "after": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
           "before": "b3de01215044d316e268070d21eccc8d669b1d2a5c91da6408ff6e1f8ec1ebb6"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "7f8373e08f36d9a65e61d57742f6250298debd76deb1b698e01d9d99c47ddc9a",
+      "after_sha256": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
       "before_sha256": "1ad0194c69497d5e04e0142c989e542bb8670ddf878ef3141b443094a571d4f8",
       "owners": {
         "@document": {
-          "after": "7f8373e08f36d9a65e61d57742f6250298debd76deb1b698e01d9d99c47ddc9a",
+          "after": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
           "before": "1ad0194c69497d5e04e0142c989e542bb8670ddf878ef3141b443094a571d4f8"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "63959fa6ff3626b1a132ec991a155985cef09755f044bd9da478d0d7cd69da58",
+      "after_sha256": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
       "before_sha256": "41210de8578f197bf87df75e799002247a23bf06e3e56367ef6a8898ed4cc960",
       "owners": {
         "@document": {
-          "after": "63959fa6ff3626b1a132ec991a155985cef09755f044bd9da478d0d7cd69da58",
+          "after": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
           "before": "41210de8578f197bf87df75e799002247a23bf06e3e56367ef6a8898ed4cc960"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "507e8d88d4c92ebc1190c829106a22c8c5f7f64885d51d24359dea3584df277e",
+      "after_sha256": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
       "before_sha256": "949ed4640d06ef9827482593379e3df53af4eef005bcad01af2a35722ffa0f22",
       "owners": {
         "@document": {
-          "after": "507e8d88d4c92ebc1190c829106a22c8c5f7f64885d51d24359dea3584df277e",
+          "after": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
           "before": "949ed4640d06ef9827482593379e3df53af4eef005bcad01af2a35722ffa0f22"
         }
       }
     },
     "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json": {
-      "after_sha256": "468795513e6e3fee920a9a6cf97ae675e6bf84745a78da41b04449bdd7a5fa4d",
+      "after_sha256": "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "468795513e6e3fee920a9a6cf97ae675e6bf84745a78da41b04449bdd7a5fa4d",
+          "after": "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b",
           "before": null
         }
       }
@@ -302,71 +302,71 @@
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json": {
-      "after_sha256": "df69c10b89c4354d79120a70cdca9b3f0fa143f207add8ae94b3bc5ca0d2451e",
+      "after_sha256": "70d7086e1435b9b8f467939f4438ec6cc8d0319cdd5fa36376d00b737fb02cc2",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "df69c10b89c4354d79120a70cdca9b3f0fa143f207add8ae94b3bc5ca0d2451e",
+          "after": "70d7086e1435b9b8f467939f4438ec6cc8d0319cdd5fa36376d00b737fb02cc2",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-dice.json": {
-      "after_sha256": "8d0cf39fae60cca2b77ed34a71bd9029bb761d3bbfa339fd887479a5ad96d29a",
+      "after_sha256": "0474d1f1dd13a1ea20b61ccb9fdeb0a5bd8fd5ca32bcd0956f026b66f03672fe",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8d0cf39fae60cca2b77ed34a71bd9029bb761d3bbfa339fd887479a5ad96d29a",
+          "after": "0474d1f1dd13a1ea20b61ccb9fdeb0a5bd8fd5ca32bcd0956f026b66f03672fe",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json": {
-      "after_sha256": "2103d5e30a1de9a55a17087d22b89be3bf642bea18a8b879d3ffdabbe441d6ed",
+      "after_sha256": "ddd1aafd7814b5c6ec441b0120cb4654a1e693bc4d4547bd35c6736b2ef18d54",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2103d5e30a1de9a55a17087d22b89be3bf642bea18a8b879d3ffdabbe441d6ed",
+          "after": "ddd1aafd7814b5c6ec441b0120cb4654a1e693bc4d4547bd35c6736b2ef18d54",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-fight.json": {
-      "after_sha256": "a15e1b1493d185f5cd728a16e8185ab62421bff9f193d8847b9f49a4e112c7f3",
+      "after_sha256": "3451d7ae9ce95ad14f26439a2aef6ddf9f87811a1bb8c4e9b912ff30df27cf8a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a15e1b1493d185f5cd728a16e8185ab62421bff9f193d8847b9f49a4e112c7f3",
+          "after": "3451d7ae9ce95ad14f26439a2aef6ddf9f87811a1bb8c4e9b912ff30df27cf8a",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-movement.json": {
-      "after_sha256": "72fad000f052067ab9afaf04576c8ce7d306ae46a9e393813f88a810130f0fbd",
+      "after_sha256": "d8eb9a18275d3b71139d94c3c27df5e087dfff30009d89c0ee6c51554b426768",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "72fad000f052067ab9afaf04576c8ce7d306ae46a9e393813f88a810130f0fbd",
+          "after": "d8eb9a18275d3b71139d94c3c27df5e087dfff30009d89c0ee6c51554b426768",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-objective-control.json": {
-      "after_sha256": "3e928bfa5fa9ce36b9506b85e8db683534c674fbe1923acb75852ab890fb70bf",
+      "after_sha256": "26b39056b122fd10d5243fa9285cfda463f66c431d273af2956383ce5440110d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3e928bfa5fa9ce36b9506b85e8db683534c674fbe1923acb75852ab890fb70bf",
+          "after": "26b39056b122fd10d5243fa9285cfda463f66c431d273af2956383ce5440110d",
           "before": null
         }
       }
     },
     "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json": {
-      "after_sha256": "0cb6bd5ae732dccb8f9defc7ff28441c255ef85c20e03bb0f253fbe200ffaae9",
+      "after_sha256": "6dc53582655a35b6cd347137dd4f12b91f734dae9d64c15338774ea593b49bf4",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0cb6bd5ae732dccb8f9defc7ff28441c255ef85c20e03bb0f253fbe200ffaae9",
+          "after": "6dc53582655a35b6cd347137dd4f12b91f734dae9d64c15338774ea593b49bf4",
           "before": null
         }
       }
@@ -412,11 +412,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "1474d810ba56a7ab1669d272ae01fe7d81f7db099612d51294b6adea03b7de26",
+      "after_sha256": "7904e1d073af125fec56d434d3e29e1697243c798325256daa814e86f350b56e",
       "before_sha256": "0b5b58cad3b9381d90688cce0f0cc056cd5427c6ad6296666f630e23e6376d15",
       "owners": {
         "@module": {
-          "after": "a68d451ac3f89429160a23788363966ec554e3498ed0705fc601592ed4e79c00",
+          "after": "f4326b96dde090f24dedebcea3d66c440a6586166f610bc523805156820a2347",
           "before": "bf7c866e072022c35e83d82996abf547346a503bc6a98a253d589219cb689161"
         },
         "_load_admission": {
@@ -442,11 +442,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "9fb8f7bc72237f505f011a2abb839803b550a4e4dededd3ae24ec0271b0b44cd",
+      "after_sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
       "before_sha256": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a",
       "owners": {
         "@document": {
-          "after": "9fb8f7bc72237f505f011a2abb839803b550a4e4dededd3ae24ec0271b0b44cd",
+          "after": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
           "before": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a"
         }
       }
@@ -484,7 +484,7 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
-      "after_sha256": "667fd2cd65e16f5927b8017f348860946936981fd77db063b510381850a939e1",
+      "after_sha256": "3c1eaf994b156191755a9150bccee4346df86a92d9915f7bc82630a9103dfb8a",
       "before_sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9",
       "owners": {
         "@module": {
@@ -492,7 +492,7 @@
           "before": "3af4e6b9a8a432055b940df808a4ca134fa2f382e917baaf609fcad2156b4282"
         },
         "_active_blessings_effects_for_player": {
-          "after": "ceb0384da960ce32f59b17ebe5f164d5bdf8fa58fff589804b5d7e725cda42b1",
+          "after": "2b4ca058261980599878de8bf31584e196ae9964315aeb36c7105afad6b6f770",
           "before": "ea972d4d4aff788d22a5337422247b59616d762e1da07169b634569af8e5c530"
         },
         "_last_blessings_selection_event_index": {
@@ -1809,5 +1809,5 @@
       "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:481e2db16a0241f73353d7a39defbcde1440921d5133d82002c59fbb45ac60e1"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:7123119ed5b8242ba8d46afb321873de10c7df5ef09860f03620f50c03faa184"
 }
