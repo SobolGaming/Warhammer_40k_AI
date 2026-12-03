@@ -1,3 +1,6 @@
+from warhammer40k_core.engine.allocated_attack_damage_modifiers import (
+    EnhancementAllocatedDamageModifier,
+)
 from warhammer40k_core.engine.enhancement_weapon_characteristic import (
     enhancement_weapon_characteristic_binding,
 )
@@ -12,6 +15,13 @@ CONTRIBUTION_ID = "warhammer_40000_11th:world_eaters:detachment:berzerker_warban
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        enhancement_allocated_damage_modifiers=(
+            EnhancementAllocatedDamageModifier(
+                enhancement_id=source.HELM_OF_BRAZEN_IRE_ID,
+                source_id=source.HELM_OF_BRAZEN_IRE_SOURCE_ID,
+                delta=source.HELM_OF_BRAZEN_IRE_DAMAGE_DELTA,
+            ),
+        ),
         weapon_profile_modifier_bindings=(
             enhancement_weapon_characteristic_binding(
                 enhancement_id=source.BERZERKER_GLAIVE_ID,

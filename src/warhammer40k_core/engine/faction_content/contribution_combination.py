@@ -96,6 +96,12 @@ def combine_runtime_content_contributions(
             ),
             lambda binding: binding.effect_id,
         ),
+        enhancement_allocated_damage_modifiers=_combine_contribution_values(
+            validated_contributions,
+            "Enhancement allocated Damage modifier",
+            lambda contribution: contribution.enhancement_allocated_damage_modifiers,
+            lambda modifier: modifier.source_id,
+        ),
         stratagem_cost_modifier_bindings=_combine_unique_values(
             "Stratagem cost modifier binding",
             _contribution_values(

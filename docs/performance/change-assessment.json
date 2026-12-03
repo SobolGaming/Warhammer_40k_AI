@@ -1,787 +1,536 @@
 {
-  "base": "26ff6991e64a778ddf18a537c0f1aa0a055e1939",
+  "base": "5a6156f9113ebfea86a605a7470828de5dbb65ce",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527",
-      "before_sha256": "e5aba303b65a6c229c7f7dd3df575732adaa042b338baadc5e77be1ea7f70e4a",
+      "after_sha256": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6",
+      "before_sha256": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527",
       "owners": {
         "@document": {
-          "after": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527",
-          "before": "e5aba303b65a6c229c7f7dd3df575732adaa042b338baadc5e77be1ea7f70e4a"
+          "after": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6",
+          "before": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c",
-      "before_sha256": "0ac531b804de13b33249267addd8c467ea901b59bd9f7fbf4344b469c9a2b88b",
+      "after_sha256": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3",
+      "before_sha256": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c",
       "owners": {
         "@document": {
-          "after": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c",
-          "before": "0ac531b804de13b33249267addd8c467ea901b59bd9f7fbf4344b469c9a2b88b"
+          "after": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3",
+          "before": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a",
-      "before_sha256": "9d58b3c7ad39d90ca759adb5b27377a65ed688366db4e648c5aea3d2da721330",
+      "after_sha256": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d",
+      "before_sha256": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a",
       "owners": {
         "@document": {
-          "after": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a",
-          "before": "9d58b3c7ad39d90ca759adb5b27377a65ed688366db4e648c5aea3d2da721330"
+          "after": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d",
+          "before": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5",
-      "before_sha256": "e09af1e50bc62ba096fc298385e5bafb385a84cfd6245229444958c09eec321f",
+      "after_sha256": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a",
+      "before_sha256": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5",
       "owners": {
         "@document": {
-          "after": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5",
-          "before": "e09af1e50bc62ba096fc298385e5bafb385a84cfd6245229444958c09eec321f"
+          "after": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a",
+          "before": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843",
-      "before_sha256": "8e02b61e76a8e8204d8336636c4c7828eae980836b06d0df08626089707d2d54",
+      "after_sha256": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490",
+      "before_sha256": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843",
       "owners": {
         "@document": {
-          "after": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843",
-          "before": "8e02b61e76a8e8204d8336636c4c7828eae980836b06d0df08626089707d2d54"
+          "after": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490",
+          "before": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4",
-      "before_sha256": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c",
+      "after_sha256": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c",
+      "before_sha256": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4",
       "owners": {
         "@document": {
-          "after": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4",
-          "before": "4c111ca305bf5540969291024e06bc0ed6044cc107a304adc1aaf12e6cd9043c"
+          "after": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c",
+          "before": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d",
-      "before_sha256": "d6c714cf46938f2d98bf68f10d6f0d9a0b0023c9f747bd6351949c97672e7000",
+      "after_sha256": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469",
+      "before_sha256": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d",
       "owners": {
         "@document": {
-          "after": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d",
-          "before": "d6c714cf46938f2d98bf68f10d6f0d9a0b0023c9f747bd6351949c97672e7000"
+          "after": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469",
+          "before": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73",
-      "before_sha256": "740b6ee7bb644bdf29c0d749a501da9900005e98a4e3092a0b6ea46302bf532e",
+      "after_sha256": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36",
+      "before_sha256": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73",
       "owners": {
         "@document": {
-          "after": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73",
-          "before": "740b6ee7bb644bdf29c0d749a501da9900005e98a4e3092a0b6ea46302bf532e"
+          "after": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36",
+          "before": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a",
-      "before_sha256": "57a7f4d529f508359359774834e2ac4bc75bd4c561649f4904bdc5bc16fdebad",
+      "after_sha256": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4",
+      "before_sha256": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a",
       "owners": {
         "@document": {
-          "after": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a",
-          "before": "57a7f4d529f508359359774834e2ac4bc75bd4c561649f4904bdc5bc16fdebad"
+          "after": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4",
+          "before": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971",
-      "before_sha256": "c776a1e15f2810298414869e104444be691c7ea12d0f23166c6efcc6f90596de",
+      "after_sha256": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7",
+      "before_sha256": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971",
       "owners": {
         "@document": {
-          "after": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971",
-          "before": "c776a1e15f2810298414869e104444be691c7ea12d0f23166c6efcc6f90596de"
+          "after": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7",
+          "before": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c",
-      "before_sha256": "dfa674261322f957230216b222c19f55b6a14a02a54a6fc44f17d1b14d134922",
+      "after_sha256": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294",
+      "before_sha256": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c",
       "owners": {
         "@document": {
-          "after": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c",
-          "before": "dfa674261322f957230216b222c19f55b6a14a02a54a6fc44f17d1b14d134922"
+          "after": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294",
+          "before": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720",
-      "before_sha256": "9a8fd35a40da5849306afae14d0e3622660ee0be68b1d4f040d2ff61ba504586",
+      "after_sha256": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae",
+      "before_sha256": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720",
       "owners": {
         "@document": {
-          "after": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720",
-          "before": "9a8fd35a40da5849306afae14d0e3622660ee0be68b1d4f040d2ff61ba504586"
+          "after": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae",
+          "before": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854",
-      "before_sha256": "1206068df559bcdc2b3966b1540e74fa313a73e7885c9aecf9f6e364b0c51b73",
+      "after_sha256": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474",
+      "before_sha256": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854",
       "owners": {
         "@document": {
-          "after": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854",
-          "before": "1206068df559bcdc2b3966b1540e74fa313a73e7885c9aecf9f6e364b0c51b73"
+          "after": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474",
+          "before": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed",
-      "before_sha256": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5",
+      "after_sha256": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806",
+      "before_sha256": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed",
       "owners": {
         "@document": {
-          "after": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed",
-          "before": "8660c83c88143c01a63973974435f4f2a2c2bb6727b34692c506e4cc6f544de5"
+          "after": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806",
+          "before": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81",
-      "before_sha256": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c",
+      "after_sha256": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754",
+      "before_sha256": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81",
       "owners": {
         "@document": {
-          "after": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81",
-          "before": "203aadea94dc4a6869a08a5e2bef08e757821b41842d5735c7a9513534c6fa6c"
+          "after": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754",
+          "before": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9",
-      "before_sha256": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86",
+      "after_sha256": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d",
+      "before_sha256": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9",
       "owners": {
         "@document": {
-          "after": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9",
-          "before": "d42961869f2e3fabc4bd7033838de1bec3cfd0d88123bc41d4e37caf6866eb86"
+          "after": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d",
+          "before": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17",
-      "before_sha256": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2",
+      "after_sha256": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a",
+      "before_sha256": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17",
       "owners": {
         "@document": {
-          "after": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17",
-          "before": "3e61742353ae1a016da44c87f77cb23db4dd6a936d48e341c00170f2ad53d0e2"
+          "after": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a",
+          "before": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc",
-      "before_sha256": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c",
+      "after_sha256": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c",
+      "before_sha256": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc",
       "owners": {
         "@document": {
-          "after": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc",
-          "before": "9952d3b67302dd79bffee4ac1dd5f249fe90237afb6b22cf3f6bbcdd2099759c"
+          "after": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c",
+          "before": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77",
-      "before_sha256": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c",
+      "after_sha256": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da",
+      "before_sha256": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77",
       "owners": {
         "@document": {
-          "after": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77",
-          "before": "517934be4594f4c69c7d9e6151517309db7d3e4700e452d7d2ecd28b87637f7c"
+          "after": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da",
+          "before": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63",
-      "before_sha256": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa",
+      "after_sha256": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a",
+      "before_sha256": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63",
       "owners": {
         "@document": {
-          "after": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63",
-          "before": "4092be691879f9463aa1065300bc9d6694e2db4c63e593d7f9408e6100b412aa"
+          "after": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a",
+          "before": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f",
-      "before_sha256": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786",
+      "after_sha256": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926",
+      "before_sha256": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f",
       "owners": {
         "@document": {
-          "after": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f",
-          "before": "d02c8cf9455b21fc4f6a9137de8a81776a53bc5c3c6b0412c6a9930a44091786"
+          "after": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926",
+          "before": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f"
         }
       }
     },
-    "data/source_audits/berzerkers_v995/blood-offering.json": {
-      "after_sha256": "8dea2497f4213f45fd01b9ecd6676f3d7cc22688624178ba0158dce978c7a0e6",
+    "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json": {
+      "after_sha256": "8dc907031f5d2d7f86c9adb9fb59cdf2d7dd593e206f94b28f03e25e2f9aa36f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8dea2497f4213f45fd01b9ecd6676f3d7cc22688624178ba0158dce978c7a0e6",
+          "after": "8dc907031f5d2d7f86c9adb9fb59cdf2d7dd593e206f94b28f03e25e2f9aa36f",
           "before": null
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/blood-offering-v1.json": {
-      "after_sha256": "48e23cc1d5f72c0cc63d6800002e9c193614929ec03df6a877a8a8a49906d4af",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "48e23cc1d5f72c0cc63d6800002e9c193614929ec03df6a877a8a8a49906d4af",
-          "before": null
-        }
-      }
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff",
-      "before_sha256": "da1d871023815342d0189e5c5ee07b319ccbdc6dba7acb58a4e9a2d6631b5a1b",
-      "owners": {
-        "@document": {
-          "after": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff",
-          "before": "da1d871023815342d0189e5c5ee07b319ccbdc6dba7acb58a4e9a2d6631b5a1b"
-        }
-      }
-    },
-    "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4",
-      "before_sha256": "2b170fea235c6a193bafef84481b3ff21ecc739fd10d7b18313914176f4601ae",
-      "owners": {
-        "@document": {
-          "after": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4",
-          "before": "2b170fea235c6a193bafef84481b3ff21ecc739fd10d7b18313914176f4601ae"
         }
       }
     },
     "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a",
-      "before_sha256": "7eade72434a32f203d4817091789b23bc09b0936ec814d0f3c3e89d7c6138aca",
+      "after_sha256": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728",
+      "before_sha256": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a",
       "owners": {
         "@document": {
-          "after": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a",
-          "before": "7eade72434a32f203d4817091789b23bc09b0936ec814d0f3c3e89d7c6138aca"
+          "after": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728",
+          "before": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a"
         }
       }
     },
     "docs/factions/world-eaters.md": {
-      "after_sha256": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772",
-      "before_sha256": "280652c4750687373b1c31aad776877d3cf3dba673bc608a7c3678f3afe169ff",
+      "after_sha256": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a",
+      "before_sha256": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772",
       "owners": {
         "@document": {
-          "after": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772",
-          "before": "280652c4750687373b1c31aad776877d3cf3dba673bc608a7c3678f3afe169ff"
+          "after": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a",
+          "before": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772"
         }
       }
     },
-    "docs/performance/current/blood-offering-external-contract-source-reuse.json": {
-      "after_sha256": "bc9b31e0c093a7a0d47f11a8eff16be1cc3171ef4ec7c8b369fe4ea76395aa96",
+    "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json": {
+      "after_sha256": "3ce21009b4496468478c5a53ab48e421068d4f6d83b3e34f103525a486ec82aa",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "bc9b31e0c093a7a0d47f11a8eff16be1cc3171ef4ec7c8b369fe4ea76395aa96",
+          "after": "3ce21009b4496468478c5a53ab48e421068d4f6d83b3e34f103525a486ec82aa",
           "before": null
         }
       }
     },
-    "docs/performance/current/blood-offering-fight.json": {
-      "after_sha256": "21ca5dd7f00496a3dac42e884ee6cf76154de5d577a0a0ea5d5731d2c900dd4d",
+    "docs/performance/current/helm-of-brazen-ire-fight.json": {
+      "after_sha256": "f6c5eb5416822e369d3f90a059c36a0103b737e465a5eb7dc8b1135807539abd",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "21ca5dd7f00496a3dac42e884ee6cf76154de5d577a0a0ea5d5731d2c900dd4d",
+          "after": "f6c5eb5416822e369d3f90a059c36a0103b737e465a5eb7dc8b1135807539abd",
           "before": null
         }
       }
     },
-    "docs/performance/current/blood-offering-movement.json": {
-      "after_sha256": "8ad86c7d4d041a3f121bd6b8941e2bdf41d1c3d8f5e5532d6be39c5ff2bc7dfb",
+    "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json": {
+      "after_sha256": "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8ad86c7d4d041a3f121bd6b8941e2bdf41d1c3d8f5e5532d6be39c5ff2bc7dfb",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/blood-offering-objective-control.json": {
-      "after_sha256": "19e16864f3ff2afd985875bec989c8eaf307f0f0380ae44a60a786aeb3919930",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "19e16864f3ff2afd985875bec989c8eaf307f0f0380ae44a60a786aeb3919930",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/blood-offering-reconstruction.json": {
-      "after_sha256": "ba200c84310b803378f81de18ce7f2ba3a940fe6fd2154be207463abd7a53416",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "ba200c84310b803378f81de18ce7f2ba3a940fe6fd2154be207463abd7a53416",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/blood-offering-shock-reconstruction.json": {
-      "after_sha256": "1fab91bcf187ffd8f15b4c17f0b05ceb5634e6ed144fa41fccda68b22b6802ae",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "1fab91bcf187ffd8f15b4c17f0b05ceb5634e6ed144fa41fccda68b22b6802ae",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/blood-offering-visibility.json": {
-      "after_sha256": "2cfef57a362ace34d50828638a6ed21c9193571091dcff6974c462b95f049823",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "2cfef57a362ace34d50828638a6ed21c9193571091dcff6974c462b95f049823",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/blood-offering-input-roles-v4.json": {
-      "after_sha256": "a4533522d8d4f66c4863f024a1d51f7653e7bc8b42f095c1478ef0ca1fed07b9",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "a4533522d8d4f66c4863f024a1d51f7653e7bc8b42f095c1478ef0ca1fed07b9",
+          "after": "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8",
-      "before_sha256": "eb402c2d503078f052e768d3ec129b3538655540de97ca58750910e3d0b656ef",
+      "after_sha256": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074",
+      "before_sha256": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8",
       "owners": {
         "@document": {
-          "after": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8",
-          "before": "eb402c2d503078f052e768d3ec129b3538655540de97ca58750910e3d0b656ef"
+          "after": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074",
+          "before": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "21ef23344780ec231950187119afebd1f3a6b748556478473fbcc5cea7c0a90f",
-      "before_sha256": "f42414ceb1b6e0aa4f46942345bc2e78ff620da7bc70df073a9c33e6061971fa",
+      "after_sha256": "bf7a0bbc0eb13dae38937479df34c3f7d16d4f8887ceddab484d53ba68ad9584",
+      "before_sha256": "21ef23344780ec231950187119afebd1f3a6b748556478473fbcc5cea7c0a90f",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "b2f27e10f442965ac39d05ad209ef13d7278faf9a16933a730d6d1e8cd75e9da",
-          "before": "73e023ed0db924e4ae60fff406fc12551c0eb39f67a7ffe62a46810d583c5ad9"
+          "after": "0e8eda13acac79b06417d134e51d7b3eb0c871e247ebf6558007544e9dfda6a7",
+          "before": "b2f27e10f442965ac39d05ad209ef13d7278faf9a16933a730d6d1e8cd75e9da"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "7817002ff1cf94180dd662db8a510d8b8afb021734fe4a9f9a7c1659bd3cc332",
-      "before_sha256": "48cf120437c2d4f9acb69444e9eba7e47b1be524d9eadebae7dbb72f54bb6b41",
+      "after_sha256": "19c7e0584d12ed037cc7240213fd16f9dd6cb8e31b6789cd945b2522732e670d",
+      "before_sha256": "7817002ff1cf94180dd662db8a510d8b8afb021734fe4a9f9a7c1659bd3cc332",
       "owners": {
+        "@module": {
+          "after": "7a12495226aa173a60ce66a8b100f8bb065d14093e34271dd2654db20fd89216",
+          "before": "b3714f073b46a4f055db0cc58bfb70264331a7e37876aa317d8c0f40292790c3"
+        },
         "fortification_test_addition": {
-          "after": "86bf2b189a617c4f4dc6606c2af4a12fe9972c895f0a76538f1decb48cd4e747",
-          "before": "064c59decd3d79453618942420e6a90d45026538bcb9dcfc92199bb643ab29fc"
+          "after": "adaa93eddc848ec7cfaff04eba9888a3270d9a68d7f4643fc2ab1034102cbc6b",
+          "before": "86bf2b189a617c4f4dc6606c2af4a12fe9972c895f0a76538f1decb48cd4e747"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "65c39d584ecd45790bdf47a12936d90c76260bbe380b0e01388d8834b2125c81",
-      "before_sha256": "fc746e8b3bb0e2cdcde0c14e181e22a585e643918c061d5e836f8fd21b51c6eb",
+      "after_sha256": "7d4c78619e1b9596e25c9e59d3a85489a76d798ffe67ab52a9e383c56bb28899",
+      "before_sha256": "65c39d584ecd45790bdf47a12936d90c76260bbe380b0e01388d8834b2125c81",
       "owners": {
         "@module": {
-          "after": "b5f0b72d546540ee6624dde5dad937433cf86452744577783977d83675e5d639",
-          "before": "8a737aaeab20b674ecfa44af2c7c45c1d1f2d97a4dc116e6777dedebedead5f0"
+          "after": "6c7c8ae1b5ff3724ac63f84eb109930aefbdcd1696dc3f010a1f65ef64e6ec7b",
+          "before": "b5f0b72d546540ee6624dde5dad937433cf86452744577783977d83675e5d639"
         },
         "_load_admission": {
-          "after": "cb70e55ae31006f80812af7928456073db623ce584f80a0fa0083b609ed886cd",
-          "before": "445167f6d362554a2afe49ea665b1bd5e4f433167b9301df6b8482c0b7a3bba8"
+          "after": "644c84720ce652257b42f2c0ccf51e158403e80628f65e5b0b1cca651420a54f",
+          "before": "cb70e55ae31006f80812af7928456073db623ce584f80a0fa0083b609ed886cd"
         },
         "_validate_blood_offering_admission": {
-          "after": "917d18b69bb1ae015bd8749529b374cc619344db23bdc2b63414fe3ea41b8fe1",
+          "after": "a7dea1ca9b0ac849cc2932c0eed2271096f914336eb88e5d6d49327e9ba845eb",
+          "before": "917d18b69bb1ae015bd8749529b374cc619344db23bdc2b63414fe3ea41b8fe1"
+        },
+        "_validate_helm_of_brazen_ire_admission": {
+          "after": "28f6d042a7f4c76080297bf5e67af78c23dfebfd50b00b0fec67ad11f6c603fb",
           "before": null
         },
-        "_validate_secured_objective_expiry_runtime": {
-          "after": "3404b9b33626ba89e8c8491fd8b448fe00684c1e0523d6f98410a77f318742ff",
-          "before": "a982d7016abc24e9a553418d05b9c162b56e46647e6c03a5e1812babec804500"
-        },
-        "_validate_world_eaters_fight_admission": {
-          "after": "ffc98b8f7a1536b8b0c535010ffceccb8fd88f3a0e56ad6e8f40451600dcfe17",
-          "before": "4809c066568871babdc0129253baf63def4ad72865e7a7904728feb48ec65d87"
-        },
-        "blood_offering_admission": {
-          "after": "7a3e8f0aee1fe86c06f8964ebf809488015e290326ec9901aea08e572f8bf29f",
+        "helm_of_brazen_ire_admission": {
+          "after": "ba0c7060248b4456779e34771bef8ed314e46b4b66798e6b7fccfe7d442d1494",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee",
-      "before_sha256": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44",
+      "after_sha256": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc",
+      "before_sha256": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee",
       "owners": {
         "@document": {
-          "after": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee",
-          "before": "ee97333a6d97a8f8fc21d0d62bd4d9210eacf93cd391a4cbd8b0e0537842ae44"
+          "after": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc",
+          "before": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee"
         }
       }
     },
-    "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py": {
-      "after_sha256": "a2e8f767d6e697b98c32eba8993e8d93512e20bdd50a9e3857b3664c60299322",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/allocated_attack_damage_modifiers.py": {
+      "after_sha256": "ff1bb1b9b4a6a40bf75ea9a8d2b9d2fe9c3bea044cebab06f2c779daef11ee98",
+      "before_sha256": "fa41a4d8aa3c845cd7a42206c7f437ed2b774218ccae08b4799047b406bef5ad",
       "owners": {
         "@module": {
-          "after": "2bcb053e18f21b8aa129556cd8458bce21ca01b9b05f19f665fec9f8490d5aa3",
+          "after": "bd729cd363457a2da3eaf550d91c0f255f67d66faa678e48effc48a53dbdec7b",
+          "before": "62c2861880bea839ee494add78eb0ec603c4d3ab4eac0d0330b8bf0eabb7511a"
+        },
+        "EnhancementAllocatedDamageModifier": {
+          "after": "11724ff81e4eff4bf9dc431bcaa483b42008c95477e405979f14e22e271e933c",
           "before": null
         },
-        "DestroyedUnitObjectiveEvidence": {
-          "after": "5f7f6d604fd33264394a9e3ae3afa711583545d4d08ed7c2412673e09680864f",
+        "EnhancementAllocatedDamageModifier.__post_init__": {
+          "after": "012367815283e631afdfa20616a2bdcd98205daf468285d798e89c3ec1dcdfe5",
           "before": null
         },
-        "DestroyedUnitObjectiveEvidence.to_context_payload": {
-          "after": "a63e85bf75e360c24e78d6594dc317c095cec65f4982476e3f7be973127e16e7",
-          "before": null
-        },
-        "_previous_phase_context": {
-          "after": "bc6f54d99deb1d1b29dcc4f0a7b67fbbf93e961975659fbf49a8b329176d883b",
-          "before": null
-        },
-        "_previous_phase_end_record": {
-          "after": "fbf67b7bb1fdd155fc93f8b950a961184b2942488f750d32dff804409009377e",
-          "before": null
-        },
-        "_single_source_index": {
-          "after": "49d56b0d29434c105b256981df060014b0f518028c6e51e0a802d81956fc6a89",
-          "before": null
-        },
-        "destroyed_unit_objective_evidence": {
-          "after": "44b134fc6f4a789f762e996fbea479a924810d0396f0b5fabe47e47c3db247b9",
-          "before": null
-        },
-        "validate_historical_destroyed_unit_objective_choice": {
-          "after": "581cf95e8b39a18be0194ded65641214f7eaa6c2a74f27755ac107967604b4cd",
+        "EnhancementAllocatedDamageModifier.bindings_for_activation": {
+          "after": "adba75c25c87757f03aa4c292712d06e886644af6a5a1e5f070bfaa7f72d7ce4",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/bundle.py": {
-      "after_sha256": "fa7af97594cc346f22094dfdef62134f96fe825df5419b816f8b6bebd90403c3",
-      "before_sha256": "92303f1ae005fe082eb9252ce688775f39a57183e57af794a960e7de93181a48",
+      "after_sha256": "1c570b5d282f006c0e58dbf074ac72bcccdc7d706d050cb1ac6680fe782f2946",
+      "before_sha256": "fa7af97594cc346f22094dfdef62134f96fe825df5419b816f8b6bebd90403c3",
       "owners": {
+        "@module": {
+          "after": "1611e8740ad257360fde5d48416567098da07d23e1095994a7dddd02ef6d7adb",
+          "before": "c524d69870a985d510443c6e6667e896a8a5c878e588ff5cbb9bd40565665cf5"
+        },
         "RuntimeContentBundle.from_contributions": {
-          "after": "800747be0bd0216f1b4c32b151c698ecfb6de7aaf8a240056e63811d7b828cdf",
-          "before": "a4741ff8ab135a1e3376b62d6d3fca764cd4d9e3bc40a60b2dfa4c3933d93e02"
+          "after": "31b04db164b3ebd13913026e1b00b177e6f3870f29dab976646b602197ca02fa",
+          "before": "800747be0bd0216f1b4c32b151c698ecfb6de7aaf8a240056e63811d7b828cdf"
+        },
+        "RuntimeContentContribution": {
+          "after": "2d436ae465219bf29f50946de8f2959785d0dae72d75295c81062d4a515310f3",
+          "before": "ea97c7f4967041894b839bfc1b2d8d33124a2611e161db876ce9bdc729617c36"
+        },
+        "RuntimeContentContribution.__init__": {
+          "after": "2bb9ff309587b2b06a50bdb68addc7bc1e8acff0a3a386491439f3d8bc82bf65",
+          "before": "3e4c17fa070fde97bcb3f88dfb7752be2de44ec48edc2faa1afdc4103cded8fd"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py": {
-      "after_sha256": "a6007b151f52a3bb4cff663f5aeaa4e6971a31e7de194c31587c3174a3629b46",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/faction_content/contribution_combination.py": {
+      "after_sha256": "230b9957be5a627c6c3d6e3943aa255a33d5cc0438d9bfba77b2ee2b440542bf",
+      "before_sha256": "99674c7d559d911545ab21bdb82bf726fb51cec9f719cb3a06481a5571a29adb",
       "owners": {
-        "@module": {
-          "after": "24a217f7e01d796b10ddbb801bfc53d56cf39761c906c9d797346fa08089af7e",
-          "before": null
-        },
-        "blood_offering_candidates": {
-          "after": "0ca7f2599fc5fb4cef8507acd644f5cf6a4115750f757006054bcd48947df1d5",
-          "before": null
-        },
-        "blood_offering_record": {
-          "after": "7714f98e0b9d20b8e95a8dc60003444b739c425cbb0bcfbd153c98564f160184",
-          "before": null
+        "combine_runtime_content_contributions": {
+          "after": "418ba4734957b676db34a07dc3d23d890c41311f463ece18c0153dbe9dcb9545",
+          "before": "f98e0cae2a0fe0064cbb0a14d8cdafd5676be2020d2e5dbceaaf87f434ec7cc0"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
-      "after_sha256": "11b5ee976473a0ffdaf7b6bbc94f5ca164c97dfd16dd2c0883e3a5cea0a238c5",
-      "before_sha256": "05916cec7f65657d0d3dfcd1e77c833b163dc23a5d38f59911307d9c33800a7c",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
+      "after_sha256": "9c91e779b6c33d1557c6bb8c54a909c73c88abcc2d15a6ab04604669bc928a0f",
+      "before_sha256": "a782cb8ba4e597c3acfbed7f5593579b0fda0444a5ca22299d2d6f151ae9462d",
       "owners": {
         "@module": {
-          "after": "c4c5b46702e907ec43379ea266137bae29cff5fca87759b0ea40c8426e517d0a",
-          "before": "b8acad2117331c2a5ae00cb756c1693052d25174a9d0af1a0f81e1edd7da30e0"
+          "after": "ae9af38ca36df2ca0f2d1cef6090a96ce45e8a88a1f7cfddf75f741d923d83ec",
+          "before": "54c7dfa24201b7a6cdbb707258f932f83cc1650acd648d358806bf0d88dda7c0"
         },
         "runtime_contribution": {
-          "after": "885531fe4a96414f4cc9b259c98fa5654584007de9a7e87b37f233debfa59a77",
-          "before": "c376206b93bfda0718132110369a97129cdf1383c5730d0abaf5fc8aa4d600c1"
+          "after": "8dea221ff20a901b70731da1ba81fd7bbb6bea5233bae907df6f719b81805990",
+          "before": "2f46eae0f7abfcf0984d3af92323b3f9ba0b00dd932f384ffa7edd5f7bdfb38c"
         }
       }
     },
-    "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
-      "after_sha256": "899030d79bfc1f3db0a4edb175c906b78495358b9b9af0399dd4575fa6a4d931",
-      "before_sha256": "73fdfc0e3de8a6f1b64861514a43308ab20dc1f4814a7c796695e80b9ff159d5",
-      "owners": {
-        "validate_destruction_request_authority": {
-          "after": "fa651da6940e9d16d5feed4ecefb5b0c0317cf968245575b9ea2e3fef7050341",
-          "before": "95afd68b1858220679ee669626189822fccc847b552e829992f441767d105564"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
-      "after_sha256": "24196e67e8145472ceb7ae0ad86cf2b6a6ab8d16b92a85ed75e9ffa88ac29241",
-      "before_sha256": "4ecbf49f3164ccf586522575cbb10f2ff367853d58cb2eb5c0bdef90b8ab0521",
-      "owners": {
-        "destroyed_unit_context": {
-          "after": "41e3259142283c26632d94598fd2cee522e83992062f1c4523abe1abb524e0d9",
-          "before": "96779e537817a88d8d1829d475cd739f39dc0bb0f0114e4ca8ba1e284b9d44cc"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "after_sha256": "18dd8288d82cec0ba29bdf7e431bb2fed1867614f5d4e2b327eb5a4c8bbf55a5",
-      "before_sha256": "62fc888780d8fe644d1881b2cbff947f7cd6091dae6f4d7846312a14f16f9723",
-      "owners": {
-        "_validate_generic_stratagem_sticky_event": {
-          "after": "639941e36a2561e0b3c55513f50e30fa7720f23c83394e5ae8beee485aeab047",
-          "before": "69f5c1d3d7fcc4ec4de5aca77c059898a8007c8ac358527632884f027797cb75"
-        },
-        "validate_objective_control_record_authority_lifecycle_integrity": {
-          "after": "adb523729fc982c345d0a14f1f60e15b11d49fe9ea8a697c514e9152c4a4163c",
-          "before": "f920ee9f32c890f9095fc3800485d35c8e4f1981709f44ecfaf1d22a25f27837"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_mission_boundary_unit_history_authority.py": {
-      "after_sha256": "3c9e4e46d583f0abf62dee489d0f7ef1adf254cf78368243af39fc9dc20a1178",
-      "before_sha256": "32c9a1bcd870b526ce470f811b65ba4a0a57fec97dfcac775ce7f19bd1649118",
-      "owners": {
-        "_movement_history_ids": {
-          "after": "7bdbbaf3ed550c7b785755e2bcc06d5b613800cf6427bcc421e26ea86b3c22d3",
-          "before": "19bc0c81ed30980de5268c38464d261629befe191ef7e973caa2744c6f530e2a"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/primary_mission_event_decision_authority.py": {
-      "after_sha256": "0aaba87eb6e7c1c86a4b946a26b2df80bbb927aa6656b58f6231864789664067",
-      "before_sha256": "13cc506e875ad2cb974bb919f939c4abfbf54bb72d4ae95b7cb89ea34a098f15",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
+      "after_sha256": "7a8f8d1fbe38090af2bf3f7f0455e77242ff466af0ddb496ac9d545524a8c83c",
+      "before_sha256": "fba3e7213f7a76fbf8f57e187c7e1c717629127fd305edff5106d15c6f3406bc",
       "owners": {
         "@module": {
-          "after": "3731f64075e8bd48d41792c60498431222f62f14bb736e3bd06591151a5d0ebb",
-          "before": "e3531747c96ea8050c0bc52e970a375291a5d0a387a011d5db1f0c6cc41d4d71"
+          "after": "0861842535bd62d8d79f2eece40ef3f97d27e4bad014e55ff6ac8e35273dd5ab",
+          "before": "1cd26535921cf0b34390ed7d5b0a0aa02bc572eac09e6dd0303cfd5ecb3217fd"
         },
-        "validate_primary_mission_movement_event_decision_authority": {
-          "after": "c98bf637fd053b4699ce1c0f36908abab4c3dcebf8c21bed730dd641de4442ff",
-          "before": "397c6225da6c7c9c3b0c9b850f5d1ff5351606e60dd3f90a22b810f5cc43d986"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "after_sha256": "91118207ef11ea364dcc5c38e72990103d91a3661c5c9a3224a1d3530fe409b3",
-      "before_sha256": "0f82e17a77eac80149a89f76ff2c071bd895a9830c76e0ac21ee16157b561f16",
-      "owners": {
-        "controlled_objective_effect_selection_ids_for_binding": {
-          "after": "661f19d95e6c6385553aa2ed4462c25702e67d50f33a87a4484181ef380e3507",
-          "before": "b0d0ad75055a745c469d4ed04784759231223ee01c12df3c559e830a29986054"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
-      "after_sha256": "6d2a316baba07c32b02c59ad07d10c3b243be973f762777bd84f45a0e99c78f5",
-      "before_sha256": "5033f71d97e34b607e5cf1bfad74de20aa9d0baa901311807fce9043dee5e99a",
-      "owners": {
-        "record_generic_sticky_objective_control_state": {
-          "after": "4371c085065ec9c17cfbb83a1b092e5a5b06737851e261af4306fde4871e9203",
-          "before": "21bf8f9a987cc19b7e8599e9e27be176ea376acededfc2c5cf0e438da3ec44ed"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": {
-      "after_sha256": "6ce8c9d76dbf1c2edca802118d74c8d53a31ce5c5aa02407df537510a5402f92",
-      "before_sha256": "3f536d5c5b3e43d52b9cc90b36b47c5830b7f3c6fc671c9efb016a10fe50a2b2",
-      "owners": {
-        "UnitDestroyedContext": {
-          "after": "021a40484c83d12ad0501d740851a114f1ae0f0332a2231a4d05c6f76b60c3fa",
-          "before": "8767ab61f478fdf1564371e902d1d39b8d9fd4b7fab4c4f6f38cac9808b9edc1"
+        "_enhancement_definition": {
+          "after": "ad7443f96de4eea75512df12dc053f3b8b74ac2c84405fe6104a805491854e9b",
+          "before": null
         },
-        "UnitDestroyedContext.__post_init__": {
-          "after": "ceb91b4cdf5416e5e89e89c03fe300a49cd309294d0b8625283360cd7a1cc82f",
-          "before": "7288099e8f119b6335b7841f054938c9aaab8f602afd26cefa6474ac76bead1f"
+        "berzerker_glaive_definition": {
+          "after": "89a9b80f8257348a5e6567a16c05babf6fe2fe00aa44f638d36c073f2ad252bd",
+          "before": "553386a8f6c7736c63a2811912975940b852e776c5c575196c27190d7092872b"
         },
-        "UnitDestroyedHookBinding": {
-          "after": "0612a6c9f119ddb972d7bf42efe6eb08e1cc0675a0eca87bc4f3deb9f41f94ab",
-          "before": "9af72303730288f19a80d405cd752af28cdf74de41092d094cf5ecebde28d928"
-        },
-        "UnitDestroyedHookBinding.__post_init__": {
-          "after": "f45a1f968c955b165587959f523e958efe2bcf7244a8f54b649bf243667bfdd6",
-          "before": "420ba930fb7ad70db7fe5bbbd39d2fe0558baee693d88a09dc795b43886bfd4e"
-        },
-        "UnitDestroyedHookRegistry": {
-          "after": "7176048d14c705e8e7f79c6bf6694a03aa5c49748afe4deba5cc169587b2882a",
-          "before": "abc15eb274ee0c0f667252bb1c9b0e05764984a8eca70e4c28612c7645670236"
-        },
-        "UnitDestroyedHookRegistry.candidates_for": {
-          "after": "f962b6599323c2cce9edd797b96950392392aec9bd45fd372c2afeec3741cab4",
-          "before": "754fbdcf55576bedae3b08d4992aa55f2c0dc368e1847bd2b78952622da50d3a"
-        },
-        "UnitDestroyedHookRegistry.from_bindings": {
-          "after": "004456497882189431ce32af40db2398dcee72baf5f710a3aaf937c1df32203f",
-          "before": "6b74cf273a72bb7a266c7236a0fe495bdd1c132527d3704b8dcb8212491bf51f"
-        },
-        "UnitDestroyedHookRegistry.record_occurrence": {
-          "after": "159c6fb690e52adb415fe63171f87f96b598a4e2627a2ffc7ccc3ca302d7e6a1",
-          "before": "4f8618ec1b28e3219f4dabac6bca526f496e5b070c3611c407c571a6b2d0c265"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "after_sha256": "a40a5c7910b167d4e134eed67a164ee2b7f1c22097bc39025f990c34cfc8f3be",
-      "before_sha256": "59c66a9f233bc1a3fa0f7ae553947d456d3d49960e0860814ef80341b530f91f",
-      "owners": {
-        "@module": {
-          "after": "50179a062b160eef571297d53c926e86f03165b73e6b9a5ccbcfba21ae401156",
-          "before": "18d54790615faa04558d4a08abfd449dcc73fce3e395fcf76772d3cb8db71d98"
-        },
-        "blood_offering_rule_ir": {
-          "after": "e8311ffb8b0af0e150ed95ffde5dabd1bb4fc38a0c7483c77d49a70ab02c075e",
+        "helm_of_brazen_ire_definition": {
+          "after": "28f446f211c045c389b84c7f2df08c1e0d002bedc9d8c664f71a4069b22f4923",
           "before": null
         }
       }
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "aebc22760e8cf8afb3430d75ce8135d320bfc745f0c06a4f8dc8e06db101c993",
-      "before_sha256": "03f6ae480ac19b39883f561b79fba2cdce5b387075306a09f98cd1560afc6c92",
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "ecfd78356e46b838650fab779397e1d47ece77b0f0a3e9eb96b737d51d36e605",
+      "before_sha256": "ddf4dac46f07cf776b4c7ed5520bc3bebdc992882041d79e9bed4b56f8376114",
       "owners": {
-        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "after": "26011d1b16ac04ecb491efbc520f6f4bdb0f5e725ad53d80e1c3ef882e77ef0a",
-          "before": "389e46a3c7783a0dfa2073132f8ad9ed9ca2de1bcf29e240e9dca30e1032577c"
+        "test_fortification_transition_rejects_source_and_case_drift": {
+          "after": "d9fc2fd057c5b3f08360c0c8a1b26c6d7fdad2ae4f65e8706c906f73ba4dd5e8",
+          "before": "21d519091a8420d7780aaa416c48902c5df81fb9a17fd368f0513da48e4770ff"
         }
       }
     },
     "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "ad3f2b5e2a3d730fca342ab379e91cb4ba13463ef4ba6837bd69099cc3bccadd",
-      "before_sha256": "9e6d04e684fbb565ba5f2034b49da0c608a847c9749969936f4b5177b6d7067a",
+      "after_sha256": "5f75a3c7344b8c2706bb490631e8d159a71c139d6c0898e00ac881078034c5fc",
+      "before_sha256": "ad3f2b5e2a3d730fca342ab379e91cb4ba13463ef4ba6837bd69099cc3bccadd",
       "owners": {
         "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "6f30199ac759ee59f6ba87594ba5b3628e4116e9b4c77637154480889691671a",
-          "before": "aeec76a37264acb667b5ead8aa0d89d0993a5b5cccf2e0d7134c78f5c6c72690"
+          "after": "d0d2925e6a7cfbf50a9ceff00d067bcf6079e1d54be06897f8363c726d18a652",
+          "before": "6f30199ac759ee59f6ba87594ba5b3628e4116e9b4c77637154480889691671a"
         }
       }
     },
     "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "659fc79222d77e0e493f3c4c775152fbca29cecef1483446848e6b53625522d0",
-      "before_sha256": "9040ee01c9458fd43c897641dc9f51622fe387ae0bdd3c1d89e3428b7df9f106",
+      "after_sha256": "737267765ada9a48ee610ed6a262330fbac6a0264e854c80f86fb23ba196b7be",
+      "before_sha256": "659fc79222d77e0e493f3c4c775152fbca29cecef1483446848e6b53625522d0",
       "owners": {
         "before_pr2_comparison_provenance": {
-          "after": "8512df863d528d5b613da447389160ef8c4f9a8f17778ae0893960b81b8756be",
-          "before": "f6424f19e1502f872202c3d844ff836c5ef289a41285ca69a7ea9fa7da443f89"
+          "after": "4fd921aae055e0dbbe02c8bd3d2086ca84cbafdb639b6b1b0d8193218f1dd580",
+          "before": "8512df863d528d5b613da447389160ef8c4f9a8f17778ae0893960b81b8756be"
         }
       }
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a",
-      "before_sha256": "dd236fdf032455418035d9070029e4b5d48bb2ae9466e40abff36611b164661d",
-      "owners": {
-        "test_development_stratagems_offer_one_current_attached_fight_target": {
-          "after": "b4c14a4e538b0c9c2d0a69899c38a8f9fcc423c0014d5be9a32a7a56803aa252",
-          "before": "2233c1b2242672129ef4fafb32d14605be7d795846a51eff510845fd09a7aa7b"
-        },
-        "test_submitted_roster_exposes_native_blood_offering_in_the_game_catalog": {
-          "after": "e557f3dd1de9ddfbf17c4eb254c34f694ae40a31d531871a992d3c03705756cb",
-          "before": null
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_blood_offering.py": {
-      "after_sha256": "95d7701df15f128a104de1474935836749d284485c7278704a087f13682823fe",
+    "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py": {
+      "after_sha256": "f0ac0a3c4b91f6ab6f704450d7c3122733da095147ead71c523898ee619a0206",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "a833b0bf8c28864b654a04959e174f80109374108c4cd67dd0344b8d65a71fef",
+          "after": "f384695731c36990596a09862fb22cb060cbea758ad05c865f465bbab351c22f",
           "before": null
         },
-        "_advance_to_death": {
-          "after": "2d609fe61ddc4846fb303b5732752ff94846689b81f870a41f3d3486d3789374",
+        "_shooting_checkpoint": {
+          "after": "5aa647938c7b5e73d323f772ab0d4557b954d5a5488069f262b3dbcecfefb2d7",
           "before": null
         },
-        "_answer_unrelated_choice": {
-          "after": "a944580dc0695a7351c27bd7a7de6445fd8ffaecf160b75226c6731909706b19",
+        "test_native_allocated_damage_and_replay": {
+          "after": "9987f84c9628d24264114fd5995e9239f72bad163ec994b7d24b5612dcfb9aec",
           "before": null
         },
-        "_checkpoint": {
-          "after": "a14f7c7b2d1e4f604458cf1bb3459429899c7190a0ec7e24934503c25d520ab9",
-          "before": null
-        },
-        "_submit_lethal_escape": {
-          "after": "854f7f2393baea571314b8e4708c9983a7a5e9ba2046f93456c6f72529d1a4a0",
-          "before": null
-        },
-        "_terrain_objective": {
-          "after": "9d66d764cd5a96fd17c7b54445f5c0a5740003d53a81ec60080a98a407ad3700",
-          "before": null
-        },
-        "native_package": {
-          "after": "c7215b2eaf6b4fa423ccac1a6a1926e9e27752c2d16f286ab3a46a6cfb095ab5",
-          "before": null
-        },
-        "test_blood_offering_does_not_offer_without_both_authorities_and_cp": {
-          "after": "596ac7823c91e7d4234dce43b33dd218fcc3b7cb6ef3063ddebf18c011e52134",
-          "before": null
-        },
-        "test_blood_offering_native_death_accept_decline_restore_and_replay": {
-          "after": "44be76690f6677d7c623ce42392dbacae5e9008ab5e4436a128744fa6ac4dd4d",
-          "before": null
-        },
-        "test_blood_offering_native_desperate_escape_uses_pre_removal_range": {
-          "after": "75b6ddb6f6380e3f3060d23ae6ad9c71dd79022ae3077ddc558cfed244aa5057",
-          "before": null
-        },
-        "test_blood_offering_terrain_and_duplicate": {
-          "after": "1a40f7be173a1f0f937b6c6f42d1d524776e911328e8e2a9cbdae3c166a1c8ba",
-          "before": null
-        },
-        "test_fully_destroyed_fall_back_completes_without_persisting_movement_state": {
-          "after": "f7e665026fff3b44f07ed55a61bda0f070ce59851f350bd1f20932bf61d91015",
+        "test_stock_helm_cost_and_eligibility": {
+          "after": "db7dffc791a55c1385b05321607392c02fa1bcc7716bbbdc1e5a05daccf8529c",
           "before": null
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "5ff25233b17b059a6cc76286b1d361eb2b65959107793406aafebcf0f5a41fef",
-      "before_sha256": "5721c2440199a9034ace52e1541222b3a15cab6ae20ce25b344ad4f437d5bc3c",
+      "after_sha256": "fadbfc8f2d5f5819b6be63faad87749e3cbafe1471c3268e3ba43f2d7cbaf0e5",
+      "before_sha256": "5ff25233b17b059a6cc76286b1d361eb2b65959107793406aafebcf0f5a41fef",
       "owners": {
         "_world_eaters_detachment_options": {
-          "after": "91bb394e38c2e6ce70721c7e96b49a463a293a40f779a386441adf789f578401",
-          "before": "cb2f396fb153d39b05374fb5154c5d99b44155fc19e1d95f62e072af255b21fe"
+          "after": "4462c52c6b6115e84529d74374ba07ec599f19b24e643a897c25b9bca8dd1fa5",
+          "before": "91bb394e38c2e6ce70721c7e96b49a463a293a40f779a386441adf789f578401"
         }
       }
     },
     "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "e8ebc5bff654b07e7baf4cf03284baa5db4b84f1e5c4d0b4f313c181c5b905bf",
-      "before_sha256": "e18c23eb78eb87245a8270358447c8995672533cbafcd56a9d59a76f2f790791",
+      "after_sha256": "a564a839f086f6fb62ee6db05be20c354e1e21b46530b9ff570e307ef49636fa",
+      "before_sha256": "e8ebc5bff654b07e7baf4cf03284baa5db4b84f1e5c4d0b4f313c181c5b905bf",
       "owners": {
         "build_catalog_package": {
-          "after": "85b02fdcfe968ac410085ad95d45d83532d27ecaf90b03f170450ad4a9c48a27",
-          "before": "0663bfb20cee283500b80af1b8fdd3cb294dd31e2b5f2f71ed6d2c1a84b94d75"
+          "after": "0390bb68a73eb934107a1b5d09eefb0b8cec31148d90de61d381d43ade0c14b6",
+          "before": "85b02fdcfe968ac410085ad95d45d83532d27ecaf90b03f170450ad4a9c48a27"
         }
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "dea9f0ec10747f9ea7c94f183d7b65a73808c57f73fb63255a153ddf2d931685",
-      "before_sha256": "17818a40dbefa6eae073461e6a11b567cf7b99cdb8688c4f79dba37b69430403",
+      "after_sha256": "59ca88d4196dca024fe096382932b8bcb1147dc133b5afc2ee459ded837dc900",
+      "before_sha256": "dea9f0ec10747f9ea7c94f183d7b65a73808c57f73fb63255a153ddf2d931685",
       "owners": {
         "@module": {
-          "after": "904c20dd61aaaf54917677e650f67ec0f31d91add0ddfd51d46aec00bc692349",
-          "before": "920d546e40ad0167c6e11db637084d065d5929d3960b0a411bbd17a1fd7b358d"
+          "after": "ba4da0de99d40b6eed51369647570313519a2061a9cdbd033855d25d8153b883",
+          "before": "904c20dd61aaaf54917677e650f67ec0f31d91add0ddfd51d46aec00bc692349"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "87bb8cd316b713cda9772be2bf15d090b515a9d3e1d0d71c3ce7fd033cad3a5d",
-      "before_sha256": "7570cbdb3756d3b29ae025977e6be3cb0f60aa352318e35752ce52083e02f5b1",
+      "after_sha256": "d703a214d915478c44c9075e092c662dbec5fd5c904a211c20c1139bd16d9083",
+      "before_sha256": "87bb8cd316b713cda9772be2bf15d090b515a9d3e1d0d71c3ce7fd033cad3a5d",
       "owners": {
         "@module": {
-          "after": "e9fd4b63f06aa699d46d43960c69587b076d59a37227922c0e9e5b6780dfbaac",
-          "before": "1240a6fd1dfbf00d4d53d915b5e2d20094cd88c2a38abafc79eee6749494a03f"
+          "after": "5053d74981587b116fea648df3653909013d7486deabe59ff99c75d0f007c9a0",
+          "before": "e9fd4b63f06aa699d46d43960c69587b076d59a37227922c0e9e5b6780dfbaac"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/blood-offering-external-contract-source-reuse.json",
-    "fight": "docs/performance/current/blood-offering-fight.json",
-    "movement": "docs/performance/current/blood-offering-movement.json",
-    "objective_control": "docs/performance/current/blood-offering-objective-control.json",
-    "reconstruction": "docs/performance/current/blood-offering-reconstruction.json",
-    "shock_reconstruction": "docs/performance/current/blood-offering-shock-reconstruction.json",
-    "visibility": "docs/performance/current/blood-offering-visibility.json"
+    "external_contract_source_reuse": "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/helm-of-brazen-ire-fight.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "f12f0bfc327f430cf27d4defa3beab26a5d37c3edb3d97a73753cd85ef412295",
+  "operation_map_sha256": "df3de804d06fc9da56fce0345fb8478ff06db5dfbb66c49887a85c44a4980651",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -789,130 +538,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Regenerate all twelve behavioral shards from this exact source's complete covered serial and parallel reports.",
+      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The newly admitted Blood Offering behavioral cases require recorded dispatch weights and native cohort preservation.",
-      "unchanged_work": "Use the existing selector placement, partitioning, workers and early stopping controls."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -921,10 +670,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -933,10 +682,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -945,10 +694,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -957,10 +706,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -969,10 +718,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -981,10 +730,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -993,10 +742,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -1005,132 +754,61 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate the adapter exports to include the activated native card and the exact packaged engine identity.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "A supported Berzerker Warband list exposes the native one Command Point Blood Offering menu entry.",
-      "unchanged_work": "The existing adapter schemas, request boundaries and publication checks are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
-    "data/source_audits/berzerkers_v995/blood-offering.json": {
+    "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "blood-offering-catalog-and-admission"
+        "helm-of-brazen-ire-activation-and-evidence"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
-    },
-    "data/source_audits/ci64_provenance_v1/blood-offering-v1.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-catalog-and-admission"
-      ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
-      "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
-    },
-    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-catalog-and-admission"
-      ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
-      "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
-    },
-    "docs/factions/audit/berzerkers-v995.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "paid-fall-back-reaction-source",
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
-      "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "docs/factions/report_sources/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
-    "docs/performance/current/blood-offering-external-contract-source-reuse.json": {
+    "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/blood-offering-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
+      "rationale": "Record exact-base qualification or generated support evidence.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/blood-offering-movement.json": {
+    "docs/performance/current/helm-of-brazen-ire-fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
+      "rationale": "Record exact-base qualification or generated support evidence.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/blood-offering-objective-control.json": {
+    "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/blood-offering-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/blood-offering-shock-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/blood-offering-visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base serial samples from the unchanged registered workload.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/policy-v3/blood-offering-input-roles-v4.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Register the exact contract comparison and confirm existing scope and benchmark controls are preserved.",
+      "rationale": "Record exact-base qualification or generated support evidence.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -1142,10 +820,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -1157,10 +835,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -1170,10 +848,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Share authenticated fight-start receipts only within one Fortification admission.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "Revalidate each new admission and preserve all retained source and mutation checks.",
+      "unchanged_work": "Preserve native behavior, test membership and hosted quality evidence controls."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1186,10 +864,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1198,257 +876,125 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Refresh runtime identity and its bound contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep the existing schema and example generator."
     },
-    "src/warhammer40k_core/engine/destroyed_unit_objective_evidence.py": {
-      "category": "rule_semantics",
+    "src/warhammer40k_core/engine/allocated_attack_damage_modifiers.py": {
+      "category": "hot_query_or_data_structure",
       "operations": [
-        "blood-offering-destruction-occurrence"
+        "helm-of-brazen-ire-allocation"
       ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "rationale": "Check the existing native Fight workload for overhead from the allocated-bearer membership query.",
       "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
+        "fight"
       ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "src/warhammer40k_core/engine/faction_content/bundle.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemonic-terror-ordered-retreat"
+        "daemonic-terror-ordered-retreat",
+        "helm-of-brazen-ire-activation-and-evidence"
       ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "rationale": "Bind and report the source rule through the shared allocation path.",
       "selected_families": [],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/blood_offering.py": {
+    "src/warhammer40k_core/engine/faction_content/contribution_combination.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-offering-destruction-occurrence"
+        "helm-of-brazen-ire-activation-and-evidence"
       ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-detachment-stratagem-menu-source",
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
+      "rationale": "Bind and report the source rule through the shared allocation path.",
       "selected_families": [],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
     },
-    "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-offering-destruction-occurrence"
+        "berzerker-glaive-source"
       ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence"
-      ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "fight-battle-shock-shadow-source-parity",
-        "fight-opening-objective-control-authority",
-        "secured-objective-restore"
-      ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "reconstruction",
-        "shock_reconstruction"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/engine/primary_mission_boundary_unit_history_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-fall-back-history",
-        "order135-visibility-hot-consumers"
-      ],
-      "rationale": "Use the validated movement witness to distinguish a completed movement from an activation that ends with the unit destroyed.",
-      "selected_families": [
-        "movement",
-        "reconstruction",
-        "visibility"
-      ],
-      "source_obligation": "A unit removed by Desperate Escape completes its activation without producing a Fall Back movement witness.",
-      "unchanged_work": "Successful Fall Back witnesses and the existing primary mission history validation are retained."
-    },
-    "src/warhammer40k_core/engine/primary_mission_event_decision_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-fall-back-history"
-      ],
-      "rationale": "Use the validated movement witness to distinguish a completed movement from an activation that ends with the unit destroyed.",
-      "selected_families": [
-        "movement",
-        "reconstruction"
-      ],
-      "source_obligation": "A unit removed by Desperate Escape completes its activation without producing a Fall Back movement witness.",
-      "unchanged_work": "Successful Fall Back witnesses and the existing primary mission history validation are retained."
-    },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence",
-        "order135-visibility-hot-consumers"
-      ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction",
-        "visibility"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/engine/stratagems_generic_persisted.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence"
-      ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence"
-      ],
-      "rationale": "Offer Blood Offering through the authenticated native destruction window and reuse the existing Secured authority.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "At the loss of a friendly WORLD EATERS unit, one CP can Secure a qualifying marker held at the previous real phase end.",
-      "unchanged_work": "The normal phase and turn order, OC scoring, marker geometry and existing reaction sequencing are reused."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "goaded-to-fury-rule-binding",
-        "paid-fall-back-reaction-source",
-        "source-record",
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Bind and report the source rule through the shared allocation path.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
       "category": "rule_semantics",
       "operations": [
-        "speedup-test-admission",
-        "world-eaters-fight-source-and-audit"
+        "berzerker-glaive-source",
+        "source-record"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Bind and report the source rule through the shared allocation path.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "engine-numerical-identity-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission"
+      ],
+      "rationale": "Share authenticated fight-start receipts only within one Fortification admission.",
+      "selected_families": [],
+      "source_obligation": "Revalidate each new admission and preserve all retained source and mutation checks.",
+      "unchanged_work": "Preserve native behavior, test membership and hosted quality evidence controls."
     },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
         "engine-numerical-identity-scope-controls",
+        "helm-of-brazen-ire-activation-and-evidence",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "helm-of-brazen-ire-activation-and-evidence",
         "private-rng-owner-fac356e49e4b8510",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+    "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
-        "blood-offering-catalog-and-admission",
-        "paid-fall-back-reaction-source"
+        "helm-of-brazen-ire-activation-and-evidence"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
-    },
-    "tests/factions/world_eaters/unit/test_blood_offering.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-catalog-and-admission"
-      ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
-      "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-support-report"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Bind and report the source rule through the shared allocation path.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
     },
     "tools/generate_berzerkers_development_catalog.py": {
       "category": "rule_semantics",
@@ -1456,41 +1002,43 @@
         "berzerkers-v995-faction-catalog-generator",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Bind and report the source rule through the shared allocation path.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
     },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "helm-of-brazen-ire-activation-and-evidence",
         "supported-vyper-exact-base-performance-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "helm-of-brazen-ire-activation-and-evidence",
         "registered-source-provenance-projection",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Publish the verified Blood Offering catalog entry and preserve the authenticated historical source and behavioral test ancestry.",
+      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband list includes the one Command Point Blood Offering Stratagem with native destruction timing.",
-      "unchanged_work": "The existing army roster, attachment and embarked deployment, core sequencing and historical admission checks are preserved."
+      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
+      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d2f60c1ff7608b27f2b68745ccb409e4d0c9c26299c7788ee8fe1311e87053b3"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ca4b12e612bfce3aa3d35bd9d6b1e3633f4aee9147d16cca75c958aeede6f439"
 }

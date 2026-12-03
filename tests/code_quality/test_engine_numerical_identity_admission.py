@@ -1943,6 +1943,9 @@ def test_fortification_transition_rejects_source_and_case_drift(
     with monkeypatch.context() as patch:
         patch.setattr(fight_start, "_validate_punish_the_craven_admission", count_validation)
         selected = sharding.behavioral_selection(ROOT)
+        assert validated_roots == [ROOT]
+        validated_roots.clear()
+        assert fortification.fortification_test_addition(ROOT, **parameters) is not None
     assert validated_roots == [ROOT]
     assert fortification.OWNER in selected.active_files
     assert fortification.TYPING_INACTIVE_OWNER in selected.inactive_files

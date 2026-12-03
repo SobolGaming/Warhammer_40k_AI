@@ -13,6 +13,7 @@ from warhammer40k_core.engine.attack_gathering_dependencies import (
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
     from warhammer40k_core.engine.game_state import GameState
 
 type AllocatedAttackDamageModifierHandler = Callable[["AllocatedAttackDamageModifierContext"], int]
@@ -67,6 +68,46 @@ class AllocatedAttackDamageModifierBinding:
         _validate_identifier("allocated-attack Damage source_id", self.source_id)
         if not callable(self.handler):
             raise GameLifecycleError("Allocated-attack Damage handler must be callable.")
+
+
+@dataclass(frozen=True, slots=True)
+class EnhancementAllocatedDamageModifier:
+    """Bind a permanent Damage modifier to the assigned physical bearers."""
+
+    enhancement_id: str
+    source_id: str
+    delta: int
+
+    def __post_init__(self) -> None:
+        _validate_identifier("allocated Damage enhancement_id", self.enhancement_id)
+        _validate_identifier("allocated Damage source_id", self.source_id)
+        if type(self.delta) is not int or self.delta == 0:
+            raise GameLifecycleError(
+                "Enhancement allocated Damage delta must be a nonzero integer."
+            )
+
+    def bindings_for_activation(
+        self, activation: RuntimeContentActivation
+    ) -> tuple[AllocatedAttackDamageModifierBinding, ...]:
+        bearer_ids = frozenset(
+            assignment.bearer_model_instance_id
+            for assignment in activation.selected_enhancement_assignments
+            if assignment.enhancement_id == self.enhancement_id
+        )
+        if not bearer_ids:
+            return ()
+
+        def apply(context: AllocatedAttackDamageModifierContext) -> int:
+            return self.delta if context.allocated_model_instance_id in bearer_ids else 0
+
+        return (
+            AllocatedAttackDamageModifierBinding(
+                modifier_id=f"{self.source_id}:allocated-damage",
+                source_id=self.source_id,
+                handler=apply,
+                gathering_dependency=AttackGatheringDependency.TARGET_ONLY,
+            ),
+        )
 
 
 def _battle_phase_from_token(token: object) -> BattlePhase:
