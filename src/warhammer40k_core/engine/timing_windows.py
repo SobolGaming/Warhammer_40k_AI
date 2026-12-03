@@ -30,6 +30,7 @@ class TimingTriggerKind(StrEnum):
     AFTER_BATTLE = "after_battle"
     AFTER_UNIT_SELECTED_AS_TARGET = "after_unit_selected_as_target"
     JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_MOVE = "just_after_friendly_unit_selected_to_move"
+    JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_ADVANCE = "just_after_friendly_unit_selected_to_advance"
     JUST_AFTER_ENEMY_UNIT_SELECTED_TO_FALL_BACK = "just_after_enemy_unit_selected_to_fall_back"
     JUST_AFTER_FRIENDLY_UNIT_FALLS_BACK = "just_after_friendly_unit_falls_back"
     JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_SHOOT = "just_after_friendly_unit_selected_to_shoot"

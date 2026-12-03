@@ -2047,6 +2047,13 @@ selected-target trigger context, selected-to-shoot/fight phase state,
 post-resolution destroyed-target trigger context, and excluded keywords before
 emitting options or accepting parameterized target bindings.
 
+After an Advance action is selected in the player's Movement phase, the
+engine can offer a finite `use_stratagem` choice before rolling for the
+Advance. Its `just_after_friendly_unit_selected_to_advance` trigger carries
+`selected_to_advance_unit_instance_ids`, `action_request_id`, and
+`action_result_id`. Apoplectic Frenzy uses that choice to grant the selected
+unit permission to declare a Charge after Advancing until turn end.
+
 Phase 17G adds Movement selected-to-move Stratagem windows to the same finite
 `use_stratagem` contract. After `select_movement_unit` records a unit selection
 and before `select_movement_action` is emitted, the Movement engine may emit an

@@ -21,6 +21,9 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagem_timing_candidates import stratagem_timing_candidates
 from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    SELECTED_TO_ADVANCE_UNIT_IDS_CONTEXT_KEY,
+)
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 
@@ -49,6 +52,13 @@ def movement_start_candidates(
             ability_indexes=ability_indexes,
             modifiers=modifiers,
         ),
+        *_advance_stratagem_candidates(
+            state=state,
+            decisions=decisions,
+            pending=pending,
+            index=stratagem_index,
+            cost_modifiers=cost_modifiers,
+        ),
         *_fall_back_stratagem_candidates(
             state=state,
             decisions=decisions,
@@ -56,6 +66,37 @@ def movement_start_candidates(
             index=stratagem_index,
             cost_modifiers=cost_modifiers,
         ),
+    )
+
+
+def _advance_stratagem_candidates(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    pending: PendingMovementActionSelection,
+    index: StratagemCatalogIndex | None,
+    cost_modifiers: StratagemCostModifierRegistry,
+) -> tuple[TimingRuleCandidate, ...]:
+    if pending.movement_phase_action is not MovementPhaseActionKind.ADVANCE or index is None:
+        return ()
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=pending.player_id,
+        trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_ADVANCE,
+        timing_window_id=f"selected-to-advance:{pending.result_id}",
+        trigger_payload={
+            SELECTED_TO_ADVANCE_UNIT_IDS_CONTEXT_KEY: [pending.unit_instance_id],
+            "action_request_id": pending.request_id,
+            "action_result_id": pending.result_id,
+        },
+    )
+    return stratagem_timing_candidates(
+        state=state,
+        decisions=decisions,
+        index=index,
+        context=context,
+        cost_modifiers=cost_modifiers,
+        requested_event_type="selected_advance_stratagem_requested",
     )
 
 

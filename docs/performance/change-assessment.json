@@ -1,616 +1,613 @@
 {
-  "base": "0bf0fe88b14eb3fecc9168926977b4c8ddea81c7",
+  "base": "972b0903bc6d803b63a898b81e2f1ae9d22c92e2",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f",
-      "before_sha256": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64",
+      "after_sha256": "e9a1776a8317da2b2f122f11f194f17f66d40721b9623f1d36ddfae3a66d99b5",
+      "before_sha256": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f",
       "owners": {
         "@document": {
-          "after": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f",
-          "before": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64"
+          "after": "e9a1776a8317da2b2f122f11f194f17f66d40721b9623f1d36ddfae3a66d99b5",
+          "before": "693de0fac35ef7b0f0c47da62138e74a61f6416864a020a04463d805a9280b4f"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296",
-      "before_sha256": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5",
+      "after_sha256": "0c13e663daafc984a0e8e294a75789fc9d084aff12e2ec7935d42e0ac8e43fa0",
+      "before_sha256": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296",
       "owners": {
         "@document": {
-          "after": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296",
-          "before": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5"
+          "after": "0c13e663daafc984a0e8e294a75789fc9d084aff12e2ec7935d42e0ac8e43fa0",
+          "before": "af5343a12c2c4ce1d32a5f1aa3f3ea16548da8f298e5a2c74fe276ce5dea3296"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6",
-      "before_sha256": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33",
+      "after_sha256": "2dc3c17b20b0df6313b93b82395b0a4d5c49ad6ea73b4dfb5c3d6964b0122f58",
+      "before_sha256": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6",
       "owners": {
         "@document": {
-          "after": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6",
-          "before": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33"
+          "after": "2dc3c17b20b0df6313b93b82395b0a4d5c49ad6ea73b4dfb5c3d6964b0122f58",
+          "before": "b21bdbe83084492d9c7fb32d36d8e11409236a67576ac2ea222105d9d282b1a6"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314",
-      "before_sha256": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1",
+      "after_sha256": "5e9f4cc5e936899ffb7649939fc10a47c3396f26f750952c31b98d3ba306ad77",
+      "before_sha256": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314",
       "owners": {
         "@document": {
-          "after": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314",
-          "before": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1"
+          "after": "5e9f4cc5e936899ffb7649939fc10a47c3396f26f750952c31b98d3ba306ad77",
+          "before": "b17945daec5c395b17ccfbe2537670d0c4124543c2c753fb684167c6a7a41314"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0",
-      "before_sha256": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb",
+      "after_sha256": "88a35059838c9db730a3304ea7c65dcd8d9bdda0a446ecc219ced1d042a268c4",
+      "before_sha256": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0",
       "owners": {
         "@document": {
-          "after": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0",
-          "before": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb"
+          "after": "88a35059838c9db730a3304ea7c65dcd8d9bdda0a446ecc219ced1d042a268c4",
+          "before": "48d3da680f5a3ac4a915316f7d2004ce6df7f865f8120974bab6aca3c3b040b0"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c",
-      "before_sha256": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7",
+      "after_sha256": "1984a9b78f73e753394bfb6ce738642075149d584fe1f4391194418e9fba0f62",
+      "before_sha256": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c",
       "owners": {
         "@document": {
-          "after": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c",
-          "before": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7"
+          "after": "1984a9b78f73e753394bfb6ce738642075149d584fe1f4391194418e9fba0f62",
+          "before": "830006996e2c3c83dc723d943f74935ca7b6f8585795bf56fd00a517785b884c"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636",
-      "before_sha256": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9",
+      "after_sha256": "6203419a40c7a6b33cde0eeb97341306e0e4bcc3d6c54d8e4cf04032281b56a1",
+      "before_sha256": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636",
       "owners": {
         "@document": {
-          "after": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636",
-          "before": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9"
+          "after": "6203419a40c7a6b33cde0eeb97341306e0e4bcc3d6c54d8e4cf04032281b56a1",
+          "before": "931393efbcaf307e517a8d42b9f144b07e71a86b618814d27be39a9e07bb9636"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be",
-      "before_sha256": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f",
+      "after_sha256": "2ca9985605d940bbfed92d319b31a8b36139a184b08b179edac107e7e4db2174",
+      "before_sha256": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be",
       "owners": {
         "@document": {
-          "after": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be",
-          "before": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f"
+          "after": "2ca9985605d940bbfed92d319b31a8b36139a184b08b179edac107e7e4db2174",
+          "before": "62d4d75a758ce8169e825895d005b6735522d689391b7cff72a682d6c28353be"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539",
-      "before_sha256": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3",
+      "after_sha256": "38ebc147c0db7ac65350684c27299fc68dfae57418e5a0582d381dc0ecf0d0d8",
+      "before_sha256": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539",
       "owners": {
         "@document": {
-          "after": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539",
-          "before": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3"
+          "after": "38ebc147c0db7ac65350684c27299fc68dfae57418e5a0582d381dc0ecf0d0d8",
+          "before": "737a1e803349748024dfd7b4e6f6e7f2aac3271819ce734acf17c80ec4202539"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795",
-      "before_sha256": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4",
+      "after_sha256": "079ac85ed2ce2a403f9e31be0ffc028db6f774718dbfdee214cca1f6431dcddb",
+      "before_sha256": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795",
       "owners": {
         "@document": {
-          "after": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795",
-          "before": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4"
+          "after": "079ac85ed2ce2a403f9e31be0ffc028db6f774718dbfdee214cca1f6431dcddb",
+          "before": "651d224b16f5e4121c5d513bb2f2a303a63580410c974662cf4e01316fcb2795"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24",
-      "before_sha256": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6",
+      "after_sha256": "834526e662296bec39d6569f19b65e0686cf6389b65525af4b77423371c3f46e",
+      "before_sha256": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24",
       "owners": {
         "@document": {
-          "after": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24",
-          "before": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6"
+          "after": "834526e662296bec39d6569f19b65e0686cf6389b65525af4b77423371c3f46e",
+          "before": "3065d7cf4c5fd6679c6cb07adf842ad6d6ae201a9d092b61f4737908f4f18d24"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3",
-      "before_sha256": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71",
+      "after_sha256": "d00f1df73e726f3b288095bfbdb20b24c2dc4839afc9cc7f59eec92028abcc7e",
+      "before_sha256": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3",
       "owners": {
         "@document": {
-          "after": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3",
-          "before": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71"
+          "after": "d00f1df73e726f3b288095bfbdb20b24c2dc4839afc9cc7f59eec92028abcc7e",
+          "before": "608ceb1132cff34e929c034e6e83aad4a449406a854df201d4d9408221e3b7e3"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405",
-      "before_sha256": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5",
+      "after_sha256": "abd19023a000052a38e4bbb06deb13993463b175441841f733668b7205409874",
+      "before_sha256": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405",
       "owners": {
         "@document": {
-          "after": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405",
-          "before": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5"
+          "after": "abd19023a000052a38e4bbb06deb13993463b175441841f733668b7205409874",
+          "before": "3af43fed7c12704f5637873ed4a47ab56223475aea432560674af7a425859405"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26",
-      "before_sha256": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92",
+      "after_sha256": "bc68666f242660fab823e06cf11125ae7f6da196b1cb17ac5caf13d135794f55",
+      "before_sha256": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26",
       "owners": {
         "@document": {
-          "after": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26",
-          "before": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92"
+          "after": "bc68666f242660fab823e06cf11125ae7f6da196b1cb17ac5caf13d135794f55",
+          "before": "a1fe94e6d8ef3b7909777f607fc9d19498cadf17228a2f345c1949c2b979ef26"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8",
-      "before_sha256": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42",
+      "after_sha256": "79dc364179051452073c8b597ce23564a59ba80df46ca38781c12bb69fd3d92e",
+      "before_sha256": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8",
       "owners": {
         "@document": {
-          "after": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8",
-          "before": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42"
+          "after": "79dc364179051452073c8b597ce23564a59ba80df46ca38781c12bb69fd3d92e",
+          "before": "fa2a4467d44f8d5992d1454f9f04f5a5c0d7f7ad51499eef0c2fc08344d5c4c8"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf",
-      "before_sha256": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3",
+      "after_sha256": "bdcb00f786c696d9c85b6823166f2cf8da39d069ca84a1c0de1790c25a9a65dd",
+      "before_sha256": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf",
       "owners": {
         "@document": {
-          "after": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf",
-          "before": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3"
+          "after": "bdcb00f786c696d9c85b6823166f2cf8da39d069ca84a1c0de1790c25a9a65dd",
+          "before": "dbab224255c0c93a1d7c1560be62143635ab6db0a15e3547aeb3665f2c9ce3cf"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196",
-      "before_sha256": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b",
+      "after_sha256": "7f554b11743e17e9d74ebe4fcc667edef7f8f2cf515ee2d78ce57e91287635b4",
+      "before_sha256": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196",
       "owners": {
         "@document": {
-          "after": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196",
-          "before": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b"
+          "after": "7f554b11743e17e9d74ebe4fcc667edef7f8f2cf515ee2d78ce57e91287635b4",
+          "before": "2ded9a41816a22213a8a6636ff8172ce7540055896cb08fd7b075827cb455196"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586",
-      "before_sha256": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918",
+      "after_sha256": "fdd61e697373da3d96332028f447fb9fec0823f3b2a584462b6cbc4b7214c761",
+      "before_sha256": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586",
       "owners": {
         "@document": {
-          "after": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586",
-          "before": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918"
+          "after": "fdd61e697373da3d96332028f447fb9fec0823f3b2a584462b6cbc4b7214c761",
+          "before": "d0886921c48e4bd2a953055f7e6621a4cb659a5adf32e49fdf38f299051e5586"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894",
-      "before_sha256": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e",
+      "after_sha256": "44eed00c359dde7e2d313c30a08eab7f1085af75c3cb138576746d842fd14371",
+      "before_sha256": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894",
       "owners": {
         "@document": {
-          "after": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894",
-          "before": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e"
+          "after": "44eed00c359dde7e2d313c30a08eab7f1085af75c3cb138576746d842fd14371",
+          "before": "0076b14d9af03a1596a21153bd41699cf4b162e9391f0abe81d7a354b5399894"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341",
-      "before_sha256": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508",
+      "after_sha256": "c4ccd4677997bea51cd31fb6aded16939ef3120008b66dd16bb137a94e4036e6",
+      "before_sha256": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341",
       "owners": {
         "@document": {
-          "after": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341",
-          "before": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508"
+          "after": "c4ccd4677997bea51cd31fb6aded16939ef3120008b66dd16bb137a94e4036e6",
+          "before": "b9820e65425d823052eb787cdd0e96c530e3b816cdf52e50d352ecd18d754341"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3",
-      "before_sha256": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64",
+      "after_sha256": "eb5c5fd72ba531df909104553e69a6f431eef08299f0c7efa4899e1c5e1a2d3c",
+      "before_sha256": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3",
       "owners": {
         "@document": {
-          "after": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3",
-          "before": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64"
+          "after": "eb5c5fd72ba531df909104553e69a6f431eef08299f0c7efa4899e1c5e1a2d3c",
+          "before": "cb7d5937062f170f6de92e978b07dbca1ad2cdb617e9ed9a64894349e4373be3"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json": {
-      "after_sha256": "36b2700f9e95b02d0b9d59e3ee9fda957e634593bed5f664d605fb5253331c60",
+    "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json": {
+      "after_sha256": "34e7e73a6769c3d96a298388db62bac4c00881a9121a9337ee0260ac0fd00b6a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "36b2700f9e95b02d0b9d59e3ee9fda957e634593bed5f664d605fb5253331c60",
+          "after": "34e7e73a6769c3d96a298388db62bac4c00881a9121a9337ee0260ac0fd00b6a",
           "before": null
         }
       }
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2",
-      "before_sha256": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff",
+      "after_sha256": "7a7ca9d35f8bbb8dd27686024be1818ef16f401894fbc4fee14a7507198004e8",
+      "before_sha256": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2",
       "owners": {
         "@document": {
-          "after": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2",
-          "before": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff"
+          "after": "7a7ca9d35f8bbb8dd27686024be1818ef16f401894fbc4fee14a7507198004e8",
+          "before": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
-      "before_sha256": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
+      "after_sha256": "47ef511c70ee5dceab5c012e3f4b6006ba92a0a0512fdca2cdf372516f7b1275",
+      "before_sha256": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
       "owners": {
         "@document": {
-          "after": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
-          "before": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed"
+          "after": "47ef511c70ee5dceab5c012e3f4b6006ba92a0a0512fdca2cdf372516f7b1275",
+          "before": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964"
         }
       }
     },
     "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8",
-      "before_sha256": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4",
+      "after_sha256": "616615eb1adff8c46ca302a08bfbb1fbeab7ff369735e2ddea74b6fca2ce177f",
+      "before_sha256": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8",
       "owners": {
         "@document": {
-          "after": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8",
-          "before": "5a020cb988ade59aaf80340bb54a7fd0a131262659817caaaee2978afd4b73f4"
+          "after": "616615eb1adff8c46ca302a08bfbb1fbeab7ff369735e2ddea74b6fca2ce177f",
+          "before": "a85ad4d2991e70f7cdffed6363c5639458f87af1b9c1df7aecee919098e064d8"
         }
       }
     },
     "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2",
-      "before_sha256": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98",
+      "after_sha256": "4d6d3260a31545dfb9dba6d781cb6ccc89de9bcf848f42cc0eeba0a77e69f217",
+      "before_sha256": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2",
       "owners": {
         "@document": {
-          "after": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2",
-          "before": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98"
+          "after": "4d6d3260a31545dfb9dba6d781cb6ccc89de9bcf848f42cc0eeba0a77e69f217",
+          "before": "d48f8ddc5ca03bab2aefaca91fa01aa8c106b72480de4684d1132b9a921ff0d2"
         }
       }
     },
     "docs/factions/world-eaters.md": {
-      "after_sha256": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193",
-      "before_sha256": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d",
+      "after_sha256": "523616a25188a363aa5d6eda3b64b185e8426d3fb77a0fffb365a2afb4c8ec8f",
+      "before_sha256": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193",
       "owners": {
         "@document": {
-          "after": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193",
-          "before": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d"
+          "after": "523616a25188a363aa5d6eda3b64b185e8426d3fb77a0fffb365a2afb4c8ec8f",
+          "before": "48fde48387908b42db930a54a9a2b90acf54b5a5d83a8705be48b273f9db2193"
         }
       }
     },
-    "docs/performance/current/hack-and-slash-external-contract-source-reuse.json": {
-      "after_sha256": "a62c8ac91ea7a524bd70c88571527c8ed128fa866b717020f42d09eb29cf25bd",
+    "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json": {
+      "after_sha256": "c33a1854de41fe2c84b63e1d23b51d2075f3b6e9f2e2a2b4acb69d3b4b57962c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a62c8ac91ea7a524bd70c88571527c8ed128fa866b717020f42d09eb29cf25bd",
+          "after": "c33a1854de41fe2c84b63e1d23b51d2075f3b6e9f2e2a2b4acb69d3b4b57962c",
           "before": null
         }
       }
     },
-    "docs/performance/current/hack-and-slash-fight.json": {
-      "after_sha256": "be0b61936850f4539f1e6dbf04d3aca46bd21566f147449ef43910890e6fb66a",
+    "docs/performance/current/apoplectic-frenzy-fight.json": {
+      "after_sha256": "86b175ac969c300e403ee2dfb5aa347a31bbc702d2a1244ce6c4bb06c414cf23",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "be0b61936850f4539f1e6dbf04d3aca46bd21566f147449ef43910890e6fb66a",
+          "after": "86b175ac969c300e403ee2dfb5aa347a31bbc702d2a1244ce6c4bb06c414cf23",
           "before": null
         }
       }
     },
-    "docs/performance/current/hack-and-slash-objective-control.json": {
-      "after_sha256": "aca98d5173dc053942e9c44b818a1d6b8f34ae360380358b5d5916c76644bc2a",
+    "docs/performance/current/apoplectic-frenzy-objective-control.json": {
+      "after_sha256": "a7136c3fab90d0c31ae6bcfaa1896c431e7aba2c539a6accf149efb7b28fccec",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "aca98d5173dc053942e9c44b818a1d6b8f34ae360380358b5d5916c76644bc2a",
+          "after": "a7136c3fab90d0c31ae6bcfaa1896c431e7aba2c539a6accf149efb7b28fccec",
           "before": null
         }
       }
     },
-    "docs/performance/current/hack-and-slash-precision-grouping.json": {
-      "after_sha256": "a08c1beee632fb4fa86bd005fe0b06c68bc34062c5fb2220070f5128d2fbb2d1",
+    "docs/performance/current/apoplectic-frenzy-reconstruction.json": {
+      "after_sha256": "1cc3eced3b7c00d23bb7464b9f8ca7391f984f61c73c2c150b4a376f4b96fe50",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "a08c1beee632fb4fa86bd005fe0b06c68bc34062c5fb2220070f5128d2fbb2d1",
+          "after": "1cc3eced3b7c00d23bb7464b9f8ca7391f984f61c73c2c150b4a376f4b96fe50",
           "before": null
         }
       }
     },
-    "docs/performance/current/hack-and-slash-reconstruction.json": {
-      "after_sha256": "b4a025909e7eb9d2b1ae91d143e0d1ef8af7ef52d147a009e0be72d74c2b8131",
+    "docs/performance/current/apoplectic-frenzy-visibility.json": {
+      "after_sha256": "7e0ac1fc2bda9aa95fa7556fb913e7bc73c96b5a7eb5dd220c7214a7f545b817",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b4a025909e7eb9d2b1ae91d143e0d1ef8af7ef52d147a009e0be72d74c2b8131",
+          "after": "7e0ac1fc2bda9aa95fa7556fb913e7bc73c96b5a7eb5dd220c7214a7f545b817",
           "before": null
         }
       }
     },
-    "docs/performance/current/hack-and-slash-visibility.json": {
-      "after_sha256": "77b8865feeb84d0bbba371b5a07c7e1ffb699236448ad8f3549bf1ede85a121a",
+    "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json": {
+      "after_sha256": "205282c297e5489c2ca3042c21cbb8bdb740cecde860b62e51de22abdf51909c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "77b8865feeb84d0bbba371b5a07c7e1ffb699236448ad8f3549bf1ede85a121a",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json": {
-      "after_sha256": "ca8883e627cee0707ad2624058d9faaf54c2d6a0bb1416897ab37829fdb5a698",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "ca8883e627cee0707ad2624058d9faaf54c2d6a0bb1416897ab37829fdb5a698",
+          "after": "205282c297e5489c2ca3042c21cbb8bdb740cecde860b62e51de22abdf51909c",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25",
-      "before_sha256": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e",
+      "after_sha256": "520b5862516b4684719aef57d63ca1ba88aa7c816b95b3d58e808767b65dfb13",
+      "before_sha256": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25",
       "owners": {
         "@document": {
-          "after": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25",
-          "before": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e"
+          "after": "520b5862516b4684719aef57d63ca1ba88aa7c816b95b3d58e808767b65dfb13",
+          "before": "d5fb0fd61073cbfc027575d74fc491198b9acd091b7b6d3b65a67edce30e5a25"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "da1fd5b3eb36f25e19e241160d9b3c88758fe16c58f566d45aa71e36cb3aace5",
-      "before_sha256": "84995c285eb76f3627ad54a1452a232596416bf7d8bbacb485d204a96c058824",
+      "after_sha256": "5314c9f1f5d62d93cb00b7ae274a976590a8774693f4b24844131a181e09ccc7",
+      "before_sha256": "da1fd5b3eb36f25e19e241160d9b3c88758fe16c58f566d45aa71e36cb3aace5",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "c4673b67dc6c634148c1889a183f52461bc34542bbda4ed7cf1a3b41c7e7ae21",
-          "before": "732376da62a6fa77a85a15f61b9c9158138f374ae5a57df44dafe488c3a678e9"
+          "after": "ae2163ae817195bfe52c76ec152558c7e327a135f1c72f3f6aa8f44fda63272c",
+          "before": "c4673b67dc6c634148c1889a183f52461bc34542bbda4ed7cf1a3b41c7e7ae21"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "6b835d57b837d52eaf32ef397d8abfa49eb5d078bdc48c56bee1c1b16207a6d7",
-      "before_sha256": "9508c840af578a5f0be625b883b1230b9e3b96d3e5bb0d02af2d5c10eb30ed9c",
+      "after_sha256": "244020e3a12c4590cade2ca9a0ea51971d6a82397d8c3beb44780537913b3a76",
+      "before_sha256": "6b835d57b837d52eaf32ef397d8abfa49eb5d078bdc48c56bee1c1b16207a6d7",
       "owners": {
         "fortification_test_addition": {
-          "after": "43657a7e7dd9292c38f272e139834c5713e5394033c1147692bb0c2a44280c0f",
-          "before": "cd0780ae573418c5ec63343c9df61eb2b947f8c0ec0f8dc96ddd61fc1ab60e11"
+          "after": "89c4e01755f27103ed72657e848ca187859c0cae948aacaa769b8996fda2631d",
+          "before": "43657a7e7dd9292c38f272e139834c5713e5394033c1147692bb0c2a44280c0f"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "9c7d18af229762c0509381edefed272e38e495d613c5e01cdd2768a550c8598c",
-      "before_sha256": "990de56c328775f1612d89f10545249edca203165fc5ad67f6c809b0ca1b8eeb",
+      "after_sha256": "4c9ab57fc5a92dba2a3bd6881b9b236d170c153eb8e09b20a427ba53ba17d81f",
+      "before_sha256": "9c7d18af229762c0509381edefed272e38e495d613c5e01cdd2768a550c8598c",
       "owners": {
         "@module": {
-          "after": "0fc972661bdb47a14216aa177ade51d54ccbe2621b879be3637547798bd83d0e",
-          "before": "2356c894ab0a79152a7af0ddaa68ebe8126de7d45fa952785b260f3f7318be55"
+          "after": "99125c5a7a87775f7ee2d13157d8bdac0a2561b5da1c0efbe46af4b52f12fb7d",
+          "before": "0fc972661bdb47a14216aa177ade51d54ccbe2621b879be3637547798bd83d0e"
         },
         "_load_admission": {
-          "after": "5526b7a765dcdf564382f6c61d6e5ad775a72bc0a4c0361d2f847e5b7cc7cf23",
-          "before": "ffe9230497a29646a4d07c2272dec1327079745f8e1336064b2e56272107f442"
+          "after": "229b4536a4966c0f709ff32aca85c597c63f9d36bf4225405cbaaa7e0a38caa4",
+          "before": "5526b7a765dcdf564382f6c61d6e5ad775a72bc0a4c0361d2f847e5b7cc7cf23"
         },
-        "_validate_attached_strategic_reserves_admission": {
-          "after": "a74240492142bde403ee9397a1c3e02de2a3e84726a1d3a66b4cd0a52ba74cfa",
-          "before": "0517c61fe9abfb282347682c5d97f929a9c83a65d59387c32900eb9ad7637980"
-        },
-        "_validate_hack_and_slash_admission": {
-          "after": "69806cec77d45157896ae457c4f0631398f906eb28878babc704294ceb357314",
+        "_validate_apoplectic_frenzy_admission": {
+          "after": "fdbcd7751332da99274a4f3729af96ac95b3c6eca484cb9fe16a64b0c84eb19a",
           "before": null
         },
-        "hack_and_slash_admission": {
-          "after": "9e91df16b9dfa153ef33bcf5921fe706dbaa0713298867f02255c15ad1c23bbd",
+        "_validate_hack_and_slash_admission": {
+          "after": "b5bbdba30f2ca6a996ee0091466c4c9794f341c3e6b4bad352394d34345e9206",
+          "before": "69806cec77d45157896ae457c4f0631398f906eb28878babc704294ceb357314"
+        },
+        "apoplectic_frenzy_admission": {
+          "after": "5cd384c8deff8ffe765f02f5ba4a3008cc08f5cd1b139f50453d778309f14ae3",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d",
-      "before_sha256": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64",
+      "after_sha256": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9",
+      "before_sha256": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d",
       "owners": {
         "@document": {
-          "after": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d",
-          "before": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64"
+          "after": "2756057b3565ccf82e33eb678597aa6804e9e91431c2d41d04f0e20d19eeb8f9",
+          "before": "e9e7c607ab4e7d7f5b7993b6975241ea029573b9142402a46bee0f0627fa6e7d"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
-      "after_sha256": "016576ec2f1fb3da54bcb04dcbaaaed719a53d1730ed6499dbc884f15a4364f7",
-      "before_sha256": "11b5ee976473a0ffdaf7b6bbc94f5ca164c97dfd16dd2c0883e3a5cea0a238c5",
+      "after_sha256": "43f98e57f6c0980ebb4c0674ce90d74af3c8eae1811b26ac0fb350932190ace4",
+      "before_sha256": "016576ec2f1fb3da54bcb04dcbaaaed719a53d1730ed6499dbc884f15a4364f7",
       "owners": {
         "@module": {
-          "after": "b65bd83b27ea142fad250dda1946bda45749225b082a298164dd1b4e69c1435a",
-          "before": "c4c5b46702e907ec43379ea266137bae29cff5fca87759b0ea40c8426e517d0a"
+          "after": "eb9d327908a9033a75344e4cc58d75249e82ee935c39078e31834d0269314b87",
+          "before": "b65bd83b27ea142fad250dda1946bda45749225b082a298164dd1b4e69c1435a"
         },
         "runtime_contribution": {
-          "after": "b7220cd5dd9dce1eab7b55cbc49fd429a57f64f266b99903f456c6a4bf797966",
-          "before": "885531fe4a96414f4cc9b259c98fa5654584007de9a7e87b37f233debfa59a77"
+          "after": "fc36f585afd69ef581bba8a80b727936c05fbf8ec4187f5c72f3ae5ba7a75164",
+          "before": "b7220cd5dd9dce1eab7b55cbc49fd429a57f64f266b99903f456c6a4bf797966"
         }
       }
     },
-    "src/warhammer40k_core/engine/phases/fight.py": {
-      "after_sha256": "e9517722ad964e6d1d8b413703fc96b8b200606a44994c404e9083a23d97eaa8",
-      "before_sha256": "1aab12bb23ce32226bcf102e6fcde03b40227379878fb0af22b6b31192d6833f",
+    "src/warhammer40k_core/engine/phases/movement_start_candidates.py": {
+      "after_sha256": "7d634cc6e755278748e696e840981d6acccdc141673f099ac4f2aa8b5f6393ac",
+      "before_sha256": "42a16c5d4926785e6b9d36ce3677d6f593de9a6c151ccb41f5aaeb80c625c22c",
       "owners": {
         "@module": {
-          "after": "0e6a69180ebcabcc5b064213921728f1aaae38efa22832dfbc5d8fbaf1e099ab",
-          "before": "10cb79bbd3125e3190883c032c102cd189bfba368cdceeaa27e0fdc9c8b9d3f8"
+          "after": "f4c4149659e529364021ef4f589b2ffb5623d82b8d47789c33a88e69f3679e2e",
+          "before": "b4fac80d75a308b3550380a4f060fb5e73603f32ededab50e338bcaaddf75370"
         },
-        "_active_fight_phase_stratagem_timing_window_id": {
-          "after": "234ccbff2ff5bf7aad308069f53a45f1581b69596a1e0ce88e2604ef25bfe454",
-          "before": "e5ca7c60fc7c1b4ae5df0f58544f62ea0c8e0ae6ff525e5489c6a49f3cb1a148"
-        },
-        "_request_active_fight_phase_stratagem_if_available": {
-          "after": "01804b046a084876618fe5da3c3a7f36c692f13acc6b61d481dee1941aed98af",
-          "before": "bb2bcabaafabab7bb4a7c0d744bceb93b6e7ad48c76279d914842cabdb145c2b"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/sequencing.py": {
-      "after_sha256": "bcc92eb2d1e213e7adef1b9bf1f7a5db9e9aef8da92547bb7167cd87b86bd6f5",
-      "before_sha256": "59e4312fa33a963390a3287dabc06a63afc579418fa0677917f49fa6637374bc",
-      "owners": {
-        "sequencing_player_priority": {
-          "after": "2047f5f3936abd80ae693935c7b6c08761cb71d5298cd6bc76894a99da25692a",
+        "_advance_stratagem_candidates": {
+          "after": "6fdf74f2dd1975470b8d0b6a1428e571b771b980ece5cd82c7c9d707a8ddff30",
           "before": null
         },
-        "sequencing_tier": {
-          "after": "49eb9b16d5b7aba74d0fbbf70cc4c1ed4559876567e7588e10fde1d857443d5c",
-          "before": "2fe43eca7a836556ea01df62028fed28caaeb223f35a5dd54d81f583e9af7132"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
-      "after_sha256": "e5d73dd9073c0533829a1435a0da184fb9397a21de9a4917d20359b5b6ebb25e",
-      "before_sha256": "7715b939ee2245ecc51f5020cedcb61f19edaeb8d7b1eae3e3172f9914273e71",
-      "owners": {
-        "@module": {
-          "after": "d9e41b936024e40a5b9cb85c93ee44da60b54bd76c6402f497e6810867e9f6f4",
-          "before": "2355969f30c0cc547a6cc168b92ee6b5ac3e18f6867ae2ab2646b6a2a3fd6671"
-        },
-        "_generic_rule_ir_stratagem_unavailable_reason": {
-          "after": "b641a84d70cbfaa75017480a42ab61163663bd1ef5d02a66af31cb90999cbd4f",
-          "before": "b4febf6e09ef7587c517766c230c1e2bb0f977a833027196811b3e8b0af2311f"
+        "movement_start_candidates": {
+          "after": "8efc77ea4fe789af3480a4d292a72e04e69c952cd69ff8c5f5299edf599a4f17",
+          "before": "5913416f8265a55ed1055e1d87221a60bf49480d9f3ddf3ab7fb25e291613beb"
         }
       }
     },
     "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "after_sha256": "914fd3214c28aa0f3c4173c6b75ede7c6489c3f4061cef7252d92dac4c6c0f2d",
-      "before_sha256": "91118207ef11ea364dcc5c38e72990103d91a3661c5c9a3224a1d3530fe409b3",
+      "after_sha256": "9bd97d92646ecc8e5fa78eac8bafd417b2e0d0d52c618ad72a83962d1fe2f1d9",
+      "before_sha256": "914fd3214c28aa0f3c4173c6b75ede7c6489c3f4061cef7252d92dac4c6c0f2d",
       "owners": {
         "@module": {
-          "after": "989c196919c554c2fa7a5d2715b2390f38051dc311bde8821cea6c7c4059df44",
-          "before": "2aa403a1270b259199a8b8bf520e5b5130f9d04c00455226643de14353c6331d"
+          "after": "f331a0f81ff17a6d498b72ef83965d3f924da4006fb70f971ba33343c75f9ce0",
+          "before": "989c196919c554c2fa7a5d2715b2390f38051dc311bde8821cea6c7c4059df44"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/timing_windows.py": {
+      "after_sha256": "e913436df302a6c60c61b94065280f76a51267cbc241654e327e7744d4ff5061",
+      "before_sha256": "80039fe5091a0f518e3cecf1ed6587e3438e9a449b28826b967a7f05fbaaf524",
+      "owners": {
+        "TimingTriggerKind": {
+          "after": "2598c919631e829d7ed5ad279e91a008c726d47a5e3f6cbb1b049b8a0ea84566",
+          "before": "6c42c255de7160e7c2e4ca390b8a3a379c5f15b7fb3c802f23ee0127759af656"
         }
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "after_sha256": "3017ac085c54653ab10921bf1f6d8fb4aafbc5e5a04f9224aaaafffa5469a310",
-      "before_sha256": "a40a5c7910b167d4e134eed67a164ee2b7f1c22097bc39025f990c34cfc8f3be",
+      "after_sha256": "a5c4a2e9e8ad972d2decf7a43f3473c05ff04374917aca82358c556f8a9cf664",
+      "before_sha256": "3017ac085c54653ab10921bf1f6d8fb4aafbc5e5a04f9224aaaafffa5469a310",
       "owners": {
         "@module": {
-          "after": "fdbac5c4ac303dd9073b7b83f9f739181c20c79fc2846f700f19dbe9bd18eb6e",
-          "before": "50179a062b160eef571297d53c926e86f03165b73e6b9a5ccbcfba21ae401156"
+          "after": "fa51053f97fc67863afe3c048ec52e54e6c0676ce49f6df9afdc52b37c0d60f0",
+          "before": "fdbac5c4ac303dd9073b7b83f9f739181c20c79fc2846f700f19dbe9bd18eb6e"
         },
-        "hack_and_slash_rule_ir": {
-          "after": "5793daf834b17cc4f22922cbb43b307d0136ef3ae83f508c80d4e89daabd69ed",
+        "apoplectic_frenzy_rule_ir": {
+          "after": "7549662b0e959ff2a1dd76387064857f0746cf081fe73bd463f29c8d9cc2134d",
           "before": null
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "8f22b41a54992bfa82b665d18938d05b6b2b3898c46b63d57c345d1becea3aa4",
-      "before_sha256": "aebc22760e8cf8afb3430d75ce8135d320bfc745f0c06a4f8dc8e06db101c993",
+      "after_sha256": "6a1ac2d6290577788d80a4fdecd57a1afa09151b198a37521e3f58e45d79f7b8",
+      "before_sha256": "8f22b41a54992bfa82b665d18938d05b6b2b3898c46b63d57c345d1becea3aa4",
       "owners": {
         "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "after": "6747e13539de861cd250321b0fd12d3203704885c66ff1c71ba370dfefc96972",
-          "before": "26011d1b16ac04ecb491efbc520f6f4bdb0f5e725ad53d80e1c3ef882e77ef0a"
+          "after": "5984b63ed3bda952988a02bc44a28cf443a9cf00a8b361a3d12518158d08a40a",
+          "before": "6747e13539de861cd250321b0fd12d3203704885c66ff1c71ba370dfefc96972"
         }
       }
     },
     "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "4936370855d73d9b397ddbb79c103e3a34ca971e6b7980548022ec162c6a5628",
-      "before_sha256": "02cd03a9b35d874985b476c7cfaee82346a2ac2f4a1d770c1109f3e46d76e8b7",
+      "after_sha256": "d4320efada599f35d7a7d63ff5b72b608519ea4496257523a97125e6b99af747",
+      "before_sha256": "4936370855d73d9b397ddbb79c103e3a34ca971e6b7980548022ec162c6a5628",
       "owners": {
         "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "d1ff18d472c69d9810185ca5717b76ddd997a1d0422372a364efe8b0a89e607a",
-          "before": "9fd375213b2792310bfd6a2e40463176f0e933f60c59d13f1d25994b3c1a8184"
+          "after": "b09cec572ee548cdd270f77876b5d5e9cd1ca174aa1b8ca4391914900954ba0d",
+          "before": "d1ff18d472c69d9810185ca5717b76ddd997a1d0422372a364efe8b0a89e607a"
         }
       }
     },
     "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "3ea9d1de9154fb50e7877eaaad93c7eaea82e836dee619010364d2adc0a1149f",
-      "before_sha256": "90ddcf934a7b2dd62ce80922f293433b22b52a12b3285d0d473b3ddcc6753eaf",
+      "after_sha256": "bb51186b820f388f6c7c5ee2537199961a411426cfe131be30c098ef3d94f049",
+      "before_sha256": "3ea9d1de9154fb50e7877eaaad93c7eaea82e836dee619010364d2adc0a1149f",
       "owners": {
         "before_pr2_comparison_provenance": {
-          "after": "a62696317dbf5658b1d632f4ba265eb6875bfb2f14361cc8ec4bf697fcfa0a12",
-          "before": "2981391910abecf65d68a255ada41bb6865f6c4bfd9595847b139f0245e8bace"
+          "after": "20e6bc0954a0a2751d9d6a6e8903f4771a0dec902bc39ed7797c404b75919370",
+          "before": "a62696317dbf5658b1d632f4ba265eb6875bfb2f14361cc8ec4bf697fcfa0a12"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_apoplectic_frenzy.py": {
+      "after_sha256": "e0ca4f7a3d675cd96bcf08482bbbd2359e44e19f9aff6d7fdf0aed24e4a529a8",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "b07f2a65fbc4df53d921fd80bb58d2c852f453b6491bb283b2056671a4f8f55b",
+          "before": null
+        },
+        "_action": {
+          "after": "aebcb08a0a13508fa481ae5be4656b692b4dce1a4560c60b2d5242925286c1c7",
+          "before": null
+        },
+        "_battle": {
+          "after": "74f178258a27cea9167f65bf2dc7e32a535448d93e1bc95b31f64f28203f25dd",
+          "before": null
+        },
+        "_choose": {
+          "after": "42e22b74480c209b055ba683978043629794e6d8cec22a4248e2169731c56eb2",
+          "before": null
+        },
+        "_finish_movement": {
+          "after": "0abad07ac80aa688ff4c9066bec19ae161542ae7774f6c79eba93466a20e3c87",
+          "before": null
+        },
+        "_move": {
+          "after": "46f695f56bdce245ba188d71f9affee9ed7441815570358f07b5bbec55c90882",
+          "before": null
+        },
+        "_options": {
+          "after": "0d9d12809c8aab5132881ceaae2cd8d36ee484e243fb04e1ddbad5a71acd284a",
+          "before": null
+        },
+        "test_frenzy_grants_attached_unit_a_legal_charge_until_turn_end": {
+          "after": "335c15b9cd2707a2a1f68d03c9916a448a48e8926305abba8a7c8208decf199f",
+          "before": null
+        },
+        "test_frenzy_offers_before_roll_and_decline_preserves_cp": {
+          "after": "3ffedc7de0a7cd956119b89cc9bdbcf8d3ac2dbfee37de0d7e4ca97e4e653fc8",
+          "before": null
+        },
+        "test_frenzy_requires_cp_and_own_movement": {
+          "after": "bf94cd2e5a6f2ad1deb73a0c17e24f94851ce5455053dedd92b972e47cebe3e2",
+          "before": null
+        },
+        "test_frenzy_source_target_is_the_friendly_khorne_berzerkers_unit": {
+          "after": "34088812dbc86329dd791263894a1ad65583ee865a2f0c9546258d8db9d26672",
+          "before": null
+        },
+        "v995": {
+          "after": "600505fa908f6d113164a203e83eba875abbae5f6dee8e83b6116fc1206fedda",
+          "before": null
         }
       }
     },
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "48e2ab91584c1676d6bbf8b8c02d4ae724a9a1ff9f88d7d33c35024c29684591",
-      "before_sha256": "1861a76d36eac898ee84b837f4ab102ee0530630e3afe13b0c7b116467e82ff6",
+      "after_sha256": "3da8b152caa47c09579fb8558118a61614dd30ab97954f2e27248eeaa7aee6c4",
+      "before_sha256": "48e2ab91584c1676d6bbf8b8c02d4ae724a9a1ff9f88d7d33c35024c29684591",
       "owners": {
-        "@module": {
-          "after": "8dcfc76928fb0197335a494f668acad429ca8e3ca885b49717e59ab2f0d9de5e",
-          "before": "fa4464b9d3151d7e4adda7e42098a3e443491b0fd810bbb4e882eee436955bc0"
-        },
-        "_complete_hack_and_slash_charge": {
-          "after": "876fa18b90f5db75d62de6c5168b44621674f6788e94e8b44c6c073b9cd44338",
-          "before": null
-        },
-        "_hack_and_slash_options": {
-          "after": "2ebb464e5deccbc07365ad2043f15a96dd36ec73d33e76c9e27b95720a2707ba",
-          "before": null
-        },
-        "_hack_and_slash_session": {
-          "after": "d842f1f9fb9382dae756d4d4d96dcab626a44db9620c8360785db582e5976b5e",
-          "before": null
-        },
         "test_development_stratagems_offer_one_current_attached_fight_target": {
-          "after": "fae9529125f7f9480e522a465382e401a3086e9823c66954c38890dac04d1b20",
-          "before": "b4c14a4e538b0c9c2d0a69899c38a8f9fcc423c0014d5be9a32a7a56803aa252"
-        },
-        "test_hack_and_slash_later_fight_window_changes_armour_saves_and_expires": {
-          "after": "881c4a41d3674f583226b66cab10c9a916464145821cee2fdcda065dd4274907",
-          "before": null
-        },
-        "test_hack_and_slash_offers_both_players_before_first_fight_selection": {
-          "after": "93fc9b437d3cbeaa163fe2d9ed2b5e79b2dd01f7672d13c7218618d46d49601a",
-          "before": null
-        },
-        "test_hack_and_slash_reopens_after_an_eligible_fight_pass": {
-          "after": "ad423dda184654bd5ffe6346cbf3b4efae7db556816d2a339ce680fca1e96a80",
-          "before": null
+          "after": "107a92e5a254109f62e3d3d072b647ed303b2398c0db2ef25a6a0c81022d7e7e",
+          "before": "fae9529125f7f9480e522a465382e401a3086e9823c66954c38890dac04d1b20"
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "96d4854cc92c3b7278ef55f74d27ac0190b5b14dc9252a412d60e13b749806f7",
-      "before_sha256": "f7a229daac4867d884436a162e5668a986205e61193aaca3d51e70f3d2eb77a4",
+      "after_sha256": "a547f7ee8c9d924f73252a8ca9c919951af81edfe5399081eb0ef103bc8fa01e",
+      "before_sha256": "96d4854cc92c3b7278ef55f74d27ac0190b5b14dc9252a412d60e13b749806f7",
       "owners": {
         "_world_eaters_detachment_options": {
-          "after": "520f62fa87e4b6d28089592803f0f6a3fa1d422572d30d5ed3c6f954d1e07998",
-          "before": "f5b3b3866826674eb436eac8b98293975aadef879eaffc4ceded550c144a5f5e"
+          "after": "2a745f49fd32d0dfcdea582b23716901447b7963a851888ed2fcc329be241faa",
+          "before": "520f62fa87e4b6d28089592803f0f6a3fa1d422572d30d5ed3c6f954d1e07998"
         }
       }
     },
     "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "ffc16efb46e7cf71fe9a330d0ec74c017c1876fe48d448eec6f26eddbc230f00",
-      "before_sha256": "b35837050787dbdb588397e3a448366c97496a739eea9ad7192edd08edaba4b6",
+      "after_sha256": "6438c62ebe641797409e69c97960e1bb6d37dbca4cb24c80f4404bd34bca9475",
+      "before_sha256": "ffc16efb46e7cf71fe9a330d0ec74c017c1876fe48d448eec6f26eddbc230f00",
       "owners": {
         "build_catalog_package": {
-          "after": "17d90652cc432fabc071eea05ef3d0d8c8271ed1d9c88d69ee7e744a75560ba4",
-          "before": "2027dfdb33522e34e87ffffe0a6b1875923510d56c380f8eaaa1fd37653bf8c8"
+          "after": "ae01ad44aba3ff10612b58ba6151fdbdcab744cc3ab211a42705eff8440b24b5",
+          "before": "17d90652cc432fabc071eea05ef3d0d8c8271ed1d9c88d69ee7e744a75560ba4"
         }
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "fa30e2b445975f75b38e2d8445914f13f4229c5927b776bd9a538f9bf8fa5db7",
-      "before_sha256": "a480f554826e858d08540a047ab3d55945842eb930bd481e8728bc9fdae72fad",
+      "after_sha256": "1ec635528af2fc0c7ef7cd0b56beaef78ff952e919c518b9d47d8fb8dce828ff",
+      "before_sha256": "fa30e2b445975f75b38e2d8445914f13f4229c5927b776bd9a538f9bf8fa5db7",
       "owners": {
         "@module": {
-          "after": "82ecc1622a76f774ffb377570c6470c41e1f0250e540309119bcd1ff62095654",
-          "before": "0df3d056ebed57e8958009bbb07cc70a6ca07421e5153a2c86afafb11de7aedc"
+          "after": "5d3afbb0fa21163c16b8796f6f825785d6b643c2698b7d005d811dba97b5b3c2",
+          "before": "82ecc1622a76f774ffb377570c6470c41e1f0250e540309119bcd1ff62095654"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "d3080e69afc6777a73027eececab9937ee790fced6dde75d8567cc8ab6a5f5bb",
-      "before_sha256": "720251cc7b47809824d792e8e9f6cf7ec7c6ba0102281357aa4253d500468887",
+      "after_sha256": "166885807ade96e6d7aa5f081f34be40d58f0fb41ea59be7ade378f4d34d26c3",
+      "before_sha256": "d3080e69afc6777a73027eececab9937ee790fced6dde75d8567cc8ab6a5f5bb",
       "owners": {
         "@module": {
-          "after": "1c4f845737d4fd7b2aa1c8b29279f291b4d636977cae10c958cfa1a998d61e6d",
-          "before": "4287b292e3cf8202baf82401c6eef71a77f88839700318fde3e46654f4bc0555"
+          "after": "e208d4ba8e9e3d1876a2b683f2a7867cce1af0b7a3f59346b68d5e2880a9e828",
+          "before": "1c4f845737d4fd7b2aa1c8b29279f291b4d636977cae10c958cfa1a998d61e6d"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/hack-and-slash-external-contract-source-reuse.json",
-    "fight": "docs/performance/current/hack-and-slash-fight.json",
-    "objective_control": "docs/performance/current/hack-and-slash-objective-control.json",
-    "precision_grouping": "docs/performance/current/hack-and-slash-precision-grouping.json",
-    "reconstruction": "docs/performance/current/hack-and-slash-reconstruction.json",
-    "visibility": "docs/performance/current/hack-and-slash-visibility.json"
+    "external_contract_source_reuse": "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/apoplectic-frenzy-fight.json",
+    "objective_control": "docs/performance/current/apoplectic-frenzy-objective-control.json",
+    "reconstruction": "docs/performance/current/apoplectic-frenzy-reconstruction.json",
+    "visibility": "docs/performance/current/apoplectic-frenzy-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "c1aa1b94b3cbfea7c9a97647af9bd806931c8d3114ebb92be85524068ddc11bb",
+  "operation_map_sha256": "d3c054fc7b6315c2f1b68758bd5a4ed6f7652d4523af3f281a4046a8ec0c2cef",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -618,130 +615,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Recompute duration-based assignments from the authenticated covered behavioral profile.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The stock behavioral selectors, twelve-shard allocation, and covered runtime bounds continue to apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -750,10 +747,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -762,10 +759,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -774,10 +771,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -786,10 +783,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -798,10 +795,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -810,10 +807,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -822,10 +819,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -834,30 +831,30 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json": {
+    "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "hack-and-slash-source-and-qualification"
+        "apoplectic-frenzy-source-and-qualification"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "category": "rule_semantics",
       "operations": [
         "blood-offering-catalog-and-admission"
       ],
-      "rationale": "Regenerate the top-level ability support table from the current source-backed faction inventory.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "The World Eaters support roll-up includes the implemented Hack and Slash stratagem.",
-      "unchanged_work": "The generated Markdown describes existing catalog support and supplies no data to the engine or timed workloads."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -865,10 +862,10 @@
         "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "docs/factions/audit/berzerkers-v995.md": {
       "category": "rule_semantics",
@@ -876,20 +873,20 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "docs/factions/report_sources/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
@@ -897,68 +894,60 @@
         "hack-and-slash-source-and-qualification",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "docs/performance/current/hack-and-slash-external-contract-source-reuse.json": {
+    "docs/performance/current/apoplectic-frenzy-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "docs/performance/current/hack-and-slash-fight.json": {
+    "docs/performance/current/apoplectic-frenzy-fight.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "docs/performance/current/hack-and-slash-objective-control.json": {
+    "docs/performance/current/apoplectic-frenzy-objective-control.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "docs/performance/current/hack-and-slash-precision-grouping.json": {
+    "docs/performance/current/apoplectic-frenzy-reconstruction.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "docs/performance/current/hack-and-slash-reconstruction.json": {
+    "docs/performance/current/apoplectic-frenzy-visibility.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "docs/performance/current/hack-and-slash-visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record the existing matched workload measurements for the exact Hack and Slash source transition.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json": {
+    "docs/performance/policy-v3/apoplectic-frenzy-input-roles-v4.json": {
       "category": "rule_semantics",
       "operations": [
-        "hack-and-slash-source-and-qualification"
+        "apoplectic-frenzy-source-and-qualification"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -967,10 +956,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -982,10 +971,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -995,10 +984,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1011,10 +1000,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1023,10 +1012,10 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Regenerate contract examples and build identity from the current qualified source bytes.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing contract schema, command surface, and generated publication entry points still apply."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
       "category": "rule_semantics",
@@ -1034,52 +1023,20 @@
         "berzerkers-v995-detachment-stratagem-menu-source",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
-    "src/warhammer40k_core/engine/phases/fight.py": {
+    "src/warhammer40k_core/engine/phases/movement_start_candidates.py": {
       "category": "rule_semantics",
       "operations": [
-        "counteroffensive-fight-type",
-        "dark-pact-timing-scope-042",
-        "fight-rule-branch",
-        "order103-src-warhammer40k_core-engine-phases-fight"
+        "movement-rule-branch"
       ],
-      "rationale": "Resolve eligible pre-selection stratagem decisions in Core sequencing order, then apply the normal Fight alternation.",
-      "selected_families": [
-        "precision_grouping"
-      ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Existing opportunity authorization, Fight activation, attack resolution and replay machinery still run. The new pre-selection probe can query both players at a boundary."
-    },
-    "src/warhammer40k_core/engine/sequencing.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "hack-and-slash-fight-timing"
-      ],
-      "rationale": "Resolve eligible pre-selection stratagem decisions in Core sequencing order, then apply the normal Fight alternation.",
-      "selected_families": [
-        "fight"
-      ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Existing opportunity authorization, Fight activation, attack resolution and replay machinery still run. The new pre-selection probe can query both players at a boundary."
-    },
-    "src/warhammer40k_core/engine/stratagems_eligibility.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "gore-hungry-onslaught-source-backed-terrain",
-        "order135-visibility-hot-consumers",
-        "paid-fall-back-reaction-source",
-        "skulls-beget-blood-shooting-resolution"
-      ],
-      "rationale": "Evaluate the current charge and unselected conditions for the new source-backed generic stratagem.",
-      "selected_families": [
-        "visibility"
-      ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Ordinary target and timing validation still use the generic registry. The new predicate reads existing charge and fight-selection facts."
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "selected_families": [],
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
       "category": "rule_semantics",
@@ -1088,15 +1045,25 @@
         "order135-visibility-hot-consumers",
         "skulls-beget-blood-shooting-resolution"
       ],
-      "rationale": "Evaluate the current charge and unselected conditions for the new source-backed generic stratagem.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [
         "fight",
         "objective_control",
         "reconstruction",
         "visibility"
       ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Ordinary target and timing validation still use the generic registry. The new predicate reads existing charge and fight-selection facts."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+    },
+    "src/warhammer40k_core/engine/timing_windows.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order117-allocation-permission"
+      ],
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "selected_families": [],
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
       "category": "rule_semantics",
@@ -1106,10 +1073,10 @@
         "source-record",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
@@ -1117,10 +1084,10 @@
         "speedup-test-admission",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
@@ -1130,12 +1097,12 @@
         "helm-of-brazen-ire-activation-and-evidence",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
@@ -1145,33 +1112,42 @@
         "private-rng-owner-fac356e49e4b8510",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
+    },
+    "tests/factions/world_eaters/unit/test_apoplectic_frenzy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "apoplectic-frenzy-source-and-qualification"
+      ],
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
+      "selected_families": [],
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
         "blood-offering-catalog-and-admission",
-        "hack-and-slash-source-and-qualification",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Authenticate and exercise the exact new runtime and roster regression while preserving predecessor evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-support-report"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tools/generate_berzerkers_development_catalog.py": {
       "category": "rule_semantics",
@@ -1179,12 +1155,12 @@
         "berzerkers-v995-faction-catalog-generator",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
@@ -1194,12 +1170,12 @@
         "supported-vyper-exact-base-performance-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
@@ -1209,13 +1185,13 @@
         "registered-source-provenance-projection",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the Hack and Slash rules, source-backed roster support and native qualifying evidence.",
+      "rationale": "Record the reviewed Apoplectic Frenzy implementation, exact source provenance, and its native qualification evidence.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
-      "unchanged_work": "The existing runtime and its stock source qualification continue to use the current public decisions, fixtures and persistence."
+      "source_obligation": "The v995 card grants the friendly Khorne Berzerkers rules unit selected to Advance permission to declare a Charge through turn end.",
+      "unchanged_work": "The native Move and Charge owners still use the existing selection, Stratagem eligibility, path validation, effect expiry and replay."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:605d7715e1a27b7dd1ee78f6daad57062835ba38c1e0b78a83631c71dc8b284d"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f338fbb1c6040bc0d62287829b60a1f0701b855d7b2b47c1e6df8ccd57b00a09"
 }

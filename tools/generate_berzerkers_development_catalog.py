@@ -221,6 +221,7 @@ def build_catalog_package(
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
     adopted_stratagem_ids = {
         pack.BERZERKER_WARBAND_ID: (
+            pack.APOPLECTIC_FRENZY_STRATAGEM_ID,
             pack.BERZERKERS_WRATH_STRATAGEM_ID,
             pack.BLOOD_OFFERING_STRATAGEM_ID,
             pack.FRENZIED_RESILIENCE_STRATAGEM_ID,
@@ -259,6 +260,13 @@ def build_catalog_package(
     if pack.BERZERKER_WARBAND_ID in detachment_ids:
         # The Warband timings use the owner-identified v995 cards.
         stratagems += (
+            StratagemDefinition(
+                stratagem_id=pack.APOPLECTIC_FRENZY_STRATAGEM_ID,
+                name="Apoplectic Frenzy",
+                source_id=pack.APOPLECTIC_FRENZY_SOURCE_ID,
+                command_point_cost=pack.APOPLECTIC_FRENZY_CP,
+                timing_tags=("movement",),
+            ),
             StratagemDefinition(
                 stratagem_id=pack.BERZERKERS_WRATH_STRATAGEM_ID,
                 name="Berzerker's Wrath",

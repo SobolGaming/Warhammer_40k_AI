@@ -74,6 +74,11 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+APOPLECTIC_FRENZY_BASE = "972b0903bc6d803b63a898b81e2f1ae9d22c92e2"
+APOPLECTIC_FRENZY_RECEIPT = "data/source_audits/ci64_provenance_v1/apoplectic-frenzy-v1.json"
+APOPLECTIC_FRENZY_SHA256 = "34e7e73a6769c3d96a298388db62bac4c00881a9121a9337ee0260ac0fd00b6a"
+APOPLECTIC_FRENZY_OWNER = "tests/factions/world_eaters/unit/test_apoplectic_frenzy.py"
+
 HACK_AND_SLASH_BASE = "0bf0fe88b14eb3fecc9168926977b4c8ddea81c7"
 HACK_AND_SLASH_RECEIPT = "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json"
 HACK_AND_SLASH_SHA256 = "36b2700f9e95b02d0b9d59e3ee9fda957e634593bed5f664d605fb5253331c60"
@@ -212,6 +217,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def apoplectic_frenzy_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_apoplectic_frenzy_admission)
+
+
+def _validate_apoplectic_frenzy_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=APOPLECTIC_FRENZY_RECEIPT,
+        receipt_digest=APOPLECTIC_FRENZY_SHA256,
+        name="Apoplectic Frenzy",
+        schema="finite-apoplectic-frenzy-v1",
+        base=APOPLECTIC_FRENZY_BASE,
+        owner=APOPLECTIC_FRENZY_OWNER,
+    )
+
+
 def hack_and_slash_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -219,6 +242,7 @@ def hack_and_slash_admission(root: Path) -> FightStartAdmission | None:
 
 
 def _validate_hack_and_slash_admission(root: Path) -> FightStartAdmission | None:
+    frenzy = apoplectic_frenzy_admission(root)
     return _load_admission(
         root,
         receipt_name=HACK_AND_SLASH_RECEIPT,
@@ -227,6 +251,8 @@ def _validate_hack_and_slash_admission(root: Path) -> FightStartAdmission | None
         schema="finite-hack-and-slash-v1",
         base=HACK_AND_SLASH_BASE,
         owner=CRAVEN_OWNER,
+        successor=frenzy,
+        test_successor=frenzy,
     )
 
 
@@ -647,10 +673,12 @@ def _load_admission(
         HELM_OF_BRAZEN_IRE_BASE,
         FAVOURED_OF_KHORNE_BASE,
         HACK_AND_SLASH_BASE,
+        APOPLECTIC_FRENZY_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
     has_roster_test_preimage = base in {
+        APOPLECTIC_FRENZY_BASE,
         HACK_AND_SLASH_BASE,
         ATTACHED_STRATEGIC_RESERVES_BASE,
         SCORN_BASE,
