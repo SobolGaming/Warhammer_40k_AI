@@ -37,8 +37,10 @@ _SCALED_NAMED_ADDITIVE_RE = re.compile(
 )
 _SCALED_SINGLE_REPLACEMENT_RE = re.compile(
     r"^For every (?P<models_per_increment>\d+) models in this unit, "
-    r"(?P<max_per_increment>\d+) (?P<model>.+?)'s (?P<replaced>.+?) "
-    r"can be replaced with (?P<replacement_count>\d+) (?P<replacement>.+?)\.$",
+    r"(?:(?P<exact>\d+) (?P<model>.+?)'s |"
+    r"up to (?P<up_to>\d+) models can each have their )"
+    r"(?P<replaced>.+?) (?(exact)can be )replaced with "
+    r"(?P<replacement_count>\d+) (?P<replacement>.+?)\.$",
     re.IGNORECASE,
 )
 
@@ -193,7 +195,7 @@ def _append_scaled_single_replacement(
         error_type=error_type,
     )
     max_per_increment = _positive_count(
-        match.group("max_per_increment"),
+        match.group("exact") or match.group("up_to"),
         field_name="Scaled replacement maximum per increment",
         error_type=error_type,
     )
@@ -202,8 +204,15 @@ def _append_scaled_single_replacement(
         field_name="Scaled replacement wargear count",
         error_type=error_type,
     )
-    replaced_id = _required_wargear_id(
-        wargear_ids_by_name, match.group("replaced"), error_type=error_type
+    replaced = match.group("replaced")
+    replaced_key = _name_key(replaced)
+    names: tuple[str, ...] = (replaced,)
+    if replaced_key not in wargear_ids_by_name and not (
+        replaced_key.endswith("s") and replaced_key[:-1] in wargear_ids_by_name
+    ):
+        names = tuple(re.split(r"\s+and\s+", replaced, flags=re.IGNORECASE))
+    replaced_ids = tuple(
+        _required_wargear_id(wargear_ids_by_name, name, error_type=error_type) for name in names
     )
     replacement_id = _required_wargear_id(
         wargear_ids_by_name, match.group("replacement"), error_type=error_type
@@ -212,30 +221,51 @@ def _append_scaled_single_replacement(
     max_selections = (maximum_unit_models // models_per_increment) * max_per_increment
     if max_selections < 1:
         raise error_type("Scaled replacement is unavailable at maximum unit size.")
-    bridged_rows["Datasheets_options"].append(
-        {
+    model = match.group("model")
+    unscoped = model is None or _UNSCOPED_MODEL_RE.fullmatch(model) is not None
+    profile_ids = (
+        tuple(sorted(set(model_profile_by_name.values())))
+        if unscoped
+        else (_required_model_profile_id(model_profile_by_name, model, error_type=error_type),)
+    )
+    if not profile_ids:
+        raise error_type("Scaled replacement requires model profiles.")
+    item_key = _name_key(match.group("replacement"))
+    for index, profile_id in enumerate(profile_ids, start=1):
+        line = f"{source_line}.{index}" if len(profile_ids) > 1 else source_line
+        suffix = f"-{_name_key(profile_id.rsplit(':', 1)[-1])}" if len(profile_ids) > 1 else ""
+        common = {
             **_option_common(
                 row=row,
                 datasheet_id=datasheet_id,
-                option_id=(
-                    f"{datasheet_id}:{_name_key(match.group('replaced'))}-"
-                    f"{_name_key(match.group('replacement'))}:option-{source_line}"
-                ),
-                model_profile_id=_required_model_profile_id(
-                    model_profile_by_name, match.group("model"), error_type=error_type
-                ),
+                option_id=f"{datasheet_id}:{replaced_key}-{item_key}{suffix}:option-{source_line}",
+                model_profile_id=profile_id,
                 allowed_wargear_ids=(replacement_id,),
                 max_selections=max_selections,
             ),
-            "line": source_line,
             "selection_group_id": f"{datasheet_id}:scaled-replacement-option-{source_line}",
             "selection_models_per_increment": str(models_per_increment),
             "selection_group_max_per_increment": str(max_per_increment),
             "selection_option_max_per_increment": str(max_per_increment),
-            "effect_kind": WargearOptionEffectKind.REPLACE_WARGEAR.value,
             "effect_wargear_id": replacement_id,
-            "effect_replaced_wargear_id": replaced_id,
             "effect_model_count": "1",
-            "effect_wargear_count": str(replacement_count),
         }
-    )
+        bridged_rows["Datasheets_options"].append(
+            {
+                **common,
+                "line": line,
+                "effect_kind": WargearOptionEffectKind.REPLACE_WARGEAR.value,
+                "effect_replaced_wargear_id": replaced_ids[0],
+                "effect_wargear_count": str(replacement_count),
+            }
+        )
+        bridged_rows["Datasheets_options"].extend(
+            {
+                **common,
+                "line": f"{line}.{effect_index}",
+                "effect_kind": WargearOptionEffectKind.REMOVE_WARGEAR_IF_SELECTED.value,
+                "effect_replaced_wargear_id": replaced_id,
+                "effect_wargear_count": "0",
+            }
+            for effect_index, replaced_id in enumerate(replaced_ids[1:], start=2)
+        )

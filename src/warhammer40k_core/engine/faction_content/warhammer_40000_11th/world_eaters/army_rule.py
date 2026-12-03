@@ -28,7 +28,11 @@ from warhammer40k_core.engine.damage_allocation import (
 )
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.destruction_provenance import ModelDestructionAttribution
-from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    EffectExpirationKind,
+    PersistingEffect,
+)
 from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
 from warhammer40k_core.engine.event_log import EventLog, JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
@@ -97,6 +101,7 @@ UNBRIDLED_BLOODLUST_RULE_UPDATE_SOURCE = (
 )
 BLESSINGS_DICE_COUNT = 8
 ADDITIONAL_BLESSINGS_ROLLED_EVENT = "world_eaters_additional_blessings_rolled"
+PHASE_BLESSING_SELECTED_EVENT = "world_eaters_phase_blessing_selected"
 MAX_BLESSINGS_PER_ROLL = 2
 TOTAL_CARNAGE_TRIGGER_THRESHOLD = 4
 UNBRIDLED_BLOODLUST_CHARGE_MODIFIER_ID = f"{HOOK_ID}:unbridled_bloodlust:charge_roll"
@@ -355,6 +360,7 @@ def record_additional_blessing(
     roll_id: str,
     result_id: str,
     selection: JsonValue,
+    phase_target_unit_ids: tuple[str, ...] | None = None,
 ) -> PersistingEffect:
     army = _world_eaters_army_for_player(state, player_id=player_id)
     if army is None or state.current_battle_phase is not BattlePhase.FIGHT:
@@ -368,14 +374,27 @@ def record_additional_blessing(
         state, player_id=player_id
     ):
         raise GameLifecycleError("Additional Blessings require one new Blessing.")
+    if phase_target_unit_ids is None:
+        targets = round_selection_unit_ids(state, army=army)
+        expiration = EffectExpiration.end_battle_round(battle_round=state.battle_round)
+    else:
+        active_player_id = state.active_player_id
+        if active_player_id is None or not phase_target_unit_ids:
+            raise GameLifecycleError("Phase Blessings require recipients and a Fight turn.")
+        targets = phase_target_unit_ids
+        expiration = EffectExpiration.end_phase(
+            battle_round=state.battle_round,
+            phase=BattlePhaseKind.FIGHT,
+            player_id=active_player_id,
+        )
     effect = PersistingEffect(
         effect_id=effect_id,
         source_rule_id=SOURCE_RULE_ID,
         owner_player_id=player_id,
-        target_unit_instance_ids=round_selection_unit_ids(state, army=army),
+        target_unit_instance_ids=targets,
         started_battle_round=state.battle_round,
         started_phase=BattlePhaseKind.FIGHT,
-        expiration=EffectExpiration.end_battle_round(battle_round=state.battle_round),
+        expiration=expiration,
         effect_payload={
             **payload,
             "activation_source_id": source_id,
@@ -421,6 +440,11 @@ def _record_blessing_consumers(
             state=state,
             army=army,
             selected_for_army=BlessingOfKhorne.TOTAL_CARNAGE in blessings,
+            phase_target_unit_ids=(
+                effect.target_unit_instance_ids
+                if effect.expiration.expiration_kind is EffectExpirationKind.END_PHASE
+                else None
+            ),
         )
 
 
@@ -491,14 +515,42 @@ def active_blessings_for_player(
 ) -> tuple[BlessingOfKhorne, ...]:
     _validate_game_state(state)
     requested_player_id = _validate_identifier("player_id", player_id)
-    matching = _active_blessings_effects_for_player(state, player_id=requested_player_id)
+    return _blessings_from_effects(
+        tuple(
+            effect
+            for effect in _active_blessings_effects_for_player(state, player_id=requested_player_id)
+            if effect.expiration.expiration_kind is EffectExpirationKind.END_BATTLE_ROUND
+        )
+    )
+
+
+def _blessings_from_effects(effects: tuple[PersistingEffect, ...]) -> tuple[BlessingOfKhorne, ...]:
     return tuple(
         dict.fromkeys(
             _blessing_from_token(token)
-            for effect in matching
+            for effect in effects
             for token in _payload_string_list(
                 _payload_object(effect.effect_payload), key="selected_blessing_ids"
             )
+        )
+    )
+
+
+def activated_blessings_this_round(
+    state: GameState, *, event_log: EventLog, player_id: str
+) -> tuple[BlessingOfKhorne, ...]:
+    """Include phase activations that have expired during the current round."""
+    expired_or_active = (
+        _blessing_from_token(token)
+        for event in event_log.records
+        if event.event_type == PHASE_BLESSING_SELECTED_EVENT
+        and (data := _payload_object(event.payload)).get("player_id") == player_id
+        and data.get("battle_round") == state.battle_round
+        for token in _payload_string_list(data, key="selected_blessing_ids")
+    )
+    return tuple(
+        dict.fromkeys(
+            (*active_blessings_for_player(state, player_id=player_id), *expired_or_active)
         )
     )
 
@@ -668,7 +720,25 @@ def active_blessings_for_unit(
         armies=tuple(state.army_definitions), effects=overlays, rules_unit=unit
     ):
         return tuple(BlessingOfKhorne)
-    return active_blessings_for_player(state, player_id=unit.owner_player_id)
+    matching = _active_blessings_effects_for_player(state, player_id=unit.owner_player_id)
+    round_effects = tuple(
+        effect
+        for effect in matching
+        if effect.expiration.expiration_kind is EffectExpirationKind.END_BATTLE_ROUND
+    )
+    phase_effects = tuple(
+        effect
+        for effect in matching
+        if effect.expiration.expiration_kind is EffectExpirationKind.END_PHASE
+    )
+    applications = (
+        rules_unit_effect_applications_from_inventory(
+            armies=tuple(state.army_definitions), effects=phase_effects, rules_unit=unit
+        )
+        if phase_effects
+        else ()
+    )
+    return _blessings_from_effects((*round_effects, *(item.effect for item in applications)))
 
 
 def _archslaughterer_grants(state: GameState, *, player_id: str) -> tuple[PersistingEffect, ...]:
@@ -745,7 +815,11 @@ def bloodshed_points_available(
 
 
 def _record_total_carnage_sources(
-    *, state: GameState, army: ArmyDefinition, selected_for_army: bool
+    *,
+    state: GameState,
+    army: ArmyDefinition,
+    selected_for_army: bool,
+    phase_target_unit_ids: tuple[str, ...] | None = None,
 ) -> None:
     bearers = assigned_enhancement_bearer_model_ids(
         army, enhancement_id=enhancement_source.ARCHSLAUGHTERER_ID
@@ -755,7 +829,9 @@ def _record_total_carnage_sources(
         return
     eligible_ids = set(eligible_blessings_unit_ids_for_army(army))
     for unit in rules_unit_views_from_armies(armies=(army,)):
-        if unit.unit_instance_id not in eligible_ids:
+        if unit.unit_instance_id not in eligible_ids or (
+            phase_target_unit_ids is not None and unit.unit_instance_id not in phase_target_unit_ids
+        ):
             continue
         # A bodyguard can return after this round's Blessings have been selected.
         models = unit.own_models

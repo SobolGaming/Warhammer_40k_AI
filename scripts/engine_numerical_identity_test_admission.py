@@ -627,6 +627,7 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
     from scripts.horrifying_beauty_test_admission import (
         apoplectic_frenzy_admission,
         attached_strategic_reserves_admission,
+        avalanche_admission,
         battle_lust_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
@@ -648,6 +649,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    avalanche = avalanche_admission(root)
+    if avalanche is not None and avalanche.sources.get(name) == digest:
+        return
     skulls = skulls_admission(root)
     if skulls is not None and skulls.sources.get(name) == digest:
         return

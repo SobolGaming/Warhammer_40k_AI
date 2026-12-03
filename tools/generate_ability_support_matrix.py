@@ -3253,10 +3253,12 @@ def _world_eaters_support_markdown(
         ),
         "butchers-of-khorne": (
             ("Adamantine Avalanche",),
-            "Missing",
-            "None recorded.",
-            "Source review only.",
-            "Bind the Fight-start Terminator Blessing roll and phase-limited grant.",
+            "Supported",
+            "A separate Fight-start Blessings pool grants one Blessing to friendly Terminator "
+            "Squads through that phase.",
+            "Stock Warband and Butchers gameplay with round-start and Skulls coexistence, "
+            "engagement control, scoped expiry, and replay.",
+            "Evidence covers the default Terminator kit in the v995 development catalog.",
         ),
         "cult-of-blood": (
             ("Keywords", "Idols of Khorne"),
@@ -3391,6 +3393,9 @@ def _world_eaters_detachment_options(
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.brazen_engines import (  # noqa: E501
         stratagems as brazen_stratagems,
     )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.butchers_of_khorne import (  # noqa: E501
+        rule as avalanche,
+    )
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath import (  # noqa: E501
         enhancements as vessels_enhancements,
     )
@@ -3514,6 +3519,15 @@ def _world_eaters_detachment_options(
         binding.continuation_candidate_handler is blessings_reroll.sequencing_candidates
         for binding in world_eaters_rules.battle_round_start_hook_bindings
     )
+    favoured_additional_rolls = any(
+        binding.source_id == september.ADAMANTINE_AVALANCHE_SOURCE_ID
+        and binding.candidate_handler is avalanche.candidates
+        for binding in avalanche.runtime_contribution().fight_phase_start_hook_bindings
+    ) and any(
+        detachment == september.BERZERKER_WARBAND_ID
+        and stratagem_id == september.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID
+        for (detachment, _), (_, stratagem_id, _) in native_stratagems.items()
+    )
     if options.keys() != detachment_names.keys():
         raise ValueError("October World Eaters points do not match the detachment inventory.")
 
@@ -3560,7 +3574,7 @@ def _world_eaters_detachment_options(
                 and option.name == favoured.name
                 and favoured_round_start
             ):
-                status = "Partial"
+                status = "Supported" if favoured_additional_rolls else "Partial"
             enhancements.append((detachment, option.name, status))
         stratagem_evidence = execution_evidence(stratagem_rows, detachment_id)
         inventory = september_stratagems.get(detachment_id)
@@ -3595,6 +3609,9 @@ def _world_eaters_datasheet_tables(
     from warhammer40k_core.engine.semantic_equivalence import (
         SemanticContentKind,
         SemanticExecutionStatus,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_faction_pack_2026_09 as september,
     )
 
     # Selected mechanics and boundaries from audit/berzerkers-v995.md.
@@ -3747,6 +3764,11 @@ def _world_eaters_datasheet_tables(
             status = "Provisional native execution"
             evidence, gap = v995_datasheets[datasheet_id]
             catalog = "Admitted for the v995 loadout with development geometry."
+        elif datasheet_id == september.KHORNE_LORD_OF_SKULLS_DATASHEET_ID:
+            status = "Partial"
+            evidence = "Idol of Blessed Blood in the round-start pool and Deadly Demise D6+2."
+            gap = "Super-heavy War Engine movement and exact hull geometry remain open."
+            catalog = "Complete stock datasheet admits with a provisional hull."
         else:
             status = "Partial" if supported else "Missing"
             evidence = _markdown_line_list(supported)
@@ -3757,6 +3779,8 @@ def _world_eaters_datasheet_tables(
             )
             if group == "Khorne daemons":
                 catalog = "World Eaters catalog and Khorne Daemonkin mustering unverified."
+            elif datasheet_id == "000002629":
+                catalog = "Stock kit and printed swaps admitted with provisional geometry."
             elif component is not None:
                 catalog = f"{_datasheet_rollup_label(component.overall)}. Outside the v995 catalog."
             else:
@@ -7241,6 +7265,12 @@ def _faction_index_section_markdown() -> list[str]:
             "implemented, partial, and source-only detachment rules. They do not claim that a "
             "whole faction, roster, mission, or full game is supported; selected-game claims "
             "come from the Phase 17O capability manifest."
+        ),
+        "",
+        (
+            "[Favoured of Khorne](factions/world-eaters.md#enhancements) is Supported across "
+            "the v995 round-start, Skulls for the Skull Throne!, and Adamantine Avalanche "
+            "Blessings pools, including eligible Idol and Bloodshed dice."
         ),
         "",
         (

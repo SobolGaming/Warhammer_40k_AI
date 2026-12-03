@@ -60,7 +60,6 @@ STRATAGEM_ID = source.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID
 HANDLER_ID = f"{SOURCE_ID}:additional-blessings-roll"
 TRIGGER_EVENT_ID = "model_destroyed_event_id"
 DESTROYING_UNITS = "destroying_unit_instance_ids"
-_REROLL_ORDER = "select_blessings_reroll_source"
 _SELECTION = "select_additional_blessing"
 _RESOLVED_EVENT = "world_eaters_additional_blessings_resolved"
 _TEMPLATE = "additional-blessings:template"
@@ -312,58 +311,26 @@ def _finished(context: ModelDestroyedContext, *, use_id: str) -> bool:
 def _continuation(context: ModelDestroyedContext, *, use: StratagemUseRecord) -> DecisionRequest:
     data, roll, bloodshed = _roll(context, use=use)
     binding: dict[str, JsonValue] = {"use_id": use.use_id, TRIGGER_EVENT_ID: context.event.event_id}
-    sources = blessings_reroll.reroll_sources(context.state, player_id=use.player_id)
-    reroll_requests = {
-        item.source_rule_id: template
-        for item in sources
-        if (
-            template := blessings_reroll.component_request(
-                decisions=context.decisions,
-                roll_state=roll,
-                hook_id=SOURCE_ID,
-                reroll_source=item,
-                decision_type=SELECT_MODEL_DESTROYED_RULE_OPTION_DECISION_TYPE,
-                request_id=_TEMPLATE,
-                binding=binding,
-            )
-        )
-        is not None
-    }
-    if len(reroll_requests) == 1:
-        return next(iter(reroll_requests.values()))
-    if reroll_requests:
-        chosen = next(
-            (
-                payload_string(result, "reroll_source_id")
-                for decision in reversed(context.decisions.records)
-                if isinstance(result := decision.result.payload, dict)
-                and result.get("use_id") == use.use_id
-                and result.get("submission_kind") == _REROLL_ORDER
-            ),
-            None,
-        )
-        if chosen is not None:
-            return reroll_requests[chosen]
-        order_data: dict[str, JsonValue] = {**data, "submission_kind": _REROLL_ORDER}
-        return _request(
-            use,
-            order_data,
-            tuple(
-                DecisionOption(
-                    option_id=item.source_rule_id,
-                    label=item.label,
-                    payload={**order_data, "reroll_source_id": item.source_rule_id},
-                )
-                for item in sources
-                if item.source_rule_id in reroll_requests
-            ),
-        )
+    reroll = blessings_reroll.additional_roll_request(
+        state=context.state,
+        decisions=context.decisions,
+        roll_state=roll,
+        hook_id=SOURCE_ID,
+        decision_type=SELECT_MODEL_DESTROYED_RULE_OPTION_DECISION_TYPE,
+        request_id=_TEMPLATE,
+        binding=binding,
+        order_binding=data,
+    )
+    if reroll is not None:
+        return reroll
     options = army_rule.blessings_selection_options(
         player_id=use.player_id,
         battle_round=context.state.battle_round,
         dice_values=tuple(roll.current_values),
         bloodshed_points=bloodshed,
-        excluded=army_rule.active_blessings_for_player(context.state, player_id=use.player_id),
+        excluded=army_rule.activated_blessings_this_round(
+            context.state, event_log=context.decisions.event_log, player_id=use.player_id
+        ),
         maximum_blessings=1,
     )
     request_data: dict[str, JsonValue] = {
@@ -422,7 +389,7 @@ def apply_result(context: ModelDestroyedContext, decision: DecisionRecord) -> No
         )
         _queue_continuation(context, use=use)
         return
-    if kind == _REROLL_ORDER:
+    if kind == blessings_reroll.ORDER_SUBMISSION_KIND:
         _queue_continuation(context, use=use)
         return
     if kind != _SELECTION:

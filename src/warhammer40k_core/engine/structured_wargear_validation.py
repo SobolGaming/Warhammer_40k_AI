@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Set
 
 from warhammer40k_core.core.datasheet import (
@@ -49,3 +50,41 @@ def validate_replace_wargear_effect_count(
         raise error_type(
             "WargearSelection does not satisfy a structured wargear option replacement count."
         )
+
+
+def replacement_targets(
+    *,
+    effect: DatasheetWargearOptionEffect,
+    option_effects: tuple[DatasheetWargearOptionEffect, ...],
+) -> Counter[str]:
+    """Count all equipment the same bearer must give up for this replacement."""
+    target = effect.replaced_wargear_id
+    if target is None:
+        return Counter()
+    removals = tuple(
+        candidate.replaced_wargear_id
+        for candidate in option_effects
+        if candidate.kind is WargearOptionEffectKind.REMOVE_WARGEAR_IF_SELECTED
+        and candidate.wargear_id == effect.wargear_id
+        and candidate.model_count == effect.model_count
+        and candidate.replaced_wargear_id is not None
+    )
+    if all(replaced == target for replaced in removals):
+        return Counter((target,))
+    return Counter((target, *removals))
+
+
+def is_compound_replacement_removal(
+    *,
+    effect: DatasheetWargearOptionEffect,
+    option_effects: tuple[DatasheetWargearOptionEffect, ...],
+) -> bool:
+    if effect.replaced_wargear_id is None:
+        return False
+    return any(
+        len(replacement_targets(effect=candidate, option_effects=option_effects)) > 1
+        for candidate in option_effects
+        if candidate.kind is WargearOptionEffectKind.REPLACE_WARGEAR
+        and candidate.wargear_id == effect.wargear_id
+        and candidate.model_count == effect.model_count
+    )

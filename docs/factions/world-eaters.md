@@ -38,7 +38,7 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 | Supported | Partial | Missing |
 | --- | --- | --- |
-| Berzerker Warband<br>Vessels of Wrath | None | Brazen Engines<br>Butchers of Khorne<br>Cult of Blood<br>Goretrack Onslaught<br>Khorne Daemonkin<br>Possessed Slaughterband |
+| Berzerker Warband<br>Butchers of Khorne<br>Vessels of Wrath | None | Brazen Engines<br>Cult of Blood<br>Goretrack Onslaught<br>Khorne Daemonkin<br>Possessed Slaughterband |
 
 ### Detachment rules
 
@@ -46,7 +46,7 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 | --- | --- | --- | --- |
 | Berzerker Warband | Relentless Rage | None | None |
 | Brazen Engines | None | None | Rampaging Terrors |
-| Butchers of Khorne | None | None | Adamantine Avalanche |
+| Butchers of Khorne | Adamantine Avalanche | None | None |
 | Cult of Blood | None | None | Keywords<br>Idols of Khorne |
 | Goretrack Onslaught | None | None | Rush to the Fray |
 | Khorne Daemonkin | None | None | Restrictions<br>Blood Tithe |
@@ -69,12 +69,16 @@ subtracts 1 from the Damage characteristic of attacks allocated to the bearer.
 [40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
 
 Favoured of Khorne costs 20 points. A bearer on the battlefield can reroll up to
-two dice from each supported pool, including the battle-round-start Blessings
-roll and the separate roll from Skulls for the Skull Throne! in the same round.
-When Angron's Blood God's Favour also applies, the owner chooses which optional
-effect resolves first. Each die can be rerolled only once within its own pool.
-Other additional Blessings roll producers remain open.
-[Berzerker Warband](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband), [Core Concepts](https://www.40k.app/rules/01-core-concepts)
+two dice from the round-start, Skulls for the Skull Throne!, and Adamantine
+Avalanche pools in the same round. When Angron's Blood God's Favour applies,
+the owner chooses which optional effect resolves first. Each die can be
+rerolled only once within its own pool. Icon of Khorne Bloodshed adds dice to
+the next pool. At round start, each qualifying Khorne Lord of Skulls adds one
+Idol of Blessed Blood die. Favoured can select either kind of extra die.
+The full stock Lord of Skulls datasheet musters with provisional hull geometry.
+The tested gameplay covers Idol of Blessed Blood and Deadly Demise D6+2.
+Super-heavy War Engine movement remains unverified.
+[Berzerker Warband](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband), [Core Concepts](https://www.40k.app/rules/01-core-concepts), [Khorne Lord of Skulls](https://www.40k.app/factions/world-eaters/units/khorne-lord-of-skulls)
 
 Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
 and Gateways to Glory (10 points). Archslaughterer offers one optional use per
@@ -88,7 +92,7 @@ Stratagem in this scope. Prince datasheet coverage is tracked separately.
 
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
-| Berzerker Warband | Battle-lust<br>Berzerker Glaive<br>Helm of Brazen Ire | Favoured of Khorne | None |
+| Berzerker Warband | Battle-lust<br>Berzerker Glaive<br>Favoured of Khorne<br>Helm of Brazen Ire | None | None |
 | Brazen Engines | None | None | Murder-forged Entity (Upgrade)<br>Talons of Butchery (Upgrade) |
 | Butchers of Khorne | None | None | Gore-stained Veterans (Upgrade)<br>Sanctified in Slaughter (Upgrade) |
 | Cult of Blood | None | None | Brazen Form<br>Butcher Lord<br>Chosen of the Blood God<br>Strategic Slaughter |
@@ -126,18 +130,18 @@ Provisional native execution covers selected v995 loadouts. Partial means some c
 
 | Group | All listed clauses consumed | Provisional native execution | Partial | Missing |
 | --- | --- | --- | --- | --- |
-| World Eaters | None | Angron<br>Chaos Rhino<br>Eightbound<br>Exalted Eightbound<br>Forgefiend<br>Goremongers<br>Jakhals<br>Khorne Berzerkers<br>Khârn The Betrayer<br>Lord Invocatus<br>Slaughterbound | Chaos Predator Annihilator<br>Chaos Spawn<br>Daemon Prince of Khorne<br>Defiler<br>Master of Executions<br>Maulerfiend | Chaos Land Raider<br>Chaos Predator Destructor<br>Chaos Terminators<br>Daemon Prince of Khorne with Wings<br>Helbrute<br>Heldrake<br>Khorne Lord of Skulls<br>Lord on Juggernaut |
+| World Eaters | None | Angron<br>Chaos Rhino<br>Eightbound<br>Exalted Eightbound<br>Forgefiend<br>Goremongers<br>Jakhals<br>Khorne Berzerkers<br>Khârn The Betrayer<br>Lord Invocatus<br>Slaughterbound | Chaos Predator Annihilator<br>Chaos Spawn<br>Daemon Prince of Khorne<br>Defiler<br>Khorne Lord of Skulls<br>Master of Executions<br>Maulerfiend | Chaos Land Raider<br>Chaos Predator Destructor<br>Chaos Terminators<br>Daemon Prince of Khorne with Wings<br>Helbrute<br>Heldrake<br>Lord on Juggernaut |
 | Khorne daemons | None | None | Bloodcrushers<br>Bloodletters<br>Flesh Hounds<br>Skarbrand | Bloodthirster |
 
 ## Detachment Rule Support
 
-The focused World Eaters cases cover Relentless Rage and Wrath of Khorne in development. [Native Fight evidence](audit/berzerkers-v995.md#detachment-and-fight-follow-up)
+The focused World Eaters cases cover Relentless Rage, Adamantine Avalanche, and Wrath of Khorne in development. [Native Fight evidence](audit/berzerkers-v995.md#detachment-and-fight-follow-up)
 
 | Detachment | Rule status | Runtime evidence | Focused tests | What remains / notes |
 | --- | --- | --- | --- | --- |
 | Berzerker Warband | **Supported** | +1 Attack on eligible World Eaters melee profiles, including without a charge. | Native Invocatus Fight on either turn, with opponent-only Warband, pistol, and Strength controls. | Evidence covers the v995 development catalog. |
 | Brazen Engines | **Missing** | None recorded. | Source review only. | Bind Terror of Khorne at Fight start, including the one-test-per-target limit. |
-| Butchers of Khorne | **Missing** | None recorded. | Source review only. | Bind the Fight-start Terminator Blessing roll and phase-limited grant. |
+| Butchers of Khorne | **Supported** | A separate Fight-start Blessings pool grants one Blessing to friendly Terminator Squads through that phase. | Stock Warband and Butchers gameplay with round-start and Skulls coexistence, engagement control, scoped expiry, and replay. | Evidence covers the default Terminator kit in the v995 development catalog. |
 | Cult of Blood | **Missing** | None recorded. | Source review only. | Verify the keyword grants and Idol effects. |
 | Goretrack Onslaught | **Missing** | None recorded. | Source review only. | Verify the transport-dependent rule through native movement and combat. |
 | Khorne Daemonkin | **Missing** | None recorded. | Source review only. | Reconcile Blood Legions eligibility and implement the Blood Tithe lifecycle. |
@@ -168,7 +172,7 @@ The source basis column records the July treatment. The native cases use the sel
 | Chaos Predator Destructor | Rules update | Missing | None | Punishing Suppression (execution unverified) | No exact World Eaters catalog component evidence. |
 | Chaos Rhino | Rules update | Provisional native execution | Firing Deck 2 uses one ranged weapon per selected passenger, up to two. Meet Any Challenge and native disembark have focused cases. | Geometry uses a provisional hull and the tests cover the submitted cargo. | Admitted for the v995 loadout with development geometry. |
 | Chaos Spawn | Unchanged predecessor | Partial | To Slake its Rage (Advance-and-Charge) | Full source and interaction review remains open. | No exact World Eaters catalog component evidence. |
-| Chaos Terminators | Rules update | Missing | None | Bloody Fury (compiled IR, execution unverified) | No exact World Eaters catalog component evidence. |
+| Chaos Terminators | Rules update | Missing | None | Bloody Fury (compiled IR, execution unverified) | Stock kit and printed swaps admitted with provisional geometry. |
 | Daemon Prince of Khorne | Unchanged predecessor | Partial | Direct the Slaughter | Lord of Murder (execution unverified)<br>Devastating Assault (execution unverified) | No exact World Eaters catalog component evidence. |
 | Daemon Prince of Khorne with Wings | Unchanged predecessor | Missing | None | Bloodied Terror (execution unverified)<br>Swooping Predator (execution unverified) | No exact World Eaters catalog component evidence. |
 | Defiler | Complete pdf | Partial | Scuttling Walker<br>Unleash Wrath<br>Deadly Demise<br>Blessings of Khorne | Full source and interaction review remains open. | Structured; interaction gaps. Outside the v995 catalog. |
@@ -180,7 +184,7 @@ The source basis column records the July treatment. The native cases use the sel
 | Heldrake | Rules update | Missing | None | Airborne Predator (compiled IR, execution unverified) | No exact World Eaters catalog component evidence. |
 | Jakhals | Rules update | Provisional native execution | Objective Ravaged and Icon of Khorne Bloodshed points. | Broader objective scoring and other loadouts remain open. | Admitted for the v995 loadout with development geometry. |
 | Khorne Berzerkers | Rules update | Provisional native execution | Blood Surge offers a D6+2 move after a qualifying shooting casualty. Berzerker's Wrath can replace the roll with an 8-inch limit for 1 CP. Murderous Charge and Icon of Khorne have focused cases. | Broader interactions and other loadouts remain open. | Admitted for the v995 loadout with development geometry. |
-| Khorne Lord of Skulls | Rules update | Missing | None | Idol of Blessed Blood (execution unverified)<br>Super-heavy War Engine (execution unverified) | No exact World Eaters catalog component evidence. |
+| Khorne Lord of Skulls | Rules update | Partial | Idol of Blessed Blood in the round-start pool and Deadly Demise D6+2. | Super-heavy War Engine movement and exact hull geometry remain open. | Complete stock datasheet admits with a provisional hull. |
 | Khârn The Betrayer | Unchanged predecessor | Provisional native execution | Legendary Killer mandatory melee rerolls, The Betrayer at Charge end and Berzerker Frenzy's first-destruction return. | Failed return and repeat-destruction controls remain open for the exact roster. | Admitted for the v995 loadout with development geometry. |
 | Lord Invocatus | Unchanged predecessor | Provisional native execution | Fire Riders grants the led formation Deep Strike and movement transit. Bloody Stampede uses Invocatus as the source. | Evidence covers the submitted Berzerker formation. | Admitted for the v995 loadout with development geometry. |
 | Lord on Juggernaut | Unchanged predecessor | Missing | None | Aggressive Advance (execution unverified)<br>Crush All Who Stand Before Us (execution unverified) | No exact World Eaters catalog component evidence. |

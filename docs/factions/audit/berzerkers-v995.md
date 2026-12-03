@@ -108,7 +108,7 @@ separate from battle-round start, and Reborn in Blood remains a round-start
 option. Native cases cover an opponent's Fight phase, the once-per-phase limit,
 declining the choice, a friendly Character destroyed by standalone Deadly
 Demise, and exact persistence and replay. Favoured of Khorne can reroll
-components of both supported rolls in one round. Angron's Blood God's Favour
+components of both rolls in one round. Angron's Blood God's Favour
 can run first or second, with each die rerolled at most once in its pool.
 [Core attack sequence](https://www.40k.app/rules/05-attack-sequence)
 
@@ -145,6 +145,64 @@ The local reproducer is `../berzerkers-forgefiend-native-caller-probe.py` with S
 A bounded probe opened the unchanged 85-decision checkpoint in the disposable combined runtime and submitted Normal Shooting for player A's Forgefiend 1. The actual declaration-builder loop entered the per-weapon target cache from `_request_shooting_declaration`. the first row used ectoplasma cannon against an attached Exalted Eightbound unit. Player B's Forgefiend 1 was one of the 11 candidates. The probe reused that native call's prepared profile and options for the canonical Forgefiend pair, then stopped at the scalar LOS boundary. Both six-blocker masks and the input SHA-256 matched the retained call 24. The exact any-part query succeeded. The request asks for a full LOS witness before it invokes cover attribution. The diagnostic stopped before either full visibility or cover ran.
 
 The smallest candidate is to use exact per-model any-part LOS and range to enumerate provisional offers, then materialize the full witness and genuine cover at the first consumer that needs them. Keep eager cover wherever cover changes the offered profile's Ballistic Skill and preserve authoritative cover during committed target validation and damage saves. A regression should retain hiding and detection, Plunging Fire and the Core FAQ case where different models in the same target unit supply range and visibility for the same firing model. The native menu currently serializes a full witness in legal candidates, so this requires an explicit provisional evidence contract and caller audit. The independent terrain cover attribution remains in its own workstream. The checkpoint remains at 85 decisions.
+
+### Adamantine Avalanche
+
+The September pack adds a separate Blessings roll at the start of either
+Fight phase when a friendly Terminator Squad is engaged. One new Blessing
+applies to friendly Terminator Squads through that phase, alongside the
+existing round-long Blessings. The faction army rule permits each Blessing to
+be activated once per round. The October MFM prices Berzerker Warband at
+2 DP and Butchers of Khorne at 1 DP, allowing both in a Strike Force.
+The v995 tournament export confirms the pairing with Angron, Chaos Terminators,
+Icons and a Slaughterbound carrying Battle-lust. The separate test roster uses
+Favoured of Khorne on a stock Slaughterbound. [September Faction Pack, p. 3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=3), [October MFM](../../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_10/artifacts/factions/world-eaters.json), [v995 list exports](https://voxcaster.kr/factions/world_eaters)
+
+The matched-play audit found three separate roll producers and two pool
+extensions. Archslaughterer and Might of Khorne change access to Blessings.
+Reborn in Blood is a round-start use of an existing roll. Icon of Khorne
+adds one die per Bloodshed point earned after enemy unit destruction. Idol of
+Blessed Blood adds a die at round start for each qualifying Lord of Skulls
+on the battlefield. The index assigns the first eight slots to the base pool,
+then Bloodshed, then Idol dice. Boarding Actions and Crusade pool variants
+belong to their own rules scopes. [September Faction Pack, pp. 3-4 and 8](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=3), [World Eaters rules collection](https://wahapedia.ru/wh40k11ed/factions/world-eaters/)
+
+### Idol of Blessed Blood
+
+The retained datasheet ability row for `000002642` agrees with the indexed
+40k.app card. The card's 505-point first unit and 535-point later units match
+the pinned October MFM and the v995 tournament export. September p. 8 adds
+FRAME to the datasheet and leaves the Idol wording in the retained row intact.
+[40k.app datasheet](https://www.40k.app/995/factions/world-eaters/units/khorne-lord-of-skulls), [October MFM](../../../src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/mfm_2026_10/artifacts/factions/world-eaters.json), [v995 list exports](https://voxcaster.kr/factions/world_eaters)
+
+The development catalog admits the complete stock datasheet and default kit.
+The core Deadly Demise source keeps the D6+2 expression. The triggered
+mortal-wound roll retains the raw die and its +2 modifier in the dice history.
+The 7.5 by 5 inch centered rectangular footprint is a provisional envelope
+from a reported assembled model. Its length runs front to back and the width
+runs across the model. The 6 inch height rounds the kit description up and
+uses the table to model top. Weapon pose can vary the height. The setup
+checks the provisional envelope against board bounds. Super-heavy War Engine
+is retained as an unsupported catalog descriptor with no RuleIR or native
+movement binding. Its special movement and exact hull dimensions remain open.
+[Geometry receipt](../../../data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json), [Retailer kit dimensions](https://www.gamescape.com/products/world-eaters-khorne-lord-of-skulls-warhammer-40-000), [Reported model envelope](https://www.dakkadakka.com/dakkaforum/posts/list/639755.page)
+
+### Terminator development geometry
+
+The separate Strike Force roster admits five stock Chaos Terminators per
+squad with the complete source wargear rows. The standard intake reads both
+profiles' provisional 50.8 mm heights from the published catalog intake defaults.
+The estimate transfers the existing two-inch calibration for the same
+Chaos Terminator kit in the Emperor's Children catalog, from base bottom to
+the top of the assembled sculpt. Decorations, loadout and pose can change this
+height. The flat-board tests use the published 40 mm round footprint for
+Engagement Range. The shared intake emits one replacement and one removal for
+paired accursed weapons and preserves the printed unit-size cap. Explicit
+bearer swaps resolve before ready unspecified swaps. If the first implicit
+assignment conflicts, mustering tries alternative bearers in deterministic
+order. The 790- and 1,295-point list tests resolve the Slaughterbound's
+Eightbound and Exalted Eightbound catalog dependencies from the pinned MFM.
+[Official base guide](https://assets.warhammer-community.com/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf), [September Faction Pack, pp. 3 and 7-8](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=3), [World Eaters Terminator datasheet](https://www.40k.app/factions/world-eaters/units/chaos-terminators)
 
 ### Source-to-runtime cross-check
 

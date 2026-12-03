@@ -29,10 +29,8 @@ from warhammer40k_core.core.datasheet import (
     DatasheetMusteringOptionEffect,
     DatasheetMusteringOptionEffectKind,
     DatasheetWargearOption,
-    DatasheetWargearOptionEffect,
     ModelProfileDefinition,
     WargearOptionConditionKind,
-    WargearOptionEffectKind,
 )
 from warhammer40k_core.core.keyword_membership import exclusive_name_keywords
 from warhammer40k_core.core.model_geometry_catalog import ModelGeometryCatalogRecord
@@ -70,6 +68,7 @@ from warhammer40k_core.engine.list_validation_errors import (
     ListValidationError,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.structured_wargear_allocation import allocate_structured_wargear
 from warhammer40k_core.engine.unit_ownership import (
     SplitUnitOrigin,
     SplitUnitOriginPayload,
@@ -808,13 +807,15 @@ def _model_wargear_ids_by_model_id(
         for model in models_by_profile.get(option.model_profile_id, ()):
             wargear_by_model_id[model.model_instance_id].extend(selection.wargear_ids)
 
-    for option, selection in _ordered_structured_wargear_selections(structured_selections):
-        _apply_structured_wargear_selection_to_models(
-            option=option,
-            selection=selection,
-            models=models_by_profile.get(option.model_profile_id, ()),
-            wargear_by_model_id=wargear_by_model_id,
-        )
+    allocate_structured_wargear(
+        selections=_ordered_structured_wargear_selections(structured_selections),
+        model_ids_by_profile={
+            profile: tuple(model.model_instance_id for model in models)
+            for profile, models in models_by_profile.items()
+        },
+        stocks=wargear_by_model_id,
+        error_type=UnitFactoryError,
+    )
 
     for mustering_option in selected_mustering_options:
         _apply_mustering_option_wargear_effects_to_models(
@@ -855,8 +856,10 @@ def _ordered_structured_wargear_selections(
         )
         if not ready:
             raise UnitFactoryError("Structured wargear option dependencies contain a cycle.")
-        ready_ids = {option.option_id for option, _selection in ready}
-        ordered.extend(ready)
+        explicit_ready = tuple(item for item in ready if item[1].bearer_assignments)
+        applied = explicit_ready or ready
+        ready_ids = {option.option_id for option, _selection in applied}
+        ordered.extend(applied)
         remaining = [item for item in remaining if item[0].option_id not in ready_ids]
     return tuple(ordered)
 
@@ -885,266 +888,6 @@ def _structured_selection_dependencies(
             and producer_id != option.option_id
         )
     )
-
-
-def _apply_structured_wargear_selection_to_models(
-    *,
-    option: DatasheetWargearOption,
-    selection: WargearSelection,
-    models: tuple[ModelInstance, ...],
-    wargear_by_model_id: dict[str, list[str]],
-) -> None:
-    selected_wargear = list(selection.wargear_ids)
-    for effect in option.effects:
-        effect_selection_count = selection.selection_count_for_wargear(effect.wargear_id)
-        if effect.kind in {
-            WargearOptionEffectKind.ADD_WARGEAR,
-            WargearOptionEffectKind.ADD_WARGEAR_IF_SELECTED,
-        }:
-            _apply_add_wargear_effect_to_models(
-                option=option,
-                effect=effect,
-                selected_wargear=tuple(selected_wargear),
-                selection_count=effect_selection_count,
-                selection=selection,
-                models=models,
-                wargear_by_model_id=wargear_by_model_id,
-            )
-            continue
-        if effect.kind is WargearOptionEffectKind.REPLACE_WARGEAR:
-            _apply_replace_wargear_effect_to_models(
-                option=option,
-                effect=effect,
-                selected_wargear=tuple(selected_wargear),
-                selection_count=effect_selection_count,
-                selection=selection,
-                models=models,
-                wargear_by_model_id=wargear_by_model_id,
-            )
-            continue
-        if effect.kind is WargearOptionEffectKind.REMOVE_WARGEAR_IF_SELECTED:
-            _apply_remove_wargear_effect_from_models(
-                option=option,
-                effect=effect,
-                selected_wargear=tuple(selected_wargear),
-                selection_count=effect_selection_count,
-                selection=selection,
-                models=models,
-                wargear_by_model_id=wargear_by_model_id,
-            )
-            continue
-        raise UnitFactoryError("Unsupported structured wargear option effect.")
-
-
-def _apply_add_wargear_effect_to_models(
-    *,
-    option: DatasheetWargearOption,
-    effect: DatasheetWargearOptionEffect,
-    selected_wargear: tuple[str, ...],
-    selection_count: int,
-    selection: WargearSelection,
-    models: tuple[ModelInstance, ...],
-    wargear_by_model_id: dict[str, list[str]],
-) -> None:
-    if effect.wargear_id not in selected_wargear:
-        return
-    candidates = _eligible_wargear_effect_models(
-        option=option,
-        models=models,
-        wargear_by_model_id=wargear_by_model_id,
-    )
-    per_model_capacity = _wargear_option_selection_capacity_per_model(option)
-    if per_model_capacity > 1 and effect.model_count != 1:
-        raise UnitFactoryError(
-            "Structured multi-copy wargear option requires one model per selection."
-        )
-    candidate_slots = _assigned_or_default_wargear_effect_slots(
-        selection=selection,
-        wargear_id=effect.wargear_id,
-        models=models,
-        eligible_models=candidates,
-        default_capacity_per_model=per_model_capacity,
-    )
-    affected_model_count = effect.model_count * selection_count
-    if len(candidate_slots) < affected_model_count:
-        raise UnitFactoryError(
-            "Structured wargear option has fewer eligible model bearers than required."
-        )
-    for model in candidate_slots[:affected_model_count]:
-        wargear_by_model_id[model.model_instance_id].extend(
-            effect.wargear_id for _index in range(effect.wargear_count)
-        )
-
-
-def _apply_replace_wargear_effect_to_models(
-    *,
-    option: DatasheetWargearOption,
-    effect: DatasheetWargearOptionEffect,
-    selected_wargear: tuple[str, ...],
-    selection_count: int,
-    selection: WargearSelection,
-    models: tuple[ModelInstance, ...],
-    wargear_by_model_id: dict[str, list[str]],
-) -> None:
-    if effect.wargear_id not in selected_wargear:
-        return
-    if effect.replaced_wargear_id is None:
-        raise UnitFactoryError("Structured wargear replacement target is missing.")
-    eligible_models = _eligible_wargear_effect_models(
-        option=option,
-        models=models,
-        wargear_by_model_id=wargear_by_model_id,
-    )
-    candidates = _assigned_or_default_wargear_effect_slots(
-        selection=selection,
-        wargear_id=effect.wargear_id,
-        models=models,
-        eligible_models=eligible_models,
-        default_capacity_by_model={
-            model.model_instance_id: wargear_by_model_id[model.model_instance_id].count(
-                effect.replaced_wargear_id
-            )
-            for model in eligible_models
-        },
-    )
-    affected_model_count = effect.model_count * selection_count
-    if len(candidates) < affected_model_count:
-        raise UnitFactoryError(
-            "Structured wargear replacement has fewer eligible model bearers than required."
-        )
-    for model in candidates[:affected_model_count]:
-        model_wargear = wargear_by_model_id[model.model_instance_id]
-        model_wargear.remove(effect.replaced_wargear_id)
-        model_wargear.extend(effect.wargear_id for _index in range(effect.wargear_count))
-
-
-def _apply_remove_wargear_effect_from_models(
-    *,
-    option: DatasheetWargearOption,
-    effect: DatasheetWargearOptionEffect,
-    selected_wargear: tuple[str, ...],
-    selection_count: int,
-    selection: WargearSelection,
-    models: tuple[ModelInstance, ...],
-    wargear_by_model_id: dict[str, list[str]],
-) -> None:
-    if effect.wargear_id not in selected_wargear:
-        return
-    if effect.replaced_wargear_id is None:
-        raise UnitFactoryError("Structured wargear removal target is missing.")
-    eligible_models = _eligible_wargear_effect_models(
-        option=option,
-        models=models,
-        wargear_by_model_id=wargear_by_model_id,
-    )
-    candidates = _assigned_or_default_wargear_effect_slots(
-        selection=selection,
-        wargear_id=effect.wargear_id,
-        models=models,
-        eligible_models=eligible_models,
-        default_capacity_by_model={
-            model.model_instance_id: wargear_by_model_id[model.model_instance_id].count(
-                effect.replaced_wargear_id
-            )
-            for model in eligible_models
-        },
-    )
-    affected_model_count = effect.model_count * selection_count
-    if len(candidates) < affected_model_count:
-        raise UnitFactoryError(
-            "Structured wargear removal has fewer eligible model bearers than required."
-        )
-    for model in candidates[:affected_model_count]:
-        wargear_by_model_id[model.model_instance_id].remove(effect.replaced_wargear_id)
-
-
-def _assigned_or_default_wargear_effect_slots(
-    *,
-    selection: WargearSelection,
-    wargear_id: str,
-    models: tuple[ModelInstance, ...],
-    eligible_models: tuple[ModelInstance, ...],
-    default_capacity_per_model: int | None = None,
-    default_capacity_by_model: dict[str, int] | None = None,
-) -> tuple[ModelInstance, ...]:
-    if selection.bearer_assignments:
-        eligible_model_ids = {model.model_instance_id for model in eligible_models}
-        slots: list[ModelInstance] = []
-        for assignment in selection.bearer_assignments:
-            if assignment.wargear_id != wargear_id:
-                continue
-            if assignment.model_ordinal > len(models):
-                raise UnitFactoryError(
-                    "WargearSelection bearer assignment references a missing model ordinal."
-                )
-            model = models[assignment.model_ordinal - 1]
-            if model.model_instance_id not in eligible_model_ids:
-                raise UnitFactoryError(
-                    "WargearSelection bearer assignment references an ineligible model."
-                )
-            capacity = (
-                default_capacity_per_model
-                if default_capacity_by_model is None
-                else default_capacity_by_model[model.model_instance_id]
-            )
-            if capacity is None or assignment.selection_count > capacity:
-                raise UnitFactoryError(
-                    "WargearSelection bearer assignment exceeds the model's effect capacity."
-                )
-            slots.extend(model for _index in range(assignment.selection_count))
-        return tuple(slots)
-    if default_capacity_by_model is not None:
-        return tuple(
-            model
-            for model in eligible_models
-            for _index in range(default_capacity_by_model[model.model_instance_id])
-        )
-    if default_capacity_per_model is None:
-        raise UnitFactoryError("Structured wargear effect assignment capacity is missing.")
-    return tuple(model for model in eligible_models for _index in range(default_capacity_per_model))
-
-
-def _wargear_option_selection_capacity_per_model(
-    option: DatasheetWargearOption,
-) -> int:
-    limit = option.selection_limit
-    if limit is None or limit.models_per_increment != 1:
-        return 1
-    return limit.max_option_selections_per_increment
-
-
-def _eligible_wargear_effect_models(
-    *,
-    option: DatasheetWargearOption,
-    models: tuple[ModelInstance, ...],
-    wargear_by_model_id: dict[str, list[str]],
-) -> tuple[ModelInstance, ...]:
-    return tuple(
-        model
-        for model in models
-        if _model_satisfies_wargear_option_conditions(
-            option=option,
-            current_wargear_ids=tuple(wargear_by_model_id[model.model_instance_id]),
-        )
-    )
-
-
-def _model_satisfies_wargear_option_conditions(
-    *,
-    option: DatasheetWargearOption,
-    current_wargear_ids: tuple[str, ...],
-) -> bool:
-    current_wargear = set(current_wargear_ids)
-    for condition in option.conditions:
-        if condition.kind is WargearOptionConditionKind.MODEL_NOT_EQUIPPED_WITH and (
-            current_wargear.intersection(condition.wargear_ids)
-        ):
-            return False
-        if condition.kind is WargearOptionConditionKind.MODEL_EQUIPPED_WITH and not set(
-            condition.wargear_ids
-        ).issubset(current_wargear):
-            return False
-    return True
 
 
 def _apply_mustering_option_wargear_effects_to_models(

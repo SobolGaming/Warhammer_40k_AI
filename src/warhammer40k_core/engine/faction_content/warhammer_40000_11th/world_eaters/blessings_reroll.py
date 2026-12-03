@@ -51,6 +51,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from .wrathful_presence import placed_mode_source
 
 SUBMISSION_KIND = "blessings_pool_reroll"
+ORDER_SUBMISSION_KIND = "select_blessings_reroll_source"
 BLESSINGS_ROLL_TYPE = "world_eaters_blessings_of_khorne"
 _PREPARED = "world_eaters_blessings_reroll_prepared"
 _FINISH = "finish"
@@ -278,6 +279,77 @@ def _source_request(
         None
         if template is None
         else replace(template, request_id=context.state.next_decision_request_id())
+    )
+
+
+def additional_roll_request(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    roll_state: DiceRollState,
+    hook_id: str,
+    decision_type: str,
+    request_id: str,
+    binding: dict[str, JsonValue],
+    order_binding: dict[str, JsonValue],
+) -> DecisionRequest | None:
+    """Offer the remaining reroll sources on an additional Blessings roll."""
+    player_id = roll_state.original_result.spec.actor_id
+    if player_id is None:
+        raise GameLifecycleError("Additional Blessings require an owning player.")
+    sources = reroll_sources(state, player_id=player_id)
+    requests = {
+        item.source_rule_id: template
+        for item in sources
+        if (
+            template := component_request(
+                decisions=decisions,
+                roll_state=roll_state,
+                hook_id=hook_id,
+                reroll_source=item,
+                decision_type=decision_type,
+                request_id=request_id,
+                binding=binding,
+            )
+        )
+        is not None
+    }
+    if len(requests) <= 1:
+        return next(iter(requests.values()), None)
+    roll_id = roll_state.original_result.roll_id
+    chosen = next(
+        (
+            payload_string(result, "reroll_source_id")
+            for decision in reversed(decisions.records)
+            if isinstance(result := decision.result.payload, dict)
+            and result.get("roll_id") == roll_id
+            and result.get("submission_kind") == ORDER_SUBMISSION_KIND
+        ),
+        None,
+    )
+    if chosen is not None:
+        if chosen not in requests:
+            raise GameLifecycleError("Additional Blessings reroll source order drifted.")
+        return requests[chosen]
+    order_data: dict[str, JsonValue] = {
+        **order_binding,
+        "roll_id": roll_id,
+        "submission_kind": ORDER_SUBMISSION_KIND,
+    }
+    return DecisionRequest(
+        request_id=request_id,
+        decision_type=decision_type,
+        actor_id=player_id,
+        payload=order_data,
+        options=tuple(
+            DecisionOption(
+                option_id=item.source_rule_id,
+                label=item.label,
+                payload={**order_data, "reroll_source_id": item.source_rule_id},
+            )
+            for item in sources
+            if item.source_rule_id in requests
+        ),
     )
 
 

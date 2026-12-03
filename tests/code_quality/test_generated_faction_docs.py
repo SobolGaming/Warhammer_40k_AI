@@ -164,7 +164,7 @@ def test_world_eaters_document_keeps_catalog_only_datasheets_missing() -> None:
         "Missing",
         "None",
         "Bloody Fury (compiled IR, execution unverified)",
-        "Catalog-only. Outside the v995 catalog.",
+        "Stock kit and printed swaps admitted with provisional geometry.",
     ]
     snapshot = document.split("### Unit Datasheets\n", 1)[1].split("\n## ", 1)[0]
     _, _, _, partial, missing = _table_rows(snapshot)[1]
@@ -287,7 +287,10 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert len(overview) == 2
     assert len(detachments) == 8
     assert set(_item_names(overview[1])) == set(detachments.values())
-    assert overview[1][:2] == ["Berzerker Warband<br>Vessels of Wrath", "None"]
+    assert overview[1][:2] == [
+        "Berzerker Warband<br>Butchers of Khorne<br>Vessels of Wrath",
+        "None",
+    ]
 
     def by_detachment(section: str) -> dict[str, list[str]]:
         rows = _table_rows(sections[section])
@@ -297,13 +300,14 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
 
     rules = by_detachment("Detachment rules")
     assert rules["Berzerker Warband"] == ["Relentless Rage", "None", "None"]
+    assert rules["Butchers of Khorne"] == ["Adamantine Avalanche", "None", "None"]
     assert rules["Vessels of Wrath"] == ["Wrath of Khorne", "None", "None"]
     assert rules["Khorne Daemonkin"] == ["None", "None", "Restrictions<br>Blood Tithe"]
 
     enhancements = by_detachment("Enhancements")
     assert enhancements["Berzerker Warband"] == [
-        "Battle-lust<br>Berzerker Glaive<br>Helm of Brazen Ire",
-        "Favoured of Khorne",
+        "Battle-lust<br>Berzerker Glaive<br>Favoured of Khorne<br>Helm of Brazen Ire",
+        "None",
         "None",
     ]
     points = mfm_2026_10.faction_record("world-eaters")
@@ -364,6 +368,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert len(_item_names([datasheets[1][2]])) == 11
     assert "Master of Executions" in _item_names([datasheets[1][3]])
     assert "Master of Executions" not in _item_names([datasheets[1][4]])
+    assert "Khorne Lord of Skulls" in _item_names([datasheets[1][3]])
 
     details = document.split("## Detachment Rule Support\n", 1)[1].split("\n## ", 1)[0]
     rule_rows = _table_rows(details)

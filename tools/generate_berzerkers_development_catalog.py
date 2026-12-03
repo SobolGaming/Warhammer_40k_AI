@@ -39,6 +39,7 @@ from warhammer40k_core.engine.player_army_list import PlayerArmyList, load_playe
 from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
 from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
 from warhammer40k_core.rules.data_package import CatalogVersion, DataPackageId
+from warhammer40k_core.rules.mfm_source import source_label_slug
 from warhammer40k_core.rules.source_catalog import SourceArtifactHash
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_detachments_2026_27,
@@ -49,10 +50,14 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_vessels_enhancements_2026_09,
 )
 from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
-from warhammer40k_core.rules.wahapedia_bridge_defaults import ModelHeightOverride
+from warhammer40k_core.rules.wahapedia_bridge_defaults import (
+    WORLD_EATERS_CHAOS_TERMINATORS_HEIGHT_OVERRIDES,
+    ModelHeightOverride,
+)
 from warhammer40k_core.rules.wahapedia_bridge_rows import SelectedSourceRows
 from warhammer40k_core.rules.wahapedia_schema import (
     NormalizedSourceRow,
+    NormalizedSourceRowPayload,
     WahapediaJsonArtifactPayload,
 )
 
@@ -60,10 +65,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ROSTER_PATH = ROOT / "data/army_lists/berzerkers.json"
 SNAPSHOT = ROOT / "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json"
 GEOMETRY_PATH = ROOT / "data/source_audits/berzerkers_v995/geometry-development.json"
+LORD_GEOMETRY_PATH = GEOMETRY_PATH.with_name("lord-of-skulls-geometry.json")
 FACTION_PACK_ARTIFACT_NAME = "eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf"
 FACTION_PACK_SHA256 = world_eaters_faction_pack_2026_09.OFFICIAL_PDF_SHA256
 RHINO = "000002640"
 BERZERKERS = "000002627"
+CHAOS_TERMINATORS = "000002629"
 KHARN = "000002622"
 INVOCATUS = "000002623"
 INTAKE_ID = DataPackageId("core-v2", "berzerkers-source-intake", "2026-11-v995")
@@ -73,13 +80,13 @@ INTAKE_VERSION = CatalogVersion.dated(
 
 
 def retained_source_rows(roster: PlayerArmyList) -> SelectedSourceRows:
-    ids = tuple(sorted({unit.selection.datasheet_id for unit in roster.units}))
     payloads = {
         name: cast(
             WahapediaJsonArtifactPayload, json.loads((SNAPSHOT / f"{name}.json").read_bytes())
         )["rows"]
         for name in REQUIRED_TABLES
     }
+    ids = _source_datasheet_ids(roster, payloads["Datasheets"])
     linked = {
         row["fields"]["ability_id"]
         for row in payloads["Datasheets_abilities"]
@@ -101,6 +108,44 @@ def retained_source_rows(roster: PlayerArmyList) -> SelectedSourceRows:
         for name, payload in payloads.items()
     )
     return SelectedSourceRows(tables=rows, datasheet_ids=ids)
+
+
+def _source_datasheet_ids(
+    roster: PlayerArmyList, datasheet_rows: list[NormalizedSourceRowPayload]
+) -> tuple[str, ...]:
+    """Close selected sheets over the pinned MFM's Leader and Support targets."""
+    names = {
+        row["fields"]["id"]: source_label_slug(row["fields"]["name"])
+        for row in datasheet_rows
+        if row["fields"]["faction_id"] == "WE"
+    }
+    units = mfm_2026_10.faction_record(roster.faction_id).units
+    by_record_id = {unit.record_id: unit for unit in units}
+    by_unit_id = {unit.unit_id: unit for unit in units}
+    selected = {unit.selection.datasheet_id for unit in roster.units}
+    pending = sorted(selected)
+    while pending:
+        datasheet_id = pending.pop()
+        name = names[datasheet_id]
+        unit = by_record_id.get(datasheet_id) or by_record_id.get(name)
+        if unit is None:
+            unit = by_unit_id.get(datasheet_id) or by_unit_id[name]
+        for allowance in (unit.leader_allowance, unit.support_allowance):
+            if allowance is None:
+                continue
+            for bodyguard in allowance.allowed_bodyguard_unit_ids:
+                matches = tuple(
+                    candidate for candidate, slug in names.items() if bodyguard in (candidate, slug)
+                )
+                if len(matches) != 1:
+                    raise ValueError(
+                        f"MFM attachment target does not resolve to one sheet: {bodyguard}."
+                    )
+                (candidate,) = matches
+                if candidate not in selected:
+                    selected.add(candidate)
+                    pending.append(candidate)
+    return tuple(sorted(selected))
 
 
 def build_catalog_package(
@@ -171,12 +216,28 @@ def build_catalog_package(
         evidence=(footprint, height_evidence),
         source_ids=(footprint.source_id, height_evidence.source_id),
     )
+    lord_geometry_artifacts: tuple[SourceArtifactHash, ...] = ()
+    hulls: tuple[ModelGeometryCatalogRecord, ...] = (rhino_geometry,)
+    if world_eaters_faction_pack_2026_09.KHORNE_LORD_OF_SKULLS_DATASHEET_ID in (
+        retained_source_rows.datasheet_ids
+    ):
+        lord_raw = LORD_GEOMETRY_PATH.read_bytes()
+        lord_hull, lord_height = _lord_of_skulls_geometry(lord_raw)
+        hulls += (lord_hull,)
+        heights += (lord_height,)
+        lord_geometry_artifacts = (
+            SourceArtifactHash(
+                artifact_name=LORD_GEOMETRY_PATH.name,
+                artifact_hash=sha256(lord_raw).hexdigest(),
+            ),
+        )
     rows = build_wahapedia_canonical_bridge_artifacts(
         source_artifacts=retained_source_rows,
         bridge_package_id=INTAKE_ID,
         datasheet_ids=retained_source_rows.datasheet_ids,
         height_overrides=(
             *heights,
+            *WORLD_EATERS_CHAOS_TERMINATORS_HEIGHT_OVERRIDES,
             ModelHeightOverride(
                 datasheet_id=RHINO,
                 model_name="Chaos Rhino",
@@ -193,7 +254,7 @@ def build_catalog_package(
         package_id=INTAKE_ID,
         catalog_version=INTAKE_VERSION,
         source_artifacts=rows,
-        geometry_overrides=(rhino_geometry,),
+        geometry_overrides=hulls,
     ).require_success()
     catalog = _september_datasheet_updates(package.army_catalog)
     (faction,) = catalog.factions
@@ -230,6 +291,7 @@ def build_catalog_package(
             pack.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID,
         ),
         pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
+        pack.BUTCHERS_OF_KHORNE_ID: (),
         pack.VESSELS_OF_WRATH_ID: (
             pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
             pack.PUNISH_THE_CRAVEN_STRATAGEM_ID,
@@ -331,6 +393,8 @@ def build_catalog_package(
             rule_source_ids=(
                 (pack.RELENTLESS_RAGE_SOURCE_ID,)
                 if row.detachment_id == pack.BERZERKER_WARBAND_ID
+                else (pack.ADAMANTINE_AVALANCHE_SOURCE_ID,)
+                if row.detachment_id == pack.BUTCHERS_OF_KHORNE_ID
                 else row.source_ids
             ),
             stratagem_ids=adopted_stratagem_ids[row.detachment_id],
@@ -359,6 +423,7 @@ def build_catalog_package(
         army_catalog=catalog,
         source_artifacts=(
             *package.source_artifacts,
+            *lord_geometry_artifacts,
             SourceArtifactHash(
                 artifact_name=FACTION_PACK_ARTIFACT_NAME,
                 artifact_hash=FACTION_PACK_SHA256,
@@ -371,14 +436,92 @@ def build_catalog_package(
     )
 
 
+def _lord_of_skulls_geometry(
+    raw: bytes,
+) -> tuple[ModelGeometryCatalogRecord, ModelHeightOverride]:
+    datasheet_id = world_eaters_faction_pack_2026_09.KHORNE_LORD_OF_SKULLS_DATASHEET_ID
+    profile_id = f"{datasheet_id}:khorne-lord-of-skulls"
+    evidence = json.loads(raw)
+    if (
+        evidence["schema"] != "lord-of-skulls-development-geometry-v1"
+        or evidence["model_profile_id"] != profile_id
+        or GeometryReviewStatus(evidence["reviewer_status"])
+        is not GeometryReviewStatus.PROVISIONAL_ESTIMATE
+        or GeometryRulesFootprintPolicy(evidence["footprint_policy"])
+        is not GeometryRulesFootprintPolicy.USE_HULL
+    ):
+        raise ValueError("The Lord of Skulls development geometry receipt has drifted.")
+    doc = LORD_GEOMETRY_PATH.relative_to(ROOT).as_posix()
+    footprint = ModelGeometrySourceEvidence.from_source_dimensions(
+        evidence_id=f"{profile_id}:footprint",
+        evidence_kind=GeometryEvidenceKind.UNVERIFIED_ESTIMATE,
+        measurement_kind=GeometryMeasurementKind.FOOTPRINT,
+        source_id="berzerkers-v995:geometry:lord-of-skulls:provisional-hull",
+        source_units=GeometrySourceUnits.INCHES,
+        source_dimensions=(
+            ("length", evidence["length_inches"]),
+            ("width", evidence["width_inches"]),
+        ),
+        document_reference=doc,
+        reviewer_status=GeometryReviewStatus.PROVISIONAL_ESTIMATE,
+        url=evidence["footprint_url"],
+    )
+    height = ModelGeometrySourceEvidence.from_source_dimensions(
+        evidence_id=f"{profile_id}:height",
+        evidence_kind=GeometryEvidenceKind.UNVERIFIED_ESTIMATE,
+        measurement_kind=GeometryMeasurementKind.HEIGHT,
+        source_id="berzerkers-v995:geometry:lord-of-skulls:approximate-height",
+        source_units=GeometrySourceUnits.INCHES,
+        source_dimensions=(("height", evidence["height_inches"]),),
+        document_reference=doc,
+        reviewer_status=GeometryReviewStatus.PROVISIONAL_ESTIMATE,
+        url=evidence["height_url"],
+    )
+    kind = ModelFootprintKind.RECTANGULAR
+    hull = ModelGeometryCatalogRecord(
+        model_geometry_id=profile_id,
+        model_profile_id=profile_id,
+        rules_footprint_policy=GeometryRulesFootprintPolicy.USE_HULL,
+        footprint=ModelFootprintDefinition.single_part(
+            footprint_id=f"{profile_id}:hull",
+            footprint_kind=kind,
+            part=ModelFootprintPartDefinition.from_evidence(
+                part_id="chassis", footprint_kind=kind, evidence=footprint
+            ),
+        ),
+        support_base=None,
+        z_offset=None,
+        height=ModelHeightDefinition.from_evidence(height),
+        evidence=(footprint, height),
+        source_ids=(footprint.source_id, height.source_id),
+    )
+    return hull, ModelHeightOverride(
+        datasheet_id=datasheet_id,
+        model_name="Khorne Lord of Skulls",
+        height=evidence["height_inches"],
+        height_units=GeometrySourceUnits.INCHES,
+        height_source_id=height.source_id,
+        height_document_reference=doc,
+        reviewer_status=height.reviewer_status,
+        evidence_kind=height.evidence_kind,
+    )
+
+
 def _september_datasheet_updates(catalog: ArmyCatalog) -> ArmyCatalog:
     """Replace the retained rows explicitly superseded by the September pack."""
     source = world_eaters_faction_pack_2026_09.SOURCE_PACKAGE_ID
-    frame_source = f"{source}:p8:chaos-rhino:frame"
+    frame_sources = {
+        RHINO: f"{source}:p8:chaos-rhino:frame",
+        world_eaters_faction_pack_2026_09.KHORNE_LORD_OF_SKULLS_DATASHEET_ID: (
+            f"{source}:p8:khorne-lord-of-skulls:frame"
+        ),
+    }
     toughness_source = f"{source}:p7:datasheet-toughness"
     weapon_sources = {
         f"{RHINO}:combi-bolter": f"{source}:p7:combi-weapons",
         f"{RHINO}:combi-weapon": f"{source}:p7:combi-weapons",
+        f"{CHAOS_TERMINATORS}:combi-bolter": f"{source}:p7:combi-weapons",
+        f"{CHAOS_TERMINATORS}:combi-weapon": f"{source}:p7:combi-weapons",
         f"{BERZERKERS}:bolt-pistol": f"{source}:p7:bolt-pistol",
         f"{INVOCATUS}:bolt-pistol": f"{source}:p7:bolt-pistol",
         f"{BERZERKERS}:chainblade": f"{source}:p7:chainblade",
@@ -397,6 +540,11 @@ def _september_datasheet_updates(catalog: ArmyCatalog) -> ArmyCatalog:
         "000002631:rend-and-tear": pack.rend_and_tear_rule_ir(),
     }
     updates = {
+        f"{CHAOS_TERMINATORS}:bloody-fury": (
+            8,
+            "Reroll ranged hits against the closest eligible target. On declaring a charge, "
+            "the unit can reroll it if its charge move ends engaged with the closest target.",
+        ),
         f"{RHINO}:meet-any-challenge": (
             7,
             "In your opponent's Movement phase, eligible enemy setup or completion of a "
@@ -488,14 +636,17 @@ def _september_datasheet_updates(catalog: ArmyCatalog) -> ArmyCatalog:
                     rule_ir_payload=cast(CatalogJsonObject, rule_ir.to_payload()),
                 )
             )
-        if sheet.datasheet_id in {BERZERKERS, KHARN}:
+        if sheet.datasheet_id in {BERZERKERS, KHARN, CHAOS_TERMINATORS}:
             sheet = replace(
                 sheet,
                 model_profiles=tuple(
                     replace(
                         profile,
                         characteristics=tuple(
-                            CharacteristicValue.from_raw(Characteristic.TOUGHNESS, 5)
+                            CharacteristicValue.from_raw(
+                                Characteristic.TOUGHNESS,
+                                6 if sheet.datasheet_id == CHAOS_TERMINATORS else 5,
+                            )
                             if value.characteristic is Characteristic.TOUGHNESS
                             else value
                             for value in profile.characteristics
@@ -505,11 +656,11 @@ def _september_datasheet_updates(catalog: ArmyCatalog) -> ArmyCatalog:
                     for profile in sheet.model_profiles
                 ),
             )
-        if sheet.datasheet_id == RHINO:
+        if sheet.datasheet_id in frame_sources:
             sheet = replace(
                 sheet,
                 keywords=replace(sheet.keywords, keywords=(*sheet.keywords.keywords, "FRAME")),
-                source_ids=(*sheet.source_ids, frame_source),
+                source_ids=(*sheet.source_ids, frame_sources[sheet.datasheet_id]),
             )
         sheets.append(
             replace(sheet, abilities=tuple(abilities), source_ids=(*sheet.source_ids, source))
@@ -521,9 +672,9 @@ def _september_datasheet_updates(catalog: ArmyCatalog) -> ArmyCatalog:
             replace(
                 row,
                 keywords=(*row.keywords, "FRAME"),
-                source_ids=(*row.source_ids, frame_source),
+                source_ids=(*row.source_ids, frame_sources[row.datasheet_id]),
             )
-            if row.datasheet_id == RHINO
+            if row.datasheet_id in frame_sources
             else row
             for row in catalog.model_keyword_assignments
         ),

@@ -54,12 +54,16 @@ subtracts 1 from the Damage characteristic of attacks allocated to the bearer.
 [40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
 
 Favoured of Khorne costs 20 points. A bearer on the battlefield can reroll up to
-two dice from each supported pool, including the battle-round-start Blessings
-roll and the separate roll from Skulls for the Skull Throne! in the same round.
-When Angron's Blood God's Favour also applies, the owner chooses which optional
-effect resolves first. Each die can be rerolled only once within its own pool.
-Other additional Blessings roll producers remain open.
-[Berzerker Warband](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband), [Core Concepts](https://www.40k.app/rules/01-core-concepts)
+two dice from the round-start, Skulls for the Skull Throne!, and Adamantine
+Avalanche pools in the same round. When Angron's Blood God's Favour applies,
+the owner chooses which optional effect resolves first. Each die can be
+rerolled only once within its own pool. Icon of Khorne Bloodshed adds dice to
+the next pool. At round start, each qualifying Khorne Lord of Skulls adds one
+Idol of Blessed Blood die. Favoured can select either kind of extra die.
+The full stock Lord of Skulls datasheet musters with provisional hull geometry.
+The tested gameplay covers Idol of Blessed Blood and Deadly Demise D6+2.
+Super-heavy War Engine movement remains unverified.
+[Berzerker Warband](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband), [Core Concepts](https://www.40k.app/rules/01-core-concepts), [Khorne Lord of Skulls](https://www.40k.app/factions/world-eaters/units/khorne-lord-of-skulls)
 
 Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
 and Gateways to Glory (10 points). Archslaughterer offers one optional use per
@@ -95,7 +99,7 @@ Provisional native execution covers selected v995 loadouts. Partial means some c
 
 ## Detachment Rule Support
 
-The focused World Eaters cases cover Relentless Rage and Wrath of Khorne in development. [Native Fight evidence](audit/berzerkers-v995.md#detachment-and-fight-follow-up)
+The focused World Eaters cases cover Relentless Rage, Adamantine Avalanche, and Wrath of Khorne in development. [Native Fight evidence](audit/berzerkers-v995.md#detachment-and-fight-follow-up)
 
 <!-- detachment-support -->
 

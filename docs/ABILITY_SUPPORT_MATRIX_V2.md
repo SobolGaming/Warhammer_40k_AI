@@ -189,6 +189,8 @@ This generated section reports pregame army-list rules enforced by `army_musteri
 
 Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into generated per-faction files under `docs/factions/`. Counts below separate implemented, partial, and source-only detachment rules. They do not claim that a whole faction, roster, mission, or full game is supported; selected-game claims come from the Phase 17O capability manifest.
 
+[Favoured of Khorne](factions/world-eaters.md#enhancements) is Supported across the v995 round-start, Skulls for the Skull Throne!, and Adamantine Avalanche Blessings pools, including eligible Idol and Bloodshed dice.
+
 | Faction | Detachments | Implemented | Partial | Source-only | Executable exact rules | File |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Orks | 12 | 1 | 0 | 11 | 14 | [orks](factions/orks.md) |

@@ -3433,6 +3433,19 @@ Accepted Malice selections validate the enhanced Shadow Legion bearer assignment
 
 Mandatory catalog Fight-start Battle-shock tests run through the phase-start timing window before the first Fight activation request. Each source ability occurrence records its canonical target batch and uses the existing public Battle-shock result and dice-reroll shapes. There is no target selection submission for an all-target rule. Disease of Mirth measures from the living bearer model and applies once to each eligible enemy rules unit; Horrifying Beauty can affect the same target independently. When both are eligible, the existing sequencing request selects the next rule. Both rules and their continuations use the Battle-shock inventory frozen when the window opens. The canonical Fight-opening Objective Control record includes authenticated sticky retention and determines Shadow of Chaos territory for that phase. Restore validates that record against the existing timing window and the historical placements, effects, and sticky registrations. The pending Fight order requires that opening record before the first test. Restore, deferred outcome discovery, and activation reconstruct Shadow eligibility from the original test. Datasheet auras use the source and target models at that roll. Corrupted Realspace uses an active registration and the marker controller at the roll. Healing and revival establish eligible models at the recorded activation.
 
+Adamantine Avalanche uses `select_faction_rule_fight_phase_start_option` before any
+Fight activation. The public request carries the Fight-start window and participant
+IDs, source hook, army owner, active turn owner, round, and canonical Terminator
+Squad recipient IDs. The engine draws one Blessings pool for that owner and
+window, including any available Bloodshed dice. All continuations identify the
+same `roll_id`. When both optional reroll effects are available, the
+`select_blessings_reroll_source` option identifies which to resolve first. The
+existing `blessings_pool_reroll` format selects eligible dice. The final
+`select_adamantine_avalanche_blessing` option includes the roll state, selected
+Blessing, and its consumed dice. The engine records at most one new Blessing for
+the listed recipients through the end of that Fight phase. The round activation
+history still includes the chosen Blessing after its effect expires.
+
 Catalog selected-target Fight-start options use the same `select_faction_rule_fight_phase_start_option` decision type with `submission_kind: "catalog_selected_target_fight_start_effect"` and hook ID `catalog-ir:selected-target-effect`. Request payloads include game ID, battle round, phase `fight`, active player ID, player ID, catalog record ID, ability ID/name, source rule ID, RuleIR hash, source unit/model IDs, selection clause ID, the replay-safe serialized `selection_clause`, effect clause IDs, `available_target_unit_instance_ids`, and `available_catalog_selected_target_options`. Available targets are canonical rules-unit IDs: attached components are deduplicated to one attached-unit ID, keyword predicates use the complete `RulesUnitView`, and distance, Engagement Range, and visibility predicates use all placed living models in the source and target rules units. Option payloads include `selected_catalog_target_effect` and replay-safe `generic_rule_effect_records`. Accepted selections persist engine-owned generic RuleIR effects until the end of the Fight phase, with canonical rules-unit targets and a selected-target gate carried in the effect parameters. Adapters must not invent target IDs, infer Engagement Range or distance predicates locally, mutate wound modifiers, or apply generic RuleIR effects locally.
 
 Catalog once-per-battle Fight-start options use the same decision type with
@@ -3866,6 +3879,13 @@ When both effects are eligible on the same round-start roll, the owner chooses t
 Accepted World Eaters selections create a deterministic `PersistingEffect` with effect kind `world_eaters_blessings_of_khorne` through the end of the current battle round and emit `world_eaters_blessings_of_khorne_selected`. Later phase/query hosts consume that effect through generic runtime surfaces: Unbridled Bloodlust grants +1 to Charge rolls per the 11th Edition update, Rage-fuelled Invigoration offers a fight-activation ability for 6" Pile-in/Consolidation moves, Martial Excellence/Warp Blades/Decapitating Strikes modify melee weapon profile keywords, and Total Carnage registers optional fight-on-death destruction reactions with the engine-owned 4+ trigger roll. Total Carnage destruction-reaction descriptors are self-invalidating: the attack-sequence trigger gate requires the descriptor battle round to match current state and requires the current active Blessings `PersistingEffect` to still contain Total Carnage.
 
 The 11th Edition Icon of Khorne update is represented as Bloodshed points. When a World Eaters unit destroys an enemy unit, the engine grants the next Blessings roll one additional D6 only if the destroying unit had a live Icon of Khorne bearer when the enemy unit destruction completed. Bloodshed points are spent into the next Blessings request and then consumed by that request payload; adapters must render this as engine-derived state, not calculate it from static selected wargear.
+
+For a round-start pool that includes Idol of Blessed Blood, the public
+Blessings selection request includes `idol_source_model_ids`. These entries
+line up with the extra dice after the eight base dice and any Bloodshed dice.
+The ordinary component choices use the same roll ID and indices, including
+across restoration. Skulls for the Skull Throne! and Adamantine Avalanche use
+their own Fight-phase pools.
 
 An authenticated `model_destroyed` occurrence can offer a finite source-bound `use_stratagem` choice in either Fight phase. For attack-owned destruction the opportunity opens after the attacking unit finishes all of its attacks, including split targets, and retains the original casualty and its destruction attribution. Skulls for the Skull Throne! offers only the canonical destroying World Eaters unit and identifies the destroyed Character or Monster model. Accepting the 1 CP use starts a separate Blessings pool tied to that use and casualty. The engine issues `select_model_destroyed_rule_option` requests for the source order when both rerolls apply, individual component reroll choices and one available additional Blessing. All choices are public and use engine-enumerated option IDs. The additional pool spends any available Bloodshed points. The selected new Blessing and any existing Blessings expire at the same round boundary.
 

@@ -40,6 +40,11 @@ WORLD_EATERS_FACTION_ID = "world-eaters"
 WORLD_EATERS_FACTION_KEYWORD = "WORLD EATERS"
 
 BERZERKER_WARBAND_ID = "berzerker-warband"
+# The retained datasheet row agrees with the indexed 40k.app card. September
+# adds FRAME to this datasheet without changing the Idol's round-start wording.
+KHORNE_LORD_OF_SKULLS_DATASHEET_ID = "000002642"
+IDOL_OF_BLESSED_BLOOD_ABILITY_ID = f"{KHORNE_LORD_OF_SKULLS_DATASHEET_ID}:idol-of-blessed-blood"
+
 BLOOD_SURGE_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p8:blood-surge"
 
 # Andrzej identified the supplied 40k.app six-card set as App-data v995
@@ -59,6 +64,11 @@ RELENTLESS_RAGE_DELTA = 1
 MEET_ANY_CHALLENGE_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p7:000002640:meet-any-challenge"
 MEET_ANY_CHALLENGE_RANGE_INCHES = 8
 MEET_ANY_CHALLENGE_TRIGGER_ACTIONS = frozenset({"set_up", "normal_move", "advance", "fall_back"})
+
+
+BUTCHERS_OF_KHORNE_ID = "butchers-of-khorne"
+ADAMANTINE_AVALANCHE_SOURCE_ID = f"{SOURCE_PACKAGE_ID}:p3:adamantine-avalanche"
+ADAMANTINE_AVALANCHE_UNIT_KEYWORD = "TERMINATOR SQUAD"
 
 
 BRAZEN_ENGINES_ID = "brazen-engines"

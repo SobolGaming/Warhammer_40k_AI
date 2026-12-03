@@ -163,10 +163,14 @@ def _deadly_demise_mortal_wounds_payload(token: str) -> dict[str, JsonValue]:
     )
 
     normalized = _string_identifier("Deadly Demise mortal wounds token", token).upper()
-    if normalized == "D3":
-        return {"kind": "d3"}
-    if normalized == "D6":
-        return {"kind": "d6"}
+    die, separator, bonus = normalized.partition("+")
+    if die in ("D3", "D6"):
+        wounds: dict[str, JsonValue] = {"kind": die.lower()}
+        if separator:
+            if not bonus.isascii() or not bonus.isdecimal() or int(bonus) < 1:
+                raise GameLifecycleError("Deadly Demise dice modifier must be positive.")
+            wounds["modifier"] = int(bonus)
+        return wounds
     try:
         value = int(normalized)
     except ValueError as exc:
