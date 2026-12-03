@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
@@ -81,7 +81,7 @@ SKULLS_OWNER = "tests/factions/world_eaters/unit/test_skulls_for_the_skull_thron
 
 AVALANCHE_BASE = "cc16182840ba6a8e5a45e435d07a41d1c46e45a3"
 AVALANCHE_RECEIPT = "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json"
-AVALANCHE_SHA256 = "385b9550ed36e1384f689b3177169a8b73d69d88be7bc647bbdbae0322bef333"
+AVALANCHE_SHA256 = "3b25dffd4947c8204bff8f02f7339612218a1ec43702f465f433d51c9ac74c85"
 
 BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
 BATTLE_LUST_RECEIPT = "data/source_audits/ci64_provenance_v1/battle-lust-v1.json"
@@ -255,6 +255,18 @@ def _validate_avalanche_admission(root: Path) -> FightStartAdmission | None:
     )
 
 
+def _avalanche_test_successor(root: Path, owner: str) -> FightStartAdmission | None:
+    admission = avalanche_admission(root)
+    if admission is None:
+        return None
+    # Each predecessor authenticates its own preimage; final admission binds both.
+    return replace(
+        admission,
+        tests={owner: admission.tests[owner]},
+        test_preimages={owner: admission.test_preimages[owner]},
+    )
+
+
 def _validate_skulls_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -265,7 +277,7 @@ def _validate_skulls_admission(root: Path) -> FightStartAdmission | None:
         base=SKULLS_BASE,
         owner=SKULLS_OWNER,
         successor=avalanche_admission(root),
-        test_successor=avalanche_admission(root),
+        test_successor=_avalanche_test_successor(root, SKULLS_OWNER),
     )
 
 
@@ -443,6 +455,7 @@ def _validate_berzerker_glaive_admission(root: Path) -> FightStartAdmission | No
         base=BERZERKER_GLAIVE_BASE,
         owner=BERZERKER_GLAIVE_OWNER,
         successor=secured_objective_expiry_runtime_admission(root),
+        test_successor=_avalanche_test_successor(root, BERZERKER_GLAIVE_OWNER),
     )
 
 
@@ -770,7 +783,8 @@ def _load_admission(
     updated_tests = {CRAVEN_OWNER} if has_roster_test_preimage else set()
     if base == AVALANCHE_BASE:
         expected_keys |= {"test_preimages"}
-        updated_tests.add(SKULLS_OWNER)
+        expected_tests.add(BERZERKER_GLAIVE_OWNER)
+        updated_tests.update((BERZERKER_GLAIVE_OWNER, SKULLS_OWNER))
     test_preimages = data.get("test_preimages", {})
     if (
         data.keys() != expected_keys

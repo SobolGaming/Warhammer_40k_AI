@@ -212,8 +212,8 @@ _SCOPES = (
     ReviewedScope(
         FAVOURED_AVALANCHE_BASE,
         FAVOURED_AVALANCHE_SPEC_PATH,
-        "0bb6a12050d6ef4fd27e43362279b69aadd98fc52b2ca43348792ad3ccf162c8",
-        "a93091d707a92779ea737b74fe60737dbddea775492891276addec8c853d1b49",
+        "48b0ff4de960a3a56d866a210db04aef5af04714a185aaad8892d0dff58d370f",
+        "825f18f5b2d85d5667f907966be360d49b18e1b1fd2b34e6162a173ccbe8733b",
         FAVOURED_AVALANCHE_REPORT_PATH,
         frozenset(
             {
@@ -259,6 +259,7 @@ _SCOPES = (
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
                 "tests/destruction_occurrence_fixture_helpers.py",
+                "tests/factions/world_eaters/unit/test_berzerker_glaive.py",
                 "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py",
                 "tools/generate_faction_content_scaffold.py",
                 "tools/performance_tool_inputs_v4.py",

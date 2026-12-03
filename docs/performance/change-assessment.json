@@ -102,11 +102,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json": {
-      "after_sha256": "385b9550ed36e1384f689b3177169a8b73d69d88be7bc647bbdbae0322bef333",
+      "after_sha256": "3b25dffd4947c8204bff8f02f7339612218a1ec43702f465f433d51c9ac74c85",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "385b9550ed36e1384f689b3177169a8b73d69d88be7bc647bbdbae0322bef333",
+          "after": "3b25dffd4947c8204bff8f02f7339612218a1ec43702f465f433d51c9ac74c85",
           "before": null
         }
       }
@@ -161,82 +161,12 @@
         }
       }
     },
-    "docs/performance/current/favoured-avalanche-dice-sustained.json": {
-      "after_sha256": "e71cf91972944b88f5a99f715875fce6cd6d62b99b4cc7f37db432c390f55e09",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "e71cf91972944b88f5a99f715875fce6cd6d62b99b4cc7f37db432c390f55e09",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-dice.json": {
-      "after_sha256": "7bde293d44646a00c2a1c758b36948d14b46333b4282c5373585702511bec250",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "7bde293d44646a00c2a1c758b36948d14b46333b4282c5373585702511bec250",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
-      "after_sha256": "69aaea2e9777dd39492d2168df4365fc6877dee15df09a15ea624357ff21389d",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "69aaea2e9777dd39492d2168df4365fc6877dee15df09a15ea624357ff21389d",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-fight.json": {
-      "after_sha256": "fd891dbf32802e214d2f191f23b7d8c2ce914e63243c3194d802cbae32c81c46",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "fd891dbf32802e214d2f191f23b7d8c2ce914e63243c3194d802cbae32c81c46",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-movement.json": {
-      "after_sha256": "f87c4bde6cd1ba39b492af87e125a372156a6b356c8ecb68fca64a9fed1bb5e7",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "f87c4bde6cd1ba39b492af87e125a372156a6b356c8ecb68fca64a9fed1bb5e7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-reconstruction.json": {
-      "after_sha256": "5c95d2d081f7b06346ce784452dc90b89f4da56e9b9dc28c9e12c80359e8c707",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "5c95d2d081f7b06346ce784452dc90b89f4da56e9b9dc28c9e12c80359e8c707",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-roster.json": {
-      "after_sha256": "6d2fe61057c20623a7927bcc14165f2f7163663a9fccfb1ab9a825ba53f51421",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "6d2fe61057c20623a7927bcc14165f2f7163663a9fccfb1ab9a825ba53f51421",
-          "before": null
-        }
-      }
-    },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
-      "after_sha256": "0bb6a12050d6ef4fd27e43362279b69aadd98fc52b2ca43348792ad3ccf162c8",
+      "after_sha256": "48b0ff4de960a3a56d866a210db04aef5af04714a185aaad8892d0dff58d370f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0bb6a12050d6ef4fd27e43362279b69aadd98fc52b2ca43348792ad3ccf162c8",
+          "after": "48b0ff4de960a3a56d866a210db04aef5af04714a185aaad8892d0dff58d370f",
           "before": null
         }
       }
@@ -272,23 +202,31 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "233525a14b41c822ee9c5314e842e082957cfa10634cf7a092cdd7897fcc864b",
+      "after_sha256": "83dadc736258e6be1d5b9ee4d0ddc805e289044396012e6cda1f94a3bda13f18",
       "before_sha256": "7904e1d073af125fec56d434d3e29e1697243c798325256daa814e86f350b56e",
       "owners": {
         "@module": {
-          "after": "d0cf0731e9aba6d38978301190d9f20db14d22d474c4c4db2c4f8c3609334f25",
+          "after": "8e8bc1d79d505981d2b400a59484c664e87aef95f9a5b197284d63ddf62dfdd1",
           "before": "f4326b96dde090f24dedebcea3d66c440a6586166f610bc523805156820a2347"
         },
+        "_avalanche_test_successor": {
+          "after": "df417a56a4bf5a99e747f4bb0fd24e9f33fdf9f00bde34f5cc7a5b3a7d585273",
+          "before": null
+        },
         "_load_admission": {
-          "after": "019fd567a62697c227074e48f6a9b0592ba1dd85f78259478584ddfcf8629940",
+          "after": "d14bb6c6a2bc9ab3a009a82c6fec597715c2c1fbdc8ae41bffbdaea5e389802a",
           "before": "dea2a83cfeca126a63474d2abbfd79dae3987f31593889042aba6a30e3cde0f3"
         },
         "_validate_avalanche_admission": {
           "after": "e39b1165ece25ac751fad1cc43680433c8e111fe81dfb232fc21a5205605cb74",
           "before": null
         },
+        "_validate_berzerker_glaive_admission": {
+          "after": "e0ffc95dc71d7b34a9dc410271d4b9069d1f69b5afdec5999fcea9812b18b736",
+          "before": "3562e834a527a618827404a5f138de2001059a8effa803e104258b9af370e8eb"
+        },
         "_validate_skulls_admission": {
-          "after": "72280ebf36c16393ae989ae3a68b2fbdd8f5a2d83929072876add48d13d8ad8c",
+          "after": "7e32e38c3178b1775f02ccf743cf08022cf9ed49426aa627d80b2ccef6484bc4",
           "before": "e3a07196b49e65132bc29fd489afc93a3b813c1975430033749fba30018127fc"
         },
         "avalanche_admission": {
@@ -679,6 +617,20 @@
         }
       }
     },
+    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
+      "after_sha256": "80c3958d8395676b4ac1ca0bd0486d0955f6762b87ff497b284c70a40cfae8f8",
+      "before_sha256": "75d19027f242b63f2f87bfd5e642579572d375f79b60751d659298949afaa5b7",
+      "owners": {
+        "@module": {
+          "after": "8ada94a6f2bf9fce70605706c03c0f2ab7d889cc24b039a8803e6b4ad96e42a5",
+          "before": "b0875b1a867ce1764768f710891a214763974825c1237adae294466540504d4e"
+        },
+        "package": {
+          "after": "7ca6d151ddea0c38b7e2825c75bf02ebc7c9fc57f9b83f6c154b2d2dcb824f1e",
+          "before": "0a8f340368d28c1b71015f434633fc598298692c612fcc458b2fcbc31c09117a"
+        }
+      }
+    },
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
       "after_sha256": "d87cf54d6a4a5ef030b73886f956f6d4681c2fc207ccaa64eff52e9cebf0d1f9",
       "before_sha256": "4e48bf9d6b7667334b8acef1a7a13b4524d4cb0b002c76df6d36b7430cdcee65",
@@ -820,11 +772,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "ceb85f30fcccabfbc38ea87e2d9c7ad99f5beb1532a8baabe3ef555fd0cc3ebb",
+      "after_sha256": "ff26bdcaf6723a3cc59713883f02dbde75bde07d42097e2976a996574cb6bfb2",
       "before_sha256": "4fb6dba6601b5d314b7461331f1bcf607be0fca2fc4e1d47d370d301257bde90",
       "owners": {
         "@module": {
-          "after": "167547efa2aac30a38efad18fd65edc8f642f58eb70f2b6675cf1b0c2c45a457",
+          "after": "09b6d3bca034c36b804a95b70c9683c5099ebefdd69dac950b0a8341dbab21a8",
           "before": "2637b9a376cca6d7474bf361d1fb954a5f7c2d3a4886176e4e8bb3a4e56a8d0e"
         }
       }
@@ -1035,76 +987,6 @@
       "selected_families": [],
       "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
       "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
-    },
-    "docs/performance/current/favoured-avalanche-dice-sustained.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-dice.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-fight.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-movement.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-reconstruction.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-roster.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the repaired measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
       "category": "rule_semantics",
@@ -1437,6 +1319,16 @@
       "selected_families": [],
       "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
       "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
+    },
+    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerker-glaive-native-evidence"
+      ],
+      "rationale": "Bridges only the added Juggernaut Lord into the complete Berzerkers Glaive fixture catalog.",
+      "selected_families": [],
+      "source_obligation": "The base catalog retains the legal attachment targets and their existing geometry. The incremental bridge keeps the fixture's supplied Lord geometry.",
+      "unchanged_work": "Preserves the stock catalog dependency closure, MFM attachment legality, existing Glaive assertions and roster, and all registered comparison work."
     },
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
       "category": "rule_semantics",

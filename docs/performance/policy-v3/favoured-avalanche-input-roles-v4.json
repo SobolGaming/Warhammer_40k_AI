@@ -11,6 +11,7 @@
     "tests/code_quality/test_registered_source_scopes.py": "Exercises current scope routing and historical projection outside the measured case.",
     "tests/daemons_native_source_preservation.py": "Authenticates the additive scope registration against the exact retained bytes.",
     "tests/destruction_occurrence_fixture_helpers.py": "Provides native gameplay setup independent of the contract-generation workload.",
+    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": "Exercises the Juggernaut Lord's Glaive in native gameplay outside the timed contract workload.",
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": "Exercises stock Blessings, roster intake and replay separately from the measured case.",
     "tools/generate_faction_content_scaffold.py": "Registers the implemented Avalanche rule contribution for scaffold and source-quality checks without running inside contract generation.",
     "tools/performance_tool_inputs_v4.py": "Defines the closed role specification and checks the exact two input inventories.",

@@ -90,6 +90,12 @@
     }
   },
   "test_preimages": {
+    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
+      "blob_sha1": "be229631151742b9bd74e10773ff3ca44983e0cf",
+      "bytes": 18448,
+      "mode": "100644",
+      "sha256": "75d19027f242b63f2f87bfd5e642579572d375f79b60751d659298949afaa5b7"
+    },
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
       "blob_sha1": "1427c9bdb198f32ca4c962544aff1e3a9bbe691e",
       "bytes": 36141,
@@ -98,6 +104,12 @@
     }
   },
   "tests": {
+    "tests/factions/world_eaters/unit/test_berzerker_glaive.py": {
+      "blob_sha1": "32d7e375631dfbea52ed335680238414c740f5cf",
+      "bytes": 18388,
+      "mode": "100644",
+      "sha256": "80c3958d8395676b4ac1ca0bd0486d0955f6762b87ff497b284c70a40cfae8f8"
+    },
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
       "blob_sha1": "7badb2f17ddde396be80024c8731f32b7712e480",
       "bytes": 67736,
