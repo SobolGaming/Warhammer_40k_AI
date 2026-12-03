@@ -1,650 +1,341 @@
 {
-  "base": "a88e543113836a205c3daff6ebe2591cf0d1c3e2",
+  "base": "cdb3b9c98f852377ccb3ff21177028f34fdd23ed",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e",
-      "before_sha256": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6",
+      "after_sha256": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64",
+      "before_sha256": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e",
       "owners": {
         "@document": {
-          "after": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e",
-          "before": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6"
+          "after": "6d6509d7ab3cfba2c35fd84f87d3ead4763f65a5958a445f985d635a9cdc8c64",
+          "before": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19",
-      "before_sha256": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3",
+      "after_sha256": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5",
+      "before_sha256": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19",
       "owners": {
         "@document": {
-          "after": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19",
-          "before": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3"
+          "after": "20a60c0ab211561404e3b7b1d387d362e8e6d5eb34b8d1b68a9cf38c8e7587b5",
+          "before": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc",
-      "before_sha256": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d",
+      "after_sha256": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33",
+      "before_sha256": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc",
       "owners": {
         "@document": {
-          "after": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc",
-          "before": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d"
+          "after": "282e438f31241b35735d43ca446e4c6a49e67293214ffb67917632e16ccc7d33",
+          "before": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d",
-      "before_sha256": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a",
+      "after_sha256": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1",
+      "before_sha256": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d",
       "owners": {
         "@document": {
-          "after": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d",
-          "before": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a"
+          "after": "64d3b25558cd5ba44d888bd7cd577dd09ec95e4e82e097842b1e305d529dcdc1",
+          "before": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008",
-      "before_sha256": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490",
+      "after_sha256": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb",
+      "before_sha256": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008",
       "owners": {
         "@document": {
-          "after": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008",
-          "before": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490"
+          "after": "dd4d157cfd425e1cb264089c6d709e592917c09b2df9ba3c790d822be68162fb",
+          "before": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501",
-      "before_sha256": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c",
+      "after_sha256": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7",
+      "before_sha256": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501",
       "owners": {
         "@document": {
-          "after": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501",
-          "before": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c"
+          "after": "526eb8220e958b6cb187da1983a7529e33a2a41e989ad65525f2130fed4a81f7",
+          "before": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2",
-      "before_sha256": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469",
+      "after_sha256": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9",
+      "before_sha256": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2",
       "owners": {
         "@document": {
-          "after": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2",
-          "before": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469"
+          "after": "f1ecf592df578de6dad16c0ff73708adfc5a2de0d60dacf18a8604a36babedd9",
+          "before": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3",
-      "before_sha256": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36",
+      "after_sha256": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f",
+      "before_sha256": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3",
       "owners": {
         "@document": {
-          "after": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3",
-          "before": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36"
+          "after": "9d24664fba0c1656e2a43ac5f255d92fefe0cc7a7343bacc24cecc880b83188f",
+          "before": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c",
-      "before_sha256": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4",
+      "after_sha256": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3",
+      "before_sha256": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c",
       "owners": {
         "@document": {
-          "after": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c",
-          "before": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4"
+          "after": "9fd2af9ca1ad3c1e3da46249533d703c41fe3ee90cf558b42e75906fe711ebd3",
+          "before": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba",
-      "before_sha256": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7",
+      "after_sha256": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4",
+      "before_sha256": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba",
       "owners": {
         "@document": {
-          "after": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba",
-          "before": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7"
+          "after": "cea4ca25ba4b7670d88ae6a0b4e252ddde15a5cabf3d986c970c7100e96958e4",
+          "before": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90",
-      "before_sha256": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294",
+      "after_sha256": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6",
+      "before_sha256": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90",
       "owners": {
         "@document": {
-          "after": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90",
-          "before": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294"
+          "after": "e3afd9687a2ef15181a05bb33f2658699a0f472ac4b4d5c514b41b017f5395d6",
+          "before": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9",
-      "before_sha256": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae",
+      "after_sha256": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71",
+      "before_sha256": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9",
       "owners": {
         "@document": {
-          "after": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9",
-          "before": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae"
+          "after": "401dc9ae10ae12f8b02d6bdf974f4239f99c4d3149dfcbe89f0cf1ef74f0dc71",
+          "before": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d",
-      "before_sha256": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474",
+      "after_sha256": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5",
+      "before_sha256": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d",
       "owners": {
         "@document": {
-          "after": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d",
-          "before": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474"
+          "after": "916a179f9c03c47a616d06e3ae50d48979c052a4a951fcedd80b3ee4f06b56e5",
+          "before": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2",
-      "before_sha256": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806",
+      "after_sha256": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92",
+      "before_sha256": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2",
       "owners": {
         "@document": {
-          "after": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2",
-          "before": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806"
+          "after": "a0532b7b348244e435b4ce0ba73a478bc1fed166495691aa74d950548dadfd92",
+          "before": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee",
-      "before_sha256": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754",
+      "after_sha256": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42",
+      "before_sha256": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee",
       "owners": {
         "@document": {
-          "after": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee",
-          "before": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754"
+          "after": "8bf4408545e76ad388f12d8da012e2b571b56f11b306cc6e5b860eb2aa140d42",
+          "before": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743",
-      "before_sha256": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d",
+      "after_sha256": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3",
+      "before_sha256": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743",
       "owners": {
         "@document": {
-          "after": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743",
-          "before": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d"
+          "after": "f5709ecd13928b3decaa4113dbd6c3b6bb466b949bb9f7ab9a5ec64af1e6f8a3",
+          "before": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5",
-      "before_sha256": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a",
+      "after_sha256": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b",
+      "before_sha256": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5",
       "owners": {
         "@document": {
-          "after": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5",
-          "before": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a"
+          "after": "c230602df4e2fb491d0b6428d2ee354b91c6060433ed46cdc228130d7391792b",
+          "before": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49",
-      "before_sha256": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c",
+      "after_sha256": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918",
+      "before_sha256": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49",
       "owners": {
         "@document": {
-          "after": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49",
-          "before": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c"
+          "after": "902ba8e3d8cc5b9beffe5deb1eeca15f6dca32bd1e7e3e49f5b6943ff1d4d918",
+          "before": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3",
-      "before_sha256": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da",
+      "after_sha256": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e",
+      "before_sha256": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3",
       "owners": {
         "@document": {
-          "after": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3",
-          "before": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da"
+          "after": "2bce4e8ecca68e281e418b75a64bb2763e14aa892dc5fbe13bda4ce20fb6b10e",
+          "before": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75",
-      "before_sha256": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a",
+      "after_sha256": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508",
+      "before_sha256": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75",
       "owners": {
         "@document": {
-          "after": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75",
-          "before": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a"
+          "after": "7e9c318d0c153be8758d9ddf04e119e1092f37df0c2ea6aca2aa23ef6cb4f508",
+          "before": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c",
-      "before_sha256": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926",
+      "after_sha256": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64",
+      "before_sha256": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c",
       "owners": {
         "@document": {
-          "after": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c",
-          "before": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926"
+          "after": "9444ba0700364abe1b709c4d5a02b49a4f57cbb2906307cb86e987553f5b6f64",
+          "before": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json": {
-      "after_sha256": "77a94dfac79093c262433c6e2a6ace869c6c4bc5a35a9464d6f56950ade7d66d",
+    "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json": {
+      "after_sha256": "414d0145361179c25a6ef0ae3409482264d14ca94465834913462f24fe05e999",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "77a94dfac79093c262433c6e2a6ace869c6c4bc5a35a9464d6f56950ade7d66d",
-          "before": null
-        }
-      }
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
-      "before_sha256": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d",
-      "owners": {
-        "@document": {
-          "after": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
-          "before": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d"
-        }
-      }
-    },
-    "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98",
-      "before_sha256": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728",
-      "owners": {
-        "@document": {
-          "after": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98",
-          "before": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728"
-        }
-      }
-    },
-    "docs/factions/world-eaters.md": {
-      "after_sha256": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d",
-      "before_sha256": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a",
-      "owners": {
-        "@document": {
-          "after": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d",
-          "before": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a"
-        }
-      }
-    },
-    "docs/performance/current/favoured-of-khorne-dice-sustained.json": {
-      "after_sha256": "10ff1d279d22c8c329c289725e9cd7b4a79b49d626f5b4ad148b3a85683a1141",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "10ff1d279d22c8c329c289725e9cd7b4a79b49d626f5b4ad148b3a85683a1141",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-of-khorne-dice.json": {
-      "after_sha256": "0124c98b09a8c90f6e9302c6e092ce627ad98bc9a13e9db2ddbaeb2457a6899c",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "0124c98b09a8c90f6e9302c6e092ce627ad98bc9a13e9db2ddbaeb2457a6899c",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json": {
-      "after_sha256": "93ed74259d1a64ea1b39a6e3af0f303533975d056e86957ccd7c56f6c78f7c40",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "93ed74259d1a64ea1b39a6e3af0f303533975d056e86957ccd7c56f6c78f7c40",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-of-khorne-fight.json": {
-      "after_sha256": "cec4c1f79c3d4cb36cc1c9895b25daeeb8745f20aa84ea0bbd0a443dfdd7d3ba",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "cec4c1f79c3d4cb36cc1c9895b25daeeb8745f20aa84ea0bbd0a443dfdd7d3ba",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-of-khorne-movement.json": {
-      "after_sha256": "9b92308ea9e61d2f328bf26aad9291766e7bb255ad1e6c7c8974cf08c1901e85",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "9b92308ea9e61d2f328bf26aad9291766e7bb255ad1e6c7c8974cf08c1901e85",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-of-khorne-shock-reconstruction.json": {
-      "after_sha256": "d957cc89dce48ed86c7bf633ca4790dcf2aadf60ce0b7891630f3172ef68da38",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "d957cc89dce48ed86c7bf633ca4790dcf2aadf60ce0b7891630f3172ef68da38",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json": {
-      "after_sha256": "6fd7bb8071a75b59b8bd4e70b4a1be02ee09b71f3b250b5c74ace6d01775cfe0",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "6fd7bb8071a75b59b8bd4e70b4a1be02ee09b71f3b250b5c74ace6d01775cfe0",
+          "after": "414d0145361179c25a6ef0ae3409482264d14ca94465834913462f24fe05e999",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759",
-      "before_sha256": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074",
+      "after_sha256": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e",
+      "before_sha256": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759",
       "owners": {
         "@document": {
-          "after": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759",
-          "before": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074"
+          "after": "e33552a2e50effa97927f1f089e1a9c3eb3f453fc69979028963b655406cbe3e",
+          "before": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "f52f3d93ed791c6a03743bb23ecd68a9d3c3dbd3a44d6933478957fa71eba4f8",
-      "before_sha256": "bf7a0bbc0eb13dae38937479df34c3f7d16d4f8887ceddab484d53ba68ad9584",
+      "after_sha256": "84995c285eb76f3627ad54a1452a232596416bf7d8bbacb485d204a96c058824",
+      "before_sha256": "f52f3d93ed791c6a03743bb23ecd68a9d3c3dbd3a44d6933478957fa71eba4f8",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "be0ce77bcc0285ca4defa1e8fed0a18d39f22e5d0f2f1443172d4452131d1254",
-          "before": "0e8eda13acac79b06417d134e51d7b3eb0c871e247ebf6558007544e9dfda6a7"
+          "after": "732376da62a6fa77a85a15f61b9c9158138f374ae5a57df44dafe488c3a678e9",
+          "before": "be0ce77bcc0285ca4defa1e8fed0a18d39f22e5d0f2f1443172d4452131d1254"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "d59437f00c2d71f870cfa63ee9b56a5dd3db94cb26710f11ca1ba0b5ee285d81",
-      "before_sha256": "19c7e0584d12ed037cc7240213fd16f9dd6cb8e31b6789cd945b2522732e670d",
+      "after_sha256": "9508c840af578a5f0be625b883b1230b9e3b96d3e5bb0d02af2d5c10eb30ed9c",
+      "before_sha256": "d59437f00c2d71f870cfa63ee9b56a5dd3db94cb26710f11ca1ba0b5ee285d81",
       "owners": {
         "fortification_test_addition": {
-          "after": "86c9651ff3f35f50063e1b99dfb8a065d7f67e9eab4a5f695c3ef1967b1918b6",
-          "before": "adaa93eddc848ec7cfaff04eba9888a3270d9a68d7f4643fc2ab1034102cbc6b"
+          "after": "cd0780ae573418c5ec63343c9df61eb2b947f8c0ec0f8dc96ddd61fc1ab60e11",
+          "before": "86c9651ff3f35f50063e1b99dfb8a065d7f67e9eab4a5f695c3ef1967b1918b6"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "5081dcd20f8d0d90c811e3be964d6d6bb96223f30181576cd3cdd00696d4224b",
-      "before_sha256": "7d4c78619e1b9596e25c9e59d3a85489a76d798ffe67ab52a9e383c56bb28899",
+      "after_sha256": "990de56c328775f1612d89f10545249edca203165fc5ad67f6c809b0ca1b8eeb",
+      "before_sha256": "5081dcd20f8d0d90c811e3be964d6d6bb96223f30181576cd3cdd00696d4224b",
       "owners": {
         "@module": {
-          "after": "5011663239a522b4df3a9ddc412e492472f589b92a12551512e34b35cb8d94c1",
-          "before": "6c7c8ae1b5ff3724ac63f84eb109930aefbdcd1696dc3f010a1f65ef64e6ec7b"
-        },
-        "_Receipt": {
-          "after": "834a17c2900f1a1071a4f2eb5805db9c6b90df4c52ab2cb2dc3734ee0505b165",
-          "before": "e8ce40f35cc0fe0866dfbdb842a87fdaab49fd3bcd1d471bdad1013c997af93a"
+          "after": "2356c894ab0a79152a7af0ddaa68ebe8126de7d45fa952785b260f3f7318be55",
+          "before": "5011663239a522b4df3a9ddc412e492472f589b92a12551512e34b35cb8d94c1"
         },
         "_load_admission": {
-          "after": "497335d0f407d6449de913a447ca25fbcf4b52c8add6fdeebd79abdf2e75491d",
-          "before": "644c84720ce652257b42f2c0ccf51e158403e80628f65e5b0b1cca651420a54f"
+          "after": "ffe9230497a29646a4d07c2272dec1327079745f8e1336064b2e56272107f442",
+          "before": "497335d0f407d6449de913a447ca25fbcf4b52c8add6fdeebd79abdf2e75491d"
         },
-        "_validate_favoured_of_khorne_admission": {
-          "after": "aada5ee1616d77b88620df4250ccb030e1e9c8a9014e06eda9508c1a30274f10",
+        "_validate_attached_strategic_reserves_admission": {
+          "after": "0517c61fe9abfb282347682c5d97f929a9c83a65d59387c32900eb9ad7637980",
           "before": null
         },
-        "_validate_helm_of_brazen_ire_admission": {
-          "after": "6e6470a87765ec7699dac2d5068975722721c165d9463e2297766078ba0a348b",
-          "before": "28f6d042a7f4c76080297bf5e67af78c23dfebfd50b00b0fec67ad11f6c603fb"
+        "_validate_blood_offering_admission": {
+          "after": "3c7e7821aca2f0c00d6872257c2364aef1b39801b34e6550ab6fc16bc1e58f80",
+          "before": "a7dea1ca9b0ac849cc2932c0eed2271096f914336eb88e5d6d49327e9ba845eb"
         },
-        "favoured_of_khorne_admission": {
-          "after": "7b596ca685173d00b24eb44ff4e8fe3d4249f9a519842552ab506a2e1a0a2b68",
+        "_validate_favoured_of_khorne_admission": {
+          "after": "64b259b17277167a72f70f304e9b51e1d8873f5ad26f8ae98c69f3803cbc3c50",
+          "before": "aada5ee1616d77b88620df4250ccb030e1e9c8a9014e06eda9508c1a30274f10"
+        },
+        "attached_strategic_reserves_admission": {
+          "after": "3a046deba834cf5971df7b7b60f318fad71183db4555eb69e4d77ecd8e74b38e",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae",
-      "before_sha256": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc",
+      "after_sha256": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64",
+      "before_sha256": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae",
       "owners": {
         "@document": {
-          "after": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae",
-          "before": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc"
+          "after": "4299cd29676cda98241021149998733c192858486591b090af820c43b6941a64",
+          "before": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae"
         }
       }
     },
-    "src/warhammer40k_core/engine/battle_round_hooks.py": {
-      "after_sha256": "093c4184eb0b0971f422e88942cd32547583e260d7287cb63336b14c83e4b2b7",
-      "before_sha256": "352921209d966059cf1846534cc182ee4ebf991b30616976e545639a17c08b49",
+    "src/warhammer40k_core/engine/deployment.py": {
+      "after_sha256": "87e6a46dd084871ab857ec52bb8966be004eff650db065250a7913ca1bc98678",
+      "before_sha256": "e4266d07aaaaac8f7dda6d47b91e322768fa442fcd089bf1d64374110c88875f",
       "owners": {
-        "@module": {
-          "after": "17311ad73ae15f8d1a5c963d93e11c2209719434638eca2d7ef1a2c483e3553f",
-          "before": "04d862809e866c08e798ca5e815bb6a4a73e2f3a2446b04e8732bd202587952b"
-        },
-        "BattleRoundStartHookBinding": {
-          "after": "43d6966e0dd7678c911020d47148e1e216f02bea6f63402f0c06dd1c9ea56682",
-          "before": "9c343a28c037053e6b1667c3b30a13e7841f106feee0c77cffba1ff20abb91b7"
-        },
-        "BattleRoundStartHookRegistry.sequencing_candidates_for": {
-          "after": "5fc75da218b46489c54978613a6cc3eb7ec04613cb1a8bcb3516a14296796b70",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/boundary_rule_authority.py": {
-      "after_sha256": "60037b61d8cb39c43b66050896fb6930f8f7122686af50c74ebd35fe5e848a83",
-      "before_sha256": "4ecc7d5b5e8c51aa1df4c3c42e259a0c092cce9cecf17b6bc01b27fe04a501e8",
-      "owners": {
-        "@module": {
-          "after": "a918cb13602a7da71cc29b171c3a2cca0c3640791f3dc5bd38233887f7e2e97b",
-          "before": "eb77779e63bc041e9d0d0b2d6f390282c1927e67208ddf1b42d50690ce274b98"
-        },
-        "validate_boundary_order_candidates": {
-          "after": "94faa86964dc04ec4f5bb6a6bfcd0f3809fcc84bd88f7413692dc8aae333a190",
-          "before": "5cd8e99dc8a6682f40b85bf0e4e22370493c389070e63a1bf65d69bc9c608522"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
-      "after_sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9",
-      "before_sha256": "cd6055c31b152260ce33833871656addb18170960c39b50908f49552c97bb0b8",
-      "owners": {
-        "runtime_contribution": {
-          "after": "56b7d6c8d4f84e3490f176418751527783f57bb0b04fe89f2ee3a5a279b6c082",
-          "before": "4d4cad3583c9373eedae08ec15abd926d7efd7958b651d19ff46cdff0e36448c"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
-      "after_sha256": "8ed5d1022c656789ef2069410bcfc6537f7f9d9147827b60f939e0ce839caf35",
-      "before_sha256": "f10f2a01c773d0e786fefe7b9152214ae6f7a4f08a3a6d4d222d06becfa25026",
-      "owners": {
-        "@module": {
-          "after": "55d88a6f27d577788390dab162727343f7e248245547c49571ea7f98fb22996a",
-          "before": "fc18835e1de6bb30f86310b959dba8ec1b56b3d63f417622f436118a6d0ab287"
-        },
-        "BlessingsRerollSource": {
-          "after": "67f2119df6dc325c4b22c9a66837c660bbbd39abf35ab208438269147b82eddd",
-          "before": null
-        },
-        "_candidates": {
-          "after": "179cf244b7b89d8234811fc484073287be3d25e793506079e53839280b0ee08f",
-          "before": null
-        },
-        "_prepared_roll": {
-          "after": "da5b560a7a7fd73c8674d2a1f8b1287470c27040b5657591f3427bec636c15db",
-          "before": null
-        },
-        "_reroll_sources": {
-          "after": "a35fca4c2ecbabd37f88619a8df0f395e37fcf8d1eab3b01efa39bac3e9c2a39",
-          "before": null
-        },
-        "_selection": {
-          "after": "8c6f73b5188d916383ffa3571f71c1363692dd908082144ea59a0c11c224a5e0",
-          "before": "2428a51c90b433f4ba633c75ce6b45a6f38b4119836d579338bb71a0fd1ca4d9"
-        },
-        "_source_request": {
-          "after": "300c1383218d15ce3c01c831fe29b013f542c97e5456d9cdb2c55d93ac6de0d9",
-          "before": null
-        },
-        "_timing_context": {
-          "after": "b70890fd98ea802b83bab22e3d611a13226b9740cb802b97718493d3ea9b8104",
-          "before": null
-        },
-        "apply_result": {
-          "after": "92cff6407500219ad40e45a49752df87b9195f1e71329d8918a9e1c816068ad8",
-          "before": "a549f66aec1b6dc6cda2c0e803813335525f70bd7171167a9c4838b6e0dc1107"
-        },
-        "blessings_roll": {
+        "_unavailable_component_unit_ids": {
           "after": null,
-          "before": "4804c5ac360d88471453e279d17eb1bedcbfc8d7b2815429b407a8844943a8db"
+          "before": "86fe998a1e2f1d3425bdd163ac61bd7b9cfdb87dff65978f573a14eccaf51529"
         },
-        "request": {
-          "after": "41eae686ac5237e7afde4bee1bba65c66a4bb517f0a7c0dd4c9611f0d3e663ea",
-          "before": "addd9ade955cfaab6875177ad0c272f4e0bd391e5e7b6c68b1f00077d4c36653"
-        },
-        "round_start_roll": {
-          "after": "77cc3825f4b46f2b6f3379bc7ff26137aa7be7781ec44913555a08ce7cf691d8",
+        "_unavailable_deployment_unit_ids": {
+          "after": "8e9ea925fe310c6b621d117147796e54924232c8cf41b02879c2b565dd449af9",
           "before": null
         },
-        "sequencing_candidates": {
-          "after": "5cf9db66da5b22ece3ac5262b99a0bd24320d130bf03e5f764030846d8ea631d",
-          "before": null
+        "deployment_unit_views_for_player": {
+          "after": "649c401ef4787e9b8dd104b65f2dbcc7b400bac445c097f0625edebdaf900b81",
+          "before": "161f11ba982a09440d56099971bcea98534724b0081661f6456e53e2d2dcbf8f"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
-      "after_sha256": "52cc041fe8a3ec3ef8e905384bbabf80b750fd2b613e084a3a2bb366c60db39e",
-      "before_sha256": "3fa7d6fd354b1cc94aaf90ab311e67dbc52b358683b21c4148dd2c308f063e0c",
-      "owners": {
-        "request_for": {
-          "after": "61bbd669e2a613854d9a64fcef341bfdf4fcdec0aa542148b0e8834e00520b19",
-          "before": "64216a394acacfa461d01a2cc8ff800882588ab8dee481a811640525071da2c9"
-        }
-      }
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py": {
-      "after_sha256": "8da75c89ea2f65bd57244c9e960b14dc8fbf7d6644ec5b585a73571c89ff77cf",
-      "before_sha256": null,
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "after_sha256": "1861a76d36eac898ee84b837f4ab102ee0530630e3afe13b0c7b116467e82ff6",
+      "before_sha256": "d9a4fa8ef7e79d72c319c12b4e718bada42965c100f53533e01a083b9456126a",
       "owners": {
         "@module": {
-          "after": "eadef2e8d7107fb40cff189a885b69bef70e4838fa8acc7b9e9a3a3544fcf994",
+          "after": "fa4464b9d3151d7e4adda7e42098a3e443491b0fd810bbb4e882eee436955bc0",
+          "before": "ec7b69cda2c68c3296b43a399c3e04eccdfb5faf20bdb3283fbb49c1bc47bc9e"
+        },
+        "_native_opening_placements": {
+          "after": "1c1ab23a5dcad146bdfea18b25d7217f9fb3fda3a5aea719ad776e41d0a0047f",
           "before": null
         },
-        "favoured_of_khorne_definition": {
-          "after": "a4a670a8c447add72ef1aa575ff152972e633fa8bc693f44db5af976aeb199d7",
-          "before": null
-        }
-      }
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "02cd03a9b35d874985b476c7cfaee82346a2ac2f4a1d770c1109f3e46d76e8b7",
-      "before_sha256": "5f75a3c7344b8c2706bb490631e8d159a71c139d6c0898e00ac881078034c5fc",
-      "owners": {
-        "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "9fd375213b2792310bfd6a2e40463176f0e933f60c59d13f1d25994b3c1a8184",
-          "before": "d0d2925e6a7cfbf50a9ceff00d067bcf6079e1d54be06897f8363c726d18a652"
-        }
-      }
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "90ddcf934a7b2dd62ce80922f293433b22b52a12b3285d0d473b3ddcc6753eaf",
-      "before_sha256": "737267765ada9a48ee610ed6a262330fbac6a0264e854c80f86fb23ba196b7be",
-      "owners": {
-        "before_pr2_comparison_provenance": {
-          "after": "2981391910abecf65d68a255ada41bb6865f6c4bfd9595847b139f0245e8bace",
-          "before": "4fd921aae055e0dbbe02c8bd3d2086ca84cbafdb639b6b1b0d8193218f1dd580"
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_favoured_of_khorne.py": {
-      "after_sha256": "5f3d9760b809d312489fcdd027177a7d624486e02e7e797427a6b83616f39f6f",
-      "before_sha256": null,
-      "owners": {
-        "@module": {
-          "after": "9f3c2237c2ebec923e8d01f9e9ff3fed61a422b556e297e6bb65b6ca65a1c494",
-          "before": null
+        "native_opening_placements": {
+          "after": "e3975442ec25b8d7ad5e8fa0421f2b715164b11232c59f89f696a3affd25f19c",
+          "before": "9976f91bd0176060f89223b9ae678d582c2a4cfe04ea821ebcdb0ddf0decb4c6"
         },
-        "_pose": {
-          "after": "e078c8d1bb3b077827378ddfc70c9d4fe81b0ff974fea431ba967f6382a5d49e",
-          "before": null
-        },
-        "_reach_player_a_blessings": {
-          "after": "8d145ef5d1172fadd00f07b7707cf0089cfb8b600a88cf4367e35dadfe8c1acb",
-          "before": null
-        },
-        "_select_indices": {
-          "after": "6a6ca2bcf97bf5c1b9d1460c91d02548d7b58028d8aacf76bb389d48c690ccce",
-          "before": null
-        },
-        "_session": {
-          "after": "6023d5252b3491b3f050e10fe27756851d8d57ee33555da19b5e80ca3b453942",
-          "before": null
-        },
-        "_start_angron_mode": {
-          "after": "1bf05b7e4836201f9cbf0ddacf3c6604cb33e56a30604f8e4d73b46816289a6f",
-          "before": null
-        },
-        "_submit": {
-          "after": "309ac16325f6a8b67fc65edf836eb8c172b97fef068127be39213e70d551734d",
-          "before": null
-        },
-        "combined_session": {
-          "after": "67fe57411eb4df892bd922214d582709c922bd354bd860a99654f4333aa2baf6",
-          "before": null
-        },
-        "development_catalog": {
-          "after": "ec450eb39d3e1b95bea8dbefceb99b9e1749a372a75ee186e01c24cfe9829209",
-          "before": null
-        },
-        "test_angron_only_keeps_native_six_die_selection": {
-          "after": "bbfb869631e9dff6844eed2eb18e99545af6211e01b0d25528e5c64de6c7f5c7",
-          "before": null
-        },
-        "test_combined_blessings_rerolls_share_one_native_roll": {
-          "after": "23ca499e4fac13c74f20a3954f931fe678d916159a0cb62ac15ab4806906b5b1",
-          "before": null
-        },
-        "test_favoured_native_blessings_roll": {
-          "after": "897257450092a9c483fd387f35974e4e376842d2134f6237f630f1d0dc49e139",
-          "before": null
-        }
-      }
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "f7a229daac4867d884436a162e5668a986205e61193aaca3d51e70f3d2eb77a4",
-      "before_sha256": "fadbfc8f2d5f5819b6be63faad87749e3cbafe1471c3268e3ba43f2d7cbaf0e5",
-      "owners": {
-        "_world_eaters_detachment_options": {
-          "after": "f5b3b3866826674eb436eac8b98293975aadef879eaffc4ceded550c144a5f5e",
-          "before": "4462c52c6b6115e84529d74374ba07ec599f19b24e643a897c25b9bca8dd1fa5"
-        }
-      }
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "b35837050787dbdb588397e3a448366c97496a739eea9ad7192edd08edaba4b6",
-      "before_sha256": "a564a839f086f6fb62ee6db05be20c354e1e21b46530b9ff570e307ef49636fa",
-      "owners": {
-        "@module": {
-          "after": "c4f87de6a4a85a31575f6d10e903c623542722c4857b662a13320bb421a71fc7",
-          "before": "6bf2bcc25a352791908e9d05c24b896cbb9dad332bdd99cf8b77026649700041"
-        },
-        "build_catalog_package": {
-          "after": "2027dfdb33522e34e87ffffe0a6b1875923510d56c380f8eaaa1fd37653bf8c8",
-          "before": "0390bb68a73eb934107a1b5d09eefb0b8cec31148d90de61d381d43ade0c14b6"
-        }
-      }
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "a480f554826e858d08540a047ab3d55945842eb930bd481e8728bc9fdae72fad",
-      "before_sha256": "59ca88d4196dca024fe096382932b8bcb1147dc133b5afc2ee459ded837dc900",
-      "owners": {
-        "@module": {
-          "after": "0df3d056ebed57e8958009bbb07cc70a6ca07421e5153a2c86afafb11de7aedc",
-          "before": "ba4da0de99d40b6eed51369647570313519a2061a9cdbd033855d25d8153b883"
-        }
-      }
-    },
-    "tools/source_scope_provenance.py": {
-      "after_sha256": "720251cc7b47809824d792e8e9f6cf7ec7c6ba0102281357aa4253d500468887",
-      "before_sha256": "d703a214d915478c44c9075e092c662dbec5fd5c904a211c20c1139bd16d9083",
-      "owners": {
-        "@module": {
-          "after": "4287b292e3cf8202baf82401c6eef71a77f88839700318fde3e46654f4bc0555",
-          "before": "5053d74981587b116fea648df3653909013d7486deabe59ff99c75d0f007c9a0"
+        "test_native_deployment_keeps_kharn_in_rhino_and_places_invocatus_separately": {
+          "after": "e7d41ab8946c814406153e800e4671ba66bccfe428c26d535a70b19ab65eecd9",
+          "before": "03eb0e10fe20213a4e173b3a5b0b53a72c281aa7a5468fa9ae9fde4b6ebdc355"
         }
       }
     }
   },
-  "comparisons": {
-    "dice": "docs/performance/current/favoured-of-khorne-dice.json",
-    "dice_sustained": "docs/performance/current/favoured-of-khorne-dice-sustained.json",
-    "external_contract_source_reuse": "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json",
-    "fight": "docs/performance/current/favoured-of-khorne-fight.json",
-    "movement": "docs/performance/current/favoured-of-khorne-movement.json",
-    "shock_reconstruction": "docs/performance/current/favoured-of-khorne-shock-reconstruction.json"
-  },
+  "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "f79a7b2458e7a75631313ad685132fca664f7c2b06c5583d673b297c1f7e0b6f",
+  "operation_map_sha256": "db9957a8d497a143cbd41e04124dd776ab84185bd54bc3d532d4451ddb2c45b4",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -652,130 +343,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
+      "rationale": "Recompute the twelve shard allocations from the complete authenticated coverage profile.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The stock selector, existing case inventory, twelve shards and timing bounds stay in force."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -784,10 +475,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -796,10 +487,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -808,10 +499,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -820,10 +511,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -832,10 +523,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -844,10 +535,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -856,10 +547,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -868,109 +559,20 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
-    "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json": {
+    "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "favoured-of-khorne-native-evidence"
+        "attached-strategic-reserves-deployment"
       ],
-      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
+      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
-    },
-    "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "native-ranged-attack-count-reroll",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
-    },
-    "docs/factions/report_sources/world-eaters.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
-    },
-    "docs/factions/world-eaters.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-fight-source-and-audit"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
-    },
-    "docs/performance/current/favoured-of-khorne-dice-sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/favoured-of-khorne-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/favoured-of-khorne-fight.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/favoured-of-khorne-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/favoured-of-khorne-shock-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-of-khorne-native-evidence"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -979,10 +581,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
+      "rationale": "Correct deployment availability and authenticate the native reserved-formation regression.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "Deployment still enumerates the same rules-unit views and checks their existing physical components; one set membership per view closes the reserve identity mismatch."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -994,10 +596,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
+      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -1007,10 +609,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
+      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1023,10 +625,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
+      "rationale": "Authenticate the narrow runtime and regression transition through stock test admission.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The existing receipt validator, historical preimage checks and stock selector still run."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1035,173 +637,34 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
+      "rationale": "Regenerate the existing contract examples to bind the verified deployment runtime identity.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "The contract schemas and adapter decisions keep their existing interfaces and execution paths."
     },
-    "src/warhammer40k_core/engine/battle_round_hooks.py": {
+    "src/warhammer40k_core/engine/deployment.py": {
       "category": "rule_semantics",
       "operations": [
-        "favoured-of-khorne-round-start-registration"
+        "attached-strategic-reserves-deployment"
       ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
+      "rationale": "Correct deployment availability and authenticate the native reserved-formation regression.",
       "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "Deployment still enumerates the same rules-unit views and checks their existing physical components; one set membership per view closes the reserve identity mismatch."
     },
-    "src/warhammer40k_core/engine/boundary_rule_authority.py": {
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
       "category": "rule_semantics",
       "operations": [
-        "fight-opening-battle-shock-outcome-eligibility",
-        "order121-command-abilities-timing"
-      ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "fight",
-        "shock_reconstruction"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-blessings-native-trigger-registration"
-      ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "dice",
-        "fight",
-        "movement"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-blessings-rerolls"
-      ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "dice",
-        "dice_sustained"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "private-rng-owner-b8c61c9aabf0af1d"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
-    },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-of-khorne-round-start-registration"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
-    },
-    "tests/code_quality/test_registered_source_scopes.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
-        "engine-numerical-identity-scope-controls",
-        "helm-of-brazen-ire-activation-and-evidence",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
-    },
-    "tests/daemons_native_source_preservation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
-        "helm-of-brazen-ire-activation-and-evidence",
-        "private-rng-owner-fac356e49e4b8510",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
-    },
-    "tests/factions/world_eaters/unit/test_favoured_of_khorne.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-of-khorne-native-evidence"
-      ],
-      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
-    },
-    "tools/generate_ability_support_matrix.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "world-eaters-support-report"
-      ],
-      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
-      "selected_families": [],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
-    },
-    "tools/generate_berzerkers_development_catalog.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-faction-catalog-generator",
+        "attached-strategic-reserves-deployment",
+        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
+        "blood-offering-catalog-and-admission",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
-    },
-    "tools/performance_tool_inputs_v4.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
-        "helm-of-brazen-ire-activation-and-evidence",
-        "supported-vyper-exact-base-performance-admission",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
-    },
-    "tools/source_scope_provenance.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-finite-scope-control-source-scope-provenance",
-        "helm-of-brazen-ire-activation-and-evidence",
-        "registered-source-provenance-projection",
-        "world-eaters-fight-qualification"
-      ],
-      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
-      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
+      "rationale": "Correct deployment availability and authenticate the native reserved-formation regression.",
+      "selected_families": [],
+      "source_obligation": "Deploy Armies must omit rules units already declared to be in reserves, including formations whose canonical ID differs from every physical component.",
+      "unchanged_work": "Deployment still enumerates the same rules-unit views and checks their existing physical components; one set membership per view closes the reserve identity mismatch."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:550157f203596803c04a8b6665e18d5ec181cbe1e9900b9b638013bfc78e88a4"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:75b5f91caa651efb496d4ca06498863595565072fd025cf096c6872c1b1cf9c2"
 }
