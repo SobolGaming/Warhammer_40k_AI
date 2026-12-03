@@ -76,7 +76,7 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
 
 SKULLS_BASE = "2c80edf5d14e8fb9e117d99c45da605bdc18931d"
 SKULLS_RECEIPT = "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json"
-SKULLS_SHA256 = "468795513e6e3fee920a9a6cf97ae675e6bf84745a78da41b04449bdd7a5fa4d"
+SKULLS_SHA256 = "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b"
 SKULLS_OWNER = "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py"
 
 BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"

@@ -534,7 +534,9 @@ def _active_blessings_effects_for_player(
             continue
         matching.append(effect)
     if sum(effect.started_phase is BattlePhaseKind.COMMAND for effect in matching) > 1:
-        raise GameLifecycleError("Blessings of Khorne lookup found multiple round-start effects.")
+        raise GameLifecycleError(
+            "Blessings of Khorne lookup found multiple active effects from round start."
+        )
     return tuple(matching)
 
 
