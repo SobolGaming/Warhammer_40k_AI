@@ -5,8 +5,8 @@
     "sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280"
   },
   "manifest": {
-    "fingerprint": "673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682",
-    "sha256": "54573af48f0e6928080fa7de9284292bf27932121fea42cae681c821df3209ea"
+    "fingerprint": "54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74",
+    "sha256": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39"
   },
   "raw_sources": {
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {

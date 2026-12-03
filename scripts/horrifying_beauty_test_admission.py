@@ -81,7 +81,7 @@ SKULLS_OWNER = "tests/factions/world_eaters/unit/test_skulls_for_the_skull_thron
 
 AVALANCHE_BASE = "cc16182840ba6a8e5a45e435d07a41d1c46e45a3"
 AVALANCHE_RECEIPT = "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json"
-AVALANCHE_SHA256 = "3b25dffd4947c8204bff8f02f7339612218a1ec43702f465f433d51c9ac74c85"
+AVALANCHE_SHA256 = "118ed5b507310adcb698522ef5d0a8cbc116c7338fa54d1074921ac9c990cd06"
 
 BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
 BATTLE_LUST_RECEIPT = "data/source_audits/ci64_provenance_v1/battle-lust-v1.json"

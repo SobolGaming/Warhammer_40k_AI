@@ -222,6 +222,7 @@ def _append_scaled_single_replacement(
     if max_selections < 1:
         raise error_type("Scaled replacement is unavailable at maximum unit size.")
     model = match.group("model")
+    profile_ids: tuple[str, ...]
     if model is not None and _UNSCOPED_MODEL_RE.fullmatch(model) is None:
         profile_ids = (
             _required_model_profile_id(model_profile_by_name, model, error_type=error_type),

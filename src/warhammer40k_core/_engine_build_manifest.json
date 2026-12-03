@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682",
-  "fingerprint": "673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74",
+  "fingerprint": "54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74",
   "resource_count": 3352,
   "resources": [
     {
@@ -16660,9 +16660,9 @@
       "sha256": "0a7e757779950ad7a4c264b3d1c9fb2ccfcd96801544ecc2b07817caff5d4633"
     },
     {
-      "byte_length": 11297,
+      "byte_length": 11330,
       "path": "warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py",
-      "sha256": "586e104441c1cd6bdee0c3b03cf352700bfe4063442866cefbc181b3f1ad1954"
+      "sha256": "86894d60575321464951e4e4175cae147c962480ff50331182eba13ad6b168b5"
     },
     {
       "byte_length": 12686,

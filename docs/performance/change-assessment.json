@@ -11,82 +11,212 @@
         }
       }
     },
+    "ci/test_shards/durations.json": {
+      "after_sha256": "b19fe213e6f1f66a0a4a420e7ead8e935a9a2971f8faf3614f9351f9dcb76998",
+      "before_sha256": "8684b078146729f7ab828f08c235bfff1ca918abe53c505902c5ab32e63d8909",
+      "owners": {
+        "@document": {
+          "after": "b19fe213e6f1f66a0a4a420e7ead8e935a9a2971f8faf3614f9351f9dcb76998",
+          "before": "8684b078146729f7ab828f08c235bfff1ca918abe53c505902c5ab32e63d8909"
+        }
+      }
+    },
+    "ci/test_shards/shard-1.txt": {
+      "after_sha256": "8b73951fc274c22c6dcc9c080b487a922509c53a9b7566badd67446d7ca85821",
+      "before_sha256": "2a2c6994c8186e7e87ceca64bbe8ec36c24c22b7c02077a74b5dc4d71216e2fe",
+      "owners": {
+        "@document": {
+          "after": "8b73951fc274c22c6dcc9c080b487a922509c53a9b7566badd67446d7ca85821",
+          "before": "2a2c6994c8186e7e87ceca64bbe8ec36c24c22b7c02077a74b5dc4d71216e2fe"
+        }
+      }
+    },
+    "ci/test_shards/shard-10.txt": {
+      "after_sha256": "9549d4800fcb2866469401225db60f0410c00d5ed8c197b5a8b95ae8ffd7fa38",
+      "before_sha256": "860b643daea16075217ffbdea669a3f45643b3191ceb9eca8d39706ec0970695",
+      "owners": {
+        "@document": {
+          "after": "9549d4800fcb2866469401225db60f0410c00d5ed8c197b5a8b95ae8ffd7fa38",
+          "before": "860b643daea16075217ffbdea669a3f45643b3191ceb9eca8d39706ec0970695"
+        }
+      }
+    },
+    "ci/test_shards/shard-11.txt": {
+      "after_sha256": "492ae1387d4b3c21d4a05963306bfdb1fff975f6868b2ee154aaf1069ed20da7",
+      "before_sha256": "9bdc7a969ca69b02358bb49559f50d9056f36422341f79b9cd61a5c8e89f1fb0",
+      "owners": {
+        "@document": {
+          "after": "492ae1387d4b3c21d4a05963306bfdb1fff975f6868b2ee154aaf1069ed20da7",
+          "before": "9bdc7a969ca69b02358bb49559f50d9056f36422341f79b9cd61a5c8e89f1fb0"
+        }
+      }
+    },
+    "ci/test_shards/shard-12.txt": {
+      "after_sha256": "867054e681721d77dda0e27097b9690b4a2b95e54f70e45e4c4b905c77cc4f70",
+      "before_sha256": "9338eb096b7f9863030d7c78b7c81822d2b0f49053add78bc8f283e6d0b92acb",
+      "owners": {
+        "@document": {
+          "after": "867054e681721d77dda0e27097b9690b4a2b95e54f70e45e4c4b905c77cc4f70",
+          "before": "9338eb096b7f9863030d7c78b7c81822d2b0f49053add78bc8f283e6d0b92acb"
+        }
+      }
+    },
+    "ci/test_shards/shard-2.txt": {
+      "after_sha256": "65a5c32d41a235716501c0db93c94fa8a499b02125934c618c4d7039ab7ef9d2",
+      "before_sha256": "0f1259b65526063d11b06073bdaa1177087d28cf51724bfc08b3dfbab62e8092",
+      "owners": {
+        "@document": {
+          "after": "65a5c32d41a235716501c0db93c94fa8a499b02125934c618c4d7039ab7ef9d2",
+          "before": "0f1259b65526063d11b06073bdaa1177087d28cf51724bfc08b3dfbab62e8092"
+        }
+      }
+    },
+    "ci/test_shards/shard-3.txt": {
+      "after_sha256": "49b3d8f30ae190bdf19960b5cf170a4717371597296a75e8eb43d4c695f536c2",
+      "before_sha256": "f2945006dd60e483c031a89a2e87902fd0e2868b40b7585dfb0fb521c31a85e1",
+      "owners": {
+        "@document": {
+          "after": "49b3d8f30ae190bdf19960b5cf170a4717371597296a75e8eb43d4c695f536c2",
+          "before": "f2945006dd60e483c031a89a2e87902fd0e2868b40b7585dfb0fb521c31a85e1"
+        }
+      }
+    },
+    "ci/test_shards/shard-4.txt": {
+      "after_sha256": "c81f9ace5b7874471e28754a37bb008d998c5ff6925fb6646ac7a340105ed833",
+      "before_sha256": "3d1e4244fe131ccd2455eacdf645df60665a6e323e355f8b099ffe2a7fa35215",
+      "owners": {
+        "@document": {
+          "after": "c81f9ace5b7874471e28754a37bb008d998c5ff6925fb6646ac7a340105ed833",
+          "before": "3d1e4244fe131ccd2455eacdf645df60665a6e323e355f8b099ffe2a7fa35215"
+        }
+      }
+    },
+    "ci/test_shards/shard-5.txt": {
+      "after_sha256": "22575b8bf46373af8e8619d112b045ca36f0e10cd592a601c44f4cd2c0c1b207",
+      "before_sha256": "72b83b1cea16d0d3d0650e0c5fc1c1feaaf0567e8b1722deb94779711f0465dd",
+      "owners": {
+        "@document": {
+          "after": "22575b8bf46373af8e8619d112b045ca36f0e10cd592a601c44f4cd2c0c1b207",
+          "before": "72b83b1cea16d0d3d0650e0c5fc1c1feaaf0567e8b1722deb94779711f0465dd"
+        }
+      }
+    },
+    "ci/test_shards/shard-6.txt": {
+      "after_sha256": "45292c5d56bd8f3fe89ac573f370019601a64727baa7d23b2f0c737608a5de5c",
+      "before_sha256": "8d90f9568db07f16a0ba20fd4e609d532b13751538efc21465617eb68d9b27fc",
+      "owners": {
+        "@document": {
+          "after": "45292c5d56bd8f3fe89ac573f370019601a64727baa7d23b2f0c737608a5de5c",
+          "before": "8d90f9568db07f16a0ba20fd4e609d532b13751538efc21465617eb68d9b27fc"
+        }
+      }
+    },
+    "ci/test_shards/shard-7.txt": {
+      "after_sha256": "70b126eeac5a34aee64a4bc5271d5ecd028419c7c60acc1a0468376ec74f56a9",
+      "before_sha256": "ef4c51cbd9bdc773e0a0a0d4a176869c449b3cbbcc4a493a447e51daeffb7372",
+      "owners": {
+        "@document": {
+          "after": "70b126eeac5a34aee64a4bc5271d5ecd028419c7c60acc1a0468376ec74f56a9",
+          "before": "ef4c51cbd9bdc773e0a0a0d4a176869c449b3cbbcc4a493a447e51daeffb7372"
+        }
+      }
+    },
+    "ci/test_shards/shard-8.txt": {
+      "after_sha256": "ae08392abc0bbbde55c53011fe715a5c2d35731bf53bbc1195e15b664e917843",
+      "before_sha256": "7af84a0a15ecfa047a89de6098f466a678c0f4bc85928d4b5d0980188b2c35b6",
+      "owners": {
+        "@document": {
+          "after": "ae08392abc0bbbde55c53011fe715a5c2d35731bf53bbc1195e15b664e917843",
+          "before": "7af84a0a15ecfa047a89de6098f466a678c0f4bc85928d4b5d0980188b2c35b6"
+        }
+      }
+    },
+    "ci/test_shards/shard-9.txt": {
+      "after_sha256": "2cce52d6ef4c12f4a5aa4a673d8d5c6780602340b3ca17902c3b620f48bf3c61",
+      "before_sha256": "44cd72893ecf2152b2977a003094a5a8cd715210b2f2d9ef42f23c1d2e01690e",
+      "owners": {
+        "@document": {
+          "after": "2cce52d6ef4c12f4a5aa4a673d8d5c6780602340b3ca17902c3b620f48bf3c61",
+          "before": "44cd72893ecf2152b2977a003094a5a8cd715210b2f2d9ef42f23c1d2e01690e"
+        }
+      }
+    },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "245a8ebf02bb543f233b5160c81bf274c58e974db7d654b57ed77027b0fa99ba",
+      "after_sha256": "67bfd47b880f4af60333e3c9042d6e9fa61fba342b6fab5880de9c54b59d6d52",
       "before_sha256": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
       "owners": {
         "@document": {
-          "after": "245a8ebf02bb543f233b5160c81bf274c58e974db7d654b57ed77027b0fa99ba",
+          "after": "67bfd47b880f4af60333e3c9042d6e9fa61fba342b6fab5880de9c54b59d6d52",
           "before": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "2e3e3d4859cf639ce27eb7082134dd9584d67421f14341ec6d32db7e485c72db",
+      "after_sha256": "beaac356f341ac1a4cf5eb29c28dc94add66046a355107abc5497ded34ab701d",
       "before_sha256": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
       "owners": {
         "@document": {
-          "after": "2e3e3d4859cf639ce27eb7082134dd9584d67421f14341ec6d32db7e485c72db",
+          "after": "beaac356f341ac1a4cf5eb29c28dc94add66046a355107abc5497ded34ab701d",
           "before": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "c6bb37fe13072629500d0f62476ba69f5eba62926faf14291728a2781701c563",
+      "after_sha256": "c91b90ad19110619ce7802e190b01d6406786f1e681924d5ff395c2b5ae24091",
       "before_sha256": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
       "owners": {
         "@document": {
-          "after": "c6bb37fe13072629500d0f62476ba69f5eba62926faf14291728a2781701c563",
+          "after": "c91b90ad19110619ce7802e190b01d6406786f1e681924d5ff395c2b5ae24091",
           "before": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "2be1b765c2a2bd046097bad9b4082205fb2dcc54f0cd5a25e530961faae434a2",
+      "after_sha256": "16ed0f5a921237d45e49c6e58e7e18220be343044b65adcb9ab0f9a0c165c614",
       "before_sha256": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
       "owners": {
         "@document": {
-          "after": "2be1b765c2a2bd046097bad9b4082205fb2dcc54f0cd5a25e530961faae434a2",
+          "after": "16ed0f5a921237d45e49c6e58e7e18220be343044b65adcb9ab0f9a0c165c614",
           "before": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "5f16c278796e47cfdbab152ac4d8bd82337f944ad3b5a32b8ea185c9fd1f4d12",
+      "after_sha256": "09add18683ea14a664cb242fe85e71e8dc408c84b5371bf3d8aeae6c36ba19c1",
       "before_sha256": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
       "owners": {
         "@document": {
-          "after": "5f16c278796e47cfdbab152ac4d8bd82337f944ad3b5a32b8ea185c9fd1f4d12",
+          "after": "09add18683ea14a664cb242fe85e71e8dc408c84b5371bf3d8aeae6c36ba19c1",
           "before": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "47f46fda7dd4bd44c6b974af170a6864b1bb99446a5fe2a98e83f8670961f12b",
+      "after_sha256": "2b2506eb02d59c086424c853320ec8ed0bf2988c6893e90d1da8cae627402ee7",
       "before_sha256": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
       "owners": {
         "@document": {
-          "after": "47f46fda7dd4bd44c6b974af170a6864b1bb99446a5fe2a98e83f8670961f12b",
+          "after": "2b2506eb02d59c086424c853320ec8ed0bf2988c6893e90d1da8cae627402ee7",
           "before": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "e69a45e6afbf7af3ff3d4f44d7719da6ccb518c6d35cf54d447b99c731b65c4f",
+      "after_sha256": "53896005d60989344a2a3c0bc10aaa5f8305828b67303096333570118deabee4",
       "before_sha256": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
       "owners": {
         "@document": {
-          "after": "e69a45e6afbf7af3ff3d4f44d7719da6ccb518c6d35cf54d447b99c731b65c4f",
+          "after": "53896005d60989344a2a3c0bc10aaa5f8305828b67303096333570118deabee4",
           "before": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "24bd510d969681c9ed89c03c1dec1945be6cb65e32f203c4541435d7a9fe902c",
+      "after_sha256": "44cc1fb4348cd9a0f63554516a5762ac32a4850d9d40eb77e03b5839f19f6818",
       "before_sha256": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
       "owners": {
         "@document": {
-          "after": "24bd510d969681c9ed89c03c1dec1945be6cb65e32f203c4541435d7a9fe902c",
+          "after": "44cc1fb4348cd9a0f63554516a5762ac32a4850d9d40eb77e03b5839f19f6818",
           "before": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf"
         }
       }
@@ -102,11 +232,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json": {
-      "after_sha256": "3b25dffd4947c8204bff8f02f7339612218a1ec43702f465f433d51c9ac74c85",
+      "after_sha256": "118ed5b507310adcb698522ef5d0a8cbc116c7338fa54d1074921ac9c990cd06",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3b25dffd4947c8204bff8f02f7339612218a1ec43702f465f433d51c9ac74c85",
+          "after": "118ed5b507310adcb698522ef5d0a8cbc116c7338fa54d1074921ac9c990cd06",
           "before": null
         }
       }
@@ -272,11 +402,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "83dadc736258e6be1d5b9ee4d0ddc805e289044396012e6cda1f94a3bda13f18",
+      "after_sha256": "4131a5b6a27801a0a3ef21a3edd7c1517fed35508662c416ab165c7d7d12fc60",
       "before_sha256": "7904e1d073af125fec56d434d3e29e1697243c798325256daa814e86f350b56e",
       "owners": {
         "@module": {
-          "after": "8e8bc1d79d505981d2b400a59484c664e87aef95f9a5b197284d63ddf62dfdd1",
+          "after": "0b04313f393bf2ca6ecec193bb7bc50cd128ecb28fc0a81eb02d5c76e30fe4f9",
           "before": "f4326b96dde090f24dedebcea3d66c440a6586166f610bc523805156820a2347"
         },
         "_avalanche_test_successor": {
@@ -306,11 +436,11 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "54573af48f0e6928080fa7de9284292bf27932121fea42cae681c821df3209ea",
+      "after_sha256": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39",
       "before_sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
       "owners": {
         "@document": {
-          "after": "54573af48f0e6928080fa7de9284292bf27932121fea42cae681c821df3209ea",
+          "after": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39",
           "before": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280"
         }
       }
@@ -618,7 +748,7 @@
       }
     },
     "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py": {
-      "after_sha256": "586e104441c1cd6bdee0c3b03cf352700bfe4063442866cefbc181b3f1ad1954",
+      "after_sha256": "86894d60575321464951e4e4175cae147c962480ff50331182eba13ad6b168b5",
       "before_sha256": "b06ba06f63b217270eb559433c597c9c557c9e8886dde0985e758f34eff25c27",
       "owners": {
         "@module": {
@@ -626,7 +756,7 @@
           "before": "f95f4f1250db89047a6bbe592f420a84f9bac7c6dea692b052c1689fb2afa305"
         },
         "_append_scaled_single_replacement": {
-          "after": "35a5c9b94aa4260d1d6b1de18f3ba143a7bfd7e914e94db0bdd9e2a067e74d44",
+          "after": "1495401e4f8a681f42d2f34d955d4e7e040f909548a1f082cd1a204a5417c892",
           "before": "4493d613694ad1bdc807f949e27c56d12a28c37614e26f74f76b750b5c30b7ea"
         }
       }
@@ -885,6 +1015,136 @@
       "selected_families": [],
       "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
       "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
+    },
+    "ci/test_shards/durations.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-1.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-10.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-11.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-12.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-2.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-3.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-4.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-5.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-6.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-7.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-8.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
+    },
+    "ci/test_shards/shard-9.txt": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Regenerates ordinary scheduling from the retained exact passing 7,116-case JUnit profile.",
+      "selected_families": [],
+      "source_obligation": "Accounts for all ten additional native World Eaters case IDs without dropping any predecessor ID.",
+      "unchanged_work": "Preserves test selection, four-worker worksteal, both supervisor deadlines and the branch coverage floor."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -1550,5 +1810,5 @@
       "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74"
 }
