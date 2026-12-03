@@ -221,6 +221,16 @@
         }
       }
     },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "after_sha256": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2",
+      "before_sha256": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff",
+      "owners": {
+        "@document": {
+          "after": "5c749ca6fc99cff7070bd2c2bfad62cca73bd1a9aa95020fa7ce61e248ad3ab2",
+          "before": "43d19c9926d83ceac8c17b73e580f4e0e626b08f8bca2aeb550ca74c683143ff"
+        }
+      }
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "after_sha256": "bc0dd2954538490ae86cfb11bcde4930b5ec36ac3f25e6ef78e9c2ace59b3964",
       "before_sha256": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
@@ -838,6 +848,16 @@
       "selected_families": [],
       "source_obligation": "Hack and Slash offers a friendly World Eaters charger a paid melee AP improvement before it is selected to fight. Core sequencing orders simultaneous choices.",
       "unchanged_work": "Admission uses the existing runtime reconstruction and test-preimage validators. Stock native sessions execute the rule and the retained roster regression."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "rationale": "Regenerate the top-level ability support table from the current source-backed faction inventory.",
+      "selected_families": [],
+      "source_obligation": "The World Eaters support roll-up includes the implemented Hack and Slash stratagem.",
+      "unchanged_work": "The generated Markdown describes existing catalog support and supplies no data to the engine or timed workloads."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
