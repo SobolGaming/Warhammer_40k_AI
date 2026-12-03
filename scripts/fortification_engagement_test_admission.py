@@ -849,6 +849,7 @@ def fortification_test_addition(
         favoured_of_khorne_admission,
         fractured_fronts_runtime_admission,
         goaded_to_fury_admission,
+        hack_and_slash_admission,
         helm_of_brazen_ire_admission,
         horrifying_beauty_admission,
         pickup_layout_runtime_admission,
@@ -1062,6 +1063,24 @@ def fortification_test_addition(
             live_manifest = attached_reserves.manifest_sha256
             live_fingerprint = attached_reserves.fingerprint
             raw += b"\0" + attached_reserves.raw
+        hack_and_slash = hack_and_slash_admission(root)
+        if hack_and_slash is not None:
+            if (
+                attached_reserves is None
+                or successor_tests.keys() & hack_and_slash.tests.keys()
+                != hack_and_slash.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in hack_and_slash.test_preimages.items()
+                )
+            ):
+                raise SystemExit(
+                    "Hack and Slash requires the exact Attached Strategic Reserves predecessor."
+                )
+            successor_tests.update(hack_and_slash.tests)
+            live_manifest = hack_and_slash.manifest_sha256
+            live_fingerprint = hack_and_slash.fingerprint
+            raw += b"\0" + hack_and_slash.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

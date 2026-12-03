@@ -17,7 +17,9 @@ from warhammer40k_core.engine.stratagems import (
 )
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     REQUIRED_TRIGGER_CONTEXT_KEYS_KEY,
+    TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
+    TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
 )
 from warhammer40k_core.engine.stratagems_model import CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID
@@ -48,6 +50,42 @@ def runtime_contribution() -> RuntimeContentContribution:
         ),
         stratagem_records=(
             blood_offering_record(),
+            StratagemCatalogRecord(
+                record_id=source.HACK_AND_SLASH_SOURCE_ID,
+                definition=StratagemDefinition(
+                    stratagem_id=source.HACK_AND_SLASH_STRATAGEM_ID,
+                    name="Hack and Slash",
+                    source_id=source.HACK_AND_SLASH_SOURCE_ID,
+                    command_point_cost=source.HACK_AND_SLASH_CP,
+                    category=StratagemCategory.BATTLE_TACTIC,
+                    when_descriptor="Fight phase.",
+                    target_descriptor=(
+                        "One friendly World Eaters unit that made a Charge move this turn "
+                        "and has not been selected to fight this phase."
+                    ),
+                    effect_descriptor="Improve the unit's melee AP by 1 for this phase.",
+                    restrictions_descriptor="Berzerker Warband Stratagem.",
+                    timing=StratagemTimingDescriptor(
+                        trigger_kind=TimingTriggerKind.DURING_PHASE,
+                        phase=BattlePhase.FIGHT,
+                    ),
+                    target_spec=StratagemTargetSpec(
+                        target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+                        target_policy_id=CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+                        required_faction_keywords=(source.WORLD_EATERS_FACTION_KEYWORD,),
+                    ),
+                    handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
+                    effect_payload=validate_json_value(
+                        {
+                            "rule_ir": source.hack_and_slash_rule_ir().to_payload(),
+                            TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY: True,
+                            TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY: True,
+                        }
+                    ),
+                ),
+                availability_kind=StratagemAvailabilityKind.DETACHMENT,
+                detachment_id=source.BERZERKER_WARBAND_ID,
+            ),
             StratagemCatalogRecord(
                 record_id=source.BERZERKERS_WRATH_SOURCE_ID,
                 definition=StratagemDefinition(

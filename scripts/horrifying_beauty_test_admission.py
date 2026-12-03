@@ -74,6 +74,10 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+HACK_AND_SLASH_BASE = "0bf0fe88b14eb3fecc9168926977b4c8ddea81c7"
+HACK_AND_SLASH_RECEIPT = "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json"
+HACK_AND_SLASH_SHA256 = "36b2700f9e95b02d0b9d59e3ee9fda957e634593bed5f664d605fb5253331c60"
+
 ATTACHED_STRATEGIC_RESERVES_BASE = "cdb3b9c98f852377ccb3ff21177028f34fdd23ed"
 ATTACHED_STRATEGIC_RESERVES_RECEIPT = (
     "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json"
@@ -208,6 +212,24 @@ class FightStartAdmission:
     live_tests: dict[str, dict[str, object]]
 
 
+def hack_and_slash_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_hack_and_slash_admission)
+
+
+def _validate_hack_and_slash_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=HACK_AND_SLASH_RECEIPT,
+        receipt_digest=HACK_AND_SLASH_SHA256,
+        name="Hack and Slash",
+        schema="finite-hack-and-slash-v1",
+        base=HACK_AND_SLASH_BASE,
+        owner=CRAVEN_OWNER,
+    )
+
+
 def attached_strategic_reserves_admission(root: Path) -> FightStartAdmission | None:
     from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
 
@@ -215,6 +237,7 @@ def attached_strategic_reserves_admission(root: Path) -> FightStartAdmission | N
 
 
 def _validate_attached_strategic_reserves_admission(root: Path) -> FightStartAdmission | None:
+    hack_and_slash = hack_and_slash_admission(root)
     return _load_admission(
         root,
         receipt_name=ATTACHED_STRATEGIC_RESERVES_RECEIPT,
@@ -223,6 +246,8 @@ def _validate_attached_strategic_reserves_admission(root: Path) -> FightStartAdm
         schema="finite-attached-strategic-reserves-v1",
         base=ATTACHED_STRATEGIC_RESERVES_BASE,
         owner=CRAVEN_OWNER,
+        successor=hack_and_slash,
+        test_successor=hack_and_slash,
     )
 
 
@@ -621,10 +646,12 @@ def _load_admission(
         BLOOD_OFFERING_BASE,
         HELM_OF_BRAZEN_IRE_BASE,
         FAVOURED_OF_KHORNE_BASE,
+        HACK_AND_SLASH_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
     has_roster_test_preimage = base in {
+        HACK_AND_SLASH_BASE,
         ATTACHED_STRATEGIC_RESERVES_BASE,
         SCORN_BASE,
         BERZERKERS_WRATH_BASE,

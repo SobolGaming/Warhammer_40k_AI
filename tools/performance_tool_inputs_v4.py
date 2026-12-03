@@ -180,7 +180,52 @@ FAVOURED_OF_KHORNE_REPORT_PATH = (
     "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json"
 )
 
+HACK_AND_SLASH_BASE = "0bf0fe88b14eb3fecc9168926977b4c8ddea81c7"
+HACK_AND_SLASH_SPEC_PATH = "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json"
+HACK_AND_SLASH_REPORT_PATH = (
+    "docs/performance/current/hack-and-slash-external-contract-source-reuse.json"
+)
+
 _SCOPES = (
+    ReviewedScope(
+        HACK_AND_SLASH_BASE,
+        HACK_AND_SLASH_SPEC_PATH,
+        "ca8883e627cee0707ad2624058d9faaf54c2d6a0bb1416897ab37829fdb5a698",
+        "7407e96a6deae984de3d952ef9356ea2dd75efb036d250d2e0c7cddd9b0747b2",
+        HACK_AND_SLASH_REPORT_PATH,
+        frozenset(),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py",
+                "src/warhammer40k_core/engine/phases/fight.py",
+                "src/warhammer40k_core/engine/sequencing.py",
+                "src/warhammer40k_core/engine/stratagems_eligibility.py",
+                "src/warhammer40k_core/engine/stratagems_generic_metadata.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json",
+                "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         FAVOURED_OF_KHORNE_BASE,
         FAVOURED_OF_KHORNE_SPEC_PATH,

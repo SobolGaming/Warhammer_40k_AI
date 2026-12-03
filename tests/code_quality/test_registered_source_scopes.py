@@ -922,10 +922,20 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     blood_offering = scopes.registered_scope(scopes.BLOOD_OFFERING_BASE)
     helm = scopes.registered_scope(scopes.HELM_OF_BRAZEN_IRE_BASE)
     favoured = scopes.registered_scope(scopes.FAVOURED_OF_KHORNE_BASE)
+    hack_and_slash = scopes.registered_scope(scopes.HACK_AND_SLASH_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": favoured.spec_path,
+        "role_specification": hack_and_slash.spec_path,
     }
+    assert (
+        scopes.read_role_spec(ROOT, scope_base=hack_and_slash.base)["base"] == hack_and_slash.base
+    )
+    assert hack_and_slash.harness == favoured.harness
+    assert hack_and_slash.required == favoured.required
+    assert hack_and_slash.derived == favoured.derived
+    assert not hack_and_slash.new_treatment
+    assert provenance.registered_provenance_context(hack_and_slash.spec_path) is not None
+    assert provenance.registered_provenance_context(hack_and_slash.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=favoured.base)["base"] == favoured.base
     assert favoured.harness == helm.harness
     assert favoured.required == helm.required

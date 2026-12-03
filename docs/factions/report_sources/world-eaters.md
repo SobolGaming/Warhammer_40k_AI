@@ -26,7 +26,7 @@ The [July source review manifest](../../data/source_manifests/faction_pack_datas
 
 The [Berzerkers v995 roster](../../data/army_lists/berzerkers.json) is a 1,985-point Strike Force with Purge the Foe, Berzerker Warband and Vessels of Wrath (2 + 1 Detachment Points). Native setup covers 15 selections, 57 models and three Leader attachments. Khârn and ten Berzerkers start in the Rhino. Lord Invocatus and the Slaughterbound lead the other two formations, and Angron is Warlord.
 
-The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Berzerker's Wrath, Blood Offering, and Frenzied Resilience for Berzerker Warband, and Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
+The development catalog uses provisional heights and a provisional Rhino hull. A five-round mirrored run on Meatgrinder layout 1 completed and replayed at 0–0 with no enemy models destroyed. Focused tests cover positive scoring and individual rules separately. The export selects no Enhancements. The development catalog admits Berzerker's Wrath, Blood Offering, Frenzied Resilience, and Hack and Slash for Berzerker Warband, and Aspire to Infamy, Punish the Craven, and Scorn the Witch for Vessels of Wrath. The [development audit](audit/berzerkers-v995.md) records the loadouts, tests and limits.
 
 ### Detachments
 

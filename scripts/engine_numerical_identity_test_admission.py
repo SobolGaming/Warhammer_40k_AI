@@ -633,6 +633,7 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         disease_of_mirth_admission,
         favoured_of_khorne_admission,
         goaded_to_fury_admission,
+        hack_and_slash_admission,
         helm_of_brazen_ire_admission,
         horrifying_beauty_admission,
         punish_the_craven_admission,
@@ -644,6 +645,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    hack_and_slash = hack_and_slash_admission(root)
+    if hack_and_slash is not None and hack_and_slash.sources.get(name) == digest:
+        return
     attached_reserves = attached_strategic_reserves_admission(root)
     if attached_reserves is not None and attached_reserves.sources.get(name) == digest:
         return

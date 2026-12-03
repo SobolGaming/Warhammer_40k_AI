@@ -370,6 +370,50 @@ def murderous_charge_rule_ir() -> RuleIR:
     )
 
 
+HACK_AND_SLASH_STRATAGEM_ID = "000008431003"
+HACK_AND_SLASH_SOURCE_ID = "40k.app:world-eaters:berzerker-warband:hack-and-slash"
+HACK_AND_SLASH_CP = 1
+
+
+def hack_and_slash_rule_ir() -> RuleIR:
+    text = (
+        "In the Fight phase, choose a friendly World Eaters unit that completed a Charge move "
+        "this turn and has not been selected to fight. Improve its melee AP by 1 for the phase."
+    )
+    span = TextSpan(text=text, start=0, end=len(text))
+    return RuleIR(
+        rule_id=f"{HACK_AND_SLASH_SOURCE_ID}:rule",
+        source_id=HACK_AND_SLASH_SOURCE_ID,
+        normalized_text=text,
+        parser_version="reviewed-berzerker-warband-v995",
+        clauses=(
+            RuleClause(
+                clause_id="melee-armor-penetration",
+                template_id=CHARACTERISTIC_MODIFIER_TEMPLATE_ID,
+                source_span=span,
+                trigger=RuleTrigger(RuleTriggerKind.TIMING_WINDOW, span),
+                target=RuleTargetSpec(RuleTargetKind.THIS_UNIT, span),
+                duration=RuleDuration(
+                    RuleDurationKind.UNTIL_TIMING_ENDPOINT,
+                    span,
+                    (RuleParameter("endpoint", "phase"), RuleParameter("boundary", "end")),
+                ),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.MODIFY_CHARACTERISTIC,
+                        span,
+                        (
+                            RuleParameter("weapon_scope", "melee"),
+                            RuleParameter("characteristic", Characteristic.ARMOR_PENETRATION.value),
+                            RuleParameter("delta", -1),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+
 FRENZIED_RESILIENCE_STRATAGEM_ID = "000008431004"
 FRENZIED_RESILIENCE_SOURCE_ID = "40k.app:world-eaters:berzerker-warband:frenzied-resilience"
 FRENZIED_RESILIENCE_CP = 2

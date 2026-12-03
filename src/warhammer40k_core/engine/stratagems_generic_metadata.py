@@ -44,6 +44,8 @@ TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
 )
 TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY = "target_required_trigger_context_list_key"
 TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY = "target_requires_surge_eligibility"
+TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY = "target_requires_charge_move_this_turn"
+TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY = "target_forbidden_if_selected_to_fight"
 REQUIRED_TRIGGER_CONTEXT_KEYS_KEY = "required_trigger_context_keys"
 REQUIRED_NON_EMPTY_TRIGGER_CONTEXT_KEYS_KEY = "required_non_empty_trigger_context_keys"
 

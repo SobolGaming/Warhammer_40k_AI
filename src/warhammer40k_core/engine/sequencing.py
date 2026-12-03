@@ -830,6 +830,11 @@ def sequencing_owner(
     )
 
 
+def sequencing_player_priority(*, player_id: str, active_player_id: str) -> int:
+    """Core 01.03.02 gives the active player's rules priority over the opponent's."""
+    return int(player_id != active_player_id)
+
+
 def sequencing_tier(
     participant: SequencingParticipant, *, context: SequencingConflictContext
 ) -> int:
@@ -844,7 +849,9 @@ def sequencing_tier(
     )
     if participant.player_id is None:
         return 4 if mission_after_players else -1
-    owner_tier = 0 if participant.player_id == _require_active_player(context) else 2
+    owner_tier = 2 * sequencing_player_priority(
+        player_id=participant.player_id, active_player_id=_require_active_player(context)
+    )
     return (
         (5 if mission_after_players else 0)
         + owner_tier

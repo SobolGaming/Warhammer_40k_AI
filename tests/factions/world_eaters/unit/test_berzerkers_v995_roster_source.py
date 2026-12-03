@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 from dataclasses import replace
-from typing import cast
+from typing import Literal, cast
 
 import pytest
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
@@ -80,7 +80,7 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
-from warhammer40k_core.engine.event_log import EventLog
+from warhammer40k_core.engine.event_log import EventLog, JsonValue
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters import (
     army_rule,
@@ -1525,6 +1525,7 @@ def test_development_stratagems_offer_one_current_attached_fight_target(
         source.BERZERKERS_WRATH_STRATAGEM_ID,
         source.BLOOD_OFFERING_STRATAGEM_ID,
         source.FRENZIED_RESILIENCE_STRATAGEM_ID,
+        source.HACK_AND_SLASH_STRATAGEM_ID,
         source.PUNISH_THE_CRAVEN_STRATAGEM_ID,
         source.SCORN_THE_WITCH_STRATAGEM_ID,
     }
@@ -3218,3 +3219,469 @@ def test_punish_the_craven_native_fall_back(
         assert wounds_lost == sum(roll.is_failed for roll in rolls)
     else:
         assert wounds_lost == expected_mortals
+
+
+_HACK_AND_SLASH_OPTION_PREFIX = (
+    f"use-stratagem:{world_eaters_faction_pack_2026_09.HACK_AND_SLASH_STRATAGEM_ID}:target:"
+)
+
+
+def _hack_and_slash_session(
+    development_package: CanonicalCatalogPackage, *, scenario: Literal["charge", "heroic", "pass"]
+) -> LocalGameSession:
+    from tests.factions.world_eaters.world_eaters_helpers import _world_eaters_catalog
+    from tests.phase15c_fight_order_helpers import fight_lifecycle
+
+    from warhammer40k_core.core.weapon_profiles import AttackProfile
+
+    source = world_eaters_faction_pack_2026_09
+    heroic = scenario == "heroic"
+    fight_pass = scenario == "pass"
+    mirror = heroic or fight_pass
+    catalog = _world_eaters_catalog()
+    character = catalog.datasheet_by_id("core-character-leader")
+    world_eater = replace(
+        character,
+        datasheet_id="test-warband-character",
+        keywords=DatasheetKeywordSet(keywords=("CHARACTER",), faction_keywords=("WORLD EATERS",)),
+    )
+    catalog = replace(
+        catalog,
+        datasheets=(*catalog.datasheets, world_eater),
+        detachments=tuple(
+            replace(
+                detachment,
+                unit_datasheet_ids=(*detachment.unit_datasheet_ids, world_eater.datasheet_id),
+                force_disposition_ids=("purge-the-foe",),
+                stratagem_ids=(source.HACK_AND_SLASH_STRATAGEM_ID,),
+            )
+            if detachment.detachment_id == source.BERZERKER_WARBAND_ID
+            else detachment
+            for detachment in catalog.detachments
+        ),
+        stratagems=(
+            *catalog.stratagems,
+            next(
+                rule
+                for rule in development_package.army_catalog.stratagems
+                if rule.stratagem_id == source.HACK_AND_SLASH_STRATAGEM_ID
+            ),
+        ),
+        wargear=tuple(
+            replace(
+                gear,
+                weapon_profiles=tuple(
+                    replace(
+                        weapon,
+                        attack_profile=AttackProfile.fixed(5),
+                        skill=CharacteristicValue.from_raw(Characteristic.WEAPON_SKILL, 2),
+                        strength=CharacteristicValue.from_raw(Characteristic.STRENGTH, 12),
+                        armor_penetration=CharacteristicValue.from_raw(
+                            Characteristic.ARMOR_PENETRATION, 0
+                        ),
+                    )
+                    for weapon in gear.weapon_profiles
+                ),
+            )
+            if gear.wargear_id == "core-leader-blade"
+            else gear
+            for gear in catalog.wargear
+        ),
+    )
+    warband = {
+        "charger": (world_eater.datasheet_id, "core-character-leader", 1),
+        "first": (world_eater.datasheet_id, "core-character-leader", 1),
+        "uncharged": (world_eater.datasheet_id, "core-character-leader", 1),
+    }
+    lifecycle, _ = fight_lifecycle(
+        game_id={
+            "charge": "hack-and-slash",
+            "heroic": "hack-and-slash-two-chargers",
+            "pass": "hack-and-slash-fight-pass",
+        }[scenario],
+        alpha_unit_ids=("first",) if mirror else tuple(warband),
+        enemy_unit_ids={
+            "charge": ("defender", "first-target"),
+            "heroic": ("charger", "first-target"),
+            "pass": ("charger",),
+        }[scenario],
+        origins={
+            "first": Pose.at(10, 10),
+            "first-target": Pose.at(14, 10),
+            "charger": Pose.at(14 - 40 / 25.4, 14) if heroic else Pose.at(10, 20),
+            "defender": Pose.at(14, 20),
+            "uncharged": Pose.at(10, 30),
+        },
+        catalog=catalog,
+        datasheet_id=character.datasheet_id,
+        model_profile_id="core-character-leader",
+        model_count=1,
+        alpha_unit_specs=warband,
+        enemy_unit_specs={**warband, "first-target": warband["first"]} if mirror else None,
+        alpha_faction_id="world-eaters",
+        enemy_faction_id="world-eaters" if mirror else "core-marine-force",
+        alpha_detachment_ids=(source.BERZERKER_WARBAND_ID,),
+        enemy_detachment_ids=(source.BERZERKER_WARBAND_ID,) if mirror else ("core-combined-arms",),
+        battle_phase=BattlePhase.FIGHT if fight_pass else BattlePhase.CHARGE,
+        charge_fights_first_unit_keys=("first", "charger") if fight_pass else (),
+        record_deployment=True,
+    )
+    state = lifecycle.state
+    assert state is not None
+    funded_players = {
+        "charge": ("player-a",),
+        "heroic": state.player_ids,
+        "pass": ("player-b",),
+    }[scenario]
+    for player_id in funded_players:
+        gained = state.gain_command_points(
+            player_id=player_id,
+            amount=4,
+            source_kind=CommandPointSourceKind.OTHER,
+            source_id="test-hack-and-slash",
+            cap_exempt=True,
+        )
+        lifecycle.decision_controller.event_log.append("command_points_gained", gained.to_payload())
+    return LocalGameSession(lifecycle)
+
+
+def _complete_hack_and_slash_charge(
+    session: LocalGameSession, *, unit_id: str, target_id: str, endpoint: Pose | None = None
+) -> None:
+    from tests.charge_distance_helpers import select_targets
+    from tests.psychic_modifier_helpers import pending_request
+    from tests.support.section04_fixtures import choose
+
+    from warhammer40k_core.core.ruleset_descriptor import MovementMode
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.movement_proposals import ProposalKind
+    from warhammer40k_core.engine.phases.charge import ChargeMoveProposal
+    from warhammer40k_core.geometry.pathing import PathWitness
+
+    request = pending_request(session)
+    assert request.decision_type == "select_charging_unit"
+    choose(session, request, unit_id)
+    request = select_targets(
+        session, pending_request(session), (target_id,), result_id=f"charge-targets:{unit_id}"
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    (model,) = state.battlefield_state.unit_placement_by_id(unit_id).model_placements
+    # The two 40 mm bases finish in contact.
+    contact = endpoint or Pose.at(14 - 40 / 25.4, model.pose.position.y)
+    proposal = ChargeMoveProposal(
+        proposal_request_id=request.request_id,
+        proposal_kind=ProposalKind.CHARGE_MOVE,
+        unit_instance_id=unit_id,
+        movement_phase_action="charge_move",
+        movement_mode=MovementMode.CHARGE,
+        charge_target_unit_instance_ids=(target_id,),
+        witness=PathWitness.for_paths(((model.model_instance_id, (model.pose, contact)),)),
+    )
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id,
+        result_id=f"charge-move:{unit_id}",
+        payload=validate_json_value(proposal.to_payload()),
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+
+
+def _hack_and_slash_options(request: DecisionRequest) -> tuple[str, ...]:
+    return tuple(
+        option.option_id
+        for option in request.options
+        if option.option_id.startswith(_HACK_AND_SLASH_OPTION_PREFIX)
+    )
+
+
+def test_hack_and_slash_later_fight_window_changes_armour_saves_and_expires(
+    development_package: CanonicalCatalogPackage,
+) -> None:
+    from tests.factions.world_eaters.gameplay_helpers import events
+    from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
+    from tests.support.section04_fixtures import choose
+
+    from warhammer40k_core.engine.saves import SavingThrowPayload
+    from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
+
+    session = _hack_and_slash_session(development_package, scenario="charge")
+    state = session.lifecycle.state
+    assert state is not None
+    player_id = "player-a"
+    first, charger = "army-alpha:first", "army-alpha:charger"
+    first_use = f"{_HACK_AND_SLASH_OPTION_PREFIX}{first}"
+    charger_use = f"{_HACK_AND_SLASH_OPTION_PREFIX}{charger}"
+    _complete_hack_and_slash_charge(session, unit_id=first, target_id="army-beta:first-target")
+    _complete_hack_and_slash_charge(session, unit_id=charger, target_id="army-beta:defender")
+    assert [row["unit_instance_id"] for row in events(session, "charge_move_completed")] == [
+        first,
+        charger,
+    ]
+    choose(session, pending_request(session), "complete_charge_phase")
+    for _ in range(35):
+        request = pending_request(session)
+        if _hack_and_slash_options(request):
+            break
+        submit_fixture_request(session, request)
+    else:
+        raise AssertionError("First native pre-selection window was never offered")
+    assert set(_hack_and_slash_options(request)) == {first_use, charger_use}
+    choose(session, request, DECLINE_STRATAGEM_WINDOW_OPTION_ID)
+    assert state.command_point_total(player_id) == 4
+    request = pending_request(session)
+    assert request.decision_type == "select_fight_activation"
+    first_activation = next(o.option_id for o in request.options if o.option_id.endswith(first))
+    choose(session, request, first_activation)
+    for _ in range(45):
+        request = pending_request(session)
+        if _hack_and_slash_options(request):
+            break
+        assert not events(session, "command_points_spent")
+        submit_fixture_request(session, request)
+    else:
+        raise AssertionError("Later native pre-selection window was never offered")
+    assert events(session, "fight_activation_completed")[0]["unit_instance_id"] == first
+    assert _hack_and_slash_options(request) == (charger_use,)
+    for forbidden_option in (first_use, f"{_HACK_AND_SLASH_OPTION_PREFIX}army-alpha:uncharged"):
+        with pytest.raises(DecisionError, match="not in the finite action space"):
+            session.submit_option(
+                request_id=request.request_id,
+                option_id=forbidden_option,
+                result_id=f"illegal:{forbidden_option}",
+            )
+        assert state.command_point_total(player_id) == 4
+        assert pending_request(session) == request
+    assert not events(session, "command_points_spent")
+
+    control = session.fork()
+    for branch, option, expected_ap in (
+        (session, charger_use, -1),
+        (control, DECLINE_STRATAGEM_WINDOW_OPTION_ID, 0),
+    ):
+        branch_state = branch.lifecycle.state
+        assert branch_state is not None
+        choose(branch, pending_request(branch), option)
+        assert branch_state.command_point_total(player_id) == 4 + expected_ap
+        source_id = world_eaters_faction_pack_2026_09.HACK_AND_SLASH_SOURCE_ID
+        active_effects = tuple(
+            effect.expiration
+            for effect in branch_state.persisting_effects
+            if effect.source_rule_id == source_id
+        )
+        assert active_effects == (
+            (
+                EffectExpiration.end_phase(
+                    battle_round=1, phase=BattlePhase.FIGHT, player_id=player_id
+                ),
+            )
+            if expected_ap == -1
+            else ()
+        )
+        for _ in range(90):
+            request = pending_request(branch)
+            if branch_state.current_battle_phase is not BattlePhase.FIGHT:
+                break
+            assert not _hack_and_slash_options(request)
+            submit_fixture_request(branch, request)
+        else:
+            raise AssertionError("Fight phase failed to finish")
+        sequences = events(branch, "attack_sequence_completed")
+        (sequence,) = (
+            row["sequence_id"] for row in sequences if row["attacking_unit_instance_id"] == charger
+        )
+        saves = [
+            cast(SavingThrowPayload, raw_save)
+            for row in events(branch, "attack_sequence_step")
+            if row["sequence_id"] == sequence
+            and isinstance(step := row["payload"], dict)
+            and isinstance(raw_save := step.get("saving_throw"), dict)
+        ]
+        assert saves
+        for save in saves:
+            assert save["save_kind"] == "armour"
+            assert save["target_number"] == 3
+            assert save["option"]["armor_penetration"] == expected_ap
+            assert save["option"]["target_number"] == 3 - expected_ap
+            assert save["final_roll"] == max(1, save["unmodified_roll"] + expected_ap)
+            assert save["successful"] is (save["unmodified_roll"] >= 3 - expected_ap)
+        assert all(e.source_rule_id != source_id for e in branch_state.persisting_effects)
+
+
+def test_hack_and_slash_offers_both_players_before_first_fight_selection(
+    development_package: CanonicalCatalogPackage,
+) -> None:
+    from tests.factions.world_eaters.gameplay_helpers import events
+    from tests.phase15a_charge_test_support import _heroic_proposal_from_request
+    from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
+    from tests.support.section04_fixtures import choose
+
+    from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.stratagems import (
+        DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        StratagemTargetBinding,
+        StratagemTargetKind,
+    )
+
+    session = _hack_and_slash_session(development_package, scenario="heroic")
+    first, intervener = "army-alpha:first", "army-beta:charger"
+    _complete_hack_and_slash_charge(session, unit_id=first, target_id="army-beta:first-target")
+    request = pending_request(session)
+    proposal = _heroic_proposal_from_request(request).with_binding(
+        StratagemTargetBinding(
+            target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+            target_player_id="player-b",
+            target_unit_instance_id=intervener,
+        ),
+        effect_selection={"mode": "into_the_fray"},
+    )
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id,
+        result_id="hack-and-slash-heroic-intervention",
+        payload=validate_json_value({"proposal": proposal.to_payload()}),
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    _complete_hack_and_slash_charge(
+        session,
+        unit_id=intervener,
+        target_id=first,
+        endpoint=Pose.at(14 - 40 / 25.4, 10 + 40 / 25.4),
+    )
+    assert [row["unit_instance_id"] for row in events(session, "charge_move_completed")] == [
+        first,
+        intervener,
+    ]
+    for _ in range(35):
+        opportunity = pending_request(session)
+        assert opportunity.decision_type != "select_fight_activation"
+        if _hack_and_slash_options(opportunity):
+            break
+        submit_fixture_request(session, opportunity)
+    else:
+        raise AssertionError("The simultaneous pre-selection windows were never offered")
+
+    # Both players can use the Stratagem at this boundary. Core 01.03.02 offers A first.
+    assert opportunity.actor_id == "player-a"
+    assert _hack_and_slash_options(opportunity) == (f"{_HACK_AND_SLASH_OPTION_PREFIX}{first}",)
+    choose(session, opportunity, DECLINE_STRATAGEM_WINDOW_OPTION_ID)
+
+    opponent_window = pending_request(session)
+    assert opponent_window.decision_type == "use_stratagem"
+    assert opponent_window.actor_id == "player-b"
+    state = session.lifecycle.state
+    assert state is not None
+    assert FightsFirstRegistry.from_state(state).charged_unit_ids() == (first, intervener)
+    assert not events(session, "fight_activation_selected")
+    option = f"{_HACK_AND_SLASH_OPTION_PREFIX}{intervener}"
+    assert _hack_and_slash_options(opponent_window) == (option,)
+
+    control = session.fork()
+    for branch, answer, expected_cost in (
+        (session, option, 1),
+        (control, DECLINE_STRATAGEM_WINDOW_OPTION_ID, 0),
+    ):
+        state = branch.lifecycle.state
+        assert state is not None
+        assert state.active_player_id == "player-a"
+        assert state.command_point_total("player-b") == 2
+        choose(branch, pending_request(branch), answer)
+        assert state.command_point_total("player-a") == 4
+        assert state.command_point_total("player-b") == 2 - expected_cost
+        effects = tuple(
+            effect
+            for effect in state.persisting_effects
+            if effect.source_rule_id == world_eaters_faction_pack_2026_09.HACK_AND_SLASH_SOURCE_ID
+        )
+        assert len(effects) == expected_cost
+        for effect in effects:
+            assert effect.target_unit_instance_ids == (intervener,)
+            assert effect.expiration == EffectExpiration.end_phase(
+                battle_round=1, phase=BattlePhase.FIGHT, player_id="player-a"
+            )
+
+        # The next native decision proves the defender's window did not reopen.
+        selection = pending_request(branch)
+        assert selection.decision_type == "select_fight_activation"
+        assert selection.actor_id == "player-a"
+        first_activation = next(
+            o.option_id for o in selection.options if o.option_id.endswith(first)
+        )
+        choose(branch, selection, first_activation)
+        fight_state = state.fight_phase_state
+        assert fight_state is not None
+        assert fight_state.fight_order_state.selected_to_fight_unit_ids == (first,)
+
+
+def test_hack_and_slash_reopens_after_an_eligible_fight_pass(
+    development_package: CanonicalCatalogPackage,
+) -> None:
+    from tests.factions.world_eaters.gameplay_helpers import events
+    from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
+    from tests.support.section04_fixtures import choose
+
+    from warhammer40k_core.engine.fight_order import ELIGIBLE_TO_FIGHT_PASS_OPTION_ID
+    from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
+
+    # Construct the Fight boundary after the charged units lost their nearby targets.
+    session = _hack_and_slash_session(development_package, scenario="pass")
+    intervener = "army-beta:charger"
+    option = f"{_HACK_AND_SLASH_OPTION_PREFIX}{intervener}"
+    for _ in range(20):
+        window = pending_request(session)
+        assert window.decision_type != "select_fight_activation"
+        if _hack_and_slash_options(window):
+            break
+        submit_fixture_request(session, window)
+    else:
+        raise AssertionError("The first defensive Stratagem window was never offered")
+    assert window.actor_id == "player-b"
+    assert _hack_and_slash_options(window) == (option,)
+
+    already_used = session.fork()
+    for branch, answer in (
+        (session, DECLINE_STRATAGEM_WINDOW_OPTION_ID),
+        (already_used, option),
+    ):
+        state = branch.lifecycle.state
+        assert state is not None
+        assert state.command_point_total("player-b") == 4
+        choose(branch, pending_request(branch), answer)
+        assert state.command_point_total("player-b") == (4 if branch is session else 3)
+
+        active_selection = pending_request(branch)
+        assert active_selection.decision_type == "select_fight_activation"
+        assert active_selection.actor_id == "player-a"
+        choose(branch, active_selection, ELIGIBLE_TO_FIGHT_PASS_OPTION_ID)
+        assert len(events(branch, "eligible_to_fight_pass_recorded")) == 1
+        assert not events(branch, "fight_activation_selected")
+
+        if branch is session:
+            renewed_window = pending_request(branch)
+            assert renewed_window.decision_type == "use_stratagem"
+            assert renewed_window.actor_id == "player-b"
+            assert _hack_and_slash_options(renewed_window) == (option,)
+            window_events = events(branch, "active_fight_phase_stratagem_window_opened")
+            assert len(window_events) == 2
+            opening, renewed = (
+                cast(dict[str, JsonValue], event["stratagem_context"]) for event in window_events
+            )
+            assert opening["timing_window_id"] != renewed["timing_window_id"]
+            for context, next_player in ((opening, "player-a"), (renewed, "player-b")):
+                trigger = cast(dict[str, JsonValue], context["trigger_payload"])
+                assert trigger["ordering_band"] == "fights_first"
+                assert trigger["selected_to_fight_unit_instance_ids"] == []
+                assert trigger["next_player_id"] == next_player
+            choose(branch, renewed_window, option)
+
+        opponent_selection = pending_request(branch)
+        assert opponent_selection.decision_type == "select_fight_activation"
+        assert opponent_selection.actor_id == "player-b"
+        assert state.command_point_total("player-b") == 3
+        assert len(events(branch, "stratagem_used")) == 1
+        activation = next(
+            o.option_id for o in opponent_selection.options if o.option_id.endswith(intervener)
+        )
+        choose(branch, opponent_selection, activation)
+        fight_state = state.fight_phase_state
+        assert fight_state is not None
+        assert fight_state.fight_order_state.selected_to_fight_unit_ids == (intervener,)

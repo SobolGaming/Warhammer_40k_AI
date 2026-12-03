@@ -224,6 +224,7 @@ def build_catalog_package(
             pack.BERZERKERS_WRATH_STRATAGEM_ID,
             pack.BLOOD_OFFERING_STRATAGEM_ID,
             pack.FRENZIED_RESILIENCE_STRATAGEM_ID,
+            pack.HACK_AND_SLASH_STRATAGEM_ID,
         ),
         pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
         pack.VESSELS_OF_WRATH_ID: (
@@ -277,6 +278,13 @@ def build_catalog_package(
                 name="Frenzied Resilience",
                 source_id=pack.FRENZIED_RESILIENCE_SOURCE_ID,
                 command_point_cost=pack.FRENZIED_RESILIENCE_CP,
+                timing_tags=("fight",),
+            ),
+            StratagemDefinition(
+                stratagem_id=pack.HACK_AND_SLASH_STRATAGEM_ID,
+                name="Hack and Slash",
+                source_id=pack.HACK_AND_SLASH_SOURCE_ID,
+                command_point_cost=pack.HACK_AND_SLASH_CP,
                 timing_tags=("fight",),
             ),
         )
