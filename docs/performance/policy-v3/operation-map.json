@@ -265,6 +265,23 @@
     }
   },
   "operations": {
+    "attached-strategic-reserves-deployment": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json",
+        "src/warhammer40k_core/engine/deployment.py",
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
+      ],
+      "owners": [
+        "@document",
+        "_native_opening_placements",
+        "_unavailable_component_unit_ids",
+        "_unavailable_deployment_unit_ids",
+        "deployment_unit_views_for_player"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "favoured-of-khorne-round-start-registration": {
       "paths": [
         "src/warhammer40k_core/engine/battle_round_hooks.py",
