@@ -301,6 +301,76 @@
         }
       }
     },
+    "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json": {
+      "after_sha256": "f9f7462742d0bbcf3cf2d56e869ad91a7abf9b7ffbc0a226e79a5860d2f95a38",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "f9f7462742d0bbcf3cf2d56e869ad91a7abf9b7ffbc0a226e79a5860d2f95a38",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-dice.json": {
+      "after_sha256": "352a24b7fe71e6155f4503552f72c5c781e32cbb6312361891d1a0441ed29d4e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "352a24b7fe71e6155f4503552f72c5c781e32cbb6312361891d1a0441ed29d4e",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json": {
+      "after_sha256": "fdc7a755c7e5102f020a093d0e5379156238cb0f9486b1fc0d88384b36efe5ec",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fdc7a755c7e5102f020a093d0e5379156238cb0f9486b1fc0d88384b36efe5ec",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-fight.json": {
+      "after_sha256": "345760e2a49eda49e754fdb76c81db6f739b9b707773dbb8c166de686bf50463",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "345760e2a49eda49e754fdb76c81db6f739b9b707773dbb8c166de686bf50463",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-movement.json": {
+      "after_sha256": "1960ada8a07625b78f49b591c444b2aac43e2a18b76c0b1fb1a88400e4b10652",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "1960ada8a07625b78f49b591c444b2aac43e2a18b76c0b1fb1a88400e4b10652",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-objective-control.json": {
+      "after_sha256": "b4cd700e9bf1a06c368a7f80e5a82fc60e5bb93b17d5ce5c8eeb42996e72f677",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b4cd700e9bf1a06c368a7f80e5a82fc60e5bb93b17d5ce5c8eeb42996e72f677",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json": {
+      "after_sha256": "27742b2acdc1ce29e71862a9d0b01c7a2f01c22da16b273dbe2483037b68591c",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "27742b2acdc1ce29e71862a9d0b01c7a2f01c22da16b273dbe2483037b68591c",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "0b55f7f0cf17b6450c78066eba91a18bf7912e3508fb8dd47bc071a16479b66e",
       "before_sha256": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b",
@@ -1231,6 +1301,76 @@
       "operations": [
         "hack-and-slash-source-and-qualification",
         "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-dice.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-fight.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-movement.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-objective-control.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "selected_families": [],
+      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
+      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+    },
+    "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
       ],
       "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
       "selected_families": [],
