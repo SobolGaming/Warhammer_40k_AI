@@ -34,6 +34,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 
 from ... import army_rule, blessings_reroll
 
+CONTRIBUTION_ID = "warhammer_40000_11th:world_eaters:detachment:butchers_of_khorne:rule"
 SOURCE_ID = source.ADAMANTINE_AVALANCHE_SOURCE_ID
 _SELECTION = "select_adamantine_avalanche_blessing"
 _TEMPLATE = "adamantine-avalanche:template"
@@ -42,7 +43,7 @@ _DECISION_TYPE = SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE
 
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
-        contribution_id="warhammer_40000_11th:world_eaters:detachment:butchers_of_khorne:rule",
+        contribution_id=CONTRIBUTION_ID,
         fight_phase_start_hook_bindings=(
             FightPhaseStartHookBinding(
                 hook_id=SOURCE_ID,

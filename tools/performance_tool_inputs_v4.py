@@ -212,8 +212,8 @@ _SCOPES = (
     ReviewedScope(
         FAVOURED_AVALANCHE_BASE,
         FAVOURED_AVALANCHE_SPEC_PATH,
-        "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
-        "3200b1b06b60f3550034e5553d46eed3d965d85990dbb62600409c08518bfc83",
+        "0bb6a12050d6ef4fd27e43362279b69aadd98fc52b2ca43348792ad3ccf162c8",
+        "a93091d707a92779ea737b74fe60737dbddea775492891276addec8c853d1b49",
         FAVOURED_AVALANCHE_REPORT_PATH,
         frozenset(
             {
@@ -260,6 +260,7 @@ _SCOPES = (
                 "tests/daemons_native_source_preservation.py",
                 "tests/destruction_occurrence_fixture_helpers.py",
                 "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py",
+                "tools/generate_faction_content_scaffold.py",
                 "tools/performance_tool_inputs_v4.py",
                 "tools/source_scope_provenance.py",
             }

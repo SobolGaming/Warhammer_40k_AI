@@ -12,81 +12,81 @@
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "22ec1d8d57f492a1b31e2137ab2e482e16ea42dd22f7fc38dbc8afd59e12a42c",
+      "after_sha256": "245a8ebf02bb543f233b5160c81bf274c58e974db7d654b57ed77027b0fa99ba",
       "before_sha256": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
       "owners": {
         "@document": {
-          "after": "22ec1d8d57f492a1b31e2137ab2e482e16ea42dd22f7fc38dbc8afd59e12a42c",
+          "after": "245a8ebf02bb543f233b5160c81bf274c58e974db7d654b57ed77027b0fa99ba",
           "before": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "1a5cbc97598f05b68f8385a51f0cd61d6b932a76e293a4ee72d5d96fa80ee13c",
+      "after_sha256": "2e3e3d4859cf639ce27eb7082134dd9584d67421f14341ec6d32db7e485c72db",
       "before_sha256": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
       "owners": {
         "@document": {
-          "after": "1a5cbc97598f05b68f8385a51f0cd61d6b932a76e293a4ee72d5d96fa80ee13c",
+          "after": "2e3e3d4859cf639ce27eb7082134dd9584d67421f14341ec6d32db7e485c72db",
           "before": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "e39ad1781864b9c4c615f46d1e9dc6149d7b99f08f2c2d20cea3ffa540c81b70",
+      "after_sha256": "c6bb37fe13072629500d0f62476ba69f5eba62926faf14291728a2781701c563",
       "before_sha256": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
       "owners": {
         "@document": {
-          "after": "e39ad1781864b9c4c615f46d1e9dc6149d7b99f08f2c2d20cea3ffa540c81b70",
+          "after": "c6bb37fe13072629500d0f62476ba69f5eba62926faf14291728a2781701c563",
           "before": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "8ba9f1cdb736ca9f258831606aa2fcf5d650490a1928f8d81aedd96ea4f54b45",
+      "after_sha256": "2be1b765c2a2bd046097bad9b4082205fb2dcc54f0cd5a25e530961faae434a2",
       "before_sha256": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
       "owners": {
         "@document": {
-          "after": "8ba9f1cdb736ca9f258831606aa2fcf5d650490a1928f8d81aedd96ea4f54b45",
+          "after": "2be1b765c2a2bd046097bad9b4082205fb2dcc54f0cd5a25e530961faae434a2",
           "before": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "e7050831b47e70e89047be62393223b583ce123664ae349d08c4cde25321ccbd",
+      "after_sha256": "5f16c278796e47cfdbab152ac4d8bd82337f944ad3b5a32b8ea185c9fd1f4d12",
       "before_sha256": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
       "owners": {
         "@document": {
-          "after": "e7050831b47e70e89047be62393223b583ce123664ae349d08c4cde25321ccbd",
+          "after": "5f16c278796e47cfdbab152ac4d8bd82337f944ad3b5a32b8ea185c9fd1f4d12",
           "before": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "836e26f02131786c90087fef2cc797700d47b9e01753dee0f88506a714202931",
+      "after_sha256": "47f46fda7dd4bd44c6b974af170a6864b1bb99446a5fe2a98e83f8670961f12b",
       "before_sha256": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
       "owners": {
         "@document": {
-          "after": "836e26f02131786c90087fef2cc797700d47b9e01753dee0f88506a714202931",
+          "after": "47f46fda7dd4bd44c6b974af170a6864b1bb99446a5fe2a98e83f8670961f12b",
           "before": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "9dced0804a02804c8c0fa3da3074a4cdb05312c508715395a22f8270ca4dc838",
+      "after_sha256": "e69a45e6afbf7af3ff3d4f44d7719da6ccb518c6d35cf54d447b99c731b65c4f",
       "before_sha256": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
       "owners": {
         "@document": {
-          "after": "9dced0804a02804c8c0fa3da3074a4cdb05312c508715395a22f8270ca4dc838",
+          "after": "e69a45e6afbf7af3ff3d4f44d7719da6ccb518c6d35cf54d447b99c731b65c4f",
           "before": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "98ce9b31728e7ae8a9f933161ed77ced4c719e640a8f0740e6e74b1c6cef7d48",
+      "after_sha256": "24bd510d969681c9ed89c03c1dec1945be6cb65e32f203c4541435d7a9fe902c",
       "before_sha256": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
       "owners": {
         "@document": {
-          "after": "98ce9b31728e7ae8a9f933161ed77ced4c719e640a8f0740e6e74b1c6cef7d48",
+          "after": "24bd510d969681c9ed89c03c1dec1945be6cb65e32f203c4541435d7a9fe902c",
           "before": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf"
         }
       }
@@ -102,11 +102,11 @@
       }
     },
     "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json": {
-      "after_sha256": "23b21dc832cec06cd6cc2fedc1fc586b020dcdb11af86ed09c6abd190f6ca32e",
+      "after_sha256": "385b9550ed36e1384f689b3177169a8b73d69d88be7bc647bbdbae0322bef333",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "23b21dc832cec06cd6cc2fedc1fc586b020dcdb11af86ed09c6abd190f6ca32e",
+          "after": "385b9550ed36e1384f689b3177169a8b73d69d88be7bc647bbdbae0322bef333",
           "before": null
         }
       }
@@ -161,82 +161,12 @@
         }
       }
     },
-    "docs/performance/current/favoured-avalanche-dice-sustained.json": {
-      "after_sha256": "d24244e5dde8bc5e3e31eb4b07ccf26823ffda81e6a04bd8df1a7709cc6c061a",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "d24244e5dde8bc5e3e31eb4b07ccf26823ffda81e6a04bd8df1a7709cc6c061a",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-dice.json": {
-      "after_sha256": "4ddf05939fa2788282faef529c5962428d62e109d9035cf5d54e78d66466c1f0",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "4ddf05939fa2788282faef529c5962428d62e109d9035cf5d54e78d66466c1f0",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
-      "after_sha256": "9552c0f295561a5e4f51c1beb4fe41492ff9f9c164a4dd585e52df2f774a3e96",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "9552c0f295561a5e4f51c1beb4fe41492ff9f9c164a4dd585e52df2f774a3e96",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-fight.json": {
-      "after_sha256": "bcdf81020906a1eaded0992e8d6da78ff1f0b0f3e3fd5d214242de047a73ac74",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "bcdf81020906a1eaded0992e8d6da78ff1f0b0f3e3fd5d214242de047a73ac74",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-movement.json": {
-      "after_sha256": "890b8515f9b8e013b307ddb19412e6093f360c7df7a0e2a54d33f3362df8ad96",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "890b8515f9b8e013b307ddb19412e6093f360c7df7a0e2a54d33f3362df8ad96",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-reconstruction.json": {
-      "after_sha256": "70c310ac8194fd93baf9e09797f734e4308264dc5f9c1e886a9db7a3105bfdb8",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "70c310ac8194fd93baf9e09797f734e4308264dc5f9c1e886a9db7a3105bfdb8",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/favoured-avalanche-roster.json": {
-      "after_sha256": "ac69b2b00e9e74a7e108e9991feeb5e726fe9e21a5627bbba4989b1ffc90f8e6",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "ac69b2b00e9e74a7e108e9991feeb5e726fe9e21a5627bbba4989b1ffc90f8e6",
-          "before": null
-        }
-      }
-    },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
-      "after_sha256": "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
+      "after_sha256": "0bb6a12050d6ef4fd27e43362279b69aadd98fc52b2ca43348792ad3ccf162c8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
+          "after": "0bb6a12050d6ef4fd27e43362279b69aadd98fc52b2ca43348792ad3ccf162c8",
           "before": null
         }
       }
@@ -272,11 +202,11 @@
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "61519b2f6a6b2b672b09fcb8a4a2bd786999ba109ff746fd58f93d2469288dee",
+      "after_sha256": "233525a14b41c822ee9c5314e842e082957cfa10634cf7a092cdd7897fcc864b",
       "before_sha256": "7904e1d073af125fec56d434d3e29e1697243c798325256daa814e86f350b56e",
       "owners": {
         "@module": {
-          "after": "2a1e9bb23018ef777464a545c26e7d2f4bb41a21f8aa12be2acc02aa611efc25",
+          "after": "d0cf0731e9aba6d38978301190d9f20db14d22d474c4c4db2c4f8c3609334f25",
           "before": "f4326b96dde090f24dedebcea3d66c440a6586166f610bc523805156820a2347"
         },
         "_load_admission": {
@@ -298,17 +228,17 @@
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "52728fdd97285b890952b08e5a2a02d5412ade68f4b967e2a67b029baebb584b",
+      "after_sha256": "54573af48f0e6928080fa7de9284292bf27932121fea42cae681c821df3209ea",
       "before_sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
       "owners": {
         "@document": {
-          "after": "52728fdd97285b890952b08e5a2a02d5412ade68f4b967e2a67b029baebb584b",
+          "after": "54573af48f0e6928080fa7de9284292bf27932121fea42cae681c821df3209ea",
           "before": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280"
         }
       }
     },
     "src/warhammer40k_core/engine/attack_sequence_model.py": {
-      "after_sha256": "5f02935f2ef0844040be37e256419ddf98bea7ea10fef97354053716089fca91",
+      "after_sha256": "7b47ff8730c6b907a7564e65aab9472ae3e7476d170c13412dd2b405a07008cf",
       "before_sha256": "11db8ae0460ab80bc1b809e15228d00f3c9f52d6c837ba57cc7c25b62fc5a89f",
       "owners": {
         "deadly_demise_mortal_wounds_roll_spec": {
@@ -412,11 +342,11 @@
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/rule.py": {
-      "after_sha256": "5ee4840c6da1487868bab3b59c6a29ce0962b94ecfc602ef436decef7c337481",
+      "after_sha256": "567f34ccee65db3d0f4f1d00dbeef69940b3e007233e2c1df6c25123bf53ae7f",
       "before_sha256": "a1362295a1ef7e5b3e4660d79a33e3b1da9ee922e8dfe167b8ac0da4db93f514",
       "owners": {
         "@module": {
-          "after": "03eda42f757f635fa0bb9d51cf3f48c90d262d43686f2b2460f334a5f2141cbc",
+          "after": "15c521704fe876975ac7c0af362a5ca3eec9947eb97e303e3198ea966566bf87",
           "before": "5ba4b997905e1fa73201cdea1fc57f40167d0a3ad47f602702f912987452c348"
         },
         "_activate": {
@@ -448,7 +378,7 @@
           "before": null
         },
         "runtime_contribution": {
-          "after": "17cf4aeec184138bfb285d94ea36af35d0c7f7b48bb656377c91e0f679eded70",
+          "after": "4256f62ca205d8d496cd8d2265232569884453da8edf4228773e23c7d7c8da6d",
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
         }
       }
@@ -809,12 +739,22 @@
         }
       }
     },
+    "tools/generate_faction_content_scaffold.py": {
+      "after_sha256": "674ed0b04d59aea105bad0938b5d8b32c351ceb8a667a1e8982eef481ab63edc",
+      "before_sha256": "e82c02be83800a2d6d591d4cb14b5b644f0337d8373d80e84c3f7612522f9287",
+      "owners": {
+        "@module": {
+          "after": "35bd0c80a4c125ebc3e2249ff97a8cef0fd1de227130dd7f811022697c7180bc",
+          "before": "4861f71bca6bc4853127f8d7916edca7c218328c87f36cd8036e564d5d99c494"
+        }
+      }
+    },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "7458c100b71924bf9f5937a8a62527a2b884818b4efd879a6f562ffbcc4df29e",
+      "after_sha256": "ceb85f30fcccabfbc38ea87e2d9c7ad99f5beb1532a8baabe3ef555fd0cc3ebb",
       "before_sha256": "4fb6dba6601b5d314b7461331f1bcf607be0fca2fc4e1d47d370d301257bde90",
       "owners": {
         "@module": {
-          "after": "4a8af32c4ff57f69ab944441d25cc4d82e003dd3e76d926ec085fba65a2313f9",
+          "after": "167547efa2aac30a38efad18fd65edc8f642f58eb70f2b6675cf1b0c2c45a457",
           "before": "2637b9a376cca6d7474bf361d1fb954a5f7c2d3a4886176e4e8bb3a4e56a8d0e"
         }
       }
@@ -1025,76 +965,6 @@
       "selected_families": [],
       "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
       "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
-    },
-    "docs/performance/current/favoured-avalanche-dice-sustained.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-dice.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-fight.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-movement.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-reconstruction.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
-    },
-    "docs/performance/current/favoured-avalanche-roster.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "favoured-native-and-exact-source-evidence"
-      ],
-      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
-      "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
-      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
       "category": "rule_semantics",
@@ -1464,6 +1334,16 @@
       "source_obligation": "Consumes full pinned October MFM and v995 source rows, including required legal leader dependencies and per-bearer placement.",
       "unchanged_work": "The 1,985-point export, cargo, full roster constraints and generated contract schema are preserved. The same exact benchmark workload and budgets apply."
     },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "rationale": "Registers the already implemented Adamantine Avalanche contribution under its stable World Eaters rule ID.",
+      "selected_families": [],
+      "source_obligation": "The scaffold registry and native rule module export the same implemented rule ID for the stock Avalanche path.",
+      "unchanged_work": "Generator checks remain fail-closed and the existing workload comparisons, rule mechanics and unrelated Butchers placeholders retain their scope."
+    },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1498,5 +1378,5 @@
       "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d27464edcb29302c9951f074797805180c35d6c9e261decaebb23040e821537b"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682"
 }

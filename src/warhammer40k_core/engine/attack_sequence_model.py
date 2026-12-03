@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from warhammer40k_core.engine.targetless_weapons import TargetlessWeaponPayload
 from warhammer40k_core.engine.interpreted_dice import CriticalRollThreshold, validate_interpreted_d6
-
 from warhammer40k_core.engine.psychic_modifier_selection import PsychicAttackModifierIgnoreSelection
 
 from typing import TYPE_CHECKING

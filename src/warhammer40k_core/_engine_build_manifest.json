@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d27464edcb29302c9951f074797805180c35d6c9e261decaebb23040e821537b",
-  "fingerprint": "d27464edcb29302c9951f074797805180c35d6c9e261decaebb23040e821537b",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682",
+  "fingerprint": "673758961dd865dbdb7894cd9381672ae92e7e0de3d7cded406c16ab3a335682",
   "resource_count": 3352,
   "resources": [
     {
@@ -1270,9 +1270,9 @@
       "sha256": "c8ef0b591db3606386901f9b22fa64e7b96ab7949f5d2cdc7f3c08eb74c3ac49"
     },
     {
-      "byte_length": 67708,
+      "byte_length": 67707,
       "path": "warhammer40k_core/engine/attack_sequence_model.py",
-      "sha256": "5f02935f2ef0844040be37e256419ddf98bea7ea10fef97354053716089fca91"
+      "sha256": "7b47ff8730c6b907a7564e65aab9472ae3e7476d170c13412dd2b405a07008cf"
     },
     {
       "byte_length": 3953,
@@ -10255,9 +10255,9 @@
       "sha256": "9ee4671c0bf9f0a53b93f36a43b3b79ef59322e1e2b248e0da54edcc19edd1db"
     },
     {
-      "byte_length": 11073,
+      "byte_length": 11107,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/rule.py",
-      "sha256": "5ee4840c6da1487868bab3b59c6a29ce0962b94ecfc602ef436decef7c337481"
+      "sha256": "567f34ccee65db3d0f4f1d00dbeef69940b3e007233e2c1df6c25123bf53ae7f"
     },
     {
       "byte_length": 891,
