@@ -64,10 +64,10 @@
   },
   "tests": {
     "tests/factions/world_eaters/unit/test_battle_lust.py": {
-      "blob_sha1": "6b746288ca3b635f8c960be0c7cbf2ebd7cb7254",
-      "bytes": 19689,
+      "blob_sha1": "333bb4359f40ca9e1e067e6de020f4a1b85139d2",
+      "bytes": 19784,
       "mode": "100644",
-      "sha256": "1cb977470637eba1586cafa1940b0cd1432a95c5aaac565796a93effc262bce3"
+      "sha256": "578dfe3fccc7bc522cbced970888537d3bd4d75421c571fad854734d91db2d82"
     }
   }
 }

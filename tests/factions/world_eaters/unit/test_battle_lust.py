@@ -18,7 +18,11 @@ from tools.generate_berzerkers_development_catalog import ROSTER_PATH
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.datasheet import DatasheetAbilityDescriptor
 from warhammer40k_core.core.dice import RerollComponentSelectionPolicy, RerollPermission
-from warhammer40k_core.engine.army_mustering import EnhancementAssignment, WarlordSelection
+from warhammer40k_core.engine.army_mustering import (
+    ArmyMusterRequest,
+    EnhancementAssignment,
+    WarlordSelection,
+)
 from warhammer40k_core.engine.catalog_conditional_leader_queries import (
     CONDITIONAL_LEADING_ROLL_REROLL_DESCRIPTOR_ID,
 )
@@ -276,7 +280,7 @@ def _charge_session(
     assert battle_lust.points == price.points
     alpha_ids = (LEADER, BODYGUARD)
     beta_ids = ("angron", ENEMY)
-    requests = []
+    requests: list[ArmyMusterRequest] = []
     for player, army, selected_ids, warlord in (
         (
             "player-a",
@@ -410,7 +414,7 @@ def _resolved_roll(session: LocalGameSession) -> ChargeRollResult:
 
 def _catalog_reroll_abilities() -> tuple[DatasheetAbilityDescriptor, ...]:
     fixture_datasheet = "test-advance-charge-unit"
-    abilities = []
+    abilities: list[DatasheetAbilityDescriptor] = []
     for package, name, fixture_id in (
         (advance_charge_package(), "Lead the Hunt", "battle-lust:lead-the-hunt"),
         (model_reroll_package(), "Swift Instincts", "battle-lust:swift-instincts"),

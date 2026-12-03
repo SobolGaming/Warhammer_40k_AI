@@ -265,12 +265,11 @@
     },
     "native_charge_rerolls": {
       "driver": "scripts/measure_native_charge_rerolls.py",
-      "historical_workload_reference": "tests/unit/test_charge_rerolls.py",
+      "historical_workload_reference": "tests/rules/section11/test_required_target_protocol.py",
       "cases": [
-        "ordinary-native-accept",
-        "ordinary-native-decline-command",
-        "heroic-native-accept-restore",
-        "heroic-native-decline-restore"
+        "conditional-accept",
+        "conditional-decline-restore",
+        "named-charge-persistence"
       ],
       "samples_per_case": 3,
       "budget_profile": "current-change-relative-v1",
@@ -42745,6 +42744,7 @@
       "mandatory": true,
       "owners": [
         "@module",
+        "_accept_source_backed_charge_reroll",
         "_time",
         "main"
       ],
