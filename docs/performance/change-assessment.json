@@ -1,1152 +1,788 @@
 {
-  "base": "2c80edf5d14e8fb9e117d99c45da605bdc18931d",
+  "base": "cc16182840ba6a8e5a45e435d07a41d1c46e45a3",
   "changes": {
-    "ci/test_shards/durations.json": {
-      "after_sha256": "8684b078146729f7ab828f08c235bfff1ca918abe53c505902c5ab32e63d8909",
-      "before_sha256": "4ab9a91eda8b133e0f27de60599459b3ec3e873b94b391d47538774c1fdfd54a",
+    ".gitattributes": {
+      "after_sha256": "130a4883b29f00b76323e9516b7b4cbb74e6774a7926d2c1d90fe5ad688d1f59",
+      "before_sha256": "22b9e999a2e6984b4d93fe9183713c658a151289e193a6860a5e5fb8553dc7d3",
       "owners": {
         "@document": {
-          "after": "8684b078146729f7ab828f08c235bfff1ca918abe53c505902c5ab32e63d8909",
-          "before": "4ab9a91eda8b133e0f27de60599459b3ec3e873b94b391d47538774c1fdfd54a"
-        }
-      }
-    },
-    "ci/test_shards/shard-1.txt": {
-      "after_sha256": "2a2c6994c8186e7e87ceca64bbe8ec36c24c22b7c02077a74b5dc4d71216e2fe",
-      "before_sha256": "edb7a412577008b3c9fb3d4cfa8edf43a416472b9813fbbfcc23fca964aa1219",
-      "owners": {
-        "@document": {
-          "after": "2a2c6994c8186e7e87ceca64bbe8ec36c24c22b7c02077a74b5dc4d71216e2fe",
-          "before": "edb7a412577008b3c9fb3d4cfa8edf43a416472b9813fbbfcc23fca964aa1219"
-        }
-      }
-    },
-    "ci/test_shards/shard-10.txt": {
-      "after_sha256": "860b643daea16075217ffbdea669a3f45643b3191ceb9eca8d39706ec0970695",
-      "before_sha256": "dd76146bcaaf47515925877b1c9e1ebe5d49f977c1d923d517f9122e4daa0c34",
-      "owners": {
-        "@document": {
-          "after": "860b643daea16075217ffbdea669a3f45643b3191ceb9eca8d39706ec0970695",
-          "before": "dd76146bcaaf47515925877b1c9e1ebe5d49f977c1d923d517f9122e4daa0c34"
-        }
-      }
-    },
-    "ci/test_shards/shard-11.txt": {
-      "after_sha256": "9bdc7a969ca69b02358bb49559f50d9056f36422341f79b9cd61a5c8e89f1fb0",
-      "before_sha256": "9c34d545e20fa9a5d31789e649b5f405bf27ac82d8794717bb16b6110a88cb7c",
-      "owners": {
-        "@document": {
-          "after": "9bdc7a969ca69b02358bb49559f50d9056f36422341f79b9cd61a5c8e89f1fb0",
-          "before": "9c34d545e20fa9a5d31789e649b5f405bf27ac82d8794717bb16b6110a88cb7c"
-        }
-      }
-    },
-    "ci/test_shards/shard-12.txt": {
-      "after_sha256": "9338eb096b7f9863030d7c78b7c81822d2b0f49053add78bc8f283e6d0b92acb",
-      "before_sha256": "2bf506d1c2e25d7bcbfbf63d3ef8199965bf0b4e68cf22297b816943314e196c",
-      "owners": {
-        "@document": {
-          "after": "9338eb096b7f9863030d7c78b7c81822d2b0f49053add78bc8f283e6d0b92acb",
-          "before": "2bf506d1c2e25d7bcbfbf63d3ef8199965bf0b4e68cf22297b816943314e196c"
-        }
-      }
-    },
-    "ci/test_shards/shard-2.txt": {
-      "after_sha256": "0f1259b65526063d11b06073bdaa1177087d28cf51724bfc08b3dfbab62e8092",
-      "before_sha256": "e24c8523dcf6a55034e419529696672bea48301bbe631cedbf3db53e3c252d6d",
-      "owners": {
-        "@document": {
-          "after": "0f1259b65526063d11b06073bdaa1177087d28cf51724bfc08b3dfbab62e8092",
-          "before": "e24c8523dcf6a55034e419529696672bea48301bbe631cedbf3db53e3c252d6d"
-        }
-      }
-    },
-    "ci/test_shards/shard-3.txt": {
-      "after_sha256": "f2945006dd60e483c031a89a2e87902fd0e2868b40b7585dfb0fb521c31a85e1",
-      "before_sha256": "6434628ceb9cb8b36a8d44d7228670ba2b2d8d0f71f4a9b3198add6a850c7d8e",
-      "owners": {
-        "@document": {
-          "after": "f2945006dd60e483c031a89a2e87902fd0e2868b40b7585dfb0fb521c31a85e1",
-          "before": "6434628ceb9cb8b36a8d44d7228670ba2b2d8d0f71f4a9b3198add6a850c7d8e"
-        }
-      }
-    },
-    "ci/test_shards/shard-4.txt": {
-      "after_sha256": "3d1e4244fe131ccd2455eacdf645df60665a6e323e355f8b099ffe2a7fa35215",
-      "before_sha256": "4ecb400f2115c425d73a447c91213be0e449c186f8128f39b0b83b9646e4a264",
-      "owners": {
-        "@document": {
-          "after": "3d1e4244fe131ccd2455eacdf645df60665a6e323e355f8b099ffe2a7fa35215",
-          "before": "4ecb400f2115c425d73a447c91213be0e449c186f8128f39b0b83b9646e4a264"
-        }
-      }
-    },
-    "ci/test_shards/shard-5.txt": {
-      "after_sha256": "72b83b1cea16d0d3d0650e0c5fc1c1feaaf0567e8b1722deb94779711f0465dd",
-      "before_sha256": "78e33ebe942993002f298e6c806c2ce5fb1ab5fabcb97ba9f4e268229bfbe491",
-      "owners": {
-        "@document": {
-          "after": "72b83b1cea16d0d3d0650e0c5fc1c1feaaf0567e8b1722deb94779711f0465dd",
-          "before": "78e33ebe942993002f298e6c806c2ce5fb1ab5fabcb97ba9f4e268229bfbe491"
-        }
-      }
-    },
-    "ci/test_shards/shard-6.txt": {
-      "after_sha256": "8d90f9568db07f16a0ba20fd4e609d532b13751538efc21465617eb68d9b27fc",
-      "before_sha256": "dd787c8ccb1456a9727b49d28faab1b9b267ed6b38aa88c781e7c304fb40a57f",
-      "owners": {
-        "@document": {
-          "after": "8d90f9568db07f16a0ba20fd4e609d532b13751538efc21465617eb68d9b27fc",
-          "before": "dd787c8ccb1456a9727b49d28faab1b9b267ed6b38aa88c781e7c304fb40a57f"
-        }
-      }
-    },
-    "ci/test_shards/shard-7.txt": {
-      "after_sha256": "ef4c51cbd9bdc773e0a0a0d4a176869c449b3cbbcc4a493a447e51daeffb7372",
-      "before_sha256": "3fa47b8eb60492f0026b8aa3c19137e948ea6ff19131a46657d4b65b2493f041",
-      "owners": {
-        "@document": {
-          "after": "ef4c51cbd9bdc773e0a0a0d4a176869c449b3cbbcc4a493a447e51daeffb7372",
-          "before": "3fa47b8eb60492f0026b8aa3c19137e948ea6ff19131a46657d4b65b2493f041"
-        }
-      }
-    },
-    "ci/test_shards/shard-8.txt": {
-      "after_sha256": "7af84a0a15ecfa047a89de6098f466a678c0f4bc85928d4b5d0980188b2c35b6",
-      "before_sha256": "746c23d58037887030809fb7a8886de975da29a1dce5fcda7c4dc01ac47de1af",
-      "owners": {
-        "@document": {
-          "after": "7af84a0a15ecfa047a89de6098f466a678c0f4bc85928d4b5d0980188b2c35b6",
-          "before": "746c23d58037887030809fb7a8886de975da29a1dce5fcda7c4dc01ac47de1af"
-        }
-      }
-    },
-    "ci/test_shards/shard-9.txt": {
-      "after_sha256": "44cd72893ecf2152b2977a003094a5a8cd715210b2f2d9ef42f23c1d2e01690e",
-      "before_sha256": "9ff3841a52d7416edade2d5af85785b22d38254bca663bde9c5af42959d38163",
-      "owners": {
-        "@document": {
-          "after": "44cd72893ecf2152b2977a003094a5a8cd715210b2f2d9ef42f23c1d2e01690e",
-          "before": "9ff3841a52d7416edade2d5af85785b22d38254bca663bde9c5af42959d38163"
-        }
-      }
-    },
-    "contracts/examples/decisions/family-coverage.json": {
-      "after_sha256": "f0385372466f00a73c2531fe428b18eb292be48a5f0ea7f15f4f25e1c9d2eacd",
-      "before_sha256": "b7ccd8da7887eaf0002e3a9b058f0a2e97f38e3307e01a4926cb2b4c1daf56aa",
-      "owners": {
-        "@document": {
-          "after": "f0385372466f00a73c2531fe428b18eb292be48a5f0ea7f15f4f25e1c9d2eacd",
-          "before": "b7ccd8da7887eaf0002e3a9b058f0a2e97f38e3307e01a4926cb2b4c1daf56aa"
-        }
-      }
-    },
-    "contracts/examples/decisions/interaction-conformance.json": {
-      "after_sha256": "e8b33f707b1ee259ab8e690432d24697998ab179652068309a7258997a42556f",
-      "before_sha256": "88fbd18285c83ce4cf7eb7af21c512317d4f0799b041da7914a41d6994127b7c",
-      "owners": {
-        "@document": {
-          "after": "e8b33f707b1ee259ab8e690432d24697998ab179652068309a7258997a42556f",
-          "before": "88fbd18285c83ce4cf7eb7af21c512317d4f0799b041da7914a41d6994127b7c"
+          "after": "130a4883b29f00b76323e9516b7b4cbb74e6774a7926d2c1d90fe5ad688d1f59",
+          "before": "22b9e999a2e6984b4d93fe9183713c658a151289e193a6860a5e5fb8553dc7d3"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
-      "before_sha256": "206dafd376c0d3986e53591c3daa463657dab6d8e9c36985d07dcddbe24cce79",
+      "after_sha256": "22ec1d8d57f492a1b31e2137ab2e482e16ea42dd22f7fc38dbc8afd59e12a42c",
+      "before_sha256": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
       "owners": {
         "@document": {
-          "after": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1",
-          "before": "206dafd376c0d3986e53591c3daa463657dab6d8e9c36985d07dcddbe24cce79"
+          "after": "22ec1d8d57f492a1b31e2137ab2e482e16ea42dd22f7fc38dbc8afd59e12a42c",
+          "before": "68e20f778935a04ecb8be349d7aa0a06156fbc6f4349ff452bf12f4cbf698dd1"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
-      "before_sha256": "aef2e6fe671c59592b54f72067ac7e4f7d788edd4dea12cac7d9f9b1b664acd7",
+      "after_sha256": "1a5cbc97598f05b68f8385a51f0cd61d6b932a76e293a4ee72d5d96fa80ee13c",
+      "before_sha256": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
       "owners": {
         "@document": {
-          "after": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475",
-          "before": "aef2e6fe671c59592b54f72067ac7e4f7d788edd4dea12cac7d9f9b1b664acd7"
+          "after": "1a5cbc97598f05b68f8385a51f0cd61d6b932a76e293a4ee72d5d96fa80ee13c",
+          "before": "73860a2158be85dd742339ca3b5d66d1a29af1742a6ce5862081a55f6ddf6475"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
-      "before_sha256": "ec9a349f783bcceb6d7652af955475347d15cb1511c7043fb974ba2b98f8b247",
+      "after_sha256": "e39ad1781864b9c4c615f46d1e9dc6149d7b99f08f2c2d20cea3ffa540c81b70",
+      "before_sha256": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
       "owners": {
         "@document": {
-          "after": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c",
-          "before": "ec9a349f783bcceb6d7652af955475347d15cb1511c7043fb974ba2b98f8b247"
+          "after": "e39ad1781864b9c4c615f46d1e9dc6149d7b99f08f2c2d20cea3ffa540c81b70",
+          "before": "556cb0bdba58eff8d49ca025132718fb18e899b949caf9d1afe765de2bc6360c"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
-      "before_sha256": "e86ef5a2d0f7e8fbe22a13c2cf6b092056ea3883a0a5b1e7432a0caddd89ee98",
+      "after_sha256": "8ba9f1cdb736ca9f258831606aa2fcf5d650490a1928f8d81aedd96ea4f54b45",
+      "before_sha256": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
       "owners": {
         "@document": {
-          "after": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1",
-          "before": "e86ef5a2d0f7e8fbe22a13c2cf6b092056ea3883a0a5b1e7432a0caddd89ee98"
+          "after": "8ba9f1cdb736ca9f258831606aa2fcf5d650490a1928f8d81aedd96ea4f54b45",
+          "before": "ac709b00b4bcd805b5543d2414ab13382e8c401b297d41f7598526b70944e8b1"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
-      "before_sha256": "b3de01215044d316e268070d21eccc8d669b1d2a5c91da6408ff6e1f8ec1ebb6",
+      "after_sha256": "e7050831b47e70e89047be62393223b583ce123664ae349d08c4cde25321ccbd",
+      "before_sha256": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
       "owners": {
         "@document": {
-          "after": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d",
-          "before": "b3de01215044d316e268070d21eccc8d669b1d2a5c91da6408ff6e1f8ec1ebb6"
+          "after": "e7050831b47e70e89047be62393223b583ce123664ae349d08c4cde25321ccbd",
+          "before": "1a8ebb80419592d05545845923124295deb6890c129ea750cd0e368ac66ac90d"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
-      "before_sha256": "1ad0194c69497d5e04e0142c989e542bb8670ddf878ef3141b443094a571d4f8",
+      "after_sha256": "836e26f02131786c90087fef2cc797700d47b9e01753dee0f88506a714202931",
+      "before_sha256": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
       "owners": {
         "@document": {
-          "after": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87",
-          "before": "1ad0194c69497d5e04e0142c989e542bb8670ddf878ef3141b443094a571d4f8"
+          "after": "836e26f02131786c90087fef2cc797700d47b9e01753dee0f88506a714202931",
+          "before": "24c76d66e96ef753e829c012f7611831f2ef877146bad2c270add7b4992e3f87"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
-      "before_sha256": "41210de8578f197bf87df75e799002247a23bf06e3e56367ef6a8898ed4cc960",
+      "after_sha256": "9dced0804a02804c8c0fa3da3074a4cdb05312c508715395a22f8270ca4dc838",
+      "before_sha256": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
       "owners": {
         "@document": {
-          "after": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4",
-          "before": "41210de8578f197bf87df75e799002247a23bf06e3e56367ef6a8898ed4cc960"
+          "after": "9dced0804a02804c8c0fa3da3074a4cdb05312c508715395a22f8270ca4dc838",
+          "before": "e81d0e01762570b9de8cfe28219f2fd1da8877d8cbfe0263226c034cedf020e4"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
-      "before_sha256": "949ed4640d06ef9827482593379e3df53af4eef005bcad01af2a35722ffa0f22",
+      "after_sha256": "98ce9b31728e7ae8a9f933161ed77ced4c719e640a8f0740e6e74b1c6cef7d48",
+      "before_sha256": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
       "owners": {
         "@document": {
-          "after": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf",
-          "before": "949ed4640d06ef9827482593379e3df53af4eef005bcad01af2a35722ffa0f22"
+          "after": "98ce9b31728e7ae8a9f933161ed77ced4c719e640a8f0740e6e74b1c6cef7d48",
+          "before": "7810c9f6da3d16cab555bb7cf4f48ef080cef4b453e7f2db9c5c3bf1c65a9bdf"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json": {
-      "after_sha256": "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b",
+    "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json": {
+      "after_sha256": "ae73eb57ad1840ae72f33d4f2ba85f85a43ad241eecd494c515428bfa4017616",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b",
+          "after": "ae73eb57ad1840ae72f33d4f2ba85f85a43ad241eecd494c515428bfa4017616",
+          "before": null
+        }
+      }
+    },
+    "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json": {
+      "after_sha256": "23b21dc832cec06cd6cc2fedc1fc586b020dcdb11af86ed09c6abd190f6ca32e",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "23b21dc832cec06cd6cc2fedc1fc586b020dcdb11af86ed09c6abd190f6ca32e",
           "before": null
         }
       }
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
-      "after_sha256": "b58afa7396844393196df9a271f5bfbcdca46c1276c36d1905e715719fa83c61",
-      "before_sha256": "a568a9c384cc1589036f2b09118ff454debcb70abafe308e82acc3cfafd742e0",
+      "after_sha256": "5f6d15bea355fb21648ac24434f8bc7d82149911e506ab2c6d5c35f05a5eea1b",
+      "before_sha256": "b58afa7396844393196df9a271f5bfbcdca46c1276c36d1905e715719fa83c61",
       "owners": {
         "@document": {
-          "after": "b58afa7396844393196df9a271f5bfbcdca46c1276c36d1905e715719fa83c61",
-          "before": "a568a9c384cc1589036f2b09118ff454debcb70abafe308e82acc3cfafd742e0"
+          "after": "5f6d15bea355fb21648ac24434f8bc7d82149911e506ab2c6d5c35f05a5eea1b",
+          "before": "b58afa7396844393196df9a271f5bfbcdca46c1276c36d1905e715719fa83c61"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "1952b94f87ef3073cde3b8407e1f4c29e2e344046f8fedbc140df7ba7065cc2b",
-      "before_sha256": "120eee39343926fd6e7d232e183cdc0905f2656cfe37074137694e3df76bd94b",
+      "after_sha256": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c",
+      "before_sha256": "1952b94f87ef3073cde3b8407e1f4c29e2e344046f8fedbc140df7ba7065cc2b",
       "owners": {
         "@document": {
-          "after": "1952b94f87ef3073cde3b8407e1f4c29e2e344046f8fedbc140df7ba7065cc2b",
-          "before": "120eee39343926fd6e7d232e183cdc0905f2656cfe37074137694e3df76bd94b"
-        }
-      }
-    },
-    "docs/DECISION_SUBMISSION_CATALOG.md": {
-      "after_sha256": "150ec9a4a0d780ca761b79591cc06f302d7a2fd5cb3b9f849a4fb5e49afe9797",
-      "before_sha256": "147b4fec222d2e667496a65a6556da3b815c0555a97bb4a2e21be48e7b405b02",
-      "owners": {
-        "@document": {
-          "after": "150ec9a4a0d780ca761b79591cc06f302d7a2fd5cb3b9f849a4fb5e49afe9797",
-          "before": "147b4fec222d2e667496a65a6556da3b815c0555a97bb4a2e21be48e7b405b02"
+          "after": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c",
+          "before": "1952b94f87ef3073cde3b8407e1f4c29e2e344046f8fedbc140df7ba7065cc2b"
         }
       }
     },
     "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "f32a5ce00f07824c51698843798b2a041254d468f68f076b1a704aadb26739b9",
-      "before_sha256": "4ff800f3e949e4763a7c9d574fabff24aac6ff52f0205c7155744f6ab2270892",
+      "after_sha256": "1a860c106eaeb5347f84562edc2619862329b8c76129ff632b855797112ed905",
+      "before_sha256": "f32a5ce00f07824c51698843798b2a041254d468f68f076b1a704aadb26739b9",
       "owners": {
         "@document": {
-          "after": "f32a5ce00f07824c51698843798b2a041254d468f68f076b1a704aadb26739b9",
-          "before": "4ff800f3e949e4763a7c9d574fabff24aac6ff52f0205c7155744f6ab2270892"
+          "after": "1a860c106eaeb5347f84562edc2619862329b8c76129ff632b855797112ed905",
+          "before": "f32a5ce00f07824c51698843798b2a041254d468f68f076b1a704aadb26739b9"
         }
       }
     },
     "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "042010bd1751557ce3aa06b09bed5fdd788804bdf2b9b108f9b95f33ce7d1097",
-      "before_sha256": "24974ec65fabc7a6ccbebe4df60e186b784ae2e3709ee6cba6d4177df69b8089",
+      "after_sha256": "c17495a7aed47cce45e8ed09205edf4a4505cf3b73ebdd7c9f16859254b5dca3",
+      "before_sha256": "042010bd1751557ce3aa06b09bed5fdd788804bdf2b9b108f9b95f33ce7d1097",
       "owners": {
         "@document": {
-          "after": "042010bd1751557ce3aa06b09bed5fdd788804bdf2b9b108f9b95f33ce7d1097",
-          "before": "24974ec65fabc7a6ccbebe4df60e186b784ae2e3709ee6cba6d4177df69b8089"
+          "after": "c17495a7aed47cce45e8ed09205edf4a4505cf3b73ebdd7c9f16859254b5dca3",
+          "before": "042010bd1751557ce3aa06b09bed5fdd788804bdf2b9b108f9b95f33ce7d1097"
         }
       }
     },
     "docs/factions/world-eaters.md": {
-      "after_sha256": "19e7c71633d7ed0d0e089896374ed0679faf00fc33fa6b10e202a41f25e10048",
-      "before_sha256": "4f4cf44f94e5047a7bf94a9812ba050625fe46505bd500db95d6192d048ded49",
+      "after_sha256": "bf9048d7edc070cafd036390a9765fbc5fb0489e242f994ac853540efd93b741",
+      "before_sha256": "19e7c71633d7ed0d0e089896374ed0679faf00fc33fa6b10e202a41f25e10048",
       "owners": {
         "@document": {
-          "after": "19e7c71633d7ed0d0e089896374ed0679faf00fc33fa6b10e202a41f25e10048",
-          "before": "4f4cf44f94e5047a7bf94a9812ba050625fe46505bd500db95d6192d048ded49"
+          "after": "bf9048d7edc070cafd036390a9765fbc5fb0489e242f994ac853540efd93b741",
+          "before": "19e7c71633d7ed0d0e089896374ed0679faf00fc33fa6b10e202a41f25e10048"
         }
       }
     },
-    "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json": {
-      "after_sha256": "70d7086e1435b9b8f467939f4438ec6cc8d0319cdd5fa36376d00b737fb02cc2",
+    "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
+      "after_sha256": "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "70d7086e1435b9b8f467939f4438ec6cc8d0319cdd5fa36376d00b737fb02cc2",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-dice.json": {
-      "after_sha256": "0474d1f1dd13a1ea20b61ccb9fdeb0a5bd8fd5ca32bcd0956f026b66f03672fe",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "0474d1f1dd13a1ea20b61ccb9fdeb0a5bd8fd5ca32bcd0956f026b66f03672fe",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json": {
-      "after_sha256": "ddd1aafd7814b5c6ec441b0120cb4654a1e693bc4d4547bd35c6736b2ef18d54",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "ddd1aafd7814b5c6ec441b0120cb4654a1e693bc4d4547bd35c6736b2ef18d54",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-fight.json": {
-      "after_sha256": "3451d7ae9ce95ad14f26439a2aef6ddf9f87811a1bb8c4e9b912ff30df27cf8a",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "3451d7ae9ce95ad14f26439a2aef6ddf9f87811a1bb8c4e9b912ff30df27cf8a",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-movement.json": {
-      "after_sha256": "d8eb9a18275d3b71139d94c3c27df5e087dfff30009d89c0ee6c51554b426768",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "d8eb9a18275d3b71139d94c3c27df5e087dfff30009d89c0ee6c51554b426768",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-objective-control.json": {
-      "after_sha256": "26b39056b122fd10d5243fa9285cfda463f66c431d273af2956383ce5440110d",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "26b39056b122fd10d5243fa9285cfda463f66c431d273af2956383ce5440110d",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json": {
-      "after_sha256": "6dc53582655a35b6cd347137dd4f12b91f734dae9d64c15338774ea593b49bf4",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "6dc53582655a35b6cd347137dd4f12b91f734dae9d64c15338774ea593b49bf4",
+          "after": "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "20eda9332a02473c0f22c7583a0296cfa489b649c201f6dce03a6be7627bc537",
-      "before_sha256": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b",
+      "after_sha256": "374fd9f9743a49ce8b95e426aa30534fbd9f96877ffc910f92e9364852a95158",
+      "before_sha256": "20eda9332a02473c0f22c7583a0296cfa489b649c201f6dce03a6be7627bc537",
       "owners": {
         "@document": {
-          "after": "20eda9332a02473c0f22c7583a0296cfa489b649c201f6dce03a6be7627bc537",
-          "before": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b"
-        }
-      }
-    },
-    "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json": {
-      "after_sha256": "03e66222fc54f8c74920316f72d308948fc29014e4210f40cdd2946b5703d102",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "03e66222fc54f8c74920316f72d308948fc29014e4210f40cdd2946b5703d102",
-          "before": null
+          "after": "374fd9f9743a49ce8b95e426aa30534fbd9f96877ffc910f92e9364852a95158",
+          "before": "20eda9332a02473c0f22c7583a0296cfa489b649c201f6dce03a6be7627bc537"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "1b45bb8059bae7a9d0a2466c9c6f1f351b4b963302687eb8603aeb628b311338",
-      "before_sha256": "bf09c6afbffa0c5e5372133996b6856a6d774d7d0ede5123e3f2502883a97cb7",
+      "after_sha256": "b832717b438811b228c34d2cb3d6367e7b2df104108a46383ee01eddb6e2a43b",
+      "before_sha256": "1b45bb8059bae7a9d0a2466c9c6f1f351b4b963302687eb8603aeb628b311338",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "5cdec29d46f78a5183a792c933f80dad93709cafd75deacb7b3b08f8e9e5f737",
-          "before": "7d00e4cb486533c7a5f24685fe5d7b0913ca502ea915e44816d310e354d928a8"
+          "after": "d368ced13bf1ac24b7308e079361f8c2b3787a6de48400621493d21ef87dee10",
+          "before": "5cdec29d46f78a5183a792c933f80dad93709cafd75deacb7b3b08f8e9e5f737"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "73d659b0080a21adce86e6939c23ff6dfd8c4b7145fe5b0d30728bec01e9b6ba",
-      "before_sha256": "715ec17969bb421594b42e180192e8acb743fbcf46eb748f3fba3fed6bf14904",
+      "after_sha256": "cf6e3cfca6b1829f30895bd38fde17cc56bc9eddf6886684df00c94aeda9d332",
+      "before_sha256": "73d659b0080a21adce86e6939c23ff6dfd8c4b7145fe5b0d30728bec01e9b6ba",
       "owners": {
         "fortification_test_addition": {
-          "after": "24052c373304903fd9c2b2655a935d2062348f44b633025c02f32ef2b60d263c",
-          "before": "e6f95d23d8b19a9f42c838aca186510d453d261db771cc932a6f571ad4e83eb2"
+          "after": "a9de893f7d3535f5f94f5b45686b0b7794dae11a78b78f3c8ddfa81b126caf42",
+          "before": "24052c373304903fd9c2b2655a935d2062348f44b633025c02f32ef2b60d263c"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "7904e1d073af125fec56d434d3e29e1697243c798325256daa814e86f350b56e",
-      "before_sha256": "0b5b58cad3b9381d90688cce0f0cc056cd5427c6ad6296666f630e23e6376d15",
+      "after_sha256": "61519b2f6a6b2b672b09fcb8a4a2bd786999ba109ff746fd58f93d2469288dee",
+      "before_sha256": "7904e1d073af125fec56d434d3e29e1697243c798325256daa814e86f350b56e",
       "owners": {
         "@module": {
-          "after": "f4326b96dde090f24dedebcea3d66c440a6586166f610bc523805156820a2347",
-          "before": "bf7c866e072022c35e83d82996abf547346a503bc6a98a253d589219cb689161"
+          "after": "2a1e9bb23018ef777464a545c26e7d2f4bb41a21f8aa12be2acc02aa611efc25",
+          "before": "f4326b96dde090f24dedebcea3d66c440a6586166f610bc523805156820a2347"
         },
         "_load_admission": {
-          "after": "dea2a83cfeca126a63474d2abbfd79dae3987f31593889042aba6a30e3cde0f3",
-          "before": "90ea22e353b51f6d389384e231287fc578faa518ef459b8bca8dafa96c3c18d0"
+          "after": "019fd567a62697c227074e48f6a9b0592ba1dd85f78259478584ddfcf8629940",
+          "before": "dea2a83cfeca126a63474d2abbfd79dae3987f31593889042aba6a30e3cde0f3"
         },
-        "_validate_apoplectic_frenzy_admission": {
-          "after": "1902585f22c5414157769ddec722a6b3c138f70613931477095898e976ac34fc",
-          "before": "71ec7b3ba1ccafd0e82e83216054d928bc9e513d71399a3664911ae2a0b3a8b7"
-        },
-        "_validate_battle_lust_admission": {
-          "after": "d5952affaa0cf0476b44dfaa1761f0c0bb1873d284c722f4f16e28f9a8e6bccd",
-          "before": "ab2586761b18c7e467d2e6c987772fccf5b321b90c080ba532f7e9eba60609cf"
-        },
-        "_validate_skulls_admission": {
-          "after": "e3a07196b49e65132bc29fd489afc93a3b813c1975430033749fba30018127fc",
+        "_validate_avalanche_admission": {
+          "after": "e39b1165ece25ac751fad1cc43680433c8e111fe81dfb232fc21a5205605cb74",
           "before": null
         },
-        "skulls_admission": {
-          "after": "c6f31ecb31611172c4c76e3a67086e6f7ef44ea86f796bbd7e72d4449911280c",
+        "_validate_skulls_admission": {
+          "after": "72280ebf36c16393ae989ae3a68b2fbdd8f5a2d83929072876add48d13d8ad8c",
+          "before": "e3a07196b49e65132bc29fd489afc93a3b813c1975430033749fba30018127fc"
+        },
+        "avalanche_admission": {
+          "after": "e0acc6b171e0009687881c2cd44ccd8a3f45dab90880deef0fef311b110fa0c0",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
-      "before_sha256": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a",
+      "after_sha256": "52728fdd97285b890952b08e5a2a02d5412ade68f4b967e2a67b029baebb584b",
+      "before_sha256": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
       "owners": {
         "@document": {
-          "after": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280",
-          "before": "245168ffa2598f90f1c5be90202d61cc06d153f60053edc2f8f076e80eef151a"
+          "after": "52728fdd97285b890952b08e5a2a02d5412ade68f4b967e2a67b029baebb584b",
+          "before": "36296b15f8bb794c42cf31f8f3f6598e05526e39964dfead8f5ac39e2aa6d280"
         }
       }
     },
-    "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py": {
-      "after_sha256": "3eff53440c7996348fa3e8f33ee5c39ecd62904bebf8d02b3badf1bba934b2e4",
-      "before_sha256": "d7f3605c09c88002079d8e83db4c7b0a5b868c7932073f4f7f842bf32997f9f5",
+    "src/warhammer40k_core/engine/attack_sequence_model.py": {
+      "after_sha256": "5f02935f2ef0844040be37e256419ddf98bea7ea10fef97354053716089fca91",
+      "before_sha256": "11db8ae0460ab80bc1b809e15228d00f3c9f52d6c837ba57cc7c25b62fc5a89f",
       "owners": {
-        "@module": {
-          "after": "e06ddb1780a68b4c441ec1cbca584ad1597438bdced41d19b0cb866ce525c307",
-          "before": "2211af61ecca9715b27ae8577bcc147004ae5387c8963064b8b640bbe1c7ecda"
-        },
-        "AttackSequenceCompletedHookRegistry": {
-          "after": "916689054fb08bb45f720a99e7843418fec9ced6912586820d5d5f1e2c6e17e6",
-          "before": "06e5222f43d9a76349ef99abab6641a3ceff0b765a71e5b8c0df57cdbd73188a"
-        },
-        "AttackSequenceCompletedHookRegistry.candidates_for": {
-          "after": "dff17b50a8b799a1044a134de3fb168635794010af3645b1d1fc7e48ff2d3e57",
-          "before": "07fe2ab6a815c515cde0c81564f1fb09fa7dda3450aee586087763d1c386a559"
-        },
-        "AttackSequenceCompletedHookRegistry.from_bindings": {
-          "after": "32b1097c78e9d111b3b1ed7bb85427b32ca625fc3a3b67499a69e3e495f109c0",
-          "before": "964f8b568bc9ca1930a9ad074f68322487a9d15f666216e7634168081c4bd9b5"
+        "deadly_demise_mortal_wounds_roll_spec": {
+          "after": "f33eaae1dc8c9d893426a7126003dfd312ef392ca94af0f52a66a2e7eacf268e",
+          "before": "b5bb58a53db72886b8432e5f37a91e00bed87e1033f5211ee6db553d4e98c109"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
-      "after_sha256": "8597a633cf08bdd10beb86396d5160b3b107b8fcb6f7309871d748932174175e",
-      "before_sha256": "1c570b5d282f006c0e58dbf074ac72bcccdc7d706d050cb1ac6680fe782f2946",
+    "src/warhammer40k_core/engine/core_ability_materialization.py": {
+      "after_sha256": "073836634699eeacc7a852b3b3d13bdc2fb498a384c1d293443baf17eb0809b9",
+      "before_sha256": "a6802004511973bd00ecbfaee2a3c0128b789ae2b62eb492bf7023624856a4db",
       "owners": {
-        "RuntimeContentBundle.from_contributions": {
-          "after": "5d7dc057b775fd82f1357e595f201e3e84cabc27ab0462b14f08571480b9f2f6",
-          "before": "31b04db164b3ebd13913026e1b00b177e6f3870f29dab976646b602197ca02fa"
+        "_deadly_demise_mortal_wounds_payload": {
+          "after": "a3f778c8ff59bce90b399ffc9a16e79646b943b8d0e40b0013ce7a398c59798d",
+          "before": "db0283b33ec6f0f78a2008aa33cd5b0258c244f3fd339d0e2508d8ee16d2ce1a"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/deadly_demise.py": {
+      "after_sha256": "cca74314af0b561c47e7a333686baa68eeb9e294dd5306d4500b9107f7636992",
+      "before_sha256": "ba1ea6e203720b0bdf84363be13051deeb36dd94c050384e58ccd84aaa7c9346",
+      "owners": {
+        "deadly_demise_descriptor": {
+          "after": "dce23ae3b26a33d44b212a1e2620e8f87a92d888d1ba0136bb5377da9c49c6dc",
+          "before": "e1d3b11cb7f136af2db1c0a4f0ecc3a145ee4242821768db81c1581baad8e45b"
+        },
+        "deadly_demise_mortal_wounds_for_target": {
+          "after": "efb5f546419a5c38837ef980c448fcfd0e0dd63fc459a9636c31cf34a7da0fd1",
+          "before": "05bc8a3a69b1b6fe08839e6f40d49f1554653697e0168fed6691befef528dd46"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
-      "after_sha256": "3c1eaf994b156191755a9150bccee4346df86a92d9915f7bc82630a9103dfb8a",
-      "before_sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9",
+      "after_sha256": "8a3059fd088dff004be46a0546bb5beb846485697550db4a767224527dee90fb",
+      "before_sha256": "3c1eaf994b156191755a9150bccee4346df86a92d9915f7bc82630a9103dfb8a",
       "owners": {
         "@module": {
-          "after": "b3934c93d6903b82969a71776418ea19b825ec268a5858eb60d33f5dfb28ab7d",
-          "before": "3af4e6b9a8a432055b940df808a4ca134fa2f382e917baaf609fcad2156b4282"
+          "after": "26183e1e8c907d62a200a5f00398be2959060504ec6987bb18792a8b9b4178ee",
+          "before": "b3934c93d6903b82969a71776418ea19b825ec268a5858eb60d33f5dfb28ab7d"
         },
-        "_active_blessings_effects_for_player": {
-          "after": "2b4ca058261980599878de8bf31584e196ae9964315aeb36c7105afad6b6f770",
-          "before": "ea972d4d4aff788d22a5337422247b59616d762e1da07169b634569af8e5c530"
-        },
-        "_last_blessings_selection_event_index": {
-          "after": "8619e38dd100836c5826b97097e1eefa424132029980a2c62ca4a0ac5a8bbc69",
-          "before": "890dc163ca57695d5caffba62b34b9c70ef35b83433dbf26ab712ebae5b4b4d1"
+        "_blessings_from_effects": {
+          "after": "06782767a4c31aad3c7c3f25b15619e45ad602d01a932e4f0f06362dbf90569c",
+          "before": null
         },
         "_record_blessing_consumers": {
-          "after": "b94394ae2f30570c23663e742256e5b54f80a684a8adfad075c19a1718b33a5c",
+          "after": "582ffb088007a84da2519ca45ccf915956432a703c989825b91158ca08dc71f9",
+          "before": "b94394ae2f30570c23663e742256e5b54f80a684a8adfad075c19a1718b33a5c"
+        },
+        "_record_total_carnage_sources": {
+          "after": "88a1004a068c36cbe4fb817c4137106bb8cc486f3844795e8b9fd50cecad061a",
+          "before": "9061d1c07b79cec424448b42dea372ea2a5bbd82954394bf06703c7ee8c16f1f"
+        },
+        "activated_blessings_this_round": {
+          "after": "cad6c9d77ff486754ed78710d4a96b23be8c12c69894102cea1464e5736f6e40",
           "before": null
         },
         "active_blessings_for_player": {
-          "after": "11ed4724d9748251fda1919c35b347c5ba09ec2fec08f010cde43073b2e0502d",
-          "before": "6ea251272cc3066586039fa660f1531018b85bc1ef05a41f4fbe730c56a5094b"
+          "after": "c81adde7377bbe11be9e96ceca8bc66d92014388a40994752f7eec4eca2bc51a",
+          "before": "11ed4724d9748251fda1919c35b347c5ba09ec2fec08f010cde43073b2e0502d"
         },
-        "apply_blessings_selection_result": {
-          "after": "0071690d82dbc87dcfe00634d74704fb0b5b91c6b880eded782665da598ccfb5",
-          "before": "31260d3141c0b8a2a3becdbd9b9953eca531cab4c4a884b02d7a7551fb0c8037"
-        },
-        "blessings_selection_options": {
-          "after": "2a0c694722e1dd89ba81de0098d8a72cf81820607fe1a82b31b115ba9291176d",
-          "before": "a0a6a382b9c7341380aeb22ca053add2fe5714cb98bc3dbd2f07bb28f1e58825"
-        },
-        "blessings_selection_recorded_for_player": {
-          "after": "da7a678205ab838fd0a604664b55e16cce01cc6e05cbab99fb52fb5000ee4a03",
-          "before": "ad1f44ea04fc28850d4adf3af0aae6cab111ef548ab68407b6b6ffda98e1adb2"
+        "active_blessings_for_unit": {
+          "after": "85a71f15f86800d941b72275a9adbb7029be7c9e52add4e958bb2aa7cf4f3903",
+          "before": "92c0ca3bd873659e01aa57ae0a0e360ee63ca271c346fbbdf3da2278eaf7a341"
         },
         "record_additional_blessing": {
-          "after": "9e9c46a3b7b8a6b2fd621d25babc4032f229db410226bf150449263a1ed081d8",
-          "before": null
+          "after": "7300253bd3e197a2ad1ddd8f4a75acbf9b4f34d4407bfc1bfc04b547ff8a24dc",
+          "before": "9e9c46a3b7b8a6b2fd621d25babc4032f229db410226bf150449263a1ed081d8"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
-      "after_sha256": "43bfbcfdd173182a55ff0dda2755f9b80833d769abad80abb7c2649471a505ea",
-      "before_sha256": "8ed5d1022c656789ef2069410bcfc6537f7f9d9147827b60f939e0ce839caf35",
+      "after_sha256": "3cba0d695f26df2fa0b4c787fb101c1fc34e1716282da1d0e606e8be74dd908a",
+      "before_sha256": "43bfbcfdd173182a55ff0dda2755f9b80833d769abad80abb7c2649471a505ea",
       "owners": {
         "@module": {
-          "after": "bad7e891e0a2032788e6c11efb3e36bbda8e20b07254ef40e91b53f78e072651",
-          "before": "55d88a6f27d577788390dab162727343f7e248245547c49571ea7f98fb22996a"
+          "after": "db659d8f7ddcb7cf07e0a102b410d91149cf29f6b193094dbc1782092dc3e21e",
+          "before": "bad7e891e0a2032788e6c11efb3e36bbda8e20b07254ef40e91b53f78e072651"
         },
-        "_reroll_sources": {
-          "after": null,
-          "before": "a35fca4c2ecbabd37f88619a8df0f395e37fcf8d1eab3b01efa39bac3e9c2a39"
-        },
-        "_selection": {
-          "after": "7f59133cd2642697736cd4b17e29d02b1310806d28ab4a394c3d72caa7219ad1",
-          "before": "8c6f73b5188d916383ffa3571f71c1363692dd908082144ea59a0c11c224a5e0"
-        },
-        "_source_request": {
-          "after": "c443756496a10bc38bba8d5b92f15e8e1563084f2c31211c93e828f4d3386c6c",
-          "before": "300c1383218d15ce3c01c831fe29b013f542c97e5456d9cdb2c55d93ac6de0d9"
-        },
-        "apply_component_result": {
-          "after": "f35512783833b04c8d46b6525a51506c10d1d3183218bfef532881572458a289",
+        "additional_roll_request": {
+          "after": "84c7906ef1fd21eee4283c99a70d04a7da71283e54a4a833e7d2790a1dd8a379",
           "before": null
-        },
-        "apply_result": {
-          "after": "bd4f6b63be080a72d54181d9f3f57b9c18ddd68ea69160d23f750f3a6111e928",
-          "before": "92cff6407500219ad40e45a49752df87b9195f1e71329d8918a9e1c816068ad8"
-        },
-        "component_request": {
-          "after": "b146950c6661f27473c8d54908b6ae5946c51969798b0226c59f4d7ffb62f02c",
-          "before": null
-        },
-        "request": {
-          "after": "3259e932321755f0f289a9eb2f71ec0d733f1d644455fa395262acc2a42c43c1",
-          "before": "41eae686ac5237e7afde4bee1bba65c66a4bb517f0a7c0dd4c9611f0d3e663ea"
-        },
-        "reroll_sources": {
-          "after": "2788a2aaeb143cc300e612173512cf4d1a0ae68a3a2e77fbfcc45b8757dc1d17",
-          "before": null
-        },
-        "round_start_roll": {
-          "after": "b39ba77caf0b823b30aa1935f666cc98653432ac2c843136455bed393e3d73e8",
-          "before": "77cc3825f4b46f2b6f3379bc7ff26137aa7be7781ec44913555a08ce7cf691d8"
-        },
-        "sequencing_candidates": {
-          "after": "df35882656b44198067f2908c4d9519d1b53147cfe09b873407fcb4bc2d5dc7a",
-          "before": "5cf9db66da5b22ece3ac5262b99a0bd24320d130bf03e5f764030846d8ea631d"
         }
       }
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py": {
-      "after_sha256": "5723f75b52c623305a1f7cf0a12ecc0a508a34c12816cbea5a283252cc139e29",
-      "before_sha256": null,
+      "after_sha256": "112b1ca1c20b47b9e03ee1d8fbef402ee2d3b83ead26b512e15407062cf13999",
+      "before_sha256": "5723f75b52c623305a1f7cf0a12ecc0a508a34c12816cbea5a283252cc139e29",
       "owners": {
         "@module": {
-          "after": "eac7ab406247d37f488a77644bd735b9a993a5838b0075e71f66dece50ed1500",
-          "before": null
+          "after": "78b6b47187dc3ec3896c2047f418edc95cc3a4b5619eb60615e69cb80026e332",
+          "before": "eac7ab406247d37f488a77644bd735b9a993a5838b0075e71f66dece50ed1500"
         },
         "_continuation": {
-          "after": "b68a3e21aa5f5bbd46dbaedac8ea158116593843a380fa9248036eab148a8475",
+          "after": "5bb38da6bcd6b16ee5a42fc8a36052123f9ec5c91a4ceb5a691041697106236f",
+          "before": "b68a3e21aa5f5bbd46dbaedac8ea158116593843a380fa9248036eab148a8475"
+        },
+        "apply_result": {
+          "after": "7a3d721fbf605a386bcb32eeff79408fcd82baa654fce172016ed42821f28724",
+          "before": "f4c98b12198e6d5e9bc74050adb14ea9634fe89729318c6369c1ca34f0d84fbd"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/rule.py": {
+      "after_sha256": "5ee4840c6da1487868bab3b59c6a29ce0962b94ecfc602ef436decef7c337481",
+      "before_sha256": "a1362295a1ef7e5b3e4660d79a33e3b1da9ee922e8dfe167b8ac0da4db93f514",
+      "owners": {
+        "@module": {
+          "after": "03eda42f757f635fa0bb9d51cf3f48c90d262d43686f2b2460f334a5f2141cbc",
+          "before": "5ba4b997905e1fa73201cdea1fc57f40167d0a3ad47f602702f912987452c348"
+        },
+        "_activate": {
+          "after": "e0f7f401501a66be9605efc55d3c1791f0c3abe5a7af4eea76f0709590b5d736",
           "before": null
         },
-        "_finished": {
-          "after": "1bb1112041da0699f361160b915c56c298bcb965e14b04e467cb755483ed7efb",
-          "before": null
-        },
-        "_queue_continuation": {
-          "after": "688637630e9a9c9b81330b37d14ad7b4cbd6660f0bc11ae2782fb011ef1b3979",
+        "_record_selection": {
+          "after": "fced4e30be01899d91578da58f72cae8947a83d84fa914bb560df6968218d8e6",
           "before": null
         },
         "_request": {
-          "after": "b7ef469c0aeaa16a28d84cf6d9ad32c026e6b44fe068a569fad19c22b81594ae",
+          "after": "b08891dba04b8977b542e9c11a191732a6e30062d2f6e401f5bf04679ae95344",
           "before": null
         },
-        "_roll": {
-          "after": "99e51af2e4e546930a1a06bfeb78f3a90db655595b887203b6c6bbcd1476a111",
+        "_roll_request": {
+          "after": "bd9d55e278ab24bb1dd0fdac8a86abffdbfc6c2df34e3ab62df1d7d895d6e8dc",
           "before": null
         },
-        "_stratagem_context": {
-          "after": "a802849a9c51b052f2c53d9e68b88c6349f88d752c8e4a742a4828de3c8775d9",
-          "before": null
-        },
-        "_use_for_window": {
-          "after": "b4f239fa9d1affd23eee0b6a4e83afd20f4135a28868027d637b3359bd8c4396",
+        "_roll_spec": {
+          "after": "77f3da5c0861b966f16637a4bed07f7ca07c60952c5ffcb9e29411278664efe9",
           "before": null
         },
         "apply_result": {
-          "after": "f4c98b12198e6d5e9bc74050adb14ea9634fe89729318c6369c1ca34f0d84fbd",
+          "after": "4d211f890d0bfccb529ee8d710c8f9db1a7b3be19342cef3492d63fa7bc7f92f",
           "before": null
         },
         "candidates": {
-          "after": "c5a8f5c1f67f4ab73804ec704800d2098404457419d1b7ab61cb90844e9d9625",
+          "after": "a9eef4d370275193632037d48f3e0a4ca79fd298fc94898d98675b676d904a82",
           "before": null
-        },
-        "start_roll": {
-          "after": "e7eaf9d17e1d3293244af97c58c71e0f2aa98a356c2de285691af45f367f4adf",
-          "before": null
-        },
-        "stratagem_record": {
-          "after": "c94bd208ddc9c1d89ca68b83845e40c752e40f39c6ca85193cbc70203eac55f5",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
-      "after_sha256": "bba0ec14f670481626e071ea74885ea22a842eb710bc922206fa966faeaead31",
-      "before_sha256": "43f98e57f6c0980ebb4c0674ce90d74af3c8eae1811b26ac0fb350932190ace4",
-      "owners": {
-        "@module": {
-          "after": "7053886652508c0db4b322405026004421303fdb6a32c6d1a392a70c9cfa3b9b",
-          "before": "eb9d327908a9033a75344e4cc58d75249e82ee935c39078e31834d0269314b87"
         },
         "runtime_contribution": {
-          "after": "90e969f876fde8456b1889d13d4be780adb6c4ae97d444f53a4dc5ab53515a07",
-          "before": "fc36f585afd69ef581bba8a80b727936c05fbf8ec4187f5c72f3ae5ba7a75164"
+          "after": "17cf4aeec184138bfb285d94ea36af35d0c7f7b48bb656377c91e0f679eded70",
+          "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9"
         }
       }
     },
-    "src/warhammer40k_core/engine/interaction_metadata.py": {
-      "after_sha256": "280892bcbfa7b44ec06f94044f18ef5938fe38fefb2a967aa224b53a0a48c968",
-      "before_sha256": "02a920835fcb3310236ff58efcd9d5fa27689e0aa41b94b1c18ac19852b63b68",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
+      "after_sha256": "33b9e724748730b8771ac12f0d4797d7dde317632321dc126d3d79e07545234e",
+      "before_sha256": "52cc041fe8a3ec3ef8e905384bbabf80b750fd2b613e084a3a2bb366c60db39e",
       "owners": {
         "@module": {
-          "after": "314babd4459825376002eb69303e2317bf2e0beedf56cd6cffaa411351429af4",
-          "before": "4845654751265276d30d6fb6a44e3ac8db5b876c9129ec6fcd0ccc477d5f7cba"
+          "after": "0c25e165282e20c5c49723abef044c955d1b36ed1a9353e5258622e3d6844dcc",
+          "before": "19a3f778da2f672171c885a2e9593effbbc07f087740bcf8455abc9dc56b1ad1"
+        },
+        "_placed_idol_models": {
+          "after": "07541bd64968ac985f36dc0f4b8e51a0e079fdf6929141fe0c595efa09e48828",
+          "before": null
+        },
+        "request_for": {
+          "after": "90183d404600d53aa1b29778640426168b7bc2a90e6a76da7b9514b7107890a7",
+          "before": "61bbd669e2a613854d9a64fcef341bfdf4fcdec0aa542148b0e8834e00520b19"
         }
       }
     },
-    "src/warhammer40k_core/engine/lifecycle.py": {
-      "after_sha256": "c7a3e0f455a59e9ab334972dbc27fe8e0d232bdc3fa7ea8db44eeef04a39d72f",
-      "before_sha256": "f7ad6c43ad516ed0c343cc5499b9f8e1393ef917d2c9f2c83daa14a685c4227e",
-      "owners": {
-        "GameLifecycle._build_decision_dispatch_registry": {
-          "after": "511b63ea9536757097940212c62c757f81536315739dc1c641dce64006547b90",
-          "before": "c91f2fd98a825d0147bb641a20908a3172c70b32bbd9006f9ac9e2d12d8d5eb4"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
-      "after_sha256": "7a7ea27eaa9e08cdc90e71e26f7eb1efa1433bac5a3fc8d94f953ff2404c8419",
-      "before_sha256": "899030d79bfc1f3db0a4edb175c906b78495358b9b9af0399dd4575fa6a4d931",
+    "src/warhammer40k_core/engine/structured_wargear_allocation.py": {
+      "after_sha256": "fcb1ab92ddd50ec97e8c75bb965caf6016ffe334d416584cc2766b01f51a1ce9",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "90d77461a9cf2bdd8378f06c9d14ff88b8982e625ad2d6d87b81d51a53eb387e",
-          "before": "35876579313d09b4bf96ebff802156af4d60869ba6097d9f0878aa956de0d076"
-        },
-        "_destruction_request_authority": {
-          "after": "e9585636db03954249fbc84e3544c77800ac12a51df3d2b4ea3d49a55ce5f01a",
+          "after": "73810c9c205efde1a47ed32bad34cf5e5564af7c43f6391ffebe17a1d58eae78",
           "before": null
         },
-        "model_destroyed_rule_dispatch_handler": {
-          "after": "768f3d119818ad5ab958138eebcccfd14024bfb755baf32848eae6274a2e1d30",
+        "_AllocationConflict": {
+          "after": "9a199da84197f78872e46fc287130fd70b4705d7a4150ac74ddedaebfd5d6989",
           "before": null
         },
-        "validate_destruction_request_authority": {
-          "after": "a1a669d9dd8e275a1934829e325a9e009e501e40e0a3e64b0e774e3e9e669ac4",
-          "before": "fa651da6940e9d16d5feed4ecefb5b0c0317cf968245575b9ea2e3fef7050341"
+        "_Operation": {
+          "after": "3fd3d5028023a6e21af97a4d999b7ed584d4777f5ff256c3acbaf8a1bb9a1643",
+          "before": null
+        },
+        "_Operation._capacity": {
+          "after": "ee0f1109236760e2ae4fb524feec78e7a8c4e10008d422e88efcf2352e75acce",
+          "before": null
+        },
+        "_Operation.apply": {
+          "after": "e1494dc4d6144af0cfd34a77e0bfc103f6ffc2fd577e564320b579a67d6e7c8c",
+          "before": null
+        },
+        "_Operation.count": {
+          "after": "3c601e4b126b3069cb47e3ddd59d9abc7aa0c8c4d64891308d05ca9b8ccba9b0",
+          "before": null
+        },
+        "_Operation.slots": {
+          "after": "c0ec518ee6679d95b04474c5791ec9a3d7f0ece2655f20360c1cb8abad216325",
+          "before": null
+        },
+        "_implicit_choices": {
+          "after": "b64a5f9c22a8cbcb1f76cd7580550c09d011da15cb1db4da5feaa13d13bade08",
+          "before": null
+        },
+        "_operation": {
+          "after": "8826bb0d3923d2c3efceb97ec7e79828a18bd0cec1970912166c35a48ce2f25f",
+          "before": null
+        },
+        "_search": {
+          "after": "bc69ea96fa2235fb9976f625350ec95c901774421b846174e60c89483baea0bc",
+          "before": null
+        },
+        "allocate_structured_wargear": {
+          "after": "0c776514aa0ee8f31a79c999d6da460ca89a6a1a106d46001819948295649399",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
-      "after_sha256": "8ae62768a69d6b3388c6704016dd4405e5e138a92a6035d6006b47aa21c444e5",
-      "before_sha256": "24196e67e8145472ceb7ae0ad86cf2b6a6ab8d16b92a85ed75e9ffa88ac29241",
+    "src/warhammer40k_core/engine/structured_wargear_validation.py": {
+      "after_sha256": "ad4103d34680b7c13d1ec0b17bb547cfa0974654d178fb40c570d0949d750260",
+      "before_sha256": "fd4d6536e1c5f0272151c324547f5b405991528a9d3cabc72e10c493cc57ef13",
       "owners": {
         "@module": {
-          "after": "73e826f7267666ce521fdc6f55b42bd3fcdd1c8deb47ad8c64bc15299784240d",
-          "before": "0607764cce9be535e2a408910fbaae33d03949bc33e9bccd273e58d1f33463df"
+          "after": "e1e08100241d056f377489c67c7970fefa3eb415cbb13cebbd97aaa404575283",
+          "before": "3f3cd385c57cde7fc5b2fdb602b32b44d912327bb53e0a9172a5d137d74b30f0"
         },
-        "_attack_sequence_for_casualty": {
-          "after": "535f9d4c3c41394d7f8552c797c46e5a0b80cc0a33e9076be270256931f7d4c6",
+        "is_compound_replacement_removal": {
+          "after": "ae295919d01a646c6b4c0ea23af163e879d5520e91e7d6bd4419f82dc803f4da",
           "before": null
         },
-        "_destroyed_unit_context": {
-          "after": "edfac6a9eb810971dc9d6175e335d195c304ba136c5086b49fb12e80afbea981",
+        "replacement_targets": {
+          "after": "35de33cb31b686f5208942890454b224b24c1d3e97e7dc6c04730f011fb4a8f1",
           "before": null
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_factory.py": {
+      "after_sha256": "9697d123d0f727bdaa9cdf4f84264ee327779afda54f7570229e578faaea8d4b",
+      "before_sha256": "08b37fc7b5f218bd1fad749a2d8bf0cdda3a64cfccc305291349ecc893782568",
+      "owners": {
+        "@module": {
+          "after": "d945b73e6a7ffb0fee8afb3d7a8d78c1fb35e28aa8d051b37e1f62a21aa3f3cf",
+          "before": "54900e5980318c7b5d7e5483800fde8f61bd569a66741381c8247399426ec1f7"
         },
-        "attack_sequence_casualties": {
-          "after": "a7f68d72420bb36f182c3e37f660b7af86640d04a45fb463f48bf8ba7c9f6989",
-          "before": null
-        },
-        "destroyed_unit_context": {
+        "_apply_add_wargear_effect_to_models": {
           "after": null,
-          "before": "41e3259142283c26632d94598fd2cee522e83992062f1c4523abe1abb524e0d9"
+          "before": "d98963a55155f76b377d41dd570e29f99b58a191058976d97c30bb680868abad"
         },
-        "destruction_candidates": {
-          "after": "9517335f5ea85f5f31a6a23deced64a1da7991be36044429d001f35a64bf06ca",
-          "before": null
+        "_apply_remove_wargear_effect_from_models": {
+          "after": null,
+          "before": "28b24102912faca5f936d49764988165fb7b75cd0b4e2ca855bf2db5040ad5ae"
         },
-        "model_destroyed_during_attacks": {
-          "after": "013021b6af9a7f7cd484241631e3d70b19cd3f806463d95150d3b9582d896eac",
-          "before": null
+        "_apply_replace_wargear_effect_to_models": {
+          "after": null,
+          "before": "68d5980f9ebaf74b36d49b1987a48bb385d0e83b79b5273500f58655cee0fb90"
         },
-        "model_destruction_sequencing_authority": {
-          "after": "be7d93360001135b0e8fa960b105638ee8dac14710075656fa4e55f0e67d79aa",
-          "before": null
+        "_apply_structured_wargear_selection_to_models": {
+          "after": null,
+          "before": "4a579a69aced18c945c85b0eca88de3aba0a50f3d0db65ce342e2c276360b79b"
         },
-        "record_model_destruction_occurrences": {
-          "after": "05dc0630c2f7a4f4099cb8ae5a8e6b421412de99e33ead407c8196841cecbf20",
-          "before": "aa3e7de8132c80de377ded14191535622da1e78e61167db1d8ef8ae915b49df6"
+        "_assigned_or_default_wargear_effect_slots": {
+          "after": null,
+          "before": "228d5e982b13322236537a25ab7cf51aa3f1605ce50194b61d0fd49181e51cfc"
         },
-        "resolve_model_destruction_trigger": {
-          "after": "110c0e487b7c6845d07783ca46fbc32034d4dcebfe7ac1cd19adaea18014fa43",
-          "before": "d85de85ffea519cbe678e6998dc1b574b2509a4e52efa2d0dbf293de7e4f8eba"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/rule_trigger_runtime.py": {
-      "after_sha256": "ca29bcd9df464912c4c65e8a6f92684f624d755c839d3eea71f4e60cb1ac8c15",
-      "before_sha256": "d56ba2d0b87c2f439dffac75a8c8ba60565de3218a1432e30c7056fefef60e48",
-      "owners": {
-        "validate_trigger_order_candidates": {
-          "after": "4cb05465660e549c9fc72ff2f93d82497b779cc949cf90466593f7b13414fbac",
-          "before": "37ae297515dcce7f28e9fc4c192136298d8425e894d5bc3128fe1a5effa923ec"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": {
-      "after_sha256": "eac1a1723d834b1e97a080e267be8e49e0d5eb8d86c56a804df05ae42b81612e",
-      "before_sha256": "6ce8c9d76dbf1c2edca802118d74c8d53a31ce5c5aa02407df537510a5402f92",
-      "owners": {
-        "@module": {
-          "after": "2b9138196461392dfea66c5bc97251c6ce4a4466eac7c7afa3db65098f7cffa4",
-          "before": "cd4be1a7ec5d48b3bc0247ffa781d236827016acb3b7d750fd96f59a4caba66b"
+        "_eligible_wargear_effect_models": {
+          "after": null,
+          "before": "baf33d41de4b1eb97564d884cd113094f117bb4fadc7d61da2b7dbe68bf7eb9b"
         },
-        "UnitDestroyedHookBinding": {
-          "after": "295b5f99b95c5dac5d1d0f177805226d92dfb3a5d019e4e7fd2626128ac3701d",
-          "before": "0612a6c9f119ddb972d7bf42efe6eb08e1cc0675a0eca87bc4f3deb9f41f94ab"
+        "_model_satisfies_wargear_option_conditions": {
+          "after": null,
+          "before": "aaecd56383e3db00834048a4924a8faed0877e4a524e4749cef8912193edc5b7"
         },
-        "UnitDestroyedHookBinding.__post_init__": {
-          "after": "c758611767f6de7e9590afdbc212be48668c449d54dbd35144a4b80cfcbe2c51",
-          "before": "f45a1f968c955b165587959f523e958efe2bcf7244a8f54b649bf243667bfdd6"
+        "_model_wargear_ids_by_model_id": {
+          "after": "8eaf7a7c4706d4270e86f6a75a92b89147244172fddadf18956dde0beecce4ae",
+          "before": "4b9079bee7294a4e50cb38d5138c69ff6e3bd2d060272c0c177197c4bf80ab11"
         },
-        "UnitDestroyedHookRegistry._active_model_bindings": {
-          "after": "69aae8572bae9c80a6798f3c5b25cad060b9c313301d3506fcf6dbedfdcea241",
-          "before": null
+        "_ordered_structured_wargear_selections": {
+          "after": "0ee52de75388a70856d8346d83476df3335e89fb23697e702a748483902c6b41",
+          "before": "c84a3f13a31708c4eb28dac598a0237edc1147ca7fe440a55aefd4e44e62835a"
         },
-        "UnitDestroyedHookRegistry.attack_completion_candidates": {
-          "after": "cc54e62cbfcfbdaef30891a174cd4841985555e5adb0e9cb2400095fa5bd0e21",
-          "before": null
-        },
-        "UnitDestroyedHookRegistry.model_candidates_for": {
-          "after": "153c6422778a202e3bbf41aa256282a51e3e86992cfe731dbcf9065daa9d9c78",
-          "before": null
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/unit_destruction_sequencing.py": {
-      "after_sha256": "8de54b935985414c54212661f2cb8746adcaf6f0ad68fdbe950c8dbdbd20fc1d",
-      "before_sha256": "c8ad7f37c2717024fb1f5ce53484320eecbc7315b18ef162a83590baf315eabd",
-      "owners": {
-        "@module": {
-          "after": "4091d753dfdd511521226513187719a66b4120e989f22e26311d89be73b5fed9",
-          "before": "6bcc6d0a027d24c9c3305ea9a6af47f04e1fe16b64607ef7effe17b6dea4b73f"
-        },
-        "_destruction_timing_context": {
-          "after": "67141872b7f0453ccd0afc5560cd440aee78049e21438c02c4e3e4d01b8639f6",
-          "before": null
-        },
-        "model_destruction_timing_context": {
-          "after": "fa334687aef429910cee1e0868c2fd54b973760e1e9fbf10f19d51ded6fb6511",
-          "before": null
-        },
-        "unit_destruction_timing_context": {
-          "after": "3da16153256f9bba3e8fdc2f1b32a9bc3ad63f6bd54b98788140db69e6b93070",
-          "before": "cb63664cf5809f1f95725c9eaad82a7a800e3d75cf09f86d0787a5d8403a649f"
+        "_wargear_option_selection_capacity_per_model": {
+          "after": null,
+          "before": "79698635fe5127170049b38614b09f6a1331d9d713642c327f55d8727f37e207"
         }
       }
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
-      "after_sha256": "e632603ac5cfa74d16d4f9c9cddbcc5a196dd3c90b2f209b1956519d46569efb",
-      "before_sha256": "a5c4a2e9e8ad972d2decf7a43f3473c05ff04374917aca82358c556f8a9cf664",
+      "after_sha256": "6cb295532519be645927ee9b1ccb874b990122c2632e311ee457650d436ce25f",
+      "before_sha256": "e632603ac5cfa74d16d4f9c9cddbcc5a196dd3c90b2f209b1956519d46569efb",
       "owners": {
         "@module": {
-          "after": "a5d21e0f8cedcb3da4f420b5aa7ca4da73473ce520933686cc256430fd118f6a",
-          "before": "fa51053f97fc67863afe3c048ec52e54e6c0676ce49f6df9afdc52b37c0d60f0"
+          "after": "e6b5cb43db3e6a87ff9caa9b89bd1d0594e8b280547e4b9d5379192a72b9c536",
+          "before": "a5d21e0f8cedcb3da4f420b5aa7ca4da73473ce520933686cc256430fd118f6a"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/wahapedia_bridge_defaults.py": {
+      "after_sha256": "c87407d47cccf1445d0b887094083c5c226a9629786c25ce52b1a838f1188c29",
+      "before_sha256": "ccea26659d81389eb668a402a3a9958c5aea3239e729a92c0171555975bbd9b7",
+      "owners": {
+        "@module": {
+          "after": "ce8db467591fad2c03f89d7c5a4a03ecdb6a9b809f339eec6c083bf78f2140d4",
+          "before": "63eb6f07791e1475695ce91c360f1f7d2a0ae71b6605f511682809171ffdbf48"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py": {
+      "after_sha256": "586e104441c1cd6bdee0c3b03cf352700bfe4063442866cefbc181b3f1ad1954",
+      "before_sha256": "b06ba06f63b217270eb559433c597c9c557c9e8886dde0985e758f34eff25c27",
+      "owners": {
+        "@module": {
+          "after": "c6a0e6fbcf84d1b516c09ffe1ef9ffb23dd5751e42c33260f2670fd5a0264444",
+          "before": "f95f4f1250db89047a6bbe592f420a84f9bac7c6dea692b052c1689fb2afa305"
+        },
+        "_append_scaled_single_replacement": {
+          "after": "35a5c9b94aa4260d1d6b1de18f3ba143a7bfd7e914e94db0bdd9e2a067e74d44",
+          "before": "4493d613694ad1bdc807f949e27c56d12a28c37614e26f74f76b750b5c30b7ea"
         }
       }
     },
     "tests/code_quality/test_generated_faction_docs.py": {
-      "after_sha256": "8b44d3512afa986ffb89d6c4c6858fcdfdfd5adbe210bbc92f164d126a9b85f6",
-      "before_sha256": "bc1800eb52beb3baa13d60830a0cbb0280948de75d8ca24c3f26050216d03914",
+      "after_sha256": "17c6bed0d2be991f444442f1dc03bd44a1ca21b1e9197febcc6ce2e93e24a695",
+      "before_sha256": "8b44d3512afa986ffb89d6c4c6858fcdfdfd5adbe210bbc92f164d126a9b85f6",
       "owners": {
+        "test_world_eaters_document_keeps_catalog_only_datasheets_missing": {
+          "after": "3d85666ca5fd37a14128402b1ef7cd0e5b5cb74e68be735d2ac321a28db6acb9",
+          "before": "7c923fc3bcce19c13af69a4bf3282ae3cbca9d434d1963fa5f000df2a6f4d473"
+        },
         "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "after": "324dce337ecd9387046c7a9ee1fc3f223ed3215460909365ca70e27a728205bd",
-          "before": "b21c21c70f098601bd8e1073c2c0797a0f87fd12ed9613a54ed08b7c564e8989"
-        }
-      }
-    },
-    "tests/code_quality/test_order96_reroll_authority.py": {
-      "after_sha256": "898bf768b26ba17f6e0f985fdb7766ed1f0b15ce910c6a6956fc51cf6acb8f30",
-      "before_sha256": "2aa672859fa8a06d8e63c19492211ba009397431379ae5d3bbebd46db440bad9",
-      "owners": {
-        "test_every_engine_reroll_consumer_has_an_audited_authorizing_decision": {
-          "after": "08c700fb7318e19e4d7eaf523eeae8699758634c6a425e1478043af90990b842",
-          "before": "5bfa93367fd200f013b6a8dd9e1c98c916680d291da053b1fe65c75b3584661d"
+          "after": "2cb8e07ff63315d8246ffb209284596ffca0ff2505e006cbcfcf67a298e06809",
+          "before": "324dce337ecd9387046c7a9ee1fc3f223ed3215460909365ca70e27a728205bd"
         }
       }
     },
     "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "511778fbaa2327407cdb6ec17309a25e91aa87397f91f3323da0a69d4b452139",
-      "before_sha256": "e2fc958cc9db9c377f6f43463bd13c93faf5d33ce3b0ba9dec72f67696e2ea26",
+      "after_sha256": "48c2e3d88a81c1cc47ae8796939e6eb11470bd5c8994e83e549acbd94e6b7d61",
+      "before_sha256": "511778fbaa2327407cdb6ec17309a25e91aa87397f91f3323da0a69d4b452139",
       "owners": {
+        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source": {
+          "after": "d99f159171e60261047cd64f536aa9b1d7b8b03c3cb23ff2ca1451e5f2a104ae",
+          "before": "1682c6fee0cb5512e281a46d746d625a2cb30061ed24bfb909f36ee6f4970450"
+        },
         "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "95998a530a3160d8278750023135f53c5adf615117b95a132daac1de2b052aa2",
-          "before": "25010e89891d3d39dd845f44fd2a6becca833f62f825402a8097a39f567a35c3"
+          "after": "a9ff3b8878e3d0fd6eb342d4935859fbf8c9c6b0bc277393155d5cbec22f1560",
+          "before": "95998a530a3160d8278750023135f53c5adf615117b95a132daac1de2b052aa2"
         }
       }
     },
     "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "a1ae02d8c708b15d4da5d79f39f37e7e6e45ce805f5e79626558701e15a99ea8",
-      "before_sha256": "4f6cd7f789ad565aebe362006cb6da76c4c7afe349ac31e633e9d8c0c89c9047",
+      "after_sha256": "0518e56b3882b9693e4a1f921cb3ffe603e7069508bb445ba3a54565693cc440",
+      "before_sha256": "a1ae02d8c708b15d4da5d79f39f37e7e6e45ce805f5e79626558701e15a99ea8",
       "owners": {
         "before_pr2_comparison_provenance": {
-          "after": "a50e88adef98f4f9e0669f434938c40eca30680de21c28f752b1a80c286c5ea3",
-          "before": "a85ef5d58cc28a96bd7d50c0b77560f3510068c962c0e3afbff7b34268e77f09"
+          "after": "dba47fe0db7d1a1d9c491a2d9b95dae003fb5a9ed0dd91c50ad99092f3e60ca9",
+          "before": "a50e88adef98f4f9e0669f434938c40eca30680de21c28f752b1a80c286c5ea3"
         }
       }
     },
-    "tests/factions/world_eaters/gameplay_helpers.py": {
-      "after_sha256": "db41819e7e0efec2959dce3eba3fd56c001f54546c4ef142a310f811bc19354a",
-      "before_sha256": "5a8fc86e0cb14f55cdee740bbb9039419d10e56554f3db4ffda623d5b17469cb",
+    "tests/destruction_occurrence_fixture_helpers.py": {
+      "after_sha256": "f9b2d36c6cd90771a816729c2f5846f5b4ae0afdb1d32c30c65b144fa898f6d9",
+      "before_sha256": "40238f25557d372c099153e5648e23c0f1142394abf0b79b2280fa820a2eba0d",
       "owners": {
         "@module": {
-          "after": "1650732cdc5fb2641d0eeea230ce80082d22f312660c50714f9103d905f96e58",
-          "before": "409a06e4e8fee79302b3738b2548ab42121c2a51352c65a524f7b37bdf20be3b"
+          "after": "86e0d81878157762e7a0ea548b08d0677e908a99c16f848807d60d709c3df87c",
+          "before": "a594220394786d324ce4b1d8b88025e074e28d6cfa7d932c1e0a1db12b62b8c1"
         },
-        "gameplay_session": {
-          "after": "e5b44db61940125a5acf01130b26894223496cf7ea6e1b45d677d92612644627",
-          "before": "e4ed15f4a355b87771b724ec0cb28eb05af7babc13e4686c3d0769d3228e3bdc"
-        }
-      }
-    },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "9dec05ddc1e6898fd1218d068e2795dc84d392919381f3c8a0d6b521759e96ed",
-      "before_sha256": "3da8b152caa47c09579fb8558118a61614dd30ab97954f2e27248eeaa7aee6c4",
-      "owners": {
-        "test_development_stratagems_offer_one_current_attached_fight_target": {
-          "after": "5e7ed4b09a29bed894e2ae73c9c75200d3817575c639c733f893b7b9ced53ae9",
-          "before": "107a92e5a254109f62e3d3d072b647ed303b2398c0db2ef25a6a0c81022d7e7e"
+        "begin_rule_model_destruction_for_fixture": {
+          "after": "0bd9d8b857f2b4f57755604a4061f9c4621cf7562ac19dd171f69a2bc9fc5207",
+          "before": null
+        },
+        "destroy_rule_model_for_fixture": {
+          "after": "3f06cc80c55939fdc4cbf2161b2db1d425aa69cb414daf0e187111d8293e0b74",
+          "before": "92729393d59f3c688162344bd4f2ae1e4a2be3e3430ff1b06348bdec5935f633"
         }
       }
     },
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
-      "after_sha256": "4e48bf9d6b7667334b8acef1a7a13b4524d4cb0b002c76df6d36b7430cdcee65",
-      "before_sha256": null,
+      "after_sha256": "d87cf54d6a4a5ef030b73886f956f6d4681c2fc207ccaa64eff52e9cebf0d1f9",
+      "before_sha256": "4e48bf9d6b7667334b8acef1a7a13b4524d4cb0b002c76df6d36b7430cdcee65",
       "owners": {
         "@module": {
-          "after": "baf8fb587728943aab58d16558404ff63e5ef0f5427fd522de25e6424924fbf0",
+          "after": "f43995b6390fb56299dbd7a57e4fc04c5778f4be2983a374d338ddd82d86d470",
+          "before": "baf8fb587728943aab58d16558404ff63e5ef0f5427fd522de25e6424924fbf0"
+        },
+        "_assert_pool_size": {
+          "after": "55ec8d757c1bbd6f0e356d41cd9b118dcb6e1e4e54167070de01dd37f4795324",
           "before": null
         },
-        "_choose": {
-          "after": "62a10ed214a8ddef5ef2be697a3e071d70327db34627a80ba8fb5fb215f9f846",
+        "_avalanche_rosters": {
+          "after": "4126aefa3d9cfb5065f9328b2ad07eddce315e8fa754b116a60893057546d7f6",
+          "before": null
+        },
+        "_avalanche_session": {
+          "after": "a8c942234a03dbf5df4670c4e389c7c206fb4711c98e21135b5d4b5a4e148eaa",
+          "before": null
+        },
+        "_jakhal_poses": {
+          "after": "ec2b106a14fdb83ebc2627278c77b74efe80afcb2b2338ee9e87c606fd2ccdf1",
           "before": null
         },
         "_ready_skulls": {
-          "after": "6e04d02be5108e3255a62a4763e3a5fe7c59e5f6ec0a021fc26a1b0588ed0d3a",
+          "after": "63c01e5bdd02b11e2afb1b3202a62752d5ec1c2ccd4d46fb4432a5d8f959fae4",
+          "before": "6e04d02be5108e3255a62a4763e3a5fe7c59e5f6ec0a021fc26a1b0588ed0d3a"
+        },
+        "_stock_lord_of_skulls": {
+          "after": "0991bcc0dbcd6cd1c8a52fae390f1c9b6b44ef271a942999c6fec96c8e96a830",
           "before": null
         },
-        "_reroll_one": {
-          "after": "799ee7edebe87f82e928fd43dd36b8b9206ec4fcebf2db045dc5a7ba81c272db",
+        "_submit_or_complete_phase": {
+          "after": "7c4c12a7d66c88af126686763cb9daa2d5bd5f1b74f9a0b35e9d8ec1b9eeac19",
           "before": null
         },
-        "_roll_id": {
-          "after": "ef1cd8d3c8c0ba540b173fc9005d3d73d4f6313bf0fa0f7eeb75777e4f7af9c3",
+        "avalanche_rosters": {
+          "after": "484b8ef7dd10f651417e3d65f1cfaade8ef7f33a885a21cd3bc8bdcc078f5886",
           "before": null
         },
-        "_roster_slice": {
-          "after": "94cb67475462f9f71c705cc2dba9bc598c723c4d9e1fcad1cac682fadd8164d6",
-          "before": null
-        },
-        "skulls_roster": {
-          "after": "cfb23ee691b7a3548e20087cea521ac49645967105f506f57430e1e456fd4955",
-          "before": null
-        },
-        "test_fight_casualty_offers_skulls_to_its_destroying_unit": {
-          "after": "672ac658ecb01deb849ddcd023750cfebc7a170cacae983b76dc36e4f6e95db7",
-          "before": null
-        },
-        "test_fight_destruction_of_vehicle_model_never_offers_skulls": {
-          "after": "b324457c5c91f400bad2075ff78eddeb01c1c5cc0a7bb4250aefd64a00cdbb65",
-          "before": null
-        },
-        "test_native_favoured_rerolls_round_start_and_skulls_in_same_round": {
-          "after": "5b8d42e9e09595f1b4e77a586dbc0cbb01513846a9a9c5fedb33f51312f7e095",
+        "idol_rosters": {
+          "after": "e471897d0e41ca7d69f262ea5dacd61520df260cad4f52856e0268532e7230fa",
           "before": null
         },
         "test_nonterminal_character_in_opponents_fight_and_phase_limit": {
-          "after": "15c74db625c6f3ac55987461b2ee9632f955db961b5d1940f801a9888f745709",
+          "after": "4bd2a749908974a1a71c08645db9f7cf298aa0d1072996aab2b2001a79cfa4ef",
+          "before": "15c74db625c6f3ac55987461b2ee9632f955db961b5d1940f801a9888f745709"
+        },
+        "test_stock_avalanche_bloodshed_die_is_eligible_for_favoured": {
+          "after": "b0753f80bc0757d0d9b571ca14e09c3b3a7a179760429b1ef827409ef24ce43c",
           "before": null
         },
-        "test_skulls_triple_six_cannot_return_destroyed_angron": {
-          "after": "4136ff26b13190f8763bfcf367be7bbf511fda52b65c53ae1626e8d569180214",
+        "test_stock_avalanche_list_retains_unattached_leader_dependencies": {
+          "after": "62cf397e7a3e1bfdae60af4d3d01d0efcd6e8f5089aeda432dd329b05a89cc92",
           "before": null
         },
-        "test_skulls_waits_for_both_targets_of_a_split_melee_sequence": {
-          "after": "ab622c6174e12086a3d66b6f98b22da2cd0928ca85ada8437f3bb0052c216d67",
+        "test_stock_avalanche_requires_an_engaged_terminator_squad": {
+          "after": "01c50f32162c9e09c7d4d6ee7650e61022c2a2cc2f3f8d191f5ad3432c7f58af",
           "before": null
         },
-        "test_slaughterbound_deadly_demise_qualifies_friendly_character": {
-          "after": "403c0883ad4eb4bb8f1ba94558d50b4b347eba2dd8e639757392a8af6f1031ea",
+        "test_stock_favoured_rerolls_round_avalanche_and_skulls_with_exact_replay": {
+          "after": "742459afb23f8ac69186eea9bc2808f27891554cd22e48e7f52a795e5a45f2b2",
           "before": null
-        }
-      }
-    },
-    "tests/phase15c_fight_order_helpers.py": {
-      "after_sha256": "39b29de2366e763fc1b6e10471a90cb4c0a83c2f63aad897b4958a7e20551726",
-      "before_sha256": "90dff0028b827cdc7fc2616c5d88a9e0dd44fd2b81a6af67b328438c44d7d525",
-      "owners": {
-        "fight_lifecycle": {
-          "after": "06b7522b05b02391d1ed81702c5da2bd83dcc89b6984d5e7d352e2703ab1ecba",
-          "before": "cb9213b381ee61eb5204121f3ef3b2489040dbef541c74f66aefc9034c267e28"
+        },
+        "test_stock_lord_deadly_demise_adds_two_and_restores": {
+          "after": "5b68fdc26b14d905b03af607ca2127494ee0523ffcbfc3aeb09553ed6c34be29",
+          "before": null
+        },
+        "test_stock_round_start_idol_and_bloodshed_share_one_pool": {
+          "after": "ae4169c28e8a037ce331ece397477eda9af3372797c8032b0aebf5b033ac3aae",
+          "before": null
+        },
+        "test_stock_terminator_paired_replacement_uses_one_bearer": {
+          "after": "992240f3df13c0471f507df53b5c3a3bdce870a418faaadbc4237e1119e3efd5",
+          "before": null
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "1ada7ea0a8ad8b695ea1694599de6d0a2ad94aaf36886052d6575fe84e302dce",
-      "before_sha256": "aad01f70549d94e0c11486607f6726dad88fea95247f3c061db528742954eaaa",
+      "after_sha256": "25926ff903d0710edec9f58ea21f453d0b3916c68f847b4e4bc53bac067a0690",
+      "before_sha256": "1ada7ea0a8ad8b695ea1694599de6d0a2ad94aaf36886052d6575fe84e302dce",
       "owners": {
+        "_faction_index_section_markdown": {
+          "after": "fa0484348ea637f25287efe0a7dab10e4f5fb7de2ada45f7cf6a059b821557dd",
+          "before": "fb2d2321de68b18afb898c7dfafb07c289c0b8deb2a596cc8c590b678164eaed"
+        },
+        "_world_eaters_datasheet_tables": {
+          "after": "0b0540ac62a0879bab3cf6ffa8999b46181a77835fad4f3c5a8d22914c98b878",
+          "before": "3c8e997ed2bea9b38b9010de3d380a2308b2a7d09ba0e6038c12c33ff7536dc4"
+        },
         "_world_eaters_detachment_options": {
-          "after": "7d266e2734cf5857acce0ca66fe552d002d9454d19463fb0593e0b437657aac8",
-          "before": "3786021de90e44f298c3a0c896ae5f0509120efb4f9b8e5d03ab29aaf913aa9f"
+          "after": "c980e2672ebda98569be5a9692e79c4a8fdffd345549958c9f09abb9d836ed64",
+          "before": "7d266e2734cf5857acce0ca66fe552d002d9454d19463fb0593e0b437657aac8"
+        },
+        "_world_eaters_support_markdown": {
+          "after": "c975789d5823bc1ae73a39800b74d5ebf4966b45153cd8997dac58c0f400d44f",
+          "before": "8141ef2f047e46387a0e07f54daf0a16161c5f213d859704dab88aa72afbb3ef"
         }
       }
     },
     "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "e7916226bd7fe630b16a26c796a739fbf2ad7ad3d6a232ca43613b87d7e17f68",
-      "before_sha256": "62243fa10ebea1af1a8f8ed7759b2e0aa0a217f9c44ee06eb78395d484105708",
+      "after_sha256": "0d20b1a4bb5bcc8537fc1c77f98deb65415d8ac512a407d5df2a773b88d7e4cd",
+      "before_sha256": "e7916226bd7fe630b16a26c796a739fbf2ad7ad3d6a232ca43613b87d7e17f68",
       "owners": {
+        "@module": {
+          "after": "a22328f5b3b5ac06a1418f16029a5cb73d6f9c6c5806a9574c19844617c1b18c",
+          "before": "c4f87de6a4a85a31575f6d10e903c623542722c4857b662a13320bb421a71fc7"
+        },
+        "_lord_of_skulls_geometry": {
+          "after": "1b3eadc6bf86c9749d0631af656526d11dd69132fa8db1104c7fdce082c0e433",
+          "before": null
+        },
+        "_september_datasheet_updates": {
+          "after": "a7c2629db6708af3720a4b648371484e42e05d6f2e475714b657a5f52b243f2b",
+          "before": "c8588a27323130cb0aa9590580f9eb121bb72eedc3d20768b20f138e8068c23c"
+        },
+        "_source_datasheet_ids": {
+          "after": "2ddaf21360aee40bfcaca0b9ce10f7d546abde7aa7eddb956c7e12531112800b",
+          "before": null
+        },
         "build_catalog_package": {
-          "after": "b0fb7ba9947139166db2d89f950eeb05362b8ee35cca17469b1b8a0e9284a769",
-          "before": "e474941fc5740231e6cfe30c6dc4691a22696acd3a83d915c3f3d7dc63302eb2"
+          "after": "68142bb9cf6b7fcb01cdc70dc7488de6d3b43c1617958ba432bc96f4ffd91268",
+          "before": "b0fb7ba9947139166db2d89f950eeb05362b8ee35cca17469b1b8a0e9284a769"
+        },
+        "retained_source_rows": {
+          "after": "c61aee633bac08672385b1c8219ac632c7e300db782c3000d8703cea5b8f4e7c",
+          "before": "d204e46d807b91d21548d397caeb926dd5bc667540031f784681e188847f2ee1"
         }
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "4fb6dba6601b5d314b7461331f1bcf607be0fca2fc4e1d47d370d301257bde90",
-      "before_sha256": "3530a599f99ab6ab6f8ca1230f267b09d13da8a992d1b0bc8d7fc3545eebaeaf",
+      "after_sha256": "7458c100b71924bf9f5937a8a62527a2b884818b4efd879a6f562ffbcc4df29e",
+      "before_sha256": "4fb6dba6601b5d314b7461331f1bcf607be0fca2fc4e1d47d370d301257bde90",
       "owners": {
         "@module": {
-          "after": "2637b9a376cca6d7474bf361d1fb954a5f7c2d3a4886176e4e8bb3a4e56a8d0e",
-          "before": "23eeb64a6b2a99978e146343bac9bbe1e7ac42885130f51edb425d015c3c8ec3"
+          "after": "4a8af32c4ff57f69ab944441d25cc4d82e003dd3e76d926ec085fba65a2313f9",
+          "before": "2637b9a376cca6d7474bf361d1fb954a5f7c2d3a4886176e4e8bb3a4e56a8d0e"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "7dcd88f68fc4dd67f0f5ab622d04c7e707e251b46504880fe93f267c366be9ba",
-      "before_sha256": "3fae471fb31698fa9c103720e9aff45a37ca0e5f1290d9709c1fe5aa00eb5d7d",
+      "after_sha256": "ac08d79980f07e99dce26c8734e27926bc5fa55371997bde692527fa31c06038",
+      "before_sha256": "7dcd88f68fc4dd67f0f5ab622d04c7e707e251b46504880fe93f267c366be9ba",
       "owners": {
         "@module": {
-          "after": "2fee64b27921e313c3ad2c8d2eef72c2a2e40cf764dd3725c60536046b3fe8ad",
-          "before": "f75b89ee50a9b7de52ea7bbd52081becaf6eab6a5c06b7bba7ffca55e3367985"
+          "after": "8f9ba6054c915e2baa80b0261111d29a05183635302f7f5eb93e0058d0df4f99",
+          "before": "2fee64b27921e313c3ad2c8d2eef72c2a2e40cf764dd3725c60536046b3fe8ad"
         }
       }
     }
   },
   "comparisons": {
-    "dice": "docs/performance/current/skulls-for-the-skull-throne-dice.json",
-    "dice_sustained": "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json",
-    "external_contract_source_reuse": "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json",
-    "fight": "docs/performance/current/skulls-for-the-skull-throne-fight.json",
-    "movement": "docs/performance/current/skulls-for-the-skull-throne-movement.json",
-    "objective_control": "docs/performance/current/skulls-for-the-skull-throne-objective-control.json",
-    "reconstruction": "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json"
+    "dice": "docs/performance/current/favoured-avalanche-dice.json",
+    "dice_sustained": "docs/performance/current/favoured-avalanche-dice-sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/favoured-avalanche-fight.json",
+    "movement": "docs/performance/current/favoured-avalanche-movement.json",
+    "reconstruction": "docs/performance/current/favoured-avalanche-reconstruction.json",
+    "roster": "docs/performance/current/favoured-avalanche-roster.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "0fe7282fe2489adccd72daffa31d580c93a3622b129d7f9842d28c1ae6fd2e14",
+  "operation_map_sha256": "a4ae6fae7a2adec7d40b0b858b3ae882b1030e4b73b877bc399182359b2f874f",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "ci/test_shards/durations.json": {
+    ".gitattributes": {
       "category": "rule_semantics",
       "operations": [
-        "mfm-current-behavior-profile"
+        "d09-authenticated-source-bytes"
       ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-1.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-10.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-11.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-12.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-2.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-3.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-4.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-5.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-6.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-7.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-8.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "ci/test_shards/shard-9.txt": {
-      "category": "rule_semantics",
-      "operations": [
-        "mfm-current-behavior-profile"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "contracts/examples/decisions/family-coverage.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-interaction-and-contract-examples"
-      ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
-    },
-    "contracts/examples/decisions/interaction-conformance.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-interaction-and-contract-examples"
-      ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -1155,10 +791,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -1167,10 +803,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -1179,10 +815,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -1191,10 +827,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -1203,10 +839,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -1215,10 +851,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -1227,10 +863,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -1239,30 +875,43 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
-    "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json": {
+    "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json": {
       "category": "rule_semantics",
       "operations": [
-        "skulls-exact-source-and-native-qualification"
+        "favoured-stock-roster-source"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Admits the stock source inventory with attachment dependencies, compound wargear rows and documented Lord of Skulls dimensions.",
+      "selected_families": [
+        "external_contract_source_reuse",
+        "roster"
+      ],
+      "source_obligation": "Consumes full pinned October MFM and v995 source rows, including required legal leader dependencies and per-bearer placement.",
+      "unchanged_work": "The 1,985-point export, cargo, full roster constraints and generated contract schema are preserved. The same exact benchmark workload and budgets apply."
+    },
+    "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "category": "rule_semantics",
       "operations": [
         "blood-offering-catalog-and-admission"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Publishes the supported Favoured scope and the source-backed limits demonstrated by stock intake and gameplay.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
+      "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -1270,20 +919,10 @@
         "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Publishes the supported Favoured scope and the source-backed limits demonstrated by stock intake and gameplay.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/DECISION_SUBMISSION_CATALOG.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-reactive-disembark-decision-catalog"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
+      "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
     },
     "docs/factions/audit/berzerkers-v995.md": {
       "category": "rule_semantics",
@@ -1291,20 +930,20 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Publishes the supported Favoured scope and the source-backed limits demonstrated by stock intake and gameplay.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
+      "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
     },
     "docs/factions/report_sources/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Publishes the supported Favoured scope and the source-backed limits demonstrated by stock intake and gameplay.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
+      "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
     },
     "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
@@ -1312,103 +951,34 @@
         "hack-and-slash-source-and-qualification",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Publishes the supported Favoured scope and the source-backed limits demonstrated by stock intake and gameplay.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
+      "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
     },
-    "docs/performance/current/skulls-for-the-skull-throne-dice-sustained.json": {
+    "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
       "category": "rule_semantics",
       "operations": [
-        "skulls-exact-source-and-native-qualification"
+        "favoured-native-and-exact-source-evidence"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds the current assessment and source comparison to landed #821 and authenticates the additive scope.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-dice.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-external-contract-source-reuse.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-fight.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-movement.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-objective-control.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/current/skulls-for-the-skull-throne-reconstruction.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Exact changed-owner and source inventories are independently bound while predecessor report bytes and their validation remain preserved.",
+      "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map",
+        "favoured-native-and-exact-source-evidence",
         "paid-fall-back-reaction-source",
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds the current assessment and source comparison to landed #821 and authenticates the additive scope.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
-    },
-    "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
-      "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Exact changed-owner and source inventories are independently bound while predecessor report bytes and their validation remain preserved.",
+      "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -1421,10 +991,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -1435,10 +1005,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -1452,10 +1022,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1464,187 +1034,170 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Regenerates machine-consumed contract examples and runtime identity from the corrected source tree.",
       "selected_families": [],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Session persistence, command metadata and support examples publish the verified engine build fingerprint.",
+      "unchanged_work": "The existing stock generators and example schemas retain independent write and validation checks."
     },
-    "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py": {
+    "src/warhammer40k_core/engine/attack_sequence_model.py": {
       "category": "rule_semantics",
       "operations": [
-        "skulls-attack-casualty-and-return-authority"
+        "favoured-deadly-demise-expression"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Admits the stock Lord of Skulls through the shared bounded Deadly Demise dice expression.",
       "selected_families": [
+        "dice",
         "fight",
         "reconstruction"
       ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Both attack-driven and standalone destruction resolve the source-supplied D6 plus two independently for each target.",
+      "unchanged_work": "Existing fixed and plain dice expressions retain their profiles, draw counts and serialization. The same damage resolution and replay authority are used."
     },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
+    "src/warhammer40k_core/engine/core_ability_materialization.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemonic-terror-ordered-retreat"
+        "favoured-deadly-demise-expression"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "rationale": "Admits the stock Lord of Skulls through the shared bounded Deadly Demise dice expression.",
+      "selected_families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "source_obligation": "Both attack-driven and standalone destruction resolve the source-supplied D6 plus two independently for each target.",
+      "unchanged_work": "Existing fixed and plain dice expressions retain their profiles, draw counts and serialization. The same damage resolution and replay authority are used."
+    },
+    "src/warhammer40k_core/engine/deadly_demise.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-deadly-demise-expression"
+      ],
+      "rationale": "Admits the stock Lord of Skulls through the shared bounded Deadly Demise dice expression.",
+      "selected_families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "source_obligation": "Both attack-driven and standalone destruction resolve the source-supplied D6 plus two independently for each target.",
+      "unchanged_work": "Existing fixed and plain dice expressions retain their profiles, draw counts and serialization. The same damage resolution and replay authority are used."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
       "category": "rule_semantics",
       "operations": [
-        "cumulative-exact-024",
+        "favoured-bonus-roll-authority",
         "skulls-blessings-roll-and-continuation",
-        "supported-world-eaters-rules-unit-semantics"
+        "supported-world-eaters-rules-unit-semantics",
+        "vessels-blessings-query"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [
         "dice",
         "dice_sustained",
         "fight",
-        "movement"
+        "movement",
+        "reconstruction"
       ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-blessings-rerolls",
+        "favoured-bonus-roll-authority",
         "skulls-blessings-roll-and-continuation"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [
         "dice",
         "dice_sustained",
-        "fight"
+        "fight",
+        "reconstruction"
       ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py": {
       "category": "rule_semantics",
       "operations": [
         "skulls-blessings-roll-and-continuation"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [
         "dice",
         "dice_sustained",
         "fight"
       ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/stratagems.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/rule.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-detachment-stratagem-menu-source",
-        "world-eaters-fight-source-and-audit"
+        "favoured-bonus-roll-authority"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
-    },
-    "src/warhammer40k_core/engine/interaction_metadata.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-interaction-and-contract-examples"
-      ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [
-        "external_contract_source_reuse"
-      ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
-    },
-    "src/warhammer40k_core/engine/lifecycle.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "counteroffensive-fight-type",
-        "order135-gathered-attack-steps"
-      ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [
         "dice",
-        "dice_sustained"
-      ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
-    },
-    "src/warhammer40k_core/engine/lifecycle_destruction_prevalidation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence",
-        "skulls-attack-casualty-and-return-authority"
-      ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
-    },
-    "src/warhammer40k_core/engine/model_destruction_triggers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "blood-offering-destruction-occurrence",
-        "skulls-attack-casualty-and-return-authority"
-      ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
-    },
-    "src/warhammer40k_core/engine/rule_trigger_runtime.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-attack-casualty-and-return-authority"
-      ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [
+        "dice_sustained",
         "fight",
         "reconstruction"
       ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
     },
-    "src/warhammer40k_core/engine/unit_destroyed_hooks.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-offering-destruction-occurrence",
-        "skulls-attack-casualty-and-return-authority"
+        "berzerkers-v995-blessings-round-sequence",
+        "favoured-bonus-roll-authority",
+        "private-rng-owner-b8c61c9aabf0af1d"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction"
-      ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
-    },
-    "src/warhammer40k_core/engine/unit_destruction_sequencing.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-attack-casualty-and-return-authority"
-      ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
-      "selected_families": [
+        "dice",
+        "dice_sustained",
         "fight",
         "reconstruction"
       ],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
+    },
+    "src/warhammer40k_core/engine/structured_wargear_allocation.py": {
+      "category": "algorithm_or_search",
+      "operations": [
+        "favoured-structured-wargear-allocation"
+      ],
+      "rationale": "Performs deterministic constrained assignment of explicitly reserved and implicit roster swaps to legal physical bearers.",
+      "selected_families": [
+        "roster"
+      ],
+      "source_obligation": "Stock Terminators retain their full source loadout, with all required items on the same bearer for a paired replacement.",
+      "unchanged_work": "Keeps the existing option limits and canonical model order when feasible. The existing roster workload still exercises declared size cases and sample counts."
+    },
+    "src/warhammer40k_core/engine/structured_wargear_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-structured-wargear-allocation"
+      ],
+      "rationale": "Performs deterministic constrained assignment of explicitly reserved and implicit roster swaps to legal physical bearers.",
+      "selected_families": [
+        "roster"
+      ],
+      "source_obligation": "Stock Terminators retain their full source loadout, with all required items on the same bearer for a paired replacement.",
+      "unchanged_work": "Keeps the existing option limits and canonical model order when feasible. The existing roster workload still exercises declared size cases and sample counts."
+    },
+    "src/warhammer40k_core/engine/unit_factory.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-structured-wargear-allocation"
+      ],
+      "rationale": "Performs deterministic constrained assignment of explicitly reserved and implicit roster swaps to legal physical bearers.",
+      "selected_families": [
+        "roster"
+      ],
+      "source_obligation": "Stock Terminators retain their full source loadout, with all required items on the same bearer for a paired replacement.",
+      "unchanged_work": "Keeps the existing option limits and canonical model order when feasible. The existing roster workload still exercises declared size cases and sample counts."
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py": {
       "category": "rule_semantics",
@@ -1653,10 +1206,34 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "This owner contributes source-backed casualty timing, the additional Blessings roll, or its replay and adapter authority in the integrated Fight path.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [],
-      "source_obligation": "Berzerker Warband v995 and Core 05.04.04/04.03 require the actual casualty, credited friendly unit and whole-attack timing where the cause is an attack.",
-      "unchanged_work": "Existing attack, CP, reroll and sequencing executors remain authoritative. This branch adds source-bound choice work and complete relative measurements retain their numeric gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
+    },
+    "src/warhammer40k_core/rules/wahapedia_bridge_defaults.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "sorcerer-admission-exact-20"
+      ],
+      "rationale": "Admits the stock source inventory with attachment dependencies, compound wargear rows and documented Lord of Skulls dimensions.",
+      "selected_families": [],
+      "source_obligation": "Consumes full pinned October MFM and v995 source rows, including required legal leader dependencies and per-bearer placement.",
+      "unchanged_work": "The 1,985-point export, cargo, full roster constraints and generated contract schema are preserved. The same exact benchmark workload and budgets apply."
+    },
+    "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-counted-loadout-source-rows",
+        "favoured-stock-roster-source"
+      ],
+      "rationale": "Admits the stock source inventory with attachment dependencies, compound wargear rows and documented Lord of Skulls dimensions.",
+      "selected_families": [
+        "external_contract_source_reuse",
+        "roster"
+      ],
+      "source_obligation": "Consumes full pinned October MFM and v995 source rows, including required legal leader dependencies and per-bearer placement.",
+      "unchanged_work": "The 1,985-point export, cargo, full roster constraints and generated contract schema are preserved. The same exact benchmark workload and budgets apply."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
       "category": "rule_semantics",
@@ -1665,149 +1242,121 @@
         "speedup-test-admission",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "tests/code_quality/test_order96_reroll_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "skulls-exact-source-and-native-qualification"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
         "engine-numerical-identity-scope-controls",
+        "favoured-native-and-exact-source-evidence",
         "helm-of-brazen-ire-activation-and-evidence",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "rationale": "Binds the current assessment and source comparison to landed #821 and authenticates the additive scope.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
+      "source_obligation": "Exact changed-owner and source inventories are independently bound while predecessor report bytes and their validation remain preserved.",
+      "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     },
     "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-daemons-native-source-preservation",
+        "favoured-native-and-exact-source-evidence",
         "helm-of-brazen-ire-activation-and-evidence",
         "private-rng-owner-fac356e49e4b8510",
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "rationale": "Binds the current assessment and source comparison to landed #821 and authenticates the additive scope.",
       "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
+      "source_obligation": "Exact changed-owner and source inventories are independently bound while predecessor report bytes and their validation remain preserved.",
+      "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     },
-    "tests/factions/world_eaters/gameplay_helpers.py": {
+    "tests/destruction_occurrence_fixture_helpers.py": {
       "category": "rule_semantics",
       "operations": [
-        "qualification40-exact-ced71b9c36a9c2ff",
-        "supported-world-eaters-regression-controls"
+        "favoured-native-and-exact-source-evidence"
       ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "rationale": "Binds native stock gameplay evidence and exact predecessor data to the existing active test selection.",
       "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-v995-roster-regression-admission-test-berzerkers-v995-roster-source",
-        "blood-offering-catalog-and-admission",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
+      "source_obligation": "Stock intake, recipient lifetime, independent roll identities and exact replay are exercised without rewriting the original list or filtering source rows.",
+      "unchanged_work": "Behavioral and quality inventories keep the existing test-file selection and coverage floor. Prior receipts retain their authenticated raw inputs."
     },
     "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py": {
       "category": "rule_semantics",
       "operations": [
         "skulls-exact-source-and-native-qualification"
       ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "rationale": "Runs the legal round-start, Skulls and Adamantine Avalanche Blessings paths through the shared pool and reroll authority.",
       "selected_families": [],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
-    },
-    "tests/phase15c_fight_order_helpers.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "fixture-fight"
-      ],
-      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
-      "selected_families": [
-        "fight"
-      ],
-      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
-      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
+      "source_obligation": "Favoured rerolls eligible indices on each separate roll, including real extra Idol and Bloodshed dice, and phase effects remain scoped to Terminators.",
+      "unchanged_work": "The existing round roll baseline stays eight dice without a qualifying extra source. No workload, sample count, timeout or replay validation is weakened."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
+        "favoured-faction-support-index",
         "world-eaters-support-report"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Publishes the supported Favoured scope and the source-backed limits demonstrated by stock intake and gameplay.",
       "selected_families": [],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
+      "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
     },
     "tools/generate_berzerkers_development_catalog.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-faction-catalog-generator",
+        "favoured-stock-roster-source",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Regenerates current source-backed support or external contract entries for the exact native Skulls request and runtime identity.",
+      "rationale": "Admits the stock source inventory with attachment dependencies, compound wargear rows and documented Lord of Skulls dimensions.",
       "selected_families": [
-        "external_contract_source_reuse"
+        "external_contract_source_reuse",
+        "roster"
       ],
-      "source_obligation": "The approved v995 rule and native finite decision remain represented by the current catalog and interaction contract.",
-      "unchanged_work": "Uses the stock generator, preserves the existing output schema and keeps independent orphan-write and check comparisons."
+      "source_obligation": "Consumes full pinned October MFM and v995 source rows, including required legal leader dependencies and per-bearer placement.",
+      "unchanged_work": "The 1,985-point export, cargo, full roster constraints and generated contract schema are preserved. The same exact benchmark workload and budgets apply."
     },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-performance-tool-inputs-v4",
+        "favoured-native-and-exact-source-evidence",
         "helm-of-brazen-ire-activation-and-evidence",
         "skulls-exact-source-and-native-qualification",
         "supported-vyper-exact-base-performance-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds the current assessment and source comparison to landed #821 and authenticates the additive scope.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Exact changed-owner and source inventories are independently bound while predecessor report bytes and their validation remain preserved.",
+      "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "favoured-native-and-exact-source-evidence",
         "helm-of-brazen-ire-activation-and-evidence",
         "registered-source-provenance-projection",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",
+      "rationale": "Binds the current assessment and source comparison to landed #821 and authenticates the additive scope.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The source report and admission chain bind current runtime bytes and the landed #820 preimages.",
-      "unchanged_work": "No historical evidence, validation budget, mandatory mapping or performance gate is changed by this input."
+      "source_obligation": "Exact changed-owner and source inventories are independently bound while predecessor report bytes and their validation remain preserved.",
+      "unchanged_work": "Workload families, fixture cases, sample counts, budget profiles, test shards and runner deadlines retain the standing policy."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:7123119ed5b8242ba8d46afb321873de10c7df5ef09860f03620f50c03faa184"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d27464edcb29302c9951f074797805180c35d6c9e261decaebb23040e821537b"
 }

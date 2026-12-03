@@ -180,6 +180,12 @@ FAVOURED_OF_KHORNE_REPORT_PATH = (
     "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json"
 )
 
+FAVOURED_AVALANCHE_BASE = "cc16182840ba6a8e5a45e435d07a41d1c46e45a3"
+FAVOURED_AVALANCHE_SPEC_PATH = "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json"
+FAVOURED_AVALANCHE_REPORT_PATH = (
+    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json"
+)
+
 SKULLS_BASE = "2c80edf5d14e8fb9e117d99c45da605bdc18931d"
 SKULLS_SPEC_PATH = "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json"
 SKULLS_REPORT_PATH = (
@@ -203,6 +209,64 @@ HACK_AND_SLASH_REPORT_PATH = (
 )
 
 _SCOPES = (
+    ReviewedScope(
+        FAVOURED_AVALANCHE_BASE,
+        FAVOURED_AVALANCHE_SPEC_PATH,
+        "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
+        "3200b1b06b60f3550034e5553d46eed3d965d85990dbb62600409c08518bfc83",
+        FAVOURED_AVALANCHE_REPORT_PATH,
+        frozenset(
+            {
+                "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json",
+                "src/warhammer40k_core/engine/structured_wargear_allocation.py",
+            }
+        ),
+        frozenset(
+            {
+                "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json",
+                "src/warhammer40k_core/engine/attack_sequence_model.py",
+                "src/warhammer40k_core/engine/core_ability_materialization.py",
+                "src/warhammer40k_core/engine/deadly_demise.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/skulls_for_the_skull_throne.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/rule.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py",
+                "src/warhammer40k_core/engine/structured_wargear_allocation.py",
+                "src/warhammer40k_core/engine/structured_wargear_validation.py",
+                "src/warhammer40k_core/engine/unit_factory.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+                "src/warhammer40k_core/rules/wahapedia_bridge_defaults.py",
+                "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED
+        | {
+            "contracts/examples/decisions/family-coverage.json",
+            "contracts/examples/decisions/interaction-conformance.json",
+        },
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json",
+                "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/destruction_occurrence_fixture_helpers.py",
+                "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         SKULLS_BASE,
         SKULLS_SPEC_PATH,
