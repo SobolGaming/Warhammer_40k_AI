@@ -47,6 +47,14 @@ melee weapons that lack Extra Attacks. Helm of Brazen Ire costs 30 points and
 subtracts 1 from the Damage characteristic of attacks allocated to the bearer.
 [40k.app v995 detachment wording](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband)
 
+Favoured of Khorne costs 20 points. A bearer on the battlefield can reroll up to
+two dice from the native battle-round-start Blessings roll. When Angron's Blood
+God's Favour also applies, the owner chooses which optional effect resolves
+first. The effects share one roll, and each die can be rerolled only once. This
+applies the default Core sequencing rules. The per-roll reroll handler is
+reusable. Additional Fight-phase Blessings roll producers are open.
+[Berzerker Warband](https://www.40k.app/factions/world-eaters/detachments/berzerker-warband), [Core Concepts](https://www.40k.app/rules/01-core-concepts)
+
 Vessels of Wrath has focused development coverage for Archslaughterer (30 points)
 and Gateways to Glory (10 points). Archslaughterer offers one optional use per
 army in its own Command phase. The attached Slaughterbound fixture verifies

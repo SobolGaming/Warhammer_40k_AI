@@ -1,0 +1,60 @@
+{
+  "base": "a88e543113836a205c3daff6ebe2591cf0d1c3e2",
+  "base_manifest": {
+    "fingerprint": "ca4b12e612bfce3aa3d35bd9d6b1e3633f4aee9147d16cca75c958aeede6f439",
+    "sha256": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc"
+  },
+  "manifest": {
+    "fingerprint": "550157f203596803c04a8b6665e18d5ec181cbe1e9900b9b638013bfc78e88a4",
+    "sha256": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae"
+  },
+  "raw_sources": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
+      "after": "8ed5d1022c656789ef2069410bcfc6537f7f9d9147827b60f939e0ce839caf35",
+      "before": "f10f2a01c773d0e786fefe7b9152214ae6f7a4f08a3a6d4d222d06becfa25026"
+    }
+  },
+  "schema": "finite-favoured-of-khorne-v1",
+  "source_tools": {
+    "tools/generate_berzerkers_development_catalog.py": {
+      "after": "b35837050787dbdb588397e3a448366c97496a739eea9ad7192edd08edaba4b6",
+      "before": "a564a839f086f6fb62ee6db05be20c354e1e21b46530b9ff570e307ef49636fa"
+    }
+  },
+  "sources": {
+    "warhammer40k_core/engine/battle_round_hooks.py": {
+      "byte_length": 10830,
+      "path": "warhammer40k_core/engine/battle_round_hooks.py",
+      "sha256": "352921209d966059cf1846534cc182ee4ebf991b30616976e545639a17c08b49"
+    },
+    "warhammer40k_core/engine/boundary_rule_authority.py": {
+      "byte_length": 9083,
+      "path": "warhammer40k_core/engine/boundary_rule_authority.py",
+      "sha256": "4ecc7d5b5e8c51aa1df4c3c42e259a0c092cce9cecf17b6bc01b27fe04a501e8"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
+      "byte_length": 45066,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+      "sha256": "cd6055c31b152260ce33833871656addb18170960c39b50908f49552c97bb0b8"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
+      "byte_length": 7263,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+      "sha256": "641c0c6ba997e7b180d123e35def8f5f8f4fd9e273213de0d652889493ade426"
+    },
+    "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
+      "byte_length": 5444,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py",
+      "sha256": "3fa7d6fd354b1cc94aaf90ab311e67dbc52b358683b21c4148dd2c308f063e0c"
+    },
+    "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py": null
+  },
+  "tests": {
+    "tests/factions/world_eaters/unit/test_favoured_of_khorne.py": {
+      "blob_sha1": "c4427c38034a031a12a038400100cae77b3f001a",
+      "bytes": 22779,
+      "mode": "100644",
+      "sha256": "5f3d9760b809d312489fcdd027177a7d624486e02e7e797427a6b83616f39f6f"
+    }
+  }
+}

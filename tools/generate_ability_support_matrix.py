@@ -3376,6 +3376,12 @@ def _world_eaters_detachment_options(
     enhancement_rows: tuple[Phase17ECoverageRow, ...],
     stratagem_rows: tuple[Phase17ECoverageRow, ...],
 ) -> tuple[list[str], list[str]]:
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters import (
+        army_rule as world_eaters_army_rule,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters import (
+        blessings_reroll,
+    )
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband import (  # noqa: E501
         enhancements as warband_enhancements,
     )
@@ -3399,6 +3405,9 @@ def _world_eaters_detachment_options(
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_faction_pack_2026_09 as september,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_favoured_of_khorne_v995 as favoured_source,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_vessels_enhancements_2026_09 as enhancement_source,
@@ -3486,6 +3495,12 @@ def _world_eaters_detachment_options(
         for modifier in warband_runtime.enhancement_allocated_damage_modifiers
     ):
         supported_warband_enhancements.add(helm.name)
+    favoured = favoured_source.favoured_of_khorne_definition()
+    world_eaters_rules = world_eaters_army_rule.runtime_contribution()
+    favoured_round_start = any(
+        binding.continuation_candidate_handler is blessings_reroll.sequencing_candidates
+        for binding in world_eaters_rules.battle_round_start_hook_bindings
+    )
     if options.keys() != detachment_names.keys():
         raise ValueError("October World Eaters points do not match the detachment inventory.")
 
@@ -3527,6 +3542,12 @@ def _world_eaters_detachment_options(
                 and option.name in supported_warband_enhancements
             ):
                 status = "Supported"
+            if (
+                detachment_id == september.BERZERKER_WARBAND_ID
+                and option.name == favoured.name
+                and favoured_round_start
+            ):
+                status = "Partial"
             enhancements.append((detachment, option.name, status))
         stratagem_evidence = execution_evidence(stratagem_rows, detachment_id)
         inventory = september_stratagems.get(detachment_id)

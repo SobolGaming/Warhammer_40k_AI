@@ -12,6 +12,7 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validate_hook_bindings
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, GameLifecycleStage
 from warhammer40k_core.engine.sequencing import SequencingConflictContext
+from warhammer40k_core.engine.timing_batch_runtime import timing_batches_for_context
 from warhammer40k_core.engine.timing_rule_candidates import (
     TimingRuleCandidate,
     resolve_timing_rule_candidates,
@@ -101,6 +102,14 @@ class BattleRoundStartHookBinding:
         Callable[[BattleRoundStartRequestContext], tuple[TimingRuleCandidate, ...]] | None
     ) = None
 
+    continuation_candidate_handler: (
+        Callable[
+            [BattleRoundStartRequestContext, SequencingConflictContext],
+            tuple[TimingRuleCandidate, ...],
+        ]
+        | None
+    ) = None
+
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
         object.__setattr__(self, "source_id", _validate_identifier("source_id", self.source_id))
@@ -183,6 +192,55 @@ class BattleRoundStartHookRegistry:
                 raise GameLifecycleError("Battle-round discovery requires typed candidates.")
             candidates.extend(discovered)
         return tuple(candidates)
+
+    def sequencing_candidates_for(
+        self,
+        context: BattleRoundStartRequestContext,
+        timing: SequencingConflictContext,
+    ) -> tuple[TimingRuleCandidate, ...]:
+        parent = _battle_round_sequencing_context(context)
+        if timing == parent:
+            return self.candidates_for(context)
+        parent_batches = timing_batches_for_context(context.decisions, parent)
+        if not parent_batches:
+            raise GameLifecycleError("Round-start continuation lacks its parent timing batch.")
+        batch = parent_batches[-1]
+        participant = next(
+            (
+                item
+                for item in batch.participants
+                if item.participant_id == batch.selected_participant_id
+            ),
+            None,
+        )
+        source_id = timing.timing_window.descriptor.source_rule_id
+        if participant is None or participant.source_rule_id != source_id:
+            raise GameLifecycleError("Round-start continuation lacks its selected parent rule.")
+        handlers = tuple(
+            item.continuation_candidate_handler
+            for item in self.bindings
+            if item.source_id == source_id and item.continuation_candidate_handler is not None
+        )
+        if len(handlers) != 1:
+            raise GameLifecycleError(
+                "Round-start continuation requires unique candidate authority."
+            )
+        (handler,) = handlers
+        before = (context.state.to_payload(), context.decisions.to_payload())
+        candidates = handler(context, timing)
+        if before != (context.state.to_payload(), context.decisions.to_payload()):
+            raise GameLifecycleError("Round-start continuation discovery mutated engine state.")
+        if type(candidates) is not tuple or any(
+            type(candidate) is not TimingRuleCandidate for candidate in candidates
+        ):
+            raise GameLifecycleError(
+                "Round-start continuation discovery requires typed candidates."
+            )
+        if any(
+            candidate.participant.player_id != participant.player_id for candidate in candidates
+        ):
+            raise GameLifecycleError("Round-start continuation candidate owner drifted.")
+        return candidates
 
     def apply_result(
         self,

@@ -1,536 +1,650 @@
 {
-  "base": "5a6156f9113ebfea86a605a7470828de5dbb65ce",
+  "base": "a88e543113836a205c3daff6ebe2591cf0d1c3e2",
   "changes": {
     "ci/test_shards/durations.json": {
-      "after_sha256": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6",
-      "before_sha256": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527",
+      "after_sha256": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e",
+      "before_sha256": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6",
       "owners": {
         "@document": {
-          "after": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6",
-          "before": "c3ccf6c5d7ce8889f682426c0e4cd93e04277a35801de5031fb645c2bbb96527"
+          "after": "4a64db928da33f39ba495ff0379079ef608c2339e6a34a3ad6405215dae0850e",
+          "before": "385fe7f170708e0930e2e7322f91546814f38864d04796ab51d86e5acf6c99c6"
         }
       }
     },
     "ci/test_shards/shard-1.txt": {
-      "after_sha256": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3",
-      "before_sha256": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c",
+      "after_sha256": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19",
+      "before_sha256": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3",
       "owners": {
         "@document": {
-          "after": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3",
-          "before": "59c2b49e041f80092066fbfbc2482f71cc7da58a0d96e0b11783f074a84a162c"
+          "after": "d5212ef78f620915d786afafde715d5cc223dcafffd9dbfa32ac2b3fd3ff0c19",
+          "before": "a2285f16cd0bcef533ab47d4494db994fbed0e796605417ac7d62e10519d81f3"
         }
       }
     },
     "ci/test_shards/shard-10.txt": {
-      "after_sha256": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d",
-      "before_sha256": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a",
+      "after_sha256": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc",
+      "before_sha256": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d",
       "owners": {
         "@document": {
-          "after": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d",
-          "before": "6a38d97d65956acc0402d8c0e384fbc9a635633bd17e4929edd46e3c05b7a14a"
+          "after": "f46dd4745a2d7ef2f36e06be5c5750088b1bac4bbc5421e0fd0d578136d3bdbc",
+          "before": "507f31ae81206d9e3e4f27a34452ee427d113d337f544a87f86e93c7fbb9e26d"
         }
       }
     },
     "ci/test_shards/shard-11.txt": {
-      "after_sha256": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a",
-      "before_sha256": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5",
+      "after_sha256": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d",
+      "before_sha256": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a",
       "owners": {
         "@document": {
-          "after": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a",
-          "before": "9e295c9a8c77a2e8d8938e8dcf06834a73a787aa036fc05a46e851b8710725a5"
+          "after": "6b59c6834bee82c676b99a38e1a29e44e6fe957231dbfdb1e972732a7f2a492d",
+          "before": "c75aaf35f2b29966d0af8d3f48787c33dad5531c161417ba1a0e314468b6a73a"
         }
       }
     },
     "ci/test_shards/shard-12.txt": {
-      "after_sha256": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490",
-      "before_sha256": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843",
+      "after_sha256": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008",
+      "before_sha256": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490",
       "owners": {
         "@document": {
-          "after": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490",
-          "before": "533caff05d67841db3c9daff24a3463d9f4a1319ea33b00aead37463e9dda843"
+          "after": "6c039a3558c1c7dc79b552bb3f1968440497565a869a82730984e65eddca3008",
+          "before": "db3f3ce05f8cc0d6c5999218fa959141a494cab325b2fdfef0692494b5a36490"
         }
       }
     },
     "ci/test_shards/shard-2.txt": {
-      "after_sha256": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c",
-      "before_sha256": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4",
+      "after_sha256": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501",
+      "before_sha256": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c",
       "owners": {
         "@document": {
-          "after": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c",
-          "before": "7e526ba1970647684bd05cbded4ab2d6002dababd61df8d59cbf5c6fd847eaa4"
+          "after": "2c0f6c10c9b744423eb255062befeb9258057047d0b2c6317614b773515ca501",
+          "before": "42103ea37609bdf30836d08250246e6f47c7904b8e33438dc00778ffa407f72c"
         }
       }
     },
     "ci/test_shards/shard-3.txt": {
-      "after_sha256": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469",
-      "before_sha256": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d",
+      "after_sha256": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2",
+      "before_sha256": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469",
       "owners": {
         "@document": {
-          "after": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469",
-          "before": "8a0a31c1d323d3d6bca1f4ef59a746acf110a9fe820c7d2b2455e8e1b1f74b7d"
+          "after": "56792a76134e5af51d38b1d19485fc76c4c3aaa219cf68465877e1c902f5e3b2",
+          "before": "a567d7a7664bd7c3d844555c3c684b82e5670fd39895e0bf8fc50d0aa8460469"
         }
       }
     },
     "ci/test_shards/shard-4.txt": {
-      "after_sha256": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36",
-      "before_sha256": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73",
+      "after_sha256": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3",
+      "before_sha256": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36",
       "owners": {
         "@document": {
-          "after": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36",
-          "before": "8d143081da57ef728a070c732f426837581e52cccfd9a83e0bc1d6276012be73"
+          "after": "1ffe6388fd0078ad315646a596e5953fcbb3f07b5a198bcb13c121222e42e3d3",
+          "before": "5c53c85eda000d0b74d587d0ae76d534db2ba060dde2033a545dcb603cb47a36"
         }
       }
     },
     "ci/test_shards/shard-5.txt": {
-      "after_sha256": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4",
-      "before_sha256": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a",
+      "after_sha256": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c",
+      "before_sha256": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4",
       "owners": {
         "@document": {
-          "after": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4",
-          "before": "8208b241c01a3ae7bb9c2d4d2a837423d8abf172aeec320bac82695d83a7fd6a"
+          "after": "6b26ab1d4ed098b99137b41b4f89f2d60f41e9761645d766d8e377555a502f8c",
+          "before": "a8a83c47a35ba35fa9b80f581824f894d6562c3a32749def80148776afddefb4"
         }
       }
     },
     "ci/test_shards/shard-6.txt": {
-      "after_sha256": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7",
-      "before_sha256": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971",
+      "after_sha256": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba",
+      "before_sha256": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7",
       "owners": {
         "@document": {
-          "after": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7",
-          "before": "ebe20c0f63e0db526ea9dbf6aa2345e7f6da7afdfc9574f0896dac01dc5bd971"
+          "after": "987e817a6f532a0aca7e46dff2436c77ccb66c29ebf805606f9e0ee456102aba",
+          "before": "cdc416cfe95ca2be0b50f3b4336582ade55cdf71e05e25ef77201d8cb148bdf7"
         }
       }
     },
     "ci/test_shards/shard-7.txt": {
-      "after_sha256": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294",
-      "before_sha256": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c",
+      "after_sha256": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90",
+      "before_sha256": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294",
       "owners": {
         "@document": {
-          "after": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294",
-          "before": "c1e2273ef2ab7a241145758889cee9e14a6be95df2bb53a60297e9834e02072c"
+          "after": "1a223c51b43c8b15638f19d718e396f6f4f5c729da36d2ba3513041a70e20a90",
+          "before": "c06eee4c8d5a6696e8ba1bf9c3aa458048754a23ef214fae536bfa451e311294"
         }
       }
     },
     "ci/test_shards/shard-8.txt": {
-      "after_sha256": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae",
-      "before_sha256": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720",
+      "after_sha256": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9",
+      "before_sha256": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae",
       "owners": {
         "@document": {
-          "after": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae",
-          "before": "55dcac9e0bcf76a5f3ef66e72a3e5a8666bcebdb6ae1889156383bc5a9732720"
+          "after": "bc2c44dd637c3ebd97eedf86f00003a3b7b8af40b6b2a8bbe08acc3e6cd877a9",
+          "before": "2f9d83b0da1f9151d96b1dbaebceaaa0b95c2febd3e7083fdafdfc03666bb8ae"
         }
       }
     },
     "ci/test_shards/shard-9.txt": {
-      "after_sha256": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474",
-      "before_sha256": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854",
+      "after_sha256": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d",
+      "before_sha256": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474",
       "owners": {
         "@document": {
-          "after": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474",
-          "before": "ea14af64356c03fa721987d90d9583abb27a7aa54e215a219e3be3280b4bd854"
+          "after": "29873aed548c9f26b69693c8138495f9f2839606a7acb421706970016545705d",
+          "before": "55445b8c8fe761467c40bb83bb1f10d8c30fd9ef1b030c97750afc0c84677474"
         }
       }
     },
     "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806",
-      "before_sha256": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed",
+      "after_sha256": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2",
+      "before_sha256": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806",
       "owners": {
         "@document": {
-          "after": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806",
-          "before": "74e7eec67def3ffef332031d0d242ee4a74cd37a69095f3d5808c1bb837e3aed"
+          "after": "11b49a1d529ed37bf8c7eecdbb8140d7c754a4cbfec04786511cf84c248009a2",
+          "before": "84812dd20b1f312da14b9d66c9fdfbd67383cc93bd3a04dc35113b3e0edb2806"
         }
       }
     },
     "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754",
-      "before_sha256": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81",
+      "after_sha256": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee",
+      "before_sha256": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754",
       "owners": {
         "@document": {
-          "after": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754",
-          "before": "2e7a7df80a54dfcd2ad6c81c3b1fde4516bc7f5c0a02d4c2bd238bbf282a6e81"
+          "after": "7c8b8e41e3c7fa11a45f6f759440ccbb456d87e5a4df39df3f902660372829ee",
+          "before": "f4de96c45c7d73db44e96e8cb1b07ae86ef7dbf2767fc16f79d819a906211754"
         }
       }
     },
     "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d",
-      "before_sha256": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9",
+      "after_sha256": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743",
+      "before_sha256": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d",
       "owners": {
         "@document": {
-          "after": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d",
-          "before": "844d376919fc8217dcea0afb5715e2dccddbe365c7a87e7be6c90eae674403b9"
+          "after": "d842f76b1dc452f02af3b3c6f072b24485741be39ea52ba6e5cb9d2cbc14c743",
+          "before": "42bf39db5c67efaa1d98f559c7d9dd6256ba88cb0cc122d5796d158bf1ccd49d"
         }
       }
     },
     "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a",
-      "before_sha256": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17",
+      "after_sha256": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5",
+      "before_sha256": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a",
       "owners": {
         "@document": {
-          "after": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a",
-          "before": "fc4fb09f0ac90266a04a1c7b7e6afad049e242102e05210ce57a9175194c2f17"
+          "after": "aa04a11f958bc0baf75f334853b76d329c905e3a47a7a5aae3175fbff24d5eb5",
+          "before": "2c853516f611385f516dcafc17649ee549f955e7e20764e5361608dc1d59c72a"
         }
       }
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c",
-      "before_sha256": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc",
+      "after_sha256": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49",
+      "before_sha256": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c",
       "owners": {
         "@document": {
-          "after": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c",
-          "before": "5484b59de35450b1d5997d44e6d57a5f74cc0871f86d09ecad4693d58af2dcfc"
+          "after": "167ccf214a132492acd83f2b8a5ebd0d88ba6a67e301abcd853cb1ea3b8e5e49",
+          "before": "186740dc43348c122f7dd2b44a330d77c49c933bceea400146910917b1db8f3c"
         }
       }
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da",
-      "before_sha256": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77",
+      "after_sha256": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3",
+      "before_sha256": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da",
       "owners": {
         "@document": {
-          "after": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da",
-          "before": "f8e38d2d9050da16c6118b50740c0910eb47edf46aeb9a9e4a28bdbc972e2d77"
+          "after": "55c2a79c29a32c895df4b7ffca71db94011fbb4d09b16806f6a84f3b57562eb3",
+          "before": "b0e820a237f56907faed04baf59746cb8e99d2e2ba1edaf91a959cb6e94f52da"
         }
       }
     },
     "contracts/examples/support-profile.json": {
-      "after_sha256": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a",
-      "before_sha256": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63",
+      "after_sha256": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75",
+      "before_sha256": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a",
       "owners": {
         "@document": {
-          "after": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a",
-          "before": "5821a31c634c972332ed97324aa43476863570e0a99029c0dcb701db04474d63"
+          "after": "1555f13a1305cccaad91087ad78b0fc8c02a9ac1cd4a4d4e0aaf3980641c8a75",
+          "before": "e329cc6f1863c3888d995e140a8b5361e55d37dd99c88b1a75932923aac29b2a"
         }
       }
     },
     "contracts/manifest.json": {
-      "after_sha256": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926",
-      "before_sha256": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f",
+      "after_sha256": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c",
+      "before_sha256": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926",
       "owners": {
         "@document": {
-          "after": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926",
-          "before": "33aa393c5547edf15de438e70e2f3a1504fc1a5fc6d002c67a07d7d1928cc78f"
+          "after": "0718dc08034dcdeb7034d459290dc9275d7809da4cb4442e1db2e42a7f642e8c",
+          "before": "2a0b89e9835787d4ffba76d166d7c81b6032619cadacfe7f1a29e80aa30aa926"
         }
       }
     },
-    "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json": {
-      "after_sha256": "8dc907031f5d2d7f86c9adb9fb59cdf2d7dd593e206f94b28f03e25e2f9aa36f",
+    "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json": {
+      "after_sha256": "77a94dfac79093c262433c6e2a6ace869c6c4bc5a35a9464d6f56950ade7d66d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8dc907031f5d2d7f86c9adb9fb59cdf2d7dd593e206f94b28f03e25e2f9aa36f",
+          "after": "77a94dfac79093c262433c6e2a6ace869c6c4bc5a35a9464d6f56950ade7d66d",
           "before": null
+        }
+      }
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "after_sha256": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
+      "before_sha256": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d",
+      "owners": {
+        "@document": {
+          "after": "3b5bb974598224893a88a9d50b69740c305cc11dcafaa9875343e5ea7ceae1ed",
+          "before": "59298003af670d52c0952ebea6d8a4649415de10175079fad26405f28cfee23d"
         }
       }
     },
     "docs/factions/report_sources/world-eaters.md": {
-      "after_sha256": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728",
-      "before_sha256": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a",
+      "after_sha256": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98",
+      "before_sha256": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728",
       "owners": {
         "@document": {
-          "after": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728",
-          "before": "b4c058422f18f754aaa16aa84ba4ec3a7444578fc69590d1f4c71608bbdb6a0a"
+          "after": "bba34f3b30935edd80b8baa1a84d4ce62836c75d81b55a888be6869c3fc64e98",
+          "before": "92d5f3f492b07f1c8bf0fa74aa303afa4e727c43960993cba3d26e62d630d728"
         }
       }
     },
     "docs/factions/world-eaters.md": {
-      "after_sha256": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a",
-      "before_sha256": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772",
+      "after_sha256": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d",
+      "before_sha256": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a",
       "owners": {
         "@document": {
-          "after": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a",
-          "before": "ca8d1354879ba13fe44909483b35cde215611cd9c4cae821eed611b22fe3a772"
+          "after": "431b41dba3fb29b7d9f550dad9aa2ebda01fc22ef4a98188a56299717cfc341d",
+          "before": "b132be3b00ef28ddb101d1a3b1107ed027d09bbcb35b700414d28106fcff192a"
         }
       }
     },
-    "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json": {
-      "after_sha256": "3ce21009b4496468478c5a53ab48e421068d4f6d83b3e34f103525a486ec82aa",
+    "docs/performance/current/favoured-of-khorne-dice-sustained.json": {
+      "after_sha256": "10ff1d279d22c8c329c289725e9cd7b4a79b49d626f5b4ad148b3a85683a1141",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3ce21009b4496468478c5a53ab48e421068d4f6d83b3e34f103525a486ec82aa",
+          "after": "10ff1d279d22c8c329c289725e9cd7b4a79b49d626f5b4ad148b3a85683a1141",
           "before": null
         }
       }
     },
-    "docs/performance/current/helm-of-brazen-ire-fight.json": {
-      "after_sha256": "f6c5eb5416822e369d3f90a059c36a0103b737e465a5eb7dc8b1135807539abd",
+    "docs/performance/current/favoured-of-khorne-dice.json": {
+      "after_sha256": "0124c98b09a8c90f6e9302c6e092ce627ad98bc9a13e9db2ddbaeb2457a6899c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f6c5eb5416822e369d3f90a059c36a0103b737e465a5eb7dc8b1135807539abd",
+          "after": "0124c98b09a8c90f6e9302c6e092ce627ad98bc9a13e9db2ddbaeb2457a6899c",
           "before": null
         }
       }
     },
-    "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json": {
-      "after_sha256": "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
+    "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json": {
+      "after_sha256": "93ed74259d1a64ea1b39a6e3af0f303533975d056e86957ccd7c56f6c78f7c40",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7190d17869d39fc93a100f2be3c6d807cd6953e13e57c0e0215c1940586d63b9",
+          "after": "93ed74259d1a64ea1b39a6e3af0f303533975d056e86957ccd7c56f6c78f7c40",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-of-khorne-fight.json": {
+      "after_sha256": "cec4c1f79c3d4cb36cc1c9895b25daeeb8745f20aa84ea0bbd0a443dfdd7d3ba",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "cec4c1f79c3d4cb36cc1c9895b25daeeb8745f20aa84ea0bbd0a443dfdd7d3ba",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-of-khorne-movement.json": {
+      "after_sha256": "9b92308ea9e61d2f328bf26aad9291766e7bb255ad1e6c7c8974cf08c1901e85",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9b92308ea9e61d2f328bf26aad9291766e7bb255ad1e6c7c8974cf08c1901e85",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-of-khorne-shock-reconstruction.json": {
+      "after_sha256": "d957cc89dce48ed86c7bf633ca4790dcf2aadf60ce0b7891630f3172ef68da38",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "d957cc89dce48ed86c7bf633ca4790dcf2aadf60ce0b7891630f3172ef68da38",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json": {
+      "after_sha256": "6fd7bb8071a75b59b8bd4e70b4a1be02ee09b71f3b250b5c74ace6d01775cfe0",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "6fd7bb8071a75b59b8bd4e70b4a1be02ee09b71f3b250b5c74ace6d01775cfe0",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074",
-      "before_sha256": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8",
+      "after_sha256": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759",
+      "before_sha256": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074",
       "owners": {
         "@document": {
-          "after": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074",
-          "before": "738f9ac114764811762274036de7d41f2d838ead9f109f60c43432b0e6273fd8"
+          "after": "c88267849f9e1c47aab7eef660df7df62e5065b7c40c395a521970590fc55759",
+          "before": "fdbc7e75990c33875e5b4f94874791fce19af2e8eb8f7fcf9aade344399e5074"
         }
       }
     },
     "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "bf7a0bbc0eb13dae38937479df34c3f7d16d4f8887ceddab484d53ba68ad9584",
-      "before_sha256": "21ef23344780ec231950187119afebd1f3a6b748556478473fbcc5cea7c0a90f",
+      "after_sha256": "f52f3d93ed791c6a03743bb23ecd68a9d3c3dbd3a44d6933478957fa71eba4f8",
+      "before_sha256": "bf7a0bbc0eb13dae38937479df34c3f7d16d4f8887ceddab484d53ba68ad9584",
       "owners": {
         "_check_retained_source_preimage": {
-          "after": "0e8eda13acac79b06417d134e51d7b3eb0c871e247ebf6558007544e9dfda6a7",
-          "before": "b2f27e10f442965ac39d05ad209ef13d7278faf9a16933a730d6d1e8cd75e9da"
+          "after": "be0ce77bcc0285ca4defa1e8fed0a18d39f22e5d0f2f1443172d4452131d1254",
+          "before": "0e8eda13acac79b06417d134e51d7b3eb0c871e247ebf6558007544e9dfda6a7"
         }
       }
     },
     "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "19c7e0584d12ed037cc7240213fd16f9dd6cb8e31b6789cd945b2522732e670d",
-      "before_sha256": "7817002ff1cf94180dd662db8a510d8b8afb021734fe4a9f9a7c1659bd3cc332",
+      "after_sha256": "d59437f00c2d71f870cfa63ee9b56a5dd3db94cb26710f11ca1ba0b5ee285d81",
+      "before_sha256": "19c7e0584d12ed037cc7240213fd16f9dd6cb8e31b6789cd945b2522732e670d",
       "owners": {
-        "@module": {
-          "after": "7a12495226aa173a60ce66a8b100f8bb065d14093e34271dd2654db20fd89216",
-          "before": "b3714f073b46a4f055db0cc58bfb70264331a7e37876aa317d8c0f40292790c3"
-        },
         "fortification_test_addition": {
-          "after": "adaa93eddc848ec7cfaff04eba9888a3270d9a68d7f4643fc2ab1034102cbc6b",
-          "before": "86bf2b189a617c4f4dc6606c2af4a12fe9972c895f0a76538f1decb48cd4e747"
+          "after": "86c9651ff3f35f50063e1b99dfb8a065d7f67e9eab4a5f695c3ef1967b1918b6",
+          "before": "adaa93eddc848ec7cfaff04eba9888a3270d9a68d7f4643fc2ab1034102cbc6b"
         }
       }
     },
     "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "7d4c78619e1b9596e25c9e59d3a85489a76d798ffe67ab52a9e383c56bb28899",
-      "before_sha256": "65c39d584ecd45790bdf47a12936d90c76260bbe380b0e01388d8834b2125c81",
+      "after_sha256": "5081dcd20f8d0d90c811e3be964d6d6bb96223f30181576cd3cdd00696d4224b",
+      "before_sha256": "7d4c78619e1b9596e25c9e59d3a85489a76d798ffe67ab52a9e383c56bb28899",
       "owners": {
         "@module": {
-          "after": "6c7c8ae1b5ff3724ac63f84eb109930aefbdcd1696dc3f010a1f65ef64e6ec7b",
-          "before": "b5f0b72d546540ee6624dde5dad937433cf86452744577783977d83675e5d639"
+          "after": "5011663239a522b4df3a9ddc412e492472f589b92a12551512e34b35cb8d94c1",
+          "before": "6c7c8ae1b5ff3724ac63f84eb109930aefbdcd1696dc3f010a1f65ef64e6ec7b"
+        },
+        "_Receipt": {
+          "after": "834a17c2900f1a1071a4f2eb5805db9c6b90df4c52ab2cb2dc3734ee0505b165",
+          "before": "e8ce40f35cc0fe0866dfbdb842a87fdaab49fd3bcd1d471bdad1013c997af93a"
         },
         "_load_admission": {
-          "after": "644c84720ce652257b42f2c0ccf51e158403e80628f65e5b0b1cca651420a54f",
-          "before": "cb70e55ae31006f80812af7928456073db623ce584f80a0fa0083b609ed886cd"
+          "after": "497335d0f407d6449de913a447ca25fbcf4b52c8add6fdeebd79abdf2e75491d",
+          "before": "644c84720ce652257b42f2c0ccf51e158403e80628f65e5b0b1cca651420a54f"
         },
-        "_validate_blood_offering_admission": {
-          "after": "a7dea1ca9b0ac849cc2932c0eed2271096f914336eb88e5d6d49327e9ba845eb",
-          "before": "917d18b69bb1ae015bd8749529b374cc619344db23bdc2b63414fe3ea41b8fe1"
-        },
-        "_validate_helm_of_brazen_ire_admission": {
-          "after": "28f6d042a7f4c76080297bf5e67af78c23dfebfd50b00b0fec67ad11f6c603fb",
+        "_validate_favoured_of_khorne_admission": {
+          "after": "aada5ee1616d77b88620df4250ccb030e1e9c8a9014e06eda9508c1a30274f10",
           "before": null
         },
-        "helm_of_brazen_ire_admission": {
-          "after": "ba0c7060248b4456779e34771bef8ed314e46b4b66798e6b7fccfe7d442d1494",
+        "_validate_helm_of_brazen_ire_admission": {
+          "after": "6e6470a87765ec7699dac2d5068975722721c165d9463e2297766078ba0a348b",
+          "before": "28f6d042a7f4c76080297bf5e67af78c23dfebfd50b00b0fec67ad11f6c603fb"
+        },
+        "favoured_of_khorne_admission": {
+          "after": "7b596ca685173d00b24eb44ff4e8fe3d4249f9a519842552ab506a2e1a0a2b68",
           "before": null
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc",
-      "before_sha256": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee",
+      "after_sha256": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae",
+      "before_sha256": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc",
       "owners": {
         "@document": {
-          "after": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc",
-          "before": "3e86f5d66128ef64bcb56c7dec3bd0219e76739d8a5e63b6b16111978622f2ee"
+          "after": "f60b3880a981df4a4039ce28389bc8da5e339b9dd22ddfc30801fdd432a393ae",
+          "before": "45fbcf90b57822d3945e6ef6da45cd79f5fd0aa04e07782faa2616b709ffd6bc"
         }
       }
     },
-    "src/warhammer40k_core/engine/allocated_attack_damage_modifiers.py": {
-      "after_sha256": "ff1bb1b9b4a6a40bf75ea9a8d2b9d2fe9c3bea044cebab06f2c779daef11ee98",
-      "before_sha256": "fa41a4d8aa3c845cd7a42206c7f437ed2b774218ccae08b4799047b406bef5ad",
+    "src/warhammer40k_core/engine/battle_round_hooks.py": {
+      "after_sha256": "093c4184eb0b0971f422e88942cd32547583e260d7287cb63336b14c83e4b2b7",
+      "before_sha256": "352921209d966059cf1846534cc182ee4ebf991b30616976e545639a17c08b49",
       "owners": {
         "@module": {
-          "after": "bd729cd363457a2da3eaf550d91c0f255f67d66faa678e48effc48a53dbdec7b",
-          "before": "62c2861880bea839ee494add78eb0ec603c4d3ab4eac0d0330b8bf0eabb7511a"
+          "after": "17311ad73ae15f8d1a5c963d93e11c2209719434638eca2d7ef1a2c483e3553f",
+          "before": "04d862809e866c08e798ca5e815bb6a4a73e2f3a2446b04e8732bd202587952b"
         },
-        "EnhancementAllocatedDamageModifier": {
-          "after": "11724ff81e4eff4bf9dc431bcaa483b42008c95477e405979f14e22e271e933c",
-          "before": null
+        "BattleRoundStartHookBinding": {
+          "after": "43d6966e0dd7678c911020d47148e1e216f02bea6f63402f0c06dd1c9ea56682",
+          "before": "9c343a28c037053e6b1667c3b30a13e7841f106feee0c77cffba1ff20abb91b7"
         },
-        "EnhancementAllocatedDamageModifier.__post_init__": {
-          "after": "012367815283e631afdfa20616a2bdcd98205daf468285d798e89c3ec1dcdfe5",
-          "before": null
-        },
-        "EnhancementAllocatedDamageModifier.bindings_for_activation": {
-          "after": "adba75c25c87757f03aa4c292712d06e886644af6a5a1e5f070bfaa7f72d7ce4",
+        "BattleRoundStartHookRegistry.sequencing_candidates_for": {
+          "after": "5fc75da218b46489c54978613a6cc3eb7ec04613cb1a8bcb3516a14296796b70",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
-      "after_sha256": "1c570b5d282f006c0e58dbf074ac72bcccdc7d706d050cb1ac6680fe782f2946",
-      "before_sha256": "fa7af97594cc346f22094dfdef62134f96fe825df5419b816f8b6bebd90403c3",
+    "src/warhammer40k_core/engine/boundary_rule_authority.py": {
+      "after_sha256": "60037b61d8cb39c43b66050896fb6930f8f7122686af50c74ebd35fe5e848a83",
+      "before_sha256": "4ecc7d5b5e8c51aa1df4c3c42e259a0c092cce9cecf17b6bc01b27fe04a501e8",
       "owners": {
         "@module": {
-          "after": "1611e8740ad257360fde5d48416567098da07d23e1095994a7dddd02ef6d7adb",
-          "before": "c524d69870a985d510443c6e6667e896a8a5c878e588ff5cbb9bd40565665cf5"
+          "after": "a918cb13602a7da71cc29b171c3a2cca0c3640791f3dc5bd38233887f7e2e97b",
+          "before": "eb77779e63bc041e9d0d0b2d6f390282c1927e67208ddf1b42d50690ce274b98"
         },
-        "RuntimeContentBundle.from_contributions": {
-          "after": "31b04db164b3ebd13913026e1b00b177e6f3870f29dab976646b602197ca02fa",
-          "before": "800747be0bd0216f1b4c32b151c698ecfb6de7aaf8a240056e63811d7b828cdf"
-        },
-        "RuntimeContentContribution": {
-          "after": "2d436ae465219bf29f50946de8f2959785d0dae72d75295c81062d4a515310f3",
-          "before": "ea97c7f4967041894b839bfc1b2d8d33124a2611e161db876ce9bdc729617c36"
-        },
-        "RuntimeContentContribution.__init__": {
-          "after": "2bb9ff309587b2b06a50bdb68addc7bc1e8acff0a3a386491439f3d8bc82bf65",
-          "before": "3e4c17fa070fde97bcb3f88dfb7752be2de44ec48edc2faa1afdc4103cded8fd"
+        "validate_boundary_order_candidates": {
+          "after": "94faa86964dc04ec4f5bb6a6bfcd0f3809fcc84bd88f7413692dc8aae333a190",
+          "before": "5cd8e99dc8a6682f40b85bf0e4e22370493c389070e63a1bf65d69bc9c608522"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/contribution_combination.py": {
-      "after_sha256": "230b9957be5a627c6c3d6e3943aa255a33d5cc0438d9bfba77b2ee2b440542bf",
-      "before_sha256": "99674c7d559d911545ab21bdb82bf726fb51cec9f719cb3a06481a5571a29adb",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
+      "after_sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9",
+      "before_sha256": "cd6055c31b152260ce33833871656addb18170960c39b50908f49552c97bb0b8",
       "owners": {
-        "combine_runtime_content_contributions": {
-          "after": "418ba4734957b676db34a07dc3d23d890c41311f463ece18c0153dbe9dcb9545",
-          "before": "f98e0cae2a0fe0064cbb0a14d8cdafd5676be2020d2e5dbceaaf87f434ec7cc0"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
-      "after_sha256": "9c91e779b6c33d1557c6bb8c54a909c73c88abcc2d15a6ab04604669bc928a0f",
-      "before_sha256": "a782cb8ba4e597c3acfbed7f5593579b0fda0444a5ca22299d2d6f151ae9462d",
-      "owners": {
-        "@module": {
-          "after": "ae9af38ca36df2ca0f2d1cef6090a96ce45e8a88a1f7cfddf75f741d923d83ec",
-          "before": "54c7dfa24201b7a6cdbb707258f932f83cc1650acd648d358806bf0d88dda7c0"
-        },
         "runtime_contribution": {
-          "after": "8dea221ff20a901b70731da1ba81fd7bbb6bea5233bae907df6f719b81805990",
-          "before": "2f46eae0f7abfcf0984d3af92323b3f9ba0b00dd932f384ffa7edd5f7bdfb38c"
+          "after": "56b7d6c8d4f84e3490f176418751527783f57bb0b04fe89f2ee3a5a279b6c082",
+          "before": "4d4cad3583c9373eedae08ec15abd926d7efd7958b651d19ff46cdff0e36448c"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
-      "after_sha256": "7a8f8d1fbe38090af2bf3f7f0455e77242ff466af0ddb496ac9d545524a8c83c",
-      "before_sha256": "fba3e7213f7a76fbf8f57e187c7e1c717629127fd305edff5106d15c6f3406bc",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
+      "after_sha256": "8ed5d1022c656789ef2069410bcfc6537f7f9d9147827b60f939e0ce839caf35",
+      "before_sha256": "f10f2a01c773d0e786fefe7b9152214ae6f7a4f08a3a6d4d222d06becfa25026",
       "owners": {
         "@module": {
-          "after": "0861842535bd62d8d79f2eece40ef3f97d27e4bad014e55ff6ac8e35273dd5ab",
-          "before": "1cd26535921cf0b34390ed7d5b0a0aa02bc572eac09e6dd0303cfd5ecb3217fd"
+          "after": "55d88a6f27d577788390dab162727343f7e248245547c49571ea7f98fb22996a",
+          "before": "fc18835e1de6bb30f86310b959dba8ec1b56b3d63f417622f436118a6d0ab287"
         },
-        "_enhancement_definition": {
-          "after": "ad7443f96de4eea75512df12dc053f3b8b74ac2c84405fe6104a805491854e9b",
+        "BlessingsRerollSource": {
+          "after": "67f2119df6dc325c4b22c9a66837c660bbbd39abf35ab208438269147b82eddd",
           "before": null
         },
-        "berzerker_glaive_definition": {
-          "after": "89a9b80f8257348a5e6567a16c05babf6fe2fe00aa44f638d36c073f2ad252bd",
-          "before": "553386a8f6c7736c63a2811912975940b852e776c5c575196c27190d7092872b"
+        "_candidates": {
+          "after": "179cf244b7b89d8234811fc484073287be3d25e793506079e53839280b0ee08f",
+          "before": null
         },
-        "helm_of_brazen_ire_definition": {
-          "after": "28f446f211c045c389b84c7f2df08c1e0d002bedc9d8c664f71a4069b22f4923",
+        "_prepared_roll": {
+          "after": "da5b560a7a7fd73c8674d2a1f8b1287470c27040b5657591f3427bec636c15db",
+          "before": null
+        },
+        "_reroll_sources": {
+          "after": "a35fca4c2ecbabd37f88619a8df0f395e37fcf8d1eab3b01efa39bac3e9c2a39",
+          "before": null
+        },
+        "_selection": {
+          "after": "8c6f73b5188d916383ffa3571f71c1363692dd908082144ea59a0c11c224a5e0",
+          "before": "2428a51c90b433f4ba633c75ce6b45a6f38b4119836d579338bb71a0fd1ca4d9"
+        },
+        "_source_request": {
+          "after": "300c1383218d15ce3c01c831fe29b013f542c97e5456d9cdb2c55d93ac6de0d9",
+          "before": null
+        },
+        "_timing_context": {
+          "after": "b70890fd98ea802b83bab22e3d611a13226b9740cb802b97718493d3ea9b8104",
+          "before": null
+        },
+        "apply_result": {
+          "after": "92cff6407500219ad40e45a49752df87b9195f1e71329d8918a9e1c816068ad8",
+          "before": "a549f66aec1b6dc6cda2c0e803813335525f70bd7171167a9c4838b6e0dc1107"
+        },
+        "blessings_roll": {
+          "after": null,
+          "before": "4804c5ac360d88471453e279d17eb1bedcbfc8d7b2815429b407a8844943a8db"
+        },
+        "request": {
+          "after": "41eae686ac5237e7afde4bee1bba65c66a4bb517f0a7c0dd4c9611f0d3e663ea",
+          "before": "addd9ade955cfaab6875177ad0c272f4e0bd391e5e7b6c68b1f00077d4c36653"
+        },
+        "round_start_roll": {
+          "after": "77cc3825f4b46f2b6f3379bc7ff26137aa7be7781ec44913555a08ce7cf691d8",
+          "before": null
+        },
+        "sequencing_candidates": {
+          "after": "5cf9db66da5b22ece3ac5262b99a0bd24320d130bf03e5f764030846d8ea631d",
           "before": null
         }
       }
     },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "ecfd78356e46b838650fab779397e1d47ece77b0f0a3e9eb96b737d51d36e605",
-      "before_sha256": "ddf4dac46f07cf776b4c7ed5520bc3bebdc992882041d79e9bed4b56f8376114",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
+      "after_sha256": "52cc041fe8a3ec3ef8e905384bbabf80b750fd2b613e084a3a2bb366c60db39e",
+      "before_sha256": "3fa7d6fd354b1cc94aaf90ab311e67dbc52b358683b21c4148dd2c308f063e0c",
       "owners": {
-        "test_fortification_transition_rejects_source_and_case_drift": {
-          "after": "d9fc2fd057c5b3f08360c0c8a1b26c6d7fdad2ae4f65e8706c906f73ba4dd5e8",
-          "before": "21d519091a8420d7780aaa416c48902c5df81fb9a17fd368f0513da48e4770ff"
+        "request_for": {
+          "after": "61bbd669e2a613854d9a64fcef341bfdf4fcdec0aa542148b0e8834e00520b19",
+          "before": "64216a394acacfa461d01a2cc8ff800882588ab8dee481a811640525071da2c9"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py": {
+      "after_sha256": "8da75c89ea2f65bd57244c9e960b14dc8fbf7d6644ec5b585a73571c89ff77cf",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "eadef2e8d7107fb40cff189a885b69bef70e4838fa8acc7b9e9a3a3544fcf994",
+          "before": null
+        },
+        "favoured_of_khorne_definition": {
+          "after": "a4a670a8c447add72ef1aa575ff152972e633fa8bc693f44db5af976aeb199d7",
+          "before": null
         }
       }
     },
     "tests/code_quality/test_registered_source_scopes.py": {
-      "after_sha256": "5f75a3c7344b8c2706bb490631e8d159a71c139d6c0898e00ac881078034c5fc",
-      "before_sha256": "ad3f2b5e2a3d730fca342ab379e91cb4ba13463ef4ba6837bd69099cc3bccadd",
+      "after_sha256": "02cd03a9b35d874985b476c7cfaee82346a2ac2f4a1d770c1109f3e46d76e8b7",
+      "before_sha256": "5f75a3c7344b8c2706bb490631e8d159a71c139d6c0898e00ac881078034c5fc",
       "owners": {
         "test_numerical_identity_scope_routes_current_base_without_replacing_history": {
-          "after": "d0d2925e6a7cfbf50a9ceff00d067bcf6079e1d54be06897f8363c726d18a652",
-          "before": "6f30199ac759ee59f6ba87594ba5b3628e4116e9b4c77637154480889691671a"
+          "after": "9fd375213b2792310bfd6a2e40463176f0e933f60c59d13f1d25994b3c1a8184",
+          "before": "d0d2925e6a7cfbf50a9ceff00d067bcf6079e1d54be06897f8363c726d18a652"
         }
       }
     },
     "tests/daemons_native_source_preservation.py": {
-      "after_sha256": "737267765ada9a48ee610ed6a262330fbac6a0264e854c80f86fb23ba196b7be",
-      "before_sha256": "659fc79222d77e0e493f3c4c775152fbca29cecef1483446848e6b53625522d0",
+      "after_sha256": "90ddcf934a7b2dd62ce80922f293433b22b52a12b3285d0d473b3ddcc6753eaf",
+      "before_sha256": "737267765ada9a48ee610ed6a262330fbac6a0264e854c80f86fb23ba196b7be",
       "owners": {
         "before_pr2_comparison_provenance": {
-          "after": "4fd921aae055e0dbbe02c8bd3d2086ca84cbafdb639b6b1b0d8193218f1dd580",
-          "before": "8512df863d528d5b613da447389160ef8c4f9a8f17778ae0893960b81b8756be"
+          "after": "2981391910abecf65d68a255ada41bb6865f6c4bfd9595847b139f0245e8bace",
+          "before": "4fd921aae055e0dbbe02c8bd3d2086ca84cbafdb639b6b1b0d8193218f1dd580"
         }
       }
     },
-    "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py": {
-      "after_sha256": "f0ac0a3c4b91f6ab6f704450d7c3122733da095147ead71c523898ee619a0206",
+    "tests/factions/world_eaters/unit/test_favoured_of_khorne.py": {
+      "after_sha256": "5f3d9760b809d312489fcdd027177a7d624486e02e7e797427a6b83616f39f6f",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "f384695731c36990596a09862fb22cb060cbea758ad05c865f465bbab351c22f",
+          "after": "9f3c2237c2ebec923e8d01f9e9ff3fed61a422b556e297e6bb65b6ca65a1c494",
           "before": null
         },
-        "_shooting_checkpoint": {
-          "after": "5aa647938c7b5e73d323f772ab0d4557b954d5a5488069f262b3dbcecfefb2d7",
+        "_pose": {
+          "after": "e078c8d1bb3b077827378ddfc70c9d4fe81b0ff974fea431ba967f6382a5d49e",
           "before": null
         },
-        "test_native_allocated_damage_and_replay": {
-          "after": "9987f84c9628d24264114fd5995e9239f72bad163ec994b7d24b5612dcfb9aec",
+        "_reach_player_a_blessings": {
+          "after": "8d145ef5d1172fadd00f07b7707cf0089cfb8b600a88cf4367e35dadfe8c1acb",
           "before": null
         },
-        "test_stock_helm_cost_and_eligibility": {
-          "after": "db7dffc791a55c1385b05321607392c02fa1bcc7716bbbdc1e5a05daccf8529c",
+        "_select_indices": {
+          "after": "6a6ca2bcf97bf5c1b9d1460c91d02548d7b58028d8aacf76bb389d48c690ccce",
+          "before": null
+        },
+        "_session": {
+          "after": "6023d5252b3491b3f050e10fe27756851d8d57ee33555da19b5e80ca3b453942",
+          "before": null
+        },
+        "_start_angron_mode": {
+          "after": "1bf05b7e4836201f9cbf0ddacf3c6604cb33e56a30604f8e4d73b46816289a6f",
+          "before": null
+        },
+        "_submit": {
+          "after": "309ac16325f6a8b67fc65edf836eb8c172b97fef068127be39213e70d551734d",
+          "before": null
+        },
+        "combined_session": {
+          "after": "67fe57411eb4df892bd922214d582709c922bd354bd860a99654f4333aa2baf6",
+          "before": null
+        },
+        "development_catalog": {
+          "after": "ec450eb39d3e1b95bea8dbefceb99b9e1749a372a75ee186e01c24cfe9829209",
+          "before": null
+        },
+        "test_angron_only_keeps_native_six_die_selection": {
+          "after": "bbfb869631e9dff6844eed2eb18e99545af6211e01b0d25528e5c64de6c7f5c7",
+          "before": null
+        },
+        "test_combined_blessings_rerolls_share_one_native_roll": {
+          "after": "23ca499e4fac13c74f20a3954f931fe678d916159a0cb62ac15ab4806906b5b1",
+          "before": null
+        },
+        "test_favoured_native_blessings_roll": {
+          "after": "897257450092a9c483fd387f35974e4e376842d2134f6237f630f1d0dc49e139",
           "before": null
         }
       }
     },
     "tools/generate_ability_support_matrix.py": {
-      "after_sha256": "fadbfc8f2d5f5819b6be63faad87749e3cbafe1471c3268e3ba43f2d7cbaf0e5",
-      "before_sha256": "5ff25233b17b059a6cc76286b1d361eb2b65959107793406aafebcf0f5a41fef",
+      "after_sha256": "f7a229daac4867d884436a162e5668a986205e61193aaca3d51e70f3d2eb77a4",
+      "before_sha256": "fadbfc8f2d5f5819b6be63faad87749e3cbafe1471c3268e3ba43f2d7cbaf0e5",
       "owners": {
         "_world_eaters_detachment_options": {
-          "after": "4462c52c6b6115e84529d74374ba07ec599f19b24e643a897c25b9bca8dd1fa5",
-          "before": "91bb394e38c2e6ce70721c7e96b49a463a293a40f779a386441adf789f578401"
+          "after": "f5b3b3866826674eb436eac8b98293975aadef879eaffc4ceded550c144a5f5e",
+          "before": "4462c52c6b6115e84529d74374ba07ec599f19b24e643a897c25b9bca8dd1fa5"
         }
       }
     },
     "tools/generate_berzerkers_development_catalog.py": {
-      "after_sha256": "a564a839f086f6fb62ee6db05be20c354e1e21b46530b9ff570e307ef49636fa",
-      "before_sha256": "e8ebc5bff654b07e7baf4cf03284baa5db4b84f1e5c4d0b4f313c181c5b905bf",
+      "after_sha256": "b35837050787dbdb588397e3a448366c97496a739eea9ad7192edd08edaba4b6",
+      "before_sha256": "a564a839f086f6fb62ee6db05be20c354e1e21b46530b9ff570e307ef49636fa",
       "owners": {
+        "@module": {
+          "after": "c4f87de6a4a85a31575f6d10e903c623542722c4857b662a13320bb421a71fc7",
+          "before": "6bf2bcc25a352791908e9d05c24b896cbb9dad332bdd99cf8b77026649700041"
+        },
         "build_catalog_package": {
-          "after": "0390bb68a73eb934107a1b5d09eefb0b8cec31148d90de61d381d43ade0c14b6",
-          "before": "85b02fdcfe968ac410085ad95d45d83532d27ecaf90b03f170450ad4a9c48a27"
+          "after": "2027dfdb33522e34e87ffffe0a6b1875923510d56c380f8eaaa1fd37653bf8c8",
+          "before": "0390bb68a73eb934107a1b5d09eefb0b8cec31148d90de61d381d43ade0c14b6"
         }
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "59ca88d4196dca024fe096382932b8bcb1147dc133b5afc2ee459ded837dc900",
-      "before_sha256": "dea9f0ec10747f9ea7c94f183d7b65a73808c57f73fb63255a153ddf2d931685",
+      "after_sha256": "a480f554826e858d08540a047ab3d55945842eb930bd481e8728bc9fdae72fad",
+      "before_sha256": "59ca88d4196dca024fe096382932b8bcb1147dc133b5afc2ee459ded837dc900",
       "owners": {
         "@module": {
-          "after": "ba4da0de99d40b6eed51369647570313519a2061a9cdbd033855d25d8153b883",
-          "before": "904c20dd61aaaf54917677e650f67ec0f31d91add0ddfd51d46aec00bc692349"
+          "after": "0df3d056ebed57e8958009bbb07cc70a6ca07421e5153a2c86afafb11de7aedc",
+          "before": "ba4da0de99d40b6eed51369647570313519a2061a9cdbd033855d25d8153b883"
         }
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "d703a214d915478c44c9075e092c662dbec5fd5c904a211c20c1139bd16d9083",
-      "before_sha256": "87bb8cd316b713cda9772be2bf15d090b515a9d3e1d0d71c3ce7fd033cad3a5d",
+      "after_sha256": "720251cc7b47809824d792e8e9f6cf7ec7c6ba0102281357aa4253d500468887",
+      "before_sha256": "d703a214d915478c44c9075e092c662dbec5fd5c904a211c20c1139bd16d9083",
       "owners": {
         "@module": {
-          "after": "5053d74981587b116fea648df3653909013d7486deabe59ff99c75d0f007c9a0",
-          "before": "e9fd4b63f06aa699d46d43960c69587b076d59a37227922c0e9e5b6780dfbaac"
+          "after": "4287b292e3cf8202baf82401c6eef71a77f88839700318fde3e46654f4bc0555",
+          "before": "5053d74981587b116fea648df3653909013d7486deabe59ff99c75d0f007c9a0"
         }
       }
     }
   },
   "comparisons": {
-    "external_contract_source_reuse": "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json",
-    "fight": "docs/performance/current/helm-of-brazen-ire-fight.json"
+    "dice": "docs/performance/current/favoured-of-khorne-dice.json",
+    "dice_sustained": "docs/performance/current/favoured-of-khorne-dice-sustained.json",
+    "external_contract_source_reuse": "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json",
+    "fight": "docs/performance/current/favoured-of-khorne-fight.json",
+    "movement": "docs/performance/current/favoured-of-khorne-movement.json",
+    "shock_reconstruction": "docs/performance/current/favoured-of-khorne-shock-reconstruction.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "df3de804d06fc9da56fce0345fb8478ff06db5dfbb66c49887a85c44a4980651",
+  "operation_map_sha256": "f79a7b2458e7a75631313ad685132fca664f7c2b06c5583d673b297c1f7e0b6f",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -538,130 +652,130 @@
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-1.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-10.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-11.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-12.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-2.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-3.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-4.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-5.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-6.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-7.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-8.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "ci/test_shards/shard-9.txt": {
       "category": "rule_semantics",
       "operations": [
         "mfm-current-behavior-profile"
       ],
-      "rationale": "Assign all measured native nodes in the ordinary twelve-shard inventory.",
+      "rationale": "Assign all authentically measured native nodes to the ordinary twelve-shard inventory.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing workload caps, cohort rules and scheduling algorithm."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve LPT scheduling, selector coverage and the isolated native mirror measurement."
     },
     "contracts/examples/persistence/session-persistence.json": {
       "category": "rule_semantics",
@@ -670,10 +784,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/examples/sessions/session-command-outcome.json": {
       "category": "rule_semantics",
@@ -682,10 +796,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/examples/sessions/session-command-started.json": {
       "category": "rule_semantics",
@@ -694,10 +808,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/examples/sessions/session-metadata-created.json": {
       "category": "rule_semantics",
@@ -706,10 +820,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/examples/support-profile-player-a-redacted.json": {
       "category": "rule_semantics",
@@ -718,10 +832,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/examples/support-profile-player-b-redacted.json": {
       "category": "rule_semantics",
@@ -730,10 +844,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/examples/support-profile.json": {
       "category": "rule_semantics",
@@ -742,10 +856,10 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
     "contracts/manifest.json": {
       "category": "rule_semantics",
@@ -754,64 +868,109 @@
         "issue588-contract-publication",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
-    "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json": {
+    "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json": {
       "category": "rule_semantics",
       "operations": [
-        "helm-of-brazen-ire-activation-and-evidence"
+        "favoured-of-khorne-native-evidence"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
+    },
+    "docs/ADAPTER_DECISION_CONTRACT.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "native-ranged-attack-count-reroll",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
+      "selected_families": [],
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
     "docs/factions/report_sources/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
     "docs/factions/world-eaters.md": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
-    "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json": {
+    "docs/performance/current/favoured-of-khorne-dice-sustained.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record exact-base qualification or generated support evidence.",
+      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/helm-of-brazen-ire-fight.json": {
+    "docs/performance/current/favoured-of-khorne-dice.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record exact-base qualification or generated support evidence.",
+      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/policy-v3/helm-of-brazen-ire-input-roles-v4.json": {
+    "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Record exact-base qualification or generated support evidence.",
+      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
+    },
+    "docs/performance/current/favoured-of-khorne-fight.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/favoured-of-khorne-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/favoured-of-khorne-shock-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Record exact-base local comparison evidence or generated support documentation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-of-khorne-native-evidence"
+      ],
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
+      "selected_families": [],
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -820,10 +979,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
     "scripts/engine_numerical_identity_test_admission.py": {
       "category": "rule_semantics",
@@ -835,10 +994,10 @@
         "stage3-defender-coherency-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
     },
     "scripts/fortification_engagement_test_admission.py": {
       "category": "rule_semantics",
@@ -848,10 +1007,10 @@
         "stage4-pickup-layout-test-admission",
         "stage4-turn-end-primary-admission"
       ],
-      "rationale": "Share authenticated fight-start receipts only within one Fortification admission.",
+      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
       "selected_families": [],
-      "source_obligation": "Revalidate each new admission and preserve all retained source and mutation checks.",
-      "unchanged_work": "Preserve native behavior, test membership and hosted quality evidence controls."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
     },
     "scripts/horrifying_beauty_test_admission.py": {
       "category": "rule_semantics",
@@ -864,10 +1023,10 @@
         "stage4-turn-end-primary-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -876,77 +1035,81 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Refresh runtime identity and its bound contract examples.",
+      "rationale": "Refresh generated runtime identity and the bound native contract examples.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep the existing schema and example generator."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Keep the existing contract schemas, canonical examples and generator workload."
     },
-    "src/warhammer40k_core/engine/allocated_attack_damage_modifiers.py": {
-      "category": "hot_query_or_data_structure",
+    "src/warhammer40k_core/engine/battle_round_hooks.py": {
+      "category": "rule_semantics",
       "operations": [
-        "helm-of-brazen-ire-allocation"
+        "favoured-of-khorne-round-start-registration"
       ],
-      "rationale": "Check the existing native Fight workload for overhead from the allocated-bearer membership query.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
+      "selected_families": [],
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
+    },
+    "src/warhammer40k_core/engine/boundary_rule_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "fight-opening-battle-shock-outcome-eligibility",
+        "order121-command-abilities-timing"
+      ],
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
       "selected_families": [
-        "fight"
+        "fight",
+        "shock_reconstruction"
       ],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemonic-terror-ordered-retreat",
-        "helm-of-brazen-ire-activation-and-evidence"
+        "berzerkers-v995-blessings-native-trigger-registration"
       ],
-      "rationale": "Bind and report the source rule through the shared allocation path.",
-      "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
+      "selected_families": [
+        "dice",
+        "fight",
+        "movement"
+      ],
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     },
-    "src/warhammer40k_core/engine/faction_content/contribution_combination.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py": {
       "category": "rule_semantics",
       "operations": [
-        "helm-of-brazen-ire-activation-and-evidence"
+        "berzerkers-v995-blessings-rerolls"
       ],
-      "rationale": "Bind and report the source rule through the shared allocation path.",
-      "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
+      "selected_families": [
+        "dice",
+        "dice_sustained"
+      ],
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/berzerker_warband/enhancements.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerker-glaive-source"
+        "private-rng-owner-b8c61c9aabf0af1d"
       ],
-      "rationale": "Bind and report the source rule through the shared allocation path.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_berzerker_warband_enhancements_v995.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerker-glaive-source",
-        "source-record"
+        "favoured-of-khorne-round-start-registration"
       ],
-      "rationale": "Bind and report the source rule through the shared allocation path.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
-    },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "bounded-charge-flight-wall-proof",
-        "engine-numerical-identity-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission"
-      ],
-      "rationale": "Share authenticated fight-start receipts only within one Fortification admission.",
-      "selected_families": [],
-      "source_obligation": "Revalidate each new admission and preserve all retained source and mutation checks.",
-      "unchanged_work": "Preserve native behavior, test membership and hosted quality evidence controls."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
@@ -956,12 +1119,12 @@
         "helm-of-brazen-ire-activation-and-evidence",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     },
     "tests/daemons_native_source_preservation.py": {
       "category": "rule_semantics",
@@ -971,30 +1134,30 @@
         "private-rng-owner-fac356e49e4b8510",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
     },
-    "tests/factions/world_eaters/unit/test_helm_of_brazen_ire.py": {
+    "tests/factions/world_eaters/unit/test_favoured_of_khorne.py": {
       "category": "rule_semantics",
       "operations": [
-        "helm-of-brazen-ire-activation-and-evidence"
+        "favoured-of-khorne-native-evidence"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Bind Favoured evidence and native regression selection to the exact reviewed source successor.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve existing source admissions, timing caps, qualification workloads and test selection."
     },
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
         "world-eaters-support-report"
       ],
-      "rationale": "Bind and report the source rule through the shared allocation path.",
+      "rationale": "Record source-supported round-start Favoured eligibility, sequencing and roll-local completion.",
       "selected_families": [],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Preserve the existing battle-round workflow, original v995 roster and unrelated faction rules."
     },
     "tools/generate_berzerkers_development_catalog.py": {
       "category": "rule_semantics",
@@ -1002,12 +1165,12 @@
         "berzerkers-v995-faction-catalog-generator",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Bind and report the source rule through the shared allocation path.",
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Keep attack sequencing, dice, allocation ordering and replay on the same services."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     },
     "tools/performance_tool_inputs_v4.py": {
       "category": "rule_semantics",
@@ -1017,12 +1180,12 @@
         "supported-vyper-exact-base-performance-admission",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     },
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
@@ -1032,13 +1195,13 @@
         "registered-source-provenance-projection",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate the exact predecessor and cover native bearer allocation.",
+      "rationale": "Record the native Blessings reroll or timing authority change against its mandatory workload.",
       "selected_families": [
         "external_contract_source_reuse"
       ],
-      "source_obligation": "The v995 Berzerker Warband enhancement subtracts 1 from Damage on attacks allocated to the bearer. The October MFM lists Helm of Brazen Ire at 30 points.",
-      "unchanged_work": "Preserve the existing selection safeguards, matched workloads and budgets."
+      "source_obligation": "The retained v995 Berzerker Warband text permits two rerolls on each Blessings roll while the 20-point bearer is on the battlefield. Core 01.03.01\u201302 and 01.05.02 govern optional order and no repeat rerolls.",
+      "unchanged_work": "Measure the existing matched workload on the exact Helm base and Favoured treatment with the same cases, serial driver, dependencies and bounds."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ca4b12e612bfce3aa3d35bd9d6b1e3633f4aee9147d16cca75c958aeede6f439"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:550157f203596803c04a8b6665e18d5ec181cbe1e9900b9b638013bfc78e88a4"
 }

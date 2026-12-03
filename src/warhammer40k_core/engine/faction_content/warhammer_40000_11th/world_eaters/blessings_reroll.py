@@ -1,6 +1,9 @@
-"""Select up to six Blessings dice before exposing any replacements."""
+"""Select Blessings dice before exposing any replacements."""
 
 from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import partial
 
 from warhammer40k_core.core.dice import (
     DiceRollSpec,
@@ -8,6 +11,7 @@ from warhammer40k_core.core.dice import (
     RerollComponentSelectionPolicy,
     RerollPermission,
 )
+from warhammer40k_core.engine.active_player import effective_active_player_id
 from warhammer40k_core.engine.battle_round_hooks import (
     SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
     BattleRoundStartRequestContext,
@@ -17,21 +21,86 @@ from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRe
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
+from warhammer40k_core.engine.enhancement_bearers import enhancement_bearer_model
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.faction_content.common import payload_object, payload_string
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.sequencing import (
+    SequencingConflictContext,
+    SequencingParticipant,
+    SequencingRequirement,
+)
+from warhammer40k_core.engine.timing_rule_candidates import (
+    TimingRuleCandidate,
+    resolve_timing_rule_candidates,
+)
+from warhammer40k_core.engine.timing_windows import (
+    TimingTriggerKind,
+    TimingWindow,
+    TimingWindowDescriptor,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as source,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_favoured_of_khorne_v995 as favoured,
 )
 
 from .wrathful_presence import placed_mode_source
 
 SUBMISSION_KIND = "blessings_pool_reroll"
+BLESSINGS_ROLL_TYPE = "world_eaters_blessings_of_khorne"
 _PREPARED = "world_eaters_blessings_reroll_prepared"
 _FINISH = "finish"
 
 
-def blessings_roll(
+@dataclass(frozen=True, slots=True)
+class BlessingsRerollSource:
+    source_rule_id: str
+    maximum_dice: int
+    label: str
+
+
+def _reroll_sources(state: GameState, *, player_id: str) -> tuple[BlessingsRerollSource, ...]:
+    army = state.army_definition_for_player(player_id)
+    board = state.battlefield_state
+    if army is None or board is None:
+        return ()
+    has_favour = (
+        placed_mode_source(state, player_id=player_id, mode_id=source.BLOOD_GODS_FAVOUR_MODE)
+        is not None
+    )
+    has_favoured_bearer = False
+    if favoured.BERZERKER_WARBAND_ID in army.detachment_selection.detachment_ids:
+        for assignment in army.enhancement_assignments:
+            if assignment.enhancement_id != favoured.ENHANCEMENT_ID:
+                continue
+            bearer = enhancement_bearer_model(army, assignment=assignment)
+            if (
+                bearer.is_alive
+                and board.model_placement_or_none(bearer.model_instance_id) is not None
+            ):
+                has_favoured_bearer = True
+                break
+    sources: list[BlessingsRerollSource] = []
+    if has_favour:
+        mode = source.WRATHFUL_PRESENCE_MODES[source.BLOOD_GODS_FAVOUR_MODE]
+        sources.append(
+            BlessingsRerollSource(
+                mode.source_id, source.BLOOD_GODS_FAVOUR_MAX_REROLL_DICE, mode.label
+            )
+        )
+    if has_favoured_bearer:
+        sources.append(
+            BlessingsRerollSource(
+                favoured.SOURCE_ID, favoured.MAX_REROLL_DICE, "Favoured of Khorne"
+            )
+        )
+    return tuple(sources)
+
+
+def round_start_roll(
     context: BattleRoundStartRequestContext, *, roll_spec: DiceRollSpec
 ) -> DiceRollState:
     decisions = context.decisions
@@ -39,26 +108,16 @@ def blessings_roll(
     player_id = roll_spec.actor_id
     if player_id is None:
         raise GameLifecycleError("Blessings roll requires an owning player.")
-    if (
-        placed_mode_source(
-            context.state, player_id=player_id, mode_id=source.BLOOD_GODS_FAVOUR_MODE
-        )
-        is None
-    ):
-        return rng.roll(roll_spec)
-    for event in reversed(decisions.event_log.records):
-        if event.event_type != _PREPARED:
-            continue
-        data = payload_object(event.payload)
-        if (
-            data.get("player_id") != player_id
-            or data.get("battle_round") != context.state.battle_round
-        ):
-            continue
-        roll = latest_roll_state(decisions=decisions, roll_id=payload_string(data, "roll_id"))
-        if roll.original_result.spec != roll_spec:
+    sources = _reroll_sources(context.state, player_id=player_id)
+    # Resume the round-start producer. Source choices and completion use the
+    # resulting roll ID, including when more than one source is available.
+    prepared = _prepared_roll(context, player_id=player_id, sources=sources)
+    if prepared is not None:
+        if prepared.original_result.spec != roll_spec:
             raise GameLifecycleError("Blessings reroll pool no longer matches the native roll.")
-        return roll
+        return prepared
+    if not sources:
+        return rng.roll(roll_spec)
     roll = rng.roll(roll_spec)
     decisions.event_log.append(
         _PREPARED,
@@ -66,39 +125,162 @@ def blessings_roll(
             "battle_round": context.state.battle_round,
             "player_id": player_id,
             "roll_id": roll.original_result.roll_id,
-            "source_rule_id": source.WRATHFUL_PRESENCE_MODES[
-                source.BLOOD_GODS_FAVOUR_MODE
-            ].source_id,
+            "source_rule_ids": [item.source_rule_id for item in sources],
         },
     )
     return roll
 
 
+def _prepared_roll(
+    context: BattleRoundStartRequestContext,
+    *,
+    player_id: str,
+    sources: tuple[BlessingsRerollSource, ...],
+) -> DiceRollState | None:
+    for event in reversed(context.decisions.event_log.records):
+        if event.event_type != _PREPARED:
+            continue
+        data = payload_object(event.payload)
+        if (
+            data.get("player_id") == player_id
+            and data.get("battle_round") == context.state.battle_round
+        ):
+            if data.get("source_rule_ids") != [item.source_rule_id for item in sources]:
+                raise GameLifecycleError("Prepared Blessings reroll source authority drifted.")
+            return latest_roll_state(
+                decisions=context.decisions, roll_id=payload_string(data, "roll_id")
+            )
+    return None
+
+
 def request(
     context: BattleRoundStartRequestContext, *, roll_state: DiceRollState, hook_id: str
 ) -> DecisionRequest | None:
-    player_id = roll_state.original_result.spec.actor_id
-    if (
-        player_id is None
-        or placed_mode_source(
-            context.state,
-            player_id=player_id,
-            mode_id=source.BLOOD_GODS_FAVOUR_MODE,
+    from .army_rule import SOURCE_RULE_ID
+
+    spec = roll_state.original_result.spec
+    player_id = spec.actor_id
+    if player_id is None or spec.roll_type != BLESSINGS_ROLL_TYPE:
+        return None
+    sources = _reroll_sources(context.state, player_id=player_id)
+    if not sources:
+        return None
+    if len(sources) == 1:
+        return _source_request(
+            context, roll_state=roll_state, hook_id=hook_id, reroll_source=sources[0]
         )
-        is None
-    ):
+    timing = _timing_context(context, roll_state=roll_state, source_rule_id=SOURCE_RULE_ID)
+    outcome = resolve_timing_rule_candidates(
+        decisions=context.decisions,
+        context=timing,
+        discover=partial(
+            _candidates, context, roll_state=roll_state, sources=sources, hook_id=hook_id
+        ),
+        next_request_id=context.state.next_decision_request_id,
+    )
+    if outcome is not None and not isinstance(outcome, DecisionRequest):
+        raise GameLifecycleError("Blessings reroll continuation requires a decision.")
+    return outcome
+
+
+def _timing_context(
+    context: BattleRoundStartRequestContext, *, roll_state: DiceRollState, source_rule_id: str
+) -> SequencingConflictContext:
+    state = context.state
+    roll_id = roll_state.original_result.roll_id
+    identifier = f"blessings-reroll:{state.game_id}:{roll_id}"
+    trigger = TimingTriggerKind.START_BATTLE_ROUND
+    active = effective_active_player_id(state, trigger_kind=trigger)
+    return SequencingConflictContext(
+        conflict_id=identifier,
+        game_id=state.game_id,
+        player_ids=state.player_ids,
+        active_player_id=active,
+        timing_window=TimingWindow(
+            window_id=identifier,
+            game_id=state.game_id,
+            battle_round=state.battle_round,
+            active_player_id=active,
+            descriptor=TimingWindowDescriptor(
+                descriptor_id=f"{identifier}:descriptor",
+                source_rule_id=source_rule_id,
+                trigger_kind=trigger,
+                source_step="blessings_roll_rerolls",
+                metadata={"roll_id": roll_id},
+            ),
+        ),
+    )
+
+
+def sequencing_candidates(
+    context: BattleRoundStartRequestContext, timing: SequencingConflictContext
+) -> tuple[TimingRuleCandidate, ...]:
+    from .army_rule import HOOK_ID, SOURCE_RULE_ID
+
+    roll_id = payload_string(payload_object(timing.timing_window.descriptor.metadata), "roll_id")
+    roll = latest_roll_state(decisions=context.decisions, roll_id=roll_id)
+    spec = roll.original_result.spec
+    player_id = spec.actor_id
+    if player_id is None or spec.roll_type != BLESSINGS_ROLL_TYPE:
+        raise GameLifecycleError("Blessings sequencing requires an owned Blessings roll.")
+    sources = _reroll_sources(context.state, player_id=player_id)
+    if _prepared_roll(
+        context, player_id=player_id, sources=sources
+    ) != roll or timing != _timing_context(context, roll_state=roll, source_rule_id=SOURCE_RULE_ID):
+        raise GameLifecycleError("Blessings sequencing does not match the prepared roll.")
+    return _candidates(context, roll_state=roll, sources=sources, hook_id=HOOK_ID)
+
+
+def _candidates(
+    context: BattleRoundStartRequestContext,
+    *,
+    roll_state: DiceRollState,
+    sources: tuple[BlessingsRerollSource, ...],
+    hook_id: str,
+) -> tuple[TimingRuleCandidate, ...]:
+    roll_id = roll_state.original_result.roll_id
+    # Apply Core 01.03.01 and 01.03.02 to the two optional effects sharing this owner and trigger.
+    # This is the default sequencing rule, with no pair-specific ruling established.
+    return tuple(
+        TimingRuleCandidate(
+            participant=SequencingParticipant(
+                participant_id=f"{roll_id}:{item.source_rule_id}",
+                player_id=roll_state.original_result.spec.actor_id,
+                source_rule_id=item.source_rule_id,
+                requirement=SequencingRequirement.OPTIONAL,
+                label=item.label,
+            ),
+            activate=partial(
+                _source_request, context, roll_state=roll_state, hook_id=hook_id, reroll_source=item
+            ),
+        )
+        for item in sources
+    )
+
+
+def _source_request(
+    context: BattleRoundStartRequestContext,
+    *,
+    roll_state: DiceRollState,
+    hook_id: str,
+    reroll_source: BlessingsRerollSource,
+) -> DecisionRequest | None:
+    spec = roll_state.original_result.spec
+    player_id = spec.actor_id
+    if player_id is None or spec.roll_type != BLESSINGS_ROLL_TYPE:
         return None
     roll_id = roll_state.original_result.roll_id
-    finish, selected = _selection(context, roll_id=roll_id)
+    finish, selected = _selection(context, roll_id=roll_id, reroll_source=reroll_source)
     if finish:
         return None
     data: dict[str, JsonValue] = {
         "hook_id": hook_id,
         "submission_kind": SUBMISSION_KIND,
         "roll_id": roll_id,
+        "source_rule_id": reroll_source.source_rule_id,
         "current_values": list(roll_state.current_values),
         "selected_indices": list(selected),
-        "maximum_reroll_dice": source.BLOOD_GODS_FAVOUR_MAX_REROLL_DICE,
+        "maximum_reroll_dice": reroll_source.maximum_dice,
     }
     options = [
         DecisionOption(
@@ -107,7 +289,9 @@ def request(
             payload={**data, "selection_complete": True},
         )
     ]
-    if len(selected) < source.BLOOD_GODS_FAVOUR_MAX_REROLL_DICE:
+    if len(selected) < reroll_source.maximum_dice:
+        # Core 01.05.02 applies across all sources for this physical pool.
+        already_rerolled = roll_state.rerolled_indices()
         options.extend(
             DecisionOption(
                 option_id=f"add-die-{index}",
@@ -115,7 +299,7 @@ def request(
                 payload={**data, "added_index": index},
             )
             for index, value in enumerate(roll_state.current_values)
-            if index not in selected
+            if index not in selected and index not in already_rerolled
         )
     return DecisionRequest(
         request_id=context.state.next_decision_request_id(),
@@ -135,19 +319,36 @@ def apply_result(context: BattleRoundStartResultContext) -> None:
     request_context = BattleRoundStartRequestContext(
         state=context.state, decisions=context.decisions
     )
-    _finished, indices = _selection(request_context, roll_id=roll_id)
+    roll = latest_roll_state(decisions=context.decisions, roll_id=roll_id)
+    spec = roll.original_result.spec
+    player_id = spec.actor_id
+    if (
+        player_id is None
+        or player_id != context.result.actor_id
+        or spec.roll_type != BLESSINGS_ROLL_TYPE
+    ):
+        raise GameLifecycleError("Blessings reroll no longer matches its native roll.")
+    reroll_source = next(
+        (
+            item
+            for item in _reroll_sources(context.state, player_id=player_id)
+            if data.get("source_rule_id") == item.source_rule_id
+        ),
+        None,
+    )
+    if reroll_source is None:
+        raise GameLifecycleError("Blessings reroll source is no longer eligible.")
+    finished, indices = _selection(request_context, roll_id=roll_id, reroll_source=reroll_source)
+    if not finished:
+        raise GameLifecycleError("Blessings reroll finish lacks its decision record.")
     if not indices:
         return
-    roll = latest_roll_state(decisions=context.decisions, roll_id=roll_id)
-    player_id = roll.original_result.spec.actor_id
-    if player_id is None or player_id != context.result.actor_id:
-        raise GameLifecycleError("Blessings reroll actor drifted from its native roll.")
     rng = DiceRollManager(context.state.private_rng_seed, event_log=context.decisions.event_log)
     native = rng.build_reroll_request(
         roll,
         request_id=context.request.request_id,
         permission=RerollPermission(
-            source_id=source.WRATHFUL_PRESENCE_MODES[source.BLOOD_GODS_FAVOUR_MODE].source_id,
+            source_id=reroll_source.source_rule_id,
             timing_window="battle_round_start",
             owning_player_id=player_id,
             eligible_roll_type=roll.original_result.spec.roll_type,
@@ -165,7 +366,7 @@ def apply_result(context: BattleRoundStartResultContext) -> None:
 
 
 def _selection(
-    context: BattleRoundStartRequestContext, *, roll_id: str
+    context: BattleRoundStartRequestContext, *, roll_id: str, reroll_source: BlessingsRerollSource
 ) -> tuple[bool, tuple[int, ...]]:
     selected: list[int] = []
     for record in context.decisions.records:
@@ -174,6 +375,7 @@ def _selection(
             not isinstance(payload, dict)
             or payload.get("submission_kind") != SUBMISSION_KIND
             or payload.get("roll_id") != roll_id
+            or payload.get("source_rule_id") != reroll_source.source_rule_id
         ):
             continue
         if record.result.selected_option_id == _FINISH:
@@ -182,6 +384,6 @@ def _selection(
         if type(index) is not int or index in selected:
             raise GameLifecycleError("Blessings reroll repeats or omits a die index.")
         selected.append(index)
-        if len(selected) > source.BLOOD_GODS_FAVOUR_MAX_REROLL_DICE:
-            raise GameLifecycleError("Blessings reroll exceeds six dice.")
+        if len(selected) > reroll_source.maximum_dice:
+            raise GameLifecycleError("Blessings reroll exceeds its source's dice limit.")
     return False, tuple(sorted(selected))

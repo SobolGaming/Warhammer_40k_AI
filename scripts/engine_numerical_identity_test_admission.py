@@ -630,6 +630,7 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         blood_offering_admission,
         dark_master_admission,
         disease_of_mirth_admission,
+        favoured_of_khorne_admission,
         goaded_to_fury_admission,
         helm_of_brazen_ire_admission,
         horrifying_beauty_admission,
@@ -642,6 +643,9 @@ def _check_retained_source_preimage(root: Path, name: str, digest: str) -> None:
         world_eaters_fight_admission,
     )
 
+    favoured = favoured_of_khorne_admission(root)
+    if favoured is not None and favoured.sources.get(name) == digest:
+        return
     helm = helm_of_brazen_ire_admission(root)
     if helm is not None and helm.sources.get(name) == digest:
         return

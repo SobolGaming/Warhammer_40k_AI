@@ -45,6 +45,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     mfm_2026_10,
     world_eaters_berzerker_warband_enhancements_v995,
     world_eaters_faction_pack_2026_09,
+    world_eaters_favoured_of_khorne_v995,
     world_eaters_vessels_enhancements_2026_09,
 )
 from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
@@ -207,6 +208,7 @@ def build_catalog_package(
         (
             world_eaters_berzerker_warband_enhancements_v995.berzerker_glaive_definition(),
             world_eaters_berzerker_warband_enhancements_v995.helm_of_brazen_ire_definition(),
+            world_eaters_favoured_of_khorne_v995.favoured_of_khorne_definition(),
         )
         if pack.BERZERKER_WARBAND_ID in detachment_ids
         else ()
