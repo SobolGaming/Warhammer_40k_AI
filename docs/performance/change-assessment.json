@@ -161,6 +161,76 @@
         }
       }
     },
+    "docs/performance/current/favoured-avalanche-dice-sustained.json": {
+      "after_sha256": "d24244e5dde8bc5e3e31eb4b07ccf26823ffda81e6a04bd8df1a7709cc6c061a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "d24244e5dde8bc5e3e31eb4b07ccf26823ffda81e6a04bd8df1a7709cc6c061a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-avalanche-dice.json": {
+      "after_sha256": "4ddf05939fa2788282faef529c5962428d62e109d9035cf5d54e78d66466c1f0",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "4ddf05939fa2788282faef529c5962428d62e109d9035cf5d54e78d66466c1f0",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
+      "after_sha256": "9552c0f295561a5e4f51c1beb4fe41492ff9f9c164a4dd585e52df2f774a3e96",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9552c0f295561a5e4f51c1beb4fe41492ff9f9c164a4dd585e52df2f774a3e96",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-avalanche-fight.json": {
+      "after_sha256": "bcdf81020906a1eaded0992e8d6da78ff1f0b0f3e3fd5d214242de047a73ac74",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "bcdf81020906a1eaded0992e8d6da78ff1f0b0f3e3fd5d214242de047a73ac74",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-avalanche-movement.json": {
+      "after_sha256": "890b8515f9b8e013b307ddb19412e6093f360c7df7a0e2a54d33f3362df8ad96",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "890b8515f9b8e013b307ddb19412e6093f360c7df7a0e2a54d33f3362df8ad96",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-avalanche-reconstruction.json": {
+      "after_sha256": "70c310ac8194fd93baf9e09797f734e4308264dc5f9c1e886a9db7a3105bfdb8",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "70c310ac8194fd93baf9e09797f734e4308264dc5f9c1e886a9db7a3105bfdb8",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/favoured-avalanche-roster.json": {
+      "after_sha256": "ac69b2b00e9e74a7e108e9991feeb5e726fe9e21a5627bbba4989b1ffc90f8e6",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "ac69b2b00e9e74a7e108e9991feeb5e726fe9e21a5627bbba4989b1ffc90f8e6",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
       "after_sha256": "0e881a72ba845b55accc2bd762a8fd8555622c93e0c2519262d75aedf61f6691",
       "before_sha256": null,
@@ -955,6 +1025,76 @@
       "selected_families": [],
       "source_obligation": "Native support reflects the covered three roll routes, their eligible bonus dice and the active recipient domain.",
       "unchanged_work": "Uses the existing report generators and coverage classifications with the same retained evidence and unsupported movement scope."
+    },
+    "docs/performance/current/favoured-avalanche-dice-sustained.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
+    },
+    "docs/performance/current/favoured-avalanche-dice.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
+    },
+    "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
+    },
+    "docs/performance/current/favoured-avalanche-fight.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
+    },
+    "docs/performance/current/favoured-avalanche-movement.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
+    },
+    "docs/performance/current/favoured-avalanche-reconstruction.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
+    },
+    "docs/performance/current/favoured-avalanche-roster.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "favoured-native-and-exact-source-evidence"
+      ],
+      "rationale": "Retains the completed fresh matched comparison of both exact runtimes for the assessed workload.",
+      "selected_families": [],
+      "source_obligation": "Binds the comparison to landed Skulls, the measured candidate and the actual registered workload and fixture bytes.",
+      "unchanged_work": "Preserves the registered workload, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
       "category": "rule_semantics",
