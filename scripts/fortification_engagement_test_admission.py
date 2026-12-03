@@ -845,6 +845,7 @@ def fortification_test_addition(
         blood_offering_admission,
         dark_master_admission,
         disease_of_mirth_admission,
+        favoured_of_khorne_admission,
         fractured_fronts_runtime_admission,
         goaded_to_fury_admission,
         helm_of_brazen_ire_admission,
@@ -1034,6 +1035,14 @@ def fortification_test_addition(
             live_manifest = helm.manifest_sha256
             live_fingerprint = helm.fingerprint
             raw += b"\0" + helm.raw
+        favoured = favoured_of_khorne_admission(root)
+        if favoured is not None:
+            if helm is None or successor_tests.keys() & favoured.tests.keys():
+                raise SystemExit("Favoured of Khorne requires the exact Helm predecessor.")
+            successor_tests.update(favoured.tests)
+            live_manifest = favoured.manifest_sha256
+            live_fingerprint = favoured.fingerprint
+            raw += b"\0" + favoured.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

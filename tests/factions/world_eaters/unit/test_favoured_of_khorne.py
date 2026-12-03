@@ -63,25 +63,20 @@ _ANGRON_SOURCE = pack.WRATHFUL_PRESENCE_MODES[pack.BLOOD_GODS_FAVOUR_MODE].sourc
 def development_catalog() -> CanonicalCatalogPackage:
     original = load_player_army_list(ROSTER_PATH)
     assert original.declared_total_points == 1985
-    base = build_catalog_package(original, retained_source_rows(original))
-    definition = source.favoured_of_khorne_definition()
-    assert definition.points == 20
-    if definition in base.army_catalog.enhancements:
-        return base
-    # Supply the same definition while shared catalog integration is pending.
-    return replace(
-        base,
-        army_catalog=replace(
-            base.army_catalog,
-            enhancements=(*base.army_catalog.enhancements, definition),
-            detachments=tuple(
-                replace(row, enhancement_ids=(*row.enhancement_ids, definition.enhancement_id))
-                if row.detachment_id == source.BERZERKER_WARBAND_ID
-                else row
-                for row in base.army_catalog.detachments
-            ),
-        ),
+    package = build_catalog_package(original, retained_source_rows(original))
+    (definition,) = (
+        row
+        for row in package.army_catalog.enhancements
+        if row.enhancement_id == source.ENHANCEMENT_ID
     )
+    assert definition == source.favoured_of_khorne_definition()
+    assert definition.points == 20
+    assert {
+        row.detachment_id
+        for row in package.army_catalog.detachments
+        if source.ENHANCEMENT_ID in row.enhancement_ids
+    } == {source.BERZERKER_WARBAND_ID}
+    return package
 
 
 def _session(

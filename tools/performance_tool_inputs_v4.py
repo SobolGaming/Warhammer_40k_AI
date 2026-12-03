@@ -174,7 +174,55 @@ HELM_OF_BRAZEN_IRE_REPORT_PATH = (
     "docs/performance/current/helm-of-brazen-ire-external-contract-source-reuse.json"
 )
 
+FAVOURED_OF_KHORNE_BASE = "a88e543113836a205c3daff6ebe2591cf0d1c3e2"
+FAVOURED_OF_KHORNE_SPEC_PATH = "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json"
+FAVOURED_OF_KHORNE_REPORT_PATH = (
+    "docs/performance/current/favoured-of-khorne-external-contract-source-reuse.json"
+)
+
 _SCOPES = (
+    ReviewedScope(
+        FAVOURED_OF_KHORNE_BASE,
+        FAVOURED_OF_KHORNE_SPEC_PATH,
+        "6fd7bb8071a75b59b8bd4e70b4a1be02ee09b71f3b250b5c74ace6d01775cfe0",
+        "16d1545720973b52e0ad76168b8c22a8c0ae5e162f98932d955893d20b06a39a",
+        FAVOURED_OF_KHORNE_REPORT_PATH,
+        frozenset(
+            {
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py"
+            }
+        ),
+        frozenset(
+            {
+                "src/warhammer40k_core/engine/battle_round_hooks.py",
+                "src/warhammer40k_core/engine/boundary_rule_authority.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+                "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py",
+                "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py",
+                "tools/generate_ability_support_matrix.py",
+                "tools/generate_berzerkers_development_catalog.py",
+            }
+        ),
+        previous.DERIVED,
+        frozenset(
+            {
+                "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json",
+                "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json",
+                "docs/performance/policy-v3/operation-map.json",
+                "scripts/engine_numerical_identity_test_admission.py",
+                "scripts/fortification_engagement_test_admission.py",
+                "scripts/horrifying_beauty_test_admission.py",
+                "tests/code_quality/test_registered_source_scopes.py",
+                "tests/daemons_native_source_preservation.py",
+                "tests/factions/world_eaters/unit/test_favoured_of_khorne.py",
+                "tools/performance_tool_inputs_v4.py",
+                "tools/source_scope_provenance.py",
+            }
+        ),
+        REQUIRED | {"docs/DECISION_SUBMISSION_CATALOG.md"},
+        HARNESS,
+    ),
     ReviewedScope(
         HELM_OF_BRAZEN_IRE_BASE,
         HELM_OF_BRAZEN_IRE_SPEC_PATH,

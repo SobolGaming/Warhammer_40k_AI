@@ -74,6 +74,15 @@ STAGE4_TURN_END_PRIMARY_RUNTIME_SHA256 = (
     "0c7543184158a6a5889d47138ce332bed7c115c6e763917424d071b794b2433d"
 )
 
+FAVOURED_OF_KHORNE_BASE = "a88e543113836a205c3daff6ebe2591cf0d1c3e2"
+FAVOURED_OF_KHORNE_RECEIPT = "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json"
+FAVOURED_OF_KHORNE_SHA256 = "77a94dfac79093c262433c6e2a6ace869c6c4bc5a35a9464d6f56950ade7d66d"
+FAVOURED_OF_KHORNE_OWNER = "tests/factions/world_eaters/unit/test_favoured_of_khorne.py"
+FAVOURED_BLESSINGS_REROLL_SOURCE = (
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/"
+    "blessings_reroll.py"
+)
+
 HELM_OF_BRAZEN_IRE_BASE = "5a6156f9113ebfea86a605a7470828de5dbb65ce"
 HELM_OF_BRAZEN_IRE_RECEIPT = "data/source_audits/ci64_provenance_v1/helm-of-brazen-ire-v1.json"
 HELM_OF_BRAZEN_IRE_SHA256 = "8dc907031f5d2d7f86c9adb9fb59cdf2d7dd593e206f94b28f03e25e2f9aa36f"
@@ -174,6 +183,7 @@ class _Receipt(TypedDict):
     sources: dict[str, EngineBuildResourcePayload | None]
     tests: dict[str, dict[str, object]]
     source_tools: NotRequired[dict[str, dict[str, str]]]
+    raw_sources: NotRequired[dict[str, dict[str, str]]]
     test_preimages: NotRequired[dict[str, dict[str, object]]]
 
 
@@ -188,6 +198,24 @@ class FightStartAdmission:
     source_preimages: dict[str, str | None]
     test_preimages: dict[str, dict[str, object]]
     live_tests: dict[str, dict[str, object]]
+
+
+def favoured_of_khorne_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_favoured_of_khorne_admission)
+
+
+def _validate_favoured_of_khorne_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=FAVOURED_OF_KHORNE_RECEIPT,
+        receipt_digest=FAVOURED_OF_KHORNE_SHA256,
+        name="Favoured of Khorne",
+        schema="finite-favoured-of-khorne-v1",
+        base=FAVOURED_OF_KHORNE_BASE,
+        owner=FAVOURED_OF_KHORNE_OWNER,
+    )
 
 
 def helm_of_brazen_ire_admission(root: Path) -> FightStartAdmission | None:
@@ -205,6 +233,7 @@ def _validate_helm_of_brazen_ire_admission(root: Path) -> FightStartAdmission | 
         schema="finite-helm-of-brazen-ire-v1",
         base=HELM_OF_BRAZEN_IRE_BASE,
         owner=HELM_OF_BRAZEN_IRE_OWNER,
+        successor=favoured_of_khorne_admission(root),
     )
 
 
@@ -543,7 +572,14 @@ def _load_admission(
     if hashlib.sha256(raw).hexdigest() != receipt_digest:
         raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
-    expected_keys = _Receipt.__required_keys__ - {"source_tools", "test_preimages"}
+    expected_keys = _Receipt.__required_keys__ - {"raw_sources", "source_tools", "test_preimages"}
+    if base == FAVOURED_OF_KHORNE_BASE:
+        expected_keys |= {"raw_sources"}
+    raw_sources = data.get("raw_sources", {})
+    if raw_sources.keys() != (
+        {FAVOURED_BLESSINGS_REROLL_SOURCE} if base == FAVOURED_OF_KHORNE_BASE else set()
+    ):
+        raise SystemExit(f"{name} raw runtime source inventory drifted.")
     expected_tests: set[str] = {owner} if owner is not None else set()
     tracks_berzerkers_catalog_tool = base in (
         CRAVEN_BASE,
@@ -556,6 +592,7 @@ def _load_admission(
         BERZERKER_GLAIVE_BASE,
         BLOOD_OFFERING_BASE,
         HELM_OF_BRAZEN_IRE_BASE,
+        FAVOURED_OF_KHORNE_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
@@ -599,6 +636,26 @@ def _load_admission(
             if relative_source in inherited_preimages
             else hashlib.sha256(path.read_bytes()).hexdigest()
         )
+        raw_source = raw_sources.get(relative_source)
+        if raw_source is not None:
+            # The retained Blessings file uses CRLF. The engine manifest uses LF.
+            if (
+                raw_source.keys() != {"before", "after"}
+                or raw_source["before"] == raw_source["after"]
+                or raw_source["after"] != observed
+                or current is None
+                or previous is None
+            ):
+                raise SystemExit(f"{name} raw runtime source drifted: {relative_source}")
+            if (
+                relative_source not in inherited_preimages
+                and current["sha256"]
+                != hashlib.sha256(
+                    path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+                ).hexdigest()
+            ):
+                raise SystemExit(f"{name} normalized runtime source drifted: {relative_source}")
+            observed = current["sha256"]
         if current is None or current == previous or current["sha256"] != observed:
             raise SystemExit(f"{name} runtime source drifted: {relative_source}")
         if previous is None:
@@ -606,7 +663,9 @@ def _load_admission(
             sources[relative_source] = None
         else:
             retained[relative] = previous
-            sources[relative_source] = previous["sha256"]
+            sources[relative_source] = (
+                previous["sha256"] if raw_source is None else raw_source["before"]
+            )
     if tracks_berzerkers_catalog_tool:
         tools = data.get("source_tools")
         if tools is None or tools.keys() != {CRAVEN_TOOL}:

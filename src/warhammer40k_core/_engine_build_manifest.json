@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ca4b12e612bfce3aa3d35bd9d6b1e3633f4aee9147d16cca75c958aeede6f439",
-  "fingerprint": "ca4b12e612bfce3aa3d35bd9d6b1e3633f4aee9147d16cca75c958aeede6f439",
-  "resource_count": 3349,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:550157f203596803c04a8b6665e18d5ec181cbe1e9900b9b638013bfc78e88a4",
+  "fingerprint": "550157f203596803c04a8b6665e18d5ec181cbe1e9900b9b638013bfc78e88a4",
+  "resource_count": 3350,
   "resources": [
     {
       "byte_length": 113,
@@ -1355,9 +1355,9 @@
       "sha256": "d9f6f3ed1886807c3e698fc21490a40113703ca10ae0ff8639f3ac9044bc975a"
     },
     {
-      "byte_length": 10830,
+      "byte_length": 13382,
       "path": "warhammer40k_core/engine/battle_round_hooks.py",
-      "sha256": "352921209d966059cf1846534cc182ee4ebf991b30616976e545639a17c08b49"
+      "sha256": "093c4184eb0b0971f422e88942cd32547583e260d7287cb63336b14c83e4b2b7"
     },
     {
       "byte_length": 37869,
@@ -1485,9 +1485,9 @@
       "sha256": "1efd7933cb822832e906fad399f23919e3e02203f770d461bf91850fd23b67e5"
     },
     {
-      "byte_length": 9083,
+      "byte_length": 9061,
       "path": "warhammer40k_core/engine/boundary_rule_authority.py",
-      "sha256": "4ecc7d5b5e8c51aa1df4c3c42e259a0c092cce9cecf17b6bc01b27fe04a501e8"
+      "sha256": "60037b61d8cb39c43b66050896fb6930f8f7122686af50c74ebd35fe5e848a83"
     },
     {
       "byte_length": 8801,
@@ -10165,14 +10165,14 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 45066,
+      "byte_length": 45171,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
-      "sha256": "cd6055c31b152260ce33833871656addb18170960c39b50908f49552c97bb0b8"
+      "sha256": "46d994ff55f69423371b2b0bafbf0c7ad821baa0b5ea353f312d91cf1f1bf6c9"
     },
     {
-      "byte_length": 7263,
+      "byte_length": 15333,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
-      "sha256": "641c0c6ba997e7b180d123e35def8f5f8f4fd9e273213de0d652889493ade426"
+      "sha256": "ffd05fa981842609d5352d451315d093c229d32273f4d274f7afd2961ffd1756"
     },
     {
       "byte_length": 172,
@@ -10400,9 +10400,9 @@
       "sha256": "b1b3497551bb86526f4b6040a9b077107051487016c8a161c5a5cc13a2ea689e"
     },
     {
-      "byte_length": 5444,
+      "byte_length": 5448,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py",
-      "sha256": "3fa7d6fd354b1cc94aaf90ab311e67dbc52b358683b21c4148dd2c308f063e0c"
+      "sha256": "52cc041fe8a3ec3ef8e905384bbabf80b750fd2b613e084a3a2bb366c60db39e"
     },
     {
       "byte_length": 12831,
@@ -16548,6 +16548,11 @@
       "byte_length": 39361,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
       "sha256": "a40a5c7910b167d4e134eed67a164ee2b7f1c22097bc39025f990c34cfc8f3be"
+    },
+    {
+      "byte_length": 1404,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py",
+      "sha256": "8da75c89ea2f65bd57244c9e960b14dc8fbf7d6644ec5b585a73571c89ff77cf"
     },
     {
       "byte_length": 6583,

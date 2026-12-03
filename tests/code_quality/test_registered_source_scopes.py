@@ -921,10 +921,18 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     glaive = scopes.registered_scope(scopes.BERZERKER_GLAIVE_BASE)
     blood_offering = scopes.registered_scope(scopes.BLOOD_OFFERING_BASE)
     helm = scopes.registered_scope(scopes.HELM_OF_BRAZEN_IRE_BASE)
+    favoured = scopes.registered_scope(scopes.FAVOURED_OF_KHORNE_BASE)
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": helm.spec_path,
+        "role_specification": favoured.spec_path,
     }
+    assert scopes.read_role_spec(ROOT, scope_base=favoured.base)["base"] == favoured.base
+    assert favoured.harness == helm.harness
+    assert favoured.required == helm.required
+    assert favoured.derived == helm.derived
+    assert favoured.new_treatment == {scopes.PACKAGE + "world_eaters_favoured_of_khorne_v995.py"}
+    assert provenance.registered_provenance_context(favoured.spec_path) is not None
+    assert provenance.registered_provenance_context(favoured.report_path) is not None
     assert scopes.read_role_spec(ROOT, scope_base=helm.base)["base"] == helm.base
     assert helm.harness == blood_offering.harness
     assert helm.required == blood_offering.required

@@ -1,0 +1,67 @@
+{
+  "base": "a88e543113836a205c3daff6ebe2591cf0d1c3e2",
+  "control_plane": {
+    "data/source_audits/ci64_provenance_v1/favoured-of-khorne-v1.json": "Authenticates exact runtime and native regression source bytes outside the timed contract process.",
+    "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json": "Declares the closed input roles before measurement.",
+    "docs/performance/policy-v3/operation-map.json": "Declares operation owners and the active benchmark role specification.",
+    "scripts/engine_numerical_identity_test_admission.py": "Preserves the reviewed source preimages through the exact successor.",
+    "scripts/fortification_engagement_test_admission.py": "Adds the native regression inventory without changing retained selections.",
+    "scripts/horrifying_beauty_test_admission.py": "Validates the pinned Favoured receipt and the preceding Helm receipt.",
+    "tests/code_quality/test_registered_source_scopes.py": "Verifies exact active and historical scope routing outside the timed testcase.",
+    "tests/daemons_native_source_preservation.py": "Authenticates the additive registration against its exact predecessor.",
+    "tests/factions/world_eaters/unit/test_favoured_of_khorne.py": "Exercises native battle-round Blessings sequencing, limits and restore outside the timed contract case.",
+    "tools/performance_tool_inputs_v4.py": "Registers the closed comparison scope and verifies the two input inventories.",
+    "tools/source_scope_provenance.py": "Registers the exact role specification and report for provenance scanning."
+  },
+  "derived_outputs": [
+    "contracts/examples/persistence/session-persistence.json",
+    "contracts/examples/sessions/session-command-outcome.json",
+    "contracts/examples/sessions/session-command-started.json",
+    "contracts/examples/sessions/session-metadata-created.json",
+    "contracts/examples/support-profile-player-a-redacted.json",
+    "contracts/examples/support-profile-player-b-redacted.json",
+    "contracts/examples/support-profile.json",
+    "contracts/manifest.json",
+    "src/warhammer40k_core/_engine_build_manifest.json"
+  ],
+  "family": "external_contract_source_reuse",
+  "harness": [
+    "scripts/check_ci_attribution_supervisor.py",
+    "scripts/ci_attribution_supervisor.py",
+    "scripts/measure_vyper_source_binding.py",
+    "scripts/source_reuse_experiment.py",
+    "tests/code_quality/test_phase18m_conformance_boundary.py",
+    "tests/conftest.py",
+    "tests/timing_plugin.py"
+  ],
+  "required_dependencies": [
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Abilities.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_abilities.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_keywords.json",
+    "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json/Datasheets_leader.json",
+    "docs/DECISION_SUBMISSION_CATALOG.md",
+    "docs/source_rules/faq-warhammer-open-tacoma-2026-dtb3ingprd-cvcl2agtfd.pdf",
+    "docs/source_rules/tacoma-open-2026-source-package.json",
+    "pyproject.toml",
+    "scripts/check_ci_attribution_supervisor.py",
+    "scripts/ci_attribution_supervisor.py",
+    "scripts/source_reuse_experiment.py",
+    "tests/code_quality/test_phase18m_conformance_boundary.py",
+    "tests/conftest.py",
+    "tests/timing_plugin.py",
+    "uv.lock"
+  ],
+  "schema": "tool-input-roles-v4",
+  "treatment": [
+    "src/warhammer40k_core/engine/battle_round_hooks.py",
+    "src/warhammer40k_core/engine/boundary_rule_authority.py",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_favoured_of_khorne_v995.py",
+    "tools/generate_ability_support_matrix.py",
+    "tools/generate_berzerkers_development_catalog.py"
+  ],
+  "workload": "tests/code_quality/test_phase18m_conformance_boundary.py"
+}
