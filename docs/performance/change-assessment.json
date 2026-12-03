@@ -372,21 +372,21 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "0b55f7f0cf17b6450c78066eba91a18bf7912e3508fb8dd47bc071a16479b66e",
+      "after_sha256": "20eda9332a02473c0f22c7583a0296cfa489b649c201f6dce03a6be7627bc537",
       "before_sha256": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b",
       "owners": {
         "@document": {
-          "after": "0b55f7f0cf17b6450c78066eba91a18bf7912e3508fb8dd47bc071a16479b66e",
+          "after": "20eda9332a02473c0f22c7583a0296cfa489b649c201f6dce03a6be7627bc537",
           "before": "7aa958ccd40f61e0329f962a4677734edebbe9e3efa8450d29b3bd5a89109f7b"
         }
       }
     },
     "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json": {
-      "after_sha256": "39676af1570f5c52b3b2657995d5971be3f8e241a55305b6136137b376aec53b",
+      "after_sha256": "03e66222fc54f8c74920316f72d308948fc29014e4210f40cdd2946b5703d102",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "39676af1570f5c52b3b2657995d5971be3f8e241a55305b6136137b376aec53b",
+          "after": "03e66222fc54f8c74920316f72d308948fc29014e4210f40cdd2946b5703d102",
           "before": null
         }
       }
@@ -813,6 +813,16 @@
         }
       }
     },
+    "tests/code_quality/test_order96_reroll_authority.py": {
+      "after_sha256": "898bf768b26ba17f6e0f985fdb7766ed1f0b15ce910c6a6956fc51cf6acb8f30",
+      "before_sha256": "2aa672859fa8a06d8e63c19492211ba009397431379ae5d3bbebd46db440bad9",
+      "owners": {
+        "test_every_engine_reroll_consumer_has_an_audited_authorizing_decision": {
+          "after": "08c700fb7318e19e4d7eaf523eeae8699758634c6a425e1478043af90990b842",
+          "before": "5bfa93367fd200f013b6a8dd9e1c98c916680d291da053b1fe65c75b3584661d"
+        }
+      }
+    },
     "tests/code_quality/test_registered_source_scopes.py": {
       "after_sha256": "511778fbaa2327407cdb6ec17309a25e91aa87397f91f3323da0a69d4b452139",
       "before_sha256": "e2fc958cc9db9c377f6f43463bd13c93faf5d33ce3b0ba9dec72f67696e2ea26",
@@ -950,11 +960,11 @@
       }
     },
     "tools/performance_tool_inputs_v4.py": {
-      "after_sha256": "8f1a5e0f6ac4f59a70637f64c59393fb753cb21bf3fdaa9f82deeff3b1529f4f",
+      "after_sha256": "4fb6dba6601b5d314b7461331f1bcf607be0fca2fc4e1d47d370d301257bde90",
       "before_sha256": "3530a599f99ab6ab6f8ca1230f267b09d13da8a992d1b0bc8d7fc3545eebaeaf",
       "owners": {
         "@module": {
-          "after": "3a9eb647e500f29b296b4b98ac7e10143827e202fe9f9580b24b95bf10a5a39e",
+          "after": "2637b9a376cca6d7474bf361d1fb954a5f7c2d3a4886176e4e8bb3a4e56a8d0e",
           "before": "23eeb64a6b2a99978e146343bac9bbe1e7ac42885130f51edb425d015c3c8ec3"
         }
       }
@@ -981,7 +991,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "86f832eacbf12ef8b3fedd14266a6fb693ddd9186d19602a1360deb495fd4948",
+  "operation_map_sha256": "0fe7282fe2489adccd72daffa31d580c93a3622b129d7f9842d28c1ae6fd2e14",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "ci/test_shards/durations.json": {
@@ -1660,13 +1670,22 @@
       "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
       "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
     },
+    "tests/code_quality/test_order96_reroll_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
+      "selected_families": [],
+      "source_obligation": "Coverage includes a split Fight, both turns, the preserved 1,985-point roster and separate reroll identities.",
+      "unchanged_work": "The native paths retain all predecessor cases and ordinary shard selection, concurrency and branch-coverage gates."
+    },
     "tests/code_quality/test_registered_source_scopes.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-finite-scope-control-test-registered-source-scopes",
         "engine-numerical-identity-scope-controls",
         "helm-of-brazen-ire-activation-and-evidence",
-        "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
       "rationale": "The exact test, fixture, and scheduling inventory carries native Skulls evidence while retaining the landed Battle-lust and Frenzy cases.",
@@ -1780,7 +1799,6 @@
         "berzerkers-v995-finite-scope-control-source-scope-provenance",
         "helm-of-brazen-ire-activation-and-evidence",
         "registered-source-provenance-projection",
-        "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
       "rationale": "This source and qualification input authenticates exact Skulls provenance, adapter contract or measured scope and retains its predecessor chain.",

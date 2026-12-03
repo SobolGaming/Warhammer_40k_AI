@@ -9,6 +9,7 @@
     "scripts/fortification_engagement_test_admission.py": "Validates exact test selection outside the timed contract workload.",
     "scripts/horrifying_beauty_test_admission.py": "Authenticates the receipt chain for the precise native regression inventory.",
     "tests/code_quality/test_generated_faction_docs.py": "Checks end-user support documentation outside the timed contract workload.",
+    "tests/code_quality/test_order96_reroll_authority.py": "Audits the existing accepted-decision requirement for the shared Blessings reroll consumer.",
     "tests/code_quality/test_registered_source_scopes.py": "Verifies current and historical exact comparison routing.",
     "tests/daemons_native_source_preservation.py": "Authenticates the additive comparison scope registration against the retained bytes.",
     "tests/factions/world_eaters/gameplay_helpers.py": "Provides focused fixture parameters for native Skulls gameplay tests.",

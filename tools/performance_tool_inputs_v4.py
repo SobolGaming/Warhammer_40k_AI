@@ -206,8 +206,8 @@ _SCOPES = (
     ReviewedScope(
         SKULLS_BASE,
         SKULLS_SPEC_PATH,
-        "39676af1570f5c52b3b2657995d5971be3f8e241a55305b6136137b376aec53b",
-        "12ba95da3a1a4c65aad4c2b400e03408ea1750d45c18f669c9d2ab39c762e238",
+        "03e66222fc54f8c74920316f72d308948fc29014e4210f40cdd2946b5703d102",
+        "f89523f8f791914ac47ade1e1fd1776ac60d1150d8ca3a9c1bf645d76770cf78",
         SKULLS_REPORT_PATH,
         frozenset(
             {
@@ -249,6 +249,7 @@ _SCOPES = (
                 "scripts/fortification_engagement_test_admission.py",
                 "scripts/horrifying_beauty_test_admission.py",
                 "tests/code_quality/test_generated_faction_docs.py",
+                "tests/code_quality/test_order96_reroll_authority.py",
                 "tests/code_quality/test_registered_source_scopes.py",
                 "tests/daemons_native_source_preservation.py",
                 "tests/factions/world_eaters/gameplay_helpers.py",

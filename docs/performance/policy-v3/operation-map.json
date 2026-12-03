@@ -397,11 +397,10 @@
         "scripts/fortification_engagement_test_admission.py",
         "scripts/horrifying_beauty_test_admission.py",
         "tests/code_quality/test_generated_faction_docs.py",
-        "tests/code_quality/test_registered_source_scopes.py",
+        "tests/code_quality/test_order96_reroll_authority.py",
         "tests/daemons_native_source_preservation.py",
         "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py",
-        "tools/performance_tool_inputs_v4.py",
-        "tools/source_scope_provenance.py"
+        "tools/performance_tool_inputs_v4.py"
       ],
       "owners": [
         "*"
