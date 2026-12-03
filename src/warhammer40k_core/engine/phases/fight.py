@@ -216,6 +216,7 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.selected_target_stratagem_reactions import (
     request_after_unit_selected_as_target_stratagem_if_available,
 )
+from warhammer40k_core.engine.sequencing import sequencing_player_priority
 from warhammer40k_core.engine.stratagem_catalog import eleventh_edition_stratagem_index
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagems import (
@@ -2256,30 +2257,52 @@ def _request_active_fight_phase_stratagem_if_available(
 
     if type(fight_state) is not FightPhaseState:
         raise GameLifecycleError("Active fight stratagem trigger requires fight state.")
-    context = StratagemEligibilityContext.from_state(
-        state=state,
-        player_id=fight_state.fight_order_state.next_player_id,
-        trigger_kind=TimingTriggerKind.DURING_PHASE,
-        timing_window_id=_active_fight_phase_stratagem_timing_window_id(fight_state),
-        trigger_payload={
-            "ordering_band": fight_state.current_ordering_band.value,
-            "next_player_id": fight_state.fight_order_state.next_player_id,
-            "eligible_unit_instance_ids": [context.unit_instance_id for context in contexts],
-            "selected_to_fight_unit_instance_ids": list(
-                fight_state.fight_order_state.selected_to_fight_unit_ids
+    if not any(
+        record.definition.timing.phase in (None, BattlePhase.FIGHT)
+        and record.definition.target_spec.enumerable
+        and not record.disabled
+        for record in handler.stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
+    ):
+        return None
+
+    # Both players' optional rules precede selection. The Core Fight order still
+    # owns the upcoming activation, independent of which player uses a Stratagem.
+    player_ids = sorted(
+        state.player_ids,
+        key=lambda player_id: sequencing_player_priority(
+            player_id=player_id, active_player_id=fight_state.active_player_id
+        ),
+    )
+    trigger_payload: JsonValue = {
+        "ordering_band": fight_state.current_ordering_band.value,
+        "next_player_id": fight_state.fight_order_state.next_player_id,
+        "eligible_unit_instance_ids": [context.unit_instance_id for context in contexts],
+        "selected_to_fight_unit_instance_ids": list(
+            fight_state.fight_order_state.selected_to_fight_unit_ids
+        ),
+    }
+    for player_id in player_ids:
+        context = StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=player_id,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
+            timing_window_id=_active_fight_phase_stratagem_timing_window_id(
+                fight_state, player_id=player_id
             ),
-        },
-    )
-    if stratagem_window_declined_for_context(decisions=decisions, context=context):
-        return None
-    if _stratagem_used_for_context(decisions=decisions, context=context):
-        return None
-    options = stratagem_use_options_from_index(
-        state=state,
-        index=handler.stratagem_index,
-        context=context,
-    )
-    if not options:
+            trigger_payload=trigger_payload,
+        )
+        if stratagem_window_declined_for_context(
+            decisions=decisions, context=context
+        ) or _stratagem_used_for_context(decisions=decisions, context=context):
+            continue
+        options = stratagem_use_options_from_index(
+            state=state,
+            index=handler.stratagem_index,
+            context=context,
+        )
+        if options:
+            break
+    else:
         return None
     request = create_stratagem_use_decision_request(
         state=state,
@@ -2295,7 +2318,7 @@ def _request_active_fight_phase_stratagem_if_available(
                 "battle_round": state.battle_round,
                 "active_player_id": fight_state.active_player_id,
                 "phase": BattlePhase.FIGHT.value,
-                "player_id": fight_state.fight_order_state.next_player_id,
+                "player_id": context.player_id,
                 "stratagem_context": context.to_payload(),
                 "request_id": request.request_id,
                 "phase_body_status": "active_fight_phase_stratagem_pending",
@@ -2309,21 +2332,25 @@ def _request_active_fight_phase_stratagem_if_available(
             "phase": BattlePhase.FIGHT.value,
             "battle_round": state.battle_round,
             "active_player_id": fight_state.active_player_id,
-            "player_id": fight_state.fight_order_state.next_player_id,
+            "player_id": context.player_id,
             "phase_body_status": "active_fight_phase_stratagem_pending",
             "pending_request_id": request.request_id,
         },
     )
 
 
-def _active_fight_phase_stratagem_timing_window_id(fight_state: FightPhaseState) -> str:
+def _active_fight_phase_stratagem_timing_window_id(
+    fight_state: FightPhaseState, *, player_id: str
+) -> str:
     if type(fight_state) is not FightPhaseState:
         raise GameLifecycleError("Active fight stratagem timing requires fight state.")
+    order = fight_state.fight_order_state
     return (
         f"active-fight-stratagem:round-{fight_state.battle_round}:"
-        f"player-{fight_state.fight_order_state.next_player_id}:"
+        f"player-{player_id}:"
         f"band-{fight_state.current_ordering_band.value}:"
-        f"selected-{len(fight_state.fight_order_state.selected_to_fight_unit_ids)}"
+        f"selected-{len(order.selected_to_fight_unit_ids)}:"
+        f"passes-{len(order.eligible_passes)}"
     )
 
 

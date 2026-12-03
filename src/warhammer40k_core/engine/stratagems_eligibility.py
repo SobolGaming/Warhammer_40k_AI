@@ -25,9 +25,11 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     REQUIRED_TRIGGER_CONTEXT_KEYS_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
     TARGET_FORBIDDEN_IF_FELL_BACK_THIS_TURN_KEY,
+    TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY,
     TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY,
     TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
+    TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
     companion_selection_error,
     companion_unit_id_or_none,
@@ -672,6 +674,29 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         and not unit_arrived_from_reserves_this_turn(state=state, unit_instance_id=target_unit_id)
     ):
         return "target_unit_not_arrived_from_reserves_this_turn"
+    if target_unit_id is not None and _optional_generic_metadata_bool(
+        effect_payload, key=TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY
+    ):
+        from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
+            rules_unit_charged_this_turn,
+        )
+
+        if not rules_unit_charged_this_turn(state=state, unit_instance_id=target_unit_id):
+            return "target_unit_did_not_make_charge_move_this_turn"
+    if target_unit_id is not None and _optional_generic_metadata_bool(
+        effect_payload, key=TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY
+    ):
+        from warhammer40k_core.engine.fight_eligibility_queries import (
+            unit_was_selected_to_fight_this_phase,
+        )
+
+        fight_state = state.fight_phase_state
+        if fight_state is None:
+            return "missing_fight_selection_state"
+        if unit_was_selected_to_fight_this_phase(
+            state=state, fight_state=fight_state, unit_instance_id=target_unit_id
+        ):
+            return "target_already_selected_to_fight"
     target_contextual_status = _optional_generic_metadata_identifier(
         effect_payload,
         key=TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY,

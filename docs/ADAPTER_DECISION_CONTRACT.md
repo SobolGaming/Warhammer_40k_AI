@@ -2118,8 +2118,13 @@ fight-activation request when legal options exist. Shooting payloads include
 `selected_unit_instance_ids`, `shot_unit_instance_ids`, and
 `skipped_unit_instance_ids`; Fight payloads include `ordering_band`,
 `next_player_id`, `eligible_unit_instance_ids`, and
-`selected_to_fight_unit_instance_ids`. After a friendly unit Falls Back, Movement
-may emit trigger kind `just_after_friendly_unit_falls_back` with
+`selected_to_fight_unit_instance_ids`. Before each ordinary Fight selection,
+the engine gives both players their eligible optional Stratagem windows in Core
+01.03.02 order. The request actor owns the Stratagem choice. The
+`next_player_id` and `eligible_unit_instance_ids` describe the upcoming Fight
+selection under Core 12.04. A recorded pass gives each player a fresh window
+when another Fight selection follows. After a friendly unit Falls Back, Movement may emit
+trigger kind `just_after_friendly_unit_falls_back` with
 `fell_back_unit_instance_id`, `engaged_enemy_unit_instance_ids`,
 `movement_activation_completed_event_id`, source request ID, and source result
 ID. Lethal Ruse options for ANHRATHE targets include `effect_selection_kind:

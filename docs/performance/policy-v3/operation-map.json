@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/favoured-of-khorne-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -265,6 +265,38 @@
     }
   },
   "operations": {
+    "hack-and-slash-fight-timing": {
+      "paths": [
+        "src/warhammer40k_core/engine/sequencing.py"
+      ],
+      "owners": [
+        "sequencing_player_priority",
+        "sequencing_tier"
+      ],
+      "families": [
+        "fight"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "hack-and-slash-source-and-qualification": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/hack-and-slash-v1.json",
+        "docs/factions/world-eaters.md",
+        "docs/performance/policy-v3/hack-and-slash-input-roles-v4.json",
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py"
+      ],
+      "owners": [
+        "@document",
+        "_complete_hack_and_slash_charge",
+        "_hack_and_slash_options",
+        "_hack_and_slash_session",
+        "test_hack_and_slash_*"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "attached-strategic-reserves-deployment": {
       "paths": [
         "data/source_audits/ci64_provenance_v1/attached-strategic-reserves-v1.json",
