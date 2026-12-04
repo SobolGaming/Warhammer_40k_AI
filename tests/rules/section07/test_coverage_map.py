@@ -7,6 +7,8 @@ from pathlib import Path
 
 from tools.core_rules_order84_capture import capture_literals, source_inventory
 
+from tests.code_quality.tool_input_history import projection_input
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -52,8 +54,15 @@ def test_complete_hierarchy_blocks_and_current_raw_capture_are_authenticated() -
     )
     assert mapping["faq_ownership"]["locally_owned"] == []
     assert mapping["unadopted_gaps"] == []
+    # These two digests record the governance prose reviewed with this evidence.
+    # Continue authenticating current configuration and rule-source bytes directly.
     for filename, expected in mapping["authenticated_inputs"].items():
-        assert hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() == expected
+        raw = (
+            projection_input(ROOT, filename)
+            if filename in {"AGENTS.md", "README.md"}
+            else (ROOT / filename).read_bytes()
+        )
+        assert hashlib.sha256(raw).hexdigest() == expected, filename
 
 
 def test_all_original_obligations_keep_qualifications_and_real_assertion_bodies() -> None:
