@@ -281,6 +281,28 @@ The focused Meatgrinder scoring control uses generic fixture armies and native p
 
 A fresh supervised Ubuntu WSL2 profile used staged tree `511c530cf4a934ebbd9d6e6f6b10062ad89a17fc` against landed base `bdfca2271f4bf0b179fa6ad2fb5113d385b67f99`. It covered the new mandatory-reroll and transport projection code at runtime fingerprint `51c1f5816c60822427a96f67982df17202deaa4275772bdb518e1e55a3e2174f`. All 6,921 tests passed in 1,186.869 seconds, with 69.41% coverage against the 68% gate. The measured inputs stayed unchanged at digest `48e2e47617b92c781501ba7e08510273e58c42147efd72ad642c1bdfe55f2080`. The new twelve-shard plan uses those JUnit timings. The local supervisor receipt SHA-256 is `7f2b9702c3998bb2b1aa5fa992f7a41dcda777d4fcddbe120cce87fe31ea16a5`.
 
+### Opt-in native opening smoke
+
+When editing deployment or round-start rules, run this deterministic mirror from
+the repository root.
+
+```bash
+uv run --no-sync python -B -m scripts.smoke_berzerkers_opening
+```
+
+The smoke runs one case with both submitted 1,985-point rosters on Purge the Foe
+layout 1. It completes native setup, verifies 11 passengers in each Rhino
+including Khârn, and submits Driven by Ultimate Rage and No Blessing on both
+sides. It stops at the first round-one Movement offer after 54 accepted
+decisions. Strict JSON restore and exact replay verify that boundary and its
+viewer projection. The command prints the result and segment timings.
+
+The smoke is outside default pytest collection and the hosted shards. Its
+evidence ends at the first Movement offer. Full-game stock qualification
+requires a current-engine mirror through final scoring and an exact replay
+covering that full game. The smoke uses the roster's documented development
+geometry.
+
 ### Stock Forgefiend five-round replay
 
 The stock Windows run used Berzerkers gameplay head `e9aaf8421b13895389e03dd9a53c3c05c026ce72` on landed Forgefiend #779 `408d6c60093092c5615c3be898e824b9bb515424` with engine fingerprint `7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460`. The matching runtime, scenario inputs, strict test fixture and roster bytes are the basis for carrying this evidence forward onto #780. The earlier in-memory continuation above remains historical.
