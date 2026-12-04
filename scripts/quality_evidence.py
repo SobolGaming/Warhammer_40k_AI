@@ -810,12 +810,23 @@ def artifact_name(expected: dict[str, str], shard: str) -> str:
     )
 
 
-def validate_performance(
-    directory: Path, admitted: dict[str, Any], expected: dict[str, str], root: Path
+def validate_performance_disposition(
+    root: Path, report: dict[str, Any], expected: dict[str, str]
 ) -> None:
-    """Check preserved producer evidence, never re-admit its runtime on a different host."""
-    report_path = directory / "performance/performance-smoke.json"
-    report = read_json(report_path)
+    """Bind the receipt to the independently supplied run identity."""
+    require(isinstance(report, dict), "Malformed performance receipt")
+    if report.get("status") == "skipped":
+        from scripts.performance_scope import skip_receipt
+
+        require(expected["base"] != expected["checkout"], "Performance base equals checkout")
+        scope = skip_receipt(root, expected["base"], expected["pr_head"] or None)
+        require(
+            scope is not None
+            and report == scope
+            and report["checkout_head"] == expected["checkout"],
+            "Incorrect performance scope receipt",
+        )
+        return
     require(
         report.get("inputs_unchanged") is True
         and report.get("status") == "passed"
@@ -824,6 +835,23 @@ def validate_performance(
         and report.get("pull_request_head") == (expected["pr_head"] or None),
         "Wrong or failed performance receipt identity",
     )
+
+
+def validate_performance(
+    directory: Path, admitted: dict[str, Any], expected: dict[str, str], root: Path
+) -> None:
+    """Check preserved producer evidence without re-admitting its runtime on another host."""
+    report_path = directory / "performance/performance-smoke.json"
+    report = read_json(report_path)
+    validate_performance_disposition(root, report, expected)
+    if report.get("status") == "skipped":
+        copy = directory / "performance/performance-attempts/not-applicable.json"
+        require(
+            copy.read_bytes() == report_path.read_bytes()
+            and sha(report_path.read_bytes()) == admitted["performance"]["sha256"],
+            "Performance scope receipt changed after same-runner admission",
+        )
+        return
     require(
         sha(report_path.read_bytes()) == admitted["performance"]["sha256"],
         "Performance receipt changed after same-runner admission",

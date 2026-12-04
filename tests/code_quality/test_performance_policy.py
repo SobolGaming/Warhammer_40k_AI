@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
@@ -12,6 +13,7 @@ from typing import Any, cast
 import pytest
 from scripts.check_performance_policy import validate_current, validate_smoke_report
 from scripts.performance_smoke import CASE_LIMIT_SECONDS, CASES, PROCESS_LIMIT_SECONDS, WORKLOAD
+from scripts.quality_evidence import encoded, read_json, sha, validate_performance_disposition
 from tools.performance_policy import (
     ASSESSMENT,
     MAP,
@@ -27,6 +29,7 @@ from tools.performance_policy import (
 )
 from tools.performance_private_randomness import private_randomness_policy_predecessor
 
+from tests.code_quality.tool_input_history import projection_input
 from tests.performance_evidence_helpers import (
     HISTORICAL_BASE,
     assert_historical_report,
@@ -613,6 +616,12 @@ def test_historical_evidence_is_immutable_and_unknown_inputs_never_fall_back() -
 
 def test_required_current_receipt_matches_this_checkout_and_assessment() -> None:
     report = read_object(ROOT / "reports/performance-smoke.json")
+    directory = Path(os.environ["QUALITY_EVIDENCE_DIR"])
+    start = read_json(directory / "start.json")
+    assert sha(encoded(start)) == os.environ["QUALITY_EVIDENCE_BINDING"]
+    validate_performance_disposition(ROOT, report, start["context"])
+    if report.get("status") == "skipped":
+        return
     assert report["inputs_unchanged"] is True
     base = report["base_revision"]
     pr_head = report["pull_request_head"]
@@ -793,6 +802,10 @@ def test_operation_map_uses_real_driver_and_owner_paths() -> None:
         assert (ROOT / str(family["driver"])).is_file()
         assert (ROOT / str(family["historical_workload_reference"])).is_file()
     operations = object_value(mapping["operations"])
+    # Retained operations name the original timing input. Live timing hints are optional.
+    timing_hint = "ci/test_shards/durations.json"
+    archived_timing = json.loads(projection_input(ROOT, timing_hint))
+    assert isinstance(archived_timing["case_seconds"], dict)
     retirement = "obsolete-standalone-diagnostic-retirement"
     retired_paths = [
         "scripts/probe_order80_normal_move.py",
@@ -851,7 +864,8 @@ def test_operation_map_uses_real_driver_and_owner_paths() -> None:
         assert isinstance(patterns, list)
         for pattern in cast(list[object], patterns):
             assert isinstance(pattern, str)
-            assert any(fnmatch.fnmatchcase(path, pattern) for path in paths), pattern
+            if pattern != timing_hint:
+                assert any(fnmatch.fnmatchcase(path, pattern) for path in paths), pattern
 
 
 @pytest.fixture(scope="module")

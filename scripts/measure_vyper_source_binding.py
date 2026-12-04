@@ -1,4 +1,4 @@
-"""Retain six serial original-workload samples for a registered exact-base source scope.
+"""Retain six serial original-workload samples against the actual base checkout.
 
 Invoke from the candidate shared environment with --base-root, --head-root and a
 new --output directory. No checkout, dependency installation or cleanup occurs.
@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import cast
 
 from tools import performance_tool_inputs as original
+from tools import performance_tool_inputs_content as content
 from tools import performance_tool_inputs_v4 as exact
 from tools.performance_policy import POLICY, canonical_digest, runtime_inputs, validate_comparison
 
@@ -94,8 +95,8 @@ def invoke_owned(
     return directory
 
 
-def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -> None:
-    scope = exact.registered_scope(scope_base)
+def run(base: Path, head: Path, output: Path, *, scope_base: str | None = None) -> None:
+    scope = exact.registered_scope(scope_base) if scope_base is not None else None
     started = time.monotonic()
     remaining_job = (
         3600 - (time.time() - float(os.environ["REUSE_JOB_START"])) - 120
@@ -120,34 +121,70 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
             ["git", "status", "--porcelain", "--untracked-files=normal"], cwd=root
         ):
             raise ValueError("Measurements require clean committed source checkouts.")
-    if (
-        subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=base).decode().strip()
-        != scope.base
-    ):
-        raise ValueError("Measurement baseline must equal the registered reviewed base.")
-    head_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=head).decode().strip()
-    input_digest = canonical_digest(runtime_inputs(head))
-    binding = exact.comparison_inputs(
-        head, base=scope.base, head_input_digest=input_digest, measured_head=head_revision
-    )
-    sides = original.input_object(binding["sides"])
-    for side, root in roots.items():
-        expected = original.input_object(original.input_object(sides[side])["inventory"])
-        observed, _ = exact.current_inventory(root, scope_base=scope.base)
-        if observed != expected:
-            raise ValueError(
-                "Physical checkout differs from independently bound " + side + " Git bytes."
+    revisions = {
+        side: subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root).decode().strip()
+        for side, root in roots.items()
+    }
+    base_revision = revisions["base"]
+    if scope is not None and base_revision != scope.base:
+        raise ValueError("Measurement baseline must equal the registered historical base.")
+
+    def binding_now() -> dict[str, object]:
+        input_digest = canonical_digest(runtime_inputs(head))
+        if scope is None:
+            return content.comparison_inputs(
+                head, base=base_revision, head_input_digest=input_digest
             )
+        return exact.comparison_inputs(
+            head,
+            base=base_revision,
+            head_input_digest=input_digest,
+            measured_head=revisions["head"],
+        )
+
+    binding = binding_now()
+    input_digest = str(binding["head_input_digest"])
+    sides = original.input_object(binding["sides"]) if scope is not None else {}
+    inventory_digests = (
+        original.input_object(binding["inventories_sha256"]) if scope is None else {}
+    )
+
+    def check_physical_sources() -> None:
+        for side, root in roots.items():
+            if (
+                subprocess.check_output(
+                    ["git", "status", "--porcelain", "--untracked-files=normal"], cwd=root
+                )
+                or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root).decode().strip()
+                != revisions[side]
+            ):
+                raise ValueError("Measured arm source or checkout drifted: " + side)
+            if scope is None:
+                content.validate_physical_inventory(root, inventory_digests[side])
+            else:
+                expected = original.input_object(original.input_object(sides[side])["inventory"])
+                observed, _ = exact.current_inventory(root, scope_base=base_revision)
+                if observed != expected:
+                    raise ValueError("Measured arm bytes drifted: " + side)
+
+    check_physical_sources()
+    tree_digests = original.input_object(binding["contract_trees_sha256"]) if scope is None else {}
     output.mkdir(parents=True, exist_ok=False)
     write(output / "input-binding-before.json", binding)
     dependencies = dependency_identity()
     write(output / "dependencies-before.json", dependencies)
-    harness = {p: hashlib.sha256((head / p).read_bytes()).hexdigest() for p in scope.harness}
-    if original.input_object(binding["harness"])["head"] != harness:
+    harness_paths = scope.harness if scope is not None else content.HARNESS
+    harness = {p: hashlib.sha256((head / p).read_bytes()).hexdigest() for p in harness_paths}
+    recorded_harness = (
+        original.input_object(binding["harness"])["head"]
+        if scope is not None
+        else {p: original.input_object(binding["common"])[p] for p in harness_paths}
+    )
+    if recorded_harness != harness:
         raise ValueError("Executing harness differs from the admitted candidate.")
     external_harness = output / "harness"
     external_harness.mkdir()
-    for relative in scope.harness:
+    for relative in harness_paths:
         target = external_harness / Path(relative).name
         if target.exists():
             raise ValueError("Ambiguous copied harness basename.")
@@ -175,13 +212,7 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
     )
 
     def check_arms() -> None:
-        for arm_side, arm in roots.items():
-            actual, _ = exact.current_inventory(arm, scope_base=scope.base)
-            expected = original.input_object(original.input_object(sides[arm_side])["inventory"])
-            if actual != expected or subprocess.check_output(
-                ["git", "status", "--porcelain", "--untracked-files=normal"], cwd=arm
-            ):
-                raise ValueError("Measured arm source bytes/status drifted: " + arm_side)
+        check_physical_sources()
         for relative, expected_hash in harness.items():
             if (
                 hashlib.sha256((external_harness / Path(relative).name).read_bytes()).hexdigest()
@@ -271,7 +302,7 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
     invoke("cheap-family", cheap_command, head, 90)
     family_cases = set(junit_cases(cheap_directory, 24))
     times: dict[str, list[float]] = {"base": [], "head": []}
-    generated: dict[str, list[dict[str, str]]] = {"base": [], "head": []}
+    generated: dict[str, list[object]] = {"base": [], "head": []}
     for index, side in enumerate(ORDER):
         directory = output / f"original-{index}-{side}"
         command = pytest_command(roots[side], directory)
@@ -309,15 +340,25 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
             for p in sorted(tree.rglob("*"))
             if p.is_file()
         }
-        expected_inventory = original.input_object(original.input_object(sides[side])["inventory"])
-        expected_tree = {
-            p.removeprefix("contracts/"): value
-            for p, value in expected_inventory.items()
-            if p.startswith("contracts/")
-        }
-        if actual != expected_tree:
-            raise ValueError("Generated output differs from the complete bound " + side + " tree.")
-        generated[side].append(actual)
+        if scope is None:
+            actual_digest = canonical_digest(actual)
+            if actual_digest != tree_digests[side]:
+                raise ValueError("Generated contract content differs from the measured " + side)
+            generated[side].append(actual_digest)
+        else:
+            expected_inventory = original.input_object(
+                original.input_object(sides[side])["inventory"]
+            )
+            expected_tree = {
+                p.removeprefix("contracts/"): value
+                for p, value in expected_inventory.items()
+                if p.startswith("contracts/")
+            }
+            if actual != expected_tree:
+                raise ValueError(
+                    "Generated output differs from the complete bound " + side + " tree."
+                )
+            generated[side].append(actual)
         write(directory / "generated-tree.json", actual)
         print(
             f"{index + 1}/6 {side}: {times[side][-1]:.3f}s; complete generated tree verified",
@@ -327,21 +368,13 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
         raise ValueError("Original candidate family set-union differs from 25 cases.")
     if time.monotonic() > deadline:
         raise TimeoutError("Original controller deadline exceeded before completion.")
-    after = exact.comparison_inputs(
-        head,
-        base=scope.base,
-        head_input_digest=canonical_digest(runtime_inputs(head)),
-        measured_head=head_revision,
-    )
+    after = binding_now()
     after_dependencies = dependency_identity()
     write(output / "input-binding-after.json", after)
     write(output / "dependencies-after.json", after_dependencies)
     if after != binding or after_dependencies != dependencies:
         raise ValueError("Source, harness or installed dependencies changed during measurements.")
-    for side, root in roots.items():
-        current, _ = exact.current_inventory(root, scope_base=scope.base)
-        if current != original.input_object(original.input_object(sides[side])["inventory"]):
-            raise ValueError("Measured checkout changed during samples: " + side)
+    check_physical_sources()
     host = {
         "cpu": platform.processor() or platform.machine(),
         "memory_bytes": os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
@@ -360,7 +393,7 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
         "policy": POLICY,
         "family": original.FAMILY,
         "workload_id": original.WORKLOAD_ID,
-        "base_revision": scope.base,
+        "base_revision": base_revision,
         "head_runtime_build_id": runtime_id(head),
         "head_input_digest": input_digest,
         "budget_profile": "current-change-relative-v1",
@@ -381,16 +414,22 @@ def run(base: Path, head: Path, output: Path, *, scope_base: str = exact.BASE) -
     specification = original.input_object(
         original.input_object(json.loads((head / original.MAP_PATH).read_bytes()))["families"]
     )[original.FAMILY]
+    family_specification = original.input_object(specification)
+    validated_report, validation_binding = (
+        content.budget_evidence(head, report, binding, base=base_revision)
+        if scope is None
+        else (report, binding)
+    )
     validate_comparison(
-        report,
-        base=scope.base,
+        validated_report,
+        base=base_revision,
         runtime_id=runtime_id(head),
         input_digest=input_digest,
         family=original.FAMILY,
-        specification=original.input_object(specification),
+        specification=family_specification,
         base_runtime_id=runtime_id(base),
         expected_inputs=expected_inputs,
-        expected_binding=binding,
+        expected_binding=validation_binding,
     )
     check_arms()
     if time.monotonic() > deadline:
@@ -422,7 +461,7 @@ def main() -> None:
     parser.add_argument("--base-root", type=Path, required=True)
     parser.add_argument("--head-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scope-base", default=exact.BASE)
+    parser.add_argument("--scope-base", help="Replay a registered historical V4 scope.")
     args = parser.parse_args()
     run(args.base_root, args.head_root, args.output, scope_base=args.scope_base)
 

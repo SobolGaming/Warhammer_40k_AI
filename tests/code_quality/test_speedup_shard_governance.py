@@ -35,13 +35,12 @@ def test_shard_directory_is_free_of_historical_calibration_bloat() -> None:
     }
     expected = {
         "case-partitions.json",
-        "durations.json",
         "preflight-case-partition.json",
         "step5g-case-partitions.json",
         "worker_benchmark.json",
         *(f"shard-{i}.txt" for i in range(1, 13)),
     }
-    assert set(files) == expected
+    assert expected <= files.keys() <= expected | {"durations.json"}
     assert sum(files.values()) < MAX_SHARD_DIRECTORY_BYTES
     cohort = sharding.covered_native_checkpoint_cohort()
     memberships = [

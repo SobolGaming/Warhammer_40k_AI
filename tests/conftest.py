@@ -171,10 +171,21 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     if not shard_id and explicit_profile is None and not default_profile.is_file():
         return
 
+    if shard_id and os.environ.get("BEHAVIORAL_EXPECTED_NODES"):
+        from scripts.build_test_shards import duration_worksteal_order
+        from scripts.live_behavioral_shards import case_weights, timing_hints
+
+        nodes = tuple(item.nodeid for item in items)
+        hints = timing_hints(Path(explicit_profile) if explicit_profile else default_profile)
+        weighted = duration_worksteal_order(
+            nodes, workers=workers, selector_seconds=case_weights(nodes, hints)
+        )
+        items[:] = [items[index] for index in weighted]
+        return
+
     from scripts.build_test_shards import (
         dispatch_case_seconds,
         duration_worksteal_order,
-        summary_case_seconds,
         worksteal_relevance_order,
     )
 
@@ -191,21 +202,38 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
             )
             order = tuple(order[index] for index in weighted)
     elif len(items) >= 2 * workers and default_profile.is_file():
-        default_summary: object = json.loads(default_profile.read_text(encoding="utf-8"))
-        if isinstance(default_summary, dict) and "case_seconds" in default_summary:
-            selector_seconds = summary_case_seconds(cast(object, default_summary))
-            ordered_nodes = tuple(items[index].nodeid for index in order)
-            if all(
-                node in selector_seconds or node.split("::", 1)[0] in selector_seconds
-                for node in ordered_nodes
-            ):
-                weighted = duration_worksteal_order(
-                    ordered_nodes,
-                    workers=workers,
-                    selector_seconds=selector_seconds,
-                )
-                order = tuple(order[index] for index in weighted)
+        from scripts.live_behavioral_shards import case_weights, timing_hints
+
+        ordered_nodes = tuple(items[index].nodeid for index in order)
+        active_files = set(config.stash[_selection_key].active_files)
+        if all(node.split("::", 1)[0] in active_files for node in ordered_nodes):
+            weighted = duration_worksteal_order(
+                ordered_nodes,
+                workers=workers,
+                selector_seconds=case_weights(ordered_nodes, timing_hints(default_profile)),
+            )
+            order = tuple(order[index] for index in weighted)
     items[:] = [items[index] for index in order]
+
+
+def pytest_collection_finish(session: pytest.Session) -> None:
+    expected_path = os.environ.get("BEHAVIORAL_EXPECTED_NODES")
+    controller = not hasattr(session.config, "workerinput") and session.config.getoption(
+        "numprocesses", 0
+    )
+    if not expected_path or controller:
+        return
+    from scripts.build_test_shards import SERIAL_BEHAVIORAL_CASE
+
+    expected = set(json.loads(Path(expected_path).read_bytes()))
+    if os.environ.get("BEHAVIORAL_ISOLATED_MIRROR") == "1":
+        expected &= {SERIAL_BEHAVIORAL_CASE}
+    else:
+        expected.discard(SERIAL_BEHAVIORAL_CASE)
+    actual = [item.nodeid for item in session.items]
+    if len(actual) != len(set(actual)) or set(actual) != expected:
+        difference = sorted(set(actual) ^ expected)
+        raise pytest.UsageError(f"Behavioral execution differs from preflight: {difference}")
 
 
 def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool | None:

@@ -17,6 +17,7 @@ from tools.core_rules_order95_audit import (
 )
 
 from tests import category_migration_preservation as migration
+from tests.code_quality.tool_input_history import projection_checkout, projection_input
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = "tests/unit/test_phase11e_mission_scoring_cleanup.py"
@@ -30,9 +31,10 @@ def test_private_seed_inactive_api_maintenance_preserves_native_source(tmp_path:
     )
     from scripts.berzerkers_source_test_admission import (
         RANGERS_OWNER,
+        RECEIPT,
         berzerkers_rangers_test_successor,
     )
-    from scripts.build_test_shards import validate_private_rng_inactive_source
+    from scripts.build_test_shards import CUTOVER_PATH, validate_private_rng_inactive_source
     from scripts.engine_numerical_identity_test_admission import (
         ROUND4_BATTLE_SHOCK_BASE,
         ROUND4_BATTLE_SHOCK_OWNER,
@@ -65,20 +67,21 @@ def test_private_seed_inactive_api_maintenance_preserves_native_source(tmp_path:
 
     for relative, fixture_record in private_rng_fixture_records().items():
         if relative == ROUND4_BATTLE_SHOCK_OWNER:
-            # The Round 4 test-inventory audit binds the live successor separately.
+            # Round 4 has a separately retained test-inventory admission.
             current = subprocess.check_output(
                 ["git", "show", f"{ROUND4_BATTLE_SHOCK_BASE}:{relative}"], cwd=ROOT
             )
         elif relative == RANGERS_OWNER:
-            # The live Rangers test has its own exact admission receipt.
+            snapshot = tmp_path / "rangers-admission"
+            projection_checkout(ROOT, snapshot, (CUTOVER_PATH, RANGERS_OWNER, RECEIPT))
             assert relative in berzerkers_rangers_test_successor(
-                ROOT, retained_cutover_sha256=RETAINED_CUTOVER_SHA256
+                snapshot, retained_cutover_sha256=RETAINED_CUTOVER_SHA256
             )
             current = subprocess.check_output(
                 ["git", "show", f"{BERZERKERS_BASE}:{relative}"], cwd=ROOT
             )
         else:
-            current = (ROOT / relative).read_bytes()
+            current = projection_input(ROOT, relative)
         preimage = private_rng_fixture_predecessor(relative, current)
         assert hashlib.sha256(preimage).hexdigest() == fixture_record["before_sha256"]
         assert private_rng_fixture_predecessor(relative, preimage) == preimage
@@ -714,7 +717,7 @@ def test_acts_comparison_registration_preserves_exact_historical_helper(
     target.parent.mkdir(parents=True)
     target.write_bytes((ROOT / acts.PROVENANCE_ARCHIVE).read_bytes())
     current = acts.defiler_provenance_predecessor(
-        (ROOT / "tools/source_scope_provenance.py").read_bytes()
+        projection_input(ROOT, "tools/source_scope_provenance.py")
     )
     if mutation is None:
         assert acts.acts_provenance_predecessor(tmp_path, current) == target.read_bytes()
@@ -775,27 +778,28 @@ def test_acts_live_consumer_rename_preserves_exact_original_bytes(
     "mutation", [None, "archive", "recipe", "assertion", "initializer", "omission"]
 )
 def test_acts_inactive_api_maintenance_preserves_original_evidence(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str | None
+    tmp_path: Path, mutation: str | None
 ) -> None:
-    from scripts.build_test_shards import behavioral_selection, validate_acts_inactive_source
+    from scripts.build_test_shards import (
+        CUTOVER_PATH,
+        historical_behavioral_selection,
+        validate_acts_inactive_source,
+    )
 
     from tests.support import acts_preservation as acts
 
     for path in (acts.INACTIVE_ARCHIVE, acts.INACTIVE_RECIPE):
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((ROOT / path).read_bytes())
-    current = (ROOT / acts.INACTIVE_PATH).read_bytes()
+        target.write_bytes(projection_input(ROOT, path))
+    current = projection_input(ROOT, acts.INACTIVE_PATH)
     live = tmp_path / acts.INACTIVE_PATH
     live.parent.mkdir(parents=True, exist_ok=True)
     live.write_bytes(current)
     if mutation is None:
         validate_acts_inactive_source(tmp_path)
-        behavioral_selection(ROOT)
         original = acts.acts_inactive_predecessor(tmp_path, current)
-        ledger = json.loads(
-            (ROOT / "data/source_audits/ci64_provenance_v1/test-cutover.json").read_bytes()
-        )
+        ledger = json.loads(projection_input(ROOT, CUTOVER_PATH))
         assert (
             hashlib.sha256(original).hexdigest()
             == ledger["inactive_legacy_files"][acts.INACTIVE_PATH]["sha256"]
@@ -826,8 +830,14 @@ def test_acts_inactive_api_maintenance_preserves_original_evidence(
         acts.acts_inactive_predecessor(tmp_path, current)
 
     if mutation == "initializer":
-        ledger_path = ROOT / "data/source_audits/ci64_provenance_v1/test-cutover.json"
-        ledger = json.loads(ledger_path.read_bytes())
+        ledger = json.loads(projection_input(ROOT, CUTOVER_PATH))
+        projection_checkout(
+            ROOT,
+            tmp_path,
+            tuple(path for path in ledger["inactive_updates"] if path != acts.INACTIVE_PATH),
+        )
+        ledger_path = tmp_path / CUTOVER_PATH
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
         ledger["inactive_updates"][acts.INACTIVE_PATH]["after"] = {
             "mode": "100644",
             "bytes": len(current),
@@ -836,20 +846,10 @@ def test_acts_inactive_api_maintenance_preserves_original_evidence(
                 b"blob " + str(len(current)).encode() + b"\0" + current
             ).hexdigest(),
         }
-        original_read_bytes = Path.read_bytes
-
-        def repinned_bytes(target: Path) -> bytes:
-            if target == ROOT / acts.INACTIVE_PATH:
-                return current
-            if target == ledger_path:
-                return json.dumps(ledger).encode()
-            return original_read_bytes(target)
-
-        # Even a coordinated current-file and metadata re-pin cannot widen admission.
-        with monkeypatch.context() as patch:
-            patch.setattr(Path, "read_bytes", repinned_bytes)
-            with pytest.raises(SystemExit, match="Acts inactive"):
-                behavioral_selection(ROOT)
+        ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
+        # Even a coordinated file and metadata re-pin cannot widen the archived admission.
+        with pytest.raises(SystemExit, match="Acts inactive"):
+            historical_behavioral_selection(tmp_path)
 
 
 @pytest.mark.parametrize(
@@ -869,7 +869,8 @@ def test_defiler_registration_retains_exact_acts_predecessor(mutation: str | Non
     from tests.daemons_native_source_preservation import before_pr2_comparison_provenance
     from tests.support import acts_preservation as acts
 
-    raw = before_pr2_comparison_provenance((ROOT / "tools/source_scope_provenance.py").read_bytes())
+    historical = projection_input(ROOT, "tools/source_scope_provenance.py")
+    raw = before_pr2_comparison_provenance(historical)
     addition = b"COMPARISON_ONLY_SCOPE_BASES = (scopes.ACTS_BASE, scopes.DEFILER_BASE)"
     if mutation is None:
         assert hashlib.sha256(acts.defiler_provenance_predecessor(raw)).hexdigest() == (

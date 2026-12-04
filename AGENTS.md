@@ -171,18 +171,13 @@ Changes to hot paths, algorithms, data structures, caches, or gameplay
 orchestration require an appropriate performance assessment. Profiling,
 benchmarking, and optimization of the current rules-engine slice are authorized
 now; this does not authorize premature AI/training or unrelated optimization.
-Follow `docs/performance/PERFORMANCE_POLICY.md` (`rules-engine-performance-v3`):
-every PR has an exact-base, diff-bound reviewed assessment and a required serial
-current-runtime smoke. Preserve historical measurements and their integrity
-checks; a changed global runtime ID does not require refreshing all history.
-Detailed matched comparisons apply to changed algorithms/search, caches,
-serialization/replay work, hot queries/data structures, measured workloads and
-relevant runtime dependencies. Ordinary rule branches and development-only
-dependency changes still require explicit assessment, the smoke, and all live
-semantic/work/cache checks. Unknown owners or missing evidence fail closed.
-For applicable detailed comparisons, measure the actual PR base and head on the
-same environment and workload; keep those records separate from the original
-historical baselines. Do not silently raise budgets or drop hard cases.
+Follow `docs/performance/PERFORMANCE_POLICY.md` (`rules-engine-performance-v3`).
+CI classifies the complete checkout diff against the actual base. Hot-path or
+unclassified changes require an exact-base, diff-bound assessment, applicable
+matched comparisons, and the 180-second serial current-runtime smoke. Data,
+RuleIR, faction-pack, AI and test-only changes receive an explicit scope receipt.
+All lanes still validate current semantics, source provenance, work and caches.
+Keep historical measurements and their original integrity bindings.
 Report incomplete component, gameplay-slice, and full-game evidence separately.
 An unresolved computation or timeout must never become a visibility/rules answer.
 
@@ -207,14 +202,13 @@ shards and enforces combined full-package branch coverage of at least 69%.
 The complete local covered profile remains available for scheduling evidence and
 diagnosis. See `docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md`.
 
-Every behavioral test-file addition, deletion, move, or rename must update the
-committed twelve-shard inventory in `ci/test_shards/`. Regenerate
-`durations.json` and `shard-1.txt` through `shard-12.txt` from admissible
-JUnit evidence as documented in `README.md`. Any new collected node must have a
-valid measured scheduling weight before the PR is marked ready, including when
-its file is already listed. Before committing any test-file change, and before
-opening a draft, run this fail-closed selector and manifest check:
+Behavioral test files and nodes are discovered from the current checkout's
+approved test roots. Before opening a draft, run
 `uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12`.
+CI collects and assigns each node exactly once. Timing hints are refreshed by
+the weekly scheduled job. New nodes use the default 2.5-second planning weight.
+The current suite, quarantine and approved legacy retirements remain enforced.
+Keep retained admission records for historical verification.
 
 Engine behavior tests must use real domain objects or canonical fixtures. This includes movement, shooting, charge, fight, deployment, transports, attached units, damage allocation, replay, decision dispatch, UI routing, and network serialization.
 
@@ -410,9 +404,9 @@ coverage in CI.
 ## Required local checks before opening a draft
 
 Run the affected regressions and applicable performance comparisons. Record their
-commands, observed outcomes and exact head/base. Run the serial smoke and
-diff-bound assessment with the exact base SHA, plus the following static and
-manifest checks:
+commands, observed outcomes and exact head/base. Use a clean committed candidate.
+The performance command below applies the CI scope classifier and writes either
+the skip receipt or the applicable serial smoke and diff-bound assessment.
 
 uv run ruff check .
 uv run ruff format --check .

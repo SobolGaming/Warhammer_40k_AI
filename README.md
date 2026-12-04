@@ -453,42 +453,37 @@ omissions or exclusions. This policy change does not claim either threshold has 
 all required tests and other gates must still succeed. See the
 [active review policy](docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md).
 
-The twelve behavioral manifests in `ci/test_shards/` use deterministic LPT
-duration balancing over `ci/test_shards/durations.json`, seeding the isolated
-bounded mirror case first and assigning the lightest modeled shard to `shard-1`.
-On 17 November 2026, the ~483 MB stacked historical shard-calibration chain was
-retired from the live working tree (remaining preserved in Git history at
-`9747b9b0873b4f442d3cd81f72280b24810d952c`), while `ci-preflight` validates
-source history and builds/caches the selected-source index once per CI push and
-Linux lanes use `${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}`.
-Verify that every selected file or declared case appears exactly once:
+CI preflight collects behavioral pytest nodes on the tested checkout and uploads
+the twelve deterministic shard assignments. Each covered job verifies its
+collection against that plan. Test changes under the approved roots need no
+shard or timing edit. The optional `ci/test_shards/durations.json` seed and
+weekly timing cache provide scheduling hints. Unknown nodes receive 2.5
+seconds, and stale hints for absent nodes are ignored.
 
 ```bash
 uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
 ```
 
-Current scheduling uses only the complete measurements recorded in
-`durations.json` and the twelve generated manifests. Grouped LPT keeps the isolated
-mirror and native screening module in one shard. The mirror always builds cold
-under the original 42-decision/120-second runner, completes all its assertions and
-publishes its source-bound command checkpoint. Native test bodies then run with
-ordinary work stealing and require that checkpoint; a missing or mismatched
-producer fails. Both stages share only their current covered controller's fresh
-temporary root and generation nonce. Other ad-hoc reuse is scoped to the current
-pytest invocation; later controller and developer runs rebuild their inputs.
-`ci-preflight` validates source history and shard membership and performs the
-mandatory cold source-index build before dependent lanes run. Every behavioral
-shard may restore that exact-key index, including shard 1. The local complete
-profile retains its own cold construction stage and unchanged 1,620/1,800-second
-approval/execution supervisor.
+The Monday 05:24 UTC CI schedule measures the default branch with twelve
+covered shards and the normal coverage gate. After a passing run, the refresh
+job reconciles the JUnit reports against the complete collected node inventory
+and uploads `behavioral-timing-hints/durations.json` for 30 days. The job also
+saves a uniquely keyed main-branch cache. Later preflights restore the latest
+available matching Linux runner architecture and Python version. The committed
+hint seeds runs without a matching cache. For local replay, download the
+`behavioral-timing-hints` artifact and pass its `durations.json` to
+`--hint-path`. The job has read-only repository access and creates no branch,
+commit, or PR.
 
-Every supplied JUnit profile must cover the complete current behavioral inventory
-with unique cases and passing setup, call and teardown. Missing, failed, skipped,
-incomplete or invalid-duration cases fail admission. New or changed cases require
-a fresh complete scheduling profile under the current generator. This can block
-making a draft ready even when the per-file manifest check passes. Preserve raw
-report hashes, source labels, environments, worker counts and original timing
-outcomes. Every exact-head shard and combined coverage gate must pass in GitHub.
+Grouped LPT keeps the isolated mirror and both native checkpoint consumers in
+one shard. The mirror runs first under the original 42-decision and 120-second
+limits, and the consumers require its source-bound checkpoint. Covered shards
+retain the existing 1,620-second approval and 1,800-second execution limits.
+Preflight validates fixed source history and builds the selected-source index.
+
+The historical calibration and committed manifests below document prior
+qualification and can be reproduced from their recorded inputs.
+Every exact-head shard and combined coverage gate must pass in GitHub.
 
 Download the `behavior-report-*` artifacts from each chosen complete behavioral
 run into a separate directory outside the checkout, then regenerate (repeat both
@@ -1123,14 +1118,11 @@ cannot identify a worker's death cause by themselves. Diagnostic capture failure
 preserves the workload's original exit status and does not change supervisor clocks,
 cleanup, approval or execution limits.
 
-Four-worker behavioral CI uses `BEHAVIORAL_DISPATCH_PROFILE` to distribute measured
-case costs across xdist's initial worker chunks after deselection. Complete case
-weights come from the same successful JUnit profiles as the file totals; CI does
-not substitute file averages for missing case costs. Shard assignment separately
-accounts for the mirror's serial execution, retaining measured times unchanged
-and recording the four-worker execution model. Missing, negative, nonfinite or
-boolean weights fail closed; measurements rounded to zero remain valid. Finite S25 case validation,
-the complete selected inventory and the 27-minute approval deadline remain mandatory.
+Four-worker behavioral CI reads the current run's timing hints to distribute
+collected cases across xdist's initial worker chunks. Invalid supplied weights
+fail validation. Missing weights use the 2.5-second default. Shard allocation
+charges the isolated mirror separately and the 27-minute approval deadline
+continues to apply to all twelve jobs.
 
 Behavioral lanes log keyed cold-index start/completion and elapsed construction time.
 A case exceeding three minutes emits thread stacks and continues under the existing
@@ -1238,8 +1230,10 @@ uv run --no-sync python scripts/smoke_installed_contract_wheel.py
 After an intentional change to packaged runtime Python/JSON resources or the
 packaged contract schemas, regenerate
 `src/warhammer40k_core/_engine_build_manifest.json` with
-`uv run python scripts/build_engine_build_identity.py` before regenerating the
-external examples that publish that build ID.
+`uv run python scripts/build_engine_build_identity.py`. The external examples
+use a stable, schema-compatible sample build ID. Live session metadata, replay,
+and persistence recovery continue to verify the actual runtime fingerprint.
+Regenerate examples when their documented payloads change.
 
 The Phase 18M-A TypeScript client in
 [`conformance/typescript/`](conformance/typescript/README.md) generates models

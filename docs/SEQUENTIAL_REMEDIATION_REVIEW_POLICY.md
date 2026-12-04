@@ -8,6 +8,20 @@ Prioritize complete playable rules and faction support. This priority does not
 expand an order's authorized implementation scope, authorize prohibited content,
 or present load-only faction content as implemented gameplay.
 
+
+CI discovers behavioral tests from the current checkout and assigns each
+collected node exactly once to twelve jobs. Weekly successful default-branch
+runs publish timing hints. New nodes can merge using the default weight, and
+faction and AI test additions can run independently from the same base. Review
+the actual merged checkout for behavior, typing, imports and contract
+compatibility. The exact quality contexts and covered-shard approval, execution
+and coverage limits still apply.
+
+For hot-path or unclassified diffs, keep the exact-base assessment, matched
+comparisons for affected workloads, and serial smoke. Other diffs produce an
+explicit scope receipt checked by the same code-quality aggregate. The
+[performance policy](performance/PERFORMANCE_POLICY.md) records the scope rules.
+
 ## Blocking findings
 
 Block on incorrect rules, normal legal gameplay failures, and save/load or replay

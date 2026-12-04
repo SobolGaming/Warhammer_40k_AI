@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,6 +28,7 @@ from referencing import Resource
 from referencing.jsonschema import DRAFT202012, EMPTY_REGISTRY, Schema, SchemaRegistry
 from tacoma_2026_source_audit import audit_tacoma_2026_sources
 
+from warhammer40k_core.adapters import capability_manifest, session_protocol, session_recovery
 from warhammer40k_core.adapters.access_control import (
     DEV_ADMIN_TOKEN,
     DEV_PLAYER_A_TOKEN,
@@ -64,6 +67,7 @@ from warhammer40k_core.adapters.server import AdapterGameServer, ServerResponse
 from warhammer40k_core.adapters.session_events import SessionCursorCodec
 from warhammer40k_core.adapters.setup_smoke import canonical_setup_prebattle_smoke_config
 from warhammer40k_core.adapters.support_profile import SUPPORT_PROFILE_SCHEMA_VERSION
+from warhammer40k_core.build_identity import ENGINE_BUILD_ID_PREFIX, current_engine_build_id
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
 from warhammer40k_core.engine.decision_request import (
     DecisionOption,
@@ -93,6 +97,12 @@ from warhammer40k_core.engine.stratagems import (
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.weapon_abilities import WEAPON_ABILITY_SELECTION_DECISION_TYPE
+
+# The examples document the build-ID shape and retain a stable example value.
+# Live session creation and recovery continue to verify the actual runtime ID.
+_EXAMPLE_BUILD_ID = (
+    ENGINE_BUILD_ID_PREFIX + "730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051"
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 _GENERATED_OUTPUT_ROOT_ENV = "_WARHAMMER40K_EXTERNAL_CONTRACT_OUTPUT_ROOT"
@@ -218,6 +228,27 @@ class ExternalContractError(ValueError):
     """Raised when the committed external contract bundle is invalid or drifted."""
 
 
+@contextmanager
+def _example_build_identity() -> Iterator[None]:
+    """Use the sample ID for example generation, before deriving scoped hashes."""
+    runtime_id = current_engine_build_id()
+    if (runtime_id, runtime_id, runtime_id) != (
+        session_protocol.ENGINE_BUILD_ID,
+        session_recovery.ENGINE_BUILD_ID,
+        capability_manifest.ENGINE_BUILD_ID,
+    ):
+        raise ExternalContractError("Contract example generation requires the verified runtime.")
+    session_protocol.ENGINE_BUILD_ID = _EXAMPLE_BUILD_ID
+    session_recovery.ENGINE_BUILD_ID = _EXAMPLE_BUILD_ID
+    capability_manifest.ENGINE_BUILD_ID = _EXAMPLE_BUILD_ID
+    try:
+        yield
+    finally:
+        session_protocol.ENGINE_BUILD_ID = runtime_id
+        session_recovery.ENGINE_BUILD_ID = runtime_id
+        capability_manifest.ENGINE_BUILD_ID = runtime_id
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build or verify the versioned Phase 18D-18L contract bundle."
@@ -235,7 +266,8 @@ def main() -> int:
     if args.write_baseline:
         _new_compatibility_baseline_target(base_ref=args.base_ref)
     _clean_generated_contract_outputs(contract_root=CONTRACT_ROOT)
-    write_contract_examples()
+    with _example_build_identity():
+        write_contract_examples()
     if args.write_baseline:
         _write_new_compatibility_baseline(base_ref=args.base_ref)
     _write_json(MANIFEST_PATH, _contract_manifest())
