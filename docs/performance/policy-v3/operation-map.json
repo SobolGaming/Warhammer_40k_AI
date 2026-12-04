@@ -43143,6 +43143,25 @@
         "scripts/smoke_berzerkers_first_attack.py"
       ],
       "sensitive": false
+    },
+    "oval-wall-los-test-admission": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document",
+        "OvalWallLosReceipt",
+        "current_ellipse_los_inputs",
+        "_assert_unequal_ellipse_wall_resolves_exactly",
+        "_oval_wall_los_receipt",
+        "current_ellipse_los_runtime",
+        "oval_wall_los_manifest_preimage"
+      ],
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/oval-wall-los-test-v1.json",
+        "scripts/congruent_ellipse_los_test_admission.py",
+        "tests/rules/section06/test_visibility.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

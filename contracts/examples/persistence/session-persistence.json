@@ -34,7 +34,7 @@
       }
     ]
   },
-  "content_hash": "9d25c847d0807dea00ecddec936ac6f7840d988ef42b609499991e20ef86df66",
+  "content_hash": "441ad494c846540602bbbed8999160ec94721ca1bac6bd171d6f8b9ddb5e7677",
   "cursor_codec": {
     "cursors": [
       {
@@ -92,7 +92,7 @@
     ],
     "secret_hex": "636f72652d76322d636f6e74726163742d70657273697374656e63652d637572736f722d6b6579"
   },
-  "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74",
+  "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
   "engine_version": "0.1.0",
   "event_retention_limit": 4096,
   "external_contract_version": "49.0.0",
@@ -22879,7 +22879,7 @@
             "session": {
               "catalog_id": "phase9a-canonical",
               "created_at": "2026-08-21T16:00:00Z",
-              "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74",
+              "engine_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
               "engine_version": "0.1.0",
               "event_cursor": "R97RlvsNI8EpiCMW-Y9YNGJ9DH1YJDI8d4l7LDLm4YGGbWSxCk0_pnCphM70Vyiw",
               "game_id": "phase18l-contract-persistence",
@@ -22926,7 +22926,7 @@
       "cursor_registry_finalized": false,
       "event_retention_limit": 4096,
       "game_id": "phase18l-contract-persistence",
-      "history_head": "045abc74fb8165c3d59e4981dfd6a0f2b70a3ba9fd70e34fb132026b6461156f",
+      "history_head": "8872b74fc5c96fe33f7443b8f510081515a552b9502899dda01c9a8f3fbbd5c2",
       "last_activity_at": "2026-08-21T16:00:00Z",
       "lifecycle_status": {
         "decision_request": {
@@ -23048,7 +23048,7 @@
             },
             "token": "k9X2Vf4pj8WfT3NRiiscBE4O7730Y6dN0-Fr-kDbFH2ixk7IQcyDvuPI-YuPUVoF"
           },
-          "journal_entry_hash": "15fe591c790b57248eef2447478155ba4d3c1a0fea1a8a16641bee995fff4e7b",
+          "journal_entry_hash": "1f0787224a43366fd16402a2de81558651c7ae3776046cac7cda509e55d2c4b7",
           "origin": {
             "command_envelope": {
               "command_id": "phase18l-contract-start-000001",
@@ -23066,8 +23066,8 @@
             "origin_kind": "protocol_command"
           },
           "previous_revision_commitment": "07c217bb963d9cafb06f079e8092c286a33b5d97aa9dcab190ed52d943916b68",
-          "response_hash": "b0461942927fa28219089bbb52a4925cf74b73b0de013e2b510b5f9862749116",
-          "revision_commitment": "045abc74fb8165c3d59e4981dfd6a0f2b70a3ba9fd70e34fb132026b6461156f",
+          "response_hash": "9c954c70888d1fd3ee8d7e766482db590625fec80d48b094cfaa5208368c8b92",
+          "revision_commitment": "8872b74fc5c96fe33f7443b8f510081515a552b9502899dda01c9a8f3fbbd5c2",
           "rng_draw_count": 0,
           "rng_history_count": 10,
           "rng_history_hash": "1a9ee08fc21e8e69edf35eb06fa2eac2c747d6b450f272be600aa2fdebca3305",

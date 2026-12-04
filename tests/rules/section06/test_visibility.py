@@ -773,6 +773,65 @@ def test_congruent_ellipse_wall_preserves_full_visibility_authority(
     with pytest.raises(VisibilityComputationError, match="Complete full visibility solver reached"):
         resolve(observer, target, raised, raised)
 
+    _assert_unequal_ellipse_wall_resolves_exactly()
+
+
+def _assert_unequal_ellipse_wall_resolves_exactly() -> None:
+    from fractions import Fraction as F
+
+    from warhammer40k_core.geometry.continuous_visibility import resolve_visibility_pair_uncached
+    from warhammer40k_core.geometry.visibility_exact import CORRIDOR_RADIUS
+    from warhammer40k_core.geometry.visibility_formulas import (
+        ModelDomain,
+        decide_target_part_visible,
+    )
+    from warhammer40k_core.geometry.visibility_occlusion import source_group_obscures
+    from warhammer40k_core.geometry.visibility_witnesses import point_has_self_visible_origin
+
+    def wall(x0: int, x1: int, y0: int | F, y1: int, z0: int, z1: int | F) -> VisibilityPrism:
+        left, right, front, back = map(F, (x0, x1, y0, y1))
+        return VisibilityPrism(
+            ((left, front), (right, front), (right, back), (left, back)),
+            F(z0),
+            F(z1),
+            (left, front, right, back),
+        )
+
+    observer = _axis_aligned_ellipse_prism((0, 0), (2, 1), 3)
+    alternate = _axis_aligned_ellipse_prism((0, -2), (2, 1), 3)
+    target = _axis_aligned_ellipse_prism((30, 0), (1, 0.5), 4)
+    terrain = (
+        wall(13, 18, F(7, 10), 4, 0, 5),
+        wall(14, 16, 1, 2, 0, F(1, 5)),
+        wall(14, 16, 1, 2, 3, F(16, 5)),
+        wall(16, 24, 2, 4, 0, 5),
+        wall(16, 18, 1, 2, 0, 3),
+        wall(17, 18, 1, 2, 3, 5),
+    )
+    # One side of the target remains exposed; its narrow back-facing edge
+    # sees only origins on the far side of the intervening ruin.
+    partial = resolve_visibility_pair_uncached(observer, target, terrain, terrain)
+    assert partial.model_visible
+    assert not partial.model_fully_visible
+    assert partial.full_visibility_proof == "real_algebraic_target_parts"
+    assert source_group_obscures(observer, target, terrain, ())
+
+    exposed = resolve_visibility_pair_uncached(alternate, target, terrain, terrain)
+    assert exposed.model_visible
+    assert exposed.model_fully_visible
+    assert not source_group_obscures(alternate, target, terrain, ())
+
+    # Unequal longitudinal radii with equal lateral radii give one exact XY
+    # tangent origin for the side point, at every observer height.
+    target = _axis_aligned_ellipse_prism((30, 0), (1.5, 1), 3)
+    origin, destination = map(ModelDomain.from_prism, (observer, target))
+    ray_start, ray_end = (F(0), F(1), F(1)), (F(30), F(1), F(1))
+    assert point_has_self_visible_origin(origin, destination, ray_end)
+    for offset in (F(-1, 10000), F(0), F(1, 10000)):
+        boundary = wall(14, 16, 1 + CORRIDOR_RADIUS + offset, 4, 0, 3)
+        assert boundary.intersects_corridor(ray_start, ray_end) is (offset <= 0)
+        assert decide_target_part_visible(origin, destination, ray_end, (boundary,)) is (offset > 0)
+
 
 def test_ellipse_facing_search_checks_base_edge_behind_low_models() -> None:
     from warhammer40k_core.geometry.continuous_visibility import resolve_visibility_pair_uncached

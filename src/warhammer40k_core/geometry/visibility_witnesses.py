@@ -387,24 +387,29 @@ def ellipse_facing_boundary_candidates(
     yield from _ellipse_facing_boundary_at_height(observer, target, height)
 
 
-def congruent_ellipse_has_hidden_part(
+def ellipse_wall_has_hidden_part(
     observer_prism: VisibilityPrism,
     observer: ModelDomain,
     target: ModelDomain,
     blockers: tuple[VisibilityPrism, ...],
 ) -> bool:
-    """Refute full visibility of a congruent elliptical target with an exact side point."""
+    """Refute full visibility with an exact side point near a facing boundary.
+
+    Unequal ellipse axes or heights can still leave a narrow origin cap at the
+    end of a facing arc. The bounded chart search only proposes points. The
+    all-origin certificate checks the entire cap, including tangent origins.
+    """
     if not (
         observer.curved
         and target.curved
-        and observer.axes == target.axes
+        and not _circular_domain(observer)
         and not _circular_domain(target)
         and observer.center != target.center
-        and observer.lower == target.lower < target.upper == observer.upper
+        and target.lower < target.upper
         and any(
             not isinstance(blocker.footprint, RationalEllipse)
-            and blocker.lower <= observer.lower
-            and blocker.upper >= observer.upper
+            and blocker.lower <= min(observer.lower, target.lower)
+            and blocker.upper >= max(observer.upper, target.upper)
             for blocker in blockers
         )
     ):

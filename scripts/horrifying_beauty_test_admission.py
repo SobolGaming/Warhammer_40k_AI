@@ -798,6 +798,10 @@ def _load_admission(
     path = root / MANIFEST
     _selection_no_links(root, path)
     raw_manifest = path.read_bytes() if successor is None else successor.base_manifest
+    if base == AVALANCHE_BASE:
+        from scripts.congruent_ellipse_los_test_admission import oval_wall_los_manifest_preimage
+
+        raw_manifest = oval_wall_los_manifest_preimage(root, raw_manifest)
     manifest = _checked_manifest(raw_manifest, data["manifest"], name)
     live = {entry["path"]: entry for entry in manifest["resources"]}
     retained = dict(live)
