@@ -1,6 +1,11 @@
 """Opt-in native setup, restore, and replay smoke for the submitted Berzerkers mirror."""
 
+import argparse
 import json
+from hashlib import sha256
+from os import fsync, link
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import perf_counter
 
 from tools.generate_berzerkers_development_catalog import (
@@ -30,7 +35,7 @@ from warhammer40k_core.engine.deployment import (
     DeploymentPlacementProposal,
     DeploymentPlacementRequest,
 )
-from warhammer40k_core.engine.event_log import canonical_json, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.mission_setup import MissionSetup
@@ -268,7 +273,23 @@ def _new_session() -> LocalGameSession:
     return session
 
 
-def run_case() -> dict[str, object]:
+def write_smoke_json(path: Path, payload: JsonValue) -> str:
+    """Publish a complete native payload without replacing an existing artifact."""
+    data = canonical_json(payload).encode("utf-8")
+    with NamedTemporaryFile(dir=path.parent, delete=False) as staged:
+        temporary_path = Path(staged.name)
+        try:
+            staged.write(data)
+            staged.flush()
+            fsync(staged.fileno())
+            staged.close()
+            link(temporary_path, path)
+        finally:
+            temporary_path.unlink(missing_ok=True)
+    return sha256(data).hexdigest()
+
+
+def run_case(*, save_checkpoint: Path | None = None) -> dict[str, object]:
     if not __debug__:
         raise RuntimeError("The Berzerkers opening smoke requires assertions.")
     started = perf_counter()
@@ -330,7 +351,9 @@ def run_case() -> dict[str, object]:
     assert first_movement is not None
     assert first_movement["decision_type"] == "select_movement_unit"
     restore_started = perf_counter()
-    checkpoint = json.loads(json.dumps(session.to_persistence_payload(), allow_nan=False))
+    checkpoint: JsonValue = json.loads(
+        json.dumps(session.to_persistence_payload(), allow_nan=False)
+    )
     restored = LocalGameSession.from_persistence_payload(checkpoint)
     assert restored.to_persistence_payload() == checkpoint
     assert restored.view(viewer_player_id="player-a") == opening_view
@@ -360,6 +383,8 @@ def run_case() -> dict[str, object]:
     replay = ReplayRunner.from_payload(artifact, projection_provider=project).run()
     assert replay.reproduced_exactly, replay.diagnostics
     assert replay.reproduced_decision_count == report.final_record_count
+    if save_checkpoint is not None:
+        write_smoke_json(save_checkpoint, checkpoint)
     return {
         "case": _SCENARIO_ID,
         "complete": True,
@@ -382,7 +407,10 @@ def run_case() -> dict[str, object]:
 
 
 def main() -> None:
-    print(json.dumps(run_case(), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--save-checkpoint", type=Path, help="export the verified opening save")
+    args = parser.parse_args()
+    print(json.dumps(run_case(save_checkpoint=args.save_checkpoint), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

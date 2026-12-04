@@ -43111,10 +43111,36 @@
         "_opening_router",
         "_placements",
         "main",
-        "run_case"
+        "run_case",
+        "write_smoke_json"
       ],
       "paths": [
         "scripts/smoke_berzerkers_opening.py"
+      ],
+      "sensitive": false
+    },
+    "berzerkers-v995-opt-in-first-forgefiend-attack": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_Choices",
+        "_Choices.__init__",
+        "_Choices.choose_option",
+        "_Choices.generate_payload",
+        "_attack_outcome",
+        "_boundary",
+        "_cargo",
+        "_object",
+        "_play",
+        "_projection",
+        "_receipt",
+        "_replay",
+        "_target_wounds",
+        "main"
+      ],
+      "paths": [
+        "scripts/smoke_berzerkers_first_attack.py"
       ],
       "sensitive": false
     }

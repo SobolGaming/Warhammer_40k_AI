@@ -303,6 +303,23 @@ requires a current-engine mirror through final scoring and an exact replay
 covering that full game. The smoke uses the roster's documented development
 geometry.
 
+### Opt-in first Forgefiend attack
+
+Use fresh local output paths in the same Python environment for all three commands.
+
+```bash
+uv run --no-sync python -B -m scripts.smoke_berzerkers_opening --save-checkpoint opening.json
+uv run --no-sync python -B -m scripts.smoke_berzerkers_first_attack live opening.json before-normal.json first-attack.json
+uv run --no-sync python -B -m scripts.smoke_berzerkers_first_attack replay first-attack.json
+```
+
+The continuation keeps both Rhino formations embarked and selects Remain
+Stationary in a fixed order. It declines optional reactions, saves before
+submitting Normal Shooting, and declares the issued Ectoplasma cannon against
+the opposing first Forgefiend. It checks both physical Hades copies and stops at
+the first completed attack sequence. The separate replay checks the decision and
+event suffix from the verified Movement offer, including both endpoint projections.
+
 ### Stock Forgefiend five-round replay
 
 The stock Windows run used Berzerkers gameplay head `e9aaf8421b13895389e03dd9a53c3c05c026ce72` on landed Forgefiend #779 `408d6c60093092c5615c3be898e824b9bb515424` with engine fingerprint `7e3999929a4195a3eeb4563c246b6d55431e9341ee5cbffe52ba9977502ad460`. The matching runtime, scenario inputs, strict test fixture and roster bytes are the basis for carrying this evidence forward onto #780. The earlier in-memory continuation above remains historical.

@@ -1,64 +1,110 @@
 {
-  "base": "abfb9cfbb24763de8986eae156fb1867d28f4de8",
+  "base": "a7732fe74b06820ebe28c204b2cf44569d01344b",
   "changes": {
     "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "54a5a2b6c2c88274b3ca6e79ec9cc0834166422825117c5d200d129aee6b57bc",
-      "before_sha256": "1a860c106eaeb5347f84562edc2619862329b8c76129ff632b855797112ed905",
+      "after_sha256": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22",
+      "before_sha256": "54a5a2b6c2c88274b3ca6e79ec9cc0834166422825117c5d200d129aee6b57bc",
       "owners": {
         "@document": {
-          "after": "54a5a2b6c2c88274b3ca6e79ec9cc0834166422825117c5d200d129aee6b57bc",
-          "before": "1a860c106eaeb5347f84562edc2619862329b8c76129ff632b855797112ed905"
+          "after": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22",
+          "before": "54a5a2b6c2c88274b3ca6e79ec9cc0834166422825117c5d200d129aee6b57bc"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "c53835a4667b4311b50c09409761d463169a145d85871e8e713175f2f73f6b81",
-      "before_sha256": "374fd9f9743a49ce8b95e426aa30534fbd9f96877ffc910f92e9364852a95158",
+      "after_sha256": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e",
+      "before_sha256": "c53835a4667b4311b50c09409761d463169a145d85871e8e713175f2f73f6b81",
       "owners": {
         "@document": {
-          "after": "c53835a4667b4311b50c09409761d463169a145d85871e8e713175f2f73f6b81",
-          "before": "374fd9f9743a49ce8b95e426aa30534fbd9f96877ffc910f92e9364852a95158"
+          "after": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e",
+          "before": "c53835a4667b4311b50c09409761d463169a145d85871e8e713175f2f73f6b81"
+        }
+      }
+    },
+    "scripts/smoke_berzerkers_first_attack.py": {
+      "after_sha256": "5578b02a69f96b63ad87343770cba70680153e354e724adc982b6c7b52e1e1d2",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "938b452c19759bd5e1c8b61dbf88cd25c3cd133de81abfbc4d58506844597edd",
+          "before": null
+        },
+        "_Choices": {
+          "after": "1e01e8704bf2fa5de620c13cb58504cf0495a350aea872ce9d4164a3ee6c2178",
+          "before": null
+        },
+        "_Choices.__init__": {
+          "after": "1829572d4f01cf434a332a607e2958d89519488904bf3c62719fc4dc8deddf3f",
+          "before": null
+        },
+        "_Choices.choose_option": {
+          "after": "c0d305e6e55ddd61980971e971112e8baca26aed2a55eff1d74ca620c4135506",
+          "before": null
+        },
+        "_Choices.generate_payload": {
+          "after": "2c0a700f978bb1b3d5479ed2f84613cf58e3ff58f77b2e6b2400b9fbe78b7e10",
+          "before": null
+        },
+        "_attack_outcome": {
+          "after": "56a82b651b544ff08390cc131f1abae8d1b8473a4c4c539685ead0feb2228743",
+          "before": null
+        },
+        "_boundary": {
+          "after": "ee9c2719b4229900ccb3bfcf0f60bac673b929fe2a87cd52e48227898dc70556",
+          "before": null
+        },
+        "_cargo": {
+          "after": "079781f7501765d7d0fa547cd13193f908af121d60d2d1f7d9f3f47bf6e19c5e",
+          "before": null
+        },
+        "_object": {
+          "after": "a645d771736e59c09b0bfced1ba1bf42bb2ce68290830e27cd1ff31b7f8c4604",
+          "before": null
+        },
+        "_play": {
+          "after": "e981740583ca74ae07aabed135acb198310c5b30cfe079074539b53274913862",
+          "before": null
+        },
+        "_projection": {
+          "after": "93d6ce8be41bfc3c143a63ebe872b1dd54baf2aca669e309a26414b94f2f9af8",
+          "before": null
+        },
+        "_receipt": {
+          "after": "36a98b9f453344bc4a6c4b2e2ba8606e2931d14d0645d1d33c5d3489d4fd66ac",
+          "before": null
+        },
+        "_replay": {
+          "after": "b9da08da0612772353add3884ce04582767cb6e097f76e0f25087f9f229d98cc",
+          "before": null
+        },
+        "_target_wounds": {
+          "after": "495462332a14d4449e378c9dddd72d59d25e8e14272fb05f8415be6474798f75",
+          "before": null
+        },
+        "main": {
+          "after": "4d76b1b98fc04ab0d2823e7abd19e3ce29a56e0d4dd0aeb92a4135b4117194d5",
+          "before": null
         }
       }
     },
     "scripts/smoke_berzerkers_opening.py": {
-      "after_sha256": "c077450ad2a06f7a9b2e743381e8fcc63c1377110b13c8a0dea311c3e5eacfcc",
-      "before_sha256": null,
+      "after_sha256": "1ddb3dde9ab47e361a752b1f986b132370bda92a191408dbdbc701ab03460d16",
+      "before_sha256": "c077450ad2a06f7a9b2e743381e8fcc63c1377110b13c8a0dea311c3e5eacfcc",
       "owners": {
         "@module": {
-          "after": "7e8ddb091cfd302f86a9ca25e2e7cc9ee19cc3bd3a23cc9106151c150074be08",
-          "before": null
-        },
-        "_OpeningChoices": {
-          "after": "14e92e5cbe96e002d7d22f0dcca6b2366e3f7a874dbb2064b32b52dde2587034",
-          "before": null
-        },
-        "_OpeningChoices.__init__": {
-          "after": "9c87e36581b1b302380b18e802f3d2a41636f4231c47a9eab33be80083f2c1d3",
-          "before": null
-        },
-        "_OpeningChoices.choose": {
-          "after": "14fc3955aa585b5447c62e55d2144aee4bfa9c51b1c256d6747331640fc500f3",
-          "before": null
-        },
-        "_new_session": {
-          "after": "49f7a582a2c27d6798e67707f70a3c3c9b1b31ab048e29dfcbbe6f6d890a6880",
-          "before": null
-        },
-        "_opening_router": {
-          "after": "4d8aac1cf5ac22d3631af48dd51872f8cdd0b8059b521c20f36e0058455b12c1",
-          "before": null
-        },
-        "_placements": {
-          "after": "b87abeeaf63bda78ad1654fc956fc54b760e5a24f8f524cd6fb6bd57d0f4658b",
-          "before": null
+          "after": "22f4d497c0689f52f24d3409ddb62dc9c5972b58f19e72b44a96a58511cddae8",
+          "before": "7e8ddb091cfd302f86a9ca25e2e7cc9ee19cc3bd3a23cc9106151c150074be08"
         },
         "main": {
-          "after": "c6c7dc697cc302c3cb8eb1aa73209d76e261d7e345449d1a72a6486465f29ad6",
-          "before": null
+          "after": "9598c51c5704ebd47e1d06c652c1f37e69ac847968408c7edd5c2aaa56e9c62a",
+          "before": "c6c7dc697cc302c3cb8eb1aa73209d76e261d7e345449d1a72a6486465f29ad6"
         },
         "run_case": {
-          "after": "979021d4146d10f8e478d63f40c3c4efaaaef204822657fa09ce45a25708a578",
+          "after": "ced12be9baec39b35eb016e511754a5ecffc8a1bd2be63ae2bc8c636ea91124e",
+          "before": "979021d4146d10f8e478d63f40c3c4efaaaef204822657fa09ce45a25708a578"
+        },
+        "write_smoke_json": {
+          "after": "df8985923061b5831b6e15a39ddbba38a9e3525dbf31fa6cfb51e90499256b5b",
           "before": null
         }
       }
@@ -67,7 +113,7 @@
   "comparisons": {},
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "a5cb61f13444f2c1cad0e3f79ce26773508c9534cc846c49adf9b095e0daa613",
+  "operation_map_sha256": "da703bc78b16fc85ac00cffa906686c7c02e2c5ec2aa3ffdbfdb53ba515963fa",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "docs/factions/audit/berzerkers-v995.md": {
@@ -76,10 +122,10 @@
         "paid-fall-back-reaction-source",
         "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Document the explicit command and the first Movement offer as its proof boundary.",
+      "rationale": "Document the opt-in save, continuation, and independent replay commands and their exact boundary.",
       "selected_families": [],
-      "source_obligation": "The existing v995 faction audit supplies the submitted roster and Purge the Foe scenario context.",
-      "unchanged_work": "The audit gives an operator invocation for the separate opt-in opening proof."
+      "source_obligation": "The existing v995 faction audit identifies the submitted lists and Purge the Foe layout 1.",
+      "unchanged_work": "The instructions are for operator invocation and preserve the existing default workflow."
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -90,20 +136,30 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the opt-in opening smoke to one reviewed literal path with its exact implementation owners.",
+      "rationale": "Register the changed owners for the checkpoint writer and the new opt-in attack runner.",
       "selected_families": [],
-      "source_obligation": "The stock owner hash inventory supplies each literal owner name for the one additive registration.",
-      "unchanged_work": "The map has one opt-in registration and retains the existing mandatory performance workload selectors."
+      "source_obligation": "The stock owner inventory supplies the exact literal owners and measured runtime source is unchanged.",
+      "unchanged_work": "Existing selectors keep their policy, and the new selectors require no runtime workload."
+    },
+    "scripts/smoke_berzerkers_first_attack.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-opt-in-first-forgefiend-attack"
+      ],
+      "rationale": "Exercise one native Forgefiend Ectoplasma attack and the exact replay of its decision suffix.",
+      "selected_families": [],
+      "source_obligation": "The verified v995 opening supplies the full legal rosters, official-layout scenario, and issued choices.",
+      "unchanged_work": "The opt-in regression calls existing adapters and replay APIs while adding no work to default CI."
     },
     "scripts/smoke_berzerkers_opening.py": {
       "category": "rule_semantics",
       "operations": [
         "berzerkers-v995-opt-in-opening-smoke"
       ],
-      "rationale": "Exercise the submitted v995 mirror through the first Movement offer with strict restore and exact replay.",
+      "rationale": "Export the strictly verified opening checkpoint when the operator supplies an output path.",
       "selected_families": [],
-      "source_obligation": "The scenario uses the approved Berzerkers roster, development catalog, and native Purge the Foe setup decisions.",
-      "unchanged_work": "An explicit operator invocation runs the opening proof. Production gameplay and default CI continue to use their existing entry points."
+      "source_obligation": "The save is the existing native persistence payload after its strict restore and opening replay pass.",
+      "unchanged_work": "The no-flag command retains its existing verification and output without checkpoint file I/O."
     }
   },
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74"
