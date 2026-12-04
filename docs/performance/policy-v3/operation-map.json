@@ -43098,6 +43098,25 @@
         "docs/performance/policy-v3/battle-lust-input-roles-v4.json"
       ],
       "sensitive": false
+    },
+    "berzerkers-v995-opt-in-opening-smoke": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_OpeningChoices",
+        "_OpeningChoices.__init__",
+        "_OpeningChoices.choose",
+        "_new_session",
+        "_opening_router",
+        "_placements",
+        "main",
+        "run_case"
+      ],
+      "paths": [
+        "scripts/smoke_berzerkers_opening.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
