@@ -8,6 +8,7 @@ from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import EventLog, EventRecord
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.rule_model_destruction import destroy_model_with_rule_reactions
+from warhammer40k_core.engine.rule_model_destruction_result import RuleModelDestructionResult
 
 
 def destroy_rule_model_for_fixture(
@@ -20,6 +21,33 @@ def destroy_rule_model_for_fixture(
     source_model_id: str | None,
 ) -> EventRecord:
     """Create a casualty through the real rule-destruction owner and its evidence."""
+    result = begin_rule_model_destruction_for_fixture(
+        state=state,
+        decisions=decisions,
+        model_id=model_id,
+        destroying_player_id=destroying_player_id,
+        source_unit_id=source_unit_id,
+        source_model_id=source_model_id,
+    )
+    assert result.status is None
+    assert result.model_destroyed_event_id is not None
+    return next(
+        event
+        for event in decisions.event_log.records
+        if event.event_id == result.model_destroyed_event_id
+    )
+
+
+def begin_rule_model_destruction_for_fixture(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    model_id: str,
+    destroying_player_id: str,
+    source_unit_id: str | None,
+    source_model_id: str | None,
+) -> RuleModelDestructionResult:
+    """Begin a staged casualty and return any native continuation decision."""
     phase = state.current_battle_phase
     assert phase is not None
     assert state.active_player_id is not None
@@ -43,7 +71,7 @@ def destroy_rule_model_for_fixture(
             effect_payload={"effect_kind": "fixture_casualties"},
         )
     )
-    result = destroy_model_with_rule_reactions(
+    return destroy_model_with_rule_reactions(
         state=state,
         decisions=decisions,
         model_instance_id=model_id,
@@ -58,13 +86,6 @@ def destroy_rule_model_for_fixture(
         completion_event_payload={"model_instance_id": model_id},
         source_rules_unit_instance_id=source_unit_id,
         source_model_instance_id=source_model_id,
-    )
-    assert result.status is None
-    assert result.model_destroyed_event_id is not None
-    return next(
-        event
-        for event in decisions.event_log.records
-        if event.event_id == result.model_destroyed_event_id
     )
 
 

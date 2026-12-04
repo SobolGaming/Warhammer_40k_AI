@@ -88,3 +88,6 @@ tests/rules/section08/test_command_flow.py -text whitespace=cr-at-eol
 
 # Keep the new active regression member byte-identical across checkouts.
 tests/rules/section03/test_terrain_path_preparation.py text eol=lf
+
+# Preserve raw-byte Blessings successor evidence and its CRLF source convention.
+src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py -text whitespace=cr-at-eol

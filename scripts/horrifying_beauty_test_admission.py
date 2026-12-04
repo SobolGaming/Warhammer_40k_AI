@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
@@ -78,6 +78,10 @@ SKULLS_BASE = "2c80edf5d14e8fb9e117d99c45da605bdc18931d"
 SKULLS_RECEIPT = "data/source_audits/ci64_provenance_v1/skulls-for-the-skull-throne-v1.json"
 SKULLS_SHA256 = "f9116d0dfb96d8d113cee191b5b42dce6ac7f259faa3c3fefcb83101085d0b7b"
 SKULLS_OWNER = "tests/factions/world_eaters/unit/test_skulls_for_the_skull_throne.py"
+
+AVALANCHE_BASE = "cc16182840ba6a8e5a45e435d07a41d1c46e45a3"
+AVALANCHE_RECEIPT = "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json"
+AVALANCHE_SHA256 = "118ed5b507310adcb698522ef5d0a8cbc116c7338fa54d1074921ac9c990cd06"
 
 BATTLE_LUST_BASE = "efc155e6ace084cccf482f1fa9682868dc708187"
 BATTLE_LUST_RECEIPT = "data/source_audits/ci64_provenance_v1/battle-lust-v1.json"
@@ -233,6 +237,36 @@ def skulls_admission(root: Path) -> FightStartAdmission | None:
     return selection_fight_start_admission(root, _validate_skulls_admission)
 
 
+def avalanche_admission(root: Path) -> FightStartAdmission | None:
+    from scripts.engine_numerical_identity_test_admission import selection_fight_start_admission
+
+    return selection_fight_start_admission(root, _validate_avalanche_admission)
+
+
+def _validate_avalanche_admission(root: Path) -> FightStartAdmission | None:
+    return _load_admission(
+        root,
+        receipt_name=AVALANCHE_RECEIPT,
+        receipt_digest=AVALANCHE_SHA256,
+        name="Favoured of Khorne and Adamantine Avalanche",
+        schema="finite-favoured-avalanche-v1",
+        base=AVALANCHE_BASE,
+        owner=SKULLS_OWNER,
+    )
+
+
+def _avalanche_test_successor(root: Path, owner: str) -> FightStartAdmission | None:
+    admission = avalanche_admission(root)
+    if admission is None:
+        return None
+    # Each predecessor authenticates its own preimage; final admission binds both.
+    return replace(
+        admission,
+        tests={owner: admission.tests[owner]},
+        test_preimages={owner: admission.test_preimages[owner]},
+    )
+
+
 def _validate_skulls_admission(root: Path) -> FightStartAdmission | None:
     return _load_admission(
         root,
@@ -242,6 +276,8 @@ def _validate_skulls_admission(root: Path) -> FightStartAdmission | None:
         schema="finite-skulls-for-the-skull-throne-v1",
         base=SKULLS_BASE,
         owner=SKULLS_OWNER,
+        successor=avalanche_admission(root),
+        test_successor=_avalanche_test_successor(root, SKULLS_OWNER),
     )
 
 
@@ -419,6 +455,7 @@ def _validate_berzerker_glaive_admission(root: Path) -> FightStartAdmission | No
         base=BERZERKER_GLAIVE_BASE,
         owner=BERZERKER_GLAIVE_OWNER,
         successor=secured_objective_expiry_runtime_admission(root),
+        test_successor=_avalanche_test_successor(root, BERZERKER_GLAIVE_OWNER),
     )
 
 
@@ -701,7 +738,7 @@ def _load_admission(
         raise SystemExit(f"{name} admission source receipt drifted.")
     data = cast(_Receipt, json.loads(raw, object_pairs_hook=_selection_object))
     expected_keys = _Receipt.__required_keys__ - {"raw_sources", "source_tools", "test_preimages"}
-    has_raw_blessings_source = base in (FAVOURED_OF_KHORNE_BASE, SKULLS_BASE)
+    has_raw_blessings_source = base in (FAVOURED_OF_KHORNE_BASE, SKULLS_BASE, AVALANCHE_BASE)
     if has_raw_blessings_source:
         expected_keys |= {"raw_sources"}
     raw_sources = data.get("raw_sources", {})
@@ -726,6 +763,7 @@ def _load_admission(
         APOPLECTIC_FRENZY_BASE,
         BATTLE_LUST_BASE,
         SKULLS_BASE,
+        AVALANCHE_BASE,
     )
     if tracks_berzerkers_catalog_tool:
         expected_keys |= {"source_tools"}
@@ -742,13 +780,18 @@ def _load_admission(
     if has_roster_test_preimage:
         expected_keys |= {"test_preimages"}
         expected_tests.add(CRAVEN_OWNER)
+    updated_tests = {CRAVEN_OWNER} if has_roster_test_preimage else set()
+    if base == AVALANCHE_BASE:
+        expected_keys |= {"test_preimages"}
+        expected_tests.add(BERZERKER_GLAIVE_OWNER)
+        updated_tests.update((BERZERKER_GLAIVE_OWNER, SKULLS_OWNER))
     test_preimages = data.get("test_preimages", {})
     if (
         data.keys() != expected_keys
         or data["schema"] != schema
         or data["base"] != base
         or data["tests"].keys() != expected_tests
-        or test_preimages.keys() != ({CRAVEN_OWNER} if has_roster_test_preimage else set())
+        or test_preimages.keys() != updated_tests
         or any(test_preimages[path] == data["tests"][path] for path in test_preimages)
     ):
         raise SystemExit(f"{name} admission inventory drifted.")

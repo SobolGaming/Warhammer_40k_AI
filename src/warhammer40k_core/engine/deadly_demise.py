@@ -79,12 +79,12 @@ def deadly_demise_mortal_wounds_for_target(
     kind = _payload_string(wound_descriptor, key="kind")
     if kind == "fixed":
         return _payload_positive_int(wound_descriptor, key="value"), None
+    modifier = (
+        _payload_non_negative_int(wound_descriptor, key="modifier")
+        if "modifier" in wound_descriptor
+        else 0
+    )
     if kind == "d3":
-        modifier = (
-            _payload_non_negative_int(wound_descriptor, key="modifier")
-            if "modifier" in wound_descriptor
-            else 0
-        )
         result = manager.roll_d3(
             reason=f"Deadly Demise mortal wounds for {source.source_id} into {requested_target_id}",
             roll_type="destruction_reaction.deadly_demise.mortal_wounds",
@@ -98,6 +98,7 @@ def deadly_demise_mortal_wounds_for_target(
                 player_id=requested_player_id,
                 target_unit_instance_id=requested_target_id,
                 sides=6,
+                modifier=modifier,
             )
         )
         return roll.current_total, validate_json_value(roll.to_payload())
@@ -153,12 +154,9 @@ def deadly_demise_descriptor(
         if "modifier" in mortal_wounds:
             raise GameLifecycleError("Fixed Deadly Demise mortal wounds cannot include a modifier.")
         _payload_positive_int(mortal_wounds, key="value")
-    elif kind == "d3":
+    elif kind in ("d3", "d6"):
         if "modifier" in mortal_wounds:
             _payload_non_negative_int(mortal_wounds, key="modifier")
-    elif kind == "d6":
-        if "modifier" in mortal_wounds:
-            raise GameLifecycleError("D6 Deadly Demise mortal wounds cannot include a modifier.")
     else:
         raise GameLifecycleError("Unsupported Deadly Demise mortal-wound descriptor.")
     return {

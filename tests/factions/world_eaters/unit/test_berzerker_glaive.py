@@ -15,10 +15,12 @@ from tests.support.section04_fixtures import (
     shooting_request,
     weapon_rows,
 )
+from tools.ability_support_sources import load_source_artifacts
 from tools.generate_berzerkers_development_catalog import (
     INTAKE_ID,
     INTAKE_VERSION,
     ROSTER_PATH,
+    SNAPSHOT,
     build_catalog_package,
     retained_source_rows,
 )
@@ -139,22 +141,14 @@ def roster() -> PlayerArmyList:
 def package(roster: PlayerArmyList) -> CanonicalCatalogPackage:
     original = load_player_army_list(ROSTER_PATH)
     base = build_catalog_package(original, retained_source_rows(original))
-    lord = roster.units[0]
-    rows = retained_source_rows(
-        replace(
-            roster,
-            units=(lord,),
-            declared_total_points=lord.declared_points,
-            attachment_declarations=(),
-        )
-    )
+    # The base package already contains the Lord's eligible bodyguards.
     lord_package = build_canonical_catalog_report(
         package_id=INTAKE_ID,
         catalog_version=INTAKE_VERSION,
         source_artifacts=build_wahapedia_canonical_bridge_artifacts(
-            source_artifacts=rows,
+            source_artifacts=load_source_artifacts(SNAPSHOT),
             bridge_package_id=INTAKE_ID,
-            datasheet_ids=rows.datasheet_ids,
+            datasheet_ids=(LORD_DATASHEET,),
             height_overrides=(
                 ModelHeightOverride(
                     datasheet_id=LORD_DATASHEET,

@@ -842,6 +842,7 @@ def fortification_test_addition(
     from scripts.horrifying_beauty_test_admission import (
         apoplectic_frenzy_admission,
         attached_strategic_reserves_admission,
+        avalanche_admission,
         battle_lust_admission,
         berzerker_glaive_admission,
         berzerkers_wrath_admission,
@@ -1122,6 +1123,22 @@ def fortification_test_addition(
             live_manifest = skulls.manifest_sha256
             live_fingerprint = skulls.fingerprint
             raw += b"\0" + skulls.raw
+        avalanche = avalanche_admission(root)
+        if avalanche is not None:
+            if (
+                skulls is None
+                or successor_tests.keys() & avalanche.tests.keys()
+                != avalanche.test_preimages.keys()
+                or any(
+                    successor_tests.get(path) != preimage
+                    for path, preimage in avalanche.test_preimages.items()
+                )
+            ):
+                raise SystemExit("Favoured and Avalanche require the exact Skulls predecessor.")
+            successor_tests.update(avalanche.tests)
+            live_manifest = avalanche.manifest_sha256
+            live_fingerprint = avalanche.fingerprint
+            raw += b"\0" + avalanche.raw
         receipt = {
             **receipt,
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from warhammer40k_core.engine.targetless_weapons import TargetlessWeaponPayload
 from warhammer40k_core.engine.interpreted_dice import CriticalRollThreshold, validate_interpreted_d6
-
 from warhammer40k_core.engine.psychic_modifier_selection import PsychicAttackModifierIgnoreSelection
 
 from typing import TYPE_CHECKING
@@ -203,13 +202,14 @@ def deadly_demise_mortal_wounds_roll_spec(
     player_id: str,
     target_unit_instance_id: str,
     sides: int,
+    modifier: int = 0,
 ) -> DiceRollSpec:
     if type(source) is not DestructionReactionSource:
         raise GameLifecycleError("Deadly Demise mortal-wound roll requires a source.")
     actor_id = _validate_identifier("player_id", player_id)
     target_unit_id = _validate_identifier("target_unit_instance_id", target_unit_instance_id)
     return DiceRollSpec(
-        expression=DiceExpression(quantity=1, sides=sides),
+        expression=DiceExpression(quantity=1, sides=sides, modifier=modifier),
         reason=f"Deadly Demise mortal wounds for {source.source_id} into {target_unit_id}",
         roll_type="destruction_reaction.deadly_demise.mortal_wounds",
         actor_id=actor_id,

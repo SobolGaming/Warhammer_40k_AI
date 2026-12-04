@@ -952,9 +952,20 @@ def test_numerical_identity_scope_routes_current_base_without_replacing_history(
     }
     assert provenance.registered_provenance_context(skulls.spec_path) is not None
     assert provenance.registered_provenance_context(skulls.report_path) is not None
+    avalanche = scopes.registered_scope(scopes.FAVOURED_AVALANCHE_BASE)
+    assert scopes.read_role_spec(ROOT, scope_base=avalanche.base)["base"] == avalanche.base
+    assert avalanche.harness == skulls.harness
+    assert avalanche.required == skulls.required
+    assert avalanche.derived == skulls.derived
+    assert avalanche.new_treatment == {
+        "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json",
+        "src/warhammer40k_core/engine/structured_wargear_allocation.py",
+    }
+    assert provenance.registered_provenance_context(avalanche.spec_path) is not None
+    assert provenance.registered_provenance_context(avalanche.report_path) is not None
     assert current["input_binding"] == {
         "schema": scopes.SCHEMA,
-        "role_specification": skulls.spec_path,
+        "role_specification": avalanche.spec_path,
     }
     assert (
         scopes.read_role_spec(ROOT, scope_base=hack_and_slash.base)["base"] == hack_and_slash.base
@@ -1155,6 +1166,10 @@ def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_sour
     assert before_pr2_comparison_provenance(raw) != raw
     for changed in (
         raw + b"\n",
+        raw.replace(
+            b"    scopes.FAVOURED_AVALANCHE_BASE,\n",
+            b"    scopes.FAVOURED_AVALANCHE_BASE,\n" * 2,
+        ),
         raw.replace(b"scopes.NUMERICAL_IDENTITY_BASE", b"scopes.PR2_BASE"),
         raw.replace(b"    scopes.TERRAIN_COVER_BASE,\n", b"    scopes.TERRAIN_COVER_BASE,\n" * 2),
         raw.replace(b"    scopes.FORGEFIEND_LOS_BASE,\n", b"    scopes.FORGEFIEND_LOS_BASE,\n" * 2),

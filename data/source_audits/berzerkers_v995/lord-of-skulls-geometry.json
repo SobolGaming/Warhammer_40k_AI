@@ -1,0 +1,12 @@
+{
+  "schema": "lord-of-skulls-development-geometry-v1",
+  "model_profile_id": "000002642:khorne-lord-of-skulls",
+  "reviewer_status": "provisional_estimate",
+  "footprint_policy": "use_hull",
+  "length_inches": 7.5,
+  "width_inches": 5.0,
+  "height_inches": 6.0,
+  "footprint_url": "https://www.dakkadakka.com/dakkaforum/posts/list/639755.page",
+  "height_url": "https://www.gamescape.com/products/world-eaters-khorne-lord-of-skulls-warhammer-40-000",
+  "measurement_note": "The length and width are the reported assembled model envelope. The 6 inch height rounds the stock kit description up. This centered rectangular hull intentionally overfills the outline and is provisional. The height is for the standard model and can vary with weapon pose."
+}

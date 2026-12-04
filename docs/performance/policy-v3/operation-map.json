@@ -210,7 +210,7 @@
       "workload_id": "external-contract-orphan-write-independent-check-v1",
       "input_binding": {
         "schema": "tool-input-roles-v4",
-        "role_specification": "docs/performance/policy-v3/skulls-for-the-skull-throne-input-roles-v4.json"
+        "role_specification": "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json"
       }
     },
     "session_command_fork": {
@@ -277,6 +277,155 @@
     }
   },
   "operations": {
+    "favoured-bonus-roll-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/round_sequencing.py"
+      ],
+      "owners": [
+        "@module",
+        "_activate",
+        "_blessings_from_effects",
+        "_placed_idol_models",
+        "_record_selection",
+        "_request",
+        "_roll_request",
+        "_roll_spec",
+        "activated_blessings_this_round",
+        "additional_roll_request",
+        "apply_result",
+        "candidates",
+        "runtime_contribution"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "favoured-deadly-demise-expression": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_model.py",
+        "src/warhammer40k_core/engine/core_ability_materialization.py",
+        "src/warhammer40k_core/engine/deadly_demise.py"
+      ],
+      "owners": [
+        "_deadly_demise_mortal_wounds_payload",
+        "deadly_demise_descriptor",
+        "deadly_demise_mortal_wounds_for_target",
+        "deadly_demise_mortal_wounds_roll_spec"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "favoured-stock-roster-source": {
+      "paths": [
+        "data/source_audits/berzerkers_v995/lord-of-skulls-geometry.json",
+        "src/warhammer40k_core/rules/wahapedia_counted_wargear_option_bridge.py",
+        "tools/generate_berzerkers_development_catalog.py"
+      ],
+      "owners": [
+        "@document",
+        "_append_scaled_single_replacement",
+        "_lord_of_skulls_geometry",
+        "_source_datasheet_ids"
+      ],
+      "families": [
+        "external_contract_source_reuse",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "favoured-structured-wargear-allocation": {
+      "paths": [
+        "src/warhammer40k_core/engine/structured_wargear_allocation.py",
+        "src/warhammer40k_core/engine/structured_wargear_validation.py",
+        "src/warhammer40k_core/engine/unit_factory.py"
+      ],
+      "owners": [
+        "@module",
+        "_AllocationConflict",
+        "_Operation",
+        "_Operation._capacity",
+        "_Operation.apply",
+        "_Operation.count",
+        "_Operation.slots",
+        "_apply_add_wargear_effect_to_models",
+        "_apply_remove_wargear_effect_from_models",
+        "_apply_replace_wargear_effect_to_models",
+        "_apply_structured_wargear_selection_to_models",
+        "_assigned_or_default_wargear_effect_slots",
+        "_eligible_wargear_effect_models",
+        "_implicit_choices",
+        "_model_satisfies_wargear_option_conditions",
+        "_model_wargear_ids_by_model_id",
+        "_operation",
+        "_ordered_structured_wargear_selections",
+        "_search",
+        "_wargear_option_selection_capacity_per_model",
+        "allocate_structured_wargear",
+        "is_compound_replacement_removal",
+        "replacement_targets"
+      ],
+      "families": [
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "favoured-native-and-exact-source-evidence": {
+      "paths": [
+        "data/source_audits/ci64_provenance_v1/favoured-avalanche-v1.json",
+        "docs/performance/current/favoured-avalanche-dice-sustained.json",
+        "docs/performance/current/favoured-avalanche-dice.json",
+        "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json",
+        "docs/performance/current/favoured-avalanche-fight.json",
+        "docs/performance/current/favoured-avalanche-movement.json",
+        "docs/performance/current/favoured-avalanche-reconstruction.json",
+        "docs/performance/current/favoured-avalanche-roster.json",
+        "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json",
+        "docs/performance/policy-v3/operation-map.json",
+        "tests/code_quality/test_registered_source_scopes.py",
+        "tests/daemons_native_source_preservation.py",
+        "tests/destruction_occurrence_fixture_helpers.py",
+        "tools/performance_tool_inputs_v4.py",
+        "tools/source_scope_provenance.py"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "before_pr2_comparison_provenance",
+        "begin_rule_model_destruction_for_fixture",
+        "destroy_rule_model_for_fixture",
+        "test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source",
+        "test_numerical_identity_scope_routes_current_base_without_replacing_history"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "favoured-faction-support-index": {
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "owners": [
+        "_faction_index_section_markdown"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
     "skulls-attack-casualty-and-return-authority": {
       "paths": [
         "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py",

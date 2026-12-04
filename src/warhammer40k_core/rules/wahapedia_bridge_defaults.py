@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from warhammer40k_core.core.model_geometry_catalog import (
     GeometryEvidenceKind,
@@ -842,6 +842,21 @@ EMPERORS_CHILDREN_CHAOS_TERMINATORS_HEIGHT_OVERRIDES = tuple(
         ("Chaos Terminators", "chaos-terminators"),
     )
 )
+WORLD_EATERS_CHAOS_TERMINATORS_HEIGHT_OVERRIDES = tuple(
+    replace(
+        override,
+        datasheet_id="000002629",
+        height_source_id=override.height_source_id.replace(":emperors-children:", ":world-eaters:"),
+        height_document_reference=(
+            "Same assembled Chaos Terminator kit as the Emperor's Children geometry review; "
+            "World Eaters in Warhammer Event Companion (40mm base); "
+            "docs/factions/audit/berzerkers-v995.md"
+        ),
+        reviewer_status=GeometryReviewStatus.PROVISIONAL_ESTIMATE,
+        evidence_kind=GeometryEvidenceKind.UNVERIFIED_ESTIMATE,
+    )
+    for override in EMPERORS_CHILDREN_CHAOS_TERMINATORS_HEIGHT_OVERRIDES
+)
 EMPERORS_CHILDREN_LORD_KAKOPHONIST_NOISE_MARINES_HEIGHT_OVERRIDES = (
     ModelHeightOverride(
         datasheet_id="000004084",
@@ -1103,6 +1118,7 @@ DEFAULT_HEIGHT_OVERRIDES = (
     *CHAOS_DAEMONS_PLAGUEBEARERS_HEIGHT_OVERRIDES,
     *CHAOS_DEFILER_HEIGHT_OVERRIDES,
     *EMPERORS_CHILDREN_CHAOS_TERMINATORS_HEIGHT_OVERRIDES,
+    *WORLD_EATERS_CHAOS_TERMINATORS_HEIGHT_OVERRIDES,
     *EMPERORS_CHILDREN_CHAOS_SPAWN_HEIGHT_OVERRIDES,
     *MAULERFIEND_HEIGHT_OVERRIDES,
     *EMPERORS_CHILDREN_FLAWLESS_BLADES_HEIGHT_OVERRIDES,

@@ -3,15 +3,20 @@ from __future__ import annotations
 from functools import partial
 
 from warhammer40k_core.core.dice import DiceExpression, DiceRollSpec
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.battle_round_hooks import (
     SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
     BattleRoundStartRequestContext,
 )
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_faction_pack_2026_09 as source,
+)
 
 from . import army_rule as _rules
 from . import blessings_reroll, reborn_in_blood, wrathful_presence
@@ -62,7 +67,9 @@ def request_for(
         bloodshed_points = _rules.bloodshed_points_available(
             context.state, event_log=context.decisions.event_log, player_id=army.player_id
         )
-        dice_count = _rules.BLESSINGS_DICE_COUNT + bloodshed_points
+        idols = _placed_idol_models(context.state, army=army)
+        # Preserve the Bloodshed slots before adding round-start-only dice.
+        dice_count = _rules.BLESSINGS_DICE_COUNT + bloodshed_points + len(idols)
         roll_spec = DiceRollSpec(
             expression=DiceExpression(quantity=dice_count, sides=6),
             reason="Blessings of Khorne roll",
@@ -105,6 +112,7 @@ def request_for(
                     "base_dice_count": _rules.BLESSINGS_DICE_COUNT,
                     "bloodshed_points_spent": bloodshed_points,
                     "target_unit_instance_ids": list(target_unit_ids),
+                    **({"idol_source_model_ids": list(idols)} if idols else {}),
                     "rules_update_sources": [_rules.UNBRIDLED_BLOODLUST_RULE_UPDATE_SOURCE]
                     if bloodshed_points == 0
                     else [
@@ -116,3 +124,22 @@ def request_for(
             options=options,
         )
     return None
+
+
+def _placed_idol_models(state: GameState, *, army: ArmyDefinition) -> tuple[str, ...]:
+    battlefield = state.battlefield_state
+    if battlefield is None:
+        return ()
+    return tuple(
+        sorted(
+            model.model_instance_id
+            for unit in army.units
+            if any(
+                ability.ability_id == source.IDOL_OF_BLESSED_BLOOD_ABILITY_ID
+                for ability in unit.datasheet_abilities
+            )
+            for model in unit.own_models
+            if model.is_alive
+            and battlefield.model_placement_or_none(model.model_instance_id) is not None
+        )
+    )
