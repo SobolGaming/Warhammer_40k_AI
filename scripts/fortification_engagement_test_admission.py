@@ -14,7 +14,10 @@ from scripts.behavioral_selection_members import (
 )
 from scripts.berzerkers_source_test_admission import RECEIPT as BERZERKERS_RECEIPT
 from scripts.casualty_policy_admission import casualty_policy_runtime
-from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
+from scripts.congruent_ellipse_los_test_admission import (
+    congruent_ellipse_los_test_successor,
+    current_ellipse_los_runtime,
+)
 from scripts.engine_numerical_identity_test_admission import (
     _fight_start_admission_scope,  # pyright: ignore[reportPrivateUsage]
 )
@@ -1144,6 +1147,24 @@ def fortification_test_addition(
             "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
             "runtime_fingerprint": {**receipt["runtime_fingerprint"], "after": live_fingerprint},
         }
+    oval_wall = (
+        current_ellipse_los_runtime(
+            root,
+            ellipse[0],
+            manifest=receipt["runtime_manifest"]["after"],
+            fingerprint=receipt["runtime_fingerprint"]["after"],
+        )
+        if ellipse is not None
+        else None
+    )
+    if oval_wall is not None:
+        live_manifest, live_fingerprint, oval_wall_raw = oval_wall
+        receipt = {
+            **receipt,
+            "runtime_manifest": {**receipt["runtime_manifest"], "after": live_manifest},
+            "runtime_fingerprint": {**receipt["runtime_fingerprint"], "after": live_fingerprint},
+        }
+        raw += b"\0" + oval_wall_raw
     manifest = _checked_bytes(root, MANIFEST, receipt["runtime_manifest"]["after"])
     if (
         json.loads(manifest, object_pairs_hook=_selection_object)["fingerprint"]

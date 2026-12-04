@@ -2228,12 +2228,18 @@ def exact_movement_test_transition(
         _stage2_fight_successor(root, current_tests=faction_tests) if has_stage2_fight else None
     )
     stage2_fight_tests = {} if fight_successor is None else fight_successor[1]
-    from scripts.congruent_ellipse_los_test_admission import congruent_ellipse_los_test_successor
+    from scripts.congruent_ellipse_los_test_admission import (
+        congruent_ellipse_los_test_successor,
+        current_ellipse_los_inputs,
+    )
     from scripts.terrain_cover_test_admission import OWNER as TERRAIN_COVER_OWNER
     from scripts.terrain_cover_test_admission import terrain_cover_test_successor
 
     cover = terrain_cover_test_successor(root)
     ellipse = congruent_ellipse_los_test_successor(root)
+    ellipse_sources, ellipse_test = (
+        (None, None) if ellipse is None else current_ellipse_los_inputs(root, ellipse[0])
+    )
     gore = _gore_hungry_onslaught_transition(root)
     if has_gameplay_budget:
         if not has_codec:
@@ -2297,8 +2303,8 @@ def exact_movement_test_transition(
     shalaxi = (
         _round3_shalaxi_successor(
             root,
-            current_sources=None if ellipse is None else ellipse[0]["sources"],
-            test_successor=None if ellipse is None else ellipse[0]["test"],
+            current_sources=ellipse_sources,
+            test_successor=ellipse_test,
         )
         if shalaxi_path.exists()
         else None

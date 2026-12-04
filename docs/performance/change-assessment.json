@@ -1,134 +1,428 @@
 {
-  "base": "a7732fe74b06820ebe28c204b2cf44569d01344b",
+  "base": "f2ca8638c91446c602af05568c0d3928544d3bda",
   "changes": {
-    "docs/factions/audit/berzerkers-v995.md": {
-      "after_sha256": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22",
-      "before_sha256": "54a5a2b6c2c88274b3ca6e79ec9cc0834166422825117c5d200d129aee6b57bc",
+    "contracts/examples/persistence/session-persistence.json": {
+      "after_sha256": "c89b126cf91bc35193c5325f8efffb901b8edb0050814880d9d567cedbd6c795",
+      "before_sha256": "67bfd47b880f4af60333e3c9042d6e9fa61fba342b6fab5880de9c54b59d6d52",
       "owners": {
         "@document": {
-          "after": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22",
-          "before": "54a5a2b6c2c88274b3ca6e79ec9cc0834166422825117c5d200d129aee6b57bc"
+          "after": "c89b126cf91bc35193c5325f8efffb901b8edb0050814880d9d567cedbd6c795",
+          "before": "67bfd47b880f4af60333e3c9042d6e9fa61fba342b6fab5880de9c54b59d6d52"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "after_sha256": "0fd23cf1721a1425e6102615738e6d919d7f5a43e8930cf4507dcf3f3e662154",
+      "before_sha256": "beaac356f341ac1a4cf5eb29c28dc94add66046a355107abc5497ded34ab701d",
+      "owners": {
+        "@document": {
+          "after": "0fd23cf1721a1425e6102615738e6d919d7f5a43e8930cf4507dcf3f3e662154",
+          "before": "beaac356f341ac1a4cf5eb29c28dc94add66046a355107abc5497ded34ab701d"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "after_sha256": "faaf069a7273abbd5c3039855a09a16269543fd8c9c55e95031b3dfe4b26d292",
+      "before_sha256": "c91b90ad19110619ce7802e190b01d6406786f1e681924d5ff395c2b5ae24091",
+      "owners": {
+        "@document": {
+          "after": "faaf069a7273abbd5c3039855a09a16269543fd8c9c55e95031b3dfe4b26d292",
+          "before": "c91b90ad19110619ce7802e190b01d6406786f1e681924d5ff395c2b5ae24091"
+        }
+      }
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "after_sha256": "5a0411bbfdf6fbbacc78fc02a7c7605c9b9563b0228a1c5bff231ea0df809d13",
+      "before_sha256": "16ed0f5a921237d45e49c6e58e7e18220be343044b65adcb9ab0f9a0c165c614",
+      "owners": {
+        "@document": {
+          "after": "5a0411bbfdf6fbbacc78fc02a7c7605c9b9563b0228a1c5bff231ea0df809d13",
+          "before": "16ed0f5a921237d45e49c6e58e7e18220be343044b65adcb9ab0f9a0c165c614"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "after_sha256": "28043e5481e8ebd4eb590b50baa6659a210a051f79a7cea87141e57917ea1c07",
+      "before_sha256": "09add18683ea14a664cb242fe85e71e8dc408c84b5371bf3d8aeae6c36ba19c1",
+      "owners": {
+        "@document": {
+          "after": "28043e5481e8ebd4eb590b50baa6659a210a051f79a7cea87141e57917ea1c07",
+          "before": "09add18683ea14a664cb242fe85e71e8dc408c84b5371bf3d8aeae6c36ba19c1"
+        }
+      }
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "after_sha256": "d12264c898f50a3e085e7d20689b4a7d4fd86258441fcfc6198cdec3619b1546",
+      "before_sha256": "2b2506eb02d59c086424c853320ec8ed0bf2988c6893e90d1da8cae627402ee7",
+      "owners": {
+        "@document": {
+          "after": "d12264c898f50a3e085e7d20689b4a7d4fd86258441fcfc6198cdec3619b1546",
+          "before": "2b2506eb02d59c086424c853320ec8ed0bf2988c6893e90d1da8cae627402ee7"
+        }
+      }
+    },
+    "contracts/examples/support-profile.json": {
+      "after_sha256": "ef46f0ff6a9cde42a7aac782d85f07374c961b7fe46badceaf44f06736e08de5",
+      "before_sha256": "53896005d60989344a2a3c0bc10aaa5f8305828b67303096333570118deabee4",
+      "owners": {
+        "@document": {
+          "after": "ef46f0ff6a9cde42a7aac782d85f07374c961b7fe46badceaf44f06736e08de5",
+          "before": "53896005d60989344a2a3c0bc10aaa5f8305828b67303096333570118deabee4"
+        }
+      }
+    },
+    "contracts/manifest.json": {
+      "after_sha256": "6bf46ba7b44ec6d3c965007838092a577da836ff923ecf3a4fd5b3259b324811",
+      "before_sha256": "44cc1fb4348cd9a0f63554516a5762ac32a4850d9d40eb77e03b5839f19f6818",
+      "owners": {
+        "@document": {
+          "after": "6bf46ba7b44ec6d3c965007838092a577da836ff923ecf3a4fd5b3259b324811",
+          "before": "44cc1fb4348cd9a0f63554516a5762ac32a4850d9d40eb77e03b5839f19f6818"
+        }
+      }
+    },
+    "data/source_audits/ci64_provenance_v1/oval-wall-los-test-v1.json": {
+      "after_sha256": "e4741e1063421a5685f70ed9a8e28bb81858c070a13336d5b88f01aba1b3e8c7",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "e4741e1063421a5685f70ed9a8e28bb81858c070a13336d5b88f01aba1b3e8c7",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/oval-wall-los-movement.json": {
+      "after_sha256": "b8f2d4bc8a280967b80dc76a906b788026b341df3775d3934019e7abc02eeab0",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "b8f2d4bc8a280967b80dc76a906b788026b341df3775d3934019e7abc02eeab0",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/oval-wall-los-reconstruction.json": {
+      "after_sha256": "9fa0fdbbe93697ffd40bf63bd3a8731ec99114b88a04ebec7afea7d8fde3fd65",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "9fa0fdbbe93697ffd40bf63bd3a8731ec99114b88a04ebec7afea7d8fde3fd65",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/oval-wall-los-setup.json": {
+      "after_sha256": "fb22e7ad89a1f6f63467ef2f7cdebca82df83652d94c82edbce001e3102da1d7",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "fb22e7ad89a1f6f63467ef2f7cdebca82df83652d94c82edbce001e3102da1d7",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/oval-wall-los-visibility.json": {
+      "after_sha256": "97b711b2f913e12a7fff358ba7a31c68de7457dc84e42a23e4d556629b9ba118",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "97b711b2f913e12a7fff358ba7a31c68de7457dc84e42a23e4d556629b9ba118",
+          "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e",
-      "before_sha256": "c53835a4667b4311b50c09409761d463169a145d85871e8e713175f2f73f6b81",
+      "after_sha256": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
+      "before_sha256": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e",
       "owners": {
         "@document": {
-          "after": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e",
-          "before": "c53835a4667b4311b50c09409761d463169a145d85871e8e713175f2f73f6b81"
+          "after": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
+          "before": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e"
         }
       }
     },
-    "scripts/smoke_berzerkers_first_attack.py": {
-      "after_sha256": "5578b02a69f96b63ad87343770cba70680153e354e724adc982b6c7b52e1e1d2",
-      "before_sha256": null,
+    "scripts/congruent_ellipse_los_test_admission.py": {
+      "after_sha256": "5c6b3902effe201db3d07fd6d1b8239e4141558660aee24f5de30210d1345a1e",
+      "before_sha256": "8218011057664b9a3c36a82acb69ae34ef0d6dd0e6567bcee3caacbb7ea9c82c",
       "owners": {
         "@module": {
-          "after": "938b452c19759bd5e1c8b61dbf88cd25c3cd133de81abfbc4d58506844597edd",
+          "after": "efc321b5e9bf2c12a146cd40229da77f1c9339c3ddc39465b4c8c9b125fc7caa",
+          "before": "3e2c68c7816e7b661c5fb79b08057d09cb629a37000f31d5aeaf660e3344dc91"
+        },
+        "OvalWallLosReceipt": {
+          "after": "67c0e9c48bc20bdb622720aa26a4e967db748b645b7b1a8b8e74adf4923120c0",
           "before": null
         },
-        "_Choices": {
-          "after": "1e01e8704bf2fa5de620c13cb58504cf0495a350aea872ce9d4164a3ee6c2178",
+        "_oval_wall_los_receipt": {
+          "after": "da549cfc3eac7f6ee90a463f15c41ea17133e650aca82b0d7a9fc280c0b8c935",
           "before": null
         },
-        "_Choices.__init__": {
-          "after": "1829572d4f01cf434a332a607e2958d89519488904bf3c62719fc4dc8deddf3f",
+        "congruent_ellipse_los_test_successor": {
+          "after": "77f23c1e575b5a2137eb9a5f1c9e4218cae9a352265a54c8914d390f0ff81437",
+          "before": "9e1de69b07276c6870376dfa9972b9ef15f45789f8d8eb062439def3cd722771"
+        },
+        "current_ellipse_los_inputs": {
+          "after": "c761768b3cadb62c8bb6796fd455b8476845ca53df586124b1490653c4c8a46f",
           "before": null
         },
-        "_Choices.choose_option": {
-          "after": "c0d305e6e55ddd61980971e971112e8baca26aed2a55eff1d74ca620c4135506",
+        "current_ellipse_los_runtime": {
+          "after": "c9e2a87eee7b0585a9838070b0a34cad733914d6fa8fc3edfcdd85f4fb57ed44",
           "before": null
         },
-        "_Choices.generate_payload": {
-          "after": "2c0a700f978bb1b3d5479ed2f84613cf58e3ff58f77b2e6b2400b9fbe78b7e10",
-          "before": null
-        },
-        "_attack_outcome": {
-          "after": "56a82b651b544ff08390cc131f1abae8d1b8473a4c4c539685ead0feb2228743",
-          "before": null
-        },
-        "_boundary": {
-          "after": "ee9c2719b4229900ccb3bfcf0f60bac673b929fe2a87cd52e48227898dc70556",
-          "before": null
-        },
-        "_cargo": {
-          "after": "079781f7501765d7d0fa547cd13193f908af121d60d2d1f7d9f3f47bf6e19c5e",
-          "before": null
-        },
-        "_object": {
-          "after": "a645d771736e59c09b0bfced1ba1bf42bb2ce68290830e27cd1ff31b7f8c4604",
-          "before": null
-        },
-        "_play": {
-          "after": "e981740583ca74ae07aabed135acb198310c5b30cfe079074539b53274913862",
-          "before": null
-        },
-        "_projection": {
-          "after": "93d6ce8be41bfc3c143a63ebe872b1dd54baf2aca669e309a26414b94f2f9af8",
-          "before": null
-        },
-        "_receipt": {
-          "after": "36a98b9f453344bc4a6c4b2e2ba8606e2931d14d0645d1d33c5d3489d4fd66ac",
-          "before": null
-        },
-        "_replay": {
-          "after": "b9da08da0612772353add3884ce04582767cb6e097f76e0f25087f9f229d98cc",
-          "before": null
-        },
-        "_target_wounds": {
-          "after": "495462332a14d4449e378c9dddd72d59d25e8e14272fb05f8415be6474798f75",
-          "before": null
-        },
-        "main": {
-          "after": "4d76b1b98fc04ab0d2823e7abd19e3ce29a56e0d4dd0aeb92a4135b4117194d5",
+        "oval_wall_los_manifest_preimage": {
+          "after": "3562ea060c3b725393b7722c10fed74b9d0ea90fcf6c2ec55aecebd188f767c6",
           "before": null
         }
       }
     },
-    "scripts/smoke_berzerkers_opening.py": {
-      "after_sha256": "1ddb3dde9ab47e361a752b1f986b132370bda92a191408dbdbc701ab03460d16",
-      "before_sha256": "c077450ad2a06f7a9b2e743381e8fcc63c1377110b13c8a0dea311c3e5eacfcc",
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "after_sha256": "a4f3d404651a61f2ca8e1e8a00ba64c1bcd5b7b94f07e0814aa5463ed60339db",
+      "before_sha256": "b832717b438811b228c34d2cb3d6367e7b2df104108a46383ee01eddb6e2a43b",
+      "owners": {
+        "exact_movement_test_transition": {
+          "after": "eb06c1624c564bd7e84a29280a48cf44bfde62d5b9da06370bba0ebb10197ffa",
+          "before": "1569fd246d5a2168d678a421dbbc8a8d12d5b495e0fab339393e221cebae210a"
+        }
+      }
+    },
+    "scripts/fortification_engagement_test_admission.py": {
+      "after_sha256": "93de7963e55fa8ceca73cebd7f32252c5f9fd299a22531debecd4774b9045d66",
+      "before_sha256": "cf6e3cfca6b1829f30895bd38fde17cc56bc9eddf6886684df00c94aeda9d332",
       "owners": {
         "@module": {
-          "after": "22f4d497c0689f52f24d3409ddb62dc9c5972b58f19e72b44a96a58511cddae8",
-          "before": "7e8ddb091cfd302f86a9ca25e2e7cc9ee19cc3bd3a23cc9106151c150074be08"
+          "after": "153486f5fe94449c82cf1ff47fead7df3b7dd20997a914779a9d6c6e1362ef3b",
+          "before": "7a12495226aa173a60ce66a8b100f8bb065d14093e34271dd2654db20fd89216"
         },
-        "main": {
-          "after": "9598c51c5704ebd47e1d06c652c1f37e69ac847968408c7edd5c2aaa56e9c62a",
-          "before": "c6c7dc697cc302c3cb8eb1aa73209d76e261d7e345449d1a72a6486465f29ad6"
+        "fortification_test_addition": {
+          "after": "da0cd6e51db1df1802ea588f0d4f9810869e2f658aa425e4360d7dff8b4d59d4",
+          "before": "a9de893f7d3535f5f94f5b45686b0b7794dae11a78b78f3c8ddfa81b126caf42"
+        }
+      }
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "after_sha256": "d8d6ceb1d1f74ca4172b9e75e04228dc9f326d0f7394f639a0c37feef8f63303",
+      "before_sha256": "4131a5b6a27801a0a3ef21a3edd7c1517fed35508662c416ab165c7d7d12fc60",
+      "owners": {
+        "_load_admission": {
+          "after": "85caef538a0f6010ca4084294c95fb5e8ca004e276b50a651d683716ca4a7f18",
+          "before": "d14bb6c6a2bc9ab3a009a82c6fec597715c2c1fbdc8ae41bffbdaea5e389802a"
+        }
+      }
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "after_sha256": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
+      "before_sha256": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39",
+      "owners": {
+        "@document": {
+          "after": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
+          "before": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39"
+        }
+      }
+    },
+    "src/warhammer40k_core/geometry/continuous_visibility.py": {
+      "after_sha256": "1b19e4533f03c368b9f8a305235533a8912cdc7743c73778f4603ef046180f07",
+      "before_sha256": "274166c387cc6de1c7fa029b1f4811c276accb9e8ff8007d201c084a20de76fa",
+      "owners": {
+        "@module": {
+          "after": "c71717f5a9213719d2becbe2e25dbf02beb81134408c54ddd9d20ec0779d4c21",
+          "before": "6123760499a3a4fece242e9285679d349f27b0e73c9f3d8fb66bd2b061cbd1b2"
         },
-        "run_case": {
-          "after": "ced12be9baec39b35eb016e511754a5ecffc8a1bd2be63ae2bc8c636ea91124e",
-          "before": "979021d4146d10f8e478d63f40c3c4efaaaef204822657fa09ce45a25708a578"
+        "resolve_visibility_pair_uncached": {
+          "after": "60f3ed69066f6f5a5a38bea8477cb2e13b2417bd7ba4375b43427de91b71291f",
+          "before": "6d0678ffea29301a3604373afb25efcc18737547ab6f8d6c995be39c047d1897"
+        }
+      }
+    },
+    "src/warhammer40k_core/geometry/visibility_witnesses.py": {
+      "after_sha256": "979c068d49288c85338f002b6af580282a864c2d550fe272e907ac6cae2765a8",
+      "before_sha256": "aba44f837d434d6826a22d6731dc2b4466dae57b69adf63dc1c690e116fa996d",
+      "owners": {
+        "congruent_ellipse_has_hidden_part": {
+          "after": null,
+          "before": "e0c770917f41fc37da8fbabb5ca4fbc23063ee2e3f26dc692c4883a698c4a4f3"
         },
-        "write_smoke_json": {
-          "after": "df8985923061b5831b6e15a39ddbba38a9e3525dbf31fa6cfb51e90499256b5b",
+        "ellipse_wall_has_hidden_part": {
+          "after": "9444edfda9e0787cb5efb8820b1c0ee05913093cfa6389e879b33a80cb1aba12",
           "before": null
+        }
+      }
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "after_sha256": "3e58a7f4f7be0e280dbe56f841bfb411f6708093a2bfdaac23f81213bc82013f",
+      "before_sha256": "ecfd78356e46b838650fab779397e1d47ece77b0f0a3e9eb96b737d51d36e605",
+      "owners": {
+        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
+          "after": "392a2c74b7ba7943d2222657a0b46381b5045cc25997d57ee86f098d38b0a8f6",
+          "before": "2e7c0518c5853ec9828e9d0af2720989c96c4abdfcccf2c472691bd3a9c45214"
+        }
+      }
+    },
+    "tests/rules/section06/test_visibility.py": {
+      "after_sha256": "e9326f92e5806abddc36dd62faf9da0842085e014a4e596f6465f1d20a0ceb0f",
+      "before_sha256": "9fb1422041e01d1ab5a925afcfa68664eb0d2bd40239f8367fd623bb6af5dda8",
+      "owners": {
+        "_assert_unequal_ellipse_wall_resolves_exactly": {
+          "after": "1774a42bc98bcd077395d03ddd5b6a6daaa08e5f78f34b02986fadc7ee91336b",
+          "before": null
+        },
+        "test_congruent_ellipse_wall_preserves_full_visibility_authority": {
+          "after": "e5f26336c69ce0cf8cbf67100973c858bc88e841fa8e45a0d268904801bf2da1",
+          "before": "079207156cd5e502e8975fa7aa275cd06d88a452ccc18be86e996833677f4c1d"
         }
       }
     }
   },
-  "comparisons": {},
+  "comparisons": {
+    "movement": "docs/performance/current/oval-wall-los-movement.json",
+    "reconstruction": "docs/performance/current/oval-wall-los-reconstruction.json",
+    "setup": "docs/performance/current/oval-wall-los-setup.json",
+    "visibility": "docs/performance/current/oval-wall-los-visibility.json"
+  },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "da703bc78b16fc85ac00cffa906686c7c02e2c5ec2aa3ffdbfdb53ba515963fa",
+  "operation_map_sha256": "bfcbac057c9ea8f654ce76efb44c1f6a16a6cfbfd75fad1364462c8aa3d49310",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "docs/factions/audit/berzerkers-v995.md": {
-      "category": "rule_semantics",
+    "contracts/examples/persistence/session-persistence.json": {
+      "category": "measured_workload",
       "operations": [
-        "paid-fall-back-reaction-source",
-        "world-eaters-fight-source-and-audit"
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
       ],
-      "rationale": "Document the opt-in save, continuation, and independent replay commands and their exact boundary.",
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
       "selected_families": [],
-      "source_obligation": "The existing v995 faction audit identifies the submitted lists and Purge the Foe layout 1.",
-      "unchanged_work": "The instructions are for operator invocation and preserve the existing default workflow."
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/examples/sessions/session-command-outcome.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/examples/sessions/session-command-started.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/examples/sessions/session-metadata-created.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/examples/support-profile-player-a-redacted.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/examples/support-profile-player-b-redacted.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/examples/support-profile.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "contracts/manifest.json": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "issue588-contract-publication",
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "data/source_audits/ci64_provenance_v1/oval-wall-los-test-v1.json": {
+      "category": "measured_workload",
+      "operations": [
+        "oval-wall-los-test-admission"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/oval-wall-los-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/oval-wall-los-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/oval-wall-los-setup.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/current/oval-wall-los-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "category": "rule_semantics",
+      "category": "measured_workload",
       "operations": [
         "berzerkers-v995-finite-scope-control-operation-map",
         "favoured-native-and-exact-source-evidence",
@@ -136,31 +430,154 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Register the changed owners for the checkpoint writer and the new opt-in attack runner.",
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
       "selected_families": [],
-      "source_obligation": "The stock owner inventory supplies the exact literal owners and measured runtime source is unchanged.",
-      "unchanged_work": "Existing selectors keep their policy, and the new selectors require no runtime workload."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "scripts/smoke_berzerkers_first_attack.py": {
-      "category": "rule_semantics",
+    "scripts/congruent_ellipse_los_test_admission.py": {
+      "category": "measured_workload",
       "operations": [
-        "berzerkers-v995-opt-in-first-forgefiend-attack"
+        "forgefiend-congruent-ellipse-test-admission",
+        "oval-wall-los-test-admission"
       ],
-      "rationale": "Exercise one native Forgefiend Ectoplasma attack and the exact replay of its decision suffix.",
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
       "selected_families": [],
-      "source_obligation": "The verified v995 opening supplies the full legal rosters, official-layout scenario, and issued choices.",
-      "unchanged_work": "The opt-in regression calls existing adapters and replay APIs while adding no work to default CI."
+      "source_obligation": null,
+      "unchanged_work": null
     },
-    "scripts/smoke_berzerkers_opening.py": {
-      "category": "rule_semantics",
+    "scripts/engine_numerical_identity_test_admission.py": {
+      "category": "measured_workload",
       "operations": [
-        "berzerkers-v995-opt-in-opening-smoke"
+        "bounded-casualty-policy",
+        "bounded-charge-flight-wall-proof",
+        "cavalcade-authority-admission",
+        "close-quarters-test-admission",
+        "engine-numerical-identity-admission",
+        "gore-hungry-onslaught-predecessor-admission",
+        "native-ranged-attack-count-reroll",
+        "phase-end-healing-test-admission",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "sheathed-in-brass-test-admission",
+        "skulls-beget-blood-test-admission",
+        "skulls-exact-source-and-native-qualification",
+        "stage2-strict-replay-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "stage4-turn-end-primary-admission",
+        "wrath-undeniable-test-admission"
       ],
-      "rationale": "Export the strictly verified opening checkpoint when the operator supplies an output path.",
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
       "selected_families": [],
-      "source_obligation": "The save is the existing native persistence payload after its strict restore and opening replay pass.",
-      "unchanged_work": "The no-flag command retains its existing verification and output without checkpoint file I/O."
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "scripts/fortification_engagement_test_admission.py": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-casualty-policy",
+        "paid-fall-back-reaction-source",
+        "skulls-exact-source-and-native-qualification",
+        "stage4-pickup-layout-test-admission",
+        "stage4-turn-end-primary-admission"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "scripts/horrifying_beauty_test_admission.py": {
+      "category": "measured_workload",
+      "operations": [
+        "disease-of-mirth-test-admission",
+        "paid-fall-back-reaction-source",
+        "skulls-exact-source-and-native-qualification",
+        "stage4-pickup-layout-test-admission"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "category": "measured_workload",
+      "operations": [
+        "cavalcade-authority-admission",
+        "paid-fall-back-reaction-source",
+        "phase-end-healing-source-and-report"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "src/warhammer40k_core/geometry/continuous_visibility.py": {
+      "category": "algorithm_or_search",
+      "operations": [
+        "cache-policy",
+        "geometry-search"
+      ],
+      "rationale": "Prove an exactly facing oval side part hidden before invoking complete full-visibility search.",
+      "selected_families": [
+        "movement",
+        "reconstruction",
+        "setup",
+        "visibility"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "src/warhammer40k_core/geometry/visibility_witnesses.py": {
+      "category": "algorithm_or_search",
+      "operations": [
+        "geometry-search"
+      ],
+      "rationale": "Prove an exactly facing oval side part hidden before invoking complete full-visibility search.",
+      "selected_families": [
+        "movement",
+        "setup",
+        "visibility"
+      ],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+      "category": "measured_workload",
+      "operations": [
+        "bounded-charge-flight-wall-proof",
+        "counteroffensive-fight-type",
+        "engine-numerical-identity-admission",
+        "native-ranged-attack-count-reroll",
+        "pre-roll-charge-flight-test-admission",
+        "round4-battle-shock-event-wounds",
+        "round4-malice-bearer-liveness",
+        "skulls-beget-blood-test-admission",
+        "stage3-bolt-of-change-test-admission",
+        "stage3-defender-coherency-test-admission",
+        "stage3-flight-normal-move-test-admission",
+        "stage3-ordinary-melee-test-admission",
+        "wrath-undeniable-test-admission"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/rules/section06/test_visibility.py": {
+      "category": "measured_workload",
+      "operations": [
+        "forgefiend-congruent-ellipse-test-admission",
+        "oval-wall-los-test-admission"
+      ],
+      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051"
 }

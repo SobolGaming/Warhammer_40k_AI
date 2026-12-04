@@ -1,0 +1,41 @@
+{
+  "base": "f2ca8638c91446c602af05568c0d3928544d3bda",
+  "retained_congruent_ellipse_sha256": "a9cff20749de6ae4907c78adbbfea5100261969f59b17b1188d864589134a602",
+  "runtime_fingerprint": {
+    "after": "730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
+    "before": "54e4423be6ecb840eb52119759744a3adeae552a924efd4d69bb531e12fbae74"
+  },
+  "runtime_manifest": {
+    "after": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
+    "before": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39"
+  },
+  "schema": "finite-oval-wall-los-test-v1",
+  "source_preimage_lengths": {
+    "src/warhammer40k_core/geometry/continuous_visibility.py": 20049,
+    "src/warhammer40k_core/geometry/visibility_witnesses.py": 23640
+  },
+  "sources": {
+    "src/warhammer40k_core/geometry/continuous_visibility.py": {
+      "after": "1b19e4533f03c368b9f8a305235533a8912cdc7743c73778f4603ef046180f07",
+      "before": "274166c387cc6de1c7fa029b1f4811c276accb9e8ff8007d201c084a20de76fa"
+    },
+    "src/warhammer40k_core/geometry/visibility_witnesses.py": {
+      "after": "979c068d49288c85338f002b6af580282a864c2d550fe272e907ac6cae2765a8",
+      "before": "aba44f837d434d6826a22d6731dc2b4466dae57b69adf63dc1c690e116fa996d"
+    }
+  },
+  "test": {
+    "after": {
+      "blob_sha1": "5e43959e6d8b8a10420f996a4072ecc5008a9000",
+      "bytes": 43122,
+      "mode": "100644",
+      "sha256": "e9326f92e5806abddc36dd62faf9da0842085e014a4e596f6465f1d20a0ceb0f"
+    },
+    "before": {
+      "blob_sha1": "6bce8626ffadc5989072f6b1aac4184dbb8afc1a",
+      "bytes": 40312,
+      "mode": "100644",
+      "sha256": "9fb1422041e01d1ab5a925afcfa68664eb0d2bd40239f8367fd623bb6af5dda8"
+    }
+  }
+}

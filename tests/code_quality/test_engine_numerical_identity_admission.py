@@ -1327,7 +1327,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
 
     geometry = ellipse.congruent_ellipse_los_test_successor(ROOT)
     assert geometry is not None
-    geometry_sources = geometry[0]["sources"]
+    geometry_sources, _ = ellipse.current_ellipse_los_inputs(ROOT, geometry[0])
     for source in selection.ROUND3_SHALAXI_SOURCES:
         present = subprocess.check_output(["git", "ls-tree", shalaxi_base, "--", source], cwd=ROOT)
         before = (
