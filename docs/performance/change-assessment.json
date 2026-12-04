@@ -292,71 +292,71 @@
       }
     },
     "docs/performance/current/favoured-avalanche-dice-sustained.json": {
-      "after_sha256": "6f40513955459867801da41e6757aa8d194a1c1d1c94acb7f6b33faf21a8a5b4",
+      "after_sha256": "c3c1bfa768ab150e580506674f6428f9c59682fc00e4d3aaeba1e31465f730af",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6f40513955459867801da41e6757aa8d194a1c1d1c94acb7f6b33faf21a8a5b4",
+          "after": "c3c1bfa768ab150e580506674f6428f9c59682fc00e4d3aaeba1e31465f730af",
           "before": null
         }
       }
     },
     "docs/performance/current/favoured-avalanche-dice.json": {
-      "after_sha256": "9f673874c325918d25db67b2b09a8b0c03922b383e41138099e96a8d6f2e0694",
+      "after_sha256": "70ea5119e227798096a8934284d48c59bd9152956387181f143a74be1f7096d2",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9f673874c325918d25db67b2b09a8b0c03922b383e41138099e96a8d6f2e0694",
+          "after": "70ea5119e227798096a8934284d48c59bd9152956387181f143a74be1f7096d2",
           "before": null
         }
       }
     },
     "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
-      "after_sha256": "13a79040c36b9c1312eef073bc63895ec5608e92028cceb0b019a87a730746b3",
+      "after_sha256": "417a1d9cf8de14372d065a5ca51513d346b52962e1ca770e8fe8418a54c2c7a6",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "13a79040c36b9c1312eef073bc63895ec5608e92028cceb0b019a87a730746b3",
+          "after": "417a1d9cf8de14372d065a5ca51513d346b52962e1ca770e8fe8418a54c2c7a6",
           "before": null
         }
       }
     },
     "docs/performance/current/favoured-avalanche-fight.json": {
-      "after_sha256": "f4fe6603d1f223dbb10672deeddb5e508f6eb1477ac6438182e795db93238e19",
+      "after_sha256": "b318ba47fa30e37854f71e492ebff1b85507e0b3020bcf9d70b77dde1993a285",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f4fe6603d1f223dbb10672deeddb5e508f6eb1477ac6438182e795db93238e19",
+          "after": "b318ba47fa30e37854f71e492ebff1b85507e0b3020bcf9d70b77dde1993a285",
           "before": null
         }
       }
     },
     "docs/performance/current/favoured-avalanche-movement.json": {
-      "after_sha256": "463a3ac684b89b10815987e80127fedad895e2225b8c01f861fd05abf94cbd6b",
+      "after_sha256": "3ea1ac661dc92708eb3acc97cefdfea8cf6d3ccc6b1435bbb27665faa6699276",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "463a3ac684b89b10815987e80127fedad895e2225b8c01f861fd05abf94cbd6b",
+          "after": "3ea1ac661dc92708eb3acc97cefdfea8cf6d3ccc6b1435bbb27665faa6699276",
           "before": null
         }
       }
     },
     "docs/performance/current/favoured-avalanche-reconstruction.json": {
-      "after_sha256": "bfa3472bec3c228e6e972baec863fca6868d1d9e7b1df607cebc20f3082c37ac",
+      "after_sha256": "3bda789469339d69839f70a3d4b1d9da98911f5c0bbb097b30f67217e5ea1c3f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "bfa3472bec3c228e6e972baec863fca6868d1d9e7b1df607cebc20f3082c37ac",
+          "after": "3bda789469339d69839f70a3d4b1d9da98911f5c0bbb097b30f67217e5ea1c3f",
           "before": null
         }
       }
     },
     "docs/performance/current/favoured-avalanche-roster.json": {
-      "after_sha256": "3b536135107c7b2238bce4976cc39e6aebe067a507de7ecba7130a9d4885bfcb",
+      "after_sha256": "f9449a2260a1199be1765923d38276e9babf945178f737e69a861551e1a30f23",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3b536135107c7b2238bce4976cc39e6aebe067a507de7ecba7130a9d4885bfcb",
+          "after": "f9449a2260a1199be1765923d38276e9babf945178f737e69a861551e1a30f23",
           "before": null
         }
       }
@@ -1325,7 +1325,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/current/favoured-avalanche-dice.json": {
@@ -1335,7 +1335,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/current/favoured-avalanche-external-contract-source-reuse.json": {
@@ -1345,7 +1345,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/current/favoured-avalanche-fight.json": {
@@ -1355,7 +1355,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/current/favoured-avalanche-movement.json": {
@@ -1365,7 +1365,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/current/favoured-avalanche-reconstruction.json": {
@@ -1375,7 +1375,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/current/favoured-avalanche-roster.json": {
@@ -1385,7 +1385,7 @@
       ],
       "rationale": "Retains a completed fresh comparison of both exact runtimes for the assessed workload.",
       "selected_families": [],
-      "source_obligation": "Binds the comparison to landed Skulls, the Glaive fixture successor and the registered workload and fixture bytes.",
+      "source_obligation": "Binds the comparison to landed Skulls, the hosted typing and scheduling repair and the registered workload and fixture bytes.",
       "unchanged_work": "Preserves registered workloads, serial sampling and relative budgets. Prior measurements remain preserved."
     },
     "docs/performance/policy-v3/favoured-avalanche-input-roles-v4.json": {
