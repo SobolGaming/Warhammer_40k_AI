@@ -57,12 +57,12 @@ def test_complete_hierarchy_blocks_and_current_raw_capture_are_authenticated() -
     # These two digests record the governance prose reviewed with this evidence.
     # Continue authenticating current configuration and rule-source bytes directly.
     for filename, expected in mapping["authenticated_inputs"].items():
-        raw = (
+        raw_bytes = (
             projection_input(ROOT, filename)
             if filename in {"AGENTS.md", "README.md"}
             else (ROOT / filename).read_bytes()
         )
-        assert hashlib.sha256(raw).hexdigest() == expected, filename
+        assert hashlib.sha256(raw_bytes).hexdigest() == expected, filename
 
 
 def test_all_original_obligations_keep_qualifications_and_real_assertion_bodies() -> None:
