@@ -22,41 +22,41 @@
       }
     },
     "docs/performance/current/daemons-v995-command-fight.json": {
-      "after_sha256": "f82c5fa9c584ed444168ee3caa5722ceb3877ecca647765b497de8d49bc24099",
+      "after_sha256": "683cb935b01e6c97d38e68d315549d3b1c61850cb9713a007c7b6d7bfab575f8",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "f82c5fa9c584ed444168ee3caa5722ceb3877ecca647765b497de8d49bc24099",
+          "after": "683cb935b01e6c97d38e68d315549d3b1c61850cb9713a007c7b6d7bfab575f8",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-command-objective-control.json": {
-      "after_sha256": "5a1fae232e97eb0b887e310e11bc1ac418eb5ab8532b88c91efe52389be21eaf",
+      "after_sha256": "5eb4c7dd0d15e7117278b547f5c3443c0c7cda5d3f23da01f58dff90106f3a22",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5a1fae232e97eb0b887e310e11bc1ac418eb5ab8532b88c91efe52389be21eaf",
+          "after": "5eb4c7dd0d15e7117278b547f5c3443c0c7cda5d3f23da01f58dff90106f3a22",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-reconstruction.json": {
-      "after_sha256": "e87af35872b796d328f836afba64cd7fdf4eeb9319eaba6e1edbc07ad7d26395",
+      "after_sha256": "0c6e98ae41909d02cbdc4cabe591270b2f8fbcfd9c2431d1a6f36d6619630c14",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "e87af35872b796d328f836afba64cd7fdf4eeb9319eaba6e1edbc07ad7d26395",
+          "after": "0c6e98ae41909d02cbdc4cabe591270b2f8fbcfd9c2431d1a6f36d6619630c14",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-visibility.json": {
-      "after_sha256": "c4ef45338baae2ec9dac66537f5bc20ee5ec5174da8caf5d90dd37fa7d6a45d7",
+      "after_sha256": "31f153930786c296c985dd2c4c1ed7eeafcb97063e3761ab55342765ed0fc249",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "c4ef45338baae2ec9dac66537f5bc20ee5ec5174da8caf5d90dd37fa7d6a45d7",
+          "after": "31f153930786c296c985dd2c4c1ed7eeafcb97063e3761ab55342765ed0fc249",
           "before": null
         }
       }
