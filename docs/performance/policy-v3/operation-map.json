@@ -277,6 +277,51 @@
     }
   },
   "operations": {
+    "court-spectacle-fight-event-reader": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "EventLog.newest_first"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/event_log.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-retained-declaration-validation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_validate_declaration_submission",
+        "_validate_out_of_phase_declaration_submission"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-shooting-declaration-dispatch": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "ShootingPhaseHandler.invalid_declaration_submission_status"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_handler.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-fight-test-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_finish_sensational_fight_activation"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
     "court-spectacle-attack-sequence-completion-hooks": {
       "families": [
         "fight",

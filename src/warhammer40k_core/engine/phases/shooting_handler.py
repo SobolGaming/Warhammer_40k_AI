@@ -515,7 +515,6 @@ class ShootingPhaseHandler:
         result: DecisionResult,
         decisions: DecisionController,
     ) -> LifecycleStatus | None:
-        del decisions
         if request.decision_type != SUBMIT_SHOOTING_DECLARATION_DECISION_TYPE:
             raise GameLifecycleError("Shooting prevalidation received unsupported decision_type.")
         missing = shooting_declaration_missing_field(result.payload)
@@ -553,6 +552,7 @@ class ShootingPhaseHandler:
             )
         rule_validation = _validate_declaration_submission(
             pending_request=request,
+            event_log=decisions.event_log,
             state=state,
             proposal=proposal,
             ruleset_descriptor=_ruleset_descriptor_for_handler(self),

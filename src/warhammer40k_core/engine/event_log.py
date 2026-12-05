@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Self, TypedDict, cast
 
@@ -65,6 +66,10 @@ class EventLog:
     @property
     def records(self) -> tuple[EventRecord, ...]:
         return tuple(self._records)
+
+    def newest_first(self) -> Iterator[EventRecord]:
+        """Read newest records first without copying the history."""
+        return reversed(self._records)
 
     def owns_record_at(self, index: int, event: EventRecord) -> bool:
         """Check the identity of an event occurrence, including newly appended records."""

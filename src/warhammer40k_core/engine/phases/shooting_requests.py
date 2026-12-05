@@ -196,6 +196,7 @@ def _request_shooting_declaration(
         state=state,
         out_of_phase_state=state.out_of_phase_shooting_state,
         target_ids=candidate_target_unit_ids,
+        event_log=decisions.event_log,
     )
     hidden_target_model_ids = _hidden_target_model_ids(
         state=state,

@@ -15,28 +15,41 @@ from warhammer40k_core.engine.rules_units import (
 )
 
 if TYPE_CHECKING:
-    from warhammer40k_core.engine.event_log import EventRecord, JsonValue
-    from warhammer40k_core.engine.fight_activation_abilities import FightActivationAbilityContext
+    from collections.abc import Iterable
+
+    from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.phases.shooting_model import OutOfPhaseShootingState
 
 FORBIDDEN_MELEE_TARGETS_KEY = "forbidden_melee_target_unit_instance_ids"
 
 
-def earlier_fight_phase_attack_target_ids(
-    context: FightActivationAbilityContext,
+TRACK_FRIENDLY_FIGHT_ATTACKS_KEY = "track_friendly_fight_attacks"
+
+
+def friendly_fight_phase_attack_target_ids(
+    *,
+    state: GameState,
+    player_id: str,
+    unit_instance_id: str,
+    newest_first: Iterable[EventRecord],
 ) -> tuple[str, ...]:
     from warhammer40k_core.engine.fight_resolution import melee_declaration_proposal_from_payload
 
-    phase_events: list[EventRecord] = []
-    for event in reversed(context.events):
-        if event.event_type == "fight_phase_started":
+    declarations: list[EventRecord] = []
+    for event in newest_first:
+        if event.event_type in {"fight_phase_started", "battle_phase_completed"}:
             break
-        phase_events.append(event)
+        if event.event_type in {
+            "melee_declaration_accepted",
+            "out_of_phase_shooting_declaration_accepted",
+            "target_replacement_resolved",
+        }:
+            declarations.append(event)
 
     target_ids: set[str] = set()
     other_sequence_ids: set[str] = set()
-    for event in reversed(phase_events):
+    for event in reversed(declarations):
         payload = event.payload
         if not isinstance(payload, dict):
             continue
@@ -44,14 +57,14 @@ def earlier_fight_phase_attack_target_ids(
             request = payload.get("proposal_request")
             if (
                 not isinstance(request, dict)
-                or request.get("battle_round") != context.battle_round
-                or request.get("active_player_id") != context.active_player_id
+                or request.get("battle_round") != state.battle_round
+                or request.get("active_player_id") != state.active_player_id
             ):
                 continue
             proposal = melee_declaration_proposal_from_payload(payload["proposal"])
-            if rules_unit_identities_share_lineage(
-                state=context.state,
-                first_unit_instance_id=context.unit_instance_id,
+            if proposal.player_id != player_id or rules_unit_identities_share_lineage(
+                state=state,
+                first_unit_instance_id=unit_instance_id,
                 second_unit_instance_id=proposal.unit_instance_id,
             ):
                 continue
@@ -68,9 +81,10 @@ def earlier_fight_phase_attack_target_ids(
             history = payload.get("ranged_attack_history_record")
             if (
                 not isinstance(history, dict)
+                or history.get("player_id") != player_id
                 or history.get("phase") != BattlePhase.FIGHT.value
-                or history.get("battle_round") != context.battle_round
-                or history.get("active_player_id") != context.active_player_id
+                or history.get("battle_round") != state.battle_round
+                or history.get("active_player_id") != state.active_player_id
             ):
                 continue
             attacker = history.get("unit_instance_id")
@@ -79,8 +93,8 @@ def earlier_fight_phase_attack_target_ids(
             if not isinstance(attacker, str) or not isinstance(sequence_id, str):
                 raise GameLifecycleError("Accepted out-of-phase attacks lack source identity.")
             if rules_unit_identities_share_lineage(
-                state=context.state,
-                first_unit_instance_id=context.unit_instance_id,
+                state=state,
+                first_unit_instance_id=unit_instance_id,
                 second_unit_instance_id=attacker,
             ):
                 continue
@@ -110,6 +124,7 @@ def current_fight_attack_targets_after_activation_restrictions(
     state: GameState | None,
     unit_instance_id: str,
     target_ids: tuple[str, ...],
+    event_log: EventLog | None = None,
 ) -> tuple[str, ...]:
     if state is None or not target_ids:
         return target_ids
@@ -133,6 +148,15 @@ def current_fight_attack_targets_after_activation_restrictions(
         if not isinstance(replay, dict):
             raise GameLifecycleError("Fight attack target restriction lacks activation evidence.")
         excluded.update(_target_ids(replay.get(FORBIDDEN_MELEE_TARGETS_KEY)))
+        if event_log is not None and replay.get(TRACK_FRIENDLY_FIGHT_ATTACKS_KEY) is True:
+            excluded.update(
+                friendly_fight_phase_attack_target_ids(
+                    state=state,
+                    player_id=application.effect.owner_player_id,
+                    unit_instance_id=unit_instance_id,
+                    newest_first=event_log.newest_first(),
+                )
+            )
     if not excluded:
         return target_ids
     history = tuple(sorted(excluded))
@@ -150,6 +174,7 @@ def retained_fight_shooting_target_ids(
     state: GameState,
     out_of_phase_state: OutOfPhaseShootingState | None,
     target_ids: tuple[str, ...],
+    event_log: EventLog | None,
 ) -> tuple[str, ...]:
     if (
         not target_ids
@@ -166,6 +191,7 @@ def retained_fight_shooting_target_ids(
         state=state,
         unit_instance_id=out_of_phase_state.selected_unit_instance_id,
         target_ids=target_ids,
+        event_log=event_log,
     )
 
 

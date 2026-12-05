@@ -47,7 +47,8 @@ from warhammer40k_core.engine.fight_activation_abilities import (
 )
 from warhammer40k_core.engine.fight_activation_target_history import (
     FORBIDDEN_MELEE_TARGETS_KEY,
-    earlier_fight_phase_attack_target_ids,
+    TRACK_FRIENDLY_FIGHT_ATTACKS_KEY,
+    friendly_fight_phase_attack_target_ids,
 )
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_phase_start_hooks import (
@@ -408,14 +409,24 @@ def _detachment_fight_activation_handler(
                 )
             )
         if exclude_prior_attacks:
-            forbidden.update(earlier_fight_phase_attack_target_ids(context))
+            forbidden.update(
+                friendly_fight_phase_attack_target_ids(
+                    state=context.state,
+                    player_id=context.player_id,
+                    unit_instance_id=context.unit_instance_id,
+                    newest_first=reversed(context.events),
+                )
+            )
+        replay_payload: dict[str, object] = {FORBIDDEN_MELEE_TARGETS_KEY: sorted(forbidden)}
+        if exclude_prior_attacks:
+            replay_payload[TRACK_FRIENDLY_FIGHT_ATTACKS_KEY] = True
         return FightActivationAbilityOption(
             hook_id=hook_id,
             source_id=source.rule_ir.source_id,
             ability_id=ability,
             enhancement_id=source.rule_ir.rule_id,
             effect_kind=FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
-            replay_payload=validate_json_value({FORBIDDEN_MELEE_TARGETS_KEY: sorted(forbidden)}),
+            replay_payload=validate_json_value(replay_payload),
         )
 
     return handler
