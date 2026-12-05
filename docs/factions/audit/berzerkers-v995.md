@@ -327,3 +327,56 @@ The stock Windows run used Berzerkers gameplay head `e9aaf8421b13895389e03dd9a53
 Both exact 1,985-point armies passed strict mustering and fielded the intended three leader attachments. Each Rhino started with the 11-model Kharn formation embarked and both Invocatus formations deployed separately. Player A legally executed Tactical Disembark at decision 57. The sole enemy attack was a round-one Ectoplasma cannon sequence that produced one hit and zero wounds. It completed in event 000403. Both Angrons selected Wrathful Presence and both players selected Blessings each round. Player A lost two friendly Berzerkers to The Betrayer and four to coherency cleanup. Neither side destroyed an enemy model, fulfilled an enemy destruction condition, or controlled an objective other than its own home. Positive 5 VP Meatgrinder scoring is a separate generic native regression. Angron revival, Legendary Killer melee rerolls and reactive Rhino disembark are focused proofs with staged conditions.
 
 Stock final event 002191 recorded a 0-0 draw after all 50 phases. Independent replay matched 379 decisions and 2,191 events, including all 26 checksummed boundary states. The local terminal snapshot `379-terminal.json.gz` has SHA-256 `eceb495060d278f0962d6f2efbfde076bb1e8b1817f439798953f6e57432d28e`. The local replay receipt `replay-exact.json` has SHA-256 `2f211a9cb6258d3b9753fdf97023899ef1c7914e067575f76c74da6f8507e746`. The fit of physical models remains subject to the documented development geometry.
+
+### v995 detachment clause audit
+
+The audit uses the owner-identified v995 Warband cards, the retained October MFM
+v1.6 points, and the September World Eaters Faction Pack v1.3 overlay. The
+Warband costs 2 Detachment Points and Vessels costs 1 in the submitted Purge
+the Foe roster. Its 1,985 points include no Enhancement. Enhancement cases
+use separate eligible bearers and legal lists. The source-to-runtime
+cross-check above covers the 11 datasheets in the submitted loadouts.
+[September pack, pp. 4, 7–8](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=4)
+
+| Detachment clause | Verified scope and engine consumer |
+| --- | --- |
+| Relentless Rage | Native detachment weapon modifier gives friendly World Eaters melee profiles +1 Attack. |
+| Battle-lust | Charge reroll request rerolls both dice. The charge modifier adds 1 while Unbridled Bloodlust is active. |
+| Berzerker Glaive | Bearer weapon modifier adds 1 Attack and 1 Damage to melee weapons without Extra Attacks. |
+| Favoured of Khorne | Blessings pool manager enforces the shared two-die reroll budget and prevents a second reroll of an individual die in its pool. |
+| Helm of Brazen Ire | Allocated-attack modifier reduces Damage by 1 when the bearer receives the attack. |
+| Apoplectic Frenzy | Own Movement Advance selection opens the 1 CP choice for Khorne Berzerkers. The movement permission can grant a Charge through turn end. |
+| Berzerker's Wrath | After enemy Shooting, the 1 CP choice requires an eligible Blood Surge and replaces its distance roll with an 8-inch limit. |
+| Blood Offering | Destruction and prior phase-end control records authenticate the 1 CP choice of an objective. The shared secured-objective consumer checks opposing OC at each phase end. |
+| Frenzied Resilience | The 2 CP Fight reaction gives the targeted World Eaters unit -1 allocated attack Damage through phase end. |
+| Hack and Slash | The 1 CP Fight offer requires a completed Charge and an unselected friendly unit. The melee AP effect ends with the phase. |
+| Skulls for the Skull Throne! | After destruction of a Character or Monster in Fight, the 1 CP choice opens a separate Blessings pool for one additional Blessing through round end. The attack sequence finishes before this choice. |
+| Wrath of Khorne | The selected-to-fight hook offers decline, Cleave 1 or improved AP for the unit's Character melee profiles. Epic Hero units are excluded. |
+| Archslaughterer | The owner's Command choice applies all Blessings to the bearer's unit until that owner's next turn and consumes the army's one use. |
+| Gateways to Glory | World Eaters Daemon Prince bearer receives Mobile and +1 to Charge rolls through the movement and charge modifiers. |
+| Aspire to Infamy | Selected-to-fight 1 CP choice gives eligible Character melee profiles +1 Attack and +2 Strength through phase end. Epic Hero units are excluded. |
+| Punish the Craven | Opposing Fall Back selection opens the 1 CP choice for an engaged Character unit. The forced Desperate Escape host applies the hazard penalty to an already Battle-shocked enemy. |
+| Scorn the Witch | An eligible Character unit suffering a mortal wound opens the 1 CP interruption. Its unit gains Feel No Pain 4+ against mortal wounds for the phase. Epic Hero units are excluded. |
+
+### Native round qualification runner
+
+Use a fresh local output directory. The runner uses the Tournament Companion
+Meatgrinder layout 1 and a deterministic mirror of the submitted roster. It
+first resolves the round-one Forgefiend attack used in the first-attack smoke.
+Afterwards both armies remain stationary, retain their Rhino cargo, decline
+optional reactions, and skip further attacks and charges. It checks all three
+starting attachments on each side and records a native checkpoint at each
+round boundary. Two rounds exercise 20 phases. Five rounds require 50 phases
+and the native final scoring event.
+
+```bash
+uv run --no-sync python -B -m tests.factions.world_eaters.berzerkers_battle_smoke play <output-dir> --rounds 2 --seconds <cap>
+uv run --no-sync python -B -m tests.factions.world_eaters.berzerkers_battle_smoke verify <output-dir>/round-2.json --rounds 2 --seconds <cap>
+```
+
+Use `--rounds 5` for terminal qualification. To resume a verified round save,
+pass `--resume <checkpoint> --resume-round <round>` to `play` with a fresh
+output directory. The `verify` stage restores through native persistence,
+which reproduces the complete decision history from the original setup.
+This workload exercises the first Forgefiend attack. The round-two
+LOS investigation has a separate checkpoint and workload.

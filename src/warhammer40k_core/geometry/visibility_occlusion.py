@@ -10,7 +10,10 @@ from __future__ import annotations
 from functools import lru_cache
 
 from warhammer40k_core.geometry.continuous_visibility import resolve_visibility_pair
-from warhammer40k_core.geometry.visibility_certificates import full_visibility_by_observer_caps
+from warhammer40k_core.geometry.visibility_certificates import (
+    circle_radius,
+    full_visibility_by_observer_caps,
+)
 from warhammer40k_core.geometry.visibility_exact import VisibilityPrism
 from warhammer40k_core.geometry.visibility_formulas import (
     ModelDomain,
@@ -18,6 +21,7 @@ from warhammer40k_core.geometry.visibility_formulas import (
     decide_target_part_visible,
 )
 from warhammer40k_core.geometry.visibility_witnesses import (
+    ellipse_wall_has_hidden_part,
     point_has_self_visible_origin,
     self_visible_corridors_blocked,
     target_part_candidates,
@@ -38,6 +42,20 @@ def source_group_obscures(
         or target.bounds[axis + 2] < observer.bounds[axis]
         for axis in (0, 1)
     )
+    if (
+        separated
+        and circle_radius(target) is not None
+        and ellipse_wall_has_hidden_part(
+            observer,
+            ModelDomain.from_prism(observer),
+            ModelDomain.from_prism(target),
+            selected,
+            circular_target=True,
+        )
+    ):
+        # A facing part hidden through selected terrain alone is an
+        # independently sufficient cause, even if other blockers also hide it.
+        return True
     # For separated footprints a facing part exists, so seeing every facing
     # part through selected also implies seeing some part through selected.
     # With overlap the facing domain can be empty; retain both masks there.
