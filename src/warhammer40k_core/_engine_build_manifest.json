@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a0e5c77f4335ca89a338d571d2e777f0a9a970813a6b76253df54b47fdc8b170",
-  "fingerprint": "a0e5c77f4335ca89a338d571d2e777f0a9a970813a6b76253df54b47fdc8b170",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2b8fca0fd6807c0093dbd6a2898a12aba7056b70397b592e8ee365cbbece34a8",
+  "fingerprint": "2b8fca0fd6807c0093dbd6a2898a12aba7056b70397b592e8ee365cbbece34a8",
   "resource_count": 3353,
   "resources": [
     {
@@ -3730,9 +3730,9 @@
       "sha256": "81ccc166a57a419c69ccc87cccec8a257e971664dd8757a4b33fec94cd68e7c5"
     },
     {
-      "byte_length": 59433,
+      "byte_length": 59607,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/stratagems.py",
-      "sha256": "1ae27c874f1a8683edc47ca96feb35ed2f932305d58a4c0621483e65d9f1c51f"
+      "sha256": "01de2908ff4f1ebb6655cb2bf4a98ae41a31f881534e8710fae9a2224cdebc7b"
     },
     {
       "byte_length": 4091,
@@ -3885,9 +3885,9 @@
       "sha256": "c846ec0f60bee66b66523cb902db9f81dd9c328d94a051cedd824f3292391160"
     },
     {
-      "byte_length": 24187,
+      "byte_length": 24229,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/stratagems.py",
-      "sha256": "0e0c46bdde9b4bdf6f9851033d1777505395c4449a8c0e506d23cc3366c203aa"
+      "sha256": "23a18dfaaf1ef9e4b9cb5c4a7f00e458640e1a74d86144f246aae15cc99d938c"
     },
     {
       "byte_length": 172,
@@ -13440,9 +13440,9 @@
       "sha256": "1a7115ec1131b04a9d52dcb89585d3af35992798020079ad64105cb813469306"
     },
     {
-      "byte_length": 62999,
+      "byte_length": 63406,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
-      "sha256": "e880abf88dc9b391a2ccc431f32106c3802633033dbe92bc78f4b0f0b44fe5ee"
+      "sha256": "8325f65e85d4181d7dbf1d03f29e23ab14ca1274ae6e7d95e2f2a6a2465fa2aa"
     },
     {
       "byte_length": 3659,
@@ -13515,9 +13515,9 @@
       "sha256": "39a3ac3fcc867efd5aee105002ff7a497a2a9d3f76860026c7695f11a644fbc1"
     },
     {
-      "byte_length": 62993,
+      "byte_length": 63225,
       "path": "warhammer40k_core/engine/stratagems_targeting.py",
-      "sha256": "2a6bcde8badc9667ac6023466627ad123843426b82791a99c4adcd8e4fea82bd"
+      "sha256": "e578dedab296562e77829292a0eabbe3758220c7116e540f3f773c67ffbe2b85"
     },
     {
       "byte_length": 1250,

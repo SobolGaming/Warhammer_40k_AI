@@ -744,9 +744,10 @@ def _outcast_ambush_record() -> StratagemCatalogRecord:
             target_policy_id=NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
             required_keywords_any=(RANGERS, SHROUD_RUNNERS),
         ),
-        effect_payload=_generic_rule_ir_payload(
-            corsair_coterie_ir.OUTCAST_AMBUSH_DESCRIPTOR_ID,
-        ),
+        effect_payload={
+            **_generic_rule_ir_payload(corsair_coterie_ir.OUTCAST_AMBUSH_DESCRIPTOR_ID),
+            "requires_own_turn": True,
+        },
     )
 
 
@@ -777,6 +778,7 @@ def _into_the_breach_record() -> StratagemCatalogRecord:
         ),
         effect_payload={
             **_generic_rule_ir_payload(corsair_coterie_ir.INTO_THE_BREACH_DESCRIPTOR_ID),
+            "requires_own_turn": True,
             "required_non_empty_trigger_context_keys": [DESTROYED_ENEMY_UNIT_CONTEXT_KEY],
         },
     )
@@ -809,9 +811,10 @@ def _cloak_and_shadow_record() -> StratagemCatalogRecord:
             target_policy_id=SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID,
             required_keywords=(AELDARI, INFANTRY),
         ),
-        effect_payload=_generic_rule_ir_payload(
-            corsair_coterie_ir.CLOAK_AND_SHADOW_DESCRIPTOR_ID,
-        ),
+        effect_payload={
+            **_generic_rule_ir_payload(corsair_coterie_ir.CLOAK_AND_SHADOW_DESCRIPTOR_ID),
+            "requires_opponent_turn": True,
+        },
     )
 
 
@@ -839,6 +842,7 @@ def _vengeful_sorrow_record() -> StratagemCatalogRecord:
         ),
         effect_payload={
             **_generic_rule_ir_payload(corsair_coterie_ir.VENGEFUL_SORROW_DESCRIPTOR_ID),
+            "requires_opponent_turn": True,
             "required_non_empty_trigger_context_keys": [DESTROYED_TARGET_UNIT_CONTEXT_KEY],
             "target_forbidden_if_battle_shocked": True,
             "target_forbidden_if_within_engagement_range": True,

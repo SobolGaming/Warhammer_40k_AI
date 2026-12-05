@@ -10,6 +10,7 @@ import pytest
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.aeldari.anvanth_v995 import (
     anvanth_mirror_config,
+    component_detachment_definitions,
     october_muster_request,
     pinned_anvanth,
 )
@@ -29,7 +30,6 @@ from tests.support.faction_batch01 import (
     submit_translation,
     unit_placement,
 )
-from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section03_fixtures import grid
 from tests.support.section04_fixtures import (
     declare_shooting,
@@ -82,6 +82,9 @@ from warhammer40k_core.engine.phase import (
 from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
 from warhammer40k_core.engine.phases.movement import FallBackModeKind, MovementPhaseActionKind
 from warhammer40k_core.engine.phases.movement_completion_candidates import move_reaction_candidates
+from warhammer40k_core.engine.phases.shooting_requests import (
+    request_out_of_phase_shooting_declaration,
+)
 from warhammer40k_core.engine.physical_engagement import (
     current_physically_engaged_enemy_rules_unit_ids,
 )
@@ -188,10 +191,16 @@ def test_pinned_detachment_inventory_loads(
 
 @pytest.mark.parametrize(
     "choice",
-    ["eldritch-suppression", "casting-back-the-veil", "nomads-of-the-hidden-way", "decline"],
+    [
+        "eldritch-suppression",
+        "casting-back-the-veil",
+        "nomads-of-the-hidden-way",
+        "decline",
+        "reactive-opponent-turn",
+    ],
 )
 def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
-    definitions = _component_detachment_definitions("path-of-the-outcast")
+    definitions = component_detachment_definitions("path-of-the-outcast")
     battle = scene(
         definitions,
         (
@@ -206,6 +215,7 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         enemy_attachments=(AttachmentDeclaration("kharseth", "body"),),
         detachment_id_by_faction={"aeldari": "path-of-the-outcast"},
         phase=BattlePhase.SHOOTING,
+        active="opponent" if choice == "reactive-opponent-turn" else "owner",
         seed="outcast-native-post-shot",
     )
     shooter_id = "own:rangers"
@@ -227,8 +237,28 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
     anchor(battle)
 
     session = battle.session
-    request(session.advance_until_decision_or_terminal(), "select_shooting_unit")
-    shot = shooting_request(session, shooter_id)
+    if choice == "reactive-opponent-turn":
+        # Stage after a rule has granted a reactive shot during the opponent's Shooting phase.
+        shot = request(
+            request_out_of_phase_shooting_declaration(
+                state=battle.state,
+                decisions=session.lifecycle.decision_controller,
+                ruleset_descriptor=battle.state.runtime_ruleset_descriptor(),
+                army_catalog=session.lifecycle.config.army_catalog,
+                player_id="owner",
+                unit_instance_id=shooter_id,
+                parent_phase=BattlePhase.SHOOTING,
+                source_rule_id="test:outcast-granted-shot",
+                source_decision_request_id="test:outcast-granted-shot:request",
+                source_decision_result_id="test:outcast-granted-shot:result",
+                source_context={},
+                target_unit_ids=(enemy.unit_instance_id,),
+            ),
+            "submit_shooting_declaration",
+        )
+    else:
+        request(session.advance_until_decision_or_terminal(), "select_shooting_unit")
+        shot = shooting_request(session, shooter_id)
     rifles = [row for row in weapon_rows(shot) if row["wargear_id"] == "000000592:long-rifle"]
     assert rifles
     selected_rifles = rifles[:3]
@@ -236,6 +266,18 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         session, shot, selected_rifles, (enemy.unit_instance_id,) * len(selected_rifles)
     )
     finish_attacks(session)
+    if choice == "reactive-opponent-turn":
+        assert events(session, "out_of_phase_shooting_completed")
+        hit_results = [
+            row["payload"]
+            for row in events(session, "attack_sequence_step")
+            if row["step"] == "hit"
+        ]
+        assert any(isinstance(row, dict) and row.get("successful") is True for row in hit_results)
+        assert not events(session, "friendly_unit_has_shot_stratagem_window_opened")
+        assert not events(session, "stratagem_used")
+        assert battle.state.command_point_total("owner") == 1
+        return
     window = session.lifecycle.pending_decision_request()
     assert window is not None
     assert window.decision_type == "resolve_sequencing_order"
@@ -499,16 +541,17 @@ def test_void_thieves_secures_an_objective_once_per_attached_rules_unit() -> Non
 
 
 @pytest.mark.parametrize(
-    ("owner_recorded", "in_range", "was_selected", "eligible"),
+    ("owner_recorded", "in_range", "was_selected", "opponent_turn", "eligible"),
     [
-        (False, True, True, False),
-        (True, False, True, False),
-        (True, True, False, False),
-        (True, True, True, True),
+        (False, True, True, True, False),
+        (True, False, True, True, False),
+        (True, True, False, True, False),
+        (True, True, True, True, True),
+        (True, True, True, False, False),
     ],
 )
 def test_cloak_and_shadow_uses_recorded_owner_and_live_range(
-    owner_recorded: bool, in_range: bool, was_selected: bool, eligible: bool
+    owner_recorded: bool, in_range: bool, was_selected: bool, opponent_turn: bool, eligible: bool
 ) -> None:
     state = _checkpoint(phase=BattlePhase.COMMAND)
     defender = state.army_definitions[1]
@@ -526,6 +569,8 @@ def test_cloak_and_shadow_uses_recorded_owner_and_live_range(
             == defender.player_id
         )
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.SHOOTING)
+    if not opponent_turn:
+        state.active_player_id = defender.player_id
     if not in_range:
         assert state.battlefield_state is not None
         field = state.battlefield_state
@@ -567,7 +612,122 @@ def test_cloak_and_shadow_uses_recorded_owner_and_live_range(
             },
         ),
     )
-    assert bool(options) is eligible
+    expected = (unit.unit_instance_id,) if eligible else ()
+    assert tuple(option.option_id.rsplit(":target:", 1)[-1] for option in options) == expected
+    assert state.command_point_total(defender.player_id) == 1
+
+
+def test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore() -> None:
+    definitions = component_detachment_definitions("corsair-coterie")
+    battle = scene(
+        definitions,
+        (
+            selection(definitions, "000002531", "body"),
+            selection(definitions, "000004194", "kharseth"),
+        ),
+        (selection(definitions, "000002759", "firer"),),
+        attachments=(AttachmentDeclaration("kharseth", "body"),),
+        detachment_id_by_faction={"aeldari": "corsair-coterie"},
+        phase=BattlePhase.MOVEMENT,
+        active="opponent",
+        seed="cloak-and-shadow-native",
+    )
+    state = battle.state
+    assert state.mission_setup is not None
+    marker = min(
+        state.mission_setup.objective_markers,
+        key=lambda row: abs(row.x_inches - 30) + abs(row.y_inches - 22),
+    )
+    group = rules_unit_view_by_id(state=state, unit_instance_id="own:body")
+    assert group.is_attached_rules_unit
+    x, y = marker.x_inches, marker.y_inches
+    locate(battle, "own:body", grid(battle.units["own:body"], x - 1.5, y - 1.5))
+    locate(battle, "own:kharseth", (Pose.at(x - 3, y - 1.5),))
+    locate(battle, "foe:firer", (Pose.at(x + 9, y - 1.5),))
+    state.gain_command_points(
+        player_id="owner",
+        amount=1,
+        source_id="cloak-native:cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    anchor(battle)
+    session = battle.session
+    move = request(session.advance_until_decision_or_terminal(), "select_movement_unit")
+    act = request(
+        session.submit_option(
+            request_id=move.request_id, option_id="foe:firer", result_id="cloak-native:pick"
+        ),
+        "select_movement_action",
+    )
+    overwatch = request(
+        session.submit_option(
+            request_id=act.request_id,
+            option_id="remain_stationary",
+            result_id="cloak-native:stationary",
+        ),
+        "submit_stratagem_target_proposal",
+    )
+    request(
+        session.submit_parameterized_payload(
+            request_id=overwatch.request_id,
+            payload={"submission_kind": "decline_stratagem_window"},
+            result_id="cloak-native:decline-overwatch",
+        ),
+        "select_shooting_unit",
+    )
+    control = state.objective_control_records[-1]
+    assert control.timing is ObjectiveControlTiming.PHASE_END
+    assert (
+        control.result_by_objective_id(marker.objective_marker_id).controlled_by_player_id
+        == "owner"
+    )
+    shoot = shooting_request(session, "foe:firer")
+    available_weapons = weapon_rows(shoot)
+    assert available_weapons
+    declare_shooting(session, shoot, available_weapons[:1], (group.unit_instance_id,))
+    window = session.lifecycle.pending_decision_request()
+    assert window is not None
+    if window.decision_type == "resolve_sequencing_order":
+        (choice,) = (row for row in window.options if ":cloak-and-shadow" in row.option_id)
+        window = request(
+            session.submit_option(
+                request_id=window.request_id,
+                option_id=choice.option_id,
+                result_id="cloak-native:sequence",
+            )
+        )
+    assert window.decision_type == "use_stratagem"
+    (option,) = (row for row in window.options if ":cloak-and-shadow:" in row.option_id)
+    assert f":target:{group.unit_instance_id}:" in option.option_id + ":"
+    assert all(
+        f":target:{component}:" not in row.option_id + ":"
+        for row in window.options
+        for component in group.component_unit_instance_ids
+    )
+    saved = json.loads(json.dumps(session.to_persistence_payload()))
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    assert restored.lifecycle.pending_decision_request() == window
+    forged = option.option_id.replace(group.unit_instance_id, group.component_unit_instance_ids[0])
+    with pytest.raises(DecisionError, match="not in the finite action space"):
+        restored.submit_option(
+            request_id=window.request_id, option_id=forged, result_id="cloak-native:forged"
+        )
+    assert restored.to_persistence_payload() == saved
+    status = restored.submit_option(
+        request_id=window.request_id, option_id=option.option_id, result_id="cloak-native:accept"
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID
+    restored_state = restored.lifecycle.state
+    assert restored_state is not None
+    assert restored_state.command_point_total("owner") == 0
+    (restriction,) = events(restored, "generic_stratagem_smokescreen_target_restriction_registered")
+    effect = restriction["persisting_effect"]
+    assert isinstance(effect, dict)
+    assert effect["target_unit_instance_ids"] == [group.unit_instance_id]
+    finish_attacks(restored)
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="cloak-native")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
 
 
 def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -> None:
@@ -627,20 +787,23 @@ def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -
 
 
 @pytest.mark.parametrize(
-    ("trigger_kind", "casualty"),
+    ("trigger_kind", "casualty", "opponent_turn"),
     [
-        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "attached"),
-        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "standalone"),
-        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, None),
-        (TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET, "attached"),
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "attached", True),
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "standalone", True),
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, None, True),
+        (TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET, "attached", True),
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "attached", False),
     ],
 )
 def test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model(
-    trigger_kind: TimingTriggerKind, casualty: str | None
+    trigger_kind: TimingTriggerKind, casualty: str | None, opponent_turn: bool
 ) -> None:
     state = _checkpoint(phase=BattlePhase.SHOOTING)
     defender = state.army_definition_for_player("player-b")
     assert defender is not None
+    if not opponent_turn:
+        state.active_player_id = defender.player_id
     target = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     assert target.is_attached_rules_unit
     standalone = defender.unit_by_id("anvanth-b:rangers-1")
@@ -691,18 +854,27 @@ def test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model(
         unit_id = binding["target_unit_instance_id"]
         assert isinstance(unit_id, str)
         offered_units.add(unit_id)
-    if trigger_kind is TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT and casualty_id is not None:
+    if (
+        opponent_turn
+        and trigger_kind is TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT
+        and casualty_id is not None
+    ):
         assert offered_units == {casualty_id}
     else:
         assert not offered_units
+    assert state.command_point_total(defender.player_id) == 1
 
 
-@pytest.mark.parametrize("destroyed_unit", [True, False])
+@pytest.mark.parametrize(
+    ("destroyed_unit", "own_turn"), [(True, True), (False, True), (True, False)]
+)
 def test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_unit(
     destroyed_unit: bool,
+    own_turn: bool,
 ) -> None:
     state = _checkpoint(phase=BattlePhase.SHOOTING)
-    state.active_player_id = "player-b"
+    if own_turn:
+        state.active_player_id = "player-b"
     source = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     assert source.is_attached_rules_unit
     enemy_id = "anvanth-a:shroud-runners-1"
@@ -732,10 +904,11 @@ def test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_
     options = stratagem_use_options(state=state, catalog_records=(record,), context=context)
     expected = (
         (f"use-stratagem:{record.definition.stratagem_id}:target:{source.unit_instance_id}",)
-        if destroyed_unit
+        if destroyed_unit and own_turn
         else ()
     )
     assert tuple(option.option_id for option in options) == expected
+    assert state.command_point_total(source.owner_player_id) == 1
 
 
 @pytest.mark.parametrize(
@@ -863,29 +1036,6 @@ def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
     assert late_only.unit_instance_id not in option.option_id
 
 
-def _component_detachment_definitions(detachment_id: str) -> Section02Definitions:
-    package = court_of_slaughter_anvanth_2026_08.catalog_package()
-    catalog = replace(
-        package.army_catalog,
-        detachments=tuple(
-            replace(
-                row,
-                force_disposition_ids=(
-                    *row.force_disposition_ids,
-                    "take-and-hold",
-                    "purge-the-foe",
-                ),
-            )
-            if row.detachment_id == detachment_id
-            else row
-            for row in package.army_catalog.detachments
-        ),
-    )
-    # Use the existing component scene and its fixed dispositions. Full roster
-    # legality remains covered separately by the October muster fixture.
-    return Section02Definitions(replace(package, army_catalog=catalog), 0.0)
-
-
 @pytest.mark.parametrize(
     ("attached", "has_command_point"),
     [
@@ -897,7 +1047,7 @@ def _component_detachment_definitions(detachment_id: str) -> Section02Definition
 def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
     attached: bool, has_command_point: bool
 ) -> None:
-    definitions = _component_detachment_definitions("corsair-coterie")
+    definitions = component_detachment_definitions("corsair-coterie")
     leader = (selection(definitions, "000004194", "kharseth"),) if attached else ()
     attachments = (AttachmentDeclaration("kharseth", "retreat"),) if attached else ()
     battle = scene(

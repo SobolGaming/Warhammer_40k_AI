@@ -1307,6 +1307,17 @@ def _enumerated_target_bindings(
                 state=state, player_id=player_id, context=context, canonical=True
             )
         )
+    elif (
+        target_spec.target_policy_id
+        == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
+    ):
+        if state.battlefield_state is None:
+            return ()
+        unit_candidates = (
+            (view.owner_player_id, view.unit_instance_id)
+            for view in placed_alive_rules_unit_views(state=state)
+            if view.owner_player_id == player_id
+        )
     elif target_spec.target_policy_id == CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID:
         unit_candidates = (
             (view.owner_player_id, view.unit_instance_id)

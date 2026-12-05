@@ -6,6 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from tests.support.private_randomness import fixture_private_rng_seed
+from tests.support.section02_fixtures import Section02Definitions
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
@@ -144,3 +145,26 @@ def anvanth_mirror_config() -> GameConfig:
             defender_force_disposition_id="reconnaissance",
         ),
     )
+
+
+def component_detachment_definitions(detachment_id: str) -> Section02Definitions:
+    package = court_of_slaughter_anvanth_2026_08.catalog_package()
+    catalog = replace(
+        package.army_catalog,
+        detachments=tuple(
+            replace(
+                row,
+                force_disposition_ids=(
+                    *row.force_disposition_ids,
+                    "take-and-hold",
+                    "purge-the-foe",
+                ),
+            )
+            if row.detachment_id == detachment_id
+            else row
+            for row in package.army_catalog.detachments
+        ),
+    )
+    # Use the existing component scene and its fixed dispositions. Full roster
+    # legality remains covered separately by the October muster fixture.
+    return Section02Definitions(replace(package, army_catalog=catalog), 0.0)

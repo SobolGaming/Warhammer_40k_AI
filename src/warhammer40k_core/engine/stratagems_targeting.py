@@ -329,6 +329,10 @@ def _target_binding_error(
         target_spec.target_policy_id
         == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
     ):
+        unit_id = _require_target_unit_id(target_binding)
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+        if unit.unit_instance_id != unit_id:
+            return "target_not_canonical_rules_unit"
         if context is not None:
             selected_context_error = _selected_target_context_error(
                 state=state,
