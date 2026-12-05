@@ -27,6 +27,7 @@ from warhammer40k_core.geometry.physical_visibility import physical_model_visibi
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.terrain_area_visibility import model_intersects_terrain_area
 from warhammer40k_core.geometry.terrain_classification import TerrainAreaClassification as C
+from warhammer40k_core.geometry.visibility_certificates import corridors_clear_by_enclosure
 from warhammer40k_core.geometry.visibility_exact import (
     RationalEllipse,
     RationalPoint2,
@@ -35,6 +36,7 @@ from warhammer40k_core.geometry.visibility_exact import (
 )
 from warhammer40k_core.geometry.visibility_formulas import ModelDomain
 from warhammer40k_core.geometry.visibility_witnesses import (
+    ellipse_wall_has_hidden_part,
     point_has_self_visible_origin,
     self_visible_corridors_blocked,
 )
@@ -401,15 +403,30 @@ def test_round_two_circular_model_terrain_cause(monkeypatch: pytest.MonkeyPatch)
     assert self_visible_corridors_blocked(observer, target_domain, point, remaining)
     assert self_visible_corridors_blocked(observer, target_domain, point, (*selected, *remaining))
 
-    # A matching facing point need not be hidden. Moving the very same selected
-    # terrain above both endpoints makes its shadow impossible.
-    top = max(observer.upper, target.upper) + 1
-    raised = tuple(
-        replace(blocker, lower=top, upper=top + blocker.upper - blocker.lower)
-        for blocker in selected
+    # Shift the original terrain laterally beyond every corridor. The heights
+    # and spanning-wall predicate still admit the circular-target search.
+    offset = Fraction(100)
+    shifted = []
+    for blocker in selected:
+        assert isinstance(blocker.footprint, tuple)
+        left, front, right, back = blocker.bounds
+        shifted.append(
+            replace(
+                blocker,
+                footprint=tuple((x + offset, y) for x, y in blocker.footprint),
+                bounds=(left + offset, front, right + offset, back),
+            )
+        )
+    assert any(
+        blocker.lower <= min(observer.lower, target.lower)
+        and blocker.upper >= max(observer.upper, target.upper)
+        for blocker in shifted
     )
-    assert not self_visible_corridors_blocked(observer, target_domain, point, raised)
-    assert not visibility_occlusion.source_group_obscures(observer, target, raised, ())
+    assert corridors_clear_by_enclosure(observer, target, tuple(shifted))
+    assert not ellipse_wall_has_hidden_part(
+        observer, observer_domain, target_domain, tuple(shifted), circular_target=True
+    )
+    assert not visibility_occlusion.source_group_obscures(observer, target, tuple(shifted), ())
 
     def forbid_quantified_pair(
         observer: VisibilityPrism,
