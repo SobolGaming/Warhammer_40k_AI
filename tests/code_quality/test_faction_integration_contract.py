@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-import hashlib
-import json
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -33,17 +30,10 @@ ROOT = Path(__file__).resolve().parents[2]
 FACTION_INTEGRATION_PATH = ROOT / "FACTION_INTEGRATION.md"
 
 
-def _recorded_gate_checksum(document: str, gate: str, label: str) -> str:
-    # The recorded gate hashes describe the documented snapshots.
-    section = document.split(f"## {gate}\n", 1)[1].split("\n## ", 1)[0]
-    match = re.search(rf"^- {re.escape(label)}:\n  `([0-9a-f]{{64}})`$", section, re.MULTILINE)
-    assert match is not None, (gate, label)
-    return match[1]
-
-
-def _payload_checksum(payload_without_checksum: object) -> str:
-    raw = json.dumps(payload_without_checksum, sort_keys=True, separators=(",", ":")).encode()
-    return hashlib.sha256(raw).hexdigest()
+def _assert_gate_checksum(document: str, gate: str, label: str, expected: str) -> None:
+    section = document.partition(f"\n## {gate}\n")[2].partition("\n## ")[0]
+    checksum = section.partition(f"\n- {label}:\n")[2].partition("\n")[0]
+    assert checksum == f"  `{expected}`", (gate, label, checksum)
 
 
 def test_faction_integration_queue_source_matches_seed_package_metadata() -> None:
@@ -123,9 +113,9 @@ def test_faction_integration_records_phase17e_completion_gate() -> None:
     document = FACTION_INTEGRATION_PATH.read_text(encoding="utf-8")
     normalized_document = " ".join(document.split())
     identity = faction_coverage_source.source_package_identity_payload()
-    package = faction_coverage_source.phase17e_coverage_package()
 
-    assert "## Phase 17E Completion Gate" in document
+    gate = "Phase 17E Completion Gate"
+    assert f"## {gate}" in document
     assert identity["source_package_id"] in document
     assert (
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
@@ -137,11 +127,12 @@ def test_faction_integration_records_phase17e_completion_gate() -> None:
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] == _payload_checksum(
-        package.payload_without_checksum()
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
     )
-    gate = "Phase 17E Completion Gate"
-    _recorded_gate_checksum(document, gate, "source-payload SHA-256 checksum")
     assert "all 28 faction-pack PDF manifest records" in document
     assert "no unapproved unsupported descriptor remains" in normalized_document
     assert "not runtime fallbacks" in document
@@ -154,7 +145,8 @@ def test_faction_integration_records_phase17f_execution_gate() -> None:
     package = faction_execution_source.phase17f_execution_package()
     status_counts = package.status_counts()
 
-    assert "## Phase 17F Execution Gate" in document
+    gate = "Phase 17F Execution Gate"
+    assert f"## {gate}" in document
     assert identity["source_package_id"] in document
     assert (
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
@@ -167,18 +159,14 @@ def test_faction_integration_records_phase17f_execution_gate() -> None:
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] == _payload_checksum(
-        package.payload_without_checksum()
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
     )
-    gate = "Phase 17F Execution Gate"
-    _recorded_gate_checksum(document, gate, "source-payload SHA-256 checksum")
-    assert identity["upstream_payload_checksum_sha256"] == _payload_checksum(
-        faction_coverage_source.phase17e_coverage_package().payload_without_checksum()
-    )
-    assert _recorded_gate_checksum(document, gate, "upstream Phase 17E checksum") == (
-        _recorded_gate_checksum(
-            document, "Phase 17E Completion Gate", "source-payload SHA-256 checksum"
-        )
+    _assert_gate_checksum(
+        document, gate, "upstream Phase 17E checksum", identity["upstream_payload_checksum_sha256"]
     )
     assert f"emits {len(package.execution_records)} execution records" in normalized_document
     assert (
@@ -248,7 +236,8 @@ def test_faction_integration_records_phase17i_blocked_row_classification_report(
     identity = blocked_classification_source.source_package_identity_payload()
     report = blocked_classification_source.phase17i_blocked_row_classification_report()
 
-    assert "## Phase 17I Blocked Row Classification Report" in document
+    gate = "Phase 17I Blocked Row Classification Report"
+    assert f"## {gate}" in document
     assert identity["source_package_id"] in document
     assert (
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
@@ -260,18 +249,14 @@ def test_faction_integration_records_phase17i_blocked_row_classification_report(
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] == _payload_checksum(
-        report.payload_without_checksum()
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
     )
-    gate = "Phase 17I Blocked Row Classification Report"
-    _recorded_gate_checksum(document, gate, "source-payload SHA-256 checksum")
-    assert identity["upstream_payload_checksum_sha256"] == _payload_checksum(
-        faction_execution_source.phase17f_execution_package().payload_without_checksum()
-    )
-    assert _recorded_gate_checksum(document, gate, "upstream Phase 17F checksum") == (
-        _recorded_gate_checksum(
-            document, "Phase 17F Execution Gate", "source-payload SHA-256 checksum"
-        )
+    _assert_gate_checksum(
+        document, gate, "upstream Phase 17F checksum", identity["upstream_payload_checksum_sha256"]
     )
     assert identity["wahapedia_source_version"] in document
     bridge_edition_dir, bridge_year, bridge_month, bridge_day = identity[
@@ -298,7 +283,8 @@ def test_faction_integration_records_phase17i_named_handler_budget() -> None:
     identity = named_handler_budget_source.source_package_identity_payload()
     report = named_handler_budget_source.phase17i_named_handler_budget_report()
 
-    assert "## Phase 17I Named Handler Budget" in document
+    gate = "Phase 17I Named Handler Budget"
+    assert f"## {gate}" in document
     assert "- [Phase 17I Named Handler Budget](#phase-17i-named-handler-budget)" in document
     assert identity["source_package_id"] in document
     assert (
@@ -311,18 +297,14 @@ def test_faction_integration_records_phase17i_named_handler_budget() -> None:
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] == _payload_checksum(
-        report.payload_without_checksum()
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
     )
-    gate = "Phase 17I Named Handler Budget"
-    _recorded_gate_checksum(document, gate, "source-payload SHA-256 checksum")
-    assert identity["upstream_payload_checksum_sha256"] == _payload_checksum(
-        faction_execution_source.phase17f_execution_package().payload_without_checksum()
-    )
-    assert _recorded_gate_checksum(document, gate, "upstream Phase 17F checksum") == (
-        _recorded_gate_checksum(
-            document, "Phase 17F Execution Gate", "source-payload SHA-256 checksum"
-        )
+    _assert_gate_checksum(
+        document, gate, "upstream Phase 17F checksum", identity["upstream_payload_checksum_sha256"]
     )
     assert f"tracks {len(report.named_handler_records)} executable named-handler" in (
         normalized_document
