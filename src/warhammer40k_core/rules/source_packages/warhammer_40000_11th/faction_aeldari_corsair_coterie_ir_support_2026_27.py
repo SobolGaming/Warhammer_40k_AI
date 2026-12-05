@@ -119,10 +119,11 @@ def supported_coverage_descriptor_ids() -> tuple[str, ...]:
 
 
 def _archraider_payload() -> RuleIRPayload:
+    selection = "selects a Character model in this unit for Lord of Deceit at battle start"
     normalized_text = (
-        "ANHRATHE CHARACTER bearer gains the Archraider marker, selects an enemy model "
-        "for Lord of Deceit before the battle, can choose Lord of Deceit when an eligible "
-        "Stratagem is used, and increases that Stratagem's Command Point cost by 1."
+        f"ANHRATHE CHARACTER unit gains the Archraider marker, {selection}, can choose Lord of "
+        "Deceit when an eligible Stratagem is used, and increases that Stratagem's Command Point "
+        "cost by 1."
     )
     return _enhancement_payload(
         source_row_id=ARCHRAIDER_SOURCE_ROW_ID,
@@ -137,8 +138,8 @@ def _archraider_payload() -> RuleIRPayload:
                 hook_family="enhancement_effect",
             ),
             _ability_clause_spec(
-                source_text="selects an enemy model for Lord of Deceit before the battle",
-                effect_text="selects an enemy model for Lord of Deceit before the battle",
+                source_text=selection,
+                effect_text=selection,
                 ability=ARCHRAIDER_MODEL_SELECTION_ABILITY,
                 hook_family="battle_formation",
             ),
@@ -466,19 +467,37 @@ def _cloak_and_shadow_payload() -> RuleIRPayload:
         (
             _effect_clause(
                 clause_id=_coverage_clause_id(CLOAK_AND_SHADOW_SOURCE_ROW_ID, "effect:001"),
-                template_id=CONTEXTUAL_STATUS_TEMPLATE_ID,
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
                 normalized_text=normalized_text,
                 source_text="gains Stealth until the end of the Shooting phase",
                 target=_target("this_unit", normalized_text, "Aeldari Infantry unit"),
                 effects=(
                     _effect(
-                        "set_contextual_status",
+                        "grant_ability",
                         normalized_text,
                         "gains Stealth",
+                        (_parameter("ability", "stealth"),),
+                    ),
+                ),
+                duration=_timing_endpoint_duration(
+                    normalized_text, "end of the Shooting phase", "phase"
+                ),
+            ),
+            _effect_clause(
+                clause_id=_coverage_clause_id(CLOAK_AND_SHADOW_SOURCE_ROW_ID, "effect:002"),
+                template_id=CONTEXTUAL_STATUS_TEMPLATE_ID,
+                normalized_text=normalized_text,
+                source_text="can only be selected as the target of a ranged attack",
+                target=_target("this_unit", normalized_text, "Aeldari Infantry unit"),
+                effects=(
+                    _effect(
+                        "set_contextual_status",
+                        normalized_text,
+                        "attacking model is within 18 inches",
                         (
                             _parameter("status", "smokescreen_target_restriction"),
                             _parameter("source_effect_kind", CLOAK_AND_SHADOW_EFFECT_KIND),
-                            _parameter("hit_roll_modifier", -1),
+                            _parameter("hit_roll_modifier", 0),
                             _parameter(
                                 "targeting_max_range_inches", CLOAK_AND_SHADOW_MAX_RANGE_INCHES
                             ),

@@ -2,21 +2,23 @@ from __future__ import annotations
 
 from warhammer40k_core.core.dice import DiceExpression
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
-from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
+from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.event_log import canonical_json
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
-from warhammer40k_core.engine.faction_content.common import (
-    canonical_keyword as _canonical_keyword,
-)
 from warhammer40k_core.engine.objective_control import (
     ObjectiveControlContext,
     ObjectiveControlRecord,
-    ObjectiveControlResult,
     ObjectiveControlTiming,
     resolve_objective_control,
 )
+from warhammer40k_core.engine.objective_geometry import measure_rules_unit_to_objective
+from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.rules_units import (
+    placed_alive_rules_unit_views,
+    rules_unit_view_by_id,
+)
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.sticky_objective_control import (
     PhaseEndObjectiveControlContext,
@@ -24,7 +26,6 @@ from warhammer40k_core.engine.sticky_objective_control import (
     StickyObjectiveControlState,
     apply_sticky_objective_control,
 )
-from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.engine.unit_move_completed_hooks import (
     UnitMoveCompletedContext,
     UnitMoveCompletedMortalWoundEffect,
@@ -68,44 +69,65 @@ def relentless_raiders_mortal_wound_effects(
 ) -> tuple[UnitMoveCompletedMortalWoundEffect, ...]:
     if type(context) is not UnitMoveCompletedContext:
         raise GameLifecycleError("Relentless Raiders requires a movement completion context.")
-    record = _objective_control_record_for_state(
-        state_context=context.state,
-        completed_phase=context.completed_phase,
-        ruleset_descriptor=context.ruleset_descriptor,
-        runtime_modifier_registry=context.runtime_modifier_registry,
+    if context.movement_action not in {"normal_move", "advance", "fall_back", "charge_move"}:
+        return ()
+    state = context.state
+    record = next(
+        (
+            row
+            for row in reversed(state.objective_control_records)
+            if row.timing in {ObjectiveControlTiming.PHASE_END, ObjectiveControlTiming.TURN_END}
+        ),
+        None,
     )
     if record is None:
         return ()
+    corsair_players = {
+        army.player_id
+        for army in state.army_definitions
+        if army.player_id != context.triggering_player_id and _army_has_corsair_coterie(army)
+    }
+    if not corsair_players:
+        return ()
+    objective_owners = {
+        result.objective_id: result.controlled_by_player_id
+        for result in record.results
+        if result.controlled_by_player_id in corsair_players
+    }
+    if not objective_owners:
+        return ()
+    scenario = battlefield_scenario_for_state(state=state)
+    moving_unit = rules_unit_view_by_id(
+        state=state,
+        unit_instance_id=context.triggering_unit_instance_id,
+    )
     effects: list[UnitMoveCompletedMortalWoundEffect] = []
-    for army in context.state.army_definitions:
-        if not _army_has_corsair_coterie(army):
+    for objective in mission_objective_geometries(state):
+        owner = objective_owners.get(objective.objective_id)
+        if owner is None:
             continue
-        if army.player_id == context.triggering_player_id:
-            continue
-        for result in record.results:
-            if result.controlled_by_player_id != army.player_id:
-                continue
-            if not _result_has_unit_in_range(
-                result=result,
-                unit_instance_id=context.triggering_unit_instance_id,
-            ):
-                continue
+        if any(
+            measurement.within_control_range
+            for measurement in measure_rules_unit_to_objective(
+                scenario=scenario, rules_unit=moving_unit, objective=objective
+            )
+        ):
             effects.append(
                 UnitMoveCompletedMortalWoundEffect(
                     hook_id=RELENTLESS_RAIDERS_HOOK_ID,
                     source_id=SOURCE_RULE_ID,
                     source_rule_id=SOURCE_RULE_ID,
-                    target_unit_instance_id=context.triggering_unit_instance_id,
+                    target_unit_instance_id=moving_unit.unit_instance_id,
                     target_player_id=context.triggering_player_id,
-                    rolling_player_id=army.player_id,
+                    rolling_player_id=owner,
                     trigger_event_id=context.trigger_event_id,
                     roll_threshold=2,
                     mortal_wounds_expression=DiceExpression(quantity=1, sides=3),
                     replay_payload={
                         "effect_kind": RELENTLESS_RAIDERS_EFFECT_KIND,
                         "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
-                        "objective_id": result.objective_id,
-                        "controlling_player_id": army.player_id,
+                        "objective_id": objective.objective_id,
+                        "controlling_player_id": owner,
                         "triggering_player_id": context.triggering_player_id,
                         "triggering_unit_instance_id": context.triggering_unit_instance_id,
                         "trigger_event_id": context.trigger_event_id,
@@ -151,23 +173,23 @@ def _void_thieves_states_for_army(
     army: ArmyDefinition,
     record: ObjectiveControlRecord,
 ) -> tuple[StickyObjectiveControlState, ...]:
-    anhrathe_unit_ids = {
-        unit.unit_instance_id for unit in army.units if _unit_has_keyword(unit, ANHRATHE)
-    }
-    if not anhrathe_unit_ids:
-        return ()
+    anhrathe_units = tuple(
+        unit
+        for unit in placed_alive_rules_unit_views(state=context.state)
+        if unit.owner_player_id == army.player_id and ANHRATHE in unit.keywords
+    )
     states: list[StickyObjectiveControlState] = []
-    seen_state_keys: set[tuple[str, str]] = set()
     for result in record.results:
         if result.controlled_by_player_id != army.player_id:
             continue
-        for unit_instance_id in sorted(anhrathe_unit_ids):
-            if not _result_has_unit_in_range(result=result, unit_instance_id=unit_instance_id):
+        contributors = {contribution.unit_instance_id for contribution in result.contributors}
+        for unit in anhrathe_units:
+            contributing_components = contributors.intersection(unit.component_unit_instance_ids)
+            if not contributing_components:
                 continue
-            state_key = (result.objective_id, unit_instance_id)
-            if state_key in seen_state_keys:
-                continue
-            seen_state_keys.add(state_key)
+            # Sticky state identifies its physical witness, while one rules unit triggers it.
+            witness_unit_id = min(contributing_components)
+            unit_instance_id = unit.unit_instance_id
             states.append(
                 StickyObjectiveControlState(
                     state_id=(
@@ -188,13 +210,14 @@ def _void_thieves_states_for_army(
                     battle_round=context.state.battle_round,
                     phase=context.completed_phase.value,
                     active_player_id=_active_player_id(context),
-                    originating_unit_instance_id=unit_instance_id,
-                    destroyed_unit_instance_id=unit_instance_id,
+                    originating_unit_instance_id=witness_unit_id,
+                    destroyed_unit_instance_id=witness_unit_id,
                     replay_payload={
                         "effect_kind": VOID_THIEVES_EFFECT_KIND,
                         "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
                         "objective_id": result.objective_id,
-                        "originating_unit_instance_id": unit_instance_id,
+                        "originating_unit_instance_id": witness_unit_id,
+                        "rules_unit_instance_id": unit_instance_id,
                         "controlling_player_id": army.player_id,
                         "required_keyword": ANHRATHE,
                     },
@@ -239,31 +262,10 @@ def _objective_control_record_for_state(
     )
 
 
-def _result_has_unit_in_range(
-    *,
-    result: ObjectiveControlResult,
-    unit_instance_id: str,
-) -> bool:
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    return any(
-        contribution.unit_instance_id == requested_unit_id for contribution in result.contributors
-    )
-
-
 def _army_has_corsair_coterie(army: ArmyDefinition) -> bool:
     if type(army) is not ArmyDefinition:
         raise GameLifecycleError("Corsair Coterie requires ArmyDefinition.")
     return CORSAIR_COTERIE_DETACHMENT_ID in army.detachment_selection.detachment_ids
-
-
-def _unit_has_keyword(unit: UnitInstance, keyword: str) -> bool:
-    if type(unit) is not UnitInstance:
-        raise GameLifecycleError("Corsair Coterie keyword check requires UnitInstance.")
-    requested_keyword = _canonical_keyword(keyword)
-    return any(
-        _canonical_keyword(stored_keyword) == requested_keyword
-        for stored_keyword in (*unit.keywords, *unit.faction_keywords)
-    )
 
 
 def _active_player_id(context: PhaseEndObjectiveControlContext) -> str:
@@ -271,6 +273,3 @@ def _active_player_id(context: PhaseEndObjectiveControlContext) -> str:
     if active_player_id is None:
         raise GameLifecycleError("Corsair Coterie requires an active player.")
     return active_player_id
-
-
-_validate_identifier = IdentifierValidator(GameLifecycleError)
