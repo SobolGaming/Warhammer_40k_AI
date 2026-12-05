@@ -190,9 +190,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     stratagem_turn_unavailable_reason,
 )
 from warhammer40k_core.engine.stratagems_model import StratagemTargetBinding, StratagemTargetKind
-from warhammer40k_core.engine.stratagems_selection import (
-    _stratagem_unavailable_reason,  # pyright: ignore[reportPrivateUsage]
-)
+from warhammer40k_core.engine.stratagems_selection import _stratagem_unavailable_reason
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind as Trigger
 from warhammer40k_core.engine.unit_objective_control import current_unit_objective_control
 from warhammer40k_core.geometry.pose import Pose
