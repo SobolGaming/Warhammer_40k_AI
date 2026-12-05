@@ -43162,6 +43162,154 @@
         "tests/rules/section06/test_visibility.py"
       ],
       "sensitive": false
+    },
+    "daemons-v995-cavalcade-stratagem-timing": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py"
+      ],
+      "owners": [
+        "_from_beyond_the_veil_record"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-incursion-distance-grant": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/rule.py"
+      ],
+      "owners": [
+        "denizens_of_the_warp_distance_grants"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-incursion-stratagem-rules": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/stratagems.py"
+      ],
+      "owners": [
+        "_denizens_of_the_warp_record",
+        "_draught_of_terror_fight_record",
+        "_draught_of_terror_shooting_record",
+        "_warp_surge_record"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-shadow-legion-stratagem-rules": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py"
+      ],
+      "owners": [
+        "_shadow_legion_effect_metadata",
+        "_shadow_legion_timing"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "committed-deep-strike-rule-ability-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_effects.py"
+      ],
+      "owners": [
+        "_generic_rule_effect_grants_ability",
+        "_generic_rule_effect_payload_or_none",
+        "_matches_native_stratagem_effect",
+        "generic_rule_ability_effects_for_unit"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "attached-reserve-checkpoint-projection": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_state_queries.py"
+      ],
+      "owners": [
+        "@module",
+        "unarrived_reserve_unit_ids_for_player"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "committed-deep-strike-checkpoint-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py"
+      ],
+      "owners": [
+        "_validate_committed_deep_strike_request"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "committed-deep-strike-placement-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_reserve_arrival_integrity.py"
+      ],
+      "owners": [
+        "_validate_ordinary_arrival_selection_chain"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "committed-deep-strike-target-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_targeting.py"
+      ],
+      "owners": [
+        "_deep_strike_arriving_unit_ids"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-detachment-window-tests": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_v995_detachment_stratagem_windows.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_corrupt_attached_reserve_restore_rejected",
+        "_assert_denizens_source_identity",
+        "_denizens_reserve_session",
+        "_denizens_scene",
+        "_incursion_component_definitions",
+        "test_attached_flamers_normal_movement_selection_restores",
+        "test_denizens_requires_committed_deep_strike",
+        "test_detachment_stratagem_cost_and_window",
+        "test_draught_of_terror_viewer_submission_and_replay",
+        "test_native_v995_roster_metadata_correction"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-stratagem-catalog-generator": {
+      "paths": [
+        "tools/generate_chaos_daemons_v995_stratagem_correction.py"
+      ],
+      "owners": [
+        "@module",
+        "_runtime_metadata",
+        "build_artifact",
+        "main"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
