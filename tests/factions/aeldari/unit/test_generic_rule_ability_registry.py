@@ -147,16 +147,10 @@ def test_default_generic_rule_ability_registry_maps_corsair_coterie_enhancement_
     assert archraider.enhancement_id == corsair_ir.ARCHRAIDER_ENHANCEMENT_ID
     assert archraider.effect_id(archraider_source) == corsair_enhancements.ARCHRAIDER_EFFECT_ID
 
-    archraider_setup = next(
-        descriptor
-        for descriptor in registry.battle_formation_abilities
-        if descriptor.ability_ids() == (corsair_ir.ARCHRAIDER_MODEL_SELECTION_ABILITY,)
-    )
-    assert archraider_setup.hook_family is GenericRuleAbilityHookFamily.BATTLE_FORMATION
-    assert archraider_setup.source_rule_id == corsair_ir.ARCHRAIDER_SOURCE_RULE_ID
-    assert (
-        archraider_setup.hook_id(archraider_source) == corsair_enhancements.ARCHRAIDER_SETUP_HOOK_ID
-    )
+    (archraider_setup,) = corsair_enhancements.runtime_contribution().hook_bindings
+    assert archraider_setup.lifecycle_event.value == "start_battle"
+    assert archraider_setup.source_id == corsair_ir.ARCHRAIDER_SOURCE_RULE_ID
+    assert archraider_setup.hook_id == corsair_enhancements.ARCHRAIDER_SETUP_HOOK_ID
 
     archraider_cost_choice = next(
         descriptor

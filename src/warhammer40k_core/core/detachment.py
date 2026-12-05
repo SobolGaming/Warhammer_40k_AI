@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Self, TypedDict
+from typing import NotRequired, Self, TypedDict
 
 from warhammer40k_core.core.construction_constraints import (
     ConstructionConstraint,
@@ -36,6 +36,7 @@ class EnhancementDefinitionPayload(TypedDict):
     ability_descriptor_ids: list[str]
     target_required_keywords: list[str]
     target_required_faction_keywords: list[str]
+    target_unit_keywords_any: NotRequired[list[str]]
 
 
 class StratagemDefinitionPayload(TypedDict):
@@ -75,6 +76,7 @@ class EnhancementDefinition:
     ability_descriptor_ids: tuple[str, ...] = ()
     target_required_keywords: tuple[str, ...] = ()
     target_required_faction_keywords: tuple[str, ...] = ()
+    target_unit_keywords_any: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -144,11 +146,21 @@ class EnhancementDefinition:
             ),
         )
 
+        object.__setattr__(
+            self,
+            "target_unit_keywords_any",
+            _validate_identifier_tuple(
+                "EnhancementDefinition target_unit_keywords_any",
+                self.target_unit_keywords_any,
+                canonicalize_keywords=True,
+            ),
+        )
+
     def stable_identity(self) -> str:
         return f"enhancement:{self.enhancement_id}"
 
     def to_payload(self) -> EnhancementDefinitionPayload:
-        return {
+        payload: EnhancementDefinitionPayload = {
             "enhancement_id": self.enhancement_id,
             "name": self.name,
             "source_id": self.source_id,
@@ -159,6 +171,9 @@ class EnhancementDefinition:
             "target_required_keywords": list(self.target_required_keywords),
             "target_required_faction_keywords": list(self.target_required_faction_keywords),
         }
+        if self.target_unit_keywords_any:
+            payload["target_unit_keywords_any"] = list(self.target_unit_keywords_any)
+        return payload
 
     @classmethod
     def from_payload(cls, payload: EnhancementDefinitionPayload) -> Self:
@@ -174,6 +189,7 @@ class EnhancementDefinition:
             ability_descriptor_ids=tuple(payload["ability_descriptor_ids"]),
             target_required_keywords=tuple(payload["target_required_keywords"]),
             target_required_faction_keywords=tuple(payload["target_required_faction_keywords"]),
+            target_unit_keywords_any=tuple(payload.get("target_unit_keywords_any", ())),
         )
 
 

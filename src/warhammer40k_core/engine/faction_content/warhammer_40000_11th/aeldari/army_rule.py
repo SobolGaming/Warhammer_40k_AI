@@ -50,7 +50,7 @@ from warhammer40k_core.engine.physical_engagement import (
 from warhammer40k_core.engine.ranged_weapon_keyword_effects import (
     ranged_weapon_keyword_grant_payload,
 )
-from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.shooting_end_surge_hooks import (
     ShootingEndSurgeContext,
     ShootingEndSurgeGrant,
@@ -145,12 +145,12 @@ def swift_as_the_wind_movement_grant(context: AdvanceMoveContext) -> AdvanceMove
         return None
     if _battle_focus_tokens_remaining(state=context.state, army=army) <= 0:
         return None
-    if _unit_already_performed_agile_manoeuvre_this_phase(
+    if rules_unit_already_performed_agile_manoeuvre_this_phase(
         state=context.state,
         player_id=context.player_id,
         battle_round=context.battle_round,
         phase=BattlePhaseKind.MOVEMENT,
-        unit=unit,
+        unit_instance_id=unit.unit_instance_id,
     ):
         return None
     return AdvanceMoveGrant(
@@ -161,12 +161,12 @@ def swift_as_the_wind_movement_grant(context: AdvanceMoveContext) -> AdvanceMove
         movement_bonus_inches=_SWIFT_MOVEMENT_BONUS_INCHES,
         replay_payload=_movement_replay_payload(
             maneuver=SWIFT_AS_THE_WIND_MANEUVER,
-            unit=unit,
+            unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
         decision_effect_payload=_battle_focus_spend_payload_for_context(
             maneuver=SWIFT_AS_THE_WIND_MANEUVER,
-            unit=unit,
+            unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
         unit_effect_payload={
@@ -196,12 +196,12 @@ def flitting_shadows_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveG
         return None
     if _battle_focus_tokens_remaining(state=context.state, army=army) <= 0:
         return None
-    if _unit_already_performed_agile_manoeuvre_this_phase(
+    if rules_unit_already_performed_agile_manoeuvre_this_phase(
         state=context.state,
         player_id=context.player_id,
         battle_round=context.battle_round,
         phase=BattlePhaseKind.MOVEMENT,
-        unit=unit,
+        unit_instance_id=unit.unit_instance_id,
     ):
         return None
     if _maneuver_already_used_this_phase(
@@ -219,12 +219,12 @@ def flitting_shadows_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveG
         granted_ranged_weapon_keywords=(),
         replay_payload=_movement_replay_payload(
             maneuver=FLITTING_SHADOWS_MANEUVER,
-            unit=unit,
+            unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
         decision_effect_payload=_battle_focus_spend_payload_for_context(
             maneuver=FLITTING_SHADOWS_MANEUVER,
-            unit=unit,
+            unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
         unit_effect_payload={
@@ -321,16 +321,16 @@ def star_engines_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveGrant
     )
     if army is None or unit is None:
         return None
-    if not _unit_has_keyword(unit, VEHICLE):
+    if not any(_canonical_keyword(keyword) == VEHICLE for keyword in unit.keywords):
         return None
     if _battle_focus_tokens_remaining(state=context.state, army=army) <= 0:
         return None
-    if _unit_already_performed_agile_manoeuvre_this_phase(
+    if rules_unit_already_performed_agile_manoeuvre_this_phase(
         state=context.state,
         player_id=context.player_id,
         battle_round=context.battle_round,
         phase=BattlePhaseKind.MOVEMENT,
-        unit=unit,
+        unit_instance_id=unit.unit_instance_id,
     ):
         return None
     if _maneuver_already_used_this_phase(
@@ -348,12 +348,12 @@ def star_engines_movement_grant(context: AdvanceMoveContext) -> AdvanceMoveGrant
         granted_ranged_weapon_keywords=(WeaponKeyword.ASSAULT.value,),
         replay_payload=_movement_replay_payload(
             maneuver=STAR_ENGINES_MANEUVER,
-            unit=unit,
+            unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
         decision_effect_payload=_battle_focus_spend_payload_for_context(
             maneuver=STAR_ENGINES_MANEUVER,
-            unit=unit,
+            unit_instance_id=unit.unit_instance_id,
             context=context,
         ),
         unit_effect_payload=ranged_weapon_keyword_grant_payload(
@@ -535,17 +535,16 @@ def _eligible_agile_manoeuvre_army_and_unit(
     player_id: str,
     unit_instance_id: str,
     error_label: str,
-) -> tuple[ArmyDefinition | None, UnitInstance | None]:
+) -> tuple[ArmyDefinition | None, RulesUnitView | None]:
     army = state.army_definition_for_player(player_id)
     if army is None:
         raise GameLifecycleError(f"{error_label} player army is missing.")
     if army.detachment_selection.faction_id != AELDARI_FACTION_ID:
         return (None, None)
-    unit = _unit_by_id(state, unit_instance_id)
-    if not _army_contains_unit(army=army, unit=unit):
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
+    if unit.owner_player_id != player_id:
         raise GameLifecycleError(f"{error_label} unit is not in the acting army.")
-    view = rules_unit_view_by_id(state=state, unit_instance_id=unit.unit_instance_id)
-    if not {ASURYANI, AELDARI}.intersection(view.faction_keywords):
+    if not {ASURYANI, AELDARI}.intersection(unit.faction_keywords):
         return (None, None)
     return (army, unit)
 
@@ -553,13 +552,13 @@ def _eligible_agile_manoeuvre_army_and_unit(
 def _movement_replay_payload(
     *,
     maneuver: str,
-    unit: UnitInstance,
+    unit_instance_id: str,
     context: AdvanceMoveContext,
 ) -> JsonValue:
     return {
         "effect_kind": AGILE_MANOEUVRE_EFFECT_KIND,
         "maneuver": maneuver,
-        "unit_instance_id": unit.unit_instance_id,
+        "unit_instance_id": unit_instance_id,
         "movement_phase_action": context.movement_phase_action,
         "movement_action_request_id": context.movement_request_id,
         "movement_action_result_id": context.movement_result_id,
@@ -569,17 +568,17 @@ def _movement_replay_payload(
 def _battle_focus_spend_payload_for_context(
     *,
     maneuver: str,
-    unit: UnitInstance,
+    unit_instance_id: str,
     context: AdvanceMoveContext,
 ) -> JsonValue:
-    return _battle_focus_spend_payload_with_refund(
+    return battle_focus_spend_payload_for_rules_unit(
         state=context.state,
         player_id=context.player_id,
-        unit=unit,
+        unit_instance_id=unit_instance_id,
         payload={
             "effect_kind": BATTLE_FOCUS_TOKEN_SPENT_EFFECT_KIND,
             "maneuver": maneuver,
-            "unit_instance_id": unit.unit_instance_id,
+            "unit_instance_id": unit_instance_id,
             "battle_focus_token_cost": 1,
             "movement_action_request_id": context.movement_request_id,
             "movement_action_result_id": context.movement_result_id,
@@ -842,15 +841,6 @@ def _army_contains_unit(*, army: ArmyDefinition, unit: UnitInstance) -> bool:
     if type(unit) is not UnitInstance:
         raise GameLifecycleError("Aeldari Agile Manoeuvres unit must be a UnitInstance.")
     return any(stored.unit_instance_id == unit.unit_instance_id for stored in army.units)
-
-
-def _unit_by_id(state: GameState, unit_instance_id: str) -> UnitInstance:
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    for army in state.army_definitions:
-        for unit in army.units:
-            if unit.unit_instance_id == requested_unit_id:
-                return unit
-    raise GameLifecycleError("Aeldari Agile Manoeuvres target unit is unknown.")
 
 
 def _unit_has_keyword(unit: UnitInstance, keyword: str) -> bool:

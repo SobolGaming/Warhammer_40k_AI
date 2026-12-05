@@ -8,7 +8,10 @@ from warhammer40k_core.engine.unit_keyword_queries import (
 )
 
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
-from warhammer40k_core.engine.unit_objective_control import current_unit_objective_control
+from warhammer40k_core.engine.unit_objective_control import (
+    current_unit_objective_control,
+    unit_within_controlled_objective_range,
+)
 
 from warhammer40k_core.engine.rapid_ingress_eligibility import (
     rapid_ingress_window_error,
@@ -258,17 +261,19 @@ def _target_binding_error(
                 target_spec.target_policy_id == SELECTED_TO_FIGHT_CHARGED_TARGET_POLICY_ID
             ),
         )
-    if target_spec.target_policy_id == NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID:
-        return _not_selected_to_charge_target_error(
-            state=state,
-            context=context,
-            target_binding=target_binding,
+    if target_spec.target_policy_id == NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID or (
+        target_spec.target_policy_id == NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID
+        and context is not None
+        and context.phase is BattlePhase.CHARGE
+    ):
+        from warhammer40k_core.engine.charge_preselection_stratagems import (
+            not_selected_to_charge_target_error,
+        )
+
+        return not_selected_to_charge_target_error(
+            state=state, context=context, unit_id=target_unit_instance_id
         )
     if target_spec.target_policy_id == NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID:
-        if context is not None and context.phase is BattlePhase.CHARGE:
-            return _not_selected_to_charge_target_error(
-                state=state, context=context, target_binding=target_binding
-            )
         return _not_selected_to_move_target_error(
             state=state,
             context=context,
@@ -348,6 +353,10 @@ def _target_binding_error(
         target_spec.target_policy_id
         == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
     ):
+        unit_id = _require_target_unit_id(target_binding)
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+        if unit.unit_instance_id != unit_id:
+            return "target_not_canonical_rules_unit"
         if context is not None:
             selected_context_error = _selected_target_context_error(
                 state=state,
@@ -362,12 +371,10 @@ def _target_binding_error(
             keyword="INFANTRY",
         ):
             return "unit_not_infantry"
-        if not _target_unit_within_controlled_objective_range(
+        if not unit_within_controlled_objective_range(
             state=state,
-            player_id=player_id,
-            context=context,
-            target_binding=target_binding,
-            ruleset_descriptor=ruleset_descriptor,
+            unit_instance_id=_require_target_unit_id(target_binding),
+            controlling_player_id=player_id,
         ):
             return "unit_not_within_controlled_objective"
         return None
@@ -956,28 +963,6 @@ def _selected_target_unit_ids_or_none(
     context: StratagemEligibilityContext,
 ) -> tuple[str, ...] | None:
     return selected_target_unit_ids_or_none(context.trigger_payload)
-
-
-def _not_selected_to_charge_target_error(
-    *,
-    state: GameState,
-    context: StratagemEligibilityContext | None,
-    target_binding: StratagemTargetBinding,
-) -> str | None:
-    from warhammer40k_core.engine.charge_preselection_stratagems import charge_preselection_context
-
-    charge = state.charge_phase_state
-    if context is None or charge is None or context != charge_preselection_context(state):
-        return "not_selected_to_charge_requires_current_preselection"
-    unit_id = _require_target_unit_id(target_binding)
-    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
-    if unit_id != unit.unit_instance_id:
-        return "target_not_canonical_rules_unit"
-    if unit_id in charge.selected_unit_ids:
-        return "unit_already_selected_to_charge"
-    if not unit.alive_models():
-        return "target_unit_destroyed"
-    return None
 
 
 def _not_selected_to_move_target_error(

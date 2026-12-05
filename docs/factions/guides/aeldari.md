@@ -52,6 +52,25 @@ DP is a detachment budget, separate from unit/Enhancement points and Stratagem C
 | [Warhost](../audit/aeldari.md#detachment-warhost) | 3 DP · Reconnaissance | Martial Grace | Source | 4 / 6 |
 | [Windrider Host](../audit/aeldari.md#detachment-windrider-host) | 2 DP · Disruption | Keywords; Ride the Wind | Source | 4 / 6 |
 
+### Corsair Coterie and Path of the Outcast
+
+The official Aeldari Faction Pack v1.3 gives the three detachment rules, six enhancements,
+and nine one-CP stratagems on pages 4 and 10–11. Those pages match the retained July pack.
+The v995 detachment archive pages remain unverified. [Official Aeldari Faction Pack v1.3](https://assets.warhammer-community.com/eng_wh40k_faction_pack_aeldari-r7ubocxyoz-nhd972kesl.pdf)
+
+The [Anvanth export](../../../data/army_lists/anvanth-11th.json) records 1,995 points under
+the July MFM. The same 18 selections, three attachments, and three enhancement bearers
+muster legally at 1,955 points under October MFM v1.6. Kharseth drops by 5, Solitaire by
+10, Fire Dragons by 10, Night Spinner by 5, and the six-model Shroud Runners by 10.
+The enhancement prices are unchanged.
+
+Native muster restricts Camouflaged Snipers to Rangers and Assassins’ Eye to Rangers or
+Shroud Runners. Cloak and Shadow uses the objective owner recorded at the latest
+completed phase or turn, and measures range against the current target formation.
+Webway Pathstone enables Deep Strike at reserve declaration for the attached
+formation containing its source unit. The attached Leader retains its own ability
+inventory. Full-roster game qualification remains open.
+
 ## Datasheets and points
 
 Costs below retain all displayed model-count tiers, repeat-unit surcharges, and equipment costs. They are an observed reference, not an engine pricing certificate. Open a unit audit for wargear, composition, bases, keywords, Leadership/Support, and abilities.

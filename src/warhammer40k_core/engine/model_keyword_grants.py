@@ -12,6 +12,7 @@ def grant_unit_keywords(
     keywords: tuple[str, ...],
     source_id: str,
     source_instance_id: str | None = None,
+    for_current_rules_unit: bool = False,
 ) -> UnitInstance:
     return replace(
         unit,
@@ -20,6 +21,7 @@ def grant_unit_keywords(
             keywords=keywords,
             source_id=source_id,
             source_instance_id=source_id if source_instance_id is None else source_instance_id,
+            for_current_rules_unit=for_current_rules_unit,
         ),
         own_models=tuple(
             replace(

@@ -27,6 +27,8 @@ _APPROVED_PRE_WS14_NAMED_HANDLER_EXECUTION_IDS = (
     "phase17f:phase17e:adeptus-custodes:army-rule",
     "phase17f:phase17e:adeptus-mechanicus:army-rule",
     "phase17f:phase17e:aeldari:army-rule",
+    "phase17f:phase17e:aeldari:corsair-coterie:rule",
+    "phase17f:phase17e:aeldari:path-of-the-outcast:rule",
     "phase17f:phase17e:astra-militarum:army-rule",
     "phase17f:phase17e:black-templars:army-rule",
     "phase17f:phase17e:chaos-daemons:army-rule",

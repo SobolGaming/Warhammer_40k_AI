@@ -1171,7 +1171,7 @@ def _enumerated_target_bindings(
         shot_unit_id = _just_shot_unit_id_or_none(context)
         if shot_unit_id is None:
             return ()
-        target_owner = _unit_owner(state=state, unit_instance_id=shot_unit_id)
+        target_owner = _rules_unit_owner(state=state, unit_instance_id=shot_unit_id)
         if target_owner is None:
             return ()
         binding = StratagemTargetBinding(
@@ -1200,7 +1200,7 @@ def _enumerated_target_bindings(
             return ()
         destroyed_bindings: list[StratagemTargetBinding] = []
         for target_unit_id in destroyed_target_unit_ids_from_context(context):
-            target_owner = _unit_owner(state=state, unit_instance_id=target_unit_id)
+            target_owner = _rules_unit_owner(state=state, unit_instance_id=target_unit_id)
             if target_owner is None:
                 continue
             binding = StratagemTargetBinding(
@@ -1240,7 +1240,7 @@ def _enumerated_target_bindings(
         fell_back_unit_id = _just_fell_back_unit_id_or_none(context)
         if fell_back_unit_id is None:
             return ()
-        target_owner = _unit_owner(state=state, unit_instance_id=fell_back_unit_id)
+        target_owner = _rules_unit_owner(state=state, unit_instance_id=fell_back_unit_id)
         if target_owner is None:
             return ()
         binding = StratagemTargetBinding(
@@ -1317,6 +1317,17 @@ def _enumerated_target_bindings(
             for unit_id in _engaged_fall_back_target_unit_ids(
                 state=state, player_id=player_id, context=context, canonical=True
             )
+        )
+    elif (
+        target_spec.target_policy_id
+        == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
+    ):
+        if state.battlefield_state is None:
+            return ()
+        unit_candidates = (
+            (view.owner_player_id, view.unit_instance_id)
+            for view in placed_alive_rules_unit_views(state=state)
+            if view.owner_player_id == player_id
         )
     elif target_spec.target_policy_id in {
         CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,

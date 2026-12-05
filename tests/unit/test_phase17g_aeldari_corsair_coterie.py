@@ -75,10 +75,6 @@ from warhammer40k_core.engine.attack_sequence import (
     attack_sequence_hit_roll_spec,
     attack_sequence_wound_roll_spec,
 )
-from warhammer40k_core.engine.battle_formation_hooks import (
-    BattleFormationRequestContext,
-    BattleFormationResultContext,
-)
 from warhammer40k_core.engine.battle_shock_hooks import BattleShockHookRegistry
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldRuntimeState,
@@ -175,6 +171,10 @@ from warhammer40k_core.engine.sequencing import (
 )
 from warhammer40k_core.engine.source_backed_rerolls import (
     source_backed_reroll_permission_context_for_unit,
+)
+from warhammer40k_core.engine.start_battle_hooks import (
+    StartBattleRequestContext,
+    StartBattleResultContext,
 )
 from warhammer40k_core.engine.sticky_objective_control import PhaseEndObjectiveControlContext
 from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
@@ -2723,11 +2723,11 @@ def test_archraider_setup_choice_records_selected_model_state_and_event() -> Non
     assignments = (_assignment(enhancements.ARCHRAIDER_ENHANCEMENT_ID, "archraider"),)
     state, _corsair_army, _enemy_army = _corsair_state(enhancement_assignments=assignments)
     state.stage = GameLifecycleStage.SETUP
-    state.setup_step_index = state.setup_sequence.index(SetupStep.DECLARE_BATTLE_FORMATIONS)
+    state.setup_step_index = len(state.setup_sequence) - 1
     state.battle_phase_index = None
     decisions = DecisionController()
     config = _corsair_game_config(enhancement_assignments=assignments)
-    request_context = BattleFormationRequestContext(
+    request_context = StartBattleRequestContext(
         state=state,
         decisions=decisions,
         config=config,
@@ -2741,6 +2741,7 @@ def test_archraider_setup_choice_records_selected_model_state_and_event() -> Non
     request_payload = request.payload
     assert isinstance(request_payload, dict)
     assert request_payload["hook_id"] == enhancements.ARCHRAIDER_SETUP_HOOK_ID
+    assert request_payload["setup_step"] == state.setup_sequence[-1].value
     assert len(request.options) == 1
     result = DecisionResult.for_request(
         result_id="result-archraider-selection",
@@ -2750,7 +2751,7 @@ def test_archraider_setup_choice_records_selected_model_state_and_event() -> Non
             f"{_ARCHRAIDER_UNIT_ID}:model-001"
         ),
     )
-    result_context = BattleFormationResultContext(
+    result_context = StartBattleResultContext(
         state=state,
         decisions=decisions,
         config=config,

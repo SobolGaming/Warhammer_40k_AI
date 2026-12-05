@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import cast
 
+from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
     RuleClausePayload,
@@ -93,8 +94,8 @@ OUTCAST_AMBUSH_EFFECT_KIND = "aeldari_corsair_coterie_outcast_ambush"
 CLOAK_AND_SHADOW_EFFECT_KIND = "aeldari_corsair_coterie_cloak_and_shadow"
 CLOAK_AND_SHADOW_MAX_RANGE_INCHES = 18.0
 
-IGNORES_COVER_WEAPON_ABILITY = "IGNORES_COVER"
-RAPID_FIRE_WEAPON_ABILITY = "RAPID_FIRE"
+IGNORES_COVER_WEAPON_ABILITY = WeaponKeyword.IGNORES_COVER.value
+RAPID_FIRE_WEAPON_ABILITY = WeaponKeyword.RAPID_FIRE.value
 
 
 class AeldariCorsairCoterieIrSupportError(ValueError):
@@ -119,10 +120,11 @@ def supported_coverage_descriptor_ids() -> tuple[str, ...]:
 
 
 def _archraider_payload() -> RuleIRPayload:
+    selection = "selects a Character model in this unit for Lord of Deceit at battle start"
     normalized_text = (
-        "ANHRATHE CHARACTER bearer gains the Archraider marker, selects an enemy model "
-        "for Lord of Deceit before the battle, can choose Lord of Deceit when an eligible "
-        "Stratagem is used, and increases that Stratagem's Command Point cost by 1."
+        f"ANHRATHE CHARACTER unit gains the Archraider marker, {selection}, can choose Lord of "
+        "Deceit when an eligible Stratagem is used, and increases that Stratagem's Command Point "
+        "cost by 1."
     )
     return _enhancement_payload(
         source_row_id=ARCHRAIDER_SOURCE_ROW_ID,
@@ -137,10 +139,10 @@ def _archraider_payload() -> RuleIRPayload:
                 hook_family="enhancement_effect",
             ),
             _ability_clause_spec(
-                source_text="selects an enemy model for Lord of Deceit before the battle",
-                effect_text="selects an enemy model for Lord of Deceit before the battle",
+                source_text=selection,
+                effect_text=selection,
                 ability=ARCHRAIDER_MODEL_SELECTION_ABILITY,
-                hook_family="battle_formation",
+                hook_family="start_battle",
             ),
             _ability_clause_spec(
                 source_text="can choose Lord of Deceit when an eligible Stratagem is used",
@@ -216,8 +218,8 @@ def _voidstone_payload() -> RuleIRPayload:
 
 def _webway_pathstone_payload() -> RuleIRPayload:
     normalized_text = (
-        "ANHRATHE bearer gains the Webway Pathstone marker, gains Deep Strike, and can "
-        "enter Strategic Reserves at the end of the Fight phase in the opponent's turn."
+        "ANHRATHE bearer gains the Webway Pathstone marker, grants Deep Strike to models "
+        "in this unit, and can enter Strategic Reserves at the end of the opponent's turn."
     )
     return _enhancement_payload(
         source_row_id=WEBWAY_PATHSTONE_SOURCE_ROW_ID,
@@ -232,14 +234,15 @@ def _webway_pathstone_payload() -> RuleIRPayload:
                 hook_family="enhancement_effect",
             ),
             _ability_clause_spec(
-                source_text="gains Deep Strike",
-                effect_text="gains Deep Strike",
+                source_text="grants Deep Strike to models in this unit",
+                effect_text="grants Deep Strike to models in this unit",
                 ability=WEBWAY_PATHSTONE_DEEP_STRIKE_ABILITY,
                 hook_family="enhancement_effect",
+                extra_parameters=(_parameter("grant_scope", "current_rules_unit"),),
             ),
             _ability_clause_spec(
-                source_text="can enter Strategic Reserves at the end of the Fight phase",
-                effect_text="can enter Strategic Reserves at the end of the Fight phase",
+                source_text="can enter Strategic Reserves at the end of the opponent's turn",
+                effect_text="can enter Strategic Reserves at the end of the opponent's turn",
                 ability=WEBWAY_PATHSTONE_RESERVES_ABILITY,
                 hook_family="turn_end",
             ),
@@ -289,8 +292,8 @@ def _pirates_due_payload() -> RuleIRPayload:
 def _lethal_ruse_payload() -> RuleIRPayload:
     normalized_text = (
         "Aeldari unit that Fell Back is eligible to declare a charge until the end of "
-        "the turn. If it is ANHRATHE, select an engaged enemy unit and roll six D6; "
-        "each 4+ inflicts one mortal wound."
+        "the turn. If it is ANHRATHE, select an enemy unit it was within Engagement Range "
+        "of at the start of the Movement phase and roll six D6; each 4+ inflicts one mortal wound."
     )
     return _coverage_payload(
         LETHAL_RUSE_SOURCE_ROW_ID,
@@ -329,6 +332,7 @@ def _lethal_ruse_payload() -> RuleIRPayload:
                         (
                             _parameter("required_target_keyword", ANHRATHE_KEYWORD),
                             _parameter("effect_selection_kind", "engaged_enemy_unit"),
+                            _parameter("allow_empty_phase_start_engagement", True),
                             _parameter("roll_quantity", 6),
                             _parameter("roll_sides", 6),
                             _parameter("success_threshold", 4),
@@ -466,19 +470,37 @@ def _cloak_and_shadow_payload() -> RuleIRPayload:
         (
             _effect_clause(
                 clause_id=_coverage_clause_id(CLOAK_AND_SHADOW_SOURCE_ROW_ID, "effect:001"),
-                template_id=CONTEXTUAL_STATUS_TEMPLATE_ID,
+                template_id=GRANT_ABILITY_TEMPLATE_ID,
                 normalized_text=normalized_text,
                 source_text="gains Stealth until the end of the Shooting phase",
                 target=_target("this_unit", normalized_text, "Aeldari Infantry unit"),
                 effects=(
                     _effect(
-                        "set_contextual_status",
+                        "grant_ability",
                         normalized_text,
                         "gains Stealth",
+                        (_parameter("ability", "stealth"),),
+                    ),
+                ),
+                duration=_timing_endpoint_duration(
+                    normalized_text, "end of the Shooting phase", "phase"
+                ),
+            ),
+            _effect_clause(
+                clause_id=_coverage_clause_id(CLOAK_AND_SHADOW_SOURCE_ROW_ID, "effect:002"),
+                template_id=CONTEXTUAL_STATUS_TEMPLATE_ID,
+                normalized_text=normalized_text,
+                source_text="can only be selected as the target of a ranged attack",
+                target=_target("this_unit", normalized_text, "Aeldari Infantry unit"),
+                effects=(
+                    _effect(
+                        "set_contextual_status",
+                        normalized_text,
+                        "attacking model is within 18 inches",
                         (
                             _parameter("status", "smokescreen_target_restriction"),
                             _parameter("source_effect_kind", CLOAK_AND_SHADOW_EFFECT_KIND),
-                            _parameter("hit_roll_modifier", -1),
+                            _parameter("hit_roll_modifier", 0),
                             _parameter(
                                 "targeting_max_range_inches", CLOAK_AND_SHADOW_MAX_RANGE_INCHES
                             ),

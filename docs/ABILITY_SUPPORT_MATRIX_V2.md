@@ -27,12 +27,12 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 212 | 45 | 9 |
+| Detachment | 212 | 43 | 11 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
 | Orks | `partial` | 9 | 2 | 1 |
-| Aeldari | `partial` | 13 | 2 | 0 |
+| Aeldari | `partial` | 13 | 0 | 2 |
 | Drukhari | `partial` | 9 | 0 | 0 |
 | Tyranids | `partial` | 8 | 2 | 0 |
 | Genestealer Cults | `partial` | 7 | 2 | 0 |
@@ -194,7 +194,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Faction | Detachments | Implemented | Partial | Source-only | Executable exact rules | File |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Orks | 12 | 1 | 0 | 11 | 14 | [orks](factions/orks.md) |
-| Aeldari | 15 | 2 | 0 | 13 | 16 | [aeldari](factions/aeldari.md) |
+| Aeldari | 15 | 2 | 0 | 13 | 18 | [aeldari](factions/aeldari.md) |
 | Drukhari | 9 | 0 | 0 | 9 | 1 | [drukhari](factions/drukhari.md) |
 | Tyranids | 10 | 0 | 0 | 10 | 3 | [tyranids](factions/tyranids.md) |
 | Genestealer Cults | 9 | 0 | 0 | 9 | 3 | [genestealer-cults](factions/genestealer-cults.md) |

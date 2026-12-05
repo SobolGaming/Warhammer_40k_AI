@@ -19,6 +19,9 @@ from warhammer40k_core.engine.movement_end_surge_hooks import (
     MovementEndSurgeGrant,
     MovementEndSurgeHookRegistry,
 )
+from warhammer40k_core.engine.movement_phase_engagement_history import (
+    REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT,
+)
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
@@ -61,10 +64,28 @@ def move_reaction_candidates(
     state = context.state
     candidates = list(reactive_disembark_candidates(context))
     if context.movement_action == "fall_back":
+        army = state.army_definition_for_player(context.triggering_player_id)
+        detachment_ids = () if army is None else army.detachment_selection.detachment_ids
         stratagem_context = reactions._friendly_unit_fell_back_context_from_event(
             state=state,
             event_id=context.trigger_event_id,
             payload=context.trigger_event_payload,
+            decisions=decisions,
+            require_phase_start_engagement=(
+                state.active_player_id == context.triggering_player_id
+                and any(
+                    not record.disabled
+                    and (record.detachment_id is None or record.detachment_id in detachment_ids)
+                    and isinstance(record.definition.effect_payload, dict)
+                    and record.definition.effect_payload.get(
+                        REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT
+                    )
+                    is True
+                    for record in stratagem_index.records_for(
+                        TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_FALLS_BACK
+                    )
+                )
+            ),
         )
         candidates.extend(
             stratagem_timing_candidates(

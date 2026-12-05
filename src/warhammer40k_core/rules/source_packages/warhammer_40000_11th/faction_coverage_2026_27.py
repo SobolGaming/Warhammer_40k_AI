@@ -89,6 +89,15 @@ CHAOS_DAEMONS_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID = {
     "blood-legion": BLOOD_LEGION_RUNTIME_CONSUMER_IDS,
     "daemonic-incursion": DAEMONIC_INCURSION_RUNTIME_CONSUMER_IDS,
 }
+AELDARI_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID = {
+    "corsair-coterie": (
+        "warhammer_40000_11th:aeldari:detachment:corsair_coterie:relentless_raiders",
+        "warhammer_40000_11th:aeldari:detachment:corsair_coterie:void_thieves",
+    ),
+    "path-of-the-outcast": (
+        "warhammer_40000_11th:aeldari:path_of_the_outcast:far_reaching_doom:selected_shooting_unit",
+    ),
+}
 AELDARI_BATTLE_FOCUS_RUNTIME_CONSUMER_IDS = (
     "warhammer_40000_11th:aeldari:army_rule:fade_back",
     "warhammer_40000_11th:aeldari:army_rule:flitting_shadows",
@@ -1038,6 +1047,11 @@ def _detachment_rule_runtime_consumer_ids(
         return MERCURIAL_HOST_RUNTIME_CONSUMER_IDS
     if detachment_row.faction_id == "chaos-daemons":
         return CHAOS_DAEMONS_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID.get(
+            detachment_row.detachment_id,
+            (),
+        )
+    if detachment_row.faction_id == "aeldari":
+        return AELDARI_DETACHMENT_RULE_RUNTIME_CONSUMER_IDS_BY_DETACHMENT_ID.get(
             detachment_row.detachment_id,
             (),
         )

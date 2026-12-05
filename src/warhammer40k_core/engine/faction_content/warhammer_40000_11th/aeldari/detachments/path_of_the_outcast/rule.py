@@ -7,12 +7,15 @@ from warhammer40k_core.engine.faction_content.common import (
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_payload
+from warhammer40k_core.engine.rules_units import (
+    placed_alive_rules_unit_views,
+    rules_unit_view_by_id,
+)
 from warhammer40k_core.engine.shooting_unit_selected_hooks import (
     ShootingUnitSelectedContext,
     ShootingUnitSelectedEffectGrant,
     ShootingUnitSelectedHookBinding,
 )
-from warhammer40k_core.engine.unit_factory import UnitInstance
 
 CONTRIBUTION_ID = "warhammer_40000_11th:aeldari:detachment:path_of_the_outcast:rule:scaffold"
 FAR_REACHING_DOOM_SOURCE_RULE_ID = "phase17f:phase17e:aeldari:path-of-the-outcast:far-reaching-doom"
@@ -51,10 +54,19 @@ def apply_far_reaching_doom(
         return ()
     if PATH_OF_THE_OUTCAST_DETACHMENT_ID not in army.detachment_selection.detachment_ids:
         return ()
-    unit = _unit_in_army(army_units=army.units, unit_instance_id=context.unit_instance_id)
-    if not (_unit_has_keyword(unit, RANGERS) or _unit_has_keyword(unit, SHROUD_RUNNERS)):
+    unit = rules_unit_view_by_id(state=context.state, unit_instance_id=context.unit_instance_id)
+    if unit.owner_player_id != context.player_id:
+        raise GameLifecycleError("Far-reaching Doom selected unit is not in the player's army.")
+    keywords = {_canonical_keyword(keyword) for keyword in unit.keywords}
+    if not {RANGERS, SHROUD_RUNNERS}.intersection(keywords):
         return ()
-    target_unit_ids = _enemy_placed_unit_ids(context=context)
+    target_unit_ids = tuple(
+        sorted(
+            enemy.unit_instance_id
+            for enemy in placed_alive_rules_unit_views(state=context.state)
+            if enemy.owner_player_id != context.player_id
+        )
+    )
     if not target_unit_ids:
         return ()
     effect = PersistingEffect(
@@ -91,31 +103,3 @@ def apply_far_reaching_doom(
             },
         ),
     )
-
-
-def _unit_in_army(
-    *,
-    army_units: tuple[UnitInstance, ...],
-    unit_instance_id: str,
-) -> UnitInstance:
-    for unit in army_units:
-        if unit.unit_instance_id == unit_instance_id:
-            return unit
-    raise GameLifecycleError("Far-reaching Doom selected unit is not in the player's army.")
-
-
-def _enemy_placed_unit_ids(*, context: ShootingUnitSelectedContext) -> tuple[str, ...]:
-    battlefield_state = context.state.battlefield_state
-    if battlefield_state is None:
-        raise GameLifecycleError("Far-reaching Doom requires battlefield state.")
-    target_ids: list[str] = []
-    for placed_army in battlefield_state.placed_armies:
-        if placed_army.player_id == context.player_id:
-            continue
-        target_ids.extend(placement.unit_instance_id for placement in placed_army.unit_placements)
-    return tuple(sorted(target_ids))
-
-
-def _unit_has_keyword(unit: UnitInstance, keyword: str) -> bool:
-    canonical = _canonical_keyword(keyword)
-    return canonical in {_canonical_keyword(unit_keyword) for unit_keyword in unit.keywords}

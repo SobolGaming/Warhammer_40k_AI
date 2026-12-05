@@ -17,6 +17,9 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.unit_factory import UnitInstance
 
 
+CURRENT_RULES_UNIT_DEEP_STRIKE_SLOT = "keyword:DEEP STRIKE:current-rules-unit"
+
+
 class CoreAbilitySelectionPayload(TypedDict):
     family: str
     instance_id: str
@@ -163,6 +166,7 @@ def core_keyword_sources_after_grant(
     keywords: tuple[str, ...],
     source_id: str,
     source_instance_id: str,
+    for_current_rules_unit: bool = False,
 ) -> tuple[AbilitySourceInstance, ...]:
     # Deep Strike has real keyword-grant consumers (roster rules and Enhancements).
     # Preserve their occurrences even when the canonical keyword is already present.
@@ -186,7 +190,9 @@ def core_keyword_sources_after_grant(
         owner_id=unit.unit_instance_id,
         source_id=source_id,
         source_instance_id=source_instance_id,
-        slot_id="keyword:DEEP STRIKE",
+        slot_id=CURRENT_RULES_UNIT_DEEP_STRIKE_SLOT
+        if for_current_rules_unit
+        else "keyword:DEEP STRIKE",
         ability_id="core-deep-strike",
     )
     if source not in sources:
