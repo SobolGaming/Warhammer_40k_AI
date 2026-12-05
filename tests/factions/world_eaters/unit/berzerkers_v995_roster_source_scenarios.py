@@ -126,6 +126,7 @@ def exercise_punish_the_craven_native_fall_back(
     shocked: bool,
     expected_mortals: int | None,
 ) -> None:
+    from tests.setup_completion_helpers import ensure_army_mustered_events_for_fixture
     from tests.support.private_randomness import fixture_private_rng_seed
     from tests.support.section09_fixtures import (
         anchor_hazard_scene,
@@ -198,10 +199,15 @@ def exercise_punish_the_craven_native_fall_back(
     if variant == "no_detachment":
         army = state.army_definitions[0]
         assert army.player_id == "player-a"
-        state.army_definitions[0] = replace(
-            army,
-            detachment_selection=replace(
-                army.detachment_selection, detachment_ids=("berzerker-warband",)
+        detachment = replace(army.detachment_selection, detachment_ids=("berzerker-warband",))
+        state.army_definitions[0] = replace(army, detachment_selection=detachment)
+        config = replace(
+            config,
+            army_muster_requests=tuple(
+                replace(request, detachment_selection=detachment)
+                if request.player_id == army.player_id
+                else request
+                for request in config.army_muster_requests
             ),
         )
     lifecycle = GameLifecycle(
@@ -213,6 +219,7 @@ def exercise_punish_the_craven_native_fall_back(
     )
     lifecycle._refresh_runtime_content_bundle_if_armies_mustered()  # pyright: ignore[reportPrivateUsage]
     session = LocalGameSession(lifecycle)
+    ensure_army_mustered_events_for_fixture(state, decisions=lifecycle.decision_controller)
     if variant != "no_cp":
         gained = state.gain_command_points(
             player_id="player-a",
@@ -252,7 +259,9 @@ def exercise_punish_the_craven_native_fall_back(
         # Engagement is with a bodyguard model. The attached Epic Hero supplies CHARACTER.
         front_y = 18.8 if enemy_name == "goremongers" or attached_enemy else 19.3
         formation_x = 4.0 if variant in ("no_character", "no_engaged_character") else 17.6
-        _place_rule_test_unit(state, unit_id=leader_id, positions=((formation_x + 3.4, 24.4),))
+        _place_rule_test_unit(
+            state, unit_id=leader_id, positions=((formation_x + 3.4, front_y + 4.4),)
+        )
         _place_rule_test_unit(
             state,
             unit_id=guard_id,
@@ -268,21 +277,49 @@ def exercise_punish_the_craven_native_fall_back(
             positions=tuple((jakhals_x + 1.5 * (i % 5), 19.1 + 1.5 * (i // 5)) for i in range(10)),
         )
         friendly_ids = {leader_id, guard_id, jakhals_id}
+    # Translate the coherent mirror Fight formations away from the Fall Back lane.
+    spectator_positions: dict[str, tuple[tuple[float, float], ...]] = {}
+    if variant != "cavalcade":
+        spectator_positions.update(
+            {
+                "berzerkers-a:slaughterbound": ((5.0, 29.0),),
+                "berzerkers-a:exalted-eightbound-1": ((7.0, 29.0), (8.8, 29.0), (8.8, 30.8)),
+            }
+        )
+    if not attached_enemy:
+        spectator_positions.update(
+            {
+                "berzerkers-b:slaughterbound": ((15.0, 29.0),),
+                "berzerkers-b:exalted-eightbound-1": ((17.0, 29.0), (18.8, 29.0), (18.8, 30.8)),
+            }
+        )
+    spectator_positions.update(
+        {
+            "berzerkers-b:lord-invocatus": ((23.0, 29.0),),
+            "berzerkers-b:khorne-berzerkers-2": tuple(
+                (32.0 - 1.6 * (i // 2), 29.0 + 1.6 * (i % 2)) for i in range(10)
+            ),
+        }
+    )
+    for unit_id, positions in spectator_positions.items():
+        _place_rule_test_unit(state, unit_id=unit_id, positions=positions)
+
+    already_placed = friendly_ids | enemy_component_ids | spectator_positions.keys()
     embarked_model_ids = set(state.embarked_model_ids())
     other_units = (
         unit
         for army in state.army_definitions
         for unit in army.units
-        if unit.unit_instance_id not in friendly_ids | enemy_component_ids
+        if unit.unit_instance_id not in already_placed
         and not embarked_model_ids.intersection(unit.own_model_ids())
     )
     for slot, unit in enumerate(other_units):
-        x, y = 4.0 + 8.0 * (slot % 5), 30.0 + 6.0 * (slot // 5)
+        x, y = 8.0 + 8.2 * (slot % 5), 36.0 + 7.0 * (slot // 5)
         _place_rule_test_unit(
             state,
             unit_id=unit.unit_instance_id,
             positions=tuple(
-                (x + 1.5 * (i % 4), y + 1.5 * (i // 4)) for i, _ in enumerate(unit.own_models)
+                (x - 1.6 * (i // 2), y + 1.6 * (i % 2)) for i, _ in enumerate(unit.own_models)
             ),
         )
     if shocked:
@@ -296,6 +333,8 @@ def exercise_punish_the_craven_native_fall_back(
     request = status.decision_request
     assert request is not None
     assert request.actor_id == "player-b"
+    # Validate the captured initial lifecycle through production replay ingress.
+    session.replay_artifact(artifact_id="punish-the-craven-preflight")
     status = session.submit_option(
         request_id=request.request_id, option_id=enemy_id, result_id="craven-select"
     )
