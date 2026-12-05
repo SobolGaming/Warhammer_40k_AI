@@ -174,7 +174,7 @@ def _denizens_of_the_warp_record() -> StratagemCatalogRecord:
             "horizontally away from all enemy models."
         ),
         timing=StratagemTimingDescriptor(
-            trigger_kind=TimingTriggerKind.START_PHASE,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
             phase=BattlePhase.MOVEMENT,
         ),
         target_policy_id=DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID,

@@ -40,6 +40,7 @@ _ROW_IDS = frozenset(
         cavalcade.FROM_BEYOND_THE_VEIL_STRATAGEM_ID,
         "000008437003",  # Warp Surge
         "000008437004",  # Draught of Terror
+        "000008437005",  # Denizens of the Warp
         "000009979003",  # Channelled Wrath
         "000009979005",  # Encroaching Darkness
     }

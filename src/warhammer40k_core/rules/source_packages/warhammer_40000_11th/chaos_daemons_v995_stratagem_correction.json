@@ -38,6 +38,23 @@
       "after": {
         "command_point_cost": 1,
         "timing_tags": [
+          "during_phase:movement"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "start_phase:movement"
+        ]
+      },
+      "detachment_id": "daemonic-incursion",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:daemonic-incursion:000008437005",
+      "stratagem_id": "000008437005"
+    },
+    {
+      "after": {
+        "command_point_cost": 1,
+        "timing_tags": [
           "during_phase:fight"
         ]
       },

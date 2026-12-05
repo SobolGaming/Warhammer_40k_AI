@@ -4,6 +4,7 @@ from __future__ import annotations
 # pyright: reportPrivateUsage=false
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.mortal_wound_stratagems import (
@@ -19,9 +20,18 @@ from warhammer40k_core.engine.stratagem_timing_candidates import (
     validate_pending_timing_stratagem_request,
 )
 from warhammer40k_core.engine.stratagems import (
+    STRATAGEM_DECISION_TYPE,
+    StratagemCatalogIndex,
     invalid_stratagem_use_status,
     is_stratagem_window_decline_result,
     stratagem_window_decline_allowed,
+)
+from warhammer40k_core.engine.stratagems_requests import (
+    create_stratagem_use_decision_request,
+    stratagem_decline_option,
+    stratagem_use_options_from_index,
+    stratagem_window_context_from_request,
+    stratagem_window_declined_for_context,
 )
 
 if TYPE_CHECKING:
@@ -75,7 +85,63 @@ def prevalidate_stratagem_decision(
     )
 
 
+def _validate_committed_deep_strike_request(
+    lifecycle: GameLifecycle, request: DecisionRequest
+) -> None:
+    if request.decision_type != STRATAGEM_DECISION_TYPE:
+        return
+    from warhammer40k_core.engine.phases.movement_reinforcements import (
+        INGRESS_WINDOW_PREFIX,
+        committed_deep_strike_context,
+        current_ingress_commitment,
+        ingress_commitment_records,
+    )
+
+    state = lifecycle._require_state()
+    context = stratagem_window_context_from_request(request)
+    is_ingress_window = bool(
+        context.timing_window_id and context.timing_window_id.startswith(INGRESS_WINDOW_PREFIX)
+    )
+    commitment = current_ingress_commitment(state=state, decisions=lifecycle.decision_controller)
+    if commitment is None or commitment[2] is not BattlefieldPlacementKind.DEEP_STRIKE:
+        if is_ingress_window:
+            raise GameLifecycleError("Deep Strike Stratagem request lacks ingress commitment.")
+        return
+
+    result, reserve, _ = commitment
+    expected_context = committed_deep_strike_context(
+        state=state, unit_instance_id=reserve.unit_instance_id, result_id=result.result_id
+    )
+    if context != expected_context:
+        raise GameLifecycleError("Deep Strike Stratagem request is bound to a different ingress.")
+    if stratagem_window_declined_for_context(
+        decisions=lifecycle.decision_controller, context=expected_context
+    ):
+        raise GameLifecycleError("Deep Strike Stratagem window is closed.")
+    bundle = lifecycle._require_runtime_content_bundle()
+    options = stratagem_use_options_from_index(
+        state=state,
+        index=StratagemCatalogIndex.from_records(
+            ingress_commitment_records(
+                state=state,
+                index=bundle.stratagem_indexes_by_player_id[expected_context.player_id],
+            )
+        ),
+        context=expected_context,
+        stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+    )
+    expected_request = create_stratagem_use_decision_request(
+        state=state,
+        context=expected_context,
+        options=(*options, stratagem_decline_option()),
+        request_id=request.request_id,
+    )
+    if not options or request != expected_request:
+        raise GameLifecycleError("Deep Strike Stratagem request options disagree with authority.")
+
+
 def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
+    _validate_committed_deep_strike_request(lifecycle, request)
     batch = validate_pending_timing_stratagem_request(
         decisions=lifecycle.decision_controller, request=request
     )
@@ -97,6 +163,8 @@ def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: Decisio
 
 def validate_restored_shooting_surge_stratagem(lifecycle: GameLifecycle) -> None:
     request = lifecycle._pending_decision_request()
+    if request is not None:
+        _validate_committed_deep_strike_request(lifecycle, request)
     if (
         request is not None
         and isinstance(request.payload, dict)

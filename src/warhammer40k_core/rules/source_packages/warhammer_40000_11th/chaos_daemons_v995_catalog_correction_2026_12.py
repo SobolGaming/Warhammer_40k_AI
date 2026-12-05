@@ -17,7 +17,7 @@ from warhammer40k_core.rules.source_packages.artifact_loader import package_arti
 from . import chaos_daemons_cavalcade_2026_11, chaos_daemons_monster_mash_2026_11
 
 ARTIFACT_NAME: Final = "chaos_daemons_v995_stratagem_correction.json"
-ARTIFACT_SHA256: Final = "423fa42a82e0dda9bebd8a39d12905efe3f5fdf5c3d256a6935cd3473351b086"
+ARTIFACT_SHA256: Final = "fa7432afcb4ca3bebd1631dca31d58414d0d8aa85996870d87db1e001c82b18a"
 SCHEMA_VERSION: Final = "chaos-daemons-v995-stratagem-correction-v1"
 OFFICIAL_PACK_SOURCE_ID: Final = "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2"
 OFFICIAL_PACK_SHA256: Final = "de3f7c0319fa96530dfa687a516668cf7e52dc9d5a87954c44c7e38842569075"

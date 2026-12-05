@@ -178,6 +178,19 @@ class MovementPhaseHandler:
         _ensure_transport_cargo_phase_states(state)
         active_selection = movement_state.active_selection
         if active_selection is not None:
+            from warhammer40k_core.engine.phases.movement_reinforcements import (
+                resume_committed_ingress,
+            )
+
+            ingress_status = resume_committed_ingress(
+                state=state,
+                decisions=decisions,
+                ruleset_descriptor=_ruleset_descriptor_for_handler(self),
+                index=self.stratagem_index,
+                cost_modifiers=self.stratagem_cost_modifier_registry,
+            )
+            if ingress_status is not None:
+                return ingress_status
             from warhammer40k_core.engine.phases.movement_resolution_flow import (
                 resume_advance_move_after_stratagem,
             )
@@ -332,6 +345,7 @@ class MovementPhaseHandler:
                 decisions=decisions,
                 active_selection=active_selection,
                 ruleset_descriptor=_ruleset_descriptor_for_handler(self),
+                stratagem_index=self.stratagem_index,
                 ability_index=_ability_index_for_player(
                     self.ability_indexes_by_player_id,
                     player_id=_active_player_id(state),
@@ -456,6 +470,7 @@ class MovementPhaseHandler:
             movement_state=movement_state,
             unit_instance_id=unit_instance_id,
             ruleset_descriptor=_ruleset_descriptor_for_handler(self),
+            stratagem_index=self.stratagem_index,
             ability_index=_ability_index_for_player(
                 self.ability_indexes_by_player_id,
                 player_id=_active_player_id(state),
