@@ -1,6 +1,10 @@
 """13.01/02/08/10/11 and FAQ34: direct physical visibility consumers."""
 
+import json
 from dataclasses import replace
+from fractions import Fraction
+from pathlib import Path
+from typing import TypedDict, cast
 
 import pytest
 
@@ -23,7 +27,17 @@ from warhammer40k_core.geometry.physical_visibility import physical_model_visibi
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.geometry.terrain_area_visibility import model_intersects_terrain_area
 from warhammer40k_core.geometry.terrain_classification import TerrainAreaClassification as C
-from warhammer40k_core.geometry.visibility_exact import VisibilityPrism
+from warhammer40k_core.geometry.visibility_exact import (
+    RationalEllipse,
+    RationalPoint2,
+    RationalPolygon,
+    VisibilityPrism,
+)
+from warhammer40k_core.geometry.visibility_formulas import ModelDomain
+from warhammer40k_core.geometry.visibility_witnesses import (
+    point_has_self_visible_origin,
+    self_visible_corridors_blocked,
+)
 from warhammer40k_core.geometry.volume import Model, ModelVolume
 
 
@@ -328,3 +342,84 @@ def test_cover_attribution_chooses_exact_visibility_masks(
     monkeypatch.setattr(visibility_occlusion, "resolve_visibility_pair", record_masks)
     assert visibility_occlusion.source_group_obscures.__wrapped__(observer, target, selected, ())
     assert masks == [((), selected) if separated else (selected, selected)]
+
+
+class _CoverPrismPayload(TypedDict):
+    kind: str
+    coordinates: list[list[str]]
+    lower: str
+    upper: str
+
+
+def _exact_cover_prism(payload: _CoverPrismPayload) -> VisibilityPrism:
+    points: tuple[RationalPoint2, ...] = tuple(
+        (Fraction(x), Fraction(y)) for x, y in payload["coordinates"]
+    )
+    footprint: RationalEllipse | RationalPolygon
+    if payload["kind"] == "ellipse":
+        (x, y), first, second = points
+        footprint = RationalEllipse((x, y), first, second)
+        dx, dy = abs(first[0]) + abs(second[0]), abs(first[1]) + abs(second[1])
+        bounds = (x - dx, y - dy, x + dx, y + dy)
+    else:
+        assert payload["kind"] == "polygon"
+        footprint = points
+        xs, ys = zip(*points, strict=True)
+        bounds = (min(xs), min(ys), max(xs), max(ys))
+    return VisibilityPrism(
+        footprint, Fraction(payload["lower"]), Fraction(payload["upper"]), bounds
+    )
+
+
+def test_round_two_circular_model_terrain_cause(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Event 847, Forgefiend 1 against attached Berzerkers 2, model 005.
+    # The fixture preserves every selected and remaining prism in the scalar call.
+    data = cast(
+        dict[str, list[_CoverPrismPayload]],
+        json.loads(
+            Path(__file__)
+            .with_name("world_eaters_round_two_cover.json")
+            .read_text(encoding="utf-8")
+        ),
+    )
+    (observer,) = map(_exact_cover_prism, data["observer"])
+    (target,) = map(_exact_cover_prism, data["target"])
+    selected = tuple(map(_exact_cover_prism, data["selected"]))
+    remaining = tuple(map(_exact_cover_prism, data["remaining"]))
+
+    # This exact side point is hidden by the terrain alone. Other models can
+    # hide the same point without invalidating that independently sufficient cause.
+    point = (
+        Fraction("61845881622565567362288698805093/2027778647572495232218016251904"),
+        Fraction("114388459556306937852122851827/31684041368320238003406503936"),
+        Fraction("4964598014424169/4503599627370496"),
+    )
+    observer_domain = ModelDomain.from_prism(observer)
+    target_domain = ModelDomain.from_prism(target)
+    assert point_has_self_visible_origin(observer_domain, target_domain, point)
+    assert self_visible_corridors_blocked(observer, target_domain, point, selected)
+    assert self_visible_corridors_blocked(observer, target_domain, point, remaining)
+    assert self_visible_corridors_blocked(observer, target_domain, point, (*selected, *remaining))
+
+    # A matching facing point need not be hidden. Moving the very same selected
+    # terrain above both endpoints makes its shadow impossible.
+    top = max(observer.upper, target.upper) + 1
+    raised = tuple(
+        replace(blocker, lower=top, upper=top + blocker.upper - blocker.lower)
+        for blocker in selected
+    )
+    assert not self_visible_corridors_blocked(observer, target_domain, point, raised)
+    assert not visibility_occlusion.source_group_obscures(observer, target, raised, ())
+
+    def forbid_quantified_pair(
+        observer: VisibilityPrism,
+        target: VisibilityPrism,
+        any_blockers: tuple[VisibilityPrism, ...],
+        full_blockers: tuple[VisibilityPrism, ...],
+    ) -> ContinuousVisibilityEvidence:
+        pytest.fail("The exact all-origin point should certify this cover query.")
+
+    monkeypatch.setattr(visibility_occlusion, "resolve_visibility_pair", forbid_quantified_pair)
+    assert visibility_occlusion.source_group_obscures.__wrapped__(
+        observer, target, selected, remaining
+    )

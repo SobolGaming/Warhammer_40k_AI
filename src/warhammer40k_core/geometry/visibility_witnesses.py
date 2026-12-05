@@ -392,18 +392,21 @@ def ellipse_wall_has_hidden_part(
     observer: ModelDomain,
     target: ModelDomain,
     blockers: tuple[VisibilityPrism, ...],
+    *,
+    circular_target: bool = False,
 ) -> bool:
     """Refute full visibility with an exact side point near a facing boundary.
 
     Unequal ellipse axes or heights can still leave a narrow origin cap at the
     end of a facing arc. The bounded chart search only proposes points. The
     all-origin certificate checks the entire cap, including tangent origins.
+    Cover can opt into the same exact search for circular target bases.
     """
     if not (
         observer.curved
         and target.curved
         and not _circular_domain(observer)
-        and not _circular_domain(target)
+        and _circular_domain(target) == circular_target
         and observer.center != target.center
         and target.lower < target.upper
         and any(
