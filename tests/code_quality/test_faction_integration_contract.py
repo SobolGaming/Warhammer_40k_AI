@@ -36,7 +36,7 @@ FACTION_INTEGRATION_PATH = ROOT / "FACTION_INTEGRATION.md"
 def _recorded_gate_checksum(document: str, gate: str, label: str) -> str:
     # The recorded gate hashes describe the documented snapshots.
     section = document.split(f"## {gate}\n", 1)[1].split("\n## ", 1)[0]
-    match = re.search(rf"^- {re.escape(label)}:\n    `([0-9a-f]{{64}})`$", section, re.MULTILINE)
+    match = re.search(rf"^- {re.escape(label)}:\n  `([0-9a-f]{{64}})`$", section, re.MULTILINE)
     assert match is not None, (gate, label)
     return match[1]
 
