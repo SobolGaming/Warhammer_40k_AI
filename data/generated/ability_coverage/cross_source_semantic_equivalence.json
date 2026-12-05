@@ -77714,7 +77714,7 @@
       "content_kind": "enhancement",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "1395e6c2259c8a55c44bed47960e95769d2388e6d10a244e55415c391e9fee48",
+      "equivalence_hash": "46f7856e87e515cb12c82e1183da82e43d0a2e6edd7fade7003ca56c169aa169",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -77727,7 +77727,7 @@
       "rules_surface": "enhancement",
       "runtime_consumer_ids": [],
       "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
-      "semantic_hash": "3c27e887c40f6204fc17db893d3d5174ec0ebaec81f3bc8e6a04df3784afa46d",
+      "semantic_hash": "a14c84abc355cbc453601658c083015e116f882722d5cb02b50f57f63fbcca4d",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000010654002",
@@ -77778,7 +77778,7 @@
       "content_kind": "enhancement",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "db1a91ad6b4872bad329d52f9a5df600c936d33869de9e0ec17d93d95851769f",
+      "equivalence_hash": "6e8fb7c09d40e805bbb14e172ead3a9032a72086cacc30bd36e85902055d2f31",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -77791,7 +77791,7 @@
       "rules_surface": "enhancement",
       "runtime_consumer_ids": [],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
-      "semantic_hash": "776ec9d65489ac7006f0b42dc5e2fbc5e5e35f40ac2f83f8f872230b3a564ad7",
+      "semantic_hash": "3a71d8bb5023c71a047c8b7e843a0424566ebcfea01e4ccadd0a4225c72c295a",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000010654004",
@@ -104815,7 +104815,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "2da39475ca45276565d81e3edf36c0d6da9ae7f9001304dce03a8f69c7ba0f09",
+      "equivalence_hash": "ac5b9c810bc1fe051361f5fbb7943306a3a03fb94cfa328e737869e3c07fed68",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -104829,7 +104829,7 @@
       "runtime_consumer_ids": [
         "generic:rule-ir"
       ],
-      "semantic_context_hash": "0dc25207a7b4a09df92a91b17efe37f82e6c25d56a64a1e48ab53145d17fce4c",
+      "semantic_context_hash": "5c5ab2b078229a0190f275f4936492cb2ca340a7833e5c1de6b6892ab8ff69f9",
       "semantic_hash": "bbac99b0f7dca42de57554148f86281aa9bda2d38d2d213e09580ce4d89dda7b",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
@@ -104846,7 +104846,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "02777990ea3b599705de17f200a0a449732c2548e6ae5a6731e1f4e1ee0d2644",
+      "equivalence_hash": "91e12a5447ca7c9b5f874cfb84302710c0be3da1aec207e48f50894c2f79d73c",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -104860,7 +104860,7 @@
       "runtime_consumer_ids": [
         "generic:rule-ir"
       ],
-      "semantic_context_hash": "a1c52b5e16b4d842985f0c5d40cce6f5a2d003a6b90cc9b4e384a86694b89bdc",
+      "semantic_context_hash": "6bd876a7192047d958efab67a67ffd4ecb10e00988e1499009a2b1d6ae0a4305",
       "semantic_hash": "ed5d13c22a52edaaeb8f1ca5439244bc38b2f2ba6df27ab460fc0df6a1807403",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
@@ -104877,7 +104877,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "442aab9f888818e0e0cc17625059163fdaf9993fa857a000031f2eca1f03de07",
+      "equivalence_hash": "5d14de494cd906635eaaaf8cb35598f00802397c3ac7a7636b031eca48b38058",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -104891,7 +104891,7 @@
       "runtime_consumer_ids": [
         "generic:rule-ir"
       ],
-      "semantic_context_hash": "b5b783fbd82290a4696005391bc4d62f4bdac6e9c87ff5d1fec441dd8c88285e",
+      "semantic_context_hash": "7000a8e9a78af92830e269580675019af850d5db883cd8a02c388cc34b0099db",
       "semantic_hash": "52910f0ac7c20545833eef389e5226c5f0480e7a00270bdc32b4e8c2529dd1e3",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
@@ -104908,7 +104908,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "e843b94052f9d74772fbea9354f694d518a0f29af9a7661f2a90c23acf395796",
+      "equivalence_hash": "153533caa070347c1f390c27453d1e7ee707f3516a988ccf5922daea6b4ead8e",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -104922,7 +104922,7 @@
       "runtime_consumer_ids": [
         "generic:rule-ir"
       ],
-      "semantic_context_hash": "f00776d7c4c95c3d4849ab6ae5b08486449c05eccfd7993907cef1509c2ca4d9",
+      "semantic_context_hash": "b8e5ac575d233f2446027fed0e9e668b1c602cf245d5db6fd95eb865220bf0dd",
       "semantic_hash": "3587a13afcd911d4889cbecd98b4b14bcb930ac2bbc0139f9376db12ddc0ca1c",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
@@ -104939,7 +104939,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "e34fe41d06cb9eaba696aac975abe20f55954d9c7f0c24093b380514e4ee4f44",
+      "equivalence_hash": "9e4ea838c4765ccac5cebf3e4598b0ca1aea7a7cb5b5245b146981071a20ed9a",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -104953,8 +104953,8 @@
       "runtime_consumer_ids": [
         "generic:rule-ir"
       ],
-      "semantic_context_hash": "ecc559ebab2add2a9fd1b0d235681bd5406d4ca8b1b1d4bfa2205fec8475eecc",
-      "semantic_hash": "62847dcdf6bb80bbbeb7135267f87d0886d51028fb4625785d6f9ec430d969ce",
+      "semantic_context_hash": "c761126ee11c2f3fdae799e383dbc35fc7fa570edb2566b59a8ebda44fddd1f6",
+      "semantic_hash": "683c3172240ab3ef8b8664628a514b5d8a46be82dd9739d3c3c0dfa946c0152c",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010655006",
@@ -104970,7 +104970,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "2d09a1b7d6fca4022c1df417b2b19b60a51f136c56af3bcbde153931c8bad8c8",
+      "equivalence_hash": "443d99b11a49a7f1c1ca7c10071a7e2a3e3a7066e6528904fff761f3fff18ded",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -104985,7 +104985,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "b1f198baf5dfacd0c95c7f9847a1cd3ebf772680e0a7054b0c6e73cde430f266",
-      "semantic_hash": "16e340d1bd3d3fefac45ed0ac8f0d880de1282421bb9cc13488db7507c129575",
+      "semantic_hash": "ddf2da7bbc651efe9736e4274143b1625c06b2d079eb4b3639a79351566f8739",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:court-of-the-phoenician",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010655007",
@@ -105567,7 +105567,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "0ba10cc56eeaf5b305b0cf5f008db605f61a5eed92dd933ec40da19015fbf222",
+      "equivalence_hash": "f41a81dc89efd6ea1c291a65c8f438bfb3eef1f16e980e46a7b70dbafde55421",
       "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
@@ -105582,7 +105582,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "0ddaccfcecd4e3354be363a4ac193e504128bb00b9f78f400d01c750501d4c3b",
-      "semantic_hash": "69bdf4a2ae181068cc57bb272fec88ef36702976beb2e6478c57ac8ce174a263",
+      "semantic_hash": "bca2caf5a905f12902e48f16d8071f45929ac769cdd1a8ab86bc3554264ac9db",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:emperors-children:spectacle-of-slaughter",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:emperors-children:spectacle-of-slaughter:000010901004",
@@ -121983,8 +121983,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "f4e4dccd9337ae34b90353c440c26c2f0102dcabdc93ed869203115f87d99439",
+  "source_payload_checksum_sha256": "07de242ded77a4cb6ac042ee0eb295f1bd486db13be4b4b18b2d7920842643f9",
   "source_text_unavailable_member_count": 111,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "ef08badf11fb6ef49a6dcaa630217bc37419db08aadbf918cfe315ef670987ae"
+  "upstream_execution_checksum_sha256": "1b811d5c51d4ae59441f7629cdbc6405695c4b2db36856c5793d51dd1de86f66"
 }
