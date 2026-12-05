@@ -43343,6 +43343,164 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "command-start-pause-history-reconstruction": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_phase_start_history.py"
+      ],
+      "owners": [
+        "validate_occurrence"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "command-start-objective-stratagem-provider": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_boundary_registries.py"
+      ],
+      "owners": [
+        "@module",
+        "command_start_stratagem_candidates",
+        "with_command_start_objective_stratagems"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "command-start-objective-stratagem-source-predicate": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_timing_candidates.py"
+      ],
+      "owners": [
+        "is_command_start_objective_stratagem"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "record-only-stratagem-target-discovery": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "owners": [
+        "_record_can_enumerate_targets"
+      ],
+      "families": [
+        "reconstruction",
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-v995-native-detachment-matrix": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_v995_detachment_stratagem_windows.py"
+      ],
+      "owners": [
+        "_cavalcade_apocalyptic_steeds_applies_movement_upgrade_through_lifecycle",
+        "_cavalcade_from_beyond_the_veil_arrives_from_strategic_reserves_round_one",
+        "_cavalcade_soul_shattering_charge_extends_melee_targeting_through_lifecycle",
+        "_cavalcade_unholy_avalanche_grants_fall_back_shoot_and_charge_permissions",
+        "_cavalcade_warp_riders_moves_bloodcrushers_through_exact_event_ruin",
+        "_component_definitions",
+        "_decline_stratagem_window_if_present",
+        "_drain_fight_movement_requests",
+        "_engaged_target_ids",
+        "_melee_declaration_for_weapon",
+        "_melee_proposal_payload",
+        "_request_carries_generic_rule_effect",
+        "_required_generic_rule_effect_for_unit",
+        "_required_melee_weapon_for_model",
+        "_rewrite_carried_ingress_effect_as_non_placement",
+        "_rule_effect_parameters",
+        "_state_at_phase",
+        "test_cavalcade_inescapable_manifestations_native_window",
+        "test_cavalcade_native_lifecycle",
+        "test_corrupt_realspace_marker_and_rules_unit_authority",
+        "test_corrupt_realspace_native_command_window",
+        "test_inescapable_manifestations_targets_mounted_friend_of_attached_fallback",
+        "test_phase_stratagem_viewer_submission_and_replay"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "cavalcade-native-detachment-fixture": {
+      "paths": [
+        "tests/support/cavalcade_detachment_fixtures.py"
+      ],
+      "owners": [
+        "@module",
+        "_cavalcade_datasheet",
+        "_exact_phase17n_warp_riders_ruin",
+        "_longest_ground_wall",
+        "_selected_cavalcade_enhancement_ids",
+        "_unit_muster_selection",
+        "_with_model_poses",
+        "advance_to_movement_unit_selection_with_reserve",
+        "army_muster_request",
+        "bloodcrushers_cavalcade_config_with_traversal_ruins",
+        "bloodcrushers_deployment_pose",
+        "cavalcade_catalog",
+        "cavalcade_config",
+        "decline_stratagem_target_proposal_if_present",
+        "event_payload",
+        "grant_cp",
+        "mission_setup",
+        "move_enemy_unit_into_coherent_side_engagement",
+        "place_warp_riders_ruins_traversal_positions",
+        "rehydrate_lifecycle_with_empty_decisions",
+        "require_unit_placement",
+        "required_option_id_containing",
+        "runtime_content_bundle",
+        "soul_shattering_charge_fixture",
+        "strategic_reserve_placement",
+        "submit_placement_proposal",
+        "warp_riders_ruins_traversal_vector",
+        "warp_riders_traversal_ruin_from_state"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "sticky-objective-attached-lineage-provenance": {
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_record_authority.py"
+      ],
+      "owners": [
+        "_validate_sticky_state_provenance"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "cavalcade-inescapable-canonical-target-source": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_inescapable_manifestations_record"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-corrupt-realspace-archived-target-test": {
+      "paths": [
+        "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py"
+      ],
+      "owners": [
+        "test_corrupt_realspace_target_policy_uses_controlled_objective_selection"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
