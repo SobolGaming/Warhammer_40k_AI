@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:873e77a9bef1233725d30d07629120670652189d89468d99c41a5085612d03af",
-  "fingerprint": "873e77a9bef1233725d30d07629120670652189d89468d99c41a5085612d03af",
-  "resource_count": 3352,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19acf7bab0dac4cbe879b23c03fdbaa727257a0aeabee00d26d95a4c9a24c602",
+  "fingerprint": "19acf7bab0dac4cbe879b23c03fdbaa727257a0aeabee00d26d95a4c9a24c602",
+  "resource_count": 3353,
   "resources": [
     {
       "byte_length": 113,
@@ -3730,9 +3730,9 @@
       "sha256": "81ccc166a57a419c69ccc87cccec8a257e971664dd8757a4b33fec94cd68e7c5"
     },
     {
-      "byte_length": 59213,
+      "byte_length": 59433,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/stratagems.py",
-      "sha256": "318f54983e66d2af896ed2ba40d94713b704716e47cbb398a918ad62021498bb"
+      "sha256": "1ae27c874f1a8683edc47ca96feb35ed2f932305d58a4c0621483e65d9f1c51f"
     },
     {
       "byte_length": 4091,
@@ -11585,6 +11585,11 @@
       "sha256": "4a0689fd509953db082ea409c8f94ec169e58561cd642daf2fb5417669d595df"
     },
     {
+      "byte_length": 4272,
+      "path": "warhammer40k_core/engine/movement_phase_engagement_history.py",
+      "sha256": "b11ac1e44703f29d1670191f8571bb3befa23c8e3b848ca9f04f578baf8647eb"
+    },
+    {
       "byte_length": 53615,
       "path": "warhammer40k_core/engine/movement_proposals.py",
       "sha256": "b141dc90fb059cd29855493272d75b8782fc1625ad313d3e7466666f7c03a914"
@@ -11845,9 +11850,9 @@
       "sha256": "70ca0ca2c6d00d63691232ccf122c933bb2908a9580fcd89f9d6fb504a909db0"
     },
     {
-      "byte_length": 12601,
+      "byte_length": 13649,
       "path": "warhammer40k_core/engine/phases/movement_completion_candidates.py",
-      "sha256": "b2921a119887d102de09800ec3515045e06d8fbebc85313351aeb6693e9cdf59"
+      "sha256": "98d668c59ffe2b1e4dd9e0982545016f69c1a15983526f48e00b834735dab7d7"
     },
     {
       "byte_length": 16345,
@@ -11895,9 +11900,9 @@
       "sha256": "fb73df45daf27364ce93f03c13e0174eadd44887938e9698c8a113d009814cb9"
     },
     {
-      "byte_length": 23750,
+      "byte_length": 24496,
       "path": "warhammer40k_core/engine/phases/movement_reactions.py",
-      "sha256": "5c40352b74f38ab1819e883590dd9bb7882a69096d672c530e14023be416b280"
+      "sha256": "0efdc042fcb0f1647bc60403e893754082e67df1ce195568c5eea782ba853d65"
     },
     {
       "byte_length": 29903,
@@ -13435,9 +13440,9 @@
       "sha256": "1a7115ec1131b04a9d52dcb89585d3af35992798020079ad64105cb813469306"
     },
     {
-      "byte_length": 62993,
+      "byte_length": 62999,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
-      "sha256": "53b69eb56d0eef3b5f57fc1f9f54fe2c7dfef92425d2bc5466f62252dbc1390a"
+      "sha256": "e880abf88dc9b391a2ccc431f32106c3802633033dbe92bc78f4b0f0b44fe5ee"
     },
     {
       "byte_length": 3659,
@@ -15735,9 +15740,9 @@
       "sha256": "67804b971fe8cd0d6bb89efb6b963b69f232fc195cdebbb1d8eb63755a13effc"
     },
     {
-      "byte_length": 32986,
+      "byte_length": 33047,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_corsair_coterie_ir_support_2026_27.py",
-      "sha256": "0fab750cbdd7e2fba24967c359ac6d6501d32448ab6dccdf2901074294b38d75"
+      "sha256": "3e1aba504ec568e7c410a89a5a4519007810f690324e4d3e318bf911862c9038"
     },
     {
       "byte_length": 19632,

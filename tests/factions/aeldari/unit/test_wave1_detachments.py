@@ -13,17 +13,37 @@ from tests.factions.aeldari.anvanth_v995 import (
     october_muster_request,
     pinned_anvanth,
 )
-from tests.support.faction_batch01 import unit_placement
+from tests.movement_submission_helpers import (
+    straight_line_witness_for_unit,
+    submit_movement_proposal,
+)
+from tests.support.faction_batch01 import (
+    anchor,
+    events,
+    locate,
+    request,
+    scene,
+    selection,
+    unit_placement,
+)
+from tests.support.section02_fixtures import Section02Definitions
+from tests.support.section03_fixtures import grid
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.core.ruleset_descriptor import MovementMode
+from warhammer40k_core.engine import (
+    primary_mission_boundary_physical_authority as physical_authority,
+)
 from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.battlefield_state import BattlefieldRuntimeState, PlacedArmy
+from warhammer40k_core.engine.charge_eligibility import charge_after_fall_back_allowed_by_effects
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
-from warhammer40k_core.engine.effects import EffectExpirationBoundary
-from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.effects import EffectExpiration, EffectExpirationBoundary
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.corsair_coterie import (  # noqa: E501
     manifest as corsair_manifest,
 )
@@ -37,6 +57,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detac
     rule as outcast_rule,
 )
 from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.movement_end_surge_hooks import MovementEndSurgeHookRegistry
 from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -44,6 +65,12 @@ from warhammer40k_core.engine.phase import (
     GameLifecycleStage,
     LifecycleStatus,
     LifecycleStatusKind,
+)
+from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
+from warhammer40k_core.engine.phases.movement import FallBackModeKind, MovementPhaseActionKind
+from warhammer40k_core.engine.phases.movement_completion_candidates import move_reaction_candidates
+from warhammer40k_core.engine.physical_engagement import (
+    current_physically_engaged_enemy_rules_unit_ids,
 )
 from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_inches_for_effects
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
@@ -60,15 +87,18 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.shooting_unit_selected_hooks import ShootingUnitSelectedContext
 from warhammer40k_core.engine.stealth import rules_unit_stealth_sources
 from warhammer40k_core.engine.sticky_objective_control import PhaseEndObjectiveControlContext
+from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagems import (
     DESTROYED_ENEMY_UNIT_CONTEXT_KEY,
     DESTROYED_TARGET_UNIT_CONTEXT_KEY,
     HIT_TARGET_UNIT_CONTEXT_KEY,
     JUST_SHOT_UNIT_CONTEXT_KEY,
     SELECTED_TARGET_UNIT_CONTEXT_KEY,
+    StratagemCatalogIndex,
     StratagemEligibilityContext,
     stratagem_use_options,
 )
+from warhammer40k_core.engine.timing_window_events import record_timing_window_boundary
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import (
     SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE,
@@ -538,6 +568,278 @@ def test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_
         else ()
     )
     assert tuple(option.option_id for option in options) == expected
+
+
+@pytest.mark.parametrize(
+    "opening",
+    ["engaged", "unengaged", "missing"],
+)
+def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
+    monkeypatch: pytest.MonkeyPatch, opening: str
+) -> None:
+    state = _checkpoint(phase=BattlePhase.MOVEMENT)
+    state.active_player_id = "player-b"
+    source = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
+    assert source.is_attached_rules_unit
+    enemy = state.army_definition_for_player("player-a")
+    assert enemy is not None
+    opening_only = enemy.unit_by_id("anvanth-a:solitaire")
+    late_only = enemy.unit_by_id("anvanth-a:shroud-runners-1")
+    field = state.battlefield_state
+    assert field is not None
+    field = field.with_added_unit_placement(
+        unit_placement(enemy.army_id, enemy.player_id, opening_only, (Pose.at(35, 38),))
+    ).with_unit_placement(
+        unit_placement(
+            enemy.army_id,
+            enemy.player_id,
+            late_only,
+            tuple(Pose.at(21.4, 31 + i * 2) for i in range(3)),
+        )
+    )
+    state.replace_battlefield_state(field)
+    assert current_physically_engaged_enemy_rules_unit_ids(
+        state=state, unit_instance_id=source.unit_instance_id
+    ) == (late_only.unit_instance_id,)
+    state.gain_command_points(
+        player_id=source.owner_player_id,
+        amount=1,
+        source_id="lethal-ruse:opening-test",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+
+    decisions = DecisionController()
+    window = phase_start_context(state).timing_window
+    if opening != "missing":
+        record_timing_window_boundary(decisions=decisions, window=window, completed=False)
+    completion_payload: dict[str, JsonValue] = {
+        "unit_instance_id": source.unit_instance_id,
+        "active_player_id": source.owner_player_id,
+        "movement_phase_action": "fall_back",
+        "request_id": "lethal-ruse:test:fall-back-request",
+        "result_id": "lethal-ruse:test:fall-back-result",
+        "start_engaged_enemy_unit_instance_ids": [late_only.unit_instance_id],
+    }
+    completed = decisions.event_log.append("movement_activation_completed", completion_payload)
+
+    def opening_authority(
+        *,
+        state: GameState,
+        event_records: tuple[EventRecord, ...],
+        decision_records: tuple[DecisionRecord, ...],
+        event_index: int,
+    ) -> tuple[physical_authority.PhysicalModelAuthority, ...]:
+        assert not decision_records
+        assert event_index == 0
+        assert event_records[event_index].event_type == "timing_window_opened"
+        assert event_records[event_index].payload == {
+            "timing_window": window.to_payload(),
+            "resolution_order": [],
+        }
+        assert event_records[-1] == completed
+        opening_poses = {
+            model_id: Pose.at(12, 31 + i * 2)
+            for i, model_id in enumerate(late_only.own_model_ids())
+        }
+        if opening == "engaged":
+            (opening_model_id,) = opening_only.own_model_ids()
+            opening_poses[opening_model_id] = Pose.at(23, 28.2)
+        assert state.battlefield_state is not None
+        # Supply the geometry at the authenticated history boundary. The native
+        # Fall Back test also exercises the real physical-history reader.
+        return tuple(
+            physical_authority.PhysicalModelAuthority(
+                placement.model_instance_id,
+                "battlefield",
+                opening_poses.get(placement.model_instance_id, placement.pose),
+                1,
+            )
+            for army in state.battlefield_state.placed_armies
+            for unit in army.unit_placements
+            for placement in unit.model_placements
+        )
+
+    monkeypatch.setattr(
+        physical_authority, "physical_model_authority_before_event", opening_authority
+    )
+    candidates = move_reaction_candidates(
+        UnitMoveCompletedContext(
+            state=state,
+            ruleset_descriptor=state.runtime_ruleset_descriptor(),
+            runtime_modifier_registry=RuntimeModifierRegistry.empty(),
+            completed_phase=BattlePhase.MOVEMENT,
+            trigger_event_id=completed.event_id,
+            trigger_event_payload=completion_payload,
+            triggering_unit_instance_id=source.unit_instance_id,
+            triggering_player_id=source.owner_player_id,
+            movement_action="fall_back",
+            decisions=decisions,
+        ),
+        surge_hooks=MovementEndSurgeHookRegistry.empty(),
+        stratagem_index=StratagemCatalogIndex.from_records(
+            corsair_manifest.runtime_contribution().stratagem_records
+        ),
+        cost_modifiers=StratagemCostModifierRegistry.empty(),
+    )
+    if opening != "engaged":
+        assert not candidates
+        return
+    (candidate,) = candidates
+    status = candidate.activate()
+    assert isinstance(status, LifecycleStatus)
+    request = status.decision_request
+    assert request is not None
+    (option,) = (row for row in request.options if row.option_id.startswith("use-stratagem:"))
+    assert option.option_id.endswith(f":effect:engaged_enemy_unit:{opening_only.unit_instance_id}")
+    assert f":target:{source.unit_instance_id}:" in option.option_id
+    assert late_only.unit_instance_id not in option.option_id
+
+
+def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore() -> None:
+    package = court_of_slaughter_anvanth_2026_08.catalog_package()
+    catalog = replace(
+        package.army_catalog,
+        detachments=tuple(
+            replace(
+                row,
+                force_disposition_ids=(
+                    *row.force_disposition_ids,
+                    "take-and-hold",
+                    "purge-the-foe",
+                ),
+            )
+            if row.detachment_id == "corsair-coterie"
+            else row
+            for row in package.army_catalog.detachments
+        ),
+    )
+    # Use the existing component scene and its fixed dispositions. Full roster
+    # legality remains covered separately by the October muster fixture.
+    definitions = Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+    battle = scene(
+        definitions,
+        (
+            selection(definitions, "000002531", "retreat"),
+            selection(definitions, "000002531", "spare"),
+        ),
+        (selection(definitions, "000002759", "opening-target"),),
+        detachment_id_by_faction={"aeldari": "corsair-coterie"},
+        seed="lethal-ruse-native",
+    )
+    source = battle.units["own:retreat"]
+    target = battle.units["foe:opening-target"]
+    locate(battle, source.unit_instance_id, grid(source, 12, 10))
+    locate(battle, "own:spare", grid(battle.units["own:spare"], 29, 28))
+    locate(battle, target.unit_instance_id, (Pose.at(13, 13.9),))
+    battle.state.gain_command_points(
+        player_id="owner",
+        amount=1,
+        source_id="lethal-ruse:test:cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    anchor(battle)
+
+    session = battle.session
+    pick = request(session.advance_until_decision_or_terminal(), "select_movement_unit")
+    action = request(
+        session.submit_option(
+            request_id=pick.request_id,
+            option_id=source.unit_instance_id,
+            result_id="ruse-select",
+        ),
+        "select_movement_action",
+    )
+    grant = request(
+        session.submit_option(
+            request_id=action.request_id,
+            option_id="fall_back:ordered_retreat",
+            result_id="ruse-fall-back",
+        ),
+        "select_movement_action_grant",
+    )
+    proposal = request(
+        session.submit_option(
+            request_id=grant.request_id,
+            option_id="decline_movement_action_grant",
+            result_id="ruse-decline-grant",
+        ),
+        "submit_movement_proposal",
+    )
+    window = request(
+        submit_movement_proposal(
+            session.lifecycle,
+            request=proposal,
+            result_id="ruse-proposal",
+            unit_instance_id=source.unit_instance_id,
+            movement_phase_action=MovementPhaseActionKind.FALL_BACK,
+            movement_mode=MovementMode.FALL_BACK,
+            fall_back_mode=FallBackModeKind.ORDERED_RETREAT,
+            witness=straight_line_witness_for_unit(
+                session.lifecycle, unit_instance_id=source.unit_instance_id, dy=-4.0
+            ),
+        ),
+        "use_stratagem",
+    )
+    (choice,) = (row for row in window.options if "lethal-ruse" in row.option_id)
+    assert choice.option_id.endswith(f":effect:engaged_enemy_unit:{target.unit_instance_id}")
+    pending = json.loads(json.dumps(session.to_persistence_payload()))
+    restored = LocalGameSession.from_persistence_payload(pending)
+    assert restored.lifecycle.pending_decision_request() == window
+    assert restored.to_persistence_payload() == pending
+    state = restored.lifecycle.state
+    assert state is not None
+    assert not charge_after_fall_back_allowed_by_effects(
+        state=state, unit_instance_id=source.unit_instance_id
+    )
+    following = request(
+        restored.submit_option(
+            request_id=window.request_id,
+            option_id=choice.option_id,
+            result_id="ruse-accept",
+        )
+    )
+    if following.decision_type == "select_triggered_movement":
+        following = request(
+            restored.submit_option(
+                request_id=following.request_id,
+                option_id="decline_triggered_movement",
+                result_id="ruse-decline-opportunity-seized",
+            )
+        )
+    assert following.decision_type == "select_movement_unit"
+    assert state.command_point_total("owner") == 0
+    assert charge_after_fall_back_allowed_by_effects(
+        state=state, unit_instance_id=source.unit_instance_id
+    )
+    assert any(
+        effect.expiration == EffectExpiration.end_turn(battle_round=1, player_id="owner")
+        for effect in state.persisting_effects_for_unit(source.unit_instance_id)
+    )
+
+    (damage,) = events(restored, "generic_stratagem_roll_pool_mortal_wounds_resolved")
+    assert damage["target_unit_instance_id"] == target.unit_instance_id
+    rolls = damage["rolls"]
+    assert isinstance(rolls, list)
+    assert len(rolls) == 6
+    values: list[int] = []
+    for roll in rolls:
+        assert isinstance(roll, dict)
+        current = roll["current_total"]
+        assert isinstance(current, int)
+        assert 1 <= current <= 6
+        values.append(current)
+    wounds = sum(value >= 4 for value in values)
+    assert damage["mortal_wounds"] == wounds
+    assert wounds > 0
+    (enemy_model,) = rules_unit_view_by_id(
+        state=state, unit_instance_id=target.unit_instance_id
+    ).own_models
+    assert enemy_model.current_wounds == max(0, target.own_models[0].current_wounds - wounds)
+
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="lethal-ruse:native")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
 
 
 def _pathstone_component_config(*, player_without_pathstone: str | None = None) -> GameConfig:

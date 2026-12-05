@@ -62,6 +62,9 @@ from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     resolve_mortal_wound_decision,
 )
+from warhammer40k_core.engine.movement_phase_engagement_history import (
+    REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT,
+)
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
@@ -713,6 +716,8 @@ def _lethal_ruse_record() -> StratagemCatalogRecord:
             **_generic_rule_ir_payload(corsair_coterie_ir.LETHAL_RUSE_DESCRIPTOR_ID),
             "effect_selection_kind": ENGAGED_ENEMY_UNIT_EFFECT_SELECTION_KIND,
             "effect_selection_required_target_keywords": [ANHRATHE],
+            REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT: True,
+            "requires_own_turn": True,
         },
     )
 

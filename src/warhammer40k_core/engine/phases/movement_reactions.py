@@ -109,14 +109,32 @@ def _friendly_unit_fell_back_context_from_event(
     state: GameState,
     event_id: str,
     payload: dict[str, JsonValue],
+    decisions: DecisionController,
+    require_phase_start_engagement: bool,
 ) -> StratagemEligibilityContext:
+    from warhammer40k_core.engine.movement_phase_engagement_history import (
+        movement_phase_start_engagement,
+    )
+
     unit_id = _payload_string(payload, key="unit_instance_id")
     player_id = _payload_string(payload, key="active_player_id")
-    engaged_enemy_ids = _identifier_list_from_json_object(
-        payload,
-        key="start_engaged_enemy_unit_instance_ids",
-        field_name="start engaged enemy unit id",
-    )
+    opening_payload: dict[str, JsonValue] = {}
+    if require_phase_start_engagement:
+        opening = movement_phase_start_engagement(
+            state=state,
+            decisions=decisions,
+            player_id=player_id,
+            unit_instance_id=unit_id,
+            completion_event_id=event_id,
+        )
+        opening_event_id, engaged_enemy_ids = (None, ()) if opening is None else opening
+        opening_payload["movement_phase_start_event_id"] = opening_event_id
+    else:
+        engaged_enemy_ids = _identifier_list_from_json_object(
+            payload,
+            key="start_engaged_enemy_unit_instance_ids",
+            field_name="start engaged enemy unit id",
+        )
     return StratagemEligibilityContext.from_state(
         state=state,
         player_id=player_id,
@@ -125,6 +143,7 @@ def _friendly_unit_fell_back_context_from_event(
         trigger_payload={
             JUST_FELL_BACK_UNIT_CONTEXT_KEY: unit_id,
             ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY: list(engaged_enemy_ids),
+            **opening_payload,
             "movement_activation_completed_event_id": _validate_identifier(
                 "movement_activation_completed_event_id",
                 event_id,

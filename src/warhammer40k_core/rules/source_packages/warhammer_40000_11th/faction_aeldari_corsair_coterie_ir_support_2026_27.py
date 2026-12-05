@@ -291,8 +291,8 @@ def _pirates_due_payload() -> RuleIRPayload:
 def _lethal_ruse_payload() -> RuleIRPayload:
     normalized_text = (
         "Aeldari unit that Fell Back is eligible to declare a charge until the end of "
-        "the turn. If it is ANHRATHE, select an engaged enemy unit and roll six D6; "
-        "each 4+ inflicts one mortal wound."
+        "the turn. If it is ANHRATHE, select an enemy unit it was within Engagement Range "
+        "of at the start of the Movement phase and roll six D6; each 4+ inflicts one mortal wound."
     )
     return _coverage_payload(
         LETHAL_RUSE_SOURCE_ROW_ID,

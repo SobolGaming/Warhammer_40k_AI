@@ -1236,7 +1236,7 @@ def _enumerated_target_bindings(
         fell_back_unit_id = _just_fell_back_unit_id_or_none(context)
         if fell_back_unit_id is None:
             return ()
-        target_owner = _unit_owner(state=state, unit_instance_id=fell_back_unit_id)
+        target_owner = _rules_unit_owner(state=state, unit_instance_id=fell_back_unit_id)
         if target_owner is None:
             return ()
         binding = StratagemTargetBinding(
