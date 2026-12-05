@@ -43653,7 +43653,8 @@
       "mandatory": false,
       "owners": [
         "_court_timing_shooting_session",
-        "test_court_phase_stratagems_return_after_an_ordinary_activation"
+        "test_court_phase_stratagems_return_after_an_ordinary_activation",
+        "test_court_shooting_stratagem_reaches_native_attack_resolution"
       ],
       "paths": [
         "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"

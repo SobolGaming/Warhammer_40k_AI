@@ -513,6 +513,21 @@ def test_native_terrain_transit_witness_and_committed_consequences(
             use = s.state.stratagem_use_records[0]
             assert use.stratagem_id == SINUOUS
             assert use.targeted_unit_instance_ids == ("own:mover",)
+        else:
+            # Passing at phase opening leaves the preselection offer available.
+            r = request(s.session.advance_until_decision_or_terminal(), "use_stratagem")
+            assert breach_options(r) == options
+            status = s.session.submit_option(
+                request_id=r.request_id,
+                option_id="decline_stratagem_window",
+                result_id="b03:breach-preselection-decline",
+            )
+            assert status.status_kind not in {
+                LifecycleStatusKind.INVALID,
+                LifecycleStatusKind.UNSUPPORTED,
+            }
+            assert not s.state.stratagem_use_records
+            assert s.state.command_point_total("owner") == 1
     r = movement_request(s, "fall_back:ordered_retreat" if action == "fall_back" else action)
     capability = terrain_capability(s, "normal" if action == "normal_move" else action)
     assert capability.horizontal_terrain_feature_transit is (sheet == DEFILER or breach is True)

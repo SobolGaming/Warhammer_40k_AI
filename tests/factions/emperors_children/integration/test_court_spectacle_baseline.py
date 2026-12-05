@@ -169,6 +169,7 @@ from warhammer40k_core.engine.turn_start_engagement import (
     record_turn_start_engagement_snapshot,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.geometry.base import CircularBase
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.mission_pack_import import (
@@ -2133,3 +2134,116 @@ def test_court_phase_stratagems_return_after_an_ordinary_activation(
         session.replay_artifact(artifact_id="court-late-window")
     ).run()
     assert replay.reproduced_exactly, replay.diagnostics
+
+
+@pytest.mark.parametrize(
+    ("defend", "target_sheet", "distance", "expected"),
+    [
+        (True, "000004078", 8.0, -1),
+        (True, "000004086", 8.0, 0),
+        (False, "000004078", 12.0, 1),
+        (False, "000004078", 12.25, 0),
+    ],
+    ids=("contempt-stronger", "contempt-not-stronger", "close-at-12", "close-beyond-12"),
+)
+def test_court_shooting_stratagem_reaches_native_attack_resolution(
+    defend: bool, target_sheet: str, distance: float, expected: int
+) -> None:
+    package = court_of_slaughter_anvanth_2026_08.catalog_package()
+    definitions = Section02Definitions(
+        replace(package, army_catalog=october_catalog(package.army_catalog)), 0.0
+    )
+    shooter = definitions.unit("000004078" if defend else "000004086", identity="shooter")
+    target = definitions.unit(target_sheet, identity="target", army_id="enemy")
+    start = Pose.at(10, 3)
+    (attacker_model,) = geometry(shooter, (start,))
+    (defender_model,) = geometry(target, (start,), enemy=True)
+    assert isinstance(attacker_model.base, CircularBase)
+    assert isinstance(defender_model.base, CircularBase)
+    target_x = 10 + distance + attacker_model.base.radius + defender_model.base.radius
+    target_pose = Pose.at(target_x, 3)
+    (defender_model,) = geometry(target, (target_pose,), enemy=True)
+    assert attacker_model.range_to(defender_model) == pytest.approx(distance)
+    state = combat_state(definitions, shooter, target=target, distance=target_x - 10)
+    player = "opponent" if defend else "owner"
+    session = _court_spectacle_phase_session(
+        definitions, state, court_player_id=player, initial_cp=0
+    )
+    session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    set_pose(state, shooter, (start,))
+    set_pose(state, target, (target_pose,), enemy=True)
+    title = "CONTEMPTUOUS DISREGARD" if defend else "CLOSE-QUARTERS EXCRUCIATION"
+    recipient = target if defend else shooter
+    _grant_cp(state, player_id=player, amount=1)
+    anchor(Scene(session, state, {}))
+    # Advance through the public phase until the issued Stratagem and shooting decisions.
+    used = False
+    for _ in range(12):
+        request = begin(session)
+        if request.decision_type == "select_shooting_unit":
+            break
+        if request.decision_type == "use_stratagem":
+            matching = [
+                option
+                for option in request.options
+                if option.label.startswith(title) and recipient.unit_instance_id in option.option_id
+            ]
+            if matching:
+                assert request.actor_id == player
+                (use,) = matching
+                choose(session, use.option_id, result_id=f"{request.request_id}:court-use")
+                used = True
+            else:
+                choose(
+                    session,
+                    "decline_stratagem_window",
+                    result_id=f"{request.request_id}:court-decline",
+                )
+        elif request.decision_type == "start_mission_action":
+            choose(session, "continue_to_shooting", result_id=f"{request.request_id}:skip-action")
+        else:
+            submit_fixture_request(session, request)
+    else:
+        raise AssertionError("Native Shooting selection did not open.")
+    assert used
+    (use_record,) = state.stratagem_use_records
+    assert use_record.targeted_unit_instance_ids == (recipient.unit_instance_id,)
+    assert use_record.effects_resolved
+
+    declaration = shooting_request(session, shooter.unit_instance_id)
+    rows = weapon_rows(declaration)
+    profile_id = (
+        "000004078:plasma-pistol:standard" if defend else "000004086:infernal-cannon:standard"
+    )
+    (matching_row,) = [row for row in rows if row["weapon_profile_id"] == profile_id]
+    declare_shooting(session, declaration, [matching_row], (target.unit_instance_id,))
+    (accepted,) = events(session, "shooting_declaration_accepted")
+    pools = accepted["attack_pools"]
+    assert isinstance(pools, list)
+    (pool,) = pools
+    assert isinstance(pool, dict)
+    assert pool["weapon_profile_id"] == profile_id
+    assert pool["target_unit_instance_id"] == target.unit_instance_id
+    profile = pool["weapon_profile"]
+    assert isinstance(profile, dict)
+    strength, ap = profile["strength"], profile["armor_penetration"]
+    assert isinstance(strength, dict)
+    assert isinstance(ap, dict)
+    profile_bonus = 0 if defend else expected
+    assert strength["final"] == (7 if defend else 5) + profile_bonus
+    assert ap["final"] == (-2 if defend else -1) - profile_bonus
+
+    finish_attacks(session)
+    if defend:
+        wounds = [
+            step["payload"]
+            for step in events(session, "attack_sequence_step")
+            if step["step"] == "wound"
+        ]
+        assert wounds
+        for wound in wounds:
+            assert isinstance(wound, dict)
+            assert wound["weapon_profile_id"] == profile_id
+            assert wound["strength"] == 7
+            assert wound["toughness"] == (5 if target_sheet == "000004078" else 10)
+            assert wound["modifier"] == wound["capped_modifier"] == expected
