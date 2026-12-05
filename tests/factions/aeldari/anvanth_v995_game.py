@@ -8,9 +8,16 @@ from time import monotonic
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.movement_submission_helpers import submit_default_movement_proposal_if_pending
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
+from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.movement_proposals import (
+    MovementProposalRequest,
+    PlacementProposalPayload,
+)
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatus, LifecycleStatusKind
+from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.geometry.pose import Pose
 
 # All anchors are Player A coordinates in the 44 x 60 inch official terrain layout.
@@ -147,3 +154,101 @@ def _submit_decision(
     return session.submit_option(
         request_id=request.request_id, option_id=option_id, result_id=result_id
     )
+
+
+def submit_pathstone_opening_decision(
+    session: LocalGameSession, request: DecisionRequest, result_id: str
+) -> LifecycleStatus:
+    if request.decision_type == "submit_stratagem_target_proposal":
+        return session.submit_parameterized_payload(
+            request_id=request.request_id,
+            payload={"submission_kind": "decline_stratagem_window"},
+            result_id=result_id,
+        )
+    if request.decision_type == "submit_deployment_placement":
+        deployment = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
+        attached = len(deployment.component_unit_instance_ids) > 1
+
+        def pose(index: int, player_id: str, _model_id: str) -> Pose:
+            x = 16 + (index % 3 - 1) * 1.6 if attached else 4
+            y = 55 + index // 3 * 1.6
+            return (
+                Pose.at(x, y)
+                if player_id == "player-a"
+                else Pose.at(44 - x, 60 - y, facing_degrees=180)
+            )
+
+        return session.submit_parameterized_payload(
+            request_id=request.request_id,
+            payload=deployment_placement_payload_for_request(
+                session.lifecycle, request=request, pose_factory=pose
+            ),
+            result_id=result_id,
+        )
+    choice_by_request = {
+        "select_secondary_missions": "fixed:assassination:bring_it_down",
+        "select_reserve_declaration": "complete_reserve_declarations",
+        "select_prebattle_action": "complete_prebattle_actions",
+        "select_movement_action": "remain_stationary",
+        "select_shooting_unit": "complete_shooting_phase",
+        "select_charging_unit": "complete_charge_phase",
+        "use_stratagem": "decline_stratagem_window",
+    }
+    if request.decision_type in {"select_deployment_unit", "select_movement_unit"}:
+        option_id = request.options[0].option_id
+    else:
+        option_id = choice_by_request[request.decision_type]
+    assert option_id in {option.option_id for option in request.options}
+    return session.submit_option(
+        request_id=request.request_id, option_id=option_id, result_id=result_id
+    )
+
+
+def commit_pathstone_deep_strike(session: LocalGameSession, placement: RulesUnitPlacement) -> None:
+    """Advance ordinary movement decisions until the attached Corsairs return."""
+    unit_id = placement.rules_unit_instance_id
+    for number in range(16):
+        current = session.advance_until_decision_or_terminal().decision_request
+        assert current is not None
+        result_id = f"pathstone:return:{number}"
+        if current.decision_type == "select_movement_unit" and any(
+            option.option_id == unit_id for option in current.options
+        ):
+            status = session.submit_option(
+                request_id=current.request_id, option_id=unit_id, result_id=result_id
+            )
+            action = status.decision_request
+            assert action is not None
+            assert action.decision_type == "select_movement_action"
+            status = session.submit_option(
+                request_id=action.request_id, option_id="ingress", result_id=f"{result_id}:ingress"
+            )
+            proposal = status.decision_request
+            assert proposal is not None, status.to_payload()
+            assert proposal.decision_type == "submit_placement_proposal"
+            proposal_spec = MovementProposalRequest.from_decision_request_payload(proposal.payload)
+            assert proposal_spec.unit_instance_id == unit_id
+            assert BattlefieldPlacementKind.DEEP_STRIKE in proposal_spec.placement_kinds
+            submitted = PlacementProposalPayload(
+                proposal_request_id=proposal.request_id,
+                proposal_kind=proposal_spec.proposal_kind,
+                unit_instance_id=unit_id,
+                placement_kind=BattlefieldPlacementKind.DEEP_STRIKE,
+                attempted_rules_unit_placement=placement,
+            )
+            status = session.submit_parameterized_payload(
+                request_id=proposal.request_id,
+                payload=validate_json_value(submitted.to_payload()),
+                result_id=f"{result_id}:arrive",
+            )
+            assert status.status_kind not in {
+                LifecycleStatusKind.INVALID,
+                LifecycleStatusKind.UNSUPPORTED,
+            }, status.to_payload()
+            return
+        status = submit_pathstone_opening_decision(session, current, result_id)
+        assert status.status_kind not in {
+            LifecycleStatusKind.INVALID,
+            LifecycleStatusKind.UNSUPPORTED,
+        }, status.to_payload()
+    raise AssertionError("The Pathstone formation did not reach its native arrival window.")

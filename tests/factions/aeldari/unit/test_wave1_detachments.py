@@ -7,12 +7,15 @@ from dataclasses import replace
 
 import pytest
 
-from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.aeldari.anvanth_v995 import (
     anvanth_mirror_config,
     component_detachment_definitions,
     october_muster_request,
     pinned_anvanth,
+)
+from tests.factions.aeldari.anvanth_v995_game import (
+    commit_pathstone_deep_strike,
+    submit_pathstone_opening_decision,
 )
 from tests.movement_submission_helpers import (
     straight_line_witness_for_unit,
@@ -52,8 +55,7 @@ from warhammer40k_core.engine.charge_eligibility import (
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_record import DecisionRecord
-from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
-from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
+from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.effects import EffectExpiration, EffectExpirationBoundary
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.corsair_coterie import (  # noqa: E501
@@ -91,13 +93,14 @@ from warhammer40k_core.engine.physical_engagement import (
 from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_inches_for_effects
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.reserve_declarations import SELECT_RESERVE_DECLARATION_DECISION_TYPE
-from warhammer40k_core.engine.reserves import ReserveKind
+from warhammer40k_core.engine.reserves import ReserveKind, ReserveStatus
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
     RuleExecutionStatus,
     execute_rule_ir,
     scoped_rule_ir_from_execution_payload,
 )
+from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.shooting_unit_selected_hooks import ShootingUnitSelectedContext
@@ -865,6 +868,42 @@ def test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model(
     assert state.command_point_total(defender.player_id) == 1
 
 
+@pytest.mark.parametrize("own_turn", [True, False])
+def test_outcast_ambush_offers_only_on_own_shooting_turn(own_turn: bool) -> None:
+    definitions = component_detachment_definitions("corsair-coterie")
+    battle = scene(
+        definitions,
+        (selection(definitions, "000002533", "shrouds"),),
+        (selection(definitions, "000002759", "firer"),),
+        detachment_id_by_faction={"aeldari": "corsair-coterie"},
+        phase=BattlePhase.SHOOTING,
+        active="owner" if own_turn else "opponent",
+    )
+    state = battle.state
+    state.gain_command_points(
+        player_id="owner", amount=1, source_id="ambush:cp", source_kind=CommandPointSourceKind.OTHER
+    )
+    anchor(battle)
+    wanted = "use_stratagem" if own_turn else "select_shooting_unit"
+    pending = request(battle.session.advance_until_decision_or_terminal(), wanted)
+    context = StratagemEligibilityContext.from_state(
+        state=state, player_id="owner", trigger_kind=TimingTriggerKind.DURING_PHASE
+    )
+    records = tuple(
+        record
+        for record in corsair_manifest.runtime_contribution().stratagem_records
+        if record.definition.stratagem_id.endswith(":outcast-ambush")
+    )
+    options = stratagem_use_options(state=state, catalog_records=records, context=context)
+    if own_turn:
+        (option,) = options
+        assert ":target:own:shrouds" in option.option_id
+        assert option.option_id in {row.option_id for row in pending.options}
+    else:
+        assert not options
+    assert state.command_point_total("owner") == 1
+
+
 @pytest.mark.parametrize(
     ("destroyed_unit", "own_turn"), [(True, True), (False, True), (True, False)]
 )
@@ -1307,7 +1346,7 @@ def test_webway_pathstone_applies_at_native_attached_reserve_declaration() -> No
             request.decision_type != SELECT_RESERVE_DECLARATION_DECISION_TYPE
             or request.actor_id in examined
         ):
-            _submit_pathstone_opening_decision(session, request, f"pathstone-setup:{number}")
+            submit_pathstone_opening_decision(session, request, f"pathstone-setup:{number}")
             continue
         player = request.actor_id
         assert player is not None
@@ -1348,7 +1387,7 @@ def test_webway_pathstone_applies_at_native_attached_reserve_declaration() -> No
                     result_id="pathstone-setup:ineligible",
                 )
             assert state.reserve_state_for_unit(unit.unit_instance_id) is None
-            _submit_pathstone_opening_decision(session, request, f"pathstone-setup:{number}")
+            submit_pathstone_opening_decision(session, request, f"pathstone-setup:{number}")
 
         examined.add(player)
         if examined == {"player-a", "player-b"}:
@@ -1369,60 +1408,12 @@ def pathstone_window() -> JsonValue:
         if request.decision_type == SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE:
             assert all("webway-pathstone" in option.option_id for option in request.options)
             return session.to_persistence_payload()
-        status = _submit_pathstone_opening_decision(session, request, f"pathstone:opening:{number}")
+        status = submit_pathstone_opening_decision(session, request, f"pathstone:opening:{number}")
         assert status.status_kind not in {
             LifecycleStatusKind.INVALID,
             LifecycleStatusKind.UNSUPPORTED,
         }
     raise AssertionError("The native turn-end window was not reached within the opening fixture.")
-
-
-def _submit_pathstone_opening_decision(
-    session: LocalGameSession, request: DecisionRequest, result_id: str
-) -> LifecycleStatus:
-    if request.decision_type == "submit_stratagem_target_proposal":
-        return session.submit_parameterized_payload(
-            request_id=request.request_id,
-            payload={"submission_kind": "decline_stratagem_window"},
-            result_id=result_id,
-        )
-    if request.decision_type == "submit_deployment_placement":
-        deployment = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
-        attached = len(deployment.component_unit_instance_ids) > 1
-
-        def pose(index: int, player_id: str, _model_id: str) -> Pose:
-            x = 16 + (index % 3 - 1) * 1.6 if attached else 4
-            y = 55 + index // 3 * 1.6
-            return (
-                Pose.at(x, y)
-                if player_id == "player-a"
-                else Pose.at(44 - x, 60 - y, facing_degrees=180)
-            )
-
-        return session.submit_parameterized_payload(
-            request_id=request.request_id,
-            payload=deployment_placement_payload_for_request(
-                session.lifecycle, request=request, pose_factory=pose
-            ),
-            result_id=result_id,
-        )
-    choice_by_request = {
-        "select_secondary_missions": "fixed:assassination:bring_it_down",
-        "select_reserve_declaration": "complete_reserve_declarations",
-        "select_prebattle_action": "complete_prebattle_actions",
-        "select_movement_action": "remain_stationary",
-        "select_shooting_unit": "complete_shooting_phase",
-        "select_charging_unit": "complete_charge_phase",
-        "use_stratagem": "decline_stratagem_window",
-    }
-    if request.decision_type in {"select_deployment_unit", "select_movement_unit"}:
-        option_id = request.options[0].option_id
-    else:
-        option_id = choice_by_request[request.decision_type]
-    assert option_id in {option.option_id for option in request.options}
-    return session.submit_option(
-        request_id=request.request_id, option_id=option_id, result_id=result_id
-    )
 
 
 @pytest.mark.parametrize("accept", [True, False])
@@ -1468,6 +1459,9 @@ def test_webway_pathstone_accept_decline_and_exact_replay(
     target = rules_unit_view_by_id(state=state, unit_instance_id=target_id)
     assert target.is_attached_rules_unit
     assert state.reserve_state_for_unit(target.unit_instance_id) is None
+    source_placement = RulesUnitPlacement.from_battlefield(
+        view=target, battlefield_state=state.battlefield_state
+    )
     status = session.submit_option(
         request_id=request.request_id, option_id=option.option_id, result_id="pathstone:choice"
     )
@@ -1479,11 +1473,23 @@ def test_webway_pathstone_accept_decline_and_exact_replay(
         state.battlefield_state.is_unit_placed(unit_id) is not accept
         for unit_id in target.component_unit_instance_ids
     )
+    if accept:
+        commit_pathstone_deep_strike(session, source_placement)
+        reserve = state.reserve_state_for_unit(target.unit_instance_id)
+        assert reserve is not None
+        assert reserve.status is ReserveStatus.ARRIVED
+        assert state.battlefield_state is not None
+        assert all(
+            state.battlefield_state.is_unit_placed(i) for i in target.component_unit_instance_ids
+        )
+        (arrival,) = events(session, "reinforcement_unit_arrived")
+        assert arrival["unit_instance_id"] == target.unit_instance_id
+        assert arrival["placement_kind"] == "deep_strike"
     artifact = ReplayArtifact.capture(
         artifact_id="pathstone:accepted" if accept else "pathstone:declined",
         initial_lifecycle_payload=initial,
         final_lifecycle=session.lifecycle,
     )
     replay = ReplayRunner.from_payload(artifact.to_payload()).run()
-    assert replay.reproduced_decision_count == 1
+    assert replay.reproduced_decision_count == session.decision_record_count() - count
     assert replay.reproduced_exactly, replay.to_payload()
