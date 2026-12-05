@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import re
 from collections import Counter
+from pathlib import Path
+from typing import cast
 
 from tests.shared.category_migration.phase17i_blocked_row_classification import (
     Phase17FExecutionStatus,
@@ -13,6 +16,14 @@ from tests.shared.category_migration.phase17i_blocked_row_classification import 
     pytest,
     replace,
     rule_template_by_id,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_coverage_2026_27 import (
+    Phase17ECoverageKind,
+)
+from warhammer40k_core.rules.wahapedia_schema import (
+    NormalizedSourceRow,
+    WahapediaJsonArtifact,
+    WahapediaJsonArtifactPayload,
 )
 
 
@@ -45,6 +56,106 @@ def test_phase17i_source_text_boundaries_are_explicit() -> None:
     assert len(source_text_rows) + len(metadata_only_rows) == len(blocked_by_id)
     for row in report.classification_rows:
         assert row.source_ids == blocked_by_id[row.execution_id].source_ids
+
+    # The retained artifacts are the source of expected identities for both partitions.
+    def name_key(name: str) -> str:
+        return "-".join(re.findall("[a-z0-9]+", name.lower()))
+
+    source_dir = (
+        Path(__file__).resolve().parents[4]
+        / "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json"
+    )
+    bridge_rows = {
+        table: WahapediaJsonArtifact.from_payload(
+            cast(
+                WahapediaJsonArtifactPayload,
+                json.loads((source_dir / f"{table}.json").read_bytes()),
+            )
+        ).rows
+        for table in ("Factions", "Enhancements", "Stratagems", "Detachment_abilities", "Abilities")
+    }
+    faction_aliases = {"emperor-s-children": "emperors-children", "t-au-empire": "tau-empire"}
+    factions: dict[str, str] = {}
+    for faction_row in bridge_rows["Factions"]:
+        fields = faction_row.runtime_fields_payload()
+        slug = fields["link"].rstrip("/").rsplit("/", maxsplit=1)[-1]
+        factions[fields["id"]] = faction_aliases.get(slug, slug)
+    linked_rows = {
+        f"{table}:{row.source_row_id}": row
+        for table in ("Enhancements", "Stratagems")
+        for row in bridge_rows[table]
+    }
+    named_rows: dict[tuple[str, str, str], NormalizedSourceRow] = {}
+    for table, name_field in (("Detachment_abilities", "detachment"), ("Abilities", "name")):
+        # These owner/name links use the first retained row in source-ID order.
+        for bridge_row in sorted(bridge_rows[table], key=lambda item: item.source_row_id):
+            fields = bridge_row.runtime_fields_payload()
+            owner = factions.get(fields.get("faction_id", ""))
+            name = fields.get(name_field)
+            if owner is not None and name:
+                named_rows.setdefault((table, owner, name_key(name)), bridge_row)
+
+    expected_by_id: dict[str, str | None] = {}
+    for execution_id, record in blocked_by_id.items():
+        linked = next(
+            (
+                linked_rows[link]
+                for source_id in record.source_ids
+                if (link := source_id.partition("bridge-source-row:")[2]) in linked_rows
+            ),
+            None,
+        )
+        if linked is None and record.coverage_kind is Phase17ECoverageKind.DETACHMENT_RULE:
+            assert record.detachment_name is not None
+            linked = named_rows.get(
+                ("Detachment_abilities", record.faction_id, name_key(record.detachment_name))
+            )
+        if linked is None and record.coverage_kind is Phase17ECoverageKind.FACTION_ARMY_RULE:
+            linked = named_rows.get(("Abilities", record.faction_id, name_key(record.rule_name)))
+        description_id = None
+        if linked is not None:
+            (field_id,) = (
+                field.source_text_id
+                for field in linked.text_fields
+                if field.column_name == "description"
+            )
+            prefix = "data-package:wahapedia:source-mirror:"
+            assert field_id.startswith(prefix)
+            description_id = "wahapedia:" + field_id.removeprefix(prefix)
+        expected_by_id[execution_id] = description_id
+
+    def assert_description_identity(
+        row: classification_source.Phase17IBlockedRowClassification,
+    ) -> None:
+        assert row.source_text_source_id == expected_by_id[row.execution_id], (
+            f"{row.rule_name} ({row.execution_id}) has the wrong retained bridge description"
+        )
+
+    for row in report.classification_rows:
+        assert_description_identity(row)
+
+    guiding_presence = next(row for row in source_text_rows if row.rule_name == "Guiding Presence")
+    assert expected_by_id[guiding_presence.execution_id] == (
+        "wahapedia:10th-edition-2026-06-14:Enhancements:000009769002:description"
+    )
+    capability = classification_source.Phase17IMissingCapabilityFamily
+    omitted_description = replace(
+        guiding_presence,
+        classification_source_kind=classification_source.Phase17IClassificationSourceKind.PHASE17F_METADATA_ONLY,
+        source_text_source_id=None,
+        existing_template_ids=(),
+        existing_template_families=(),
+        missing_capability_families=(
+            capability.ENHANCEMENT_ASSIGNMENT_EFFECT,
+            capability.GENERIC_IR_EXECUTION_BINDING,
+            capability.SOURCE_TEXT_NOT_AVAILABLE,
+        ),
+        ir_clause_count=0,
+        unsupported_clause_count=0,
+        unsupported_diagnostic_reasons=(),
+    )
+    with pytest.raises(AssertionError, match="Guiding Presence.*retained bridge description"):
+        assert_description_identity(omitted_description)
 
     source_text_by_id = {row.execution_id: row.source_text_source_id for row in source_text_rows}
     assert source_text_by_id["phase17f:phase17e:adepta-sororitas:army-of-faith:rule"] == (
