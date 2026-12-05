@@ -994,6 +994,7 @@
         "_state",
         "_strict_round_trip",
         "_submit",
+        "_submit_lethal_escape",
         "_surge_event",
         "_surge_rolls",
         "_terrain_objective",
@@ -1015,6 +1016,7 @@
         "exercise_berzerkers_wrath_requires_cp_and_a_native_surge_grant",
         "exercise_blood_offering_does_not_offer_without_both_authorities_and_cp",
         "exercise_blood_offering_native_death_accept_decline_restore_and_replay",
+        "exercise_blood_offering_native_desperate_escape_uses_pre_removal_range",
         "exercise_favoured_native_blessings_roll",
         "exercise_fight_casualty_offers_skulls_to_its_destroying_unit",
         "exercise_fight_destruction_of_vehicle_model_never_offers_skulls",
@@ -1053,6 +1055,7 @@
         "test_v995_scorn_the_witch_hazardous_replay",
         "test_v995_skulls_excludes_vehicle_casualty",
         "test_v995_skulls_for_the_skull_throne",
+        "test_v995_wrath_of_khorne_excludes_ineligible_native_fighters",
         "test_v995_wrath_of_khorne_native_fight"
       ],
       "families": [],

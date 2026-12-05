@@ -74,6 +74,7 @@ from warhammer40k_core.engine.fight_unit_selected_hooks import (
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import PlayerArmyList, load_player_army_list
 from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
 from warhammer40k_core.engine.weapon_abilities import weapon_ability_int_value
 from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
@@ -426,7 +427,17 @@ def blood_offering_package() -> CanonicalCatalogPackage:
                 shocked=False,
                 expected_mortals=0,
             ),
-            id="punish-the-craven-ineligible-target",
+            id="punish-the-craven-no-fall-back-trigger",
+        ),
+        pytest.param(
+            partial(
+                roster_fight.exercise_punish_the_craven_native_fall_back,
+                variant="no_character",
+                enemy_name="chaos-rhino",
+                shocked=False,
+                expected_mortals=0,
+            ),
+            id="punish-the-craven-fall-back-without-engaged-character",
         ),
         pytest.param(
             partial(
@@ -515,11 +526,43 @@ def test_v995_berzerkers_wrath(shooting: LocalGameSession, command_points: int |
         )
 
 
-@pytest.mark.parametrize("hazard", [False, True], ids=["allocated-attack", "desperate-escape"])
-def test_v995_blood_offering(blood_offering_package: CanonicalCatalogPackage, hazard: bool) -> None:
-    blood_offering.exercise_blood_offering_native_death_accept_decline_restore_and_replay(
-        blood_offering_package, hazard
-    )
+@pytest.mark.parametrize(
+    "exercise",
+    [
+        pytest.param(
+            partial(
+                blood_offering.exercise_blood_offering_native_death_accept_decline_restore_and_replay,
+                hazard=False,
+            ),
+            id="allocated-attack",
+        ),
+        pytest.param(
+            partial(
+                blood_offering.exercise_blood_offering_native_death_accept_decline_restore_and_replay,
+                hazard=True,
+            ),
+            id="hazardous",
+        ),
+        pytest.param(
+            blood_offering.exercise_blood_offering_native_desperate_escape_uses_pre_removal_range,
+            id="desperate-escape-fall-back",
+        ),
+        pytest.param(
+            partial(
+                blood_offering.exercise_blood_offering_does_not_offer_without_both_authorities_and_cp,
+                cp=1,
+                in_range=False,
+                enabled=True,
+            ),
+            id="out-of-range-despite-previous-control",
+        ),
+    ],
+)
+def test_v995_blood_offering(
+    blood_offering_package: CanonicalCatalogPackage,
+    exercise: Callable[[CanonicalCatalogPackage], None],
+) -> None:
+    exercise(blood_offering_package)
 
 
 @pytest.mark.parametrize(
@@ -685,3 +728,71 @@ def test_v995_wrath_of_khorne_native_fight(
     assert models == {True, False}
     artifact = session.replay_artifact(artifact_id="v995-wrath-of-khorne")
     assert ReplayRunner.from_payload(artifact).run().reproduced_exactly
+
+
+@pytest.mark.parametrize(
+    ("selection_id", "left", "right", "epic"),
+    [
+        pytest.param("angron", ((60.0, 22.0),), ((64.3, 22.0),), True, id="epic-hero"),
+        pytest.param(
+            "exalted-eightbound-2",
+            ((60.0, 22.0), (58.2, 22.0), (58.2, 23.8)),
+            ((61.9, 22.0), (63.7, 22.0), (63.7, 23.8)),
+            False,
+            id="non-character",
+        ),
+    ],
+)
+def test_v995_wrath_of_khorne_excludes_ineligible_native_fighters(
+    development_session: LocalGameSession,
+    selection_id: str,
+    left: tuple[tuple[float, float], ...],
+    right: tuple[tuple[float, float], ...],
+    epic: bool,
+) -> None:
+    unit_by_player = {
+        "player-a": f"berzerkers-a:{selection_id}",
+        "player-b": f"berzerkers-b:{selection_id}",
+    }
+    session = staged_mirror_fight(
+        development_session,
+        fixture_id=f"wrath-of-khorne-ineligible-{selection_id}",
+        positions={unit_by_player["player-a"]: left, unit_by_player["player-b"]: right},
+        command_points={},
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    for unit_id in unit_by_player.values():
+        keywords = rules_unit_view_by_id(state=state, unit_instance_id=unit_id).keywords
+        assert ("CHARACTER" in keywords) is epic
+        assert ("EPIC HERO" in keywords) is epic
+
+    selected_unit: str | None = None
+    for _ in range(30):
+        request = pending_request(session)
+        assert all(
+            not option.option_id.startswith(source.WRATH_OF_KHORNE_RULE_ID)
+            for option in request.options
+        )
+        if request.decision_type == "select_fight_activation":
+            assert selected_unit is None
+            assert request.actor_id is not None
+            selected_unit = unit_by_player[request.actor_id]
+            (activation,) = [
+                option for option in request.options if option.option_id.endswith(selected_unit)
+            ]
+            status = session.submit_option(
+                request_id=request.request_id,
+                result_id=f"{request.request_id}:ineligible-wrath-activation",
+                option_id=activation.option_id,
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID
+        elif request.decision_type == "submit_melee_declaration":
+            assert selected_unit is not None
+            declaration = MeleeDeclarationProposalRequest.from_decision_request(request)
+            assert declaration.unit_instance_id == selected_unit
+            assert declaration.available_weapons
+            return
+        else:
+            submit_fixture_request(session, request)
+    pytest.fail("The selected ineligible fighter must reach its native melee declaration.")

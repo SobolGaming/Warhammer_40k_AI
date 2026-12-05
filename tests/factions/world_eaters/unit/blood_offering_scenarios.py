@@ -20,12 +20,14 @@ from warhammer40k_core.core.terrain_areas import TerrainAreaClassification
 from warhammer40k_core.core.terrain_display import TerrainDisplayGeometry
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import UnitMusterSelection
 from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import load_player_army_list
+from warhammer40k_core.engine.primary_destruction_evidence import RulesUnitObjectiveProximityWitness
 from warhammer40k_core.engine.replay import ReplayRunner, ReplayRunStatus
 from warhammer40k_core.engine.stratagems import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
@@ -120,6 +122,8 @@ def _checkpoint(
     own: tuple[UnitMusterSelection, ...] = (selection(definitions, target_sheet_id, "victim"),)
     if duplicate:
         own += (selection(definitions, target_sheet_id, "second-victim"),)
+    if not in_range:
+        own += (selection(definitions, target_sheet_id, "objective-holder"),)
     battle = scene(
         definitions,
         own,
@@ -147,6 +151,8 @@ def _checkpoint(
     x = marker.x_inches + (7 if terrain or not in_range else 0)
     y = marker.y_inches
     locate(battle, "own:victim", (Pose.at(x, y - 3 if duplicate else y),))
+    if not in_range:
+        locate(battle, "own:objective-holder", (Pose.at(marker.x_inches, y),))
     if duplicate:
         locate(battle, "own:second-victim", (Pose.at(x, y + 3),))
     if terrain:
@@ -333,7 +339,7 @@ def exercise_blood_offering_native_death_accept_decline_restore_and_replay(
 def exercise_blood_offering_does_not_offer_without_both_authorities_and_cp(
     native_package: CanonicalCatalogPackage, cp: int, in_range: bool, enabled: bool
 ) -> None:
-    session, _ = _checkpoint(
+    session, marker_id = _checkpoint(
         native_package, hazard=False, available_cp=cp, in_range=in_range, enabled=enabled
     )
     assert _advance_to_death(session, hazard=False) is None
@@ -348,3 +354,131 @@ def exercise_blood_offering_does_not_offer_without_both_authorities_and_cp(
         for use in state.stratagem_use_records
     )
     assert not state.sticky_objective_control_states
+    if not in_range:
+        records = session.lifecycle.decision_controller.event_log.records
+        (removal,) = (
+            event
+            for event in records
+            if event.event_type == "model_destroyed"
+            and isinstance(event.payload, dict)
+            and event.payload.get("rules_unit_instance_id") == "own:victim"
+        )
+        assert isinstance(removal.payload, dict)
+        witness = RulesUnitObjectiveProximityWitness.from_payload(
+            removal.payload["destroyed_rules_unit_objective_proximity_witness"]
+        )
+        assert marker_id not in witness.objective_marker_ids
+        (previous_movement,) = (
+            record
+            for record in state.objective_control_records
+            if record.timing is ObjectiveControlTiming.PHASE_END
+            and record.phase == "movement"
+            and record.active_player_id == "opponent"
+            and record.battle_round == 1
+        )
+        previous_control = previous_movement.result_by_objective_id(marker_id)
+        assert previous_control.controlled_by_player_id == "owner"
+        assert state.command_point_total("owner") == cp
+
+
+def _submit_lethal_escape(session: LocalGameSession) -> GameState:
+    from tests.support.section09_fixtures import propose
+
+    for _ in range(8):
+        request = session.advance_until_decision_or_terminal().decision_request
+        assert request is not None
+        if request.decision_type == "select_movement_action":
+            break
+        _answer_unrelated_choice(session, request)
+    else:
+        raise AssertionError("Voluntary Desperate Escape was not offered.")
+    status = session.submit_option(
+        request_id=request.request_id,
+        result_id=f"{request.request_id}:fallback",
+        option_id="fall_back:desperate_escape",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    movement = status.decision_request
+    assert movement is not None
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.mission_setup is not None
+    marker = state.mission_setup.objective_markers[0]
+    unit = next(
+        unit
+        for army in state.army_definitions
+        for unit in army.units
+        if unit.unit_instance_id == "own:victim"
+    )
+    result = propose(session, movement, unit, (Pose.at(marker.x_inches - 6, marker.y_inches),))
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result
+    return state
+
+
+def exercise_blood_offering_native_desperate_escape_uses_pre_removal_range(
+    native_package: CanonicalCatalogPackage,
+) -> None:
+    session, marker_id = _checkpoint(
+        native_package,
+        hazard=False,
+        escape=True,
+        available_cp=1,
+        in_range=True,
+        enabled=True,
+    )
+    state = _submit_lethal_escape(session)
+    request = session.advance_until_decision_or_terminal().decision_request
+    assert request is not None
+    assert request.decision_type == "use_stratagem"
+    (option,) = [row for row in request.options if row.label.startswith("Blood Offering")]
+    (death,) = state.primary_unit_destruction_states
+    assert death.destroying_player_id == death.destroyed_player_id == "owner"
+    assert death.phase == "movement"
+    assert any(
+        event.event_type == "desperate_escape_roll_resolved"
+        for event in session.lifecycle.decision_controller.event_log.records
+    )
+    assert state.objective_control_records[-1].phase == "command"
+    result = session.submit_option(
+        request_id=request.request_id,
+        result_id=f"{request.request_id}:accept",
+        option_id=option.option_id,
+    )
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result
+    (use,) = [
+        row
+        for row in state.stratagem_use_records
+        if row.stratagem_id == source.BLOOD_OFFERING_STRATAGEM_ID
+    ]
+    assert use.command_point_cost == 1
+    (spend,) = [
+        entry
+        for entry in state.command_point_ledger_for_player("owner").transactions
+        if entry.transaction_id == use.command_point_transaction_id
+    ]
+    assert spend.amount == -1
+    (registration,) = [
+        event
+        for event in session.lifecycle.decision_controller.event_log.records
+        if event.event_type == "generic_stratagem_sticky_objective_control_registered"
+    ]
+    assert isinstance(registration.payload, dict)
+    sticky = registration.payload["sticky_objective_control_state"]
+    assert isinstance(sticky, dict)
+    assert sticky["objective_id"] == marker_id
+    # The enemy's higher OC takes it at Movement phase end after the legal use.
+    assert not state.sticky_objective_control_states
+    movement_end = next(
+        row
+        for row in state.objective_control_records
+        if row.timing is ObjectiveControlTiming.PHASE_END and row.phase == "movement"
+    )
+    assert movement_end.result_by_objective_id(marker_id).controlled_by_player_id == "opponent"
+    checkpoint = session.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(checkpoint).to_persistence_payload() == checkpoint
+    )
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="blood-offering-escape")
+    ).run()
+    assert replay.status is ReplayRunStatus.REPRODUCED, replay

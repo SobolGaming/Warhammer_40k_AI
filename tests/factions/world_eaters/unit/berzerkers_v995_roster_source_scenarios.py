@@ -358,12 +358,17 @@ def exercise_punish_the_craven_native_fall_back(
     assert request.decision_type != STRATAGEM_DECISION_TYPE
     assert request.actor_id == "player-b"
     movement = MovementProposalRequest.from_decision_request_payload(request.payload)
+    assert movement.movement_phase_action == "fall_back"
+    assert movement.unit_instance_id == enemy_id
     context = movement.context
     assert context is not None
     assert state.command_point_total("player-a") == cp_before - (variant == "paid")
     if variant != "paid":
         assert context["fall_back_mode"] == "ordered_retreat"
         assert "forced_desperate_escape_sources" not in context
+        if variant == "no_character":
+            assert cp_before == 1
+            assert not state.stratagem_use_records
         if variant == "decline":
             saved = session.to_persistence_payload()
             restored = LocalGameSession.from_persistence_payload(saved)

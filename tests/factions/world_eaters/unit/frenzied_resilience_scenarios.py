@@ -139,14 +139,13 @@ def exercise_stock_frenzied_resilience_protects_both_fight_activations(
     else:
         raise AssertionError("Both enemy Fight activations must finish")
 
-    spends = [
-        event.payload["applied_amount"]
-        for event in records
-        if event.event_type == "command_points_spent"
-        and isinstance(event.payload, dict)
-        and event.payload["player_id"] == DEFENDER
-    ]
-    assert spends == ([2] if accept else [])
+    spends = [event.payload for event in records if event.event_type == "command_points_spent"]
+    if accept:
+        (spend,) = spends
+        assert isinstance(spend, dict)
+        assert (spend["player_id"], spend["applied_amount"]) == (DEFENDER, 2)
+    else:
+        assert not spends
     artifact = session.replay_artifact(artifact_id="v995-frenzied-resilience")
     assert ReplayRunner.from_payload(artifact).run().reproduced_exactly
 
