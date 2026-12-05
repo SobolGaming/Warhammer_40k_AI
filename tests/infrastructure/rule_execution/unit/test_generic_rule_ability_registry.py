@@ -129,6 +129,7 @@ from tests.shared.category_migration.generic_rule_ability_registry import (
     warptide_ir,
     with_unit_keywords,
 )
+from warhammer40k_core.engine.generic_rule_ability_registry import GenericRuleBattleFormationAbility
 
 
 def test_generic_rule_ability_registry_rejects_duplicate_descriptors() -> None:
@@ -324,16 +325,24 @@ def test_generic_lifecycle_shared_handlers_reject_wrong_context_types() -> None:
     with pytest.raises(GameLifecycleError, match="requires context"):
         fight_grant(cast(FightUnitSelectedContext, object()))
 
+    battle_formation = GenericRuleBattleFormationAbility(
+        ability_id="test-battle-formation",
+        coverage_descriptor_id="test-battle-formation-coverage",
+        source_rule_id="test-battle-formation-source",
+        hook_id_builder=lambda _source: "test-battle-formation-hook",
+        request_builder=lambda _context, _source: pytest.fail("invalid request reached builder"),
+        result_builder=lambda _context, _source: pytest.fail("invalid result reached builder"),
+    )
     battle_request = (
         generic_rule_lifecycle_hook_handlers.battle_formation_request_handler_for_descriptor(
             source,
-            registry.battle_formation_abilities[0],
+            battle_formation,
         )
     )
     battle_result = (
         generic_rule_lifecycle_hook_handlers.battle_formation_result_handler_for_descriptor(
             source,
-            registry.battle_formation_abilities[0],
+            battle_formation,
         )
     )
     with pytest.raises(GameLifecycleError, match="requires context"):

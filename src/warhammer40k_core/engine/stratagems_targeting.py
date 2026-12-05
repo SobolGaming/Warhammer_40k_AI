@@ -8,7 +8,10 @@ from warhammer40k_core.engine.unit_keyword_queries import (
 )
 
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
-from warhammer40k_core.engine.unit_objective_control import current_unit_objective_control
+from warhammer40k_core.engine.unit_objective_control import (
+    current_unit_objective_control,
+    unit_within_controlled_objective_range,
+)
 
 from warhammer40k_core.engine.rapid_ingress_eligibility import (
     rapid_ingress_window_error,
@@ -330,6 +333,10 @@ def _target_binding_error(
         target_spec.target_policy_id
         == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
     ):
+        unit_id = _require_target_unit_id(target_binding)
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+        if unit.unit_instance_id != unit_id:
+            return "target_not_canonical_rules_unit"
         if context is not None:
             selected_context_error = _selected_target_context_error(
                 state=state,
@@ -344,12 +351,10 @@ def _target_binding_error(
             keyword="INFANTRY",
         ):
             return "unit_not_infantry"
-        if not _target_unit_within_controlled_objective_range(
+        if not unit_within_controlled_objective_range(
             state=state,
-            player_id=player_id,
-            context=context,
-            target_binding=target_binding,
-            ruleset_descriptor=ruleset_descriptor,
+            unit_instance_id=_require_target_unit_id(target_binding),
+            controlling_player_id=player_id,
         ):
             return "unit_not_within_controlled_objective"
         return None

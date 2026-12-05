@@ -26,7 +26,11 @@ from tools.generate_ability_support_matrix import (
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.detachment import DetachmentDefinition
 from warhammer40k_core.core.faction import FactionDefinition
-from warhammer40k_core.engine.army_mustering import ArmyMusterRequest, muster_army
+from warhammer40k_core.engine.army_mustering import (
+    ArmyMusterRequest,
+    EnhancementAssignment,
+    muster_army,
+)
 from warhammer40k_core.engine.battle_round_flow import BattleRoundFlow
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldRuntimeState,
@@ -186,6 +190,7 @@ def scene(
     rng_seed_label: str | None = None,
     attachments: tuple[AttachmentDeclaration, ...] = (),
     enemy_attachments: tuple[AttachmentDeclaration, ...] = (),
+    own_enhancement_assignments: tuple[EnhancementAssignment, ...] = (),
     setup: bool = False,
     terrain_features: tuple[TerrainFeatureDefinition, ...] = (),
     detachment_id_by_faction: Mapping[str, str] | None = None,
@@ -207,6 +212,7 @@ def scene(
             if detachment_id_by_faction is not None and faction in detachment_id_by_faction
             else next(did for fid, did in FACTIONS.values() if fid == faction)
         )
+        enhancements = own_enhancement_assignments if player == "owner" else ()
         requests.append(
             ArmyMusterRequest(
                 army_id=army_id,
@@ -214,7 +220,10 @@ def scene(
                 catalog_id=catalog.catalog_id,
                 source_package_id=catalog.source_package_id,
                 ruleset_id=catalog.ruleset_id,
-                detachment_selection=DetachmentSelection(faction, (detachment,)),
+                detachment_selection=DetachmentSelection(
+                    faction, (detachment,), tuple(row.enhancement_id for row in enhancements)
+                ),
+                enhancement_assignments=enhancements,
                 force_disposition_id="take-and-hold" if player == "owner" else "purge-the-foe",
                 unit_selections=selections,
                 attachment_declarations=attachments if player == "owner" else enemy_attachments,

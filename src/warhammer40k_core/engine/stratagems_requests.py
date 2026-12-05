@@ -612,6 +612,15 @@ def _effect_selections_for_binding(
             return (None,)
         engaged_enemy_ids = _engaged_enemy_unit_ids_or_empty(context)
         if not engaged_enemy_ids:
+            from warhammer40k_core.engine.movement_phase_engagement_history import (
+                ALLOW_EMPTY_PHASE_START_ENGAGEMENT,
+                has_known_empty_movement_phase_start_engagement,
+            )
+
+            if payload.get(
+                ALLOW_EMPTY_PHASE_START_ENGAGEMENT
+            ) is True and has_known_empty_movement_phase_start_engagement(context.trigger_payload):
+                return (None,)
             return ()
         return tuple(engaged_enemy_unit_effect_selection(unit_id) for unit_id in engaged_enemy_ids)
     if selection_kind == VISIBLE_ENEMY_UNIT_EFFECT_SELECTION_KIND:

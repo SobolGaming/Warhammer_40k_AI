@@ -1,946 +1,1272 @@
 {
-  "base": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
+  "base": "a57854c4c7c89f8ec7d9ec42cd1521437288f12d",
   "changes": {
     "FACTION_INTEGRATION.md": {
-      "after_sha256": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc",
-      "before_sha256": "f22e942016d06b617f8ef952e8bed96609d72ca013e722e7674f1bc5598570e2",
+      "after_sha256": "21c0c55823edbe0aaabd6ed39ba810a79dc905730f1291378ba18d07f8fdcf94",
+      "before_sha256": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc",
       "owners": {
         "@document": {
-          "after": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc",
-          "before": "f22e942016d06b617f8ef952e8bed96609d72ca013e722e7674f1bc5598570e2"
+          "after": "21c0c55823edbe0aaabd6ed39ba810a79dc905730f1291378ba18d07f8fdcf94",
+          "before": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc"
         }
       }
     },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36",
-      "before_sha256": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3",
+      "after_sha256": "2f07496e0b034ae42d0ded8f70216c626672dd6bd05fefc3e059677a5c870c42",
+      "before_sha256": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36",
       "owners": {
         "@document": {
-          "after": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36",
-          "before": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3"
+          "after": "2f07496e0b034ae42d0ded8f70216c626672dd6bd05fefc3e059677a5c870c42",
+          "before": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36"
         }
       }
     },
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
-      "after_sha256": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9",
-      "before_sha256": "19fc9e9678a41f8f45e6a79d2f18504130bb2930c6c8f385ecadd6ac767423ba",
+      "after_sha256": "3c7d238e03bf93cd27cdd4c8ed10a7a8cdbac260e6af1018d05e94b9046285ed",
+      "before_sha256": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9",
       "owners": {
         "@document": {
-          "after": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9",
-          "before": "19fc9e9678a41f8f45e6a79d2f18504130bb2930c6c8f385ecadd6ac767423ba"
+          "after": "3c7d238e03bf93cd27cdd4c8ed10a7a8cdbac260e6af1018d05e94b9046285ed",
+          "before": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9"
+        }
+      }
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "after_sha256": "2dfdad4af2ea2fd4c9ffe38414b4367bd5a53c1727f2ba0aa795278201edc637",
+      "before_sha256": "5f6d15bea355fb21648ac24434f8bc7d82149911e506ab2c6d5c35f05a5eea1b",
+      "owners": {
+        "@document": {
+          "after": "2dfdad4af2ea2fd4c9ffe38414b4367bd5a53c1727f2ba0aa795278201edc637",
+          "before": "5f6d15bea355fb21648ac24434f8bc7d82149911e506ab2c6d5c35f05a5eea1b"
         }
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77",
-      "before_sha256": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c",
+      "after_sha256": "9ce03ebe93116af1f83b6d086b35c2ed13a284725f1e0a085ace373367292a18",
+      "before_sha256": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77",
       "owners": {
         "@document": {
-          "after": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77",
-          "before": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c"
+          "after": "9ce03ebe93116af1f83b6d086b35c2ed13a284725f1e0a085ace373367292a18",
+          "before": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77"
         }
       }
     },
-    "docs/factions/audit/chaos-daemons.md": {
-      "after_sha256": "625782fc56c60a7909aa74435c6ee5422b2a85471b08188b12569acc83b88be5",
-      "before_sha256": "de8489509a3c4344e0ab5498d3c1c5bb32f548027590360d426c57c665a29181",
+    "docs/factions/aeldari.md": {
+      "after_sha256": "a093728e053f6f7d7f30e82f982dd8767e833bd99e940c756985c9ba2f47898c",
+      "before_sha256": "7f465081c264c6818698fc7732ab802805f1bdb3bed828d060f443637f0bb053",
       "owners": {
         "@document": {
-          "after": "625782fc56c60a7909aa74435c6ee5422b2a85471b08188b12569acc83b88be5",
-          "before": "de8489509a3c4344e0ab5498d3c1c5bb32f548027590360d426c57c665a29181"
+          "after": "a093728e053f6f7d7f30e82f982dd8767e833bd99e940c756985c9ba2f47898c",
+          "before": "7f465081c264c6818698fc7732ab802805f1bdb3bed828d060f443637f0bb053"
         }
       }
     },
-    "docs/performance/current/daemons-v995-command-fight.json": {
-      "after_sha256": "7f1cc381bd222ef43b84bce78663c5c5f9287cb8b0c161ca0b7ba925e5362d50",
+    "docs/factions/guides/aeldari.md": {
+      "after_sha256": "6950d432b3a980f49a3dec99beded95bd234041c3a6b001e32e37f062ef7d27d",
+      "before_sha256": "24b662feb382eee58826cc5996690320b57218895f00a1f4ed4be97989e424ad",
+      "owners": {
+        "@document": {
+          "after": "6950d432b3a980f49a3dec99beded95bd234041c3a6b001e32e37f062ef7d27d",
+          "before": "24b662feb382eee58826cc5996690320b57218895f00a1f4ed4be97989e424ad"
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-dice-sustained.json": {
+      "after_sha256": "5b0057b41021420ea89b1cfe897c9f0cb36555fd5fd857eb65e0906d2321ed56",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7f1cc381bd222ef43b84bce78663c5c5f9287cb8b0c161ca0b7ba925e5362d50",
+          "after": "5b0057b41021420ea89b1cfe897c9f0cb36555fd5fd857eb65e0906d2321ed56",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-v995-command-objective-control.json": {
-      "after_sha256": "0c4fdffd9f34c372ecf1c1c30d84834e9ab036d67e22ad2318576bb485ec206b",
+    "docs/performance/current/aeldari-wave1-dice.json": {
+      "after_sha256": "32661bb6e4b52a276c00dd1af7e43d32c95c56abd45dcd8d7a29b47dd634554a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0c4fdffd9f34c372ecf1c1c30d84834e9ab036d67e22ad2318576bb485ec206b",
+          "after": "32661bb6e4b52a276c00dd1af7e43d32c95c56abd45dcd8d7a29b47dd634554a",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-v995-deep-strike-reconstruction.json": {
-      "after_sha256": "83b08c8613554fb52ec0fd2597baace42b035e222ce7e008d9cfc09faecc8418",
+    "docs/performance/current/aeldari-wave1-movement.json": {
+      "after_sha256": "75cbdb7b5f2508913ea4d48fc37574d4d82e18750b5bc23b132a45e48eade098",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "83b08c8613554fb52ec0fd2597baace42b035e222ce7e008d9cfc09faecc8418",
+          "after": "75cbdb7b5f2508913ea4d48fc37574d4d82e18750b5bc23b132a45e48eade098",
           "before": null
         }
       }
     },
-    "docs/performance/current/daemons-v995-deep-strike-visibility.json": {
-      "after_sha256": "319fa9c66ea8dd665b292f7d97199866cc3258f6a6e7678c3d70907835695a55",
+    "docs/performance/current/aeldari-wave1-objective-control.json": {
+      "after_sha256": "550a6c61de41cb4f3a1dc8921e214a4339cd6c4db4b92cc93d52c9d0bfe7c9af",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "319fa9c66ea8dd665b292f7d97199866cc3258f6a6e7678c3d70907835695a55",
+          "after": "550a6c61de41cb4f3a1dc8921e214a4339cd6c4db4b92cc93d52c9d0bfe7c9af",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-reconstruction.json": {
+      "after_sha256": "5f75acd1c8445fd8c1430234a6a74c45e6f15cc5bb99f94190b35434782cd5cb",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5f75acd1c8445fd8c1430234a6a74c45e6f15cc5bb99f94190b35434782cd5cb",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-visibility.json": {
+      "after_sha256": "cd3424ecf00228e46f6df1daa80210455048fce6c6e09558dd9d32a43fa4ee12",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "cd3424ecf00228e46f6df1daa80210455048fce6c6e09558dd9d32a43fa4ee12",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea",
-      "before_sha256": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
+      "after_sha256": "f4d05e3ef6dcd63cb19c673908003008ab370cc48ae3c1bf8ece3022a59b7e56",
+      "before_sha256": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea",
       "owners": {
         "@document": {
-          "after": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea",
-          "before": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670"
+          "after": "f4d05e3ef6dcd63cb19c673908003008ab370cc48ae3c1bf8ece3022a59b7e56",
+          "before": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "60ff4db2ebe9a3880a26a97d43e7281a5e471368efa39a5177a2599c6d909f1c",
-      "before_sha256": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
+      "after_sha256": "1f067ad2094bb4d88c4cd44e8987a26d1e1ade55ce4afd4f8e3ab2d254d0090d",
+      "before_sha256": "60ff4db2ebe9a3880a26a97d43e7281a5e471368efa39a5177a2599c6d909f1c",
       "owners": {
         "@document": {
-          "after": "60ff4db2ebe9a3880a26a97d43e7281a5e471368efa39a5177a2599c6d909f1c",
-          "before": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240"
+          "after": "1f067ad2094bb4d88c4cd44e8987a26d1e1ade55ce4afd4f8e3ab2d254d0090d",
+          "before": "60ff4db2ebe9a3880a26a97d43e7281a5e471368efa39a5177a2599c6d909f1c"
         }
       }
     },
-    "src/warhammer40k_core/engine/command_phase_start_history.py": {
-      "after_sha256": "4680392454bbf4842aba727f8c9d62d09666100b20b1a117cd25206c69c9b24a",
-      "before_sha256": "a873596c381c64bfec5c63eb682d81eed3fa073756fda4c36bb27d69d9655a46",
-      "owners": {
-        "validate_occurrence": {
-          "after": "8990afc301b3555ec8f421ed948a5b128dc1ed0c2ba663d2de3a81179c0ad015",
-          "before": "06418116616df122f96039c752b07d37de03e3fdff0eddb55513ee4c5fb94ce4"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
-      "after_sha256": "9cd898ac0bb06a30392ffedf1bbf64f47f506e00acd55c5de97a50cfa0e5eb8c",
-      "before_sha256": "8597a633cf08bdd10beb86396d5160b3b107b8fcb6f7309871d748932174175e",
-      "owners": {
-        "RuntimeContentBundle.from_contributions": {
-          "after": "2d9da0e76f39ece48b678754b0f5401e4b8063e2129efad3d9a2b0b5877a13b8",
-          "before": "5d7dc057b775fd82f1357e595f201e3e84cabc27ab0462b14f08571480b9f2f6"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py": {
-      "after_sha256": "43a0bb32a0575ebda77d8f39608dcd5c7ac159def3676f16811267575d3b92b5",
-      "before_sha256": "ad84d06870ec6d6889d72bbb967652fabef9172772582f6fc97cdd766ffcf930",
+    "src/warhammer40k_core/core/detachment.py": {
+      "after_sha256": "ec7d10b9b6c630f53d6cdb0bc13d0c00a6e980754bb3209f22b830d8b612e611",
+      "before_sha256": "883f4c2fea67c37c8196bb24a86e8469b88673e1e9b1b64e2100ceea4d71306f",
       "owners": {
         "@module": {
-          "after": "e9fee6179572d49569771e08e89a3740c6fe00dc280e8663eac5915d83759078",
-          "before": "66de11441fa1446590a129627163afc9d221b891b459da448b6790686d076692"
+          "after": "2be1b80796ec5edda96935f71a4a6a96dfc9c4c629f2f0842cdf37c9612e08ce",
+          "before": "f0c0cfbbd36de4749d2c19480241daffdaa7564f2b81714f956cf01083763663"
         },
-        "_from_beyond_the_veil_record": {
-          "after": "74fcf402ffa108acd8e1c5ae463d9de3df24782f46d7fccb325fd45f96a97bb6",
-          "before": "10faa50feb9126150e4f867f1d06603b0cf5007c6493c62ed087ed424cc946b6"
+        "EnhancementDefinition": {
+          "after": "bd03ca48f38cca3002a3a98f0ad07109b120510c5b8434f58e1a75027fe28306",
+          "before": "045aeaa943f7867d20fefb1976e88fd6e5e94383ac3ccc5c798a57b6d178532b"
         },
-        "_inescapable_manifestations_record": {
-          "after": "51ad10739043a7a499c332c2ae18decd372cb3e79b51354db102084ff5ad59a8",
-          "before": "88fb497be3a5394b457760a8eea012d3f769e7606727d8c13eba4d9b908c992f"
+        "EnhancementDefinition.__post_init__": {
+          "after": "3e245d65fbd762421b31678ee9365d5a5c8c77ab1f7d07b7a4a9c3b8ec4cb45b",
+          "before": "5d1d2656664431acfb987d12067bd40b35666a689b929189e2024c9582b7fafc"
+        },
+        "EnhancementDefinition.from_payload": {
+          "after": "b7e47ea0d03b822fde684005aae802e80f783a4ed0fab9991b37148ac0bd103a",
+          "before": "28b422b924fa0df03383bb3685979e685b1748414238ea52c5f6adb753d24560"
+        },
+        "EnhancementDefinition.to_payload": {
+          "after": "cfadd761c403e6739e32dc385403c147d697a59e20735035ac76ae63e46451ca",
+          "before": "41d477043faff4b0b96adbea4fe2fdda37b9a93654f15741a6526240a0f1bd59"
+        },
+        "EnhancementDefinitionPayload": {
+          "after": "d53bd1eabf5d0abd96daa4fec698e2a2bac1f92d0f23c969b8e58d59aa602fee",
+          "before": "9ec1269500ff4a4d5e8a0386c9ae0339c09194db22c1c16fd842491993be1f89"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/rule.py": {
-      "after_sha256": "057a192ce88e03c8bf54f476566f4e3d58716577c6cbe21c8d785c2d1331789b",
-      "before_sha256": "ebce56d768ebf507b91f83bca735bcba73c8ef647ee28f368c39a72c3592bb01",
+    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
+      "after_sha256": "193b01adc0fc26b007379e1213730e039f4861aa884b64167b1fe51327622769",
+      "before_sha256": "84bdaa87e204a7fe32d4dd1148eedee3baaacc8cfae145cf1890bfeb211aa95a",
       "owners": {
-        "denizens_of_the_warp_distance_grants": {
-          "after": "046764958bdb6c8a25f4de8c3047e93f493f514ab6992d117bcd7be008d1fafd",
-          "before": "64b7ed69204c2287d56a97dd77e06f9b3c1a6c203e63fd2a4829c4abc3d24f27"
+        "has_post_shoot_hit_target_effect_runtime_records": {
+          "after": "a787873510e4cc86898520dc5de1f1c161d3d591ac35752d1e255c07b8adf95f",
+          "before": "68d978bda84c02a50f696c7d7dc87edbda09c7e2dc6e4b1f44317ecf2417aa90"
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/stratagems.py": {
-      "after_sha256": "df697e3346c7feee799462ba0ca40079b56a812e866048d557156be22a52b2af",
-      "before_sha256": "fe54324b141a17d4dab10d92b56cbe89dc79542690f6a8b42f98e817f57d0761",
+    "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py": {
+      "after_sha256": "614cd4a99dd10e491f0bf0d405e649f2056552ae48402e8aa7cf46d110f9274c",
+      "before_sha256": "551b48ee2e8e649f3cdf260a3333a729746816f43c079ac9a6c3f06be563ec50",
       "owners": {
-        "_denizens_of_the_warp_record": {
-          "after": "5634a9c9355fea6dc173336dcbc186fb51bb89faac15e9764c922c50b5a7dc34",
-          "before": "5711f8657a9aa22c057af63e63f174f741e75f1082a144757d9bada712eec1db"
+        "CatalogTrackedTargetRuntime.battle_round_start_candidates": {
+          "after": "5c37b2a84e326ec8bbe3b1bd5a47d55b0a1a4784eef0bb044b2dbc690403118a",
+          "before": "f013addd0788500618ef44ddbfee1fc4a5fb17506e915ba416c4fef708a9d15f"
         },
-        "_draught_of_terror_fight_record": {
-          "after": "d88e1397f05095e7e21dc46111233fc46153b2693818382ba585bff00d73376c",
-          "before": "7131d77443f7532a907318c83ff3ee3e70fa7457f8491d1487af0095c9f24335"
+        "CatalogTrackedTargetRuntime.start_battle_bindings": {
+          "after": "b32b05df77bd07f590cdd2c77ec195117812ab43a1064d3f7536aebc58ffa0b5",
+          "before": "f30a3b3f2e7b9787c676aaecda77af4cbbcdc889065bba1432312c72b8857c17"
         },
-        "_draught_of_terror_shooting_record": {
-          "after": "8d0036cdb170db781d42756cc3f4726cb85de380a80602f984e4be56a4b98507",
-          "before": "31ff28060c7e31817b40707dfee33fc54b63c3dbb19ab1e1d8db9ea1009b3259"
+        "CatalogTrackedTargetRuntime.start_battle_candidates": {
+          "after": "53b73e48787744356f523a36230741a91b74a4425480e61ee887215281a3effb",
+          "before": null
         },
-        "_warp_surge_record": {
-          "after": "00778b746331c674a2f03f0acbae629486a601002b95045d42128956e1870ff1",
-          "before": "922d005a893b2c88cfe2c0e18318487f21c996bfca6762b17af00d3384916582"
+        "_build_request_from_effect": {
+          "after": "4604151c5bb528eb647866c78b37b5ba73d7944b963d2ba2e6e41a8e7ed26636",
+          "before": "e5c4c4045cde8c5c98b0d33ce366323c0c828da69f213f3d7c13bdf28331e3c2"
+        },
+        "_tracked_target_candidates": {
+          "after": "ec7c9573d7072654a8ee370d2101d6bd30dfb75777beec754237e193e4fccdc3",
+          "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py": {
-      "after_sha256": "a0c14d1efb816ddded123d816b28318006ee3b5bc09597d56a7171ebdb802877",
-      "before_sha256": "f5cebf221db59eea20e41a38d20f3ca88c400b7ba970e6f2528188c7e2a71b08",
-      "owners": {
-        "_shadow_legion_effect_metadata": {
-          "after": "59dc46d45dbb7f508da4a2f28e6579dfa001ebddaaf4a06fad8940304847d315",
-          "before": "5cd24c88b0059fe8d1aa19ece25afa36aa9c85155ae9eeb8785345aada2696a5"
-        },
-        "_shadow_legion_timing": {
-          "after": "2eaebe8d944f3848b177fde3cba92c14b3983ac11eed8e3ff73cec1bc6c8a64d",
-          "before": "0d6810600c05c4f7be050531c69796154b6742add04052accde9e9ee8faca8e1"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/generic_rule_ability_effects.py": {
-      "after_sha256": "70aebeb96e9144f7bed96831333cd853d6b968a2cc74bf60dce32ed04fad4eff",
-      "before_sha256": "85dcbaa511dbf6a3f0c65ce98b3427eaafffabafe2c7f979e6df77fcad4affaf",
+    "src/warhammer40k_core/engine/core_ability_state.py": {
+      "after_sha256": "6a4267f6bf6f6c04c7c42554c172c42b3a91852b9338e0dee6c5c18021219db2",
+      "before_sha256": "ad55d79095951546781c737a7b6f04e29a75c612b5e34a0bf3bd549df7412add",
       "owners": {
         "@module": {
-          "after": "f2c30388eb619846fa0c9a902f70f8261ffa43c98f3e78da3fe846eb787dbef4",
-          "before": "52dbc9c6fdd39ac183fc14714f0257ef1939aa438382b235be1dbf21d5d38547"
+          "after": "6373f87a1d28d8f5b0eccca9caefc2052c02aa801911df9395ac87ad3ef4b092",
+          "before": "ae59acc519d9a336a26e596242074660d4aa7b9f687832a4081ec0cf532115b6"
         },
-        "_generic_rule_effect_grants_ability": {
-          "after": "8753e8801329178fa3802d6c923334ef23d732e573e7078c026d50c41cf5ce9d",
-          "before": "b88b33f444fa7bdebb71f25e35483b4c0098b12f4125c4fce3aadd0ef3d9c13e"
-        },
-        "_generic_rule_effect_payload_or_none": {
-          "after": "3576b02f440f331ddef5cfa82cb0c0e812655831857efb9f499043fd82ec5d12",
-          "before": "11042c7016f1b17c687530e69b95106259b68a8143f89e21a5fa3c863965fbb4"
-        },
-        "_matches_native_stratagem_effect": {
-          "after": "7dd72b989ab054229c2dc50f947d70c4076002c6030c07add7dea5c7b85869ba",
-          "before": null
-        },
-        "generic_rule_ability_effects_for_unit": {
-          "after": "1d35b4ca5da8512bec7676ea0437c9dfe9dc231f7819ece033be0c27cbf2cee8",
-          "before": "27730c8f7443eecd9653e03c2fa1e34807c23e2b644cb38f28e45f9d7f92e044"
+        "core_keyword_sources_after_grant": {
+          "after": "8eae58e949e19798cbd3760641c31b98a61cfbbf0450deec756bc81a183cd2dc",
+          "before": "74d4636cf69eb6daa075ff7a7c90ccec382762ee32e1d0c6fa02ffa33a6507e1"
         }
       }
     },
-    "src/warhammer40k_core/engine/lifecycle_state_queries.py": {
-      "after_sha256": "e000a276813e2e44121d3b399f6a27cc4861afeb41a021aeeda161a02b1f3bb2",
-      "before_sha256": "497b4b95730ec6a93ddf7f300c1794cc2708e0f64a6aae4dd9cba6883d3735ac",
+    "src/warhammer40k_core/engine/enhancement_effects.py": {
+      "after_sha256": "7793098da3005bc3f9fb49ffe29493acc629a14d8b0f40b88a25cec4392089f3",
+      "before_sha256": "dbdeefaa1789d51688d1b1597b1fd4991cfdbbfb3d05a366fe47aa09b1e2595a",
       "owners": {
         "@module": {
-          "after": "218be154058786a57249b21ee91534e7f4bea5286485695bf4fd0d2a56e7119b",
-          "before": "db55fb1828b9d3281ebb2419348cc7cda054df934bb724a3b65ffb2c3238cc74"
+          "after": "33ec736acd0d69641b9326b1cb0e47c1481ec0832efb6ed06be980ccc35b8168",
+          "before": "b86a94179996f19a68324886775e7315dbbcf1f7dff1f98da8d305b393da7cf8"
         },
-        "unarrived_reserve_unit_ids_for_player": {
-          "after": "2c65f06697e5961b8121ee47761406ada138a1c2ea30f381332f96e950648b71",
-          "before": "31be96309085dffc34c5d775025b00f1a88636b40985d348e299859e46dede5e"
+        "EnhancementUnitKeywordGrant": {
+          "after": "be1d191080a780ae4d207fbacf8c86bfbb1d55af8f890ef6d77e51b69acf8e2a",
+          "before": "5e2f9e5de99f94aba25804aef9ba2a94974e639b8db60897c9f25ab873c7f981"
+        },
+        "EnhancementUnitKeywordGrant.__post_init__": {
+          "after": "9d2f51e86252446108016403df509c5fa9027a5b7cf1ea363683d9c9cea6ee39",
+          "before": "fde49910be276b227fd21d96bbe67985467a1fe905017594fed304fb0261081f"
+        },
+        "EnhancementUnitKeywordGrant.to_payload": {
+          "after": "f6e3df8235201bb2ac4989092087f671270bd8f96eff8096ab9252756805334d",
+          "before": "1020ec2df121f5309f6da9a193de9a6f88dce19297e93d5ad37a9d1571c5c09b"
+        },
+        "EnhancementUnitKeywordGrantPayload": {
+          "after": "e82418253d8056a559f34e1f3decda83d931034bd2f6e6f157a0f1aac9b99dbc",
+          "before": "3c1b07d615ed5271f70cda1e8bbcc096aa6606fdeea75455c75368b244183d16"
+        },
+        "_apply_unit_keyword_grant": {
+          "after": "8adb383996aeff39e2d2025a10a75d81e49d87fac7b604959956c6e037bafbd8",
+          "before": "35c4762fcf4f06cee3ebb02da46b347b456dbad235ad89ffdc3bb44f9515fa8b"
         }
       }
     },
-    "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
-      "after_sha256": "3051c742127219b0fff9f601f1cb606909521d4c22182294bb142ca5f4018679",
-      "before_sha256": "33c9966cbc59a34f83a3ff4331c9359a275d5dc412f006dbdd1d3452958dd135",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/army_rule.py": {
+      "after_sha256": "809839ba056769fad7f5475d7226ff4b7565678266970b278e0311609d2c8b2f",
+      "before_sha256": "6d6aba76bd37eb201c87967b8d424ef80867178bee2d019f49b7ffbb3e0945c8",
       "owners": {
         "@module": {
-          "after": "1610d314af07d5f3deda4dad7d50eca0ed703f47d2c5bc369dbe3317ae56006c",
-          "before": "a6243d4192189bef3085be4c338374405462dd63a00f448407cdcfb5a69ea433"
+          "after": "8b54983cd2987ba80c0b4a6193c7e88393bbcf70b3363f3b2371f09aae6c95b8",
+          "before": "fc2d1587815efa2776dd9994dfd661fa1275ab9951ff63c0d3c6fb5549728b1d"
         },
-        "_validate_committed_deep_strike_request": {
-          "after": "2a74d8db646e37276d2f7ab762de1b6e6768660eac82e38fe28f965b27bfea4b",
-          "before": null
+        "_battle_focus_spend_payload_for_context": {
+          "after": "159de431d2d4b3ca592f497a946a913216f66d95d900321c6de5f77b1dd61cf2",
+          "before": "e97c2fb3870220763921e85bb4754eb78556b36e2be4f0308517af8045162f2f"
         },
-        "validate_loaded_stratagem_request": {
-          "after": "ba6262d80e26cb0cb61639a76c77f80167cae240dba48a5c2578f5cb7724350a",
-          "before": "37e67e5a11395f3638b4e48855dd8697c24f43d1e0d5fcde3bed54a5b3f8b57e"
+        "_eligible_agile_manoeuvre_army_and_unit": {
+          "after": "3378c08536d6a3d2ac836aa3710e84c98f852c5361c91fd0a383ed9a712a3a3d",
+          "before": "d17cb63eb8d12c87e2e6b0b4b810456a628b0621499e4d1326769cf1f83d7c6a"
         },
-        "validate_restored_shooting_surge_stratagem": {
-          "after": "520cb96489900e09ca1063c3efa5120c2301808794cfce1735ac6cfe928ecb07",
-          "before": "a272f6dd4ca3b66183218f286d603aa9ddbbc1803959914cdda7d5bf0b30cc0e"
+        "_movement_replay_payload": {
+          "after": "a6b9ee7796cc8238c1482e5083fa79359e27e259029e13d46ce68bc3d4dd841d",
+          "before": "e76d07a03d0afe6711aa571c69b1773cca783eaf1f79e2d2549d38091bca66d5"
+        },
+        "_unit_by_id": {
+          "after": null,
+          "before": "699b816c80df7363cf098f54553040f92f7aff6ae73ac70073662fb2601b7618"
+        },
+        "flitting_shadows_movement_grant": {
+          "after": "b8a54051258ebbdfc82b92909a9c1d4dffdca0a7d742a07e03c5d05fb84332c0",
+          "before": "4f505069eb2050546c198428190f64b2725aee9a9a779cb36baeeaf828b5cc70"
+        },
+        "star_engines_movement_grant": {
+          "after": "55bb4f35f001e38271c9225dcdd88d3fcc5aa10a85f0b77df4a639e246faaa4a",
+          "before": "9c94a9d87dbffba1828b533cbacbc65346e51b02645b2eaf8a682e50c4ebd9b9"
+        },
+        "swift_as_the_wind_movement_grant": {
+          "after": "870158837ce34f1a0e76926ecc647cf32282c96e132525c9b624ec916d3cd6ff",
+          "before": "66b6792429a78835b9b818966966cf0340a78c5ccae17f367e0f929f50bd8284"
         }
       }
     },
-    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "after_sha256": "e2a1c2305a9578e875599bf098b878e43a8cbdc8501701cff32b33bc06ccd15b",
-      "before_sha256": "18dd8288d82cec0ba29bdf7e431bb2fed1867614f5d4e2b327eb5a4c8bbf55a5",
-      "owners": {
-        "_validate_sticky_state_provenance": {
-          "after": "bc325530a4dea5d4d220557605e2d767d17e08ff9e69cb6199a7f8a492c8b9fe",
-          "before": "bfe3a65327bbeaab6319ff710c82c41f47da9b06b01a406325dd18e5dc75d235"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
-      "after_sha256": "bb690ebf96f58de54f38b1eed276b72b9c472444020754198d2f02d6d2a466c4",
-      "before_sha256": "20f18468e9622e0022970ca1520f87d2a4d4d9279fd819a065a9d2dbed0d4024",
-      "owners": {
-        "@module": {
-          "after": "9cb871bb95a0b25db3dd616668d4cb3af8e3eaee7d7a8936d8274ecc348ed064",
-          "before": "e326dd1fcb42087dcf7a76c97a8f7a6236ddcc9505f3d7685ad60d284a1d1e6f"
-        },
-        "_apply_movement_action_decision": {
-          "after": "2685c440d89eb64c8afa9fe17eb593eb2f44054b7ce5f2660ede15fc7ee93c33",
-          "before": "9d9f102f689cd2cae9e88efb2d49ef1376e35cd89b808f139aecf0fb5609e78e"
-        },
-        "_movement_action_options_for_selected_unit": {
-          "after": "ec95e3487e13a0cc5f3d4d88d4c038a346258f47c0d45d812246e05dc02b1b7e",
-          "before": "48360004fc469a5498cb2dfe9823e1bfb33761fbfd4952fb7cc5d317e2e13185"
-        },
-        "_request_movement_action": {
-          "after": "c7da1cf9871e1f890a9a4264599aa4f4fdf5e1bd3e5b890bb4264a11425750e7",
-          "before": "e101fb00fb5380db1abde8154435d423e80beb92cccd2db8e9318eadd490e1da"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/movement_handler.py": {
-      "after_sha256": "fc160cf4046be45e74a9f5a3dfe5d032f5d7f04664527720c81d18e16916301d",
-      "before_sha256": "c296ad504119bc5f3cfd8b8df97ef57921e87f0aa1aab44cc4a6e8311155c3c5",
-      "owners": {
-        "MovementPhaseHandler.begin_phase": {
-          "after": "0d64c0d1015f1b2b782590c469a72d2b7273e205ca573215b029cba94b271cdd",
-          "before": "d2e86fe3197d5cdf440e10573b946ecbfe891cd1932fb74bd8c9ae43292f4194"
-        },
-        "MovementPhaseHandler.invalid_movement_action_selection_status": {
-          "after": "b68b83b4662c0b56f67ce01b67cfecc9c337b763e2f41e7d17cde62daf351e21",
-          "before": "5dfabe1d1aa8155ba5128cd1bcd1bbbd0bd1636f83725abdcb0320d4752f2e49"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/movement_reinforcements.py": {
-      "after_sha256": "c412c0544285889c8207e934d490a9b6b37965f7c7c7c3f3055932ee54c2ac57",
-      "before_sha256": "76fd2e96ad6b3b720bd537a4a7e66a58ff7b77080bc38084248e5bc34f62b6c7",
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/enhancements.py": {
+      "after_sha256": "ad1b8f20bd2ec1d5132ccd4109826f6363daff9e4f3640120d5bc30bead69a2f",
+      "before_sha256": "7ecb54037a764b092228210151bf91fc94f52e164f1d97a1ca960489ad59a977",
       "owners": {
         "@module": {
-          "after": "11115ad89830fe827ad375bb9251cb8618f59dc3e4a24292ab500ea5c6513a4b",
-          "before": "f7866498aeb71ce3280772a8a87c4c58afa3064000d7b4ec1e41aa684edac442"
+          "after": "dc97cd20641d6c4f4575a5642946e4fede908d857bbffa5fbac91422a7c9ab9e",
+          "before": "c5e4e98833233b6e395f94cce219900f76b29b5b1d310c590d1cf623a0f2f058"
         },
-        "_request_reinforcement_placement": {
-          "after": "2eb8403231c248016e5b213c344fcc58e586d6d6211a5121fed8728bd0418ab3",
-          "before": "9e571dbbc03e572a7a6aa5075b6ffa3eaaa92549bfa534d3dedb8c86a85674cf"
-        },
-        "committed_deep_strike_context": {
-          "after": "4a0471acd8050b89754bbf5d38dc2035eb0caae80b96efc29a9a89633125bf98",
+        "_archraider_character_models": {
+          "after": "86549de6cc297227f945aac42e1de3e719c17fc14dd6e0ed9230886496d88404",
           "before": null
         },
-        "current_ingress_commitment": {
-          "after": "07ce63655bdd190dc4dbff98649cd4509fb99770d086d35511336835ba972485",
+        "_archraider_model_options": {
+          "after": "26e0269c8b5b9deb62012c3d542acd72fd221155befeabff92273e1f09980482",
+          "before": "f742fc46292ad7d6de0f26fd19345a26c97633773cfcc67ea8e2d4ff4db223ce"
+        },
+        "_archraider_model_selection_requests": {
+          "after": "aa1ac70a8458bdcfa2c578841879b5e3d7015c31e1aba8214ae5ba308971bbf1",
           "before": null
         },
-        "ingress_commitment_records": {
-          "after": "03e095f1a2c31791c4cf173c82848f4310bd17c8e9ee67f6f0a8678cebabbcf3",
+        "_owner_for_unit": {
+          "after": null,
+          "before": "330cc2b244d2e27f44d172256d27af443d6e11d349b45d6afbcdd1b04b3b19da"
+        },
+        "_unit_geometry_models": {
+          "after": "2f3ce129157ad7d1b0dbb61c69e3c9cec6380086984c8a8e078082fb3118f9e6",
+          "before": "48452f6bb0de59d0bf5d0e13cf44f9309838fdc55c0cae0990de57d08f03c8f0"
+        },
+        "_unit_has_persisting_effect": {
+          "after": "8d7d4b09e02aef64af9c6adeacf22c79d6cdbc0a7210fd93bc70a8fa0f623988",
+          "before": "631711cc2fec2c31f2c8c82e76b72c45954b16d1bcf9b08c5d26abaa6a8b5ce1"
+        },
+        "_unit_is_afflicted_by_infamy": {
+          "after": "0582643bc9e40344087ae49a23aaaa8ff3277516b36880d0a9107d9f858dee48",
+          "before": "c00b93055d391f251be8c3e60259b9a21cfe977cea754cef9c338d118c9b0518"
+        },
+        "apply_archraider_model_selection_result": {
+          "after": "e4cd185247c42ed7c39c3207d4f6bdd5b3dfb1ccfcd09be65c6c2e36e4b8db55",
+          "before": "4ff4528807039ffcbc82772f889d3efc0a2073858ab4d6158084d4951606605b"
+        },
+        "archraider_model_selection_candidates": {
+          "after": "f08a95d42d3a1a00f1e39aade76d9a30c41a039fefeef6ccf601920c9b5a5ea6",
           "before": null
         },
-        "reinforcement_selection_payload": {
-          "after": "9be46604df5fd9606f7e143252e039f267f09c0f35795662b1f3d2b03de56f07",
+        "archraider_model_selection_request": {
+          "after": "b8a4754efa3f5f029c5edc49e4a6e0ffbf0ffcf31e1ad67ad34db6fadc2cfd2c",
+          "before": "25c6c3bde3b1f7bfd87034b83768931a8c721a358daf3f330fa18be8e9f2d854"
+        },
+        "runtime_contribution": {
+          "after": "618ac108272753b9f3b88fe16379f7e5fe38d259663970428e3467cbb0852b67",
+          "before": "12d92c378ab6556c2f0aff7ef23cc96f194adc101a14546cccc62598707a6ee1"
+        },
+        "webway_pathstone_deep_strike_effect": {
+          "after": "ae39fb23025c80d9bc3a639a8bf982bcbf749d06eeeb4151c721001e8cff0ed4",
+          "before": "fea4a8cbf9e9c4f5b1ac2e66f5f98dad5b77dc265c7d5e4471ce3586f3ec3490"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/rule.py": {
+      "after_sha256": "81ccc166a57a419c69ccc87cccec8a257e971664dd8757a4b33fec94cd68e7c5",
+      "before_sha256": "ce2f6b516afcff4db7943ecc4da096a2bf4b6c3f5591420c1740f22a89c69d5c",
+      "owners": {
+        "@module": {
+          "after": "9c985d6cb9923d905662bcfccea25231b0d18e5a563e1b99a7349c0ee5341814",
+          "before": "981c3eb78f7d26d689733cec4442716f7420b75a14fa0e99158cff39bda41663"
+        },
+        "_result_has_unit_in_range": {
+          "after": null,
+          "before": "b8024d0d6c56afb915f4ecda6a7ee12bf6aede327648324bfe7f70986b63e264"
+        },
+        "_unit_has_keyword": {
+          "after": null,
+          "before": "2e756ba626adb86687bd153f9cf0f53768912e3c8c6a03fdbf1ce69b89f69c49"
+        },
+        "_void_thieves_states_for_army": {
+          "after": "d8ceac8012f46f069b5d628ad02b44057d945d7be0dc8ea191c3a0465d74b1b6",
+          "before": "16a836313cd5d0193e8f3ee17bd492dc390592125fbf8a1f18c63dc277737f8a"
+        },
+        "relentless_raiders_mortal_wound_effects": {
+          "after": "e2ca143f3b4fb70b4f6cfba6bbefee461e026d9692b8700039b82b035232d407",
+          "before": "f6dc7169ca3c789543b99f91012d849f4069093c5d50a9f24cd535f8faf36d95"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/stratagems.py": {
+      "after_sha256": "d746566903e12acf5894f3f1d37e53a80f494547a2daf9eabf65b73f0808a196",
+      "before_sha256": "d386af8e15ddfb695e015b6b5f726151e77238a9dcafa70b3eecd71e801ff5ba",
+      "owners": {
+        "@module": {
+          "after": "f334702b93907cf088e5d2b7c1b54ec4285f9f46008d90db4cad6a6bf5357938",
+          "before": "0339017b1f760a6859388e39cc7a433f525736b17869875e6ebc1c3ea14661cd"
+        },
+        "_cloak_and_shadow_record": {
+          "after": "9e052bdb00d20e271d8a7507f8b9f89e318e4759ed0c61e3c7a5710129099996",
+          "before": "57e54d180c2107266b519d4eaaf6443175cfa30a91dc504babc6c039a94ba19d"
+        },
+        "_into_the_breach_record": {
+          "after": "1d2ae865bf902ee5b02ce5efe258e04c29185ff0e9dac96fd1db78a93c0c6816",
+          "before": "1c2b8ec86844be9555058aa61f67a5e14238187fe9b0dc576e83f130cb118636"
+        },
+        "_lethal_ruse_record": {
+          "after": "1d6ab7479897f30d4262b9e9c4a058bb873f43bf980e332420c37f19ef45b6f6",
+          "before": "34d488f342ff8f1f72603a91525902709ccca1ac220f641e5c6c513253df6c18"
+        },
+        "_objective_control_record": {
+          "after": null,
+          "before": "fa69ca78222a8a7a9ca380cba3d7d13283fd8bf60a68b503252c3dbff4286029"
+        },
+        "_objective_result_has_unit": {
+          "after": null,
+          "before": "4ca81573da813259293d0b44821426e8f6aa38c14924c7e6f6c6401bf5ef088a"
+        },
+        "_outcast_ambush_record": {
+          "after": "a7a1cbbbc221dfb8fe5fed1c885c9744af8afbb0a05e2fa90e853f48ecb54a17",
+          "before": "e2413e485d3578b0a1ffa1428d2db6dd142fc134a7c0baf9ae7157eb61577636"
+        },
+        "_pirates_due_record": {
+          "after": "b80ce7722770ad9fa41fe87846eee3eeaf6f7a3339d59ac2c81d71addc8c5b90",
+          "before": "b57e0e2d7b39cf80245abfe58b5f54a1444ef543f224f406522cf39ec37f1f49"
+        },
+        "_unit_within_controlled_objective_range": {
+          "after": null,
+          "before": "06229fb8babd137f1af5ac92d986003deee91d0ffab3dbe5dabfe3b6906aea62"
+        },
+        "_vengeful_sorrow_record": {
+          "after": "5fbcf3b046eb0146c7ee5f543b56a4ef26b68d2feb1338856c54438ff395f391",
+          "before": "ba90ae9b725f02c6af0ca81843e63628c129200ac2129554671c47671e7ec3e5"
+        },
+        "validate_cloak_and_shadow": {
+          "after": "3073836fa782e03ab8506c7193c2b4dbb632122f958a90f34918ef5b3f4396fc",
+          "before": "d70ef2dca986cfee67b9918c932a8cea5ee5a68c29d27f7ef31c46194e6bcfdf"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/rule.py": {
+      "after_sha256": "c846ec0f60bee66b66523cb902db9f81dd9c328d94a051cedd824f3292391160",
+      "before_sha256": "deda3eb6ffc910264e5f7ac20bcd8ed619fb3e20db641ff250ff5e051506ba45",
+      "owners": {
+        "@module": {
+          "after": "f1a297a98f0d4605cf3e7f701274ea9598ea0fbd7a3894fe61ede527d527434a",
+          "before": "02d8c154269d4e47ce995e5e0532ddfec070d8038182b452a5abd5d760f5b865"
+        },
+        "_enemy_placed_unit_ids": {
+          "after": null,
+          "before": "9c82de148cbb39c38dd7b29294446a8979b078bd1c57f3f1a09d14f1f99540ff"
+        },
+        "_unit_has_keyword": {
+          "after": null,
+          "before": "227a8343a427db6267e5aa7fd1846ac3c30515501c7019b171b40e87ae41d666"
+        },
+        "_unit_in_army": {
+          "after": null,
+          "before": "5cfbbf82dd2648f637397decbf7983e9f071bb7e91ffca779e121670a1ac7662"
+        },
+        "apply_far_reaching_doom": {
+          "after": "6362ffc998734086a4239d3ac8549a7785587e1823741a44239551266011c223",
+          "before": "92931dc754bc68b01c80b074cfb16606f129db8d4c00f5879fc454e1163c7adc"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/stratagems.py": {
+      "after_sha256": "23a18dfaaf1ef9e4b9cb5c4a7f00e458640e1a74d86144f246aae15cc99d938c",
+      "before_sha256": "0e0c46bdde9b4bdf6f9851033d1777505395c4449a8c0e506d23cc3366c203aa",
+      "owners": {
+        "_post_shot_record": {
+          "after": "75de7ead6df8dd593e918163aa543431fdd855f94eb4c4df062f8c9bf34c1eb0",
+          "before": "3e8f0d79825d08c8db8a6821d3a58e991b0443bf907ddbce594dfc5aa21ae912"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/generic_rule_ability_registry_aeldari_defaults.py": {
+      "after_sha256": "0f2c3108af9a59beda174c2d5a8a02397759a96b977e70d00672b4da4c830473",
+      "before_sha256": "b91b11446aaae90029c08742ec666b7688ab2961cbfb00a435055f86ce2307a1",
+      "owners": {
+        "@module": {
+          "after": "a49099b1a049052c4d2fc5ffeb5729bff6245773799c4d3beb62445766f13331",
+          "before": "c32ad8eb9a9bb0deb40ecc0b23c37c7ba33b1b2f2375f9a045941718591a8362"
+        },
+        "_CorsairCoterieEnhancementsModule": {
+          "after": "29437cf874bd5bfb3acc54aa2738b590dc88400f03394aa0db4c345e66652d94",
+          "before": "d96c46bc2cd8d0f78fa12da2d3607ba8301239306abf951fe534e843001ef1d8"
+        },
+        "_CorsairCoterieEnhancementsModule.apply_archraider_model_selection_result": {
+          "after": null,
+          "before": "bcd621607cf788400e472b4f7e7391241265abc6822bcd53ef55276349b2e828"
+        },
+        "_CorsairCoterieEnhancementsModule.archraider_model_selection_request": {
+          "after": null,
+          "before": "af60c066d4cda3b9f3e3c3aee437a3d2d7c26f09a94f98ad5a44f0130b98b3cb"
+        },
+        "_corsair_apply_archraider_model_selection_result": {
+          "after": null,
+          "before": "e84f04485a9a212863ee119b387831ee450f06a83dee0c3cb8ca21066f567218"
+        },
+        "_corsair_archraider_model_selection_request": {
+          "after": null,
+          "before": "fe85b202706deea3ad6e19c23061fea897ee792ec4673011dbf442d075280884"
+        },
+        "_corsair_archraider_setup_hook_id": {
+          "after": null,
+          "before": "359eff59ab87785b19bb9cae547fe6cb86531e305e28a6c58089050768c882f1"
+        },
+        "aeldari_corsair_coterie_battle_formation_abilities": {
+          "after": null,
+          "before": "bd8087cb944f3df38ce309b10ec0b49cf830dd2506a992dc82d13157ed73b878"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/generic_rule_ability_registry_defaults.py": {
+      "after_sha256": "36a40e55d09d9eb0abb6098e3dc14673d5b9cda5f7c96643fcadccd45c32ebf7",
+      "before_sha256": "b971fe9052f08a577855c370a651d1b684492adf3e324e7104c3aadaa2ecb285",
+      "owners": {
+        "@module": {
+          "after": "870212bb98c070898a4e30f24d038fa31c1c9a50b2a1e70fe5c395110c7318d9",
+          "before": "c1f6c57d981008161752e7978577801ddb3d9c85cad595e9f873fcb15826e7a3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/lifecycle.py": {
+      "after_sha256": "4e05bca6e53d0a13f8c6fa63b090b87d384b812dd82105ec1d1554b4c35ea2cc",
+      "before_sha256": "c7a3e0f455a59e9ab334972dbc27fe8e0d232bdc3fa7ea8db44eeef04a39d72f",
+      "owners": {
+        "@module": {
+          "after": "db56f3b97b755b02ccee03c8fd731b025ec9d915de68d5c8d2e1e75605fb6a0f",
+          "before": "c7b43fa3bc7f28b305a16c3e18aeb7e184528951064cc248ae83a882ecea827e"
+        },
+        "GameLifecycle._pre_validate_sequencing_decision": {
+          "after": "a513ae7038c0387aff79d5615e6d173121cff51bdc4300b55eca8e5e48b980e1",
+          "before": "2980bd75911ebd8b5bf37d69f7091f654eb25f768e4acfae3c1d40c953eced8d"
+        },
+        "GameLifecycle._validate_sequencing_authority": {
+          "after": "5ab4546d9743435602b061414e90fc28f4af08240f4a3f10842d0b36bb4decaf",
           "before": null
         },
-        "resume_committed_ingress": {
-          "after": "d9b8ea519fb01d02e4a0b8d53a1ac0d5c06efbe362c0fe0354d93effba9d9def",
+        "GameLifecycle.from_payload": {
+          "after": "e24e7e6027ecd277ddfd1994bb3808ad12bca13fe8c44da1d0ff19f2f7552efd",
+          "before": "ebb71e68f10996e5c781b5c6789a9e4b3b0456b17c9cb7bddb99a64ce21fd3f3"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/model_keyword_grants.py": {
+      "after_sha256": "0ea8a53782db3730eaac6655b794bb34f69b4a2d6ef838a4704557880b1a9895",
+      "before_sha256": "9ad4a4de99da4959c72f912ede48658e0a398adc784c5748bab64c19a827bf44",
+      "owners": {
+        "grant_unit_keywords": {
+          "after": "f3c328a6e75f13da79dd0cc12dcfd68bdc00664c03df22dae4496d6ee332045f",
+          "before": "f79b2e3a07b7b3fbb9561d5dd5470f812a425e3a068e345ab6e10cff79457673"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/movement_phase_engagement_history.py": {
+      "after_sha256": "76d015bfb3b2e7ec700d407759e5dc87680aaad985556688076cc4cc54092176",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "21df97fd66143a2b342cf3b368e9978ba7e16b51027d15c34224b1bd66bc986d",
+          "before": null
+        },
+        "_models_at_opening": {
+          "after": "993a3bce2b63575dced8a3f68a5a2a863128292fd3d145a1ca3237d0d47ff4f2",
+          "before": null
+        },
+        "has_known_empty_movement_phase_start_engagement": {
+          "after": "f6e3fddd1c9fbad2c3086808d0eeada39854e120aad17f88b331983dc12545e1",
+          "before": null
+        },
+        "movement_phase_start_engagement": {
+          "after": "a5feb00074b9d1154bed931c20e7e844c7560349b13ada606a73209710f750c2",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/engine/primary_reserve_arrival_integrity.py": {
-      "after_sha256": "a8e5d851a58fe5dbd1c59def732bae4385a82718436156475b17f47d71963d96",
-      "before_sha256": "d97b34a6225cdfb077f8dabc7764def09ce39f13c0cccbc1b6a6c8a23a8f139b",
+    "src/warhammer40k_core/engine/phases/movement_completion_candidates.py": {
+      "after_sha256": "98d668c59ffe2b1e4dd9e0982545016f69c1a15983526f48e00b834735dab7d7",
+      "before_sha256": "b2921a119887d102de09800ec3515045e06d8fbebc85313351aeb6693e9cdf59",
       "owners": {
         "@module": {
-          "after": "ca44d3efc59433035e0b8da8871174a85569c98a7859f1e7343bd2c009ad0a76",
-          "before": "a4272b1a765eb89ff350ca5f70f1675eeaa871f4291225be5e56b111e13cc067"
+          "after": "685f1b244574a1a8cc8fb86316d7f99abb4d498ff848e1ca04d97d8988470b2a",
+          "before": "7eb746e78394d351847c5005f61b267d42fde2f3646a3f67d612680f336278e6"
         },
-        "_validate_ordinary_arrival_selection_chain": {
-          "after": "239176c4ec3e1e90b0a20cf54ba2004eb2d3e7430c6622182ab6012399107497",
-          "before": "efb8de922953f839f9bf8379b028ad167645a8a7f1604ac4e9d10704891c0cc5"
-        },
-        "validate_primary_reserve_placement_request_authority": {
-          "after": "cde9748ca16f686bbb0261b4c496c0210d4a7ec9889134f10a329b20e22aff74",
-          "before": "b20b417ae90898c6dc03c64ecb7a6642e3fe5fa1c531431d20697659d5b6b444"
+        "move_reaction_candidates": {
+          "after": "06ab2b4b1f70d70a726844d8b0c5fbba603aa9603a2faeb5a0895dcf8267c186",
+          "before": "dcdf8cc75b2e6ffc6828f0151efab7a22129e9ca7fd9d14e8044b4bf3bb98ebd"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagem_boundary_registries.py": {
-      "after_sha256": "e0557b0788a24fe221827f30af72abe8aad8042a94062cc9ff80e69c4d22e887",
-      "before_sha256": "4561e88191328716f15cbad9fc0fa6b4d5c912b587993359c9012f4c20622396",
+    "src/warhammer40k_core/engine/phases/movement_reactions.py": {
+      "after_sha256": "2969b18ce012048c0120a27c2f74334771bea3ec06e508e498cfb8f4afb1f886",
+      "before_sha256": "5c40352b74f38ab1819e883590dd9bb7882a69096d672c530e14023be416b280",
       "owners": {
-        "@module": {
-          "after": "0361f7595955d5a6c774a454299d096e9393e611e595071531688c45275a0903",
-          "before": "184b8c141d3edffea9df6a566db1941d7ef1fc8881d73295f919a4ed3eeada38"
-        },
-        "command_start_stratagem_candidates": {
-          "after": "596bb20452bf7fac9abe30c9bf2f385276c650466be8db6a83df4c0683d8517e",
-          "before": null
-        },
-        "with_command_start_objective_stratagems": {
-          "after": "be0f4cf754ddbc5bc5f98468c264344ba703133183a03892dccf0f246cd20657",
-          "before": null
+        "_friendly_unit_fell_back_context_from_event": {
+          "after": "9555476296804afa7a53175d3c654f3693307443c392110209a650549ccb334f",
+          "before": "4e70ab829ec3b500042195abd6c4196d5f02e2b1dc3b2412339c1b768b7b2a93"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagem_timing_candidates.py": {
-      "after_sha256": "cb07ef53b6ca00f66e984dd7fecf908d45c2193a9076adbdb1b21606316d228e",
-      "before_sha256": "7a3b5ae7b8431c50b8b12ae69913caa75e4680aefeee82f996982f2f4805478e",
+    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
+      "after_sha256": "440bc024ca7ca75fb17001c7711e872ca7b62c8c5a1785fe042e6d1420adf622",
+      "before_sha256": "a17d184167127f293e42182f228b729444fc164b06215723c0dba7d17c2c324c",
       "owners": {
         "@module": {
-          "after": "133331b4d7e20b02e03e2560134843564570dbc1b8064688902b9dfaf0a7b5c0",
-          "before": "4ad60ae6a35f64a21fc8bb5685da8285dbb1a4fdb9494b25f05b421bad2ba665"
+          "after": "679431120185800eb01ef1365734297284647b49b9d3295091f577f9a5db361d",
+          "before": "170339b2a99095ba3f38bb12c23dce1670551d97f827568c8f5a05e38e200208"
         },
-        "is_command_start_objective_stratagem": {
-          "after": "63a446d7eb7fb8652f640a7077fa0ddef647f1fa5c21b17ea2e6fd4197e30faa",
+        "_append_enhancement_target_requirement_violations": {
+          "after": "58d605c97f8fc015e31573f1a66bb13c421882f0c39e075af5532bcefd0ea83d",
+          "before": "0c94e85f51d28911b826f3d3105b85479a7ff48c2143e78645b37b32fc48be01"
+        },
+        "append_enhancement_violations": {
+          "after": "1336c382c8147eceb30b812b4227a2671c6b87d34b8d5cac9463ce12481c6613",
+          "before": "dddec6edac5af64845e1e88ed9acb2ff7118fed48896179feb790c12a8e286a6"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/start_battle_hooks.py": {
+      "after_sha256": "d98c2335af6ed878d5ac3e92344eefc66e1fe9c47e39d2d4c9b274e5d74c5be6",
+      "before_sha256": "d06e7b366f1a344fc42d3fd631707fc4498ddadec4f75cdfe3fac86efd42d29e",
+      "owners": {
+        "@module": {
+          "after": "bf33090a734129103db9a90e99d9491abfb750c918b273ef9347db6445ede08a",
+          "before": "8abe36a79e433f0ea9e976d480a9f82fd85a39031487c392552beba84ea41adf"
+        },
+        "StartBattleHookBinding": {
+          "after": "7b4e76ec46cfef0f6b727aeca1b336fe2e25955bb3e02623faa73de0ad9315c5",
+          "before": "0727c06327276d7bb79be96767cdc8e4cf185759c23a321dae0b8e3472c90673"
+        },
+        "StartBattleHookBinding.__post_init__": {
+          "after": "33811c442dc883c825188b2943ec8f9eb1454f3b2ada5642a5ace1d3a4a28a36",
+          "before": "2fbc98416c3063bf5a11192dfd196b0a417b7e716b2e2e6707826b40fd0731bd"
+        },
+        "StartBattleHookRegistry._candidates_for": {
+          "after": "b882d9e85ee7e288944dc1de36a7f3ebeeff5ad0fe4a943ac55de0a4d3955232",
           "before": null
         },
-        "validate_timing_stratagem_source": {
-          "after": "121e77fa7ce418f5678d0574c6e4ab185ea3d322c8651771f242a169ea03663f",
-          "before": "dfe8d241003ed7ec82ac4b0ef86ca3bba6fe3599b433a24af8a482aa29a59715"
+        "StartBattleHookRegistry._legacy_request_for": {
+          "after": "9439fc8873e001aa07e62ba88b53892608aab27c4e5b71688f0e2090ffd57cdf",
+          "before": null
+        },
+        "StartBattleHookRegistry._sequenced_request_for": {
+          "after": "924fbfd1833f757d0e2a4a6c134f3977a726e041ac42265ba7f1402056078a91",
+          "before": null
+        },
+        "StartBattleHookRegistry._validate_retained_sequence": {
+          "after": "c40a2d396c8068f2b3013c82588b398d9a103a26688d6fb84ba6ab330a2182f1",
+          "before": null
+        },
+        "StartBattleHookRegistry.next_request_for": {
+          "after": "e8d5f5efd7fe8ead49b7303d869929ad1626522d5c197d269243b1163c816008",
+          "before": "320ab4a5489a316806ef95e3b82ee6bcadeb5ebe718c15724ba5a24a5b6be54c"
+        },
+        "StartBattleHookRegistry.validate_pending_request": {
+          "after": "5dd1e0e0fe9425f5b1ea2d8ecf2ad024cf175350df0407a643a704b36fa8898c",
+          "before": "749b5d8459cc9cf0e22fff50b4a8730caf6c770dc3301b78bab7c31e132f3582"
+        },
+        "StartBattleHookRegistry.validate_pending_sequence": {
+          "after": "4307eeb7134a3f928f1f62e724bbcc66d9f51948a54ae31fb3e7c68448d52698",
+          "before": null
+        },
+        "StartBattleRequestContext": {
+          "after": "1dbbf365c89ca2028c9d7938e446ee17682915f3300255928b6d83ffa67a6faa",
+          "before": "2a4344d03b79c7ab6b35e01907327248a569cd9108031b0deb81046cb3bae035"
+        },
+        "StartBattleRequestContext.__post_init__": {
+          "after": "cef8572c0b8a2d59bcc86cf82be4a200cd335cd25caffa5508c8bf70be16a8e8",
+          "before": "e53d3b0d1cdbeecf1a3961c5f8478c7057b9a579322a1de37deec4c36aa48a5b"
+        },
+        "_request_matches_candidate": {
+          "after": "f27b0163ceca365e191c2526cb3edec6d4da21875e11eb145892ff79fbc8efe5",
+          "before": null
+        },
+        "_start_battle_timing_context": {
+          "after": "79ff46898fa8461765db85378bf533749f049db2a5a177d496c56b2b075d9685",
+          "before": null
+        },
+        "_validate_completed_choice": {
+          "after": "f489e0f2c89272d318cd88d20a16677c053358f70af6ae4a4cafc500c68d664c",
+          "before": null
         }
       }
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
-      "after_sha256": "94394374709528bbcd6b1fd7ae972eef558b8b7e612411da3955a39314a9579e",
-      "before_sha256": "e5d73dd9073c0533829a1435a0da184fb9397a21de9a4917d20359b5b6ebb25e",
+      "after_sha256": "ed4935a67dab2f78a50f001ef1c83169f1a478d0b0a772aad0564d8419938c30",
+      "before_sha256": "94394374709528bbcd6b1fd7ae972eef558b8b7e612411da3955a39314a9579e",
       "owners": {
-        "@module": {
-          "after": "ce1b92e39f2b6da69e34e4d8e4a4873e4b7d1c944c99b12339410e48838f8bc7",
-          "before": "d9e41b936024e40a5b9cb85c93ee44da60b54bd76c6402f497e6810867e9f6f4"
-        },
         "_enumerated_target_bindings": {
-          "after": "38a27d9df67757a3e65b35940dd57a0701ff3b4d3cd0942073e054dc812cb25d",
-          "before": "48f1968b2b62ca04772b9f422536483800a85bce0ae40ca3a802de08d5085fac"
-        },
-        "_generic_rule_ir_stratagem_unavailable_reason": {
-          "after": "5514204011cb0f7a87bce3491c411c16788a54b3d9efb2adc712c498666f072e",
-          "before": "b641a84d70cbfaa75017480a42ab61163663bd1ef5d02a66af31cb90999cbd4f"
+          "after": "2be589f11bb78fe5e06fb27472ce0dbc23839f1ceda55657bc3b28ddc129947d",
+          "before": "38a27d9df67757a3e65b35940dd57a0701ff3b4d3cd0942073e054dc812cb25d"
         }
       }
     },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
-      "after_sha256": "352881370c25e5f9c209b8d8ae76de212081e6e5c2bad55b7346a2f36f297879",
-      "before_sha256": "9bd97d92646ecc8e5fa78eac8bafd417b2e0d0d52c618ad72a83962d1fe2f1d9",
+    "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py": {
+      "after_sha256": "8baf35e58c2b4c82a0c86025c4db3e2df7cf69290edde6085c6f2920ed2fcf3a",
+      "before_sha256": "fc557945581f3fdd146208811686a890e47b69304c22d9df84f8ccba354fe57f",
       "owners": {
-        "@module": {
-          "after": "dfe09b4f37a719467bd8596ca73f980010dff20587c3e43184c2b968120307b7",
-          "before": "f331a0f81ff17a6d498b72ef83965d3f924da4006fb70f971ba33343c75f9ce0"
-        },
-        "controlled_objective_effect_selection_ids_for_binding": {
-          "after": "393017a4258448359736525a23e1a793046db6e3cf6730f3f0d0b6e155b4c7e0",
-          "before": "661f19d95e6c6385553aa2ed4462c25702e67d50f33a87a4484181ef380e3507"
-        },
-        "controlled_objective_effect_selections_for_binding": {
-          "after": "b8d0ff94f0715aac66b3e2b9285ba1cf2c6ea49237b91f6408231283949479ae",
-          "before": "bdefc886dcecef328aae8b80c22d0b92c8b4ea795f5e56d2ca4f37a5b3caa65c"
-        },
-        "objective_selection_error": {
-          "after": "0be36e6835463540c113dbe1aa8086b1ead8bc4e5c08d4a677b4c4788ffcb7da",
-          "before": "3a9fd163f5a4865c4208d6267620b5015ef3cb96aed8460604dd289ca211033a"
+        "_resolve_generic_roll_pool_mortal_wounds": {
+          "after": "d961c03eb01c290305b2c8df758a136f630457329d1f5107ac8bff775f881deb",
+          "before": "8b44343b61eca1f6459801e14c71ecd373df39720740a43e49aa058409b06e21"
         }
       }
     },
     "src/warhammer40k_core/engine/stratagems_requests.py": {
-      "after_sha256": "ba61c7cd36ab733857bd978ef3b3a3685d17673d5b703731fa3efcfc18ff8df9",
-      "before_sha256": "1668494246f32053da518ae4ace8ef91ecfcde91fe1c9cc45d1596f94e76786f",
+      "after_sha256": "ab2be01e59080eeefa6e9ec4e5af88129c26a8ed2fc2614d4d6b6bc33812541a",
+      "before_sha256": "ba61c7cd36ab733857bd978ef3b3a3685d17673d5b703731fa3efcfc18ff8df9",
       "owners": {
-        "@module": {
-          "after": "240272c3202c935327fcfe2a086300ef3e5cc5dded05b3f042482e361699c79b",
-          "before": "26818146ce1996ead689fe9a96ddcce90845f016e3d715266f990402b7b06401"
-        },
         "_effect_selections_for_binding": {
-          "after": "b29054c079275c88ce49bf557c7e3b097330ec18edcae746a1aac97c6590b1e1",
-          "before": "fa6c2f263d744740bf95406c0d0faae031abe61eb553c11e55922d62adc49cd7"
-        },
-        "_record_can_enumerate_targets": {
-          "after": "745aad3bd7d3cae99d2e51e0103896f6ebd668fd1e0647e7b324137c6ed68768",
-          "before": "d98fa620437b537b8089ee7889418eb003ea789eb6fcab7066e536fb31d30e57"
+          "after": "24ff30ab48cf5d4696ee18f51cdfd9046bcc91eb6193e515d1d1ac97162b6acc",
+          "before": "b29054c079275c88ce49bf557c7e3b097330ec18edcae746a1aac97c6590b1e1"
         }
       }
     },
     "src/warhammer40k_core/engine/stratagems_targeting.py": {
-      "after_sha256": "eb5863e87ef93b1ff051a7aec1b8bdc213ac125d526ae2dd583a4f26680dc75e",
-      "before_sha256": "6d3cf3130280b0680c191d2e9ce92a75276f40703f38bd0ef44d6a957dd6d1b4",
+      "after_sha256": "e6846032e02cfce10d45b98c4148a95e2d47062a5f93fbba0dc82aa48da19bc4",
+      "before_sha256": "eb5863e87ef93b1ff051a7aec1b8bdc213ac125d526ae2dd583a4f26680dc75e",
       "owners": {
-        "_deep_strike_arriving_unit_ids": {
-          "after": "a7b3794908122f5ce65d4cc8ab311b1d1e527805379ac637325ca6d81b07545c",
-          "before": "894b4539a0022c6af189e5f70b5c3abe940f1045ef32a1af489b9d7135c01ea1"
+        "@module": {
+          "after": "46e98bbe45a5ef5e565abd87b9ae4f17d5ee8742bcae16cc8662d8aac6670a27",
+          "before": "c8f922c0b158ee2c165a2689738b8aeff5ed22df2499a6ae955b43f501d03c27"
         },
         "_target_binding_error": {
-          "after": "bf27e1d55d7dff36c4381ac1c41af5dba077a2ea5d0f64c90576d515a5c78963",
-          "before": "af4d70c3c64edde730c25a5845641b5b9b61c9c25b0afaa8ecac2ce1d533f94f"
+          "after": "6e8ecf86494bf4a3f9b41a4d2e043b2587e27ab4c827040d5021c34a30548065",
+          "before": "bf27e1d55d7dff36c4381ac1c41af5dba077a2ea5d0f64c90576d515a5c78963"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_v995_catalog_correction_2026_12.py": {
-      "after_sha256": "90ff1d0fce91c32a44eb7cd6c24bd35c294938fe8d98f695f994141bd5c540d6",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/tracked_targets.py": {
+      "after_sha256": "65d572d5ea2c40374d122b22a9483729e0c893bb5a3ccb7a82350fb479d33916",
+      "before_sha256": "24d074d108ea31f15a4fad741478915ce31572e6202dabbd37aa28f68913b463",
+      "owners": {
+        "build_select_tracked_target_request": {
+          "after": "3881c3e6b200d5d13049d406f3cd4f3cd8edb41676b92f5dd5ab3cc09b495a88",
+          "before": "cfa82db2c542053e63b4679ab29a71a62f0d8afdf0cb2c9eb5ba8ce2451a09cb"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/unit_objective_control.py": {
+      "after_sha256": "0c3a763f38116b50d9776ec1c76327df6a241076286399667282609b6a05f998",
+      "before_sha256": "53736f49afc44a4499b6f0688787dc6af07642105fba0ae33b1b8cd52cdde760",
       "owners": {
         "@module": {
-          "after": "985c01c8c34741f3642a0e9e46f8bb027d2d7dfe22d25cf34891c015fd3befc4",
+          "after": "b05cab223f05f5a0e1d08cad85274576107ef276a85c7979aae1706eb29ce6e8",
+          "before": "3e226fe240597cef1b538fa785cab005c10b07aad43b080e2155e70b13b50701"
+        },
+        "latest_completed_objective_control": {
+          "after": "cf2c01d90e1c0a1e51bae0a69de783265a8eab27a96d2d3a0af447d4f0b1fd68",
           "before": null
         },
-        "CorrectionArtifact": {
-          "after": "616275486098be768ad73d4b8788816ead3db1c7ddf689942ad15a675dde5f84",
-          "before": null
-        },
-        "StratagemCorrection": {
-          "after": "4218e0c922d18dcca9f885857188fe0cd6777ca909b8525019421376bc8638c8",
-          "before": null
-        },
-        "StratagemMetadata": {
-          "after": "61918a1713fea7a0e39fa876ffc7c946d0b1c4dd7d2fe8d538f89d62f6eac82d",
-          "before": null
-        },
-        "_correct_catalog": {
-          "after": "4dc7488275553a5e1dd80076ddbef666da4c533fd3a26bb5eed4087623912eea",
-          "before": null
-        },
-        "_correction_artifact": {
-          "after": "a4d7e6dcd8d27a6f8f6bc199f6f6393515c1eff8a8ce79b3e009c39319402ecd",
-          "before": null
-        },
-        "cavalcade_catalog_package": {
-          "after": "7e2df039bd63a2ace18009c784ca6fb472c3ce737c57f9fca32c5f6468af1245",
-          "before": null
-        },
-        "monster_mash_catalog_package": {
-          "after": "45d134168bb4ebb46f442f4c21d1cd57a5abb46d1890dad21063506e22ab9cad",
+        "unit_within_controlled_objective_range": {
+          "after": "7f58443f0dbd0309ceb7bc031b34ff715127ec9b1893a51bd6473ef982de38d9",
           "before": null
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_v995_stratagem_correction.json": {
-      "after_sha256": "fa7432afcb4ca3bebd1631dca31d58414d0d8aa85996870d87db1e001c82b18a",
-      "before_sha256": null,
+    "src/warhammer40k_core/engine/while_leading_rule_effects.py": {
+      "after_sha256": "a5c0be5291ceb61bf70b4a54034b356f9c3154d0fbdffc889237ee189e128077",
+      "before_sha256": "3d864f5509089f0d30d65c4ad46b76c9063510b02f532b01873703bdbadd4c40",
+      "owners": {
+        "@module": {
+          "after": "b84401f3ed9f3896aa4f17a4fc234cb098980a9725c6a382ef65d3a92c8e139d",
+          "before": "1a7f3589ab5566ae52ae2b7adab85ba11818140808edbc2509cc7e31227d0973"
+        },
+        "components_have_deep_strike": {
+          "after": "c2a1a0a4b4e7baeca349fef3b7cc8f5ac59cae260d40094fc7fd2f53bdcbc006",
+          "before": "504ca8320d96631125575de76ba931ee3c315c295b27367fe88fd44d2cb81e92"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/court_of_slaughter_anvanth_2026_08/__init__.py": {
+      "after_sha256": "35250dbbbf9a086d10f91403a6c09d5b1b324af9705baef9df869ec4de763114",
+      "before_sha256": "806ab7a6e9003a358377463fdf7f17e0a53c5b1d1c5ed03bb57e41ec9c1a059d",
+      "owners": {
+        "@module": {
+          "after": "2f7dd58b2fd93eceacc51e585f4972f0760dc6d97373c937668277442769ce86",
+          "before": "e72c3aa2ceec0ad11efca35fe5f49c7440d89801612b7b09cb5bbf6e6cf50fa3"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/court_of_slaughter_anvanth_2026_08/artifacts/catalog.json": {
+      "after_sha256": "4e9258bb4fb35f377b5da3e7ff0bad40e1ddcdf2ddd0938a21e8a2637546441c",
+      "before_sha256": "d5826dc5998918c2f96e9c13a0b4b4fcea635c2dabd744a7c1788953b47a2c80",
       "owners": {
         "@document": {
-          "after": "fa7432afcb4ca3bebd1631dca31d58414d0d8aa85996870d87db1e001c82b18a",
-          "before": null
+          "after": "4e9258bb4fb35f377b5da3e7ff0bad40e1ddcdf2ddd0938a21e8a2637546441c",
+          "before": "d5826dc5998918c2f96e9c13a0b4b4fcea635c2dabd744a7c1788953b47a2c80"
         }
       }
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_cavalcade_of_chaos_ir_static_payloads_2026_27.py": {
-      "after_sha256": "4f6778968471e01310c4160c037e6963a3f273c007c15d655b440766fe251ff5",
-      "before_sha256": "003d413a72caad5fa3b35494e25ed483d3c705eb91940a2821e29af7f6ac1619",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_corsair_coterie_ir_support_2026_27.py": {
+      "after_sha256": "8b5a6f56e90ddc3194e1f2c584428f104fbff492fdeb24a4aae87fd3771a4e83",
+      "before_sha256": "e887315c820795005cefd4ede883703a9c5005a681f135c4f37643d60c9609e8",
       "owners": {
         "@module": {
-          "after": "65681cd62921b1e58e8db3f32769f48835f62174d7eab635fe0e220c7e0512d1",
-          "before": "5d7a001ebce1638ed990eccf6dee3fb01d7cc1155cfdfb9ad3d54619243d1e93"
+          "after": "1e2b72f40e5730de1f3a2a4ef528fc26b66fcc0fa45210c63674338bd2d11f0e",
+          "before": "be8915bb5df0de8ef3e472bf2e5124de7efcd12ac5b494f9b937b29213374eda"
+        },
+        "_archraider_payload": {
+          "after": "b6f7138e7c860d4e39b21ca96027148111e42488d7907f61681ee86f726fa113",
+          "before": "af661d62e46bbcf709c4c5386e9fa5e6d460bac5980ef72e3a4723b93ac2cafb"
+        },
+        "_cloak_and_shadow_payload": {
+          "after": "72d3f5ef1bcd4a58cbd05adb756c8d153054d0e6aee64405d4011808ff468e37",
+          "before": "be89410cb94e339b9f7fab78d54b70e9cb588158e9d7faa9d8e5ce96924f5d4c"
+        },
+        "_lethal_ruse_payload": {
+          "after": "98f579c58afec739054f9b6130bd03719f26466dbbe815a26e36fc905f36d0f3",
+          "before": "b5caef6778876de38a039665031e7adad319e0a796b8b2e4ef79978968c09d9f"
+        },
+        "_webway_pathstone_payload": {
+          "after": "d4bc80710111f256a049e4a4597409af7694443f09d4ade34b3c90447e409eb7",
+          "before": "b12f0bb85aef4094dcc079a75e9ad64add64df5f6fbd3bce9fe39521cc738e5e"
         }
       }
     },
-    "tests/code_quality/test_faction_integration_contract.py": {
-      "after_sha256": "3faf1805efe1e401bd6a7986a44b14d5ccdee090473c1d66c7423b322e5f28d2",
-      "before_sha256": "f980c299676dbede9028299f52c8613223751a53770908a09a427f24e332c18e",
-      "owners": {
-        "_assert_gate_checksum": {
-          "after": "3592068146698e6a2386d28c436117072b93d5bb3e357a360f2b30b442f05ecf",
-          "before": null
-        },
-        "test_faction_integration_records_phase17e_completion_gate": {
-          "after": "4a09038a37033b484bf6b2fc5059b5b78019eb3e70e389df66d3e9b188d02aa6",
-          "before": "13313306bf6842f73b23a2547559cf459c6d7e435c4213db7d83fab64891b75b"
-        },
-        "test_faction_integration_records_phase17f_execution_gate": {
-          "after": "c8cda2728a7051634e54e59d725ea90cb554dd13223aa035747c2c9ad9e7ed63",
-          "before": "1110a1f606ede708acdd424012fe578c6343f31166d7b76a4a620af4a24bfc6b"
-        },
-        "test_faction_integration_records_phase17i_blocked_row_classification_report": {
-          "after": "fc07081ecea04866ce4dc9d4dc0a357a8b2cb5d3431fcc20a33f503ce1d02d3e",
-          "before": "28a1598bd57e120eadd68177cd24992ff0019b779cfde92c31c38f45ba05c14b"
-        },
-        "test_faction_integration_records_phase17i_named_handler_budget": {
-          "after": "0da76adb11122325715194826be81ebd5ad6cb158dc15b8532cf7926ebac98a1",
-          "before": "5446e928df607690ac1c7a1000034295499f7b4fb9bfb982e0d422f769acd4b7"
-        }
-      }
-    },
-    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
-      "after_sha256": "6a98f9ea8540f2e118751b6b8bfa1ac41774ec861e4b9f4d380ff89dfc405f9d",
-      "before_sha256": "71f54a77b861d1581b0136d7f910020b0c85128d0d10ab27bc3db66b6a8749c2",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_path_of_the_outcast_ir_support_2026_27.py": {
+      "after_sha256": "a094525d0bef343452f116d2a05ff48e69b84ed6084a25718ed32c9d2223eb77",
+      "before_sha256": "a2f61c8fe410e829728b850008da8a6ed231f6958c3d10e31950e6a3a31a7767",
       "owners": {
         "@module": {
-          "after": "bd5c064c2350b23f7d1c8e25980c19e5e60e03aeb8af7e9558d3b0fc407cdb4c",
-          "before": "ec03f2db7b38c11c3d51eec730c683f3da9dc768e7595c0b238a8255c5038f95"
+          "after": "7f6fa6663e1fa909425872ffcba70c296ed8ed2a5553009ba0911b47fc6a09ae",
+          "before": "fd8bea8c662bbb97dc0cb66cf20d7647e63da0ab4f2e94f69b37c107cdc0c669"
         },
-        "test_corrupt_realspace_only_revival_restores_before_placing": {
-          "after": "9e889a1e36fc6fa5f5b3e78033866b228df68621440d504509f874346be3d567",
-          "before": "5462d6ab83a79d2c09302d195f0fb82b138497032bd3faa24f29d3c30237a80a"
+        "_assassins_eye_payload": {
+          "after": "97b02b17cd78f22b8e22d4e9a210c813e00bc24dd0fa99c9122533e0a816a664",
+          "before": "c4fd32b3b1c23e73831f99a9b877819d8af767137e1ee9f379888d9f69f7b5a5"
+        },
+        "_camouflaged_snipers_payload": {
+          "after": "ea8bec22f92fb2f28df8ae2e8bac4aa3f532f40440f36850440ddd2fb8583c0d",
+          "before": "cb36f898fc2c668f061c3d0ae648b87bcd9368681c65bffa808c854196f45d12"
+        },
+        "_casting_back_the_veil_payload": {
+          "after": "9ec7bc36c098842d483b7f973b105af62721078f8994ec5416ed8c6da4f46fa7",
+          "before": "2e566db427ffee08f16fde3bf060aa9ae2de8b00b7e1cbc07a805dcd291158d9"
         }
       }
     },
-    "tests/factions/chaos_daemons/unit/test_v995_detachment_stratagem_windows.py": {
-      "after_sha256": "875774b6821cbc133cc5d167548d693e3d5cb908b204c599c2515ca955fd8ce5",
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
+      "after_sha256": "ace686c5ca9f55dad32492439e0d2c0ef7f4b6c2a176a60baa6db0959a85f563",
+      "before_sha256": "d42cdd750bbca5485e87251d44be4ee77e8138d15d8fd1cae468264dd269974e",
+      "owners": {
+        "@module": {
+          "after": "d7d85aab343fbdc432d2755873cb87d9d7c1f3d78d7bc6b9b69719186e7fde9c",
+          "before": "17345084d7bc3c8ed49abf26699b1715018be1d6a2bb85e54f8e20d802c48b9e"
+        },
+        "_detachment_rule_runtime_consumer_ids": {
+          "after": "c0e32f8d3dc5c4ccdd55673e13a15cf0af55119a1b1a26516535eedbef65903b",
+          "before": "e35fa1d423471f6fc2f66f8a0047ed9234cfd4fe3616c4b80beeee7510ca726f"
+        }
+      }
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_named_handler_budget_2026_27.py": {
+      "after_sha256": "9788c4f1e8975ee6fd608b9d769be1bcc7feab5a53832fcee128bf9a16b9dd9e",
+      "before_sha256": "b92eba0018058626c6d3ddebb1d47805fb5cd7cda5416782067c8bfaa09413dc",
+      "owners": {
+        "@module": {
+          "after": "2f3604fd5b97e559d0558c5fea9a8593d6eb38cddc17f04dbed6676d739a65b7",
+          "before": "43a2bf7ba1d4734a585d9b2d27567f6f1b4215ab5e5914996c86a4286fd33978"
+        }
+      }
+    },
+    "tests/factions/aeldari/anvanth_v995.py": {
+      "after_sha256": "ae63528cff26b750395907643b660b9097843d733f1d3afd0e4a9c5c0d70a543",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "c2552d9e086ad7016ae87c923e440f54443fe86c9d02fce5a164f3e979f05f30",
+          "after": "35ec5782e6daf60e709e085566a86fa1362727ba6fa7f490ce3f01665cf84f85",
           "before": null
         },
-        "_assert_corrupt_attached_reserve_restore_rejected": {
-          "after": "03267c41e97c42492e0b2fd07414caa3fc7f57cf3f938da878c367f892d72af1",
+        "anvanth_mirror_config": {
+          "after": "74c17b84ae881be511fa7517811c1ab6fa60f43403e0076153ad05b4e7cac5e9",
           "before": null
         },
-        "_assert_denizens_source_identity": {
-          "after": "3425d80dcea0928a91d458f1af7b1cdf03e6d8711fe81411ebe9aca0bd3257d5",
+        "component_detachment_definitions": {
+          "after": "32620438e57f7d7f0127488e914673041c8fd280d4a62240465413f4a0c689e1",
           "before": null
         },
-        "_cavalcade_apocalyptic_steeds_applies_movement_upgrade_through_lifecycle": {
-          "after": "b83d58901cde62a205b42ce60342d45349570f251eadd3f5fe96eeec3213000d",
+        "detachment_checkpoint": {
+          "after": "8ab6a44b2b4ec6c741c5cf5cf8c892ed23891883e54c2c43eac35ba6afa1838b",
           "before": null
         },
-        "_cavalcade_from_beyond_the_veil_arrives_from_strategic_reserves_round_one": {
-          "after": "689dec059ff79696692edb24c73115811d37e7797fa31d19073fd5d9d7921a41",
+        "october_muster_request": {
+          "after": "c688b971b31fdaf19d2f3492c62eb49c4c2f2dcc59f4d249faa4038ac23e6688",
           "before": null
         },
-        "_cavalcade_soul_shattering_charge_extends_melee_targeting_through_lifecycle": {
-          "after": "fa60ed7fc650512e2392c509b4b18097933c6434a4bdf6d845c451e03ce50fb6",
+        "pathstone_component_muster_requests": {
+          "after": "68f6d2cc980232ec6b35829f232cd1a7dac9f3e4c1dbe8ec22c0c70e5ced7ecd",
           "before": null
         },
-        "_cavalcade_unholy_avalanche_grants_fall_back_shoot_and_charge_permissions": {
-          "after": "02dbd588b20052d4e2e4a01900af9cfa1f644e28c55092ed9ee0ab63585cef20",
-          "before": null
-        },
-        "_cavalcade_warp_riders_moves_bloodcrushers_through_exact_event_ruin": {
-          "after": "5d11bd3f0bdc5f8232d7d6a327f878445485e80e9975840edcd405548e6a5f0b",
-          "before": null
-        },
-        "_component_definitions": {
-          "after": "b2e1d3ef6c88dbc775c193ed0f2d22992b90061ac6f34fbcc7016c22b66fe457",
-          "before": null
-        },
-        "_decline_stratagem_window_if_present": {
-          "after": "63eb6d749509a1d14b5b6371877420f37f2d04a6039ea449335f9b94483bc900",
-          "before": null
-        },
-        "_denizens_reserve_session": {
-          "after": "e376e3644713dd0dfdeb9a4a09d457de08ebe29d7a85e0718039a6cb485daafd",
-          "before": null
-        },
-        "_denizens_scene": {
-          "after": "746a282302b17a4fc7c40aa565f7d93902fe513fad650ecbcfbcacd9f4fdc21e",
-          "before": null
-        },
-        "_drain_fight_movement_requests": {
-          "after": "86a3962ac74d6c3cce3185c8386e3319aea63cc1c8743960b4a28c0bcda1329f",
-          "before": null
-        },
-        "_engaged_target_ids": {
-          "after": "69eab2d85cb152fc70233a1794aa24ea02944928be8f75ae2db88e5e78589cc0",
-          "before": null
-        },
-        "_incursion_component_definitions": {
-          "after": "727ba3a6cee77f2355c7b53d0ed749efc2c353a95db7b9ddaf19d0d2406c1a65",
-          "before": null
-        },
-        "_melee_declaration_for_weapon": {
-          "after": "415e9f52ce35bf86447d85cd4e65518df1024d266d49b60ebd1473046be9613a",
-          "before": null
-        },
-        "_melee_proposal_payload": {
-          "after": "b58e3bc4eb427888a13691ad2db60d337a8f9b597fd694155427bd748a220b98",
-          "before": null
-        },
-        "_request_carries_generic_rule_effect": {
-          "after": "cef7a5a656ba02a7573ce1995dddb445bc6e4d5aa022b247ca99d5df26adac0f",
-          "before": null
-        },
-        "_required_generic_rule_effect_for_unit": {
-          "after": "9f6f9cb83583da2a6266de0114749b679d54d9763eec6fd043e7d0e77a80f442",
-          "before": null
-        },
-        "_required_melee_weapon_for_model": {
-          "after": "b64d238fcb7ee53e741b128d7167c111c49f7222d166ea55a40c2f8ec716d739",
-          "before": null
-        },
-        "_rewrite_carried_ingress_effect_as_non_placement": {
-          "after": "c898476c968add5e22aef40b51ed35153d3b1a118aac9a7aaeb2bd84e6af9291",
-          "before": null
-        },
-        "_rule_effect_parameters": {
-          "after": "002be427250fb2b8ea33fc5195e945b0c5c10dce644e96ab0a695f10f0b44d3e",
-          "before": null
-        },
-        "_state_at_phase": {
-          "after": "66c9f6c9a2535eff00fd97f2792eedef235e1b353c680d15febee8b100d93394",
-          "before": null
-        },
-        "test_attached_flamers_normal_movement_selection_restores": {
-          "after": "e20f3400bf69c1e06802198cfe9b9e03238dd3be05359dd3e193d1fdd785ed3d",
-          "before": null
-        },
-        "test_cavalcade_inescapable_manifestations_native_window": {
-          "after": "f87c436051c23f3e48a694ffe59704d44206dee2be6d81e41afd6b6da68831ae",
-          "before": null
-        },
-        "test_cavalcade_native_lifecycle": {
-          "after": "2b62c10825cd78366a8beeb4a3a1b8949fb32adc3f103ef68568a61abf7ab89a",
-          "before": null
-        },
-        "test_corrupt_realspace_marker_and_rules_unit_authority": {
-          "after": "8807423ba9ff99904c9d684133a7d5c0d327693bf5e327cd726cee97acfc6ad0",
-          "before": null
-        },
-        "test_corrupt_realspace_native_command_window": {
-          "after": "1ba34cdf39784446fe2d533470de2188f5f001b56b4c6a06a95cf3f9741b1df5",
-          "before": null
-        },
-        "test_denizens_requires_committed_deep_strike": {
-          "after": "c489fffa5b77b8e1775c22e9923301ed78a3a169934400fc971d498af04101bd",
-          "before": null
-        },
-        "test_detachment_stratagem_cost_and_window": {
-          "after": "9d3a7bb18dad3144665e6848cb22690c13080371003a7e80c09ee2f484d3942f",
-          "before": null
-        },
-        "test_inescapable_manifestations_targets_mounted_friend_of_attached_fallback": {
-          "after": "be7f5a1111f8c4992cb9d6e9307828ea4333f75812fc56fc2acfd6cc584d1280",
-          "before": null
-        },
-        "test_native_v995_roster_metadata_correction": {
-          "after": "2c6df175d3e7f2e8429cae0b0ace1fa9c615c04d066ef1ffccb042c8e5b82c88",
-          "before": null
-        },
-        "test_phase_stratagem_viewer_submission_and_replay": {
-          "after": "2e2d19241855eefbc742a13379a513bc096081bd3efe2604eaf6ac9817afb227",
+        "pinned_anvanth": {
+          "after": "82abc9dc3aedca914d37bc96deedb06d7e0d5dd4a3b71ee93db6dd9ae77c6238",
           "before": null
         }
       }
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
-      "after_sha256": "d72f8f5ee4391f6391b4af603aaaeb01247cb984001b9ad5bb1a61c8f82d3420",
-      "before_sha256": "9dec05ddc1e6898fd1218d068e2795dc84d392919381f3c8a0d6b521759e96ed",
-      "owners": {
-        "test_punish_the_craven_native_fall_back": {
-          "after": "34df79b552af65833b89983fc3fadd3cb608d802bf3f1d430341d1672cc8a23a",
-          "before": "73931336f9cb9a5cd335ada5b1c4d031aa06ee6da0895803b496f12b3729a31c"
-        }
-      }
-    },
-    "tests/rules/section02/test_02_02_constructed_contracts.py": {
-      "after_sha256": "ce2bbfe114ab9189dee2e801b685613642233538723a2c6928e1410665088490",
-      "before_sha256": "f123dd2c7005b3e16c3bcfca17d8180fbf1ea9651309674f2ccca8a054d4207e",
-      "owners": {
-        "@module": {
-          "after": "f0c2ca88ec06db1e94108b91b2131a282ccb6265eee7200ac48987acc6a3b39f",
-          "before": "1a9ffe5da81178d51f3305d3d6c58ca1b9f88ff0d38a390f23c5c96951f964d9"
-        },
-        "test_02_02_03_random_move_is_resolved_at_selection_and_used_for_budget": {
-          "after": "df74992f9e32d325c9751dc0cfe38de14f246b2237eb00cac78e2eafe1ce22a1",
-          "before": "ddbd05170de10523bd337a33d95ccf35269ab4594c2313ace27e141480a518cf"
-        }
-      }
-    },
-    "tests/support/cavalcade_detachment_fixtures.py": {
-      "after_sha256": "b167b7a99a909f2c7a897d49f933dca4d9bb9a9f9f0d952bb78f22661226beda",
+    "tests/factions/aeldari/anvanth_v995_game.py": {
+      "after_sha256": "45dab30c8dda30a18e0ff6b538a4fdd439cd5780642e0fab5f2fe1de17ac0652",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "f2ba55eee4501a5952cee275f78735857c1528af0d75fba5006aee6db4e1c879",
+          "after": "a29186b6e637a9af00cc590fc4758761ffd36860f99305ca2e476e6de646cc59",
           "before": null
         },
-        "_cavalcade_datasheet": {
-          "after": "bceb0f234658c755836882933848ba7beb0d13fc0219270afaf3ee880247d5fa",
+        "_submit_decision": {
+          "after": "aba76d114f4ebcac767695261b80d9a949612e0c8ce87ee718f8646f9371e44b",
           "before": null
         },
-        "_exact_phase17n_warp_riders_ruin": {
-          "after": "e64e0faa52c9168c27d408236045d3ad8dfff4f2393f8a7c8f5e26cb395bedc6",
+        "assert_eldritch_suppression_result": {
+          "after": "144bd0dd417665e6916cee5702a7e4993a20fcc4e707e18455c807a7bcce72e4",
           "before": null
         },
-        "_longest_ground_wall": {
-          "after": "ff9bdde766ed97ec4bc06e0a730420305eb03af1e2799ada40e15823882f277e",
+        "assert_later_veil_shot": {
+          "after": "19128ef72496f6f263d4bdd1c57360c27cb5e31881258fde8ee985247bb2bb4f",
           "before": null
         },
-        "_selected_cavalcade_enhancement_ids": {
-          "after": "02ad5cd2df68da02b2141480aa3bb51e1c001db3962fef95199628d873c61e57",
+        "assert_outcast_expiration": {
+          "after": "a77061dae29ad7faf638261322d12e35c11baf0e4670ad37652c1dda1247e8c4",
           "before": null
         },
-        "_unit_muster_selection": {
-          "after": "9cf945489a53eb3f771ddf31c5369c9835997a80892b059eef28a9ea012bd2f3",
+        "assert_outcast_hit_target_rejections": {
+          "after": "f703006c0ee142d29fdb7943b1df8cc47ab1c8dd58c986968acc6923dcaf8f71",
           "before": null
         },
-        "_with_model_poses": {
-          "after": "289d7758703297bcd780f4a05969f283655994028ecb71cc3f316f8dca752dfa",
+        "assert_post_shot_distance": {
+          "after": "76a02716e07cf2d15845b132d76e7a45a92489259741a401f40033b4ebe9d1e6",
           "before": null
         },
-        "advance_to_movement_unit_selection_with_reserve": {
-          "after": "a0daff381c32a7bef5c5ef62ef63e56d16b96e55a47fd35995200854ea84e4c0",
+        "commit_corsair_post_shot_movement": {
+          "after": "6db193847cd7dc630aa743f491ad03e75e60fcfbb5c6f900a9a73416c95437d7",
           "before": null
         },
-        "army_muster_request": {
-          "after": "b49d48f9086d3e97b065f9748f00d7668a1444f2b839f270c9556ac90e4db2be",
+        "commit_pathstone_deep_strike": {
+          "after": "3fcceb335ef01d821a9b5d99c651cb43e52b4d553313e58624473c381812af08",
           "before": null
         },
-        "bloodcrushers_cavalcade_config_with_traversal_ruins": {
-          "after": "0f05d8bc47ea05a1e6d5148b96845bd500a343d0de1452c860f5b07b887672b5",
+        "corsair_shooting_casualty_window": {
+          "after": "d606188d474d1ae184ef5b4e523d46a54034813fdb1672867d3473b0f76ffa65",
           "before": null
         },
-        "bloodcrushers_deployment_pose": {
-          "after": "be0727cb7c0b1934fa5a15793d4a0f69599e59506b7cea1245474d07c2ba3f1c",
+        "play_anvanth_mirror": {
+          "after": "79f08cefc775a283837d03e76e4ad2faffe11b028a8cb2dcca5b4611a5d65043",
           "before": null
         },
-        "cavalcade_catalog": {
-          "after": "c3b4caa17083d306d821bcc639c623fc6f3125896387aa301e04469db334502d",
-          "before": null
-        },
-        "cavalcade_config": {
-          "after": "ff109ac1e434434567ae98affaf8e1bbb88d7168c3e89788f6b5c98abb48520c",
-          "before": null
-        },
-        "decline_stratagem_target_proposal_if_present": {
-          "after": "16d02eb2cb78d2b469676c8bb484a01fce6a70ac4f19172d6db8a648c44f45c7",
-          "before": null
-        },
-        "event_payload": {
-          "after": "98c87c1c56faa797009d770501f52c5665d83a459e0099501690526610f1f102",
-          "before": null
-        },
-        "grant_cp": {
-          "after": "1d4c20dff9e4c7df0e625d2145c129d6c80425a6cdf07e47c4b895f090689293",
-          "before": null
-        },
-        "mission_setup": {
-          "after": "3b612106712b00299193e0654dcbcf93ec068674b5bdb907c811c36201941c1b",
-          "before": null
-        },
-        "move_enemy_unit_into_coherent_side_engagement": {
-          "after": "4c4e25419d43d4c46247e2fe34a49dbd3a46d0777bd69068285258a5e3d3540e",
-          "before": null
-        },
-        "place_warp_riders_ruins_traversal_positions": {
-          "after": "b2e779def1556cf678688dc10e604c328f9b96fe68fc58d5f6f26abb5b52e2f5",
-          "before": null
-        },
-        "rehydrate_lifecycle_with_empty_decisions": {
-          "after": "96ba211119192187dfb7665c043ec88784c1a13027a264165b8fabff44406bd5",
-          "before": null
-        },
-        "require_unit_placement": {
-          "after": "d17cbd4e509beae6504ee52679b76fae1bb44f27981d0ea59b4a3f86b5586b53",
-          "before": null
-        },
-        "required_option_id_containing": {
-          "after": "9c6f54cdc9daf2aaaa298639a8229c436aa59321d36ee960718f06be9879a01d",
-          "before": null
-        },
-        "runtime_content_bundle": {
-          "after": "d0716474123ee8bfabca380c326e165da28d847c52d2f3a6612fe10defa7f824",
-          "before": null
-        },
-        "soul_shattering_charge_fixture": {
-          "after": "517633159f7e4e07eff7d9f715a918fc5ac62d85d7c7eb4b3a0a6c8b9c4612c1",
-          "before": null
-        },
-        "strategic_reserve_placement": {
-          "after": "1cb445e82014d0e2f5b269a5c8f53e2d2f406cfccd856eda451fb7542b378bcd",
-          "before": null
-        },
-        "submit_placement_proposal": {
-          "after": "0080e0a78b9d2983fb2728dacb9d151f2f05cfa36a0d6e634d6e6d4a0b849b7e",
-          "before": null
-        },
-        "warp_riders_ruins_traversal_vector": {
-          "after": "6062ab7a0dbbada1c1e06d95f2ea45efcba050f4baa7a0e62de3a66b0354c82d",
-          "before": null
-        },
-        "warp_riders_traversal_ruin_from_state": {
-          "after": "15becb6b46fa36be44df5088eeda8bba7b7334a3f1b8e1f055e4f95269cf0727",
+        "submit_pathstone_opening_decision": {
+          "after": "fd4a202e0b34de6d9b85eb9160b220baae82be3aba157514691a93b2a72dfd75",
           "before": null
         }
       }
     },
-    "tests/support/daemons_v995_native_smoke.py": {
-      "after_sha256": "96c8eefeffd24e84051db3c5e3a84ba2d7b4716b347247a8cc9a5efba79e9d70",
+    "tests/factions/aeldari/integration/__init__.py": {
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "5eeb7b6db79ffc23899fe6095d4aa12f38a61373c48238c401b8a662525ea81f",
-          "before": null
-        },
-        "_assert_completed_phases": {
-          "after": "f711f27852a8183f7bc655fa116c5af081808256680808c6030099a8ee94836f",
-          "before": null
-        },
-        "_assert_reserve_history": {
-          "after": "f291a8d5efba112105b7e762f7108fe2a1825ef721332e5ca2a8290ada99ee30",
-          "before": null
-        },
-        "_drive_smoke": {
-          "after": "d789f16b4d0900a100e88f9623ee22aa9316c59f0a8f6c53a85446ac0249c27d",
-          "before": null
-        },
-        "_placements": {
-          "after": "a34eccc2c3e24c7fbe6c6c29de25f0a69b2006392a3cab7e97fd02927cf4ae01",
-          "before": null
-        },
-        "_reserve_action": {
-          "after": "d83c29298a5b8e987825425831e72ba34ce50a6e835d6c3a8545fa31e4cef7e5",
-          "before": null
-        },
-        "_sequencing_option_id": {
-          "after": "36cc67fb71e0898fd3c31dae6445366fc3b5706401d71fe541af09a7a0f4ada9",
-          "before": null
-        },
-        "_start_matchup": {
-          "after": "6022c06afe468dcc4c529b3b1f755b03f04fc22938e6cc8582458ccdf8fead8d",
-          "before": null
-        },
-        "_verify_replay": {
-          "after": "32b11bd39e293db0eed5c804737212013b799dc2a75654939b11c1b12d74573a",
-          "before": null
-        },
-        "_write_checkpoint": {
-          "after": "88cda6545e7e3add174f9b7c6d6d29935921a991f9505e2c7f5fac4d14ae3f4e",
-          "before": null
-        },
-        "main": {
-          "after": "6869f0587fe62259f35b5e502fcc40f33e8df7d029398105649145c24736064f",
+          "after": "ad2e13b69c4fc1fda46413f740f426fc1793cfc6d6da8d226ba619f1aef48be7",
           "before": null
         }
       }
     },
-    "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py": {
-      "after_sha256": "bbbe6eb425ebc957ed3728fb86cd0d589f4333b17995ea05c56bfd2faa14c1c3",
-      "before_sha256": "2eceb2791c54846982603e64a67ad594336d530e6135c563bbb62fc488c53f01",
-      "owners": {
-        "@module": {
-          "after": "389618a9478005583eed517f7d2a4eb295fa133d45afaa82ebc007e1dba68cfe",
-          "before": "0ef53246e931d64e7511c304bb10a0214b83c8b90bcc874c6abbd677734f9604"
-        },
-        "test_corrupt_realspace_target_policy_uses_controlled_objective_selection": {
-          "after": "a1e6229776152a9a592732269cf5b9807c4bed2e645856131413e0e3747028c3",
-          "before": "d7664e87762da9bf355cae63ed4a113d025849a2f0044a0fc0c5e8a323e27573"
-        },
-        "test_denizens_target_policy_requires_deep_strike_arriving_unit": {
-          "after": "c4ce165828d5fb35c28f3997aa37bed9b493a12cccc15fe244e09a7ff0c23e2f",
-          "before": "6c988c50c45986df234f8601c1da880360bb7fbc2210a0d5f4a5f0d60a6e7cb2"
-        }
-      }
-    },
-    "tools/generate_chaos_daemons_v995_stratagem_correction.py": {
-      "after_sha256": "1c1ff10f4089ac1fc016e842cbf427a8814aaabeb37f210256236b703d67c4a3",
+    "tests/factions/aeldari/integration/test_anvanth_two_rounds.py": {
+      "after_sha256": "99298dd499ef2f2fdf8c0915328ad400b7754da187a4afe51cbbfe787715ecbc",
       "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "6f637f658e94d4237d19b89072033b483424ceaa19d20f16b360875eaac2f030",
+          "after": "9631e790bd3a58a367abe490258ad2c23928c4033bb41dc6b5611d098e8f2937",
           "before": null
         },
-        "_runtime_metadata": {
-          "after": "62c49a0fb65fe8eb7e153e5128a7123fa8fa436c2881822a5f6b6f88320884dc",
+        "test_anvanth_plays_two_rounds_on_official_reconnaissance_layout": {
+          "after": "676ee03e0aa2b757baa9e722796faa01db33ac05003b8f0a713489911f0833a7",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/aeldari/unit/test_anvanth_october_muster.py": {
+      "after_sha256": "8c817969c1db25ffa2f61a5811d4f47ac64c8337e2a5451494206195fca16f0d",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "51c714f48fd5ecdffac4078195308b628d25f1a831e370c2163f8327ab4fc004",
           "before": null
         },
-        "build_artifact": {
-          "after": "12015937e7ee255dbd931ccc31b0bad64805b705af711bb50b06949d3fec48a6",
+        "test_anvanth_strictly_musters_with_october_points": {
+          "after": "2cf7648430cf7a8147b4b393db5055a00a54e2308cb6086e6be7fe6fea79edfd",
           "before": null
         },
-        "main": {
-          "after": "8a0c038221c2145e2b435095aca994939d288413883c5b638c2387a67d6351c3",
+        "test_outcast_upgrade_native_bearer_eligibility": {
+          "after": "4b9914409a461a244600862c0dcb6095c00f238566b1608213da2d90b23db66f",
           "before": null
+        }
+      }
+    },
+    "tests/factions/aeldari/unit/test_generic_rule_ability_registry.py": {
+      "after_sha256": "4e06b87ed16a9e7638ae27308ed7e60db61809674c3fdae0d433eee0cdc1c6c1",
+      "before_sha256": "98aa14f618b2578760c34abbde73aeb8a3839f778e3c008acd51deaab8feac87",
+      "owners": {
+        "test_default_generic_rule_ability_registry_maps_corsair_coterie_enhancement_grants": {
+          "after": "5b1d7cab16e47e5858b1de34238c7214fc5f6755df283a3d02c38eaf4b1e4993",
+          "before": "9c30984c2c6fb0d2edc196effc4d755ca6334ff8103de6e8d0daa6ec40a998a0"
+        }
+      }
+    },
+    "tests/factions/aeldari/unit/test_wave1_detachments.py": {
+      "after_sha256": "e9070dd144332518f487e0dac4dd6dfbe8d34444cb02c32031905e17749c8392",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "9a4d080e23e9f14c40249f6e115afa60ba40f655458c912b3c811c2f10af500c",
+          "before": null
+        },
+        "_pathstone_component_config": {
+          "after": "0667b13c51b8c143d3db9c95eb3fad0b7cf96e33435ee14552844d44faf5ec14",
+          "before": null
+        },
+        "pathstone_window": {
+          "after": "84841c7e576e3df66b903a61485686fd4d29e4ced4378d594c73ee409868d630",
+          "before": null
+        },
+        "test_archraider_native_start_battle_and_cost": {
+          "after": "10ee42775511011c46996795d7800e364c634a69b7101a27f90060383b0706db",
+          "before": null
+        },
+        "test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore": {
+          "after": "8c83049e0ed5bf5ac3469022389c71237bef502604d6bf8aee2c3b99f29db538",
+          "before": null
+        },
+        "test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit": {
+          "after": "b04f1852795588b51fa115067e76437f9da16995e39b325fbcc46c1ae9c4905b",
+          "before": null
+        },
+        "test_cloak_and_shadow_uses_recorded_owner_and_live_range": {
+          "after": "68edb37e8387204b7a3dba14b7f01026f9062462520a3befd8b7c24da57618d6",
+          "before": null
+        },
+        "test_corsair_casualty_stratagem_commits_attached_movement_after_restore": {
+          "after": "a1fddb30017d7ada8160982ecd7ca9e3e582eedb0579ee4523eafd1f418aa6d2",
+          "before": null
+        },
+        "test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit": {
+          "after": "7e2376192ec7e5abaaa09c179d5817b6f75cbfa8f998b8aa04f35de31211ada4",
+          "before": null
+        },
+        "test_infamy_uses_native_objective_control_modifier": {
+          "after": "d4e0da115dfa149002939f9045ab741b7f9be0bce39cac6c3a82765e346730c3",
+          "before": null
+        },
+        "test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_unit": {
+          "after": "81011341f1a984046e4b7b9f3e49c7495582e7e0dac6d9da8aa04b8c333fb381",
+          "before": null
+        },
+        "test_lethal_ruse_attached_offer_uses_movement_opening_engagement": {
+          "after": "45e9f2fd880f087dccbe10217cd6ac6e3d1447dfea520b355fe607af5962c9f1",
+          "before": null
+        },
+        "test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore": {
+          "after": "effd85f5b0fd894dde8be380dbc7db38a0810c26e4a8bc7e559fd0828c85279f",
+          "before": null
+        },
+        "test_outcast_ambush_offers_only_on_own_shooting_turn": {
+          "after": "b8b8009620fb04c4b70f6d160a75ce4cb0d37030966a2c6471a2781af6ec687a",
+          "before": null
+        },
+        "test_outcast_post_shooting_cards_restore_and_replay": {
+          "after": "c278679e9abb2915dcc1c01a387986faadf1cccfc56b5432ca8ac86377655f75",
+          "before": null
+        },
+        "test_outcast_upgrade_changes_native_shooting": {
+          "after": "b6d36bc347f77aa1f2fae9272a77efb4ac8aed0435578bab67fa8bffb4e3aa77",
+          "before": null
+        },
+        "test_pinned_detachment_inventory_loads": {
+          "after": "c1ec42a50b7f2ad1b35277a3d15a686a1de9959e2fe24f0520ebdb6f1b762fef",
+          "before": null
+        },
+        "test_pirates_due_changes_native_fight_rerolls": {
+          "after": "78dd200377e58106a844edc55ddfa32fd6107f70c564e12aec6224dda0c1e164",
+          "before": null
+        },
+        "test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move": {
+          "after": "dff46337cad6d1d5b34e5f3a59d6b4ab23870303b46a9d5c05d5e204a1dda9d4",
+          "before": null
+        },
+        "test_simultaneous_archraider_and_piratical_raiders": {
+          "after": "6a611b39c62a7e1b4136e5895c6f7b88a25b296bcd5c46f4bff431a2a16bdea3",
+          "before": null
+        },
+        "test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model": {
+          "after": "612d8e1b80b844626367b622503389ca6637897d476e3e519bcb040348e9d7a9",
+          "before": null
+        },
+        "test_veterans_and_archraider_bearer_eligibility": {
+          "after": "a75439621bb82482dd2b6f35742a514710200ff641652c8866a213ee2d3ebc98",
+          "before": null
+        },
+        "test_void_thieves_secures_an_objective_once_per_attached_rules_unit": {
+          "after": "5ea4af5c94122bdc9d5d87f567c97d74527ea719498e7926625f205ec757f5b8",
+          "before": null
+        },
+        "test_voidstone_changes_native_saves": {
+          "after": "d155e6b9e57bd0b9fed940b4c6e6ce0b32670f9340bbd8ac559961f15a248624",
+          "before": null
+        },
+        "test_webway_pathstone_accept_decline_and_exact_replay": {
+          "after": "641e60508cd1ffbe118d2eaabcad2c47f9ebf2bd46f77e2f4f6c4b21b4620bf8",
+          "before": null
+        },
+        "test_webway_pathstone_applies_at_native_attached_reserve_declaration": {
+          "after": "2860026b684814920a697574bac161356934528ef3188e69800f37ec4e2a3a9a",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/aeldari/wave1_card_scenarios.py": {
+      "after_sha256": "b1209f1548c451b04c4944dfd1715bdc1dddd654970189b6975319aad353c2c4",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "575253979c5ce5072141b186d79d58a5d665b457512d71ee63d5e400e6b87ad1",
+          "before": null
+        },
+        "_assert_archraider_replay": {
+          "after": "b183493829bb3420ff61ecf0eeffb0b40ac0fdb9ecdc901c97dad33098a0fdd3",
+          "before": null
+        },
+        "_assert_start_battle_history_rejected": {
+          "after": "02851a9b6aa56d85cb5b6fa5adad75cea94a3c601e888f9ca8cc4a6a678598b2",
+          "before": null
+        },
+        "_opponent_ambush_window": {
+          "after": "2e05812c0fbf2e32744cca13db3237e30cf9ba948793b9ff621f7a2a12d5dc95",
+          "before": null
+        },
+        "_restore_archraider_choice": {
+          "after": "97970f94cb55a22aaa420e47e9e90c6584097a8098d64177728901515d5844b8",
+          "before": null
+        },
+        "assert_archraider_native_decisions": {
+          "after": "c62a4bd65fea1f19ea91350beedb18eac3ceb48388ac2d04c0605c473d7a5163",
+          "before": null
+        },
+        "assert_detachment_inventory": {
+          "after": "7ca0e52defd983221f460b6d8524befa7e8e53823ce1168ee4bcb1ea1e0fc887",
+          "before": null
+        },
+        "assert_infamy_objective_control": {
+          "after": "ef4f8e7e73fdc7345ad4bfe4cfdc2da6894bfc4c2d8735f77e4b4dea4dfa9b16",
+          "before": null
+        },
+        "assert_outcast_ambush_shot": {
+          "after": "d8d2123700cab5dd9974ee9b7226b6abc540d6bef681d1dce239340f0913624e",
+          "before": null
+        },
+        "assert_outcast_upgrade_shot": {
+          "after": "3b1a23f956193e8a6a3d0d53fbddad528198ed1543fd4afd0a8b9641f05729b1",
+          "before": null
+        },
+        "assert_pirates_due_fight": {
+          "after": "06a904183e68a55d130e98a85f4cad5fc734bc2e666b09387cb90ae5bf0d45f4",
+          "before": null
+        },
+        "assert_simultaneous_archraider_and_piratical_raiders": {
+          "after": "582e0fb3472216f6c6b63d06ce3772325b62aa920904210e36fc3b5f55ebfc30",
+          "before": null
+        },
+        "assert_veterans_native_muster": {
+          "after": "26455bdcb7f94e8e8cf7d80657e0682c8432690ddd341c6b12452ff0f1cac2df",
+          "before": null
+        },
+        "assert_voidstone_save": {
+          "after": "2c28e374cbc0ade2ad46c1aa2a924759d06846301fa76cfc5daf275fa83ded9a",
+          "before": null
+        },
+        "card_assignment": {
+          "after": "f1bd086c9a37ced7ab79071fc51f20431e37d091ab69d4ef02ee12267525cc7d",
+          "before": null
+        },
+        "committed_rifle_pool": {
+          "after": "1afb3d23479a88062a3a24a73391a43c03b39e739647987a4c02729eb414bbd6",
+          "before": null
+        }
+      }
+    },
+    "tests/infrastructure/rule_execution/unit/test_generic_rule_ability_registry.py": {
+      "after_sha256": "be9d50bc4b679a1ca8fd01257fcfe8fb5e53fd632c7826364e49a7e39328c662",
+      "before_sha256": "9aaf2f77a7778d7c4c578ddda0a11bf05c068b6adea7fbb9f702b2046d1fd18e",
+      "owners": {
+        "@module": {
+          "after": "d3393453069b539151dd45df9502fd391699049672d78cba762902da7dc71622",
+          "before": "2ee17e479c5b0e0072354db184bc57c46e35ab78d43b7719c359604277c84d90"
+        },
+        "test_generic_lifecycle_shared_handlers_reject_wrong_context_types": {
+          "after": "b7d065309d9df4b2c6965a6edca66d9ade3e89bef224f8603e6bf9ac4c402b6e",
+          "before": "a55d2901797e20f96fca4f69a67039330dec208417401a7b5280ec2ea01eecb0"
+        }
+      }
+    },
+    "tests/infrastructure/source_governance/unit/test_blocked_row_classification.py": {
+      "after_sha256": "45a2ce7f9ba01f93a229927407a7ac141d3d850223c24a2301ec0beafa7bd731",
+      "before_sha256": "b10de433dbd34b4fb9d4d6deb1e3aada7099370338ddccf194daf346136af289",
+      "owners": {
+        "@module": {
+          "after": "39fa35852ceb0bab0d3a5a8005001d6974626b5d02865049e70af495a3869f03",
+          "before": "65a075c7858437663f5ab5d8ffab21d65ff774e9402f8748e11079a60d040d49"
+        },
+        "test_phase17i_existing_template_report_uses_phase17c_template_families": {
+          "after": "9909cbcc252fc434a2e089148995a1da77d116314a5f6979d4575a90846a840c",
+          "before": "9105ba7b172e098aeb279ad9e880312a55f5dcc93a3e30a03033b13af1632b7a"
+        },
+        "test_phase17i_missing_capability_report_groups_rows_by_family": {
+          "after": "2cfc95eaccdef4bb31c87a33fcd437d646a660542d9e00780a6dff7d30142ae5",
+          "before": "cc87e5445e4f586c61e0fe0918def620770b99c5b8bd8ada1ffb231b2815af9a"
+        },
+        "test_phase17i_source_text_boundaries_are_explicit": {
+          "after": "15a7bbb0d45d398f41d0bb620807cd5fc93e1e57b049b9243ec0bf95ce120014",
+          "before": "3166d61720251c96c9e99ef31b6f153a393fd5bb6d3c915987db5deea5dfbbda"
+        }
+      }
+    },
+    "tests/support/faction_batch01.py": {
+      "after_sha256": "32fb6ed9e2d1d7ddff1ade42f858c028fc36af522cfe88eb32f1fbd2be1dc7f5",
+      "before_sha256": "935524823a7f9bdf3f5e9025a70121ab5d180ae83dced14bae304870114816ea",
+      "owners": {
+        "@module": {
+          "after": "4671d07c10a9ebad95df6ed94ad579e9e886dea8b4e23419a0e2b88b5729fbc4",
+          "before": "2ca9e7619fa5723a4f6bf0f059ece02a807beaee502535a97f570a59a75e715a"
+        },
+        "scene": {
+          "after": "45e92ac06829918c5a048540b14836e007422ca592e7929922a19b9e3b76d162",
+          "before": "906f69468e4379e681c1141cba3a7a65339b568bf6872a0021cac4b03e6d1177"
+        }
+      }
+    },
+    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+      "after_sha256": "227ddfbdc13a363e5a0155c837e572fb6f2c372dde95ff1e932f481803f2bd8c",
+      "before_sha256": "d654c833671554ab9e848751fc5d7b7399f025845ee363f495ca369623d5403d",
+      "owners": {
+        "@module": {
+          "after": "a861e45feb2c26c00d61c7b018f8150918d33af985830b280a069c73eca00945",
+          "before": "dcc4dae0f7a8da9ba950a7b67beac6720ae53a9f9e8f92cce7549008a9c1f16e"
+        },
+        "test_archraider_setup_choice_records_selected_model_state_and_event": {
+          "after": "00651b69273c74b29a7142ab11ae03029b4309813647de44a1fa9040807c20b6",
+          "before": "660969575b0acac4e64a8169d43ba4300259d55f7987e85b65d5ebd8e66d3b11"
+        }
+      }
+    },
+    "tools/generate_court_of_slaughter_anvanth_catalog.py": {
+      "after_sha256": "61f791803e46bb646f57ee2640bace0600e276824971c89913f10ad3656c8027",
+      "before_sha256": "2cfaa281577c47cd8614ce5ce51bcc811b381ffaff05cd78fb5e29f1371f25fb",
+      "owners": {
+        "@module": {
+          "after": "d8e95a2c82f53241e11d85214e6d9423ab4badb94b1858f9054142a0ff0505ec",
+          "before": "ec3f9a9af70272d64911602cc0bf063cbbb6c55600fdc455c1f441566dde6c96"
+        },
+        "_enhancement_definitions": {
+          "after": "61d14d94d046b824b47373a41d4255426cc3cbdf23f6ced1ee78955b1e8042e9",
+          "before": "2c195c74426c70052d16e9100cea44a2d5aa88d651a85cdb683984d690199842"
         }
       }
     }
   },
   "comparisons": {
-    "fight": "docs/performance/current/daemons-v995-command-fight.json",
-    "objective_control": "docs/performance/current/daemons-v995-command-objective-control.json",
-    "reconstruction": "docs/performance/current/daemons-v995-deep-strike-reconstruction.json",
-    "visibility": "docs/performance/current/daemons-v995-deep-strike-visibility.json"
+    "dice": "docs/performance/current/aeldari-wave1-dice.json",
+    "dice_sustained": "docs/performance/current/aeldari-wave1-dice-sustained.json",
+    "movement": "docs/performance/current/aeldari-wave1-movement.json",
+    "objective_control": "docs/performance/current/aeldari-wave1-objective-control.json",
+    "reconstruction": "docs/performance/current/aeldari-wave1-reconstruction.json",
+    "visibility": "docs/performance/current/aeldari-wave1-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "a007d93f62624bdfc6a5133ccd4024280ecdfb8830422dd211b55c6f8a2e1fc4",
+  "operation_map_sha256": "8c93ca5ea0729f15f8df2e47a0e80def2a873a1185df922b100ad520dc8caf75",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "FACTION_INTEGRATION.md": {
@@ -948,30 +1274,40 @@
       "operations": [
         "supported-acts-current-source-documentation"
       ],
-      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "rationale": "Aeldari source evidence, roster inputs, or deterministic catalog generation.",
       "selected_families": [],
-      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
-      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+      "source_obligation": "Records the pinned source/package identities and native October roster legality.",
+      "unchanged_work": "The source documentation and generated evidence preserve the existing comparison drivers and their fixture bytes."
     },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
       "category": "rule_semantics",
       "operations": [
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "rationale": "Regenerate exact semantic equivalence after linking the two previously omitted Aeldari detachment-rule consumers and correcting Ambush and Archraider.",
       "selected_families": [],
-      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
-      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+      "source_obligation": "Records the pinned source/package identities and native October roster legality.",
+      "unchanged_work": "The source documentation and generated evidence preserve the existing comparison drivers and their fixture bytes."
     },
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
       "category": "rule_semantics",
       "operations": [
         "supported-acts-current-semantic-artifact"
       ],
-      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "rationale": "Regenerate the detachment status index after linking the existing source-backed Aeldari rule consumers.",
       "selected_families": [],
-      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
-      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+      "source_obligation": "Records the pinned source/package identities and native October roster legality.",
+      "unchanged_work": "The source documentation and generated evidence preserve the existing comparison drivers and their fixture bytes."
+    },
+    "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "blood-offering-catalog-and-admission"
+      ],
+      "rationale": "Refresh the generated support matrix to reflect the two source-linked Aeldari detachment-rule records.",
+      "selected_families": [],
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
@@ -979,50 +1315,74 @@
         "native-ranged-attack-count-reroll",
         "paid-fall-back-reaction-source"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Record the final setup boundary and the native order decision for simultaneous player rules.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
-    "docs/factions/audit/chaos-daemons.md": {
+    "docs/factions/aeldari.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Governance or evidence path assessed against the exact source and operation map.",
+      "rationale": "Regenerates the Aeldari support document from the exact existing source and runtime inventory.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/daemons-v995-command-fight.json": {
+    "docs/factions/guides/aeldari.md": {
       "category": "governance",
       "operations": [],
-      "rationale": "Capture the current exact-base matched measurements and their unchanged policy budgets.",
+      "rationale": "Repository policy or documentation for the reviewed Aeldari slice.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/daemons-v995-command-objective-control.json": {
+    "docs/performance/current/aeldari-wave1-dice-sustained.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Capture the current exact-base matched measurements and their unchanged policy budgets.",
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/daemons-v995-deep-strike-reconstruction.json": {
+    "docs/performance/current/aeldari-wave1-dice.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Governance or evidence path assessed against the exact source and operation map.",
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
     },
-    "docs/performance/current/daemons-v995-deep-strike-visibility.json": {
+    "docs/performance/current/aeldari-wave1-movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Governance or evidence path assessed against the exact source and operation map.",
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
       "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-objective-control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
     },
     "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
@@ -1033,10 +1393,10 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Aeldari source evidence, roster inputs, or deterministic catalog generation.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Records the pinned source/package identities and native October roster legality.",
+      "unchanged_work": "The source documentation and generated evidence preserve the existing comparison drivers and their fixture bytes."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
@@ -1045,189 +1405,231 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/command_phase_start_history.py": {
+    "src/warhammer40k_core/core/detachment.py": {
       "category": "rule_semantics",
       "operations": [
-        "command-start-pause-history-reconstruction"
+        "aeldari-wave1-enhancement-bearer-keywords"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-retain-post-shoot-catalog-hook"
+      ],
+      "rationale": "Preserves the roster-scoped post-shoot hook registration when source models die before strict reconstruction.",
       "selected_families": [
         "reconstruction"
       ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Retains native Aeldari post-shoot authority across a casualty and exact pending-decision reconstruction.",
+      "unchanged_work": "The installed handler still derives active and rule-retained source models and historical hit evidence at the actual shooting boundary."
     },
-    "src/warhammer40k_core/engine/faction_content/bundle.py": {
+    "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemonic-terror-ordered-retreat"
+        "aeldari-wave1-start-battle-tracked-target-candidates"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Publish the existing source-backed tracked-target selections as mandatory start-battle timing candidates.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Core 01.03.02 orders simultaneous mandatory start-of-battle rules by their owning player.",
+      "unchanged_work": "The existing attack, restore, and setup workload fixtures retain their driver definitions."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py": {
+    "src/warhammer40k_core/engine/core_ability_state.py": {
       "category": "rule_semantics",
       "operations": [
-        "cavalcade-inescapable-canonical-target-source",
-        "daemons-v995-cavalcade-stratagem-timing"
+        "aeldari-wave1-formation-keyword-sources"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/rule.py": {
+    "src/warhammer40k_core/engine/enhancement_effects.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v995-incursion-distance-grant"
+        "aeldari-wave1-enhancement-keyword-scope",
+        "terminal-enhancement-restore"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/stratagems.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/army_rule.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v995-incursion-stratagem-rules"
+        "aeldari-wave1-battle-focus-movement-identity",
+        "cumulative-exact-023"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "daemons-v995-shadow-legion-stratagem-rules"
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [
+        "dice",
+        "movement",
+        "reconstruction"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/generic_rule_ability_effects.py": {
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/enhancements.py": {
       "category": "rule_semantics",
       "operations": [
-        "committed-deep-strike-rule-ability-validation",
+        "aeldari-wave1-corsair-enhancement-rules"
+      ],
+      "rationale": "Register the existing Archraider model selection with the final-setup hook and preserve its runtime modifier continuation.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/rule.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-corsair-detachment-rules"
+      ],
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-corsair-stratagem-rules"
+      ],
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/rule.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-outcast-detachment-rules"
+      ],
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/stratagems.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-outcast-post-shot-stratagem-definition"
+      ],
+      "rationale": "Adds the printed own-turn restriction to the Path of the Outcast post-shot definitions.",
+      "selected_families": [],
+      "source_obligation": "These three Stratagems use the owner's Shooting phase after an eligible unit has shot.",
+      "unchanged_work": "Existing timing and target selectors evaluate the same choices for eligible own-turn shots."
+    },
+    "src/warhammer40k_core/engine/generic_rule_ability_registry_aeldari_defaults.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-archraider-previous-start-binding",
+        "s25-src-warhammer40k_core-engine-generic_rule_ability_registry_aeldari_defaults"
+      ],
+      "rationale": "Remove only the retired generic early Archraider model choice bindings after moving the choice into the existing start-battle registry.",
+      "selected_families": [],
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
+    },
+    "src/warhammer40k_core/engine/generic_rule_ability_registry_defaults.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "dark-pact-timing-scope-039"
+      ],
+      "rationale": "Stop populating the retired Archraider entry in the default Declare Battle Formations collection.",
+      "selected_families": [],
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
+    },
+    "src/warhammer40k_core/engine/lifecycle.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "attack-reroll-casualty-order",
+        "counteroffensive-fight-type",
+        "d04-combat-lifecycle-continuation",
+        "order135-gathered-attack-steps",
+        "serialization-replay"
+      ],
+      "rationale": "Enforce the retained source population and actual choices before accepting setup ordering or a finite continuation.",
+      "selected_families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "source_obligation": "Core 01.03.02 orders simultaneous mandatory start-of-battle rules by their owning player.",
+      "unchanged_work": "The existing attack, restore, and setup workload fixtures retain their driver definitions."
+    },
+    "src/warhammer40k_core/engine/model_keyword_grants.py": {
+      "category": "rule_semantics",
+      "operations": [
         "order123-datasheet-identity"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/lifecycle_state_queries.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "attached-reserve-checkpoint-projection"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [
-        "reconstruction"
-      ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-wrath-lifecycle-stratagem-prevalidation",
-        "committed-deep-strike-checkpoint-authority",
-        "scorn-the-witch-reaction"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [
-        "reconstruction"
-      ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/objective_control_record_authority.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "sticky-objective-attached-lineage-provenance"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [
-        "reconstruction"
-      ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/phases/movement_action_decisions.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "gore-hungry-onslaught-phase-opportunities",
-        "movement-rule-branch",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/phases/movement_handler.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "gore-hungry-onslaught-phase-opportunities",
-        "movement-rule-branch"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/phases/movement_reinforcements.py": {
+    "src/warhammer40k_core/engine/movement_phase_engagement_history.py": {
       "category": "rule_semantics",
       "operations": [
         "movement-rule-branch"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/primary_reserve_arrival_integrity.py": {
+    "src/warhammer40k_core/engine/phases/movement_completion_candidates.py": {
       "category": "rule_semantics",
       "operations": [
-        "berzerkers-v995-reserve-arrival-history",
-        "committed-deep-strike-placement-authority"
+        "movement-rule-branch"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/phases/movement_reactions.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "movement-rule-branch"
+      ],
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/roster_bearer_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-enhancement-bearer-validation",
+        "exalted-flamer-roster-bearer-validation",
+        "order123-datasheet-identity"
+      ],
+      "rationale": "Allow the printed unit-scoped Corsair Enhancement exception by reusing the existing Corsair Coterie selection and keyword authority.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/start_battle_hooks.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-start-battle-choice-authority"
+      ],
+      "rationale": "Enforce the retained source population and actual choices before accepting setup ordering or a finite continuation.",
       "selected_families": [
         "reconstruction"
       ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/stratagem_boundary_registries.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "command-start-objective-stratagem-provider"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
-    },
-    "src/warhammer40k_core/engine/stratagem_timing_candidates.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "berzerkers-wrath-stratagem-timing-candidates",
-        "command-start-objective-stratagem-source-predicate"
-      ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Core 01.03.02 orders simultaneous mandatory start-of-battle rules by their owning player.",
+      "unchanged_work": "The existing attack, restore, and setup workload fixtures retain their driver definitions."
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "category": "rule_semantics",
@@ -1237,179 +1639,279 @@
         "paid-fall-back-reaction-source",
         "skulls-beget-blood-shooting-resolution"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [
         "visibility"
       ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/engine/stratagems_generic_metadata.py": {
+    "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-offering-destruction-occurrence",
-        "order135-visibility-hot-consumers",
+        "private-rng-owner-b317406a425aafb1",
         "skulls-beget-blood-shooting-resolution"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [
-        "fight",
-        "objective_control",
-        "reconstruction",
-        "visibility"
-      ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "rationale": "Provides the pinned Lethal Ruse choice and wound resolution after Fall Back.",
+      "selected_families": [],
+      "source_obligation": "The September Aeldari pack grants charge permission before its conditional wound roll.",
+      "unchanged_work": "Other effects keep their existing target checks and dice consumption. The new branch checks only the attested empty opening pool."
     },
     "src/warhammer40k_core/engine/stratagems_requests.py": {
       "category": "rule_semantics",
       "operations": [
-        "blood-begets-skulls-charge-preselection",
-        "gore-hungry-onslaught-phase-opportunities",
-        "record-only-stratagem-target-discovery",
         "skulls-beget-blood-shooting-resolution"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [
-        "reconstruction",
-        "visibility"
-      ],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "rationale": "Provides the pinned Lethal Ruse choice and wound resolution after Fall Back.",
+      "selected_families": [],
+      "source_obligation": "The September Aeldari pack grants charge permission before its conditional wound roll.",
+      "unchanged_work": "Other effects keep their existing target checks and dice consumption. The new branch checks only the attested empty opening pool."
     },
     "src/warhammer40k_core/engine/stratagems_targeting.py": {
       "category": "rule_semantics",
       "operations": [
         "blood-begets-skulls-charge-preselection",
-        "committed-deep-strike-target-validation",
         "gore-hungry-onslaught-source-backed-terrain",
-        "paid-fall-back-reaction-source"
+        "paid-fall-back-reaction-source",
+        "secured-objective-resolution"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
-      "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [
+        "objective_control"
+      ],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_v995_catalog_correction_2026_12.py": {
+    "src/warhammer40k_core/engine/tracked_targets.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-start-battle-tracked-target-projection"
+      ],
+      "rationale": "Recompute the source-backed opening quarry request for retained setup authority.",
+      "selected_families": [],
+      "source_obligation": "Core 01.03.02 requires eligible same-boundary source choices to be retained.",
+      "unchanged_work": "The existing attack, reconstruction and movement fixture drivers and budgets retain their definitions."
+    },
+    "src/warhammer40k_core/engine/unit_objective_control.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-objective-ownership-range",
+        "order109-unit-control-semantics"
+      ],
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/engine/while_leading_rule_effects.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-leading-deep-strike-source-and-legality"
+      ],
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
+      "selected_families": [],
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
+    },
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/court_of_slaughter_anvanth_2026_08/__init__.py": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_v995_stratagem_correction.json": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/court_of_slaughter_anvanth_2026_08/artifacts/catalog.json": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_cavalcade_of_chaos_ir_static_payloads_2026_27.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_corsair_coterie_ir_support_2026_27.py": {
       "category": "rule_semantics",
       "operations": [
         "source-record"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Bind Ambush to canonical weapon keywords and tag Archraider's existing model choice with its printed final-setup timing.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "tests/code_quality/test_faction_integration_contract.py": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_path_of_the_outcast_ir_support_2026_27.py": {
       "category": "rule_semantics",
       "operations": [
-        "disease-of-mirth-test-admission"
+        "source-record"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Source-backed Aeldari rule binding, validated state projection, or the required runtime build identity.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Implements the pinned September Aeldari pack and October Field Manual with canonical unit targeting.",
+      "unchanged_work": "Existing sensitive selectors retain their serial comparisons and exact fixture inputs. Aeldari rule conditions select the additional work."
     },
-    "tests/factions/chaos_daemons/unit/test_v995_detachment_stratagem_windows.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v995-detachment-window-tests",
-        "daemons-v995-native-detachment-matrix"
+        "source-record"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Link exactly two previously omitted Aeldari detachment rows to pre-existing source-backed rules consumers without changing generic loading.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
-    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+    "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_named_handler_budget_2026_27.py": {
       "category": "rule_semantics",
       "operations": [
-        "paid-fall-back-reaction-source"
+        "source-record"
       ],
-      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "rationale": "Restore two omitted pre-WS14 Aeldari source links for existing consumers introduced before the original approval baseline.",
       "selected_families": [],
-      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
-      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
-    "tests/rules/section02/test_02_02_constructed_contracts.py": {
+    "tests/factions/aeldari/anvanth_v995.py": {
       "category": "rule_semantics",
       "operations": [
-        "qualification40-exact-d868099a0e2e5c36"
+        "aeldari-wave1-anvanth-roster-fixture",
+        "aeldari-wave1-detachment-component-fixtures",
+        "aeldari-wave1-pathstone-component-muster"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Adds focused Aeldari regression and official-layout native roster coverage.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Exercises the pinned Aeldari v995 roster and its October muster and formation rules.",
+      "unchanged_work": "The new roster fixtures are outside the selected measurement drivers and do not change measured runtime paths."
     },
-    "tests/support/cavalcade_detachment_fixtures.py": {
+    "tests/factions/aeldari/anvanth_v995_game.py": {
       "category": "rule_semantics",
       "operations": [
-        "cavalcade-native-detachment-fixture"
+        "aeldari-wave1-anvanth-native-game-driver",
+        "aeldari-wave1-pathstone-component-driver",
+        "aeldari-wave1-post-shooting-native-driver"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Adds focused Aeldari regression and official-layout native roster coverage.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Exercises the pinned Aeldari v995 roster and its October muster and formation rules.",
+      "unchanged_work": "The new roster fixtures are outside the selected measurement drivers and do not change measured runtime paths."
     },
-    "tests/support/daemons_v995_native_smoke.py": {
+    "tests/factions/aeldari/integration/__init__.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v995-two-round-opt-in-fixture"
+        "aeldari-wave1-anvanth-integration-package"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Adds focused Aeldari regression and official-layout native roster coverage.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Exercises the pinned Aeldari v995 roster and its October muster and formation rules.",
+      "unchanged_work": "The new roster fixtures are outside the selected measurement drivers and do not change measured runtime paths."
     },
-    "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py": {
+    "tests/factions/aeldari/integration/test_anvanth_two_rounds.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-corrupt-realspace-archived-target-test",
-        "daemons-v995-denizens-archived-target-test"
+        "aeldari-wave1-anvanth-round-smoke-test"
       ],
-      "rationale": "Repair the archived Corrupt Realspace test's typed calls while preserving its behavior assertions.",
+      "rationale": "Adds focused Aeldari regression and official-layout native roster coverage.",
       "selected_families": [],
-      "source_obligation": "Pass the exact source-backed Corrupt Realspace definition already resolved in the test.",
-      "unchanged_work": "Preserve the game engine, active fixtures, and all stock workload cases, sample counts, and budgets."
+      "source_obligation": "Exercises the pinned Aeldari v995 roster and its October muster and formation rules.",
+      "unchanged_work": "The new roster fixtures are outside the selected measurement drivers and do not change measured runtime paths."
     },
-    "tools/generate_chaos_daemons_v995_stratagem_correction.py": {
+    "tests/factions/aeldari/unit/test_anvanth_october_muster.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-v995-stratagem-catalog-generator"
+        "aeldari-wave1-anvanth-october-muster-test"
       ],
-      "rationale": "Authenticate committed Deep Strike and native Daemons source and retained identity.",
+      "rationale": "Adds focused Aeldari regression and official-layout native roster coverage.",
       "selected_families": [],
-      "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
-      "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+      "source_obligation": "Exercises the pinned Aeldari v995 roster and its October muster and formation rules.",
+      "unchanged_work": "The new roster fixtures are outside the selected measurement drivers and do not change measured runtime paths."
+    },
+    "tests/factions/aeldari/unit/test_generic_rule_ability_registry.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-factions-aeldari-unit-test_generic_rule_ability_registry.py"
+      ],
+      "rationale": "Assert the ordered Archraider setup hook in the native contribution after its relocation into the existing final setup registry.",
+      "selected_families": [],
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
+    },
+    "tests/factions/aeldari/unit/test_wave1_detachments.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-corsair-casualty-native-test",
+        "aeldari-wave1-detachment-regression-tests",
+        "aeldari-wave1-turn-gate-and-post-shot-tests"
+      ],
+      "rationale": "Exercise all Aeldari detachment cards in the central test module with natural phases, positive and negative choices, and strict replay where applicable.",
+      "selected_families": [],
+      "source_obligation": "Exercises the pinned Aeldari v995 roster and its October muster and formation rules.",
+      "unchanged_work": "The new roster fixtures are outside the selected measurement drivers and do not change measured runtime paths."
+    },
+    "tests/factions/aeldari/wave1_card_scenarios.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-native-card-fixtures"
+      ],
+      "rationale": "Use native typed proposals and choice requests to construct each positive or negative Aeldari card case without a separate gameplay driver.",
+      "selected_families": [],
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
+    },
+    "tests/infrastructure/rule_execution/unit/test_generic_rule_ability_registry.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-infrastructure-rule_execution-unit-test_generic_rule_ability_registry.py"
+      ],
+      "rationale": "Exercises both Battle Formation wrong-context guards with an explicit test descriptor.",
+      "selected_families": [],
+      "source_obligation": "Preserves the generic guard coverage after the default Archraider hook moved to Start Battle.",
+      "unchanged_work": "The test invokes the existing guards without changing the runtime registry."
+    },
+    "tests/infrastructure/source_governance/unit/test_blocked_row_classification.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-infrastructure-source_governance-unit-test_blocked_row_classification.py",
+        "gore-hungry-onslaught-native-validation"
+      ],
+      "rationale": "Verifies Phase 17I report classification against the retained source tables and live catalog.",
+      "selected_families": [],
+      "source_obligation": "Verifies source partitions, exact bridge descriptions and frequency summaries.",
+      "unchanged_work": "Edits source governance assertions outside the benchmark drivers."
+    },
+    "tests/support/faction_batch01.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-ad4f72943cb9f07b"
+      ],
+      "rationale": "Permit component tests to supply explicit native enhancement assignments while using the same mustering and lifecycle entry points.",
+      "selected_families": [],
+      "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
+      "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
+    },
+    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-archraider-legacy-static-fixture",
+        "slashing-dive-move-completed-mortal-wound-receipt"
+      ],
+      "rationale": "Uses the typed Start Battle hook contexts and the final setup boundary for the legacy Archraider test.",
+      "selected_families": [],
+      "source_obligation": "Checks model selection at the final setup step and rejects duplicate application.",
+      "unchanged_work": "The native runtime, fixture builders and performance drivers are unchanged."
+    },
+    "tools/generate_court_of_slaughter_anvanth_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-current-exact-20",
+        "aeldari-wave1-anvanth-catalog-generation"
+      ],
+      "rationale": "Aeldari source evidence, roster inputs, or deterministic catalog generation.",
+      "selected_families": [],
+      "source_obligation": "Records the pinned source/package identities and native October roster legality.",
+      "unchanged_work": "The source documentation and generated evidence preserve the existing comparison drivers and their fixture bytes."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b6ed60e5b63f2546209a5d299a74318646ad2b9fab95c5c8e9c941a611ccf2d7"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3e8f5832d36f49a6636fad349931479d5a479a58c9ab9d92f6cfdcfacacff520"
 }

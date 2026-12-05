@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-from typing import cast
+from dataclasses import replace
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.army_mustering import ArmyDefinition, EnhancementAssignment
 from warhammer40k_core.engine.battle_formation_hooks import (
     SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
-    BattleFormationRequestContext,
-    BattleFormationResultContext,
 )
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldScenario,
@@ -36,7 +35,6 @@ from warhammer40k_core.engine.faction_rule_states import FactionRuleState
 from warhammer40k_core.engine.phase import (
     GameLifecycleError,
     LifecycleStatus,
-    SetupStep,
 )
 from warhammer40k_core.engine.primary_historical_events import (
     primary_reserve_entry_source_terminal_bindings_payload,
@@ -48,12 +46,19 @@ from warhammer40k_core.engine.primary_reserve_entry_provider import (
     primary_reserve_entry_provider_from_accepted_ability_decision,
 )
 from warhammer40k_core.engine.reserves import ReserveOrigin, ReserveStatus
-from warhammer40k_core.engine.rules_units import rules_unit_view_from_armies
+from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id, rules_unit_view_from_armies
 from warhammer40k_core.engine.runtime_modifiers import (
     ObjectiveControlModifierContext,
     SaveOptionModifierContext,
 )
 from warhammer40k_core.engine.saves import SaveOption
+from warhammer40k_core.engine.sequencing import SequencingRequirement
+from warhammer40k_core.engine.start_battle_hooks import (
+    StartBattleHookBinding,
+    StartBattleRequestContext,
+    StartBattleResultContext,
+)
 from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
     SELECT_STRATAGEM_COST_MODIFIER_OPTION_DECISION_TYPE,
     StratagemCostChoiceRequestContext,
@@ -61,18 +66,24 @@ from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
     source_result_payload_for_cost_choice,
 )
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierContext
+from warhammer40k_core.engine.timing_request_candidates import timing_candidate_for_request
+from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import (
     TurnEndRequestContext,
     TurnEndResultContext,
 )
-from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.unit_factory import ModelInstance, UnitInstance
 from warhammer40k_core.engine.unit_proximity import unit_within_enemy_engagement_range
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.geometry.volume import Model as GeometryModel
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_aeldari_corsair_coterie_ir_support_2026_27 as corsair_ir,
 )
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.game_state import GameState
+
 
 CONTRIBUTION_ID = "warhammer_40000_11th:aeldari:detachment:corsair_coterie:enhancements:scaffold"
 ARCHRAIDER_SOURCE_RULE_ID = corsair_ir.ARCHRAIDER_SOURCE_RULE_ID
@@ -129,7 +140,17 @@ ARCHRAIDER_COST_MODIFIER_DECLINED_EVENT = "aeldari_corsair_coterie_lord_of_decei
 
 
 def runtime_contribution() -> RuntimeContentContribution:
-    return RuntimeContentContribution(contribution_id=CONTRIBUTION_ID)
+    return RuntimeContentContribution(
+        contribution_id=CONTRIBUTION_ID,
+        hook_bindings=(
+            StartBattleHookBinding(
+                hook_id=ARCHRAIDER_SETUP_HOOK_ID,
+                source_id=ARCHRAIDER_SOURCE_RULE_ID,
+                candidate_handler=archraider_model_selection_candidates,
+                result_handler=apply_archraider_model_selection_result,
+            ),
+        ),
+    )
 
 
 def archraider_effect(
@@ -195,6 +216,7 @@ def webway_pathstone_deep_strike_effect(
             enhancement_id=WEBWAY_PATHSTONE_ENHANCEMENT_ID,
             target_unit_instance_id=context.target_unit.unit_instance_id,
             keyword=DEEP_STRIKE,
+            for_current_rules_unit=True,
             replay_payload={
                 "effect_kind": f"{WEBWAY_PATHSTONE_EFFECT_KIND}_deep_strike",
                 "target_unit_instance_id": context.target_unit.unit_instance_id,
@@ -249,14 +271,46 @@ def _persisting_enhancement_effect(
 
 
 def archraider_model_selection_request(
-    context: BattleFormationRequestContext,
+    context: StartBattleRequestContext,
 ) -> DecisionRequest | None:
-    if type(context) is not BattleFormationRequestContext:
-        raise GameLifecycleError("Archraider requires a battle-formation request context.")
+    return next(iter(_archraider_model_selection_requests(context)), None)
+
+
+def archraider_model_selection_candidates(
+    context: StartBattleRequestContext,
+) -> tuple[TimingRuleCandidate, ...]:
+    return tuple(
+        timing_candidate_for_request(
+            template=request,
+            participant_id=(
+                f"{ARCHRAIDER_SETUP_HOOK_ID}:"
+                f"{_payload_string(_payload_object(request.payload), 'target_unit_instance_id')}"
+            ),
+            source_rule_id=ARCHRAIDER_SOURCE_RULE_ID,
+            requirement=SequencingRequirement.MANDATORY,
+            next_request_id=context.issue_request_id,
+            label="Archraider",
+        )
+        for request in _archraider_model_selection_requests(
+            replace(context, authoritative_request_id="timing-request-template")
+        )
+    )
+
+
+def _archraider_model_selection_requests(
+    context: StartBattleRequestContext,
+) -> tuple[DecisionRequest, ...]:
+    if type(context) is not StartBattleRequestContext:
+        raise GameLifecycleError("Archraider requires a start-battle request context.")
+    setup_step = context.state.current_setup_step
+    if setup_step is None:
+        raise GameLifecycleError("Archraider requires the final setup step.")
+    requests: list[DecisionRequest] = []
     for army in _corsair_coterie_armies(context.state):
         for assignment, unit in _assigned_units(army, enhancement_id=ARCHRAIDER_ENHANCEMENT_ID):
             if (
-                _archraider_state_for_unit(
+                not context.include_resolved
+                and _archraider_state_for_unit(
                     context.state,
                     player_id=army.player_id,
                     unit_instance_id=unit.unit_instance_id,
@@ -268,43 +322,50 @@ def archraider_model_selection_request(
                 player_id=army.player_id,
                 assignment=assignment,
                 unit=unit,
+                models=_archraider_character_models(context.state, unit.unit_instance_id),
             )
-            return DecisionRequest(
-                request_id=context.state.next_decision_request_id(),
-                decision_type=SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
-                actor_id=army.player_id,
-                payload={
-                    "game_id": context.state.game_id,
-                    "setup_step": SetupStep.DECLARE_BATTLE_FORMATIONS.value,
-                    "faction_id": AELDARI_FACTION_ID,
-                    "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
-                    "source_rule_id": ARCHRAIDER_SOURCE_RULE_ID,
-                    "hook_id": ARCHRAIDER_SETUP_HOOK_ID,
-                    "state_kind": ARCHRAIDER_STATE_KIND,
-                    "target_unit_instance_id": unit.unit_instance_id,
-                    "enhancement_id": ARCHRAIDER_ENHANCEMENT_ID,
-                },
-                options=options,
+            requests.append(
+                DecisionRequest(
+                    request_id=context.issue_request_id(),
+                    decision_type=SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
+                    actor_id=army.player_id,
+                    payload={
+                        "game_id": context.state.game_id,
+                        "setup_step": setup_step.value,
+                        "faction_id": AELDARI_FACTION_ID,
+                        "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
+                        "source_rule_id": ARCHRAIDER_SOURCE_RULE_ID,
+                        "hook_id": ARCHRAIDER_SETUP_HOOK_ID,
+                        "state_kind": ARCHRAIDER_STATE_KIND,
+                        "target_unit_instance_id": unit.unit_instance_id,
+                        "enhancement_id": ARCHRAIDER_ENHANCEMENT_ID,
+                    },
+                    options=options,
+                )
             )
-    return None
+    return tuple(requests)
 
 
-def apply_archraider_model_selection_result(context: BattleFormationResultContext) -> bool:
-    if type(context) is not BattleFormationResultContext:
-        raise GameLifecycleError("Archraider requires a battle-formation result context.")
+def apply_archraider_model_selection_result(context: StartBattleResultContext) -> bool:
+    if type(context) is not StartBattleResultContext:
+        raise GameLifecycleError("Archraider requires a start-battle result context.")
     if context.request.decision_type != SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE:
         return False
     request_payload = _payload_object(context.request.payload)
     if request_payload.get("hook_id") != ARCHRAIDER_SETUP_HOOK_ID:
         return False
+    setup_step = context.state.current_setup_step
+    if setup_step is None:
+        raise GameLifecycleError("Archraider requires the final setup step.")
     result_payload = _payload_object(context.result.payload)
     player_id = _payload_string(result_payload, "player_id")
     unit_instance_id = _payload_string(result_payload, "target_unit_instance_id")
     selected_model_id = _payload_string(result_payload, "selected_model_instance_id")
     army = _army_for_player(tuple(context.state.army_definitions), player_id=player_id)
     unit = _unit_in_army_by_id(army, unit_instance_id=unit_instance_id)
-    if not any(model.model_instance_id == selected_model_id for model in unit.own_models):
-        raise GameLifecycleError("Archraider selected model is not in the enhanced unit.")
+    eligible_models = _archraider_character_models(context.state, unit.unit_instance_id)
+    if not any(model.model_instance_id == selected_model_id for model in eligible_models):
+        raise GameLifecycleError("Archraider selected model must be a Character in the unit.")
     if (
         _archraider_state_for_unit(
             context.state,
@@ -320,7 +381,7 @@ def apply_archraider_model_selection_result(context: BattleFormationResultContex
         faction_id=AELDARI_FACTION_ID,
         source_rule_id=ARCHRAIDER_SOURCE_RULE_ID,
         state_kind=ARCHRAIDER_STATE_KIND,
-        setup_step=SetupStep.DECLARE_BATTLE_FORMATIONS,
+        setup_step=setup_step,
         request_id=context.request.request_id,
         result_id=context.result.result_id,
         payload=validate_json_value(
@@ -676,14 +737,22 @@ def _assigned_units(
     return tuple(sorted(matches, key=lambda item: item[1].unit_instance_id))
 
 
+def _archraider_character_models(
+    state: GameState, unit_instance_id: str
+) -> tuple[ModelInstance, ...]:
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
+    return tuple(model for model in unit.alive_models() if "CHARACTER" in model.keywords)
+
+
 def _archraider_model_options(
     *,
     player_id: str,
     assignment: EnhancementAssignment,
     unit: UnitInstance,
+    models: tuple[ModelInstance, ...],
 ) -> tuple[DecisionOption, ...]:
-    if not unit.own_models:
-        raise GameLifecycleError("Archraider unit has no selectable models.")
+    if not models:
+        raise GameLifecycleError("Archraider unit has no selectable Character models.")
     return tuple(
         DecisionOption(
             option_id=(
@@ -702,7 +771,7 @@ def _archraider_model_options(
                 "selected_model_instance_id": model.model_instance_id,
             },
         )
-        for model in unit.own_models
+        for model in models
     )
 
 
@@ -786,10 +855,9 @@ def _unit_is_afflicted_by_infamy(
 
     if type(state) is not GameState:
         raise GameLifecycleError("Infamy requires GameState.")
-    target_owner = _owner_for_unit(
-        tuple(state.army_definitions),
-        unit_instance_id=target_unit_instance_id,
-    )
+    target_owner = rules_unit_view_by_id(
+        state=state, unit_instance_id=target_unit_instance_id
+    ).owner_player_id
     for army in _corsair_coterie_armies(state):
         if army.player_id == target_owner:
             continue
@@ -815,8 +883,10 @@ def _unit_has_persisting_effect(
     if type(state) is not GameState:
         raise GameLifecycleError("Corsair Coterie persisting effect lookup requires GameState.")
     requested_effect_kind = _validate_identifier("effect_kind", effect_kind)
+    view = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
+    living_component_ids = {component.unit.unit_instance_id for component in view.living_components}
     for effect in state.persisting_effects:
-        if unit_instance_id not in effect.target_unit_instance_ids:
+        if not living_component_ids.intersection(effect.target_unit_instance_ids):
             continue
         payload = effect.effect_payload
         if isinstance(payload, dict) and payload.get("effect_kind") == requested_effect_kind:
@@ -1147,20 +1217,8 @@ def _unit_geometry_models(
         raise GameLifecycleError("Unit geometry lookup requires GameState.")
     if state.battlefield_state is None:
         raise GameLifecycleError("Unit geometry lookup requires battlefield_state.")
-    scenario = BattlefieldScenario(
-        armies=tuple(state.army_definitions),
-        battlefield_state=state.battlefield_state,
-    )
-    unit_placement = state.battlefield_state.unit_placement_or_none(unit_instance_id)
-    if unit_placement is None:
-        return ()
-    return tuple(
-        geometry_model_for_placement(
-            model=scenario.model_instance_for_placement(model_placement),
-            placement=model_placement,
-        )
-        for model_placement in unit_placement.model_placements
-        if scenario.model_instance_for_placement(model_placement).is_alive
+    return placed_alive_geometry_models_for_rules_unit(
+        state=state, unit_instance_id=unit_instance_id
     )
 
 
@@ -1202,14 +1260,6 @@ def _unit_in_army_by_id(army: ArmyDefinition, *, unit_instance_id: str) -> UnitI
         if unit.unit_instance_id == requested_unit_id:
             return unit
     raise GameLifecycleError("Corsair Coterie unit is unknown.")
-
-
-def _owner_for_unit(armies: tuple[ArmyDefinition, ...], *, unit_instance_id: str) -> str:
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    for army in armies:
-        if any(unit.unit_instance_id == requested_unit_id for unit in army.units):
-            return army.player_id
-    raise GameLifecycleError("Corsair Coterie unit owner is unknown.")
 
 
 def _active_player_id(state: object) -> str:

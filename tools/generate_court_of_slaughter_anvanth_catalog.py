@@ -48,6 +48,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     court_of_slaughter_anvanth_2026_08 as roster_catalog,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_aeldari_path_of_the_outcast_ir_support_2026_27 as outcast_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = (
@@ -338,6 +341,9 @@ def _enhancement_definitions() -> tuple[EnhancementDefinition, ...]:
             source_id=mfm_enhancement.source_id,
             subtypes=(EnhancementSubtype.UPGRADE,) if mfm_enhancement.is_upgrade else (),
             points=mfm_enhancement.points,
+            target_unit_keywords_any=outcast_source.UPGRADE_TARGET_UNIT_KEYWORDS_BY_ID.get(
+                row.enhancement_id, ()
+            ),
         )
         for row in _selected_enhancement_rows()
         for mfm_enhancement in (_mfm_enhancement_for_source_row(row),)

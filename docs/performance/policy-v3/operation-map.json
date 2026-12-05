@@ -43501,6 +43501,476 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "aeldari-wave1-enhancement-bearer-keywords": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "EnhancementDefinition",
+        "EnhancementDefinition.__post_init__",
+        "EnhancementDefinition.from_payload",
+        "EnhancementDefinition.to_payload",
+        "EnhancementDefinitionPayload"
+      ],
+      "paths": [
+        "src/warhammer40k_core/core/detachment.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-formation-keyword-sources": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "core_keyword_sources_after_grant"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/core_ability_state.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-enhancement-keyword-scope": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "EnhancementUnitKeywordGrant",
+        "EnhancementUnitKeywordGrant.__post_init__",
+        "EnhancementUnitKeywordGrant.to_payload",
+        "EnhancementUnitKeywordGrantPayload",
+        "_apply_unit_keyword_grant"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/enhancement_effects.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-battle-focus-movement-identity": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_battle_focus_spend_payload_for_context",
+        "_eligible_agile_manoeuvre_army_and_unit",
+        "_movement_replay_payload",
+        "_unit_by_id",
+        "flitting_shadows_movement_grant",
+        "star_engines_movement_grant",
+        "swift_as_the_wind_movement_grant"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/army_rule.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-enhancement-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_archraider_character_models",
+        "_archraider_model_options",
+        "_archraider_model_selection_requests",
+        "_owner_for_unit",
+        "_unit_geometry_models",
+        "_unit_has_persisting_effect",
+        "_unit_is_afflicted_by_infamy",
+        "apply_archraider_model_selection_result",
+        "archraider_model_selection_candidates",
+        "archraider_model_selection_request",
+        "runtime_contribution",
+        "webway_pathstone_deep_strike_effect"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/enhancements.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-detachment-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_result_has_unit_in_range",
+        "_unit_has_keyword",
+        "_void_thieves_states_for_army",
+        "relentless_raiders_mortal_wound_effects"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/rule.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-stratagem-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_cloak_and_shadow_record",
+        "_into_the_breach_record",
+        "_lethal_ruse_record",
+        "_objective_control_record",
+        "_objective_result_has_unit",
+        "_outcast_ambush_record",
+        "_pirates_due_record",
+        "_unit_within_controlled_objective_range",
+        "_vengeful_sorrow_record",
+        "validate_cloak_and_shadow"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-outcast-detachment-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_enemy_placed_unit_ids",
+        "_unit_has_keyword",
+        "_unit_in_army",
+        "apply_far_reaching_doom"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/rule.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-enhancement-bearer-validation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_append_enhancement_target_requirement_violations"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/roster_bearer_validation.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-objective-ownership-range": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "latest_completed_objective_control",
+        "unit_within_controlled_objective_range"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/unit_objective_control.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-roster-fixture": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "anvanth_mirror_config",
+        "october_muster_request",
+        "pinned_anvanth"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-native-game-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_submit_decision",
+        "play_anvanth_mirror"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-integration-package": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module"
+      ],
+      "paths": [
+        "tests/factions/aeldari/integration/__init__.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-round-smoke-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "test_anvanth_plays_two_rounds_on_official_reconnaissance_layout"
+      ],
+      "paths": [
+        "tests/factions/aeldari/integration/test_anvanth_two_rounds.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-october-muster-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "test_anvanth_strictly_musters_with_october_points",
+        "test_outcast_upgrade_native_bearer_eligibility"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_anvanth_october_muster.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-archraider-previous-start-binding": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_CorsairCoterieEnhancementsModule",
+        "_CorsairCoterieEnhancementsModule.apply_archraider_model_selection_result",
+        "_CorsairCoterieEnhancementsModule.archraider_model_selection_request",
+        "_corsair_apply_archraider_model_selection_result",
+        "_corsair_archraider_model_selection_request",
+        "_corsair_archraider_setup_hook_id",
+        "aeldari_corsair_coterie_battle_formation_abilities"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry_aeldari_defaults.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-native-card-fixtures": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_assert_archraider_replay",
+        "_assert_start_battle_history_rejected",
+        "_opponent_ambush_window",
+        "_restore_archraider_choice",
+        "assert_archraider_native_decisions",
+        "assert_detachment_inventory",
+        "assert_infamy_objective_control",
+        "assert_outcast_ambush_shot",
+        "assert_outcast_upgrade_shot",
+        "assert_pirates_due_fight",
+        "assert_simultaneous_archraider_and_piratical_raiders",
+        "assert_veterans_native_muster",
+        "assert_voidstone_save",
+        "card_assignment",
+        "committed_rifle_pool"
+      ],
+      "paths": [
+        "tests/factions/aeldari/wave1_card_scenarios.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-detachment-regression-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_pathstone_component_config",
+        "pathstone_window",
+        "test_archraider_native_start_battle_and_cost",
+        "test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit",
+        "test_cloak_and_shadow_uses_recorded_owner_and_live_range",
+        "test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit",
+        "test_infamy_uses_native_objective_control_modifier",
+        "test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_unit",
+        "test_lethal_ruse_attached_offer_uses_movement_opening_engagement",
+        "test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore",
+        "test_outcast_upgrade_changes_native_shooting",
+        "test_pinned_detachment_inventory_loads",
+        "test_pirates_due_changes_native_fight_rerolls",
+        "test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move",
+        "test_simultaneous_archraider_and_piratical_raiders",
+        "test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model",
+        "test_veterans_and_archraider_bearer_eligibility",
+        "test_void_thieves_secures_an_objective_once_per_attached_rules_unit",
+        "test_voidstone_changes_native_saves",
+        "test_webway_pathstone_accept_decline_and_exact_replay",
+        "test_webway_pathstone_applies_at_native_attached_reserve_declaration"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-catalog-generation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_enhancement_definitions"
+      ],
+      "paths": [
+        "tools/generate_court_of_slaughter_anvanth_catalog.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-outcast-post-shot-stratagem-definition": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_post_shot_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-detachment-component-fixtures": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "component_detachment_definitions",
+        "detachment_checkpoint"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-pathstone-component-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "commit_pathstone_deep_strike",
+        "submit_pathstone_opening_decision"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-turn-gate-and-post-shot-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore",
+        "test_outcast_ambush_offers_only_on_own_shooting_turn",
+        "test_outcast_post_shooting_cards_restore_and_replay"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-pathstone-component-muster": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "pathstone_component_muster_requests"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-post-shooting-native-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "assert_eldritch_suppression_result",
+        "assert_later_veil_shot",
+        "assert_outcast_expiration",
+        "assert_outcast_hit_target_rejections",
+        "assert_post_shot_distance",
+        "commit_corsair_post_shot_movement",
+        "corsair_shooting_casualty_window"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-retain-post-shoot-catalog-hook": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "has_post_shoot_hit_target_effect_runtime_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": true
+    },
+    "aeldari-wave1-corsair-casualty-native-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_corsair_casualty_stratagem_commits_attached_movement_after_restore"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-start-battle-tracked-target-candidates": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "CatalogTrackedTargetRuntime.battle_round_start_candidates",
+        "CatalogTrackedTargetRuntime.start_battle_bindings",
+        "CatalogTrackedTargetRuntime.start_battle_candidates",
+        "_build_request_from_effect",
+        "_tracked_target_candidates"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-start-battle-choice-authority": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "StartBattleHookBinding",
+        "StartBattleHookBinding.__post_init__",
+        "StartBattleHookRegistry._candidates_for",
+        "StartBattleHookRegistry._legacy_request_for",
+        "StartBattleHookRegistry._sequenced_request_for",
+        "StartBattleHookRegistry._validate_retained_sequence",
+        "StartBattleHookRegistry.next_request_for",
+        "StartBattleHookRegistry.validate_pending_request",
+        "StartBattleHookRegistry.validate_pending_sequence",
+        "StartBattleRequestContext",
+        "StartBattleRequestContext.__post_init__",
+        "_request_matches_candidate",
+        "_start_battle_timing_context",
+        "_validate_completed_choice"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/start_battle_hooks.py"
+      ],
+      "sensitive": true
+    },
+    "aeldari-wave1-start-battle-tracked-target-projection": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "build_select_tracked_target_request"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/tracked_targets.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-archraider-legacy-static-fixture": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_archraider_setup_choice_records_selected_model_state_and_event"
+      ],
+      "paths": [
+        "tests/unit/test_phase17g_aeldari_corsair_coterie.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
