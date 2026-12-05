@@ -116,7 +116,7 @@ coverage package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17e-faction-coverage-v3`
 - source-payload SHA-256 checksum:
-  `77e806b0ab6568468d3f0f859319ab404d4ff28c3e9db3972b8592a64d85e945`
+  `8e94ce3d16883528c741e829380c6fc2b3ec6cc0c9cd78951a44f2f3f521b6ad`
 
 The package validates all 28 faction-pack PDF manifest records and emits
 coverage rows for every seeded faction and detachment. Faction army rules and
@@ -186,9 +186,9 @@ Phase 17E coverage row. The execution package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17f-faction-execution-v3`
 - source-payload SHA-256 checksum:
-  `b7c7c479e4804545d0ec24bb5d8d833804db2631699b93d001ef09a61519a680`
+  `f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba`
 - upstream Phase 17E checksum:
-  `77e806b0ab6568468d3f0f859319ab404d4ff28c3e9db3972b8592a64d85e945`
+  `8e94ce3d16883528c741e829380c6fc2b3ec6cc0c9cd78951a44f2f3f521b6ad`
 
 The package emits 2073 execution records, one for every Phase 17E coverage row:
 1883 rows are blocked as `structured_rule_semantics_required`, 28 rows are
@@ -453,9 +453,9 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `1c008b96ba3670e6aea6afc88cc7df0872e2ecbc35161079541b48226328070c`
+  `6ff8c843d6c36813eb084be57de8cad0b1d05a7b3588fbe2a488b7ceae5bd895`
 - upstream Phase 17F checksum:
-  `b7c7c479e4804545d0ec24bb5d8d833804db2631699b93d001ef09a61519a680`
+  `f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba`
 - bridge source version: `10th-edition-2026-06-14`
 - bridge JSON source:
   `data/source_snapshots/wahapedia/10th-edition/2026-06-14/json`
@@ -495,9 +495,9 @@ WS14 step 3 is enforced as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-named-handler-budget-v1`
 - source-payload SHA-256 checksum:
-  `3faea1c72ca4728ee217c414a75b9cc9073e244ebb6d26f6282dee0cc999027b`
+  `6a997f0e70c03e23ac172459dc3d0b38283270eef08483726602acf62e50c651`
 - upstream Phase 17F checksum:
-  `b7c7c479e4804545d0ec24bb5d8d833804db2631699b93d001ef09a61519a680`
+  `f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba`
 
 The budget report tracks 23 executable named-handler Phase 17F rows and 23
 approved entries. The current approved reason is

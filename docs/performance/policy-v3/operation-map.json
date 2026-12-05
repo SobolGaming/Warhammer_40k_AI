@@ -43417,6 +43417,54 @@
         "tools/generate_court_of_slaughter_anvanth_catalog.py"
       ],
       "sensitive": false
+    },
+    "aeldari-wave1-outcast-post-shot-stratagem-definition": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_post_shot_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-detachment-component-fixtures": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "component_detachment_definitions",
+        "detachment_checkpoint"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-pathstone-component-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "commit_pathstone_deep_strike",
+        "submit_pathstone_opening_decision"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-turn-gate-and-post-shot-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore",
+        "test_outcast_ambush_offers_only_on_own_shooting_turn",
+        "test_outcast_post_shooting_cards_restore_and_replay"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

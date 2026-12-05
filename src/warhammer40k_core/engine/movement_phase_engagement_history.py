@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.battlefield_state import geometry_model_at_pose
-from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.phase_start_sequencing import phase_start_window
 from warhammer40k_core.engine.physical_engagement import geometry_models_are_physically_engaged
@@ -13,6 +13,7 @@ from warhammer40k_core.engine.rules_units import (
     placed_alive_rules_unit_views,
     rules_unit_view_by_id,
 )
+from warhammer40k_core.engine.stratagems_model import ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
@@ -22,6 +23,20 @@ if TYPE_CHECKING:
     from warhammer40k_core.geometry.volume import Model
 
 REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT = "requires_movement_phase_start_engagement"
+MOVEMENT_PHASE_START_EVENT_ID_CONTEXT_KEY = "movement_phase_start_event_id"
+ALLOW_EMPTY_PHASE_START_ENGAGEMENT = "allow_empty_phase_start_engagement"
+
+
+def has_known_empty_movement_phase_start_engagement(trigger_payload: JsonValue) -> bool:
+    """Check the opening evidence in the server-generated Fall Back context."""
+    if not isinstance(trigger_payload, dict):
+        return False
+    event_id = trigger_payload.get(MOVEMENT_PHASE_START_EVENT_ID_CONTEXT_KEY)
+    return (
+        isinstance(event_id, str)
+        and bool(event_id)
+        and trigger_payload.get(ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY) == []
+    )
 
 
 def movement_phase_start_engagement(

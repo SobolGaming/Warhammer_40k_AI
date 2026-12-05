@@ -94642,7 +94642,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "b27b6e6617f907159166ce92acaf61ca90859170d8a7fe90748870a644fa7eb2",
+      "equivalence_hash": "f1debc62988d9c25ee692dc8d939c1379af5c58a7bfd21eebf64c19fa50ef13a",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
@@ -94657,7 +94657,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "fe465057bbacd8a3306d282cbdff372d38b840a5327f2f815b5152723fa64035",
-      "semantic_hash": "ce951bcb36ba56e8497583c7903fa093bbd8f80dc4d01f4a274a72db5d7b9b6f",
+      "semantic_hash": "9b25a5d0339f702f53f92315596a8fbbc5c2c5ed3f0182241f5cdcea6ce4c477",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010705003",
@@ -95529,7 +95529,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "b7d0205b409b9ef7150dece91144051cbda0d99bc40238d504beb5e88540c758",
+      "equivalence_hash": "9c0bbf0f2f48d76c3c02b90699758787a3463785b00f2419645ddada271982aa",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
@@ -95544,7 +95544,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "ca967abceb590539a47389767a3d6bd98ba14fea61f04b70339d54bfbad7139e",
-      "semantic_hash": "a5ef4c739c7442f37470091e1a59ae0105bb6f1e70d78fd7866968a4bff0c9fe",
+      "semantic_hash": "e657d5710ada0c7e035a446d8c01c7ff2057e3de07c43528464c85104daf21c5",
       "source_row_ids": [
         "gw-11e-aeldari-faction-pack-2026-07:p4:stratagem:path-of-the-outcast:casting-back-the-veil",
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:path-of-the-outcast",
@@ -121983,8 +121983,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "0cf8c4d768f1e27b6bdf36a62fd1728d246a1561b94e8265081470cca4cb8968",
+  "source_payload_checksum_sha256": "f5362ef0ecc619e533aaafdf7ebfdbf3f71c8a8a3fd5bf0ec0ef5c1fe339af19",
   "source_text_unavailable_member_count": 111,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "b7c7c479e4804545d0ec24bb5d8d833804db2631699b93d001ef09a61519a680"
+  "upstream_execution_checksum_sha256": "f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba"
 }

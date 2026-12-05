@@ -63,6 +63,7 @@ from warhammer40k_core.engine.mortal_wound_model_allocation import (
     resolve_mortal_wound_decision,
 )
 from warhammer40k_core.engine.movement_phase_engagement_history import (
+    ALLOW_EMPTY_PHASE_START_ENGAGEMENT,
     REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT,
 )
 from warhammer40k_core.engine.phase import (
@@ -717,6 +718,7 @@ def _lethal_ruse_record() -> StratagemCatalogRecord:
             "effect_selection_kind": ENGAGED_ENEMY_UNIT_EFFECT_SELECTION_KIND,
             "effect_selection_required_target_keywords": [ANHRATHE],
             REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT: True,
+            ALLOW_EMPTY_PHASE_START_ENGAGEMENT: True,
             "requires_own_turn": True,
         },
     )

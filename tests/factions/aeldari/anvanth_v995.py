@@ -5,19 +5,23 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
+from tests.support.faction_batch01 import unit_placement
 from tests.support.private_randomness import fixture_private_rng_seed
 from tests.support.section02_fixtures import Section02Definitions
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
-from warhammer40k_core.engine.army_mustering import ArmyMusterRequest
+from warhammer40k_core.engine.army_mustering import ArmyMusterRequest, muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points, catalog_with_mfm_points
-from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.battlefield_state import BattlefieldRuntimeState, PlacedArmy
+from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage
 from warhammer40k_core.engine.player_army_list import (
     PlayerArmyList,
     army_muster_request_from_player_army_list,
     load_player_army_list,
 )
+from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
 )
@@ -168,3 +172,66 @@ def component_detachment_definitions(detachment_id: str) -> Section02Definitions
     # Use the existing component scene and its fixed dispositions. Full roster
     # legality remains covered separately by the October muster fixture.
     return Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+
+
+def detachment_checkpoint(*, phase: BattlePhase) -> GameState:
+    """Stage real mustered units for isolated rule queries."""
+    config = anvanth_mirror_config()
+    state = GameState.from_config(config)
+    armies = tuple(
+        muster_army(
+            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
+        )
+        for request in config.army_muster_requests
+    )
+    for army in armies:
+        state.record_army_definition(army)
+    assert config.mission_setup is not None
+    # The selected component query only needs one attached defender and one shooter.
+    owner, enemy = armies
+    shrouds = owner.unit_by_id("anvanth-a:shroud-runners-1")
+    voidreavers = enemy.unit_by_id("anvanth-b:corsair-voidreavers-1")
+    kharseth = enemy.unit_by_id("anvanth-b:kharseth")
+    state.record_battlefield_state(
+        BattlefieldRuntimeState(
+            "aeldari-detachment-checkpoint",
+            config.mission_setup.battlefield_width_inches,
+            config.mission_setup.battlefield_depth_inches,
+            placed_armies=(
+                PlacedArmy(
+                    owner.army_id,
+                    owner.player_id,
+                    (
+                        unit_placement(
+                            owner.army_id,
+                            owner.player_id,
+                            shrouds,
+                            tuple(Pose.at(12, 31 + i * 2) for i in range(3)),
+                        ),
+                    ),
+                ),
+                PlacedArmy(
+                    enemy.army_id,
+                    enemy.player_id,
+                    (
+                        unit_placement(
+                            enemy.army_id,
+                            enemy.player_id,
+                            voidreavers,
+                            tuple(Pose.at(23 + i % 3 * 1.5, 30 + i // 3 * 1.5) for i in range(5)),
+                        ),
+                        unit_placement(
+                            enemy.army_id, enemy.player_id, kharseth, (Pose.at(23, 33),)
+                        ),
+                    ),
+                ),
+            ),
+            terrain_features=config.mission_setup.terrain_features,
+        )
+    )
+    state.stage = GameLifecycleStage.BATTLE
+    state.setup_step_index = None
+    state.battle_phase_index = state.battle_phase_sequence.index(phase)
+    state.battle_round = 1
+    state.active_player_id = "player-a"
+    return state

@@ -331,6 +331,7 @@ def _lethal_ruse_payload() -> RuleIRPayload:
                         (
                             _parameter("required_target_keyword", ANHRATHE_KEYWORD),
                             _parameter("effect_selection_kind", "engaged_enemy_unit"),
+                            _parameter("allow_empty_phase_start_engagement", True),
                             _parameter("roll_quantity", 6),
                             _parameter("roll_sides", 6),
                             _parameter("success_threshold", 4),

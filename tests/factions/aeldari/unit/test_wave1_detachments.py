@@ -10,6 +10,7 @@ import pytest
 from tests.factions.aeldari.anvanth_v995 import (
     anvanth_mirror_config,
     component_detachment_definitions,
+    detachment_checkpoint,
     october_muster_request,
     pinned_anvanth,
 )
@@ -46,8 +47,6 @@ from warhammer40k_core.core.ruleset_descriptor import MovementMode
 from warhammer40k_core.engine import (
     primary_mission_boundary_physical_authority as physical_authority,
 )
-from warhammer40k_core.engine.army_mustering import muster_army
-from warhammer40k_core.engine.battlefield_state import BattlefieldRuntimeState, PlacedArmy
 from warhammer40k_core.engine.charge_eligibility import (
     charge_after_fall_back_allowed_by_effects,
     charge_forbidden_by_effects,
@@ -77,7 +76,6 @@ from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
-    GameLifecycleStage,
     LifecycleStatus,
     LifecycleStatusKind,
 )
@@ -384,71 +382,8 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
     assert replay.reproduced_exactly, replay.to_payload()
 
 
-def _checkpoint(*, phase: BattlePhase) -> GameState:
-    """Stage real mustered units for isolated rule queries."""
-    config = anvanth_mirror_config()
-    state = GameState.from_config(config)
-    armies = tuple(
-        muster_army(
-            catalog=config.army_catalog, request=request, model_geometries=config.model_geometries
-        )
-        for request in config.army_muster_requests
-    )
-    for army in armies:
-        state.record_army_definition(army)
-    assert config.mission_setup is not None
-    # The selected component query only needs one attached defender and one shooter.
-    owner, enemy = armies
-    shrouds = owner.unit_by_id("anvanth-a:shroud-runners-1")
-    voidreavers = enemy.unit_by_id("anvanth-b:corsair-voidreavers-1")
-    kharseth = enemy.unit_by_id("anvanth-b:kharseth")
-    state.record_battlefield_state(
-        BattlefieldRuntimeState(
-            "aeldari-detachment-checkpoint",
-            config.mission_setup.battlefield_width_inches,
-            config.mission_setup.battlefield_depth_inches,
-            placed_armies=(
-                PlacedArmy(
-                    owner.army_id,
-                    owner.player_id,
-                    (
-                        unit_placement(
-                            owner.army_id,
-                            owner.player_id,
-                            shrouds,
-                            tuple(Pose.at(12, 31 + i * 2) for i in range(3)),
-                        ),
-                    ),
-                ),
-                PlacedArmy(
-                    enemy.army_id,
-                    enemy.player_id,
-                    (
-                        unit_placement(
-                            enemy.army_id,
-                            enemy.player_id,
-                            voidreavers,
-                            tuple(Pose.at(23 + i % 3 * 1.5, 30 + i // 3 * 1.5) for i in range(5)),
-                        ),
-                        unit_placement(
-                            enemy.army_id, enemy.player_id, kharseth, (Pose.at(23, 33),)
-                        ),
-                    ),
-                ),
-            ),
-            terrain_features=config.mission_setup.terrain_features,
-        )
-    )
-    state.stage = GameLifecycleStage.BATTLE
-    state.setup_step_index = None
-    state.battle_phase_index = state.battle_phase_sequence.index(phase)
-    state.battle_round = 1
-    state.active_player_id = "player-a"
-    return state
-
-
 def test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit() -> None:
-    state = _checkpoint(phase=BattlePhase.SHOOTING)
+    state = detachment_checkpoint(phase=BattlePhase.SHOOTING)
     shooter_id = "anvanth-a:shroud-runners-1"
     enemy = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     assert enemy.is_attached_rules_unit
@@ -485,7 +420,7 @@ def test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit() -> None:
 def test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move(
     movement: str, qualifies: bool
 ) -> None:
-    state = _checkpoint(phase=BattlePhase.COMMAND)
+    state = detachment_checkpoint(phase=BattlePhase.COMMAND)
     registry = RuntimeModifierRegistry.empty()
     shooter_id = "anvanth-a:shroud-runners-1"
     context = UnitMoveCompletedContext(
@@ -526,7 +461,7 @@ def test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move(
 
 
 def test_void_thieves_secures_an_objective_once_per_attached_rules_unit() -> None:
-    state = _checkpoint(phase=BattlePhase.COMMAND)
+    state = detachment_checkpoint(phase=BattlePhase.COMMAND)
     enemy = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     (secured,) = corsair_rule.void_thieves_sticky_states(
         PhaseEndObjectiveControlContext(
@@ -556,7 +491,7 @@ def test_void_thieves_secures_an_objective_once_per_attached_rules_unit() -> Non
 def test_cloak_and_shadow_uses_recorded_owner_and_live_range(
     owner_recorded: bool, in_range: bool, was_selected: bool, opponent_turn: bool, eligible: bool
 ) -> None:
-    state = _checkpoint(phase=BattlePhase.COMMAND)
+    state = detachment_checkpoint(phase=BattlePhase.COMMAND)
     defender = state.army_definitions[1]
     unit = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     if owner_recorded:
@@ -734,7 +669,7 @@ def test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore() ->
 
 
 def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -> None:
-    state = _checkpoint(phase=BattlePhase.SHOOTING)
+    state = detachment_checkpoint(phase=BattlePhase.SHOOTING)
     unit = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     assert unit.is_attached_rules_unit
     assert (
@@ -802,7 +737,7 @@ def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -
 def test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model(
     trigger_kind: TimingTriggerKind, casualty: str | None, opponent_turn: bool
 ) -> None:
-    state = _checkpoint(phase=BattlePhase.SHOOTING)
+    state = detachment_checkpoint(phase=BattlePhase.SHOOTING)
     defender = state.army_definition_for_player("player-b")
     assert defender is not None
     if not opponent_turn:
@@ -911,7 +846,7 @@ def test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_
     destroyed_unit: bool,
     own_turn: bool,
 ) -> None:
-    state = _checkpoint(phase=BattlePhase.SHOOTING)
+    state = detachment_checkpoint(phase=BattlePhase.SHOOTING)
     if own_turn:
         state.active_player_id = "player-b"
     source = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
@@ -957,7 +892,7 @@ def test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_
 def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
     monkeypatch: pytest.MonkeyPatch, opening: str
 ) -> None:
-    state = _checkpoint(phase=BattlePhase.MOVEMENT)
+    state = detachment_checkpoint(phase=BattlePhase.MOVEMENT)
     state.active_player_id = "player-b"
     source = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
     assert source.is_attached_rules_unit
@@ -1061,7 +996,7 @@ def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
         ),
         cost_modifiers=StratagemCostModifierRegistry.empty(),
     )
-    if opening != "engaged":
+    if opening == "missing":
         assert not candidates
         return
     (candidate,) = candidates
@@ -1070,21 +1005,32 @@ def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
     request = status.decision_request
     assert request is not None
     (option,) = (row for row in request.options if row.option_id.startswith("use-stratagem:"))
-    assert option.option_id.endswith(f":effect:engaged_enemy_unit:{opening_only.unit_instance_id}")
-    assert f":target:{source.unit_instance_id}:" in option.option_id
+    target_option = (
+        f"use-stratagem:aeldari:corsair-coterie:lethal-ruse:target:{source.unit_instance_id}"
+    )
+    expected_option = (
+        f"{target_option}:effect:engaged_enemy_unit:{opening_only.unit_instance_id}"
+        if opening == "engaged"
+        else target_option
+    )
+    assert option.option_id == expected_option
     assert late_only.unit_instance_id not in option.option_id
 
 
 @pytest.mark.parametrize(
-    ("attached", "has_command_point"),
+    ("attached", "has_command_point", "opening_engaged"),
     [
-        pytest.param(False, True, id="standalone"),
-        pytest.param(True, True, id="attached"),
-        pytest.param(True, False, id="attached-without-command-point"),
+        pytest.param(False, True, True, id="standalone"),
+        pytest.param(True, True, True, id="attached"),
+        pytest.param(True, False, True, id="attached-without-command-point"),
+        pytest.param(True, True, False, id="attached-charge-only"),
     ],
 )
 def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
-    attached: bool, has_command_point: bool
+    monkeypatch: pytest.MonkeyPatch,
+    attached: bool,
+    has_command_point: bool,
+    opening_engaged: bool,
 ) -> None:
     definitions = component_detachment_definitions("corsair-coterie")
     leader = (selection(definitions, "000004194", "kharseth"),) if attached else ()
@@ -1118,6 +1064,37 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
             source_kind=CommandPointSourceKind.OTHER,
         )
     anchor(battle)
+    if not opening_engaged:
+        read_opening = physical_authority.physical_model_authority_before_event
+        (enemy_model_id,) = target.own_model_ids()
+
+        def late_engagement(
+            *,
+            state: GameState,
+            event_records: tuple[EventRecord, ...],
+            decision_records: tuple[DecisionRecord, ...],
+            event_index: int,
+        ) -> tuple[physical_authority.PhysicalModelAuthority, ...]:
+            history = read_opening(
+                state=state,
+                event_records=event_records,
+                decision_records=decision_records,
+                event_index=event_index,
+            )
+            if event_records[event_index].event_type != "timing_window_opened":
+                return history
+            # Stage late-only engagement at the opening boundary while using
+            # the native Fall Back and subsequent Stratagem decisions.
+            return tuple(
+                replace(row, pose=Pose.at(30, 18))
+                if row.model_instance_id == enemy_model_id
+                else row
+                for row in history
+            )
+
+        monkeypatch.setattr(
+            physical_authority, "physical_model_authority_before_event", late_engagement
+        )
 
     session = battle.session
     pick = request(session.advance_until_decision_or_terminal(), "select_movement_unit")
@@ -1213,11 +1190,21 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
     window = following_fall_back
     assert window.decision_type == "use_stratagem"
     (choice,) = (row for row in window.options if "lethal-ruse" in row.option_id)
-    assert f":target:{source.unit_instance_id}:" in choice.option_id
-    assert choice.option_id.endswith(f":effect:engaged_enemy_unit:{target.unit_instance_id}")
+    option_prefix = (
+        f"use-stratagem:aeldari:corsair-coterie:lethal-ruse:target:{source.unit_instance_id}"
+    )
+    damage_option = f"{option_prefix}:effect:engaged_enemy_unit:{target.unit_instance_id}"
+    assert choice.option_id == (damage_option if opening_engaged else option_prefix)
     pending = json.loads(json.dumps(session.to_persistence_payload()))
     restored = LocalGameSession.from_persistence_payload(pending)
     assert restored.lifecycle.pending_decision_request() == window
+    assert restored.to_persistence_payload() == pending
+    with pytest.raises(DecisionError, match="finite action space"):
+        restored.submit_option(
+            request_id=window.request_id,
+            option_id=option_prefix if opening_engaged else damage_option,
+            result_id="ruse-forged",
+        )
     assert restored.to_persistence_payload() == pending
     state = restored.lifecycle.state
     assert state is not None
@@ -1249,25 +1236,35 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
         for effect in state.persisting_effects_for_unit(source.unit_instance_id)
     )
 
-    (damage,) = events(restored, "generic_stratagem_roll_pool_mortal_wounds_resolved")
-    assert damage["target_unit_instance_id"] == target.unit_instance_id
-    rolls = damage["rolls"]
-    assert isinstance(rolls, list)
-    assert len(rolls) == 6
-    values: list[int] = []
-    for roll in rolls:
-        assert isinstance(roll, dict)
-        current = roll["current_total"]
-        assert isinstance(current, int)
-        assert 1 <= current <= 6
-        values.append(current)
-    wounds = sum(value >= 4 for value in values)
-    assert damage["mortal_wounds"] == wounds
-    assert wounds > 0
-    (enemy_model,) = rules_unit_view_by_id(
-        state=state, unit_instance_id=target.unit_instance_id
-    ).own_models
-    assert enemy_model.current_wounds == max(0, target.own_models[0].current_wounds - wounds)
+    wound_rolls = [
+        spec
+        for row in events(restored, "dice_rolled")
+        if isinstance(spec := row["spec"], dict)
+        and spec["roll_type"] == "generic_rule_ir.lethal_ruse_mortal_wounds"
+    ]
+    assert len(wound_rolls) == (6 if opening_engaged else 0)
+    if not opening_engaged:
+        assert not events(restored, "generic_stratagem_roll_pool_mortal_wounds_resolved")
+    else:
+        (damage,) = events(restored, "generic_stratagem_roll_pool_mortal_wounds_resolved")
+        assert damage["target_unit_instance_id"] == target.unit_instance_id
+        rolls = damage["rolls"]
+        assert isinstance(rolls, list)
+        assert len(rolls) == 6
+        values: list[int] = []
+        for roll in rolls:
+            assert isinstance(roll, dict)
+            current = roll["current_total"]
+            assert isinstance(current, int)
+            assert 1 <= current <= 6
+            values.append(current)
+        wounds = sum(value >= 4 for value in values)
+        assert damage["mortal_wounds"] == wounds
+        assert wounds > 0
+        (enemy_model,) = rules_unit_view_by_id(
+            state=state, unit_instance_id=target.unit_instance_id
+        ).own_models
+        assert enemy_model.current_wounds == max(0, target.own_models[0].current_wounds - wounds)
 
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="lethal-ruse:native")
