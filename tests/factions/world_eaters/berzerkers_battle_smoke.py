@@ -267,15 +267,26 @@ def _play(
             actor=request.actor_id,
             battle_round=state.battle_round,
         )
+        result_id = f"berzerkers-v995-battle:{count + 1}"
         status = submit_headless_decision(
             session=session,
             status=status,
             viewer_player_id=request.actor_id,
-            result_id=f"berzerkers-v995-battle:{count + 1}",
+            result_id=result_id,
             finite_option_ranker=choices,
             parameterized_payload_generator=choices,
         )
-        assert session.decision_record_count() == count + 1, status
+        assert status.status_kind in (
+            LifecycleStatusKind.ADVANCED,
+            LifecycleStatusKind.TERMINAL,
+            LifecycleStatusKind.WAITING_FOR_DECISION,
+        ), status
+        (record,) = (
+            record
+            for record in session.lifecycle.decision_controller.records[count:]
+            if record.result.result_id == result_id
+        )
+        assert record.request == request
         if status.status_kind is LifecycleStatusKind.ADVANCED:
             status = session.advance_until_decision_or_terminal()
     raise AssertionError("The native Berzerkers battle exceeded 500 decisions.")
