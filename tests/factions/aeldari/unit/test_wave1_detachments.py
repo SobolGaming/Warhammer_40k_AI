@@ -17,6 +17,7 @@ from tests.movement_submission_helpers import (
     straight_line_witness_for_unit,
     submit_movement_proposal,
 )
+from tests.sequential_translation_helpers import leading_first_translation_paths
 from tests.support.faction_batch01 import (
     anchor,
     events,
@@ -57,6 +58,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detac
     rule as outcast_rule,
 )
 from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.list_validation import AttachmentDeclaration
 from warhammer40k_core.engine.movement_end_surge_hooks import MovementEndSurgeHookRegistry
 from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import (
@@ -105,6 +107,7 @@ from warhammer40k_core.engine.turn_end_hooks import (
 )
 from warhammer40k_core.engine.unit_abilities import unit_has_deep_strike
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
+from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     court_of_slaughter_anvanth_2026_08,
@@ -695,7 +698,17 @@ def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
     assert late_only.unit_instance_id not in option.option_id
 
 
-def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore() -> None:
+@pytest.mark.parametrize(
+    ("attached", "has_command_point"),
+    [
+        pytest.param(False, True, id="standalone"),
+        pytest.param(True, True, id="attached"),
+        pytest.param(True, False, id="attached-without-command-point"),
+    ],
+)
+def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
+    attached: bool, has_command_point: bool
+) -> None:
     package = court_of_slaughter_anvanth_2026_08.catalog_package()
     catalog = replace(
         package.army_catalog,
@@ -716,27 +729,36 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore() 
     # Use the existing component scene and its fixed dispositions. Full roster
     # legality remains covered separately by the October muster fixture.
     definitions = Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+    leader = (selection(definitions, "000004194", "kharseth"),) if attached else ()
+    attachments = (AttachmentDeclaration("kharseth", "retreat"),) if attached else ()
     battle = scene(
         definitions,
         (
             selection(definitions, "000002531", "retreat"),
             selection(definitions, "000002531", "spare"),
+            *leader,
         ),
         (selection(definitions, "000002759", "opening-target"),),
+        attachments=attachments,
         detachment_id_by_faction={"aeldari": "corsair-coterie"},
         seed="lethal-ruse-native",
     )
-    source = battle.units["own:retreat"]
+    bodyguards = battle.units["own:retreat"]
+    source = rules_unit_view_by_id(state=battle.state, unit_instance_id=bodyguards.unit_instance_id)
+    assert source.is_attached_rules_unit is attached
     target = battle.units["foe:opening-target"]
-    locate(battle, source.unit_instance_id, grid(source, 12, 10))
+    locate(battle, bodyguards.unit_instance_id, grid(bodyguards, 12, 10))
+    if attached:
+        locate(battle, "own:kharseth", (Pose.at(10.5, 10),))
     locate(battle, "own:spare", grid(battle.units["own:spare"], 29, 28))
     locate(battle, target.unit_instance_id, (Pose.at(13, 13.9),))
-    battle.state.gain_command_points(
-        player_id="owner",
-        amount=1,
-        source_id="lethal-ruse:test:cp",
-        source_kind=CommandPointSourceKind.OTHER,
-    )
+    if has_command_point:
+        battle.state.gain_command_points(
+            player_id="owner",
+            amount=1,
+            source_id="lethal-ruse:test:cp",
+            source_kind=CommandPointSourceKind.OTHER,
+        )
     anchor(battle)
 
     session = battle.session
@@ -757,15 +779,48 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore() 
         ),
         "select_movement_action_grant",
     )
+    (flitting,) = (option for option in grant.options if "flitting_shadows" in option.option_id)
     proposal = request(
         session.submit_option(
             request_id=grant.request_id,
-            option_id="decline_movement_action_grant",
-            result_id="ruse-decline-grant",
+            option_id=flitting.option_id if attached else "decline_movement_action_grant",
+            result_id="ruse-select-flitting" if attached else "ruse-decline-grant",
         ),
         "submit_movement_proposal",
     )
-    window = request(
+    if attached:
+        assert any(
+            isinstance(effect.effect_payload, dict)
+            and effect.effect_payload.get("maneuver") == "flitting_shadows"
+            and effect.effect_payload.get("unit_instance_id") == source.unit_instance_id
+            for effect in battle.state.persisting_effects_for_unit(source.unit_instance_id)
+        )
+        field = battle.state.battlefield_state
+        assert field is not None
+        witness = PathWitness.for_paths(
+            leading_first_translation_paths(
+                tuple(
+                    (
+                        placement.model_instance_id,
+                        (
+                            placement.pose,
+                            Pose.at(placement.pose.position.x, placement.pose.position.y - 4),
+                        ),
+                    )
+                    for component in source.components
+                    for placement in field.unit_placement_by_id(
+                        component.unit.unit_instance_id
+                    ).model_placements
+                ),
+                dx=0,
+                dy=-4,
+            )
+        )
+    else:
+        witness = straight_line_witness_for_unit(
+            session.lifecycle, unit_instance_id=source.unit_instance_id, dy=-4.0
+        )
+    following_fall_back = request(
         submit_movement_proposal(
             session.lifecycle,
             request=proposal,
@@ -774,13 +829,33 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore() 
             movement_phase_action=MovementPhaseActionKind.FALL_BACK,
             movement_mode=MovementMode.FALL_BACK,
             fall_back_mode=FallBackModeKind.ORDERED_RETREAT,
-            witness=straight_line_witness_for_unit(
-                session.lifecycle, unit_instance_id=source.unit_instance_id, dy=-4.0
-            ),
+            witness=witness,
         ),
-        "use_stratagem",
     )
+    if not has_command_point:
+        if following_fall_back.decision_type == "select_triggered_movement":
+            following_fall_back = request(
+                session.submit_option(
+                    request_id=following_fall_back.request_id,
+                    option_id="decline_triggered_movement",
+                    result_id="ruse-unfunded-decline-opportunity-seized",
+                )
+            )
+        assert following_fall_back.decision_type == "select_movement_unit"
+        assert any(
+            row["unit_instance_id"] == source.unit_instance_id
+            and row["movement_phase_action"] == "fall_back"
+            for row in events(session, "movement_activation_completed")
+        )
+        assert not charge_after_fall_back_allowed_by_effects(
+            state=battle.state, unit_instance_id=source.unit_instance_id
+        )
+        assert not events(session, "generic_stratagem_roll_pool_mortal_wounds_resolved")
+        return
+    window = following_fall_back
+    assert window.decision_type == "use_stratagem"
     (choice,) = (row for row in window.options if "lethal-ruse" in row.option_id)
+    assert f":target:{source.unit_instance_id}:" in choice.option_id
     assert choice.option_id.endswith(f":effect:engaged_enemy_unit:{target.unit_instance_id}")
     pending = json.loads(json.dumps(session.to_persistence_payload()))
     restored = LocalGameSession.from_persistence_payload(pending)

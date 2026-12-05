@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:19acf7bab0dac4cbe879b23c03fdbaa727257a0aeabee00d26d95a4c9a24c602",
-  "fingerprint": "19acf7bab0dac4cbe879b23c03fdbaa727257a0aeabee00d26d95a4c9a24c602",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ca82365d0141a84f89c6407e807dc440bb5481e9dc36225d66120c6d498f77e6",
+  "fingerprint": "ca82365d0141a84f89c6407e807dc440bb5481e9dc36225d66120c6d498f77e6",
   "resource_count": 3353,
   "resources": [
     {
@@ -3645,9 +3645,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 35378,
+      "byte_length": 35268,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/army_rule.py",
-      "sha256": "6d6aba76bd37eb201c87967b8d424ef80867178bee2d019f49b7ffbb3e0945c8"
+      "sha256": "809839ba056769fad7f5475d7226ff4b7565678266970b278e0311609d2c8b2f"
     },
     {
       "byte_length": 1448,
