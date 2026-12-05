@@ -496,6 +496,8 @@
         "_master_of_the_pageant_is_eligible",
         "_master_of_the_pageant_used_this_battle_round",
         "_player_has_master_of_the_pageant_effect",
+        "_unit_by_id",
+        "_unit_has_keyword",
         "apply_master_of_the_pageant_cost_choice",
         "master_of_the_pageant_command_point_cost_modifier",
         "master_of_the_pageant_cost_choice_request"
@@ -43654,7 +43656,8 @@
       "owners": [
         "_court_timing_shooting_session",
         "test_court_phase_stratagems_return_after_an_ordinary_activation",
-        "test_court_shooting_stratagem_reaches_native_attack_resolution"
+        "test_court_shooting_stratagem_reaches_native_attack_resolution",
+        "test_master_of_the_pageant_movement_offer_uses_real_attached_rules_unit"
       ],
       "paths": [
         "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"

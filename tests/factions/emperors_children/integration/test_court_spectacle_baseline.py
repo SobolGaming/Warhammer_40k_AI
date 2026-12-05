@@ -9,6 +9,7 @@ import pytest
 from tests.destruction_occurrence_fixture_helpers import begin_rule_model_destruction_for_fixture
 from tests.factions.emperors_children.court_spectacle_v995 import (
     faction_option_id,
+    new_session,
     october_catalog,
     punishment_option_id,
 )
@@ -97,7 +98,10 @@ from warhammer40k_core.engine.effects import (
     PersistingEffect,
 )
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
-from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
+from warhammer40k_core.engine.faction_content.runtime import (
+    build_runtime_content_bundle,
+    build_runtime_content_bundle_for_armies,
+)
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.court_of_the_phoenician import (  # noqa: E501
     stratagems as court_stratagems,
 )
@@ -121,7 +125,13 @@ from warhammer40k_core.engine.movement_proposals import (
     MovementProposalPayload,
     MovementProposalRequest,
 )
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatusKind,
+)
+from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_completion_candidates import (
     shooting_completion_candidates,
 )
@@ -140,10 +150,12 @@ from warhammer40k_core.engine.primary_mission_choices import (
     primary_mission_choice_option_id,
 )
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
 from warhammer40k_core.engine.source_backed_rerolls import (
     source_backed_reroll_permission_context_for_unit,
 )
+from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierContext
 from warhammer40k_core.engine.stratagems import (
     NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
@@ -151,6 +163,7 @@ from warhammer40k_core.engine.stratagems import (
     SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     StratagemCatalogIndex,
     StratagemCatalogRecord,
+    StratagemTargetBinding,
 )
 from warhammer40k_core.engine.stratagems_model import (
     ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY,
@@ -158,6 +171,7 @@ from warhammer40k_core.engine.stratagems_model import (
     StratagemEligibilityContext,
 )
 from warhammer40k_core.engine.stratagems_requests import (
+    request_phase_preselection_stratagem,
     request_phase_stratagem_opportunity,
     stratagem_window_context_from_request,
 )
@@ -1494,6 +1508,93 @@ def test_master_of_the_pageant_commits_only_the_chosen_discount(
     assert use.command_point_cost == expected_cost
     assert state.command_point_total("player-a") == command_points - expected_cost
     assert bool(use.command_point_modifier_ids) == (option_id == "use_discount")
+
+
+def test_master_of_the_pageant_movement_offer_uses_real_attached_rules_unit() -> None:
+    session = new_session()
+    lifecycle = session.lifecycle
+    state = lifecycle.state
+    assert state is not None
+    config = lifecycle.config
+    armies = tuple(
+        muster_army(
+            catalog=config.army_catalog,
+            request=request,
+            model_geometries=config.model_geometries,
+        )
+        for request in config.army_muster_requests
+    )
+    for army in armies:
+        state.record_army_definition(army)
+    bundle = build_runtime_content_bundle_for_armies(config=config, armies=armies)
+    formation = rules_unit_view_by_id(
+        state=state, unit_instance_id="attached-unit:court-a:flawless-blades-lucius"
+    )
+    assert formation.component_unit_instance_ids == (
+        "court-a:flawless-blades-lucius",
+        "court-a:lucius",
+    )
+
+    state.stage = GameLifecycleStage.BATTLE
+    state.setup_step_index = None
+    state.battle_round = 1
+    _prepare_battle_phase(state, phase=BattlePhase.MOVEMENT, active_player_id="player-a")
+    state.movement_phase_state = MovementPhaseState(battle_round=1, active_player_id="player-a")
+    _grant_cp(state, player_id="player-a", amount=1)
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id="player-a",
+        trigger_kind=TimingTriggerKind.DURING_PHASE,
+        timing_window_id="movement-preselection:round-1:player-player-a:selected-0",
+    )
+    index = bundle.stratagem_indexes_by_player_id["player-a"]
+    costs = bundle.stratagem_cost_modifier_registry
+    status = request_phase_preselection_stratagem(
+        state=state,
+        decisions=lifecycle.decision_controller,
+        stratagem_index=index,
+        cost_modifiers=costs,
+        context=context,
+    )
+    assert status is not None
+    pending_request = status.decision_request
+    assert pending_request is not None
+    sinuous = next(
+        row.definition
+        for row in index.records_for(TimingTriggerKind.DURING_PHASE)
+        if row.definition.stratagem_id == court_stratagems.SINUOUS_BREACH_ID
+        and row.definition.timing.phase is BattlePhase.MOVEMENT
+    )
+    prefix = f"use-stratagem:{sinuous.stratagem_id}:target:"
+    offered_ids = {option.option_id for option in pending_request.options}
+    assert f"{prefix}court-a:fulgrim" in offered_ids
+    forbidden_option = f"{prefix}{formation.unit_instance_id}"
+    assert forbidden_option not in offered_ids
+    with pytest.raises(DecisionError, match="finite action space"):
+        session.submit_option(
+            request_id=pending_request.request_id,
+            option_id=forbidden_option,
+            result_id="pageant-forbidden-formation",
+        )
+    assert lifecycle.pending_decision_request() == pending_request
+    assert state.command_point_total("player-a") == 1
+
+    with pytest.raises(GameLifecycleError, match="Rules unit_instance_id is unknown"):
+        costs.modified_command_point_cost(
+            StratagemCostModifierContext(
+                state=state,
+                definition=sinuous,
+                eligibility_context=context,
+                target_binding=StratagemTargetBinding(
+                    target_kind=sinuous.target_spec.target_kind,
+                    target_player_id="player-a",
+                    target_unit_instance_id="attached-unit:court-a:unknown",
+                ),
+                effect_selection=None,
+                base_command_point_cost=1,
+                preview_optional_discounts=True,
+            )
+        )
 
 
 def test_catalytic_stimulus_uses_one_native_d6() -> None:

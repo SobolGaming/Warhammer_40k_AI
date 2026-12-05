@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:76fd89a1129faecf63691754b145b35b290e9f68ec163ed1a6d311967373e3c1",
-  "fingerprint": "76fd89a1129faecf63691754b145b35b290e9f68ec163ed1a6d311967373e3c1",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e9c2c32b574c0a947dd7251c050732d3e51edae8a4396ca9fdd1dcbe22da9fb9",
+  "fingerprint": "e9c2c32b574c0a947dd7251c050732d3e51edae8a4396ca9fdd1dcbe22da9fb9",
   "resource_count": 3355,
   "resources": [
     {
@@ -6650,9 +6650,9 @@
       "sha256": "6ac6e13a226a329e391c1b683b21327a9899a038d6ae5740b962e9ef8400d07a"
     },
     {
-      "byte_length": 6467,
+      "byte_length": 5744,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/rule.py",
-      "sha256": "017d12e40813f6c997fcb8a84596357ef9683f1b3829ab2850c0a12dd8d09054"
+      "sha256": "55f3bcc810610831c669d0997d431381887d00eeef748ad8bc408277f5ce9d1d"
     },
     {
       "byte_length": 11557,
