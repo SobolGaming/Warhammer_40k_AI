@@ -43406,6 +43406,7 @@
       "owners": [
         "@module",
         "_assert_archraider_replay",
+        "_assert_start_battle_history_rejected",
         "_opponent_ambush_window",
         "_restore_archraider_choice",
         "assert_archraider_native_decisions",
@@ -43575,6 +43576,7 @@
         "CatalogTrackedTargetRuntime.battle_round_start_candidates",
         "CatalogTrackedTargetRuntime.start_battle_bindings",
         "CatalogTrackedTargetRuntime.start_battle_candidates",
+        "_build_request_from_effect",
         "_tracked_target_candidates"
       ],
       "paths": [
@@ -43594,13 +43596,31 @@
         "StartBattleHookRegistry._candidates_for",
         "StartBattleHookRegistry._legacy_request_for",
         "StartBattleHookRegistry._sequenced_request_for",
+        "StartBattleHookRegistry._validate_retained_sequence",
         "StartBattleHookRegistry.next_request_for",
-        "_start_battle_timing_context"
+        "StartBattleHookRegistry.validate_pending_request",
+        "StartBattleHookRegistry.validate_pending_sequence",
+        "StartBattleRequestContext",
+        "StartBattleRequestContext.__post_init__",
+        "_request_matches_candidate",
+        "_start_battle_timing_context",
+        "_validate_completed_choice"
       ],
       "paths": [
         "src/warhammer40k_core/engine/start_battle_hooks.py"
       ],
       "sensitive": true
+    },
+    "aeldari-wave1-start-battle-tracked-target-projection": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "build_select_tracked_target_request"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/tracked_targets.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

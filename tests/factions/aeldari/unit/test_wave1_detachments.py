@@ -852,7 +852,7 @@ def test_archraider_native_start_battle_and_cost(choice: str) -> None:
     assert_archraider_native_decisions(choice)
 
 
-@pytest.mark.parametrize("first", ["archraider", "piratical-raiders"])
+@pytest.mark.parametrize("first", ["archraider", "piratical-raiders", "split-owner"])
 def test_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
     assert_simultaneous_archraider_and_piratical_raiders(first)
 

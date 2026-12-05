@@ -309,7 +309,8 @@ def _archraider_model_selection_requests(
     for army in _corsair_coterie_armies(context.state):
         for assignment, unit in _assigned_units(army, enhancement_id=ARCHRAIDER_ENHANCEMENT_ID):
             if (
-                _archraider_state_for_unit(
+                not context.include_resolved
+                and _archraider_state_for_unit(
                     context.state,
                     player_id=army.player_id,
                     unit_instance_id=unit.unit_instance_id,

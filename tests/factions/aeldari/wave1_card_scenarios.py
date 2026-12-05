@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from dataclasses import replace
 from typing import cast
 
@@ -36,18 +37,19 @@ from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
-from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.event_log import EventLog, JsonValue
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.corsair_coterie import (  # noqa: E501
     manifest as corsair_manifest,
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.path_of_the_outcast import (  # noqa: E501
     manifest as outcast_manifest,
 )
-from warhammer40k_core.engine.lifecycle import GameLifecyclePayload
+from warhammer40k_core.engine.lifecycle import GameLifecycle, GameLifecyclePayload
 from warhammer40k_core.engine.list_validation import DetachmentSelection, UnitMusterSelection
 from warhammer40k_core.engine.objective_control import model_objective_control_characteristic
 from warhammer40k_core.engine.phase import (
     BattlePhase,
+    GameLifecycleError,
     LifecycleStatus,
     LifecycleStatusKind,
     SetupStep,
@@ -694,10 +696,12 @@ def assert_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
             ModelProfileSelection("000002532:voidscarred-felarch", 1),
         ),
     )
+    split = first == "split-owner"
+    rangers = selection(definitions, "000000592", "rangers")
     battle = scene(
         definitions,
-        (kharseth, voidscarred),
-        (selection(definitions, "000000592", "rangers"),),
+        (kharseth,) if split else (kharseth, voidscarred),
+        (rangers, voidscarred) if split else (rangers,),
         detachment_id_by_faction={"aeldari": detachment},
         own_enhancement_assignments=(card_assignment(definitions, "archraider", kharseth),),
         setup=True,
@@ -709,7 +713,8 @@ def assert_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
         if model.startswith("own:kharseth:"):
             return Pose.at(12, 19)
         origin = 12 if player == "owner" else 44
-        return Pose.at(origin + index % 3 * 1.5, 14 + index // 3 * 1.5)
+        y = 24 if model.startswith("foe:voidscarred:") else 14
+        return Pose.at(origin + index % 3 * 1.5, y + index // 3 * 1.5)
 
     status = submit_all_deployments_if_pending(
         session.lifecycle,
@@ -724,30 +729,48 @@ def assert_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
         option_id="complete_prebattle_actions",
         result_id="start-battle:complete-prebattle",
     )
-    order = request(status, "resolve_sequencing_order")
-    assert order.actor_id == "owner"
-    assert {option.label for option in order.options} == {
-        "Archraider",
-        "Piratical Raiders (own:voidscarred)",
-    }
-    session = _restore_archraider_choice(session, order)
-    (first_option,) = (
-        option
-        for option in order.options
-        if option.option_id.startswith("next:tracked-target:") == (first == "piratical-raiders")
-    )
-    status = session.submit_option(
-        request_id=order.request_id,
-        option_id=first_option.option_id,
-        result_id="start-battle:choose-order",
-    )
-
     archraider = "select_faction_rule_setup_option"
     quarry = "select_tracked_target"
-    resolution_order = (archraider, quarry) if first == "archraider" else (quarry, archraider)
+    if split:
+        scout = request(status, "select_prebattle_action")
+        assert scout.actor_id == "opponent"
+        status = session.submit_option(
+            request_id=scout.request_id,
+            option_id="complete_prebattle_actions",
+            result_id="start-battle:complete-opposing-prebattle",
+        )
+        first_choice = request(status, archraider)
+        assert first_choice.actor_id == battle.state.turn_order[0] == "owner"
+        _assert_start_battle_history_rejected(session, first_choice, "incomplete-population")
+    else:
+        order = request(status, "resolve_sequencing_order")
+        assert order.actor_id == "owner"
+        assert {option.label for option in order.options} == {
+            "Archraider",
+            "Piratical Raiders (own:voidscarred)",
+        }
+        if first == "archraider":
+            _assert_start_battle_history_rejected(session, order, "missing-opening")
+        session = _restore_archraider_choice(session, order)
+        (first_option,) = (
+            option
+            for option in order.options
+            if option.option_id.startswith("next:tracked-target:") == (first == "piratical-raiders")
+        )
+        status = session.submit_option(
+            request_id=order.request_id,
+            option_id=first_option.option_id,
+            result_id="start-battle:choose-order",
+        )
+
+    resolution_order = (
+        (quarry, archraider) if first == "piratical-raiders" else (archraider, quarry)
+    )
     for decision_type in resolution_order:
         choice = request(status, decision_type)
-        assert choice.actor_id == "owner"
+        assert choice.actor_id == ("opponent" if split and decision_type == quarry else "owner")
+        if first == "piratical-raiders" and decision_type == archraider:
+            _assert_start_battle_history_rejected(session, choice, "missing-prior-issuance")
         assert not events(session, "battle_started")
         session = _restore_archraider_choice(session, choice)
         (option,) = choice.options
@@ -763,9 +786,78 @@ def assert_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
     (tracked_selection,) = events(session, "tracked_target_selected")
     tracked = tracked_selection["tracked_target_record"]
     assert isinstance(tracked, dict)
-    assert tracked["source_unit_instance_id"] == "own:voidscarred"
-    assert tracked["target_unit_instance_id"] == "foe:rangers"
+    assert tracked["source_unit_instance_id"] == ("foe:voidscarred" if split else "own:voidscarred")
+    assert tracked["target_unit_instance_id"] == ("own:kharseth" if split else "foe:rangers")
     _assert_archraider_replay(session, replay_start, f"start-battle:{first}")
+
+
+def _assert_start_battle_history_rejected(
+    session: LocalGameSession, pending: DecisionRequest, tamper: str
+) -> None:
+    payload = deepcopy(session.lifecycle.to_payload())
+    events = payload["decisions"]["event_log"]
+    transitions = [event for event in events if event["event_type"] == "timing_batch_transition"]
+    assert transitions
+    if tamper == "missing-opening":
+        (opening,) = transitions
+        events.remove(opening)
+        reason = "requires a retained opening"
+    elif tamper == "missing-prior-issuance":
+        prior_request = payload["decisions"]["records"][-1]["request"]
+        assert prior_request["decision_type"] == "select_tracked_target"
+        (issued,) = (
+            event
+            for event in events
+            if event["event_type"] == "decision_requested" and event["payload"] == prior_request
+        )
+        events.remove(issued)
+        reason = "completion is out of retained decision order"
+    else:
+        assert tamper == "incomplete-population"
+        opened, selected = transitions
+        selected_payload = selected["payload"]
+        assert isinstance(selected_payload, dict)
+        selected_batch = selected_payload["batch"]
+        assert isinstance(selected_batch, dict)
+        identifier = selected_batch["selected_participant_id"]
+        assert isinstance(identifier, str)
+        for transition in (opened, selected):
+            row = transition["payload"]
+            assert isinstance(row, dict)
+            batch = row["batch"]
+            assert isinstance(batch, dict)
+            participants = batch["participants"]
+            assert isinstance(participants, list)
+            assert len(participants) == 2
+            (retained,) = (
+                participant
+                for participant in participants
+                if isinstance(participant, dict) and participant["participant_id"] == identifier
+            )
+            batch["participants"] = [retained]
+        reason = "opening source population drifted"
+
+    for index, event in enumerate(events, start=1):
+        event["event_id"] = f"event-{index:06d}"
+    with pytest.raises(GameLifecycleError, match=reason):
+        GameLifecycle.from_payload(payload)
+
+    controller = session.lifecycle.decision_controller
+    original_log = controller.event_log
+    controller.event_log = EventLog.from_payload(events)
+    try:
+        forged_state = session.lifecycle.to_payload()
+        rejected = session.submit_option(
+            request_id=pending.request_id,
+            option_id=pending.options[0].option_id,
+            result_id=f"start-battle:{tamper}",
+        )
+        assert rejected.status_kind is LifecycleStatusKind.INVALID
+        assert isinstance(rejected.payload, dict)
+        assert reason in str(rejected.payload["detail"])
+        assert session.lifecycle.to_payload() == forged_state
+    finally:
+        controller.event_log = original_log
 
 
 def _restore_archraider_choice(

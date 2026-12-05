@@ -300,7 +300,11 @@ from warhammer40k_core.engine.shooting_phase_start_hooks import (
 from warhammer40k_core.engine.shooting_unit_selected_hooks import (
     SELECT_SHOOTING_UNIT_GRANT_DECISION_TYPE,
 )
-from warhammer40k_core.engine.start_battle_hooks import StartBattleHookRegistry
+from warhammer40k_core.engine.start_battle_hooks import (
+    StartBattleHookRegistry,
+    StartBattleRequestContext,
+    is_start_battle_boundary,
+)
 from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
     SELECT_STRATAGEM_COST_MODIFIER_OPTION_DECISION_TYPE,
     StratagemCostChoiceRequestContext,
@@ -1167,6 +1171,15 @@ class GameLifecycle:
         for pending in lifecycle.decision_controller.queue.pending_requests:
             if pending.decision_type == SEQUENCING_DECISION_TYPE:
                 lifecycle._validate_sequencing_authority(pending)
+            elif is_start_battle_boundary(lifecycle._require_state()):
+                lifecycle._setup_flow.start_battle_hooks.validate_pending_sequence(
+                    StartBattleRequestContext(
+                        state=lifecycle._require_state(),
+                        decisions=lifecycle.decision_controller,
+                        config=lifecycle._require_config(),
+                    ),
+                    pending,
+                )
             validate_destruction_request_authority(
                 state=lifecycle._require_state(),
                 decisions=lifecycle.decision_controller,

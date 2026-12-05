@@ -567,6 +567,9 @@ def _build_request_from_effect(
         return None
     return build_select_tracked_target_request(
         state=context.state,
+        include_resolved=(
+            isinstance(context, StartBattleRequestContext) and context.include_resolved
+        ),
         request_id=context.issue_request_id(),
         actor_player_id=actor_player_id,
         source_rule_id=record.definition.source_id,
