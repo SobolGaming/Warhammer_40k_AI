@@ -70,7 +70,6 @@ from warhammer40k_core.engine.stratagems import (
     StratagemTargetBinding,
     StratagemTargetKind,
     stratagem_use_options_from_index,
-    stratagem_window_context_from_request,
 )
 from warhammer40k_core.engine.stratagems_shot_target import just_shot_target_context_error
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
@@ -463,19 +462,33 @@ def test_shared_just_shot_identity_is_independent_of_turn(
     assert just_shot_target_context_error(context=context, target_binding=binding) == reason
 
 
-def test_warhost_fire_and_fade_profile_is_binding_only() -> None:
-    row_id = "stratagem:aeldari:warhost:000009900006"
+@pytest.mark.parametrize(
+    ("stratagem_id", "trigger", "target_policy"),
+    [
+        ("000009900005", TimingTriggerKind.START_PHASE, "not_selected_to_shoot_unit"),
+        ("000009900006", TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT, "just_shot_unit"),
+    ],
+)
+def test_warhost_incomplete_stratagem_profiles_are_binding_only(
+    stratagem_id: str, trigger: TimingTriggerKind, target_policy: str
+) -> None:
+    row_id = f"stratagem:aeldari:warhost:{stratagem_id}"
     profile = next(
         row
         for row in faction_stratagem_activation_2026_27.stratagem_activation_profiles()
         if row.source_row_id == row_id
     )
-    assert profile.trigger_kind == TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT.value
+    assert profile.trigger_kind == trigger.value
     assert profile.phase_tokens == ("shooting",)
-    assert profile.target_policy_id == "just_shot_unit"
-    assert profile.required_keywords == ("INFANTRY",)
-    assert profile.required_faction_keywords == ("ASURYANI",)
-    assert profile.excluded_keywords == ("AIRCRAFT", "ASURMEN", "WRAITH CONSTRUCT")
+    assert profile.target_policy_id == target_policy
+    if trigger is TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT:
+        assert profile.required_keywords == ("INFANTRY",)
+        assert profile.required_faction_keywords == ("ASURYANI",)
+        assert profile.excluded_keywords == ("AIRCRAFT", "ASURMEN", "WRAITH CONSTRUCT")
+    else:
+        assert profile.when_descriptor == "Your Shooting phase."
+        assert "Asuryani unit" in profile.target_descriptor
+        assert "has not been selected to shoot" in profile.target_descriptor
     rule = RuleIR.from_payload(cast(RuleIRPayload, profile.rule_ir_payload()))
     assert not any(clause.effects for clause in rule.clauses)
 
@@ -493,7 +506,7 @@ def test_warhost_fire_and_fade_profile_is_binding_only() -> None:
     )
 
 
-def test_warhost_fire_and_fade_is_never_offered_or_spent(
+def test_warhost_incomplete_stratagems_are_never_offered_or_spent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     config = _aeldari_config(aspect_shrine_token_count=1)
@@ -511,7 +524,7 @@ def test_warhost_fire_and_fade_is_never_offered_or_spent(
     first_id = _AELDARI_UNIT_ID
     second_id = "army-alpha:second-shooter"
     vehicle_id = "army-alpha:vehicle"
-    fire_and_fade = "use-stratagem:000009900006:target:"
+    blocked = ("use-stratagem:000009900005:target:", "use-stratagem:000009900006:target:")
     original_pose = army_rule_helpers._aeldari_shooting_reachable_deployment_pose
 
     def position(index: int, player_id: str, model_instance_id: str) -> Pose:
@@ -539,12 +552,9 @@ def test_warhost_fire_and_fade_is_never_offered_or_spent(
             submit_next(session, movement)
     assert _state(lifecycle).current_battle_phase is BattlePhase.SHOOTING
     opening = pending(session)
-    opening_context = stratagem_window_context_from_request(opening)
-    assert opening_context.phase is BattlePhase.SHOOTING
-    assert opening_context.trigger_kind is TimingTriggerKind.START_PHASE
-    opening_options = {option.option_id for option in opening.options}
-    assert f"use-stratagem:000009900005:target:{first_id}" in opening_options
-    assert not any(option.startswith(fire_and_fade) for option in opening_options)
+    assert opening.decision_type == "select_shooting_unit"
+    assert first_id in {option.option_id for option in opening.options}
+    assert not any(option.option_id.startswith(blocked) for option in opening.options)
     initial = lifecycle.to_payload()
     lifecycle = GameLifecycle.from_payload(initial)
     session = LocalGameSession(lifecycle)
@@ -553,56 +563,59 @@ def test_warhost_fire_and_fade_is_never_offered_or_spent(
     assert before.command_points >= 1
     wrong_turn = GameState.from_payload(_state(lifecycle).to_payload())
     wrong_turn.active_player_id = "player-b"
-    wrong_turn_context = StratagemEligibilityContext.from_state(
-        state=wrong_turn,
-        player_id="player-a",
-        trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
-        trigger_payload={JUST_SHOT_UNIT_CONTEXT_KEY: first_id},
+    active_index = StratagemCatalogIndex.from_records(
+        source_backed_detachment_stratagem_activation_records()
     )
-    assert wrong_turn_context.active_player_id == "player-b"
-    assert not any(
-        option.option_id.startswith(fire_and_fade)
-        for option in stratagem_use_options_from_index(
-            state=wrong_turn,
-            index=StratagemCatalogIndex.from_records(
-                source_backed_detachment_stratagem_activation_records()
-            ),
-            context=wrong_turn_context,
-        )
-    )
-    assert wrong_turn.command_point_ledger_for_player("player-a") == before
-    assert not wrong_turn.stratagem_use_records
-    with pytest.raises(DecisionError, match="finite action space"):
-        lifecycle.submit_decision(
-            DecisionResult(
-                request_id=opening.request_id,
-                result_id="warhost:reject-unissued-fire-and-fade",
-                decision_type=opening.decision_type,
-                actor_id=opening.actor_id,
-                selected_option_id=f"{fire_and_fade}{first_id}",
-                payload=None,
+    for state in (_state(lifecycle), wrong_turn):
+        for trigger in (
+            TimingTriggerKind.START_PHASE,
+            TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
+        ):
+            context = StratagemEligibilityContext.from_state(
+                state=state,
+                player_id="player-a",
+                trigger_kind=trigger,
+                trigger_payload={JUST_SHOT_UNIT_CONTEXT_KEY: first_id},
             )
-        )
-    assert pending(session) == opening
-    assert _state(lifecycle).command_point_ledger_for_player("player-a") == before
-    assert not _state(lifecycle).stratagem_use_records
-    submit_next(session, opening)
-    replay = ReplayRunner.from_payload(
-        ReplayArtifact.capture(
-            artifact_id="warhost-blitzing-firepower-decline",
-            initial_lifecycle_payload=initial,
-            final_lifecycle=lifecycle,
-        ).to_payload()
-    ).run()
-    assert replay.status is ReplayRunStatus.REPRODUCED, replay
+            options = stratagem_use_options_from_index(
+                state=state, index=active_index, context=context
+            )
+            assert not any(option.option_id.startswith(blocked) for option in options)
+        assert state.command_point_ledger_for_player("player-a") == before
+        assert not state.stratagem_use_records
+
+    for prefix in blocked:
+        with pytest.raises(DecisionError, match="finite action space"):
+            lifecycle.submit_decision(
+                DecisionResult(
+                    request_id=opening.request_id,
+                    result_id=f"warhost:reject:{prefix}{first_id}",
+                    decision_type=opening.decision_type,
+                    actor_id=opening.actor_id,
+                    selected_option_id=f"{prefix}{first_id}",
+                    payload=None,
+                )
+            )
+        assert pending(session) == opening
+        assert _state(lifecycle).command_point_ledger_for_player("player-a") == before
+        assert not _state(lifecycle).stratagem_use_records
 
     for completed_count, shooter in enumerate((first_id, second_id, vehicle_id), start=1):
         selection = pending(session)
         assert selection.decision_type == "select_shooting_unit"
         choose(session, selection, shooter)
+        if completed_count == 1:
+            replay = ReplayRunner.from_payload(
+                ReplayArtifact.capture(
+                    artifact_id="warhost-shooting-opening",
+                    initial_lifecycle_payload=initial,
+                    final_lifecycle=lifecycle,
+                ).to_payload()
+            ).run()
+            assert replay.status is ReplayRunStatus.REPRODUCED, replay
         shooting_type = pending(session)
         if shooting_type.decision_type == "use_stratagem":
-            assert not any(o.option_id.startswith(fire_and_fade) for o in shooting_type.options)
+            assert not any(o.option_id.startswith(blocked) for o in shooting_type.options)
             submit_next(session, shooting_type)
             shooting_type = pending(session)
         assert shooting_type.decision_type == "select_shooting_type"
@@ -613,14 +626,14 @@ def test_warhost_fire_and_fade_is_never_offered_or_spent(
         )
         status = session.submit_parameterized_payload(
             request_id=declaration.request_id,
-            result_id=f"{declaration.request_id}:warhost-fire-and-fade",
+            result_id=f"{declaration.request_id}:warhost-shooting",
             payload=validate_json_value(proposal.to_payload()),
         )
         assert status.status_kind is not LifecycleStatusKind.INVALID, status
 
         for _ in range(40):
             request = pending(session)
-            assert not any(o.option_id.startswith(fire_and_fade) for o in request.options)
+            assert not any(o.option_id.startswith(blocked) for o in request.options)
             if (
                 request.decision_type == "select_shooting_unit"
                 or _state(lifecycle).current_battle_phase is not BattlePhase.SHOOTING

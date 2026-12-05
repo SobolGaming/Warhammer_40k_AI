@@ -38,12 +38,11 @@ def source_backed_stratagem_activation_source_package_id() -> str:
 
 @cache
 def source_backed_detachment_stratagem_activation_records() -> tuple[StratagemCatalogRecord, ...]:
+    source_only = faction_stratagem_activation_2026_27.SOURCE_ONLY_ACTIVATION_ROW_IDS
     return tuple(
         record
         for profile in faction_stratagem_activation_2026_27.stratagem_activation_profiles()
-        # Fire and Fade's retained profile binds timing and target only.
-        # Keep it out of the playable catalog until the move and restrictions are executable.
-        if profile.source_row_id != "stratagem:aeldari:warhost:000009900006"
+        if profile.source_row_id not in source_only
         for record in _records_for_profile(profile)
     )
 

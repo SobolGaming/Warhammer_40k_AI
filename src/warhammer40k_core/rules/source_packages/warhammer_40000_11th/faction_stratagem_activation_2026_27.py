@@ -22,6 +22,14 @@ RULE_IR_PARSER_VERSION = "phase17s-stratagem-activation-template-v2"
 RULE_IR_SCHEMA_VERSION = "phase17c-rule-ir-v1"
 RULE_IR_TEMPLATE_ID = "phase17s:stratagem-activation-target-binding"
 
+# Retained profiles that describe timing and targets but lack their printed effects.
+SOURCE_ONLY_ACTIVATION_ROW_IDS = frozenset(
+    {
+        "stratagem:aeldari:warhost:000009900005",  # Blitzing Firepower
+        "stratagem:aeldari:warhost:000009900006",  # Fire and Fade
+    }
+)
+
 
 @dataclass(frozen=True, slots=True)
 class SourceStratagemActivationProfile:

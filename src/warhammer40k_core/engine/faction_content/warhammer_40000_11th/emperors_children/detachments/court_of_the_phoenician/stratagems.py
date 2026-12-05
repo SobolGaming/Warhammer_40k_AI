@@ -20,6 +20,7 @@ from warhammer40k_core.engine.stratagems import (
     StratagemTimingDescriptor,
 )
 from warhammer40k_core.engine.stratagems_generic_metadata import (
+    ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
 )
@@ -129,6 +130,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     target_descriptor="one_friendly_emperors_children_unit",
                     when_descriptor="your_shooting_phase_unit_makes_attacks",
                     target_policy_id=NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
+                    allow_shooting_start_before_selection=True,
                     requires_own_turn=True,
                     effect_descriptor="strength_and_ap_plus_one_within_12",
                 ),
@@ -197,6 +199,7 @@ def _stratagem_record(
     requires_opponent_turn: bool = False,
     required_target_context_list: str | None = None,
     requires_surge_eligibility: bool = False,
+    allow_shooting_start_before_selection: bool = False,
 ) -> StratagemCatalogRecord:
     profile_id = f"{PROFILE_PREFIX}:{stratagem_id}"
     rule_ir_payload = court_ir.stratagem_activation_rule_ir_payload_by_profile_id(profile_id)
@@ -233,6 +236,11 @@ def _stratagem_record(
                     "rule_ir": rule_ir_payload,
                     "requires_own_turn": requires_own_turn,
                     "requires_opponent_turn": requires_opponent_turn,
+                    **(
+                        {ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY: True}
+                        if allow_shooting_start_before_selection
+                        else {}
+                    ),
                     **(
                         {}
                         if required_target_context_list is None

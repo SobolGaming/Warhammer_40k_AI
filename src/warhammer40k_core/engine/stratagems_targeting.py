@@ -134,6 +134,7 @@ def _target_binding_error(
     ruleset_descriptor: RulesetDescriptor | None,
     army_catalog: ArmyCatalog | None,
     shooting_target_restriction_hooks: ShootingTargetRestrictionHookRegistry | None = None,
+    allow_shooting_start_before_selection: bool = False,
 ) -> str | None:
     if target_spec.target_kind is StratagemTargetKind.NONE:
         if target_binding.target_kind is not StratagemTargetKind.NONE:
@@ -278,6 +279,7 @@ def _target_binding_error(
             state=state,
             context=context,
             target_binding=target_binding,
+            allow_shooting_start_before_selection=allow_shooting_start_before_selection,
         )
     if target_spec.target_policy_id == NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID:
         return _not_selected_to_fight_target_error(
@@ -1004,6 +1006,7 @@ def _not_selected_to_shoot_target_error(
     state: GameState,
     context: StratagemEligibilityContext | None,
     target_binding: StratagemTargetBinding,
+    allow_shooting_start_before_selection: bool,
 ) -> str | None:
     if context is not None and context.phase is not BattlePhase.SHOOTING:
         return "not_selected_to_shoot_requires_shooting_phase"
@@ -1013,9 +1016,7 @@ def _not_selected_to_shoot_target_error(
         return "target_not_canonical_rules_unit"
     shooting_state = state.shooting_phase_state
     if shooting_state is None:
-        if context is not None and context.trigger_kind is TimingTriggerKind.START_PHASE:
-            return None
-        return "missing_shooting_phase_state"
+        return None if allow_shooting_start_before_selection else "missing_shooting_phase_state"
     if target_unit_id in shooting_state.selected_unit_ids:
         return "unit_already_selected_to_shoot"
     if target_unit_id in shooting_state.shot_unit_ids:

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
+    ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY,
     COMPANION_OPTIONAL_KEY,
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
     OBJECTIVE_MARKER_CONTEXT_KEY,
@@ -348,6 +349,7 @@ def _stratagem_unavailable_reason(
     if turn_reason is not None:
         return turn_reason
     if target_binding is not None:
+        payload = record.definition.effect_payload
         target_error = _target_binding_error(
             state=state,
             player_id=context.player_id,
@@ -358,6 +360,11 @@ def _stratagem_unavailable_reason(
             ruleset_descriptor=ruleset_descriptor,
             army_catalog=army_catalog,
             shooting_target_restriction_hooks=shooting_target_restriction_hooks,
+            allow_shooting_start_before_selection=(
+                context.trigger_kind is TimingTriggerKind.START_PHASE
+                and isinstance(payload, dict)
+                and payload.get(ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY) is True
+            ),
         )
         if target_error is not None:
             return target_error
