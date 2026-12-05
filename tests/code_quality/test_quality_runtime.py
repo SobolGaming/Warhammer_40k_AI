@@ -44,9 +44,13 @@ def test_live_workflow_preserves_required_names_and_all_four_producer_controls()
     ):
         assert f"needs.{lane_name}.result != 'success'" in fast
     assert "runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}" in fast
-    assert workflow.split("  semantic-audit-macos:\n")[1].split("  mypy:\n")[0] == before.split(
-        "  semantic-audit-macos:\n"
-    )[1].split("  mypy:\n")[0].replace("runs-on: macos-latest", "runs-on: macos-15-intel")
+    macos = workflow.split("  semantic-audit-macos:\n")[1].split("  mypy:\n")[0]
+    scheduled_skip = "    if: github.event_name != 'schedule'\n"
+    historical_macos = before.split("  semantic-audit-macos:\n")[1].split("  mypy:\n")[0]
+    assert macos == scheduled_skip + historical_macos.replace(
+        "runs-on: macos-latest", "runs-on: macos-15-intel"
+    )
+    assert "if: always() && github.event_name != 'schedule'" in fast
     aggregate = workflow.split("  code-quality:\n")[1].split("  quality-policy:\n")[0]
     assert "if: always()" in aggregate
     assert "needs: [quality-policy, quality-shards]" in aggregate
@@ -67,6 +71,11 @@ def test_live_workflow_preserves_required_names_and_all_four_producer_controls()
         "scripts.check_performance_policy"
     )
     assert 'uv run --no-sync python -B -m scripts.check_performance_policy "${args[@]}"' in policy
+    assert (
+        policy.index("scripts.performance_scope")
+        < policy.index("steps.performance-scope.outputs.required == 'true'")
+        < policy.index("scripts.check_performance_policy")
+    )
     assert "timeout-minutes: 3" in policy
     assert "timeout-minutes: 10" in policy
     behavior = workflow.split("  behavior-tests:\n")[1].split("  coverage-gate:\n")[0]
@@ -113,11 +122,13 @@ def test_bootstrap_imports_no_engine_or_performance_admission_helpers() -> None:
         "__future__",
         "argparse",
         "ast",
+        "fnmatch",
         "hashlib",
         "importlib",
         "json",
         "os",
         "platform",
+        "re",
         "shlex",
         "subprocess",
         "sys",
@@ -136,7 +147,12 @@ def test_bootstrap_imports_no_engine_or_performance_admission_helpers() -> None:
         "types",
         "scripts",
     }
-    for name in ("quality_evidence.py", "quality_reporter.py", "quality_runner.py"):
+    for name in (
+        "quality_evidence.py",
+        "quality_reporter.py",
+        "quality_runner.py",
+        "performance_scope.py",
+    ):
         tree = ast.parse((ROOT / "scripts" / name).read_bytes())
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -144,7 +160,18 @@ def test_bootstrap_imports_no_engine_or_performance_admission_helpers() -> None:
             elif isinstance(node, ast.ImportFrom):
                 assert node.module is not None
                 assert node.module.split(".")[0] in allowed
-                assert "performance" not in node.module
+                if node.module == "scripts.performance_scope":
+                    assert name == "quality_evidence.py"
+                    validator = next(
+                        fn
+                        for fn in tree.body
+                        if isinstance(fn, ast.FunctionDef)
+                        and fn.name == "validate_performance_disposition"
+                    )
+                    assert node in ast.walk(validator)
+                    assert [alias.name for alias in node.names] == ["skip_receipt"]
+                else:
+                    assert "performance" not in node.module
                 assert "warhammer40k_core" not in node.module
 
 

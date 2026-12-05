@@ -98,8 +98,10 @@ uv run python scripts/build_engine_build_identity.py
 uv run python scripts/build_external_contract.py
 ```
 
-The build-identity generator runs first because session/support-profile examples
-publish its verified immutable runtime-tree ID.
+Regenerate the engine manifest when packaged runtime inputs change. Session and
+persistence examples use a stable sample build ID that follows the schema.
+Live session metadata and persistence recovery still use the verified runtime
+fingerprint.
 
 The manifest also hashes every Markdown file under `contracts/`, including this
 README and the maintained semantic policies. Regenerate the contract bundle after the final

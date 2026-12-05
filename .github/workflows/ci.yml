@@ -12,9 +12,11 @@ on:
     types: [checks_requested]
   push:
     branches: [main]
+  schedule:
+    - cron: "24 5 * * 1"
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'schedule' && 'timings' || 'validation' }}
   cancel-in-progress: true
 
 permissions:
@@ -66,8 +68,29 @@ jobs:
       - name: Validate historical source closure once
         run: uv run --no-sync python -B -m scripts.validate_source_history
 
-      - name: Verify behavioral shard manifests
-        run: uv run --no-sync python -B scripts/build_test_shards.py --check --shard-count 12
+      - name: Restore latest scheduled behavioral timings
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/behavioral-timing-hints
+          key: behavioral-timing-hints-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.PYTHON_VERSION }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            behavioral-timing-hints-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.PYTHON_VERSION }}-
+
+      - name: Collect and assign behavioral shards
+        run: |
+          hints="$RUNNER_TEMP/behavioral-timing-hints/durations.json"
+          if [ ! -f "$hints" ]; then
+            hints="ci/test_shards/durations.json"
+          fi
+          uv run --no-sync python -B scripts/build_test_shards.py --check --shard-count 12 \
+            --hint-path "$hints" --write-live-plan "$RUNNER_TEMP/behavioral-plan"
+
+      - name: Upload current behavioral plan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: behavioral-plan
+          path: ${{ runner.temp }}/behavioral-plan/
+          if-no-files-found: error
 
       - name: Identify selected-source inputs
         id: source-inputs
@@ -109,7 +132,7 @@ jobs:
 
   quality-fast:
     name: quality-fast
-    if: always()
+    if: always() && github.event_name != 'schedule'
     needs: [ci-preflight, lint, contract-conformance, code-quality, semantic-audit-macos]
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
@@ -127,6 +150,7 @@ jobs:
           exit 1
 
   lint:
+    if: github.event_name != 'schedule'
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Checkout repository
@@ -161,10 +185,9 @@ jobs:
       - name: Import boundary contracts
         run: uv run --no-sync lint-imports
 
-      - name: Verify behavioral shard manifests
-        run: uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
 
   contract-conformance:
+    if: github.event_name != 'schedule'
     needs: [ci-preflight]
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
@@ -231,12 +254,14 @@ jobs:
 
   code-quality:
     name: code-quality
-    if: always()
+    if: always() && github.event_name != 'schedule'
     needs: [quality-policy, quality-shards]
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -275,6 +300,7 @@ jobs:
           exit 1
 
   quality-policy:
+    if: github.event_name != 'schedule'
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Checkout repository
@@ -302,11 +328,23 @@ jobs:
       - name: Sync test dependencies
         run: uv sync --locked --no-default-groups --group test
 
+      - name: Classify complete performance scope
+        id: performance-scope
+        env:
+          PERFORMANCE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          PERFORMANCE_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python -B -m scripts.performance_scope --base-ref "$PERFORMANCE_BASE"
+          --pr-head "$PERFORMANCE_PR_HEAD" --output reports/performance-smoke.json
+          --github-output "$GITHUB_OUTPUT"
+
       - name: Fetch exact current performance measurement revisions
+        if: steps.performance-scope.outputs.required == 'true'
         timeout-minutes: 2
         run: python -B .github/scripts/fetch_performance_revisions.py
 
       - name: Current performance assessment and serial smoke
+        if: steps.performance-scope.outputs.required == 'true'
         timeout-minutes: 3
         env:
           PERFORMANCE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
@@ -346,6 +384,7 @@ jobs:
           retention-days: 30
 
   quality-shards:
+    if: github.event_name != 'schedule'
     name: quality-shard-${{ matrix.shard }}
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     strategy:
@@ -397,6 +436,7 @@ jobs:
           retention-days: 30
 
   semantic-audit-macos:
+    if: github.event_name != 'schedule'
     name: semantic-audit-macos
     runs-on: macos-15-intel
     steps:
@@ -424,6 +464,7 @@ jobs:
           -q -n0 --no-cov
 
   mypy:
+    if: github.event_name != 'schedule'
     name: mypy
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
@@ -462,6 +503,7 @@ jobs:
         run: uv run --no-sync mypy src tests
 
   pyright:
+    if: github.event_name != 'schedule'
     name: pyright
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
@@ -520,31 +562,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - shard_id: "1"
-            manifest: ci/test_shards/shard-1.txt
-          - shard_id: "2"
-            manifest: ci/test_shards/shard-2.txt
-          - shard_id: "3"
-            manifest: ci/test_shards/shard-3.txt
-          - shard_id: "4"
-            manifest: ci/test_shards/shard-4.txt
-          - shard_id: "5"
-            manifest: ci/test_shards/shard-5.txt
-          - shard_id: "6"
-            manifest: ci/test_shards/shard-6.txt
-          - shard_id: "7"
-            manifest: ci/test_shards/shard-7.txt
-          - shard_id: "8"
-            manifest: ci/test_shards/shard-8.txt
-          - shard_id: "9"
-            manifest: ci/test_shards/shard-9.txt
-          - shard_id: "10"
-            manifest: ci/test_shards/shard-10.txt
-          - shard_id: "11"
-            manifest: ci/test_shards/shard-11.txt
-          - shard_id: "12"
-            manifest: ci/test_shards/shard-12.txt
+        shard_id: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
@@ -554,6 +572,7 @@ jobs:
           git fetch --depth=1 --no-tags --no-recurse-submodules origin
           b27c5d4e5f75dd7f89353a968a88d1b24b2681a4
           b9d5a54999e9d014cd823a7d2d5c654f05ba2666
+          b7ca5640d5977d239ecc55b5af15f8f9e8be1e3a
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -587,6 +606,12 @@ jobs:
           path: ${{ runner.temp }}/selected-army-source-index
           key: ${{ needs.ci-preflight.outputs.source_index_key }}
 
+      - name: Download current behavioral plan
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: behavioral-plan
+          path: ${{ runner.temp }}/behavioral-plan
+
       - name: Run behavioral coverage shard
         id: behavior
         # Controller owns 27-minute approval and strict >30-minute termination.
@@ -597,8 +622,9 @@ jobs:
           TEST_TIMING_PROGRESS: "1"
           COVERAGE_FILE: .coverage.${{ matrix.shard_id }}
           SHARD_ID: ${{ matrix.shard_id }}
-          SHARD_MANIFEST: ${{ matrix.manifest }}
-          BEHAVIORAL_DISPATCH_PROFILE: ci/test_shards/durations.json
+          SHARD_MANIFEST: ${{ runner.temp }}/behavioral-plan/shard-${{ matrix.shard_id }}.txt
+          BEHAVIORAL_EXPECTED_NODES: ${{ runner.temp }}/behavioral-plan/shard-${{ matrix.shard_id }}.json
+          BEHAVIORAL_DISPATCH_PROFILE: ${{ runner.temp }}/behavioral-plan/durations.json
           SELECTED_ARMY_SOURCE_INDEX: ${{ runner.temp }}/selected-army-source-index
           SELECTED_INDEX_CACHE_HIT: ${{ steps.source-index-cache.outputs.cache-hit }}
           SELECTED_INDEX_INPUT_KEY: ${{ needs.ci-preflight.outputs.source_index_key }}
@@ -679,3 +705,61 @@ jobs:
           uv run --no-sync python scripts/check_shard_coverage.py coverage-data --shard-count 12
           uv run --no-sync coverage combine coverage-data/behavior-coverage-*
           uv run --no-sync coverage report --fail-under=69
+
+
+  refresh-behavioral-timings:
+    if: github.event_name == 'schedule'
+    needs: coverage-gate
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
+    steps:
+      - name: Checkout scheduled source
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      - name: Sync test dependencies
+        run: uv sync --locked --no-default-groups --group test
+
+      - name: Download current behavioral plan
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: behavioral-plan
+          path: timing-plan
+
+      - name: Download scheduled behavioral reports
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          pattern: behavior-report-*
+          path: timing-reports
+
+      - name: Refresh timing hints from the complete run
+        run: >-
+          uv run --no-sync python -B scripts/build_test_shards.py
+          --junit timing-reports --verify-hints-inventory timing-plan
+          --profile-source "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT ($GITHUB_SHA)"
+          --refresh-hints "${{ runner.temp }}/behavioral-timing-hints/durations.json"
+
+      - name: Upload refreshed timing hints
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: behavioral-timing-hints
+          path: ${{ runner.temp }}/behavioral-timing-hints/durations.json
+          if-no-files-found: error
+          retention-days: 30
+
+
+      - name: Save scheduled timing hints for subsequent runs
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/behavioral-timing-hints
+          key: behavioral-timing-hints-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.PYTHON_VERSION }}-${{ github.run_id }}-${{ github.run_attempt }}

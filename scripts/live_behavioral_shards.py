@@ -1,0 +1,175 @@
+"""Build the behavioral CI plan from the current pytest collection."""
+
+from __future__ import annotations
+
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+from typing import cast
+
+import pytest
+
+from scripts.build_test_shards import (
+    SERIAL_BEHAVIORAL_CASE,
+    _balanced_shards,
+    _parse_junit_profiles,
+    behavioral_selection,
+    covered_native_checkpoint_cohort,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CASE_SECONDS = 2.5
+# Keep the existing long-running modules divisible between jobs.
+SPLIT_MODULES = frozenset(
+    {
+        "tests/infrastructure/adapters/test_canonical_coverage_preflight.py",
+        "tests/infrastructure/missions/unit/test_step5g_pairing_certification.py",
+        "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_b.py",
+        "tests/rules/rules04/unit/test_s25_permission_relevance.py",
+    }
+)
+
+
+def timing_hints(path: Path) -> dict[str, float]:
+    if not path.exists():
+        return {}
+    payload: object = json.loads(path.read_bytes())
+    if not isinstance(payload, dict) or not isinstance(payload.get("case_seconds"), dict):
+        raise TypeError("Behavioral timing hints require a case_seconds object.")
+    hints: dict[str, float] = {}
+    for node, value in cast(dict[str, object], payload["case_seconds"]).items():
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int | float)
+            or not math.isfinite(value)
+            or value < 0
+        ):
+            raise ValueError(f"Invalid behavioral scheduling weight for {node}.")
+        hints[node] = float(value)
+    return hints
+
+
+def case_weights(nodes: tuple[str, ...], hints: dict[str, float]) -> dict[str, float]:
+    return {node: hints.get(node, DEFAULT_CASE_SECONDS) for node in nodes}
+
+
+def assign_nodes(
+    nodes: tuple[str, ...], hints: dict[str, float], shard_count: int
+) -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
+    if shard_count < 1 or len(nodes) != len(set(nodes)):
+        raise ValueError("Behavioral sharding requires unique nodes and a positive shard count.")
+    groups: dict[str, list[str]] = defaultdict(list)
+    # Ensure that zero-second observations still distribute across nonempty jobs.
+    weights = {node: max(1e-9, seconds) for node, seconds in case_weights(nodes, hints).items()}
+    for node in sorted(nodes):
+        owner, separator, _ = node.partition("::")
+        if not separator or "\n" in node or "\r" in node:
+            raise ValueError(f"Invalid pytest node ID: {node!r}")
+        selector = node if node == SERIAL_BEHAVIORAL_CASE or owner in SPLIT_MODULES else owner
+        groups[selector].append(node)
+    if not covered_native_checkpoint_cohort() <= groups.keys():
+        raise ValueError("Behavioral collection omitted a mirror/native checkpoint test selector.")
+    seconds = {
+        selector: math.fsum(weights[node] for node in members)
+        for selector, members in groups.items()
+    }
+    shards = _balanced_shards(durations=seconds, case_seconds=weights, shard_count=shard_count)
+    plan = tuple(
+        (
+            shard.test_files,
+            tuple(sorted(node for selector in shard.test_files for node in groups[selector])),
+        )
+        for shard in shards
+    )
+    if sorted(node for _, members in plan for node in members) != sorted(nodes):
+        raise ValueError("Behavioral shard plan does not cover every collected node exactly once.")
+    return plan
+
+
+class Collection:
+    nodes: tuple[str, ...] = ()
+
+    def pytest_collection_finish(self, session: pytest.Session) -> None:
+        self.nodes = tuple(item.nodeid for item in session.items)
+
+
+def build_plan(hint_path: Path, shard_count: int, output: Path | None) -> None:
+    selected = behavioral_selection(ROOT)
+    collection = Collection()
+    outcome = pytest.main(
+        ["--collect-only", "-qq", "-n0", "--no-cov", *selected.active_files], plugins=[collection]
+    )
+    if outcome != pytest.ExitCode.OK:
+        raise SystemExit(outcome)
+    owners = {node.split("::", 1)[0] for node in collection.nodes}
+    differing_files = owners ^ set(selected.active_files)
+    if differing_files:
+        raise ValueError(
+            f"Behavioral collection differs from selected files: {sorted(differing_files)}"
+        )
+    hints = timing_hints(hint_path)
+    plan = assign_nodes(collection.nodes, hints, shard_count)
+    if output is not None:
+        output.mkdir(parents=True, exist_ok=False)
+        (output / "durations.json").write_text(
+            json.dumps({"case_seconds": hints}, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        for index, (selectors, nodes) in enumerate(plan, 1):
+            (output / f"shard-{index}.txt").write_text(
+                "\n".join(selectors) + "\n", encoding="utf-8"
+            )
+            (output / f"shard-{index}.json").write_text(
+                json.dumps(nodes, indent=2) + "\n", encoding="utf-8"
+            )
+    unknown = len(set(collection.nodes) - hints.keys())
+    print(
+        f"Collected {len(collection.nodes)} unique nodes in {len(plan)} shards. "
+        f"{unknown} use default weight."
+    )
+
+
+def refresh_hints(junit: Path, plan: Path, output: Path, source: str) -> None:
+    members = [plan / f"shard-{index}.json" for index in range(1, 13)]
+    if set(members) != set(plan.glob("shard-*.json")):
+        raise ValueError("Weekly refresh requires the complete twelve-shard collection plan.")
+    reports = sorted(junit.rglob("behavior-shard-*.xml"))
+    reports_by_name = {path.name: path for path in reports}
+    case_seconds: dict[str, float] = {}
+    hashes: list[str] = []
+    expected_reports: set[str] = set()
+    for index, member in enumerate(members, 1):
+        nodes = cast(list[str], json.loads(member.read_bytes()))
+        if not nodes or len(nodes) != len(set(nodes)) or case_seconds.keys() & set(nodes):
+            raise ValueError("Weekly timing inventory must have disjoint nonempty shards.")
+        report_names = [f"behavior-shard-{index}.xml"]
+        if SERIAL_BEHAVIORAL_CASE in nodes:
+            report_names.append(f"behavior-shard-{index}-isolated-mirror.xml")
+        expected_reports.update(report_names)
+        files = frozenset(node.split("::", 1)[0] for node in nodes)
+        observed: dict[str, float] = {}
+        _, shard_hashes, _ = _parse_junit_profiles(
+            (
+                (path, path.read_bytes())
+                for name in report_names
+                if (path := reports_by_name.get(name))
+            ),
+            expected=files,
+            case_seconds=observed,
+        )
+        if observed.keys() != set(nodes):
+            raise ValueError("Weekly JUnit and collection differ in behavioral node membership.")
+        case_seconds.update(observed)
+        hashes.extend(shard_hashes)
+    if len(reports) != len(expected_reports) or expected_reports != reports_by_name.keys():
+        raise ValueError("Weekly JUnit reports are missing, duplicated or unexpected.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(
+            {"source": source, "junit_sha256": sorted(hashes), "case_seconds": case_seconds},
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )

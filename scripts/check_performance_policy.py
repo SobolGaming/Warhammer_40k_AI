@@ -64,20 +64,21 @@ def _fresh_comparison_metadata(
     comparisons = object_value(assessment["comparisons"])
     if not comparisons or comparisons.keys() != reports.keys():
         raise ValueError("Fresh comparison selection is empty or incomplete.")
+    from tools import performance_tool_inputs_content as content
     from tools import performance_tool_inputs_v4 as exact
 
     routes: set[str] = set()
     for family, report in reports.items():
         binding = report.get("input_binding")
-        exact_binding = (
+        input_bound = (
             family in input_bound_families
             and family == "external_contract_source_reuse"
             and isinstance(binding, dict)
-            and binding.get("schema") == exact.SCHEMA
+            and binding.get("schema") in {exact.SCHEMA, content.SCHEMA}
         )
-        if exact_binding:
+        if input_bound and object_value(binding)["schema"] == exact.SCHEMA:
             exact.validate_scope_binding(base, object_value(binding))
-        if not exact_binding and (
+        if not input_bound and (
             family in input_bound_families
             or {"owner_exception", "input_binding", "ordered_pairs"} & report.keys()
             or report.get("schema") == "matched-reconstruction-abba-v1"
@@ -95,7 +96,7 @@ def _fresh_comparison_metadata(
             "base",
             "head",
             "historical_failures",
-        } | ({"input_binding", "generated_output_binding"} if exact_binding else set()):
+        } | ({"input_binding", "generated_output_binding"} if input_bound else set()):
             raise ValueError("Fresh comparisons require the closed generic report format.")
         if comparisons[family] in base_paths:
             raise ValueError(
@@ -407,16 +408,9 @@ def _validate_current(root: Path, base_ref: str, *, pr_head: str | None) -> dict
     input_digest = canonical_digest(inputs)
     comparisons = object_value(assessment["comparisons"])
     families = object_value(operation_map["families"])
+    from tools import performance_tool_inputs_content as content
     from tools import performance_tool_inputs_v4 as registered_scopes
 
-    for family in selected:
-        declaration = object_value(object_value(families[family]).get("input_binding", {}))
-        if (
-            declaration.get("schema") == registered_scopes.SCHEMA
-            and declaration.get("role_specification")
-            != registered_scopes.registered_scope(base).spec_path
-        ):
-            raise ValueError("Current family capability does not match the registered base scope.")
     base_identity = object_value(json.loads(_base_manifest(root, base)))["build_id"]
     if not isinstance(base_identity, str):
         raise TypeError("Base runtime identity missing.")
@@ -435,6 +429,21 @@ def _validate_current(root: Path, base_ref: str, *, pr_head: str | None) -> dict
         if not isinstance(driver, str) or driver not in inputs:
             raise ValueError("Selected measurement driver is missing.")
         comparison = read_object(root / path)
+        declaration = object_value(specification.get("input_binding", {}))
+        content_binding = (
+            family == "external_contract_source_reuse"
+            and declaration.get("schema") == registered_scopes.SCHEMA
+            and object_value(comparison.get("input_binding", {})).get("schema") == content.SCHEMA
+        )
+        if (
+            not content_binding
+            and declaration.get("schema") == registered_scopes.SCHEMA
+            and (
+                declaration.get("role_specification")
+                != registered_scopes.registered_scope(base).spec_path
+            )
+        ):
+            raise ValueError("Current family capability does not match the registered base scope.")
         migration_binding: dict[str, object] | None = None
         applicability_sha: str | None
         migration = (
@@ -486,28 +495,34 @@ def _validate_current(root: Path, base_ref: str, *, pr_head: str | None) -> dict
             )
         if applicability_sha is not None:
             retained_applicability[family] = applicability_sha
-        tool_inputs = (
-            current_binding
-            if qualified_current
-            else migration_binding
-            if migration
-            else (
-                comparison_inputs(
-                    root,
-                    base=base,
-                    family=family,
-                    head_input_digest=canonical_digest(measured_inputs),
-                    schema=str(object_value(specification["input_binding"])["schema"]),
-                    measured_head=str(
-                        object_value(
-                            object_value(object_value(comparison["input_binding"])["sides"])["head"]
-                        )["revision"]
-                    ),
+        tool_inputs: dict[str, object] | None
+        if content_binding:
+            tool_inputs = content.comparison_inputs(root, base=base, head_input_digest=input_digest)
+        else:
+            tool_inputs = (
+                current_binding
+                if qualified_current
+                else migration_binding
+                if migration
+                else (
+                    comparison_inputs(
+                        root,
+                        base=base,
+                        family=family,
+                        head_input_digest=canonical_digest(measured_inputs),
+                        schema=str(object_value(specification["input_binding"])["schema"]),
+                        measured_head=str(
+                            object_value(
+                                object_value(object_value(comparison["input_binding"])["sides"])[
+                                    "head"
+                                ]
+                            )["revision"]
+                        ),
+                    )
+                    if binding_enabled(family, specification)
+                    else None
                 )
-                if binding_enabled(family, specification)
-                else None
             )
-        )
         fixture_digest = canonical_digest(
             {
                 name: value
@@ -518,6 +533,10 @@ def _validate_current(root: Path, base_ref: str, *, pr_head: str | None) -> dict
         )
         if tool_inputs is not None:
             fixture_digest = str(tool_inputs["common_sha256"])
+        if content_binding and tool_inputs is not None:
+            comparison, tool_inputs = content.budget_evidence(
+                root, comparison, tool_inputs, base=base
+            )
         approved_failures.extend(
             validate_comparison(
                 comparison,
@@ -611,6 +630,8 @@ def _check_and_run(base_ref: str, pr_head: str | None, output: Path) -> dict[str
 
 
 def main() -> None:
+    from scripts.performance_scope import skip_receipt, write_skip_receipt
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-ref", required=True)
     parser.add_argument("--pr-head")
@@ -618,6 +639,10 @@ def main() -> None:
     args = parser.parse_args()
     output = args.output.resolve()
     try:
+        receipt = skip_receipt(ROOT, args.base_ref, args.pr_head)
+        if receipt is not None:
+            write_skip_receipt(output, receipt)
+            return
         binding = _check_and_run(args.base_ref, args.pr_head, output)
     except (
         ValueError,

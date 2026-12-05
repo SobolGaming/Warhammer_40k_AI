@@ -1,0 +1,276 @@
+"""Regressions for independent behavioral PRs and current content validation."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+from scripts.build_test_shards import SERIAL_BEHAVIORAL_CASE, covered_native_checkpoint_cohort
+from scripts.live_behavioral_shards import assign_nodes, case_weights, refresh_hints, timing_hints
+from scripts.performance_scope import skip_receipt
+from scripts.quality_evidence import EvidenceError, validate_performance
+from tools import performance_tool_inputs_content as content
+from tools.performance_policy import object_value
+
+
+def _git(root: Path, *args: str) -> str:
+    return (
+        subprocess.check_output(
+            (
+                "git",
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                *args,
+            ),
+            cwd=root,
+        )
+        .decode()
+        .strip()
+    )
+
+
+def _commit(root: Path) -> str:
+    _git(root, "add", "--all")
+    _git(root, "commit", "-qm", "fixture")
+    return _git(root, "rev-parse", "HEAD")
+
+
+def _write(root: Path, name: str, text: str = "# fixture\n") -> None:
+    file = root / name
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text, encoding="utf-8")
+
+
+def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints(
+    tmp_path: Path,
+) -> None:
+    cohort = covered_native_checkpoint_cohort()
+    native_nodes = tuple(
+        f"{selector}::test_checkpoint" for selector in cohort if selector != SERIAL_BEHAVIORAL_CASE
+    )
+    nodes = (
+        SERIAL_BEHAVIORAL_CASE,
+        *native_nodes,
+        *(f"tests/factions/test_{i:02d}.py::test_game" for i in range(30)),
+    )
+    hint = tmp_path / "durations.json"
+    assert timing_hints(hint) == {}
+    assert set(case_weights(nodes, {}).values()) == {2.5}
+    missing = assign_nodes(nodes, {}, 12)
+    assert missing == assign_nodes(tuple(reversed(nodes)), {"absent.py::test_old": 999.0}, 12)
+    hint.write_text(json.dumps({"case_seconds": {nodes[1]: 0.0}}), encoding="utf-8")
+    hints = timing_hints(hint)
+    assert case_weights(nodes, hints)[nodes[1]] == 0.0
+    measured = assign_nodes(nodes, hints, 12)
+    assert sorted(node for _, batch in measured for node in batch) == sorted(nodes)
+    assert sum(cohort <= set(selectors) for selectors, _ in measured) == 1
+    assert len(measured) == 12
+    with pytest.raises(ValueError, match="unique nodes"):
+        assign_nodes((*nodes, nodes[0]), hints, 12)
+    hint.write_text('{"case_seconds":{"test.py::test":true}}', encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid behavioral scheduling weight"):
+        timing_hints(hint)
+
+
+def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(tmp_path: Path) -> None:
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    _git(checkout, "init", "-q")
+    operation_map = Path("docs/performance/policy-v3/operation-map.json")
+    _write(
+        checkout,
+        operation_map.as_posix(),
+        (Path(__file__).resolve().parents[2] / operation_map).read_text(encoding="utf-8"),
+    )
+    hot = "src/warhammer40k_core/geometry/kernel.py"
+    rules = "src/warhammer40k_core/rules/source_packages/pack.json"
+    _write(checkout, hot)
+    _write(checkout, rules, "{}")
+    base = _commit(checkout)
+    _write(checkout, "tests/factions/test_pack.py")
+    _write(checkout, "src/warhammer40k_core/ai/policy.py")
+    (checkout / rules).unlink()
+    feature = _commit(checkout)
+    receipt = skip_receipt(checkout, base, feature)
+    assert receipt is not None
+    assert receipt["status"] == "skipped"
+    assert receipt["changed_paths"] == [
+        "src/warhammer40k_core/ai/policy.py",
+        rules,
+        "tests/factions/test_pack.py",
+    ]
+    renamed = "tests/factions/test_moved.py"
+    _git(checkout, "mv", hot, renamed)
+    _write(checkout, "data/new-faction.json", "{}")
+    mixed = _commit(checkout)
+    assert skip_receipt(checkout, feature, None) is None
+    artifact = tmp_path / "artifact"
+    _write(artifact, "performance/performance-smoke.json", json.dumps(receipt))
+    with pytest.raises(EvidenceError, match="Incorrect performance scope receipt"):
+        validate_performance(
+            artifact, {}, {"base": feature, "pr_head": "", "checkout": mixed}, checkout
+        )
+    added_hot = "src/warhammer40k_core/engine/lifecycle.py"
+    _write(checkout, added_hot)
+    before_remove = _commit(checkout)
+    (checkout / added_hot).unlink()
+    after_remove = _commit(checkout)
+    assert skip_receipt(checkout, before_remove, None) is None
+    _write(checkout, "new-runtime-owner.py")
+    with pytest.raises(ValueError, match="clean committed checkout"):
+        skip_receipt(checkout, before_remove, None)
+    unknown = _commit(checkout)
+    assert skip_receipt(checkout, after_remove, None) is None
+
+    shared = "src/warhammer40k_core/engine/faction_content/runtime.py"
+    pack = "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/rules.py"
+    _write(checkout, pack)
+    faction_only = _commit(checkout)
+    assert skip_receipt(checkout, unknown, None) is not None
+    _write(checkout, shared)
+    runtime = _commit(checkout)
+    assert skip_receipt(checkout, faction_only, None) is None
+    with pytest.raises(ValueError, match="base distinct"):
+        skip_receipt(checkout, runtime, None)
+    forged: dict[str, object] = {
+        **receipt,
+        "checkout_head": runtime,
+        "base_revision": runtime,
+        "changed_paths": [],
+    }
+    _write(artifact, "performance/performance-smoke.json", json.dumps(forged))
+    with pytest.raises(EvidenceError, match="Performance base equals checkout"):
+        validate_performance(
+            artifact, {}, {"base": runtime, "pr_head": "", "checkout": runtime}, checkout
+        )
+
+    registry = "src/warhammer40k_core/rules/source_authority_registry.json"
+    loader = registry.removesuffix(".json") + ".py"
+    pin_assignment = 'EXPECTED_SOURCE_AUTHORITY_REGISTRY_SHA256 = (\n    "{}"\n)\n'
+
+    def update_registry(payload: str) -> str:
+        _write(checkout, registry, payload)
+        pin = hashlib.sha256((checkout / registry).read_bytes()).hexdigest()
+        _write(checkout, loader, pin_assignment.format(pin))
+        return _commit(checkout)
+
+    registry_base = update_registry('{"entries": []}')
+    revision = update_registry('{"entries": ["faction"]}')
+    assert skip_receipt(checkout, registry_base, None) is not None
+    _write(checkout, registry, '{"entries": ["no-matching-pin"]}')
+    _write(checkout, loader, pin_assignment.format("0" * 64))
+    _commit(checkout)
+    assert skip_receipt(checkout, revision, None) is None
+    _check_mandatory_scope_precedence(checkout)
+
+
+def _check_mandatory_scope_precedence(checkout: Path) -> None:
+    edition = "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th"
+    ritual = f"{edition}/thousand_sons/army_rule.py"
+    generated = f"{edition}/generated_manifest.py"
+    table = '_CURRENT_FACTION_MODULE_PATHS = {"test": f"{_BASE}.test.manifest"}\n'
+    index = "def _execution_record_index(records):\n    return tuple(records)\n"
+    _write(checkout, ritual, "def ritual_targets(targets):\n    return tuple(targets)\n")
+    _write(checkout, generated, table + index)
+    base = _commit(checkout)
+
+    _write(checkout, f"{edition}/world_eaters/manifest.py", "CONTENT_ID = 'fixture'\n")
+    updated_table = table.replace(".test.manifest", ".updated.manifest")
+    _write(checkout, generated, updated_table + index)
+    pack = _commit(checkout)
+    assert skip_receipt(checkout, base, pack) is not None
+
+    _write(checkout, ritual, "def ritual_targets(targets):\n    return tuple(sorted(targets))\n")
+    _write(checkout, "data/ritual.json", "{}")
+    mixed = _commit(checkout)
+    assert skip_receipt(checkout, pack, mixed) is None
+
+    updated_index = index.replace("tuple(records)", "tuple(sorted(records))")
+    _write(checkout, generated, updated_table + updated_index)
+    shared_algorithm = _commit(checkout)
+    assert skip_receipt(checkout, mixed, shared_algorithm) is None
+
+    _write(
+        checkout,
+        generated,
+        updated_table.replace(".updated.manifest", ".new.manifest") + updated_index,
+    )
+    output_only = _commit(checkout)
+    assert skip_receipt(checkout, shared_algorithm, output_only) is not None
+
+
+def test_current_comparison_binds_generated_contracts_compactly_without_scope_registration(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _git(tmp_path, "init", "-q")
+    monkeypatch.setattr(content, "_SHARED", frozenset({"uv.lock"}))
+    _write(tmp_path, "uv.lock", "shared")
+    _write(tmp_path, ".gitignore", "*.generated\n")
+    _write(tmp_path, "contracts/examples/example.json", '{"result":1}')
+    base = _commit(tmp_path)
+    _write(tmp_path, "contracts/examples/example.json", '{"result":2}')
+    _commit(tmp_path)
+    binding = content.comparison_inputs(tmp_path, base=base, head_input_digest="current-inputs")
+    trees = object_value(binding["contract_trees_sha256"])
+    assert trees["base"] != trees["head"]
+    assert "sides" not in binding
+    inventories = object_value(binding["inventories_sha256"])
+    content.validate_physical_inventory(tmp_path, inventories["head"])
+    generated = "data/armies/input.generated"
+    _write(tmp_path, generated)
+    assert not _git(tmp_path, "status", "--porcelain")
+    with pytest.raises(ValueError, match="physical input inventory"):
+        content.validate_physical_inventory(tmp_path, inventories["head"])
+    with pytest.raises(ValueError, match="physical input inventory"):
+        content.comparison_inputs(tmp_path, base=base, head_input_digest="current-inputs")
+    (tmp_path / generated).unlink()
+    content.validate_physical_inventory(tmp_path, inventories["head"])
+    observations = {side: [digest] * 3 for side, digest in trees.items()}
+    content.validate_generated_evidence(observations, binding)
+    expanded, internal_binding = content.budget_evidence(
+        tmp_path,
+        {"input_binding": binding, "generated_output_binding": observations},
+        binding,
+        base=base,
+    )
+    assert expanded["input_binding"] == internal_binding
+    assert internal_binding["schema"] == "tool-input-roles-v4"
+    observations["head"][0] = trees["base"]
+    with pytest.raises(ValueError, match="Three complete matching generated trees"):
+        content.validate_generated_evidence(observations, binding)
+    _write(tmp_path, "uv.lock", "drift")
+    _commit(tmp_path)
+    with pytest.raises(ValueError, match="same harness and dependencies"):
+        content.comparison_inputs(tmp_path, base=base, head_input_digest="different-inputs")
+
+
+def test_weekly_timing_refresh_requires_the_complete_collected_nodes(tmp_path: Path) -> None:
+    nodes = {}
+    for index in range(1, 13):
+        node = f"tests/factions/test_rule_{index}.py::test_current"
+        nodes[node] = float(index)
+        _write(tmp_path, f"plan/shard-{index}.json", json.dumps([node]))
+        _write(
+            tmp_path,
+            f"reports/behavior-shard-{index}.xml",
+            f'<testsuite tests="1"><testcase classname="tests.factions.test_rule_{index}" '
+            f'name="test_current" time="{index}"/></testsuite>',
+        )
+    output = tmp_path / "durations.json"
+    refresh_hints(tmp_path / "reports", tmp_path / "plan", output, "trusted scheduled fixture")
+    assert timing_hints(output) == nodes
+    report = tmp_path / "reports/behavior-shard-12.xml"
+    report.write_text(
+        report.read_text(encoding="utf-8").replace('name="test_current"', 'name="test_drift"'),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="differ in behavioral node membership"):
+        refresh_hints(tmp_path / "reports", tmp_path / "plan", output, "trusted scheduled fixture")
+    assert timing_hints(output) == nodes

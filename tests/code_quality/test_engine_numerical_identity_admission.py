@@ -29,6 +29,8 @@ from scripts.milli_inch_test_admission import SOURCE as FOUNDATION_SOURCE
 from scripts.precision_profile_test_admission import ADDITION as PROFILE_ADDITION
 from scripts.symbolic_milli_inch_test_admission import ADDITION as SYMBOLIC_ADDITION
 
+from tests.code_quality.tool_input_history import projection_checkout, projection_input
+
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "b231d7cedea54e123a9211fd775e2910c87d2f18"
 EXACT_MOVEMENT_REVISION = "250c5f655851f523a8932a1233e72ab4eace56ce"
@@ -36,13 +38,13 @@ IDENTITY_REVISION = "d81dc3fd9fd9625205dcc91282fd89f588a75bfb"
 
 
 def _record(name: str) -> dict[str, Any]:
-    return cast(dict[str, Any], json.loads((ROOT / name).read_bytes()))
+    return cast(dict[str, Any], json.loads(projection_input(ROOT, name)))
 
 
 def _transition(
     root: Path,
 ) -> tuple[dict[str, dict[str, object]], dict[str, dict[str, object]], bytes]:
-    raw = (ROOT / sharding.CUTOVER_PATH).read_bytes()
+    raw = projection_input(ROOT, sharding.CUTOVER_PATH)
     result = selection.engine_numerical_identity_test_transition(
         root, hashlib.sha256(raw).hexdigest()
     )
@@ -109,10 +111,10 @@ def test_identity_transition_rejects_every_changed_runtime_source(
         contents = (
             subprocess.check_output(["git", "show", EXACT_MOVEMENT_REVISION + ":" + name], cwd=ROOT)
             if name == MANIFEST
-            else (ROOT / name).read_bytes()
+            else projection_input(ROOT, name)
         )
         destination.write_bytes(contents)
-    cutover_digest = hashlib.sha256((ROOT / sharding.CUTOVER_PATH).read_bytes()).hexdigest()
+    cutover_digest = hashlib.sha256(projection_input(ROOT, sharding.CUTOVER_PATH)).hexdigest()
     accepted = selection.exact_movement_test_transition(transition_snapshot, cutover_digest)
     assert accepted is not None
     assert selection.EXACT_MOVEMENT_OWNER in accepted[1]
@@ -133,19 +135,45 @@ def test_identity_transition_preserves_original_recipe_and_speedup_evidence(
         "data/source_audits/ci64_provenance_v1/speedup-test-transition-v1.json",
     ):
         original = subprocess.check_output(["git", "show", BASE + ":" + name], cwd=ROOT)
-        assert (ROOT / name).read_bytes() == original
+        assert projection_input(ROOT, name) == original
     updated, added, _ = _transition(transition_snapshot)
     speedup = _record("data/source_audits/ci64_provenance_v1/speedup-test-transition-v1.json")
     assert set(speedup["updated_files"]) <= set(updated)
     assert selection.OWNER in added
 
 
-def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_path: Path) -> None:
-    active_files = sharding.behavioral_selection(ROOT).active_files
+@pytest.fixture(scope="module")
+def retained_checkout(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    destination = tmp_path_factory.mktemp("retained-source-admissions")
+    projection_checkout(
+        ROOT,
+        destination,
+        (
+            "src",
+            "tests",
+            "scripts",
+            "tools",
+            "ci/test_shards",
+            "contracts/schemas",
+            "data/army_lists/berzerkers.json",
+            "data/source_audits/berzerkers_v995",
+            "data/source_audits/ci64_provenance_v1",
+        ),
+    )
+    return destination
+
+
+def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(
+    tmp_path: Path, retained_checkout: Path
+) -> None:
+    root = retained_checkout
+    retained_manifest = (root / MANIFEST).read_bytes()
+    retained_runtime_fingerprint = json.loads(retained_manifest)["fingerprint"]
+    active_files = sharding.behavioral_selection(root).active_files
     assert selection.OWNER in active_files
     assert selection.STAGE2_FIGHT_OWNER in active_files
     groups = [
-        set((ROOT / f"ci/test_shards/shard-{index}.txt").read_text().splitlines())
+        set((root / f"ci/test_shards/shard-{index}.txt").read_text().splitlines())
         for index in range(1, 13)
     ]
     assert sum(selection.OWNER in group for group in groups) == 1
@@ -195,7 +223,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert counteroffensive["runtime_fingerprint"] == fight["runtime_fingerprint"]
     assert (
         counteroffensive["retained_stage2_fight_cover_sha256"]
-        == hashlib.sha256((ROOT / selection.STAGE2_FIGHT_TRANSITION).read_bytes()).hexdigest()
+        == hashlib.sha256((root / selection.STAGE2_FIGHT_TRANSITION).read_bytes()).hexdigest()
     )
     owner = selection.COUNTEROFFENSIVE_OWNER
     preimage = subprocess.check_output(
@@ -379,7 +407,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         assert retry["sources"][source]["before"] == current_digest
         assert (
             retry["sources"][source]["after"]
-            == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+            == hashlib.sha256((root / source).read_bytes()).hexdigest()
         )
     assert sum(ground_charge.OWNER in group for group in groups) == 1
     charge_cases = {
@@ -429,7 +457,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert pending["retained_runtime_fingerprint"] == screen["runtime_fingerprint"]
     assert (
         pending["retained_screen_movement_sha256"]
-        == hashlib.sha256((ROOT / ground_charge.SCREEN_TRANSITION).read_bytes()).hexdigest()
+        == hashlib.sha256((root / ground_charge.SCREEN_TRANSITION).read_bytes()).hexdigest()
     )
     regeneration = _record(
         "data/source_audits/ci64_provenance_v1/grotesque-regeneration-transition-v1.json"
@@ -443,7 +471,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert regeneration["retained_runtime_fingerprint"] == pending["runtime_fingerprint"]
     assert (
         regeneration["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / pending_path).read_bytes()).hexdigest()
+        == hashlib.sha256((root / pending_path).read_bytes()).hexdigest()
     )
     rigid_base_manifest = json.loads(
         subprocess.check_output(
@@ -459,7 +487,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert (
         regeneration["test"]["after"]["sha256"]
-        == hashlib.sha256((ROOT / healing_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / healing_owner).read_bytes()).hexdigest()
     )
     assert rigid_charge["retained_runtime_fingerprint"] == regeneration["runtime_fingerprint"]
     brass = _record("data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json")
@@ -469,7 +497,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert rigid_manifest["fingerprint"] == rigid_charge["runtime_fingerprint"]
     assert (
         brass["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / ground_charge.RIGID_TRANSITION).read_bytes()).hexdigest()
+        == hashlib.sha256((root / ground_charge.RIGID_TRANSITION).read_bytes()).hexdigest()
     )
     assert brass["retained_runtime_fingerprint"] == rigid_charge["runtime_fingerprint"]
     skulls = _record(selection.BLOOD_BEGETS_SKULLS_TRANSITION)
@@ -485,12 +513,12 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert shooting_skulls["runtime_fingerprint"] == flight_base_manifest["fingerprint"]
     assert flight["retained_runtime_fingerprint"] == shooting_skulls["runtime_fingerprint"]
-    audit_root = ROOT / "data/source_audits/ci64_provenance_v1"
+    audit_root = root / "data/source_audits/ci64_provenance_v1"
     flight_predecessors = (
         audit_root / "sheathed-in-brass-transition-v1.json",
-        ROOT / selection.BLOOD_BEGETS_SKULLS_TRANSITION,
+        root / selection.BLOOD_BEGETS_SKULLS_TRANSITION,
         audit_root / "stage3-melee-profile-test-v1.json",
-        ROOT / selection.SKULLS_BEGET_BLOOD_TRANSITION,
+        root / selection.SKULLS_BEGET_BLOOD_TRANSITION,
     )
     assert (
         flight["retained_transition_sha256"]
@@ -509,7 +537,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert (
         wrath["retained_transition_sha256"]
         == hashlib.sha256(
-            b"\0".join(path.read_bytes() for path in (*flight_predecessors, ROOT / flight_path))
+            b"\0".join(path.read_bytes() for path in (*flight_predecessors, root / flight_path))
         ).hexdigest()
     )
     charge_flight = _record(
@@ -525,7 +553,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert (
         charge_flight["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / selection.WRATH_UNDENIABLE_TRANSITION).read_bytes()).hexdigest()
+        == hashlib.sha256((root / selection.WRATH_UNDENIABLE_TRANSITION).read_bytes()).hexdigest()
     )
     gore = _record(selection.GORE_HUNGRY_ONSLAUGHT_TRANSITION)
     gore_base_manifest = json.loads(
@@ -538,7 +566,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         gore["retained_transition_sha256"]
         == hashlib.sha256(
             (
-                ROOT / "data/source_audits/ci64_provenance_v1/pre-roll-charge-flight-test-v1.json"
+                root / "data/source_audits/ci64_provenance_v1/pre-roll-charge-flight-test-v1.json"
             ).read_bytes()
         ).hexdigest()
     )
@@ -548,7 +576,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(gore_owner in group for group in groups) == 1
     assert (
         gore["added_files"][gore_owner]["sha256"]
-        == hashlib.sha256((ROOT / gore_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / gore_owner).read_bytes()).hexdigest()
     )
     gore_cases = {
         gore_owner + "::test_gore_hungry_onslaught_" + case
@@ -576,19 +604,19 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert pact["retained_runtime_fingerprint"] == wall["runtime_fingerprint"]
     assert (
         pact["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / selection.CHARGE_FLIGHT_WALL_TRANSITION).read_bytes()).hexdigest()
+        == hashlib.sha256((root / selection.CHARGE_FLIGHT_WALL_TRANSITION).read_bytes()).hexdigest()
     )
     assert retry["retained_runtime_fingerprint"] == pact["runtime_fingerprint"]
     assert (
         retry["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / dark_pact.RECEIPT).read_bytes()).hexdigest()
+        == hashlib.sha256((root / dark_pact.RECEIPT).read_bytes()).hexdigest()
     )
     combined = _record(selection.COMBINED_CHARGE_TRANSITION)
     assert combined["base"] == selection.COMBINED_CHARGE_BASE
     assert retry["runtime_fingerprint"] == combined["ground_charge_runtime_fingerprint"]
     assert (
         combined["dark_pact_receipt_sha256"]
-        == hashlib.sha256((ROOT / dark_pact.RECEIPT).read_bytes()).hexdigest()
+        == hashlib.sha256((root / dark_pact.RECEIPT).read_bytes()).hexdigest()
     )
     assert sum(dark_pact.NEW_TEST in group for group in groups) == 1
     assert len([node for node in shroud_timing if node.startswith(dark_pact.NEW_TEST + "::")]) == 21
@@ -610,18 +638,18 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert combined["landed_manifest_sha256"] == hashlib.sha256(landed_manifest).hexdigest()
     assert combined["landed_runtime_fingerprint"] == json.loads(landed_manifest)["fingerprint"]
     assert fools_record["runtime_fingerprint"] == combined["landed_runtime_fingerprint"]
-    flight_raw = (ROOT / fools.TRANSITION).read_bytes()
-    retry_raw = (ROOT / ground_charge.RETRY_TRANSITION).read_bytes()
-    assert _record(MANIFEST)["fingerprint"] == selection.combined_charge_runtime(
-        ROOT, flight_raw, retry_raw
+    flight_raw = (root / fools.TRANSITION).read_bytes()
+    retry_raw = (root / ground_charge.RETRY_TRANSITION).read_bytes()
+    assert retained_runtime_fingerprint == selection.combined_charge_runtime(
+        root, flight_raw, retry_raw
     )
     with pytest.raises(SystemExit, match="Combined Charge admission predecessor differs"):
-        selection.combined_charge_runtime(ROOT, flight_raw, retry_raw + b" ")
+        selection.combined_charge_runtime(root, flight_raw, retry_raw + b" ")
     assert (
         fools_record["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / dark_pact.RECEIPT).read_bytes()).hexdigest()
+        == hashlib.sha256((root / dark_pact.RECEIPT).read_bytes()).hexdigest()
     )
-    assert (ROOT / dark_pact.RECEIPT).read_bytes() == subprocess.check_output(
+    assert (root / dark_pact.RECEIPT).read_bytes() == subprocess.check_output(
         ["git", "show", fools.BASE + ":" + dark_pact.RECEIPT], cwd=ROOT
     )
     flight_base_weights = json.loads(
@@ -636,7 +664,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         )
     assert set(fools_record["replaced_sources"]) == fools.REPLACED_SOURCES
     berzerkers_sources = berzerkers.berzerkers_retained_source_successors(
-        ROOT,
+        root,
         predecessor_sha256=selection.SKULLS_BEGET_BLOOD_TRANSITION_SHA256,
         previous_sources={
             **shooting_skulls["new_sources"],
@@ -658,17 +686,17 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
             assert successor["before"] == expected_after
             expected_after = successor["after"]
         selection._retained_source(  # pyright: ignore[reportPrivateUsage]
-            ROOT, name, expected_after, {}
+            root, name, expected_after, {}
         )
     assert fools_record["new_sources"] == {
-        fools.NEW_SOURCE: hashlib.sha256((ROOT / fools.NEW_SOURCE).read_bytes()).hexdigest(),
+        fools.NEW_SOURCE: hashlib.sha256((root / fools.NEW_SOURCE).read_bytes()).hexdigest(),
     }
     assert fools.OWNER in active_files
     assert sum(fools.OWNER in group for group in groups) == 1
     assert set(fools_record["added_files"]) == {fools.OWNER}
     assert (
         fools_record["added_files"][fools.OWNER]["sha256"]
-        == hashlib.sha256((ROOT / fools.OWNER).read_bytes()).hexdigest()
+        == hashlib.sha256((root / fools.OWNER).read_bytes()).hexdigest()
     )
     fools_cases = {
         fools.OWNER + "::" + name
@@ -682,14 +710,14 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     predecessor_path = selection.GORE_HUNGRY_ONSLAUGHT_TRANSITION
     assert (
         wall["retained_transition_sha256"]
-        == hashlib.sha256((ROOT / predecessor_path).read_bytes()).hexdigest()
+        == hashlib.sha256((root / predecessor_path).read_bytes()).hexdigest()
     )
     for name, binding in wall["sources"].items():
         base_bytes = subprocess.check_output(
             ["git", "show", selection.CHARGE_FLIGHT_WALL_BASE + ":" + name], cwd=ROOT
         )
         assert binding["before"] == hashlib.sha256(base_bytes).hexdigest()
-        assert binding["after"] == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        assert binding["after"] == hashlib.sha256((root / name).read_bytes()).hexdigest()
     wall_owner = selection.CHARGE_FLIGHT_WALL_OWNER
     onslaught_owner = selection.CHARGE_FLIGHT_ONSLAUGHT_OWNER
     assert set(wall["added_files"]) == {wall_owner, onslaught_owner}
@@ -698,7 +726,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         assert sum(admitted_owner in group for group in groups) == 1
         assert (
             wall["added_files"][admitted_owner]["sha256"]
-            == hashlib.sha256((ROOT / admitted_owner).read_bytes()).hexdigest()
+            == hashlib.sha256((root / admitted_owner).read_bytes()).hexdigest()
         )
     wall_cases = {
         wall_owner + "::test_dense_wall_native_flight_advantage_replays",
@@ -729,7 +757,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(charge_flight_owner in group for group in groups) == 1
     assert (
         charge_flight["added_files"][charge_flight_owner]["sha256"]
-        == hashlib.sha256((ROOT / charge_flight_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / charge_flight_owner).read_bytes()).hexdigest()
     )
     charge_flight_cases = {
         charge_flight_owner + "::" + name
@@ -746,7 +774,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(flight_owner in group for group in groups) == 1
     assert (
         flight["added_files"][flight_owner]["sha256"]
-        == hashlib.sha256((ROOT / flight_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / flight_owner).read_bytes()).hexdigest()
     )
     flight_cases = {
         flight_owner + "::test_fixed_destination_flight_policy_and_native_comparison" + f"[{scene}]"
@@ -756,7 +784,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         skulls["retained_transition_sha256"]
         == hashlib.sha256(
             (
-                ROOT / "data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json"
+                root / "data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json"
             ).read_bytes()
         ).hexdigest()
     )
@@ -802,7 +830,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         predecessor_sources[source] = successor["after"]
     for source, digest in (predecessor_sources | fools_record["new_sources"]).items():
         selection._retained_source(  # pyright: ignore[reportPrivateUsage]
-            ROOT, source, digest, {}
+            root, source, digest, {}
         )
     wrath_owner = selection.WRATH_UNDENIABLE_OWNER
     assert set(wrath["added_files"]) == {wrath_owner}
@@ -810,7 +838,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(wrath_owner in group for group in groups) == 1
     assert (
         wrath["added_files"][wrath_owner]["sha256"]
-        == hashlib.sha256((ROOT / wrath_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / wrath_owner).read_bytes()).hexdigest()
     )
     shooting_skulls_owner = selection.SKULLS_BEGET_BLOOD_OWNER
     assert set(shooting_skulls["added_files"]) == {shooting_skulls_owner}
@@ -822,7 +850,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert (
         gore["updated_files"][shooting_skulls_owner]["after"]["sha256"]
-        == hashlib.sha256((ROOT / shooting_skulls_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / shooting_skulls_owner).read_bytes()).hexdigest()
     )
     skulls_owner = selection.BLOOD_BEGETS_SKULLS_OWNER
     assert set(skulls["added_files"]) == {skulls_owner}
@@ -831,7 +859,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert gore["updated_files"][skulls_owner]["before"] == skulls["added_files"][skulls_owner]
     assert (
         gore["updated_files"][skulls_owner]["after"]["sha256"]
-        == hashlib.sha256((ROOT / skulls_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / skulls_owner).read_bytes()).hexdigest()
     )
     stage3 = _record("data/source_audits/ci64_provenance_v1/stage3-melee-profile-test-v1.json")
     stage3_base_manifest = json.loads(
@@ -843,10 +871,10 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         stage3["retained_transition_sha256"]
         == hashlib.sha256(
             (
-                ROOT / "data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json"
+                root / "data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json"
             ).read_bytes()
             + b"\0"
-            + (ROOT / selection.BLOOD_BEGETS_SKULLS_TRANSITION).read_bytes()
+            + (root / selection.BLOOD_BEGETS_SKULLS_TRANSITION).read_bytes()
         ).hexdigest()
     )
     assert shooting_skulls["retained_runtime_fingerprint"] == stage3["runtime_fingerprint"]
@@ -855,13 +883,13 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         shooting_skulls["retained_transition_sha256"]
         == hashlib.sha256(
             (
-                ROOT / "data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json"
+                root / "data/source_audits/ci64_provenance_v1/sheathed-in-brass-transition-v1.json"
             ).read_bytes()
             + b"\0"
-            + (ROOT / selection.BLOOD_BEGETS_SKULLS_TRANSITION).read_bytes()
+            + (root / selection.BLOOD_BEGETS_SKULLS_TRANSITION).read_bytes()
             + b"\0"
             + (
-                ROOT / "data/source_audits/ci64_provenance_v1/stage3-melee-profile-test-v1.json"
+                root / "data/source_audits/ci64_provenance_v1/stage3-melee-profile-test-v1.json"
             ).read_bytes()
         ).hexdigest()
     )
@@ -871,7 +899,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(stage3_owner in group for group in groups) == 1
     assert (
         stage3["added_files"][stage3_owner]["sha256"]
-        == hashlib.sha256((ROOT / stage3_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / stage3_owner).read_bytes()).hexdigest()
     )
     stage3_cases = {
         stage3_owner + "::" + name
@@ -888,7 +916,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(brass_owner in group for group in groups) == 1
     assert (
         brass["added_files"][brass_owner]["sha256"]
-        == hashlib.sha256((ROOT / brass_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / brass_owner).read_bytes()).hexdigest()
     )
     classification_owner = (
         "tests/infrastructure/source_governance/unit/test_blocked_row_classification.py"
@@ -945,7 +973,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert flight_classification["before"] == gore_classification["after"]
     assert (
         flight_classification["after"]["sha256"]
-        == hashlib.sha256((ROOT / classification_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / classification_owner).read_bytes()).hexdigest()
     )
     assert classification_owner in active_files
     assert sum(classification_owner in group for group in groups) == 1
@@ -964,7 +992,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
             assert terror["source"][name]["before"] == expected
             expected = terror["source"][name]["after"]
         selection._retained_source(  # pyright: ignore[reportPrivateUsage]
-            ROOT, name, expected, {}
+            root, name, expected, {}
         )
     screen_base_manifest = json.loads(
         subprocess.check_output(
@@ -991,7 +1019,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         before = subprocess.check_output(
             ["git", "show", normal_move["base"] + ":" + path], cwd=ROOT
         )
-        after = normal_move_manifest if path == MANIFEST else (ROOT / path).read_bytes()
+        after = normal_move_manifest if path == MANIFEST else (root / path).read_bytes()
         assert normal_move[key]["before"] == hashlib.sha256(before).hexdigest()
         assert normal_move[key]["after"] == hashlib.sha256(after).hexdigest()
     assert normal_move["runtime_manifest"]["before"] == combined["combined_manifest_sha256"]
@@ -1005,14 +1033,14 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert charge_cp["runtime_fingerprint"] == json.loads(cp_manifest)["fingerprint"]
     assert (
         terror["retained_charge_cp_sha256"]
-        == hashlib.sha256((ROOT / selection.CHARGE_CP_TEST_ADDITION).read_bytes()).hexdigest()
+        == hashlib.sha256((root / selection.CHARGE_CP_TEST_ADDITION).read_bytes()).hexdigest()
     )
     assert terror["retained_runtime_fingerprint"] == charge_cp["runtime_fingerprint"]
     assert terror["runtime_manifest"]["before"] == charge_cp["manifest_sha256"]
     manifest_after = terror["runtime_manifest"]["after"]
     runtime_after = terror["runtime_fingerprint"]
     origin_after = charge_cp["origin_test"]["after"]
-    receipt_path = ROOT / selection.COUNTEROFFENSIVE_FIGHT_TYPE_TRANSITION
+    receipt_path = root / selection.COUNTEROFFENSIVE_FIGHT_TYPE_TRANSITION
     counter = (
         _record(selection.COUNTEROFFENSIVE_FIGHT_TYPE_TRANSITION)
         if receipt_path.is_file()
@@ -1030,7 +1058,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         assert counter_owner in active_files
         assert sum(counter_owner in group for group in groups) == 1
         counter_source_successors = berzerkers.berzerkers_retained_source_successors(
-            ROOT,
+            root,
             predecessor_sha256=selection.COUNTEROFFENSIVE_FIGHT_TYPE_SHA256,
             previous_sources={name: change["after"] for name, change in counter["sources"].items()},
         )
@@ -1040,7 +1068,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
             )
             assert source["before"] == hashlib.sha256(before).hexdigest()
             selection._retained_source(  # pyright: ignore[reportPrivateUsage]
-                ROOT, name, source["after"], counter_source_successors
+                root, name, source["after"], counter_source_successors
             )
     from scripts import stage3_ranged_profile_test_admission as ranged
 
@@ -1069,7 +1097,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert ranged_record["runtime_fingerprint"] == json.loads(attack_base_manifest)["fingerprint"]
     assert (
         attack_record["retained_ranged_profile_sha256"]
-        == hashlib.sha256((ROOT / ranged.RECEIPT).read_bytes()).hexdigest()
+        == hashlib.sha256((root / ranged.RECEIPT).read_bytes()).hexdigest()
     )
     assert attack_record["retained_manifest_sha256"] == ranged_record["manifest_sha256"]
     assert attack_record["retained_runtime_fingerprint"] == ranged_record["runtime_fingerprint"]
@@ -1088,7 +1116,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert shroud_record["base"] == shroud.BASE
     assert (
         shroud_record["retained_defender_sha256"]
-        == hashlib.sha256((ROOT / defender.RECEIPT).read_bytes()).hexdigest()
+        == hashlib.sha256((root / defender.RECEIPT).read_bytes()).hexdigest()
     )
     shroud_base_manifest = subprocess.check_output(
         ["git", "show", shroud.BASE + ":" + MANIFEST], cwd=ROOT
@@ -1106,11 +1134,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert (
         shroud_record["runtime_fingerprint"]["after"] == json.loads(shroud_manifest)["fingerprint"]
     )
-    current_manifest = hashlib.sha256((ROOT / MANIFEST).read_bytes()).hexdigest()
-    current_runtime = _record(MANIFEST)["fingerprint"]
-    assert shroud.shroud_of_flies_runtime(ROOT, defender_manifest, defender_runtime) == (
-        current_manifest,
-        current_runtime,
+    assert shroud.shroud_of_flies_runtime(root, defender_manifest, defender_runtime) == (
+        hashlib.sha256(retained_manifest).hexdigest(),
+        retained_runtime_fingerprint,
     )
     assert shroud.OWNER in active_files
     assert sum(shroud.OWNER in group for group in groups) == 1
@@ -1143,7 +1169,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert (
         attack_record["gathering_source_sha256"]
-        == hashlib.sha256((ROOT / attack_count.SOURCE).read_bytes()).hexdigest()
+        == hashlib.sha256((root / attack_count.SOURCE).read_bytes()).hexdigest()
     )
     assert set(attack_record["viewer_sources"]) == set(attack_count.VIEWER_SOURCES)
     for name in attack_count.VIEWER_SOURCES:
@@ -1154,13 +1180,13 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
             "after": hashlib.sha256(after).hexdigest(),
         }
     # The historical bytes above and the live successor are separate attestations.
-    assert attack_count.ranged_attack_count_test_addition(ROOT) is not None
+    assert attack_count.ranged_attack_count_test_addition(root) is not None
     marker_receipt = "data/source_audits/ci64_provenance_v1/stage4-viewer-marker-runtime-v1.json"
     choice_receipt = (
         "data/source_audits/ci64_provenance_v1/stage4-primary-choice-source-runtime-v1.json"
     )
     choice_source = "src/warhammer40k_core/engine/primary_mission_state_validation.py"
-    scorn = beauty.scorn_the_witch_admission(ROOT)
+    scorn = beauty.scorn_the_witch_admission(root)
     for name in (
         attack_count.RECEIPT,
         attack_count.SOURCE,
@@ -1179,7 +1205,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         archived = (
             scorn.base_manifest
             if name == MANIFEST and scorn is not None
-            else (ROOT / name).read_bytes()
+            else (root / name).read_bytes()
         )
         destination.write_bytes(archived)
     assert attack_count.ranged_attack_count_test_addition(tmp_path) is not None
@@ -1248,7 +1274,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert (
         charge_cp["policy_sha256"]
-        == hashlib.sha256((ROOT / selection.CHARGE_CP_POLICY_SOURCE).read_bytes()).hexdigest()
+        == hashlib.sha256((root / selection.CHARGE_CP_POLICY_SOURCE).read_bytes()).hexdigest()
     )
     for cp_owner in charge_cp["added_files"]:
         assert cp_owner in active_files
@@ -1258,13 +1284,13 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     terror_commit = "f7fcd013ae67b51945beb4dc71c57edbb2b0015e"
     terror_sources = read_frozen_blobs(ROOT, terror_commit, sorted(terror["source"]))
     terror_successors = fortification.fortification_historical_source_successors(
-        ROOT,
+        root,
         previous_sha256=selection.DAEMONIC_TERROR_TRANSITION_SHA256,
         previous_sources=terror["source"],
     )
     terror_successors.update(
         berzerkers.berzerkers_retained_source_successors(
-            ROOT,
+            root,
             predecessor_sha256=selection.DAEMONIC_TERROR_TRANSITION_SHA256,
             previous_sources={name: change["after"] for name, change in terror["source"].items()},
         )
@@ -1274,7 +1300,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         assert change["before"] == hashlib.sha256(original).hexdigest()
         assert change["after"] == hashlib.sha256(terror_sources[name]).hexdigest()
         selection._retained_source(  # pyright: ignore[reportPrivateUsage]
-            ROOT, name, change["after"], terror_successors
+            root, name, change["after"], terror_successors
         )
     assert selection.DAEMONIC_TERROR_OWNER in active_files
     assert sum(selection.DAEMONIC_TERROR_OWNER in group for group in groups) == 1
@@ -1283,17 +1309,17 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert normal_move["added_cases"] == [
         f"{ground_charge.NORMAL_MOVE_OWNER}::{name}" for name in ground_charge.NORMAL_MOVE_CASES
     ]
-    admission = ground_charge.load_normal_move_admission(ROOT)
+    admission = ground_charge.load_normal_move_admission(root)
     assert admission is not None
     origin = _record(ground_charge.NORMAL_MOVE_ORIGIN_TRANSITION)
     assert origin["retained_normal_move_sha256"] == hashlib.sha256(admission.raw).hexdigest()
     assert origin["runtime_fingerprint"] == normal_move["runtime_fingerprint"]
     origin_owner = ground_charge.NORMAL_MOVE_ORIGIN_OWNER
     assert charge_cp["origin_test"]["before"] == origin["added_files"][origin_owner]
-    crossing, _ = selection.move_crossing_receipt(ROOT)
+    crossing, _ = selection.move_crossing_receipt(root)
     crossing_origin = cast(dict[str, dict[str, object]], crossing["origin_test"])
     assert crossing_origin["before"] == origin_after
-    stage4, _ = selection.stage4_turn_end_primary_test_receipt(ROOT)
+    stage4, _ = selection.stage4_turn_end_primary_test_receipt(root)
     stage4_origin = stage4["origin_test"]
     assert crossing_origin["after"] == stage4_origin["before"]
     archived_origin = subprocess.check_output(
@@ -1302,7 +1328,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert crossing_origin["after"]["sha256"] == hashlib.sha256(archived_origin).hexdigest()
     assert (
         stage4_origin["after"]["sha256"]
-        == hashlib.sha256((ROOT / origin_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / origin_owner).read_bytes()).hexdigest()
     )
     assert origin["added_cases"] == [
         f"{ground_charge.NORMAL_MOVE_ORIGIN_OWNER}::{ground_charge.NORMAL_MOVE_ORIGIN_CASE}"
@@ -1311,13 +1337,13 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert sum(ground_charge.NORMAL_MOVE_ORIGIN_OWNER in group for group in groups) == 1
     with pytest.raises(SystemExit, match="exact Normal Move lineage"):
         ground_charge.normal_move_origin_test_addition(
-            ROOT, predecessor=None, runtime=origin["runtime_fingerprint"]
+            root, predecessor=None, runtime=origin["runtime_fingerprint"]
         )
     with pytest.raises(SystemExit, match="exact Screen source predecessor"):
-        admission.validate_screen_source(ROOT, "0" * 64)
+        admission.validate_screen_source(root, "0" * 64)
     with pytest.raises(SystemExit, match="exact combined Charge predecessor"):
         admission.admit_runtime(
-            ROOT,
+            root,
             predecessor=b"unbound",
             fingerprint=combined["combined_runtime_fingerprint"],
             manifest_sha256=combined["combined_manifest_sha256"],
@@ -1325,9 +1351,9 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     assert shalaxi["test"]["before"] == shooting_visibility["test"]["after"]
     from scripts import congruent_ellipse_los_test_admission as ellipse
 
-    geometry = ellipse.congruent_ellipse_los_test_successor(ROOT)
+    geometry = ellipse.congruent_ellipse_los_test_successor(root)
     assert geometry is not None
-    geometry_sources, _ = ellipse.current_ellipse_los_inputs(ROOT, geometry[0])
+    geometry_sources, _ = ellipse.current_ellipse_los_inputs(root, geometry[0])
     for source in selection.ROUND3_SHALAXI_SOURCES:
         present = subprocess.check_output(["git", "ls-tree", shalaxi_base, "--", source], cwd=ROOT)
         before = (
@@ -1340,10 +1366,10 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         if successor := geometry_sources.get(source):
             assert successor["before"] == expected_current
             expected_current = successor["after"]
-        assert expected_current == hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+        assert expected_current == hashlib.sha256((root / source).read_bytes()).hexdigest()
     visibility_owner = selection.CLOSE_QUARTERS_OWNER
     assert sum(visibility_owner in group for group in groups) == 1
-    timing_cases = _record("ci/test_shards/durations.json")["case_seconds"]
+    timing_cases = json.loads((root / timing_path).read_bytes())["case_seconds"]
     shalaxi_cases = {
         visibility_owner + "::" + name
         for name in (
@@ -1360,7 +1386,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert malice["source"]["before"] == hashlib.sha256(malice_source_before).hexdigest()
     assert (
-        malice["source"]["after"] == hashlib.sha256((ROOT / malice_source).read_bytes()).hexdigest()
+        malice["source"]["after"] == hashlib.sha256((root / malice_source).read_bytes()).hexdigest()
     )
     malice_owner = selection.ROUND4_MALICE_BEARER_OWNER
     assert malice_owner in active_files
@@ -1369,7 +1395,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         + "::test_default_generic_rule_ability_registry_maps_shadow_legion_enhancement_grants"
     )
     assert sum(malice_owner in group for group in groups) == 1
-    assert malice_selector in _record("ci/test_shards/durations.json")["case_seconds"]
+    assert malice_selector in timing_cases
     for source in selection.ROUND4_BATTLE_SHOCK_SOURCES:
         if source == selection.ROUND4_BATTLE_SHOCK_TERRITORY_SOURCE:
             assert not subprocess.check_output(
@@ -1386,14 +1412,14 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         elif source in terror["source"]:
             round4_after = terror["source"][source]["before"]
         else:
-            round4_after = hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+            round4_after = hashlib.sha256((root / source).read_bytes()).hexdigest()
         assert round4["source"][source]["after"] == round4_after
     round4_owner = selection.ROUND4_BATTLE_SHOCK_OWNER
     assert round4_owner in active_files
     assert sum(round4_owner in group for group in groups) == 1
     assert (
         round4["test"]["after"]["sha256"]
-        == hashlib.sha256((ROOT / round4_owner).read_bytes()).hexdigest()
+        == hashlib.sha256((root / round4_owner).read_bytes()).hexdigest()
     )
     for source in selection.MONSTER_MASH_ATTACK_REROLL_SOURCES:
         source_before = subprocess.check_output(
@@ -1413,7 +1439,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
             assert berzerkers_source["before"] == expected
             expected = berzerkers_source["after"]
         selection._retained_source(  # pyright: ignore[reportPrivateUsage]
-            ROOT, source, expected, {}
+            root, source, expected, {}
         )
     shooting_reroll_owner, fight_reroll_owner = selection.MONSTER_MASH_ATTACK_REROLL_OWNERS
     for attack_reroll_owner in selection.MONSTER_MASH_ATTACK_REROLL_OWNERS:
@@ -1453,7 +1479,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         assert strict_replay["sources"][name]["before"] == hashlib.sha256(source_before).hexdigest()
         assert (
             strict_replay["sources"][name]["after"]
-            == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            == hashlib.sha256((root / name).read_bytes()).hexdigest()
         )
     close_quarters_owner = selection.CLOSE_QUARTERS_OWNER
     assert (
@@ -1478,7 +1504,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         )
         successor = shalaxi["sources"].get(name)
         prior_source_digest = (
-            hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            hashlib.sha256((root / name).read_bytes()).hexdigest()
             if successor is None
             else successor["before"]
         )
@@ -1508,7 +1534,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
     )
     assert shadow_owner in active_files
     assert sum(shadow_owner in group for group in groups) == 1
-    disease = beauty.disease_of_mirth_admission(ROOT)
+    disease = beauty.disease_of_mirth_admission(root)
     disease_preimages = {} if disease is None else disease.sources
     for name in selection.ROUND_FIVE_SHADOW_SOURCES:
         source_before = subprocess.check_output(
@@ -1522,7 +1548,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         else:
             assert (
                 shadow["sources"][name]["after"]
-                == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                == hashlib.sha256((root / name).read_bytes()).hexdigest()
             )
     for name, digest in selection.CAVALCADE_AUTHORITY_SOURCES.items():
         if name in pending_before:
@@ -1530,7 +1556,7 @@ def test_identity_inventory_uses_current_twelve_shards_and_native_cohort(tmp_pat
         elif name in disease_preimages:
             assert disease_preimages[name] == digest
         else:
-            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+            assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
     for terminal_owner in selection.TERMINAL_RESTORE_OWNERS:
         assert (
             terminal["test"][terminal_owner]["before"]
@@ -1820,25 +1846,25 @@ def test_identity_selection_rejects_drift_in_each_updated_test(transition_snapsh
 
 
 def test_identity_transition_requires_its_exact_record(transition_snapshot: Path) -> None:
-    cutover_digest = hashlib.sha256((ROOT / sharding.CUTOVER_PATH).read_bytes()).hexdigest()
+    cutover_digest = hashlib.sha256(projection_input(ROOT, sharding.CUTOVER_PATH)).hexdigest()
     assert selection.exact_movement_test_transition(transition_snapshot, cutover_digest) is None
     reroll = transition_snapshot / selection.STAGE2_FIGHT_REROLL_TRANSITION
-    reroll.write_bytes((ROOT / selection.STAGE2_FIGHT_REROLL_TRANSITION).read_bytes())
+    reroll.write_bytes(projection_input(ROOT, selection.STAGE2_FIGHT_REROLL_TRANSITION))
     with pytest.raises(SystemExit, match="Fight reroll tests require the melee restore"):
         selection.exact_movement_test_transition(transition_snapshot, cutover_digest)
     reroll.unlink()
     melee_restore = transition_snapshot / selection.STAGE2_MELEE_RESTORE_TRANSITION
-    melee_restore.write_bytes((ROOT / selection.STAGE2_MELEE_RESTORE_TRANSITION).read_bytes())
+    melee_restore.write_bytes(projection_input(ROOT, selection.STAGE2_MELEE_RESTORE_TRANSITION))
     with pytest.raises(SystemExit, match="melee restore tests require the Counteroffensive"):
         selection.exact_movement_test_transition(transition_snapshot, cutover_digest)
     melee_restore.unlink()
     counteroffensive = transition_snapshot / selection.COUNTEROFFENSIVE_TRANSITION
-    counteroffensive.write_bytes((ROOT / selection.COUNTEROFFENSIVE_TRANSITION).read_bytes())
+    counteroffensive.write_bytes(projection_input(ROOT, selection.COUNTEROFFENSIVE_TRANSITION))
     with pytest.raises(SystemExit, match="Counteroffensive tests require the Fight Cover"):
         selection.exact_movement_test_transition(transition_snapshot, cutover_digest)
     counteroffensive.unlink()
     fight_record = transition_snapshot / selection.STAGE2_FIGHT_TRANSITION
-    fight_record.write_bytes((ROOT / selection.STAGE2_FIGHT_TRANSITION).read_bytes())
+    fight_record.write_bytes(projection_input(ROOT, selection.STAGE2_FIGHT_TRANSITION))
     with pytest.raises(SystemExit, match="Stage 2 Fight Cover tests require the gameplay"):
         selection.exact_movement_test_transition(transition_snapshot, cutover_digest)
 
@@ -1869,7 +1895,7 @@ def test_shroud_transition_rejects_drift_in_the_current_manifest(tmp_path: Path)
 
 
 def test_fortification_transition_rejects_source_and_case_drift(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, retained_checkout: Path
 ) -> None:
     from scripts import congruent_ellipse_los_test_admission as ellipse
     from scripts import exalted_flamer_test_admission as exalted
@@ -1878,6 +1904,7 @@ def test_fortification_transition_rejects_source_and_case_drift(
         _validate_punish_the_craven_admission,  # pyright: ignore[reportPrivateUsage]
     )
 
+    root = retained_checkout
     predecessor = _record(shroud.RECEIPT)
     parameters = {
         "predecessor_manifest": predecessor["runtime_manifest"]["after"],
@@ -1942,11 +1969,11 @@ def test_fortification_transition_rejects_source_and_case_drift(
 
     with monkeypatch.context() as patch:
         patch.setattr(fight_start, "_validate_punish_the_craven_admission", count_validation)
-        selected = sharding.behavioral_selection(ROOT)
-        assert validated_roots == [ROOT]
-        validated_roots.clear()
-        assert fortification.fortification_test_addition(ROOT, **parameters) is not None
-    assert validated_roots == [ROOT]
+        sharding.behavioral_selection(ROOT)
+        assert not validated_roots
+        assert fortification.fortification_test_addition(tmp_path, **parameters) is not None
+    assert validated_roots == [tmp_path]
+    selected = sharding.behavioral_selection(root)
     assert fortification.OWNER in selected.active_files
     assert fortification.TYPING_INACTIVE_OWNER in selected.inactive_files
     previous = _record(fortification.RECEIPT)
@@ -2017,7 +2044,7 @@ def test_fortification_transition_rejects_source_and_case_drift(
     native_inactive = _record(sharding.CUTOVER_PATH)["inactive_legacy_files"]
     inactive_path = tmp_path / inactive_owner
     inactive_path.parent.mkdir(parents=True, exist_ok=True)
-    inactive_bytes = (ROOT / inactive_owner).read_bytes()
+    inactive_bytes = (root / inactive_owner).read_bytes()
     inactive_path.write_bytes(inactive_bytes)
     assert fortification.move_crossing_inactive_test_successor(tmp_path, native_inactive) == {
         inactive_owner: crossing["inactive_test"]["after"]
@@ -2046,13 +2073,13 @@ def test_fortification_transition_rejects_source_and_case_drift(
     with pytest.raises(SystemExit, match="outside its scope"):
         fortification.fortification_test_addition(tmp_path, **parameters)
 
-    policy_path.write_bytes((ROOT / policy_source).read_bytes())
+    policy_path.write_bytes((root / policy_source).read_bytes())
     runner_path.write_bytes(runner_path.read_bytes() + b"\n")
     with pytest.raises(SystemExit, match="outside its scope"):
         fortification.fortification_test_addition(tmp_path, **parameters)
-    runner_path.write_bytes((ROOT / runner_source).read_bytes())
+    runner_path.write_bytes((root / runner_source).read_bytes())
 
-    receipt_raw = (ROOT / exalted.RECEIPT).read_bytes()
+    receipt_raw = (root / exalted.RECEIPT).read_bytes()
     record = _record(exalted.RECEIPT)
     assert record["retained_live_runtime"] == crossing["live_runtime"]
     added_paths = (
@@ -2080,7 +2107,7 @@ def test_fortification_transition_rejects_source_and_case_drift(
     assert exalted.enhancements_test_successor(
         tmp_path,
         authenticated,
-        hashlib.sha256((ROOT / sharding.CUTOVER_PATH).read_bytes()).hexdigest(),
+        hashlib.sha256((root / sharding.CUTOVER_PATH).read_bytes()).hexdigest(),
     ) == {exalted.ENHANCEMENTS_OWNER: record["enhancements_test"]["after"]}
     assert {exalted.OWNER, exalted.ENHANCEMENTS_OWNER} <= set(selected.active_files)
 
@@ -2093,7 +2120,7 @@ def test_fortification_transition_rejects_source_and_case_drift(
         path.write_bytes(original)
 
     # The older fixture must close before adding the live Horrifying Beauty layer.
-    live = beauty.horrifying_beauty_admission(ROOT)
+    live = beauty.horrifying_beauty_admission(root)
     assert live is not None
     assert (tmp_path / MANIFEST).read_bytes() == live.base_manifest
     for name in (beauty.RECEIPT, *live.sources, *live.tests, MANIFEST):
@@ -2126,10 +2153,10 @@ def test_fortification_transition_rejects_source_and_case_drift(
             fortification.fortification_test_addition(tmp_path, **parameters)
         path.write_bytes(original)
 
-    disease = beauty.disease_of_mirth_admission(ROOT)
+    disease = beauty.disease_of_mirth_admission(root)
     assert disease is not None
     assert (tmp_path / MANIFEST).read_bytes() == disease.base_manifest
-    dark_master = beauty.dark_master_admission(ROOT)
+    dark_master = beauty.dark_master_admission(root)
     assert dark_master is not None
     # Use one archived runtime for the Disease receipt, its members, and its manifest.
     for name in (beauty.DISEASE_RECEIPT, *disease.sources, *disease.tests, MANIFEST):

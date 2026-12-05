@@ -115,7 +115,8 @@ def test_starfang_source_smoke_binding_and_predecessor_are_exact() -> None:
             )
         )
     }
-    retired_paths = retired_docs | retired_shard_artifacts
+    # Removing the optional seed leaves its historical timing selector intact.
+    retired_paths = (retired_docs | retired_shard_artifacts) - {"ci/test_shards/durations.json"}
     for name, operation in old_operations.items():
         expected_operation = object_value(operation).copy()
         expected_operation["paths"] = [

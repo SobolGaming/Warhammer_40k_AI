@@ -98,7 +98,7 @@
     "examples/support-profile.json": "support-profile.schema.json"
   },
   "file_sha256": {
-    "README.md": "6d3c4b6560b2093fe4333f0f057dda61870f59593b76fd56242a6e77999e4fa1",
+    "README.md": "73f59261f8f12702ebbcffc0282ab0696a34b12be4e4874661fda87b6eec7724",
     "compatibility-policy.md": "a47e8f7d3be29bc9b5ec80feb9f29e1c974d847427da20af0a1026f749a00b76",
     "compatibility/1.0.0-shape.json": "a2fb7d57f0677dbc1583f4ec5c3bc0b32b3c9db80594cefb55bb90fe3c949d96",
     "compatibility/10.0.0-shape.json": "c61f72db9c0a5f0635a2c4cf0b14f6fa13e663449c6813e37b49bea6f4ea4b8a",

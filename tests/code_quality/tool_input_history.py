@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import tarfile
+import tempfile
 from pathlib import Path
 
 from tools.performance_tool_inputs import (
@@ -22,6 +24,31 @@ REVISION = "40a727563355ecd29cc981ad141dd194a5690a99"
 INPUT_DIGEST = "5bca782a3ad86167109e6b80f4f18619a7620e3a4383adee58efd557974e85a9"
 PROOF_SHA256 = "449161575a758d7e50c062b4610f08805ad3b1c61f085368b19d294b4fc85e84"
 MAP_SHA256 = "31ab2200dee42a0d8f72902d51822c4d0f400680b0132aa8466215be2dab86e1"
+
+
+# Last retained inputs for the historical policy and source-provenance projections.
+# These reconstruction exercises never authenticate the live source of a feature PR.
+RETAINED_PROJECTION_INPUTS = "b7ca5640d5977d239ecc55b5af15f8f9e8be1e3a"
+
+
+def projection_input(root: Path, path: str) -> bytes:
+    return subprocess.check_output(
+        ["git", "show", f"{RETAINED_PROJECTION_INPUTS}:{path}"], cwd=root
+    )
+
+
+def projection_checkout(root: Path, destination: Path, members: tuple[str, ...]) -> None:
+    """Materialize a retained source slice for historical admission controls."""
+    with tempfile.TemporaryFile() as stream:
+        subprocess.run(
+            ["git", "archive", RETAINED_PROJECTION_INPUTS, "--", *members],
+            cwd=root,
+            stdout=stream,
+            check=True,
+        )
+        stream.seek(0)
+        with tarfile.open(fileobj=stream) as archive:
+            archive.extractall(destination, filter="data")
 
 
 def archival_fixture(root: Path, destination: Path) -> tuple[dict[str, str], dict[str, object]]:

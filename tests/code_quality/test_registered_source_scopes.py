@@ -15,6 +15,7 @@ from tools import performance_tool_inputs_v4 as scopes
 from tools import source_scope_provenance as provenance
 from tools.performance_policy import validate_comparison
 
+from tests.code_quality.tool_input_history import projection_input
 from tests.support.source_provenance import (
     historical_snapshot_inputs,
     historical_source_report,
@@ -605,7 +606,7 @@ def test_sorcerer_overlay_projects_only_exact_historical_base(
         )
         assert text is not None
         assert retired_identity_tokens()[0] in text
-    helper = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    helper = projection_input(ROOT, "tools/source_scope_provenance.py")
     assert hashlib.sha256(defiler_provenance_predecessor(helper)).hexdigest() == (
         "40ef539dc75aa669df54a099d7788b74ca68453c7ae18a1e009194c48a42f64a"
     )
@@ -671,7 +672,7 @@ def test_aeldari_overlay_projects_only_exact_historical_base(
         )
         assert text is not None
         assert retired_identity_tokens()[0] in text
-    helper = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    helper = projection_input(ROOT, "tools/source_scope_provenance.py")
     assert hashlib.sha256(defiler_provenance_predecessor(helper)).hexdigest() == (
         "40ef539dc75aa669df54a099d7788b74ca68453c7ae18a1e009194c48a42f64a"
     )
@@ -694,7 +695,7 @@ def test_banshee_eldrad_provenance_successor_preserves_exact_base_and_original_c
     )
 
     current = starfang_provenance_predecessor(
-        (ROOT / "tools/source_scope_provenance.py").read_bytes()
+        projection_input(ROOT, "tools/source_scope_provenance.py")
     )
     prior = subprocess.check_output(
         [
@@ -720,7 +721,7 @@ def test_banshee_eldrad_provenance_successor_preserves_exact_base_and_original_c
 def test_banshee_eldrad_provenance_successor_rechecks_complete_bytes_after_success() -> None:
     from tests.support.acts_preservation import defiler_provenance_predecessor
 
-    current = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    current = projection_input(ROOT, "tools/source_scope_provenance.py")
     block_start = current.index(b"BANSHEE_ELDRAD_OVERLAY = (")
     block_end = current.index(b"def current_ec_overlay_provenance(")
     block = current[block_start:block_end]
@@ -881,7 +882,7 @@ def test_pr2_scope_retains_original_relative_budgets(
 def test_pr2_provenance_addition_preserves_exact_prior_bytes_and_rejects_drift() -> None:
     from tests.daemons_native_source_preservation import before_pr2_comparison_provenance
 
-    raw = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    raw = projection_input(ROOT, "tools/source_scope_provenance.py")
     prior = before_pr2_comparison_provenance(raw)
     assert hashlib.sha256(prior).hexdigest() == (
         "95244250ad88ac287f6bcef1c89eea29fe4f70318d9383e9a92b7c103240670d"
@@ -1162,7 +1163,7 @@ def test_berzerkers_scope_authenticates_treatment_and_rejects_common_input_drift
 def test_numerical_comparison_context_inverse_rejects_partial_and_duplicate_source() -> None:
     from tests.daemons_native_source_preservation import before_pr2_comparison_provenance
 
-    raw = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    raw = projection_input(ROOT, "tools/source_scope_provenance.py")
     assert before_pr2_comparison_provenance(raw) != raw
     for changed in (
         raw + b"\n",

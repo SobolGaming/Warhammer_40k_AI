@@ -62,19 +62,40 @@ This retention does not certify the historical probe on a new runtime or host.
 
 ## Required evidence tiers
 
-Every PR, including documentation and development-tool changes, must provide
-`docs/performance/change-assessment.json` and pass the real serial smoke:
+CI determines performance scope using both ends of every rename and the
+paths of all additions, modifications and removals between the actual base and
+tested checkout. Core, geometry and generic engine changes trigger the required
+assessment and serial smoke, including the shared faction runtime
+reconstruction in `engine/faction_content/runtime.py`. Unclassified changes and
+runtime dependency changes also trigger the gate. The closed exempt paths in
+`scripts/performance_scope.py` cover data, faction sources, RuleIR declarations,
+AI, tests and CI bookkeeping. A matching content-pin update for the typed
+source registry is included when the loader's code is unchanged. Changes to
+Python owners of mandatory sensitive operations in the maintained operation map
+require the gate even inside an exempt category. The generated faction manifest
+can refresh its faction-to-module table independently of its shared algorithms.
+Mixed changes always run the gate when any path requires it. The shard 2 producer and the
+`code-quality` aggregate independently verify each skip using the run's checkout,
+base and PR head. All required quality and live semantic checks still run on PRs.
 
 ```sh
 uv run --no-sync python -m scripts.check_performance_policy --base-ref <exact-PR-base-SHA>
 ```
 
-Run this before the complete quality suite, without coverage, profilers or
-competing test workers. CI runs it in the required `quality-policy` job before
-its quality shard; the `code-quality` aggregate reconciles the four quality
-producer receipts. The command and aggregate reject missing or stale evidence.
-Receipts and failed attempts remain under `reports/` and are uploaded by CI. The correctness, live work-count, cache, source,
-reconstruction and replay gates remain unconditional.
+Run applicable measurements before the complete quality suite, without
+coverage, profilers or competing test workers. CI uploads the scope decision
+or the original measurement receipt and any failed attempts under `reports/`.
+Fixed historical bindings retain their original claims. New data and test-only
+changes exercise current typed catalog loaders, content hashes, contract
+schemas and live regressions without adding predecessor admissions.
+
+When a hot-path diff needs the external-contract workload, produce a current
+comparison with `python -m scripts.measure_vyper_source_binding --base-root
+<base-checkout> --head-root <head-checkout> --output <new-evidence-directory>`.
+It binds both source inventories and all three generated contract trees per
+arm by content, with the same harness, workload and dependencies and the
+existing budgets. A new comparison requires no V4 base or scope registration.
+The `--scope-base` flag is for replaying a registered historical V4 record.
 
 1. **Historical integrity.** The v3 inventory pins the exact retained reports,
    budgets and migration proofs to revision
@@ -85,8 +106,8 @@ reconstruction and replay gates remain unconditional.
    the required history before validation; missing objects are errors, not
    skipped checks. Mixed quality modules still inspect and execute current
    source for their live semantic/ownership/work/cache assertions.
-2. **Current smoke and assessment.** Two real current-runtime cases execute on
-   every PR: ten paired candidate/LOS queries in the associated-Woods scene;
+2. **Current smoke and assessment.** Two real current-runtime cases execute for
+   applicable diffs: ten paired candidate/LOS queries in the associated-Woods scene;
    and normal facade Rapid Ingress/Disembark followed by JSON persistence,
    both viewers/event consumers, fork isolation and exact replay. Each fresh
    process has a 60-second limit including imports/setup; the serial workload

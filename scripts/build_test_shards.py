@@ -53,7 +53,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build or verify duration-balanced behavioral pytest shard manifests."
     )
-    parser.add_argument("--check", action="store_true", help="Verify committed manifests.")
+    parser.add_argument("--check", action="store_true", help="Check current pytest shard coverage.")
+    parser.add_argument("--write-live-plan", type=Path, help="Write the current shard selectors.")
+    parser.add_argument("--hint-path", type=Path, help="Use an explicitly supplied timing hint.")
+    parser.add_argument(
+        "--refresh-hints", type=Path, help="Write timing hints from complete JUnit."
+    )
+    parser.add_argument("--verify-hints-inventory", type=Path, help="Use a collected live plan.")
     parser.add_argument(
         "--junit",
         type=Path,
@@ -85,8 +91,25 @@ def main() -> int:
             parser.error("--focused-observation is a separate scheduling preparation mode")
         _prepare_focused_profile(output_dir, args.focused_observation, args.shard_count)
         return 0
-    if args.check:
-        _check_manifests(output_dir=output_dir, shard_count=args.shard_count)
+    if args.check or args.write_live_plan is not None:
+        from scripts.live_behavioral_shards import build_plan
+
+        build_plan(
+            args.hint_path or output_dir / "durations.json",
+            args.shard_count,
+            args.write_live_plan,
+        )
+        return 0
+    if args.refresh_hints is not None:
+        from scripts.live_behavioral_shards import refresh_hints
+
+        if args.junit is None or len(args.junit) != 1 or args.verify_hints_inventory is None:
+            parser.error("--refresh-hints requires one --junit and --verify-hints-inventory")
+        if args.profile_source is None or len(args.profile_source) != 1:
+            parser.error("--refresh-hints requires one --profile-source")
+        refresh_hints(
+            args.junit[0], args.verify_hints_inventory, args.refresh_hints, args.profile_source[0]
+        )
         return 0
     if args.junit is None:
         parser.error("--junit is required unless --check is used")
@@ -373,7 +396,64 @@ def validate_private_rng_inactive_source(root: Path, before: dict[str, object]) 
 
 
 def behavioral_selection(root: Path) -> BehavioralSelection:
-    """Fresh finite cutover admission shared by pytest and shard discovery."""
+    """Discover current tests within the approved roots and preserve legacy quarantine."""
+    root = root.resolve(strict=True)
+    path = root / CUTOVER_PATH
+    _selection_no_links(root, path)
+    value = json.loads(path.read_bytes(), object_pairs_hook=_selection_object)
+    deferred_comparison_cases(value)
+    active = set(RETAINED_ACTIVE_FILES)
+    inactive = set(value["inactive_legacy_files"])
+    retired = _selection_retirements(root, value["retirements"], value["inactive_legacy_files"])
+    benchmark = set(value["benchmark_files"])
+    quality: set[str] = set()
+    found = _discover_test_files(root)
+    for name in found:
+        if name.startswith(tuple(prefix + "/" for prefix in ACTIVE_TEST_ROOTS)):
+            active.add(name)
+        if name.startswith("tests/code_quality/"):
+            quality.add(name)
+    declared = active | (inactive - retired) | benchmark | quality
+    if found != declared or found & retired or active & (inactive | benchmark):
+        raise SystemExit("Cutover test membership changed: " + repr(sorted(found ^ declared)))
+    identity = json.dumps(
+        [sorted(active), sorted(inactive), sorted(quality), sorted(benchmark)],
+        separators=(",", ":"),
+    )
+    return BehavioralSelection(
+        tuple(sorted(active)),
+        tuple(sorted(inactive)),
+        tuple(sorted(quality)),
+        tuple(sorted(benchmark)),
+        hashlib.sha256(identity.encode()).hexdigest(),
+    )
+
+
+def _discover_test_files(root: Path) -> set[str]:
+    tests_root = root / "tests"
+    _selection_no_links(root, tests_root)
+    for name in ACTIVE_TEST_ROOTS:
+        if not (root / name).is_dir():
+            raise SystemExit("Missing active test root: " + name)
+    found: set[str] = set()
+    for directory, directories, filenames in os.walk(tests_root, followlinks=False):
+        base = Path(directory)
+        for entry in directories:
+            _selection_no_links(root, base / entry)
+        for filename in filenames:
+            if filename.endswith("_test.py") and not filename.startswith("test_"):
+                raise SystemExit("Undeclared alternate pytest naming: " + str(base / filename))
+            if filename.startswith("test_") and filename.endswith(".py"):
+                member = base / filename
+                _selection_no_links(root, member)
+                found.add(member.relative_to(root).as_posix())
+    if len({name.casefold() for name in found}) != len(found):
+        raise SystemExit("Case aliases in physical test membership.")
+    return found
+
+
+def historical_behavioral_selection(root: Path) -> BehavioralSelection:
+    """Replay the retained finite cutover ledger for historical controls."""
     root = root.resolve(strict=True)
     path = root / CUTOVER_PATH
     _selection_no_links(root, path)

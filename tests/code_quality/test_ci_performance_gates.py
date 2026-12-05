@@ -18,6 +18,8 @@ import pytest
 import scripts.build_test_shards as sharding
 from scripts.check_shard_coverage import check_shard_coverage
 
+from tests.code_quality.tool_input_history import projection_input
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -35,7 +37,7 @@ def test_precision_addition_preserves_retained_selection_and_admits_only_its_own
     raw = (snapshot / sharding.CUTOVER_PATH).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == admission.RETAINED_CUTOVER_SHA256
     retained = json.loads(raw)
-    selected = sharding.behavioral_selection(snapshot)
+    selected = sharding.historical_behavioral_selection(snapshot)
     assert set(selected.active_files) == set(retained["active_files"]) | {admission.OWNER}
     selected.check_explicit(snapshot, (admission.OWNER,))
     expected = hashlib.sha256(
@@ -205,7 +207,7 @@ def test_duration_dispatch_profile_controls_the_real_worker_hook(
     )
     assert execution.index(builtin) < execution.index(root_hooks.pytest_collection_modifyitems)
 
-    composite = json.loads((ROOT / "ci/test_shards/durations.json").read_bytes())
+    composite = json.loads(projection_input(ROOT, "ci/test_shards/durations.json"))
     if sharding.FOCUSED_OBSERVATION in composite:
         from scripts import congruent_ellipse_los_test_admission as ellipse
 
@@ -215,7 +217,7 @@ def test_duration_dispatch_profile_controls_the_real_worker_hook(
         for name in (*members, unrelated):
             target = scoped_root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((ROOT / name).read_bytes())
+            target.write_bytes(projection_input(ROOT, name.as_posix()))
         with monkeypatch.context() as scope:
             scope.setattr(sharding, "REPOSITORY_ROOT", scoped_root)
             admitted = sharding.summary_case_seconds(composite)
@@ -720,12 +722,12 @@ def test_quality_gate_requires_every_independent_lane_even_when_skipped(
     behavior = workflow.partition("\n  behavior-tests:\n")[2].partition("\n  coverage-gate:\n")[0]
     assert "fail-fast: false" in behavior
     matrix = behavior.partition("      matrix:\n")[2].partition("    steps:\n")[0]
-    assert matrix == "        include:\n" + "".join(
-        f'          - shard_id: "{shard}"\n            manifest: ci/test_shards/shard-{shard}.txt\n'
-        for shard in range(1, 13)
+    assert (
+        matrix == "        shard_id: [" + ", ".join(f'"{shard}"' for shard in range(1, 13)) + "]\n"
     )
-    for shard in range(1, 13):
-        assert workflow.count(f"manifest: ci/test_shards/shard-{shard}.txt") == 1
+    assert "ci/test_shards/shard-" not in behavior
+    assert "name: behavioral-plan" in behavior
+    assert "BEHAVIORAL_EXPECTED_NODES:" in behavior
     coverage = workflow.partition("\n  coverage-gate:\n")[2]
     assert "scripts/check_shard_coverage.py coverage-data --shard-count 12" in coverage
     assert "uv run --no-sync coverage report --fail-under=69" in coverage
@@ -893,7 +895,7 @@ def cutover_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 @pytest.mark.stubbed
 def test_cutover_exact_inventory_and_explicit_inactive_rejection(cutover_root: Path) -> None:
-    selection = sharding.behavioral_selection(cutover_root)
+    selection = sharding.historical_behavioral_selection(cutover_root)
     assert selection.active_files == tuple(
         sorted(("tests/rules/test_active.py", *sharding.RETAINED_ACTIVE_FILES))
     )
@@ -963,7 +965,7 @@ def test_cutover_rejects_incomplete_malformed_and_changed_members(
         raise AssertionError("Unknown cutover mutation")
     target.write_text(json.dumps(payload))
     with pytest.raises(SystemExit):
-        sharding.behavioral_selection(cutover_root)
+        sharding.historical_behavioral_selection(cutover_root)
 
 
 @pytest.mark.stubbed
@@ -972,7 +974,7 @@ def test_cutover_rejects_duplicate_json_keys(cutover_root: Path) -> None:
     raw = target.read_text()
     target.write_text('{"schema":"wrong",' + raw[1:])
     with pytest.raises(SystemExit, match="Duplicate cutover field"):
-        sharding.behavioral_selection(cutover_root)
+        sharding.historical_behavioral_selection(cutover_root)
 
 
 @pytest.mark.stubbed
@@ -1330,7 +1332,7 @@ def retired_cutover_root(cutover_root: Path, monkeypatch: pytest.MonkeyPatch) ->
 
 @pytest.mark.stubbed
 def test_retired_selection_keeps_current_cases_and_quarantine(retired_cutover_root: Path) -> None:
-    selected = sharding.behavioral_selection(retired_cutover_root)
+    selected = sharding.historical_behavioral_selection(retired_cutover_root)
     assert selected.inactive_files == (
         "tests/unit/test_inactive.py",
         "tests/unit/test_remaining.py",
@@ -1385,7 +1387,7 @@ def test_retired_selection_rejects_reappearance_and_archive_drift(
         raise AssertionError("Unknown retirement mutation")
     target.write_text(json.dumps(value))
     with pytest.raises(SystemExit):
-        sharding.behavioral_selection(retired_cutover_root)
+        sharding.historical_behavioral_selection(retired_cutover_root)
 
 
 @pytest.mark.parametrize(

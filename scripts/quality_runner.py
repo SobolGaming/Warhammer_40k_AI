@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import os
 import selectors
 import shutil
@@ -33,7 +34,9 @@ from scripts.quality_evidence import (
     seal,
     sha,
     source_identity,
+    unique_object,
     validate_lane,
+    validate_performance_disposition,
 )
 
 
@@ -391,6 +394,13 @@ def run_lane(
         "children_reaped": False,
     }
     try:
+        performance = None
+        if shard == "2":
+            receipt = root / "reports/performance-smoke.json"
+            raw_receipt = receipt.read_bytes()
+            report = json.loads(raw_receipt, object_pairs_hook=unique_object)
+            validate_performance_disposition(root, report, expected)
+            performance = {"sha256": sha(raw_receipt)}
         scratch.mkdir(parents=True, exist_ok=True)
         source = source_identity(root)
         dependencies = dependency_identity()
@@ -438,11 +448,7 @@ def run_lane(
                 "environment": recorded_environment,
                 "output_directory": str(directory),
                 "scratch": str(scratch),
-                "performance": (
-                    {"sha256": sha((root / "reports/performance-smoke.json").read_bytes())}
-                    if shard == "2"
-                    else None
-                ),
+                "performance": performance,
             },
         )
         environment["QUALITY_EVIDENCE_DIR"] = str(directory)

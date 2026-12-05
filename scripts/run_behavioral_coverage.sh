@@ -81,7 +81,7 @@ isolation_args=(--deselect "$isolated_case")
 if (( ${#isolated_selectors[@]} )); then
   # Keep bounded full-roster setup separate from concurrent coverage work.
   # The isolated mirror publishes the ordinary setup checkpoint for the native modules.
-  if TEST_TIMING_DIR="$TEST_TIMING_DIR/isolated-mirror" \
+  if BEHAVIORAL_ISOLATED_MIRROR=1 TEST_TIMING_DIR="$TEST_TIMING_DIR/isolated-mirror" \
     uv run --no-sync python -m pytest "${isolated_selectors[@]}" \
         "${source_index_args[@]}" \
       -n 1 \

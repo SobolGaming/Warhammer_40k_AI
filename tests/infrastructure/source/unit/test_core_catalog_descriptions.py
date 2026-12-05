@@ -15,6 +15,7 @@ from tools.generate_ability_support_matrix import (
     _ability_support_catalog_package,  # pyright: ignore[reportPrivateUsage]
 )
 
+from tests.code_quality.tool_input_history import projection_input
 from tests.core_description_helpers import (
     before_core_description_correction,
     before_mandiblasters_correction,
@@ -486,7 +487,7 @@ def test_source_registry_keeps_every_historical_registration_and_source_byte() -
     prior = json.loads(
         subprocess.check_output(["git", "show", base + ":" + registry_path], cwd=root)
     )
-    current = before_starfang_source_registry(json.loads((root / registry_path).read_bytes()))
+    current = before_starfang_source_registry(json.loads(projection_input(root, registry_path)))
     assert current["scopes"][1:] == prior["scopes"][1:]
     old_scope, new_scope = prior["scopes"][0], current["scopes"][0]
     for field, value in old_scope.items():
