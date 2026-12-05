@@ -258,6 +258,8 @@ def exercise_punish_the_craven_native_fall_back(
         seed = 454
         if shocked:
             seed = 93583 if expected_mortals is None else 996933
+        elif variant == "paid":
+            seed = 2452
     if seed is not None:
         state.private_rng_seed = fixture_private_rng_seed(f"craven-heavy:{seed}")
         config = replace(config, private_rng_seed=state.private_rng_seed)
