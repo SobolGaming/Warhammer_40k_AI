@@ -20,8 +20,16 @@ from tests.support.private_randomness import fixture_private_rng_seed
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section03_fixtures import geometry, paths, scenario
 from tests.support.section03_session import movement_session
-from tests.support.section04_fixtures import declare_shooting, finish_attacks, pending, weapon_rows
+from tests.support.section04_fixtures import (
+    combat_state,
+    declare_shooting,
+    finish_attacks,
+    pending,
+    shooting_request,
+    weapon_rows,
+)
 from tests.support.section05_sequence import fixed_sequence_dice, native_sequence, resolve
+from tests.support.section09_fixtures import attach_mission
 from tests.support.section09_fixtures import propose as propose_movement
 from tests.support.section11_fixtures import (
     begin,
@@ -45,6 +53,7 @@ from tests.support.section12_fixtures import (
 )
 from tests.support.section12_fixtures import session_for as fight_session_for
 from tests.support.sorcerer_native import native_request, native_selection
+from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
@@ -89,7 +98,7 @@ from warhammer40k_core.engine.movement_proposals import (
     MovementProposalPayload,
     MovementProposalRequest,
 )
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.phases.shooting_completion_candidates import (
     shooting_completion_candidates,
 )
@@ -98,7 +107,7 @@ from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
 )
-from warhammer40k_core.engine.replay import ReplayRunner
+from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
 from warhammer40k_core.engine.stratagems import (
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
@@ -542,7 +551,7 @@ def test_shooting_wound_loss_evidence_survives_restore(save: int, devastating: b
 
 
 def _court_spectacle_phase_session(
-    definitions: Section02Definitions, state: GameState
+    definitions: Section02Definitions, state: GameState, *, initial_cp: int = 1
 ) -> LocalGameSession:
     assert state.active_player_id is not None
     mission = MissionSetup.from_mission_pack(
@@ -558,7 +567,12 @@ def _court_spectacle_phase_session(
     state.ruleset_descriptor_hash = state.runtime_ruleset_descriptor().descriptor_hash
     assert state.battlefield_state is not None
     state.replace_battlefield_state(
-        replace(state.battlefield_state, terrain_features=mission.terrain_features)
+        replace(
+            state.battlefield_state,
+            battlefield_width_inches=mission.battlefield_width_inches,
+            battlefield_depth_inches=mission.battlefield_depth_inches,
+            terrain_features=mission.terrain_features,
+        )
     )
 
     state.army_definitions[:] = [
@@ -579,12 +593,17 @@ def _court_spectacle_phase_session(
         )
         for army in state.army_definitions
     ]
-    state.gain_command_points(
-        player_id="owner", amount=1, source_id="fixture", source_kind=CommandPointSourceKind.OTHER
-    )
+    if initial_cp:
+        state.gain_command_points(
+            player_id="owner",
+            amount=initial_cp,
+            source_id="fixture",
+            source_kind=CommandPointSourceKind.OTHER,
+        )
+    native_lifecycle = state.current_battle_phase is not BattlePhase.CHARGE
     fixture = (
         movement_session(definitions, state)
-        if state.current_battle_phase is BattlePhase.MOVEMENT
+        if native_lifecycle
         else session_for(definitions, state)
     )
     config = replace(fixture.lifecycle.config, mission_setup=mission)
@@ -600,7 +619,7 @@ def _court_spectacle_phase_session(
         key=lambda army: army.army_id,
     )
     state.starting_strength_records.sort(key=lambda record: record.unit_instance_id)
-    if state.current_battle_phase is BattlePhase.MOVEMENT:
+    if native_lifecycle:
         lifecycle = GameLifecycle()
         lifecycle.start(config)
         lifecycle.state = state
@@ -851,32 +870,99 @@ def test_intoxicated_by_triumph_at_enemy_fall_back_completion(accept: bool) -> N
     assert replay.reproduced_exactly, replay
 
 
-@pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
-def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: bool) -> None:
+def test_terrifying_crescendo_accepts_its_owner_after_normal_shooting() -> None:
     definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
-    state, fighter, engaged_at_start = engaged_case(definitions)
+    noise = definitions.unit("000004088", identity="noise")
+    target = definitions.unit("000004078", identity="target", army_id="enemy")
+    state = combat_state(definitions, noise, target=target)
+    attach_mission(state)
     state.army_definitions[:] = [
         replace(
             army,
             detachment_selection=replace(
                 army.detachment_selection,
                 faction_id="emperors-children",
-                detachment_ids=("court-of-the-phoenician",)
-                if army.player_id == "owner"
-                else ("spectacle-of-slaughter",),
+                detachment_ids=("court-of-the-phoenician",),
             ),
         )
         for army in state.army_definitions
     ]
+    lifecycle = GameLifecycle()
+    lifecycle.start(movement_session(definitions, state).lifecycle.config)
+    lifecycle.state = state
+    session = LocalGameSession(lifecycle)
+    session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    anchor(Scene(session, state, {}))
+    opening = begin(session)
+    if opening.decision_type == "start_mission_action":
+        opening = choose(session, "continue_to_shooting", result_id="crescendo-skip-action")
+    assert opening.decision_type == "select_shooting_unit"
+    request = shooting_request(session, noise.unit_instance_id)
+    rows = weapon_rows(request)
+    declare_shooting(session, request, rows, (target.unit_instance_id, *([None] * (len(rows) - 1))))
+    finish_attacks(session)
+
+    selection = pending(session)
+    assert selection.decision_type == "select_catalog_post_shoot_hit_target_effect"
+    assert selection.actor_id == state.active_player_id == "owner"
+    assert isinstance(selection.payload, dict)
+    assert selection.payload["ability_name"] == "Terrifying Crescendo"
+    assert selection.payload["available_target_unit_instance_ids"] == [target.unit_instance_id]
+    assert selection.payload["phase"] == "shooting"
+    (option,) = selection.options
+    with pytest.raises(GameLifecycleError, match="does not own the pending decision"):
+        session.submit_viewer_option(
+            viewer=ViewerContext.for_player("opponent"),
+            request_id=selection.request_id,
+            option_id=option.option_id,
+            result_id="crescendo-wrong-owner",
+        )
+    assert pending(session) == selection
+    viewer = ViewerContext.for_player("owner")
+    public_selection = session.view(viewer_player_id="owner")["pending_decision"]
+    assert public_selection is not None
+    (public_option,) = public_selection["options"]
+    status = session.submit_viewer_option(
+        viewer=viewer,
+        request_id=public_selection["request_id"],
+        option_id=public_option["option_id"],
+        result_id="crescendo-owner",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    with pytest.raises(GameLifecycleError, match=r"pending decision|stale or unissued"):
+        session.submit_viewer_option(
+            viewer=viewer,
+            request_id=public_selection["request_id"],
+            option_id=public_option["option_id"],
+            result_id="crescendo-outside-window",
+        )
+    (selected,) = events(session, "catalog_post_shoot_hit_target_effect_selected")
+    assert selected["target_unit_instance_id"] == target.unit_instance_id
+
+
+@pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
+def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: bool) -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, fighter, engaged_at_start = engaged_case(definitions)
     new_enemy = definitions.unit("000004078", identity="new-enemy", army_id="enemy")
     untouched_enemy = definitions.unit("000004078", identity="untouched", army_id="enemy")
-    shooter = definitions.unit("000004078", identity="retained-shooter")
+    shooter = definitions.unit("000004088", identity="retained-shooter")
     add_native(state, new_enemy, (Pose.at(28, 20),), enemy=True)
     add_native(state, untouched_enemy, (Pose.at(28, 25),), enemy=True)
-    add_native(state, shooter, (Pose.at(6, 13.1),))
+    add_native(
+        state, shooter, tuple(Pose.at(6, 13.1 + 2 * i) for i in range(len(shooter.own_models)))
+    )
+    session = _court_spectacle_phase_session(definitions, state, initial_cp=0)
+    assert state.battlefield_state is not None
+    (engaged_model,) = state.battlefield_state.unit_placement_by_id(
+        engaged_at_start.unit_instance_id
+    ).model_placements
+    set_pose(state, fighter, (Pose.at(10, 56),))
+    set_pose(state, engaged_at_start, (Pose.at(engaged_model.pose.position.x, 56),), enemy=True)
+    set_pose(state, shooter, tuple(Pose.at(x, y) for y in (59.0, 57.0) for x in (6, 4, 2)))
     record_turn_start_engagement_snapshot(state=state, player_id="owner")
-    set_pose(state, new_enemy, (Pose.at(14, 13.1),), enemy=True)
-    set_pose(state, untouched_enemy, (Pose.at(10, 7.0),), enemy=True)
+    set_pose(state, new_enemy, (Pose.at(14, 59.0),), enemy=True)
+    set_pose(state, untouched_enemy, (Pose.at(10, 53.0),), enemy=True)
     state.record_persisting_effect(
         PersistingEffect(
             effect_id="fixture:charge",
@@ -890,15 +976,7 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
         )
     )
     checkpoint(state, FightPhaseStepKind.FIGHT)
-    fixture = fight_session_for(definitions, state)
-    config = fixture.lifecycle.config
-    lifecycle = replace(
-        fixture.lifecycle,
-        _shooting_phase_handler=ShootingPhaseHandler(
-            ruleset_descriptor=config.ruleset_descriptor, army_catalog=config.army_catalog
-        ),
-    )
-    session = LocalGameSession(lifecycle)
+    session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
     _apply_battle_formation_hooks_from_bundle(session.lifecycle)
     anchor(Scene(session, state, {}))
     shooter_model = shooter.own_model_ids()[0]
@@ -924,18 +1002,52 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
     assert keep.decision_type == "select_destruction_reaction"
     shooting = choose(session, "fixture:shoot-on-death", result_id="performance-shoot-on-death")
     assert shooting.decision_type == "submit_shooting_declaration"
+    assert shooting.actor_id == "owner"
+    with pytest.raises(GameLifecycleError, match="does not own the pending decision"):
+        session.submit_viewer_parameterized_payload(
+            viewer=ViewerContext.for_player("opponent"),
+            request_id=shooting.request_id,
+            result_id="retained-shot-wrong-owner",
+            payload={},
+        )
+    assert pending(session) == shooting
+    retained_snapshot = (
+        (session.lifecycle.to_payload(), session.to_persistence_payload()) if accept else None
+    )
     declare_shooting(session, shooting, weapon_rows(shooting)[:1], (new_enemy.unit_instance_id,))
     finish_attacks(session)
+    if retained_snapshot is not None:
+        initial, saved = retained_snapshot
+        restored = LocalGameSession.from_persistence_payload(saved)
+        resumed = pending(restored)
+        assert resumed == shooting
+        declare_shooting(restored, resumed, weapon_rows(resumed)[:1], (new_enemy.unit_instance_id,))
+        finish_attacks(restored)
+        assert restored.to_persistence_payload() == session.to_persistence_payload()
+        replay = ReplayRunner.from_payload(
+            ReplayArtifact.capture(
+                artifact_id="noise-marines-retained-shot",
+                initial_lifecycle_payload=initial,
+                final_lifecycle=session.lifecycle,
+            ).to_payload()
+        ).run()
+        assert replay.reproduced_exactly, replay
     (shot,) = events(session, "out_of_phase_shooting_declaration_accepted")
     assert shot["parent_phase"] == "fight"
     assert shot["unit_instance_id"] == shooter.unit_instance_id
     for _ in range(12):
         request = begin(session)
+        assert request.decision_type != "select_catalog_post_shoot_hit_target_effect"
         if request.decision_type == "select_fight_activation":
             break
         finite_default(session)
     else:
         raise AssertionError("Fight selection did not resume after the retained shot.")
+    assert any(
+        completed["sequence_id"] == shot["attack_sequence_id"]
+        for completed in events(session, "attack_sequence_completed")
+    )
+    assert not events(session, "catalog_post_shoot_hit_target_effect_requested")
     request = select_fight(session, fighter.unit_instance_id)
     assert request.decision_type == "select_fight_activation_ability"
     decline, use = request.options

@@ -701,9 +701,17 @@ def post_shoot_hit_target_effect_groups(
     context: AttackSequenceCompletedContext,
 ) -> tuple[_SelectedTargetGroup, ...]:
     if (
-        context.source_phase is not BattlePhase.SHOOTING
+        context.state.current_battle_phase is not BattlePhase.SHOOTING
+        or context.source_phase is not BattlePhase.SHOOTING
         or context.attack_sequence.source_phase is not BattlePhase.SHOOTING
         or context.attack_sequence.attacker_player_id != context.state.active_player_id
+    ):
+        return ()
+    # This consumer admits only clauses triggered in the shooter's Shooting phase.
+    reaction = context.state.out_of_phase_shooting_state
+    if reaction is not None and any(
+        sequence is not None and sequence.sequence_id == context.attack_sequence.sequence_id
+        for sequence in (reaction.attack_sequence, reaction.pending_completed_attack_sequence)
     ):
         return ()
     player_id = _validate_identifier("player_id", context.attack_sequence.attacker_player_id)
