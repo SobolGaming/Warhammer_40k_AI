@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from math import isclose
 from pathlib import Path
 
 import pytest
@@ -2164,7 +2165,7 @@ def test_court_shooting_stratagem_reaches_native_attack_resolution(
     target_x = 10 + distance + attacker_model.base.radius + defender_model.base.radius
     target_pose = Pose.at(target_x, 3)
     (defender_model,) = geometry(target, (target_pose,), enemy=True)
-    assert attacker_model.range_to(defender_model) == pytest.approx(distance)
+    assert isclose(attacker_model.range_to(defender_model), distance, rel_tol=0.0, abs_tol=1e-9)
     state = combat_state(definitions, shooter, target=target, distance=target_x - 10)
     player = "opponent" if defend else "owner"
     session = _court_spectacle_phase_session(
