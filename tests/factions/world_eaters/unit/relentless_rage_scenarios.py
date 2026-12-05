@@ -200,9 +200,9 @@ def _assert_native_fight(
     assert fight_state is not None
     wrath_source = world_eaters_faction_pack_2026_09
     if check_wrath_exclusion:
-        army = fight_state.army_definition_for_player("player-a")
-        assert army is not None
-        assert wrath_source.VESSELS_OF_WRATH_ID in army.detachment_selection.detachment_ids
+        fight_army = fight_state.army_definition_for_player("player-a")
+        assert fight_army is not None
+        assert wrath_source.VESSELS_OF_WRATH_ID in fight_army.detachment_selection.detachment_ids
         invocatus = rules_unit_view_by_id(state=fight_state, unit_instance_id=formation)
         assert invocatus.is_attached_rules_unit
         assert set(invocatus.component_unit_instance_ids) == {

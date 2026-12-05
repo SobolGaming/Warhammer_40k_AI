@@ -453,7 +453,8 @@ def exercise_punish_the_craven_native_fall_back(
             )
         # Build A's native Command history before the Fight-start test.
         record_completed_command_occurrences_for_fixture(state, decisions=decisions, config=config)
-        assert state.current_battle_phase is BattlePhase.FIGHT
+        fight_phase = state.current_battle_phase
+        assert fight_phase is BattlePhase.FIGHT
         bundle = lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
         registry = FightPhaseStartHookRegistry(
             fight_start_battle_shock_bindings(bundle.ability_indexes_by_player_id)
@@ -523,7 +524,8 @@ def exercise_punish_the_craven_native_fall_back(
             tuple(request.to_payload() for request in decisions.queue.pending_requests),
             events(session, "battle_shock_test_resolved"),
         )
-        assert state.current_battle_phase is BattlePhase.COMMAND
+        command_phase = state.current_battle_phase
+        assert command_phase is BattlePhase.COMMAND
         (command_outcome,) = rule_trigger_history(decisions).ready()
         assert command_outcome.kind is RuleTriggerKind.BATTLE_SHOCK_OUTCOME, command_outcome
         trigger_status = drain_rule_triggers()
@@ -679,7 +681,7 @@ def exercise_punish_the_craven_native_fall_back(
     if attached_enemy:
         assert movement.movement_phase_action == "fall_back"
         assert state.battlefield_state is not None
-        placements = tuple(
+        retreat_placements = tuple(
             model
             for component_id in sorted(enemy_component_ids)
             for model in state.battlefield_state.unit_placement_by_id(component_id).model_placements
@@ -690,7 +692,7 @@ def exercise_punish_the_craven_native_fall_back(
                     model.model_instance_id,
                     (model.pose, Pose.at(model.pose.position.x, model.pose.position.y - 5.0)),
                 )
-                for model in placements
+                for model in retreat_placements
             )
         )
         outcome = session.submit_parameterized_payload(
