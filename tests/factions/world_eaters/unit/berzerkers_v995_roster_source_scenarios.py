@@ -182,13 +182,15 @@ def exercise_punish_the_craven_native_fall_back(
     state.active_player_id = "player-b"
     state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.MOVEMENT)
     assert state.mission_setup is not None
-    state.mission_setup = replace(
+    mission = replace(
         state.mission_setup,
         battlefield_layout_id=None,
         terrain_features=(),
         terrain_areas=(),
         objective_terrain_areas=(),
     )
+    config = replace(config, mission_setup=mission)
+    state.mission_setup = mission
     assert state.battlefield_state is not None
     state.replace_battlefield_state(replace(state.battlefield_state, terrain_features=()))
     if variant == "no_detachment":
