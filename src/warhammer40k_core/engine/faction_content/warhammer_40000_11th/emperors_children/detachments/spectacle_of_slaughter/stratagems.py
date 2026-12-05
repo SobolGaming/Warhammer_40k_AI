@@ -5,7 +5,7 @@ from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.stratagems import (
-    ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+    CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     StratagemAvailabilityKind,
@@ -79,7 +79,9 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     category=StratagemCategory.STRATEGIC_PLOY,
                     trigger_kind=TimingTriggerKind.AFTER_ENEMY_UNIT_ENDS_MOVE,
                     phase=BattlePhase.MOVEMENT,
-                    target_policy_id=ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+                    target_policy_id=CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+                    requires_opponent_turn=True,
+                    requires_unengaged=True,
                     when_descriptor="opponent_movement_phase_enemy_ends_fall_back",
                     effect_descriptor="triggered_normal_move_d3_plus_3",
                 ),
@@ -100,6 +102,8 @@ def _stratagem_record(
     when_descriptor: str,
     effect_descriptor: str,
     target_context_list_key: str | None = None,
+    requires_opponent_turn: bool = False,
+    requires_unengaged: bool = False,
 ) -> StratagemCatalogRecord:
     profile_id = f"{PROFILE_PREFIX}:{stratagem_id}"
     rule_ir_payload = spectacle_ir.stratagem_activation_rule_ir_payload_by_profile_id(profile_id)
@@ -132,6 +136,12 @@ def _stratagem_record(
             effect_payload=validate_json_value(
                 {
                     "rule_ir": rule_ir_payload,
+                    **({"requires_opponent_turn": True} if requires_opponent_turn else {}),
+                    **(
+                        {"target_forbidden_if_within_engagement_range": True}
+                        if requires_unengaged
+                        else {}
+                    ),
                     **(
                         {}
                         if target_context_list_key is None

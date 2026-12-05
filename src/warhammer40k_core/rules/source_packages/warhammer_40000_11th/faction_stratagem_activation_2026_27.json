@@ -12840,7 +12840,7 @@
       "detachment_id": "court-of-the-phoenician",
       "stratagem_id": "000010655003",
       "name": "PRIDEFUL SUPERIORITY",
-      "command_point_cost": 1,
+      "command_point_cost": 2,
       "category": "battle_tactic",
       "when_descriptor": "Fight phase.",
       "target_descriptor": "One Emperor's Children unit from your army that has not been selected to fight this phase.",
@@ -13567,7 +13567,7 @@
       ],
       "excluded_keywords": [],
       "excluded_faction_keywords": [],
-      "rule_ir_hash": "ba4d34ab283b5b3b4b418e597ce4a0d500b742594383b4f9d4466889ffd7bcb2"
+      "rule_ir_hash": "daddf8622e146a06ce99a48ece69caa1d2b8dd377414c5698212b6fd1e8090b3"
     },
     {
       "profile_id": "phase17s:stratagem:genestealer-cults:biosanctic-broodsurge:000009076002",
@@ -52622,11 +52622,15 @@
                 },
                 {
                   "key": "movement_kind",
-                  "value": "surge"
+                  "value": "triggered"
                 },
                 {
                   "key": "movement_mode",
                   "value": "normal"
+                },
+                {
+                  "key": "source_event_id_context_key",
+                  "value": "fall_back_completion_event_id"
                 },
                 {
                   "key": "trigger_context",
@@ -52641,7 +52645,7 @@
         }
       ],
       "diagnostics": [],
-      "ir_hash": "ba4d34ab283b5b3b4b418e597ce4a0d500b742594383b4f9d4466889ffd7bcb2"
+      "ir_hash": "daddf8622e146a06ce99a48ece69caa1d2b8dd377414c5698212b6fd1e8090b3"
     },
     "phase17s:stratagem:genestealer-cults:biosanctic-broodsurge:000009076002": {
       "rule_id": "phase17s:stratagem:genestealer-cults:biosanctic-broodsurge:000009076002",

@@ -13,12 +13,15 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
     _apply_battle_formation_hooks_from_bundle,
     _runtime_content_bundle,
 )
+from tests.support.faction_batch01 import Scene, anchor, events
 from tests.support.private_randomness import fixture_private_rng_seed
 from tests.support.section02_fixtures import Section02Definitions
-from tests.support.section03_fixtures import scenario
+from tests.support.section03_fixtures import paths, scenario
+from tests.support.section03_session import movement_session
 from tests.support.section04_fixtures import pending
 from tests.support.section05_sequence import fixed_sequence_dice, native_sequence, resolve
-from tests.support.section11_fixtures import choose, select, session_for, state_case, targets
+from tests.support.section09_fixtures import propose as propose_movement
+from tests.support.section11_fixtures import begin, choose, select, session_for, state_case, targets
 from tests.support.section12_fixtures import (
     add_native,
     checkpoint,
@@ -42,6 +45,7 @@ from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
+from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.court_of_the_phoenician import (  # noqa: E501
     stratagems as court_stratagems,
@@ -51,11 +55,15 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 )
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_resolution import melee_target_unit_ids
-from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import BattleSize
 from warhammer40k_core.engine.mission_setup import MissionSetup
-from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.movement_proposals import (
+    MovementProposalPayload,
+    MovementProposalRequest,
+)
+from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
 from warhammer40k_core.engine.phases.shooting_completion_candidates import (
     shooting_completion_candidates,
 )
@@ -64,6 +72,7 @@ from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
 )
+from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
 from warhammer40k_core.engine.stratagems import (
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
@@ -73,11 +82,17 @@ from warhammer40k_core.engine.stratagems import (
     StratagemCatalogIndex,
     StratagemCatalogRecord,
 )
+from warhammer40k_core.engine.stratagems_model import ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY
 from warhammer40k_core.engine.stratagems_requests import stratagem_window_context_from_request
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.triggered_movement import (
+    DECLINE_TRIGGERED_MOVEMENT_OPTION_ID,
+    SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE,
+)
 from warhammer40k_core.engine.turn_start_engagement import (
     record_turn_start_engagement_snapshot,
 )
+from warhammer40k_core.engine.unit_factory import UnitInstance
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
@@ -506,16 +521,16 @@ def test_shooting_wound_loss_evidence_survives_restore(save: int) -> None:
             assert participant.label == "CATALYTIC STIMULUS"
 
 
-@pytest.mark.parametrize("use_stratagem", [True, False], ids=("use", "decline"))
-def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool) -> None:
-    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
-    state, charger, enemy = state_case(definitions, datasheet="000004089")
+def _court_spectacle_phase_session(
+    definitions: Section02Definitions, state: GameState
+) -> LocalGameSession:
+    assert state.active_player_id is not None
     mission = MissionSetup.from_mission_pack(
         mission_pack=warhammer_event_companion_2026_07_mission_pack(),
         mission_pool_entry_id="mission-purge-the-foe-vs-disruption-layout-2",
         terrain_layout_id="purge-the-foe-vs-disruption-layout-2",
-        attacker_player_id="owner",
-        defender_player_id="opponent",
+        attacker_player_id=state.active_player_id,
+        defender_player_id=next(p for p in state.player_ids if p != state.active_player_id),
         attacker_force_disposition_id="purge-the-foe",
         defender_force_disposition_id="disruption",
     )
@@ -537,7 +552,7 @@ def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool)
                 faction_id="emperors-children",
                 detachment_ids=(
                     ("court-of-the-phoenician", "spectacle-of-slaughter")
-                    if army.player_id == "owner"
+                    if army.player_id == state.active_player_id
                     else ("spectacle-of-slaughter",)
                 ),
             ),
@@ -547,7 +562,11 @@ def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool)
     state.gain_command_points(
         player_id="owner", amount=1, source_id="fixture", source_kind=CommandPointSourceKind.OTHER
     )
-    fixture = session_for(definitions, state)
+    fixture = (
+        movement_session(definitions, state)
+        if state.current_battle_phase is BattlePhase.MOVEMENT
+        else session_for(definitions, state)
+    )
     config = replace(fixture.lifecycle.config, mission_setup=mission)
     state.army_definitions[:] = sorted(
         (
@@ -561,7 +580,19 @@ def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool)
         key=lambda army: army.army_id,
     )
     state.starting_strength_records.sort(key=lambda record: record.unit_instance_id)
-    session = LocalGameSession(replace(fixture.lifecycle, _config=config))
+    if state.current_battle_phase is BattlePhase.MOVEMENT:
+        lifecycle = GameLifecycle()
+        lifecycle.start(config)
+        lifecycle.state = state
+        return LocalGameSession(lifecycle)
+    return LocalGameSession(replace(fixture.lifecycle, _config=config))
+
+
+@pytest.mark.parametrize("use_stratagem", [True, False], ids=("use", "decline"))
+def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool) -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, charger, enemy = state_case(definitions, datasheet="000004089")
+    session = _court_spectacle_phase_session(definitions, state)
     request = select(session, charger)
     if request.decision_type == "use_stratagem":
         assert stratagem_window_context_from_request(request).trigger_kind is not (
@@ -602,6 +633,153 @@ def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool)
             0 if use_stratagem else 1
         )
     assert session.lifecycle.to_payload() == restored.lifecycle.to_payload()
+
+
+def _move_in_opponent_movement(
+    session: LocalGameSession, unit: UnitInstance, action: str, ends: tuple[Pose, ...]
+) -> None:
+    assert pending(session).decision_type == "select_movement_unit"
+    assert (
+        choose(
+            session, unit.unit_instance_id, result_id=f"select:{unit.unit_instance_id}"
+        ).decision_type
+        == "select_movement_action"
+    )
+    proposal = choose(session, action, result_id=f"action:{unit.unit_instance_id}")
+    assert proposal.decision_type == "submit_movement_proposal"
+    result = propose_movement(
+        session, proposal, unit, ends, result_id=f"path:{unit.unit_instance_id}"
+    )
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
+def test_intoxicated_by_triumph_at_enemy_fall_back_completion(accept: bool) -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, blades, retreating = state_case(
+        definitions, datasheet="000004089", gap=0.25, origin=8, seed="intoxicated-by-triumph"
+    )
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.MOVEMENT)
+    state.active_player_id = "opponent"
+    still_engaged = definitions.unit("000004089", identity="still-engaged")
+    elsewhere = definitions.unit("000004089", identity="elsewhere")
+    normal_mover = definitions.unit("000004078", identity="normal", army_id="enemy")
+    blocker = definitions.unit("000004078", identity="blocker", army_id="enemy")
+    add_native(state, still_engaged, tuple(Pose.at(12, 10 + 3 * i) for i in range(3)))
+    add_native(state, elsewhere, tuple(Pose.at(8, 27 + 3 * i) for i in range(3)))
+    add_native(state, normal_mover, (Pose.at(6, 19),), enemy=True)
+    add_native(state, blocker, (Pose.at(14.25, 10),), enemy=True)
+    session = _court_spectacle_phase_session(definitions, state)
+    anchor(Scene(session, state, {}))
+    opening = begin(session)
+    assert opening.decision_type == "select_movement_unit"
+    _move_in_opponent_movement(session, normal_mover, "normal_move", (Pose.at(6, 19.5),))
+    assert pending(session).decision_type == "select_movement_unit"
+    assert state.command_point_total("owner") == 1
+
+    assert state.battlefield_state is not None
+    position = (
+        state.battlefield_state.unit_placement_by_id(retreating.unit_instance_id)
+        .model_placements[0]
+        .pose.position
+    )
+    _move_in_opponent_movement(
+        session, retreating, "fall_back:ordered_retreat", (Pose.at(position.x, 5.75),)
+    )
+    offer = pending(session)
+    assert offer.decision_type == "use_stratagem"
+    assert offer.actor_id == "owner"
+    window = stratagem_window_context_from_request(offer)
+    assert window.trigger_kind is TimingTriggerKind.AFTER_ENEMY_UNIT_ENDS_MOVE
+    assert isinstance(window.trigger_payload, dict)
+    assert window.trigger_payload[ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY] == sorted(
+        [blades.unit_instance_id, still_engaged.unit_instance_id]
+    )
+    completion_id = window.trigger_payload["fall_back_completion_event_id"]
+    assert isinstance(completion_id, str)
+    assert any(
+        e.event_id == completion_id for e in session.lifecycle.decision_controller.event_log.records
+    )
+    decline, use = offer.options
+    assert decline.option_id == "decline_stratagem_window"
+    assert use.label.startswith("INTOXICATED BY TRIUMPH")
+    assert isinstance(use.payload, dict)
+    assert isinstance(binding := use.payload["target_binding"], dict)
+    blades_id = blades.unit_instance_id
+    assert binding["target_unit_instance_id"] == blades_id
+    for illegal in (still_engaged, elsewhere, retreating):
+        with pytest.raises(DecisionError, match="finite action space"):
+            session.submit_option(
+                request_id=offer.request_id,
+                option_id=use.option_id.replace(blades_id, illegal.unit_instance_id),
+                result_id="intoxicated-invalid-target",
+            )
+    assert pending(session) == offer
+
+    checkpoint_payload = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(checkpoint_payload)
+    assert restored.to_persistence_payload() == checkpoint_payload
+    for run in (session, restored):
+        request = choose(
+            run, use.option_id if accept else decline.option_id, result_id="intoxicated-choice"
+        )
+        live = run.lifecycle.state
+        assert live is not None
+        assert live.command_point_total("owner") == int(not accept)
+        assert live.active_player_id == "opponent"
+        if accept:
+            assert request.decision_type == SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE
+            assert request.actor_id == "owner"
+            assert isinstance(request.payload, dict)
+            assert isinstance(descriptor := request.payload["descriptor"], dict)
+            assert descriptor["movement_kind"] == "triggered"
+            assert descriptor["movement_mode"] == "normal"
+            assert descriptor["max_distance_inches"] in (4, 5, 6)
+            assert descriptor["optional"] is True
+            assert isinstance(trigger := descriptor["trigger_timing"], dict)
+            assert trigger["source_event_id"] == completion_id
+            assert DECLINE_TRIGGERED_MOVEMENT_OPTION_ID in {
+                option.option_id for option in request.options
+            }
+            request = choose(run, f"triggered:{blades_id}", result_id="intoxicated-mover")
+            assert request.decision_type == "submit_movement_proposal"
+            proposal = MovementProposalRequest.from_decision_request_payload(request.payload)
+            assert proposal.movement_phase_action is not None
+            assert live.battlefield_state is not None
+            before = live.battlefield_state.unit_placement_by_id(blades_id)
+            witness = paths(
+                blades,
+                tuple(model.pose for model in before.model_placements),
+                tuple(Pose.at(7.5, 10 + 3 * i) for i in range(3)),
+            )
+            result = run.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id="intoxicated-move",
+                payload=validate_json_value(
+                    MovementProposalPayload(
+                        proposal_request_id=proposal.request_id,
+                        proposal_kind=proposal.proposal_kind,
+                        unit_instance_id=blades_id,
+                        movement_phase_action=proposal.movement_phase_action,
+                        witness=witness,
+                    ).to_payload()
+                ),
+            )
+            assert result.status_kind is not LifecycleStatusKind.INVALID, result
+            assert live.battlefield_state is not None
+            moved = live.battlefield_state.unit_placement_by_id(blades_id)
+            assert [model.pose.position.x for model in moved.model_placements] == [7.5] * 3
+        else:
+            assert request.decision_type == "select_movement_unit"
+            assert not events(run, "generic_stratagem_triggered_normal_move_requested")
+        assert live.current_battle_phase is BattlePhase.MOVEMENT
+        assert pending(run).actor_id == "opponent"
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="intoxicated-by-triumph")
+    ).run()
+    assert replay.reproduced_exactly, replay
 
 
 @pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))

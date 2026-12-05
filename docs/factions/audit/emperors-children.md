@@ -51,9 +51,11 @@ Superiority. Catalytic Stimulus requires wounds actually lost to the enemy
 shooting sequence. Spectacle offers Single-minded Strike after Charge target
 selection and limits it to the charging Flawless Blades unit.
 
-Intoxicated by Triumph still needs native Fall Back completion evidence and
-a Normal move of up to D3+3 inches. Both detachments and the October roster
-remain open for full native match qualification.
+Intoxicated by Triumph uses the enemy's completed Fall Back and its
+starting Engagement Range evidence. For 1 CP, a previously engaged Flawless
+Blades unit that is now outside Engagement Range can make a Normal move of
+up to D3+3 inches. Both detachments and the October roster remain open for
+full native match qualification.
 [September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
 
 ## Detachment inventories

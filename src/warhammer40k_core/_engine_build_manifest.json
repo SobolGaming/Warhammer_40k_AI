@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:912e0a7b6f8ebdeb21bd827665744dab2ad144d2f5972435de03422216f516df",
-  "fingerprint": "912e0a7b6f8ebdeb21bd827665744dab2ad144d2f5972435de03422216f516df",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b4c3cdf89d98ec0e36a8fdc8e222c5cbad4f75c72a0eb0f62fa226453c1d8c65",
+  "fingerprint": "b4c3cdf89d98ec0e36a8fdc8e222c5cbad4f75c72a0eb0f62fa226453c1d8c65",
   "resource_count": 3355,
   "resources": [
     {
@@ -6830,9 +6830,9 @@
       "sha256": "abc1a3b2499872c070e9d321b3ae7175e7f869e1632797e443b8eab86e74be35"
     },
     {
-      "byte_length": 6241,
+      "byte_length": 6730,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/spectacle_of_slaughter/stratagems.py",
-      "sha256": "5d6dc563f829c191c8c905fe8a743e2e948f9e623d9824290a23415e5c333468"
+      "sha256": "ad4a0bc11da416b167c56b52e57148e1e32ef04cb5c9effa421521787aad4718"
     },
     {
       "byte_length": 757,
@@ -11480,9 +11480,9 @@
       "sha256": "3a98805387c938f4e3820d9317b41efe78b56cb313b90dd3b979c7e01d2209d7"
     },
     {
-      "byte_length": 2067,
+      "byte_length": 4817,
       "path": "warhammer40k_core/engine/move_completed_stratagem_candidates.py",
-      "sha256": "4c109030362f52ee9a9f02d3bf9130e95e4915a011c751c1f08a0f1802143b08"
+      "sha256": "1cf50b11f156d81fc962ae2248410b6d04cb40e4d9261bb2796dfa553d6724cd"
     },
     {
       "byte_length": 6878,
@@ -11860,9 +11860,9 @@
       "sha256": "70ca0ca2c6d00d63691232ccf122c933bb2908a9580fcd89f9d6fb504a909db0"
     },
     {
-      "byte_length": 12601,
+      "byte_length": 12822,
       "path": "warhammer40k_core/engine/phases/movement_completion_candidates.py",
-      "sha256": "b2921a119887d102de09800ec3515045e06d8fbebc85313351aeb6693e9cdf59"
+      "sha256": "40ff9c6d3268aef7bfa06f8775fc04b94f295cf7eb33807d53cc1f3a5c2fe0b4"
     },
     {
       "byte_length": 16345,
@@ -15895,24 +15895,24 @@
       "sha256": "2eb732592f9013b339cb658346809dbaf87dbd978f1356ba12c6bc01079f07a8"
     },
     {
-      "byte_length": 19457,
+      "byte_length": 19553,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_spectacle_of_slaughter_ir_support_2026_27.py",
-      "sha256": "93f114626aabdbfcc0ba22362422f20a822e9d4a65deb38f596cad1dd84e5d3c"
+      "sha256": "a6bbab28b90d695c43be32eb37a9f381c02957acda5e6fd81abcd12abd2082fd"
     },
     {
-      "byte_length": 3400368,
+      "byte_length": 3400524,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json",
-      "sha256": "336e02fa9554d73f82d88d3522eedff5bc62c27d1cdcbd2ef9b1dfc3e9fc3c3e"
+      "sha256": "dcff919a492e5159a5a6281ccac052b558bbf0ce6c6f8f9819fffbaebf2868f5"
     },
     {
       "byte_length": 8295,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py",
-      "sha256": "d08f2418c48818a928ba141fed3651583f17b2f3755937f7264e15e77c24b763"
+      "sha256": "a775046189f2dc3818d4701ed719c7eee876cc0aec7f874c57ba827689f9684d"
     },
     {
       "byte_length": 1127136,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py",
-      "sha256": "84b629e5eb9d08f7db3a69f36b10b1b51f4e9ff549222d0a44773fb18ea89265"
+      "sha256": "50827897ee0f8f10418a99a3f10c67c0313145432978367ddc9676f096b5ae31"
     },
     {
       "byte_length": 23195,
