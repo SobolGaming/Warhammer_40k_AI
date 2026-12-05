@@ -26,7 +26,7 @@ from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.catalog_movement_end_reactive_normal_move_support import (
     clause_is_movement_end_reactive_normal_move,
 )
-from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.rules.rule_ir import (
@@ -138,9 +138,10 @@ def _bind_enhancement_ability_bearers(
         return record
     from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
 
-    bearers = sorted(
-        assigned_enhancement_bearer_model_ids(army, enhancement_id=record.definition.ability_id)
+    bearer_ids = assigned_enhancement_bearer_model_ids(
+        army, enhancement_id=record.definition.ability_id
     )
+    bearers: list[JsonValue] = [*sorted(bearer_ids)]
     return replace(
         record,
         definition=replace(

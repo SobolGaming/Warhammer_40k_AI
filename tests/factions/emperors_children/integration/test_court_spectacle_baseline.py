@@ -1998,8 +1998,9 @@ def test_court_phase_stratagems_return_after_an_ordinary_activation(
     else:
         owner = "player-a"
         lifecycle = _court_battle_lifecycle()
-        state = lifecycle.state
-        assert state is not None
+        battle_state = lifecycle.state
+        assert battle_state is not None
+        state = battle_state
         first_id = f"army-alpha:{first}" if active == "player-a" else f"army-beta:{first}"
         target_id = f"army-alpha:{target}"
         _court_place_models_for_rule_range(state, "army-alpha:fulgrim-1", 10.0)
