@@ -1,6 +1,7 @@
 """Shared native berzerkers v995 roster source detachment scenarios."""
 
 from dataclasses import replace
+from functools import partial
 from typing import Literal, cast
 
 import pytest
@@ -150,6 +151,9 @@ def exercise_punish_the_craven_native_fall_back(
         ModelPlacementRecord,
     )
     from warhammer40k_core.engine.catalog_fight_start_battle_shock import (
+        TARGETS_EVENT,
+    )
+    from warhammer40k_core.engine.catalog_fight_start_battle_shock import (
         bindings as fight_start_battle_shock_bindings,
     )
     from warhammer40k_core.engine.damage_allocation import (
@@ -173,12 +177,16 @@ def exercise_punish_the_craven_native_fall_back(
         MovementProposalPayload,
         MovementProposalRequest,
     )
+    from warhammer40k_core.engine.phase import LifecycleStatus
+    from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
     from warhammer40k_core.engine.phases.movement import (
         DesperateEscapeRoll,
         DesperateEscapeRollPayload,
         FellBackUnitState,
     )
     from warhammer40k_core.engine.phases.movement_handler import MovementPhaseHandler
+    from warhammer40k_core.engine.rule_trigger_runtime import advance_rule_triggers
+    from warhammer40k_core.engine.rule_trigger_state import RuleTriggerKind, rule_trigger_history
     from warhammer40k_core.engine.stratagems import (
         DECLINE_STRATAGEM_WINDOW_OPTION_ID,
         STRATAGEM_DECISION_TYPE,
@@ -447,19 +455,54 @@ def exercise_punish_the_craven_native_fall_back(
         registry = FightPhaseStartHookRegistry(
             fight_start_battle_shock_bindings(bundle.ability_indexes_by_player_id)
         )
-        # Resolve the native automatic timing window before the replay's first decision.
-        assert (
-            request_fight_phase_start_rule_if_available(
-                registry=registry,
-                state=state,
-                decisions=decisions,
-                ruleset_descriptor=config.ruleset_descriptor,
-                army_catalog=config.army_catalog,
-                runtime_modifier_registry=bundle.runtime_modifier_registry,
-                battle_shock_hooks=bundle.battle_shock_hook_registry,
-            )
-            is None
+        fight_start = partial(
+            request_fight_phase_start_rule_if_available,
+            registry=registry,
+            state=state,
+            decisions=decisions,
+            ruleset_descriptor=config.ruleset_descriptor,
+            army_catalog=config.army_catalog,
+            runtime_modifier_registry=bundle.runtime_modifier_registry,
+            battle_shock_hooks=bundle.battle_shock_hook_registry,
         )
+        fight_status = fight_start()
+        expected = LifecycleStatus.advanced(
+            stage=GameLifecycleStage.BATTLE,
+            payload={
+                "phase_body_status": "deferred_rules_ready",
+                "conflict_id": phase_start_context(state).conflict_id,
+            },
+        )
+        assert fight_status == expected, (
+            fight_status,
+            tuple(request.to_payload() for request in decisions.queue.pending_requests),
+            events(session, TARGETS_EVENT),
+        )
+        (outcome_trigger,) = rule_trigger_history(decisions).ready()
+        assert outcome_trigger.kind is RuleTriggerKind.BATTLE_SHOCK_OUTCOME, outcome_trigger
+        shooting_handler = lifecycle._shooting_phase_handler  # pyright: ignore[reportPrivateUsage]
+        # The native lifecycle drains the child outcome before re-entering Fight start.
+        trigger_status = advance_rule_triggers(
+            state=state,
+            decisions=decisions,
+            runtime_bundle_provider=lambda: bundle,
+            shooting_handler_provider=lambda: shooting_handler,
+        )
+        assert trigger_status is None, (
+            trigger_status,
+            tuple(request.to_payload() for request in decisions.queue.pending_requests),
+        )
+        assert outcome_trigger.trigger_id in rule_trigger_history(decisions).completed
+        fight_status = fight_start()
+        assert fight_status is None, (
+            fight_status,
+            tuple(request.to_payload() for request in decisions.queue.pending_requests),
+        )
+        assert not decisions.queue.pending_requests
+        target_batches = events(session, TARGETS_EVENT)
+        assert [(batch["source_player_id"], batch["targets"]) for batch in target_batches] == [
+            ("player-a", [enemy_id])
+        ], target_batches
         assert state.battle_shocked_unit_ids == [enemy_id], events(
             session, "battle_shock_test_resolved"
         )
