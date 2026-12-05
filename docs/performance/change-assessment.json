@@ -12,31 +12,31 @@
       }
     },
     "docs/performance/current/world-eaters-wave1-cover-movement.json": {
-      "after_sha256": "2aa7d0a8aff192c703232b2ec4a8ac31266dd26ac91ae2aaba82ad91e6ec11af",
+      "after_sha256": "babc349c1ea9f25f6232ec0d6ade354e3aa4558b21157d0ce5c8d1ca9c3a3b9d",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "2aa7d0a8aff192c703232b2ec4a8ac31266dd26ac91ae2aaba82ad91e6ec11af",
+          "after": "babc349c1ea9f25f6232ec0d6ade354e3aa4558b21157d0ce5c8d1ca9c3a3b9d",
           "before": null
         }
       }
     },
     "docs/performance/current/world-eaters-wave1-cover-setup.json": {
-      "after_sha256": "3cbdde274034a82b51f85d0c7bd145aff661e764312734b4c107f80380924bde",
+      "after_sha256": "ff5997b813f0ccf5edd6863a15406cd86aa75ffe3a86eba8a8e21c5d4fe3bfc5",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "3cbdde274034a82b51f85d0c7bd145aff661e764312734b4c107f80380924bde",
+          "after": "ff5997b813f0ccf5edd6863a15406cd86aa75ffe3a86eba8a8e21c5d4fe3bfc5",
           "before": null
         }
       }
     },
     "docs/performance/current/world-eaters-wave1-cover-visibility.json": {
-      "after_sha256": "5ec4a13b7427432cef2bd550575009658f731b90a229f07061d1ff442dd05167",
+      "after_sha256": "90a8fce768b049cdd6f69997497c85a119a5f3f11b1ff5db74f09ef50f1483df",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5ec4a13b7427432cef2bd550575009658f731b90a229f07061d1ff442dd05167",
+          "after": "90a8fce768b049cdd6f69997497c85a119a5f3f11b1ff5db74f09ef50f1483df",
           "before": null
         }
       }
@@ -206,7 +206,7 @@
       }
     },
     "tests/rules/section13/test_visibility.py": {
-      "after_sha256": "e82c693e38c0feec2aed2c24821557cbd13b475a56a89f40814440718b4d4939",
+      "after_sha256": "219eabd890f3de2998a45547b44217f84c479d2a957128fb277fab2641a39610",
       "before_sha256": "ed6becd8d400c00e417a03d4d6d45ded5a3ff758699e224babb295f06083d139",
       "owners": {
         "@module": {
@@ -222,7 +222,7 @@
           "before": null
         },
         "test_round_two_circular_model_terrain_cause": {
-          "after": "a0b39eb1046f6484855a274693de6a36cd8ba2cedd9e9a0c1e074e0e0f12d49d",
+          "after": "70827d4cbfdb11405c39d7e2495147817439068e702ec5079f93f6cb7494196d",
           "before": null
         }
       }
