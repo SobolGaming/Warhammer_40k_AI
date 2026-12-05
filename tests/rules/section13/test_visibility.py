@@ -406,7 +406,7 @@ def test_round_two_circular_model_terrain_cause(monkeypatch: pytest.MonkeyPatch)
     # Shift the original terrain laterally beyond every corridor. The heights
     # and spanning-wall predicate still admit the circular-target search.
     offset = Fraction(100)
-    shifted = []
+    shifted: list[VisibilityPrism] = []
     for blocker in selected:
         assert isinstance(blocker.footprint, tuple)
         left, front, right, back = blocker.bounds
