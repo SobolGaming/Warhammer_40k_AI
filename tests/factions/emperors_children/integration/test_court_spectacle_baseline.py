@@ -11,12 +11,19 @@ from tests.factions.emperors_children.court_spectacle_v995 import (
     october_catalog,
     punishment_option_id,
 )
+from tests.generic_modifier_helpers import generic_effect
+from tests.order93_modifier_helpers import reach_modifier_request
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_court import (
     _court_battle_lifecycle,
+    _court_blade_profile,
+    _court_shoota_profile,
     _court_stratagem_decision_result,
 )
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
     _apply_battle_formation_hooks_from_bundle,
+    _grant_cp,
+    _prepare_battle_phase,
+    _replace_unit_poses,
     _runtime_content_bundle,
 )
 from tests.support.faction_batch01 import Scene, anchor, events
@@ -69,6 +76,10 @@ from warhammer40k_core.engine.attack_sequence_completion_hooks import (
     attack_sequence_completed_event_id,
     wound_loss_target_unit_ids_for_sequence,
 )
+from warhammer40k_core.engine.catalog_modifier_ignore import (
+    ModifierIgnoreKind,
+    modifier_ignore_permissions_for_subject,
+)
 from warhammer40k_core.engine.charge_path_contexts import charge_model_path_contexts
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.damage_allocation import (
@@ -103,6 +114,7 @@ from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import BattleSize
 from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.modifier_permission_context import ModifierPermissionAttackContext
 from warhammer40k_core.engine.movement_proposals import (
     MovementProposalPayload,
     MovementProposalRequest,
@@ -127,6 +139,9 @@ from warhammer40k_core.engine.primary_mission_choices import (
 )
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
+from warhammer40k_core.engine.source_backed_rerolls import (
+    source_backed_reroll_permission_context_for_unit,
+)
 from warhammer40k_core.engine.stratagems import (
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
@@ -138,8 +153,12 @@ from warhammer40k_core.engine.stratagems import (
 from warhammer40k_core.engine.stratagems_model import (
     ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY,
     WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY,
+    StratagemEligibilityContext,
 )
-from warhammer40k_core.engine.stratagems_requests import stratagem_window_context_from_request
+from warhammer40k_core.engine.stratagems_requests import (
+    request_phase_stratagem_opportunity,
+    stratagem_window_context_from_request,
+)
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.triggered_movement import (
     DECLINE_TRIGGERED_MOVEMENT_OPTION_ID,
@@ -1584,3 +1603,323 @@ def test_prideful_superiority_returns_after_passing_opening_fight_window() -> No
     (record,) = state.stratagem_use_records
     assert record.command_point_cost == 1
     assert state.command_point_total("owner") == 1
+
+
+@pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
+def test_euphoric_inspiration_grants_charge_rerolls_only_inside_its_aura(accept: bool) -> None:
+    lifecycle = _court_battle_lifecycle()
+    state = lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    source = "army-alpha:daemon-prince-1"
+    nearby = "army-alpha:lord-exultant-1"
+    distant = "army-alpha:soulstain-1"
+
+    def place(unit_id: str, x: float) -> None:
+        assert state.battlefield_state is not None
+        size = len(state.battlefield_state.unit_placement_by_id(unit_id).model_placements)
+        _replace_unit_poses(
+            state,
+            unit_instance_id=unit_id,
+            poses=tuple(
+                Pose.at(x + 1.5 * (model % 2), 10 + 1.5 * (model // 2)) for model in range(size)
+            ),
+        )
+
+    place(source, 10.0)
+    place(nearby, 14.0)
+    place(distant, 25.0)
+    place("army-beta:enemy-character-1", 19.0)
+    _prepare_battle_phase(state, phase=BattlePhase.CHARGE, active_player_id="player-a")
+    _grant_cp(state, player_id="player-a", amount=1)
+    bundle = _runtime_content_bundle(lifecycle)
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id="player-a",
+        trigger_kind=TimingTriggerKind.DURING_PHASE,
+    )
+    records = tuple(
+        record
+        for record in bundle.stratagem_indexes_by_player_id["player-a"].records_for(
+            TimingTriggerKind.DURING_PHASE
+        )
+        if record.definition.stratagem_id == court_stratagems.EUPHORIC_INSPIRATION_ID
+    )
+    request_phase_stratagem_opportunity(
+        state=state,
+        decisions=lifecycle.decision_controller,
+        cost_modifiers=bundle.stratagem_cost_modifier_registry,
+        context=context,
+        records=records,
+        status="preselection",
+    )
+    session = LocalGameSession(lifecycle)
+    request = session.advance_until_decision_or_terminal().decision_request
+    assert request is not None
+    aura_options = [option for option in request.options if "EUPHORIC INSPIRATION" in option.label]
+    assert any(source in option.option_id for option in aura_options)
+    assert all(nearby not in option.option_id for option in aura_options)
+    use_option = next(option.option_id for option in aura_options if source in option.option_id)
+    invalid = use_option.replace(source, nearby)
+    assert invalid != use_option
+    with pytest.raises(DecisionError):
+        session.submit_option(
+            request_id=request.request_id, result_id="aura-invalid", option_id=invalid
+        )
+
+    def has_permission(game: GameState, unit_id: str) -> bool:
+        return (
+            source_backed_reroll_permission_context_for_unit(
+                state=game,
+                player_id="player-a",
+                unit_instance_id=unit_id,
+                roll_type="charge_roll",
+                timing_window="after_charge_roll",
+            )
+            is not None
+        )
+
+    assert not has_permission(state, nearby)
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    choice = use_option if accept else "decline_stratagem_window"
+    for game in (session, restored):
+        status = game.submit_option(
+            request_id=request.request_id, result_id="aura-choice", option_id=choice
+        )
+        assert status.status_kind not in {
+            LifecycleStatusKind.INVALID,
+            LifecycleStatusKind.UNSUPPORTED,
+        }
+        restored_state = game.lifecycle.state
+        assert restored_state is not None
+        assert restored_state.command_point_total("player-a") == int(not accept)
+        assert bool(restored_state.stratagem_use_records) is accept
+        if accept:
+            assert restored_state.current_battle_phase is BattlePhase.CHARGE
+        assert has_permission(restored_state, nearby) is accept
+        assert not has_permission(restored_state, distant)
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="euphoric-inspiration")
+    ).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary.phase_end(
+            battle_round=state.battle_round, phase=BattlePhase.CHARGE, player_id="player-a"
+        )
+    )
+    assert not has_permission(state, nearby)
+
+
+def _court_place_models_for_rule_range(state: GameState, unit_id: str, x: float) -> None:
+    assert state.battlefield_state is not None
+    size = len(state.battlefield_state.unit_placement_by_id(unit_id).model_placements)
+    _replace_unit_poses(
+        state,
+        unit_instance_id=unit_id,
+        poses=tuple(
+            Pose.at(x + 1.5 * (index % 2), 10 + 1.5 * (index // 2)) for index in range(size)
+        ),
+    )
+
+
+@pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
+def test_soulstain_selects_one_enemy_at_the_bearer_and_modifies_its_test(accept: bool) -> None:
+    lifecycle = _court_battle_lifecycle()
+    state = lifecycle.state
+    assert state is not None
+    source = "army-alpha:soulstain-1"
+    target = "army-beta:enemy-character-1"
+    _court_place_models_for_rule_range(state, source, 10.0)
+    _court_place_models_for_rule_range(state, target, 7.0)
+    _prepare_battle_phase(state, phase=BattlePhase.FIGHT, active_player_id="player-a")
+    state.fight_phase_state = None
+
+    session = LocalGameSession(lifecycle)
+    request = session.advance_until_decision_or_terminal().decision_request
+    assert request is not None
+    assert request.decision_type == "select_faction_rule_fight_phase_start_option"
+    assert request.actor_id == "player-a"
+    assert isinstance(request.payload, dict)
+    assert request.payload["source_model_instance_id"] == f"{source}:core-boyz-like:001"
+    assert request.payload["available_target_unit_instance_ids"] == [target]
+    (use,) = [
+        option for option in request.options if option.option_id.endswith(f":target:{target}")
+    ]
+    (decline,) = [option for option in request.options if option.option_id.endswith(":decline")]
+    with pytest.raises(DecisionError):
+        session.submit_option(
+            request_id=request.request_id,
+            result_id="soulstain-invalid",
+            option_id=use.option_id.replace(target, "army-alpha:lord-exultant-1"),
+        )
+
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    for run in (session, restored):
+        outcome = run.submit_option(
+            request_id=request.request_id,
+            result_id="soulstain-choice",
+            option_id=use.option_id if accept else decline.option_id,
+        )
+        assert outcome.status_kind not in {
+            LifecycleStatusKind.INVALID,
+            LifecycleStatusKind.UNSUPPORTED,
+        }
+        resolved = [
+            event
+            for event in run.lifecycle.decision_controller.event_log.records
+            if event.event_type == "catalog_selected_target_battle_shock_resolved"
+        ]
+        if accept:
+            (event,) = resolved
+            assert isinstance(event.payload, dict)
+            assert event.payload["target_unit_instance_id"] == target
+            result = event.payload["battle_shock_result"]
+            assert isinstance(result, dict)
+            modified_roll = result["modified_roll"]
+            assert isinstance(modified_roll, dict)
+            raw_roll = modified_roll["unmodified"]
+            assert isinstance(raw_roll, dict)
+            raw_total = raw_roll["value"]
+            assert isinstance(raw_total, int)
+            assert result["total"] == raw_total - 1
+        else:
+            assert resolved == []
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="soulstain")).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+
+
+@pytest.mark.parametrize(
+    ("bearing_unit", "melee", "expected"),
+    [
+        pytest.param(True, True, True, id="bearer-melee"),
+        pytest.param(True, False, False, id="bearer-ranged"),
+        pytest.param(False, True, False, id="unrelated-melee"),
+    ],
+)
+def test_tears_of_the_phoenix_applies_only_three_melee_modifier_permissions(
+    bearing_unit: bool, melee: bool, expected: bool
+) -> None:
+    lifecycle = _court_battle_lifecycle()
+    state = lifecycle.state
+    assert state is not None
+    unit_id = "army-alpha:tears-1" if bearing_unit else "army-alpha:lord-exultant-1"
+    model_id = f"{unit_id}:core-boyz-like:001"
+    profile = _court_blade_profile() if melee else _court_shoota_profile()
+    context = ModifierPermissionAttackContext(
+        attacking_unit_instance_id=unit_id,
+        attacker_model_instance_id=model_id,
+        target_unit_instance_id="army-beta:enemy-character-1",
+        subject_role="attacker",
+        source_phase=BattlePhase.FIGHT if melee else BattlePhase.SHOOTING,
+        weapon_profile=profile,
+        attack_strength=None,
+        target_toughness=None,
+    )
+    selected = {
+        ModifierIgnoreKind.WEAPON_SKILL_CHARACTERISTIC,
+        ModifierIgnoreKind.HIT_ROLL,
+        ModifierIgnoreKind.WOUND_ROLL,
+    }
+    save = lifecycle.to_payload()
+    restored = GameLifecycle.from_payload(save)
+    assert restored.to_payload() == save
+    for run in (lifecycle, restored):
+        run_state = run.state
+        assert run_state is not None
+        index = _runtime_content_bundle(run).ability_indexes_by_player_id["player-a"]
+        actual = {
+            kind
+            for kind in ModifierIgnoreKind
+            if modifier_ignore_permissions_for_subject(
+                state=run_state,
+                ability_index=index,
+                unit_instance_id=unit_id,
+                kind=kind,
+                model_instance_id=model_id,
+                weapon_profile_id=profile.profile_id,
+                attack_context=context,
+            )
+        }
+        assert actual == (selected if expected else set())
+
+
+@pytest.mark.parametrize("ignore", [True, False], ids=("ignore", "keep"))
+def test_tears_of_the_phoenix_native_fight_modifier_choice_replays(ignore: bool) -> None:
+    lifecycle = _court_battle_lifecycle(with_melee=True)
+    state = lifecycle.state
+    assert state is not None
+    unit_id = "army-alpha:tears-1"
+    _court_place_models_for_rule_range(state, unit_id, 10.0)
+    target = "army-beta:enemy-character-1"
+    _court_place_models_for_rule_range(state, target, 7.0)
+    _prepare_battle_phase(state, phase=BattlePhase.FIGHT, active_player_id="player-a")
+    state.record_persisting_effect(
+        PersistingEffect(
+            effect_id="fixture:tears-fights-first",
+            source_rule_id="core-rules:charge-move",
+            owner_player_id="player-a",
+            target_unit_instance_ids=(unit_id,),
+            started_battle_round=state.battle_round,
+            started_phase=BattlePhase.CHARGE,
+            expiration=EffectExpiration.end_turn(
+                battle_round=state.battle_round, player_id="player-a"
+            ),
+            effect_payload={"effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND},
+        )
+    )
+    effect = generic_effect(
+        effect_id="fixture:tears-skill-penalty",
+        owner_player_id="player-a",
+        target_unit_instance_ids=(unit_id,),
+        target_kind="this_unit",
+        effect_kind="modify_characteristic",
+        parameters={"characteristic": "weapon_skill", "delta": 1},
+    )
+    payload = effect.effect_payload
+    assert isinstance(payload, dict)
+    context = payload["context"]
+    assert isinstance(context, dict)
+    state.record_persisting_effect(
+        replace(
+            effect,
+            started_phase=BattlePhase.FIGHT,
+            effect_payload={**payload, "context": {**context, "phase": BattlePhase.FIGHT.value}},
+            expiration=EffectExpiration.end_phase(
+                battle_round=state.battle_round, phase=BattlePhase.FIGHT, player_id="player-a"
+            ),
+        )
+    )
+
+    checkpoint(state, FightPhaseStepKind.FIGHT, engaged_ids=(unit_id, target))
+    session = LocalGameSession(lifecycle)
+    select_fight(session, unit_id)
+    request = reach_modifier_request(session)
+    assert request.actor_id == "player-a"
+    assert isinstance(request.payload, dict)
+    subject = request.payload["subject"]
+    assert isinstance(subject, dict)
+    assert subject["kind"] == "weapon_skill_characteristic"
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    option_id = "ignore-remaining" if ignore else "keep-remaining"
+    (option,) = [item for item in request.options if item.option_id == option_id]
+    assert isinstance(option.payload, dict)
+    assert bool(option.payload["ignored_modifier_ids"]) is ignore
+    for run in (session, restored):
+        outcome = run.submit_option(
+            request_id=request.request_id, result_id="tears-modifier-choice", option_id=option_id
+        )
+        assert outcome.status_kind not in {
+            LifecycleStatusKind.INVALID,
+            LifecycleStatusKind.UNSUPPORTED,
+        }
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="tears-fight")).run()
+    assert replay.reproduced_exactly, replay.diagnostics

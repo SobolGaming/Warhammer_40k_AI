@@ -817,6 +817,13 @@ def _fight_start_groups_for_record(
                         phase=BattlePhase.FIGHT,
                         hook_id=CATALOG_IR_SELECTED_TARGET_EFFECT_CONSUMER_ID,
                         submission_kind=_FIGHT_START_SUBMISSION_KIND,
+                        optional=(
+                            selection_clause.trigger is not None
+                            and parameter_payload(selection_clause.trigger.parameters).get(
+                                "optional"
+                            )
+                            is True
+                        ),
                     )
                 )
     return tuple(groups)

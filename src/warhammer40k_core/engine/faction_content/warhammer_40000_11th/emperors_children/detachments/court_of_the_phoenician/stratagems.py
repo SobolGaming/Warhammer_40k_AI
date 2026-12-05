@@ -133,7 +133,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     stratagem_id=EUPHORIC_INSPIRATION_ID,
                     name="EUPHORIC INSPIRATION",
                     category=StratagemCategory.STRATEGIC_PLOY,
-                    trigger_kind=TimingTriggerKind.START_PHASE,
+                    trigger_kind=TimingTriggerKind.DURING_PHASE,
                     phase=BattlePhase.CHARGE,
                     target_descriptor="one_friendly_emperors_children_daemon_unit",
                     when_descriptor="your_charge_phase",

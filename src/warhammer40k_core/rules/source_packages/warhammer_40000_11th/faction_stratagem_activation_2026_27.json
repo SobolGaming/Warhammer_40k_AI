@@ -12930,7 +12930,7 @@
       "target_descriptor": "One Emperor's Children Daemon unit from your army.",
       "effect_descriptor": "Until the end of the phase, you can re-roll Charge rolls for friendly Emperor's Children units within 6\" of your unit.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "charge"
       ],
@@ -12943,7 +12943,7 @@
       "required_faction_keywords": [],
       "excluded_keywords": [],
       "excluded_faction_keywords": [],
-      "rule_ir_hash": "1e73d690877e2d2886a6b04379fabd1980fbe44aa12d371d7a43d17c101370ce"
+      "rule_ir_hash": "12a5e8e5fae1f8e9e52c8f3ce7863121ab7b58a6ac15168bb33470f061dea150"
     },
     {
       "profile_id": "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655007",
@@ -51385,11 +51385,11 @@
                 },
                 {
                   "key": "roll_type",
-                  "value": "charge"
+                  "value": "charge_roll"
                 },
                 {
-                  "key": "source_required_keyword",
-                  "value": "DAEMON"
+                  "key": "timing_window",
+                  "value": "after_charge_roll"
                 }
               ]
             }
@@ -51413,7 +51413,7 @@
         }
       ],
       "diagnostics": [],
-      "ir_hash": "1e73d690877e2d2886a6b04379fabd1980fbe44aa12d371d7a43d17c101370ce"
+      "ir_hash": "12a5e8e5fae1f8e9e52c8f3ce7863121ab7b58a6ac15168bb33470f061dea150"
     },
     "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655007": {
       "rule_id": "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655007",
