@@ -82,6 +82,7 @@ from warhammer40k_core.engine.source_backed_rerolls import (
 )
 from warhammer40k_core.engine.stratagems import (
     DESTROYED_ENEMY_UNIT_CONTEXT_KEY,
+    DESTROYED_TARGET_BY_JUST_SHOT_UNIT_TARGET_POLICY_ID,
     DESTROYED_TARGET_UNIT_CONTEXT_KEY,
     ENGAGED_ENEMY_UNIT_CONTEXT_KEY,
     ENGAGED_ENEMY_UNIT_EFFECT_SELECTION_KIND,
@@ -828,6 +829,7 @@ def _vengeful_sorrow_record() -> StratagemCatalogRecord:
         target_spec=StratagemTargetSpec(
             target_kind=StratagemTargetKind.FRIENDLY_UNIT,
             enumerable=True,
+            target_policy_id=DESTROYED_TARGET_BY_JUST_SHOT_UNIT_TARGET_POLICY_ID,
             required_keywords=(AELDARI, INFANTRY),
         ),
         effect_payload={

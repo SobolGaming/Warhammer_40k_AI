@@ -61,6 +61,10 @@ from warhammer40k_core.engine.shooting_unit_selected_hooks import ShootingUnitSe
 from warhammer40k_core.engine.stealth import rules_unit_stealth_sources
 from warhammer40k_core.engine.sticky_objective_control import PhaseEndObjectiveControlContext
 from warhammer40k_core.engine.stratagems import (
+    DESTROYED_ENEMY_UNIT_CONTEXT_KEY,
+    DESTROYED_TARGET_UNIT_CONTEXT_KEY,
+    HIT_TARGET_UNIT_CONTEXT_KEY,
+    JUST_SHOT_UNIT_CONTEXT_KEY,
     SELECTED_TARGET_UNIT_CONTEXT_KEY,
     StratagemEligibilityContext,
     stratagem_use_options,
@@ -422,6 +426,118 @@ def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -
         rules_unit_stealth_sources(state=state, target_unit_instance_id=unit.unit_instance_id)
         is None
     )
+
+
+@pytest.mark.parametrize(
+    ("trigger_kind", "casualty"),
+    [
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "attached"),
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, "standalone"),
+        (TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT, None),
+        (TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET, "attached"),
+    ],
+)
+def test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model(
+    trigger_kind: TimingTriggerKind, casualty: str | None
+) -> None:
+    state = _checkpoint(phase=BattlePhase.SHOOTING)
+    defender = state.army_definition_for_player("player-b")
+    assert defender is not None
+    target = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
+    assert target.is_attached_rules_unit
+    standalone = defender.unit_by_id("anvanth-b:rangers-1")
+    unit_ids = {"attached": target.unit_instance_id, "standalone": standalone.unit_instance_id}
+    casualty_id = unit_ids[casualty] if casualty is not None else None
+    assert state.battlefield_state is not None
+    state.replace_battlefield_state(
+        state.battlefield_state.with_added_unit_placement(
+            unit_placement(
+                defender.army_id,
+                defender.player_id,
+                standalone,
+                tuple(Pose.at(28 + i % 3 * 1.5, 32 + i // 3 * 1.5) for i in range(5)),
+            )
+        )
+    )
+    state.gain_command_points(
+        player_id=defender.player_id,
+        amount=1,
+        source_id="vengeful-sorrow:test:cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    options = stratagem_use_options(
+        state=state,
+        catalog_records=tuple(
+            row
+            for row in corsair_manifest.runtime_contribution().stratagem_records
+            if row.definition.stratagem_id.endswith(":vengeful-sorrow")
+        ),
+        context=StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=defender.player_id,
+            trigger_kind=trigger_kind,
+            timing_window_id="vengeful-sorrow:test:shooting",
+            trigger_payload={
+                JUST_SHOT_UNIT_CONTEXT_KEY: "anvanth-a:shroud-runners-1",
+                HIT_TARGET_UNIT_CONTEXT_KEY: list(unit_ids.values()),
+                DESTROYED_TARGET_UNIT_CONTEXT_KEY: [casualty_id] if casualty_id else [],
+                "shooting_player_id": "player-a",
+            },
+        ),
+    )
+    offered_units: set[str] = set()
+    for option in options:
+        assert isinstance(option.payload, dict)
+        binding = option.payload["target_binding"]
+        assert isinstance(binding, dict)
+        unit_id = binding["target_unit_instance_id"]
+        assert isinstance(unit_id, str)
+        offered_units.add(unit_id)
+    if trigger_kind is TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT and casualty_id is not None:
+        assert offered_units == {casualty_id}
+    else:
+        assert not offered_units
+
+
+@pytest.mark.parametrize("destroyed_unit", [True, False])
+def test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_unit(
+    destroyed_unit: bool,
+) -> None:
+    state = _checkpoint(phase=BattlePhase.SHOOTING)
+    state.active_player_id = "player-b"
+    source = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
+    assert source.is_attached_rules_unit
+    enemy_id = "anvanth-a:shroud-runners-1"
+    state.gain_command_points(
+        player_id=source.owner_player_id,
+        amount=1,
+        source_id="into-the-breach:test:cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=source.owner_player_id,
+        trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
+        timing_window_id="into-the-breach:test:shooting",
+        trigger_payload={
+            JUST_SHOT_UNIT_CONTEXT_KEY: source.unit_instance_id,
+            HIT_TARGET_UNIT_CONTEXT_KEY: [enemy_id],
+            DESTROYED_TARGET_UNIT_CONTEXT_KEY: [enemy_id],
+            DESTROYED_ENEMY_UNIT_CONTEXT_KEY: [enemy_id] if destroyed_unit else [],
+        },
+    )
+    (record,) = (
+        row
+        for row in corsair_manifest.runtime_contribution().stratagem_records
+        if row.definition.stratagem_id.endswith(":into-the-breach")
+    )
+    options = stratagem_use_options(state=state, catalog_records=(record,), context=context)
+    expected = (
+        (f"use-stratagem:{record.definition.stratagem_id}:target:{source.unit_instance_id}",)
+        if destroyed_unit
+        else ()
+    )
+    assert tuple(option.option_id for option in options) == expected
 
 
 def _pathstone_component_config(*, player_without_pathstone: str | None = None) -> GameConfig:
