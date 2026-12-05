@@ -130,16 +130,29 @@ def exercise_punish_the_craven_native_fall_back(
     from tests.support.private_randomness import fixture_private_rng_seed
     from tests.support.section09_fixtures import events, propose
 
+    from warhammer40k_core.core.datasheet import (
+        CatalogAbilitySourceKind,
+        CatalogAbilitySupport,
+        CatalogJsonObject,
+        DatasheetAbilityDescriptor,
+    )
     from warhammer40k_core.engine.battlefield_state import (
         BattlefieldPlacementKind,
         BattlefieldTransitionBatch,
         ModelPlacementRecord,
+    )
+    from warhammer40k_core.engine.catalog_fight_start_battle_shock import (
+        bindings as fight_start_battle_shock_bindings,
     )
     from warhammer40k_core.engine.damage_allocation import (
         MortalWoundApplication,
         MortalWoundApplicationPayload,
     )
     from warhammer40k_core.engine.event_log import validate_json_value
+    from warhammer40k_core.engine.fight_phase_start_hooks import (
+        FightPhaseStartHookRegistry,
+        request_fight_phase_start_rule_if_available,
+    )
     from warhammer40k_core.engine.forced_desperate_escape_history_authority import (
         validate_paid_escape_proposal_history,
     )
@@ -162,6 +175,10 @@ def exercise_punish_the_craven_native_fall_back(
         STRATAGEM_DECISION_TYPE,
     )
     from warhammer40k_core.geometry.pathing import PathWitness
+    from warhammer40k_core.rules.fight_start_battle_shock_parser import (
+        compile_fight_start_engaged_enemy_battle_shock,
+    )
+    from warhammer40k_core.rules.rule_ir import RuleIR
 
     attached_enemy = enemy_name == "exalted-eightbound-1"
     kickoff = (
@@ -169,9 +186,54 @@ def exercise_punish_the_craven_native_fall_back(
         if variant == "cavalcade"
         else development_session.fork()
     )
+    config = kickoff.lifecycle.config
+    if shocked:
+        catalog = config.army_catalog
+        assert catalog is not None
+        # This catalog grant exists only to establish the shocked premise. An automatic
+        # Fight-start test keeps the complete rules unit available for Desperate Escape.
+        source_id = "fixture:punish-the-craven:prior-battle-shock"
+        text = (
+            "At the start of the Fight phase, each enemy unit within Engagement Range "
+            "of one or more units from your army with this ability must take a Battle-shock test."
+        )
+        clauses = compile_fight_start_engaged_enemy_battle_shock(
+            source_id=source_id, normalized_text=text
+        )
+        assert clauses is not None
+        rule = RuleIR(
+            rule_id=f"{source_id}:rule-ir",
+            source_id=source_id,
+            normalized_text=text,
+            parser_version="fixture:punish-the-craven",
+            clauses=clauses,
+        )
+        ability = DatasheetAbilityDescriptor(
+            ability_id="test-craven-prior-battle-shock",
+            name="Prior Battle-shock fixture",
+            source_id=source_id,
+            support=CatalogAbilitySupport.GENERIC_RULE_IR,
+            source_kind=CatalogAbilitySourceKind.DATASHEET,
+            effect_description=text,
+            rule_ir_payload=cast(CatalogJsonObject, rule.to_payload()),
+        )
+        invocatus = catalog.datasheet_by_id("000002623")
+        fixture_sheet = replace(invocatus, abilities=(*invocatus.abilities, ability))
+        catalog = replace(
+            catalog,
+            datasheets=tuple(
+                fixture_sheet if sheet.datasheet_id == invocatus.datasheet_id else sheet
+                for sheet in catalog.datasheets
+            ),
+        )
+        config = replace(config, army_catalog=catalog)
+        kickoff = LocalGameSession()
+        kickoff.start(config)
+        assert kickoff.advance_until_decision_or_terminal().status_kind is (
+            LifecycleStatusKind.WAITING_FOR_DECISION
+        )
     state = kickoff.lifecycle.state
     assert state is not None
-    config = kickoff.lifecycle.config
     seed: int | None = {"chaos-rhino": 5, "angron": 3}.get(enemy_name)
     if enemy_name == "goremongers" and shocked:
         seed = 18
@@ -325,9 +387,6 @@ def exercise_punish_the_craven_native_fall_back(
                 (x - 1.6 * (i // 2), y + 1.6 * (i % 2)) for i, _ in enumerate(unit.own_models)
             ),
         )
-    if shocked:
-        state.battle_shocked_unit_ids.append(enemy_id)
-
     # Supply the physical history normally recorded when deployment is accepted.
     # Starting cargo stays embarked, so only models on the board are recorded.
     board = state.battlefield_state
@@ -359,6 +418,32 @@ def exercise_punish_the_craven_native_fall_back(
             "transition_batch": transition.to_payload(),
         },
     )
+    if shocked:
+        movement_index = state.battle_phase_index
+        state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+        state.active_player_id = "player-a"
+        bundle = lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+        registry = FightPhaseStartHookRegistry(
+            fight_start_battle_shock_bindings(bundle.ability_indexes_by_player_id)
+        )
+        # Resolve the native automatic timing window before the replay's first decision.
+        assert (
+            request_fight_phase_start_rule_if_available(
+                registry=registry,
+                state=state,
+                decisions=lifecycle.decision_controller,
+                ruleset_descriptor=config.ruleset_descriptor,
+                army_catalog=config.army_catalog,
+                runtime_modifier_registry=bundle.runtime_modifier_registry,
+                battle_shock_hooks=bundle.battle_shock_hook_registry,
+            )
+            is None
+        )
+        assert enemy_id in state.battle_shocked_unit_ids
+        assert any(row.unit_instance_id == enemy_id for row in state.battle_shocked_unit_states)
+        state.battle_phase_index = movement_index
+        state.active_player_id = "player-b"
+    prior_battle_shock_requests = tuple(events(session, "battle_shock_test_requested"))
     lifecycle._movement_phase_handler.begin_phase(  # pyright: ignore[reportPrivateUsage]
         state=state, decisions=lifecycle.decision_controller
     )
@@ -549,7 +634,8 @@ def exercise_punish_the_craven_native_fall_back(
         assert isinstance(request_payload, dict)
         assert request_payload["unit_instance_id"] == enemy_id
     else:
-        assert not events(session, "battle_shock_test_requested")
+        assert prior_battle_shock_requests
+        assert tuple(events(session, "battle_shock_test_requested")) == prior_battle_shock_requests
     raw_values = tuple(roll.roll_state.original_result.values[0] for roll in rolls)
     if not (attached_enemy and expected_mortals == 0):
         assert 3 in raw_values, raw_values
