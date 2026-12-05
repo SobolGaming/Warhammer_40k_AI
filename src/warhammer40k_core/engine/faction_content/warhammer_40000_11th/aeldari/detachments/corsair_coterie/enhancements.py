@@ -200,6 +200,7 @@ def webway_pathstone_deep_strike_effect(
             enhancement_id=WEBWAY_PATHSTONE_ENHANCEMENT_ID,
             target_unit_instance_id=context.target_unit.unit_instance_id,
             keyword=DEEP_STRIKE,
+            for_current_rules_unit=True,
             replay_payload={
                 "effect_kind": f"{WEBWAY_PATHSTONE_EFFECT_KIND}_deep_strike",
                 "target_unit_instance_id": context.target_unit.unit_instance_id,

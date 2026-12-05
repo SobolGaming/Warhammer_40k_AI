@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from typing import TYPE_CHECKING, Self, TypedDict, cast
+from typing import TYPE_CHECKING, NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.ability_sources import merge_datasheet_ability_source
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
@@ -64,6 +64,7 @@ class EnhancementUnitKeywordGrantPayload(TypedDict):
     target_unit_instance_id: str
     keyword: str
     replay_payload: JsonValue
+    for_current_rules_unit: NotRequired[bool]
 
 
 class EnhancementDatasheetAbilityGrantPayload(TypedDict):
@@ -227,6 +228,7 @@ class EnhancementUnitKeywordGrant:
     target_unit_instance_id: str
     keyword: str
     replay_payload: JsonValue = None
+    for_current_rules_unit: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "effect_id", _validate_identifier("effect_id", self.effect_id))
@@ -242,10 +244,14 @@ class EnhancementUnitKeywordGrant:
             _validate_identifier("target_unit_instance_id", self.target_unit_instance_id),
         )
         object.__setattr__(self, "keyword", _validate_identifier("keyword", self.keyword))
+        if type(self.for_current_rules_unit) is not bool:
+            raise GameLifecycleError("Enhancement keyword scope must be a bool.")
+        if self.for_current_rules_unit and self.keyword != "DEEP STRIKE":
+            raise GameLifecycleError("Current rules unit scope requires a supported core keyword.")
         object.__setattr__(self, "replay_payload", validate_json_value(self.replay_payload))
 
     def to_payload(self) -> EnhancementUnitKeywordGrantPayload:
-        return {
+        payload: EnhancementUnitKeywordGrantPayload = {
             "effect_id": self.effect_id,
             "source_id": self.source_id,
             "enhancement_id": self.enhancement_id,
@@ -253,6 +259,9 @@ class EnhancementUnitKeywordGrant:
             "keyword": self.keyword,
             "replay_payload": self.replay_payload,
         }
+        if self.for_current_rules_unit:
+            payload["for_current_rules_unit"] = True
+        return payload
 
 
 @dataclass(frozen=True, slots=True)
@@ -639,6 +648,7 @@ def _apply_unit_keyword_grant(
             keywords=(effect.keyword,),
             source_id=effect.source_id,
             source_instance_id=effect.effect_id,
+            for_current_rules_unit=effect.for_current_rules_unit,
         )
         if updated_unit == unit:
             updated_units.append(unit)

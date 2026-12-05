@@ -36,7 +36,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detac
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.path_of_the_outcast import (  # noqa: E501
     rule as outcast_rule,
 )
-from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.game_state import GameConfig, GameState
 from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -47,6 +47,8 @@ from warhammer40k_core.engine.phase import (
 )
 from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_inches_for_effects
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
+from warhammer40k_core.engine.reserve_declarations import SELECT_RESERVE_DECLARATION_DECISION_TYPE
+from warhammer40k_core.engine.reserves import ReserveKind
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
     RuleExecutionStatus,
@@ -67,6 +69,7 @@ from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import (
     SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE,
 )
+from warhammer40k_core.engine.unit_abilities import unit_has_deep_strike
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -421,9 +424,7 @@ def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -
     )
 
 
-@pytest.fixture(scope="module")
-def pathstone_window() -> JsonValue:
-    """Reach the ordinary opponent-turn window with the two native Corsair formations."""
+def _pathstone_component_config(*, player_without_pathstone: str | None = None) -> GameConfig:
     base = anvanth_mirror_config()
     _, roster = pinned_anvanth(court_of_slaughter_anvanth_2026_08.catalog_package().army_catalog)
     selection_ids = {"autarch-wayleaper", "corsair-voidreavers-1", "kharseth"}
@@ -446,16 +447,107 @@ def pathstone_window() -> JsonValue:
             if row.enhancement_id == "webway-pathstone"
         ),
     )
-    config = replace(
+    roster_by_player = dict.fromkeys(base.player_ids, roster)
+    if player_without_pathstone is not None:
+        (pathstone,) = roster.enhancement_assignments
+        (enhancement,) = (
+            row
+            for row in base.army_catalog.enhancements
+            if row.enhancement_id == "webway-pathstone"
+        )
+        assert enhancement.points is not None
+        roster_by_player[player_without_pathstone] = replace(
+            roster,
+            units=tuple(
+                replace(row, declared_points=row.declared_points - enhancement.points)
+                if row.selection.unit_selection_id == pathstone.target_unit_selection_id
+                else row
+                for row in units
+            ),
+            declared_total_points=roster.declared_total_points - enhancement.points,
+            detachment_selection=replace(roster.detachment_selection, enhancement_ids=()),
+            enhancement_assignments=(),
+        )
+    return replace(
         base,
         game_id="anvanth-pathstone-component",
         army_muster_requests=tuple(
             october_muster_request(
-                base.army_catalog, roster, army_id=f"anvanth-{player[-1]}", player_id=player
+                base.army_catalog,
+                roster_by_player[player],
+                army_id=f"anvanth-{player[-1]}",
+                player_id=player,
             )
             for player in base.player_ids
         ),
     )
+
+
+def test_webway_pathstone_applies_at_native_attached_reserve_declaration() -> None:
+    session = LocalGameSession()
+    session.start(_pathstone_component_config(player_without_pathstone="player-b"))
+    examined = set[str]()
+    for number in range(7):
+        status = session.advance_until_decision_or_terminal()
+        request = status.decision_request
+        assert request is not None, status.to_payload()
+        if (
+            request.decision_type != SELECT_RESERVE_DECLARATION_DECISION_TYPE
+            or request.actor_id in examined
+        ):
+            _submit_pathstone_opening_decision(session, request, f"pathstone-setup:{number}")
+            continue
+        player = request.actor_id
+        assert player is not None
+        state = session.lifecycle.state
+        assert state is not None
+        army = state.army_definition_for_player(player)
+        assert army is not None
+        leader_id = f"anvanth-{player[-1]}:kharseth"
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=leader_id)
+        assert unit.is_attached_rules_unit
+        assert not unit_has_deep_strike(army.unit_by_id(leader_id))
+
+        option_id = f"declare_deep_strike:{unit.unit_instance_id}"
+        option_ids = {option.option_id for option in request.options}
+        if player == "player-a":
+            assert option_id in option_ids
+            result = session.submit_option(
+                request_id=request.request_id,
+                option_id=option_id,
+                result_id="pathstone-setup:declare",
+            )
+            assert result.status_kind not in {
+                LifecycleStatusKind.INVALID,
+                LifecycleStatusKind.UNSUPPORTED,
+            }
+            reserve = state.reserve_state_for_unit(unit.unit_instance_id)
+            assert reserve is not None
+            assert reserve.reserve_kind is ReserveKind.DEEP_STRIKE
+            restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+            assert restored.lifecycle.state is not None
+            assert restored.lifecycle.state.reserve_state_for_unit(unit.unit_instance_id) == reserve
+        else:
+            assert option_id not in option_ids
+            with pytest.raises(DecisionError, match="finite action space"):
+                session.submit_option(
+                    request_id=request.request_id,
+                    option_id=option_id,
+                    result_id="pathstone-setup:ineligible",
+                )
+            assert state.reserve_state_for_unit(unit.unit_instance_id) is None
+            _submit_pathstone_opening_decision(session, request, f"pathstone-setup:{number}")
+
+        examined.add(player)
+        if examined == {"player-a", "player-b"}:
+            return
+    raise AssertionError("The native reserve choices were not reached for both players.")
+
+
+@pytest.fixture(scope="module")
+def pathstone_window() -> JsonValue:
+    """Reach the ordinary opponent-turn window with the two native Corsair formations."""
+    config = _pathstone_component_config()
     session = LocalGameSession()
     status = session.start(config)
     for number in range(24):

@@ -217,8 +217,8 @@ def _voidstone_payload() -> RuleIRPayload:
 
 def _webway_pathstone_payload() -> RuleIRPayload:
     normalized_text = (
-        "ANHRATHE bearer gains the Webway Pathstone marker, gains Deep Strike, and can "
-        "enter Strategic Reserves at the end of the Fight phase in the opponent's turn."
+        "ANHRATHE bearer gains the Webway Pathstone marker, grants Deep Strike to models "
+        "in this unit, and can enter Strategic Reserves at the end of the opponent's turn."
     )
     return _enhancement_payload(
         source_row_id=WEBWAY_PATHSTONE_SOURCE_ROW_ID,
@@ -233,14 +233,15 @@ def _webway_pathstone_payload() -> RuleIRPayload:
                 hook_family="enhancement_effect",
             ),
             _ability_clause_spec(
-                source_text="gains Deep Strike",
-                effect_text="gains Deep Strike",
+                source_text="grants Deep Strike to models in this unit",
+                effect_text="grants Deep Strike to models in this unit",
                 ability=WEBWAY_PATHSTONE_DEEP_STRIKE_ABILITY,
                 hook_family="enhancement_effect",
+                extra_parameters=(_parameter("grant_scope", "current_rules_unit"),),
             ),
             _ability_clause_spec(
-                source_text="can enter Strategic Reserves at the end of the Fight phase",
-                effect_text="can enter Strategic Reserves at the end of the Fight phase",
+                source_text="can enter Strategic Reserves at the end of the opponent's turn",
+                effect_text="can enter Strategic Reserves at the end of the opponent's turn",
                 ability=WEBWAY_PATHSTONE_RESERVES_ABILITY,
                 hook_family="turn_end",
             ),

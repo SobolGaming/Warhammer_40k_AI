@@ -67,8 +67,9 @@ The enhancement prices are unchanged.
 Native muster restricts Camouflaged Snipers to Rangers and Assassins’ Eye to Rangers or
 Shroud Runners. Cloak and Shadow uses the objective owner recorded at the latest
 completed phase or turn, and measures range against the current target formation.
-Qualification remains open for Webway Pathstone’s Deep Strike grant on an attached
-formation and the full-roster game checks.
+Webway Pathstone enables Deep Strike at reserve declaration for the attached
+formation containing its source unit. The attached Leader retains its own ability
+inventory. Full-roster game qualification remains open.
 
 ## Datasheets and points
 
