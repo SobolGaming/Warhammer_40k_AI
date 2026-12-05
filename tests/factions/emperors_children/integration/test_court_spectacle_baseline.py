@@ -52,6 +52,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_resolution import melee_target_unit_ids
 from warhammer40k_core.engine.game_state import GameConfig
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.list_validation import BattleSize
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import BattlePhase
@@ -705,10 +706,15 @@ def test_master_of_the_pageant_commits_only_the_chosen_discount(
     assert {option.option_id for option in pending_cost.options} == (
         {"use_discount"} if command_points == 0 else {"use_discount", "decline_discount"}
     )
-    session = LocalGameSession(lifecycle)
-    session.submit_option(
-        request_id=pending_cost.request_id, result_id="pageant-cost-choice", option_id=option_id
-    )
+    saved = lifecycle.to_payload()
+    restored = GameLifecycle.from_payload(saved)
+    assert restored.to_payload() == saved
+    assert restored.pending_decision_request() == pending_cost
+    for run in (lifecycle, restored):
+        LocalGameSession(run).submit_option(
+            request_id=pending_cost.request_id, result_id="pageant-cost-choice", option_id=option_id
+        )
+    assert lifecycle.to_payload() == restored.to_payload()
     (use,) = state.stratagem_use_records
     assert use.command_point_cost == expected_cost
     assert state.command_point_total("player-a") == command_points - expected_cost

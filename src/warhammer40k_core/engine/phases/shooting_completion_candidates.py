@@ -5,6 +5,7 @@ from warhammer40k_core.engine.attack_sequence_completion_hooks import (
     wound_loss_target_unit_ids_for_sequence,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phases import shooting_reactions as reactions
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
@@ -40,7 +41,7 @@ def shooting_completion_candidates(
 
     if not sequence.attack_pools:
         return ()
-    wound_loss_payload: dict[str, list[str]] = {}
+    wound_loss_payload: dict[str, JsonValue] = {}
     if any(
         not record.disabled
         and isinstance(payload := record.definition.effect_payload, dict)
@@ -53,15 +54,17 @@ def shooting_completion_candidates(
         affected_ids = wound_loss_target_unit_ids_for_sequence(
             decisions=decisions, sequence=sequence
         )
-        wound_loss_payload[WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY] = sorted(
-            {
-                view.unit_instance_id
-                for unit_id in affected_ids
-                for view in current_rules_unit_views_for_identity(
-                    state=state, unit_instance_id=unit_id
-                )
-                if view.alive_models()
-            }
+        wound_loss_payload[WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY] = validate_json_value(
+            sorted(
+                {
+                    view.unit_instance_id
+                    for unit_id in affected_ids
+                    for view in current_rules_unit_views_for_identity(
+                        state=state, unit_instance_id=unit_id
+                    )
+                    if view.alive_models()
+                }
+            )
         )
     candidates: list[TimingRuleCandidate] = []
     for player_id in state.player_ids:

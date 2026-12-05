@@ -415,7 +415,7 @@ def _detachment_fight_activation_handler(
             ability_id=ability,
             enhancement_id=source.rule_ir.rule_id,
             effect_kind=FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
-            replay_payload={FORBIDDEN_MELEE_TARGETS_KEY: sorted(forbidden)},
+            replay_payload=validate_json_value({FORBIDDEN_MELEE_TARGETS_KEY: sorted(forbidden)}),
         )
 
     return handler

@@ -15,6 +15,7 @@ from warhammer40k_core.engine.rules_units import (
 )
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.event_log import EventRecord, JsonValue
     from warhammer40k_core.engine.fight_activation_abilities import FightActivationAbilityContext
     from warhammer40k_core.engine.game_state import GameState
 
@@ -24,7 +25,7 @@ FORBIDDEN_MELEE_TARGETS_KEY = "forbidden_melee_target_unit_instance_ids"
 def earlier_melee_target_ids(context: FightActivationAbilityContext) -> tuple[str, ...]:
     from warhammer40k_core.engine.fight_resolution import melee_declaration_proposal_from_payload
 
-    phase_events = []
+    phase_events: list[EventRecord] = []
     for event in reversed(context.events):
         if event.event_type == "fight_phase_started":
             break
@@ -116,7 +117,7 @@ def current_melee_targets_after_activation_restrictions(
     )
 
 
-def _target_ids(value: object) -> tuple[str, ...]:
+def _target_ids(value: JsonValue) -> tuple[str, ...]:
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
         raise GameLifecycleError("Melee target history requires target unit IDs.")
     return tuple(item for item in value if isinstance(item, str))
