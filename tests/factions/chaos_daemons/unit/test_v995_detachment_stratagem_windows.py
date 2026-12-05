@@ -8,10 +8,11 @@ from pathlib import Path
 import pytest
 
 from tests.setup_completion_helpers import (
+    place_attached_components_coherently_for_fixture,
     record_completed_command_occurrences_for_fixture,
     record_current_battlefield_placements_for_fixture,
 )
-from tests.support.faction_batch01 import anchor, scene, selection
+from tests.support.faction_batch01 import Scene, anchor, scene, selection, unit_placement
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section11_fixtures import begin
 from warhammer40k_core.adapters.access_control import ViewerContext
@@ -21,7 +22,6 @@ from warhammer40k_core.engine.battlefield_state import (
     BattlefieldPlacementKind,
     BattlefieldRemovalKind,
     BattlefieldTransitionBatch,
-    ModelPlacement,
     ModelRemovalRecord,
     UnitPlacement,
 )
@@ -45,11 +45,12 @@ from warhammer40k_core.engine.generic_rule_ability_effects import (
     generic_rule_ability_effects_for_unit,
 )
 from warhammer40k_core.engine.generic_rule_ability_registry import GenericRuleAbilitySource
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.movement_proposals import (
     MovementProposalRequest,
     PlacementProposalPayload,
 )
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
@@ -57,6 +58,7 @@ from warhammer40k_core.engine.player_army_list import (
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.reserve_arrival_requirements import reposition_destruction_policy
 from warhammer40k_core.engine.reserves import ReserveKind, ReserveState, ReserveStatus
+from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
 from warhammer40k_core.engine.stratagems import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     StratagemEligibilityContext,
@@ -68,6 +70,7 @@ from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_cavalcade_2026_11,
     chaos_daemons_monster_mash_2026_11,
+    chaos_daemons_monster_mash_exalted_2026_11,
     mfm_2026_10,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -200,8 +203,11 @@ def test_detachment_stratagem_cost_and_window(
         assert stratagem_turn_unavailable_reason(definition=definition, context=context) == expected
 
 
-def _incursion_component_definitions() -> Section02Definitions:
-    package = chaos_daemons_monster_mash_2026_11.catalog_package()
+def _incursion_component_definitions(
+    *, package: CanonicalCatalogPackage | None = None
+) -> Section02Definitions:
+    if package is None:
+        package = chaos_daemons_monster_mash_2026_11.catalog_package()
     catalog = package.army_catalog
     # The small component fixture uses the opposing Purge the Foe deployment side.
     # Only the owner's Stratagem is evaluated in this checkpoint.
@@ -289,24 +295,60 @@ def test_draught_of_terror_viewer_submission_and_replay(choice: str) -> None:
     assert replay.reproduced_exactly, replay.to_payload()
 
 
-def _denizens_reserve_session() -> LocalGameSession:
-    definitions = _incursion_component_definitions()
+def _denizens_scene(*, attached: bool) -> Scene:
+    if attached:
+        definitions = _incursion_component_definitions(
+            package=chaos_daemons_monster_mash_exalted_2026_11.catalog_package()
+        )
+        roster_path = (
+            Path(__file__).resolve().parents[4]
+            / "data/source_audits/exalted_flamer_2026_11/monster-mash-exalted-flamer-roster-v1.json"
+        )
+        roster = load_player_army_list(roster_path)
+        own = tuple(
+            row.selection
+            for row in roster.units
+            if row.selection.unit_selection_id in {"exalted-flamer", "flamers"}
+        )
+        attachments = roster.attachment_declarations
+        assert len(own) == 2
+    else:
+        definitions = _incursion_component_definitions()
+        own = (selection(definitions, "000001125", "flamers"),)
+        attachments = ()
     scene_case = scene(
         definitions,
-        (selection(definitions, "000001125", "flamers"),),
+        own,
         (selection(definitions, "000001125", "enemy"),),
         phase=BattlePhase.MOVEMENT,
         seed="v995-denizens-of-the-warp",
+        attachments=attachments,
         detachment_id_by_faction={"chaos-daemons": "daemonic-incursion"},
     )
+    if attached:
+        place_attached_components_coherently_for_fixture(scene_case.state)
+    return scene_case
+
+
+def _denizens_reserve_session(*, attached: bool) -> tuple[LocalGameSession, tuple[str, ...]]:
+    scene_case = _denizens_scene(attached=attached)
     session = scene_case.session
     state = scene_case.state
+    if attached:
+        (formation,) = state.starting_attached_unit_records
+        assert formation.bodyguard_unit_instance_id == "own:flamers"
+        assert formation.leader_unit_instance_ids == ("own:exalted-flamer",)
+        reserve_unit_id = formation.attached_unit_instance_id
+        component_ids = formation.component_unit_instance_ids
+    else:
+        reserve_unit_id = "own:flamers"
+        component_ids = (reserve_unit_id,)
     decisions = session.lifecycle.decision_controller
     battlefield = state.battlefield_state
     assert battlefield is not None
     reserve = ReserveState.declared_before_battle(
         player_id="owner",
-        unit_instance_id="own:flamers",
+        unit_instance_id=reserve_unit_id,
         reserve_kind=ReserveKind.STRATEGIC_RESERVES,
         destruction_deadline_policy=reposition_destruction_policy(
             mission_setup=state.mission_setup, destruction_deadline_policy=None
@@ -332,7 +374,8 @@ def _denizens_reserve_session() -> LocalGameSession:
                 source_step="declare_battle_formations",
                 source_rule_id=reserve.source_rule_ids[0],
             )
-            for model in scene_case.units[reserve.unit_instance_id].own_models
+            for component_id in component_ids
+            for model in scene_case.units[component_id].own_models
         )
     )
     decisions.event_log.append(
@@ -346,13 +389,67 @@ def _denizens_reserve_session() -> LocalGameSession:
             "transition_batch": transition.to_payload(),
         },
     )
-    state.replace_battlefield_state(battlefield.without_unit_placement(reserve.unit_instance_id))
+    for component_id in component_ids:
+        battlefield = battlefield.without_unit_placement(component_id)
+    state.replace_battlefield_state(battlefield)
     state.battle_round = 2
     record_completed_command_occurrences_for_fixture(
         state, decisions=decisions, config=session.lifecycle.config
     )
     anchor(scene_case, physical=False)
-    return session
+    return session, component_ids
+
+
+def test_attached_flamers_normal_movement_selection_restores() -> None:
+    scene_case = _denizens_scene(attached=True)
+    anchor(scene_case)
+    (formation,) = scene_case.state.starting_attached_unit_records
+    unit_request = begin(scene_case.session)
+    assert unit_request.decision_type == "select_movement_unit"
+    status = scene_case.session.submit_option(
+        request_id=unit_request.request_id,
+        option_id=formation.attached_unit_instance_id,
+        result_id="v995-attached-normal:unit",
+    )
+    action_request = status.decision_request
+    assert action_request is not None
+    assert action_request.decision_type == "select_movement_action"
+    status = scene_case.session.submit_option(
+        request_id=action_request.request_id,
+        option_id="normal_move",
+        result_id="v995-attached-normal:action",
+    )
+    proposal = status.decision_request
+    assert proposal is not None
+    assert proposal.decision_type == "submit_movement_proposal"
+    context = MovementProposalRequest.from_decision_request_payload(proposal.payload)
+    assert context.unit_instance_id == formation.attached_unit_instance_id
+    checkpoint = scene_case.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(checkpoint)
+    assert restored.to_persistence_payload() == checkpoint
+
+
+def _assert_corrupt_attached_reserve_restore_rejected(
+    session: LocalGameSession, component_ids: tuple[str, ...]
+) -> None:
+    for invalid_id in ("foe:enemy", *component_ids):
+        payload = session.lifecycle.to_payload()
+        movement = payload["state"]["movement_phase_state"]
+        assert movement is not None
+        selection_payload = movement["active_selection"]
+        assert selection_payload is not None
+        assert movement["pending_action"] is None
+        assert movement["selected_unit_ids"] == [selection_payload["unit_instance_id"]]
+        selection_payload["unit_instance_id"] = invalid_id
+        movement["selected_unit_ids"] = [invalid_id]
+        with pytest.raises(GameLifecycleError, match="selected unit is not active player's unit"):
+            GameLifecycle.from_payload(payload)
+
+    payload = session.lifecycle.to_payload()
+    (reserve,) = payload["state"]["reserve_states"]
+    reserve["unit_instance_id"] = component_ids[0]
+    with pytest.raises(GameLifecycleError, match="canonical"):
+        GameLifecycle.from_payload(payload)
 
 
 def _assert_denizens_source_identity(state: GameState, effect: PersistingEffect) -> None:
@@ -397,18 +494,28 @@ def _assert_denizens_source_identity(state: GameState, effect: PersistingEffect)
 
 
 @pytest.mark.parametrize(
-    "choice", ["accept", "accept-too-close", "decline", "decline-near", "invalid", "strategic"]
+    ("choice", "attached"),
+    [
+        pytest.param("accept", False, id="accept"),
+        pytest.param("accept-too-close", False, id="accept-too-close"),
+        pytest.param("decline", False, id="decline"),
+        pytest.param("decline-near", False, id="decline-near"),
+        pytest.param("invalid", False, id="invalid"),
+        pytest.param("strategic", False, id="strategic"),
+        pytest.param("accept", True, id="exalted-flamer-accept"),
+        pytest.param("decline-near", True, id="exalted-flamer-decline-near"),
+        pytest.param("strategic", True, id="exalted-flamer-strategic"),
+    ],
 )
-def test_denizens_requires_committed_deep_strike(choice: str) -> None:
+def test_denizens_requires_committed_deep_strike(choice: str, *, attached: bool) -> None:
     paid = choice in {"accept", "accept-too-close"}
     distance_rejected = choice in {"accept-too-close", "decline-near"}
-    session = _denizens_reserve_session()
+    session, component_ids = _denizens_reserve_session(attached=attached)
     state = session.lifecycle.state
     assert state is not None
     (reserve,) = state.reserve_states
     reserve_army = state.army_definition_for_player(reserve.player_id)
     assert reserve_army is not None
-    reserve_unit = reserve_army.unit_by_id(reserve.unit_instance_id)
     state.gain_command_points(
         player_id=reserve.player_id,
         amount=1,
@@ -416,7 +523,8 @@ def test_denizens_requires_committed_deep_strike(choice: str) -> None:
         source_kind=CommandPointSourceKind.OTHER,
         cap_exempt=True,
     )
-    start_cp = state.command_point_total(reserve.player_id)
+    start_ledger = state.command_point_ledger_for_player(reserve.player_id)
+    start_cp = start_ledger.command_points
     unit_request = begin(session)
     assert unit_request.decision_type == "select_movement_unit"
     movement_status = session.submit_option(
@@ -441,13 +549,18 @@ def test_denizens_requires_committed_deep_strike(choice: str) -> None:
         option_id=f"ingress:{kind.value}",
         result_id="v995-denizens:committed-ingress",
     )
-    after_commitment = session.to_persistence_payload()
-    session = LocalGameSession.from_persistence_payload(after_commitment)
-    assert session.to_persistence_payload() == after_commitment
     request = status.decision_request
     assert request is not None
     if choice != "strategic":
         assert request.decision_type == "use_stratagem"
+    else:
+        assert request.decision_type == "submit_placement_proposal"
+    after_commitment = session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(after_commitment)
+    assert session.to_persistence_payload() == after_commitment
+    if attached and choice == "accept":
+        _assert_corrupt_attached_reserve_restore_rejected(session, component_ids)
+    if choice != "strategic":
         viewer = ViewerContext.for_player(reserve.player_id)
         offer = session.view_for_context(viewer=viewer)["pending_decision"]
         assert offer is not None
@@ -509,23 +622,17 @@ def test_denizens_requires_committed_deep_strike(choice: str) -> None:
         "decline-near": 17.75,
         "strategic": 2.0,
     }.get(choice, 30.0)
-    models = sorted(reserve_unit.own_models, key=lambda model: model.model_instance_id)
-    army_id = reserve.unit_instance_id.split(":", 1)[0]
-    placed = UnitPlacement(
-        army_id,
-        reserve.player_id,
-        reserve.unit_instance_id,
-        tuple(
-            ModelPlacement(
-                army_id,
-                reserve.player_id,
-                reserve.unit_instance_id,
-                model.model_instance_id,
-                Pose.at(origin_x + 2.0 * index, origin_y),
-            )
-            for index, model in enumerate(models)
-        ),
-    )
+    component_placements: list[UnitPlacement] = []
+    for component_id in component_ids:
+        unit = reserve_army.unit_by_id(component_id)
+        poses = tuple(
+            Pose.at(origin_x + 2.0 * index, origin_y) for index in range(len(unit.own_models))
+        )
+        component_placements.append(
+            unit_placement(reserve_army.army_id, reserve.player_id, unit, poses)
+        )
+        # Leave room for the Exalted Flamer's 75 mm oval before the bodyguards.
+        origin_x += 2.35 if component_id == "own:exalted-flamer" else 2.0 * len(poses)
     status = session.submit_parameterized_payload(
         request_id=request.request_id,
         payload=validate_json_value(
@@ -534,7 +641,12 @@ def test_denizens_requires_committed_deep_strike(choice: str) -> None:
                 proposal_kind=placement.proposal_kind,
                 unit_instance_id=reserve.unit_instance_id,
                 placement_kind=kind,
-                attempted_placement=placed,
+                attempted_placement=component_placements[0] if not attached else None,
+                attempted_rules_unit_placement=(
+                    RulesUnitPlacement(reserve.unit_instance_id, tuple(component_placements))
+                    if attached
+                    else None
+                ),
             ).to_payload()
         ),
         result_id="v995-denizens:placed",
@@ -555,13 +667,33 @@ def test_denizens_requires_committed_deep_strike(choice: str) -> None:
     else:
         assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
         assert arrival_state.status is ReserveStatus.ARRIVED
+        battlefield = state.battlefield_state
+        assert battlefield is not None
+        for placed in component_placements:
+            assert battlefield.unit_placement_by_id(placed.unit_instance_id) == placed
+
+    uses = tuple(
+        use
+        for use in state.stratagem_use_records
+        if use.stratagem_id == DENIZENS_OF_THE_WARP_STRATAGEM_ID
+    )
+    assert len(uses) == int(paid)
+    ledger = state.command_point_ledger_for_player(reserve.player_id)
+    assert ledger.command_points == start_cp - int(paid)
+    spends = ledger.transactions[len(start_ledger.transactions) :]
+    assert tuple(transaction.amount for transaction in spends) == ((-1,) if paid else ())
+    if paid:
+        (use,) = uses
+        (spend,) = spends
+        assert use.target_binding.target_unit_instance_id == reserve.unit_instance_id
+        assert use.command_point_transaction_id == spend.transaction_id
     arrivals = sum(
         event.event_type == "reinforcement_unit_arrived"
         for event in session.lifecycle.decision_controller.event_log.records
     )
     assert arrivals == int(not distance_rejected)
     replay = ReplayRunner.from_payload(
-        session.replay_artifact(artifact_id=f"v995-denizens-{choice}")
+        session.replay_artifact(artifact_id=f"v995-denizens-{choice}-{attached}")
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()
 
