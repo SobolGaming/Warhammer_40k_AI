@@ -1214,18 +1214,23 @@ def test_sorcerer_bodyguard_hits_do_not_activate_its_wracking_agony(
 def test_sorcerer_native_misses_do_not_offer_wracking(
     sorcerer_native_shooting_checkpoint: Any,
 ) -> None:
-    from tests.support.sorcerer_native import native_fire
+    from tests.support.sorcerer_native import native_fire, scripted_wrack_rolls
 
     session = LocalGameSession.from_persistence_payload(sorcerer_native_shooting_checkpoint)
-    seen = native_fire(
-        session,
-        profile_id="000004085:agonising-energies:witchfire",
-        result_id="ec-miss-0-private-6",
-    )
-    assert "select_catalog_post_shoot_hit_target_effect" not in seen
+    result_id = "wracking:miss"
+    with scripted_wrack_rolls(
+        (result_id,), "attached-unit:opponent:bodyguard", hit_face=1, expect_hit=False
+    ):
+        seen = native_fire(
+            session,
+            profile_id="000004085:agonising-energies:witchfire",
+            result_id=result_id,
+        )
     hits = [p["payload"] for p in events(session, "attack_sequence_step") if p["step"] == "hit"]
-    assert hits
-    assert all(isinstance(hit, dict) and hit["successful"] is False for hit in hits)
+    (hit,) = hits
+    assert isinstance(hit, dict)
+    assert hit["successful"] is False
+    assert "select_catalog_post_shoot_hit_target_effect" not in seen
 
 
 def test_sorcerer_muster_rejects_illegal_bodyguard_counts_equipment_and_missing_geometry() -> None:
@@ -1425,6 +1430,7 @@ def test_sorcerer_native_agonising_hits_on_non_infantry_do_not_offer_wracking() 
         native_declaration,
         native_fire,
         native_session,
+        scripted_wrack_rolls,
         translate_native,
     )
 
@@ -1432,14 +1438,19 @@ def test_sorcerer_native_agonising_hits_on_non_infantry_do_not_offer_wracking() 
     deploy_native(session)
     translate_native(session, "attached-unit:owner:bodyguard", 7.0)
     native_declaration(session, "attached-unit:owner:bodyguard")
-    seen = native_fire(
-        session,
-        profile_id="000004085:agonising-energies:witchfire",
-        target_id="opponent:sorcerer",
-    )
-    assert "select_catalog_post_shoot_hit_target_effect" not in seen
+    result_id = "wracking:non-infantry-hit"
+    with scripted_wrack_rolls((result_id,), "opponent:sorcerer"):
+        seen = native_fire(
+            session,
+            profile_id="000004085:agonising-energies:witchfire",
+            target_id="opponent:sorcerer",
+            result_id=result_id,
+        )
     hits = [p["payload"] for p in events(session, "attack_sequence_step") if p["step"] == "hit"]
-    assert any(isinstance(hit, dict) and hit["successful"] is True for hit in hits)
+    (hit,) = hits
+    assert isinstance(hit, dict)
+    assert hit["successful"] is True
+    assert "select_catalog_post_shoot_hit_target_effect" not in seen
 
 
 def test_sorcerer_native_bolt_pistol_hits_do_not_offer_wracking(
@@ -1515,6 +1526,7 @@ def test_sorcerer_native_overwatch_hits_cannot_trigger_own_shooting_wracking(
     from tests.support.sorcerer_native import (
         native_fire,
         native_sorcerer_overwatch,
+        scripted_wrack_rolls,
         translate_native,
     )
 
@@ -1522,13 +1534,18 @@ def test_sorcerer_native_overwatch_hits_cannot_trigger_own_shooting_wracking(
     native_fire(session, profile_id="000004079:boltgun:standard", result_id="ec-ow-0")
     translate_native(session, "attached-unit:opponent:bodyguard", -7.0)
     before = len(events(session, "attack_sequence_step"))
-    seen = native_sorcerer_overwatch(session)
-    assert "select_catalog_post_shoot_hit_target_effect" not in seen
+    with scripted_wrack_rolls(
+        ("native:reactive",), "attached-unit:opponent:bodyguard", hit_face=6, out_of_phase=True
+    ):
+        seen = native_sorcerer_overwatch(session)
     steps = events(session, "attack_sequence_step")[before:]
-    assert any(
-        p["step"] == "hit" and isinstance(p["payload"], dict) and p["payload"]["successful"] is True
-        for p in steps
-    )
+    hits = [p["payload"] for p in steps if p["step"] == "hit"]
+    assert hits
+    assert [hit["successful"] for hit in hits if isinstance(hit, dict)] == [
+        True,
+        *([False] * (len(hits) - 1)),
+    ]
+    assert "select_catalog_post_shoot_hit_target_effect" not in seen
     state = session.lifecycle.state
     assert state is not None
     assert state.active_player_id == "opponent"

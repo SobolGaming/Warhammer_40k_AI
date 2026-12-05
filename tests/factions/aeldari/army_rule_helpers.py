@@ -146,7 +146,9 @@ from warhammer40k_core.engine.shooting_types import ShootingType
 from warhammer40k_core.engine.stratagems import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     STRATAGEM_DECISION_TYPE,
+    stratagem_window_context_from_request,
 )
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_resource_state import (
     spend_unit_resource,
     unit_resource_starting_total,
@@ -684,6 +686,38 @@ def _shooting_declaration_request_for_aeldari_vehicle(
     return _decision_request(declaration_status)
 
 
+def _aspect_shrine_shooting_unit_request(lifecycle: GameLifecycle) -> DecisionRequest:
+    status = lifecycle.advance_until_decision_or_terminal()
+    request = _decision_request(status)
+    assert request.decision_type == "resolve_sequencing_order"
+    stratagem_ids = ("000009900005", "000009900006")
+    order = {option.option_id.split(":")[-3]: option for option in request.options}
+    assert set(order) == set(stratagem_ids)
+    status = lifecycle.submit_decision(
+        DecisionResult.for_request(
+            result_id="aspect-token-order-shooting-start",
+            request=request,
+            selected_option_id=order[stratagem_ids[0]].option_id,
+        )
+    )
+    for stratagem_id in stratagem_ids:
+        request = _decision_request(status)
+        assert request.decision_type == STRATAGEM_DECISION_TYPE
+        context = stratagem_window_context_from_request(request)
+        assert context.phase is BattlePhase.SHOOTING
+        assert context.trigger_kind is TimingTriggerKind.START_PHASE
+        assert {option.option_id for option in request.options} == {
+            DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            f"use-stratagem:{stratagem_id}:target:{_AELDARI_UNIT_ID}",
+        }
+        status = _decline_stratagem_window_if_present(
+            lifecycle, status, result_id=f"aspect-token-decline-shooting-start:{stratagem_id}"
+        )
+    request = _decision_request(status)
+    assert request.decision_type == SELECT_SHOOTING_UNIT_DECISION_TYPE
+    return request
+
+
 def _aspect_shrine_lifecycle_override_request(
     *, replacement_value: int = 6, twin_linked: bool = False
 ) -> tuple[GameLifecycle, DecisionRequest]:
@@ -752,14 +786,7 @@ def _aspect_shrine_lifecycle_override_request(
         _advance_lifecycle_state_to_phase(lifecycle, BattlePhase.SHOOTING)
         lifecycle = _rehydrate_lifecycle_with_empty_decisions(lifecycle)
 
-    unit_request = _decision_request(
-        _decline_stratagem_window_if_present(
-            lifecycle,
-            lifecycle.advance_until_decision_or_terminal(),
-            result_id="aspect-token-decline-shooting-start-window",
-        )
-    )
-    assert unit_request.decision_type == SELECT_SHOOTING_UNIT_DECISION_TYPE
+    unit_request = _aspect_shrine_shooting_unit_request(lifecycle)
     type_status = lifecycle.submit_decision(
         DecisionResult.for_request(
             result_id="aspect-token-select-shooting-unit",

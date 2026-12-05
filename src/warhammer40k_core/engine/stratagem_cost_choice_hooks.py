@@ -45,7 +45,7 @@ class StratagemCostChoiceRequestContext:
     eligibility_context: StratagemEligibilityContext
     target_binding: StratagemTargetBinding
     effect_selection: JsonValue
-    may_decline_discount: bool = True
+    discount_decline_is_affordable: Callable[[], bool] | None = None
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.game_state import GameState

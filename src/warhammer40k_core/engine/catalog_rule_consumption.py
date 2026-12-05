@@ -129,6 +129,15 @@ from warhammer40k_core.engine.battlefield_state import (
     PlacementError,
 )
 from warhammer40k_core.engine.catalog_model_scope import scoped_roll_model_ids_for_effect
+from warhammer40k_core.engine.catalog_source_model_presence import (
+    bound_enhancement_bearer_model_ids as _bound_enhancement_bearer_model_ids,
+)
+from warhammer40k_core.engine.catalog_source_model_presence import (
+    current_wargear_bearer_model_ids as _current_wargear_bearer_model_ids,
+)
+from warhammer40k_core.engine.catalog_source_model_presence import (
+    record_current_wargear_bearer_model_ids as _record_current_wargear_bearer_model_ids,
+)
 from warhammer40k_core.engine.catalog_tracked_target_weapon_grants import (
     CatalogWeaponKeywordGrant as CatalogWeaponKeywordGrant,
 )
@@ -4123,20 +4132,6 @@ def catalog_rule_record_source_matches_unit(
     )
 
 
-def catalog_rule_bound_enhancement_bearer_model_ids(
-    record: AbilityCatalogRecord, current_model_instance_ids: tuple[str, ...]
-) -> tuple[str, ...]:
-    if record.source_kind is not AbilitySourceKind.ENHANCEMENT:
-        return ()
-    payload = record.definition.replay_payload
-    if not isinstance(payload, dict) or payload.get("bind_assigned_bearer") is not True:
-        return ()
-    bearers = payload.get("bound_enhancement_bearers")
-    if not isinstance(bearers, list) or any(type(identifier) is not str for identifier in bearers):
-        raise GameLifecycleError("Selected enhancement ability lacks authenticated bearer models.")
-    return tuple(identifier for identifier in current_model_instance_ids if identifier in bearers)
-
-
 def catalog_rule_current_placed_alive_model_instance_ids_for_unit(
     *,
     state: GameState,
@@ -4734,9 +4729,7 @@ def _record_source_matches_unit(
     if record.source_kind is AbilitySourceKind.DATASHEET:
         return record.datasheet_id == unit.datasheet_id
     if record.source_kind is AbilitySourceKind.ENHANCEMENT:
-        return bool(
-            catalog_rule_bound_enhancement_bearer_model_ids(record, current_model_instance_ids)
-        )
+        return bool(_bound_enhancement_bearer_model_ids(record, current_model_instance_ids))
     if record.source_kind is AbilitySourceKind.WARGEAR:
         return (
             record.datasheet_id == unit.datasheet_id
@@ -4762,40 +4755,6 @@ def _unit_has_current_wargear_bearer(
             current_model_instance_ids=current_model_instance_ids,
             wargear_id=wargear_id,
         )
-    )
-
-
-def _record_current_wargear_bearer_model_ids(
-    *,
-    record: AbilityCatalogRecord,
-    unit: UnitInstance,
-    current_model_instance_ids: tuple[str, ...],
-) -> tuple[str, ...]:
-    if type(record) is not AbilityCatalogRecord:
-        raise GameLifecycleError("Catalog rule consumer requires an AbilityCatalogRecord.")
-    if record.source_kind is not AbilitySourceKind.WARGEAR:
-        return ()
-    if record.wargear_id is None:
-        raise GameLifecycleError("Catalog wargear Feel No Pain source is missing wargear_id.")
-    return _current_wargear_bearer_model_ids(
-        unit=unit,
-        current_model_instance_ids=current_model_instance_ids,
-        wargear_id=record.wargear_id,
-    )
-
-
-def _current_wargear_bearer_model_ids(
-    *,
-    unit: UnitInstance,
-    current_model_instance_ids: tuple[str, ...],
-    wargear_id: str,
-) -> tuple[str, ...]:
-    from warhammer40k_core.engine.catalog_source_model_presence import (
-        current_wargear_bearer_model_ids,
-    )
-
-    return current_wargear_bearer_model_ids(
-        unit=unit, current_model_instance_ids=current_model_instance_ids, wargear_id=wargear_id
     )
 
 

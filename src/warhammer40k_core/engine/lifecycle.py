@@ -3148,17 +3148,21 @@ class GameLifecycle:
         if not cost_choice_hooks.all_bindings():
             return None
         state = self._require_state()
-        cost_without_pending_choice = _selected_command_point_cost(
-            state=state,
-            definition=catalog_record.definition,
-            context=context,
-            target_binding=target_binding,
-            effect_selection=effect_selection,
-            decisions=self.decision_controller,
-            source_decision_request_id=source_request.request_id,
-            source_decision_result_id=source_result.result_id,
-            stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
-        )
+
+        def discount_decline_is_affordable() -> bool:
+            cost = _selected_command_point_cost(
+                state=state,
+                definition=catalog_record.definition,
+                context=context,
+                target_binding=target_binding,
+                effect_selection=effect_selection,
+                decisions=self.decision_controller,
+                source_decision_request_id=source_request.request_id,
+                source_decision_result_id=source_result.result_id,
+                stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+            )
+            return state.command_point_total(context.player_id) >= cost
+
         request = cost_choice_hooks.next_request_for(
             StratagemCostChoiceRequestContext(
                 state=self._require_state(),
@@ -3169,9 +3173,7 @@ class GameLifecycle:
                 eligibility_context=context,
                 target_binding=target_binding,
                 effect_selection=effect_selection,
-                may_decline_discount=(
-                    state.command_point_total(context.player_id) >= cost_without_pending_choice
-                ),
+                discount_decline_is_affordable=discount_decline_is_affordable,
             )
         )
         if request is None:

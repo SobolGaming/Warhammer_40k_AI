@@ -29,6 +29,15 @@ from warhammer40k_core.engine.generic_rule_attack_conditions import (
     generic_rule_target_proximity_keyword_gate_applies,
     generic_rule_triggering_attacker_applies,
 )
+from warhammer40k_core.engine.generic_rule_attack_gates import (
+    generic_effect_charge_move_gate_applies,
+    generic_effect_fight_activation_applies,
+    generic_effect_living_source_model_applies,
+    generic_effect_required_keyword_sequence_applies,
+    generic_effect_selected_target_gate_applies,
+    generic_effect_source_phase_applies,
+    generic_effect_target_keyword_gate_applies,
+)
 from warhammer40k_core.engine.generic_rule_effect_payloads import (
     generic_rule_effect_index_from_payload,
 )
@@ -874,13 +883,13 @@ def _generic_effect_context_applies(
         and effect.source_model_instance_id != attacker_model_instance_id
     ):
         return False
-    if not _generic_effect_living_source_model_applies(
+    if not generic_effect_living_source_model_applies(
         state=state, effect=effect, unit_id=attacking_unit_instance_id
     ):
         return False
-    if not _generic_effect_fight_activation_applies(state=state, effect=effect):
+    if not generic_effect_fight_activation_applies(state=state, effect=effect):
         return False
-    if not _generic_effect_source_phase_applies(effect=effect, source_phase=source_phase):
+    if not generic_effect_source_phase_applies(effect=effect, source_phase=source_phase):
         return False
     if not _generic_effect_required_ability_gate_applies(
         state=state,
@@ -888,25 +897,25 @@ def _generic_effect_context_applies(
         attacking_unit_instance_id=attacking_unit_instance_id,
     ):
         return False
-    if not _generic_effect_charge_move_gate_applies(
+    if not generic_effect_charge_move_gate_applies(
         state=state,
         effect=effect,
         attacking_unit_instance_id=attacking_unit_instance_id,
     ):
         return False
-    if not _generic_effect_target_keyword_gate_applies(
+    if not generic_effect_target_keyword_gate_applies(
         state=state,
         effect=effect,
         target_unit_instance_id=target_unit_instance_id,
     ):
         return False
-    if not _generic_effect_selected_target_gate_applies(
+    if not generic_effect_selected_target_gate_applies(
         state=state,
         effect=effect,
         target_unit_instance_id=target_unit_instance_id,
     ):
         return False
-    if not _generic_effect_required_keyword_sequence_applies(
+    if not generic_effect_required_keyword_sequence_applies(
         state=state,
         effect=effect,
         attacking_unit_instance_id=attacking_unit_instance_id,
@@ -948,87 +957,6 @@ def _generic_effect_context_applies(
         target_toughness=target_toughness,
         defer_numeric_constraints=defer_numeric_constraints,
     )
-
-
-def _generic_effect_fight_activation_applies(*, state: object, effect: GenericAttackEffect) -> bool:
-    payload = effect.persisting_effect.effect_payload
-    if not isinstance(payload, dict) or "fight_activation" not in payload:
-        return True
-    from warhammer40k_core.engine.game_state import GameState
-
-    selection = payload["fight_activation"]
-    if (
-        not isinstance(selection, dict)
-        or set(selection) != {"request_id", "result_id"}
-        or any(type(value) is not str or not value for value in selection.values())
-        or type(state) is not GameState
-    ):
-        raise GameLifecycleError("Attack effect requires a valid Fight activation identity.")
-    fight = state.fight_phase_state
-    activation = None if fight is None else fight.active_activation
-    return (
-        activation is not None
-        and activation.request_id == selection["request_id"]
-        and activation.result_id == selection["result_id"]
-    )
-
-
-def _generic_effect_source_phase_applies(
-    *,
-    effect: GenericAttackEffect,
-    source_phase: object,
-) -> bool:
-    required_phase = effect.parameters.get("source_phase")
-    if required_phase is None:
-        return True
-    if type(required_phase) is not str:
-        raise GameLifecycleError("Generic RuleIR source_phase must be a string.")
-    phase_value = _source_phase_value_or_none(source_phase)
-    if phase_value is None:
-        return False
-    return phase_value == required_phase
-
-
-def _generic_effect_selected_target_gate_applies(
-    *,
-    state: object,
-    effect: GenericAttackEffect,
-    target_unit_instance_id: str | None,
-) -> bool:
-    selected_target_id = effect.parameters.get("selected_target_unit_instance_id")
-    if selected_target_id is None:
-        return True
-    if type(selected_target_id) is not str:
-        raise GameLifecycleError(
-            "Generic RuleIR selected_target_unit_instance_id must be a string."
-        )
-    if (
-        effect.target_kind is RuleTargetKind.SELECTED_UNIT
-        and attack_role_parameter(effect.parameters) == "attacker"
-    ):
-        return True
-    if target_unit_instance_id is None:
-        return False
-    from warhammer40k_core.engine.game_state import GameState
-    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-
-    if type(state) is not GameState:
-        raise GameLifecycleError("Generic RuleIR selected-target gate requires GameState.")
-    selected_rules_unit_id = rules_unit_view_by_id(
-        state=state,
-        unit_instance_id=_validate_identifier(
-            "selected_target_unit_instance_id",
-            selected_target_id,
-        ),
-    ).unit_instance_id
-    current_target_rules_unit_id = rules_unit_view_by_id(
-        state=state,
-        unit_instance_id=_validate_identifier(
-            "target_unit_instance_id",
-            target_unit_instance_id,
-        ),
-    ).unit_instance_id
-    return current_target_rules_unit_id == selected_rules_unit_id
 
 
 def _generic_effect_waaagh_gate_applies(
@@ -1096,100 +1024,6 @@ def _generic_effect_required_ability_gate_applies(
     return False
 
 
-def _generic_effect_charge_move_gate_applies(
-    *,
-    state: object,
-    effect: GenericAttackEffect,
-    attacking_unit_instance_id: str,
-) -> bool:
-    required = effect.parameters.get("requires_charge_move_this_turn")
-    if required is None or required is False:
-        return True
-    if required is not True:
-        raise GameLifecycleError("Generic RuleIR requires_charge_move_this_turn must be boolean.")
-    from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
-    from warhammer40k_core.engine.game_state import GameState
-
-    if type(state) is not GameState:
-        raise GameLifecycleError("Generic RuleIR charge-move gate requires GameState.")
-    for persisting_effect in state.persisting_effects_for_unit(attacking_unit_instance_id):
-        payload = persisting_effect.effect_payload
-        if not isinstance(payload, dict):
-            continue
-        if payload.get("effect_kind") == CHARGE_FIGHTS_FIRST_EFFECT_KIND:
-            return True
-    return False
-
-
-def _generic_effect_target_keyword_gate_applies(
-    *,
-    state: object,
-    effect: GenericAttackEffect,
-    target_unit_instance_id: str | None,
-) -> bool:
-    required_keyword = effect.parameters.get("target_required_keyword")
-    if required_keyword is None:
-        return True
-    if type(required_keyword) is not str:
-        raise GameLifecycleError("Generic RuleIR target_required_keyword must be a string.")
-    if target_unit_instance_id is None:
-        return False
-    return _unit_has_keyword(
-        state=state,
-        unit_instance_id=target_unit_instance_id,
-        keyword=required_keyword,
-    )
-
-
-def _generic_effect_required_keyword_sequence_applies(
-    *,
-    state: object,
-    effect: GenericAttackEffect,
-    attacking_unit_instance_id: str,
-    target_unit_instance_id: str | None,
-) -> bool:
-    required_keywords = _keyword_sequence_parameter(
-        effect.parameters.get("required_keyword_sequence")
-    )
-    required_keyword = effect.parameters.get("required_keyword")
-    if required_keyword is not None:
-        if type(required_keyword) is not str:
-            raise GameLifecycleError("Generic RuleIR required_keyword must be a string.")
-        required_keywords = (*required_keywords, required_keyword)
-    if not required_keywords:
-        return True
-    if effect.role == "attacker":
-        unit_id = attacking_unit_instance_id
-    else:
-        if target_unit_instance_id is None:
-            return False
-        unit_id = target_unit_instance_id
-    return all(
-        _unit_has_keyword(state=state, unit_instance_id=unit_id, keyword=keyword)
-        for keyword in required_keywords
-    )
-
-
-def _generic_effect_living_source_model_applies(
-    *, state: object, effect: GenericAttackEffect, unit_id: str
-) -> bool:
-    required = effect.parameters.get("requires_living_source_model")
-    if required is None:
-        return True
-    from warhammer40k_core.engine.game_state import GameState
-    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-
-    if required is not True or effect.source_model_instance_id is None:
-        raise GameLifecycleError("Generic RuleIR living source model identity is required.")
-    if type(state) is not GameState:
-        raise GameLifecycleError("Generic RuleIR living source model requires GameState.")
-    rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
-    return any(
-        model.model_instance_id == effect.source_model_instance_id
-        for model in rules_unit.alive_models()
-    )
-
-
 def _generic_effect_weapon_scope_applies(
     *,
     effect: GenericAttackEffect,
@@ -1235,18 +1069,6 @@ def _generic_effect_target_constraint_applies(
         attack_strength=attack_strength,
         target_toughness=target_toughness,
     )
-
-
-def _source_phase_value_or_none(source_phase: object) -> str | None:
-    if source_phase is None:
-        return None
-    if type(source_phase) is BattlePhase:
-        value = source_phase.value
-    elif type(source_phase) is str:
-        value = source_phase
-    else:
-        raise GameLifecycleError("Generic RuleIR source phase must be a phase token.")
-    return _validate_identifier("source_phase", value)
 
 
 def _roll_type_matches(parameters: dict[str, JsonValue], *, expected: str) -> bool:
@@ -1479,41 +1301,6 @@ def _conditional_save_reroll_payload(
     if reroll_value < 1 or reroll_value > 6:
         raise GameLifecycleError("Generic RuleIR save reroll_unmodified_value must be 1-6.")
     return {"reroll_unmodified_values": [reroll_value]}
-
-
-def _unit_has_keyword(*, state: object, unit_instance_id: str, keyword: str) -> bool:
-    from warhammer40k_core.engine.game_state import GameState
-    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-
-    if type(state) is not GameState:
-        raise GameLifecycleError("Generic RuleIR keyword gate requires GameState.")
-    rules_unit = rules_unit_view_by_id(
-        state=state,
-        unit_instance_id=_validate_identifier("unit_instance_id", unit_instance_id),
-    )
-    return unit_has_required_keywords(
-        unit_keywords=rules_unit.keywords,
-        name_keywords=rules_unit.datasheet_name_keywords,
-        faction_keywords=rules_unit.faction_keywords,
-        required_keywords=(_validate_identifier("keyword", keyword),),
-    )
-
-
-def _keyword_sequence_parameter(value: object) -> tuple[str, ...]:
-    if value is None:
-        return ()
-    if not isinstance(value, list):
-        raise GameLifecycleError("Generic RuleIR required_keyword_sequence must be a list.")
-    keywords: list[str] = []
-    for item in cast(list[object], value):
-        if type(item) is not str:
-            raise GameLifecycleError(
-                "Generic RuleIR required_keyword_sequence must contain strings."
-            )
-        keywords.append(_validate_identifier("required_keyword_sequence", item))
-    if not keywords:
-        raise GameLifecycleError("Generic RuleIR required_keyword_sequence must not be empty.")
-    return tuple(keywords)
 
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)

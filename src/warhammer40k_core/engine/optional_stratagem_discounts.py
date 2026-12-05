@@ -58,7 +58,8 @@ def optional_stratagem_discount_request(
     ):
         return None
     options = [DecisionOption(_USE_DISCOUNT, "Use Stratagem discount", {"use_ability": True})]
-    if context.may_decline_discount:
+    may_decline = context.discount_decline_is_affordable
+    if may_decline is None or may_decline():
         options.append(
             DecisionOption(_DECLINE_DISCOUNT, "Decline Stratagem discount", {"use_ability": False})
         )
