@@ -393,7 +393,9 @@
         "@module",
         "_deployment_pose",
         "_evidence",
+        "faction_option_id",
         "_play",
+        "punishment_option_id",
         "_submit",
         "_write_checkpoint",
         "main",
@@ -582,6 +584,8 @@
         "test_sensational_performance_restricts_melee_targets_on_acceptance",
         "test_shooting_wound_loss_evidence_survives_restore",
         "test_single_minded_strike_after_charge_target_selection",
+        "test_smoke_chooses_only_issued_faction_options",
+        "test_smoke_chooses_stable_issued_punishment_targets",
         "test_spectacle_targets_the_native_flawless_blades_unit_keyword",
         "test_strike_force_variant_cuts_only_tormentors",
         "test_terrifying_crescendo_accepts_its_owner_after_normal_shooting"

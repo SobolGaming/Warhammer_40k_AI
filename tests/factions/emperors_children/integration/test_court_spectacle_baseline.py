@@ -6,7 +6,11 @@ from pathlib import Path
 import pytest
 
 from tests.destruction_occurrence_fixture_helpers import begin_rule_model_destruction_for_fixture
-from tests.factions.emperors_children.court_spectacle_v995 import october_catalog
+from tests.factions.emperors_children.court_spectacle_v995 import (
+    faction_option_id,
+    october_catalog,
+    punishment_option_id,
+)
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_court import (
     _court_battle_lifecycle,
     _court_stratagem_decision_result,
@@ -73,7 +77,7 @@ from warhammer40k_core.engine.damage_allocation import (
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_queue import DecisionQueue
-from warhammer40k_core.engine.decision_request import DecisionError
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionOption, DecisionRequest
 from warhammer40k_core.engine.effects import (
     EffectExpiration,
     EffectExpirationBoundary,
@@ -111,6 +115,15 @@ from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandle
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
+)
+from warhammer40k_core.engine.primary_mission_choice_payloads import (
+    PUNISHMENT_CHOICE_KIND,
+    PrimaryMissionChoiceData,
+)
+from warhammer40k_core.engine.primary_mission_choices import (
+    PUNISHMENT_CHOICE_RULE_ID,
+    SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE,
+    primary_mission_choice_option_id,
 )
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
@@ -318,6 +331,124 @@ def test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections() -
         )
         == original.enhancement_assignments
     )
+
+
+@pytest.mark.parametrize("reverse_offers", [False, True], ids=("native-order", "reordered"))
+def test_smoke_chooses_stable_issued_punishment_targets(reverse_offers: bool) -> None:
+    choice = PrimaryMissionChoiceData(
+        game_id="smoke",
+        choice_kind=PUNISHMENT_CHOICE_KIND,
+        player_id="player-a",
+        primary_mission_id="primary-punishment",
+        source_descriptor_id=PUNISHMENT_CHOICE_RULE_ID,
+        source_rule_id="source:punishment",
+        battle_round=1,
+        phase="command",
+        subject_id=None,
+        source_action_id=None,
+        legal_target_ids=("target-a", "target-b", "target-c"),
+        selected_target_ids=(),
+        evidence_ids=("turn-start:1:player-a",),
+        used_fallback_candidates=False,
+    )
+    target_sets: tuple[tuple[str, ...], ...] = (
+        ("target-a",),
+        ("target-b", "target-c"),
+        ("target-a", "target-c"),
+    )
+    if reverse_offers:
+        target_sets = target_sets[::-1]
+    options = tuple(
+        DecisionOption(
+            option_id=primary_mission_choice_option_id(choice=choice, selected_ids=targets),
+            label="Select targets",
+            payload=validate_json_value(choice.with_selected_targets(targets).to_payload()),
+        )
+        for targets in target_sets
+    )
+    request = DecisionRequest(
+        request_id="decision-request-000043",
+        decision_type=SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE,
+        actor_id=choice.player_id,
+        payload=validate_json_value(choice.to_payload()),
+        options=options,
+    )
+    assert punishment_option_id(request) == primary_mission_choice_option_id(
+        choice=choice, selected_ids=("target-a", "target-c")
+    )
+    with pytest.raises(RuntimeError, match="Unscripted primary mission choice"):
+        punishment_option_id(replace(request, actor_id="player-b"))
+    forged_option = replace(
+        options[0],
+        payload=validate_json_value(
+            replace(choice, legal_target_ids=("outside-request",))
+            .with_selected_targets(("outside-request",))
+            .to_payload()
+        ),
+    )
+    with pytest.raises(GameLifecycleError, match="targets are not legal"):
+        punishment_option_id(replace(request, options=(forged_option,)))
+
+
+@pytest.mark.parametrize(
+    ("decision_type", "hook_id", "source_unit", "option_key", "preferred", "other"),
+    [
+        (
+            "select_faction_rule_command_phase_start_option",
+            "catalog-ir:command-phase-ability-mode",
+            "court-b:fulgrim",
+            "selected_mode_semantic",
+            "defensive_hit_roll_modifier",
+            "fights_first",
+        ),
+        (
+            "select_faction_rule_fight_phase_start_option",
+            "catalog-ir:once-per-battle-ability",
+            "court-b:lord-exultant",
+            "activate",
+            False,
+            True,
+        ),
+    ],
+    ids=("fulgrim-beguiling-form", "lord-exultant-explicit-decline"),
+)
+def test_smoke_chooses_only_issued_faction_options(
+    decision_type: str,
+    hook_id: str,
+    source_unit: str,
+    option_key: str,
+    preferred: str | bool,
+    other: str | bool,
+) -> None:
+    common = {
+        "player_id": "player-b",
+        "hook_id": hook_id,
+        "source_unit_instance_id": source_unit,
+        "ability_name": "Euphoric Strikes",
+    }
+    request = DecisionRequest(
+        request_id="smoke-faction-choice",
+        decision_type=decision_type,
+        actor_id="player-b",
+        payload=validate_json_value(common),
+        options=(
+            DecisionOption(
+                option_id="other-issued-option",
+                label="Alternative",
+                payload=validate_json_value({**common, option_key: other}),
+            ),
+            DecisionOption(
+                option_id="preferred-issued-option",
+                label="Scripted choice",
+                payload=validate_json_value({**common, option_key: preferred}),
+            ),
+        ),
+    )
+    assert faction_option_id(request) == "preferred-issued-option"
+    with pytest.raises(RuntimeError, match="Expected one scripted faction option"):
+        faction_option_id(replace(request, options=request.options[:1]))
+    with pytest.raises(RuntimeError, match="Invalid faction choice authority"):
+        faction_option_id(replace(request, actor_id="player-a"))
 
 
 def test_strike_force_variant_cuts_only_tormentors() -> None:

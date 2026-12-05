@@ -13,8 +13,21 @@ from tests.movement_submission_helpers import submit_default_movement_proposal_i
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.engine.army_points import catalog_with_mfm_points
+from warhammer40k_core.engine.catalog_rule_consumption import (
+    CATALOG_IR_ONCE_PER_BATTLE_ABILITY_CONSUMER_ID,
+)
+from warhammer40k_core.engine.catalog_selectable_ability_mode_support import (
+    BEGUILING_FORM_MODE_SEMANTIC,
+    CATALOG_IR_COMMAND_PHASE_ABILITY_MODE_CONSUMER_ID,
+)
+from warhammer40k_core.engine.command_phase_start_hooks import (
+    SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
+from warhammer40k_core.engine.fight_phase_start_hooks import (
+    SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.mission_state_validation import (
@@ -29,6 +42,14 @@ from warhammer40k_core.engine.phase import (
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
+)
+from warhammer40k_core.engine.primary_mission_choice_payloads import (
+    PUNISHMENT_CHOICE_KIND,
+    PrimaryMissionChoiceData,
+)
+from warhammer40k_core.engine.primary_mission_choices import (
+    PUNISHMENT_CHOICE_RULE_ID,
+    SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE,
 )
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.geometry.pose import Pose
@@ -162,6 +183,65 @@ def _deployment_pose(request: DeploymentPlacementRequest) -> Callable[[int, str,
     return pose
 
 
+def punishment_option_id(request: DecisionRequest) -> str:
+    offered = PrimaryMissionChoiceData.from_payload(request.payload)
+    if (
+        offered.choice_kind != PUNISHMENT_CHOICE_KIND
+        or offered.source_descriptor_id != PUNISHMENT_CHOICE_RULE_ID
+        or offered.player_id != request.actor_id
+    ):
+        raise RuntimeError(f"Unscripted primary mission choice {request.to_payload()!r}")
+    ranked_options: list[tuple[int, tuple[str, ...], str]] = []
+    for option in request.options:
+        choice = PrimaryMissionChoiceData.from_payload(option.payload)
+        targets = choice.selected_target_ids
+        if not targets or choice != offered.with_selected_targets(targets):
+            raise RuntimeError(f"Primary mission option drifted from request {request.request_id}.")
+        ranked_options.append((-len(targets), tuple(sorted(targets)), option.option_id))
+    if not ranked_options:
+        raise RuntimeError(f"Primary mission request {request.request_id} has no options.")
+    return min(ranked_options)[2]
+
+
+def faction_option_id(request: DecisionRequest) -> str:
+    offered = request.payload
+    if not isinstance(offered, dict) or offered.get("player_id") != request.actor_id:
+        raise RuntimeError(f"Invalid faction choice authority {request.to_payload()!r}")
+    source_unit = offered.get("source_unit_instance_id")
+    hook_id = offered.get("hook_id")
+    key: str
+    value: str | bool
+    if (
+        request.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+        and hook_id == CATALOG_IR_COMMAND_PHASE_ABILITY_MODE_CONSUMER_ID
+        and isinstance(source_unit, str)
+        and source_unit.endswith(":fulgrim")
+    ):
+        key, value = "selected_mode_semantic", BEGUILING_FORM_MODE_SEMANTIC
+    elif (
+        request.decision_type == SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE
+        and hook_id == CATALOG_IR_ONCE_PER_BATTLE_ABILITY_CONSUMER_ID
+        and offered.get("ability_name") == "Euphoric Strikes"
+        and isinstance(source_unit, str)
+        and source_unit.endswith(":lord-exultant")
+    ):
+        key, value = "activate", False
+    else:
+        raise RuntimeError(f"Unscripted faction choice {request.to_payload()!r}")
+    matches = [
+        option.option_id
+        for option in request.options
+        if isinstance(option.payload, dict)
+        and option.payload.get("player_id") == request.actor_id
+        and option.payload.get("hook_id") == hook_id
+        and option.payload.get("source_unit_instance_id") == source_unit
+        and option.payload.get(key) == value
+    ]
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected one scripted faction option for {request.request_id}.")
+    return matches[0]
+
+
 def _submit(
     session: LocalGameSession, status: LifecycleStatus, request: DecisionRequest
 ) -> LifecycleStatus:
@@ -194,6 +274,13 @@ def _submit(
     options = {option.option_id for option in request.options}
     if kind == "select_deployment_unit":
         option = request.options[0].option_id
+    elif kind == SELECT_PRIMARY_MISSION_CHOICE_DECISION_TYPE:
+        option = punishment_option_id(request)
+    elif kind in {
+        SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
+        SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE,
+    }:
+        option = faction_option_id(request)
     elif kind == "select_movement_unit":
         option = next(
             (candidate for candidate in options if candidate.endswith(f":{MOVING_UNIT}")),
