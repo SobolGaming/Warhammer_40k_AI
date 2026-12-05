@@ -650,6 +650,7 @@ def _effect_selections_for_binding(
     if selection_kind == CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND:
         return controlled_objective_effect_selections_for_binding(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
         )

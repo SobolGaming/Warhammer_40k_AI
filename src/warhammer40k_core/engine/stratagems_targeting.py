@@ -298,6 +298,9 @@ def _target_binding_error(
             return "unit_not_eligible_for_deep_strike_arrival"
         return None
     if target_spec.target_policy_id == CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID:
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id)
+        if unit.unit_instance_id != target_unit_instance_id:
+            return "target_not_canonical_rules_unit"
         if not _target_unit_within_controlled_objective_range(
             state=state,
             player_id=player_id,

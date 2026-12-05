@@ -84,6 +84,9 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.effects import PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.army_rule import (
+    unit_within_shadow_of_chaos,
+)
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.cavalcade_of_chaos import (  # noqa: E501
     enhancements,
     rule,
@@ -120,6 +123,7 @@ from warhammer40k_core.engine.generic_rule_ability_effects import (
 )
 from warhammer40k_core.engine.generic_rule_ability_registry import GenericRuleAbilitySource
 from warhammer40k_core.engine.lifecycle import GameLifecycle, GameLifecyclePayload
+from warhammer40k_core.engine.list_validation import AttachmentDeclaration
 from warhammer40k_core.engine.movement_proposals import (
     MOVEMENT_PROPOSAL_DECISION_TYPE,
     PLACEMENT_PROPOSAL_DECISION_TYPE,
@@ -127,6 +131,11 @@ from warhammer40k_core.engine.movement_proposals import (
     MovementProposalRequest,
     PlacementProposalPayload,
     ProposalKind,
+)
+from warhammer40k_core.engine.objective_control import (
+    ObjectiveControlContext,
+    ObjectiveControlTiming,
+    resolve_objective_control,
 )
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -140,6 +149,7 @@ from warhammer40k_core.engine.phases.charge import (
     ChargePhaseHandler,
 )
 from warhammer40k_core.engine.phases.movement import (
+    SELECT_DESPERATE_ESCAPE_MODEL_DECISION_TYPE,
     SELECT_MOVEMENT_ACTION_DECISION_TYPE,
     SELECT_MOVEMENT_UNIT_DECISION_TYPE,
     FallBackModeKind,
@@ -150,6 +160,9 @@ from warhammer40k_core.engine.phases.shooting import (
     COMPLETE_SHOOTING_PHASE_OPTION_ID,
     SELECT_SHOOTING_UNIT_DECISION_TYPE,
     ShootingPhaseHandler,
+)
+from warhammer40k_core.engine.physical_engagement import (
+    current_physically_engaged_enemy_rules_unit_ids,
 )
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
@@ -172,8 +185,16 @@ from warhammer40k_core.engine.stratagems import (
     stratagem_decline_payload,
     stratagem_use_options_from_index,
 )
-from warhammer40k_core.engine.stratagems_generic_metadata import stratagem_turn_unavailable_reason
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    objective_marker_effect_selection,
+    stratagem_turn_unavailable_reason,
+)
+from warhammer40k_core.engine.stratagems_model import StratagemTargetBinding, StratagemTargetKind
+from warhammer40k_core.engine.stratagems_selection import (
+    _stratagem_unavailable_reason,  # pyright: ignore[reportPrivateUsage]
+)
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind as Trigger
+from warhammer40k_core.engine.unit_objective_control import current_unit_objective_control
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -1790,36 +1811,39 @@ def test_cavalcade_native_lifecycle(scenario: Callable[[], None]) -> None:
 )
 def test_cavalcade_inescapable_manifestations_native_window(choice: str, shocked: bool) -> None:
     definitions = _component_definitions(
-        catalog_correction.cavalcade_catalog_package(), detachment_id="cavalcade-of-chaos"
+        chaos_daemons_monster_mash_2026_11.catalog_package(), detachment_id="cavalcade-of-chaos"
     )
     friendly = "own:mounted"
     enemy = "foe:enemy"
     battle = scene(
         definitions,
         (selection(definitions, "000001115", "mounted"),),
-        (selection(definitions, "000001145", "enemy"),),
+        (selection(definitions, "000001125", "enemy"),),
         phase=BattlePhase.COMMAND if shocked else BattlePhase.MOVEMENT,
         active="opponent",
         seed="v995:inescapable-manifestations",
+        rng_seed_label="v995:inescapable-hazard-2" if shocked else None,
     )
+    locate(battle, friendly, tuple(Pose.at(30 + i * 4, 10) for i in range(3)))
     locate(
         battle,
         enemy,
-        tuple(Pose.at(10 + i * 2.5, 12.5) for i, _ in enumerate(battle.units[enemy].own_models)),
+        tuple(Pose.at(30 + i * 2.5, 12.5) for i, _ in enumerate(battle.units[enemy].own_models)),
+    )
+    assert not unit_within_shadow_of_chaos(
+        state=battle.state, player_id="owner", unit_instance_id=enemy
     )
     grant_cp(battle.state, player_id="owner", amount=1)
     anchor(battle)
-    session = battle.session
-    if shocked:
-        destroy_models_with_recorded_mortal_wounds(
-            state=battle.state,
-            decisions=session.lifecycle.decision_controller,
-            unit_instance_id=enemy,
-            model_instance_ids=battle.units[enemy].own_model_ids()[1:],
-            application_id="inescapable:prior-enemy-casualties",
-            destroying_player_id="owner",
-        )
-        session = session_from_casualty_checkpoint(session.lifecycle)
+    destroy_models_with_recorded_mortal_wounds(
+        state=battle.state,
+        decisions=battle.session.lifecycle.decision_controller,
+        unit_instance_id=enemy,
+        model_instance_ids=battle.units[enemy].own_model_ids()[1:],
+        application_id="inescapable:prior-enemy-casualties",
+        destroying_player_id="owner",
+    )
+    session = session_from_casualty_checkpoint(battle.session.lifecycle)
     selection_request = begin(session)
     if shocked and selection_request.decision_type == STRATAGEM_TARGET_PROPOSAL_DECISION_TYPE:
         assert selection_request.actor_id == "opponent"
@@ -1833,7 +1857,12 @@ def test_cavalcade_inescapable_manifestations_native_window(choice: str, shocked
         )
     if shocked:
         (roll,) = events(session, "battle_shock_test_resolved")
-        assert roll["target_unit_instance_id"] == enemy
+        outcome = roll["battle_shock_result"]
+        assert isinstance(outcome, dict)
+        tested = outcome["request"]
+        assert isinstance(tested, dict)
+        assert tested["unit_instance_id"] == enemy
+        assert outcome["passed"] is False, outcome
         assert enemy in fall_back_state(session.lifecycle).battle_shocked_unit_ids, roll
     else:
         assert enemy not in battle.state.battle_shocked_unit_ids
@@ -1919,16 +1948,42 @@ def test_cavalcade_inescapable_manifestations_native_window(choice: str, shocked
                     movement_mode=MovementMode.FALL_BACK.value,
                     fall_back_mode=FallBackModeKind.DESPERATE_ESCAPE.value,
                     witness=straight_line_witness_for_unit(
-                        restored.lifecycle, unit_instance_id=enemy, dx=0.0, dy=5.0
+                        restored.lifecycle,
+                        unit_instance_id=enemy,
+                        dy=5.0,
+                        include_midpoint=False,
                     ),
                 ).to_payload()
             ),
             result_id="inescapable:fall-back-path",
         )
-        assert status.status_kind is not LifecycleStatusKind.INVALID, status
+        assert status.status_kind in {
+            LifecycleStatusKind.ADVANCED,
+            LifecycleStatusKind.WAITING_FOR_DECISION,
+            LifecycleStatusKind.TERMINAL,
+        }, status.to_payload()
+        casualty = status.decision_request
+        if (
+            casualty is not None
+            and casualty.decision_type == SELECT_DESPERATE_ESCAPE_MODEL_DECISION_TYPE
+        ):
+            status = restored.submit_option(
+                request_id=casualty.request_id,
+                option_id=casualty.options[0].option_id,
+                result_id="inescapable:fall-back-casualty",
+            )
+            assert status.status_kind in {
+                LifecycleStatusKind.ADVANCED,
+                LifecycleStatusKind.WAITING_FOR_DECISION,
+                LifecycleStatusKind.TERMINAL,
+            }, status.to_payload()
+        (completion,) = events(restored, "movement_activation_completed")
+        assert completion["unit_instance_id"] == enemy
+        assert completion["movement_phase_action"] == MovementPhaseActionKind.FALL_BACK.value
         assert not events(restored, "forced_desperate_escape_battle_shock_resolved")
         rolls = events(restored, "desperate_escape_roll_resolved")
-        assert rolls
+        assert len(rolls) == 1
+        assert rolls[0]["unit_instance_id"] == enemy
         for resolved in rolls:
             die = cast(dict[str, JsonValue], resolved["desperate_escape_roll"])
             modifiers = cast(list[dict[str, JsonValue]], die["roll_modifiers"])
@@ -2013,6 +2068,10 @@ def test_corrupt_realspace_native_command_window(active: str, choice: str) -> No
     assert request.actor_id == "owner"
     assert battle.state.current_battle_phase is BattlePhase.COMMAND
     assert battle.state.active_player_id == active
+    start_ledgers = {
+        player: battle.state.command_point_ledger_for_player(player)
+        for player in battle.state.player_ids
+    }
     owner = "owner"
     if choice == "both":
         request = decision_request(
@@ -2029,7 +2088,6 @@ def test_corrupt_realspace_native_command_window(active: str, choice: str) -> No
         marker = second_marker
     assert battle.state.command_step_state is not None
     assert not battle.state.command_step_state.command_points_granted
-    command_points = battle.state.command_point_total(owner)
     checkpoint = session.to_persistence_payload()
     restored = LocalGameSession.from_persistence_payload(checkpoint)
     assert restored.to_persistence_payload() == checkpoint
@@ -2059,24 +2117,284 @@ def test_corrupt_realspace_native_command_window(active: str, choice: str) -> No
     )
 
     state = fall_back_state(restored.lifecycle)
-    if choice in {"accept", "both"}:
+    paid = choice in {"accept", "both"}
+    assert state.current_battle_phase is BattlePhase.MOVEMENT
+    (command_started,) = events(restored, "command_step_started")
+    assert command_started["active_player_id"] == active
+    uses = tuple(
+        row
+        for row in state.stratagem_use_records
+        if row.stratagem_id == CORRUPT_REALSPACE_STRATAGEM_ID
+    )
+    assert len(uses) == int(paid)
+    for player, baseline in start_ledgers.items():
+        ledger = state.command_point_ledger_for_player(player)
+        spent = paid and player == owner
+        transactions = ledger.transactions[len(baseline.transactions) :]
+        expected = (((CommandPointSourceKind.STRATAGEM_SPEND, -1),) if spent else ()) + (
+            (CommandPointSourceKind.COMMAND_PHASE_START, 1),
+        )
+        assert tuple((row.source_kind, row.amount) for row in transactions) == expected
+        assert ledger.command_points == baseline.command_points + 1 - int(spent)
+        if spent:
+            assert uses[0].command_point_transaction_id == transactions[0].transaction_id
+    if paid:
         (sticky,) = state.sticky_objective_control_states
         assert sticky.objective_id == marker.objective_marker_id
         assert sticky.originating_unit_instance_id == friendly
         assert isinstance(sticky.replay_payload, dict)
         assert sticky.replay_payload["shadow_of_chaos_aura_inches"] == 6.0
-        use = next(
-            row
-            for row in state.stratagem_use_records
-            if row.stratagem_id == CORRUPT_REALSPACE_STRATAGEM_ID
-        )
+        (use,) = uses
         assert use.player_id == owner
         assert use.command_point_cost == 1
         assert use.command_point_transaction_id is not None
     else:
         assert not state.sticky_objective_control_states
-        assert state.command_point_total(owner) >= command_points
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id=f"corrupt:{active}:{choice}")
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("target_case", ["nurglings", "enemy-control", "out-of-range", "attached"])
+def test_corrupt_realspace_marker_and_rules_unit_authority(target_case: str) -> None:
+    attached = target_case == "attached"
+    definitions = _incursion_component_definitions(
+        package=chaos_daemons_monster_mash_exalted_2026_11.catalog_package() if attached else None
+    )
+    holder = selection(definitions, "000001125", "holder")
+    other = selection(definitions, "000001126" if attached else "000001133", "candidate")
+    battle = scene(
+        definitions,
+        (holder, other),
+        (holder,),
+        phase=BattlePhase.COMMAND,
+        seed=f"v995:corrupt-marker:{target_case}",
+        attachments=(AttachmentDeclaration("candidate", "holder"),) if attached else (),
+        detachment_id_by_faction={"chaos-daemons": "daemonic-incursion"},
+    )
+    state = battle.state
+    mission = state.mission_setup
+    assert mission is not None
+    marker = next(
+        row
+        for row in mission.objective_markers
+        if row.objective_marker_id.endswith("-upper-central")
+    )
+    marker_id = marker.objective_marker_id
+    marker_holder = "foe:holder" if target_case == "enemy-control" else "own:holder"
+    locate(
+        battle,
+        marker_holder,
+        tuple(Pose.at(marker.x_inches + dx, marker.y_inches - 2.5) for dx in (-2.5, 0, 2.5)),
+    )
+    if attached:
+        (formation,) = state.starting_attached_unit_records
+        target_id = formation.attached_unit_instance_id
+        component_ids = formation.component_unit_instance_ids
+        locate(battle, "own:candidate", (Pose.at(marker.x_inches + 5, marker.y_inches - 2.5),))
+    else:
+        target_id = "own:candidate"
+        component_ids = ()
+        if target_case != "out-of-range":
+            locate(
+                battle,
+                target_id,
+                tuple(
+                    Pose.at(marker.x_inches + dx, marker.y_inches + 2.5) for dx in (-2.5, 0, 2.5)
+                ),
+            )
+        assert not current_unit_objective_control(
+            state=state, unit_instance_id=target_id
+        ).has_positive_objective_control
+    control = resolve_objective_control(
+        ObjectiveControlContext.from_game_state(
+            state,
+            timing=ObjectiveControlTiming.PHASE_END,
+            phase=BattlePhase.COMMAND,
+            ruleset_descriptor=state.runtime_ruleset_descriptor(),
+        )
+    ).result_by_objective_id(marker_id)
+    assert control.controlled_by_player_id == (
+        "opponent" if target_case == "enemy-control" else "owner"
+    )
+    assert any(
+        row.unit_instance_id in (target_id, *component_ids) for row in control.contributors
+    ) == (target_case != "out-of-range")
+    grant_cp(state, player_id="owner", amount=1)
+    anchor(battle)
+
+    session = battle.session
+    index = runtime_content_bundle(session.lifecycle).stratagem_indexes_by_player_id["owner"]
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id="owner",
+        trigger_kind=Trigger.START_PHASE,
+        timing_window_id=f"corrupt:marker:{target_case}",
+    )
+    (record,) = (
+        row
+        for row in index.records_for(Trigger.START_PHASE)
+        if row.definition.stratagem_id == CORRUPT_REALSPACE_STRATAGEM_ID
+    )
+    marker_selection = objective_marker_effect_selection(marker_id)
+    binding = StratagemTargetBinding(
+        target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+        target_player_id="owner",
+        target_unit_instance_id=target_id,
+    )
+    allowed = target_case in {"nurglings", "attached"}
+    assert _stratagem_unavailable_reason(
+        state=state,
+        record=record,
+        context=context,
+        target_binding=binding,
+        effect_selection=marker_selection,
+    ) == (None if allowed else "no_controlled_objective_marker")
+    for component_id in component_ids:
+        assert (
+            _stratagem_unavailable_reason(
+                state=state,
+                record=record,
+                context=context,
+                target_binding=replace(binding, target_unit_instance_id=component_id),
+                effect_selection=marker_selection,
+            )
+            == "target_not_canonical_rules_unit"
+        )
+
+    request = begin(session)
+    matching_options = tuple(
+        option
+        for option in request.options
+        if isinstance(option.payload, dict)
+        and option.payload.get("target_binding") == binding.to_payload()
+        and option.payload.get("effect_selection") == marker_selection
+    )
+    assert len(matching_options) == int(allowed)
+    if not allowed:
+        return
+    assert request.decision_type == STRATAGEM_DECISION_TYPE
+    assert request.actor_id == "owner"
+    if attached:
+        assert (
+            tuple(
+                option
+                for option in request.options
+                if option.option_id != DECLINE_STRATAGEM_WINDOW_OPTION_ID
+            )
+            == matching_options
+        )
+    (option,) = matching_options
+    status = session.submit_option(
+        request_id=request.request_id,
+        option_id=option.option_id,
+        result_id=f"corrupt:marker:{target_case}:use",
+    )
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.to_payload()
+    (sticky,) = state.sticky_objective_control_states
+    assert sticky.objective_id == marker_id
+    assert sticky.originating_unit_instance_id == target_id
+    if attached:
+        checkpoint = session.to_persistence_payload()
+        restored = LocalGameSession.from_persistence_payload(checkpoint)
+        assert restored.to_persistence_payload() == checkpoint
+        replay = ReplayRunner.from_payload(
+            restored.replay_artifact(artifact_id="corrupt:marker:attached")
+        ).run()
+        assert replay.reproduced_exactly, replay.to_payload()
+
+
+def test_inescapable_manifestations_targets_mounted_friend_of_attached_fallback() -> None:
+    definitions = _component_definitions(
+        chaos_daemons_monster_mash_exalted_2026_11.catalog_package(),
+        detachment_id="cavalcade-of-chaos",
+    )
+    crusher = "000001115"
+    flamer = "000001125"
+    battle = scene(
+        definitions,
+        (
+            selection(definitions, crusher, "engaged"),
+            selection(definitions, crusher, "distant"),
+            selection(definitions, flamer, "engaged-unmounted"),
+        ),
+        (
+            selection(definitions, flamer, "bodyguard"),
+            selection(definitions, "000001126", "leader"),
+        ),
+        phase=BattlePhase.MOVEMENT,
+        active="opponent",
+        seed="v995:inescapable:attached",
+        enemy_attachments=(AttachmentDeclaration("leader", "bodyguard"),),
+    )
+    locate(battle, "own:engaged", tuple(Pose.at(10 + i * 4, 10) for i in range(3)))
+    locate(battle, "own:distant", tuple(Pose.at(10 + i * 4, 22) for i in range(3)))
+    locate(battle, "foe:bodyguard", tuple(Pose.at(10 + i * 2.5, 12.5) for i in range(3)))
+    locate(battle, "foe:leader", (Pose.at(17.5, 12.5),))
+    locate(battle, "own:engaged-unmounted", tuple(Pose.at(10 + i * 2.5, 14.5) for i in range(3)))
+    state = battle.state
+    (formation,) = state.starting_attached_unit_records
+    target_id = formation.attached_unit_instance_id
+    engaged = current_physically_engaged_enemy_rules_unit_ids(
+        state=state, unit_instance_id=target_id
+    )
+    assert set(engaged) == {"own:engaged", "own:engaged-unmounted"}
+    grant_cp(state, player_id="owner", amount=1)
+    anchor(battle)
+    session = battle.session
+    selection_request = begin(session)
+    assert selection_request.decision_type == SELECT_MOVEMENT_UNIT_DECISION_TYPE
+    assert tuple(
+        option.option_id for option in selection_request.options if option.option_id == target_id
+    ) == (target_id,)
+    action = decision_request(
+        session.submit_option(
+            request_id=selection_request.request_id,
+            option_id=target_id,
+            result_id="inescapable:attached:select",
+        )
+    )
+    assert action.decision_type == SELECT_MOVEMENT_ACTION_DECISION_TYPE
+    offer = decision_request(
+        session.submit_option(
+            request_id=action.request_id,
+            option_id=ORDERED_FALL_BACK_OPTION_ID,
+            result_id="inescapable:attached:fall-back",
+        )
+    )
+    assert offer.decision_type == STRATAGEM_DECISION_TYPE
+    assert offer.actor_id == "owner"
+    (use,) = (
+        option for option in offer.options if option.option_id != DECLINE_STRATAGEM_WINDOW_OPTION_ID
+    )
+    assert (
+        use.option_id
+        == f"use-stratagem:{stratagems.INESCAPABLE_MANIFESTATIONS_STRATAGEM_ID}:target:own:engaged"
+    )
+    assert isinstance(use.payload, dict)
+    record = use.payload["catalog_record"]
+    assert isinstance(record, dict)
+    definition = record["definition"]
+    assert isinstance(definition, dict)
+    assert definition["effect_descriptor"] == (
+        "That enemy unit must use the Desperate Escape mode. "
+        "If that enemy unit is Battle-shocked, subtract 1 from those hazard rolls."
+    )
+    command_points = state.command_point_total("owner")
+    proposal = decision_request(
+        session.submit_option(
+            request_id=offer.request_id,
+            option_id=use.option_id,
+            result_id="inescapable:attached:use",
+        )
+    )
+    assert proposal.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
+    movement = MovementProposalRequest.from_decision_request_payload(proposal.payload)
+    assert movement.unit_instance_id == target_id
+    assert movement.context is not None
+    assert movement.context["fall_back_mode"] == FallBackModeKind.DESPERATE_ESCAPE.value
+    (registered,) = events(session, "forced_fall_back_desperate_escape_registered")
+    assert registered["forcing_unit_instance_id"] == "own:engaged"
+    assert registered["fall_back_unit_instance_id"] == target_id
+    assert state.command_point_total("owner") == command_points - 1

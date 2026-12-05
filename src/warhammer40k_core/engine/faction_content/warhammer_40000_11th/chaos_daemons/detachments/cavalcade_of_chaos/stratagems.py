@@ -6,7 +6,7 @@ from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.stratagems import (
-    ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+    CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     SELECTED_TO_MOVE_TARGET_POLICY_ID,
     STRATEGIC_RESERVES_INGRESS_TARGET_POLICY_ID,
@@ -171,7 +171,10 @@ def _inescapable_manifestations_record() -> StratagemCatalogRecord:
                 "move, if that unit is engaged with a friendly LEGIONES DAEMONICA MOUNTED unit."
             ),
             target_descriptor="That LEGIONES DAEMONICA MOUNTED unit.",
-            effect_descriptor="That enemy unit must use the Desperate Escape mode.",
+            effect_descriptor=(
+                "That enemy unit must use the Desperate Escape mode. "
+                "If that enemy unit is Battle-shocked, subtract 1 from those hazard rolls."
+            ),
             restrictions_descriptor="Cavalcade of Chaos Stratagem.",
             timing=StratagemTimingDescriptor(
                 trigger_kind=TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_SELECTED_TO_FALL_BACK,
@@ -181,7 +184,7 @@ def _inescapable_manifestations_record() -> StratagemCatalogRecord:
             target_spec=StratagemTargetSpec(
                 target_kind=StratagemTargetKind.FRIENDLY_UNIT,
                 enumerable=True,
-                target_policy_id=ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
+                target_policy_id=CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
                 required_keywords=(MOUNTED,),
                 required_faction_keywords=(LEGIONES_DAEMONICA,),
             ),

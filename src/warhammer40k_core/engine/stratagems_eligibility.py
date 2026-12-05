@@ -734,6 +734,7 @@ def _generic_rule_ir_stratagem_unavailable_reason(
     ):
         objective_error = objective_selection_error(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
             effect_selection=effect_selection,
@@ -1317,7 +1318,10 @@ def _enumerated_target_bindings(
                 state=state, player_id=player_id, context=context, canonical=True
             )
         )
-    elif target_spec.target_policy_id == CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID:
+    elif target_spec.target_policy_id in {
+        CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+        CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
+    }:
         unit_candidates = (
             (view.owner_player_id, view.unit_instance_id)
             for view in rules_unit_views_for_state(state=state)
