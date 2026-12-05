@@ -1167,6 +1167,21 @@ registered adapter decisions. Both request families carry the stable
 `source_rule_id: "gw-11e-core-rules:movement-phase:move-units-step"`; adapters
 preserve it as engine-authored audit context and do not use it to mutate state.
 
+When the acting army has a Stratagem with a committed Deep Strike timing, an
+eligible reserve unit's ingress options carry an engine-issued
+`ingress_placement_kind`. A single eligible method uses the `ingress` option
+ID. Distinct methods use `ingress:deep_strike` and
+`ingress:strategic_reserves`. The accepted action binds that mode and the
+selected rules unit to the original movement decision and its
+`reinforcement_unit_selected` event. A Deep Strike commitment can open a
+`use_stratagem` window for that same unit before placement. A Strategic
+Reserves commitment goes directly to placement. After the optional window
+resolves, the placement request exposes only the committed placement kind
+and preserves the original ingress decision IDs. Submit the issued option
+and then the issued placement proposal through the ordinary decision
+interfaces. The engine authenticates the window against the accepted ingress
+and rechecks the placement with the existing physical and reserve rules.
+
 Normal Move, Advance, Fall Back, and Remain Stationary retain that canonical
 identity through validation, state, completion events, replay, and adapter
 projection. For an attached rules unit, one movement proposal witness covers

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from tests.factions.aeldari import army_rule_helpers
 from tests.factions.aeldari.army_rule_helpers import (
     _AELDARI_ASPECT_DATASHEET_ID,
     _AELDARI_ASPECT_MODEL_PROFILE_ID,
@@ -53,6 +54,17 @@ from tests.factions.aeldari.army_rule_helpers import (
     unit_resource_starting_total,
     unit_resource_total,
 )
+from tests.support.section04_fixtures import choose, pending
+from tests.twin_linked_helpers import submit_next
+from warhammer40k_core.engine.decision_request import DecisionError
+from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner, ReplayRunStatus
+from warhammer40k_core.engine.stratagems import (
+    JUST_SHOT_UNIT_CONTEXT_KEY,
+    stratagem_window_context_from_request,
+)
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.geometry.pose import Pose
 
 
 def test_aspect_shrine_tokens_seed_project_and_round_trip() -> None:
@@ -320,8 +332,6 @@ def test_aspect_shrine_token_facade_use_resumes_assigned_hit(replacement_value: 
 
 @pytest.mark.parametrize("reroll", [False, True])
 def test_twin_linked_precedes_wound_assignment_without_reopening_the_die(reroll: bool) -> None:
-    from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner, ReplayRunStatus
-
     lifecycle, request = _aspect_shrine_lifecycle_override_request(
         replacement_value=7, twin_linked=True
     )
@@ -408,3 +418,155 @@ def test_aspect_shrine_token_facade_rejects_resource_drift_without_popping_reque
         )
         == 0
     )
+
+
+def test_warhost_fire_and_fade_uses_only_the_eligible_just_shot_unit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = _aeldari_config(aspect_shrine_token_count=1)
+    aeldari, enemy = config.army_muster_requests
+    first = aeldari.unit_selections[0]
+    second = replace(first, unit_selection_id="second-shooter", wargear_selections=())
+    vehicle = replace(
+        army_rule_helpers._aeldari_config().army_muster_requests[0].unit_selections[0],
+        unit_selection_id="vehicle",
+    )
+    config = replace(
+        config,
+        army_muster_requests=(replace(aeldari, unit_selections=(first, second, vehicle)), enemy),
+    )
+    first_id = _AELDARI_UNIT_ID
+    second_id = "army-alpha:second-shooter"
+    vehicle_id = "army-alpha:vehicle"
+    fire_and_fade = "use-stratagem:000009900006:target:"
+    original_pose = army_rule_helpers._aeldari_shooting_reachable_deployment_pose
+
+    def position(index: int, player_id: str, model_instance_id: str) -> Pose:
+        unit_id = model_instance_id.rsplit(":", 2)[0]
+        if unit_id == second_id:
+            return Pose.at(15.5 - (index % 2) * 2.0, 24.0 + (index // 2) * 2.0, 0.0)
+        if unit_id == vehicle_id:
+            return Pose.at(12.0, 11.0, 0.0)
+        return original_pose(index, player_id, model_instance_id)
+
+    monkeypatch.setattr(army_rule_helpers, "_aeldari_shooting_reachable_deployment_pose", position)
+
+    lifecycle, _ = _advance_to_movement_unit_selection(config)
+    session = LocalGameSession(lifecycle)
+    for _ in range(20):
+        if _state(lifecycle).current_battle_phase is BattlePhase.SHOOTING:
+            break
+        movement = pending(session)
+        ids = {option.option_id for option in movement.options}
+        if "remain_stationary" in ids:
+            choose(session, movement, "remain_stationary")
+        elif "complete_movement_phase" in ids:
+            choose(session, movement, "complete_movement_phase")
+        else:
+            submit_next(session, movement)
+    assert _state(lifecycle).current_battle_phase is BattlePhase.SHOOTING
+    opening = pending(session)
+    opening_context = stratagem_window_context_from_request(opening)
+    assert opening_context.phase is BattlePhase.SHOOTING
+    assert opening_context.trigger_kind is TimingTriggerKind.START_PHASE
+    opening_options = {option.option_id for option in opening.options}
+    assert f"use-stratagem:000009900005:target:{first_id}" in opening_options
+    assert not any(option.startswith(fire_and_fade) for option in opening_options)
+    submit_next(session, opening)
+
+    for shooter, forbidden in (
+        (first_id, (second_id, vehicle_id)),
+        (second_id, (first_id, vehicle_id)),
+        (vehicle_id, ()),
+    ):
+        selection = pending(session)
+        assert selection.decision_type == "select_shooting_unit"
+        choose(session, selection, shooter)
+        shooting_type = pending(session)
+        if shooting_type.decision_type == "use_stratagem":
+            assert not any(o.option_id.startswith(fire_and_fade) for o in shooting_type.options)
+            submit_next(session, shooting_type)
+            shooting_type = pending(session)
+        assert shooting_type.decision_type == "select_shooting_type"
+        choose(session, shooting_type, "normal")
+        declaration = pending(session)
+        proposal = army_rule_helpers.proposal_from_request(
+            request=declaration, target_unit_id=_ENEMY_UNIT_ID
+        )
+        status = session.submit_parameterized_payload(
+            request_id=declaration.request_id,
+            result_id=f"{declaration.request_id}:warhost-fire-and-fade",
+            payload=validate_json_value(proposal.to_payload()),
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status
+
+        for _ in range(40):
+            request = pending(session)
+            options = {o.option_id for o in request.options}
+            fire_and_fade_options = {o for o in options if o.startswith(fire_and_fade)}
+            if (
+                fire_and_fade_options
+                or request.decision_type == "select_shooting_unit"
+                or _state(lifecycle).current_battle_phase is not BattlePhase.SHOOTING
+            ):
+                break
+            if request.decision_type == DICE_RESULT_OVERRIDE_DECISION_TYPE:
+                choose(session, request, "decline")
+            else:
+                submit_next(session, request)
+        else:
+            pytest.fail(f"Native Shooting completion was not reached for {shooter}.")
+
+        if shooter == vehicle_id:
+            assert not fire_and_fade_options
+            assert (
+                sum(
+                    event.event_type == "attack_sequence_completed"
+                    for event in lifecycle.decision_controller.event_log.records
+                )
+                == 3
+            )
+            break
+
+        assert fire_and_fade_options == {f"{fire_and_fade}{shooter}"}
+        context = stratagem_window_context_from_request(request)
+        assert context.trigger_kind is TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT
+        assert isinstance(context.trigger_payload, dict)
+        assert context.trigger_payload[JUST_SHOT_UNIT_CONTEXT_KEY] == shooter
+        completion = next(
+            event
+            for event in lifecycle.decision_controller.event_log.records
+            if event.event_id == context.trigger_payload["attack_sequence_completed_event_id"]
+        )
+        assert completion.event_type == "attack_sequence_completed"
+        for target in forbidden:
+            with pytest.raises(DecisionError, match="finite action space"):
+                lifecycle.submit_decision(
+                    DecisionResult(
+                        request_id=request.request_id,
+                        result_id=f"{request.request_id}:reject-{target}",
+                        decision_type=request.decision_type,
+                        actor_id=request.actor_id,
+                        selected_option_id=f"{fire_and_fade}{target}",
+                        payload=None,
+                    )
+                )
+            assert pending(session) == request
+
+        if shooter == first_id:
+            submit_next(session, request)
+            continue
+
+        checkpoint = lifecycle.to_payload()
+        lifecycle = GameLifecycle.from_payload(checkpoint)
+        session = LocalGameSession(lifecycle)
+        assert pending(session) == request
+        submit_next(session, request)
+        replay = ReplayRunner.from_payload(
+            ReplayArtifact.capture(
+                artifact_id="warhost-fire-and-fade-decline",
+                initial_lifecycle_payload=checkpoint,
+                final_lifecycle=lifecycle,
+            ).to_payload()
+        ).run()
+        assert replay.status is ReplayRunStatus.REPRODUCED, replay

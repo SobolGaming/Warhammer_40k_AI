@@ -83,6 +83,11 @@ def _shadow_legion_timing(record: StratagemCatalogRecord) -> StratagemTimingDesc
     stratagem_id = record.definition.stratagem_id
     if stratagem_id == shadow_legion_ir.SPITEFUL_DEMISE_STRATAGEM_ID:
         return StratagemTimingDescriptor(trigger_kind=TimingTriggerKind.AFTER_UNIT_DESTROYED)
+    if stratagem_id in {
+        shadow_legion_ir.CHANNELLED_WRATH_STRATAGEM_ID,
+        shadow_legion_ir.ENCROACHING_DARKNESS_STRATAGEM_ID,
+    }:
+        return replace(record.definition.timing, trigger_kind=TimingTriggerKind.DURING_PHASE)
     return record.definition.timing
 
 
@@ -118,8 +123,11 @@ def _shadow_legion_effect_metadata(stratagem_id: str) -> dict[str, object]:
                 shadow_legion_ir.SHADOW_LEGION_ENGAGED_ENEMY_UNITS_CONTEXT_KEY,
             ],
         }
+    if stratagem_id == shadow_legion_ir.DEATH_DENIED_STRATAGEM_ID:
+        return {"requires_own_turn": True}
     if stratagem_id == shadow_legion_ir.ENCROACHING_DARKNESS_STRATAGEM_ID:
         return {
+            "requires_own_turn": True,
             TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY: True,
             EFFECT_SELECTION_KIND_KEY: SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
             COMPANION_OPTIONAL_KEY: True,
@@ -142,6 +150,7 @@ def _shadow_legion_effect_metadata(stratagem_id: str) -> dict[str, object]:
         }
     if stratagem_id == shadow_legion_ir.BINDING_SHADOW_STRATAGEM_ID:
         return {
+            "requires_opponent_turn": True,
             TARGET_REQUIRED_NOT_IN_ENGAGEMENT_RANGE: True,
             EFFECT_SELECTION_KIND_KEY: SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
             COMPANION_OPTIONAL_KEY: True,

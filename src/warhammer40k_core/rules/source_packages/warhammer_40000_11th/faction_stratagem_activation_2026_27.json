@@ -4805,16 +4805,24 @@
       "target_descriptor": "That ASURYANI unit.",
       "effect_descriptor": "Your unit can make a Normal move of up to D6+1\". RESTRICTIONS: Until the end of the turn, your unit is not eligible to declare a charge or embark within a Transport.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "just_after_friendly_unit_has_shot",
       "phase_tokens": [
         "shooting"
       ],
       "target_kind": "friendly_unit",
-      "target_policy_id": "friendly_unit",
-      "required_keywords": [],
+      "target_policy_id": "just_shot_unit",
+      "required_keywords": [
+        "INFANTRY"
+      ],
       "required_keywords_any": [],
-      "required_faction_keywords": [],
-      "excluded_keywords": [],
+      "required_faction_keywords": [
+        "ASURYANI"
+      ],
+      "excluded_keywords": [
+        "AIRCRAFT",
+        "ASURMEN",
+        "WRAITH CONSTRUCT"
+      ],
       "excluded_faction_keywords": [],
       "rule_ir_hash": "7725ef97f679667804711e37ef72bc8ee0c6d47a638dd97912a0a206920bfe0c"
     },

@@ -689,30 +689,17 @@ def _shooting_declaration_request_for_aeldari_vehicle(
 def _aspect_shrine_shooting_unit_request(lifecycle: GameLifecycle) -> DecisionRequest:
     status = lifecycle.advance_until_decision_or_terminal()
     request = _decision_request(status)
-    assert request.decision_type == "resolve_sequencing_order"
-    stratagem_ids = ("000009900005", "000009900006")
-    order = {option.option_id.split(":")[-3]: option for option in request.options}
-    assert set(order) == set(stratagem_ids)
-    status = lifecycle.submit_decision(
-        DecisionResult.for_request(
-            result_id="aspect-token-order-shooting-start",
-            request=request,
-            selected_option_id=order[stratagem_ids[0]].option_id,
-        )
+    assert request.decision_type == STRATAGEM_DECISION_TYPE
+    context = stratagem_window_context_from_request(request)
+    assert context.phase is BattlePhase.SHOOTING
+    assert context.trigger_kind is TimingTriggerKind.START_PHASE
+    assert {option.option_id for option in request.options} == {
+        DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        f"use-stratagem:000009900005:target:{_AELDARI_UNIT_ID}",
+    }
+    status = _decline_stratagem_window_if_present(
+        lifecycle, status, result_id="aspect-token-decline-blitzing-firepower"
     )
-    for stratagem_id in stratagem_ids:
-        request = _decision_request(status)
-        assert request.decision_type == STRATAGEM_DECISION_TYPE
-        context = stratagem_window_context_from_request(request)
-        assert context.phase is BattlePhase.SHOOTING
-        assert context.trigger_kind is TimingTriggerKind.START_PHASE
-        assert {option.option_id for option in request.options} == {
-            DECLINE_STRATAGEM_WINDOW_OPTION_ID,
-            f"use-stratagem:{stratagem_id}:target:{_AELDARI_UNIT_ID}",
-        }
-        status = _decline_stratagem_window_if_present(
-            lifecycle, status, result_id=f"aspect-token-decline-shooting-start:{stratagem_id}"
-        )
     request = _decision_request(status)
     assert request.decision_type == SELECT_SHOOTING_UNIT_DECISION_TYPE
     return request

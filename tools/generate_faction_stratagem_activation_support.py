@@ -473,6 +473,25 @@ def _activation_profile_for_source_row(
     raw_row = raw_rows.get(source_row.stratagem_id)
     if raw_row is not None:
         profile = _activation_profile(source_row=source_row, raw_row=raw_row)
+        if source_row.source_row_id == "stratagem:aeldari:warhost:000009900006":
+            # The source's parenthetical exclusions are between "army" and "has shot".
+            if (
+                profile.when_descriptor
+                != (
+                    "Your Shooting phase, just after an Asuryani Infantry unit from your army "
+                    "(excluding Aircraft, Asurmen and Wraith Construct units) has shot."
+                )
+                or profile.target_descriptor != "That ASURYANI unit."
+            ):
+                raise ValueError("Warhost Fire and Fade source timing or target changed.")
+            return replace(
+                profile,
+                trigger_kind="just_after_friendly_unit_has_shot",
+                target_policy_id="just_shot_unit",
+                required_keywords=("INFANTRY",),
+                required_faction_keywords=("ASURYANI",),
+                excluded_keywords=("AIRCRAFT", "ASURMEN", "WRAITH CONSTRUCT"),
+            )
         if source_row.source_row_id == blood_legion_ir.BLOOD_BEGETS_SKULLS_SOURCE_ROW_ID:
             # Retained July 2026 Chaos Daemons faction pack, physical page 124.
             return replace(

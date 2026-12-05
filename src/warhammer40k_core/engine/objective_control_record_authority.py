@@ -1248,6 +1248,9 @@ def _validate_sticky_state_provenance(
     known_unit_ids = {
         unit.unit_instance_id for army in state.army_definitions for unit in army.units
     }
+    known_unit_ids.update(
+        attached.attached_unit_instance_id for attached in state.starting_attached_unit_records
+    )
     objective_ids = {result.objective_id for result in record.results}
     record_positions = {stored.record_id: index for index, stored in enumerate(record_history)}
     record_position = record_positions.get(record.record_id)

@@ -2895,6 +2895,7 @@ def test_punish_the_craven_native_fall_back(
     )
     from warhammer40k_core.engine.lifecycle import GameLifecycle
     from warhammer40k_core.engine.movement_proposals import (
+        MOVEMENT_PROPOSAL_DECISION_TYPE,
         MovementProposalPayload,
         MovementProposalRequest,
     )
@@ -2904,10 +2905,16 @@ def test_punish_the_craven_native_fall_back(
         FellBackUnitState,
     )
     from warhammer40k_core.engine.phases.movement_handler import MovementPhaseHandler
+    from warhammer40k_core.engine.physical_engagement import (
+        current_physically_engaged_enemy_rules_unit_ids,
+    )
     from warhammer40k_core.engine.stratagems import (
         DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        FALL_BACK_UNIT_CONTEXT_KEY,
         STRATAGEM_DECISION_TYPE,
+        stratagem_window_context_from_request,
     )
+    from warhammer40k_core.engine.timing_windows import TimingTriggerKind
     from warhammer40k_core.geometry.pathing import PathWitness
 
     attached_enemy = enemy_name == "exalted-eightbound-1"
@@ -3059,15 +3066,39 @@ def test_punish_the_craven_native_fall_back(
     cp_before = state.command_point_total("player-a")
     if variant == "cavalcade":
         if attached_enemy:
-            assert request.decision_type != STRATAGEM_DECISION_TYPE
-            assert request.actor_id == "player-b"
+            assert request.decision_type == STRATAGEM_DECISION_TYPE
+            assert request.actor_id == "player-a"
+            window = stratagem_window_context_from_request(request)
+            assert window.phase is BattlePhase.MOVEMENT
+            assert window.active_player_id == "player-b"
             assert (
-                MovementProposalRequest.from_decision_request_payload(
-                    request.payload
-                ).unit_instance_id
-                == enemy_id
+                window.trigger_kind is TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_SELECTED_TO_FALL_BACK
             )
-            assert cp_before == 1
+            assert isinstance(window.trigger_payload, dict)
+            assert window.trigger_payload[FALL_BACK_UNIT_CONTEXT_KEY] == enemy_id
+            assert bloodcrushers_id in current_physically_engaged_enemy_rules_unit_ids(
+                state=state, unit_instance_id=enemy_id
+            )
+            assert {choice.option_id for choice in request.options} == {
+                "use-stratagem:chaos-daemons:cavalcade-of-chaos:inescapable-manifestations"
+                f":target:{bloodcrushers_id}",
+                DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            }
+            status = session.submit_option(
+                request_id=request.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id="craven-decline-inescapable-manifestations",
+            )
+            proposal = status.decision_request
+            assert proposal is not None, status
+            assert proposal.decision_type == MOVEMENT_PROPOSAL_DECISION_TYPE
+            assert proposal.actor_id == "player-b"
+            movement = MovementProposalRequest.from_decision_request_payload(proposal.payload)
+            assert movement.unit_instance_id == enemy_id
+            assert movement.movement_phase_action == "fall_back"
+            assert movement.context is not None
+            assert movement.context["fall_back_mode"] == "ordered_retreat"
+            assert state.command_point_total("player-a") == cp_before == 1
             assert not state.stratagem_use_records
         else:
             assert request.decision_type == STRATAGEM_DECISION_TYPE
