@@ -71,6 +71,66 @@
         }
       }
     },
+    "docs/performance/current/aeldari-wave1-dice-sustained.json": {
+      "after_sha256": "5b0057b41021420ea89b1cfe897c9f0cb36555fd5fd857eb65e0906d2321ed56",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5b0057b41021420ea89b1cfe897c9f0cb36555fd5fd857eb65e0906d2321ed56",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-dice.json": {
+      "after_sha256": "32661bb6e4b52a276c00dd1af7e43d32c95c56abd45dcd8d7a29b47dd634554a",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "32661bb6e4b52a276c00dd1af7e43d32c95c56abd45dcd8d7a29b47dd634554a",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-movement.json": {
+      "after_sha256": "75cbdb7b5f2508913ea4d48fc37574d4d82e18750b5bc23b132a45e48eade098",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "75cbdb7b5f2508913ea4d48fc37574d4d82e18750b5bc23b132a45e48eade098",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-objective-control.json": {
+      "after_sha256": "550a6c61de41cb4f3a1dc8921e214a4339cd6c4db4b92cc93d52c9d0bfe7c9af",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "550a6c61de41cb4f3a1dc8921e214a4339cd6c4db4b92cc93d52c9d0bfe7c9af",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-reconstruction.json": {
+      "after_sha256": "5f75acd1c8445fd8c1430234a6a74c45e6f15cc5bb99f94190b35434782cd5cb",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "5f75acd1c8445fd8c1430234a6a74c45e6f15cc5bb99f94190b35434782cd5cb",
+          "before": null
+        }
+      }
+    },
+    "docs/performance/current/aeldari-wave1-visibility.json": {
+      "after_sha256": "cd3424ecf00228e46f6df1daa80210455048fce6c6e09558dd9d32a43fa4ee12",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "cd3424ecf00228e46f6df1daa80210455048fce6c6e09558dd9d32a43fa4ee12",
+          "before": null
+        }
+      }
+    },
     "docs/performance/policy-v3/operation-map.json": {
       "after_sha256": "f4d05e3ef6dcd63cb19c673908003008ab370cc48ae3c1bf8ece3022a59b7e56",
       "before_sha256": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea",
@@ -1272,6 +1332,54 @@
       "category": "governance",
       "operations": [],
       "rationale": "Repository policy or documentation for the reviewed Aeldari slice.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-dice-sustained.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-dice.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-movement.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-objective-control.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-reconstruction.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
+    "docs/performance/current/aeldari-wave1-visibility.json": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
       "selected_families": [],
       "source_obligation": "",
       "unchanged_work": ""
