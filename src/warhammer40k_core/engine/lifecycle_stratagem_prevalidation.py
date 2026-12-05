@@ -154,8 +154,11 @@ def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: Decisio
             request=request,
             handler=lifecycle._charge_phase_handler,
         )
+    bundle = lifecycle._require_runtime_content_bundle()
     batch = validate_pending_timing_stratagem_request(
-        decisions=lifecycle.decision_controller, request=request
+        decisions=lifecycle.decision_controller,
+        request=request,
+        stratagem_indexes_by_player_id=bundle.stratagem_indexes_by_player_id,
     )
     if batch is not None:
         nested_surge = (

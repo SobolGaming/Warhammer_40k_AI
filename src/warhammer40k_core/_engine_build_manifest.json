@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:6607b02bc07b93f3a9febeea859e8b304b90fd59a2523add9d28ce7eac773c97",
-  "fingerprint": "6607b02bc07b93f3a9febeea859e8b304b90fd59a2523add9d28ce7eac773c97",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9c89e454f48b9776283b4c43bf0836972fe903b0af8b092bf6d31b719ac41ac3",
+  "fingerprint": "9c89e454f48b9776283b4c43bf0836972fe903b0af8b092bf6d31b719ac41ac3",
   "resource_count": 3361,
   "resources": [
     {
@@ -11145,9 +11145,9 @@
       "sha256": "ca333ae5f8daf2f85b4e390af6cffd7b4f7050c0f781141540c3e89c52838b3d"
     },
     {
-      "byte_length": 7749,
+      "byte_length": 7893,
       "path": "warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py",
-      "sha256": "b603e1baccc528f6c52e320c08b92ff90c2ebce20752345790193edc4071219d"
+      "sha256": "47adc3e67b6184daa0e501e1f3ca6c9fddee57a546c5cda4ae999d7523935baf"
     },
     {
       "byte_length": 57766,
@@ -13425,9 +13425,9 @@
       "sha256": "5313ca7012e37857b1ac8019f662f0b9180707b862973cca1946829d7951220b"
     },
     {
-      "byte_length": 13112,
+      "byte_length": 13943,
       "path": "warhammer40k_core/engine/stratagem_timing_candidates.py",
-      "sha256": "cb07ef53b6ca00f66e984dd7fecf908d45c2193a9076adbdb1b21606316d228e"
+      "sha256": "eeb0b123d72e8dcbf8b07ec1387ce80b2c8af38f2bcc44c3e08a87cf6c34418f"
     },
     {
       "byte_length": 30406,

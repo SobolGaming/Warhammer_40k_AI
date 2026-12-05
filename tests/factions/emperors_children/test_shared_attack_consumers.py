@@ -313,9 +313,9 @@ def test_excessive_assault_real_ranged_attack_has_no_melee_reroll(
     )
 
 
-@pytest.mark.parametrize("distance", [8, 14, 20])
+@pytest.mark.parametrize(("distance", "phase_issued"), [(8, False), (14, True), (20, False)])
 def test_native_court_close_quarters_owns_ranged_distance_and_physical_profile(
-    faction_definitions: Section02Definitions, distance: int
+    faction_definitions: Section02Definitions, distance: int, phase_issued: bool
 ) -> None:
     d = faction_definitions
     s = scene(
@@ -333,18 +333,23 @@ def test_native_court_close_quarters_owns_ranged_distance_and_physical_profile(
     )
     anchor(s)
     bundle = s.session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
-    context = StratagemEligibilityContext.from_state(
-        state=s.state, player_id="owner", trigger_kind=TimingTriggerKind.START_PHASE
-    )
-    r = request(
-        request_stratagem_use_from_index(
-            state=s.state,
-            decisions=s.session.lifecycle.decision_controller,
-            index=bundle.stratagem_indexes_by_player_id["owner"],
-            context=context,
-            stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+    if phase_issued:
+        r = request(s.session.advance_until_decision_or_terminal())
+    else:
+        context = StratagemEligibilityContext.from_state(
+            state=s.state, player_id="owner", trigger_kind=TimingTriggerKind.START_PHASE
         )
-    )
+        r = request(
+            request_stratagem_use_from_index(
+                state=s.state,
+                decisions=s.session.lifecycle.decision_controller,
+                index=bundle.stratagem_indexes_by_player_id["owner"],
+                context=context,
+                stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+            )
+        )
+    assert isinstance(r.payload, dict)
+    assert ("timing_participant_id" in r.payload) is phase_issued
     option = next(
         o
         for o in r.options

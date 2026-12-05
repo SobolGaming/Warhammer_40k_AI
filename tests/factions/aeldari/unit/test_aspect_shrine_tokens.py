@@ -56,12 +56,20 @@ from tests.factions.aeldari.army_rule_helpers import (
 )
 from tests.support.section04_fixtures import choose, pending
 from tests.twin_linked_helpers import submit_next
+from warhammer40k_core.engine.attack_sequence import AttackSequence
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    attack_sequence_completed_event_id,
+)
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
-from warhammer40k_core.engine.decision_request import DecisionError
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.stratagem_activation import (
+    _records_for_profile,  # pyright: ignore[reportPrivateUsage]
     source_backed_detachment_stratagem_activation_records,
 )
+from warhammer40k_core.engine.phase import LifecycleStatus
+from warhammer40k_core.engine.phases import shooting_handler
+from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner, ReplayRunStatus
 from warhammer40k_core.engine.stratagems import (
     JUST_SHOT_UNIT_CONTEXT_KEY,
@@ -69,7 +77,9 @@ from warhammer40k_core.engine.stratagems import (
     StratagemEligibilityContext,
     StratagemTargetBinding,
     StratagemTargetKind,
+    request_stratagem_use_from_index,
     stratagem_use_options_from_index,
+    stratagem_window_context_from_request,
 )
 from warhammer40k_core.engine.stratagems_shot_target import just_shot_target_context_error
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
@@ -664,3 +674,108 @@ def test_warhost_incomplete_stratagems_are_never_offered_or_spent(
         ), later_transactions
         assert after.command_points == before.command_points + len(later_transactions)
         assert not state.stratagem_use_records
+
+
+@pytest.mark.parametrize("phase_issued", [False, True], ids=["standalone", "phase-issued"])
+def test_restored_historical_warhost_option_requires_live_catalog(
+    monkeypatch: pytest.MonkeyPatch, phase_issued: bool
+) -> None:
+    lifecycle, _ = _aspect_shrine_lifecycle_override_request(replacement_value=7, twin_linked=True)
+    session = LocalGameSession(lifecycle)
+    stratagem_id = "000009900006"
+    old_profile = next(
+        profile
+        for profile in faction_stratagem_activation_2026_27.stratagem_activation_profiles()
+        if profile.source_row_id == f"stratagem:aeldari:warhost:{stratagem_id}"
+    )
+    historical_index = StratagemCatalogIndex.from_records(_records_for_profile(old_profile))
+
+    def request_at_completed_shot(
+        *,
+        handler: ShootingPhaseHandler,
+        state: GameState,
+        decisions: DecisionController,
+        completed_sequence: AttackSequence,
+    ) -> LifecycleStatus:
+        event_id = attack_sequence_completed_event_id(
+            decisions=decisions,
+            attack_sequence=completed_sequence,
+        )
+        context = StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=completed_sequence.attacker_player_id,
+            trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
+            timing_window_id=f"historical-standalone:{event_id}",
+            trigger_payload={
+                JUST_SHOT_UNIT_CONTEXT_KEY: completed_sequence.attacking_unit_instance_id,
+                "attack_sequence_id": completed_sequence.sequence_id,
+                "attack_sequence_completed_event_id": event_id,
+            },
+        )
+        return request_stratagem_use_from_index(
+            state=state,
+            decisions=decisions,
+            index=historical_index,
+            context=context,
+            stratagem_cost_modifier_registry=handler.stratagem_cost_modifier_registry,
+        )
+
+    with monkeypatch.context() as historical:
+        if phase_issued:
+            handler = lifecycle._shooting_phase_handler  # pyright: ignore[reportPrivateUsage]
+            historical.setattr(
+                lifecycle,
+                "_shooting_phase_handler",
+                replace(handler, stratagem_index=historical_index),
+            )
+        else:
+            historical.setattr(
+                shooting_handler,
+                "_resolve_completed_shooting_attack_sequence_continuation",
+                request_at_completed_shot,
+            )
+        option_id = f"use-stratagem:{stratagem_id}:target:{_AELDARI_UNIT_ID}"
+        old_request = _pending_historical_shooting_option(session, option_id)
+
+    assert isinstance(old_request.payload, dict)
+    assert ("timing_participant_id" in old_request.payload) is phase_issued
+    context = stratagem_window_context_from_request(old_request)
+    assert context.player_id == old_request.actor_id == "player-a"
+    assert isinstance(context.trigger_payload, dict)
+    assert context.trigger_payload[JUST_SHOT_UNIT_CONTEXT_KEY] == _AELDARI_UNIT_ID
+    assert any(
+        event.event_type == "attack_sequence_completed"
+        and event.event_id == context.trigger_payload["attack_sequence_completed_event_id"]
+        for event in lifecycle.decision_controller.event_log.records
+    )
+    snapshot = lifecycle.to_payload()
+    restored = GameLifecycle.from_payload(snapshot)
+    assert restored.pending_decision_request() == old_request
+    before = restored.to_payload()
+    assert _state(restored).command_point_total("player-a") >= 1
+    result = DecisionResult.for_request(
+        request=old_request,
+        result_id="warhost:historical-activation",
+        selected_option_id=option_id,
+    )
+
+    status = restored.submit_decision(result)
+
+    assert status.status_kind is LifecycleStatusKind.INVALID
+    assert status.payload == {"invalid_reason": "stratagem_timing_authority_drift"}
+    assert restored.to_payload() == before
+
+
+def _pending_historical_shooting_option(
+    session: LocalGameSession, option_id: str
+) -> DecisionRequest:
+    for _ in range(40):
+        request = pending(session)
+        if any(option.option_id == option_id for option in request.options):
+            return request
+        assert _state(session.lifecycle).current_battle_phase is BattlePhase.SHOOTING
+        if request.decision_type == DICE_RESULT_OVERRIDE_DECISION_TYPE:
+            choose(session, request, "decline")
+        else:
+            submit_next(session, request)
+    raise AssertionError("The historical Shooting completion request was not issued.")
