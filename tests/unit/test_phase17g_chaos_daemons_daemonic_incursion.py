@@ -815,6 +815,7 @@ def test_corrupt_realspace_target_policy_uses_controlled_objective_selection() -
 
     selections = generic_metadata.controlled_objective_effect_selections_for_binding(
         state=state,
+        definition=definition,
         context=context,
         target_binding=target_binding,
     )
@@ -824,6 +825,7 @@ def test_corrupt_realspace_target_policy_uses_controlled_objective_selection() -
     assert (
         generic_metadata.objective_selection_error(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
             effect_selection=selected_marker,
@@ -833,6 +835,7 @@ def test_corrupt_realspace_target_policy_uses_controlled_objective_selection() -
     assert (
         generic_metadata.objective_selection_error(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
             effect_selection=None,
@@ -842,15 +845,17 @@ def test_corrupt_realspace_target_policy_uses_controlled_objective_selection() -
     assert (
         generic_metadata.objective_selection_error(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
             effect_selection=objective_marker_effect_selection("uncontrolled-objective"),
         )
-        == "objective_marker_not_controlled_by_target_unit"
+        == "objective_marker_not_controlled_or_in_target_range"
     )
     assert (
         generic_metadata.objective_selection_error(
             state=state,
+            definition=definition,
             context=context,
             target_binding=None,
             effect_selection=selected_marker,
@@ -860,6 +865,7 @@ def test_corrupt_realspace_target_policy_uses_controlled_objective_selection() -
     assert (
         generic_metadata.objective_selection_error(
             state=state,
+            definition=definition,
             context=context,
             target_binding=_friendly_daemon_target_binding(_RESERVE_UNIT_ID),
             effect_selection=selected_marker,
