@@ -436,7 +436,6 @@ def exercise_punish_the_craven_native_fall_back(
         },
     )
     if shocked:
-        movement_index = state.battle_phase_index
         state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
         state.active_player_id = "player-a"
         decisions = lifecycle.decision_controller
@@ -481,13 +480,15 @@ def exercise_punish_the_craven_native_fall_back(
         (outcome_trigger,) = rule_trigger_history(decisions).ready()
         assert outcome_trigger.kind is RuleTriggerKind.BATTLE_SHOCK_OUTCOME, outcome_trigger
         shooting_handler = lifecycle._shooting_phase_handler  # pyright: ignore[reportPrivateUsage]
-        # The native lifecycle drains the child outcome before re-entering Fight start.
-        trigger_status = advance_rule_triggers(
+        drain_rule_triggers = partial(
+            advance_rule_triggers,
             state=state,
             decisions=decisions,
             runtime_bundle_provider=lambda: bundle,
             shooting_handler_provider=lambda: shooting_handler,
         )
+        # The native lifecycle drains the child outcome before re-entering Fight start.
+        trigger_status = drain_rule_triggers()
         assert trigger_status is None, (
             trigger_status,
             tuple(request.to_payload() for request in decisions.queue.pending_requests),
@@ -506,11 +507,44 @@ def exercise_punish_the_craven_native_fall_back(
         assert state.battle_shocked_unit_ids == [enemy_id], events(
             session, "battle_shock_test_resolved"
         )
-        state.battle_phase_index = movement_index
         state.active_player_id = "player-b"
-        # The already-shocked unit must retest during B's Command phase.
-        record_completed_command_occurrences_for_fixture(state, decisions=decisions, config=config)
+        state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.COMMAND)
+        # The required retest leaves its outcome ready before Command can end.
+        command_status = lifecycle._advance_once()  # pyright: ignore[reportPrivateUsage]
+        assert command_status == LifecycleStatus.advanced(
+            stage=GameLifecycleStage.BATTLE,
+            payload={"phase_body_status": "deferred_rules_ready"},
+        ), (
+            command_status,
+            tuple(request.to_payload() for request in decisions.queue.pending_requests),
+            events(session, "battle_shock_test_resolved"),
+        )
+        assert state.current_battle_phase is BattlePhase.COMMAND
+        (command_outcome,) = rule_trigger_history(decisions).ready()
+        assert command_outcome.kind is RuleTriggerKind.BATTLE_SHOCK_OUTCOME, command_outcome
+        trigger_status = drain_rule_triggers()
+        assert trigger_status is None, (
+            trigger_status,
+            tuple(request.to_payload() for request in decisions.queue.pending_requests),
+        )
+        assert command_outcome.trigger_id in rule_trigger_history(decisions).completed
+        boundary_status = lifecycle._advance_once()  # pyright: ignore[reportPrivateUsage]
+        assert boundary_status == LifecycleStatus.advanced(
+            stage=GameLifecycleStage.BATTLE,
+            payload={
+                "completed_phase": "command",
+                "phase_body_status": "command_phase_complete",
+                "battle_round": state.battle_round,
+                "active_player_id": "player-b",
+                "current_phase": "movement",
+            },
+        ), (
+            boundary_status,
+            tuple(request.to_payload() for request in decisions.queue.pending_requests),
+            events(session, "battle_shock_test_resolved"),
+        )
         assert state.current_battle_phase is BattlePhase.MOVEMENT
+        assert not decisions.queue.pending_requests
         fight_event, command_event = events(session, "battle_shock_test_resolved")
         assert (fight_event["phase"], command_event["phase"]) == ("fight", "command")
         fight_test, command_test = (
