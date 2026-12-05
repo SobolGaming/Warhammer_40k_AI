@@ -5,15 +5,20 @@ from pathlib import Path
 
 import pytest
 
+from tests.support.private_randomness import fixture_private_rng_seed
+from tests.support.sorcerer_native import native_request, native_selection
 from warhammer40k_core.core.attributes import Characteristic
+from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.army_mustering import ArmyMusteringError, muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points, catalog_with_mfm_points
+from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.court_of_the_phoenician import (  # noqa: E501
     stratagems as court_stratagems,
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.spectacle_of_slaughter import (  # noqa: E501
     stratagems as spectacle_stratagems,
 )
+from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.list_validation import BattleSize
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
@@ -283,3 +288,66 @@ def test_court_roster_catalog_uses_fulgrims_mobile_keyword() -> None:
     fulgrim = catalog.datasheet_by_id("000004077")
     assert "MOBILE" in fulgrim.keywords.keywords
     assert all(ability.name != "Serpentine" for ability in fulgrim.abilities)
+
+
+def test_native_runtime_bundle_selects_both_detachments_for_their_owner() -> None:
+    package = court_of_slaughter_anvanth_2026_08.catalog_package()
+    owner = native_request(
+        player="owner",
+        leader_sheet="000004078",
+        bodyguard=None,
+        attached=False,
+        extra_units=(native_selection("000004089", "blades"),),
+    )
+    owner = replace(
+        owner,
+        battle_size=BattleSize.STRIKE_FORCE,
+        detachment_selection=replace(
+            owner.detachment_selection,
+            detachment_ids=("court-of-the-phoenician", "spectacle-of-slaughter"),
+        ),
+    )
+    opponent = replace(
+        native_request(player="opponent", leader_sheet="000004078", bodyguard=None, attached=False),
+        battle_size=BattleSize.STRIKE_FORCE,
+    )
+    config = GameConfig(
+        game_id="court-spectacle-detachment-admission",
+        private_rng_seed=fixture_private_rng_seed("court-spectacle-detachment-admission"),
+        ruleset_descriptor=RulesetDescriptor.warhammer_40000_eleventh_chapter_approved_2026_27(),
+        army_catalog=package.army_catalog,
+        army_muster_requests=(owner, opponent),
+        player_ids=("owner", "opponent"),
+        turn_order=("owner", "opponent"),
+        fixed_secondary_mission_ids=("assassination", "bring_it_down"),
+        model_geometries=package.model_geometries,
+    )
+
+    bundle = build_runtime_content_bundle(config)
+    restored_bundle = build_runtime_content_bundle(GameConfig.from_payload(config.to_payload()))
+    assert restored_bundle.activation.to_payload() == bundle.activation.to_payload()
+
+    court_ids = {
+        record.definition.stratagem_id
+        for record in court_stratagems.runtime_contribution().stratagem_records
+    }
+    spectacle_ids = {
+        record.definition.stratagem_id
+        for record in spectacle_stratagems.runtime_contribution().stratagem_records
+    }
+    for player_id, expected_ids in (("owner", court_ids | spectacle_ids), ("opponent", court_ids)):
+        index = bundle.stratagem_indexes_by_player_id[player_id]
+        restored_index = restored_bundle.stratagem_indexes_by_player_id[player_id]
+        assert restored_index.all_records() == index.all_records()
+        records = tuple(
+            record
+            for record in index.all_records()
+            if record.detachment_id in {"court-of-the-phoenician", "spectacle-of-slaughter"}
+        )
+        assert {record.definition.stratagem_id for record in records} == expected_ids
+        (prideful,) = (
+            record
+            for record in records
+            if record.definition.stratagem_id == court_stratagems.PRIDEFUL_SUPERIORITY_ID
+        )
+        assert prideful.definition.command_point_cost == 2
