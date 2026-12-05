@@ -1265,10 +1265,10 @@ def melee_target_unit_ids(
     )
 
     from warhammer40k_core.engine.fight_activation_target_history import (
-        current_melee_targets_after_activation_restrictions,
+        current_fight_attack_targets_after_activation_restrictions,
     )
 
-    return current_melee_targets_after_activation_restrictions(
+    return current_fight_attack_targets_after_activation_restrictions(
         state=state, unit_instance_id=unit_instance_id, target_ids=aircraft_targets
     )
 
@@ -1839,10 +1839,10 @@ def _melee_target_unit_ids_for_model(
         target_ids=tuple(sorted({*engaged, *extended})),
     )
     from warhammer40k_core.engine.fight_activation_target_history import (
-        current_melee_targets_after_activation_restrictions,
+        current_fight_attack_targets_after_activation_restrictions,
     )
 
-    return current_melee_targets_after_activation_restrictions(
+    return current_fight_attack_targets_after_activation_restrictions(
         state=state, unit_instance_id=unit_instance_id, target_ids=targets
     )
 

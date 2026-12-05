@@ -362,6 +362,20 @@ def _attack_pools_or_validation(
             message="Out-of-phase shooting declaration target is not allowed by its source.",
             field="declarations",
         )
+    from warhammer40k_core.engine.fight_activation_target_history import (
+        retained_fight_shooting_target_ids,
+    )
+
+    eligible_retained_target_ids = retained_fight_shooting_target_ids(
+        state=state, out_of_phase_state=out_of_phase_state, target_ids=proposal_target_unit_ids
+    )
+    if eligible_retained_target_ids != proposal_target_unit_ids:
+        return ShootingProposalValidationResult.invalid(
+            proposal_request_id=proposal.proposal_request_id,
+            violation_code="target_runtime_target_restriction",
+            message="Retained shot target is forbidden by a Fight phase activation effect.",
+            field="declarations",
+        )
     hidden_target_model_ids = _hidden_target_model_ids(
         state=state,
         ruleset_descriptor=ruleset_descriptor,

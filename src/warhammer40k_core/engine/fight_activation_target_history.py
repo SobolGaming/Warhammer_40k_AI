@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.event_log import EventRecord, JsonValue
     from warhammer40k_core.engine.fight_activation_abilities import FightActivationAbilityContext
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.phases.shooting_model import OutOfPhaseShootingState
 
 FORBIDDEN_MELEE_TARGETS_KEY = "forbidden_melee_target_unit_instance_ids"
 
@@ -104,7 +105,7 @@ def earlier_fight_phase_attack_target_ids(
     return tuple(sorted(target_ids))
 
 
-def current_melee_targets_after_activation_restrictions(
+def current_fight_attack_targets_after_activation_restrictions(
     *,
     state: GameState | None,
     unit_instance_id: str,
@@ -130,7 +131,7 @@ def current_melee_targets_after_activation_restrictions(
             continue
         replay = payload.get("replay_payload")
         if not isinstance(replay, dict):
-            raise GameLifecycleError("Melee target restriction lacks activation evidence.")
+            raise GameLifecycleError("Fight attack target restriction lacks activation evidence.")
         excluded.update(_target_ids(replay.get(FORBIDDEN_MELEE_TARGETS_KEY)))
     if not excluded:
         return target_ids
@@ -144,7 +145,31 @@ def current_melee_targets_after_activation_restrictions(
     )
 
 
+def retained_fight_shooting_target_ids(
+    *,
+    state: GameState,
+    out_of_phase_state: OutOfPhaseShootingState | None,
+    target_ids: tuple[str, ...],
+) -> tuple[str, ...]:
+    if (
+        not target_ids
+        or out_of_phase_state is None
+        or out_of_phase_state.parent_phase is not BattlePhase.FIGHT
+        or state.current_battle_phase is not BattlePhase.FIGHT
+    ):
+        return target_ids
+    from warhammer40k_core.engine.retained_shooting import current_retained_shooter
+
+    if current_retained_shooter(state=state) is None:
+        return target_ids
+    return current_fight_attack_targets_after_activation_restrictions(
+        state=state,
+        unit_instance_id=out_of_phase_state.selected_unit_instance_id,
+        target_ids=target_ids,
+    )
+
+
 def _target_ids(value: JsonValue) -> tuple[str, ...]:
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
-        raise GameLifecycleError("Melee target history requires target unit IDs.")
+        raise GameLifecycleError("Fight attack history requires target unit IDs.")
     return tuple(item for item in value if isinstance(item, str))

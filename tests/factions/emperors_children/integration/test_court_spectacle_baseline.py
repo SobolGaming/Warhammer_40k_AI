@@ -25,6 +25,7 @@ from tests.support.section04_fixtures import (
     declare_shooting,
     finish_attacks,
     pending,
+    shooting_payload,
     shooting_request,
     weapon_rows,
 )
@@ -86,7 +87,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
     stratagems as spectacle_stratagems,
 )
 from warhammer40k_core.engine.fight_activation_target_history import (
-    current_melee_targets_after_activation_restrictions,
+    current_fight_attack_targets_after_activation_restrictions,
 )
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_resolution import melee_target_unit_ids
@@ -940,6 +941,94 @@ def test_terrifying_crescendo_accepts_its_owner_after_normal_shooting() -> None:
     assert selected["target_unit_instance_id"] == target.unit_instance_id
 
 
+def _assert_sensational_retained_shooting_targets(
+    config: GameConfig,
+    state: GameState,
+    fighter: UnitInstance,
+    previous: UnitInstance,
+    fresh: UnitInstance,
+    *,
+    restricted: bool,
+) -> None:
+    # Isolate the retained shooting window while keeping the native activation effect.
+    branch = GameState.from_payload(state.to_payload())
+    lifecycle = GameLifecycle()
+    lifecycle.start(config)
+    lifecycle.state = branch
+    lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    session = LocalGameSession(lifecycle)
+    set_pose(branch, fighter, (Pose.at(6, 59),))
+    set_pose(branch, previous, (Pose.at(14, 59),), enemy=True)
+    set_pose(branch, fresh, (Pose.at(12, 55),), enemy=True)
+    model = fighter.own_model_ids()[0]
+    branch.record_model_destruction_reaction_sources(
+        model_instance_id=model,
+        sources=(
+            DestructionReactionSource(
+                source_id="fixture:fighting-shooter",
+                source_rule_id="fixture:fighting-shooter",
+                reaction_kind=DestructionReactionKind.SHOOT_ON_DEATH,
+            ),
+        ),
+    )
+    begin_rule_model_destruction_for_fixture(
+        state=branch,
+        decisions=lifecycle.decision_controller,
+        model_id=model,
+        destroying_player_id="opponent",
+        source_unit_id=previous.unit_instance_id,
+        source_model_id=previous.own_model_ids()[0],
+    )
+    keep = begin(session)
+    assert keep.decision_type == "select_destruction_reaction"
+    request = choose(session, "fixture:fighting-shooter", result_id="sensational-retained-fighter")
+    assert request.decision_type == "submit_shooting_declaration"
+    assert request.actor_id == "owner"
+    assert isinstance(request.payload, dict)
+    proposal = request.payload["proposal_request"]
+    assert isinstance(proposal, dict)
+    candidates = proposal["target_candidates"]
+    assert isinstance(candidates, list)
+    legal_targets = {
+        target_id
+        for candidate in candidates
+        if isinstance(candidate, dict)
+        and candidate["is_legal"]
+        and isinstance(target_id := candidate["target_unit_instance_id"], str)
+    }
+    assert fresh.unit_instance_id in legal_targets
+    assert (previous.unit_instance_id in legal_targets) is not restricted
+    rows = weapon_rows(request)[:1]
+    if restricted:
+        invalid = session.submit_parameterized_payload(
+            request_id=request.request_id,
+            result_id="sensational-forbidden-retained-target",
+            payload=shooting_payload(request, rows, (previous.unit_instance_id,)),
+        )
+        assert invalid.status_kind is LifecycleStatusKind.INVALID
+        assert isinstance(invalid.payload, dict)
+        validation = invalid.payload["proposal_validation"]
+        assert isinstance(validation, dict)
+        assert validation["violations"] == [
+            {
+                "violation_code": "target_runtime_target_restriction",
+                "message": "Retained shot target is forbidden by a Fight phase activation effect.",
+                "field": "declarations",
+            }
+        ]
+        assert pending(session) == request
+    allowed = fresh if restricted else previous
+    declare_shooting(session, request, rows, (allowed.unit_instance_id,))
+    finish_attacks(session)
+    (record,) = events(session, "out_of_phase_shooting_declaration_accepted")
+    assert record["unit_instance_id"] == fighter.unit_instance_id
+    assert record["parent_phase"] == BattlePhase.FIGHT.value
+    assert any(
+        completed["sequence_id"] == record["attack_sequence_id"]
+        for completed in events(session, "attack_sequence_completed")
+    )
+
+
 @pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
 def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: bool) -> None:
     definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
@@ -1068,10 +1157,18 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
     assert untouched_enemy.unit_instance_id in targets
     assert (engaged_at_start.unit_instance_id in targets) is not accept
     shot_and_fresh = (new_enemy.unit_instance_id, untouched_enemy.unit_instance_id)
-    history_candidates = current_melee_targets_after_activation_restrictions(
+    history_candidates = current_fight_attack_targets_after_activation_restrictions(
         state=state, unit_instance_id=fighter.unit_instance_id, target_ids=shot_and_fresh
     )
     assert (new_enemy.unit_instance_id in history_candidates) is not accept
+    _assert_sensational_retained_shooting_targets(
+        session.lifecycle.config,
+        state,
+        fighter,
+        new_enemy,
+        untouched_enemy,
+        restricted=accept,
+    )
     profile = next(
         wargear.weapon_profiles[0]
         for wargear in definitions.package.army_catalog.wargear
@@ -1105,7 +1202,7 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
     assert state.current_battle_phase is BattlePhase.FIGHT
     assert modifiers.modified_weapon_profile(profile_context) == actual
     assert (
-        current_melee_targets_after_activation_restrictions(
+        current_fight_attack_targets_after_activation_restrictions(
             state=state, unit_instance_id=fighter.unit_instance_id, target_ids=shot_and_fresh
         )
         == history_candidates
@@ -1120,7 +1217,7 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
     assert expired.strength == profile.strength
     assert expired.armor_penetration == profile.armor_penetration
     assert (
-        current_melee_targets_after_activation_restrictions(
+        current_fight_attack_targets_after_activation_restrictions(
             state=state, unit_instance_id=fighter.unit_instance_id, target_ids=shot_and_fresh
         )
         == shot_and_fresh
