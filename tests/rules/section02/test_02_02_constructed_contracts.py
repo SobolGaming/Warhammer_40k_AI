@@ -50,6 +50,7 @@ from warhammer40k_core.engine.random_weapon_profiles import evaluate_attack_weap
 from warhammer40k_core.engine.reaction_windows import ReactionWindow, ReactionWindowKind
 from warhammer40k_core.engine.reserves import resolve_reserve_arrival
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
+from warhammer40k_core.engine.stratagem_catalog import eleventh_edition_stratagem_index
 from warhammer40k_core.engine.triggered_movement import (
     TriggeredMovementDescriptor,
     TriggeredMovementKind,
@@ -256,6 +257,7 @@ def test_02_02_03_random_move_is_resolved_at_selection_and_used_for_budget(
         decisions=decisions,
         active_selection=selection,
         ruleset_descriptor=descriptor,
+        stratagem_index=eleventh_edition_stratagem_index(),
         ability_index=AbilityCatalogIndex.from_records(()),
         runtime_modifier_registry=RuntimeModifierRegistry.empty(),
     )

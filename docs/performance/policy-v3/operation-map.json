@@ -43310,6 +43310,39 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "daemons-v995-denizens-archived-target-test": {
+      "paths": [
+        "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py"
+      ],
+      "owners": [
+        "@module",
+        "test_denizens_target_policy_requires_deep_strike_arriving_unit"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-two-round-opt-in-fixture": {
+      "paths": [
+        "tests/support/daemons_v995_native_smoke.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_completed_phases",
+        "_assert_reserve_history",
+        "_drive_smoke",
+        "_placements",
+        "_reserve_action",
+        "_sequencing_option_id",
+        "_start_matchup",
+        "_verify_replay",
+        "_write_checkpoint",
+        "main"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

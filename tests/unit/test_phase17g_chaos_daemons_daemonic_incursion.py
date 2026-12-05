@@ -159,6 +159,11 @@ from warhammer40k_core.engine.phases.movement import (
     MovementPhaseHandler,
     MovementPhaseState,
 )
+from warhammer40k_core.engine.phases.movement_reinforcements import (
+    INGRESS_PLACEMENT_KIND_KEY,
+    committed_deep_strike_context,
+    current_ingress_commitment,
+)
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
 from warhammer40k_core.engine.primary_reserve_entry_lifecycle_integrity import (
     validate_primary_reserve_entry_lifecycle_integrity,
@@ -917,19 +922,63 @@ def test_corrupt_realspace_target_policy_uses_controlled_objective_selection() -
 
 def test_denizens_target_policy_requires_deep_strike_arriving_unit() -> None:
     state, reserve_state, _reserve_unit = _daemonic_incursion_reserve_state()
-    context = _daemonic_stratagem_context(
-        state=state,
-        phase=BattlePhase.MOVEMENT,
-        trigger_kind=TimingTriggerKind.START_PHASE,
+    _set_movement_ready_for_reinforcements(state, battle_round=2)
+    (record,) = (
+        candidate
+        for candidate in daemonic_stratagems.runtime_contribution().stratagem_records
+        if candidate.definition.stratagem_id
+        == daemonic_incursion_ir.DENIZENS_OF_THE_WARP_STRATAGEM_ID
     )
+    definition = record.definition
     target_binding = _friendly_daemon_target_binding(reserve_state.unit_instance_id)
-    definition = _daemonic_stratagem_definition(
-        daemonic_incursion_ir.DENIZENS_OF_THE_WARP_STRATAGEM_ID
+    decisions = DecisionController()
+    handler = MovementPhaseHandler(
+        ruleset_descriptor=_ruleset(),
+        stratagem_index=StratagemCatalogIndex.from_records((record,)),
+    )
+    selection = decision_request(handler.begin_phase(state=state, decisions=decisions))
+    assert (
+        submit_handler_decision(
+            handler=handler,
+            state=state,
+            decisions=decisions,
+            request=selection,
+            option_id=reserve_state.unit_instance_id,
+            result_id="denizens:select-unit",
+        )
+        is None
+    )
+    action = decision_request(handler.begin_phase(state=state, decisions=decisions))
+    (deep_strike,) = (
+        option.option_id
+        for option in action.options
+        if isinstance(option.payload, dict)
+        and option.payload.get(INGRESS_PLACEMENT_KIND_KEY) == BattlefieldPlacementKind.DEEP_STRIKE
+    )
+    assert (
+        submit_handler_decision(
+            handler=handler,
+            state=state,
+            decisions=decisions,
+            request=action,
+            option_id=deep_strike,
+            result_id="denizens:commit-deep-strike",
+        )
+        is None
+    )
+    commitment = current_ingress_commitment(state=state, decisions=decisions)
+    assert commitment is not None
+    result, committed_reserve, kind = commitment
+    assert committed_reserve == reserve_state
+    assert kind is BattlefieldPlacementKind.DEEP_STRIKE
+    context = committed_deep_strike_context(
+        state=state, unit_instance_id=committed_reserve.unit_instance_id, result_id=result.result_id
     )
 
     assert stratagems_targeting._deep_strike_arriving_unit_ids(
         state=state,
         player_id="player-a",
+        context=context,
     ) == (reserve_state.unit_instance_id,)
     assert (
         stratagems_targeting._target_binding_error(
@@ -949,7 +998,7 @@ def test_denizens_target_policy_requires_deep_strike_arriving_unit() -> None:
         replace(
             reserve_state,
             status=ReserveStatus.ARRIVED,
-            arrived_battle_round=1,
+            arrived_battle_round=state.battle_round,
             arrived_phase=BattlePhase.MOVEMENT.value,
         )
     )
@@ -958,6 +1007,7 @@ def test_denizens_target_policy_requires_deep_strike_arriving_unit() -> None:
         stratagems_targeting._deep_strike_arriving_unit_ids(
             state=state,
             player_id="player-a",
+            context=context,
         )
         == ()
     )
