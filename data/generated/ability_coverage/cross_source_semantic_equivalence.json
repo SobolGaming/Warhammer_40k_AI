@@ -98276,12 +98276,12 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "9ad5337be55a8d05a8cbaaf4446f2b7617095273dada87bf70b6bb28cc871530",
+      "equivalence_hash": "0cda8d97c4aac1a8fa667b0125a6f835516dba808a5ef20cd0530cfd7cb553c7",
       "execution_status": "generic_ir_executable",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:cavalcade-of-chaos:chaos-daemons:cavalcade-of-chaos:inescapable-manifestations",
-      "normalized_text_hash": "10743809a1817eece270b46239bf1e16a6dfeb4e5a2dd786aa8513b2c232c3dc",
+      "normalized_text_hash": "19b1ca3c5a888affddeacaa4fae66104a35420e471f3a6d73bb4ea2c014d7af4",
       "owner_id": "cavalcade-of-chaos",
       "owner_name": "Cavalcade of Chaos",
       "rule_id": "chaos-daemons:cavalcade-of-chaos:inescapable-manifestations",
@@ -98291,7 +98291,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "d38e73f04e066d86235dbdb9cd3d2be910f98e2e60b983e31f2dcf5379ae4400",
-      "semantic_hash": "259e9207f6a46cb77573961e8f7ef7bb3b25e46fb8c740bea3421ca90ec4a711",
+      "semantic_hash": "c460a5dd14e3b47c53a84ae09a3fada2e3233be40fd3c26f2aeba31b8e31f3cc",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:chaos-daemons:cavalcade-of-chaos",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:cavalcade-of-chaos:chaos-daemons:cavalcade-of-chaos:inescapable-manifestations",
@@ -121988,8 +121988,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "107954c724a86eaf2ea7932a10a849db2b86f912885440c2e5a51cd4822bff3c",
+  "source_payload_checksum_sha256": "fca6935b5a1e91b17c28b8bfab58e80015210b5168be229b5f2fd6e88b857938",
   "source_text_unavailable_member_count": 111,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "4e518a5cbfe2ea4099a2e6f620e13dd416f4236158e2316f19a62cd2f833d8f1"
+  "upstream_execution_checksum_sha256": "17a37c42051ebdb9535bbbcc3fe366ce62fe1667f61388c05f66ddbd8cc0ce3b"
 }

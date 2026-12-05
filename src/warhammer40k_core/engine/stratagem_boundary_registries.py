@@ -6,6 +6,12 @@ from collections.abc import Mapping
 from functools import partial
 
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
+from warhammer40k_core.engine.command_phase_start_hooks import (
+    CommandPhaseStartEffectContext,
+    CommandPhaseStartHookBinding,
+    CommandPhaseStartHookRegistry,
+)
+from warhammer40k_core.engine.command_phase_start_sequencing import command_start_timing_context
 from warhammer40k_core.engine.faction_content.stratagem_record_merge import (
     combine_stratagem_indexes_with_runtime_overrides,
 )
@@ -18,7 +24,12 @@ from warhammer40k_core.engine.shooting_phase_start_hooks import (
 )
 from warhammer40k_core.engine.stratagem_catalog import eleventh_edition_stratagem_index
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
-from warhammer40k_core.engine.stratagem_timing_candidates import stratagem_timing_candidates
+from warhammer40k_core.engine.stratagem_timing_candidates import (
+    COMMAND_START_OBJECTIVE_STRATAGEMS_HOOK_ID,
+    COMMAND_START_OBJECTIVE_STRATAGEMS_SOURCE_ID,
+    is_command_start_objective_stratagem,
+    stratagem_timing_candidates,
+)
 from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
@@ -62,6 +73,68 @@ def with_stratagem_boundary_rules(
                 ),
             )
         ),
+    )
+
+
+def with_command_start_objective_stratagems(
+    start: CommandPhaseStartHookRegistry,
+    *,
+    stratagems: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> CommandPhaseStartHookRegistry:
+    indexes = {
+        player: StratagemCatalogIndex.from_records(
+            tuple(
+                record
+                for record in index.records_for(TimingTriggerKind.START_PHASE)
+                if not record.disabled and is_command_start_objective_stratagem(record)
+            )
+        )
+        for player, index in stratagems.items()
+    }
+    if not any(index.records_for(TimingTriggerKind.START_PHASE) for index in indexes.values()):
+        return start
+    return CommandPhaseStartHookRegistry.from_bindings(
+        (
+            *start.bindings,
+            CommandPhaseStartHookBinding(
+                hook_id=COMMAND_START_OBJECTIVE_STRATAGEMS_HOOK_ID,
+                source_id=COMMAND_START_OBJECTIVE_STRATAGEMS_SOURCE_ID,
+                candidate_handler=partial(
+                    command_start_stratagem_candidates, indexes=indexes, costs=costs
+                ),
+            ),
+        )
+    )
+
+
+def command_start_stratagem_candidates(
+    context: CommandPhaseStartEffectContext,
+    *,
+    indexes: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> tuple[TimingRuleCandidate, ...]:
+    window = command_start_timing_context(
+        context.state,
+        battle_round=context.state.battle_round,
+        active_player_id=context.active_player_id,
+    ).timing_window
+    return tuple(
+        candidate
+        for player in context.state.player_ids
+        for candidate in stratagem_timing_candidates(
+            state=context.state,
+            decisions=context.decisions,
+            index=indexes[player],
+            context=StratagemEligibilityContext.from_state(
+                state=context.state,
+                player_id=player,
+                trigger_kind=TimingTriggerKind.START_PHASE,
+                timing_window_id=window.window_id,
+            ),
+            cost_modifiers=costs,
+            requested_event_type="phase_start_stratagem_requested",
+        )
     )
 
 

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
+    OBJECTIVE_MARKER_CONTEXT_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
     companion_effect_selections_for_binding,
     controlled_objective_effect_selections_for_binding,
@@ -565,7 +566,12 @@ def _record_can_enumerate_targets(
         context=context,
         target_binding=None,
     )
-    return unavailable is None or unavailable == "insufficient_command_points"
+    # A concrete objective is supplied by effect enumeration for each legal binding.
+    return unavailable in (
+        None,
+        "insufficient_command_points",
+        f"{OBJECTIVE_MARKER_CONTEXT_KEY}_required",
+    )
 
 
 def _effect_selections_for_binding(
@@ -653,6 +659,7 @@ def _effect_selections_for_binding(
     if selection_kind == CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND:
         return controlled_objective_effect_selections_for_binding(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
         )

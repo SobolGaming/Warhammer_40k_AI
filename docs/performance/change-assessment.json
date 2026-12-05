@@ -1,33 +1,33 @@
 {
-  "base": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
+  "base": "a57854c4c7c89f8ec7d9ec42cd1521437288f12d",
   "changes": {
     "FACTION_INTEGRATION.md": {
-      "after_sha256": "657a8b6783c31a9b7e396b253d3fa2d06ca4f6aed57d8a0d354a8c7d923e1b52",
-      "before_sha256": "f22e942016d06b617f8ef952e8bed96609d72ca013e722e7674f1bc5598570e2",
+      "after_sha256": "21c0c55823edbe0aaabd6ed39ba810a79dc905730f1291378ba18d07f8fdcf94",
+      "before_sha256": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc",
       "owners": {
         "@document": {
-          "after": "657a8b6783c31a9b7e396b253d3fa2d06ca4f6aed57d8a0d354a8c7d923e1b52",
-          "before": "f22e942016d06b617f8ef952e8bed96609d72ca013e722e7674f1bc5598570e2"
+          "after": "21c0c55823edbe0aaabd6ed39ba810a79dc905730f1291378ba18d07f8fdcf94",
+          "before": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc"
         }
       }
     },
     "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
-      "after_sha256": "1e12edc31f72b9e39f7036f52bb0a04e89f7a9d070504d4e489e8b1b3743725e",
-      "before_sha256": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3",
+      "after_sha256": "2f07496e0b034ae42d0ded8f70216c626672dd6bd05fefc3e059677a5c870c42",
+      "before_sha256": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36",
       "owners": {
         "@document": {
-          "after": "1e12edc31f72b9e39f7036f52bb0a04e89f7a9d070504d4e489e8b1b3743725e",
-          "before": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3"
+          "after": "2f07496e0b034ae42d0ded8f70216c626672dd6bd05fefc3e059677a5c870c42",
+          "before": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36"
         }
       }
     },
     "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
-      "after_sha256": "c3980376e36d1f70cb4e1ef4b6fdbf785af24a0c44ba5e5d0161dbd190cc7860",
-      "before_sha256": "19fc9e9678a41f8f45e6a79d2f18504130bb2930c6c8f385ecadd6ac767423ba",
+      "after_sha256": "3c7d238e03bf93cd27cdd4c8ed10a7a8cdbac260e6af1018d05e94b9046285ed",
+      "before_sha256": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9",
       "owners": {
         "@document": {
-          "after": "c3980376e36d1f70cb4e1ef4b6fdbf785af24a0c44ba5e5d0161dbd190cc7860",
-          "before": "19fc9e9678a41f8f45e6a79d2f18504130bb2930c6c8f385ecadd6ac767423ba"
+          "after": "3c7d238e03bf93cd27cdd4c8ed10a7a8cdbac260e6af1018d05e94b9046285ed",
+          "before": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9"
         }
       }
     },
@@ -42,12 +42,22 @@
       }
     },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
-      "after_sha256": "ba684bf8a152e770ca5c4c0f03cf730ca7bf6f12fa1dd3c510dc118f7ca2c435",
-      "before_sha256": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c",
+      "after_sha256": "9ce03ebe93116af1f83b6d086b35c2ed13a284725f1e0a085ace373367292a18",
+      "before_sha256": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77",
       "owners": {
         "@document": {
-          "after": "ba684bf8a152e770ca5c4c0f03cf730ca7bf6f12fa1dd3c510dc118f7ca2c435",
-          "before": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c"
+          "after": "9ce03ebe93116af1f83b6d086b35c2ed13a284725f1e0a085ace373367292a18",
+          "before": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77"
+        }
+      }
+    },
+    "docs/factions/aeldari.md": {
+      "after_sha256": "a093728e053f6f7d7f30e82f982dd8767e833bd99e940c756985c9ba2f47898c",
+      "before_sha256": "7f465081c264c6818698fc7732ab802805f1bdb3bed828d060f443637f0bb053",
+      "owners": {
+        "@document": {
+          "after": "a093728e053f6f7d7f30e82f982dd8767e833bd99e940c756985c9ba2f47898c",
+          "before": "7f465081c264c6818698fc7732ab802805f1bdb3bed828d060f443637f0bb053"
         }
       }
     },
@@ -61,83 +71,23 @@
         }
       }
     },
-    "docs/performance/current/aeldari-wave1-dice-sustained.json": {
-      "after_sha256": "9580a8948d4ed131c540e2e8fe0f5e5adaf4bf45f0cc95545de0f260b7197abf",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "9580a8948d4ed131c540e2e8fe0f5e5adaf4bf45f0cc95545de0f260b7197abf",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/aeldari-wave1-dice.json": {
-      "after_sha256": "4f36871d316b4cf2df40cb47ec548d337fc4b8d8eb835c934e6272c2f6949747",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "4f36871d316b4cf2df40cb47ec548d337fc4b8d8eb835c934e6272c2f6949747",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/aeldari-wave1-movement.json": {
-      "after_sha256": "4d8723d0cbc767a0f6b076954b12a1b13b1590732c1a969a8359790e6ab76e1e",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "4d8723d0cbc767a0f6b076954b12a1b13b1590732c1a969a8359790e6ab76e1e",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/aeldari-wave1-objective-control.json": {
-      "after_sha256": "a2a508c34ba7d9686014e3ba9f93ffabb447cd2fab5d61ae5de24827fb8c159f",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "a2a508c34ba7d9686014e3ba9f93ffabb447cd2fab5d61ae5de24827fb8c159f",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/aeldari-wave1-reconstruction.json": {
-      "after_sha256": "35836c4f8adac9c1b464572af2b4dd86676fe36e4f519b3c686872efadc8d0b7",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "35836c4f8adac9c1b464572af2b4dd86676fe36e4f519b3c686872efadc8d0b7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/aeldari-wave1-visibility.json": {
-      "after_sha256": "7a75124d4458efd27c074c46b8b59e6726eb3ed72c63ff1c414d697db8194c01",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "7a75124d4458efd27c074c46b8b59e6726eb3ed72c63ff1c414d697db8194c01",
-          "before": null
-        }
-      }
-    },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "05c8482355f7b0e3c25522082c1e65423fd68e2df8d6c63ac51a59e6bed4bb90",
-      "before_sha256": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
+      "after_sha256": "f4d05e3ef6dcd63cb19c673908003008ab370cc48ae3c1bf8ece3022a59b7e56",
+      "before_sha256": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea",
       "owners": {
         "@document": {
-          "after": "05c8482355f7b0e3c25522082c1e65423fd68e2df8d6c63ac51a59e6bed4bb90",
-          "before": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670"
+          "after": "f4d05e3ef6dcd63cb19c673908003008ab370cc48ae3c1bf8ece3022a59b7e56",
+          "before": "a5fc0859d3494a2c0210cef0c806f4a570159a5ad13f0219282d8ebf8198a9ea"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "33f6b8f068e247a853a6cbfed594b6d9aeeb3aee3cd579d3293c7628401e9c23",
-      "before_sha256": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
+      "after_sha256": "1f067ad2094bb4d88c4cd44e8987a26d1e1ade55ce4afd4f8e3ab2d254d0090d",
+      "before_sha256": "60ff4db2ebe9a3880a26a97d43e7281a5e471368efa39a5177a2599c6d909f1c",
       "owners": {
         "@document": {
-          "after": "33f6b8f068e247a853a6cbfed594b6d9aeeb3aee3cd579d3293c7628401e9c23",
-          "before": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240"
+          "after": "1f067ad2094bb4d88c4cd44e8987a26d1e1ade55ce4afd4f8e3ab2d254d0090d",
+          "before": "60ff4db2ebe9a3880a26a97d43e7281a5e471368efa39a5177a2599c6d909f1c"
         }
       }
     },
@@ -670,12 +620,12 @@
       }
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
-      "after_sha256": "8325f65e85d4181d7dbf1d03f29e23ab14ca1274ae6e7d95e2f2a6a2465fa2aa",
-      "before_sha256": "e5d73dd9073c0533829a1435a0da184fb9397a21de9a4917d20359b5b6ebb25e",
+      "after_sha256": "ed4935a67dab2f78a50f001ef1c83169f1a478d0b0a772aad0564d8419938c30",
+      "before_sha256": "94394374709528bbcd6b1fd7ae972eef558b8b7e612411da3955a39314a9579e",
       "owners": {
         "_enumerated_target_bindings": {
-          "after": "146c20e6aa5001310a1d9bbee310838e34d935e3f1f4411f95e968df075ef92e",
-          "before": "48f1968b2b62ca04772b9f422536483800a85bce0ae40ca3a802de08d5085fac"
+          "after": "2be589f11bb78fe5e06fb27472ce0dbc23839f1ceda55657bc3b28ddc129947d",
+          "before": "38a27d9df67757a3e65b35940dd57a0701ff3b4d3cd0942073e054dc812cb25d"
         }
       }
     },
@@ -690,26 +640,26 @@
       }
     },
     "src/warhammer40k_core/engine/stratagems_requests.py": {
-      "after_sha256": "56da3d2699de5c68ee3bcc71b7c8d5a7924dc20e819a4c9503b86e4a77bc00ac",
-      "before_sha256": "1668494246f32053da518ae4ace8ef91ecfcde91fe1c9cc45d1596f94e76786f",
+      "after_sha256": "ab2be01e59080eeefa6e9ec4e5af88129c26a8ed2fc2614d4d6b6bc33812541a",
+      "before_sha256": "ba61c7cd36ab733857bd978ef3b3a3685d17673d5b703731fa3efcfc18ff8df9",
       "owners": {
         "_effect_selections_for_binding": {
-          "after": "026f8c1ca7902dddd25310d28a741f8bae837ed75c7fa9929d1e42142df9fcdf",
-          "before": "fa6c2f263d744740bf95406c0d0faae031abe61eb553c11e55922d62adc49cd7"
+          "after": "24ff30ab48cf5d4696ee18f51cdfd9046bcc91eb6193e515d1d1ac97162b6acc",
+          "before": "b29054c079275c88ce49bf557c7e3b097330ec18edcae746a1aac97c6590b1e1"
         }
       }
     },
     "src/warhammer40k_core/engine/stratagems_targeting.py": {
-      "after_sha256": "e578dedab296562e77829292a0eabbe3758220c7116e540f3f773c67ffbe2b85",
-      "before_sha256": "6d3cf3130280b0680c191d2e9ce92a75276f40703f38bd0ef44d6a957dd6d1b4",
+      "after_sha256": "e6846032e02cfce10d45b98c4148a95e2d47062a5f93fbba0dc82aa48da19bc4",
+      "before_sha256": "eb5863e87ef93b1ff051a7aec1b8bdc213ac125d526ae2dd583a4f26680dc75e",
       "owners": {
         "@module": {
           "after": "46e98bbe45a5ef5e565abd87b9ae4f17d5ee8742bcae16cc8662d8aac6670a27",
           "before": "c8f922c0b158ee2c165a2689738b8aeff5ed22df2499a6ae955b43f501d03c27"
         },
         "_target_binding_error": {
-          "after": "688ac716b09ac0b39f824820cabad887a6e68e6ab8267d549277a79c68460bcf",
-          "before": "af4d70c3c64edde730c25a5845641b5b9b61c9c25b0afaa8ecac2ce1d533f94f"
+          "after": "6e8ecf86494bf4a3f9b41a4d2e043b2587e27ab4c827040d5021c34a30548065",
+          "before": "bf27e1d55d7dff36c4381ac1c41af5dba077a2ea5d0f64c90576d515a5c78963"
         }
       }
     },
@@ -1167,12 +1117,26 @@
         }
       }
     },
+    "tests/infrastructure/rule_execution/unit/test_generic_rule_ability_registry.py": {
+      "after_sha256": "be9d50bc4b679a1ca8fd01257fcfe8fb5e53fd632c7826364e49a7e39328c662",
+      "before_sha256": "9aaf2f77a7778d7c4c578ddda0a11bf05c068b6adea7fbb9f702b2046d1fd18e",
+      "owners": {
+        "@module": {
+          "after": "d3393453069b539151dd45df9502fd391699049672d78cba762902da7dc71622",
+          "before": "2ee17e479c5b0e0072354db184bc57c46e35ab78d43b7719c359604277c84d90"
+        },
+        "test_generic_lifecycle_shared_handlers_reject_wrong_context_types": {
+          "after": "b7d065309d9df4b2c6965a6edca66d9ade3e89bef224f8603e6bf9ac4c402b6e",
+          "before": "a55d2901797e20f96fca4f69a67039330dec208417401a7b5280ec2ea01eecb0"
+        }
+      }
+    },
     "tests/infrastructure/source_governance/unit/test_blocked_row_classification.py": {
-      "after_sha256": "b60004552fe608cade7d497df459d1331909a1a61e0044a3ee34c66b9609654f",
+      "after_sha256": "45a2ce7f9ba01f93a229927407a7ac141d3d850223c24a2301ec0beafa7bd731",
       "before_sha256": "b10de433dbd34b4fb9d4d6deb1e3aada7099370338ddccf194daf346136af289",
       "owners": {
         "@module": {
-          "after": "1a8b0a4663f40c3010e6a0f2203dd2f466f6c817d91be89210c6c5698ddf8c78",
+          "after": "39fa35852ceb0bab0d3a5a8005001d6974626b5d02865049e70af495a3869f03",
           "before": "65a075c7858437663f5ab5d8ffab21d65ff774e9402f8748e11079a60d040d49"
         },
         "test_phase17i_existing_template_report_uses_phase17c_template_families": {
@@ -1184,7 +1148,7 @@
           "before": "cc87e5445e4f586c61e0fe0918def620770b99c5b8bd8ada1ffb231b2815af9a"
         },
         "test_phase17i_source_text_boundaries_are_explicit": {
-          "after": "a01ec3c9972adeae42f5635dfd76e6eea1945b631f93ecb634c127d6157a8f01",
+          "after": "15a7bbb0d45d398f41d0bb620807cd5fc93e1e57b049b9243ec0bf95ce120014",
           "before": "3166d61720251c96c9e99ef31b6f153a393fd5bb6d3c915987db5deea5dfbbda"
         }
       }
@@ -1200,6 +1164,20 @@
         "scene": {
           "after": "45e92ac06829918c5a048540b14836e007422ca592e7929922a19b9e3b76d162",
           "before": "906f69468e4379e681c1141cba3a7a65339b568bf6872a0021cac4b03e6d1177"
+        }
+      }
+    },
+    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+      "after_sha256": "227ddfbdc13a363e5a0155c837e572fb6f2c372dde95ff1e932f481803f2bd8c",
+      "before_sha256": "d654c833671554ab9e848751fc5d7b7399f025845ee363f495ca369623d5403d",
+      "owners": {
+        "@module": {
+          "after": "a861e45feb2c26c00d61c7b018f8150918d33af985830b280a069c73eca00945",
+          "before": "dcc4dae0f7a8da9ba950a7b67beac6720ae53a9f9e8f92cce7549008a9c1f16e"
+        },
+        "test_archraider_setup_choice_records_selected_model_state_and_event": {
+          "after": "00651b69273c74b29a7142ab11ae03029b4309813647de44a1fa9040807c20b6",
+          "before": "660969575b0acac4e64a8169d43ba4300259d55f7987e85b65d5ebd8e66d3b11"
         }
       }
     },
@@ -1228,7 +1206,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "28f01dd0e41c7de47ca0325bf6e096f9a77b8032fbf2193c509b525ce28f3d7f",
+  "operation_map_sha256": "8c93ca5ea0729f15f8df2e47a0e80def2a873a1185df922b100ad520dc8caf75",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "FACTION_INTEGRATION.md": {
@@ -1282,58 +1260,18 @@
       "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
       "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
+    "docs/factions/aeldari.md": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Regenerates the Aeldari support document from the exact existing source and runtime inventory.",
+      "selected_families": [],
+      "source_obligation": "",
+      "unchanged_work": ""
+    },
     "docs/factions/guides/aeldari.md": {
       "category": "governance",
       "operations": [],
       "rationale": "Repository policy or documentation for the reviewed Aeldari slice.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/current/aeldari-wave1-dice-sustained.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/current/aeldari-wave1-dice.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/current/aeldari-wave1-movement.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/current/aeldari-wave1-objective-control.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/current/aeldari-wave1-reconstruction.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
-      "selected_families": [],
-      "source_obligation": "",
-      "unchanged_work": ""
-    },
-    "docs/performance/current/aeldari-wave1-visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Adds independently reviewable current comparison evidence produced by the policy-selected driver.",
       "selected_families": [],
       "source_obligation": "",
       "unchanged_work": ""
@@ -1506,11 +1444,11 @@
     "src/warhammer40k_core/engine/lifecycle.py": {
       "category": "rule_semantics",
       "operations": [
-        "order135-gathered-attack-steps",
-        "serialization-replay",
-        "d04-combat-lifecycle-continuation",
+        "attack-reroll-casualty-order",
         "counteroffensive-fight-type",
-        "attack-reroll-casualty-order"
+        "d04-combat-lifecycle-continuation",
+        "order135-gathered-attack-steps",
+        "serialization-replay"
       ],
       "rationale": "Enforce the retained source population and actual choices before accepting setup ordering or a finite continuation.",
       "selected_families": [
@@ -1813,6 +1751,16 @@
       "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
       "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
+    "tests/infrastructure/rule_execution/unit/test_generic_rule_ability_registry.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-restructure-tests-infrastructure-rule_execution-unit-test_generic_rule_ability_registry.py"
+      ],
+      "rationale": "Exercises both Battle Formation wrong-context guards with an explicit test descriptor.",
+      "selected_families": [],
+      "source_obligation": "Preserves the generic guard coverage after the default Archraider hook moved to Start Battle.",
+      "unchanged_work": "The test invokes the existing guards without changing the runtime registry."
+    },
     "tests/infrastructure/source_governance/unit/test_blocked_row_classification.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1834,6 +1782,17 @@
       "source_obligation": "The pinned Aeldari v995 detachment rules and two late setup and CP decisions use their source-backed authority.",
       "unchanged_work": "Existing engine operations, benchmark workload drivers, fixture bytes and budgets retain their prior definitions."
     },
+    "tests/unit/test_phase17g_aeldari_corsair_coterie.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "aeldari-wave1-archraider-legacy-static-fixture",
+        "slashing-dive-move-completed-mortal-wound-receipt"
+      ],
+      "rationale": "Uses the typed Start Battle hook contexts and the final setup boundary for the legacy Archraider test.",
+      "selected_families": [],
+      "source_obligation": "Checks model selection at the final setup step and rejects duplicate application.",
+      "unchanged_work": "The native runtime, fixture builders and performance drivers are unchanged."
+    },
     "tools/generate_court_of_slaughter_anvanth_catalog.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1846,5 +1805,5 @@
       "unchanged_work": "The source documentation and generated evidence preserve the existing comparison drivers and their fixture bytes."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1c89aed3430042bbd857eb167330c1d754a310ea19d715a1653e7a09ad29e72b"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3e8f5832d36f49a6636fad349931479d5a479a58c9ab9d92f6cfdcfacacff520"
 }

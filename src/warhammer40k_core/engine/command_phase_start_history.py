@@ -141,11 +141,8 @@ def validate_occurrence(
         rows=by_type[authority.COMMAND_START_ORDER_REQUESTED_EVENT],
     )
     pauses = by_type[authority.COMMAND_START_EFFECT_PAUSED_EVENT]
-    later_progress = tuple(
-        index
-        for index, event in occurrence_events
-        if event.event_type != authority.COMMAND_START_EFFECT_PAUSED_EVENT
-    )
+    # A subsequent provider pause also advances the boundary after a recorded response.
+    later_progress = tuple(index for index, _ in occurrence_events)
     unresolved_effects = authority.validate_effect_pauses(
         decisions=decisions,
         registry=registry,

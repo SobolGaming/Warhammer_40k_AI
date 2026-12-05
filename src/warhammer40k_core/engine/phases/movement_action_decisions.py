@@ -2,6 +2,8 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.battlefield_state import battlefield_placement_kind_from_token
+
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.forced_desperate_escape_stratagem_source import (
@@ -68,6 +70,7 @@ def _movement_action_options_for_selected_unit(
     movement_state: MovementPhaseState,
     unit_instance_id: str,
     ruleset_descriptor: RulesetDescriptor,
+    stratagem_index: StratagemCatalogIndex,
     ability_index: AbilityCatalogIndex,
     runtime_modifier_registry: RuntimeModifierRegistry,
 ) -> tuple[DecisionOption, ...]:
@@ -135,23 +138,42 @@ def _movement_action_options_for_selected_unit(
             phase=BattlePhase.MOVEMENT,
         ):
             return (remain_stationary,)
-        ingress = DecisionOption(
-            option_id=MovementPhaseActionKind.INGRESS.value,
-            label="Ingress",
-            payload={
-                "movement_phase_action": MovementPhaseActionKind.INGRESS.value,
-                "unit_instance_id": unit_instance_id,
-                "unit_location": candidate.location.value,
-                "reserve_kind": reserve_state.reserve_kind.value,
-                "reserve_origin": reserve_state.reserve_origin.value,
-            },
+        from warhammer40k_core.engine.phases.movement_reinforcements import (
+            INGRESS_PLACEMENT_KIND_KEY,
+            ingress_commitment_records,
         )
+
+        ingress_payload: dict[str, JsonValue] = {
+            "movement_phase_action": MovementPhaseActionKind.INGRESS.value,
+            "unit_instance_id": unit_instance_id,
+            "unit_location": candidate.location.value,
+            "reserve_kind": reserve_state.reserve_kind.value,
+            "reserve_origin": reserve_state.reserve_origin.value,
+        }
+        ingress_id = MovementPhaseActionKind.INGRESS.value
+        ingress: tuple[DecisionOption, ...] = (
+            DecisionOption(option_id=ingress_id, label="Ingress", payload=ingress_payload),
+        )
+        if ingress_commitment_records(state=state, index=stratagem_index):
+            unit = _unit_for_reserve_state(
+                scenario=_battlefield_scenario(state), reserve_state=reserve_state
+            )
+            kinds = _reserve_placement_kinds_for_unit(reserve_state=reserve_state, unit=unit)
+            if BattlefieldPlacementKind.DEEP_STRIKE in kinds:
+                ingress = tuple(
+                    DecisionOption(
+                        option_id=ingress_id if len(kinds) == 1 else f"{ingress_id}:{kind.value}",
+                        label=f"Ingress ({kind.value.replace('_', ' ').title()})",
+                        payload={**ingress_payload, INGRESS_PLACEMENT_KIND_KEY: kind.value},
+                    )
+                    for kind in kinds
+                )
         if reserve_state.arrival_is_required_at(
             battle_round=state.battle_round,
             phase=BattlePhase.MOVEMENT,
         ):
-            return (ingress,)
-        return (remain_stationary, ingress)
+            return ingress
+        return (remain_stationary, *ingress)
 
     if candidate.location is not MovementUnitLocationKind.EMBARKED:
         raise GameLifecycleError("Unsupported movement unit location.")
@@ -206,6 +228,7 @@ def _request_movement_action(
     decisions: DecisionController,
     active_selection: MovementUnitSelection,
     ruleset_descriptor: RulesetDescriptor,
+    stratagem_index: StratagemCatalogIndex,
     ability_index: AbilityCatalogIndex,
     runtime_modifier_registry: RuntimeModifierRegistry,
 ) -> LifecycleStatus:
@@ -257,6 +280,7 @@ def _request_movement_action(
             movement_state=movement_state,
             unit_instance_id=active_selection.unit_instance_id,
             ruleset_descriptor=ruleset_descriptor,
+            stratagem_index=stratagem_index,
             ability_index=ability_index,
             runtime_modifier_registry=runtime_modifier_registry,
         ),
@@ -321,21 +345,27 @@ def _apply_movement_action_decision(
             )
         ):
             raise GameLifecycleError("Ingress is not currently legal for the selected unit.")
+        from warhammer40k_core.engine.phases.movement_reinforcements import (
+            INGRESS_PLACEMENT_KIND_KEY,
+            reinforcement_selection_payload,
+        )
+
+        token = payload.get(INGRESS_PLACEMENT_KIND_KEY)
+        kind = None if token is None else battlefield_placement_kind_from_token(token)
         decisions.event_log.append(
             "reinforcement_unit_selected",
-            {
-                "game_id": state.game_id,
-                "battle_round": state.battle_round,
-                "active_player_id": active_player_id,
-                "phase": BattlePhase.MOVEMENT.value,
-                "step": MovementPhaseStepKind.MOVE_UNITS.value,
-                "unit_instance_id": active_selection.unit_instance_id,
-                "request_id": result.request_id,
-                "result_id": result.result_id,
-                "selected_move_type": MovementPhaseActionKind.INGRESS.value,
-                "phase_body_status": "reinforcement_unit_selected",
-            },
+            reinforcement_selection_payload(
+                game_id=state.game_id,
+                battle_round=state.battle_round,
+                player_id=active_player_id,
+                unit_instance_id=active_selection.unit_instance_id,
+                result=result,
+                committed_kind=kind,
+                movement_selection_result_id=active_selection.result_id,
+            ),
         )
+        if kind is not None:
+            return None
         return _request_reinforcement_placement(
             state=state,
             decisions=decisions,

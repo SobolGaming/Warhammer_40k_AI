@@ -30,6 +30,12 @@ ROOT = Path(__file__).resolve().parents[2]
 FACTION_INTEGRATION_PATH = ROOT / "FACTION_INTEGRATION.md"
 
 
+def _assert_gate_checksum(document: str, gate: str, label: str, expected: str) -> None:
+    section = document.partition(f"\n## {gate}\n")[2].partition("\n## ")[0]
+    checksum = section.partition(f"\n- {label}:\n")[2].partition("\n")[0]
+    assert checksum == f"  `{expected}`", (gate, label, checksum)
+
+
 def test_faction_integration_queue_source_matches_seed_package_metadata() -> None:
     document = FACTION_INTEGRATION_PATH.read_text(encoding="utf-8")
     identity = faction_detachment_source.source_package_identity_payload()
@@ -108,7 +114,8 @@ def test_faction_integration_records_phase17e_completion_gate() -> None:
     normalized_document = " ".join(document.split())
     identity = faction_coverage_source.source_package_identity_payload()
 
-    assert "## Phase 17E Completion Gate" in document
+    gate = "Phase 17E Completion Gate"
+    assert f"## {gate}" in document
     assert identity["source_package_id"] in document
     assert (
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
@@ -120,7 +127,12 @@ def test_faction_integration_records_phase17e_completion_gate() -> None:
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] in document
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
+    )
     assert "all 28 faction-pack PDF manifest records" in document
     assert "no unapproved unsupported descriptor remains" in normalized_document
     assert "not runtime fallbacks" in document
@@ -133,7 +145,8 @@ def test_faction_integration_records_phase17f_execution_gate() -> None:
     package = faction_execution_source.phase17f_execution_package()
     status_counts = package.status_counts()
 
-    assert "## Phase 17F Execution Gate" in document
+    gate = "Phase 17F Execution Gate"
+    assert f"## {gate}" in document
     assert identity["source_package_id"] in document
     assert (
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
@@ -146,8 +159,15 @@ def test_faction_integration_records_phase17f_execution_gate() -> None:
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] in document
-    assert identity["upstream_payload_checksum_sha256"] in document
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
+    )
+    _assert_gate_checksum(
+        document, gate, "upstream Phase 17E checksum", identity["upstream_payload_checksum_sha256"]
+    )
     assert f"emits {len(package.execution_records)} execution records" in normalized_document
     assert (
         f"{status_counts[Phase17FExecutionStatus.BLOCKED_STRUCTURED_SEMANTICS_REQUIRED.value]} "
@@ -216,7 +236,8 @@ def test_faction_integration_records_phase17i_blocked_row_classification_report(
     identity = blocked_classification_source.source_package_identity_payload()
     report = blocked_classification_source.phase17i_blocked_row_classification_report()
 
-    assert "## Phase 17I Blocked Row Classification Report" in document
+    gate = "Phase 17I Blocked Row Classification Report"
+    assert f"## {gate}" in document
     assert identity["source_package_id"] in document
     assert (
         "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
@@ -228,8 +249,15 @@ def test_faction_integration_records_phase17i_blocked_row_classification_report(
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] in document
-    assert identity["upstream_payload_checksum_sha256"] in document
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
+    )
+    _assert_gate_checksum(
+        document, gate, "upstream Phase 17F checksum", identity["upstream_payload_checksum_sha256"]
+    )
     assert identity["wahapedia_source_version"] in document
     bridge_edition_dir, bridge_year, bridge_month, bridge_day = identity[
         "wahapedia_source_version"
@@ -255,7 +283,8 @@ def test_faction_integration_records_phase17i_named_handler_budget() -> None:
     identity = named_handler_budget_source.source_package_identity_payload()
     report = named_handler_budget_source.phase17i_named_handler_budget_report()
 
-    assert "## Phase 17I Named Handler Budget" in document
+    gate = "Phase 17I Named Handler Budget"
+    assert f"## {gate}" in document
     assert "- [Phase 17I Named Handler Budget](#phase-17i-named-handler-budget)" in document
     assert identity["source_package_id"] in document
     assert (
@@ -268,8 +297,15 @@ def test_faction_integration_records_phase17i_named_handler_budget() -> None:
     assert identity["upstream_identity"] in document
     assert f"source edition: `{identity['source_edition']}`" in document
     assert identity["imported_at_schema_version"] in document
-    assert identity["source_payload_checksum_sha256"] in document
-    assert identity["upstream_payload_checksum_sha256"] in document
+    _assert_gate_checksum(
+        document,
+        gate,
+        "source-payload SHA-256 checksum",
+        identity["source_payload_checksum_sha256"],
+    )
+    _assert_gate_checksum(
+        document, gate, "upstream Phase 17F checksum", identity["upstream_payload_checksum_sha256"]
+    )
     assert f"tracks {len(report.named_handler_records)} executable named-handler" in (
         normalized_document
     )

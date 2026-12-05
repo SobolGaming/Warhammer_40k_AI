@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldTransitionBatch,
+    battlefield_placement_kind_from_token,
 )
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
@@ -538,8 +539,19 @@ def _validate_ordinary_arrival_selection_chain(
     )
     if len(source_decisions) != 1:
         raise GameLifecycleError("Reserve arrival placement request predecessor drift.")
+    from warhammer40k_core.engine.phases.movement_reinforcements import (
+        INGRESS_PLACEMENT_KIND_KEY,
+        reinforcement_selection_payload,
+    )
+
     source = source_decisions[0]
-    raw_reserve_state = (proposal_request.context or {}).get("reserve_state")
+    proposal_context = proposal_request.context or {}
+    raw_reserve_state = proposal_context.get("reserve_state")
+    committed_kind = (
+        battlefield_placement_kind_from_token(proposal_context[INGRESS_PLACEMENT_KIND_KEY])
+        if INGRESS_PLACEMENT_KIND_KEY in proposal_context
+        else None
+    )
     if not isinstance(raw_reserve_state, dict):
         raise GameLifecycleError("Reserve arrival selection lacks ReserveState authority.")
     try:
@@ -561,13 +573,17 @@ def _validate_ordinary_arrival_selection_chain(
         "reserve_kind": reserve_state.reserve_kind.value,
         "reserve_origin": reserve_state.reserve_origin.value,
     }
+    legal_option_ids = {MovementPhaseActionKind.INGRESS.value}
+    if committed_kind is not None:
+        expected_result_payload[INGRESS_PLACEMENT_KIND_KEY] = committed_kind.value
+        legal_option_ids.add(f"{MovementPhaseActionKind.INGRESS.value}:{committed_kind.value}")
     if (
         source.request.decision_type != SELECT_MOVEMENT_ACTION_DECISION_TYPE
         or source.result.decision_type != SELECT_MOVEMENT_ACTION_DECISION_TYPE
         or source.request.actor_id != expected_owner_id
         or source.result.actor_id != expected_owner_id
         or source.request.payload != expected_request_payload
-        or source.result.selected_option_id != MovementPhaseActionKind.INGRESS.value
+        or source.result.selected_option_id not in legal_option_ids
         or source.result.payload != expected_result_payload
     ):
         raise GameLifecycleError("Reserve arrival reinforcement selection authority drift.")
@@ -583,18 +599,34 @@ def _validate_ordinary_arrival_selection_chain(
         event_records=event_records,
         field_name="Reserve arrival reinforcement selection result",
     )
-    expected_terminal_payload: dict[str, JsonValue] = {
-        "game_id": proposal_request.game_id,
-        "battle_round": proposal_request.battle_round,
-        "active_player_id": expected_owner_id,
-        "phase": proposal_request.phase,
-        "step": "move_units",
-        "unit_instance_id": proposal_request.unit_instance_id,
-        "request_id": source.result.request_id,
-        "result_id": source.result.result_id,
-        "selected_move_type": MovementPhaseActionKind.INGRESS.value,
-        "phase_body_status": "reinforcement_unit_selected",
-    }
+    movement_selection_result_id = None
+    if committed_kind is not None:
+        selections = [
+            event
+            for event in event_records
+            if event.event_type == "movement_unit_selected"
+            and isinstance(event.payload, dict)
+            and event.payload.get("game_id") == proposal_request.game_id
+            and event.payload.get("battle_round") == proposal_request.battle_round
+            and event.payload.get("active_player_id") == expected_owner_id
+            and event.payload.get("unit_instance_id") == proposal_request.unit_instance_id
+            and event.payload.get("phase") == proposal_request.phase
+            and event_index_by_id[event.event_id] < event_index_by_id[requested.event_id]
+        ]
+        if not selections or not isinstance(selection_payload := selections[-1].payload, dict):
+            raise GameLifecycleError("Reserve arrival commitment lacks its movement selection.")
+        movement_selection_result_id = _required_event_identifier(
+            selection_payload.get("result_id"), field_name="Ingress movement selection result ID"
+        )
+    expected_terminal_payload = reinforcement_selection_payload(
+        game_id=proposal_request.game_id,
+        battle_round=proposal_request.battle_round,
+        player_id=expected_owner_id,
+        unit_instance_id=proposal_request.unit_instance_id,
+        result=source.result,
+        committed_kind=committed_kind,
+        movement_selection_result_id=movement_selection_result_id,
+    )
     terminal_events = tuple(
         event
         for event in event_records
@@ -861,6 +893,8 @@ def validate_primary_reserve_placement_request_authority(
                 raise GameLifecycleError("Reserve request historical component lineage drift.")
             authoritative_model_ids_by_component[component_id].update(model_ids)
     handler_id = proposal_context.get("stratagem_handler_id")
+    from warhammer40k_core.engine.phases.movement_reinforcements import INGRESS_PLACEMENT_KIND_KEY
+
     expected_context_keys = {
         "component_unit_instance_ids",
         "model_instance_ids",
@@ -868,6 +902,14 @@ def validate_primary_reserve_placement_request_authority(
     }
     if handler_id is None:
         expected_context_keys.add("step")
+        if INGRESS_PLACEMENT_KIND_KEY in proposal_context:
+            committed_kind = battlefield_placement_kind_from_token(
+                proposal_context[INGRESS_PLACEMENT_KIND_KEY]
+            )
+            if committed_kind not in expected_placement_kinds:
+                raise GameLifecycleError("Reserve arrival committed placement kind is illegal.")
+            expected_placement_kinds = (committed_kind,)
+            expected_context_keys.add(INGRESS_PLACEMENT_KIND_KEY)
     else:
         expected_context_keys.update(("stratagem_handler_id", "stratagem_use"))
         if handler_id in {
