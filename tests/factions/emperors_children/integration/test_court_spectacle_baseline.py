@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.factions.emperors_children.court_spectacle_v995 import october_catalog
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_court import (
     _court_battle_lifecycle,
     _court_stratagem_decision_result,
@@ -32,11 +33,11 @@ from tests.support.section12_fixtures import (
 from tests.support.section12_fixtures import session_for as fight_session_for
 from tests.support.sorcerer_native import native_request, native_selection
 from warhammer40k_core.adapters.local_session import LocalGameSession
-from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
+from warhammer40k_core.core.weapon_profiles import AbilityDescriptor, WeaponKeyword
 from warhammer40k_core.engine.army_mustering import ArmyMusteringError, muster_army
-from warhammer40k_core.engine.army_points import calculate_mfm_army_points, catalog_with_mfm_points
+from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.attack_sequence_completion_hooks import (
     attack_sequence_completed_event_id,
     wound_loss_target_unit_ids_for_sequence,
@@ -200,7 +201,7 @@ def test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections() -
     assert historical_prices.total_points == roster.declared_total_points == 2000
 
     current_source = mfm_2026_10.source_package()
-    current_catalog = _october_catalog(historical_catalog)
+    current_catalog = october_catalog(historical_catalog)
     current_prices = calculate_mfm_army_points(
         catalog=current_catalog, request=historical_request, source_package=current_source
     )
@@ -276,42 +277,13 @@ def test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections() -
     )
 
 
-def _october_catalog(historical_catalog: ArmyCatalog) -> ArmyCatalog:
-    historical_source = mfm_2026_07.source_package()
-    current_source = mfm_2026_10.source_package()
-    # Bind the October points records explicitly. The July catalog retains its display
-    # names and its own authority, including the two parenthetical Upgrade labels.
-    return catalog_with_mfm_points(
-        catalog=replace(
-            historical_catalog,
-            enhancements=tuple(
-                replace(
-                    enhancement,
-                    source_id=enhancement.source_id.replace(
-                        historical_source.source_package_id,
-                        current_source.source_package_id,
-                        1,
-                    ),
-                )
-                if enhancement.source_id.startswith(
-                    f"{historical_source.source_package_id}:faction:emperors-children:"
-                )
-                else enhancement
-                for enhancement in historical_catalog.enhancements
-            ),
-        ),
-        faction_id="emperors-children",
-        source_package=current_source,
-    )
-
-
 def test_strike_force_variant_cuts_only_tormentors() -> None:
     original = load_player_army_list(_ROSTER)
     variant = load_player_army_list(
         Path(__file__).with_name("fixtures") / "court-of-slaughter-strike-force-v995.json"
     )
     package = court_of_slaughter_anvanth_2026_08.catalog_package()
-    catalog = _october_catalog(package.army_catalog)
+    catalog = october_catalog(package.army_catalog)
     request = army_muster_request_from_player_army_list(
         catalog=catalog,
         army_list=variant,
@@ -468,10 +440,23 @@ def test_native_runtime_bundle_selects_both_detachments_for_their_owner() -> Non
         assert prideful.definition.command_point_cost == 2
 
 
-@pytest.mark.parametrize("save", [1, 6], ids=("wound-lost", "save-passed"))
-def test_shooting_wound_loss_evidence_survives_restore(save: int) -> None:
+@pytest.mark.parametrize(
+    ("save", "devastating"),
+    [(1, False), (6, False), (1, True)],
+    ids=("wound-lost", "save-passed", "devastating-wounds"),
+)
+def test_shooting_wound_loss_evidence_survives_restore(save: int, devastating: bool) -> None:
     definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
     state, target, sequence = native_sequence(definitions)
+    if devastating:
+        (pool,) = sequence.attack_pools
+        weapon = pool.weapon_profile
+        profile = replace(
+            weapon,
+            keywords=(*weapon.keywords, WeaponKeyword.DEVASTATING_WOUNDS),
+            abilities=(*weapon.abilities, AbilityDescriptor.devastating_wounds()),
+        )
+        sequence = replace(sequence, attack_pools=(replace(pool, weapon_profile=profile),))
     state.army_definitions[:] = [
         replace(
             army,
@@ -489,10 +474,16 @@ def test_shooting_wound_loss_evidence_survives_restore(save: int) -> None:
         source_id="fixture",
         source_kind=CommandPointSourceKind.OTHER,
     )
-    decisions, _, blocked = resolve(
-        state, sequence, fixed_sequence_dice(sequence, target, (6,), (6,), (save,))
-    )
+    dice = fixed_sequence_dice(sequence, target, (6,), (6,), (save,))
+    decisions, _, blocked = resolve(state, sequence, dice[:2] if devastating else dice)
     assert blocked is None
+    assert (
+        any(
+            event.event_type == "devastating_wounds_mortal_wounds_applied"
+            for event in decisions.event_log.records
+        )
+        is devastating
+    )
     expected = (target.unit_instance_id,) if save == 1 else ()
     assert (
         wound_loss_target_unit_ids_for_sequence(decisions=decisions, sequence=sequence) == expected
