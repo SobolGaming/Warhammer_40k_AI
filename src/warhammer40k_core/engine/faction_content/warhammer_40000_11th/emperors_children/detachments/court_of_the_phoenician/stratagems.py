@@ -6,6 +6,9 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.stratagems import (
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
     JUST_SHOT_UNIT_TARGET_POLICY_ID,
+    NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+    NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
+    NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
     StratagemAvailabilityKind,
     StratagemCatalogRecord,
     StratagemCategory,
@@ -53,7 +56,8 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     trigger_kind=TimingTriggerKind.START_PHASE,
                     phase=BattlePhase.SHOOTING,
                     target_descriptor="one_friendly_emperors_children_unit",
-                    when_descriptor="either_players_shooting_phase_attack_targets_unit",
+                    when_descriptor="opponents_shooting_phase",
+                    requires_opponent_turn=True,
                     effect_descriptor="wound_roll_minus_one_when_strength_exceeds_toughness",
                 ),
                 _stratagem_record(
@@ -70,11 +74,13 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                 _stratagem_record(
                     stratagem_id=PRIDEFUL_SUPERIORITY_ID,
                     name="PRIDEFUL SUPERIORITY",
+                    command_point_cost=2,
                     category=StratagemCategory.BATTLE_TACTIC,
                     trigger_kind=TimingTriggerKind.START_PHASE,
                     phase=BattlePhase.FIGHT,
                     target_descriptor="one_friendly_emperors_children_unit",
                     when_descriptor="either_players_fight_phase_unit_fights",
+                    target_policy_id=NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
                     effect_descriptor="hit_and_wound_rerolls_against_character_targets",
                 ),
                 _stratagem_record(
@@ -86,6 +92,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     phase=BattlePhase.MOVEMENT,
                     target_descriptor="one_friendly_emperors_children_daemon_unit",
                     when_descriptor="your_movement_phase_unit_makes_normal_or_advance_move",
+                    requires_own_turn=True,
                     effect_descriptor="horizontal_terrain_transit",
                     required_keywords=(court_ir.DAEMON_KEYWORD,),
                 ),
@@ -98,6 +105,8 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     phase=BattlePhase.CHARGE,
                     target_descriptor="one_friendly_emperors_children_daemon_unit",
                     when_descriptor="your_charge_phase_unit_makes_charge_move",
+                    target_policy_id=NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+                    requires_own_turn=True,
                     effect_descriptor="horizontal_terrain_transit",
                     required_keywords=(court_ir.DAEMON_KEYWORD,),
                 ),
@@ -109,6 +118,8 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     phase=BattlePhase.SHOOTING,
                     target_descriptor="one_friendly_emperors_children_unit",
                     when_descriptor="your_shooting_phase_unit_makes_attacks",
+                    target_policy_id=NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
+                    requires_own_turn=True,
                     effect_descriptor="strength_and_ap_plus_one_within_12",
                 ),
                 _stratagem_record(
@@ -119,6 +130,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     phase=BattlePhase.CHARGE,
                     target_descriptor="one_friendly_emperors_children_daemon_unit",
                     when_descriptor="your_charge_phase",
+                    requires_own_turn=True,
                     effect_descriptor="charge_reroll_aura",
                     required_keywords=(court_ir.DAEMON_KEYWORD,),
                 ),
@@ -149,9 +161,12 @@ def _stratagem_record(
     target_descriptor: str,
     when_descriptor: str,
     effect_descriptor: str,
+    command_point_cost: int = 1,
     record_suffix: str | None = None,
     target_policy_id: str = "friendly_unit",
     required_keywords: tuple[str, ...] = (),
+    requires_own_turn: bool = False,
+    requires_opponent_turn: bool = False,
 ) -> StratagemCatalogRecord:
     profile_id = f"{PROFILE_PREFIX}:{stratagem_id}"
     rule_ir_payload = court_ir.stratagem_activation_rule_ir_payload_by_profile_id(profile_id)
@@ -168,7 +183,7 @@ def _stratagem_record(
             stratagem_id=stratagem_id,
             name=name,
             source_id=source_id,
-            command_point_cost=1,
+            command_point_cost=command_point_cost,
             category=category,
             when_descriptor=when_descriptor,
             target_descriptor=target_descriptor,
@@ -183,7 +198,13 @@ def _stratagem_record(
                 required_faction_keywords=(court_ir.EMPERORS_CHILDREN_KEYWORD,),
             ),
             handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
-            effect_payload=validate_json_value({"rule_ir": rule_ir_payload}),
+            effect_payload=validate_json_value(
+                {
+                    "rule_ir": rule_ir_payload,
+                    "requires_own_turn": requires_own_turn,
+                    "requires_opponent_turn": requires_opponent_turn,
+                }
+            ),
         ),
         availability_kind=StratagemAvailabilityKind.DETACHMENT,
         detachment_id=DETACHMENT_ID,

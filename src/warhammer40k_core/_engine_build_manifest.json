@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
-  "fingerprint": "730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:649a4cb5673f3704df8a4813d5d6861b7885cba797c59a911067c478ffb5f9d6",
+  "fingerprint": "649a4cb5673f3704df8a4813d5d6861b7885cba797c59a911067c478ffb5f9d6",
   "resource_count": 3352,
   "resources": [
     {
@@ -6650,9 +6650,9 @@
       "sha256": "990e9e6a6288f423d1bd4ad195519282a198b0920c556a4c85ac37c994598580"
     },
     {
-      "byte_length": 8879,
+      "byte_length": 9814,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/stratagems.py",
-      "sha256": "666fdda7d9ac280e43a14fca7ee4e1e84c81ecb22a5c5face72705aeb6fc27f8"
+      "sha256": "7a33ad9a963083b6f17066afaa6d176b3c028c628b3c961448ef817a54fba65a"
     },
     {
       "byte_length": 172,
@@ -6825,9 +6825,9 @@
       "sha256": "abc1a3b2499872c070e9d321b3ae7175e7f869e1632797e443b8eab86e74be35"
     },
     {
-      "byte_length": 5231,
+      "byte_length": 5282,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/spectacle_of_slaughter/stratagems.py",
-      "sha256": "a0cf219702d0b2b45851078a75139eab0f2dbc4532eeeded2764bfbccce58ddf"
+      "sha256": "a7d29d3428622666262953234800c8f274056d15204159882cee8d7895013b0e"
     },
     {
       "byte_length": 757,

@@ -6,6 +6,7 @@ from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.stratagems import (
     ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID,
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
+    SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     StratagemAvailabilityKind,
     StratagemCatalogRecord,
     StratagemCategory,
@@ -49,7 +50,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     category=StratagemCategory.BATTLE_TACTIC,
                     trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_SELECTED_TO_FIGHT,
                     phase=BattlePhase.FIGHT,
-                    target_policy_id="friendly_unit",
+                    target_policy_id=SELECTED_TO_FIGHT_TARGET_POLICY_ID,
                     when_descriptor="fight_phase_selected_to_fight",
                     effect_descriptor="melee_precision_until_end_phase",
                 ),
@@ -115,7 +116,7 @@ def _stratagem_record(
             target_spec=StratagemTargetSpec(
                 target_kind=StratagemTargetKind.FRIENDLY_UNIT,
                 target_policy_id=target_policy_id,
-                required_faction_keywords=(FLAWLESS_BLADES_KEYWORD,),
+                required_keywords=(FLAWLESS_BLADES_KEYWORD,),
             ),
             handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
             effect_payload=validate_json_value({"rule_ir": rule_ir_payload}),

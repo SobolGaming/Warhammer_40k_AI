@@ -6,11 +6,46 @@ Observed on 5 September 2026. This evidence index records source presence and hi
 
 `E` = baseline report classifies the row as executable; `Source` = recorded without that classification; `Missing` = no matching row. These are separate from the source labels shown below; discrepancies require F-EVID-01 review. Each status still needs source-ID, current wording, lifecycle, and replay verification. All unit field gates remain open until the evidence required in the roadmap is recorded.
 
+## Court of Slaughter roster
+
+The checked-in Court of Slaughter army list preserves the v925 export and its
+July 2026 MFM provenance. It musters at 2,000 points under that source. October
+2026 MFM v1.6 prices the same selections at **2,065 points**, 65 above the
+Strike Force limit.
+
+| Selection | July | October |
+| --- | ---: | ---: |
+| Lucius the Eternal | 120 | 130 |
+| Lord Exultant | 80 | 95 |
+| Infractors (5) | 85 | 95 |
+| Noise Marines (6), each of two units | 145 | 160 |
+| Daemon Prince of Slaanesh | 170 | 165 |
+| Tormentors (5) | 80 | 85 |
+
+The two detachments use 3 DP and provide Purge the Foe and Disruption. The
+four attachments, five Enhancement and Upgrade assignments, and their
+bearers pass native muster once the 2,065-point roster is evaluated against
+the Onslaught cap. The September pack reprints both detachments and covers
+the roster's profile amendments and the stacking clarification for Terrifying
+Crescendo. [September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
+
 ## Army-rule inventory
 
 [40k.app army rules](https://www.40k.app/factions/emperors-children/army-rules)
 
 Thrill Seekers; Pact of Excess.
+
+## September detachment qualification
+
+The earlier execution labels below are historical. The current review found
+that Sensational Performance needs an explicit Fight activation choice and
+both attack-target exclusions. Master of the Pageant needs an optional cost
+choice. Catalytic Stimulus uses an incompatible post-shoot target policy and
+needs wound-loss evidence from the triggering attack sequence. Single-minded
+Strike needs the charge-move boundary and the charging unit as its target.
+Intoxicated by Triumph needs current disengagement and Normal move rules at
+its fall-back reaction. These remain open for native execution and replay
+coverage. [September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
 
 ## Detachment inventories
 
