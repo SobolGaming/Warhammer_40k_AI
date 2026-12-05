@@ -7,8 +7,6 @@ from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.army_mustering import ArmyDefinition, EnhancementAssignment
 from warhammer40k_core.engine.battle_formation_hooks import (
     SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
-    BattleFormationRequestContext,
-    BattleFormationResultContext,
 )
 from warhammer40k_core.engine.battlefield_state import (
     BattlefieldScenario,
@@ -36,7 +34,6 @@ from warhammer40k_core.engine.faction_rule_states import FactionRuleState
 from warhammer40k_core.engine.phase import (
     GameLifecycleError,
     LifecycleStatus,
-    SetupStep,
 )
 from warhammer40k_core.engine.primary_historical_events import (
     primary_reserve_entry_source_terminal_bindings_payload,
@@ -55,6 +52,11 @@ from warhammer40k_core.engine.runtime_modifiers import (
     SaveOptionModifierContext,
 )
 from warhammer40k_core.engine.saves import SaveOption
+from warhammer40k_core.engine.start_battle_hooks import (
+    StartBattleHookBinding,
+    StartBattleRequestContext,
+    StartBattleResultContext,
+)
 from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
     SELECT_STRATAGEM_COST_MODIFIER_OPTION_DECISION_TYPE,
     StratagemCostChoiceRequestContext,
@@ -134,7 +136,17 @@ ARCHRAIDER_COST_MODIFIER_DECLINED_EVENT = "aeldari_corsair_coterie_lord_of_decei
 
 
 def runtime_contribution() -> RuntimeContentContribution:
-    return RuntimeContentContribution(contribution_id=CONTRIBUTION_ID)
+    return RuntimeContentContribution(
+        contribution_id=CONTRIBUTION_ID,
+        hook_bindings=(
+            StartBattleHookBinding(
+                hook_id=ARCHRAIDER_SETUP_HOOK_ID,
+                source_id=ARCHRAIDER_SOURCE_RULE_ID,
+                request_handler=archraider_model_selection_request,
+                result_handler=apply_archraider_model_selection_result,
+            ),
+        ),
+    )
 
 
 def archraider_effect(
@@ -255,10 +267,13 @@ def _persisting_enhancement_effect(
 
 
 def archraider_model_selection_request(
-    context: BattleFormationRequestContext,
+    context: StartBattleRequestContext,
 ) -> DecisionRequest | None:
-    if type(context) is not BattleFormationRequestContext:
-        raise GameLifecycleError("Archraider requires a battle-formation request context.")
+    if type(context) is not StartBattleRequestContext:
+        raise GameLifecycleError("Archraider requires a start-battle request context.")
+    setup_step = context.state.current_setup_step
+    if setup_step is None:
+        raise GameLifecycleError("Archraider requires the final setup step.")
     for army in _corsair_coterie_armies(context.state):
         for assignment, unit in _assigned_units(army, enhancement_id=ARCHRAIDER_ENHANCEMENT_ID):
             if (
@@ -277,12 +292,12 @@ def archraider_model_selection_request(
                 models=_archraider_character_models(context.state, unit.unit_instance_id),
             )
             return DecisionRequest(
-                request_id=context.state.next_decision_request_id(),
+                request_id=context.issue_request_id(),
                 decision_type=SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
                 actor_id=army.player_id,
                 payload={
                     "game_id": context.state.game_id,
-                    "setup_step": SetupStep.DECLARE_BATTLE_FORMATIONS.value,
+                    "setup_step": setup_step.value,
                     "faction_id": AELDARI_FACTION_ID,
                     "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
                     "source_rule_id": ARCHRAIDER_SOURCE_RULE_ID,
@@ -296,14 +311,17 @@ def archraider_model_selection_request(
     return None
 
 
-def apply_archraider_model_selection_result(context: BattleFormationResultContext) -> bool:
-    if type(context) is not BattleFormationResultContext:
-        raise GameLifecycleError("Archraider requires a battle-formation result context.")
+def apply_archraider_model_selection_result(context: StartBattleResultContext) -> bool:
+    if type(context) is not StartBattleResultContext:
+        raise GameLifecycleError("Archraider requires a start-battle result context.")
     if context.request.decision_type != SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE:
         return False
     request_payload = _payload_object(context.request.payload)
     if request_payload.get("hook_id") != ARCHRAIDER_SETUP_HOOK_ID:
         return False
+    setup_step = context.state.current_setup_step
+    if setup_step is None:
+        raise GameLifecycleError("Archraider requires the final setup step.")
     result_payload = _payload_object(context.result.payload)
     player_id = _payload_string(result_payload, "player_id")
     unit_instance_id = _payload_string(result_payload, "target_unit_instance_id")
@@ -328,7 +346,7 @@ def apply_archraider_model_selection_result(context: BattleFormationResultContex
         faction_id=AELDARI_FACTION_ID,
         source_rule_id=ARCHRAIDER_SOURCE_RULE_ID,
         state_kind=ARCHRAIDER_STATE_KIND,
-        setup_step=SetupStep.DECLARE_BATTLE_FORMATIONS,
+        setup_step=setup_step,
         request_id=context.request.request_id,
         result_id=context.result.result_id,
         payload=validate_json_value(

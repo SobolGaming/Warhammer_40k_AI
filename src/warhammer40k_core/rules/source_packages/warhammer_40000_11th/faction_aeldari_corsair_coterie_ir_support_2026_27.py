@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import cast
 
+from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
     RuleClausePayload,
@@ -93,8 +94,8 @@ OUTCAST_AMBUSH_EFFECT_KIND = "aeldari_corsair_coterie_outcast_ambush"
 CLOAK_AND_SHADOW_EFFECT_KIND = "aeldari_corsair_coterie_cloak_and_shadow"
 CLOAK_AND_SHADOW_MAX_RANGE_INCHES = 18.0
 
-IGNORES_COVER_WEAPON_ABILITY = "IGNORES_COVER"
-RAPID_FIRE_WEAPON_ABILITY = "RAPID_FIRE"
+IGNORES_COVER_WEAPON_ABILITY = WeaponKeyword.IGNORES_COVER.value
+RAPID_FIRE_WEAPON_ABILITY = WeaponKeyword.RAPID_FIRE.value
 
 
 class AeldariCorsairCoterieIrSupportError(ValueError):
@@ -141,7 +142,7 @@ def _archraider_payload() -> RuleIRPayload:
                 source_text=selection,
                 effect_text=selection,
                 ability=ARCHRAIDER_MODEL_SELECTION_ABILITY,
-                hook_family="battle_formation",
+                hook_family="start_battle",
             ),
             _ability_clause_spec(
                 source_text="can choose Lord of Deceit when an eligible Stratagem is used",

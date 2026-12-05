@@ -24,6 +24,16 @@ from tests.factions.aeldari.anvanth_v995_game import (
     corsair_shooting_casualty_window,
     submit_pathstone_opening_decision,
 )
+from tests.factions.aeldari.wave1_card_scenarios import (
+    assert_archraider_native_decisions,
+    assert_detachment_inventory,
+    assert_infamy_objective_control,
+    assert_outcast_ambush_shot,
+    assert_outcast_upgrade_shot,
+    assert_pirates_due_fight,
+    assert_veterans_native_muster,
+    assert_voidstone_save,
+)
 from tests.movement_submission_helpers import (
     straight_line_witness_for_unit,
     submit_movement_proposal,
@@ -71,9 +81,6 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detac
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.corsair_coterie import (  # noqa: E501
     rule as corsair_rule,
-)
-from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.path_of_the_outcast import (  # noqa: E501
-    manifest as outcast_manifest,
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.path_of_the_outcast import (  # noqa: E501
     rule as outcast_rule,
@@ -136,15 +143,6 @@ from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompleted
 from warhammer40k_core.engine.unit_rule_effects import embark_transport_forbidden_by_effects
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    faction_aeldari_corsair_coterie_ir_support_2026_27 as corsair_ir,
-)
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    faction_aeldari_path_of_the_outcast_ir_support_2026_27 as outcast_ir,
-)
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    mfm_2026_10,
-)
 
 
 @pytest.mark.parametrize(
@@ -180,24 +178,7 @@ def test_pinned_detachment_inventory_loads(
     enhancements: dict[str, int],
     stratagems: set[str],
 ) -> None:
-    faction = mfm_2026_10.source_package().faction_by_id("aeldari")
-    (points,) = (row for row in faction.detachments if row.detachment_id == detachment)
-    assert points.detachment_point_cost == cost
-    assert points.allowed_force_disposition_ids == (disposition,)
-    assert {row.enhancement_id: row.points for row in points.enhancements} == enhancements
-
-    if detachment == "corsair-coterie":
-        contribution = corsair_manifest.runtime_contribution()
-        descriptor_ids = corsair_ir.supported_coverage_descriptor_ids()
-    else:
-        contribution = outcast_manifest.runtime_contribution()
-        descriptor_ids = outcast_ir.supported_coverage_descriptor_ids()
-    assert len(descriptor_ids) == len(enhancements) + len(stratagems)
-    assert {
-        row.definition.stratagem_id.rsplit(":", 1)[-1] for row in contribution.stratagem_records
-    } == stratagems
-    assert all(row.definition.command_point_cost == 1 for row in contribution.stratagem_records)
-    assert all(row.definition.handler_id != "record_only" for row in contribution.stratagem_records)
+    assert_detachment_inventory(detachment, cost, disposition, enhancements, stratagems)
 
 
 @pytest.mark.parametrize(
@@ -850,40 +831,50 @@ def test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model(
     assert state.command_point_total(defender.player_id) == 1
 
 
-@pytest.mark.parametrize("own_turn", [True, False])
-def test_outcast_ambush_offers_only_on_own_shooting_turn(own_turn: bool) -> None:
-    definitions = component_detachment_definitions("corsair-coterie")
-    battle = scene(
-        definitions,
-        (selection(definitions, "000002533", "shrouds"),),
-        (selection(definitions, "000002759", "firer"),),
-        detachment_id_by_faction={"aeldari": "corsair-coterie"},
-        phase=BattlePhase.SHOOTING,
-        active="owner" if own_turn else "opponent",
-    )
-    state = battle.state
-    state.gain_command_points(
-        player_id="owner", amount=1, source_id="ambush:cp", source_kind=CommandPointSourceKind.OTHER
-    )
-    anchor(battle)
-    wanted = "use_stratagem" if own_turn else "select_shooting_unit"
-    pending = request(battle.session.advance_until_decision_or_terminal(), wanted)
-    context = StratagemEligibilityContext.from_state(
-        state=state, player_id="owner", trigger_kind=TimingTriggerKind.DURING_PHASE
-    )
-    records = tuple(
-        record
-        for record in corsair_manifest.runtime_contribution().stratagem_records
-        if record.definition.stratagem_id.endswith(":outcast-ambush")
-    )
-    options = stratagem_use_options(state=state, catalog_records=records, context=context)
-    if own_turn:
-        (option,) = options
-        assert ":target:own:shrouds" in option.option_id
-        assert option.option_id in {row.option_id for row in pending.options}
-    else:
-        assert not options
-    assert state.command_point_total("owner") == 1
+@pytest.mark.parametrize(
+    "choice",
+    [
+        "distinct",
+        "duplicate",
+        "ineligible",
+        "archraider-epic-hero",
+        "archraider-non-character",
+        "ordinary-epic-hero",
+    ],
+)
+def test_veterans_and_archraider_bearer_eligibility(choice: str) -> None:
+    assert_veterans_native_muster(choice)
+
+
+@pytest.mark.parametrize("choice", ["accept", "decline", "distant"])
+def test_archraider_native_start_battle_and_cost(choice: str) -> None:
+    assert_archraider_native_decisions(choice)
+
+
+def test_infamy_uses_native_objective_control_modifier() -> None:
+    assert_infamy_objective_control()
+
+
+@pytest.mark.parametrize("enhanced", [True, False])
+def test_voidstone_changes_native_saves(enhanced: bool) -> None:
+    assert_voidstone_save(enhanced=enhanced)
+
+
+@pytest.mark.parametrize(
+    "choice", ["assassins-eye-character", "assassins-eye-ordinary", "camo", "no-upgrade-hidden"]
+)
+def test_outcast_upgrade_changes_native_shooting(choice: str) -> None:
+    assert_outcast_upgrade_shot(choice)
+
+
+@pytest.mark.parametrize("choice", ["anhrathe-objective", "ordinary-objective", "decline"])
+def test_pirates_due_changes_native_fight_rerolls(choice: str) -> None:
+    assert_pirates_due_fight(choice)
+
+
+@pytest.mark.parametrize("choice", ["accept", "decline", "opponent-turn"])
+def test_outcast_ambush_offers_only_on_own_shooting_turn(choice: str) -> None:
+    assert_outcast_ambush_shot(choice)
 
 
 @pytest.mark.parametrize(

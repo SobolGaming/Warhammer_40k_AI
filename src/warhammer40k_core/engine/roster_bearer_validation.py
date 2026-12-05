@@ -464,7 +464,13 @@ def append_enhancement_violations(
                     source_id=assignment.source_id,
                 )
             )
-        if isinstance(model, ModelInstance) and "EPIC HERO" in model.keywords:
+        # Veterans of the Void assigns Corsair Enhancements to ANHRATHE units.
+        # Their stored model identity does not make them ordinary model Enhancements.
+        if (
+            isinstance(model, ModelInstance)
+            and "EPIC HERO" in model.keywords
+            and not is_corsair_coterie_enhancement
+        ):
             violations.append(
                 RosterLegalityViolation(
                     violation_code="epic_hero_enhancement_forbidden",

@@ -43236,6 +43236,7 @@
         "_unit_is_afflicted_by_infamy",
         "apply_archraider_model_selection_result",
         "archraider_model_selection_request",
+        "runtime_contribution",
         "webway_pathstone_deep_strike_effect"
       ],
       "paths": [
@@ -43380,6 +43381,47 @@
       ],
       "sensitive": false
     },
+    "aeldari-wave1-archraider-previous-start-binding": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_CorsairCoterieEnhancementsModule",
+        "_CorsairCoterieEnhancementsModule.apply_archraider_model_selection_result",
+        "_CorsairCoterieEnhancementsModule.archraider_model_selection_request",
+        "_corsair_apply_archraider_model_selection_result",
+        "_corsair_archraider_model_selection_request",
+        "_corsair_archraider_setup_hook_id",
+        "aeldari_corsair_coterie_battle_formation_abilities"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry_aeldari_defaults.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-native-card-fixtures": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_assert_archraider_replay",
+        "_opponent_ambush_window",
+        "_restore_archraider_choice",
+        "assert_archraider_native_decisions",
+        "assert_detachment_inventory",
+        "assert_infamy_objective_control",
+        "assert_outcast_ambush_shot",
+        "assert_outcast_upgrade_shot",
+        "assert_pirates_due_fight",
+        "assert_veterans_native_muster",
+        "assert_voidstone_save",
+        "card_assignment",
+        "committed_rifle_pool"
+      ],
+      "paths": [
+        "tests/factions/aeldari/wave1_card_scenarios.py"
+      ],
+      "sensitive": false
+    },
     "aeldari-wave1-detachment-regression-tests": {
       "families": [],
       "mandatory": false,
@@ -43387,16 +43429,22 @@
         "@module",
         "_pathstone_component_config",
         "pathstone_window",
+        "test_archraider_native_start_battle_and_cost",
         "test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit",
         "test_cloak_and_shadow_uses_recorded_owner_and_live_range",
         "test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit",
+        "test_infamy_uses_native_objective_control_modifier",
         "test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_unit",
         "test_lethal_ruse_attached_offer_uses_movement_opening_engagement",
         "test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore",
+        "test_outcast_upgrade_changes_native_shooting",
         "test_pinned_detachment_inventory_loads",
+        "test_pirates_due_changes_native_fight_rerolls",
         "test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move",
         "test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model",
+        "test_veterans_and_archraider_bearer_eligibility",
         "test_void_thieves_secures_an_objective_once_per_attached_rules_unit",
+        "test_voidstone_changes_native_saves",
         "test_webway_pathstone_accept_decline_and_exact_replay",
         "test_webway_pathstone_applies_at_native_attached_reserve_declaration"
       ],

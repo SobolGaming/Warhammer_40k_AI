@@ -116,7 +116,7 @@ coverage package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17e-faction-coverage-v3`
 - source-payload SHA-256 checksum:
-  `8e94ce3d16883528c741e829380c6fc2b3ec6cc0c9cd78951a44f2f3f521b6ad`
+  `e7f1b940247314e708b8c2bd8bd57a3c022cef43b3aa20b2f4de637a2e3dce4a`
 
 The package validates all 28 faction-pack PDF manifest records and emits
 coverage rows for every seeded faction and detachment. Faction army rules and
@@ -186,14 +186,14 @@ Phase 17E coverage row. The execution package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17f-faction-execution-v3`
 - source-payload SHA-256 checksum:
-  `f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba`
+  `4e518a5cbfe2ea4099a2e6f620e13dd416f4236158e2316f19a62cd2f833d8f1`
 - upstream Phase 17E checksum:
-  `8e94ce3d16883528c741e829380c6fc2b3ec6cc0c9cd78951a44f2f3f521b6ad`
+  `e7f1b940247314e708b8c2bd8bd57a3c022cef43b3aa20b2f4de637a2e3dce4a`
 
 The package emits 2073 execution records, one for every Phase 17E coverage row:
-1883 rows are blocked as `structured_rule_semantics_required`, 28 rows are
+1881 rows are blocked as `structured_rule_semantics_required`, 28 rows are
 blocked as `approved_phase17e_source_gap`, 139 rows are executable generic IR
-rows, and 23 rows are executable named-handler rows because they already have
+rows, and 25 rows are executable named-handler rows because they already have
 runtime consumers.
 The engine dispatcher can route every record and returns typed `unsupported`
 diagnostics unless a matching executor is registered. No Phase 17E row remains a
@@ -453,16 +453,16 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `6ff8c843d6c36813eb084be57de8cad0b1d05a7b3588fbe2a488b7ceae5bd895`
+  `ae7fb52206f23a5a042b29740d941f5a55fd863a76fc9b8412cb8f32b200ee9b`
 - upstream Phase 17F checksum:
-  `f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba`
+  `4e518a5cbfe2ea4099a2e6f620e13dd416f4236158e2316f19a62cd2f833d8f1`
 - bridge source version: `10th-edition-2026-06-14`
 - bridge JSON source:
   `data/source_snapshots/wahapedia/10th-edition/2026-06-14/json`
 
-The report emits 1883 classification rows, one for every Phase 17F row blocked
-as `blocked_structured_semantics_required`. It compiles 1784 rows from Wahapedia
-bridge descriptions through Phase 17C and marks 99 rows as
+The report emits 1881 classification rows, one for every Phase 17F row blocked
+as `blocked_structured_semantics_required`. It compiles 1783 rows from Wahapedia
+bridge descriptions through Phase 17C and marks 98 rows as
 `source_text_not_available` metadata-only rows. Each row records the existing
 Phase 17C template IDs and template families that can already express clauses,
 unsupported diagnostic reason tokens, and missing capability families grouped by
@@ -495,11 +495,11 @@ WS14 step 3 is enforced as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-named-handler-budget-v1`
 - source-payload SHA-256 checksum:
-  `6a997f0e70c03e23ac172459dc3d0b38283270eef08483726602acf62e50c651`
+  `8d90026c7e0f662814107edb201ef52a2a9feb23767b26425399de720b5983bb`
 - upstream Phase 17F checksum:
-  `f5dadbc92ddba0ced18658785d794183c5baed6c5a0629fbc0cbe711d70830ba`
+  `4e518a5cbfe2ea4099a2e6f620e13dd416f4236158e2316f19a62cd2f833d8f1`
 
-The budget report tracks 23 executable named-handler Phase 17F rows and 23
+The budget report tracks 25 executable named-handler Phase 17F rows and 25
 approved entries. The current approved reason is
 `pre_ws14_existing_runtime_consumer`, which is a fixed baseline for handlers
 that existed before the WS14 IR-first pivot. The code-quality audit fails if a
