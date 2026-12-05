@@ -262,6 +262,7 @@ def cavalcade_config(
     catalog = cavalcade_catalog(friendly_keywords=friendly_keywords)
     return GameConfig(
         game_id="phase17g-cavalcade-unholy-avalanche",
+        private_rng_seed="a1" * 32,
         allow_legacy_non_strict_rosters=True,
         ruleset_descriptor=RulesetDescriptor.warhammer_40000_eleventh(
             descriptor_version="core-v2-phase17g-cavalcade-test"
