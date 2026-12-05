@@ -1597,10 +1597,18 @@ def test_master_of_the_pageant_movement_offer_uses_real_attached_rules_unit() ->
         )
 
 
-def test_catalytic_stimulus_uses_one_native_d6() -> None:
-    lifecycle = _court_battle_lifecycle(
-        private_rng_seed=fixture_private_rng_seed("court-catalytic-d6-6")
-    )
+def test_catalytic_stimulus_uses_one_native_d6(monkeypatch: pytest.MonkeyPatch) -> None:
+    from warhammer40k_core.core.dice import DiceRollSpec, DiceRollState
+    from warhammer40k_core.engine import stratagems_generic_rule_ir
+    from warhammer40k_core.engine.decision import DiceRollManager
+
+    class FixedDistanceRollManager(DiceRollManager):
+        def roll(self, spec: DiceRollSpec) -> DiceRollState:
+            assert spec.roll_type == "generic_rule_ir_triggered_normal_move"
+            return self.roll_fixed(spec, (5,))
+
+    monkeypatch.setattr(stratagems_generic_rule_ir, "DiceRollManager", FixedDistanceRollManager)
+    lifecycle = _court_battle_lifecycle()
     target = "army-alpha:fulgrim-1"
     result = _court_stratagem_decision_result(
         lifecycle,
