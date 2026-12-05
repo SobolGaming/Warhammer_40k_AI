@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:ca82365d0141a84f89c6407e807dc440bb5481e9dc36225d66120c6d498f77e6",
-  "fingerprint": "ca82365d0141a84f89c6407e807dc440bb5481e9dc36225d66120c6d498f77e6",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a0e5c77f4335ca89a338d571d2e777f0a9a970813a6b76253df54b47fdc8b170",
+  "fingerprint": "a0e5c77f4335ca89a338d571d2e777f0a9a970813a6b76253df54b47fdc8b170",
   "resource_count": 3353,
   "resources": [
     {
@@ -15745,9 +15745,9 @@
       "sha256": "3e1aba504ec568e7c410a89a5a4519007810f690324e4d3e318bf911862c9038"
     },
     {
-      "byte_length": 19632,
+      "byte_length": 19639,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_aeldari_path_of_the_outcast_ir_support_2026_27.py",
-      "sha256": "f968ccc87ecfac52dd80eef5d9dddddedafdfbb409fca5e9a6102f02d5195a1c"
+      "sha256": "a094525d0bef343452f116d2a05ff48e69b84ed6084a25718ed32c9d2223eb77"
     },
     {
       "byte_length": 51196,

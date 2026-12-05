@@ -19,16 +19,24 @@ from tests.movement_submission_helpers import (
 )
 from tests.sequential_translation_helpers import leading_first_translation_paths
 from tests.support.faction_batch01 import (
+    Scene,
     anchor,
     events,
     locate,
     request,
     scene,
     selection,
+    submit_translation,
     unit_placement,
 )
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section03_fixtures import grid
+from tests.support.section04_fixtures import (
+    declare_shooting,
+    finish_attacks,
+    shooting_request,
+    weapon_rows,
+)
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.ruleset_descriptor import MovementMode
@@ -37,7 +45,10 @@ from warhammer40k_core.engine import (
 )
 from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.battlefield_state import BattlefieldRuntimeState, PlacedArmy
-from warhammer40k_core.engine.charge_eligibility import charge_after_fall_back_allowed_by_effects
+from warhammer40k_core.engine.charge_eligibility import (
+    charge_after_fall_back_allowed_by_effects,
+    charge_forbidden_by_effects,
+)
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_record import DecisionRecord
@@ -107,6 +118,7 @@ from warhammer40k_core.engine.turn_end_hooks import (
 )
 from warhammer40k_core.engine.unit_abilities import unit_has_deep_strike
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
+from warhammer40k_core.engine.unit_rule_effects import embark_transport_forbidden_by_effects
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -172,6 +184,159 @@ def test_pinned_detachment_inventory_loads(
     } == stratagems
     assert all(row.definition.command_point_cost == 1 for row in contribution.stratagem_records)
     assert all(row.definition.handler_id != "record_only" for row in contribution.stratagem_records)
+
+
+@pytest.mark.parametrize(
+    "choice",
+    ["eldritch-suppression", "casting-back-the-veil", "nomads-of-the-hidden-way", "decline"],
+)
+def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
+    definitions = _component_detachment_definitions("path-of-the-outcast")
+    battle = scene(
+        definitions,
+        (
+            selection(definitions, "000000592", "rangers"),
+            selection(definitions, "000000592", "spare"),
+        ),
+        (
+            selection(definitions, "000002531", "body"),
+            selection(definitions, "000004194", "kharseth"),
+            selection(definitions, "000002759", "unhit"),
+        ),
+        enemy_attachments=(AttachmentDeclaration("kharseth", "body"),),
+        detachment_id_by_faction={"aeldari": "path-of-the-outcast"},
+        phase=BattlePhase.SHOOTING,
+        seed="outcast-native-post-shot",
+    )
+    shooter_id = "own:rangers"
+    unhit_id = "foe:unhit"
+    bodyguards = battle.units["foe:body"]
+    enemy = rules_unit_view_by_id(state=battle.state, unit_instance_id=bodyguards.unit_instance_id)
+    assert enemy.is_attached_rules_unit
+    locate(battle, shooter_id, grid(battle.units[shooter_id], 8, 10))
+    locate(battle, "own:spare", grid(battle.units["own:spare"], 11, 19))
+    locate(battle, bodyguards.unit_instance_id, grid(bodyguards, 18, 10))
+    locate(battle, "foe:kharseth", (Pose.at(18, 8.5),))
+    locate(battle, unhit_id, (Pose.at(22, 19),))
+    battle.state.gain_command_points(
+        player_id="owner",
+        amount=1,
+        source_id="outcast-post-shot:test:cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    anchor(battle)
+
+    session = battle.session
+    request(session.advance_until_decision_or_terminal(), "select_shooting_unit")
+    shot = shooting_request(session, shooter_id)
+    rifles = [row for row in weapon_rows(shot) if row["wargear_id"] == "000000592:long-rifle"]
+    assert rifles
+    selected_rifles = rifles[:3]
+    declare_shooting(
+        session, shot, selected_rifles, (enemy.unit_instance_id,) * len(selected_rifles)
+    )
+    finish_attacks(session)
+    window = session.lifecycle.pending_decision_request()
+    assert window is not None
+    assert window.decision_type == "resolve_sequencing_order"
+    for stratagem in ("eldritch-suppression", "casting-back-the-veil", "nomads-of-the-hidden-way"):
+        assert any(f":{stratagem}" in row.option_id for row in window.options)
+    selected = "eldritch-suppression" if choice == "decline" else choice
+    (timing_option,) = (row for row in window.options if f":{selected}" in row.option_id)
+    window = request(
+        session.submit_option(
+            request_id=window.request_id,
+            option_id=timing_option.option_id,
+            result_id=f"outcast-sequence:{selected}",
+        ),
+        "use_stratagem",
+    )
+    (candidate,) = (row for row in window.options if f":{selected}:" in row.option_id)
+    invalid_target = None
+    if selected != "nomads-of-the-hidden-way":
+        assert candidate.option_id.endswith(f":effect:hit_enemy_unit:{enemy.unit_instance_id}")
+        invalid_target = candidate.option_id.replace(enemy.unit_instance_id, unhit_id)
+        assert invalid_target not in {row.option_id for row in window.options}
+    pending = json.loads(json.dumps(session.to_persistence_payload()))
+    restored = LocalGameSession.from_persistence_payload(pending)
+    assert restored.to_persistence_payload() == pending
+    assert restored.lifecycle.pending_decision_request() == window
+    state = restored.lifecycle.state
+    assert state is not None
+
+    if invalid_target is not None:
+        with pytest.raises(DecisionError, match="not in the finite action space"):
+            restored.submit_option(
+                request_id=window.request_id,
+                option_id=invalid_target,
+                result_id="outcast-unhit-target",
+            )
+        assert restored.to_persistence_payload() == pending
+    option_id = "decline_stratagem_window" if choice == "decline" else candidate.option_id
+    status = restored.submit_option(
+        request_id=window.request_id,
+        option_id=option_id,
+        result_id=f"outcast-{choice}",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID
+    used = events(restored, "stratagem_used")
+    assert len(used) == int(choice != "decline")
+    assert state.command_point_total("owner") == int(choice == "decline")
+    if choice == "eldritch-suppression":
+        (row,) = events(restored, "battle_shock_test_resolved")
+        result = row["battle_shock_result"]
+        assert isinstance(result, dict)
+        target = result["request"]
+        assert isinstance(target, dict)
+        assert target["unit_instance_id"] == enemy.unit_instance_id
+    elif choice == "casting-back-the-veil":
+        assert (
+            detection_range_bonus_inches_for_effects(
+                state.persisting_effects_for_unit(enemy.unit_instance_id),
+                shot_source_unit_ids=(shooter_id,),
+            )
+            == 6
+        )
+        assert (
+            detection_range_bonus_inches_for_effects(
+                state.persisting_effects_for_unit(unhit_id), shot_source_unit_ids=(shooter_id,)
+            )
+            == 0
+        )
+    elif choice == "nomads-of-the-hidden-way":
+        movement = request(status, "select_triggered_movement")
+        assert {row.option_id for row in movement.options} == {
+            "decline_triggered_movement",
+            f"triggered:{shooter_id}",
+        }
+        assert charge_forbidden_by_effects(state=state, unit_instance_id=shooter_id)
+        assert embark_transport_forbidden_by_effects(
+            state.persisting_effects_for_unit(shooter_id), owner_player_id="owner"
+        )
+        proposal = request(
+            restored.submit_option(
+                request_id=movement.request_id,
+                option_id=f"triggered:{shooter_id}",
+                result_id="nomads-movement-choice",
+            ),
+            "submit_movement_proposal",
+        )
+        assert state.battlefield_state is not None
+        starts = state.battlefield_state.unit_placement_by_id(shooter_id)
+        status = submit_translation(
+            Scene(restored, state, battle.units), proposal, shooter_id, -0.25
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID
+        assert state.battlefield_state is not None
+        ends = state.battlefield_state.unit_placement_by_id(shooter_id)
+        assert [p.pose.position.x for p in ends.model_placements] == [
+            p.pose.position.x - 0.25 for p in starts.model_placements
+        ]
+        assert len(events(restored, "triggered_movement_resolved")) == 1
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id=f"outcast-post-shot:{choice}")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
 
 
 def _checkpoint(*, phase: BattlePhase) -> GameState:
@@ -698,17 +863,7 @@ def test_lethal_ruse_attached_offer_uses_movement_opening_engagement(
     assert late_only.unit_instance_id not in option.option_id
 
 
-@pytest.mark.parametrize(
-    ("attached", "has_command_point"),
-    [
-        pytest.param(False, True, id="standalone"),
-        pytest.param(True, True, id="attached"),
-        pytest.param(True, False, id="attached-without-command-point"),
-    ],
-)
-def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
-    attached: bool, has_command_point: bool
-) -> None:
+def _component_detachment_definitions(detachment_id: str) -> Section02Definitions:
     package = court_of_slaughter_anvanth_2026_08.catalog_package()
     catalog = replace(
         package.army_catalog,
@@ -721,14 +876,28 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
                     "purge-the-foe",
                 ),
             )
-            if row.detachment_id == "corsair-coterie"
+            if row.detachment_id == detachment_id
             else row
             for row in package.army_catalog.detachments
         ),
     )
     # Use the existing component scene and its fixed dispositions. Full roster
     # legality remains covered separately by the October muster fixture.
-    definitions = Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+    return Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+
+
+@pytest.mark.parametrize(
+    ("attached", "has_command_point"),
+    [
+        pytest.param(False, True, id="standalone"),
+        pytest.param(True, True, id="attached"),
+        pytest.param(True, False, id="attached-without-command-point"),
+    ],
+)
+def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
+    attached: bool, has_command_point: bool
+) -> None:
+    definitions = _component_detachment_definitions("corsair-coterie")
     leader = (selection(definitions, "000004194", "kharseth"),) if attached else ()
     attachments = (AttachmentDeclaration("kharseth", "retreat"),) if attached else ()
     battle = scene(

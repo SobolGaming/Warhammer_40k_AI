@@ -200,7 +200,7 @@ def _casting_back_the_veil_payload() -> RuleIRPayload:
                             _parameter("effect_selection_kind", "hit_enemy_unit"),
                             _parameter("bonus_inches", 6),
                             _parameter("source_rule_kind", CASTING_BACK_DETECTION_EFFECT_KIND),
-                            _parameter("source_unit_context_key", "just_shot_unit"),
+                            _parameter("source_unit_context_key", "shot_unit_instance_id"),
                         ),
                     ),
                 ),
