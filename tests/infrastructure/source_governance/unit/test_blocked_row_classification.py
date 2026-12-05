@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from pathlib import Path
 from typing import cast
+
+from tools.cross_source_semantic_equivalence import DEFAULT_SOURCE_JSON_DIR
 
 from tests.shared.category_migration.phase17i_blocked_row_classification import (
     Phase17FExecutionStatus,
@@ -61,19 +62,16 @@ def test_phase17i_source_text_boundaries_are_explicit() -> None:
     def name_key(name: str) -> str:
         return "-".join(re.findall("[a-z0-9]+", name.lower()))
 
-    source_dir = (
-        Path(__file__).resolve().parents[4]
-        / "data/source_snapshots/wahapedia/10th-edition/2026-06-14/json"
-    )
-    bridge_rows = {
+    bridge_artifacts = {
         table: WahapediaJsonArtifact.from_payload(
             cast(
                 WahapediaJsonArtifactPayload,
-                json.loads((source_dir / f"{table}.json").read_bytes()),
+                json.loads((DEFAULT_SOURCE_JSON_DIR / f"{table}.json").read_bytes()),
             )
-        ).rows
+        )
         for table in ("Factions", "Enhancements", "Stratagems", "Detachment_abilities", "Abilities")
     }
+    bridge_rows = {table: artifact.rows for table, artifact in bridge_artifacts.items()}
     faction_aliases = {"emperor-s-children": "emperors-children", "t-au-empire": "tau-empire"}
     factions: dict[str, str] = {}
     for faction_row in bridge_rows["Factions"]:
@@ -136,7 +134,8 @@ def test_phase17i_source_text_boundaries_are_explicit() -> None:
 
     guiding_presence = next(row for row in source_text_rows if row.rule_name == "Guiding Presence")
     assert expected_by_id[guiding_presence.execution_id] == (
-        "wahapedia:10th-edition-2026-06-14:Enhancements:000009769002:description"
+        f"wahapedia:{bridge_artifacts['Enhancements'].source_package_id.version}:"
+        "Enhancements:000009769002:description"
     )
     capability = classification_source.Phase17IMissingCapabilityFamily
     omitted_description = replace(
@@ -159,7 +158,8 @@ def test_phase17i_source_text_boundaries_are_explicit() -> None:
 
     source_text_by_id = {row.execution_id: row.source_text_source_id for row in source_text_rows}
     assert source_text_by_id["phase17f:phase17e:adepta-sororitas:army-of-faith:rule"] == (
-        "wahapedia:10th-edition-2026-06-14:Detachment_abilities:000009036:description"
+        f"wahapedia:{bridge_artifacts['Detachment_abilities'].source_package_id.version}:"
+        "Detachment_abilities:000009036:description"
     )
     assert "phase17f:phase17e:adepta-sororitas:chorus-of-condemnation:rule" in metadata_only_ids
 
