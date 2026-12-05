@@ -86,8 +86,8 @@ def _submit_decision(
     result_id = f"anvanth-mirror:{request.request_id}"
     if request.decision_type == "submit_deployment_placement":
         deployment = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
-        # For attached formations, the first component is the bodyguard.
-        selection_id = deployment.component_unit_instance_ids[0].split(":", 1)[1]
+        # The attached rules unit is identified by its bodyguard selection.
+        selection_id = deployment.unit_instance_id.rsplit(":", 1)[-1]
         x, y, spacing, columns = _DEPLOYMENT[selection_id]
 
         def pose(index: int, player_id: str, _model_id: str) -> Pose:
