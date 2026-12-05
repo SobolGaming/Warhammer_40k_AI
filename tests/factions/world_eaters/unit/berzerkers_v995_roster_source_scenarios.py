@@ -126,7 +126,10 @@ def exercise_punish_the_craven_native_fall_back(
     shocked: bool,
     expected_mortals: int | None,
 ) -> None:
-    from tests.setup_completion_helpers import ensure_army_mustered_events_for_fixture
+    from tests.setup_completion_helpers import (
+        ensure_army_mustered_events_for_fixture,
+        record_completed_command_occurrences_for_fixture,
+    )
     from tests.support.private_randomness import fixture_private_rng_seed
     from tests.support.section09_fixtures import events, propose
 
@@ -135,6 +138,11 @@ def exercise_punish_the_craven_native_fall_back(
         CatalogAbilitySupport,
         CatalogJsonObject,
         DatasheetAbilityDescriptor,
+    )
+    from warhammer40k_core.engine.battle_shock import (
+        BattleShockResult,
+        BattleShockResultPayload,
+        BattleShockTestReason,
     )
     from warhammer40k_core.engine.battlefield_state import (
         BattlefieldPlacementKind,
@@ -156,6 +164,7 @@ def exercise_punish_the_craven_native_fall_back(
     from warhammer40k_core.engine.forced_desperate_escape_history_authority import (
         validate_paid_escape_proposal_history,
     )
+    from warhammer40k_core.engine.game_state import SecondaryMissionChoice, SecondaryMissionMode
     from warhammer40k_core.engine.lifecycle import GameLifecycle
     from warhammer40k_core.engine.mortal_wound_model_allocation import (
         is_mortal_wound_resolution_request,
@@ -422,6 +431,18 @@ def exercise_punish_the_craven_native_fall_back(
         movement_index = state.battle_phase_index
         state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
         state.active_player_id = "player-a"
+        decisions = lifecycle.decision_controller
+        for player_id in state.player_ids:
+            state.record_secondary_mission_choice(
+                SecondaryMissionChoice(
+                    player_id=player_id,
+                    mode=SecondaryMissionMode.FIXED,
+                    fixed_mission_ids=("assassination", "bring_it_down"),
+                )
+            )
+        # Build A's native Command history before the Fight-start test.
+        record_completed_command_occurrences_for_fixture(state, decisions=decisions, config=config)
+        assert state.current_battle_phase is BattlePhase.FIGHT
         bundle = lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
         registry = FightPhaseStartHookRegistry(
             fight_start_battle_shock_bindings(bundle.ability_indexes_by_player_id)
@@ -431,7 +452,7 @@ def exercise_punish_the_craven_native_fall_back(
             request_fight_phase_start_rule_if_available(
                 registry=registry,
                 state=state,
-                decisions=lifecycle.decision_controller,
+                decisions=decisions,
                 ruleset_descriptor=config.ruleset_descriptor,
                 army_catalog=config.army_catalog,
                 runtime_modifier_registry=bundle.runtime_modifier_registry,
@@ -439,10 +460,35 @@ def exercise_punish_the_craven_native_fall_back(
             )
             is None
         )
-        assert enemy_id in state.battle_shocked_unit_ids
-        assert any(row.unit_instance_id == enemy_id for row in state.battle_shocked_unit_states)
+        assert state.battle_shocked_unit_ids == [enemy_id], events(
+            session, "battle_shock_test_resolved"
+        )
         state.battle_phase_index = movement_index
         state.active_player_id = "player-b"
+        # The already-shocked unit must retest during B's Command phase.
+        record_completed_command_occurrences_for_fixture(state, decisions=decisions, config=config)
+        assert state.current_battle_phase is BattlePhase.MOVEMENT
+        fight_event, command_event = events(session, "battle_shock_test_resolved")
+        assert (fight_event["phase"], command_event["phase"]) == ("fight", "command")
+        fight_test, command_test = (
+            BattleShockResult.from_payload(
+                cast(BattleShockResultPayload, payload["battle_shock_result"])
+            )
+            for payload in (fight_event, command_event)
+        )
+        assert fight_test.request.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
+        assert command_test.request.reason is BattleShockTestReason.COMMAND_PHASE_REQUIRED
+        for result in (fight_test, command_test):
+            assert result.request.unit_instance_id == enemy_id
+            assert not result.passed, result
+            assert len(result.roll_state.original_result.values) == 2
+            assert result.roll_state.original_result.source == "rng"
+            assert not result.roll_state.rerolls
+            assert result.roll_state.result_override is None
+        assert state.battle_shocked_unit_ids == [enemy_id]
+        (shock_state,) = state.battle_shocked_unit_states
+        assert shock_state.unit_instance_id == enemy_id
+        assert shock_state.source_result_id == fight_test.result_id
     prior_battle_shock_requests = tuple(events(session, "battle_shock_test_requested"))
     lifecycle._movement_phase_handler.begin_phase(  # pyright: ignore[reportPrivateUsage]
         state=state, decisions=lifecycle.decision_controller
