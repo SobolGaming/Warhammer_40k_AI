@@ -43385,9 +43385,7 @@
       "mandatory": false,
       "owners": [
         "@module",
-        "_checkpoint",
         "_pathstone_component_config",
-        "_submit_pathstone_opening_decision",
         "pathstone_window",
         "test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit",
         "test_cloak_and_shadow_uses_recorded_owner_and_live_range",
@@ -43460,6 +43458,44 @@
         "test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore",
         "test_outcast_ambush_offers_only_on_own_shooting_turn",
         "test_outcast_post_shooting_cards_restore_and_replay"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-pathstone-component-muster": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "pathstone_component_muster_requests"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-post-shooting-native-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "assert_eldritch_suppression_result",
+        "assert_later_veil_shot",
+        "assert_outcast_expiration",
+        "assert_post_shot_distance",
+        "commit_corsair_post_shot_movement",
+        "corsair_shooting_casualty_window"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-casualty-native-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_corsair_casualty_stratagem_commits_attached_movement_after_restore"
       ],
       "paths": [
         "tests/factions/aeldari/unit/test_wave1_detachments.py"

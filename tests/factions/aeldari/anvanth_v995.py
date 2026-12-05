@@ -235,3 +235,59 @@ def detachment_checkpoint(*, phase: BattlePhase) -> GameState:
     state.battle_round = 1
     state.active_player_id = "player-a"
     return state
+
+
+def pathstone_component_muster_requests(
+    base: GameConfig, *, player_without_pathstone: str | None = None
+) -> tuple[ArmyMusterRequest, ...]:
+    _, roster = pinned_anvanth(court_of_slaughter_anvanth_2026_08.catalog_package().army_catalog)
+    selection_ids = {"autarch-wayleaper", "corsair-voidreavers-1", "kharseth"}
+    units = tuple(row for row in roster.units if row.selection.unit_selection_id in selection_ids)
+    roster = replace(
+        roster,
+        units=units,
+        declared_total_points=sum(row.declared_points for row in units),
+        detachment_selection=replace(
+            roster.detachment_selection, enhancement_ids=("webway-pathstone",)
+        ),
+        attachment_declarations=tuple(
+            row
+            for row in roster.attachment_declarations
+            if row.source_unit_selection_id == "kharseth"
+        ),
+        enhancement_assignments=tuple(
+            row
+            for row in roster.enhancement_assignments
+            if row.enhancement_id == "webway-pathstone"
+        ),
+    )
+    roster_by_player = dict.fromkeys(base.player_ids, roster)
+    if player_without_pathstone is not None:
+        (pathstone,) = roster.enhancement_assignments
+        (enhancement,) = (
+            row
+            for row in base.army_catalog.enhancements
+            if row.enhancement_id == "webway-pathstone"
+        )
+        assert enhancement.points is not None
+        roster_by_player[player_without_pathstone] = replace(
+            roster,
+            units=tuple(
+                replace(row, declared_points=row.declared_points - enhancement.points)
+                if row.selection.unit_selection_id == pathstone.target_unit_selection_id
+                else row
+                for row in units
+            ),
+            declared_total_points=roster.declared_total_points - enhancement.points,
+            detachment_selection=replace(roster.detachment_selection, enhancement_ids=()),
+            enhancement_assignments=(),
+        )
+    return tuple(
+        october_muster_request(
+            base.army_catalog,
+            roster_by_player[player],
+            army_id=f"anvanth-{player[-1]}",
+            player_id=player,
+        )
+        for player in base.player_ids
+    )

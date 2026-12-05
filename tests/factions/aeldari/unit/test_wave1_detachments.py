@@ -11,11 +11,16 @@ from tests.factions.aeldari.anvanth_v995 import (
     anvanth_mirror_config,
     component_detachment_definitions,
     detachment_checkpoint,
-    october_muster_request,
-    pinned_anvanth,
+    pathstone_component_muster_requests,
 )
 from tests.factions.aeldari.anvanth_v995_game import (
+    assert_eldritch_suppression_result,
+    assert_later_veil_shot,
+    assert_outcast_expiration,
+    assert_post_shot_distance,
+    commit_corsair_post_shot_movement,
     commit_pathstone_deep_strike,
+    corsair_shooting_casualty_window,
     submit_pathstone_opening_decision,
 )
 from tests.movement_submission_helpers import (
@@ -55,7 +60,10 @@ from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionError
-from warhammer40k_core.engine.effects import EffectExpiration, EffectExpirationBoundary
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    EffectExpirationBoundary,
+)
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.corsair_coterie import (  # noqa: E501
     manifest as corsair_manifest,
@@ -88,7 +96,9 @@ from warhammer40k_core.engine.phases.shooting_requests import (
 from warhammer40k_core.engine.physical_engagement import (
     current_physically_engaged_enemy_rules_unit_ids,
 )
-from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_inches_for_effects
+from warhammer40k_core.engine.ranged_rule_effects import (
+    detection_range_bonus_inches_for_effects,
+)
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.reserve_declarations import SELECT_RESERVE_DECLARATION_DECISION_TYPE
 from warhammer40k_core.engine.reserves import ReserveKind, ReserveStatus
@@ -126,14 +136,13 @@ from warhammer40k_core.engine.unit_rule_effects import embark_transport_forbidde
 from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-    court_of_slaughter_anvanth_2026_08,
-    mfm_2026_10,
-)
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_aeldari_corsair_coterie_ir_support_2026_27 as corsair_ir,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_aeldari_path_of_the_outcast_ir_support_2026_27 as outcast_ir,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    mfm_2026_10,
 )
 
 
@@ -194,6 +203,7 @@ def test_pinned_detachment_inventory_loads(
     "choice",
     [
         "eldritch-suppression",
+        "eldritch-suppression-no-casualty",
         "casting-back-the-veil",
         "nomads-of-the-hidden-way",
         "decline",
@@ -201,33 +211,41 @@ def test_pinned_detachment_inventory_loads(
     ],
 )
 def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
+    veil = choice == "casting-back-the-veil"
+    casualty_roll = choice == "eldritch-suppression"
+    attached = not (veil or casualty_roll)
     definitions = component_detachment_definitions("path-of-the-outcast")
     battle = scene(
         definitions,
         (
             selection(definitions, "000000592", "rangers"),
-            selection(definitions, "000000592", "spare"),
+            selection(definitions, "000002759", "spare", equipment=("reaper-launcher",))
+            if veil
+            else selection(definitions, "000000592", "spare"),
         ),
         (
-            selection(definitions, "000002531", "body"),
-            selection(definitions, "000004194", "kharseth"),
+            selection(definitions, "000002759" if veil else "000002531", "body"),
             selection(definitions, "000002759", "unhit"),
+            *((selection(definitions, "000004194", "kharseth"),) if attached else ()),
         ),
-        enemy_attachments=(AttachmentDeclaration("kharseth", "body"),),
+        enemy_attachments=(AttachmentDeclaration("kharseth", "body"),) if attached else (),
         detachment_id_by_faction={"aeldari": "path-of-the-outcast"},
         phase=BattlePhase.SHOOTING,
         active="opponent" if choice == "reactive-opponent-turn" else "owner",
         seed="outcast-native-post-shot",
+        rng_seed_label="outcast-eldritch-casualty" if casualty_roll else None,
     )
     shooter_id = "own:rangers"
     unhit_id = "foe:unhit"
     bodyguards = battle.units["foe:body"]
     enemy = rules_unit_view_by_id(state=battle.state, unit_instance_id=bodyguards.unit_instance_id)
-    assert enemy.is_attached_rules_unit
+    assert enemy.is_attached_rules_unit is attached
     locate(battle, shooter_id, grid(battle.units[shooter_id], 8, 10))
-    locate(battle, "own:spare", grid(battle.units["own:spare"], 11, 19))
+    spare = battle.units["own:spare"]
+    locate(battle, spare.unit_instance_id, (Pose.at(2.5, 18),) if veil else grid(spare, 11, 19))
     locate(battle, bodyguards.unit_instance_id, grid(bodyguards, 18, 10))
-    locate(battle, "foe:kharseth", (Pose.at(18, 8.5),))
+    if attached:
+        locate(battle, "foe:kharseth", (Pose.at(18, 8.5),))
     locate(battle, unhit_id, (Pose.at(22, 19),))
     battle.state.gain_command_points(
         player_id="owner",
@@ -262,7 +280,8 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         shot = shooting_request(session, shooter_id)
     rifles = [row for row in weapon_rows(shot) if row["wargear_id"] == "000000592:long-rifle"]
     assert rifles
-    selected_rifles = rifles[:3]
+    shot_count = 1 if veil or choice.endswith("no-casualty") else 3
+    selected_rifles = rifles if casualty_roll else rifles[:shot_count]
     declare_shooting(
         session, shot, selected_rifles, (enemy.unit_instance_id,) * len(selected_rifles)
     )
@@ -284,7 +303,11 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
     assert window.decision_type == "resolve_sequencing_order"
     for stratagem in ("eldritch-suppression", "casting-back-the-veil", "nomads-of-the-hidden-way"):
         assert any(f":{stratagem}" in row.option_id for row in window.options)
-    selected = "eldritch-suppression" if choice == "decline" else choice
+    selected = (
+        "eldritch-suppression"
+        if choice in {"decline", "eldritch-suppression-no-casualty"}
+        else choice
+    )
     (timing_option,) = (row for row in window.options if f":{selected}" in row.option_id)
     window = request(
         session.submit_option(
@@ -299,14 +322,12 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
     if selected != "nomads-of-the-hidden-way":
         assert candidate.option_id.endswith(f":effect:hit_enemy_unit:{enemy.unit_instance_id}")
         invalid_target = candidate.option_id.replace(enemy.unit_instance_id, unhit_id)
-        assert invalid_target not in {row.option_id for row in window.options}
     pending = json.loads(json.dumps(session.to_persistence_payload()))
     restored = LocalGameSession.from_persistence_payload(pending)
     assert restored.to_persistence_payload() == pending
     assert restored.lifecycle.pending_decision_request() == window
     state = restored.lifecycle.state
     assert state is not None
-
     if invalid_target is not None:
         with pytest.raises(DecisionError, match="not in the finite action space"):
             restored.submit_option(
@@ -322,32 +343,18 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         result_id=f"outcast-{choice}",
     )
     assert status.status_kind is not LifecycleStatusKind.INVALID
-    used = events(restored, "stratagem_used")
-    assert len(used) == int(choice != "decline")
+    assert len(events(restored, "stratagem_used")) == int(choice != "decline")
     assert state.command_point_total("owner") == int(choice == "decline")
-    if choice == "eldritch-suppression":
-        (row,) = events(restored, "battle_shock_test_resolved")
-        result = row["battle_shock_result"]
-        assert isinstance(result, dict)
-        target = result["request"]
-        assert isinstance(target, dict)
-        assert target["unit_instance_id"] == enemy.unit_instance_id
-    elif choice == "casting-back-the-veil":
-        assert (
-            detection_range_bonus_inches_for_effects(
-                state.persisting_effects_for_unit(enemy.unit_instance_id),
-                shot_source_unit_ids=(shooter_id,),
-            )
-            == 6
-        )
-        assert (
-            detection_range_bonus_inches_for_effects(
-                state.persisting_effects_for_unit(unhit_id), shot_source_unit_ids=(shooter_id,)
-            )
-            == 0
+    if selected == "eldritch-suppression" and choice != "decline":
+        assert_eldritch_suppression_result(
+            restored,
+            enemy.unit_instance_id,
+            len(enemy.alive_models()),
+            expect_casualty=casualty_roll,
         )
     elif choice == "nomads-of-the-hidden-way":
         movement = request(status, "select_triggered_movement")
+        cap = assert_post_shot_distance(restored, bonus=0)
         assert {row.option_id for row in movement.options} == {
             "decline_triggered_movement",
             f"triggered:{shooter_id}",
@@ -367,19 +374,27 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         assert state.battlefield_state is not None
         starts = state.battlefield_state.unit_placement_by_id(shooter_id)
         status = submit_translation(
-            Scene(restored, state, battle.units), proposal, shooter_id, -0.25
+            Scene(restored, state, battle.units), proposal, shooter_id, -float(cap)
         )
         assert status.status_kind is not LifecycleStatusKind.INVALID
         assert state.battlefield_state is not None
         ends = state.battlefield_state.unit_placement_by_id(shooter_id)
         assert [p.pose.position.x for p in ends.model_placements] == [
-            p.pose.position.x - 0.25 for p in starts.model_placements
+            p.pose.position.x - cap for p in starts.model_placements
         ]
         assert len(events(restored, "triggered_movement_resolved")) == 1
-    replay = ReplayRunner.from_payload(
-        restored.replay_artifact(artifact_id=f"outcast-post-shot:{choice}")
+    replay = ReplayRunner(
+        ReplayArtifact.capture(
+            artifact_id=f"outcast-post-shot:{choice}",
+            initial_lifecycle_payload=pending["lifecycle"],
+            final_lifecycle=restored.lifecycle,
+        )
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()
+    if veil:
+        assert_later_veil_shot(restored, shooter_id, enemy.unit_instance_id, unhit_id)
+    if choice in {"casting-back-the-veil", "nomads-of-the-hidden-way"}:
+        assert_outcast_expiration(state, choice, shooter_id, enemy.unit_instance_id)
 
 
 def test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit() -> None:
@@ -722,6 +737,45 @@ def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -
         rules_unit_stealth_sources(state=state, target_unit_instance_id=unit.unit_instance_id)
         is None
     )
+
+
+@pytest.mark.parametrize("stratagem", ["into-the-breach", "vengeful-sorrow"])
+def test_corsair_casualty_stratagem_commits_attached_movement_after_restore(stratagem: str) -> None:
+    friendly_shot = stratagem == "into-the-breach"
+    battle, unit_id, window = corsair_shooting_casualty_window(friendly_shot=friendly_shot)
+    session = battle.session
+    saved = json.loads(json.dumps(session.to_persistence_payload()))
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    assert restored.lifecycle.pending_decision_request() == window
+    initial = restored.lifecycle.to_payload()
+    state = restored.lifecycle.state
+    assert state is not None
+    (choice,) = (row for row in window.options if f":{stratagem}:" in row.option_id)
+    assert choice.option_id.endswith(f":target:{unit_id}")
+    with pytest.raises(DecisionError, match="finite action space"):
+        restored.submit_option(
+            request_id=window.request_id,
+            option_id=choice.option_id.replace(unit_id, "own:corsairs"),
+            result_id="corsair:forged-component",
+        )
+    assert restored.to_persistence_payload() == saved
+    status = restored.submit_option(
+        request_id=window.request_id, option_id=choice.option_id, result_id="corsair:accept"
+    )
+    (use,) = state.stratagem_use_records
+    assert use.targeted_unit_instance_ids == (unit_id,)
+    assert use.command_point_cost == 1
+    assert state.command_point_total("owner") == 0
+    commit_corsair_post_shot_movement(restored, status, unit_id, surge=not friendly_shot)
+    replay = ReplayRunner(
+        ReplayArtifact.capture(
+            artifact_id=f"corsair-casualty:{stratagem}",
+            initial_lifecycle_payload=initial,
+            final_lifecycle=restored.lifecycle,
+        )
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
 
 
 @pytest.mark.parametrize(
@@ -1274,59 +1328,11 @@ def test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore(
 
 def _pathstone_component_config(*, player_without_pathstone: str | None = None) -> GameConfig:
     base = anvanth_mirror_config()
-    _, roster = pinned_anvanth(court_of_slaughter_anvanth_2026_08.catalog_package().army_catalog)
-    selection_ids = {"autarch-wayleaper", "corsair-voidreavers-1", "kharseth"}
-    units = tuple(row for row in roster.units if row.selection.unit_selection_id in selection_ids)
-    roster = replace(
-        roster,
-        units=units,
-        declared_total_points=sum(row.declared_points for row in units),
-        detachment_selection=replace(
-            roster.detachment_selection, enhancement_ids=("webway-pathstone",)
-        ),
-        attachment_declarations=tuple(
-            row
-            for row in roster.attachment_declarations
-            if row.source_unit_selection_id == "kharseth"
-        ),
-        enhancement_assignments=tuple(
-            row
-            for row in roster.enhancement_assignments
-            if row.enhancement_id == "webway-pathstone"
-        ),
-    )
-    roster_by_player = dict.fromkeys(base.player_ids, roster)
-    if player_without_pathstone is not None:
-        (pathstone,) = roster.enhancement_assignments
-        (enhancement,) = (
-            row
-            for row in base.army_catalog.enhancements
-            if row.enhancement_id == "webway-pathstone"
-        )
-        assert enhancement.points is not None
-        roster_by_player[player_without_pathstone] = replace(
-            roster,
-            units=tuple(
-                replace(row, declared_points=row.declared_points - enhancement.points)
-                if row.selection.unit_selection_id == pathstone.target_unit_selection_id
-                else row
-                for row in units
-            ),
-            declared_total_points=roster.declared_total_points - enhancement.points,
-            detachment_selection=replace(roster.detachment_selection, enhancement_ids=()),
-            enhancement_assignments=(),
-        )
     return replace(
         base,
         game_id="anvanth-pathstone-component",
-        army_muster_requests=tuple(
-            october_muster_request(
-                base.army_catalog,
-                roster_by_player[player],
-                army_id=f"anvanth-{player[-1]}",
-                player_id=player,
-            )
-            for player in base.player_ids
+        army_muster_requests=pathstone_component_muster_requests(
+            base, player_without_pathstone=player_without_pathstone
         ),
     )
 
