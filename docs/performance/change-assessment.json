@@ -1,422 +1,284 @@
 {
-  "base": "f2ca8638c91446c602af05568c0d3928544d3bda",
+  "base": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
   "changes": {
-    "contracts/examples/persistence/session-persistence.json": {
-      "after_sha256": "c89b126cf91bc35193c5325f8efffb901b8edb0050814880d9d567cedbd6c795",
-      "before_sha256": "67bfd47b880f4af60333e3c9042d6e9fa61fba342b6fab5880de9c54b59d6d52",
+    "docs/factions/audit/berzerkers-v995.md": {
+      "after_sha256": "f8088fc6e5f407971a1f305180cbb9ed0f028e2c2a82158448e7446d354e7e4c",
+      "before_sha256": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22",
       "owners": {
         "@document": {
-          "after": "c89b126cf91bc35193c5325f8efffb901b8edb0050814880d9d567cedbd6c795",
-          "before": "67bfd47b880f4af60333e3c9042d6e9fa61fba342b6fab5880de9c54b59d6d52"
+          "after": "f8088fc6e5f407971a1f305180cbb9ed0f028e2c2a82158448e7446d354e7e4c",
+          "before": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22"
         }
       }
     },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "after_sha256": "0fd23cf1721a1425e6102615738e6d919d7f5a43e8930cf4507dcf3f3e662154",
-      "before_sha256": "beaac356f341ac1a4cf5eb29c28dc94add66046a355107abc5497ded34ab701d",
-      "owners": {
-        "@document": {
-          "after": "0fd23cf1721a1425e6102615738e6d919d7f5a43e8930cf4507dcf3f3e662154",
-          "before": "beaac356f341ac1a4cf5eb29c28dc94add66046a355107abc5497ded34ab701d"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "after_sha256": "faaf069a7273abbd5c3039855a09a16269543fd8c9c55e95031b3dfe4b26d292",
-      "before_sha256": "c91b90ad19110619ce7802e190b01d6406786f1e681924d5ff395c2b5ae24091",
-      "owners": {
-        "@document": {
-          "after": "faaf069a7273abbd5c3039855a09a16269543fd8c9c55e95031b3dfe4b26d292",
-          "before": "c91b90ad19110619ce7802e190b01d6406786f1e681924d5ff395c2b5ae24091"
-        }
-      }
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "after_sha256": "5a0411bbfdf6fbbacc78fc02a7c7605c9b9563b0228a1c5bff231ea0df809d13",
-      "before_sha256": "16ed0f5a921237d45e49c6e58e7e18220be343044b65adcb9ab0f9a0c165c614",
-      "owners": {
-        "@document": {
-          "after": "5a0411bbfdf6fbbacc78fc02a7c7605c9b9563b0228a1c5bff231ea0df809d13",
-          "before": "16ed0f5a921237d45e49c6e58e7e18220be343044b65adcb9ab0f9a0c165c614"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "after_sha256": "28043e5481e8ebd4eb590b50baa6659a210a051f79a7cea87141e57917ea1c07",
-      "before_sha256": "09add18683ea14a664cb242fe85e71e8dc408c84b5371bf3d8aeae6c36ba19c1",
-      "owners": {
-        "@document": {
-          "after": "28043e5481e8ebd4eb590b50baa6659a210a051f79a7cea87141e57917ea1c07",
-          "before": "09add18683ea14a664cb242fe85e71e8dc408c84b5371bf3d8aeae6c36ba19c1"
-        }
-      }
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "after_sha256": "d12264c898f50a3e085e7d20689b4a7d4fd86258441fcfc6198cdec3619b1546",
-      "before_sha256": "2b2506eb02d59c086424c853320ec8ed0bf2988c6893e90d1da8cae627402ee7",
-      "owners": {
-        "@document": {
-          "after": "d12264c898f50a3e085e7d20689b4a7d4fd86258441fcfc6198cdec3619b1546",
-          "before": "2b2506eb02d59c086424c853320ec8ed0bf2988c6893e90d1da8cae627402ee7"
-        }
-      }
-    },
-    "contracts/examples/support-profile.json": {
-      "after_sha256": "ef46f0ff6a9cde42a7aac782d85f07374c961b7fe46badceaf44f06736e08de5",
-      "before_sha256": "53896005d60989344a2a3c0bc10aaa5f8305828b67303096333570118deabee4",
-      "owners": {
-        "@document": {
-          "after": "ef46f0ff6a9cde42a7aac782d85f07374c961b7fe46badceaf44f06736e08de5",
-          "before": "53896005d60989344a2a3c0bc10aaa5f8305828b67303096333570118deabee4"
-        }
-      }
-    },
-    "contracts/manifest.json": {
-      "after_sha256": "6bf46ba7b44ec6d3c965007838092a577da836ff923ecf3a4fd5b3259b324811",
-      "before_sha256": "44cc1fb4348cd9a0f63554516a5762ac32a4850d9d40eb77e03b5839f19f6818",
-      "owners": {
-        "@document": {
-          "after": "6bf46ba7b44ec6d3c965007838092a577da836ff923ecf3a4fd5b3259b324811",
-          "before": "44cc1fb4348cd9a0f63554516a5762ac32a4850d9d40eb77e03b5839f19f6818"
-        }
-      }
-    },
-    "data/source_audits/ci64_provenance_v1/oval-wall-los-test-v1.json": {
-      "after_sha256": "e4741e1063421a5685f70ed9a8e28bb81858c070a13336d5b88f01aba1b3e8c7",
+    "docs/performance/current/world-eaters-wave1-cover-movement.json": {
+      "after_sha256": "2aa7d0a8aff192c703232b2ec4a8ac31266dd26ac91ae2aaba82ad91e6ec11af",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "e4741e1063421a5685f70ed9a8e28bb81858c070a13336d5b88f01aba1b3e8c7",
+          "after": "2aa7d0a8aff192c703232b2ec4a8ac31266dd26ac91ae2aaba82ad91e6ec11af",
           "before": null
         }
       }
     },
-    "docs/performance/current/oval-wall-los-movement.json": {
-      "after_sha256": "b8f2d4bc8a280967b80dc76a906b788026b341df3775d3934019e7abc02eeab0",
+    "docs/performance/current/world-eaters-wave1-cover-setup.json": {
+      "after_sha256": "3cbdde274034a82b51f85d0c7bd145aff661e764312734b4c107f80380924bde",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "b8f2d4bc8a280967b80dc76a906b788026b341df3775d3934019e7abc02eeab0",
+          "after": "3cbdde274034a82b51f85d0c7bd145aff661e764312734b4c107f80380924bde",
           "before": null
         }
       }
     },
-    "docs/performance/current/oval-wall-los-reconstruction.json": {
-      "after_sha256": "9fa0fdbbe93697ffd40bf63bd3a8731ec99114b88a04ebec7afea7d8fde3fd65",
+    "docs/performance/current/world-eaters-wave1-cover-visibility.json": {
+      "after_sha256": "5ec4a13b7427432cef2bd550575009658f731b90a229f07061d1ff442dd05167",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9fa0fdbbe93697ffd40bf63bd3a8731ec99114b88a04ebec7afea7d8fde3fd65",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/oval-wall-los-setup.json": {
-      "after_sha256": "fb22e7ad89a1f6f63467ef2f7cdebca82df83652d94c82edbce001e3102da1d7",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "fb22e7ad89a1f6f63467ef2f7cdebca82df83652d94c82edbce001e3102da1d7",
-          "before": null
-        }
-      }
-    },
-    "docs/performance/current/oval-wall-los-visibility.json": {
-      "after_sha256": "97b711b2f913e12a7fff358ba7a31c68de7457dc84e42a23e4d556629b9ba118",
-      "before_sha256": null,
-      "owners": {
-        "@document": {
-          "after": "97b711b2f913e12a7fff358ba7a31c68de7457dc84e42a23e4d556629b9ba118",
+          "after": "5ec4a13b7427432cef2bd550575009658f731b90a229f07061d1ff442dd05167",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
-      "before_sha256": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e",
+      "after_sha256": "6e74dc870e7412d6ae797cad19d2530c9c834e397e3b55de9c379c810460465c",
+      "before_sha256": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
       "owners": {
         "@document": {
-          "after": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
-          "before": "4a6d8a019d0eb252cedbb2b4dd33684b380257cd979b40b17e3cf9ea74982f2e"
-        }
-      }
-    },
-    "scripts/congruent_ellipse_los_test_admission.py": {
-      "after_sha256": "5c6b3902effe201db3d07fd6d1b8239e4141558660aee24f5de30210d1345a1e",
-      "before_sha256": "8218011057664b9a3c36a82acb69ae34ef0d6dd0e6567bcee3caacbb7ea9c82c",
-      "owners": {
-        "@module": {
-          "after": "efc321b5e9bf2c12a146cd40229da77f1c9339c3ddc39465b4c8c9b125fc7caa",
-          "before": "3e2c68c7816e7b661c5fb79b08057d09cb629a37000f31d5aeaf660e3344dc91"
-        },
-        "OvalWallLosReceipt": {
-          "after": "67c0e9c48bc20bdb622720aa26a4e967db748b645b7b1a8b8e74adf4923120c0",
-          "before": null
-        },
-        "_oval_wall_los_receipt": {
-          "after": "da549cfc3eac7f6ee90a463f15c41ea17133e650aca82b0d7a9fc280c0b8c935",
-          "before": null
-        },
-        "congruent_ellipse_los_test_successor": {
-          "after": "77f23c1e575b5a2137eb9a5f1c9e4218cae9a352265a54c8914d390f0ff81437",
-          "before": "9e1de69b07276c6870376dfa9972b9ef15f45789f8d8eb062439def3cd722771"
-        },
-        "current_ellipse_los_inputs": {
-          "after": "c761768b3cadb62c8bb6796fd455b8476845ca53df586124b1490653c4c8a46f",
-          "before": null
-        },
-        "current_ellipse_los_runtime": {
-          "after": "c9e2a87eee7b0585a9838070b0a34cad733914d6fa8fc3edfcdd85f4fb57ed44",
-          "before": null
-        },
-        "oval_wall_los_manifest_preimage": {
-          "after": "3562ea060c3b725393b7722c10fed74b9d0ea90fcf6c2ec55aecebd188f767c6",
-          "before": null
-        }
-      }
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "after_sha256": "a4f3d404651a61f2ca8e1e8a00ba64c1bcd5b7b94f07e0814aa5463ed60339db",
-      "before_sha256": "b832717b438811b228c34d2cb3d6367e7b2df104108a46383ee01eddb6e2a43b",
-      "owners": {
-        "exact_movement_test_transition": {
-          "after": "eb06c1624c564bd7e84a29280a48cf44bfde62d5b9da06370bba0ebb10197ffa",
-          "before": "1569fd246d5a2168d678a421dbbc8a8d12d5b495e0fab339393e221cebae210a"
-        }
-      }
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "after_sha256": "93de7963e55fa8ceca73cebd7f32252c5f9fd299a22531debecd4774b9045d66",
-      "before_sha256": "cf6e3cfca6b1829f30895bd38fde17cc56bc9eddf6886684df00c94aeda9d332",
-      "owners": {
-        "@module": {
-          "after": "153486f5fe94449c82cf1ff47fead7df3b7dd20997a914779a9d6c6e1362ef3b",
-          "before": "7a12495226aa173a60ce66a8b100f8bb065d14093e34271dd2654db20fd89216"
-        },
-        "fortification_test_addition": {
-          "after": "da0cd6e51db1df1802ea588f0d4f9810869e2f658aa425e4360d7dff8b4d59d4",
-          "before": "a9de893f7d3535f5f94f5b45686b0b7794dae11a78b78f3c8ddfa81b126caf42"
-        }
-      }
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "after_sha256": "d8d6ceb1d1f74ca4172b9e75e04228dc9f326d0f7394f639a0c37feef8f63303",
-      "before_sha256": "4131a5b6a27801a0a3ef21a3edd7c1517fed35508662c416ab165c7d7d12fc60",
-      "owners": {
-        "_load_admission": {
-          "after": "85caef538a0f6010ca4084294c95fb5e8ca004e276b50a651d683716ca4a7f18",
-          "before": "d14bb6c6a2bc9ab3a009a82c6fec597715c2c1fbdc8ae41bffbdaea5e389802a"
+          "after": "6e74dc870e7412d6ae797cad19d2530c9c834e397e3b55de9c379c810460465c",
+          "before": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
-      "after_sha256": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
-      "before_sha256": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39",
+      "after_sha256": "1f5440d9437b2b6199c405fe9bf435e2acd7330653fbe7c0c9d6f8463d38f345",
+      "before_sha256": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
       "owners": {
         "@document": {
-          "after": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240",
-          "before": "cfbf3cf9dfaa3ce5966a715eacb13e8efd6c6a5c760a0442e8973444cc108a39"
+          "after": "1f5440d9437b2b6199c405fe9bf435e2acd7330653fbe7c0c9d6f8463d38f345",
+          "before": "82fe199e201e45c6358774f535a02153e8c2d17676a8c5c336b2ad5002d0a240"
         }
       }
     },
-    "src/warhammer40k_core/geometry/continuous_visibility.py": {
-      "after_sha256": "1b19e4533f03c368b9f8a305235533a8912cdc7743c73778f4603ef046180f07",
-      "before_sha256": "274166c387cc6de1c7fa029b1f4811c276accb9e8ff8007d201c084a20de76fa",
+    "src/warhammer40k_core/geometry/visibility_occlusion.py": {
+      "after_sha256": "81e7a396965401490214c211592c1c46979f5e4e7c1854f25987e7f25abc25cb",
+      "before_sha256": "e87c6a2af8d677b693220dcc071ccdcccf570677b85bbfc48de5036429549cda",
       "owners": {
         "@module": {
-          "after": "c71717f5a9213719d2becbe2e25dbf02beb81134408c54ddd9d20ec0779d4c21",
-          "before": "6123760499a3a4fece242e9285679d349f27b0e73c9f3d8fb66bd2b061cbd1b2"
+          "after": "e0983d92737d2ad19aad1bd63014cf40897fa101f8dca38af665cc0fbbff6b0e",
+          "before": "cafcf0b5cfe7b95865088e4e00e9d39c1109548e5a4a7a214a40c64e40cb2d9a"
         },
-        "resolve_visibility_pair_uncached": {
-          "after": "60f3ed69066f6f5a5a38bea8477cb2e13b2417bd7ba4375b43427de91b71291f",
-          "before": "6d0678ffea29301a3604373afb25efcc18737547ab6f8d6c995be39c047d1897"
+        "source_group_obscures": {
+          "after": "244d969d4dfabe71b53fa00ea85acd81e192d8ff02eb714e1e63974416bef749",
+          "before": "a31849de746e85f98a1adebfff813e9e8d6098b0e5469287be78549f16f0ae30"
         }
       }
     },
     "src/warhammer40k_core/geometry/visibility_witnesses.py": {
-      "after_sha256": "979c068d49288c85338f002b6af580282a864c2d550fe272e907ac6cae2765a8",
-      "before_sha256": "aba44f837d434d6826a22d6731dc2b4466dae57b69adf63dc1c690e116fa996d",
+      "after_sha256": "c04027ddcd5af7bf73e2ce6999fb445ca3d805cd902c939332ca4e26a75a9018",
+      "before_sha256": "979c068d49288c85338f002b6af580282a864c2d550fe272e907ac6cae2765a8",
       "owners": {
-        "congruent_ellipse_has_hidden_part": {
-          "after": null,
-          "before": "e0c770917f41fc37da8fbabb5ca4fbc23063ee2e3f26dc692c4883a698c4a4f3"
-        },
         "ellipse_wall_has_hidden_part": {
-          "after": "9444edfda9e0787cb5efb8820b1c0ee05913093cfa6389e879b33a80cb1aba12",
-          "before": null
+          "after": "b94a51367a42fc520eb7e72f7a1a250daf86e6fa26592afa38d3be539cba5369",
+          "before": "9444edfda9e0787cb5efb8820b1c0ee05913093cfa6389e879b33a80cb1aba12"
         }
       }
     },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
-      "after_sha256": "3e58a7f4f7be0e280dbe56f841bfb411f6708093a2bfdaac23f81213bc82013f",
-      "before_sha256": "ecfd78356e46b838650fab779397e1d47ece77b0f0a3e9eb96b737d51d36e605",
+    "tests/factions/world_eaters/berzerkers_battle_smoke.py": {
+      "after_sha256": "b65a4dc42c5bcb966eb0cce9a1aa2be780538cede653856158098ff06bd3a2bf",
+      "before_sha256": null,
       "owners": {
-        "test_identity_inventory_uses_current_twelve_shards_and_native_cohort": {
-          "after": "392a2c74b7ba7943d2222657a0b46381b5045cc25997d57ee86f098d38b0a8f6",
-          "before": "2e7c0518c5853ec9828e9d0af2720989c96c4abdfcccf2c472691bd3a9c45214"
-        }
-      }
-    },
-    "tests/rules/section06/test_visibility.py": {
-      "after_sha256": "e9326f92e5806abddc36dd62faf9da0842085e014a4e596f6465f1d20a0ceb0f",
-      "before_sha256": "9fb1422041e01d1ab5a925afcfa68664eb0d2bd40239f8367fd623bb6af5dda8",
-      "owners": {
-        "_assert_unequal_ellipse_wall_resolves_exactly": {
-          "after": "1774a42bc98bcd077395d03ddd5b6a6daaa08e5f78f34b02986fadc7ee91336b",
+        "@module": {
+          "after": "f52772a114f24169f5e578aab37e361c10ead48d6a184ab1819d280f9b827061",
           "before": null
         },
-        "test_congruent_ellipse_wall_preserves_full_visibility_authority": {
-          "after": "e5f26336c69ce0cf8cbf67100973c858bc88e841fa8e45a0d268904801bf2da1",
-          "before": "079207156cd5e502e8975fa7aa275cd06d88a452ccc18be86e996833677f4c1d"
+        "ContinuationChoices": {
+          "after": "c2e38eacc63a201c048a0883721c7fea06c05ace9d4010cb30f49c50d384b5f8",
+          "before": null
+        },
+        "ContinuationChoices.choose_option": {
+          "after": "4ab9c1e905491326375f1c5aad6b69d047a0b1822c7becd6eb684bd4024e4222",
+          "before": null
+        },
+        "ContinuationChoices.generate_payload": {
+          "after": "ba89d6a830905a6efa0cd7c90b195adc91e2e01fb26abd6c56ee9e0d5fbcaa7e",
+          "before": null
+        },
+        "_check_boundary": {
+          "after": "363e0f32bd5477c77e573a623afbc36b1fe094d81f2092dc2dc5fb5e2ed3277f",
+          "before": null
+        },
+        "_check_rosters": {
+          "after": "1966b92e3ca410597976305fb4cf4866d29bdfde1491e5653c2b42a47642130f",
+          "before": null
+        },
+        "_completed_phases": {
+          "after": "14b4fd70fa80dad9ca129e08568e2d6dbed39d14e6adf77ae3ede7d44a97886d",
+          "before": null
+        },
+        "_first_attack_completed": {
+          "after": "d2c0c1860bd5717347a173854245c6b38b3937818c7f92f3bc9eeb5b9117d746",
+          "before": null
+        },
+        "_play": {
+          "after": "ef412810aa6c2283f15b39b4f5178417b49cfbdbf47ecf576c7e883e043a779e",
+          "before": null
+        },
+        "_receipt": {
+          "after": "36a98b9f453344bc4a6c4b2e2ba8606e2931d14d0645d1d33c5d3489d4fd66ac",
+          "before": null
+        },
+        "_report_boundary": {
+          "after": "7ab0ec9170d97682e1c95e194d3bba70a4e687768414ea38ce3f85c34354ec18",
+          "before": null
+        },
+        "_restore": {
+          "after": "f8d75ad6f957b736cd31a8fc275939e1080e2abb0a0f35987a7c5b7c12357f6b",
+          "before": null
+        },
+        "main": {
+          "after": "69499fe89b98bdcfd831fb5ef7929ac0c752a7954dbd2f998f175f02a980f1fa",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": {
+      "after_sha256": "b94de8edee0ea4baa65697c0ba074d29aff089bf6295fc50e4c6b7852a86a536",
+      "before_sha256": "fa657e4495a64b4171c42603b24bf63e6c32da08fd2da15aeda24986f9abf9e8",
+      "owners": {
+        "@module": {
+          "after": "56a88311e4da0b924aa34bd3902bac6dda506fd2c18dd12699bea6ba167948eb",
+          "before": "d7dbf4669c3040dcfe13940dd8a644719901b8b95a97db80f40d711b2dff995a"
+        },
+        "declare_mirror_melee": {
+          "after": "f2e8393287ec9b748406a5cf5eeb5270d94a617cd76b2323fbfca1617cf9eab5",
+          "before": null
+        },
+        "staged_mirror_fight": {
+          "after": "0f6478a750a3540815b85ee5988ff107838eaa1376b9f23fbc7d506839cbba61",
+          "before": null
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "after_sha256": "b14f1fcf4b23474ac6a17e3c3ea7eaa7bc6aae847aa046bf28ae0122ddcc3343",
+      "before_sha256": "4d9e0ee7d032bd1fd3ee4349137ba4624e890668742e4c3517fcf411c323d1cf",
+      "owners": {
+        "@module": {
+          "after": "f01223e787f6f90273b6b01b5fd45b050f91e6778f268e978292e41e90e1ba5a",
+          "before": "78643b3d7e6857e3c175dd0009e95eba9b36749494b3affeb93805db5a5e93f9"
+        },
+        "_declare_attacks": {
+          "after": null,
+          "before": "c617faa27db371e2dc7e85f945dbbc3aa1ac70a52f6d77b6d531b1cf9677448c"
+        },
+        "_resolve_fight_request": {
+          "after": "83afb5f8680eba75f9c5acae913187f37cb783e2736a14aaf3dcc6f50a7f7bc7",
+          "before": "b97013e04ebdafad7301824187df290fd77b51cd411556e1e45f60bcc2f6106a"
+        },
+        "_start_fight": {
+          "after": null,
+          "before": "31156517228896c6782806509478db2e8c9659b1c125787e6004f613c53921fd"
+        },
+        "test_stock_frenzied_resilience_protects_both_fight_activations": {
+          "after": "ac38149d02468133168eed9863b3094ac2e1906d05945ab897c1909b78ce052b",
+          "before": "ab26bc0032f077376e911d64cf2a033f53838f6f5c7ffb13c8af1f10346518ba"
+        }
+      }
+    },
+    "tests/factions/world_eaters/unit/test_v995_detachments.py": {
+      "after_sha256": "a0f58eb39c818c2693c66616a6f6ddb3ee5f416ff73683271b7c9acdbd956586",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "0b836cfa84115990af65d942ee654f8b3cf4566245bcff1ecb6147f5e7c213a3",
+          "before": null
+        },
+        "test_aspire_to_infamy_modifies_only_character_melee_and_replays": {
+          "after": "9ad95d7e979fbbf4ca5d82486ca5d4d96f46dcb20acf667b100a5d8c968b55c9",
+          "before": null
+        },
+        "test_v995_detachment_inventory_is_available_to_the_native_roster": {
+          "after": "6d4e46ca8e1585b0e17f5768cc34b49779da3c7f671e690024e2764a4c02f9c0",
+          "before": null
+        }
+      }
+    },
+    "tests/rules/section13/test_visibility.py": {
+      "after_sha256": "e82c693e38c0feec2aed2c24821557cbd13b475a56a89f40814440718b4d4939",
+      "before_sha256": "ed6becd8d400c00e417a03d4d6d45ded5a3ff758699e224babb295f06083d139",
+      "owners": {
+        "@module": {
+          "after": "50004b14c2318ab22b31c0e52a89d46de352242987533ccad5328f54dee58866",
+          "before": "ed443eb07832795ef7e7e61e4cbab0c43b02186c2107d1c8be27fdf6a42a4145"
+        },
+        "_CoverPrismPayload": {
+          "after": "ab4f7a3cc0ba6ad39fe1740402564995aa8ec17f7db8f022920f9bfdace7de99",
+          "before": null
+        },
+        "_exact_cover_prism": {
+          "after": "c88b94e966cb50a6caba00c6df79431427db397216df8de8f708646d2396b0a4",
+          "before": null
+        },
+        "test_round_two_circular_model_terrain_cause": {
+          "after": "a0b39eb1046f6484855a274693de6a36cd8ba2cedd9e9a0c1e074e0e0f12d49d",
+          "before": null
+        }
+      }
+    },
+    "tests/rules/section13/world_eaters_round_two_cover.json": {
+      "after_sha256": "3fc7b00b475dc39aec5167f4a7d70ea6e7ba0812718269b54adb101d8baf6e8b",
+      "before_sha256": null,
+      "owners": {
+        "@document": {
+          "after": "3fc7b00b475dc39aec5167f4a7d70ea6e7ba0812718269b54adb101d8baf6e8b",
+          "before": null
         }
       }
     }
   },
   "comparisons": {
-    "movement": "docs/performance/current/oval-wall-los-movement.json",
-    "reconstruction": "docs/performance/current/oval-wall-los-reconstruction.json",
-    "setup": "docs/performance/current/oval-wall-los-setup.json",
-    "visibility": "docs/performance/current/oval-wall-los-visibility.json"
+    "movement": "docs/performance/current/world-eaters-wave1-cover-movement.json",
+    "setup": "docs/performance/current/world-eaters-wave1-cover-setup.json",
+    "visibility": "docs/performance/current/world-eaters-wave1-cover-visibility.json"
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "bfcbac057c9ea8f654ce76efb44c1f6a16a6cfbfd75fad1364462c8aa3d49310",
+  "operation_map_sha256": "7f8235107c1cb6beda20b6d527734dc587271029689e3ee408b21d07dda3fea5",
   "policy": "rules-engine-performance-v3",
   "rows": {
-    "contracts/examples/persistence/session-persistence.json": {
+    "docs/factions/audit/berzerkers-v995.md": {
       "category": "measured_workload",
       "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
+        "paid-fall-back-reaction-source",
+        "world-eaters-fight-source-and-audit"
       ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "contracts/examples/sessions/session-command-outcome.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/sessions/session-command-started.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/sessions/session-metadata-created.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/support-profile-player-a-redacted.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/support-profile-player-b-redacted.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/examples/support-profile.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "contracts/manifest.json": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "issue588-contract-publication",
-        "paid-fall-back-reaction-source"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "data/source_audits/ci64_provenance_v1/oval-wall-los-test-v1.json": {
-      "category": "measured_workload",
-      "operations": [
-        "oval-wall-los-test-admission"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/oval-wall-los-movement.json": {
+    "docs/performance/current/world-eaters-wave1-cover-movement.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "rationale": "Record the exact-base assessment mapping and the matched component measurement evidence.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/oval-wall-los-reconstruction.json": {
+    "docs/performance/current/world-eaters-wave1-cover-setup.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "rationale": "Record the exact-base assessment mapping and the matched component measurement evidence.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "docs/performance/current/oval-wall-los-setup.json": {
+    "docs/performance/current/world-eaters-wave1-cover-visibility.json": {
       "category": "governance",
       "operations": [],
-      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "docs/performance/current/oval-wall-los-visibility.json": {
-      "category": "governance",
-      "operations": [],
-      "rationale": "Bind current matched results and the bounded oval-wall admission to the exact reviewed change.",
+      "rationale": "Record the exact-base assessment mapping and the matched component measurement evidence.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -430,75 +292,7 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/congruent_ellipse_los_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "forgefiend-congruent-ellipse-test-admission",
-        "oval-wall-los-test-admission"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/engine_numerical_identity_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "bounded-charge-flight-wall-proof",
-        "cavalcade-authority-admission",
-        "close-quarters-test-admission",
-        "engine-numerical-identity-admission",
-        "gore-hungry-onslaught-predecessor-admission",
-        "native-ranged-attack-count-reroll",
-        "phase-end-healing-test-admission",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "sheathed-in-brass-test-admission",
-        "skulls-beget-blood-test-admission",
-        "skulls-exact-source-and-native-qualification",
-        "stage2-strict-replay-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "stage4-turn-end-primary-admission",
-        "wrath-undeniable-test-admission"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/fortification_engagement_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "bounded-casualty-policy",
-        "paid-fall-back-reaction-source",
-        "skulls-exact-source-and-native-qualification",
-        "stage4-pickup-layout-test-admission",
-        "stage4-turn-end-primary-admission"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
-      "selected_families": [],
-      "source_obligation": null,
-      "unchanged_work": null
-    },
-    "scripts/horrifying_beauty_test_admission.py": {
-      "category": "measured_workload",
-      "operations": [
-        "disease-of-mirth-test-admission",
-        "paid-fall-back-reaction-source",
-        "skulls-exact-source-and-native-qualification",
-        "stage4-pickup-layout-test-admission"
-      ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
@@ -510,21 +304,19 @@
         "paid-fall-back-reaction-source",
         "phase-end-healing-source-and-report"
       ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "src/warhammer40k_core/geometry/continuous_visibility.py": {
+    "src/warhammer40k_core/geometry/visibility_occlusion.py": {
       "category": "algorithm_or_search",
       "operations": [
-        "cache-policy",
         "geometry-search"
       ],
-      "rationale": "Prove an exactly facing oval side part hidden before invoking complete full-visibility search.",
+      "rationale": "Use a certified circular-target facing point to prove an independent terrain cause before the quantified solve.",
       "selected_families": [
         "movement",
-        "reconstruction",
         "setup",
         "visibility"
       ],
@@ -536,7 +328,7 @@
       "operations": [
         "geometry-search"
       ],
-      "rationale": "Prove an exactly facing oval side part hidden before invoking complete full-visibility search.",
+      "rationale": "Use a certified circular-target facing point to prove an independent terrain cause before the quantified solve.",
       "selected_families": [
         "movement",
         "setup",
@@ -545,39 +337,68 @@
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/code_quality/test_engine_numerical_identity_admission.py": {
+    "tests/factions/world_eaters/berzerkers_battle_smoke.py": {
       "category": "measured_workload",
       "operations": [
-        "bounded-charge-flight-wall-proof",
-        "counteroffensive-fight-type",
-        "engine-numerical-identity-admission",
-        "native-ranged-attack-count-reroll",
-        "pre-roll-charge-flight-test-admission",
-        "round4-battle-shock-event-wounds",
-        "round4-malice-bearer-liveness",
-        "skulls-beget-blood-test-admission",
-        "stage3-bolt-of-change-test-admission",
-        "stage3-defender-coherency-test-admission",
-        "stage3-flight-normal-move-test-admission",
-        "stage3-ordinary-melee-test-admission",
-        "wrath-undeniable-test-admission"
+        "world-eaters-wave1-test-evidence"
       ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     },
-    "tests/rules/section06/test_visibility.py": {
+    "tests/factions/world_eaters/berzerkers_v995_fixtures.py": {
       "category": "measured_workload",
       "operations": [
-        "forgefiend-congruent-ellipse-test-admission",
-        "oval-wall-los-test-admission"
+        "relentless-rage-native-fixture",
+        "world-eaters-wave1-test-evidence"
       ],
-      "rationale": "Bind the focused regression and successor source bytes, or refresh the corresponding generated runtime identities.",
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/factions/world_eaters/unit/test_frenzied_resilience.py": {
+      "category": "measured_workload",
+      "operations": [
+        "world-eaters-fight-source-and-audit"
+      ],
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/factions/world_eaters/unit/test_v995_detachments.py": {
+      "category": "measured_workload",
+      "operations": [
+        "world-eaters-wave1-test-evidence"
+      ],
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/rules/section13/test_visibility.py": {
+      "category": "measured_workload",
+      "operations": [
+        "qualification40-exact-737c559cc5836f27",
+        "world-eaters-wave1-test-evidence"
+      ],
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/rules/section13/world_eaters_round_two_cover.json": {
+      "category": "measured_workload",
+      "operations": [
+        "world-eaters-wave1-test-evidence"
+      ],
+      "rationale": "Preserve the World Eaters rule and regression evidence or bind its generated runtime identity.",
       "selected_families": [],
       "source_obligation": null,
       "unchanged_work": null
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051"
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f623f483b9a363b2e138c008abc239a723d01e00ae83c0a4575b97141c39bd3c"
 }

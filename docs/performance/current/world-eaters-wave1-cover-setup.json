@@ -1,0 +1,102 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "bf43d92294640e38a86956ed0406bac1f094c5ab662411e2b984d47b3c979563",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
+    "samples": {
+      "cargo-100": [
+        3.27695559989661,
+        3.28374890005216,
+        3.4463375001214445,
+        3.223677000030875,
+        3.3939900998957455,
+        2.4133488999214023,
+        3.3874506999272853
+      ],
+      "cargo-5": [
+        3.029209600063041,
+        3.1689400000032037,
+        2.7829353001434356,
+        2.999274499947205,
+        2.9698544000275433,
+        2.792448000051081,
+        2.5526712997816503
+      ],
+      "loaded-deep-strike": [
+        4.262902199989185,
+        4.955625599948689,
+        4.404246399877593,
+        4.4871034999378026,
+        4.163109899964184,
+        3.389727600151673,
+        3.6992794999387115
+      ]
+    },
+    "workload_sha256": "aa2a5bdaaaf26d8746cb800c482e3403092d7fa37741809abe5caba1741b6069"
+  },
+  "base_revision": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
+  "budget_profile": "current-change-relative-v1",
+  "family": "setup",
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "bf43d92294640e38a86956ed0406bac1f094c5ab662411e2b984d47b3c979563",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f623f483b9a363b2e138c008abc239a723d01e00ae83c0a4575b97141c39bd3c",
+    "samples": {
+      "cargo-100": [
+        2.0103063001297414,
+        1.9917381999548525,
+        2.44599899998866,
+        2.144342300016433,
+        2.129701799945906,
+        1.9683467999566346,
+        2.0466722999699414
+      ],
+      "cargo-5": [
+        2.181639299960807,
+        2.0953806000761688,
+        2.0978868999518454,
+        2.145619299961254,
+        2.1230980998370796,
+        2.1415937999263406,
+        2.0992013001814485
+      ],
+      "loaded-deep-strike": [
+        3.3435084000229836,
+        3.7744076000526547,
+        5.270544199971482,
+        4.733551900135353,
+        5.195754799991846,
+        4.103130399947986,
+        5.135677499929443
+      ]
+    },
+    "workload_sha256": "aa2a5bdaaaf26d8746cb800c482e3403092d7fa37741809abe5caba1741b6069"
+  },
+  "head_input_digest": "bbb2b767d736343e6475bdb568e9837af1ccb0662ecd02e38d5938dbfab2f40e",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:f623f483b9a363b2e138c008abc239a723d01e00ae83c0a4575b97141c39bd3c",
+  "historical_failures": [],
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "order101-failed-setup-restore-view-replay-v1"
+}

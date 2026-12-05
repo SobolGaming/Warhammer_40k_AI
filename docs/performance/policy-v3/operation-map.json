@@ -887,6 +887,41 @@
       "sensitive": true,
       "mandatory": true
     },
+    "world-eaters-wave1-test-evidence": {
+      "paths": [
+        "tests/factions/world_eaters/berzerkers_battle_smoke.py",
+        "tests/factions/world_eaters/berzerkers_v995_fixtures.py",
+        "tests/factions/world_eaters/unit/test_v995_detachments.py",
+        "tests/rules/section13/test_visibility.py",
+        "tests/rules/section13/world_eaters_round_two_cover.json"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "ContinuationChoices",
+        "ContinuationChoices.choose_option",
+        "ContinuationChoices.generate_payload",
+        "_CoverPrismPayload",
+        "_check_boundary",
+        "_check_rosters",
+        "_completed_phases",
+        "_exact_cover_prism",
+        "_first_attack_completed",
+        "_play",
+        "_receipt",
+        "_report_boundary",
+        "_restore",
+        "declare_mirror_melee",
+        "main",
+        "staged_mirror_fight",
+        "test_aspire_to_infamy_modifies_only_character_melee_and_replays",
+        "test_round_two_circular_model_terrain_cause",
+        "test_v995_detachment_inventory_is_available_to_the_native_roster"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "world-eaters-fight-source-and-audit": {
       "paths": [
         "docs/factions/audit/berzerkers-v995.md",
