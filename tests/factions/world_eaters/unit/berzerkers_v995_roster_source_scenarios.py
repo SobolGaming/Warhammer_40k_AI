@@ -188,6 +188,8 @@ def exercise_punish_the_craven_native_fall_back(
         terrain_features=(),
         terrain_areas=(),
         objective_terrain_areas=(),
+        deployment_map_id="constructed:punish-the-craven-deployment",
+        terrain_layout_id="constructed:punish-the-craven-terrain",
     )
     config = replace(config, mission_setup=mission)
     state.mission_setup = mission
