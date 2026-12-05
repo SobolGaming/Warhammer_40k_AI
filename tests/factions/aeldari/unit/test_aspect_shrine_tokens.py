@@ -56,15 +56,30 @@ from tests.factions.aeldari.army_rule_helpers import (
 )
 from tests.support.section04_fixtures import choose, pending
 from tests.twin_linked_helpers import submit_next
+from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.faction_content.stratagem_activation import (
+    source_backed_detachment_stratagem_activation_records,
+)
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner, ReplayRunStatus
 from warhammer40k_core.engine.stratagems import (
     JUST_SHOT_UNIT_CONTEXT_KEY,
+    StratagemCatalogIndex,
+    StratagemEligibilityContext,
+    StratagemTargetBinding,
+    StratagemTargetKind,
+    stratagem_use_options_from_index,
     stratagem_window_context_from_request,
 )
+from warhammer40k_core.engine.stratagems_shot_target import just_shot_target_context_error
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_execution_2026_27,
+    faction_stratagem_activation_2026_27,
+)
 
 
 def test_aspect_shrine_tokens_seed_project_and_round_trip() -> None:
@@ -420,7 +435,65 @@ def test_aspect_shrine_token_facade_rejects_resource_drift_without_popping_reque
     )
 
 
-def test_warhost_fire_and_fade_uses_only_the_eligible_just_shot_unit(
+@pytest.mark.parametrize(
+    ("shot_unit_id", "reason"),
+    [
+        (None, "missing_just_shot_unit_context"),
+        ("army-beta:other", "unit_not_just_shot"),
+        (_ENEMY_UNIT_ID, None),
+    ],
+)
+def test_shared_just_shot_identity_is_independent_of_turn(
+    shot_unit_id: str | None, reason: str | None
+) -> None:
+    context = StratagemEligibilityContext(
+        game_id="just-shot-target-context",
+        player_id="player-b",
+        active_player_id="player-a",
+        battle_round=1,
+        phase=BattlePhase.SHOOTING,
+        trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
+        trigger_payload={} if shot_unit_id is None else {JUST_SHOT_UNIT_CONTEXT_KEY: shot_unit_id},
+    )
+    binding = StratagemTargetBinding(
+        target_kind=StratagemTargetKind.FRIENDLY_UNIT,
+        target_player_id="player-b",
+        target_unit_instance_id=_ENEMY_UNIT_ID,
+    )
+    assert just_shot_target_context_error(context=context, target_binding=binding) == reason
+
+
+def test_warhost_fire_and_fade_profile_is_binding_only() -> None:
+    row_id = "stratagem:aeldari:warhost:000009900006"
+    profile = next(
+        row
+        for row in faction_stratagem_activation_2026_27.stratagem_activation_profiles()
+        if row.source_row_id == row_id
+    )
+    assert profile.trigger_kind == TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT.value
+    assert profile.phase_tokens == ("shooting",)
+    assert profile.target_policy_id == "just_shot_unit"
+    assert profile.required_keywords == ("INFANTRY",)
+    assert profile.required_faction_keywords == ("ASURYANI",)
+    assert profile.excluded_keywords == ("AIRCRAFT", "ASURMEN", "WRAITH CONSTRUCT")
+    rule = RuleIR.from_payload(cast(RuleIRPayload, profile.rule_ir_payload()))
+    assert not any(clause.effects for clause in rule.clauses)
+
+    execution = next(
+        record
+        for record in faction_execution_2026_27.execution_records()
+        if record.coverage_descriptor_id == f"phase17e:{row_id}"
+    )
+    assert execution.execution_status is (
+        faction_execution_2026_27.Phase17FExecutionStatus.BLOCKED_STRUCTURED_SEMANTICS_REQUIRED
+    )
+    assert not any(
+        record.definition.source_id == profile.source_id
+        for record in source_backed_detachment_stratagem_activation_records()
+    )
+
+
+def test_warhost_fire_and_fade_is_never_offered_or_spent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     config = _aeldari_config(aspect_shrine_token_count=1)
@@ -472,13 +545,58 @@ def test_warhost_fire_and_fade_uses_only_the_eligible_just_shot_unit(
     opening_options = {option.option_id for option in opening.options}
     assert f"use-stratagem:000009900005:target:{first_id}" in opening_options
     assert not any(option.startswith(fire_and_fade) for option in opening_options)
+    initial = lifecycle.to_payload()
+    lifecycle = GameLifecycle.from_payload(initial)
+    session = LocalGameSession(lifecycle)
+    assert pending(session) == opening
+    before = _state(lifecycle).command_point_ledger_for_player("player-a")
+    assert before.command_points >= 1
+    wrong_turn = GameState.from_payload(_state(lifecycle).to_payload())
+    wrong_turn.active_player_id = "player-b"
+    wrong_turn_context = StratagemEligibilityContext.from_state(
+        state=wrong_turn,
+        player_id="player-a",
+        trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
+        trigger_payload={JUST_SHOT_UNIT_CONTEXT_KEY: first_id},
+    )
+    assert wrong_turn_context.active_player_id == "player-b"
+    assert not any(
+        option.option_id.startswith(fire_and_fade)
+        for option in stratagem_use_options_from_index(
+            state=wrong_turn,
+            index=StratagemCatalogIndex.from_records(
+                source_backed_detachment_stratagem_activation_records()
+            ),
+            context=wrong_turn_context,
+        )
+    )
+    assert wrong_turn.command_point_ledger_for_player("player-a") == before
+    assert not wrong_turn.stratagem_use_records
+    with pytest.raises(DecisionError, match="finite action space"):
+        lifecycle.submit_decision(
+            DecisionResult(
+                request_id=opening.request_id,
+                result_id="warhost:reject-unissued-fire-and-fade",
+                decision_type=opening.decision_type,
+                actor_id=opening.actor_id,
+                selected_option_id=f"{fire_and_fade}{first_id}",
+                payload=None,
+            )
+        )
+    assert pending(session) == opening
+    assert _state(lifecycle).command_point_ledger_for_player("player-a") == before
+    assert not _state(lifecycle).stratagem_use_records
     submit_next(session, opening)
+    replay = ReplayRunner.from_payload(
+        ReplayArtifact.capture(
+            artifact_id="warhost-blitzing-firepower-decline",
+            initial_lifecycle_payload=initial,
+            final_lifecycle=lifecycle,
+        ).to_payload()
+    ).run()
+    assert replay.status is ReplayRunStatus.REPRODUCED, replay
 
-    for shooter, forbidden in (
-        (first_id, (second_id, vehicle_id)),
-        (second_id, (first_id, vehicle_id)),
-        (vehicle_id, ()),
-    ):
+    for completed_count, shooter in enumerate((first_id, second_id, vehicle_id), start=1):
         selection = pending(session)
         assert selection.decision_type == "select_shooting_unit"
         choose(session, selection, shooter)
@@ -502,11 +620,9 @@ def test_warhost_fire_and_fade_uses_only_the_eligible_just_shot_unit(
 
         for _ in range(40):
             request = pending(session)
-            options = {o.option_id for o in request.options}
-            fire_and_fade_options = {o for o in options if o.startswith(fire_and_fade)}
+            assert not any(o.option_id.startswith(fire_and_fade) for o in request.options)
             if (
-                fire_and_fade_options
-                or request.decision_type == "select_shooting_unit"
+                request.decision_type == "select_shooting_unit"
                 or _state(lifecycle).current_battle_phase is not BattlePhase.SHOOTING
             ):
                 break
@@ -517,56 +633,21 @@ def test_warhost_fire_and_fade_uses_only_the_eligible_just_shot_unit(
         else:
             pytest.fail(f"Native Shooting completion was not reached for {shooter}.")
 
-        if shooter == vehicle_id:
-            assert not fire_and_fade_options
-            assert (
-                sum(
-                    event.event_type == "attack_sequence_completed"
-                    for event in lifecycle.decision_controller.event_log.records
-                )
-                == 3
+        assert (
+            sum(
+                event.event_type == "attack_sequence_completed"
+                for event in lifecycle.decision_controller.event_log.records
             )
-            break
-
-        assert fire_and_fade_options == {f"{fire_and_fade}{shooter}"}
-        context = stratagem_window_context_from_request(request)
-        assert context.trigger_kind is TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT
-        assert isinstance(context.trigger_payload, dict)
-        assert context.trigger_payload[JUST_SHOT_UNIT_CONTEXT_KEY] == shooter
-        completion = next(
-            event
-            for event in lifecycle.decision_controller.event_log.records
-            if event.event_id == context.trigger_payload["attack_sequence_completed_event_id"]
+            == completed_count
         )
-        assert completion.event_type == "attack_sequence_completed"
-        for target in forbidden:
-            with pytest.raises(DecisionError, match="finite action space"):
-                lifecycle.submit_decision(
-                    DecisionResult(
-                        request_id=request.request_id,
-                        result_id=f"{request.request_id}:reject-{target}",
-                        decision_type=request.decision_type,
-                        actor_id=request.actor_id,
-                        selected_option_id=f"{fire_and_fade}{target}",
-                        payload=None,
-                    )
-                )
-            assert pending(session) == request
-
-        if shooter == first_id:
-            submit_next(session, request)
-            continue
-
-        checkpoint = lifecycle.to_payload()
-        lifecycle = GameLifecycle.from_payload(checkpoint)
-        session = LocalGameSession(lifecycle)
-        assert pending(session) == request
-        submit_next(session, request)
-        replay = ReplayRunner.from_payload(
-            ReplayArtifact.capture(
-                artifact_id="warhost-fire-and-fade-decline",
-                initial_lifecycle_payload=checkpoint,
-                final_lifecycle=lifecycle,
-            ).to_payload()
-        ).run()
-        assert replay.status is ReplayRunStatus.REPRODUCED, replay
+        state = _state(lifecycle)
+        after = state.command_point_ledger_for_player("player-a")
+        assert after.transactions[: len(before.transactions)] == before.transactions
+        later_transactions = after.transactions[len(before.transactions) :]
+        assert all(
+            transaction.source_kind is CommandPointSourceKind.COMMAND_PHASE_START
+            and transaction.amount == 1
+            for transaction in later_transactions
+        ), later_transactions
+        assert after.command_points == before.command_points + len(later_transactions)
+        assert not state.stratagem_use_records

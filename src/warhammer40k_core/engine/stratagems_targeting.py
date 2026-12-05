@@ -436,7 +436,6 @@ def _target_binding_error(
         if context is None:
             return None
         return _just_shot_target_context_error(
-            state=state,
             context=context,
             target_binding=target_binding,
         )
