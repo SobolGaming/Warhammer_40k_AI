@@ -128,13 +128,13 @@ def exercise_punish_the_craven_native_fall_back(
 ) -> None:
     from tests.setup_completion_helpers import ensure_army_mustered_events_for_fixture
     from tests.support.private_randomness import fixture_private_rng_seed
-    from tests.support.section09_fixtures import (
-        anchor_hazard_scene,
-        events,
-        finish_hazard_choices,
-        propose,
-    )
+    from tests.support.section09_fixtures import events, propose
 
+    from warhammer40k_core.engine.battlefield_state import (
+        BattlefieldPlacementKind,
+        BattlefieldTransitionBatch,
+        ModelPlacementRecord,
+    )
     from warhammer40k_core.engine.damage_allocation import (
         MortalWoundApplication,
         MortalWoundApplicationPayload,
@@ -144,6 +144,9 @@ def exercise_punish_the_craven_native_fall_back(
         validate_paid_escape_proposal_history,
     )
     from warhammer40k_core.engine.lifecycle import GameLifecycle
+    from warhammer40k_core.engine.mortal_wound_model_allocation import (
+        is_mortal_wound_resolution_request,
+    )
     from warhammer40k_core.engine.movement_proposals import (
         MovementProposalPayload,
         MovementProposalRequest,
@@ -325,7 +328,37 @@ def exercise_punish_the_craven_native_fall_back(
     if shocked:
         state.battle_shocked_unit_ids.append(enemy_id)
 
-    anchor_hazard_scene(session)
+    # Supply the physical history normally recorded when deployment is accepted.
+    # Starting cargo stays embarked, so only models on the board are recorded.
+    board = state.battlefield_state
+    assert board is not None
+    placements = sorted(
+        (
+            ModelPlacementRecord(
+                model.model_instance_id,
+                BattlefieldPlacementKind.DEPLOYMENT,
+                model.pose,
+                "setup",
+                "deploy_armies",
+            )
+            for army in board.placed_armies
+            for unit in army.unit_placements
+            for model in unit.model_placements
+        ),
+        key=lambda record: record.model_instance_id,
+    )
+    transition = BattlefieldTransitionBatch(placements=tuple(placements))
+    lifecycle.decision_controller.event_log.append(
+        "battlefield_models_placed",
+        {
+            "game_id": state.game_id,
+            "setup_step": "deploy_armies",
+            "battlefield_id": board.battlefield_id,
+            "placement_kind": BattlefieldPlacementKind.DEPLOYMENT.value,
+            "placed_model_count": len(placements),
+            "transition_batch": transition.to_payload(),
+        },
+    )
     lifecycle._movement_phase_handler.begin_phase(  # pyright: ignore[reportPrivateUsage]
         state=state, decisions=lifecycle.decision_controller
     )
@@ -467,7 +500,17 @@ def exercise_punish_the_craven_native_fall_back(
         ends = tuple(Pose.at(x, y - 5.0) for x, y in enemy_positions)
         outcome = propose(session, request, enemy, ends, result_id="craven-path")
     assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome
-    outcome = finish_hazard_choices(session, outcome)
+    count = 0
+    while (hazard_request := outcome.decision_request) is not None and (
+        is_mortal_wound_resolution_request(hazard_request)
+    ):
+        count += 1
+        assert count <= 30
+        outcome = session.submit_option(
+            request_id=hazard_request.request_id,
+            option_id=hazard_request.options[0].option_id,
+            result_id=f"hazard-choice-{count}",
+        )
     assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome
     rolls = [
         DesperateEscapeRoll.from_payload(
