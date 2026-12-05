@@ -516,6 +516,7 @@ def scripted_wrack_rolls(
         assert pool.weapon_profile_id == profile
         assert pool.target_unit_instance_id == target_id
         if key not in plans:
+            forbidden: tuple[str, ...]
             if out_of_phase:
                 # Retained attacks have already gathered their random attack count
                 # during declaration. Preserve that native count.
