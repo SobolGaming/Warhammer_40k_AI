@@ -29,6 +29,12 @@ the Onslaught cap. The September pack reprints both detachments and covers
 the roster's profile amendments and the stacking clarification for Terrifying
 Crescendo. [September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
 
+The v995 Strike Force test roster drops the five Tormentors for 85 points and
+passes native muster at **1,980 points**. Each cheaper option is a 70-point
+Lord Kakophonist attached to Noise Marines. The 13 remaining units retain
+both detachments, all four attachments, all five bearers, and Fulgrim as
+Warlord.
+
 ## Army-rule inventory
 
 [40k.app army rules](https://www.40k.app/factions/emperors-children/army-rules)
@@ -37,15 +43,18 @@ Thrill Seekers; Pact of Excess.
 
 ## September detachment qualification
 
-The earlier execution labels below are historical. The current review found
-that Sensational Performance needs an explicit Fight activation choice and
-both attack-target exclusions. Master of the Pageant needs an optional cost
-choice. Catalytic Stimulus uses an incompatible post-shoot target policy and
-needs wound-loss evidence from the triggering attack sequence. Single-minded
-Strike needs the charge-move boundary and the charging unit as its target.
-Intoxicated by Triumph needs current disengagement and Normal move rules at
-its fall-back reaction. These remain open for native execution and replay
-coverage. [September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
+The earlier execution labels below are historical. The Court runtime offers
+Sensational Performance at Fight activation and applies its source-bound
+weapon modifiers and melee target exclusions on acceptance. Master of the
+Pageant offers Fulgrim a finite cost choice for Sinuous Breach and Prideful
+Superiority. Catalytic Stimulus requires wounds actually lost to the enemy
+shooting sequence. Spectacle offers Single-minded Strike after Charge target
+selection and limits it to the charging Flawless Blades unit.
+
+Intoxicated by Triumph still needs native Fall Back completion evidence and
+a Normal move of up to D3+3 inches. Both detachments and the October roster
+remain open for full native match qualification.
+[September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
 
 ## Detachment inventories
 

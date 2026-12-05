@@ -5,7 +5,6 @@ from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContri
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.stratagems import (
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
-    JUST_SHOT_UNIT_TARGET_POLICY_ID,
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
@@ -17,6 +16,14 @@ from warhammer40k_core.engine.stratagems import (
     StratagemTargetKind,
     StratagemTargetSpec,
     StratagemTimingDescriptor,
+)
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
+    TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
+)
+from warhammer40k_core.engine.stratagems_model import (
+    CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+    WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY,
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -140,7 +147,10 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     category=StratagemCategory.STRATEGIC_PLOY,
                     trigger_kind=TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT,
                     phase=BattlePhase.SHOOTING,
-                    target_policy_id=JUST_SHOT_UNIT_TARGET_POLICY_ID,
+                    target_policy_id=CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+                    requires_opponent_turn=True,
+                    required_target_context_list=WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY,
+                    requires_surge_eligibility=True,
                     target_descriptor="one_friendly_emperors_children_unit_that_was_shot",
                     when_descriptor="opponents_shooting_phase_after_unit_loses_wounds",
                     effect_descriptor="surge_normal_move_d6",
@@ -167,6 +177,8 @@ def _stratagem_record(
     required_keywords: tuple[str, ...] = (),
     requires_own_turn: bool = False,
     requires_opponent_turn: bool = False,
+    required_target_context_list: str | None = None,
+    requires_surge_eligibility: bool = False,
 ) -> StratagemCatalogRecord:
     profile_id = f"{PROFILE_PREFIX}:{stratagem_id}"
     rule_ir_payload = court_ir.stratagem_activation_rule_ir_payload_by_profile_id(profile_id)
@@ -203,6 +215,18 @@ def _stratagem_record(
                     "rule_ir": rule_ir_payload,
                     "requires_own_turn": requires_own_turn,
                     "requires_opponent_turn": requires_opponent_turn,
+                    **(
+                        {}
+                        if required_target_context_list is None
+                        else {
+                            TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY: required_target_context_list
+                        }
+                    ),
+                    **(
+                        {TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY: True}
+                        if requires_surge_eligibility
+                        else {}
+                    ),
                 }
             ),
         ),

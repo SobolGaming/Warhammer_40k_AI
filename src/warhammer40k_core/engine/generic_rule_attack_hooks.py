@@ -967,7 +967,12 @@ def _generic_effect_required_ability_gate_applies(
 
     if type(state) is not GameState:
         raise GameLifecycleError("Generic RuleIR ability_required gate requires GameState.")
-    for application in rules_unit_effect_applications(state, attacking_unit_instance_id):
+    from warhammer40k_core.engine.fight_activation_abilities import (
+        FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
+    )
+
+    applications = rules_unit_effect_applications(state, attacking_unit_instance_id)
+    for application in applications:
         generic_effect = _generic_attack_effect_or_none(
             persisting_effect=application.effect,
             effective_target_unit_instance_ids=(application.unit_instance_id,),
@@ -976,7 +981,23 @@ def _generic_effect_required_ability_gate_applies(
         )
         if generic_effect is None:
             continue
-        if _required_string_parameter(generic_effect.parameters, key="ability") == required_ability:
+        if _required_string_parameter(generic_effect.parameters, key="ability") != required_ability:
+            continue
+        if generic_effect.parameters.get("activation_timing") != "unit_selected_to_fight":
+            return True
+        fight = state.fight_phase_state
+        if (
+            fight is not None
+            and fight.active_activation is not None
+            and any(
+                entry.effect.source_rule_id == generic_effect.source_id
+                and isinstance(payload := entry.effect.effect_payload, dict)
+                and payload.get("effect_kind") == FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND
+                and payload.get("ability_id") == required_ability
+                and payload.get("activation_result_id") == fight.active_activation.result_id
+                for entry in applications
+            )
+        ):
             return True
     return False
 

@@ -74,6 +74,7 @@ class StratagemCostModifierContext:
     decisions: DecisionController | None = None
     source_decision_request_id: str | None = None
     source_decision_result_id: str | None = None
+    preview_optional_discounts: bool = False
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.decision_controller import DecisionController

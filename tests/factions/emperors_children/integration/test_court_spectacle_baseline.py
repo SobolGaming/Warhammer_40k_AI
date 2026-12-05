@@ -5,12 +5,43 @@ from pathlib import Path
 
 import pytest
 
+from tests.shared.category_migration.ws14_generic_ir_lifecycle_court import (
+    _court_battle_lifecycle,
+    _court_stratagem_decision_result,
+)
+from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
+    _apply_battle_formation_hooks_from_bundle,
+    _runtime_content_bundle,
+)
 from tests.support.private_randomness import fixture_private_rng_seed
+from tests.support.section02_fixtures import Section02Definitions
+from tests.support.section03_fixtures import scenario
+from tests.support.section04_fixtures import pending
+from tests.support.section05_sequence import fixed_sequence_dice, native_sequence, resolve
+from tests.support.section11_fixtures import choose, select, session_for, state_case, targets
+from tests.support.section12_fixtures import (
+    add_native,
+    checkpoint,
+    engaged_case,
+    select_fight,
+    set_pose,
+)
+from tests.support.section12_fixtures import session_for as fight_session_for
 from tests.support.sorcerer_native import native_request, native_selection
+from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.attributes import Characteristic
-from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
+from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
 from warhammer40k_core.engine.army_mustering import ArmyMusteringError, muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points, catalog_with_mfm_points
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    attack_sequence_completed_event_id,
+    wound_loss_target_unit_ids_for_sequence,
+)
+from warhammer40k_core.engine.command_points import CommandPointSourceKind
+from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionError
+from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.court_of_the_phoenician import (  # noqa: E501
     stratagems as court_stratagems,
@@ -18,18 +49,37 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.spectacle_of_slaughter import (  # noqa: E501
     stratagems as spectacle_stratagems,
 )
+from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
+from warhammer40k_core.engine.fight_resolution import melee_target_unit_ids
 from warhammer40k_core.engine.game_state import GameConfig
 from warhammer40k_core.engine.list_validation import BattleSize
+from warhammer40k_core.engine.mission_setup import MissionSetup
+from warhammer40k_core.engine.phase import BattlePhase
+from warhammer40k_core.engine.phases.shooting_completion_candidates import (
+    shooting_completion_candidates,
+)
+from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
 )
+from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
 from warhammer40k_core.engine.stratagems import (
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
     SELECTED_TO_FIGHT_TARGET_POLICY_ID,
+    StratagemCatalogIndex,
     StratagemCatalogRecord,
+)
+from warhammer40k_core.engine.stratagems_requests import stratagem_window_context_from_request
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.turn_start_engagement import (
+    record_turn_start_engagement_snapshot,
+)
+from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.mission_pack_import import (
+    warhammer_event_companion_2026_07_mission_pack,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     court_of_slaughter_anvanth_2026_08,
@@ -134,30 +184,7 @@ def test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections() -
     assert historical_prices.total_points == roster.declared_total_points == 2000
 
     current_source = mfm_2026_10.source_package()
-    # Bind the October points records explicitly. The July catalog retains its display
-    # names and its own authority, including the two parenthetical Upgrade labels.
-    current_catalog = catalog_with_mfm_points(
-        catalog=replace(
-            historical_catalog,
-            enhancements=tuple(
-                replace(
-                    enhancement,
-                    source_id=enhancement.source_id.replace(
-                        historical_source.source_package_id,
-                        current_source.source_package_id,
-                        1,
-                    ),
-                )
-                if enhancement.source_id.startswith(
-                    f"{historical_source.source_package_id}:faction:emperors-children:"
-                )
-                else enhancement
-                for enhancement in historical_catalog.enhancements
-            ),
-        ),
-        faction_id=roster.faction_id,
-        source_package=current_source,
-    )
+    current_catalog = _october_catalog(historical_catalog)
     current_prices = calculate_mfm_army_points(
         catalog=current_catalog, request=historical_request, source_package=current_source
     )
@@ -231,6 +258,78 @@ def test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections() -
         )
         == original.enhancement_assignments
     )
+
+
+def _october_catalog(historical_catalog: ArmyCatalog) -> ArmyCatalog:
+    historical_source = mfm_2026_07.source_package()
+    current_source = mfm_2026_10.source_package()
+    # Bind the October points records explicitly. The July catalog retains its display
+    # names and its own authority, including the two parenthetical Upgrade labels.
+    return catalog_with_mfm_points(
+        catalog=replace(
+            historical_catalog,
+            enhancements=tuple(
+                replace(
+                    enhancement,
+                    source_id=enhancement.source_id.replace(
+                        historical_source.source_package_id,
+                        current_source.source_package_id,
+                        1,
+                    ),
+                )
+                if enhancement.source_id.startswith(
+                    f"{historical_source.source_package_id}:faction:emperors-children:"
+                )
+                else enhancement
+                for enhancement in historical_catalog.enhancements
+            ),
+        ),
+        faction_id="emperors-children",
+        source_package=current_source,
+    )
+
+
+def test_strike_force_variant_cuts_only_tormentors() -> None:
+    original = load_player_army_list(_ROSTER)
+    variant = load_player_army_list(
+        Path(__file__).with_name("fixtures") / "court-of-slaughter-strike-force-v995.json"
+    )
+    package = court_of_slaughter_anvanth_2026_08.catalog_package()
+    catalog = _october_catalog(package.army_catalog)
+    request = army_muster_request_from_player_army_list(
+        catalog=catalog,
+        army_list=variant,
+        points_source_package=mfm_2026_10.source_package(),
+        army_id=variant.army_list_id,
+        player_id="player-a",
+    )
+    army = muster_army(catalog=catalog, request=request, model_geometries=package.model_geometries)
+
+    assert variant.declared_total_points == 1980
+    assert variant.provenance.data_version == "v995"
+    assert request.battle_size is BattleSize.STRIKE_FORCE
+    assert army.roster_legality_report.is_legal
+    assert request.unit_selections == tuple(
+        unit.selection
+        for unit in original.units
+        if unit.selection.unit_selection_id != "tormentors"
+    )
+    assert len(army.units) == 13
+    assert request.detachment_selection == original.detachment_selection
+    assert request.force_disposition_id == original.force_disposition_id
+    assert request.attachment_declarations == original.attachment_declarations
+    assert len(army.attached_units) == 4
+    assert len(army.enhancement_assignments) == 5
+    assert {
+        (a.enhancement_id, a.target_unit_selection_id, a.model_profile_id, a.model_index)
+        for a in army.enhancement_assignments
+    } == {
+        (a.enhancement_id, a.target_unit_selection_id, a.model_profile_id, a.model_index)
+        for a in original.enhancement_assignments
+    }
+    assert army.warlord_selection == original.warlord_selection
+    assert army.warlord_selection is not None
+    assert army.warlord_selection.unit_selection_id == "fulgrim"
 
 
 @pytest.mark.parametrize(
@@ -351,3 +450,266 @@ def test_native_runtime_bundle_selects_both_detachments_for_their_owner() -> Non
             if record.definition.stratagem_id == court_stratagems.PRIDEFUL_SUPERIORITY_ID
         )
         assert prideful.definition.command_point_cost == 2
+
+
+@pytest.mark.parametrize("save", [1, 6], ids=("wound-lost", "save-passed"))
+def test_shooting_wound_loss_evidence_survives_restore(save: int) -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, target, sequence = native_sequence(definitions)
+    state.army_definitions[:] = [
+        replace(
+            army,
+            detachment_selection=replace(
+                army.detachment_selection,
+                faction_id="emperors-children",
+                detachment_ids=("court-of-the-phoenician",),
+            ),
+        )
+        for army in state.army_definitions
+    ]
+    state.gain_command_points(
+        player_id="opponent",
+        amount=1,
+        source_id="fixture",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    decisions, _, blocked = resolve(
+        state, sequence, fixed_sequence_dice(sequence, target, (6,), (6,), (save,))
+    )
+    assert blocked is None
+    expected = (target.unit_instance_id,) if save == 1 else ()
+    assert (
+        wound_loss_target_unit_ids_for_sequence(decisions=decisions, sequence=sequence) == expected
+    )
+    restored = DecisionController.from_payload(decisions.to_payload())
+    assert (
+        wound_loss_target_unit_ids_for_sequence(decisions=restored, sequence=sequence) == expected
+    )
+    index = StratagemCatalogIndex.from_records(
+        court_stratagems.runtime_contribution().stratagem_records
+    )
+    handler = ShootingPhaseHandler(stratagem_index=index)
+    event_id = attack_sequence_completed_event_id(decisions=decisions, attack_sequence=sequence)
+    for controller in (decisions, restored):
+        candidates = shooting_completion_candidates(
+            handler=handler,
+            state=state,
+            decisions=controller,
+            sequence=sequence,
+            completed_event_id=event_id,
+        )
+        assert len(candidates) == (1 if save == 1 else 0)
+        for candidate in candidates:
+            participant = candidate.participant
+            assert participant.player_id == "opponent"
+            assert participant.label == "CATALYTIC STIMULUS"
+
+
+@pytest.mark.parametrize("use_stratagem", [True, False], ids=("use", "decline"))
+def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool) -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, charger, enemy = state_case(definitions, datasheet="000004089")
+    mission = MissionSetup.from_mission_pack(
+        mission_pack=warhammer_event_companion_2026_07_mission_pack(),
+        mission_pool_entry_id="mission-purge-the-foe-vs-disruption-layout-2",
+        terrain_layout_id="purge-the-foe-vs-disruption-layout-2",
+        attacker_player_id="owner",
+        defender_player_id="opponent",
+        attacker_force_disposition_id="purge-the-foe",
+        defender_force_disposition_id="disruption",
+    )
+    state.mission_setup = mission
+    state.ruleset_descriptor_hash = state.runtime_ruleset_descriptor().descriptor_hash
+    assert state.battlefield_state is not None
+    state.replace_battlefield_state(
+        replace(state.battlefield_state, terrain_features=mission.terrain_features)
+    )
+
+    state.army_definitions[:] = [
+        replace(
+            army,
+            force_disposition_id=mission.primary_mission_assignment_for_player(
+                army.player_id
+            ).force_disposition_id,
+            detachment_selection=replace(
+                army.detachment_selection,
+                faction_id="emperors-children",
+                detachment_ids=(
+                    ("court-of-the-phoenician", "spectacle-of-slaughter")
+                    if army.player_id == "owner"
+                    else ("spectacle-of-slaughter",)
+                ),
+            ),
+        )
+        for army in state.army_definitions
+    ]
+    state.gain_command_points(
+        player_id="owner", amount=1, source_id="fixture", source_kind=CommandPointSourceKind.OTHER
+    )
+    fixture = session_for(definitions, state)
+    config = replace(fixture.lifecycle.config, mission_setup=mission)
+    state.army_definitions[:] = sorted(
+        (
+            muster_army(
+                catalog=config.army_catalog,
+                request=muster_request,
+                model_geometries=config.model_geometries,
+            )
+            for muster_request in config.army_muster_requests
+        ),
+        key=lambda army: army.army_id,
+    )
+    state.starting_strength_records.sort(key=lambda record: record.unit_instance_id)
+    session = LocalGameSession(replace(fixture.lifecycle, _config=config))
+    request = select(session, charger)
+    if request.decision_type == "use_stratagem":
+        assert stratagem_window_context_from_request(request).trigger_kind is not (
+            TimingTriggerKind.BEFORE_UNIT_STARTS_MOVE
+        )
+        request = choose(session, "decline_stratagem_window", result_id="decline-charge-reroll")
+    assert request.decision_type == "select_charge_targets"
+    request = targets(session, (enemy.unit_instance_id,))
+    assert request.decision_type == "use_stratagem"
+    context = stratagem_window_context_from_request(request)
+    assert context.trigger_kind is TimingTriggerKind.BEFORE_UNIT_STARTS_MOVE
+    assert isinstance(context.trigger_payload, dict)
+    assert context.trigger_payload["charge_move_unit_instance_ids"] == [charger.unit_instance_id]
+    assert context.trigger_payload["charge_target_unit_instance_ids"] == [enemy.unit_instance_id]
+    decline, use = request.options
+    assert decline.option_id == "decline_stratagem_window"
+    assert use.label.startswith("SINGLE-MINDED STRIKE")
+    assert isinstance(use.payload, dict)
+    assert isinstance(binding := use.payload["target_binding"], dict)
+    assert binding["target_unit_instance_id"] == charger.unit_instance_id
+    with pytest.raises(DecisionError, match="finite action space"):
+        session.submit_option(
+            request_id=request.request_id,
+            option_id=use.option_id.replace(charger.unit_instance_id, enemy.unit_instance_id),
+            result_id="single-minded-strike-invalid-target",
+        )
+    assert pending(session) == request
+
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert pending(restored) == request
+    option_id = use.option_id if use_stratagem else decline.option_id
+    for run in (session, restored):
+        proposal = choose(run, option_id, result_id="single-minded-strike-result")
+        assert proposal.decision_type == "submit_movement_proposal"
+        assert run.lifecycle.state is not None
+        assert run.lifecycle.state.command_point_ledger_for_player("owner").command_points == (
+            0 if use_stratagem else 1
+        )
+    assert session.lifecycle.to_payload() == restored.lifecycle.to_payload()
+
+
+@pytest.mark.parametrize("accept", [True, False], ids=("use", "decline"))
+def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: bool) -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, fighter, engaged_at_start = engaged_case(definitions)
+    state.army_definitions[:] = [
+        replace(
+            army,
+            detachment_selection=replace(
+                army.detachment_selection,
+                faction_id="emperors-children",
+                detachment_ids=("court-of-the-phoenician",)
+                if army.player_id == "owner"
+                else ("spectacle-of-slaughter",),
+            ),
+        )
+        for army in state.army_definitions
+    ]
+    new_enemy = definitions.unit("000004078", identity="new-enemy", army_id="enemy")
+    add_native(state, new_enemy, (Pose.at(28, 20),), enemy=True)
+    record_turn_start_engagement_snapshot(state=state, player_id="owner")
+    set_pose(state, new_enemy, (Pose.at(10, 13.1),), enemy=True)
+    state.record_persisting_effect(
+        PersistingEffect(
+            effect_id="fixture:charge",
+            source_rule_id="core-rules:charge-move",
+            owner_player_id="owner",
+            target_unit_instance_ids=(fighter.unit_instance_id,),
+            started_battle_round=1,
+            started_phase=BattlePhase.CHARGE,
+            expiration=EffectExpiration.end_turn(battle_round=1, player_id="owner"),
+            effect_payload={"effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND},
+        )
+    )
+    checkpoint(state, FightPhaseStepKind.FIGHT)
+    session = fight_session_for(definitions, state)
+    _apply_battle_formation_hooks_from_bundle(session.lifecycle)
+    request = select_fight(session, fighter.unit_instance_id)
+    assert request.decision_type == "select_fight_activation_ability"
+    decline, use = request.options
+    assert use.option_id == "use:sensational_performance"
+    assert isinstance(use.payload, dict)
+    assert use.payload["replay_payload"] == {
+        "forbidden_melee_target_unit_instance_ids": [engaged_at_start.unit_instance_id]
+    }
+    choose(session, use.option_id if accept else decline.option_id, result_id="sensational-choice")
+    targets = melee_target_unit_ids(
+        scenario=scenario(state),
+        ruleset_descriptor=state.runtime_ruleset_descriptor(),
+        unit_instance_id=fighter.unit_instance_id,
+        state=state,
+    )
+    assert new_enemy.unit_instance_id in targets
+    assert (engaged_at_start.unit_instance_id in targets) is not accept
+    profile = next(
+        wargear.weapon_profiles[0]
+        for wargear in definitions.package.army_catalog.wargear
+        if wargear.wargear_id == "000004078:close-combat-weapon"
+    )
+    modifiers = _runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+    actual = modifiers.modified_weapon_profile(
+        WeaponProfileModifierContext(
+            state=state,
+            source_phase=BattlePhase.FIGHT,
+            attacking_unit_instance_id=fighter.unit_instance_id,
+            attacker_model_instance_id=fighter.own_model_ids()[0],
+            target_unit_instance_id=new_enemy.unit_instance_id,
+            weapon_profile=profile,
+        )
+    )
+    assert actual.strength.final == profile.strength.final + int(accept)
+    assert actual.armor_penetration.final == profile.armor_penetration.final - int(accept)
+
+
+@pytest.mark.parametrize(
+    ("command_points", "option_id", "expected_cost"),
+    [(0, "use_discount", 0), (1, "use_discount", 0), (1, "decline_discount", 1)],
+    ids=("discount-required", "use", "decline"),
+)
+def test_master_of_the_pageant_commits_only_the_chosen_discount(
+    command_points: int, option_id: str, expected_cost: int
+) -> None:
+    lifecycle = _court_battle_lifecycle()
+    state = lifecycle.state
+    assert state is not None
+    result = _court_stratagem_decision_result(
+        lifecycle,
+        stratagem_id=court_stratagems.SINUOUS_BREACH_ID,
+        target_unit_id="army-alpha:fulgrim-1",
+        phase=BattlePhase.MOVEMENT,
+        command_points=command_points,
+        active_player_id="player-a",
+        trigger_kind=TimingTriggerKind.START_PHASE,
+        trigger_payload=None,
+    )
+    pending_cost = lifecycle.submit_decision(result).decision_request
+    assert pending_cost is not None
+    assert pending_cost.decision_type == "select_stratagem_cost_modifier_option"
+    assert state.command_point_total("player-a") == command_points
+    assert state.stratagem_use_records == []
+    assert {option.option_id for option in pending_cost.options} == (
+        {"use_discount"} if command_points == 0 else {"use_discount", "decline_discount"}
+    )
+    session = LocalGameSession(lifecycle)
+    session.submit_option(
+        request_id=pending_cost.request_id, result_id="pageant-cost-choice", option_id=option_id
+    )
+    (use,) = state.stratagem_use_records
+    assert use.command_point_cost == expected_cost
+    assert state.command_point_total("player-a") == command_points - expected_cost
+    assert bool(use.command_point_modifier_ids) == (option_id == "use_discount")

@@ -38,11 +38,16 @@ from warhammer40k_core.engine.fall_back_hooks import (
     FallBackEligibilityHookBinding,
 )
 from warhammer40k_core.engine.fight_activation_abilities import (
+    FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
     FIGHT_ACTIVATION_MELEE_TARGETING_EFFECT_KIND,
     FightActivationAbilityContext,
     FightActivationAbilityHandler,
     FightActivationAbilityHookBinding,
     FightActivationAbilityOption,
+)
+from warhammer40k_core.engine.fight_activation_target_history import (
+    FORBIDDEN_MELEE_TARGETS_KEY,
+    earlier_melee_target_ids,
 )
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_phase_start_hooks import (
@@ -162,7 +167,7 @@ from warhammer40k_core.engine.unit_destroyed_hooks import (
     UnitDestroyedHookBinding,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
-from warhammer40k_core.rules.rule_ir import RuleIR
+from warhammer40k_core.rules.rule_ir import RuleEffectKind, RuleIR, parameter_payload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_coverage_2026_27,
     faction_execution_2026_27,
@@ -287,6 +292,10 @@ def fight_activation_ability_hook_bindings(
     for record in execution_records:
         if type(record) is not _Phase17FExecutionRecord:
             raise GameLifecycleError("Generic fight activation bindings require execution records.")
+        if _record_is_generic_detachment_rule(record):
+            rule_ir = _rule_ir_for_record(record, rule_ir_resolver=rule_ir_resolver)
+            bindings.extend(_detachment_fight_activation_bindings(record=record, rule_ir=rule_ir))
+            continue
         if not _record_is_generic_enhancement(record):
             continue
         enhancement_id = _record_rule_id(record)
@@ -312,6 +321,104 @@ def fight_activation_ability_hook_bindings(
             )
         )
     return tuple(sorted(bindings, key=lambda binding: binding.hook_id))
+
+
+def _detachment_fight_activation_bindings(
+    *, record: _Phase17FExecutionRecord, rule_ir: RuleIR
+) -> tuple[FightActivationAbilityHookBinding, ...]:
+    source = GenericRuleAbilitySource(record=record, rule_ir=rule_ir)
+    bindings: list[FightActivationAbilityHookBinding] = []
+    for clause in rule_ir.clauses:
+        for effect in clause.effects:
+            if effect.kind is not RuleEffectKind.GRANT_ABILITY:
+                continue
+            parameters = parameter_payload(effect.parameters)
+            if parameters.get("activation_timing") != "unit_selected_to_fight":
+                continue
+            if parameters.get("requires_charge_move_this_turn") is not True:
+                continue
+            turn_start = parameters.get("forbidden_target_engaged_at_turn_start") is True
+            prior_melee = (
+                parameters.get("forbidden_target_attacked_by_another_unit_this_phase") is True
+            )
+            ability = parameters.get("ability")
+            if not isinstance(ability, str) or not (turn_start or prior_melee):
+                continue
+            hook_id = f"{_fight_activation_hook_id(record)}:{ability}"
+            bindings.append(
+                FightActivationAbilityHookBinding(
+                    hook_id=hook_id,
+                    source_id=rule_ir.source_id,
+                    handler=_detachment_fight_activation_handler(
+                        source=source,
+                        hook_id=hook_id,
+                        ability=ability,
+                        exclude_turn_start=turn_start,
+                        exclude_prior_melee=prior_melee,
+                    ),
+                )
+            )
+    return tuple(bindings)
+
+
+def _detachment_fight_activation_handler(
+    *,
+    source: GenericRuleAbilitySource,
+    hook_id: str,
+    ability: str,
+    exclude_turn_start: bool,
+    exclude_prior_melee: bool,
+) -> FightActivationAbilityHandler:
+    from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
+        rules_unit_charged_this_turn,
+    )
+    from warhammer40k_core.engine.rules_unit_effects import rules_unit_effect_applications
+    from warhammer40k_core.engine.turn_start_engagement import (
+        turn_start_enemy_unit_ids_for_friendly_unit,
+    )
+
+    def handler(context: FightActivationAbilityContext) -> FightActivationAbilityOption | None:
+        if not _army_uses_detachment_record(
+            army=_army_for_player(state=context.state, player_id=context.player_id),
+            record=source.record,
+        ):
+            return None
+        if not rules_unit_charged_this_turn(
+            state=context.state, unit_instance_id=context.unit_instance_id
+        ):
+            return None
+        if not any(
+            application.effect.source_rule_id == source.rule_ir.source_id
+            and isinstance(payload := application.effect.effect_payload, dict)
+            and generic_rule_effect_payload_grants_ability(payload, ability=ability)
+            for application in rules_unit_effect_applications(
+                context.state, context.unit_instance_id
+            )
+        ):
+            return None
+        forbidden: set[str] = set()
+        if exclude_turn_start:
+            forbidden.update(
+                turn_start_enemy_unit_ids_for_friendly_unit(
+                    context.state,
+                    player_id=context.active_player_id,
+                    battle_round=context.battle_round,
+                    friendly_unit_instance_id=context.unit_instance_id,
+                    invert_player_side=context.player_id != context.active_player_id,
+                )
+            )
+        if exclude_prior_melee:
+            forbidden.update(earlier_melee_target_ids(context))
+        return FightActivationAbilityOption(
+            hook_id=hook_id,
+            source_id=source.rule_ir.source_id,
+            ability_id=ability,
+            enhancement_id=source.rule_ir.rule_id,
+            effect_kind=FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
+            replay_payload={FORBIDDEN_MELEE_TARGETS_KEY: sorted(forbidden)},
+        )
+
+    return handler
 
 
 def shooting_target_restriction_hook_bindings(
@@ -564,12 +671,21 @@ def stratagem_cost_choice_hook_bindings(
 ) -> tuple[StratagemCostChoiceHookBinding, ...]:
     bindings: list[StratagemCostChoiceHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.stratagem_cost_choice_abilities:
-        for source in _generic_rule_enhancement_ability_sources(
-            activation=activation,
-            execution_records=execution_records,
-            coverage_descriptor_id=descriptor.coverage_descriptor_id,
-            ability_ids=descriptor.ability_ids(),
-        ):
+        sources = (
+            *_generic_rule_ability_sources(
+                activation=activation,
+                execution_records=execution_records,
+                coverage_descriptor_id=descriptor.coverage_descriptor_id,
+                ability_ids=descriptor.ability_ids(),
+            ),
+            *_generic_rule_enhancement_ability_sources(
+                activation=activation,
+                execution_records=execution_records,
+                coverage_descriptor_id=descriptor.coverage_descriptor_id,
+                ability_ids=descriptor.ability_ids(),
+            ),
+        )
+        for source in sources:
             bindings.append(
                 StratagemCostChoiceHookBinding(
                     hook_id=descriptor.hook_id(source),

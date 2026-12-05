@@ -13,6 +13,10 @@ from warhammer40k_core.engine.generic_rule_attack_completion import (
     expire_attack_sequence_scoped_generic_effects,
 )
 from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validate_hook_bindings
+from warhammer40k_core.engine.model_destruction_cause_payload_validation import (
+    parse_damage_application,
+    parse_mortal_wound_application,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_weapon_selector_applies
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
@@ -293,6 +297,38 @@ def successful_hit_target_unit_ids_for_sequence(
         ):
             continue
         target_ids.add(pool.target_unit_instance_id)
+    return tuple(sorted(target_ids))
+
+
+def wound_loss_target_unit_ids_for_sequence(
+    *,
+    decisions: DecisionController,
+    sequence: AttackSequence,
+) -> tuple[str, ...]:
+    """Report units that lost wounds to the attacks in this sequence."""
+    target_ids: set[str] = set()
+    for record in decisions.event_log.records:
+        payload = record.payload
+        if not isinstance(payload, dict) or payload.get("sequence_id") != sequence.sequence_id:
+            continue
+        if record.event_type == "attack_sequence_step":
+            if payload.get("step") != AttackSequenceStep.DAMAGE.value:
+                continue
+            detail = payload.get("payload")
+            if not isinstance(detail, dict):
+                raise GameLifecycleError("Attack sequence damage payload must be an object.")
+            raw_damage = detail.get("damage_application")
+            if raw_damage is not None:
+                damage = parse_damage_application(raw_damage)
+                if damage.wounds_lost > 0:
+                    target_ids.add(damage.target_unit_instance_id)
+        elif record.event_type in {
+            "devastating_wounds_mortal_wounds_applied",
+            "additional_attack_mortal_wounds_applied",
+        }:
+            application = parse_mortal_wound_application(payload.get("mortal_wound_application"))
+            if any(damage.wounds_lost > 0 for damage in application.applications):
+                target_ids.add(application.target_unit_instance_id)
     return tuple(sorted(target_ids))
 
 
