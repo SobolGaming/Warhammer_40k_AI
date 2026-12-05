@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.dice import DiceExpression
+from warhammer40k_core.core.modifiers import RollModifier
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.battle_shock import (
     BattleShockTestReason,
@@ -13,6 +14,7 @@ from warhammer40k_core.engine.battle_shock import (
 from warhammer40k_core.engine.battle_shock_hooks import (
     BattleShockDiceExpressionContext,
     BattleShockHookRegistry,
+    BattleShockModifierApplication,
 )
 from warhammer40k_core.engine.battle_shock_resolution import (
     BattleShockPassedStatePolicy,
@@ -226,6 +228,48 @@ def resolve_selected_target_battle_shock_effect(
             "catalog_selected_target_battle_shock_resolved",
         ),
         pending_phase_body_status="catalog_selected_target_battle_shock_reroll_pending",
+        additional_modifier_applications=selected_target_battle_shock_modifier_applications(
+            request=request, base=base_payload
+        ),
+    )
+
+
+SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID = "catalog-ir:selected-target-battle-shock-roll"
+
+
+def selected_target_battle_shock_modifier_applications(
+    *, request: BattleShockTestRequest, base: Mapping[str, JsonValue]
+) -> tuple[BattleShockModifierApplication, ...]:
+    payload = base.get("effect_payload")
+    if not isinstance(payload, dict) or not isinstance(effect := payload.get("effect"), dict):
+        raise GameLifecycleError("Selected-target Battle-shock modifier lacks effect.")
+    parameters = effect.get("parameters")
+    if not isinstance(parameters, list):
+        raise GameLifecycleError("Selected-target Battle-shock modifier lacks effect parameters.")
+    matching = [
+        item.get("value")
+        for item in parameters
+        if isinstance(item, dict) and item.get("key") == "roll_modifier"
+    ]
+    if not matching:
+        return ()
+    if len(matching) != 1 or type(delta := matching[0]) is not int:
+        raise GameLifecycleError("Selected-target Battle-shock roll modifier is invalid.")
+    if delta == 0:
+        return ()
+    source_id = _payload_string(base, key="source_rule_id")
+    return (
+        BattleShockModifierApplication(
+            hook_id=SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID,
+            source_id=source_id,
+            modifiers=(
+                RollModifier(
+                    modifier_id=f"{request.request_id}:selected-target-roll",
+                    operand=delta,
+                    source_id=source_id,
+                ),
+            ),
+        ),
     )
 
 

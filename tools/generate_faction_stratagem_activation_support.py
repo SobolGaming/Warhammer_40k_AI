@@ -482,6 +482,21 @@ def _activation_profile_for_source_row(
                 required_keywords=(blood_legion_ir.KHORNE_KEYWORD,),
                 required_faction_keywords=(blood_legion_ir.LEGIONES_DAEMONICA_KEYWORD,),
             )
+        if source_row.source_row_id == (
+            "stratagem:emperors-children:court-of-the-phoenician:000010655004"
+        ):
+            return replace(
+                profile,
+                trigger_kind="during_phase",
+                target_policy_id="not_selected_to_move_or_charge_unit",
+            )
+        if source_row.source_row_id in {
+            "stratagem:emperors-children:court-of-the-phoenician:000010655002",
+            "stratagem:emperors-children:court-of-the-phoenician:000010655003",
+            "stratagem:emperors-children:court-of-the-phoenician:000010655005",
+            "stratagem:emperors-children:court-of-the-phoenician:000010655006",
+        }:
+            return replace(profile, trigger_kind="during_phase")
         return profile
     metadata = SOURCE_ONLY_ACTIVATION_METADATA_BY_ROW_ID.get(source_row.source_row_id)
     if metadata is None:

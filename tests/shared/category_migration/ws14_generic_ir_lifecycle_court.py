@@ -95,8 +95,27 @@ def _court_lifecycle_config() -> GameConfig:
     )
 
 
-def _court_battle_lifecycle() -> GameLifecycle:
+def _court_battle_lifecycle(
+    *, private_rng_seed: str | None = None, with_melee: bool = False
+) -> GameLifecycle:
     config = _court_lifecycle_config()
+    if with_melee:
+        catalog = config.army_catalog
+        blade = replace(_court_blade_profile(), profile_id="ws14-court-mob-blade")
+        config = replace(
+            config,
+            army_catalog=replace(
+                catalog,
+                wargear=tuple(
+                    replace(item, weapon_profiles=(*item.weapon_profiles, blade))
+                    if item.wargear_id == "core-mob-shoota"
+                    else item
+                    for item in catalog.wargear
+                ),
+            ),
+        )
+    if private_rng_seed is not None:
+        config = replace(config, private_rng_seed=private_rng_seed)
     armies = tuple(
         muster_army(catalog=config.army_catalog, request=request)
         for request in config.army_muster_requests

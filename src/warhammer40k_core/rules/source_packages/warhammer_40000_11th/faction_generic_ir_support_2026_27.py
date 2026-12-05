@@ -118,7 +118,6 @@ _SUPPORTED_GRANT_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS = frozenset(
         blood_legion_ir.GATEWAY_UNTO_DAMNATION_SOURCE_ROW_ID,
         warptide_ir.SOUL_HUNGRY_SLAUGHTERERS_SOURCE_ROW_ID,
         "enhancement:emperors-children:court-of-the-phoenician:000010654002",
-        "enhancement:emperors-children:court-of-the-phoenician:000010654004",
         "enhancement:emperors-children:spectacle-of-slaughter:000010900002",
         "enhancement:genestealer-cults:outlander-claw:000009079002",
         "enhancement:orks:more-dakka:000009991005",
@@ -531,6 +530,13 @@ def supported_generic_enhancement_source_row_ids() -> tuple[str, ...]:
     return tuple(sorted(_supported_enhancement_source_row_ids()))
 
 
+_SUPPORTED_FIGHT_START_SELECTION_ENHANCEMENT_SOURCE_ROW_IDS = frozenset(
+    {
+        "enhancement:emperors-children:court-of-the-phoenician:000010654004",
+    }
+)
+
+
 def _validate_supported_enhancement_ir(
     *,
     rule_ir: RuleIR,
@@ -555,6 +561,21 @@ def _validate_supported_enhancement_ir(
             expected_effect_count=(
                 2 if source_row.source_row_id == "enhancement:orks:more-dakka:000009991002" else 1
             ),
+        )
+    elif source_row.source_row_id in _SUPPORTED_FIGHT_START_SELECTION_ENHANCEMENT_SOURCE_ROW_IDS:
+        _validate_supported_effect_family_ir(
+            rule_ir=rule_ir,
+            source_row=source_row,
+            expected_template_ids=frozenset(
+                {
+                    KEYWORD_GATE_TEMPLATE_ID,
+                    "phase17c:selected-target-constraint",
+                    "phase17c:selected-target-battle-shock",
+                }
+            ),
+            effect_kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
+            effect_family_name="selected Battle-shock test",
+            expected_effect_count=1,
         )
     elif source_row.source_row_id in _SUPPORTED_GRANT_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS:
         _validate_supported_effect_family_ir(
@@ -1492,6 +1513,7 @@ def _supported_enhancement_source_row_ids() -> frozenset[str]:
         | frozenset({blood_legion_ir.FURYS_CAGE_SOURCE_ROW_ID})
         | _SUPPORTED_MOVEMENT_DISTANCE_ENHANCEMENT_SOURCE_ROW_IDS
         | _SUPPORTED_COURT_OF_THE_PHOENICIAN_MIXED_ENHANCEMENT_SOURCE_ROW_IDS
+        | _SUPPORTED_FIGHT_START_SELECTION_ENHANCEMENT_SOURCE_ROW_IDS
     )
 
 

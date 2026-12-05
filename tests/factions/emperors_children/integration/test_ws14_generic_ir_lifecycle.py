@@ -405,10 +405,8 @@ def test_ws14_court_of_the_phoenician_rule_and_enhancements_bind_to_runtime_hook
             source_phase=BattlePhase.FIGHT,
         )
     )
-    assert post_charge_profile.strength.final == sensational_base.strength.final + 1
-    assert post_charge_profile.armor_penetration.final == (
-        sensational_base.armor_penetration.final - 1
-    )
+    assert post_charge_profile.strength == sensational_base.strength
+    assert post_charge_profile.armor_penetration == sensational_base.armor_penetration
     assert GameLifecycle.from_payload(lifecycle.to_payload()).to_payload() == lifecycle.to_payload()
 
 

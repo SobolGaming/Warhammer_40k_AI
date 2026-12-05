@@ -257,6 +257,16 @@ def _target_binding_error(
             context=context,
             target_binding=target_binding,
         )
+    if target_spec.target_policy_id == NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID:
+        if context is not None and context.phase is BattlePhase.CHARGE:
+            return _not_selected_to_charge_target_error(
+                state=state, context=context, target_binding=target_binding
+            )
+        return _not_selected_to_move_target_error(
+            state=state,
+            context=context,
+            target_binding=target_binding,
+        )
     if target_spec.target_policy_id == NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID:
         return _not_selected_to_shoot_target_error(
             state=state,
@@ -938,6 +948,27 @@ def _not_selected_to_charge_target_error(
     return None
 
 
+def _not_selected_to_move_target_error(
+    *,
+    state: GameState,
+    context: StratagemEligibilityContext | None,
+    target_binding: StratagemTargetBinding,
+) -> str | None:
+    if context is None or context.phase is not BattlePhase.MOVEMENT:
+        return "not_selected_to_move_requires_movement_phase"
+    unit_id = _require_target_unit_id(target_binding)
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+    if unit_id != unit.unit_instance_id:
+        return "target_not_canonical_rules_unit"
+    movement = state.movement_phase_state
+    if movement is None:
+        if context.trigger_kind is not TimingTriggerKind.START_PHASE:
+            return "missing_movement_phase_state"
+    elif unit_id in movement.selected_unit_ids:
+        return "unit_already_selected_to_move"
+    return None if unit.alive_models() else "target_unit_destroyed"
+
+
 def _not_selected_to_shoot_target_error(
     *,
     state: GameState,
@@ -946,10 +977,15 @@ def _not_selected_to_shoot_target_error(
 ) -> str | None:
     if context is not None and context.phase is not BattlePhase.SHOOTING:
         return "not_selected_to_shoot_requires_shooting_phase"
+    target_unit_id = _require_target_unit_id(target_binding)
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_id)
+    if target_unit_id != unit.unit_instance_id:
+        return "target_not_canonical_rules_unit"
     shooting_state = state.shooting_phase_state
     if shooting_state is None:
+        if context is not None and context.trigger_kind is TimingTriggerKind.START_PHASE:
+            return None
         return "missing_shooting_phase_state"
-    target_unit_id = _require_target_unit_id(target_binding)
     if target_unit_id in shooting_state.selected_unit_ids:
         return "unit_already_selected_to_shoot"
     if target_unit_id in shooting_state.shot_unit_ids:

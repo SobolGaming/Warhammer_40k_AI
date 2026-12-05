@@ -3,11 +3,17 @@ from __future__ import annotations
 from typing import Protocol, cast
 
 from warhammer40k_core.core.modifiers import ModifierTerm
+from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.generic_rule_ability_registry import (
     GenericRuleAbilitySource,
+    GenericRuleStratagemCostChoiceAbility,
     GenericRuleStratagemCostModifierAbility,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
+    StratagemCostChoiceRequestContext,
+    StratagemCostChoiceResultContext,
+)
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierContext
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_court_of_the_phoenician_ir_support_2026_27 as court_ir,
@@ -20,12 +26,44 @@ _COURT_OF_THE_PHOENICIAN_RULE_SOURCE_ID = (
 
 
 class _CourtOfThePhoenicianRuleModule(Protocol):
+    MASTER_OF_THE_PAGEANT_COST_CHOICE_HOOK_ID: str
     MASTER_OF_THE_PAGEANT_COST_MODIFIER_ID: str
 
     def master_of_the_pageant_command_point_cost_modifier(
         self,
         context: StratagemCostModifierContext,
     ) -> ModifierTerm | None: ...
+
+    def master_of_the_pageant_cost_choice_request(
+        self,
+        context: StratagemCostChoiceRequestContext,
+    ) -> DecisionRequest | None: ...
+
+    def apply_master_of_the_pageant_cost_choice(
+        self,
+        context: StratagemCostChoiceResultContext,
+    ) -> bool: ...
+
+
+def emperors_children_court_of_the_phoenician_stratagem_cost_choice_abilities() -> tuple[
+    GenericRuleStratagemCostChoiceAbility, ...
+]:
+    return (
+        GenericRuleStratagemCostChoiceAbility(
+            ability_id=court_ir.MASTER_OF_THE_PAGEANT_STRATAGEM_COST_REDUCTION_ABILITY,
+            coverage_descriptor_id=court_ir.COURT_OF_THE_PHOENICIAN_DETACHMENT_RULE_DESCRIPTOR_ID,
+            source_rule_id=_COURT_OF_THE_PHOENICIAN_RULE_SOURCE_ID,
+            hook_id_builder=lambda _source: (
+                _court_of_the_phoenician_rule().MASTER_OF_THE_PAGEANT_COST_CHOICE_HOOK_ID
+            ),
+            request_builder=lambda context, _source: (
+                _court_of_the_phoenician_rule().master_of_the_pageant_cost_choice_request(context)
+            ),
+            result_builder=lambda context, _source: (
+                _court_of_the_phoenician_rule().apply_master_of_the_pageant_cost_choice(context)
+            ),
+        ),
+    )
 
 
 def emperors_children_court_of_the_phoenician_stratagem_cost_modifier_abilities() -> tuple[

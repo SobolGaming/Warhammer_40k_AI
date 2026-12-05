@@ -277,6 +277,337 @@
     }
   },
   "operations": {
+    "court-spectacle-fight-event-reader": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "EventLog.newest_first"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/event_log.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-retained-declaration-validation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_validate_declaration_submission",
+        "_validate_out_of_phase_declaration_submission"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-shooting-declaration-dispatch": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "ShootingPhaseHandler.invalid_declaration_submission_status"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_handler.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-fight-test-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_finish_sensational_fight_activation"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-attack-sequence-completion-hooks": {
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "wound_loss_target_unit_ids_for_sequence"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py"
+      ],
+      "sensitive": true
+    },
+    "court-spectacle-charge-move-start-stratagems": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_charge_move_start_context",
+        "is_charge_move_start_stratagem_request",
+        "request_charge_move_start_stratagem",
+        "validate_charge_move_start_stratagem"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/charge_move_start_stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-charge-target-continuation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "continue_charge_move"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/charge_target_continuation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-court-of-slaughter-strike-force-v995": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-strike-force-v995.json"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-court-of-the-phoenician-stratagems": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_stratagem_record",
+        "_stratagem_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-court-spectacle-v995": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_deployment_pose",
+        "_evidence",
+        "faction_option_id",
+        "_play",
+        "punishment_option_id",
+        "_submit",
+        "_write_checkpoint",
+        "main",
+        "new_session",
+        "october_catalog"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/court_spectacle_v995.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-rule-ability-registry-emperors-children-defaults": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_CourtOfThePhoenicianRuleModule",
+        "_CourtOfThePhoenicianRuleModule.apply_master_of_the_pageant_cost_choice",
+        "_CourtOfThePhoenicianRuleModule.master_of_the_pageant_cost_choice_request",
+        "emperors_children_court_of_the_phoenician_stratagem_cost_choice_abilities"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry_emperors_children_defaults.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-rule-attack-hooks": {
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "_generic_effect_required_ability_gate_applies"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "sensitive": true
+    },
+    "court-spectacle-generic-rule-lifecycle-hooks": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_detachment_fight_activation_bindings",
+        "_detachment_fight_activation_handler",
+        "fight_activation_ability_hook_bindings",
+        "stratagem_cost_choice_hook_bindings"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-lifecycle-stratagem-prevalidation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "validate_restored_stratagem_timing"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-move-completed-stratagem-candidates": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "enemy_fall_back_move_stratagem_candidates"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/move_completed_stratagem_candidates.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-optional-stratagem-discounts": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "optional_stratagem_discount_request",
+        "recorded_stratagem_discount_choice",
+        "validate_optional_stratagem_discount_result"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/optional_stratagem_discounts.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-rule": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_master_of_the_pageant_is_eligible",
+        "_master_of_the_pageant_used_this_battle_round",
+        "_player_has_master_of_the_pageant_effect",
+        "_unit_by_id",
+        "_unit_has_keyword",
+        "apply_master_of_the_pageant_cost_choice",
+        "master_of_the_pageant_command_point_cost_modifier",
+        "master_of_the_pageant_cost_choice_request"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/rule.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-spectacle-of-slaughter-stratagems": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_stratagem_record",
+        "_stratagem_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/spectacle_of_slaughter/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagem-cost-choice-hooks": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "StratagemCostChoiceRequestContext"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_cost_choice_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagem-cost-modifiers": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "StratagemCostModifierContext"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_cost_modifiers.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagems-apply": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "invalid_stratagem_use_status"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_apply.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagems-requests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "request_phase_stratagem_opportunity"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-test-court-spectacle-baseline": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_assert_sensational_retained_shooting_targets",
+        "_court_spectacle_phase_session",
+        "_move_in_opponent_movement",
+        "test_catalytic_stimulus_uses_one_native_d6",
+        "test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections",
+        "test_court_roster_catalog_matches_september_model_errata",
+        "test_court_roster_catalog_matches_september_weapon_errata",
+        "test_court_roster_catalog_uses_fulgrims_mobile_keyword",
+        "test_detachment_records_bind_native_selected_unit_policies",
+        "test_detachment_stratagem_costs_match_september_faction_pack",
+        "test_intoxicated_by_triumph_at_enemy_fall_back_completion",
+        "test_master_of_the_pageant_commits_only_the_chosen_discount",
+        "test_native_runtime_bundle_selects_both_detachments_for_their_owner",
+        "test_prideful_superiority_returns_after_passing_opening_fight_window",
+        "test_sensational_performance_restricts_melee_targets_on_acceptance",
+        "test_shooting_wound_loss_evidence_survives_restore",
+        "test_single_minded_strike_after_charge_target_selection",
+        "test_smoke_chooses_only_issued_faction_options",
+        "test_smoke_chooses_stable_issued_punishment_targets",
+        "test_spectacle_targets_the_native_flawless_blades_unit_keyword",
+        "test_strike_force_variant_cuts_only_tormentors",
+        "test_terrifying_crescendo_accepts_its_owner_after_normal_shooting"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-turn-start-engagement": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "turn_start_enemy_unit_ids_for_friendly_unit"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/turn_start_engagement.py"
+      ],
+      "sensitive": false
+    },
     "favoured-bonus-roll-authority": {
       "paths": [
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",
@@ -43160,6 +43491,176 @@
         "data/source_audits/ci64_provenance_v1/oval-wall-los-test-v1.json",
         "scripts/congruent_ellipse_los_test_admission.py",
         "tests/rules/section06/test_visibility.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-ability-catalog": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_bind_enhancement_ability_bearers",
+        "build_player_ability_index"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/ability_catalog.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-battle-shock-source-family-authority": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_validate_pending_selected_target_source"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_source_family_authority.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-rule-consumption": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_record_source_matches_unit",
+        "catalog_rule_bound_enhancement_bearer_model_ids"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-battle-shock": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "resolve_selected_target_battle_shock_effect",
+        "selected_target_battle_shock_modifier_applications"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_battle_shock.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-effects": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_fight_start_groups_for_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-effects-support": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "selection_source_model_ids_for_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-pair-support": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_fight_start_selection_trigger_is_supported",
+        "effect_is_immediate_selected_target_battle_shock"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-enhancements": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/enhancements.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-enhancement-effects": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_rule_ir_has_specialized_runtime_hook_family"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_enhancement_effects.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-rule-attack-hooks-enhancement-and-reroll": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_generic_charge_reroll_aura_contexts",
+        "_generic_effect_living_source_model_applies",
+        "generic_rule_reroll_permission_contexts_for_unit"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-test-court-spectacle-baseline-enhancement-and-reroll": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_court_place_models_for_rule_range",
+        "test_euphoric_inspiration_grants_charge_rerolls_only_inside_its_aura",
+        "test_soulstain_selects_one_enemy_at_the_bearer_and_modifies_its_test",
+        "test_tears_of_the_phoenix_applies_only_three_melee_modifier_permissions",
+        "test_tears_of_the_phoenix_native_fight_modifier_choice_replays"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-shooting-preselection": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_request_active_shooting_phase_stratagem_if_available"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_reactions.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-unselected-stratagem-targets": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_not_selected_to_move_target_error",
+        "_not_selected_to_shoot_target_error"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_targeting.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-phase-stratagem-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_court_timing_shooting_session",
+        "test_court_phase_stratagems_return_after_an_ordinary_activation",
+        "test_court_shooting_stratagem_reaches_native_attack_resolution",
+        "test_master_of_the_pageant_movement_offer_uses_real_attached_rules_unit"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
       ],
       "sensitive": false
     }

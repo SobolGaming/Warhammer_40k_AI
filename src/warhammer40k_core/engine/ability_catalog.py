@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import cast
 
 from warhammer40k_core.core.army_catalog import ArmyCatalog
@@ -25,7 +26,7 @@ from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.catalog_movement_end_reactive_normal_move_support import (
     clause_is_movement_end_reactive_normal_move,
 )
-from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.rules.rule_ir import (
@@ -123,8 +124,30 @@ def build_player_ability_index(
             selected_weapon_keywords=selected_weapon_keywords,
         ):
             continue
-        player_records.append(record)
+        player_records.append(_bind_enhancement_ability_bearers(record=record, army=army))
     return AbilityCatalogIndex.from_records(tuple(player_records))
+
+
+def _bind_enhancement_ability_bearers(
+    *, record: AbilityCatalogRecord, army: ArmyDefinition
+) -> AbilityCatalogRecord:
+    if record.source_kind is not AbilitySourceKind.ENHANCEMENT:
+        return record
+    payload = record.definition.replay_payload
+    if not isinstance(payload, dict) or payload.get("bind_assigned_bearer") is not True:
+        return record
+    from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
+
+    bearer_ids = assigned_enhancement_bearer_model_ids(
+        army, enhancement_id=record.definition.ability_id
+    )
+    bearers: list[JsonValue] = [*sorted(bearer_ids)]
+    return replace(
+        record,
+        definition=replace(
+            record.definition, replay_payload={**payload, "bound_enhancement_bearers": bearers}
+        ),
+    )
 
 
 def _selected_unit_wargear_ids(army: ArmyDefinition) -> frozenset[str]:

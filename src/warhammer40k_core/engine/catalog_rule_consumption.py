@@ -4123,6 +4123,20 @@ def catalog_rule_record_source_matches_unit(
     )
 
 
+def catalog_rule_bound_enhancement_bearer_model_ids(
+    record: AbilityCatalogRecord, current_model_instance_ids: tuple[str, ...]
+) -> tuple[str, ...]:
+    if record.source_kind is not AbilitySourceKind.ENHANCEMENT:
+        return ()
+    payload = record.definition.replay_payload
+    if not isinstance(payload, dict) or payload.get("bind_assigned_bearer") is not True:
+        return ()
+    bearers = payload.get("bound_enhancement_bearers")
+    if not isinstance(bearers, list) or any(type(identifier) is not str for identifier in bearers):
+        raise GameLifecycleError("Selected enhancement ability lacks authenticated bearer models.")
+    return tuple(identifier for identifier in current_model_instance_ids if identifier in bearers)
+
+
 def catalog_rule_current_placed_alive_model_instance_ids_for_unit(
     *,
     state: GameState,
@@ -4719,6 +4733,10 @@ def _record_source_matches_unit(
 ) -> bool:
     if record.source_kind is AbilitySourceKind.DATASHEET:
         return record.datasheet_id == unit.datasheet_id
+    if record.source_kind is AbilitySourceKind.ENHANCEMENT:
+        return bool(
+            catalog_rule_bound_enhancement_bearer_model_ids(record, current_model_instance_ids)
+        )
     if record.source_kind is AbilitySourceKind.WARGEAR:
         return (
             record.datasheet_id == unit.datasheet_id

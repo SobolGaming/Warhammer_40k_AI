@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.attributes import (
     Characteristic,
@@ -68,6 +68,10 @@ from warhammer40k_core.rules.rule_ir import (
     RuleEffectKind,
     RuleTargetKind,
 )
+
+if TYPE_CHECKING:
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.geometry.volume import Model as GeometryModel
 
 
 @dataclass(frozen=True, slots=True)
@@ -247,7 +251,10 @@ def generic_rule_reroll_permission_contexts_for_unit(
         legacy_target_role_allowed=lambda _candidate: False,
         target_unit_lookup_ids=target_ids,
     ):
-        if effect.persisting_effect.owner_player_id != requested_player_id:
+        if (
+            effect.persisting_effect.owner_player_id != requested_player_id
+            or "aura_distance_inches" in effect.parameters
+        ):
             continue
         if not _roll_type_matches(effect.parameters, expected=requested_roll_type):
             continue
@@ -265,6 +272,95 @@ def generic_rule_reroll_permission_contexts_for_unit(
             GenericRuleRerollPermissionContext(
                 permission=permission,
                 source_payload=_generic_source_payload(effect, requested_target_id),
+            )
+        )
+    if requested_roll_type == "charge_roll" and requested_timing_window == "after_charge_roll":
+        candidates.extend(
+            _generic_charge_reroll_aura_contexts(
+                state=state, player_id=requested_player_id, unit_id=requested_unit_id
+            )
+        )
+    return tuple(candidates)
+
+
+def _generic_charge_reroll_aura_contexts(
+    *, state: GameState, player_id: str, unit_id: str
+) -> tuple[GenericRuleRerollPermissionContext, ...]:
+    from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
+    from warhammer40k_core.engine.physical_engagement import physical_geometry_models_for_rules_unit
+    from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
+
+    if (
+        state.current_battle_phase is not BattlePhase.CHARGE
+        or state.effective_active_player_id() != player_id
+    ):
+        return ()
+    auras = tuple(
+        effect
+        for persisted in state.persisting_effects
+        if persisted.owner_player_id == player_id
+        and persisted.started_battle_round == state.battle_round
+        and persisted.started_phase is BattlePhase.CHARGE
+        and (
+            effect := _generic_attack_effect_or_none(
+                persisting_effect=persisted,
+                role="attacker",
+                expected_effect_kind=RuleEffectKind.REROLL_PERMISSION,
+            )
+        )
+        is not None
+        and "aura_distance_inches" in effect.parameters
+        and _roll_type_matches(effect.parameters, expected="charge_roll")
+        and _timing_window_for_roll_type(effect.parameters, "charge_roll") == "after_charge_roll"
+    )
+    if not auras:
+        return ()
+    target = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+    if target.owner_player_id != player_id:
+        return ()
+    scenario = battlefield_scenario_for_state(state=state)
+
+    def live_geometry(view: RulesUnitView) -> tuple[GeometryModel, ...]:
+        living = {model.model_instance_id for model in view.alive_models()}
+        return tuple(
+            model
+            for model in physical_geometry_models_for_rules_unit(
+                scenario=scenario, unit_instance_id=view.unit_instance_id
+            )
+            if model.model_id in living
+        )
+
+    target_geometry = live_geometry(target)
+    candidates: list[GenericRuleRerollPermissionContext] = []
+    for effect in auras:
+        distance = effect.parameters["aura_distance_inches"]
+        faction = _required_string_parameter(effect.parameters, key="required_faction_keyword")
+        if not isinstance(distance, (int, float)) or isinstance(distance, bool) or distance <= 0:
+            raise GameLifecycleError("Charge re-roll aura requires a positive distance.")
+        if faction not in target.faction_keywords:
+            continue
+        if len(effect.persisting_effect.target_unit_instance_ids) != 1:
+            raise GameLifecycleError("Charge re-roll aura requires one source rules unit.")
+        (source_id,) = effect.persisting_effect.target_unit_instance_ids
+        source = rules_unit_view_by_id(state=state, unit_instance_id=source_id)
+        if source.owner_player_id != player_id:
+            raise GameLifecycleError("Charge re-roll aura source owner drift.")
+        if not any(
+            origin.is_within_range(model, distance)
+            for origin in live_geometry(source)
+            for model in target_geometry
+        ):
+            continue
+        candidates.append(
+            GenericRuleRerollPermissionContext(
+                permission=RerollPermission(
+                    source_id=generic_rule_modifier_source_id(effect),
+                    timing_window="after_charge_roll",
+                    owning_player_id=player_id,
+                    eligible_roll_type="charge_roll",
+                    component_selection_policy=RerollComponentSelectionPolicy.WHOLE_ROLL,
+                ),
+                source_payload=_generic_source_payload(effect, None),
             )
         )
     return tuple(candidates)
@@ -778,6 +874,10 @@ def _generic_effect_context_applies(
         and effect.source_model_instance_id != attacker_model_instance_id
     ):
         return False
+    if not _generic_effect_living_source_model_applies(
+        state=state, effect=effect, unit_id=attacking_unit_instance_id
+    ):
+        return False
     if not _generic_effect_fight_activation_applies(state=state, effect=effect):
         return False
     if not _generic_effect_source_phase_applies(effect=effect, source_phase=source_phase):
@@ -967,7 +1067,12 @@ def _generic_effect_required_ability_gate_applies(
 
     if type(state) is not GameState:
         raise GameLifecycleError("Generic RuleIR ability_required gate requires GameState.")
-    for application in rules_unit_effect_applications(state, attacking_unit_instance_id):
+    from warhammer40k_core.engine.fight_activation_abilities import (
+        FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
+    )
+
+    applications = rules_unit_effect_applications(state, attacking_unit_instance_id)
+    for application in applications:
         generic_effect = _generic_attack_effect_or_none(
             persisting_effect=application.effect,
             effective_target_unit_instance_ids=(application.unit_instance_id,),
@@ -976,7 +1081,17 @@ def _generic_effect_required_ability_gate_applies(
         )
         if generic_effect is None:
             continue
-        if _required_string_parameter(generic_effect.parameters, key="ability") == required_ability:
+        if _required_string_parameter(generic_effect.parameters, key="ability") != required_ability:
+            continue
+        if generic_effect.parameters.get("activation_timing") != "unit_selected_to_fight":
+            return True
+        if state.current_battle_phase is BattlePhase.FIGHT and any(
+            entry.effect.source_rule_id == generic_effect.source_id
+            and isinstance(payload := entry.effect.effect_payload, dict)
+            and payload.get("effect_kind") == FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND
+            and payload.get("ability_id") == required_ability
+            for entry in applications
+        ):
             return True
     return False
 
@@ -1052,6 +1167,26 @@ def _generic_effect_required_keyword_sequence_applies(
     return all(
         _unit_has_keyword(state=state, unit_instance_id=unit_id, keyword=keyword)
         for keyword in required_keywords
+    )
+
+
+def _generic_effect_living_source_model_applies(
+    *, state: object, effect: GenericAttackEffect, unit_id: str
+) -> bool:
+    required = effect.parameters.get("requires_living_source_model")
+    if required is None:
+        return True
+    from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    if required is not True or effect.source_model_instance_id is None:
+        raise GameLifecycleError("Generic RuleIR living source model identity is required.")
+    if type(state) is not GameState:
+        raise GameLifecycleError("Generic RuleIR living source model requires GameState.")
+    rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+    return any(
+        model.model_instance_id == effect.source_model_instance_id
+        for model in rules_unit.alive_models()
     )
 
 

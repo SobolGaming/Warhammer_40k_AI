@@ -599,6 +599,15 @@ def _rule_ir_has_specialized_runtime_hook_family(rule_ir: RuleIR) -> bool:
         raise GameLifecycleError("Generic enhancement hook-family lookup requires RuleIR.")
     if rule_ir_has_dynamic_aura_weapon_grant(rule_ir):
         return True
+    from warhammer40k_core.engine.catalog_selected_target_pair_support import (
+        fight_start_selected_target_effect_clauses_after,
+    )
+
+    if any(
+        fight_start_selected_target_effect_clauses_after(rule_ir.clauses, index)
+        for index in range(len(rule_ir.clauses))
+    ):
+        return True
     for clause in rule_ir.clauses:
         for effect in clause.effects:
             if effect.kind is not RuleEffectKind.GRANT_ABILITY:

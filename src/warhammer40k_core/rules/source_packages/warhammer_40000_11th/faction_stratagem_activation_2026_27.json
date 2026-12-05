@@ -12818,7 +12818,7 @@
       "target_descriptor": "One Emperor's Children unit from your army.",
       "effect_descriptor": "Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "shooting",
         "fight"
@@ -12840,13 +12840,13 @@
       "detachment_id": "court-of-the-phoenician",
       "stratagem_id": "000010655003",
       "name": "PRIDEFUL SUPERIORITY",
-      "command_point_cost": 1,
+      "command_point_cost": 2,
       "category": "battle_tactic",
       "when_descriptor": "Fight phase.",
       "target_descriptor": "One Emperor's Children unit from your army that has not been selected to fight this phase.",
       "effect_descriptor": "Until the end of the phase, each time a model in your unit makes an attack that targets a CHARACTER unit, you can re-roll the Hit roll and you can re-roll the Wound roll.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "fight"
       ],
@@ -12873,13 +12873,13 @@
       "target_descriptor": "One Emperor's Children Daemon unit from your army that has not been selected to move or charge this phase.",
       "effect_descriptor": "Until the end of the phase, each time your unit makes a Normal, Advance or Charge move, it can move horizontally through terrain features.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "movement",
         "charge"
       ],
       "target_kind": "friendly_unit",
-      "target_policy_id": "selected_to_move_unit",
+      "target_policy_id": "not_selected_to_move_or_charge_unit",
       "required_keywords": [
         "DAEMON"
       ],
@@ -12903,7 +12903,7 @@
       "target_descriptor": "One Emperor's Children unit from your army that has not been selected to shoot this phase.",
       "effect_descriptor": "Until the end of the phase, each time an EMPEROR'S CHILDREN model in your unit makes an attack that targets an eligible unit within 12\", improve the Strength and Armour Penetration characteristics of that attack by 1.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "shooting"
       ],
@@ -12930,7 +12930,7 @@
       "target_descriptor": "One Emperor's Children Daemon unit from your army.",
       "effect_descriptor": "Until the end of the phase, you can re-roll Charge rolls for friendly Emperor's Children units within 6\" of your unit.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "charge"
       ],
@@ -12943,7 +12943,7 @@
       "required_faction_keywords": [],
       "excluded_keywords": [],
       "excluded_faction_keywords": [],
-      "rule_ir_hash": "1e73d690877e2d2886a6b04379fabd1980fbe44aa12d371d7a43d17c101370ce"
+      "rule_ir_hash": "12a5e8e5fae1f8e9e52c8f3ce7863121ab7b58a6ac15168bb33470f061dea150"
     },
     {
       "profile_id": "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655007",
@@ -12970,7 +12970,7 @@
       "required_faction_keywords": [],
       "excluded_keywords": [],
       "excluded_faction_keywords": [],
-      "rule_ir_hash": "8f4a024547046175c11169d726f4b8f3e5c59cfa540338e0c95588be5d99b0be"
+      "rule_ir_hash": "94aad0ce8d5164f2573aa084394287b0768c313fb4ed71d1b79b14479c0b7095"
     },
     {
       "profile_id": "phase17s:stratagem:emperors-children:mercurial-host:000009999002",
@@ -13567,7 +13567,7 @@
       ],
       "excluded_keywords": [],
       "excluded_faction_keywords": [],
-      "rule_ir_hash": "ba4d34ab283b5b3b4b418e597ce4a0d500b742594383b4f9d4466889ffd7bcb2"
+      "rule_ir_hash": "daddf8622e146a06ce99a48ece69caa1d2b8dd377414c5698212b6fd1e8090b3"
     },
     {
       "profile_id": "phase17s:stratagem:genestealer-cults:biosanctic-broodsurge:000009076002",
@@ -51385,11 +51385,11 @@
                 },
                 {
                   "key": "roll_type",
-                  "value": "charge"
+                  "value": "charge_roll"
                 },
                 {
-                  "key": "source_required_keyword",
-                  "value": "DAEMON"
+                  "key": "timing_window",
+                  "value": "after_charge_roll"
                 }
               ]
             }
@@ -51413,7 +51413,7 @@
         }
       ],
       "diagnostics": [],
-      "ir_hash": "1e73d690877e2d2886a6b04379fabd1980fbe44aa12d371d7a43d17c101370ce"
+      "ir_hash": "12a5e8e5fae1f8e9e52c8f3ce7863121ab7b58a6ac15168bb33470f061dea150"
     },
     "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655007": {
       "rule_id": "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655007",
@@ -51491,6 +51491,10 @@
                   "value": "normal"
                 },
                 {
+                  "key": "roll_sides",
+                  "value": 6
+                },
+                {
                   "key": "trigger_context",
                   "value": "enemy_shooting_wounds_lost"
                 }
@@ -51503,7 +51507,7 @@
         }
       ],
       "diagnostics": [],
-      "ir_hash": "8f4a024547046175c11169d726f4b8f3e5c59cfa540338e0c95588be5d99b0be"
+      "ir_hash": "94aad0ce8d5164f2573aa084394287b0768c313fb4ed71d1b79b14479c0b7095"
     },
     "phase17s:stratagem:emperors-children:mercurial-host:000009999002": {
       "rule_id": "phase17s:stratagem:emperors-children:mercurial-host:000009999002",
@@ -52622,11 +52626,15 @@
                 },
                 {
                   "key": "movement_kind",
-                  "value": "surge"
+                  "value": "triggered"
                 },
                 {
                   "key": "movement_mode",
                   "value": "normal"
+                },
+                {
+                  "key": "source_event_id_context_key",
+                  "value": "fall_back_completion_event_id"
                 },
                 {
                   "key": "trigger_context",
@@ -52641,7 +52649,7 @@
         }
       ],
       "diagnostics": [],
-      "ir_hash": "ba4d34ab283b5b3b4b418e597ce4a0d500b742594383b4f9d4466889ffd7bcb2"
+      "ir_hash": "daddf8622e146a06ce99a48ece69caa1d2b8dd377414c5698212b6fd1e8090b3"
     },
     "phase17s:stratagem:genestealer-cults:biosanctic-broodsurge:000009076002": {
       "rule_id": "phase17s:stratagem:genestealer-cults:biosanctic-broodsurge:000009076002",

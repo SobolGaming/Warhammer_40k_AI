@@ -113,6 +113,7 @@ def _request_active_shooting_phase_stratagem_if_available(
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry,
 ) -> LifecycleStatus | None:
     from warhammer40k_core.engine.stratagems import (
+        StratagemCatalogIndex,
         StratagemEligibilityContext,
         create_stratagem_use_decision_request,
         stratagem_decline_option,
@@ -123,28 +124,46 @@ def _request_active_shooting_phase_stratagem_if_available(
 
     if type(shooting_state) is not ShootingPhaseState:
         raise GameLifecycleError("Active shooting stratagem trigger requires shooting state.")
-    context = StratagemEligibilityContext.from_state(
-        state=state,
-        player_id=shooting_state.active_player_id,
-        trigger_kind=TimingTriggerKind.DURING_PHASE,
-        timing_window_id=_active_shooting_phase_stratagem_timing_window_id(shooting_state),
-        trigger_payload={
-            "selected_unit_instance_ids": list(shooting_state.selected_unit_ids),
-            "shot_unit_instance_ids": list(shooting_state.shot_unit_ids),
-            "skipped_unit_instance_ids": list(shooting_state.skipped_unit_ids),
-        },
+    active = shooting_state.active_player_id
+    opponent_records = tuple(
+        record
+        for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
+        if record.definition.timing.phase in (None, BattlePhase.SHOOTING)
+        and isinstance(record.definition.effect_payload, dict)
+        and record.definition.effect_payload.get("requires_opponent_turn") is True
     )
-    if stratagem_window_declined_for_context(decisions=decisions, context=context):
-        return None
-    if _stratagem_used_for_context(decisions=decisions, context=context):
-        return None
-    options = stratagem_use_options_from_index(
-        state=state,
-        index=stratagem_index,
-        context=context,
-        stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
-    )
-    if not options:
+    participants: tuple[tuple[str, StratagemCatalogIndex], ...] = ((active, stratagem_index),)
+    if opponent_records:
+        opponent_index = StratagemCatalogIndex.from_records(opponent_records)
+        participants += tuple(
+            (player, opponent_index) for player in state.player_ids if player != active
+        )
+    window = _active_shooting_phase_stratagem_timing_window_id(shooting_state)
+    for player_id, index in participants:
+        context = StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=player_id,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
+            timing_window_id=window if player_id == active else f"{window}:opponent-{player_id}",
+            trigger_payload={
+                "selected_unit_instance_ids": list(shooting_state.selected_unit_ids),
+                "shot_unit_instance_ids": list(shooting_state.shot_unit_ids),
+                "skipped_unit_instance_ids": list(shooting_state.skipped_unit_ids),
+            },
+        )
+        if stratagem_window_declined_for_context(
+            decisions=decisions, context=context
+        ) or _stratagem_used_for_context(decisions=decisions, context=context):
+            continue
+        options = stratagem_use_options_from_index(
+            state=state,
+            index=index,
+            context=context,
+            stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
+        )
+        if options:
+            break
+    else:
         return None
     request = create_stratagem_use_decision_request(
         state=state,
@@ -160,7 +179,7 @@ def _request_active_shooting_phase_stratagem_if_available(
                 "battle_round": state.battle_round,
                 "active_player_id": state.active_player_id,
                 "phase": BattlePhase.SHOOTING.value,
-                "player_id": shooting_state.active_player_id,
+                "player_id": context.player_id,
                 "stratagem_context": context.to_payload(),
                 "request_id": request.request_id,
                 "phase_body_status": "active_shooting_phase_stratagem_pending",
@@ -174,7 +193,7 @@ def _request_active_shooting_phase_stratagem_if_available(
             "phase": BattlePhase.SHOOTING.value,
             "battle_round": state.battle_round,
             "active_player_id": state.active_player_id,
-            "player_id": shooting_state.active_player_id,
+            "player_id": context.player_id,
             "phase_body_status": "active_shooting_phase_stratagem_pending",
             "pending_request_id": request.request_id,
         },

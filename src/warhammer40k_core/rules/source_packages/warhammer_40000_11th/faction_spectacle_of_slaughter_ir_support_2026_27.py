@@ -233,7 +233,8 @@ def _intoxicated_by_triumph_payload(*, rule_id: str, source_id: str) -> RuleIRPa
             extra_parameters=(
                 _parameter("distance_expression", "D3+3"),
                 _parameter("movement_mode", "normal"),
-                _parameter("movement_kind", "surge"),
+                _parameter("movement_kind", "triggered"),
+                _parameter("source_event_id_context_key", "fall_back_completion_event_id"),
                 _parameter("trigger_context", "enemy_fall_back"),
             ),
         ),
