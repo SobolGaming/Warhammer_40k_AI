@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c58ad9cb45fd4298185c8d9d2ed82409e3d4e0d2ff9cbc530d760d609001ad01",
-  "fingerprint": "c58ad9cb45fd4298185c8d9d2ed82409e3d4e0d2ff9cbc530d760d609001ad01",
-  "resource_count": 3352,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:0f9f06b75090e23d71086ad63b38f661ba6b16e490498f84afb07ad46ebedeb5",
+  "fingerprint": "0f9f06b75090e23d71086ad63b38f661ba6b16e490498f84afb07ad46ebedeb5",
+  "resource_count": 3354,
   "resources": [
     {
       "byte_length": 113,
@@ -14923,6 +14923,16 @@
       "byte_length": 6708,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_roster_2026_07/artifacts/official-pdf-reconciliation.json",
       "sha256": "a43305b5615392ed44a4583d485e4d255c9033c3d6d6346e48b6e341e623adcc"
+    },
+    {
+      "byte_length": 4896,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_v995_catalog_correction_2026_12.py",
+      "sha256": "4981617b2174550bfffb19bc913e689aae4aaa408f2a864679e373197668f7a5"
+    },
+    {
+      "byte_length": 2733,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_v995_stratagem_correction.json",
+      "sha256": "423fa42a82e0dda9bebd8a39d12905efe3f5fdf5c3d256a6935cd3473351b086"
     },
     {
       "byte_length": 4575,

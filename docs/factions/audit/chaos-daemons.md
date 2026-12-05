@@ -57,7 +57,9 @@ Open gates: F03 rule semantics, force-disposition eligibility, DP validation, be
 | Stratagem | Inescapable Manifestations | 1 CP | E | engine_consumed | Review movement; revalidate baseline execution |
 | Stratagem | Warp-riders | 1 CP | E | engine_consumed | Review movement; revalidate baseline execution |
 
-The September 30 Chaos Daemons Faction Pack identifies itself as v1.2. Its page 120 reprint and first-page erratum set From Beyond the Veil to 2 CP. The Movement-end window, MOUNTED and LEGIONES DAEMONICA restrictions, and Strategic Reserves ingress still use the existing generic ingress handler. October MFM v1.6 is the points and Detachment Points authority for the v995 rosters. [September Chaos Daemons Faction Pack](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf)
+The September 30 Chaos Daemons Faction Pack identifies itself as v1.2. Its page 120 reprint and first-page erratum set From Beyond the Veil to 2 CP. The Movement-end window, MOUNTED and LEGIONES DAEMONICA restrictions, and Strategic Reserves ingress still use the existing generic ingress handler. The retained 40k.app update index dates snapshot v995 to October 16, 2026. The October 14, 2026 MFM v1.6 supplies roster points and Detachment Points. [September Chaos Daemons Faction Pack](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf)
+
+The `chaos_daemons_v995_catalog_correction_2026_12` source package applies the reviewed September Stratagem metadata to versioned Cavalcade and Monster Mash catalog views. Verify the generated correction with `uv run python tools/generate_chaos_daemons_v995_stratagem_correction.py --check`.
 
 Observation SHA-256: `2f89565967d16c504f6237420bb194584853ed323a774e86cd871efbe6feb394`.
 
