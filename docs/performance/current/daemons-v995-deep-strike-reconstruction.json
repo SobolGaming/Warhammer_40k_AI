@@ -1,0 +1,222 @@
+{
+  "base": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "0654e8794668ecb91831404e1df198a08a1c17eb68c2d7d61f2933fdae00d81b",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
+    "samples": {
+      "audit_operator/reconstruct": [
+        6.391124299960211,
+        6.323914899956435,
+        6.333692700136453,
+        6.360201200004667,
+        6.1988789001479745,
+        6.213033099891618,
+        6.4587143999524415
+      ],
+      "ingress/fork": [
+        1.656928800046444,
+        1.5312493001110852,
+        1.6665851001162082,
+        1.653334400150925,
+        1.5357246999628842,
+        1.6412887999322265,
+        1.542864799965173
+      ],
+      "ingress/restore": [
+        1.6037441999651492,
+        1.7291127999778837,
+        1.7603951999917626,
+        1.7465679999440908,
+        1.5159428000915796,
+        1.5222384999506176,
+        1.5831796999555081
+      ],
+      "later_decision/fork": [
+        1.770114199956879,
+        1.6780103000346571,
+        1.7014162000268698,
+        1.7437903000973165,
+        1.6624696999788284,
+        1.7123769000172615,
+        1.6829413000959903
+      ],
+      "later_decision/restore": [
+        1.6881075999699533,
+        1.6447676999960095,
+        1.6065335001330823,
+        1.7077397999819368,
+        1.6700177998282015,
+        1.6646512001752853,
+        1.538840000052005
+      ],
+      "rapid_disembark/fork": [
+        1.7352676000446081,
+        1.6443492001853883,
+        1.7163060999009758,
+        1.6081371998880059,
+        1.5875430000014603,
+        1.7679650001227856,
+        1.6658069000113755
+      ],
+      "rapid_disembark/restore": [
+        1.7096143001690507,
+        1.6054998999461532,
+        1.6682189998682588,
+        1.670600000070408,
+        1.5500810998491943,
+        1.653452199883759,
+        1.5857422000262886
+      ]
+    },
+    "workload_sha256": "60a594de61cdde2d170daf35a50cc5826dc01d19127d1d37f24f30e6eeb7b5c5"
+  },
+  "base_revision": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
+  "budget_profile": "current-change-relative-v1",
+  "family": "reconstruction",
+  "head": {
+    "completed": true,
+    "concurrency": 1,
+    "coverage": false,
+    "fixture_sha256": "0654e8794668ecb91831404e1df198a08a1c17eb68c2d7d61f2933fdae00d81b",
+    "host": {
+      "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+      "logical_cpus": 64,
+      "memory_bytes": 137327259648,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.5",
+      "role": "provisional"
+    },
+    "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b6ed60e5b63f2546209a5d299a74318646ad2b9fab95c5c8e9c941a611ccf2d7",
+    "samples": {
+      "audit_operator/reconstruct": [
+        6.402121299877763,
+        6.21327120019123,
+        6.273064799839631,
+        6.453066299902275,
+        6.263382999924943,
+        6.592277300078422,
+        6.545357000082731
+      ],
+      "ingress/fork": [
+        1.8865704000927508,
+        1.6311210000421852,
+        1.6803677999414504,
+        1.7449866000097245,
+        1.6097898001316935,
+        1.7121786999050528,
+        1.7837942999321967
+      ],
+      "ingress/restore": [
+        1.573839500080794,
+        1.665777999907732,
+        1.5727252000942826,
+        1.6782572001684457,
+        1.768999099964276,
+        1.5939969001337886,
+        1.6805698000825942
+      ],
+      "later_decision/fork": [
+        1.7696587999816984,
+        1.6343590000178665,
+        1.6946239999961108,
+        1.730734300101176,
+        1.6210639998316765,
+        1.706383999902755,
+        1.6270567998290062
+      ],
+      "later_decision/restore": [
+        1.6598665001802146,
+        1.590800300007686,
+        1.5591770999599248,
+        1.6687948000617325,
+        1.65625,
+        1.6488926000893116,
+        1.5997312001418322
+      ],
+      "rapid_disembark/fork": [
+        1.6972008999437094,
+        1.6058027998078614,
+        1.712511899881065,
+        1.6709833999630064,
+        1.6502416001167148,
+        1.679238200187683,
+        1.6074135000817478
+      ],
+      "rapid_disembark/restore": [
+        1.7332383999601007,
+        1.5425321999937296,
+        1.6731411998625845,
+        1.671355300117284,
+        1.543117499910295,
+        1.7234925997909158,
+        1.738690200028941
+      ]
+    },
+    "workload_sha256": "60a594de61cdde2d170daf35a50cc5826dc01d19127d1d37f24f30e6eeb7b5c5"
+  },
+  "head_input_digest": "6c5dfc3b5f8b3352386e4d6cc8d96733bf823836089c8c80b43e8bd54b45bf71",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b6ed60e5b63f2546209a5d299a74318646ad2b9fab95c5c8e9c941a611ccf2d7",
+  "historical_failures": [
+    {
+      "arms": {
+        "base": {
+          "raw_sha256": "d3b9bbaa976711ffb1684ea951e035a05164561101adfb0aab6feaf61e793b95",
+          "terminal_sha256": "f150454aaa6dbc773d34b5c81f8c93fb5180e27a97ea0945e28f36e90f4693fe"
+        },
+        "head": {
+          "raw_sha256": "e3f47c1061b6d1eac3fd9dd4db4c3a81ec6a4bb2305d952cd82d7c0a8ec11a2b",
+          "terminal_sha256": "7248c04a914c78e46996b66e42ad7f7d1b69b873e0592a6c5dbd0c025fd196d4"
+        }
+      },
+      "attempt": "measure-20261205T040015933546Z",
+      "base_revision": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
+      "campaign_terminal_sha256": "e1542420ce49f68c8bcfa03b99b547233e847b4fc0b94269599951a7909ca9f2",
+      "cause": "Unresolved. Recorded native outcomes and work counters match the earlier pair for each runtime.",
+      "finished_utc": "2026-12-05T04:06:58.384878+00:00",
+      "mean_budget_misses": [
+        {
+          "base_mean_seconds": 1.7467458143032022,
+          "case": "ingress/fork",
+          "head_mean_seconds": 2.262978728561263,
+          "mean_limit_seconds": 2.2334322678790026
+        },
+        {
+          "base_mean_seconds": 1.640248071435573,
+          "case": "rapid_disembark/fork",
+          "head_mean_seconds": 2.354329771495291,
+          "mean_limit_seconds": 2.100310089294466
+        },
+        {
+          "base_mean_seconds": 1.6100077714571464,
+          "case": "later_decision/restore",
+          "head_mean_seconds": 2.203675514353173,
+          "mean_limit_seconds": 2.0625097143214326
+        },
+        {
+          "base_mean_seconds": 1.8474093714529383,
+          "case": "later_decision/fork",
+          "head_mean_seconds": 2.4225628429225514,
+          "mean_limit_seconds": 2.3592617143161725
+        }
+      ],
+      "measured_head": "bae8da231e25282b955efd660294bf59a1236d75",
+      "started_utc": "2026-12-05T04:00:15.933861+00:00",
+      "status": "failed",
+      "validator_error": "Current relative budget exceeded: reconstruction/ingress/fork"
+    }
+  ],
+  "policy": "rules-engine-performance-v3",
+  "workload_id": "loaded-ingress-numerical-identity-reconstruction-v3"
+}

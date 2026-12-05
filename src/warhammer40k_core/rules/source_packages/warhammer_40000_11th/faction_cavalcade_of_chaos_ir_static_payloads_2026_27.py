@@ -61,8 +61,8 @@ _CAVALCADE_FROM_BEYOND_TEXT = (
 )
 _CAVALCADE_INESCAPABLE_TEXT = (
     "Select one friendly LEGIONES DAEMONICA MOUNTED unit engaged with the "
-    "enemy unit selected to Fall Back. That enemy unit must take Desperate "
-    "Escape tests."
+    "enemy unit selected to Fall Back. That enemy unit must use the Desperate Escape mode. "
+    "If that enemy unit is Battle-shocked, subtract 1 from those hazard rolls."
 )
 _CAVALCADE_WARP_RIDERS_TEXT = (
     "Until the end of the phase, select one friendly LEGIONES DAEMONICA "
@@ -254,11 +254,13 @@ CAVALCADE_GENERIC_RULE_IR_PAYLOAD_ROWS: tuple[tuple[str, RuleIRPayload], ...] = 
                         [
                             static_parameter("required_fall_back_mode", "desperate_escape"),
                             static_parameter("target_scope", "falling_back_unit"),
+                            static_parameter("battle_shock_timing", "after_move"),
+                            static_parameter("battle_shocked_hazard_roll_modifier", -1),
                         ],
                     ),
                 ),
             ),
-            ir_hash="8679e68c3c72b52ce78c760169555a0557e965b5975e849e90b9ab88828bbfa0",
+            ir_hash="6dac489af203df3f2bce76a243d343cdb67fe33ad167b4fadb0f981e1c187ea6",
         ),
     ),
     (

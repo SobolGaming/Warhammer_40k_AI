@@ -156,6 +156,7 @@ def denizens_of_the_warp_distance_grants(
         source=source,
         unit_instance_id=context.reserve_state.unit_instance_id,
         ability=daemonic_incursion_ir.DENIZENS_OF_THE_WARP_DEEP_STRIKE_DISTANCE_ABILITY,
+        native_stratagem_execution=True,
     )
     if not matching_effects:
         return ()
