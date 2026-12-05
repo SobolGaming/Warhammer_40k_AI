@@ -1163,21 +1163,10 @@ class GameLifecycle:
         from warhammer40k_core.engine.lifecycle_destruction_prevalidation import (
             validate_destruction_request_authority,
         )
-        from warhammer40k_core.engine.sequencing_submission_authority import (
-            validate_loaded_sequencing_authority,
-        )
 
         for pending in lifecycle.decision_controller.queue.pending_requests:
             if pending.decision_type == SEQUENCING_DECISION_TYPE:
-                validate_loaded_sequencing_authority(
-                    state=lifecycle._require_state(),
-                    decisions=lifecycle.decision_controller,
-                    request=pending,
-                    config=lifecycle._require_config(),
-                    reaction_queue=lifecycle.reaction_queue,
-                    runtime_bundle_provider=lifecycle._require_runtime_content_bundle,
-                    shooting_handler_provider=lambda: lifecycle._shooting_phase_handler,
-                )
+                lifecycle._validate_sequencing_authority(pending)
             validate_destruction_request_authority(
                 state=lifecycle._require_state(),
                 decisions=lifecycle.decision_controller,
@@ -2857,13 +2846,31 @@ class GameLifecycle:
         request: DecisionRequest,
         result: DecisionResult,
     ) -> LifecycleStatus | None:
+        validate_sequencing_result_from_request(request=request, result=result)
+        # Setup submissions have already been reconstructed by SetupFlow.
+        if self._require_state().stage is not GameLifecycleStage.SETUP:
+            self._validate_sequencing_authority(request)
+        return None
+
+    def _validate_sequencing_authority(self, request: DecisionRequest) -> None:
         from warhammer40k_core.engine.sequencing_submission_authority import (
             validate_loaded_sequencing_authority,
         )
 
-        validate_sequencing_result_from_request(request=request, result=result)
+        state = self._require_state()
+        if state.stage is GameLifecycleStage.SETUP:
+            invalid = self._setup_flow.invalid_pending_request_status(
+                state=state,
+                decisions=self.decision_controller,
+                config=self._require_config(),
+                pending_request=request,
+                reaction_frame_count=len(self.reaction_queue.frames),
+            )
+            if invalid is not None:
+                raise GameLifecycleError(f"Invalid restored setup sequencing: {invalid.payload}")
+            return
         validate_loaded_sequencing_authority(
-            state=self._require_state(),
+            state=state,
             decisions=self.decision_controller,
             request=request,
             config=self._require_config(),
@@ -2871,7 +2878,6 @@ class GameLifecycle:
             runtime_bundle_provider=self._require_runtime_content_bundle,
             shooting_handler_provider=lambda: self._shooting_phase_handler,
         )
-        return None
 
     def _apply_sequencing_decision(
         self,

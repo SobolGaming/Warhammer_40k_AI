@@ -3375,6 +3375,8 @@ Required Phase 16C adapter-contract tests:
 
 Phase 17G adds opt-in setup decisions for faction runtime content and source-backed catalog RuleIR. Battle-formation choices are emitted during Declare Battle Formations when a mustered army's runtime contribution registers a battle-formation hook. Source rules whose timing is the start of the battle use the separate final setup boundary after reserve declarations, deployment, redeployments, and pre-battle actions have resolved, immediately before the setup-completion gate may emit `battle_started`. Current battle-formation hooks include the Death Guard Nurgle's Gift plague selection from the 11th Edition faction pack’s `RULES UPDATES` section and the Imperial Knights Code Chivalric oath selection. Aeldari Corsair Coterie Archraider model selection and Wraithlord Fated Hero use the start-battle boundary.
 
+When Archraider and Piratical Raiders are both pending, the start-battle hook registry uses Core 01.03.02 to determine which player acts next. The owning player sees a `resolve_sequencing_order` request when that player's mandatory rules tie. Their chosen rule opens its ordinary model or quarry request. Both rules resolve before `battle_started`.
+
 Phase 17G exposes the finite decision type `select_faction_rule_setup_option`. The pending request payload contains game ID, the authoritative current setup step, faction ID when applicable, source rule ID, hook ID, state kind when applicable, and hook-specific target fields such as enhancement ID or target unit ID. Adapters answer by selecting one emitted option ID. Current Death Guard options are:
 
 - `death_guard:nurgles_gift:skullsquirm_blight`;

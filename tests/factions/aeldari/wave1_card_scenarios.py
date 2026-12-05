@@ -57,6 +57,7 @@ from warhammer40k_core.engine.ranged_rule_effects import (
     unit_is_hidden_by_effects,
 )
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
+from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.engine.weapon_declaration import RangedAttackPool, RangedAttackPoolPayload
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -679,6 +680,92 @@ def assert_archraider_native_decisions(choice: str) -> None:
     event = "used" if choice == "accept" else "declined"
     assert events(session, f"aeldari_corsair_coterie_lord_of_deceit_{event}")
     _assert_archraider_replay(session, before_cost, "archraider:cost")
+
+
+def assert_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
+    detachment = "corsair-coterie"
+    definitions = component_detachment_definitions(detachment)
+    kharseth = selection(definitions, "000004194", "kharseth")
+    voidscarred = UnitMusterSelection(
+        unit_selection_id="voidscarred",
+        datasheet_id="000002532",
+        model_profile_selections=(
+            ModelProfileSelection("000002532:corsair-voidscarred", 4),
+            ModelProfileSelection("000002532:voidscarred-felarch", 1),
+        ),
+    )
+    battle = scene(
+        definitions,
+        (kharseth, voidscarred),
+        (selection(definitions, "000000592", "rangers"),),
+        detachment_id_by_faction={"aeldari": detachment},
+        own_enhancement_assignments=(card_assignment(definitions, "archraider", kharseth),),
+        setup=True,
+        seed="wave1-start-battle",
+    )
+    session = battle.session
+
+    def pose(index: int, player: str, model: str) -> Pose:
+        if model.startswith("own:kharseth:"):
+            return Pose.at(12, 19)
+        origin = 12 if player == "owner" else 44
+        return Pose.at(origin + index % 3 * 1.5, 14 + index // 3 * 1.5)
+
+    status = submit_all_deployments_if_pending(
+        session.lifecycle,
+        session.advance_until_decision_or_terminal(),
+        result_id_prefix="start-battle:deploy",
+        pose_factory=pose,
+    )
+    prebattle = request(status, "select_prebattle_action")
+    replay_start = session.lifecycle.to_payload()
+    status = session.submit_option(
+        request_id=prebattle.request_id,
+        option_id="complete_prebattle_actions",
+        result_id="start-battle:complete-prebattle",
+    )
+    order = request(status, "resolve_sequencing_order")
+    assert order.actor_id == "owner"
+    assert {option.label for option in order.options} == {
+        "Archraider",
+        "Piratical Raiders (own:voidscarred)",
+    }
+    session = _restore_archraider_choice(session, order)
+    (first_option,) = (
+        option
+        for option in order.options
+        if option.option_id.startswith("next:tracked-target:") == (first == "piratical-raiders")
+    )
+    status = session.submit_option(
+        request_id=order.request_id,
+        option_id=first_option.option_id,
+        result_id="start-battle:choose-order",
+    )
+
+    archraider = "select_faction_rule_setup_option"
+    quarry = "select_tracked_target"
+    resolution_order = (archraider, quarry) if first == "archraider" else (quarry, archraider)
+    for decision_type in resolution_order:
+        choice = request(status, decision_type)
+        assert choice.actor_id == "owner"
+        assert not events(session, "battle_started")
+        session = _restore_archraider_choice(session, choice)
+        (option,) = choice.options
+        status = session.submit_option(
+            request_id=choice.request_id,
+            option_id=option.option_id,
+            result_id=f"start-battle:{decision_type}",
+        )
+    assert len(events(session, "battle_started")) == 1
+    (model_selection,) = events(session, "aeldari_corsair_coterie_archraider_model_selected")
+    model_id = battle.units["own:kharseth"].own_model_ids()[0]
+    assert model_selection["selected_model_instance_id"] == model_id
+    (tracked_selection,) = events(session, "tracked_target_selected")
+    tracked = tracked_selection["tracked_target_record"]
+    assert isinstance(tracked, dict)
+    assert tracked["source_unit_instance_id"] == "own:voidscarred"
+    assert tracked["target_unit_instance_id"] == "foe:rangers"
+    _assert_archraider_replay(session, replay_start, f"start-battle:{first}")
 
 
 def _restore_archraider_choice(

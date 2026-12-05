@@ -31,6 +31,7 @@ from tests.factions.aeldari.wave1_card_scenarios import (
     assert_outcast_ambush_shot,
     assert_outcast_upgrade_shot,
     assert_pirates_due_fight,
+    assert_simultaneous_archraider_and_piratical_raiders,
     assert_veterans_native_muster,
     assert_voidstone_save,
 )
@@ -849,6 +850,11 @@ def test_veterans_and_archraider_bearer_eligibility(choice: str) -> None:
 @pytest.mark.parametrize("choice", ["accept", "decline", "distant"])
 def test_archraider_native_start_battle_and_cost(choice: str) -> None:
     assert_archraider_native_decisions(choice)
+
+
+@pytest.mark.parametrize("first", ["archraider", "piratical-raiders"])
+def test_simultaneous_archraider_and_piratical_raiders(first: str) -> None:
+    assert_simultaneous_archraider_and_piratical_raiders(first)
 
 
 def test_infamy_uses_native_objective_control_modifier() -> None:

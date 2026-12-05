@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
@@ -52,6 +53,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     SaveOptionModifierContext,
 )
 from warhammer40k_core.engine.saves import SaveOption
+from warhammer40k_core.engine.sequencing import SequencingRequirement
 from warhammer40k_core.engine.start_battle_hooks import (
     StartBattleHookBinding,
     StartBattleRequestContext,
@@ -64,6 +66,8 @@ from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
     source_result_payload_for_cost_choice,
 )
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierContext
+from warhammer40k_core.engine.timing_request_candidates import timing_candidate_for_request
+from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import (
     TurnEndRequestContext,
@@ -142,7 +146,7 @@ def runtime_contribution() -> RuntimeContentContribution:
             StartBattleHookBinding(
                 hook_id=ARCHRAIDER_SETUP_HOOK_ID,
                 source_id=ARCHRAIDER_SOURCE_RULE_ID,
-                request_handler=archraider_model_selection_request,
+                candidate_handler=archraider_model_selection_candidates,
                 result_handler=apply_archraider_model_selection_result,
             ),
         ),
@@ -269,11 +273,39 @@ def _persisting_enhancement_effect(
 def archraider_model_selection_request(
     context: StartBattleRequestContext,
 ) -> DecisionRequest | None:
+    return next(iter(_archraider_model_selection_requests(context)), None)
+
+
+def archraider_model_selection_candidates(
+    context: StartBattleRequestContext,
+) -> tuple[TimingRuleCandidate, ...]:
+    return tuple(
+        timing_candidate_for_request(
+            template=request,
+            participant_id=(
+                f"{ARCHRAIDER_SETUP_HOOK_ID}:"
+                f"{_payload_string(_payload_object(request.payload), 'target_unit_instance_id')}"
+            ),
+            source_rule_id=ARCHRAIDER_SOURCE_RULE_ID,
+            requirement=SequencingRequirement.MANDATORY,
+            next_request_id=context.issue_request_id,
+            label="Archraider",
+        )
+        for request in _archraider_model_selection_requests(
+            replace(context, authoritative_request_id="timing-request-template")
+        )
+    )
+
+
+def _archraider_model_selection_requests(
+    context: StartBattleRequestContext,
+) -> tuple[DecisionRequest, ...]:
     if type(context) is not StartBattleRequestContext:
         raise GameLifecycleError("Archraider requires a start-battle request context.")
     setup_step = context.state.current_setup_step
     if setup_step is None:
         raise GameLifecycleError("Archraider requires the final setup step.")
+    requests: list[DecisionRequest] = []
     for army in _corsair_coterie_armies(context.state):
         for assignment, unit in _assigned_units(army, enhancement_id=ARCHRAIDER_ENHANCEMENT_ID):
             if (
@@ -291,24 +323,26 @@ def archraider_model_selection_request(
                 unit=unit,
                 models=_archraider_character_models(context.state, unit.unit_instance_id),
             )
-            return DecisionRequest(
-                request_id=context.issue_request_id(),
-                decision_type=SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
-                actor_id=army.player_id,
-                payload={
-                    "game_id": context.state.game_id,
-                    "setup_step": setup_step.value,
-                    "faction_id": AELDARI_FACTION_ID,
-                    "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
-                    "source_rule_id": ARCHRAIDER_SOURCE_RULE_ID,
-                    "hook_id": ARCHRAIDER_SETUP_HOOK_ID,
-                    "state_kind": ARCHRAIDER_STATE_KIND,
-                    "target_unit_instance_id": unit.unit_instance_id,
-                    "enhancement_id": ARCHRAIDER_ENHANCEMENT_ID,
-                },
-                options=options,
+            requests.append(
+                DecisionRequest(
+                    request_id=context.issue_request_id(),
+                    decision_type=SELECT_FACTION_RULE_SETUP_OPTION_DECISION_TYPE,
+                    actor_id=army.player_id,
+                    payload={
+                        "game_id": context.state.game_id,
+                        "setup_step": setup_step.value,
+                        "faction_id": AELDARI_FACTION_ID,
+                        "detachment_id": CORSAIR_COTERIE_DETACHMENT_ID,
+                        "source_rule_id": ARCHRAIDER_SOURCE_RULE_ID,
+                        "hook_id": ARCHRAIDER_SETUP_HOOK_ID,
+                        "state_kind": ARCHRAIDER_STATE_KIND,
+                        "target_unit_instance_id": unit.unit_instance_id,
+                        "enhancement_id": ARCHRAIDER_ENHANCEMENT_ID,
+                    },
+                    options=options,
+                )
             )
-    return None
+    return tuple(requests)
 
 
 def apply_archraider_model_selection_result(context: StartBattleResultContext) -> bool:

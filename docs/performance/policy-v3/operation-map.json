@@ -43230,11 +43230,13 @@
         "@module",
         "_archraider_character_models",
         "_archraider_model_options",
+        "_archraider_model_selection_requests",
         "_owner_for_unit",
         "_unit_geometry_models",
         "_unit_has_persisting_effect",
         "_unit_is_afflicted_by_infamy",
         "apply_archraider_model_selection_result",
+        "archraider_model_selection_candidates",
         "archraider_model_selection_request",
         "runtime_contribution",
         "webway_pathstone_deep_strike_effect"
@@ -43412,6 +43414,7 @@
         "assert_outcast_ambush_shot",
         "assert_outcast_upgrade_shot",
         "assert_pirates_due_fight",
+        "assert_simultaneous_archraider_and_piratical_raiders",
         "assert_veterans_native_muster",
         "assert_voidstone_save",
         "card_assignment",
@@ -43441,6 +43444,7 @@
         "test_pinned_detachment_inventory_loads",
         "test_pirates_due_changes_native_fight_rerolls",
         "test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move",
+        "test_simultaneous_archraider_and_piratical_raiders",
         "test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model",
         "test_veterans_and_archraider_bearer_eligibility",
         "test_void_thieves_secures_an_objective_once_per_attached_rules_unit",
@@ -43563,6 +43567,40 @@
         "tests/factions/aeldari/unit/test_wave1_detachments.py"
       ],
       "sensitive": false
+    },
+    "aeldari-wave1-start-battle-tracked-target-candidates": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "CatalogTrackedTargetRuntime.battle_round_start_candidates",
+        "CatalogTrackedTargetRuntime.start_battle_bindings",
+        "CatalogTrackedTargetRuntime.start_battle_candidates",
+        "_tracked_target_candidates"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-start-battle-choice-authority": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "StartBattleHookBinding",
+        "StartBattleHookBinding.__post_init__",
+        "StartBattleHookRegistry._candidates_for",
+        "StartBattleHookRegistry._legacy_request_for",
+        "StartBattleHookRegistry._sequenced_request_for",
+        "StartBattleHookRegistry.next_request_for",
+        "_start_battle_timing_context"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/start_battle_hooks.py"
+      ],
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
