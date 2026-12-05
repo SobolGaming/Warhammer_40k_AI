@@ -51,6 +51,7 @@ from warhammer40k_core.engine.unit_factory import (
     UnitFactoryError,
     UnitInstance,
 )
+from warhammer40k_core.engine.unit_keyword_queries import unit_has_keyword
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     core_roster_models_2026_09 as roster_source,
 )
@@ -488,6 +489,9 @@ def append_enhancement_violations(
         if enhancement is not None and isinstance(model, ModelInstance):
             _append_enhancement_target_requirement_violations(
                 enhancement=enhancement,
+                unit=model_resolver.unit(
+                    datasheet=datasheet, unit_selection_id=assignment.target_unit_selection_id
+                ),
                 model=model,
                 assignment=assignment,
                 violations=violations,
@@ -592,6 +596,7 @@ def _append_corsair_coterie_enhancement_target_violations(
 def _append_enhancement_target_requirement_violations(
     *,
     enhancement: EnhancementDefinition,
+    unit: UnitInstance,
     model: ModelInstance,
     assignment: EnhancementAssignment,
     violations: list[RosterLegalityViolation],
@@ -615,6 +620,22 @@ def _append_enhancement_target_requirement_violations(
                 violation_code="enhancement_target_faction_keyword_required",
                 message=(
                     "EnhancementAssignment target unit is missing a required faction keyword."
+                ),
+                unit_selection_id=assignment.target_unit_selection_id,
+                source_id=enhancement.source_id,
+            )
+        )
+
+    if enhancement.target_unit_keywords_any and not any(
+        unit_has_keyword(unit, keyword) for keyword in enhancement.target_unit_keywords_any
+    ):
+        violations.append(
+            RosterLegalityViolation(
+                violation_code="enhancement_target_unit_keyword_required",
+                message=(
+                    "EnhancementAssignment target unit must have one of the required keywords: "
+                    + ", ".join(enhancement.target_unit_keywords_any)
+                    + "."
                 ),
                 unit_selection_id=assignment.target_unit_selection_id,
                 source_id=enhancement.source_id,

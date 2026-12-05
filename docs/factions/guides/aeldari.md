@@ -64,11 +64,11 @@ muster legally at 1,955 points under October MFM v1.6. Kharseth drops by 5, Soli
 10, Fire Dragons by 10, Night Spinner by 5, and the six-model Shroud Runners by 10.
 The enhancement prices are unchanged.
 
+Native muster restricts Camouflaged Snipers to Rangers and Assassins’ Eye to Rangers or
+Shroud Runners. Cloak and Shadow uses the objective owner recorded at the latest
+completed phase or turn, and measures range against the current target formation.
 Qualification remains open for Webway Pathstone’s Deep Strike grant on an attached
-formation, Cloak and Shadow’s objective ownership check, and the Outcast Upgrades’
-bearer constraints at muster. The assigned Anvanth bearers satisfy the published
-keywords. The native validator currently accepts Assassins’ Eye on a Wraithblades
-unit, so the legal roster check alone cannot qualify the Upgrade's bearer gate.
+formation and the full-roster game checks.
 
 ## Datasheets and points
 

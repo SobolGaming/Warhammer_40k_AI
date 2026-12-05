@@ -31,6 +31,7 @@ from warhammer40k_core.engine.unit_move_completed_hooks import (
     UnitMoveCompletedMortalWoundEffect,
     UnitMoveCompletedMortalWoundHookBinding,
 )
+from warhammer40k_core.engine.unit_objective_control import latest_completed_objective_control
 
 CONTRIBUTION_ID = "warhammer_40000_11th:aeldari:detachment:corsair_coterie:rule:scaffold"
 SOURCE_RULE_ID = "phase17g:aeldari:corsair-coterie:relentless-raiders"
@@ -72,14 +73,7 @@ def relentless_raiders_mortal_wound_effects(
     if context.movement_action not in {"normal_move", "advance", "fall_back", "charge_move"}:
         return ()
     state = context.state
-    record = next(
-        (
-            row
-            for row in reversed(state.objective_control_records)
-            if row.timing in {ObjectiveControlTiming.PHASE_END, ObjectiveControlTiming.TURN_END}
-        ),
-        None,
-    )
+    record = latest_completed_objective_control(state)
     if record is None:
         return ()
     corsair_players = {

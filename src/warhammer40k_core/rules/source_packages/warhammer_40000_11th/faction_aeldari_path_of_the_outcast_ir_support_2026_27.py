@@ -63,6 +63,12 @@ CASTING_BACK_DETECTION_EFFECT_KIND = "aeldari_path_of_the_outcast_casting_back_t
 NOMADS_RESTRICTION_EFFECT_KIND = "aeldari_path_of_the_outcast_nomads_restriction"
 
 
+UPGRADE_TARGET_UNIT_KEYWORDS_BY_ID = {
+    CAMOUFLAGED_SNIPERS_ENHANCEMENT_ID: (RANGERS_KEYWORD,),
+    ASSASSINS_EYE_ENHANCEMENT_ID: (RANGERS_KEYWORD, SHROUD_RUNNERS_KEYWORD),
+}
+
+
 class AeldariPathOfTheOutcastIrSupportError(ValueError):
     """Raised when static Path of the Outcast RuleIR metadata is inconsistent."""
 
@@ -90,17 +96,18 @@ def _camouflaged_snipers_payload() -> RuleIRPayload:
         "the Camouflaged Snipers upgrade."
     )
     effect_text = "keeps Hidden status after resolving ranged attacks"
+    required_keywords = UPGRADE_TARGET_UNIT_KEYWORDS_BY_ID[CAMOUFLAGED_SNIPERS_ENHANCEMENT_ID]
     return _enhancement_ability_payload(
         source_row_id=CAMOUFLAGED_SNIPERS_SOURCE_ROW_ID,
         normalized_text=normalized_text,
         keyword_text="Rangers",
-        required_keyword_parameters=(_parameter("required_keyword_sequence", (RANGERS_KEYWORD,)),),
+        required_keyword_parameters=(_parameter("required_keyword_sequence", required_keywords),),
         source_text=effect_text,
         effect_text=effect_text,
         ability=CAMOUFLAGED_SNIPERS_KEEP_HIDDEN_ABILITY,
         extra_parameters=(
             _parameter("hook_family", "enhancement_effect"),
-            _parameter("required_keyword_sequence", (RANGERS_KEYWORD,)),
+            _parameter("required_keyword_sequence", required_keywords),
         ),
     )
 
@@ -115,7 +122,7 @@ def _assassins_eye_payload() -> RuleIRPayload:
         "improves the Armour Penetration characteristic by 1 for ranged attacks that "
         "target Character units"
     )
-    required_keyword_any = (RANGERS_KEYWORD, SHROUD_RUNNERS_KEYWORD)
+    required_keyword_any = UPGRADE_TARGET_UNIT_KEYWORDS_BY_ID[ASSASSINS_EYE_ENHANCEMENT_ID]
     return _enhancement_ability_payload(
         source_row_id=ASSASSINS_EYE_SOURCE_ROW_ID,
         normalized_text=normalized_text,

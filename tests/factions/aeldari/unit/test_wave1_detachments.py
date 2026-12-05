@@ -18,6 +18,7 @@ from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.battlefield_state import BattlefieldRuntimeState, PlacedArmy
+from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
@@ -57,6 +58,12 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.shooting_unit_selected_hooks import ShootingUnitSelectedContext
 from warhammer40k_core.engine.stealth import rules_unit_stealth_sources
 from warhammer40k_core.engine.sticky_objective_control import PhaseEndObjectiveControlContext
+from warhammer40k_core.engine.stratagems import (
+    SELECTED_TARGET_UNIT_CONTEXT_KEY,
+    StratagemEligibilityContext,
+    stratagem_use_options,
+)
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import (
     SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE,
 )
@@ -284,6 +291,78 @@ def test_void_thieves_secures_an_objective_once_per_attached_rules_unit() -> Non
     assert isinstance(secured.replay_payload, dict)
     assert secured.replay_payload["rules_unit_instance_id"] == enemy.unit_instance_id
     assert secured.objective_id == "reconnaissance-vs-reconnaissance-layout-3-central-01"
+
+
+@pytest.mark.parametrize(
+    ("owner_recorded", "in_range", "was_selected", "eligible"),
+    [
+        (False, True, True, False),
+        (True, False, True, False),
+        (True, True, False, False),
+        (True, True, True, True),
+    ],
+)
+def test_cloak_and_shadow_uses_recorded_owner_and_live_range(
+    owner_recorded: bool, in_range: bool, was_selected: bool, eligible: bool
+) -> None:
+    state = _checkpoint(phase=BattlePhase.COMMAND)
+    defender = state.army_definitions[1]
+    unit = rules_unit_view_by_id(state=state, unit_instance_id="anvanth-b:kharseth")
+    if owner_recorded:
+        record = state.record_objective_control_boundary(
+            completed_phase=BattlePhase.COMMAND,
+            timing=ObjectiveControlTiming.PHASE_END,
+            runtime_modifier_registry=RuntimeModifierRegistry.empty(),
+        )
+        assert (
+            record.result_by_objective_id(
+                "reconnaissance-vs-reconnaissance-layout-3-central-01"
+            ).controlled_by_player_id
+            == defender.player_id
+        )
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.SHOOTING)
+    if not in_range:
+        assert state.battlefield_state is not None
+        field = state.battlefield_state
+        for index, component_id in enumerate(unit.component_unit_instance_ids):
+            component = defender.unit_by_id(component_id)
+            moved = unit_placement(
+                defender.army_id,
+                defender.player_id,
+                component,
+                tuple(
+                    Pose.at(35 + model_index * 1.5, 47 + index * 2)
+                    for model_index in range(len(component.own_models))
+                ),
+            )
+            field = field.with_unit_placement(moved)
+        state.replace_battlefield_state(field)
+    state.gain_command_points(
+        player_id=defender.player_id,
+        amount=1,
+        source_id="cloak-and-shadow:test:cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    options = stratagem_use_options(
+        state=state,
+        catalog_records=tuple(
+            row
+            for row in corsair_manifest.runtime_contribution().stratagem_records
+            if row.definition.stratagem_id.endswith(":cloak-and-shadow")
+        ),
+        context=StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=defender.player_id,
+            trigger_kind=TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET,
+            timing_window_id="cloak-and-shadow:test:shooting",
+            trigger_payload={
+                SELECTED_TARGET_UNIT_CONTEXT_KEY: [
+                    unit.unit_instance_id if was_selected else "anvanth-a:shroud-runners-1"
+                ]
+            },
+        ),
+    )
+    assert bool(options) is eligible
 
 
 def test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit() -> None:

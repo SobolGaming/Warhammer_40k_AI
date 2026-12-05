@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from tests.factions.aeldari.anvanth_v995 import (
@@ -9,7 +11,11 @@ from tests.factions.aeldari.anvanth_v995 import (
     october_muster_request,
     pinned_anvanth,
 )
-from warhammer40k_core.engine.army_mustering import ArmyDefinition, muster_army
+from warhammer40k_core.engine.army_mustering import (
+    ArmyDefinition,
+    muster_army,
+    validate_roster_legality,
+)
 from warhammer40k_core.engine.player_army_list import load_player_army_list
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     court_of_slaughter_anvanth_2026_08,
@@ -71,3 +77,68 @@ def test_anvanth_strictly_musters_with_october_points(player_id: str) -> None:
         "webway-pathstone": 25,
     }
     assert ArmyDefinition.from_payload(army.to_payload()) == army
+
+
+@pytest.mark.parametrize(
+    ("upgrade", "unit_id", "legal"),
+    [
+        ("assassins-eye", "rangers-1", True),
+        ("assassins-eye", "shroud-runners-2", True),
+        ("assassins-eye", "wraithblades", False),
+        ("camouflaged-snipers", "rangers-2", True),
+        ("camouflaged-snipers", "shroud-runners-1", False),
+    ],
+)
+def test_outcast_upgrade_native_bearer_eligibility(upgrade: str, unit_id: str, legal: bool) -> None:
+    package = court_of_slaughter_anvanth_2026_08.catalog_package()
+    catalog, repriced = pinned_anvanth(package.army_catalog)
+    request = october_muster_request(catalog, repriced, army_id="anvanth", player_id="player-a")
+    current_id = "aeldari:path-of-the-outcast:assassins-eye-upgrade"
+    upgrade_id = f"aeldari:path-of-the-outcast:{upgrade}-upgrade"
+    (enhancement,) = (row for row in catalog.enhancements if row.enhancement_id == upgrade_id)
+    assert enhancement.points is not None
+    (selection,) = (row for row in request.unit_selections if row.unit_selection_id == unit_id)
+    request = replace(
+        request,
+        detachment_selection=replace(
+            request.detachment_selection,
+            enhancement_ids=tuple(
+                upgrade_id if value == current_id else value
+                for value in request.detachment_selection.enhancement_ids
+            ),
+        ),
+        enhancement_assignments=tuple(
+            replace(
+                row,
+                enhancement_id=upgrade_id,
+                target_unit_selection_id=unit_id,
+                model_profile_id=selection.model_profile_selections[-1].model_profile_id,
+                model_index=1,
+                source_id=enhancement.source_id,
+            )
+            if row.enhancement_id == current_id
+            else row
+            for row in request.enhancement_assignments
+        ),
+        enhancement_point_values=tuple(
+            replace(
+                row,
+                enhancement_id=upgrade_id,
+                target_unit_selection_id=unit_id,
+                points=enhancement.points,
+                source_id=enhancement.source_id,
+            )
+            if row.enhancement_id == current_id
+            else row
+            for row in request.enhancement_point_values
+        ),
+    )
+    report = validate_roster_legality(
+        catalog=catalog, request=request, model_geometries=package.model_geometries
+    )
+    assert report.is_legal is legal
+    if not legal:
+        (violation,) = report.violations
+        assert violation.violation_code == "enhancement_target_unit_keyword_required"
+        assert violation.unit_selection_id == unit_id
+        assert violation.source_id == enhancement.source_id
