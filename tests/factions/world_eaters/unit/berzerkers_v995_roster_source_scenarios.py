@@ -252,10 +252,10 @@ def exercise_punish_the_craven_native_fall_back(
     state = kickoff.lifecycle.state
     assert state is not None
     seed: int | None = {"chaos-rhino": 5, "angron": 3}.get(enemy_name)
-    if enemy_name == "goremongers" and shocked:
-        seed = 18
+    if shocked:
+        seed = {"chaos-rhino": 3802, "angron": 2845, "goremongers": 18}.get(enemy_name)
     if attached_enemy:
-        seed = 9 if shocked and expected_mortals is None else 454
+        seed = 93583 if shocked and expected_mortals is None else 454
     if seed is not None:
         state.private_rng_seed = fixture_private_rng_seed(f"craven-heavy:{seed}")
         config = replace(config, private_rng_seed=state.private_rng_seed)
