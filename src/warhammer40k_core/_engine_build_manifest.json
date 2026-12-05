@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:741c05a8ba09c8d0d6319983fe0870d5226a787db28e58c1d6067b484b89a2f7",
-  "fingerprint": "741c05a8ba09c8d0d6319983fe0870d5226a787db28e58c1d6067b484b89a2f7",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bb9fb9dc67aa3b91e68591e7844d9d448c23f25106ab08e56618b75cccbd1887",
+  "fingerprint": "bb9fb9dc67aa3b91e68591e7844d9d448c23f25106ab08e56618b75cccbd1887",
   "resource_count": 3354,
   "resources": [
     {
@@ -2300,9 +2300,9 @@
       "sha256": "62a714fe86570ada0e06e2a93d2484474a32801c4218f93b38d2b63d9406f0b5"
     },
     {
-      "byte_length": 14343,
+      "byte_length": 14330,
       "path": "warhammer40k_core/engine/command_phase_start_history.py",
-      "sha256": "a873596c381c64bfec5c63eb682d81eed3fa073756fda4c36bb27d69d9655a46"
+      "sha256": "4680392454bbf4842aba727f8c9d62d09666100b20b1a117cd25206c69c9b24a"
     },
     {
       "byte_length": 34083,
@@ -2750,9 +2750,9 @@
       "sha256": "b85419723cb71db3385c9f03e5e041caaebe3029be3c1e72564465378ca0bf46"
     },
     {
-      "byte_length": 85614,
+      "byte_length": 85903,
       "path": "warhammer40k_core/engine/faction_content/bundle.py",
-      "sha256": "8597a633cf08bdd10beb86396d5160b3b107b8fcb6f7309871d748932174175e"
+      "sha256": "9cd898ac0bb06a30392ffedf1bbf64f47f506e00acd55c5de97a50cfa0e5eb8c"
     },
     {
       "byte_length": 2024,
@@ -13375,9 +13375,9 @@
       "sha256": "89b4ae445ca3ef9c4e609f4e63b7886c2f61ec6dd9525290850609b3fb16cf49"
     },
     {
-      "byte_length": 3718,
+      "byte_length": 6321,
       "path": "warhammer40k_core/engine/stratagem_boundary_registries.py",
-      "sha256": "4561e88191328716f15cbad9fc0fa6b4d5c912b587993359c9012f4c20622396"
+      "sha256": "e0557b0788a24fe221827f30af72abe8aad8042a94062cc9ff80e69c4d22e887"
     },
     {
       "byte_length": 5215,
@@ -13400,9 +13400,9 @@
       "sha256": "5313ca7012e37857b1ac8019f662f0b9180707b862973cca1946829d7951220b"
     },
     {
-      "byte_length": 11748,
+      "byte_length": 13112,
       "path": "warhammer40k_core/engine/stratagem_timing_candidates.py",
-      "sha256": "7a3b5ae7b8431c50b8b12ae69913caa75e4680aefeee82f996982f2f4805478e"
+      "sha256": "cb07ef53b6ca00f66e984dd7fecf908d45c2193a9076adbdb1b21606316d228e"
     },
     {
       "byte_length": 30406,
@@ -13490,9 +13490,9 @@
       "sha256": "ce8d9b0e86f1af3bbb53d2e0ceea8d162364b8c6b32c83d6f14650372b104ec5"
     },
     {
-      "byte_length": 46832,
+      "byte_length": 47011,
       "path": "warhammer40k_core/engine/stratagems_requests.py",
-      "sha256": "1668494246f32053da518ae4ace8ef91ecfcde91fe1c9cc45d1596f94e76786f"
+      "sha256": "8342d905b80075a0f40489dd57aee8d4bb86e8f912a5a9b753f2e356576820a2"
     },
     {
       "byte_length": 36413,
@@ -15765,9 +15765,9 @@
       "sha256": "d4b8238a75079f3c6d49a1625d5e71183c362293a0258c758e91266f5ea28db1"
     },
     {
-      "byte_length": 13574,
+      "byte_length": 13822,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_cavalcade_of_chaos_ir_static_payloads_2026_27.py",
-      "sha256": "003d413a72caad5fa3b35494e25ed483d3c705eb91940a2821e29af7f6ac1619"
+      "sha256": "4f6778968471e01310c4160c037e6963a3f273c007c15d655b440766fe251ff5"
     },
     {
       "byte_length": 39217,

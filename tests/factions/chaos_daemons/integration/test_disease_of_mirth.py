@@ -63,12 +63,15 @@ from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.sequencing import SEQUENCING_DECISION_TYPE
 from warhammer40k_core.engine.stratagems_generic_metadata import objective_marker_effect_selection
 from warhammer40k_core.engine.stratagems_model import (
+    STRATAGEM_DECISION_TYPE,
     StratagemEligibilityContext,
     StratagemTargetBinding,
 )
 from warhammer40k_core.engine.stratagems_requests import (
     create_stratagem_use_decision_request,
+    stratagem_decline_option,
     stratagem_decline_payload,
+    stratagem_window_context_from_request,
 )
 from warhammer40k_core.engine.stratagems_selection import _stratagem_decision_option
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
@@ -83,6 +86,8 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_daemonic_incursion_ir_support_2026_27 import (  # noqa: E501
     CORRUPT_REALSPACE_STRATAGEM_ID,
+    DRAUGHT_OF_TERROR_STRATAGEM_ID,
+    WARP_SURGE_STRATAGEM_ID,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.july_faction_packs_2026_07 import (  # noqa: E501
     daemonettes_horrifying_beauty as beauty,
@@ -1130,7 +1135,38 @@ def test_corrupt_realspace_only_revival_restores_before_placing(
         choose(session, target, result_id="corrupt:movement-unit").decision_type
         == "select_movement_action"
     )
-    healing = choose(session, "remain_stationary", result_id="corrupt:hold-position")
+    shooting_offer = choose(session, "remain_stationary", result_id="corrupt:hold-position")
+    assert state.current_battle_phase is BattlePhase.SHOOTING
+    assert shooting_offer.decision_type == STRATAGEM_DECISION_TYPE
+    assert shooting_offer.actor_id == "owner"
+    context = stratagem_window_context_from_request(shooting_offer)
+    assert context.trigger_kind is TimingTriggerKind.DURING_PHASE
+    assert context.phase is BattlePhase.SHOOTING
+    decline = stratagem_decline_option()
+    assert decline in shooting_offer.options
+    (draught,) = (option for option in shooting_offer.options if option != decline)
+    assert isinstance(draught.payload, dict)
+    record_payload = draught.payload["catalog_record"]
+    assert isinstance(record_payload, dict)
+    definition = record_payload["definition"]
+    assert isinstance(definition, dict)
+    assert definition["stratagem_id"] == DRAUGHT_OF_TERROR_STRATAGEM_ID
+    assert definition["command_point_cost"] == 1
+    assert draught.payload["target_binding"] == binding.to_payload()
+
+    charge_offer = choose(session, decline.option_id, result_id="corrupt:decline-draught")
+    assert state.current_battle_phase is BattlePhase.CHARGE
+    assert charge_offer.decision_type == STRATAGEM_DECISION_TYPE
+    assert charge_offer.actor_id == "owner"
+    context = stratagem_window_context_from_request(charge_offer)
+    assert context.trigger_kind is TimingTriggerKind.DURING_PHASE
+    assert context.phase is BattlePhase.CHARGE
+    assert {option.option_id for option in charge_offer.options} == {
+        decline.option_id,
+        f"use-stratagem:{WARP_SURGE_STRATAGEM_ID}:target:{target}",
+    }
+
+    healing = choose(session, decline.option_id, result_id="corrupt:decline-warp-surge")
     assert state.current_battle_phase is BattlePhase.FIGHT
 
     (occurrence,) = events(session, TARGETS_EVENT)
