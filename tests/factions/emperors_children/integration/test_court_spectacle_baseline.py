@@ -13,6 +13,7 @@ from tests.factions.emperors_children.court_spectacle_v995 import (
 )
 from tests.generic_modifier_helpers import generic_effect
 from tests.order93_modifier_helpers import reach_modifier_request
+from tests.psychic_modifier_helpers import submit_fixture_request
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_court import (
     _court_battle_lifecycle,
     _court_blade_profile,
@@ -143,8 +144,8 @@ from warhammer40k_core.engine.source_backed_rerolls import (
     source_backed_reroll_permission_context_for_unit,
 )
 from warhammer40k_core.engine.stratagems import (
-    NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
+    NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
     SELECTED_TO_FIGHT_TARGET_POLICY_ID,
     StratagemCatalogIndex,
@@ -222,7 +223,7 @@ def test_detachment_stratagem_costs_match_september_faction_pack(
         ),
         (
             "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655004:charge",
-            NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+            NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
         ),
         (
             "phase17s:stratagem:emperors-children:court-of-the-phoenician:000010655005",
@@ -706,7 +707,11 @@ def test_shooting_wound_loss_evidence_survives_restore(save: int, devastating: b
 
 
 def _court_spectacle_phase_session(
-    definitions: Section02Definitions, state: GameState, *, initial_cp: int = 1
+    definitions: Section02Definitions,
+    state: GameState,
+    *,
+    initial_cp: int = 1,
+    court_player_id: str | None = None,
 ) -> LocalGameSession:
     assert state.active_player_id is not None
     mission = MissionSetup.from_mission_pack(
@@ -741,7 +746,7 @@ def _court_spectacle_phase_session(
                 faction_id="emperors-children",
                 detachment_ids=(
                     ("court-of-the-phoenician", "spectacle-of-slaughter")
-                    if army.player_id == state.active_player_id
+                    if army.player_id in (state.active_player_id, court_player_id)
                     else ("spectacle-of-slaughter",)
                 ),
             ),
@@ -1922,4 +1927,209 @@ def test_tears_of_the_phoenix_native_fight_modifier_choice_replays(ignore: bool)
         }
     assert session.to_persistence_payload() == restored.to_persistence_payload()
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="tears-fight")).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+
+
+def _court_timing_shooting_session(
+    *, defend: bool
+) -> tuple[LocalGameSession, GameState, str, str, str]:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    first = definitions.unit("000004088", identity="first-shooter")
+    enemy = definitions.unit("000004086", identity="target", army_id="enemy")
+    later = definitions.unit("000004078", identity="unselected-shooter")
+    state = combat_state(definitions, first, target=enemy)
+    add_native(state, later, (Pose.at(13, 26),))
+    actor = "opponent" if defend else "owner"
+    session = _court_spectacle_phase_session(
+        definitions, state, court_player_id=actor, initial_cp=0
+    )
+    session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    _grant_cp(state, player_id=actor, amount=1)
+    anchor(Scene(session, state, {}))
+    return (
+        session,
+        state,
+        first.unit_instance_id,
+        enemy.unit_instance_id,
+        (enemy.unit_instance_id if defend else later.unit_instance_id),
+    )
+
+
+@pytest.mark.parametrize(
+    ("phase", "active", "stratagem", "first", "target"),
+    [
+        (BattlePhase.MOVEMENT, "player-a", "SINUOUS BREACH", "fulgrim-1", "daemon-prince-1"),
+        (BattlePhase.CHARGE, "player-a", "SINUOUS BREACH", "fulgrim-1", "daemon-prince-1"),
+        (
+            BattlePhase.SHOOTING,
+            "player-a",
+            "CLOSE-QUARTERS EXCRUCIATION",
+            "lord-exultant-1",
+            "daemon-prince-1",
+        ),
+        (
+            BattlePhase.SHOOTING,
+            "player-b",
+            "CONTEMPTUOUS DISREGARD",
+            "enemy-character-1",
+            "daemon-prince-1",
+        ),
+        (BattlePhase.FIGHT, "player-a", "CONTEMPTUOUS DISREGARD", "fulgrim-1", "fulgrim-1"),
+    ],
+    ids=(
+        "sinuous-movement",
+        "sinuous-charge",
+        "close-quarters",
+        "contempt-shooting",
+        "contempt-fight",
+    ),
+)
+def test_court_phase_stratagems_return_after_an_ordinary_activation(
+    phase: BattlePhase, active: str, stratagem: str, first: str, target: str
+) -> None:
+    if phase is BattlePhase.SHOOTING:
+        defend = active == "player-b"
+        session, state, first_id, shot_target, target_id = _court_timing_shooting_session(
+            defend=defend
+        )
+        owner = "opponent" if defend else "owner"
+        active = "owner"
+    else:
+        owner = "player-a"
+        lifecycle = _court_battle_lifecycle()
+        state = lifecycle.state
+        assert state is not None
+        first_id = f"army-alpha:{first}" if active == "player-a" else f"army-beta:{first}"
+        target_id = f"army-alpha:{target}"
+        _court_place_models_for_rule_range(state, "army-alpha:fulgrim-1", 10.0)
+        _court_place_models_for_rule_range(state, "army-alpha:daemon-prince-1", 13.5)
+        _court_place_models_for_rule_range(state, "army-alpha:lord-exultant-1", 24.0)
+        _court_place_models_for_rule_range(
+            state, "army-beta:enemy-character-1", 7.0 if phase is BattlePhase.FIGHT else 18.0
+        )
+        _prepare_battle_phase(state, phase=phase, active_player_id=active)
+        if phase is BattlePhase.FIGHT:
+            state.record_persisting_effect(
+                PersistingEffect(
+                    effect_id="fixture:court-late-fights-first",
+                    source_rule_id="core-rules:charge-move",
+                    owner_player_id="player-a",
+                    target_unit_instance_ids=(first_id,),
+                    started_battle_round=state.battle_round,
+                    started_phase=BattlePhase.CHARGE,
+                    expiration=EffectExpiration.end_turn(
+                        battle_round=state.battle_round, player_id="player-a"
+                    ),
+                    effect_payload={"effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND},
+                )
+            )
+            checkpoint(
+                state,
+                FightPhaseStepKind.FIGHT,
+                engaged_ids=(first_id, "army-beta:enemy-character-1"),
+            )
+        _grant_cp(state, player_id="player-a", amount=1)
+        session = LocalGameSession(lifecycle)
+        shot_target = None
+
+    activation_selected = False
+    opening_offered = False
+    for _ in range(40):
+        request = begin(session)
+        assert state.current_battle_phase is phase, request
+        if request.decision_type == "use_stratagem":
+            matching = [option for option in request.options if option.label.startswith(stratagem)]
+            context = stratagem_window_context_from_request(request)
+            if (
+                matching
+                and activation_selected
+                and context.trigger_kind is TimingTriggerKind.DURING_PHASE
+            ):
+                break
+            if matching and not activation_selected:
+                opening_offered = True
+            choose(session, "decline_stratagem_window", result_id=f"{request.request_id}:pass")
+        elif request.decision_type == "select_movement_unit":
+            choose(session, first_id, result_id="court-first-movement")
+            activation_selected = True
+        elif request.decision_type == "select_movement_action":
+            choose(session, "remain_stationary", result_id="court-first-remain")
+        elif request.decision_type == "select_charging_unit":
+            option = next(
+                option
+                for option in request.options
+                if isinstance(option.payload, dict)
+                and option.payload.get("unit_instance_id") == first_id
+                and option.payload.get("take_to_the_skies") is False
+            )
+            choose(session, option.option_id, result_id="court-first-charge")
+            activation_selected = True
+        elif request.decision_type == "select_charge_targets":
+            choose(session, "decline_charge_targets", result_id="court-first-charge-targets")
+        elif request.decision_type == "select_shooting_unit":
+            declaration = shooting_request(session, first_id)
+            rows = weapon_rows(declaration)
+            assert shot_target is not None
+            declare_shooting(session, declaration, rows, (shot_target, *([None] * (len(rows) - 1))))
+            finish_attacks(session)
+            assert state.shooting_phase_state is not None
+            assert first_id in state.shooting_phase_state.shot_unit_ids
+            activation_selected = True
+        elif request.decision_type == "select_fight_activation":
+            select_fight(session, first_id)
+            activation_selected = True
+        elif request.decision_type == "submit_melee_declaration":
+            assert (
+                declare_melee(session, attack=False).status_kind is not LifecycleStatusKind.INVALID
+            )
+        elif request.decision_type == "start_mission_action":
+            choose(session, "continue_to_shooting", result_id=f"{request.request_id}:pass-mission")
+        elif request.decision_type == "select_fight_activation_ability":
+            option = next(item for item in request.options if "decline" in item.option_id)
+            choose(session, option.option_id, result_id=f"{request.request_id}:pass-ability")
+        else:
+            submit_fixture_request(session, request)
+    else:
+        raise AssertionError("Court Stratagem did not reopen after the first ordinary activation.")
+
+    assert opening_offered
+    assert request.actor_id == owner
+    assert context.active_player_id == active
+    (use,) = [option for option in matching if target_id in option.option_id]
+    if stratagem != "CONTEMPTUOUS DISREGARD":
+        assert all(first_id not in option.option_id for option in matching)
+        with pytest.raises(DecisionError):
+            session.submit_option(
+                request_id=request.request_id,
+                result_id="court-illegal-prior-selection",
+                option_id=use.option_id.replace(target_id, first_id),
+            )
+
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    declined = LocalGameSession.from_persistence_payload(saved)
+    choose(declined, "decline_stratagem_window", result_id="court-late-decline")
+    declined_state = declined.lifecycle.state
+    assert declined_state is not None
+    assert declined_state.stratagem_use_records == []
+    assert declined_state.command_point_total(owner) == 1
+    for run in (session, restored):
+        result = run.submit_option(
+            request_id=request.request_id, result_id="court-late-use", option_id=use.option_id
+        )
+        assert result.status_kind not in {
+            LifecycleStatusKind.INVALID,
+            LifecycleStatusKind.UNSUPPORTED,
+        }
+        live = run.lifecycle.state
+        assert live is not None
+        (record,) = live.stratagem_use_records
+        assert record.targeted_unit_instance_ids == (target_id,)
+        assert record.effects_resolved
+        assert live.command_point_total(owner) == 0
+    assert session.to_persistence_payload() == restored.to_persistence_payload()
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="court-late-window")
+    ).run()
     assert replay.reproduced_exactly, replay.diagnostics

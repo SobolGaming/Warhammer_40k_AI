@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:73294fd5f01d6e59b09239fbc01f9fc34c9a3f590a8e5a1cc23fbdc7469a0741",
-  "fingerprint": "73294fd5f01d6e59b09239fbc01f9fc34c9a3f590a8e5a1cc23fbdc7469a0741",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:2dee92bca2b1562aaa5c6796268643a87713533ce0b4f2bd27df25cf4ed84636",
+  "fingerprint": "2dee92bca2b1562aaa5c6796268643a87713533ce0b4f2bd27df25cf4ed84636",
   "resource_count": 3355,
   "resources": [
     {
@@ -6655,9 +6655,9 @@
       "sha256": "017d12e40813f6c997fcb8a84596357ef9683f1b3829ab2850c0a12dd8d09054"
     },
     {
-      "byte_length": 10885,
+      "byte_length": 11557,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/stratagems.py",
-      "sha256": "4d91fac1b15d379f17c19a748868e77d4ac63edac16d977c9d2e66afafec2fbd"
+      "sha256": "4cfbe6ac8dfe6b53bea38891eb50dce716a085d6a0feb7386586df7f40ab4394"
     },
     {
       "byte_length": 172,
@@ -12015,9 +12015,9 @@
       "sha256": "ae3c0e81bd916cde958aea22c7269e4846ada5fb4e2385b1760ac5f77d81ace2"
     },
     {
-      "byte_length": 42515,
+      "byte_length": 43432,
       "path": "warhammer40k_core/engine/phases/shooting_reactions.py",
-      "sha256": "0ae57c7af460d10a3e1400c47f026db273459d2e84e5d72c10843206863e49e7"
+      "sha256": "1039d36bfc42d8adf3295d9bd66efded2906edbfcb9d6a16c084d5c244d3fcec"
     },
     {
       "byte_length": 40719,
@@ -13425,9 +13425,9 @@
       "sha256": "dcb8c07d36fe75f0e4f732c675dd36e1e30d9102f1610c0005b0da00dc285b8b"
     },
     {
-      "byte_length": 14022,
+      "byte_length": 14077,
       "path": "warhammer40k_core/engine/stratagems.py",
-      "sha256": "1475e003c76189309e60bc952072ada08c168de33c0dd2aee02e9aed1f52017e"
+      "sha256": "a3b8c06f8317aff78c02ad465c48a29ca13339c6bc05d519ecd9815014f53d29"
     },
     {
       "byte_length": 33404,
@@ -13500,14 +13500,14 @@
       "sha256": "b6cc97f11dcdb8aea0f9dbf30da9273ad3612f0dbc54f16500548ac65175c40c"
     },
     {
-      "byte_length": 60407,
+      "byte_length": 60550,
       "path": "warhammer40k_core/engine/stratagems_model.py",
-      "sha256": "d7fbae706205e9918ab6e182b1e36fc3f90e8072784ca7a203a8a64d19f1688d"
+      "sha256": "6072ddafc3885bd5554a423128e9cc4ffa02e5b65a1855a483dae13f68e0259a"
     },
     {
-      "byte_length": 46829,
+      "byte_length": 46968,
       "path": "warhammer40k_core/engine/stratagems_requests.py",
-      "sha256": "17d9a17f04b081b4557d2307d8dadbdfe5afdb954f25ff8ac6498bb0f8dc6fee"
+      "sha256": "e57a5c6cc785c354624d8976706b6e9227a24e5f4260f3f456d4c1e74c6d6e4c"
     },
     {
       "byte_length": 36765,
@@ -13525,9 +13525,9 @@
       "sha256": "39a3ac3fcc867efd5aee105002ff7a497a2a9d3f76860026c7695f11a644fbc1"
     },
     {
-      "byte_length": 62989,
+      "byte_length": 64622,
       "path": "warhammer40k_core/engine/stratagems_targeting.py",
-      "sha256": "6d3cf3130280b0680c191d2e9ce92a75276f40703f38bd0ef44d6a957dd6d1b4"
+      "sha256": "ed1f6b3196a120bc042e32fe4d4b2efcd49464f3d2a120556dbd575c1e3e7c7d"
     },
     {
       "byte_length": 1250,
@@ -15900,19 +15900,19 @@
       "sha256": "a6bbab28b90d695c43be32eb37a9f381c02957acda5e6fd81abcd12abd2082fd"
     },
     {
-      "byte_length": 3400637,
+      "byte_length": 3400654,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.json",
-      "sha256": "2864b5f7c6374a7b97a02ca218d82c681f3b26d514fb57d8279bc13e9cdb2db4"
+      "sha256": "9f4b5f3a0e43bef4676548ff2a2ae787da586af41b1b5e2251637977de705e87"
     },
     {
       "byte_length": 8295,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_stratagem_activation_2026_27.py",
-      "sha256": "1cb81acd3a8913aa2f74a3a1451495c5d34fea1e6857d7215051ff7f33f60218"
+      "sha256": "c88b10241c511a69047b3567ec1aef35f50fff1d962e91bd4a082d96b583a474"
     },
     {
-      "byte_length": 1127137,
+      "byte_length": 1127142,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_subrules_2026_27.py",
-      "sha256": "eba9452b0b4119687aa0ee01c647a90f6600b526f8470552f4c11b1b129a7409"
+      "sha256": "b082980fd24d118ade04092b1d83a79a36259960a3f991d3518e50feacf178a8"
     },
     {
       "byte_length": 23195,

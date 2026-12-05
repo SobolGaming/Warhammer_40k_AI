@@ -12818,7 +12818,7 @@
       "target_descriptor": "One Emperor's Children unit from your army.",
       "effect_descriptor": "Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "shooting",
         "fight"
@@ -12873,13 +12873,13 @@
       "target_descriptor": "One Emperor's Children Daemon unit from your army that has not been selected to move or charge this phase.",
       "effect_descriptor": "Until the end of the phase, each time your unit makes a Normal, Advance or Charge move, it can move horizontally through terrain features.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "movement",
         "charge"
       ],
       "target_kind": "friendly_unit",
-      "target_policy_id": "selected_to_move_unit",
+      "target_policy_id": "not_selected_to_move_or_charge_unit",
       "required_keywords": [
         "DAEMON"
       ],
@@ -12903,7 +12903,7 @@
       "target_descriptor": "One Emperor's Children unit from your army that has not been selected to shoot this phase.",
       "effect_descriptor": "Until the end of the phase, each time an EMPEROR'S CHILDREN model in your unit makes an attack that targets an eligible unit within 12\", improve the Strength and Armour Penetration characteristics of that attack by 1.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "shooting"
       ],

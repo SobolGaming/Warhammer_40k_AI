@@ -494,8 +494,12 @@ def _stratagem_use_options_for_records(
         definition = record.definition
         if not definition.target_spec.enumerable:
             continue
-        if definition.target_spec.target_policy_id == NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID:
-            # Charge selection uses canonical Rules Units, including attached units.
+        if definition.target_spec.target_policy_id in {
+            NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+            NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
+            NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
+        }:
+            # Selection history uses canonical Rules Units, including attached units.
             bindings = tuple(
                 StratagemTargetBinding(
                     target_kind=definition.target_spec.target_kind,

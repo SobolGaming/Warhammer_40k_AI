@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.stratagems import (
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
-    NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
+    NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
     NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
     StratagemAvailabilityKind,
     StratagemCatalogRecord,
@@ -52,7 +54,7 @@ def runtime_contribution() -> RuntimeContentContribution:
 
 
 def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
-    return tuple(
+    records = tuple(
         sorted(
             (
                 _stratagem_record(
@@ -75,7 +77,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     trigger_kind=TimingTriggerKind.START_PHASE,
                     phase=BattlePhase.FIGHT,
                     target_descriptor="one_friendly_emperors_children_unit",
-                    when_descriptor="either_players_fight_phase_attack_targets_unit",
+                    when_descriptor="either_players_fight_phase",
                     effect_descriptor="wound_roll_minus_one_when_strength_exceeds_toughness",
                 ),
                 _stratagem_record(
@@ -98,7 +100,8 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     trigger_kind=TimingTriggerKind.START_PHASE,
                     phase=BattlePhase.MOVEMENT,
                     target_descriptor="one_friendly_emperors_children_daemon_unit",
-                    when_descriptor="your_movement_phase_unit_makes_normal_or_advance_move",
+                    when_descriptor="your_movement_phase_unit_not_selected_to_move",
+                    target_policy_id=NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
                     requires_own_turn=True,
                     effect_descriptor="horizontal_terrain_transit",
                     required_keywords=(court_ir.DAEMON_KEYWORD,),
@@ -108,11 +111,11 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     record_suffix="charge",
                     name="SINUOUS BREACH",
                     category=StratagemCategory.STRATEGIC_PLOY,
-                    trigger_kind=TimingTriggerKind.START_PHASE,
+                    trigger_kind=TimingTriggerKind.DURING_PHASE,
                     phase=BattlePhase.CHARGE,
                     target_descriptor="one_friendly_emperors_children_daemon_unit",
                     when_descriptor="your_charge_phase_unit_makes_charge_move",
-                    target_policy_id=NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+                    target_policy_id=NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
                     requires_own_turn=True,
                     effect_descriptor="horizontal_terrain_transit",
                     required_keywords=(court_ir.DAEMON_KEYWORD,),
@@ -159,6 +162,21 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
             key=lambda record: record.record_id,
         )
     )
+    during_phase = tuple(
+        replace(
+            record,
+            record_id=f"{record.record_id}:during-phase",
+            definition=replace(
+                record.definition,
+                timing=replace(
+                    record.definition.timing, trigger_kind=TimingTriggerKind.DURING_PHASE
+                ),
+            ),
+        )
+        for record in records
+        if record.definition.timing.trigger_kind is TimingTriggerKind.START_PHASE
+    )
+    return tuple(sorted((*records, *during_phase), key=lambda record: record.record_id))
 
 
 def _stratagem_record(
