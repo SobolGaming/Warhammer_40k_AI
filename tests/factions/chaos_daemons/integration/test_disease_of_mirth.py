@@ -1136,9 +1136,9 @@ def test_corrupt_realspace_only_revival_restores_before_placing(
         == "select_movement_action"
     )
     shooting_offer = choose(session, "remain_stationary", result_id="corrupt:hold-position")
-    state = session.lifecycle.state
-    assert state is not None
-    assert state.current_battle_phase is BattlePhase.SHOOTING
+    shooting_state = session.lifecycle.state
+    assert shooting_state is not None
+    assert shooting_state.current_battle_phase is BattlePhase.SHOOTING
     assert shooting_offer.decision_type == STRATAGEM_DECISION_TYPE
     assert shooting_offer.actor_id == "owner"
     context = stratagem_window_context_from_request(shooting_offer)
@@ -1157,9 +1157,9 @@ def test_corrupt_realspace_only_revival_restores_before_placing(
     assert draught.payload["target_binding"] == binding.to_payload()
 
     charge_offer = choose(session, decline.option_id, result_id="corrupt:decline-draught")
-    state = session.lifecycle.state
-    assert state is not None
-    assert state.current_battle_phase is BattlePhase.CHARGE
+    charge_state = session.lifecycle.state
+    assert charge_state is not None
+    assert charge_state.current_battle_phase is BattlePhase.CHARGE
     assert charge_offer.decision_type == STRATAGEM_DECISION_TYPE
     assert charge_offer.actor_id == "owner"
     context = stratagem_window_context_from_request(charge_offer)
@@ -1171,9 +1171,9 @@ def test_corrupt_realspace_only_revival_restores_before_placing(
     }
 
     healing = choose(session, decline.option_id, result_id="corrupt:decline-warp-surge")
-    state = session.lifecycle.state
-    assert state is not None
-    assert state.current_battle_phase is BattlePhase.FIGHT
+    fight_state = session.lifecycle.state
+    assert fight_state is not None
+    assert fight_state.current_battle_phase is BattlePhase.FIGHT
 
     (occurrence,) = events(session, TARGETS_EVENT)
     assert occurrence["source_rule_id"] == mirth.SOURCE_ID
