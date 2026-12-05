@@ -1,4 +1,4 @@
-"""Passive source grants owned by the living leader of an Attached unit."""
+"""Passive ability sources on the current components of an Attached unit."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from typing import cast
 
 from warhammer40k_core.core.datasheet import CatalogAbilitySupport
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+from warhammer40k_core.engine.core_ability_state import CURRENT_RULES_UNIT_DEEP_STRIKE_SLOT
 from warhammer40k_core.engine.effects import (
     GENERIC_RULE_EFFECT_KIND,
     EffectExpiration,
@@ -86,6 +87,12 @@ def components_have_deep_strike(
     leader_ids: tuple[str, ...],
     has_bodyguard: bool,
 ) -> bool:
+    if any(
+        source.slot_id == CURRENT_RULES_UNIT_DEEP_STRIKE_SLOT
+        for unit in units
+        for source in unit.core_keyword_sources
+    ):
+        return True
     return all(unit_has_deep_strike(unit) for unit in units) or (
         has_bodyguard
         and any(

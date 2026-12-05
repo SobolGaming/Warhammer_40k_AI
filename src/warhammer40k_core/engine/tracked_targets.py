@@ -278,6 +278,7 @@ def build_select_tracked_target_request(
     target_allegiance: str,
     target_scope: str,
     replacement: bool,
+    include_resolved: bool = False,
 ) -> DecisionRequest | None:
     from warhammer40k_core.engine.game_state import GameState
 
@@ -321,8 +322,11 @@ def build_select_tracked_target_request(
         raise GameLifecycleError("Tracked target allegiance and target_scope drift.")
     if type(replacement) is not bool:
         raise GameLifecycleError("Tracked target replacement must be a bool.")
+    if type(include_resolved) is not bool:
+        raise GameLifecycleError("Tracked target source projection requires a bool.")
     if (
         not replacement
+        and not include_resolved
         and state.active_tracked_target_for(
             source_rule_id=source_rule,
             source_unit_instance_id=source_unit,

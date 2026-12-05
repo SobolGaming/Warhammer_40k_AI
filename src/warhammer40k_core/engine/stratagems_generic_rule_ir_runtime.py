@@ -507,6 +507,16 @@ def _resolve_generic_roll_pool_mortal_wounds(
         unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
         if not unit_has_keyword(unit, required_keyword):
             return
+    if use_record.effect_selection is None:
+        from warhammer40k_core.engine.movement_phase_engagement_history import (
+            ALLOW_EMPTY_PHASE_START_ENGAGEMENT,
+            has_known_empty_movement_phase_start_engagement,
+        )
+
+        if _rule_effect_parameter(
+            effect_payload, ALLOW_EMPTY_PHASE_START_ENGAGEMENT
+        ) is True and has_known_empty_movement_phase_start_engagement(context.trigger_payload):
+            return
     target_unit_id = effect_selection_unit_id(
         use_record,
         expected_selection_kind=_required_rule_effect_string_parameter(

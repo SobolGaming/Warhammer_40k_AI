@@ -65375,7 +65375,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "0034140c4c333b960b7a06be6ce61af7a5f25730bfe170b40122de2992299031",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "named_handler_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:aeldari:corsair-coterie:rule",
@@ -65385,7 +65385,10 @@
       "rule_id": "phase17e:aeldari:corsair-coterie:rule",
       "rule_name": "Corsair Coterie detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:aeldari:detachment:corsair_coterie:relentless_raiders",
+        "warhammer_40000_11th:aeldari:detachment:corsair_coterie:void_thieves"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
@@ -65546,7 +65549,7 @@
       ],
       "equivalence_basis": "source_text_unavailable",
       "equivalence_hash": null,
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "named_handler_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:aeldari:path-of-the-outcast:rule",
@@ -65556,7 +65559,9 @@
       "rule_id": "phase17e:aeldari:path-of-the-outcast:rule",
       "rule_name": "Path of the Outcast detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:aeldari:path_of_the_outcast:far_reaching_doom:selected_shooting_unit"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
@@ -70899,12 +70904,12 @@
       "content_kind": "enhancement",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "ec70ff6c23c485d5042658e27033defdf272586adb22003a7861572b2361595b",
+      "equivalence_hash": "8fdcacad7668ae2fb65144ef0953ebfe442b5888145aaa47d1f37c3425a6a02c",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:aeldari:corsair-coterie:archraider",
-      "normalized_text_hash": "560832958f2953062555465d39a05221cb8443780fbc272aa07b648dfc0e0b63",
+      "normalized_text_hash": "aff9120233590f3d6caa8a1a8d6044f7622e40da890b7e806a78c61ca9aec727",
       "owner_id": "corsair-coterie",
       "owner_name": "Corsair Coterie",
       "rule_id": "archraider",
@@ -70917,7 +70922,7 @@
         "warhammer_40000_11th:aeldari:detachment:corsair_coterie:archraider:select_model"
       ],
       "semantic_context_hash": "5cb1248285d9e048953918e0b6eb995b3633539154fe39e58104827aaa20ad1e",
-      "semantic_hash": "f00226f9b5af7a8e1737b364ac98bfba0869a4af28fa624d63d90aea4151c02c",
+      "semantic_hash": "164a895348234f652a413726eb0a33d3f7e99a83f53681db62b57daf2ff0b306",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
         "gw-11e-mfm-2026-07:faction:aeldari:detachment:corsair-coterie:enhancement:archraider",
@@ -71000,12 +71005,12 @@
       "content_kind": "enhancement",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "d8a30f323e0123b161ed8a7f9d7ee208df16fac5959a180eb79d22c51d8243e4",
+      "equivalence_hash": "d73ea79239b06e3929687bef48465a2b34a076db31d3c7ada626214afb3eeccb",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:aeldari:corsair-coterie:webway-pathstone",
-      "normalized_text_hash": "d7f939ff212b535efa2197306c78a548abd46d139479a56cc8cc4cbf1e47f7e3",
+      "normalized_text_hash": "2fac1dd4b6904dc0b1f0f9a4ae547c3eb9024fa3f54234277fad739ed25b9e1a",
       "owner_id": "corsair-coterie",
       "owner_name": "Corsair Coterie",
       "rule_id": "webway-pathstone",
@@ -71017,7 +71022,7 @@
         "warhammer_40000_11th:aeldari:detachment:corsair_coterie:webway_pathstone:turn_end_reserves"
       ],
       "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
-      "semantic_hash": "fb8b00701ad103816097b6f61c9364cb3f4502ff5f0b183aaf1d010fc3b62e6d",
+      "semantic_hash": "60173a73f4fb2dca8c31b508842b62a3723cf823fc657170949a1e7758c8da98",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
         "gw-11e-mfm-2026-07:faction:aeldari:detachment:corsair-coterie:enhancement:webway-pathstone",
@@ -94578,7 +94583,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "3fdd79852ed47223cdec03be2ddb978613b818bf16f49a2add1455ee3f32e2c8",
+      "equivalence_hash": "03916c45aa962e06bea2c9d5d9c1443ee5fb877b32706ff2e35e63684999d71c",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
@@ -94593,7 +94598,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "1de97b7510615e3865dada9867c4aab4faaa4f8f2a9811651848b72fcc8b8169",
-      "semantic_hash": "30a97133ed490a8ee6ef19c6b01f3840499fdcb437e07a4f7e2c7911160e01cf",
+      "semantic_hash": "e586814f241cf8db8f708193aeec7ce01577e4f7ef4bf29b8d349e96724124b8",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010705006",
@@ -94642,12 +94647,12 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "b27b6e6617f907159166ce92acaf61ca90859170d8a7fe90748870a644fa7eb2",
+      "equivalence_hash": "f1debc62988d9c25ee692dc8d939c1379af5c58a7bfd21eebf64c19fa50ef13a",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:aeldari:corsair-coterie:aeldari:corsair-coterie:lethal-ruse",
-      "normalized_text_hash": "2b0ac8ae5beba58d4ed356d94281c8a3bfa70577017ca1f62cf9d4ac4f4cdc8e",
+      "normalized_text_hash": "48a39bd53ccb9ee7065f11eed4ca73aa0ee60b18cac4886aa1f3670a4b094d11",
       "owner_id": "corsair-coterie",
       "owner_name": "Corsair Coterie",
       "rule_id": "aeldari:corsair-coterie:lethal-ruse",
@@ -94657,7 +94662,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "fe465057bbacd8a3306d282cbdff372d38b840a5327f2f815b5152723fa64035",
-      "semantic_hash": "ce951bcb36ba56e8497583c7903fa093bbd8f80dc4d01f4a274a72db5d7b9b6f",
+      "semantic_hash": "9b25a5d0339f702f53f92315596a8fbbc5c2c5ed3f0182241f5cdcea6ce4c477",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010705003",
@@ -94674,7 +94679,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "975cf4145d23e358518fbfee3cd36a4d8598a18f647c3cb6c181d9dbce09e818",
+      "equivalence_hash": "e72273368ba0b0f3a4b495c64d7aa890fbdd52e06ebd27f1b9935026c05a3647",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
@@ -94689,7 +94694,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "f851ba309be9815f65cbd8b6e76f9edb11774ecb6135cdae2f5a459c3b7968e1",
-      "semantic_hash": "674604f62fb63aee672c9adfdc24c2d8c5baa4ffec3b34c2442b333fb82aa5a9",
+      "semantic_hash": "604d1813450500c4fef5e7eac275a3f6e0d41ed4f54a7c0f2b9745e0d85a4472",
       "source_row_ids": [
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
         "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010705004",
@@ -95529,7 +95534,7 @@
       "content_kind": "stratagem",
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
-      "equivalence_hash": "b7d0205b409b9ef7150dece91144051cbda0d99bc40238d504beb5e88540c758",
+      "equivalence_hash": "9c0bbf0f2f48d76c3c02b90699758787a3463785b00f2419645ddada271982aa",
       "execution_status": "generic_ir_executable",
       "faction_id": "aeldari",
       "faction_name": "Aeldari",
@@ -95544,7 +95549,7 @@
         "generic:rule-ir"
       ],
       "semantic_context_hash": "ca967abceb590539a47389767a3d6bd98ba14fea61f04b70339d54bfbad7139e",
-      "semantic_hash": "a5ef4c739c7442f37470091e1a59ae0105bb6f1e70d78fd7866968a4bff0c9fe",
+      "semantic_hash": "e657d5710ada0c7e035a446d8c01c7ff2057e3de07c43528464c85104daf21c5",
       "source_row_ids": [
         "gw-11e-aeldari-faction-pack-2026-07:p4:stratagem:path-of-the-outcast:casting-back-the-veil",
         "gw-11e-faction-detachments-2026-27:detachment:aeldari:path-of-the-outcast",
@@ -121983,8 +121988,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "f4e4dccd9337ae34b90353c440c26c2f0102dcabdc93ed869203115f87d99439",
+  "source_payload_checksum_sha256": "fca6935b5a1e91b17c28b8bfab58e80015210b5168be229b5f2fd6e88b857938",
   "source_text_unavailable_member_count": 111,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "ef08badf11fb6ef49a6dcaa630217bc37419db08aadbf918cfe315ef670987ae"
+  "upstream_execution_checksum_sha256": "17a37c42051ebdb9535bbbcc3fe366ce62fe1667f61388c05f66ddbd8cc0ce3b"
 }

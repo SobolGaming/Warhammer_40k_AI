@@ -1,7 +1,7 @@
 {
   "detachment_status_counts": {
-    "implemented": 9,
-    "partial": 45,
+    "implemented": 11,
+    "partial": 43,
     "placeholder": 212
   },
   "faction_status_counts": {
@@ -382,8 +382,8 @@
     },
     {
       "detachment_status_counts": {
-        "implemented": 0,
-        "partial": 2,
+        "implemented": 2,
+        "partial": 0,
         "placeholder": 13
       },
       "detachments": [
@@ -439,7 +439,7 @@
           "detachment_name": "Path of the Outcast",
           "execution_record_count": 6,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.path_of_the_outcast.manifest",
-          "semantic_status": "partial",
+          "semantic_status": "implemented",
           "source_ids": [
             "gw-11e-aeldari-faction-pack-2026-07:p4:stratagem:path-of-the-outcast:casting-back-the-veil",
             "gw-11e-aeldari-faction-pack-2026-07:p4:stratagem:path-of-the-outcast:eldritch-suppression",
@@ -517,7 +517,7 @@
           "detachment_name": "Corsair Coterie",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.aeldari.detachments.corsair_coterie.manifest",
-          "semantic_status": "partial",
+          "semantic_status": "implemented",
           "source_ids": [
             "gw-11e-faction-detachments-2026-27:detachment:aeldari:corsair-coterie",
             "gw-11e-mfm-2026-07:faction:aeldari:detachment:corsair-coterie:enhancement:archraider",
@@ -7007,6 +7007,6 @@
     }
   ],
   "schema_version": "runtime-content-semantic-coverage-v1",
-  "source_package_hash": "ef08badf11fb6ef49a6dcaa630217bc37419db08aadbf918cfe315ef670987ae",
+  "source_package_hash": "17a37c42051ebdb9535bbbcc3fe366ce62fe1667f61388c05f66ddbd8cc0ce3b",
   "source_package_id": "gw-11e-phase17f-faction-execution-2026-07"
 }

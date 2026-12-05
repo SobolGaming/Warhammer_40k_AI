@@ -385,7 +385,7 @@ def _post_shot_record(
     name: str,
     category: StratagemCategory,
     effect_descriptor: str,
-    effect_payload: JsonValue,
+    effect_payload: dict[str, JsonValue],
 ) -> StratagemCatalogRecord:
     return StratagemCatalogRecord(
         record_id=record_id,
@@ -413,7 +413,7 @@ def _post_shot_record(
                 required_keywords_any=(RANGERS, SHROUD_RUNNERS),
             ),
             handler_id=GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
-            effect_payload=effect_payload,
+            effect_payload={**effect_payload, "requires_own_turn": True},
         ),
         availability_kind=StratagemAvailabilityKind.DETACHMENT,
         detachment_id=PATH_OF_THE_OUTCAST_DETACHMENT_ID,

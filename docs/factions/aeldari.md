@@ -12,7 +12,7 @@ This page separates source data from executable rules. An `Implemented` row has 
 | Enhancements | 52 | 6 | 0 | 46 |
 | Stratagems | 78 | 9 | 0 | 69 |
 
-Across army, detachment, Enhancement, and Stratagem records, 16 exact source rows currently have engine consumers.
+Across army, detachment, Enhancement, and Stratagem records, 18 exact source rows currently have engine consumers.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 

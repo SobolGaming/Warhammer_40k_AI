@@ -116,7 +116,7 @@ coverage package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17e-faction-coverage-v3`
 - source-payload SHA-256 checksum:
-  `deadde10f3a7af3869bcd81e2c0d49dd0a5c03b982486621d1b5383fb66234d8`
+  `79c83f18eb4d46c8899e7e9eb04a6287c85704f1c8c09274c9ed9a7b051f409c`
 
 The package validates all 28 faction-pack PDF manifest records and emits
 coverage rows for every seeded faction and detachment. Faction army rules and
@@ -186,14 +186,14 @@ Phase 17E coverage row. The execution package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17f-faction-execution-v3`
 - source-payload SHA-256 checksum:
-  `ef08badf11fb6ef49a6dcaa630217bc37419db08aadbf918cfe315ef670987ae`
+  `17a37c42051ebdb9535bbbcc3fe366ce62fe1667f61388c05f66ddbd8cc0ce3b`
 - upstream Phase 17E checksum:
-  `deadde10f3a7af3869bcd81e2c0d49dd0a5c03b982486621d1b5383fb66234d8`
+  `79c83f18eb4d46c8899e7e9eb04a6287c85704f1c8c09274c9ed9a7b051f409c`
 
 The package emits 2073 execution records, one for every Phase 17E coverage row:
-1883 rows are blocked as `structured_rule_semantics_required`, 28 rows are
+1881 rows are blocked as `structured_rule_semantics_required`, 28 rows are
 blocked as `approved_phase17e_source_gap`, 139 rows are executable generic IR
-rows, and 23 rows are executable named-handler rows because they already have
+rows, and 25 rows are executable named-handler rows because they already have
 runtime consumers.
 The engine dispatcher can route every record and returns typed `unsupported`
 diagnostics unless a matching executor is registered. No Phase 17E row remains a
@@ -453,16 +453,16 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `38ed180a70340c749d4c84724f536c85775ecc1c6ab5f58dc124367f28a0bd49`
+  `10117a2d38c513e0e61fb9062151667b8ec3d339453c7d96ebd0b30b975265ad`
 - upstream Phase 17F checksum:
-  `ef08badf11fb6ef49a6dcaa630217bc37419db08aadbf918cfe315ef670987ae`
+  `17a37c42051ebdb9535bbbcc3fe366ce62fe1667f61388c05f66ddbd8cc0ce3b`
 - bridge source version: `10th-edition-2026-06-14`
 - bridge JSON source:
   `data/source_snapshots/wahapedia/10th-edition/2026-06-14/json`
 
-The report emits 1883 classification rows, one for every Phase 17F row blocked
-as `blocked_structured_semantics_required`. It compiles 1784 rows from Wahapedia
-bridge descriptions through Phase 17C and marks 99 rows as
+The report emits 1881 classification rows, one for every Phase 17F row blocked
+as `blocked_structured_semantics_required`. It compiles 1783 rows from Wahapedia
+bridge descriptions through Phase 17C and marks 98 rows as
 `source_text_not_available` metadata-only rows. Each row records the existing
 Phase 17C template IDs and template families that can already express clauses,
 unsupported diagnostic reason tokens, and missing capability families grouped by
@@ -495,11 +495,11 @@ WS14 step 3 is enforced as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-named-handler-budget-v1`
 - source-payload SHA-256 checksum:
-  `f89c438103259a3982d73e03c100b329995a96e822ec8d7822c3d7a590cdc2c3`
+  `4b807aaa366b6c11c7b5ceefeae56f8d35c730863c20548e5f9aa61bce131a0d`
 - upstream Phase 17F checksum:
-  `ef08badf11fb6ef49a6dcaa630217bc37419db08aadbf918cfe315ef670987ae`
+  `17a37c42051ebdb9535bbbcc3fe366ce62fe1667f61388c05f66ddbd8cc0ce3b`
 
-The budget report tracks 23 executable named-handler Phase 17F rows and 23
+The budget report tracks 25 executable named-handler Phase 17F rows and 25
 approved entries. The current approved reason is
 `pre_ws14_existing_runtime_consumer`, which is a fixed baseline for handlers
 that existed before the WS14 IR-first pivot. The code-quality audit fails if a
@@ -556,7 +556,8 @@ already engine-consumed named handlers.
 | Covered item family | Rows | Execution status | Engine result | Source block |
 |---|---:|---|---|---|
 | Army rule | 1 | `executable_named_handler` | `applied` | `none` |
-| Detachment rules | 15 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 13 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 2 | `executable_named_handler` | `applied` | `none` |
 | Enhancements | 46 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
 | Enhancements | 6 | `executable_generic_ir` | `applied` | `none` |
 | Stratagems | 69 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
