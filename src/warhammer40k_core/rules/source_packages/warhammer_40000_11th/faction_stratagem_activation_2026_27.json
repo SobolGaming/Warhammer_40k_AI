@@ -12846,7 +12846,7 @@
       "target_descriptor": "One Emperor's Children unit from your army that has not been selected to fight this phase.",
       "effect_descriptor": "Until the end of the phase, each time a model in your unit makes an attack that targets a CHARACTER unit, you can re-roll the Hit roll and you can re-roll the Wound roll.",
       "restrictions_descriptor": "matched play same stratagem per phase",
-      "trigger_kind": "start_phase",
+      "trigger_kind": "during_phase",
       "phase_tokens": [
         "fight"
       ],
@@ -12970,7 +12970,7 @@
       "required_faction_keywords": [],
       "excluded_keywords": [],
       "excluded_faction_keywords": [],
-      "rule_ir_hash": "8f4a024547046175c11169d726f4b8f3e5c59cfa540338e0c95588be5d99b0be"
+      "rule_ir_hash": "94aad0ce8d5164f2573aa084394287b0768c313fb4ed71d1b79b14479c0b7095"
     },
     {
       "profile_id": "phase17s:stratagem:emperors-children:mercurial-host:000009999002",
@@ -51491,6 +51491,10 @@
                   "value": "normal"
                 },
                 {
+                  "key": "roll_sides",
+                  "value": 6
+                },
+                {
                   "key": "trigger_context",
                   "value": "enemy_shooting_wounds_lost"
                 }
@@ -51503,7 +51507,7 @@
         }
       ],
       "diagnostics": [],
-      "ir_hash": "8f4a024547046175c11169d726f4b8f3e5c59cfa540338e0c95588be5d99b0be"
+      "ir_hash": "94aad0ce8d5164f2573aa084394287b0768c313fb4ed71d1b79b14479c0b7095"
     },
     "phase17s:stratagem:emperors-children:mercurial-host:000009999002": {
       "rule_id": "phase17s:stratagem:emperors-children:mercurial-host:000009999002",

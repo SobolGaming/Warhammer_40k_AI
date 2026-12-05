@@ -288,6 +288,7 @@ def _evidence(session: LocalGameSession, rounds: int) -> dict[str, object]:
     return {
         "layout": LAYOUT,
         "completed_rounds": rounds,
+        "scope": "setup_movement_and_phase_progression",
         "completed_player_phases": len(expected),
         "normal_moves": len(moved),
         "terminal": state.stage is GameLifecycleStage.COMPLETE,

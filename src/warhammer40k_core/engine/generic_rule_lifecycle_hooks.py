@@ -47,7 +47,7 @@ from warhammer40k_core.engine.fight_activation_abilities import (
 )
 from warhammer40k_core.engine.fight_activation_target_history import (
     FORBIDDEN_MELEE_TARGETS_KEY,
-    earlier_melee_target_ids,
+    earlier_fight_phase_attack_target_ids,
 )
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_phase_start_hooks import (
@@ -338,11 +338,11 @@ def _detachment_fight_activation_bindings(
             if parameters.get("requires_charge_move_this_turn") is not True:
                 continue
             turn_start = parameters.get("forbidden_target_engaged_at_turn_start") is True
-            prior_melee = (
+            prior_attacks = (
                 parameters.get("forbidden_target_attacked_by_another_unit_this_phase") is True
             )
             ability = parameters.get("ability")
-            if not isinstance(ability, str) or not (turn_start or prior_melee):
+            if not isinstance(ability, str) or not (turn_start or prior_attacks):
                 continue
             hook_id = f"{_fight_activation_hook_id(record)}:{ability}"
             bindings.append(
@@ -354,7 +354,7 @@ def _detachment_fight_activation_bindings(
                         hook_id=hook_id,
                         ability=ability,
                         exclude_turn_start=turn_start,
-                        exclude_prior_melee=prior_melee,
+                        exclude_prior_attacks=prior_attacks,
                     ),
                 )
             )
@@ -367,7 +367,7 @@ def _detachment_fight_activation_handler(
     hook_id: str,
     ability: str,
     exclude_turn_start: bool,
-    exclude_prior_melee: bool,
+    exclude_prior_attacks: bool,
 ) -> FightActivationAbilityHandler:
     from warhammer40k_core.engine.catalog_attack_context_rule_runtime import (
         rules_unit_charged_this_turn,
@@ -407,8 +407,8 @@ def _detachment_fight_activation_handler(
                     invert_player_side=context.player_id != context.active_player_id,
                 )
             )
-        if exclude_prior_melee:
-            forbidden.update(earlier_melee_target_ids(context))
+        if exclude_prior_attacks:
+            forbidden.update(earlier_fight_phase_attack_target_ids(context))
         return FightActivationAbilityOption(
             hook_id=hook_id,
             source_id=source.rule_ir.source_id,

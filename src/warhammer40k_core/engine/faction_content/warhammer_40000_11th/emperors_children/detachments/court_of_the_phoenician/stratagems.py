@@ -83,7 +83,7 @@ def _stratagem_records() -> tuple[StratagemCatalogRecord, ...]:
                     name="PRIDEFUL SUPERIORITY",
                     command_point_cost=2,
                     category=StratagemCategory.BATTLE_TACTIC,
-                    trigger_kind=TimingTriggerKind.START_PHASE,
+                    trigger_kind=TimingTriggerKind.DURING_PHASE,
                     phase=BattlePhase.FIGHT,
                     target_descriptor="one_friendly_emperors_children_unit",
                     when_descriptor="either_players_fight_phase_unit_fights",

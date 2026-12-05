@@ -985,18 +985,12 @@ def _generic_effect_required_ability_gate_applies(
             continue
         if generic_effect.parameters.get("activation_timing") != "unit_selected_to_fight":
             return True
-        fight = state.fight_phase_state
-        if (
-            fight is not None
-            and fight.active_activation is not None
-            and any(
-                entry.effect.source_rule_id == generic_effect.source_id
-                and isinstance(payload := entry.effect.effect_payload, dict)
-                and payload.get("effect_kind") == FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND
-                and payload.get("ability_id") == required_ability
-                and payload.get("activation_result_id") == fight.active_activation.result_id
-                for entry in applications
-            )
+        if state.current_battle_phase is BattlePhase.FIGHT and any(
+            entry.effect.source_rule_id == generic_effect.source_id
+            and isinstance(payload := entry.effect.effect_payload, dict)
+            and payload.get("effect_kind") == FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND
+            and payload.get("ability_id") == required_ability
+            for entry in applications
         ):
             return True
     return False

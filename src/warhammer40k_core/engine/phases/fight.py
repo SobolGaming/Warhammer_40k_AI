@@ -2300,6 +2300,7 @@ def _request_active_fight_phase_stratagem_if_available(
             state=state,
             index=handler.stratagem_index,
             context=context,
+            stratagem_cost_modifier_registry=handler.stratagem_cost_modifier_registry,
         )
         if options:
             break

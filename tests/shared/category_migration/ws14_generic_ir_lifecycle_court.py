@@ -95,8 +95,10 @@ def _court_lifecycle_config() -> GameConfig:
     )
 
 
-def _court_battle_lifecycle() -> GameLifecycle:
+def _court_battle_lifecycle(*, private_rng_seed: str | None = None) -> GameLifecycle:
     config = _court_lifecycle_config()
+    if private_rng_seed is not None:
+        config = replace(config, private_rng_seed=private_rng_seed)
     armies = tuple(
         muster_army(catalog=config.army_catalog, request=request)
         for request in config.army_muster_requests

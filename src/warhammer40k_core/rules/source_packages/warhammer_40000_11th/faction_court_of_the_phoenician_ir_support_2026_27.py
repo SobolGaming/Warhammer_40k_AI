@@ -638,6 +638,7 @@ def _catalytic_stimulus_payload(*, rule_id: str, source_id: str) -> RuleIRPayloa
             duration=None,
             extra_parameters=(
                 _parameter("distance_expression", "D6"),
+                _parameter("roll_sides", 6),
                 _parameter("movement_mode", "normal"),
                 _parameter("movement_kind", "surge"),
                 _parameter("trigger_context", "enemy_shooting_wounds_lost"),

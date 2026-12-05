@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.destruction_occurrence_fixture_helpers import begin_rule_model_destruction_for_fixture
 from tests.factions.emperors_children.court_spectacle_v995 import october_catalog
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_court import (
     _court_battle_lifecycle,
@@ -17,18 +18,30 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
 from tests.support.faction_batch01 import Scene, anchor, events
 from tests.support.private_randomness import fixture_private_rng_seed
 from tests.support.section02_fixtures import Section02Definitions
-from tests.support.section03_fixtures import paths, scenario
+from tests.support.section03_fixtures import geometry, paths, scenario
 from tests.support.section03_session import movement_session
-from tests.support.section04_fixtures import pending
+from tests.support.section04_fixtures import declare_shooting, finish_attacks, pending, weapon_rows
 from tests.support.section05_sequence import fixed_sequence_dice, native_sequence, resolve
 from tests.support.section09_fixtures import propose as propose_movement
-from tests.support.section11_fixtures import begin, choose, select, session_for, state_case, targets
+from tests.support.section11_fixtures import (
+    begin,
+    choose,
+    select,
+    session_for,
+    state_case,
+    targets,
+)
 from tests.support.section12_fixtures import (
     add_native,
     checkpoint,
+    decline_moves,
     engaged_case,
+    finite_default,
     select_fight,
     set_pose,
+)
+from tests.support.section12_fixtures import (
+    declare as declare_melee,
 )
 from tests.support.section12_fixtures import session_for as fight_session_for
 from tests.support.sorcerer_native import native_request, native_selection
@@ -42,10 +55,19 @@ from warhammer40k_core.engine.attack_sequence_completion_hooks import (
     attack_sequence_completed_event_id,
     wound_loss_target_unit_ids_for_sequence,
 )
+from warhammer40k_core.engine.charge_path_contexts import charge_model_path_contexts
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
+from warhammer40k_core.engine.damage_allocation import (
+    DestructionReactionKind,
+    DestructionReactionSource,
+)
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
-from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    EffectExpirationBoundary,
+    PersistingEffect,
+)
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.court_of_the_phoenician import (  # noqa: E501
@@ -53,6 +75,9 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.spectacle_of_slaughter import (  # noqa: E501
     stratagems as spectacle_stratagems,
+)
+from warhammer40k_core.engine.fight_activation_target_history import (
+    current_melee_targets_after_activation_restrictions,
 )
 from warhammer40k_core.engine.fight_order import CHARGE_FIGHTS_FIRST_EFFECT_KIND
 from warhammer40k_core.engine.fight_resolution import melee_target_unit_ids
@@ -83,7 +108,10 @@ from warhammer40k_core.engine.stratagems import (
     StratagemCatalogIndex,
     StratagemCatalogRecord,
 )
-from warhammer40k_core.engine.stratagems_model import ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY
+from warhammer40k_core.engine.stratagems_model import (
+    ENGAGED_ENEMY_UNIT_IDS_CONTEXT_KEY,
+    WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY,
+)
 from warhammer40k_core.engine.stratagems_requests import stratagem_window_context_from_request
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.triggered_movement import (
@@ -94,6 +122,7 @@ from warhammer40k_core.engine.turn_start_engagement import (
     record_turn_start_engagement_snapshot,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.geometry.pathing import PathWitness
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
@@ -579,8 +608,19 @@ def _court_spectacle_phase_session(
     return LocalGameSession(replace(fixture.lifecycle, _config=config))
 
 
-@pytest.mark.parametrize("use_stratagem", [True, False], ids=("use", "decline"))
-def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool) -> None:
+@pytest.mark.parametrize(
+    ("blocker_datasheet", "use_stratagem", "passes"),
+    [
+        ("000004078", True, True),
+        ("000004078", False, False),
+        ("000004086", True, False),
+        ("000004091", True, False),
+    ],
+    ids=("infantry", "decline", "monster", "vehicle"),
+)
+def test_single_minded_strike_after_charge_target_selection(
+    blocker_datasheet: str, use_stratagem: bool, passes: bool
+) -> None:
     definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
     state, charger, enemy = state_case(definitions, datasheet="000004089")
     session = _court_spectacle_phase_session(definitions, state)
@@ -624,6 +664,38 @@ def test_single_minded_strike_after_charge_target_selection(use_stratagem: bool)
             0 if use_stratagem else 1
         )
     assert session.lifecycle.to_payload() == restored.lifecycle.to_payload()
+    # Isolate the witness collision layer. The native Stratagem window above
+    # supplies the actual effect, and the normal Charge path builder consumes it.
+    blocker = definitions.unit(blocker_datasheet, army_id="enemy", identity="transit-blocker")
+    starts = tuple(Pose.at(10, 36 + 3 * i) for i in range(len(charger.own_models)))
+    mover = geometry(charger, starts)[0]
+    (obstruction,) = geometry(blocker, (Pose.at(14, 36),), enemy=True)
+    witness = PathWitness.for_paths(((mover.model_id, (starts[0], Pose.at(18, 36))),))
+    path, _terrain = charge_model_path_contexts(
+        unit=charger,
+        moving_model=mover,
+        witness=witness,
+        ruleset=state.runtime_ruleset_descriptor(),
+        owner_player_id="owner",
+        current_model_instance_ids=charger.own_model_ids(),
+        take_to_the_skies=False,
+        ability_index=None,
+        effects=state.persisting_effects_for_unit(charger.unit_instance_id),
+        battlefield_width_inches=60,
+        battlefield_depth_inches=44,
+        friendly_models=(),
+        enemy_models=(obstruction,),
+        units_by_model_id={obstruction.model_id: blocker},
+        retained_model_ids=frozenset(),
+        maximum_distance_inches=8,
+        terrain=(),
+        terrain_features=(),
+    )
+    checked = path.validate()
+    assert checked.is_valid is passes, checked
+    if not passes:
+        assert checked.violations
+        assert checked.violations[0].blocker_id == obstruction.model_id
 
 
 def _move_in_opponent_movement(
@@ -726,7 +798,13 @@ def test_intoxicated_by_triumph_at_enemy_fall_back_completion(accept: bool) -> N
             assert isinstance(descriptor := request.payload["descriptor"], dict)
             assert descriptor["movement_kind"] == "triggered"
             assert descriptor["movement_mode"] == "normal"
-            assert descriptor["max_distance_inches"] in (4, 5, 6)
+            (move_evidence,) = events(run, "generic_stratagem_triggered_normal_move_requested")
+            distance_roll = move_evidence["distance_roll"]
+            assert isinstance(distance_roll, dict)
+            raw_d3 = distance_roll["value"]
+            assert raw_d3 in (1, 2, 3)
+            assert isinstance(raw_d3, int)
+            assert descriptor["max_distance_inches"] == raw_d3 + 3
             assert descriptor["optional"] is True
             assert isinstance(trigger := descriptor["trigger_timing"], dict)
             assert trigger["source_event_id"] == completion_id
@@ -791,9 +869,14 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
         for army in state.army_definitions
     ]
     new_enemy = definitions.unit("000004078", identity="new-enemy", army_id="enemy")
+    untouched_enemy = definitions.unit("000004078", identity="untouched", army_id="enemy")
+    shooter = definitions.unit("000004078", identity="retained-shooter")
     add_native(state, new_enemy, (Pose.at(28, 20),), enemy=True)
+    add_native(state, untouched_enemy, (Pose.at(28, 25),), enemy=True)
+    add_native(state, shooter, (Pose.at(6, 13.1),))
     record_turn_start_engagement_snapshot(state=state, player_id="owner")
-    set_pose(state, new_enemy, (Pose.at(10, 13.1),), enemy=True)
+    set_pose(state, new_enemy, (Pose.at(14, 13.1),), enemy=True)
+    set_pose(state, untouched_enemy, (Pose.at(10, 7.0),), enemy=True)
     state.record_persisting_effect(
         PersistingEffect(
             effect_id="fixture:charge",
@@ -807,15 +890,61 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
         )
     )
     checkpoint(state, FightPhaseStepKind.FIGHT)
-    session = fight_session_for(definitions, state)
+    fixture = fight_session_for(definitions, state)
+    config = fixture.lifecycle.config
+    lifecycle = replace(
+        fixture.lifecycle,
+        _shooting_phase_handler=ShootingPhaseHandler(
+            ruleset_descriptor=config.ruleset_descriptor, army_catalog=config.army_catalog
+        ),
+    )
+    session = LocalGameSession(lifecycle)
     _apply_battle_formation_hooks_from_bundle(session.lifecycle)
+    anchor(Scene(session, state, {}))
+    shooter_model = shooter.own_model_ids()[0]
+    state.record_model_destruction_reaction_sources(
+        model_instance_id=shooter_model,
+        sources=(
+            DestructionReactionSource(
+                source_id="fixture:shoot-on-death",
+                source_rule_id="fixture:shoot-on-death",
+                reaction_kind=DestructionReactionKind.SHOOT_ON_DEATH,
+            ),
+        ),
+    )
+    begin_rule_model_destruction_for_fixture(
+        state=state,
+        decisions=session.lifecycle.decision_controller,
+        model_id=shooter_model,
+        destroying_player_id="opponent",
+        source_unit_id=new_enemy.unit_instance_id,
+        source_model_id=new_enemy.own_model_ids()[0],
+    )
+    keep = begin(session)
+    assert keep.decision_type == "select_destruction_reaction"
+    shooting = choose(session, "fixture:shoot-on-death", result_id="performance-shoot-on-death")
+    assert shooting.decision_type == "submit_shooting_declaration"
+    declare_shooting(session, shooting, weapon_rows(shooting)[:1], (new_enemy.unit_instance_id,))
+    finish_attacks(session)
+    (shot,) = events(session, "out_of_phase_shooting_declaration_accepted")
+    assert shot["parent_phase"] == "fight"
+    assert shot["unit_instance_id"] == shooter.unit_instance_id
+    for _ in range(12):
+        request = begin(session)
+        if request.decision_type == "select_fight_activation":
+            break
+        finite_default(session)
+    else:
+        raise AssertionError("Fight selection did not resume after the retained shot.")
     request = select_fight(session, fighter.unit_instance_id)
     assert request.decision_type == "select_fight_activation_ability"
     decline, use = request.options
     assert use.option_id == "use:sensational_performance"
     assert isinstance(use.payload, dict)
     assert use.payload["replay_payload"] == {
-        "forbidden_melee_target_unit_instance_ids": [engaged_at_start.unit_instance_id]
+        "forbidden_melee_target_unit_instance_ids": sorted(
+            [engaged_at_start.unit_instance_id, new_enemy.unit_instance_id]
+        )
     }
     choose(session, use.option_id if accept else decline.option_id, result_id="sensational-choice")
     targets = melee_target_unit_ids(
@@ -824,26 +953,72 @@ def test_sensational_performance_restricts_melee_targets_on_acceptance(accept: b
         unit_instance_id=fighter.unit_instance_id,
         state=state,
     )
-    assert new_enemy.unit_instance_id in targets
+    assert untouched_enemy.unit_instance_id in targets
     assert (engaged_at_start.unit_instance_id in targets) is not accept
+    shot_and_fresh = (new_enemy.unit_instance_id, untouched_enemy.unit_instance_id)
+    history_candidates = current_melee_targets_after_activation_restrictions(
+        state=state, unit_instance_id=fighter.unit_instance_id, target_ids=shot_and_fresh
+    )
+    assert (new_enemy.unit_instance_id in history_candidates) is not accept
     profile = next(
         wargear.weapon_profiles[0]
         for wargear in definitions.package.army_catalog.wargear
         if wargear.wargear_id == "000004078:close-combat-weapon"
     )
     modifiers = _runtime_content_bundle(session.lifecycle).runtime_modifier_registry
-    actual = modifiers.modified_weapon_profile(
-        WeaponProfileModifierContext(
-            state=state,
-            source_phase=BattlePhase.FIGHT,
-            attacking_unit_instance_id=fighter.unit_instance_id,
-            attacker_model_instance_id=fighter.own_model_ids()[0],
-            target_unit_instance_id=new_enemy.unit_instance_id,
-            weapon_profile=profile,
-        )
+    profile_context = WeaponProfileModifierContext(
+        state=state,
+        source_phase=BattlePhase.FIGHT,
+        attacking_unit_instance_id=fighter.unit_instance_id,
+        attacker_model_instance_id=fighter.own_model_ids()[0],
+        target_unit_instance_id=untouched_enemy.unit_instance_id,
+        weapon_profile=profile,
     )
+    actual = modifiers.modified_weapon_profile(profile_context)
     assert actual.strength.final == profile.strength.final + int(accept)
     assert actual.armor_penetration.final == profile.armor_penetration.final - int(accept)
+
+    for _ in range(12):
+        assert state.fight_phase_state is not None
+        if state.fight_phase_state.active_activation is None:
+            break
+        request = decline_moves(session)
+        if request.decision_type == "submit_melee_declaration":
+            result = declare_melee(session)
+            assert result.status_kind is not LifecycleStatusKind.INVALID, result
+        else:
+            finite_default(session)
+    else:
+        raise AssertionError("The first Fight activation did not complete.")
+    assert state.current_battle_phase is BattlePhase.FIGHT
+    assert modifiers.modified_weapon_profile(profile_context) == actual
+    assert (
+        current_melee_targets_after_activation_restrictions(
+            state=state, unit_instance_id=fighter.unit_instance_id, target_ids=shot_and_fresh
+        )
+        == history_candidates
+    )
+
+    state.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary.phase_end(
+            battle_round=1, phase=BattlePhase.FIGHT, player_id="owner"
+        )
+    )
+    expired = modifiers.modified_weapon_profile(profile_context)
+    assert expired.strength == profile.strength
+    assert expired.armor_penetration == profile.armor_penetration
+    assert (
+        current_melee_targets_after_activation_restrictions(
+            state=state, unit_instance_id=fighter.unit_instance_id, target_ids=shot_and_fresh
+        )
+        == shot_and_fresh
+    )
+    assert engaged_at_start.unit_instance_id in melee_target_unit_ids(
+        scenario=scenario(state),
+        ruleset_descriptor=state.runtime_ruleset_descriptor(),
+        unit_instance_id=fighter.unit_instance_id,
+        state=state,
+    )
 
 
 @pytest.mark.parametrize(
@@ -888,3 +1063,119 @@ def test_master_of_the_pageant_commits_only_the_chosen_discount(
     assert use.command_point_cost == expected_cost
     assert state.command_point_total("player-a") == command_points - expected_cost
     assert bool(use.command_point_modifier_ids) == (option_id == "use_discount")
+
+
+def test_catalytic_stimulus_uses_one_native_d6() -> None:
+    lifecycle = _court_battle_lifecycle(
+        private_rng_seed=fixture_private_rng_seed("court-catalytic-d6-6")
+    )
+    target = "army-alpha:fulgrim-1"
+    result = _court_stratagem_decision_result(
+        lifecycle,
+        stratagem_id=court_stratagems.CATALYTIC_STIMULUS_ID,
+        target_unit_id=target,
+        phase=BattlePhase.SHOOTING,
+        command_points=1,
+        active_player_id="player-b",
+        trigger_kind=TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT,
+        trigger_payload={WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY: [target]},
+    )
+    status = lifecycle.submit_decision(result)
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    (movement,) = events(
+        LocalGameSession(lifecycle), "generic_stratagem_triggered_normal_move_requested"
+    )
+    assert isinstance(roll := movement["distance_roll"], dict)
+    assert isinstance(original := roll["original_result"], dict)
+    assert isinstance(spec := original["spec"], dict)
+    assert spec["expression"] == {"quantity": 1, "sides": 6, "modifier": 0}
+    assert original["values"] == [5]
+    assert movement["max_distance_inches"] == 5
+
+
+def test_prideful_superiority_returns_after_passing_opening_fight_window() -> None:
+    definitions = Section02Definitions(court_of_slaughter_anvanth_2026_08.catalog_package(), 0.0)
+    state, first, _ = engaged_case(definitions)
+    later = definitions.unit("000004077", identity="fulgrim")
+    other_enemy = definitions.unit("000004078", army_id="enemy", identity="other-enemy")
+    add_native(state, later, (Pose.at(29, 12),))
+    add_native(state, other_enemy, (Pose.at(32.5, 12),), enemy=True)
+    state.record_persisting_effect(
+        PersistingEffect(
+            effect_id="fixture:charge",
+            source_rule_id="core-rules:charge-move",
+            owner_player_id="owner",
+            target_unit_instance_ids=(first.unit_instance_id,),
+            started_battle_round=1,
+            started_phase=BattlePhase.CHARGE,
+            expiration=EffectExpiration.end_turn(battle_round=1, player_id="owner"),
+            effect_payload={"effect_kind": CHARGE_FIGHTS_FIRST_EFFECT_KIND},
+        )
+    )
+    for i, army in enumerate(state.army_definitions):
+        state.army_definitions[i] = replace(
+            army,
+            detachment_selection=replace(
+                army.detachment_selection,
+                faction_id="emperors-children",
+                detachment_ids=(
+                    ("court-of-the-phoenician",)
+                    if army.player_id == "owner"
+                    else ("spectacle-of-slaughter",)
+                ),
+            ),
+        )
+    checkpoint(state, FightPhaseStepKind.FIGHT)
+    state.gain_command_points(
+        player_id="owner",
+        amount=2,
+        source_id="fixture",
+        source_kind=CommandPointSourceKind.OTHER,
+        cap_exempt=True,
+    )
+    session = fight_session_for(definitions, state)
+    _apply_battle_formation_hooks_from_bundle(session.lifecycle)
+    opening = begin(session)
+    assert opening.decision_type == "use_stratagem"
+    assert any("PRIDEFUL SUPERIORITY" in option.label for option in opening.options)
+    choose(session, "decline_stratagem_window", result_id="prideful-decline-opening")
+    request = select_fight(session, first.unit_instance_id)
+    if request.decision_type == "select_fight_activation_ability":
+        choose(session, request.options[0].option_id, result_id="prideful-decline-performance")
+    for _ in range(80):
+        request = decline_moves(session)
+        if request.decision_type == "use_stratagem":
+            context = stratagem_window_context_from_request(request)
+            if context.trigger_kind is TimingTriggerKind.DURING_PHASE:
+                break
+            choose(session, "decline_stratagem_window", result_id=f"{request.request_id}:pass")
+        elif request.decision_type == "submit_melee_declaration":
+            status = declare_melee(session)
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status
+        elif request.is_parameterized_submission_request():
+            assert request.decision_type == "submit_stratagem_target_proposal", request.to_payload()
+            status = session.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id=f"{request.request_id}:decline",
+                payload={"submission_kind": "decline_stratagem_window"},
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status
+        else:
+            finite_default(session)
+    else:
+        raise AssertionError("Fight did not reach a later Stratagem window")
+
+    assert (
+        stratagem_window_context_from_request(request).trigger_kind
+        is TimingTriggerKind.DURING_PHASE
+    )
+    prideful = tuple(option for option in request.options if "PRIDEFUL SUPERIORITY" in option.label)
+    assert prideful
+    assert all(first.unit_instance_id not in option.option_id for option in prideful)
+    option = next(o for o in prideful if later.unit_instance_id in o.option_id)
+    cost = choose(session, option.option_id, result_id="prideful-late-use")
+    assert cost.decision_type == "select_stratagem_cost_modifier_option"
+    choose(session, "use_discount", result_id="prideful-late-fulgrim-discount")
+    (record,) = state.stratagem_use_records
+    assert record.command_point_cost == 1
+    assert state.command_point_total("owner") == 1

@@ -1,4 +1,4 @@
-"""Melee targets already selected during the current Fight phase."""
+"""Attack targets already selected during the current Fight phase."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.engine.fight_activation_abilities import (
     FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
 )
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.rules_unit_effects import rules_unit_effect_applications
 from warhammer40k_core.engine.rules_units import (
     rules_unit_identities_share_lineage,
@@ -22,7 +22,9 @@ if TYPE_CHECKING:
 FORBIDDEN_MELEE_TARGETS_KEY = "forbidden_melee_target_unit_instance_ids"
 
 
-def earlier_melee_target_ids(context: FightActivationAbilityContext) -> tuple[str, ...]:
+def earlier_fight_phase_attack_target_ids(
+    context: FightActivationAbilityContext,
+) -> tuple[str, ...]:
     from warhammer40k_core.engine.fight_resolution import melee_declaration_proposal_from_payload
 
     phase_events: list[EventRecord] = []
@@ -61,6 +63,35 @@ def earlier_melee_target_ids(context: FightActivationAbilityContext) -> tuple[st
                 for weapon in proposal.declarations
                 for target in weapon.target_allocations
             )
+        elif event.event_type == "out_of_phase_shooting_declaration_accepted":
+            history = payload.get("ranged_attack_history_record")
+            if (
+                not isinstance(history, dict)
+                or history.get("phase") != BattlePhase.FIGHT.value
+                or history.get("battle_round") != context.battle_round
+                or history.get("active_player_id") != context.active_player_id
+            ):
+                continue
+            attacker = history.get("unit_instance_id")
+            sequence_id = payload.get("attack_sequence_id")
+            pools = payload.get("attack_pools")
+            if not isinstance(attacker, str) or not isinstance(sequence_id, str):
+                raise GameLifecycleError("Accepted out-of-phase attacks lack source identity.")
+            if rules_unit_identities_share_lineage(
+                state=context.state,
+                first_unit_instance_id=context.unit_instance_id,
+                second_unit_instance_id=attacker,
+            ):
+                continue
+            if not isinstance(pools, list):
+                raise GameLifecycleError("Accepted out-of-phase attacks lack attack pools.")
+            other_sequence_ids.add(sequence_id)
+            for pool in pools:
+                if not isinstance(pool, dict) or not isinstance(
+                    target := pool.get("target_unit_instance_id"), str
+                ):
+                    raise GameLifecycleError("Accepted out-of-phase attack lacks a target.")
+                target_ids.add(target)
         elif event.event_type == "target_replacement_resolved":
             replacement_context = payload.get("context")
             if not isinstance(replacement_context, dict):
@@ -81,14 +112,11 @@ def current_melee_targets_after_activation_restrictions(
 ) -> tuple[str, ...]:
     if state is None or not target_ids:
         return target_ids
-    fight = state.fight_phase_state
-    if fight is None or fight.active_activation is None:
+    if state.current_battle_phase is not BattlePhase.FIGHT:
         return target_ids
-    activation_id = fight.active_activation.result_id
     if not any(
         isinstance(payload := effect.effect_payload, dict)
         and payload.get("effect_kind") == FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND
-        and payload.get("activation_result_id") == activation_id
         for effect in state.persisting_effects
     ):
         return target_ids
@@ -98,7 +126,6 @@ def current_melee_targets_after_activation_restrictions(
         if (
             not isinstance(payload, dict)
             or payload.get("effect_kind") != FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND
-            or payload.get("activation_result_id") != activation_id
         ):
             continue
         replay = payload.get("replay_payload")

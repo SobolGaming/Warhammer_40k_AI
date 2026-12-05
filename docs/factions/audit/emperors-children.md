@@ -44,12 +44,15 @@ Thrill Seekers; Pact of Excess.
 ## September detachment qualification
 
 The earlier execution labels below are historical. The Court runtime offers
-Sensational Performance at Fight activation and applies its source-bound
-weapon modifiers and melee target exclusions on acceptance. Master of the
-Pageant offers Fulgrim a finite cost choice for Sinuous Breach and Prideful
-Superiority. Catalytic Stimulus requires wounds actually lost to the enemy
-shooting sequence. Spectacle offers Single-minded Strike after Charge target
-selection and limits it to the charging Flawless Blades unit.
+Sensational Performance at Fight activation. Acceptance applies its weapon
+modifiers and target exclusions through the end of the phase, including targets
+of another unit's out-of-phase shooting in Fight. Prideful Superiority costs
+2 CP and is offered between Fight activations to units that have yet to be
+selected. Master of the Pageant offers Fulgrim an optional cost reduction for
+Sinuous Breach and Prideful Superiority. Catalytic Stimulus requires wounds
+lost to the enemy shooting sequence and grants a D6 Surge. Spectacle offers
+Single-minded Strike after Charge target selection and limits it to the
+charging Flawless Blades unit.
 
 Intoxicated by Triumph uses the enemy's completed Fall Back and its
 starting Engagement Range evidence. For 1 CP, a previously engaged Flawless
