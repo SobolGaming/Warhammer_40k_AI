@@ -22,31 +22,31 @@
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-reconstruction.json": {
-      "after_sha256": "8c410dfb00d90b9e6632d8d9decece17c567babfc2bd0de9681114ff7250efe3",
+      "after_sha256": "c2bf6f3205a3ece6b1fd845debb4b0aea0cb49e4604f42262a5c93bd3ebce98e",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "8c410dfb00d90b9e6632d8d9decece17c567babfc2bd0de9681114ff7250efe3",
+          "after": "c2bf6f3205a3ece6b1fd845debb4b0aea0cb49e4604f42262a5c93bd3ebce98e",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-visibility.json": {
-      "after_sha256": "9c1087d23afccfe29672fbaf79c55eb07a36e8e870a63daa12b5f8852a941cc4",
+      "after_sha256": "6831c985c4296a3aa003e4a48e883ac22fc93af86ee73ac167d6cf14f0ab0543",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9c1087d23afccfe29672fbaf79c55eb07a36e8e870a63daa12b5f8852a941cc4",
+          "after": "6831c985c4296a3aa003e4a48e883ac22fc93af86ee73ac167d6cf14f0ab0543",
           "before": null
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "b0bd201c251b13f7415ff593070463227970f07e1660797e3cd5497212d9ec80",
+      "after_sha256": "82f9f90f02334d1806615e4aa70f03e5c3f23d18c300699098a0f6adf5e6963d",
       "before_sha256": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670",
       "owners": {
         "@document": {
-          "after": "b0bd201c251b13f7415ff593070463227970f07e1660797e3cd5497212d9ec80",
+          "after": "82f9f90f02334d1806615e4aa70f03e5c3f23d18c300699098a0f6adf5e6963d",
           "before": "b154c6dcfb30b63127c094d06e5b8fb3a6d18cdec5289d42fb4df5da282ee670"
         }
       }
@@ -393,6 +393,84 @@
         }
       }
     },
+    "tests/rules/section02/test_02_02_constructed_contracts.py": {
+      "after_sha256": "ce2bbfe114ab9189dee2e801b685613642233538723a2c6928e1410665088490",
+      "before_sha256": "f123dd2c7005b3e16c3bcfca17d8180fbf1ea9651309674f2ccca8a054d4207e",
+      "owners": {
+        "@module": {
+          "after": "f0c2ca88ec06db1e94108b91b2131a282ccb6265eee7200ac48987acc6a3b39f",
+          "before": "1a9ffe5da81178d51f3305d3d6c58ca1b9f88ff0d38a390f23c5c96951f964d9"
+        },
+        "test_02_02_03_random_move_is_resolved_at_selection_and_used_for_budget": {
+          "after": "df74992f9e32d325c9751dc0cfe38de14f246b2237eb00cac78e2eafe1ce22a1",
+          "before": "ddbd05170de10523bd337a33d95ccf35269ab4594c2313ace27e141480a518cf"
+        }
+      }
+    },
+    "tests/support/daemons_v995_native_smoke.py": {
+      "after_sha256": "96c8eefeffd24e84051db3c5e3a84ba2d7b4716b347247a8cc9a5efba79e9d70",
+      "before_sha256": null,
+      "owners": {
+        "@module": {
+          "after": "5eeb7b6db79ffc23899fe6095d4aa12f38a61373c48238c401b8a662525ea81f",
+          "before": null
+        },
+        "_assert_completed_phases": {
+          "after": "f711f27852a8183f7bc655fa116c5af081808256680808c6030099a8ee94836f",
+          "before": null
+        },
+        "_assert_reserve_history": {
+          "after": "f291a8d5efba112105b7e762f7108fe2a1825ef721332e5ca2a8290ada99ee30",
+          "before": null
+        },
+        "_drive_smoke": {
+          "after": "d789f16b4d0900a100e88f9623ee22aa9316c59f0a8f6c53a85446ac0249c27d",
+          "before": null
+        },
+        "_placements": {
+          "after": "a34eccc2c3e24c7fbe6c6c29de25f0a69b2006392a3cab7e97fd02927cf4ae01",
+          "before": null
+        },
+        "_reserve_action": {
+          "after": "d83c29298a5b8e987825425831e72ba34ce50a6e835d6c3a8545fa31e4cef7e5",
+          "before": null
+        },
+        "_sequencing_option_id": {
+          "after": "36cc67fb71e0898fd3c31dae6445366fc3b5706401d71fe541af09a7a0f4ada9",
+          "before": null
+        },
+        "_start_matchup": {
+          "after": "6022c06afe468dcc4c529b3b1f755b03f04fc22938e6cc8582458ccdf8fead8d",
+          "before": null
+        },
+        "_verify_replay": {
+          "after": "32b11bd39e293db0eed5c804737212013b799dc2a75654939b11c1b12d74573a",
+          "before": null
+        },
+        "_write_checkpoint": {
+          "after": "88cda6545e7e3add174f9b7c6d6d29935921a991f9505e2c7f5fac4d14ae3f4e",
+          "before": null
+        },
+        "main": {
+          "after": "6869f0587fe62259f35b5e502fcc40f33e8df7d029398105649145c24736064f",
+          "before": null
+        }
+      }
+    },
+    "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py": {
+      "after_sha256": "97afeb4c4344117fb3163f9a1992986dc59f4d7ea78e65b0d5b8d996c0c52ddb",
+      "before_sha256": "2eceb2791c54846982603e64a67ad594336d530e6135c563bbb62fc488c53f01",
+      "owners": {
+        "@module": {
+          "after": "389618a9478005583eed517f7d2a4eb295fa133d45afaa82ebc007e1dba68cfe",
+          "before": "0ef53246e931d64e7511c304bb10a0214b83c8b90bcc874c6abbd677734f9604"
+        },
+        "test_denizens_target_policy_requires_deep_strike_arriving_unit": {
+          "after": "c4ce165828d5fb35c28f3997aa37bed9b493a12cccc15fe244e09a7ff0c23e2f",
+          "before": "6c988c50c45986df234f8601c1da880360bb7fbc2210a0d5f4a5f0d60a6e7cb2"
+        }
+      }
+    },
     "tools/generate_chaos_daemons_v995_stratagem_correction.py": {
       "after_sha256": "1c1ff10f4089ac1fc016e842cbf427a8814aaabeb37f210256236b703d67c4a3",
       "before_sha256": null,
@@ -422,7 +500,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "abf6781c70e17e08569ceb3b513273809d1d90e0ed326318bcc847a3726210cc",
+  "operation_map_sha256": "c982d1c41e3bd8b76c34ed52c6973134521da45ed0c397890a1d3c6e12fc7d67",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "docs/ADAPTER_DECISION_CONTRACT.md": {
@@ -666,6 +744,36 @@
       "selected_families": [],
       "source_obligation": "The September faction pack fixes costs and timing and binds Denizens to Deep Strike.",
       "unchanged_work": "One retained Exalted Flamer and Flamers fixture exercises the native reserve decisions."
+    },
+    "tests/rules/section02/test_02_02_constructed_contracts.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "qualification40-exact-d868099a0e2e5c36"
+      ],
+      "rationale": "Supply the production default stratagem index for constructed movement selection.",
+      "selected_families": [],
+      "source_obligation": "Core Movement is exercised through the production decision request contract.",
+      "unchanged_work": "The fixture evaluates the same deterministic movement distance and budget."
+    },
+    "tests/support/daemons_v995_native_smoke.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-v995-two-round-opt-in-fixture"
+      ],
+      "rationale": "Provide the opt-in two-round native matchup and replay for both exact v995 Daemons rosters.",
+      "selected_families": [],
+      "source_obligation": "Run the pinned lists against the published Tournament Companion layout and authority offers.",
+      "unchanged_work": "The comparison drivers, sample counts, engine runtime and policy budgets are retained."
+    },
+    "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-v995-denizens-archived-target-test"
+      ],
+      "rationale": "Pass the authoritative committed ingress context to the archived Denizens target validator.",
+      "selected_families": [],
+      "source_obligation": "The pinned Denizens target requires the current unit committed to Deep Strike ingress.",
+      "unchanged_work": "The test keeps its eligibility before arrival and denial after arrival checks."
     },
     "tools/generate_chaos_daemons_v995_stratagem_correction.py": {
       "category": "rule_semantics",
