@@ -5,9 +5,9 @@ from dataclasses import replace
 import pytest
 from tests.factions.world_eaters.unit.scorn_the_witch_scenarios import (
     FORMATION,
-    _place,
     exercise_scorn_resumes_native_hazardous_after_restore_and_replay,
     exercise_scorn_the_witch_interrupts_native_mortal_wound_allocation,
+    place_scorn_unit,
 )
 from tools.generate_berzerkers_development_catalog import (
     ROSTER_PATH,
@@ -126,9 +126,9 @@ def test_scorn_the_witch_resumes_core_explosives_through_the_session(
     assert board is not None
     state.replace_battlefield_state(replace(board, terrain_features=()))
     source_id = "berzerkers-b:goremongers"
-    _place(state, player="player-a", unit_id="berzerkers-a:slaughterbound", x=14)
-    _place(state, player="player-a", unit_id="berzerkers-a:exalted-eightbound-1", x=17)
-    _place(state, player="player-b", unit_id=source_id, x=22)
+    place_scorn_unit(state, player="player-a", unit_id="berzerkers-a:slaughterbound", x=14)
+    place_scorn_unit(state, player="player-a", unit_id="berzerkers-a:exalted-eightbound-1", x=17)
+    place_scorn_unit(state, player="player-b", unit_id=source_id, x=22)
     accounted = set(state.unavailable_model_ids())
     assert state.battlefield_state is not None
     accounted.update(state.battlefield_state.placed_model_ids())

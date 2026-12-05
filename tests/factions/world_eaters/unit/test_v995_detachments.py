@@ -758,7 +758,9 @@ def test_v995_wrath_of_khorne_excludes_ineligible_native_fighters(
         "player-a": f"berzerkers-a:{selection_id}",
         "player-b": f"berzerkers-b:{selection_id}",
     }
-    positions = {unit: poses for unit, poses in POSITIONS.items() if unit != TARGET}
+    positions: dict[str, tuple[tuple[float, float], ...]] = {
+        unit: poses for unit, poses in POSITIONS.items() if unit != TARGET
+    }
     positions.update({unit_by_player["player-a"]: left, unit_by_player["player-b"]: right})
     session = staged_mirror_fight(
         development_session,

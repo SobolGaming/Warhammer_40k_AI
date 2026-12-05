@@ -37,7 +37,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 
-def _place_rule_test_unit(
+def place_rule_test_unit(
     state: GameState, *, unit_id: str, positions: tuple[tuple[float, float], ...]
 ) -> None:
     board = state.battlefield_state
@@ -331,11 +331,11 @@ def exercise_punish_the_craven_native_fall_back(
     if attached_enemy:
         enemy_positions = ((21.0, 16.0), (22.8, 16.0), (24.6, 16.0))
         enemy_component_ids.add(enemy_leader_id)
-        _place_rule_test_unit(state, unit_id=enemy_leader_id, positions=((22.8, 14.0),))
-    _place_rule_test_unit(state, unit_id=enemy_component_id, positions=enemy_positions)
+        place_rule_test_unit(state, unit_id=enemy_leader_id, positions=((22.8, 14.0),))
+    place_rule_test_unit(state, unit_id=enemy_component_id, positions=enemy_positions)
     bloodcrushers_id = "cavalcade-a:bloodcrushers-1"
     if variant == "cavalcade":
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state,
             unit_id=bloodcrushers_id,
             positions=tuple((19.5 + 3.5 * (i % 3), 19.6 + 3.5 * (i // 3)) for i in range(6)),
@@ -345,10 +345,10 @@ def exercise_punish_the_craven_native_fall_back(
         # Engagement is with a bodyguard model. The attached Epic Hero supplies CHARACTER.
         front_y = 18.8 if enemy_name == "goremongers" or attached_enemy else 19.3
         formation_x = 4.0 if variant in ("no_character", "no_engaged_character") else 17.6
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state, unit_id=leader_id, positions=((formation_x + 3.4, front_y + 4.4),)
         )
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state,
             unit_id=guard_id,
             positions=tuple(
@@ -357,7 +357,7 @@ def exercise_punish_the_craven_native_fall_back(
         )
         jakhals_id = "berzerkers-a:jakhals"
         jakhals_x = 18.0 if variant == "no_character" else 28.0
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state,
             unit_id=jakhals_id,
             positions=tuple((jakhals_x + 1.5 * (i % 5), 19.1 + 1.5 * (i // 5)) for i in range(10)),
@@ -388,7 +388,7 @@ def exercise_punish_the_craven_native_fall_back(
         }
     )
     for unit_id, positions in spectator_positions.items():
-        _place_rule_test_unit(state, unit_id=unit_id, positions=positions)
+        place_rule_test_unit(state, unit_id=unit_id, positions=positions)
 
     already_placed = friendly_ids | enemy_component_ids | spectator_positions.keys()
     embarked_model_ids = set(state.embarked_model_ids())
@@ -401,7 +401,7 @@ def exercise_punish_the_craven_native_fall_back(
     )
     for slot, unit in enumerate(other_units):
         x, y = 8.0 + 8.2 * (slot % 5), 36.0 + 7.0 * (slot // 5)
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state,
             unit_id=unit.unit_instance_id,
             positions=tuple(
@@ -795,12 +795,12 @@ def exercise_punish_the_craven_native_fall_back(
         assert wounds_lost == expected_mortals
 
 
-_HACK_AND_SLASH_OPTION_PREFIX = (
+HACK_AND_SLASH_OPTION_PREFIX = (
     f"use-stratagem:{world_eaters_faction_pack_2026_09.HACK_AND_SLASH_STRATAGEM_ID}:target:"
 )
 
 
-def _hack_and_slash_session(
+def hack_and_slash_session(
     development_package: CanonicalCatalogPackage, *, scenario: Literal["charge", "heroic", "pass"]
 ) -> LocalGameSession:
     from tests.factions.world_eaters.world_eaters_helpers import _world_eaters_catalog
@@ -919,7 +919,7 @@ def _hack_and_slash_session(
     return LocalGameSession(lifecycle)
 
 
-def _complete_hack_and_slash_charge(
+def complete_hack_and_slash_charge(
     session: LocalGameSession, *, unit_id: str, target_id: str, endpoint: Pose | None = None
 ) -> None:
     from tests.charge_distance_helpers import select_targets
@@ -961,11 +961,11 @@ def _complete_hack_and_slash_charge(
     assert status.status_kind is not LifecycleStatusKind.INVALID, status
 
 
-def _hack_and_slash_options(request: DecisionRequest) -> tuple[str, ...]:
+def hack_and_slash_options(request: DecisionRequest) -> tuple[str, ...]:
     return tuple(
         option.option_id
         for option in request.options
-        if option.option_id.startswith(_HACK_AND_SLASH_OPTION_PREFIX)
+        if option.option_id.startswith(HACK_AND_SLASH_OPTION_PREFIX)
     )
 
 
@@ -979,15 +979,15 @@ def exercise_hack_and_slash_later_fight_window_changes_armour_saves_and_expires(
     from warhammer40k_core.engine.saves import SavingThrowPayload
     from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
 
-    session = _hack_and_slash_session(development_package, scenario="charge")
+    session = hack_and_slash_session(development_package, scenario="charge")
     state = session.lifecycle.state
     assert state is not None
     player_id = "player-a"
     first, charger = "army-alpha:first", "army-alpha:charger"
-    first_use = f"{_HACK_AND_SLASH_OPTION_PREFIX}{first}"
-    charger_use = f"{_HACK_AND_SLASH_OPTION_PREFIX}{charger}"
-    _complete_hack_and_slash_charge(session, unit_id=first, target_id="army-beta:first-target")
-    _complete_hack_and_slash_charge(session, unit_id=charger, target_id="army-beta:defender")
+    first_use = f"{HACK_AND_SLASH_OPTION_PREFIX}{first}"
+    charger_use = f"{HACK_AND_SLASH_OPTION_PREFIX}{charger}"
+    complete_hack_and_slash_charge(session, unit_id=first, target_id="army-beta:first-target")
+    complete_hack_and_slash_charge(session, unit_id=charger, target_id="army-beta:defender")
     assert [row["unit_instance_id"] for row in events(session, "charge_move_completed")] == [
         first,
         charger,
@@ -995,12 +995,12 @@ def exercise_hack_and_slash_later_fight_window_changes_armour_saves_and_expires(
     choose(session, pending_request(session), "complete_charge_phase")
     for _ in range(35):
         request = pending_request(session)
-        if _hack_and_slash_options(request):
+        if hack_and_slash_options(request):
             break
         submit_fixture_request(session, request)
     else:
         raise AssertionError("First native pre-selection window was never offered")
-    assert set(_hack_and_slash_options(request)) == {first_use, charger_use}
+    assert set(hack_and_slash_options(request)) == {first_use, charger_use}
     choose(session, request, DECLINE_STRATAGEM_WINDOW_OPTION_ID)
     assert state.command_point_total(player_id) == 4
     request = pending_request(session)
@@ -1009,15 +1009,15 @@ def exercise_hack_and_slash_later_fight_window_changes_armour_saves_and_expires(
     choose(session, request, first_activation)
     for _ in range(45):
         request = pending_request(session)
-        if _hack_and_slash_options(request):
+        if hack_and_slash_options(request):
             break
         assert not events(session, "command_points_spent")
         submit_fixture_request(session, request)
     else:
         raise AssertionError("Later native pre-selection window was never offered")
     assert events(session, "fight_activation_completed")[0]["unit_instance_id"] == first
-    assert _hack_and_slash_options(request) == (charger_use,)
-    for forbidden_option in (first_use, f"{_HACK_AND_SLASH_OPTION_PREFIX}army-alpha:uncharged"):
+    assert hack_and_slash_options(request) == (charger_use,)
+    for forbidden_option in (first_use, f"{HACK_AND_SLASH_OPTION_PREFIX}army-alpha:uncharged"):
         with pytest.raises(DecisionError, match="not in the finite action space"):
             session.submit_option(
                 request_id=request.request_id,
@@ -1058,7 +1058,7 @@ def exercise_hack_and_slash_later_fight_window_changes_armour_saves_and_expires(
             request = pending_request(branch)
             if branch_state.current_battle_phase is not BattlePhase.FIGHT:
                 break
-            assert not _hack_and_slash_options(request)
+            assert not hack_and_slash_options(request)
             submit_fixture_request(branch, request)
         else:
             raise AssertionError("Fight phase failed to finish")
@@ -1097,19 +1097,19 @@ def exercise_hack_and_slash_reopens_after_an_eligible_fight_pass(
     from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
 
     # Construct the Fight boundary after the charged units lost their nearby targets.
-    session = _hack_and_slash_session(development_package, scenario="pass")
+    session = hack_and_slash_session(development_package, scenario="pass")
     intervener = "army-beta:charger"
-    option = f"{_HACK_AND_SLASH_OPTION_PREFIX}{intervener}"
+    option = f"{HACK_AND_SLASH_OPTION_PREFIX}{intervener}"
     for _ in range(20):
         window = pending_request(session)
         assert window.decision_type != "select_fight_activation"
-        if _hack_and_slash_options(window):
+        if hack_and_slash_options(window):
             break
         submit_fixture_request(session, window)
     else:
         raise AssertionError("The first defensive Stratagem window was never offered")
     assert window.actor_id == "player-b"
-    assert _hack_and_slash_options(window) == (option,)
+    assert hack_and_slash_options(window) == (option,)
 
     already_used = session.fork()
     for branch, answer in (
@@ -1133,7 +1133,7 @@ def exercise_hack_and_slash_reopens_after_an_eligible_fight_pass(
             renewed_window = pending_request(branch)
             assert renewed_window.decision_type == "use_stratagem"
             assert renewed_window.actor_id == "player-b"
-            assert _hack_and_slash_options(renewed_window) == (option,)
+            assert hack_and_slash_options(renewed_window) == (option,)
             window_events = events(branch, "active_fight_phase_stratagem_window_opened")
             assert len(window_events) == 2
             opening, renewed = (

@@ -29,7 +29,7 @@ from warhammer40k_core.geometry.pose import Pose
 FORMATION = "attached-unit:berzerkers-a:exalted-eightbound-1"
 
 
-def _place(state: GameState, *, player: str, unit_id: str, x: int, y: int = 12) -> None:
+def place_scorn_unit(state: GameState, *, player: str, unit_id: str, x: int, y: int = 12) -> None:
     board = state.battlefield_state
     owner = state.army_definition_for_player(player)
     assert board is not None
@@ -101,11 +101,11 @@ def exercise_scorn_the_witch_interrupts_native_mortal_wound_allocation(
     opponent = state.army_definition_for_player("player-b")
     assert opponent is not None
     source_unit = opponent.unit_by_id("berzerkers-b:angron")
-    _place(state, player="player-a", unit_id="berzerkers-a:slaughterbound", x=15)
-    _place(state, player="player-a", unit_id="berzerkers-a:exalted-eightbound-1", x=18)
-    _place(state, player="player-b", unit_id=source_unit.unit_instance_id, x=24)
-    _place(state, player="player-a", unit_id="berzerkers-a:angron", x=30)
-    _place(state, player="player-a", unit_id="berzerkers-a:jakhals", x=36)
+    place_scorn_unit(state, player="player-a", unit_id="berzerkers-a:slaughterbound", x=15)
+    place_scorn_unit(state, player="player-a", unit_id="berzerkers-a:exalted-eightbound-1", x=18)
+    place_scorn_unit(state, player="player-b", unit_id=source_unit.unit_instance_id, x=24)
+    place_scorn_unit(state, player="player-a", unit_id="berzerkers-a:angron", x=30)
+    place_scorn_unit(state, player="player-a", unit_id="berzerkers-a:jakhals", x=36)
     removed = _stage_rage_eternal_casualty(state, decisions) if revive else None
     source_rule_id = "test-scorn:opposing-ability"
     progress = MortalWoundApplicationProgress.start(
@@ -293,7 +293,7 @@ def _stage_rage_eternal_casualty(state: GameState, decisions: DecisionController
         if board.unit_placement_or_none(unit.unit_instance_id) is None
     )
     for index, (player, unit_id) in enumerate(undeployed):
-        _place(
+        place_scorn_unit(
             state, player=player, unit_id=unit_id, x=2 + 4 * (index % 13), y=24 + index // 13 * 10
         )
     record_current_battlefield_placements_for_fixture(state, decisions=decisions)

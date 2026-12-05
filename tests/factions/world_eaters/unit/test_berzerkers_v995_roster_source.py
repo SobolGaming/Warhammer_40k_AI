@@ -9,14 +9,14 @@ import pytest
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.destruction_occurrence_fixture_helpers import destroy_rule_model_for_fixture
 from tests.factions.world_eaters.unit.berzerkers_v995_roster_source_scenarios import (
-    _HACK_AND_SLASH_OPTION_PREFIX,
-    _complete_hack_and_slash_charge,
-    _hack_and_slash_options,
-    _hack_and_slash_session,
-    _place_rule_test_unit,
+    HACK_AND_SLASH_OPTION_PREFIX,
+    complete_hack_and_slash_charge,
     exercise_hack_and_slash_later_fight_window_changes_armour_saves_and_expires,
     exercise_hack_and_slash_reopens_after_an_eligible_fight_pass,
     exercise_punish_the_craven_native_fall_back,
+    hack_and_slash_options,
+    hack_and_slash_session,
+    place_rule_test_unit,
 )
 from tests.phase13b_shooting_declaration_helpers import (
     _mission_setup,
@@ -2230,16 +2230,16 @@ def test_bloody_stampede_targets_the_physical_bearer_and_has_one_tiered_d6(
     formation_id = f"attached-unit:{guard_id}"
     bearer_target = "berzerkers-b:eightbound-1"
     bodyguard_target = "berzerkers-b:goremongers"
-    _place_rule_test_unit(state, unit_id=leader_id, positions=((20, 20),))
-    _place_rule_test_unit(
+    place_rule_test_unit(state, unit_id=leader_id, positions=((20, 20),))
+    place_rule_test_unit(
         state,
         unit_id=guard_id,
         positions=tuple((16.6 + 1.7 * (i % 5), 22.7 + 1.7 * (i // 5)) for i in range(10)),
     )
-    _place_rule_test_unit(
+    place_rule_test_unit(
         state, unit_id=bearer_target, positions=((23.6, 20), (25.4, 20), (27.2, 20))
     )
-    _place_rule_test_unit(
+    place_rule_test_unit(
         state,
         unit_id=bodyguard_target,
         positions=tuple((16.6 + 1.4 * (i % 4), 27 + 1.4 * (i // 4)) for i in range(8)),
@@ -2310,19 +2310,19 @@ def test_legendary_killer_and_beacons_use_the_native_melee_modifier_scopes(
     formation_id = f"attached-unit:{bodyguard_id}"
     target_id = "berzerkers-b:goremongers"
     state.remove_transport_cargo_state("berzerkers-a:chaos-rhino")
-    _place_rule_test_unit(state, unit_id=kharn_id, positions=((19, 25),))
-    _place_rule_test_unit(
+    place_rule_test_unit(state, unit_id=kharn_id, positions=((19, 25),))
+    place_rule_test_unit(
         state,
         unit_id=bodyguard_id,
         positions=tuple((16.5 + 1.7 * (i % 5), 27 + 1.7 * (i // 5)) for i in range(10)),
     )
     for suffix, x in ((1, 12.5), (2, 25.5)):
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state,
             unit_id=f"berzerkers-a:eightbound-{suffix}",
             positions=tuple((x, 24.0 + 1.8 * i) for i in range(3)),
         )
-    _place_rule_test_unit(
+    place_rule_test_unit(
         state,
         unit_id=target_id,
         positions=tuple((33 + 1.5 * (i % 4), 25 + 1.5 * (i // 4)) for i in range(8)),
@@ -2532,9 +2532,9 @@ def test_furious_onslaught_rerolls_only_against_the_nearest_eligible_ranged_targ
     firer_id = "berzerkers-a:forgefiend-1"
     near = "berzerkers-b:chaos-rhino"
     far = "berzerkers-b:forgefiend-1"
-    _place_rule_test_unit(state, unit_id=firer_id, positions=((5, 29),))
-    _place_rule_test_unit(state, unit_id=near, positions=((14, 25),))
-    _place_rule_test_unit(state, unit_id=far, positions=((20, 34),))
+    place_rule_test_unit(state, unit_id=firer_id, positions=((5, 29),))
+    place_rule_test_unit(state, unit_id=near, positions=((14, 25),))
+    place_rule_test_unit(state, unit_id=far, positions=((20, 34),))
     modifiers = build_runtime_content_bundle_for_armies(
         config=lifecycle.config, armies=tuple(state.army_definitions)
     ).runtime_modifier_registry
@@ -2565,8 +2565,8 @@ def test_furious_onslaught_rerolls_only_against_the_nearest_eligible_ranged_targ
         modifiers.attack_reroll_permission_contexts(replace(context, target_unit_instance_id=far))
         == ()
     )
-    _place_rule_test_unit(state, unit_id=far, positions=((38, 34),))
-    _place_rule_test_unit(state, unit_id=near, positions=((29, 25),))
+    place_rule_test_unit(state, unit_id=far, positions=((38, 34),))
+    place_rule_test_unit(state, unit_id=near, positions=((29, 25),))
     assert modifiers.attack_reroll_permission_contexts(context) == ()
 
 
@@ -2585,14 +2585,14 @@ def test_berzerker_and_jakhal_icons_add_two_dice_only_after_unit_destruction(
     berzerkers = "berzerkers-a:khorne-berzerkers-1"
     jakhals = "berzerkers-a:jakhals"
     kharn = "berzerkers-a:kharn-the-betrayer"
-    _place_rule_test_unit(state, unit_id=kharn, positions=((8, 25),))
+    place_rule_test_unit(state, unit_id=kharn, positions=((8, 25),))
     for unit_id, origin, count in (
         (berzerkers, 6, 10),
         (jakhals, 16, 10),
         ("berzerkers-b:goremongers", 26, 8),
         ("berzerkers-b:eightbound-1", 36, 3),
     ):
-        _place_rule_test_unit(
+        place_rule_test_unit(
             state,
             unit_id=unit_id,
             positions=tuple((origin + 1.8 * (i % 5), 27 + 1.8 * (i // 5)) for i in range(count)),
@@ -2830,9 +2830,9 @@ def test_hack_and_slash_offers_both_players_before_first_fight_selection(
         StratagemTargetKind,
     )
 
-    session = _hack_and_slash_session(development_package, scenario="heroic")
+    session = hack_and_slash_session(development_package, scenario="heroic")
     first, intervener = "army-alpha:first", "army-beta:charger"
-    _complete_hack_and_slash_charge(session, unit_id=first, target_id="army-beta:first-target")
+    complete_hack_and_slash_charge(session, unit_id=first, target_id="army-beta:first-target")
     request = pending_request(session)
     proposal = _heroic_proposal_from_request(request).with_binding(
         StratagemTargetBinding(
@@ -2848,7 +2848,7 @@ def test_hack_and_slash_offers_both_players_before_first_fight_selection(
         payload=validate_json_value({"proposal": proposal.to_payload()}),
     )
     assert status.status_kind is not LifecycleStatusKind.INVALID, status
-    _complete_hack_and_slash_charge(
+    complete_hack_and_slash_charge(
         session,
         unit_id=intervener,
         target_id=first,
@@ -2861,7 +2861,7 @@ def test_hack_and_slash_offers_both_players_before_first_fight_selection(
     for _ in range(35):
         opportunity = pending_request(session)
         assert opportunity.decision_type != "select_fight_activation"
-        if _hack_and_slash_options(opportunity):
+        if hack_and_slash_options(opportunity):
             break
         submit_fixture_request(session, opportunity)
     else:
@@ -2869,7 +2869,7 @@ def test_hack_and_slash_offers_both_players_before_first_fight_selection(
 
     # Both players can use the Stratagem at this boundary. Core 01.03.02 offers A first.
     assert opportunity.actor_id == "player-a"
-    assert _hack_and_slash_options(opportunity) == (f"{_HACK_AND_SLASH_OPTION_PREFIX}{first}",)
+    assert hack_and_slash_options(opportunity) == (f"{HACK_AND_SLASH_OPTION_PREFIX}{first}",)
     choose(session, opportunity, DECLINE_STRATAGEM_WINDOW_OPTION_ID)
 
     opponent_window = pending_request(session)
@@ -2879,8 +2879,8 @@ def test_hack_and_slash_offers_both_players_before_first_fight_selection(
     assert state is not None
     assert FightsFirstRegistry.from_state(state).charged_unit_ids() == (first, intervener)
     assert not events(session, "fight_activation_selected")
-    option = f"{_HACK_AND_SLASH_OPTION_PREFIX}{intervener}"
-    assert _hack_and_slash_options(opponent_window) == (option,)
+    option = f"{HACK_AND_SLASH_OPTION_PREFIX}{intervener}"
+    assert hack_and_slash_options(opponent_window) == (option,)
 
     control = session.fork()
     for branch, answer, expected_cost in (

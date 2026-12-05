@@ -2,13 +2,13 @@
 
 import pytest
 from tests.factions.world_eaters.unit.blood_offering_scenarios import (
-    _advance_to_death,
-    _checkpoint,
-    _submit_lethal_escape,
+    advance_to_death,
+    blood_offering_checkpoint,
     build_native_package,
     exercise_blood_offering_does_not_offer_without_both_authorities_and_cp,
     exercise_blood_offering_native_death_accept_decline_restore_and_replay,
     exercise_blood_offering_native_desperate_escape_uses_pre_removal_range,
+    submit_lethal_escape,
 )
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
@@ -53,7 +53,7 @@ def test_blood_offering_native_desperate_escape_uses_pre_removal_range(
 def test_fully_destroyed_fall_back_completes_without_persisting_movement_state(
     native_package: CanonicalCatalogPackage,
 ) -> None:
-    session, _ = _checkpoint(
+    session, _ = blood_offering_checkpoint(
         native_package,
         hazard=False,
         escape=True,
@@ -61,7 +61,7 @@ def test_fully_destroyed_fall_back_completes_without_persisting_movement_state(
         in_range=True,
         enabled=False,
     )
-    state = _submit_lethal_escape(session)
+    state = submit_lethal_escape(session)
     (death,) = state.primary_unit_destruction_states
     assert death.destroyed_unit_instance_id == "own:victim"
     assert death.phase == "movement"
@@ -100,7 +100,7 @@ def test_fully_destroyed_fall_back_completes_without_persisting_movement_state(
 
 
 def test_blood_offering_terrain_and_duplicate(native_package: CanonicalCatalogPackage) -> None:
-    session, marker_id = _checkpoint(
+    session, marker_id = blood_offering_checkpoint(
         native_package,
         hazard=False,
         available_cp=2,
@@ -109,7 +109,7 @@ def test_blood_offering_terrain_and_duplicate(native_package: CanonicalCatalogPa
         terrain=True,
         duplicate=True,
     )
-    request = _advance_to_death(session, hazard=False, duplicate=True)
+    request = advance_to_death(session, hazard=False, duplicate=True)
     assert request is not None
     (option,) = [row for row in request.options if row.label.startswith("Blood Offering")]
     state = session.lifecycle.state
@@ -122,7 +122,7 @@ def test_blood_offering_terrain_and_duplicate(native_package: CanonicalCatalogPa
     )
     assert status.status_kind is not LifecycleStatusKind.INVALID
     assert state.sticky_objective_control_states[0].objective_id == marker_id
-    assert _advance_to_death(session, hazard=False, fired=True) is None
+    assert advance_to_death(session, hazard=False, fired=True) is None
     assert {
         record.destroyed_unit_instance_id for record in state.primary_unit_destruction_states
     } == {"own:victim", "own:second-victim"}

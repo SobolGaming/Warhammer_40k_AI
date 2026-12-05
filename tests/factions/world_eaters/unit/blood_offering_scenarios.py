@@ -46,7 +46,7 @@ def build_native_package() -> CanonicalCatalogPackage:
     return build_catalog_package(roster, retained_source_rows(roster))
 
 
-def _checkpoint(
+def blood_offering_checkpoint(
     package: CanonicalCatalogPackage,
     *,
     hazard: bool,
@@ -201,7 +201,7 @@ def _terrain_objective() -> TerrainFeatureDefinition:
     )
 
 
-def _advance_to_death(
+def advance_to_death(
     session: LocalGameSession,
     *,
     hazard: bool,
@@ -274,10 +274,10 @@ def _answer_unrelated_choice(session: LocalGameSession, request: DecisionRequest
 def exercise_blood_offering_native_death_accept_decline_restore_and_replay(
     native_package: CanonicalCatalogPackage, hazard: bool
 ) -> None:
-    session, marker_id = _checkpoint(
+    session, marker_id = blood_offering_checkpoint(
         native_package, hazard=hazard, available_cp=1, in_range=True, enabled=True
     )
-    offered = _advance_to_death(session, hazard=hazard)
+    offered = advance_to_death(session, hazard=hazard)
     assert offered is not None
     assert offered.actor_id == "owner"
     (use_option,) = [row for row in offered.options if row.label.startswith("Blood Offering")]
@@ -307,7 +307,7 @@ def exercise_blood_offering_native_death_accept_decline_restore_and_replay(
         assert [row.objective_id for row in follow_up.sticky_objective_control_states] == (
             [marker_id] if accept else []
         )
-        assert _advance_to_death(restored, hazard=hazard, fired=True) is None
+        assert advance_to_death(restored, hazard=hazard, fired=True) is None
         phase_end = next(
             row
             for row in follow_up.objective_control_records
@@ -339,10 +339,10 @@ def exercise_blood_offering_native_death_accept_decline_restore_and_replay(
 def exercise_blood_offering_does_not_offer_without_both_authorities_and_cp(
     native_package: CanonicalCatalogPackage, cp: int, in_range: bool, enabled: bool
 ) -> None:
-    session, marker_id = _checkpoint(
+    session, marker_id = blood_offering_checkpoint(
         native_package, hazard=False, available_cp=cp, in_range=in_range, enabled=enabled
     )
-    assert _advance_to_death(session, hazard=False) is None
+    assert advance_to_death(session, hazard=False) is None
     state = session.lifecycle.state
     assert state is not None
     assert any(
@@ -381,7 +381,7 @@ def exercise_blood_offering_does_not_offer_without_both_authorities_and_cp(
         assert state.command_point_total("owner") == cp
 
 
-def _submit_lethal_escape(session: LocalGameSession) -> GameState:
+def submit_lethal_escape(session: LocalGameSession) -> GameState:
     from tests.support.section09_fixtures import propose
 
     for _ in range(8):
@@ -418,7 +418,7 @@ def _submit_lethal_escape(session: LocalGameSession) -> GameState:
 def exercise_blood_offering_native_desperate_escape_uses_pre_removal_range(
     native_package: CanonicalCatalogPackage,
 ) -> None:
-    session, marker_id = _checkpoint(
+    session, marker_id = blood_offering_checkpoint(
         native_package,
         hazard=False,
         escape=True,
@@ -426,7 +426,7 @@ def exercise_blood_offering_native_desperate_escape_uses_pre_removal_range(
         in_range=True,
         enabled=True,
     )
-    state = _submit_lethal_escape(session)
+    state = submit_lethal_escape(session)
     request = session.advance_until_decision_or_terminal().decision_request
     assert request is not None
     assert request.decision_type == "use_stratagem"

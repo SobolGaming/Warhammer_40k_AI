@@ -6,12 +6,12 @@ import json
 
 import pytest
 from tests.factions.world_eaters.unit.favoured_of_khorne_scenarios import (
-    _NO_BLESSING,
-    _reach_player_a_blessings,
-    _session,
-    _submit,
+    NO_BLESSING,
     build_development_catalog,
     exercise_favoured_native_blessings_roll,
+    favoured_session,
+    reach_player_a_blessings,
+    submit_blessings_choice,
 )
 from tests.psychic_modifier_helpers import pending_request
 
@@ -49,16 +49,16 @@ def test_favoured_native_blessings_roll(
 
 
 def _start_angron_mode(session: LocalGameSession) -> DecisionRequest:
-    request = _reach_player_a_blessings(session, off_board=False)
+    request = reach_player_a_blessings(session, off_board=False)
     assert pack.BLOOD_GODS_FAVOUR_MODE in {option.option_id for option in request.options}
-    status = _submit(session, request, pack.BLOOD_GODS_FAVOUR_MODE)
+    status = submit_blessings_choice(session, request, pack.BLOOD_GODS_FAVOUR_MODE)
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
     return pending_request(session)
 
 
 @pytest.fixture(scope="module")
 def combined_session(development_catalog: CanonicalCatalogPackage) -> LocalGameSession:
-    session = _session(development_catalog, include_angron=True)
+    session = favoured_session(development_catalog, include_angron=True)
     assert _start_angron_mode(session).decision_type == SEQUENCING_DECISION_TYPE
     return session
 
@@ -88,7 +88,7 @@ def _select_indices(
         ),
     }
     for index in selected:
-        status = _submit(session, request, f"add-die-{index}")
+        status = submit_blessings_choice(session, request, f"add-die-{index}")
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
         request = pending_request(session)
         assert f"add-die-{index}" not in {option.option_id for option in request.options}
@@ -101,7 +101,7 @@ def _select_indices(
         latest_roll_state(decisions=session.lifecycle.decision_controller, roll_id=roll_id)
         == expected_values
     )
-    status = _submit(session, request, "finish")
+    status = submit_blessings_choice(session, request, "finish")
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
     return pending_request(session)
 
@@ -137,7 +137,7 @@ def test_combined_blessings_rerolls_share_one_native_roll(
         for index, option in enumerate(order.options, 1)
         if option.option_id.endswith(f":{first_source}")
     )
-    status = _submit(session, order, str(choice_index))
+    status = submit_blessings_choice(session, order, str(choice_index))
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
     first = pending_request(session)
     assert isinstance(first.payload, dict)
@@ -175,7 +175,7 @@ def test_combined_blessings_rerolls_share_one_native_roll(
     assert isinstance(final_request.payload, dict)
     assert final_request.payload["roll_state"] == final.to_payload()
     assert final_request.payload["dice_values"] == list(final.current_values)
-    status = _submit(session, final_request, _NO_BLESSING)
+    status = submit_blessings_choice(session, final_request, NO_BLESSING)
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
     artifact = ReplayArtifact.from_payload(
         session.replay_artifact(artifact_id=f"combined:{first_source}")
@@ -186,7 +186,7 @@ def test_combined_blessings_rerolls_share_one_native_roll(
 def test_angron_only_keeps_native_six_die_selection(
     development_catalog: CanonicalCatalogPackage,
 ) -> None:
-    session = _session(development_catalog, include_angron=True, include_favoured=False)
+    session = favoured_session(development_catalog, include_angron=True, include_favoured=False)
     request = _start_angron_mode(session)
     assert request.decision_type == "select_faction_rule_battle_round_option"
     assert isinstance(request.payload, dict)

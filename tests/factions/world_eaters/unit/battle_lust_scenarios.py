@@ -87,23 +87,23 @@ def exercise_battle_lust_attached_charge_whole_roll_choice_and_replay(
     accept: bool,
     competing_permission: str | None,
 ) -> None:
-    session = _charge_session(
+    session = charge_session(
         development_session,
         leader_abilities=_catalog_reroll_abilities()
         if competing_permission == "same-component-catalog"
         else (),
     )
     if competing_permission == "explicit-selection":
-        _grant_persisting_charge_reroll(session, selections=((0, 1),))
+        grant_persisting_charge_reroll(session, selections=((0, 1),))
     if competing_permission == "conditional-leaders":
         _grant_conditional_leader_charge_rerolls(session)
-    _reach_charge(session, blessing_active=blessing_active)
+    reach_charge(session, blessing_active=blessing_active)
     initial = session.lifecycle.to_payload()
     state = session.lifecycle.state
     assert state is not None
     cp = state.command_point_total("player-a")
     assert cp > 0
-    _select_charger(session, ATTACHED)
+    select_charger(session, ATTACHED)
     native = pending_request(session)
     assert native.decision_type == "select_dice_reroll"
     assert tuple(option.option_id for option in native.options) == ("decline", "reroll:0,1")
@@ -134,7 +134,7 @@ def exercise_battle_lust_attached_charge_whole_roll_choice_and_replay(
         )
         if not accept:
             _decline_command_reroll(branch)
-        result = _resolved_roll(branch)
+        result = resolved_charge_roll(branch)
         roll = result.roll_state
         if accept:
             (reroll,) = roll.rerolls
@@ -169,7 +169,7 @@ def exercise_battle_lust_attached_charge_whole_roll_choice_and_replay(
 def exercise_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit(
     development_session: LocalGameSession, scope: str
 ) -> None:
-    session = _charge_session(
+    session = charge_session(
         development_session, equipped=scope != "unassigned", attached=scope != "solo"
     )
     state = session.lifecycle.state
@@ -191,8 +191,8 @@ def exercise_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit(
         ).unit_instance_id
     elif scope == "solo":
         charger = f"army-alpha:{LEADER}"
-    _reach_charge(session, blessing_active=True)
-    _select_charger(session, charger)
+    reach_charge(session, blessing_active=True)
+    select_charger(session, charger)
     if scope == "solo":
         request = pending_request(session)
         assert request.decision_type == "select_dice_reroll"
@@ -200,14 +200,14 @@ def exercise_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit(
             request_id=request.request_id, result_id="battle-lust:solo", option_id="decline"
         )
     _decline_command_reroll(session)
-    result = _resolved_roll(session)
+    result = resolved_charge_roll(session)
     assert not result.roll_state.rerolls
     modifier_delta = 2 if scope == "solo" else 1
     assert result.value == min(12, result.roll_state.current_total + modifier_delta)
     assert sum(modifier.operand for modifier in result.request.roll_modifiers) == modifier_delta
 
 
-def _charge_session(
+def charge_session(
     development_session: LocalGameSession,
     *,
     equipped: bool = True,
@@ -320,7 +320,7 @@ def _charge_session(
     return LocalGameSession(lifecycle)
 
 
-def _reach_charge(session: LocalGameSession, *, blessing_active: bool) -> None:
+def reach_charge(session: LocalGameSession, *, blessing_active: bool) -> None:
     blessing = reach(session, "select_faction_rule_battle_round_option")
     chosen = next(
         option.option_id
@@ -349,7 +349,7 @@ def _reach_charge(session: LocalGameSession, *, blessing_active: bool) -> None:
     raise AssertionError("Charge selection was not reached.")
 
 
-def _select_charger(session: LocalGameSession, unit_id: str) -> None:
+def select_charger(session: LocalGameSession, unit_id: str) -> None:
     selection = pending_request(session)
     assert selection.decision_type == "select_charging_unit"
     session.submit_option(
@@ -368,7 +368,7 @@ def _decline_command_reroll(session: LocalGameSession) -> None:
     )
 
 
-def _resolved_roll(session: LocalGameSession) -> ChargeRollResult:
+def resolved_charge_roll(session: LocalGameSession) -> ChargeRollResult:
     (event,) = events(session, "charge_roll_resolved")
     return ChargeRollResult.from_payload(cast(ChargeRollResultPayload, event["roll_result"]))
 
@@ -389,7 +389,7 @@ def _catalog_reroll_abilities() -> tuple[DatasheetAbilityDescriptor, ...]:
     return tuple(abilities)
 
 
-def _grant_persisting_charge_reroll(
+def grant_persisting_charge_reroll(
     session: LocalGameSession,
     *,
     selections: tuple[tuple[int, ...], ...] | None,

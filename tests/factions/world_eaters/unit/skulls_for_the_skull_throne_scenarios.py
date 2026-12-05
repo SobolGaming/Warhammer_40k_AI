@@ -40,7 +40,7 @@ from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
 
-_PREFIX = f"use-stratagem:{skulls.STRATAGEM_ID}:target:"
+SKULLS_OPTION_PREFIX = f"use-stratagem:{skulls.STRATAGEM_ID}:target:"
 
 
 def exercise_fight_casualty_offers_skulls_to_its_destroying_unit(accept: bool) -> None:
@@ -60,7 +60,7 @@ def exercise_fight_casualty_offers_skulls_to_its_destroying_unit(accept: bool) -
     initial = session.lifecycle.to_payload()
     for _ in range(35):
         request = pending_request(session)
-        if any(option.option_id.startswith(_PREFIX) for option in request.options):
+        if any(option.option_id.startswith(SKULLS_OPTION_PREFIX) for option in request.options):
             break
         submit_gameplay_request(session, request)
     else:
@@ -70,7 +70,7 @@ def exercise_fight_casualty_offers_skulls_to_its_destroying_unit(accept: bool) -
 
     assert request.actor_id == "player-a"
     assert {option.option_id for option in request.options} == {
-        f"{_PREFIX}{SOURCE}",
+        f"{SKULLS_OPTION_PREFIX}{SOURCE}",
         DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     }
     context = payload_object(payload_object(request.payload)["stratagem_context"])
@@ -86,11 +86,11 @@ def exercise_fight_casualty_offers_skulls_to_its_destroying_unit(accept: bool) -
         session.submit_option(
             request_id=request.request_id,
             result_id="skulls:illegal-target",
-            option_id=f"{_PREFIX}{ENEMY}",
+            option_id=f"{SKULLS_OPTION_PREFIX}{ENEMY}",
         )
     assert pending_request(session) == request
     assert session.decision_record_count() == count
-    option_id = f"{_PREFIX}{SOURCE}" if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID
+    option_id = f"{SKULLS_OPTION_PREFIX}{SOURCE}" if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID
     status = session.submit_option(
         request_id=request.request_id,
         result_id="choose-skulls",
@@ -199,7 +199,7 @@ def exercise_fight_destruction_of_vehicle_model_never_offers_skulls() -> None:
     assert len(events(session, "model_destroyed")) == 1
     assert not events(session, army_rule.ADDITIONAL_BLESSINGS_ROLLED_EVENT)
     assert all(
-        not option.option_id.startswith(_PREFIX)
+        not option.option_id.startswith(SKULLS_OPTION_PREFIX)
         for decision in session.lifecycle.decision_controller.records
         for option in decision.request.options
     )

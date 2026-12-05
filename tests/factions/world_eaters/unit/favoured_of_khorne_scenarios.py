@@ -60,7 +60,7 @@ _DECLARE_BEARER_RESERVE = f"declare_strategic_reserves:favoured-a:{_BEARER}"
 _LAYOUT = "purge-the-foe-vs-purge-the-foe-layout-1"
 
 
-_NO_BLESSING = "world_eaters:blessings:none"
+NO_BLESSING = "world_eaters:blessings:none"
 
 
 def build_development_catalog() -> CanonicalCatalogPackage:
@@ -82,7 +82,7 @@ def build_development_catalog() -> CanonicalCatalogPackage:
     return package
 
 
-def _session(
+def favoured_session(
     package: CanonicalCatalogPackage,
     *,
     off_board: bool = False,
@@ -233,7 +233,9 @@ def _pose(_index: int, player_id: str, model_id: str) -> Pose:
     return Pose.at(x, y)
 
 
-def _submit(session: LocalGameSession, request: DecisionRequest, option_id: str) -> LifecycleStatus:
+def submit_blessings_choice(
+    session: LocalGameSession, request: DecisionRequest, option_id: str
+) -> LifecycleStatus:
     assert request.actor_id is not None
     prompt = render_pending_decision_for_cli(session=session, viewer_player_id=request.actor_id)
     return submit_cli_choice(
@@ -244,7 +246,7 @@ def _submit(session: LocalGameSession, request: DecisionRequest, option_id: str)
     )
 
 
-def _reach_player_a_blessings(session: LocalGameSession, *, off_board: bool) -> DecisionRequest:
+def reach_player_a_blessings(session: LocalGameSession, *, off_board: bool) -> DecisionRequest:
     reserved = False
     for _ in range(40):
         request = pending_request(session)
@@ -253,8 +255,8 @@ def _reach_player_a_blessings(session: LocalGameSession, *, off_board: bool) -> 
             if request.actor_id == "player-a":
                 assert reserved is off_board
                 return request
-            assert _NO_BLESSING in {option.option_id for option in request.options}
-            status = _submit(session, request, _NO_BLESSING)
+            assert NO_BLESSING in {option.option_id for option in request.options}
+            status = submit_blessings_choice(session, request, NO_BLESSING)
         elif request.decision_type == "submit_deployment_placement":
             status = session.submit_parameterized_payload(
                 request_id=request.request_id,
@@ -267,12 +269,12 @@ def _reach_player_a_blessings(session: LocalGameSession, *, off_board: bool) -> 
             options = {option.option_id for option in request.options}
             if off_board and request.actor_id == "player-a" and not reserved:
                 assert _DECLARE_BEARER_RESERVE in options
-                status = _submit(session, request, _DECLARE_BEARER_RESERVE)
+                status = submit_blessings_choice(session, request, _DECLARE_BEARER_RESERVE)
                 reserved = True
             else:
-                status = _submit(session, request, "complete_reserve_declarations")
+                status = submit_blessings_choice(session, request, "complete_reserve_declarations")
         else:
-            status = _submit(session, request, request.options[0].option_id)
+            status = submit_blessings_choice(session, request, request.options[0].option_id)
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, (
             request.decision_type,
             status,
@@ -283,8 +285,8 @@ def _reach_player_a_blessings(session: LocalGameSession, *, off_board: bool) -> 
 def exercise_favoured_native_blessings_roll(
     development_catalog: CanonicalCatalogPackage, off_board: bool, *, decline: bool = False
 ) -> None:
-    session = _session(development_catalog, off_board=off_board)
-    request = _reach_player_a_blessings(session, off_board=off_board)
+    session = favoured_session(development_catalog, off_board=off_board)
+    request = reach_player_a_blessings(session, off_board=off_board)
     state = session.lifecycle.state
     assert state is not None
     assert state.battle_round == 1
@@ -327,7 +329,7 @@ def exercise_favoured_native_blessings_roll(
             assert isinstance(request.payload, dict)
             assert request.payload["roll_id"] == roll_id
             assert request.payload["current_values"] == list(original.current_values)
-            status = _submit(session, request, f"add-die-{index}")
+            status = submit_blessings_choice(session, request, f"add-die-{index}")
             assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
             request = pending_request(session)
             assert f"add-die-{index}" not in {option.option_id for option in request.options}
@@ -337,7 +339,7 @@ def exercise_favoured_native_blessings_roll(
         else:
             assert option_ids == ("finish",)
         assert latest_roll_state(decisions=decisions, roll_id=roll_id) == original
-        status = _submit(session, request, "finish")
+        status = submit_blessings_choice(session, request, "finish")
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
         request = pending_request(session)
         updated = latest_roll_state(decisions=decisions, roll_id=roll_id)
@@ -374,7 +376,7 @@ def exercise_favoured_native_blessings_roll(
         assert separate.payload["maximum_reroll_dice"] == 2
         assert len(separate.options) == 1 + len(another.current_values)
 
-    status = _submit(session, request, _NO_BLESSING)
+    status = submit_blessings_choice(session, request, NO_BLESSING)
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
     checkpoint = json.loads(json.dumps(session.to_persistence_payload()))
     assert (

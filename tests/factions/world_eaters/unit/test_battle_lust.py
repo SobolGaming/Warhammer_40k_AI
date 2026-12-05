@@ -7,14 +7,14 @@ from tests.factions.world_eaters.berzerkers_v995_fixtures import (
 from tests.factions.world_eaters.gameplay_helpers import events
 from tests.factions.world_eaters.unit.battle_lust_scenarios import (
     ATTACHED,
-    _charge_session,
-    _grant_persisting_charge_reroll,
-    _reach_charge,
-    _resolved_roll,
-    _select_charger,
+    charge_session,
     exercise_battle_lust_attached_charge_whole_roll_choice_and_replay,
     exercise_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit,
     exercise_native_catalog_battle_lust_cost_and_bearer_eligibility,
+    grant_persisting_charge_reroll,
+    reach_charge,
+    resolved_charge_roll,
+    select_charger,
 )
 from tests.psychic_modifier_helpers import pending_request
 
@@ -61,17 +61,17 @@ def test_battle_lust_attached_charge_whole_roll_choice_and_replay(
 def test_native_charge_preserves_standalone_one_die_reroll(
     development_session: LocalGameSession,
 ) -> None:
-    session = _charge_session(development_session, equipped=False)
-    _grant_persisting_charge_reroll(session, selections=((1,),))
-    _reach_charge(session, blessing_active=False)
-    _select_charger(session, ATTACHED)
+    session = charge_session(development_session, equipped=False)
+    grant_persisting_charge_reroll(session, selections=((1,),))
+    reach_charge(session, blessing_active=False)
+    select_charger(session, ATTACHED)
     request = pending_request(session)
     assert request.decision_type == "select_dice_reroll"
     assert tuple(option.option_id for option in request.options) == ("decline", "reroll:1")
     session.submit_option(
         request_id=request.request_id, result_id="battle-lust:standalone", option_id="reroll:1"
     )
-    roll = _resolved_roll(session).roll_state
+    roll = resolved_charge_roll(session).roll_state
     (reroll,) = roll.rerolls
     assert reroll.selected_indices == (1,)
     assert reroll.replacement_result.spec.expression.quantity == 1
@@ -84,16 +84,16 @@ def test_native_charge_preserves_standalone_one_die_reroll(
 def test_native_charge_rejects_conflicting_persisting_grants(
     development_session: LocalGameSession,
 ) -> None:
-    session = _charge_session(development_session)
-    _grant_persisting_charge_reroll(
+    session = charge_session(development_session)
+    grant_persisting_charge_reroll(
         session, selections=None, source_id="fixture:whole-charge-reroll"
     )
-    _grant_persisting_charge_reroll(session, selections=((1,),))
-    _reach_charge(session, blessing_active=False)
+    grant_persisting_charge_reroll(session, selections=((1,),))
+    reach_charge(session, blessing_active=False)
     with pytest.raises(
         GameLifecycleError, match="Charge reroll permissions must offer the same dice choices"
     ):
-        _select_charger(session, ATTACHED)
+        select_charger(session, ATTACHED)
     assert not events(session, "charge_roll_started")
 
 

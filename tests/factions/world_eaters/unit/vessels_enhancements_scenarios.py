@@ -229,7 +229,7 @@ def build_vessels_package(
     )
 
 
-def _scoped_roster(
+def scoped_vessels_roster(
     base: PlayerArmyList,
     units: tuple[PlayerArmyListUnit, ...],
     *,
@@ -297,7 +297,7 @@ def _muster_request(catalog: ArmyCatalog, roster: PlayerArmyList, suffix: str) -
     )
 
 
-def _session(
+def vessels_session(
     package: CanonicalCatalogPackage, rosters: tuple[PlayerArmyList, PlayerArmyList]
 ) -> LocalGameSession:
     catalog = package.army_catalog
@@ -331,12 +331,14 @@ def _session(
     return session
 
 
-def _state(session: LocalGameSession) -> GameState:
+def vessels_state(session: LocalGameSession) -> GameState:
     assert session.lifecycle.state is not None
     return session.lifecycle.state
 
 
-def _pick(session: LocalGameSession, request: DecisionRequest, option_id: str) -> None:
+def pick_vessels_option(
+    session: LocalGameSession, request: DecisionRequest, option_id: str
+) -> None:
     result = session.submit_option(
         request_id=request.request_id,
         result_id=f"{request.request_id}:test-selection",
@@ -355,7 +357,7 @@ def _deploy(index: int, player_id: str, model_id: str) -> Pose:
     return Pose.at(x, y) if player_id == "player-a" else Pose.at(44 - x, 60 - y)
 
 
-def _skip(session: LocalGameSession, request: DecisionRequest) -> None:
+def skip_vessels_request(session: LocalGameSession, request: DecisionRequest) -> None:
     if request.decision_type == "submit_deployment_placement":
         payload = deployment_placement_payload_for_request(
             session.lifecycle, request=request, pose_factory=_deploy
@@ -378,20 +380,20 @@ def _skip(session: LocalGameSession, request: DecisionRequest) -> None:
         "decline_stratagem",
     ):
         if any(option.option_id == preferred for option in request.options):
-            _pick(session, request, preferred)
+            pick_vessels_option(session, request, preferred)
             return
     submit_fixture_request(session, request)
 
 
-def _reach_archslaughterer(session: LocalGameSession, *, owner: str) -> DecisionRequest:
+def reach_archslaughterer(session: LocalGameSession, *, owner: str) -> DecisionRequest:
     for _ in range(160):
         request = pending_request(session)
         if request.decision_type == SELECT_CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECISION_TYPE:
             assert request.actor_id == owner
-            assert _state(session).current_battle_phase is BattlePhase.COMMAND
-            assert _state(session).active_player_id == owner
+            assert vessels_state(session).current_battle_phase is BattlePhase.COMMAND
+            assert vessels_state(session).active_player_id == owner
             return request
-        _skip(session, request)
+        skip_vessels_request(session, request)
     raise AssertionError("Archslaughterer request not reached")
 
 
@@ -412,7 +414,7 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
         in {SLAUGHTERBOUND, "exalted-eightbound-1", "eightbound-1"}
     )
     bearer = next(row for row in units if row.selection.unit_selection_id == SLAUGHTERBOUND)
-    roster = _scoped_roster(
+    roster = scoped_vessels_roster(
         v995_roster,
         units,
         warlord=bearer,
@@ -430,8 +432,8 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
         pack.ARCHSLAUGHTERER_ID,
         pack.GATEWAYS_TO_GLORY_ID,
     }
-    session = _session(package, (roster, roster))
-    request = _reach_archslaughterer(session, owner="player-a")
+    session = vessels_session(package, (roster, roster))
+    request = reach_archslaughterer(session, owner="player-a")
     count = session.decision_record_count()
     use = next(row.option_id for row in request.options if row.option_id.endswith(":use"))
     with pytest.raises(DecisionError, match="not in the finite action space"):
@@ -443,7 +445,7 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
     assert pending_request(session) == request
     assert session.decision_record_count() == count
     session = _strict_round_trip(session)
-    state = _state(session)
+    state = vessels_state(session)
     for army in state.army_definitions:
         assert army.roster_legality_report.is_legal
     baseline = army_rule.active_blessings_for_player(state, player_id="player-a")
@@ -451,8 +453,8 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
     assert baseline != tuple(army_rule.BlessingOfKhorne)
     assert army_rule.active_blessings_for_unit(state, unit_instance_id=FORMATION) == baseline
 
-    _pick(session, request, use)
-    state = _state(session)
+    pick_vessels_option(session, request, use)
+    state = vessels_state(session)
     assert army_rule.active_blessings_for_unit(state, unit_instance_id=FORMATION) == tuple(
         army_rule.BlessingOfKhorne
     )
@@ -461,18 +463,18 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
     session = _strict_round_trip(session)
     _check_blessings_consumers(session.fork(), active=True)
 
-    opponent = _reach_archslaughterer(session, owner="player-b")
+    opponent = reach_archslaughterer(session, owner="player-b")
     assert army_rule.active_blessings_for_unit(
-        _state(session), unit_instance_id=FORMATION
+        vessels_state(session), unit_instance_id=FORMATION
     ) == tuple(army_rule.BlessingOfKhorne)
-    _pick(
+    pick_vessels_option(
         session,
         opponent,
         next(row.option_id for row in opponent.options if row.option_id.endswith(":decline")),
     )
     for _ in range(150):
         pending = pending_request(session)
-        state = _state(session)
+        state = vessels_state(session)
         assert pending.decision_type != SELECT_CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECISION_TYPE
         if (
             state.battle_round == 2
@@ -480,7 +482,7 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
             and state.current_battle_phase is BattlePhase.MOVEMENT
         ):
             break
-        _skip(session, pending)
+        skip_vessels_request(session, pending)
     else:
         raise AssertionError("Bearer owner's next Movement phase not reached")
     baseline = army_rule.active_blessings_for_player(state, player_id="player-a")
@@ -501,7 +503,7 @@ def exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_us
 
 
 def _check_blessings_consumers(session: LocalGameSession, *, active: bool) -> None:
-    state = _state(session)
+    state = vessels_state(session)
     registry = _runtime_content_bundle(session.lifecycle).runtime_modifier_registry
     charge = registry.charge_roll_modifiers(ChargeRollModifierContext(state, FORMATION, ()))
     assert bool(charge) is active
@@ -588,9 +590,9 @@ def _check_blessings_consumers(session: LocalGameSession, *, active: bool) -> No
 def _reach_battle_movement(session: LocalGameSession) -> None:
     for _ in range(80):
         request = pending_request(session)
-        if _state(session).current_battle_phase is BattlePhase.MOVEMENT:
+        if vessels_state(session).current_battle_phase is BattlePhase.MOVEMENT:
             return
-        _skip(session, request)
+        skip_vessels_request(session, request)
     raise AssertionError("Opening Movement phase not reached")
 
 
@@ -606,20 +608,20 @@ def exercise_gateways_is_legal_on_source_princes_and_grants_native_mobile_and_ch
         row = catalog.datasheet_by_id(prince.selection.datasheet_id)
         assert pack.DAEMON_PRINCE_KEYWORD in row.keywords.keywords
         assert pack.WORLD_EATERS_FACTION_KEYWORD in row.keywords.faction_keywords
-    enhanced = _scoped_roster(
+    enhanced = scoped_vessels_roster(
         v995_roster, prince_rows, warlord=bearer, enhancement=(pack.GATEWAYS_TO_GLORY_ID, bearer)
     )
-    control = _scoped_roster(v995_roster, prince_rows, warlord=bearer)
+    control = scoped_vessels_roster(v995_roster, prince_rows, warlord=bearer)
     assert enhanced.declared_total_points == control.declared_total_points + 10
 
-    enhanced_session = _session(vessels_package, (enhanced, control))
-    control_session = _session(vessels_package, (control, control))
+    enhanced_session = vessels_session(vessels_package, (enhanced, control))
+    control_session = vessels_session(vessels_package, (control, control))
     for session in (enhanced_session, control_session):
         _reach_battle_movement(session)
     budgets: list[ChargeMovementBudget] = []
     for session in (enhanced_session, control_session):
         session = _strict_round_trip(session)
-        state = _state(session)
+        state = vessels_state(session)
         army = state.army_definition_for_player("player-a")
         assert army is not None
         assert army.roster_legality_report.is_legal
@@ -701,7 +703,7 @@ def _assert_keyword_grant_authentication(
 
 
 def _check_native_wall(session: LocalGameSession, *, unit_id: str, can_cross: bool) -> None:
-    state = _state(session)
+    state = vessels_state(session)
     army = state.army_definition_for_player("player-a")
     assert army is not None
     unit = army.unit_by_id(unit_id)
@@ -782,7 +784,7 @@ def exercise_gateways_rejects_a_non_prince_and_archslaughterer_cannot_use_full_e
     bearer = next(
         row for row in v995_roster.units if row.selection.unit_selection_id == SLAUGHTERBOUND
     )
-    wrong_bearer = _scoped_roster(
+    wrong_bearer = scoped_vessels_roster(
         v995_roster, (bearer,), warlord=bearer, enhancement=(pack.GATEWAYS_TO_GLORY_ID, bearer)
     )
     wrong_bearer_report = validate_roster_legality(
@@ -794,7 +796,7 @@ def exercise_gateways_rejects_a_non_prince_and_archslaughterer_cannot_use_full_e
         "enhancement_target_keyword_required"
     }
     # The original source roster is used as an immutable value throughout.
-    illegal = _scoped_roster(
+    illegal = scoped_vessels_roster(
         v995_roster,
         v995_roster.units,
         warlord=bearer,

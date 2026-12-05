@@ -12,18 +12,18 @@ from tests.factions.world_eaters.unit.vessels_enhancements_scenarios import (
     FORMATION,
     SLAUGHTERBOUND,
     WINGS,
-    _pick,
-    _reach_archslaughterer,
-    _scoped_roster,
-    _session,
-    _skip,
-    _state,
     build_prince_rows,
     build_v995_roster,
     build_vessels_package,
     exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_use,
     exercise_gateways_is_legal_on_source_princes_and_grants_native_mobile_and_charge,
     exercise_gateways_rejects_a_non_prince_and_archslaughterer_cannot_use_full_export,
+    pick_vessels_option,
+    reach_archslaughterer,
+    scoped_vessels_roster,
+    skip_vessels_request,
+    vessels_session,
+    vessels_state,
 )
 from tests.order83_revival_helpers import revival_proposal
 from tests.psychic_modifier_helpers import pending_request
@@ -94,26 +94,26 @@ def test_archslaughterer_total_carnage_survives_bearer_death_and_round_refresh(
         in {SLAUGHTERBOUND, "exalted-eightbound-1", "eightbound-1"}
     )
     bearer = next(row for row in units if row.selection.unit_selection_id == SLAUGHTERBOUND)
-    roster = _scoped_roster(
+    roster = scoped_vessels_roster(
         v995_roster,
         units,
         warlord=bearer,
         enhancement=(pack.ARCHSLAUGHTERER_ID, bearer),
         attach=True,
     )
-    control = _scoped_roster(v995_roster, units, warlord=bearer, attach=True)
+    control = scoped_vessels_roster(v995_roster, units, warlord=bearer, attach=True)
     package = build_catalog_package(roster, retained_source_rows(roster))
-    session = _session(package, (control, roster))
-    activation = _reach_archslaughterer(session, owner="player-b")
-    assert _state(session).battle_round == 1
-    _pick(
+    session = vessels_session(package, (control, roster))
+    activation = reach_archslaughterer(session, owner="player-b")
+    assert vessels_state(session).battle_round == 1
+    pick_vessels_option(
         session,
         activation,
         next(row.option_id for row in activation.options if row.option_id.endswith(":use")),
     )
 
     target_id = FORMATION.replace("-a:", "-b:")
-    state = _state(session)
+    state = vessels_state(session)
     target = rules_unit_view_by_id(state=state, unit_instance_id=target_id)
     (leader,) = (
         model
@@ -126,14 +126,14 @@ def test_archslaughterer_total_carnage_survives_bearer_death_and_round_refresh(
     for player in ("player-a", "player-b"):
         for _ in range(150):
             request = pending_request(session)
-            state = _state(session)
+            state = vessels_state(session)
             if (
                 state.battle_round == 2
                 and state.active_player_id == player
                 and state.current_battle_phase is BattlePhase.MOVEMENT
             ):
                 break
-            _skip(session, request)
+            skip_vessels_request(session, request)
         else:
             raise AssertionError(f"Round two Movement not reached for {player}")
         target = rules_unit_view_by_id(state=state, unit_instance_id=target_id)
@@ -184,11 +184,11 @@ def _remove_player_b_model(session: LocalGameSession, *, model_id: str) -> Model
                 and option.payload.get("unit_instance_id") == control_id
             )
             break
-        _skip(session, selection)
+        skip_vessels_request(session, selection)
     else:
         raise AssertionError("Player B movement selection not reached")
 
-    state = _state(session)
+    state = vessels_state(session)
     assert state.battlefield_state is not None
     placement = state.battlefield_state.model_placement_by_id(model_id)
     casualty = destroy_rule_model_for_fixture(
@@ -200,7 +200,7 @@ def _remove_player_b_model(session: LocalGameSession, *, model_id: str) -> Model
         source_model_id=None,
     )
     assert casualty.event_type == "model_destroyed"
-    _pick(session, selection, control_option.option_id)
+    pick_vessels_option(session, selection, control_option.option_id)
     return placement
 
 
@@ -214,19 +214,19 @@ def test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_et
         in {SLAUGHTERBOUND, "exalted-eightbound-1", "eightbound-1"}
     )
     bearer = next(row for row in units if row.selection.unit_selection_id == SLAUGHTERBOUND)
-    roster = _scoped_roster(
+    roster = scoped_vessels_roster(
         v995_roster,
         units,
         warlord=bearer,
         enhancement=(pack.ARCHSLAUGHTERER_ID, bearer),
         attach=True,
     )
-    control = _scoped_roster(v995_roster, units, warlord=bearer, attach=True)
+    control = scoped_vessels_roster(v995_roster, units, warlord=bearer, attach=True)
     package = build_catalog_package(roster, retained_source_rows(roster))
-    session = _session(package, (control, roster))
-    activation = _reach_archslaughterer(session, owner="player-b")
-    assert _state(session).battle_round == 1
-    _pick(
+    session = vessels_session(package, (control, roster))
+    activation = reach_archslaughterer(session, owner="player-b")
+    assert vessels_state(session).battle_round == 1
+    pick_vessels_option(
         session,
         activation,
         next(
@@ -237,7 +237,7 @@ def test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_et
     )
 
     target_id = FORMATION.replace("-a:", "-b:")
-    target = rules_unit_view_by_id(state=_state(session), unit_instance_id=target_id)
+    target = rules_unit_view_by_id(state=vessels_state(session), unit_instance_id=target_id)
     bodyguard = next(
         model
         for component in target.components
@@ -254,13 +254,13 @@ def test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_et
             and request.payload.get("hook_id") == rage_eternal.HOOK_ID
         ):
             break
-        _skip(session, request)
+        skip_vessels_request(session, request)
     else:
         raise AssertionError("Rage Eternal was not offered before Archslaughterer")
     assert request.actor_id == "player-b"
-    assert _state(session).battle_round == 2
-    assert _state(session).current_battle_phase is BattlePhase.COMMAND
-    _pick(session, request, "use")
+    assert vessels_state(session).battle_round == 2
+    assert vessels_state(session).current_battle_phase is BattlePhase.COMMAND
+    pick_vessels_option(session, request, "use")
     placement = pending_request(session)
     assert placement.decision_type == "submit_healing_revival_placement"
     result = session.submit_parameterized_payload(
@@ -272,11 +272,11 @@ def test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_et
     assert bodyguard.model_instance_id in {
         model.model_instance_id
         for model in rules_unit_view_by_id(
-            state=_state(session), unit_instance_id=target_id
+            state=vessels_state(session), unit_instance_id=target_id
         ).alive_models()
     }
-    activation = _reach_archslaughterer(session, owner="player-b")
-    _pick(
+    activation = reach_archslaughterer(session, owner="player-b")
+    pick_vessels_option(
         session,
         activation,
         next(
@@ -294,7 +294,7 @@ def test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_et
     for player, expected in (("player-a", True), ("player-b", False)):
         for _ in range(150):
             pending = pending_request(session)
-            state = _state(session)
+            state = vessels_state(session)
             assert pending.decision_type != SELECT_CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECISION_TYPE
             if (
                 state.battle_round == 3
@@ -302,7 +302,7 @@ def test_archslaughterer_grants_total_carnage_to_a_bodyguard_returned_by_rage_et
                 and state.current_battle_phase is BattlePhase.MOVEMENT
             ):
                 break
-            _skip(session, pending)
+            skip_vessels_request(session, pending)
         else:
             raise AssertionError(f"Round three Movement not reached for {player}")
         _assert_returned_bodyguard_total_carnage(
@@ -322,7 +322,7 @@ def _assert_returned_bodyguard_total_carnage(
     returned_id: str,
     expected: bool,
 ) -> None:
-    state = _state(session)
+    state = vessels_state(session)
     ordinary = army_rule.active_blessings_for_player(state, player_id="player-b")
     assert army_rule.BlessingOfKhorne.TOTAL_CARNAGE not in ordinary
     assert army_rule.active_blessings_for_unit(state, unit_instance_id=target_id) == (
