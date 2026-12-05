@@ -323,6 +323,10 @@ def blood_offering_package() -> CanonicalCatalogPackage:
             id="relentless-rage-melee",
         ),
         pytest.param(
+            rage.exercise_native_wrath_of_khorne_excludes_invocatus_formation,
+            id="wrath-of-khorne-attached-epic-hero",
+        ),
+        pytest.param(
             partial(
                 rage.exercise_native_relentless_rage_uses_the_selected_detachment_rule,
                 september_rule=False,

@@ -27,6 +27,7 @@ from warhammer40k_core.engine.fight_resolution import MeleeDeclarationProposalRe
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.weapon_selection_context import (
     WeaponSelectionContext,
     WeaponSelectionContextPayload,
@@ -83,7 +84,15 @@ def exercise_native_relentless_rage_uses_the_selected_detachment_rule(
     _assert_native_fight(session, attack_bonus=int(september_rule))
 
 
-def _assert_native_fight(opening: LocalGameSession, *, attack_bonus: int) -> None:
+def exercise_native_wrath_of_khorne_excludes_invocatus_formation(
+    development_session: LocalGameSession,
+) -> None:
+    _assert_native_fight(development_session, attack_bonus=1, check_wrath_exclusion=True)
+
+
+def _assert_native_fight(
+    opening: LocalGameSession, *, attack_bonus: int, check_wrath_exclusion: bool = False
+) -> None:
     lifecycle = opening.fork().lifecycle
     state = lifecycle.state
     assert state is not None
@@ -187,6 +196,20 @@ def _assert_native_fight(opening: LocalGameSession, *, attack_bonus: int) -> Non
     config["mission_setup"] = mission.to_payload()
     initial["decisions"] = decisions.to_payload()
     session = LocalGameSession(GameLifecycle.from_payload(initial))
+    fight_state = session.lifecycle.state
+    assert fight_state is not None
+    wrath_source = world_eaters_faction_pack_2026_09
+    if check_wrath_exclusion:
+        army = fight_state.army_definition_for_player("player-a")
+        assert army is not None
+        assert wrath_source.VESSELS_OF_WRATH_ID in army.detachment_selection.detachment_ids
+        invocatus = rules_unit_view_by_id(state=fight_state, unit_instance_id=formation)
+        assert invocatus.is_attached_rules_unit
+        assert set(invocatus.component_unit_instance_ids) == {
+            "berzerkers-a:lord-invocatus",
+            "berzerkers-a:khorne-berzerkers-2",
+        }
+        assert {"CHARACTER", "EPIC HERO"} <= set(invocatus.keywords)
 
     base_profiles = {
         profile.profile_id: profile
@@ -196,9 +219,21 @@ def _assert_native_fight(opening: LocalGameSession, *, attack_bonus: int) -> Non
     offered_profiles: dict[str, int] = {}
     for _ in range(48):
         request = pending_request(session)
+        phase = fight_state.fight_phase_state
+        activation = phase.active_activation if phase is not None else None
+        invocatus_selected = activation is not None and activation.unit_instance_id == formation
+        if check_wrath_exclusion and invocatus_selected:
+            assert all(
+                wrath_source.WRATH_OF_KHORNE_RULE_ID not in option.option_id
+                for option in request.options
+            )
         if request.decision_type == "submit_melee_declaration" and request.actor_id == "player-a":
             declaration = MeleeDeclarationProposalRequest.from_decision_request(request)
             assert declaration.unit_instance_id == formation
+            if check_wrath_exclusion:
+                assert invocatus_selected
+                assert declaration.available_weapons
+                return
             for item in declaration.available_weapons:
                 row = cast(dict[str, JsonValue], item)
                 if target not in cast(list[str], row["engaged_target_unit_instance_ids"]):

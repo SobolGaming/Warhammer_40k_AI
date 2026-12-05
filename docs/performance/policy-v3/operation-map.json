@@ -1032,6 +1032,7 @@
         "exercise_native_allocated_damage_and_replay",
         "exercise_native_catalog_battle_lust_cost_and_bearer_eligibility",
         "exercise_native_relentless_rage_uses_the_selected_detachment_rule",
+        "exercise_native_wrath_of_khorne_excludes_invocatus_formation",
         "exercise_punish_the_craven_native_fall_back",
         "exercise_relentless_rage_resolves_native_fight_on_the_opponents_turn",
         "exercise_scorn_resumes_native_hazardous_after_restore_and_replay",
