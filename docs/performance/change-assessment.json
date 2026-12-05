@@ -1,6 +1,36 @@
 {
   "base": "fc2ea0a2f4a2736d67aae29546825b380f836a3b",
   "changes": {
+    "FACTION_INTEGRATION.md": {
+      "after_sha256": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc",
+      "before_sha256": "f22e942016d06b617f8ef952e8bed96609d72ca013e722e7674f1bc5598570e2",
+      "owners": {
+        "@document": {
+          "after": "fdc981f4c9c27b0b42099cad68c86b776d83466fe9966bb241c54ff6c34ba2bc",
+          "before": "f22e942016d06b617f8ef952e8bed96609d72ca013e722e7674f1bc5598570e2"
+        }
+      }
+    },
+    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
+      "after_sha256": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36",
+      "before_sha256": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3",
+      "owners": {
+        "@document": {
+          "after": "87bf780fb81bb6c79940bfea32634980e5d407293b5ceea33272c8b6c50a0e36",
+          "before": "fbe5569e344d1cba766c1cefc9ebbe0c77586e80b026f21a05a9c51ff0b4e8b3"
+        }
+      }
+    },
+    "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
+      "after_sha256": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9",
+      "before_sha256": "19fc9e9678a41f8f45e6a79d2f18504130bb2930c6c8f385ecadd6ac767423ba",
+      "owners": {
+        "@document": {
+          "after": "82efebc68ff124ccb29a89577144f0f820189b13f94fd92a2d7a57dc26f59fe9",
+          "before": "19fc9e9678a41f8f45e6a79d2f18504130bb2930c6c8f385ecadd6ac767423ba"
+        }
+      }
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "after_sha256": "73bfef6d9d021a2d10900f56dd2ea65bbead794bd357dd048920dd4f9603ef77",
       "before_sha256": "57b0cade1bb9bce8fa41ff6ac9e1ca5aa61451ebb6e14946d94738d10e45e08c",
@@ -22,41 +52,41 @@
       }
     },
     "docs/performance/current/daemons-v995-command-fight.json": {
-      "after_sha256": "683cb935b01e6c97d38e68d315549d3b1c61850cb9713a007c7b6d7bfab575f8",
+      "after_sha256": "7f1cc381bd222ef43b84bce78663c5c5f9287cb8b0c161ca0b7ba925e5362d50",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "683cb935b01e6c97d38e68d315549d3b1c61850cb9713a007c7b6d7bfab575f8",
+          "after": "7f1cc381bd222ef43b84bce78663c5c5f9287cb8b0c161ca0b7ba925e5362d50",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-command-objective-control.json": {
-      "after_sha256": "5eb4c7dd0d15e7117278b547f5c3443c0c7cda5d3f23da01f58dff90106f3a22",
+      "after_sha256": "0c4fdffd9f34c372ecf1c1c30d84834e9ab036d67e22ad2318576bb485ec206b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5eb4c7dd0d15e7117278b547f5c3443c0c7cda5d3f23da01f58dff90106f3a22",
+          "after": "0c4fdffd9f34c372ecf1c1c30d84834e9ab036d67e22ad2318576bb485ec206b",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-reconstruction.json": {
-      "after_sha256": "0c6e98ae41909d02cbdc4cabe591270b2f8fbcfd9c2431d1a6f36d6619630c14",
+      "after_sha256": "83b08c8613554fb52ec0fd2597baace42b035e222ce7e008d9cfc09faecc8418",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "0c6e98ae41909d02cbdc4cabe591270b2f8fbcfd9c2431d1a6f36d6619630c14",
+          "after": "83b08c8613554fb52ec0fd2597baace42b035e222ce7e008d9cfc09faecc8418",
           "before": null
         }
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-visibility.json": {
-      "after_sha256": "31f153930786c296c985dd2c4c1ed7eeafcb97063e3761ab55342765ed0fc249",
+      "after_sha256": "319fa9c66ea8dd665b292f7d97199866cc3258f6a6e7678c3d70907835695a55",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "31f153930786c296c985dd2c4c1ed7eeafcb97063e3761ab55342765ed0fc249",
+          "after": "319fa9c66ea8dd665b292f7d97199866cc3258f6a6e7678c3d70907835695a55",
           "before": null
         }
       }
@@ -491,6 +521,32 @@
         }
       }
     },
+    "tests/code_quality/test_faction_integration_contract.py": {
+      "after_sha256": "3faf1805efe1e401bd6a7986a44b14d5ccdee090473c1d66c7423b322e5f28d2",
+      "before_sha256": "f980c299676dbede9028299f52c8613223751a53770908a09a427f24e332c18e",
+      "owners": {
+        "_assert_gate_checksum": {
+          "after": "3592068146698e6a2386d28c436117072b93d5bb3e357a360f2b30b442f05ecf",
+          "before": null
+        },
+        "test_faction_integration_records_phase17e_completion_gate": {
+          "after": "4a09038a37033b484bf6b2fc5059b5b78019eb3e70e389df66d3e9b188d02aa6",
+          "before": "13313306bf6842f73b23a2547559cf459c6d7e435c4213db7d83fab64891b75b"
+        },
+        "test_faction_integration_records_phase17f_execution_gate": {
+          "after": "c8cda2728a7051634e54e59d725ea90cb554dd13223aa035747c2c9ad9e7ed63",
+          "before": "1110a1f606ede708acdd424012fe578c6343f31166d7b76a4a620af4a24bfc6b"
+        },
+        "test_faction_integration_records_phase17i_blocked_row_classification_report": {
+          "after": "fc07081ecea04866ce4dc9d4dc0a357a8b2cb5d3431fcc20a33f503ce1d02d3e",
+          "before": "28a1598bd57e120eadd68177cd24992ff0019b779cfde92c31c38f45ba05c14b"
+        },
+        "test_faction_integration_records_phase17i_named_handler_budget": {
+          "after": "0da76adb11122325715194826be81ebd5ad6cb158dc15b8532cf7926ebac98a1",
+          "before": "5446e928df607690ac1c7a1000034295499f7b4fb9bfb982e0d422f769acd4b7"
+        }
+      }
+    },
     "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
       "after_sha256": "6a98f9ea8540f2e118751b6b8bfa1ac41774ec861e4b9f4d380ff89dfc405f9d",
       "before_sha256": "71f54a77b861d1581b0136d7f910020b0c85128d0d10ab27bc3db66b6a8749c2",
@@ -643,6 +699,16 @@
         }
       }
     },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "after_sha256": "d72f8f5ee4391f6391b4af603aaaeb01247cb984001b9ad5bb1a61c8f82d3420",
+      "before_sha256": "9dec05ddc1e6898fd1218d068e2795dc84d392919381f3c8a0d6b521759e96ed",
+      "owners": {
+        "test_punish_the_craven_native_fall_back": {
+          "after": "34df79b552af65833b89983fc3fadd3cb608d802bf3f1d430341d1672cc8a23a",
+          "before": "73931336f9cb9a5cd335ada5b1c4d031aa06ee6da0895803b496f12b3729a31c"
+        }
+      }
+    },
     "tests/rules/section02/test_02_02_constructed_contracts.py": {
       "after_sha256": "ce2bbfe114ab9189dee2e801b685613642233538723a2c6928e1410665088490",
       "before_sha256": "f123dd2c7005b3e16c3bcfca17d8180fbf1ea9651309674f2ccca8a054d4207e",
@@ -658,7 +724,7 @@
       }
     },
     "tests/support/cavalcade_detachment_fixtures.py": {
-      "after_sha256": "f8d9a095cedc7f96383292449635434e4280eb8c78de344b0141a9f08a155bb5",
+      "after_sha256": "b167b7a99a909f2c7a897d49f933dca4d9bb9a9f9f0d952bb78f22661226beda",
       "before_sha256": null,
       "owners": {
         "@module": {
@@ -710,7 +776,7 @@
           "before": null
         },
         "cavalcade_config": {
-          "after": "20ff084b2eb77bc27acec57b74e493a49d4e4b84968f17b84848d0b9b5152d86",
+          "after": "ff109ac1e434434567ae98affaf8e1bbb88d7168c3e89788f6b5c98abb48520c",
           "before": null
         },
         "decline_stratagem_target_proposal_if_present": {
@@ -877,6 +943,36 @@
   "operation_map_sha256": "a007d93f62624bdfc6a5133ccd4024280ecdfb8830422dd211b55c6f8a2e1fc4",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "FACTION_INTEGRATION.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-acts-current-source-documentation"
+      ],
+      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "selected_families": [],
+      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
+      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+    },
+    "data/generated/ability_coverage/cross_source_semantic_equivalence.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "phase-end-healing-source-and-report"
+      ],
+      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "selected_families": [],
+      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
+      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+    },
+    "data/generated/ability_coverage/runtime_content_semantic_coverage.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-acts-current-semantic-artifact"
+      ],
+      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "selected_families": [],
+      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
+      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
+    },
     "docs/ADAPTER_DECISION_CONTRACT.md": {
       "category": "rule_semantics",
       "operations": [
@@ -1224,6 +1320,14 @@
       "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
       "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
     },
+    "tests/code_quality/test_faction_integration_contract.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py": {
       "category": "rule_semantics",
       "operations": [
@@ -1244,6 +1348,16 @@
       "selected_families": [],
       "source_obligation": "Apply the pinned stratagem conditions, timing, objective control, and hazard effects.",
       "unchanged_work": "Use the same locked workload binds, sample counts, operation budgets and receipts."
+    },
+    "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "rationale": "Verify live Phase 17 source identity, generated semantics, and native decision continuation.",
+      "selected_families": [],
+      "source_obligation": "Bind current source reports and the native fixture to their existing exact contracts.",
+      "unchanged_work": "The engine, lock and comparative workloads retain their reviewed bytes."
     },
     "tests/rules/section02/test_02_02_constructed_contracts.py": {
       "category": "rule_semantics",
