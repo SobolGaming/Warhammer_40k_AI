@@ -43621,6 +43621,17 @@
         "src/warhammer40k_core/engine/tracked_targets.py"
       ],
       "sensitive": false
+    },
+    "aeldari-wave1-archraider-legacy-static-fixture": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_archraider_setup_choice_records_selected_model_state_and_event"
+      ],
+      "paths": [
+        "tests/unit/test_phase17g_aeldari_corsair_coterie.py"
+      ],
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
