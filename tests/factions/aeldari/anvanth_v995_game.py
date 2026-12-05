@@ -125,6 +125,18 @@ def _submit_decision(
         unit_id = request.payload["unit_instance_id"]
         assert isinstance(unit_id, str)
         option_id = "normal_move" if unit_id.endswith(":night-spinner") else "remain_stationary"
+    elif request.decision_type == "select_faction_rule_setup_option":
+        assert isinstance(request.payload, dict)
+        assert request.payload.get("submission_kind") == "catalog_start_battle_keyword_choice"
+        unit_id = request.payload.get("source_unit_instance_id")
+        assert isinstance(unit_id, str), request.to_payload()
+        assert unit_id.endswith(":wraithlord"), request.to_payload()
+        (option_id,) = (
+            option.option_id
+            for option in request.options
+            if isinstance(option.payload, dict)
+            and option.payload.get("selected_keyword") == "INFANTRY"
+        )
     elif request.decision_type == "select_faction_rule_turn_end_option":
         (option_id,) = (
             option.option_id for option in request.options if option.option_id.endswith(":decline")
