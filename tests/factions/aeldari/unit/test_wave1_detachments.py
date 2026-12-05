@@ -17,6 +17,7 @@ from tests.factions.aeldari.anvanth_v995_game import (
     assert_eldritch_suppression_result,
     assert_later_veil_shot,
     assert_outcast_expiration,
+    assert_outcast_hit_target_rejections,
     assert_post_shot_distance,
     commit_corsair_post_shot_movement,
     commit_pathstone_deep_strike,
@@ -203,6 +204,7 @@ def test_pinned_detachment_inventory_loads(
     "choice",
     [
         "eldritch-suppression",
+        "eldritch-suppression-attached-casualty",
         "eldritch-suppression-no-casualty",
         "casting-back-the-veil",
         "nomads-of-the-hidden-way",
@@ -212,8 +214,8 @@ def test_pinned_detachment_inventory_loads(
 )
 def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
     veil = choice == "casting-back-the-veil"
-    casualty_roll = choice == "eldritch-suppression"
-    attached = not (veil or casualty_roll)
+    casualty_roll = choice in {"eldritch-suppression", "eldritch-suppression-attached-casualty"}
+    attached = not veil and choice != "eldritch-suppression"
     definitions = component_detachment_definitions("path-of-the-outcast")
     battle = scene(
         definitions,
@@ -305,7 +307,7 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         assert any(f":{stratagem}" in row.option_id for row in window.options)
     selected = (
         "eldritch-suppression"
-        if choice in {"decline", "eldritch-suppression-no-casualty"}
+        if choice == "decline" or choice.startswith("eldritch-suppression")
         else choice
     )
     (timing_option,) = (row for row in window.options if f":{selected}" in row.option_id)
@@ -318,24 +320,14 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
         "use_stratagem",
     )
     (candidate,) = (row for row in window.options if f":{selected}:" in row.option_id)
-    invalid_target = None
-    if selected != "nomads-of-the-hidden-way":
-        assert candidate.option_id.endswith(f":effect:hit_enemy_unit:{enemy.unit_instance_id}")
-        invalid_target = candidate.option_id.replace(enemy.unit_instance_id, unhit_id)
     pending = json.loads(json.dumps(session.to_persistence_payload()))
     restored = LocalGameSession.from_persistence_payload(pending)
     assert restored.to_persistence_payload() == pending
     assert restored.lifecycle.pending_decision_request() == window
     state = restored.lifecycle.state
     assert state is not None
-    if invalid_target is not None:
-        with pytest.raises(DecisionError, match="not in the finite action space"):
-            restored.submit_option(
-                request_id=window.request_id,
-                option_id=invalid_target,
-                result_id="outcast-unhit-target",
-            )
-        assert restored.to_persistence_payload() == pending
+    if selected != "nomads-of-the-hidden-way":
+        assert_outcast_hit_target_rejections(restored, window, candidate.option_id, enemy, unhit_id)
     option_id = "decline_stratagem_window" if choice == "decline" else candidate.option_id
     status = restored.submit_option(
         request_id=window.request_id,
@@ -351,6 +343,7 @@ def test_outcast_post_shooting_cards_restore_and_replay(choice: str) -> None:
             enemy.unit_instance_id,
             len(enemy.alive_models()),
             expect_casualty=casualty_roll,
+            expect_leader_casualty=attached and casualty_roll,
         )
     elif choice == "nomads-of-the-hidden-way":
         movement = request(status, "select_triggered_movement")

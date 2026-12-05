@@ -7,6 +7,8 @@ from dataclasses import replace
 from math import cos, pi, sin
 from time import monotonic
 
+import pytest
+
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.aeldari.anvanth_v995 import component_detachment_definitions
 from tests.movement_submission_helpers import submit_default_movement_proposal_if_pending
@@ -24,7 +26,7 @@ from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_f
 from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
 from warhammer40k_core.engine.charge_eligibility import charge_forbidden_by_effects
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
-from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.effects import (
     EffectExpirationBoundary,
@@ -47,7 +49,7 @@ from warhammer40k_core.engine.ranged_rule_effects import (
     detection_range_bonus_inches_for_effects,
 )
 from warhammer40k_core.engine.rules_unit_placement import RulesUnitPlacement
-from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.shooting_targets import (
     ShootingTargetViolationCode,
     shooting_target_candidate_for_model,
@@ -545,8 +547,38 @@ def assert_outcast_expiration(
     )
 
 
+def assert_outcast_hit_target_rejections(
+    session: LocalGameSession,
+    window: DecisionRequest,
+    option_id: str,
+    target: RulesUnitView,
+    unhit_id: str,
+) -> None:
+    target_suffix = f":effect:hit_enemy_unit:{target.unit_instance_id}"
+    assert option_id.endswith(target_suffix)
+    prefix = option_id.removesuffix(target_suffix)
+    invalid_ids = (
+        unhit_id,
+        *(target.component_unit_instance_ids if target.is_attached_rules_unit else ()),
+    )
+    pending = session.to_persistence_payload()
+    for invalid_id in invalid_ids:
+        with pytest.raises(DecisionError, match="not in the finite action space"):
+            session.submit_option(
+                request_id=window.request_id,
+                option_id=f"{prefix}:effect:hit_enemy_unit:{invalid_id}",
+                result_id=f"outcast-invalid-target:{invalid_id}",
+            )
+        assert session.to_persistence_payload() == pending
+
+
 def assert_eldritch_suppression_result(
-    session: LocalGameSession, target_id: str, initial_models: int, *, expect_casualty: bool
+    session: LocalGameSession,
+    target_id: str,
+    initial_models: int,
+    *,
+    expect_casualty: bool,
+    expect_leader_casualty: bool,
 ) -> None:
     state = session.lifecycle.state
     assert state is not None
@@ -560,9 +592,19 @@ def assert_eldritch_suppression_result(
     assert isinstance(modified, dict)
     modifiers = modified["modifiers"]
     assert isinstance(modifiers, list)
-    took_casualty = initial_models > len(
-        rules_unit_view_by_id(state=state, unit_instance_id=target_id).alive_models()
-    )
+    formation = rules_unit_view_by_id(state=state, unit_instance_id=target_id)
+    took_casualty = initial_models > len(formation.alive_models())
+    if expect_leader_casualty:
+        assert formation.is_attached_rules_unit
+        assert formation.component_unit_instance_ids == ("foe:body", "foe:kharseth")
+        assert initial_models == 6
+        assert len(formation.alive_models()) == 4
+        leader = rules_unit_view_by_id(state=state, unit_instance_id="foe:kharseth")
+        assert leader.unit_instance_id == target_id
+        assert all(
+            formation.component_unit_id_for_model(model.model_instance_id) == "foe:body"
+            for model in formation.alive_models()
+        )
     assert took_casualty is expect_casualty
     assert [
         m["operand"]

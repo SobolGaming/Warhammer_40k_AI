@@ -43482,6 +43482,7 @@
         "assert_eldritch_suppression_result",
         "assert_later_veil_shot",
         "assert_outcast_expiration",
+        "assert_outcast_hit_target_rejections",
         "assert_post_shot_distance",
         "commit_corsair_post_shot_movement",
         "corsair_shooting_casualty_window"
@@ -43490,6 +43491,19 @@
         "tests/factions/aeldari/anvanth_v995_game.py"
       ],
       "sensitive": false
+    },
+    "aeldari-wave1-retain-post-shoot-catalog-hook": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "has_post_shoot_hit_target_effect_runtime_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": true
     },
     "aeldari-wave1-corsair-casualty-native-test": {
       "families": [],
