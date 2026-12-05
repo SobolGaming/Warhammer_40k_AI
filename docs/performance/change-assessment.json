@@ -1,6 +1,16 @@
 {
   "base": "a57854c4c7c89f8ec7d9ec42cd1521437288f12d",
   "changes": {
+    "ci/test_shards/durations.json": {
+      "after_sha256": "bcd17306071ee259040364e9dcb905c60562c4386419f78233f39af63ec6a8af",
+      "before_sha256": "b19fe213e6f1f66a0a4a420e7ead8e935a9a2971f8faf3614f9351f9dcb76998",
+      "owners": {
+        "@document": {
+          "after": "bcd17306071ee259040364e9dcb905c60562c4386419f78233f39af63ec6a8af",
+          "before": "b19fe213e6f1f66a0a4a420e7ead8e935a9a2971f8faf3614f9351f9dcb76998"
+        }
+      }
+    },
     "docs/factions/audit/berzerkers-v995.md": {
       "after_sha256": "f8088fc6e5f407971a1f305180cbb9ed0f028e2c2a82158448e7446d354e7e4c",
       "before_sha256": "78c493603b62346761aee85895cb08ed4e6132fb69701ce5225abd26e0869a22",
@@ -1470,6 +1480,17 @@
   "operation_map_sha256": "d449f22ff1aae4ce10642346be5a2c0a2548c889f5a478c916d98290730df949",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "ci/test_shards/durations.json": {
+      "category": "measured_workload",
+      "operations": [
+        "behavior-shard-inventory",
+        "mfm-current-behavior-profile"
+      ],
+      "rationale": "Add measured scheduling weights for 55 new covered tests using the higher JUnit duration from two same-head CI attempts.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/factions/audit/berzerkers-v995.md": {
       "category": "measured_workload",
       "operations": [
