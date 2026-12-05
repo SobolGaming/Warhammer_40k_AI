@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections import Counter
+
 from tests.shared.category_migration.phase17i_blocked_row_classification import (
     Phase17FExecutionStatus,
     RuleTemplateFamily,
@@ -29,9 +31,27 @@ def test_phase17i_source_text_boundaries_are_explicit() -> None:
         is classification_source.Phase17IClassificationSourceKind.PHASE17F_METADATA_ONLY
     )
 
-    assert report.structured_blocked_count == 1883
-    assert report.source_text_matched_count == 1784
-    assert report.source_text_missing_count == 99
+    execution_records = execution_source.phase17f_execution_package().execution_records
+    blocked_by_id = {
+        record.execution_id: record
+        for record in execution_records
+        if record.execution_status is Phase17FExecutionStatus.BLOCKED_STRUCTURED_SEMANTICS_REQUIRED
+    }
+    source_text_ids = {row.execution_id for row in source_text_rows}
+    metadata_only_ids = {row.execution_id for row in metadata_only_rows}
+    assert source_text_ids.isdisjoint(metadata_only_ids)
+    assert source_text_ids | metadata_only_ids == blocked_by_id.keys()
+    assert report.structured_blocked_count == len(blocked_by_id)
+    assert len(source_text_rows) + len(metadata_only_rows) == len(blocked_by_id)
+    for row in report.classification_rows:
+        assert row.source_ids == blocked_by_id[row.execution_id].source_ids
+
+    source_text_by_id = {row.execution_id: row.source_text_source_id for row in source_text_rows}
+    assert source_text_by_id["phase17f:phase17e:adepta-sororitas:army-of-faith:rule"] == (
+        "wahapedia:10th-edition-2026-06-14:Detachment_abilities:000009036:description"
+    )
+    assert "phase17f:phase17e:adepta-sororitas:chorus-of-condemnation:rule" in metadata_only_ids
+
     assert len(source_text_rows) == report.source_text_matched_count
     assert len(metadata_only_rows) == report.source_text_missing_count
     assert all(row.source_text_source_id is not None for row in source_text_rows)
@@ -49,12 +69,6 @@ def test_phase17i_source_text_boundaries_are_explicit() -> None:
         in row.missing_capability_families
         for row in metadata_only_rows
     )
-    execution_records = execution_source.phase17f_execution_package().execution_records
-    assert {row.execution_id for row in report.classification_rows} == {
-        record.execution_id
-        for record in execution_records
-        if record.execution_status is Phase17FExecutionStatus.BLOCKED_STRUCTURED_SEMANTICS_REQUIRED
-    }
     (sheathed,) = [
         record
         for record in execution_records
@@ -123,39 +137,70 @@ def test_phase17i_missing_capability_report_groups_rows_by_family() -> None:
         summary.family: summary for summary in report.missing_capability_summaries()
     }
 
-    assert summary_by_family["generic_ir_execution_binding"].row_count == 1883
-    assert summary_by_family["generic_ir_execution_binding"].coverage_kind_counts == {
-        "detachment_enhancement": 654,
-        "detachment_rule": 256,
-        "detachment_stratagem": 968,
-        "faction_army_rule": 5,
+    blocked_counts = Counter(
+        record.coverage_kind.value
+        for record in execution_source.execution_records()
+        if record.execution_status is Phase17FExecutionStatus.BLOCKED_STRUCTURED_SEMANTICS_REQUIRED
+    )
+    assert summary_by_family["generic_ir_execution_binding"].coverage_kind_counts == blocked_counts
+    coverage_kind_by_capability = {
+        "stratagem_activation_and_targeting": "detachment_stratagem",
+        "stratagem_effect_execution": "detachment_stratagem",
+        "enhancement_assignment_effect": "detachment_enhancement",
+        "detachment_rule_state": "detachment_rule",
+        "army_rule_state": "faction_army_rule",
     }
-    assert summary_by_family["unrepresented_rule_language"].row_count == 1748
-    assert summary_by_family["duration_and_expiry_state"].row_count == 935
-    assert summary_by_family["faction_resource_ledger"].row_count == 993
-    assert summary_by_family["stratagem_activation_and_targeting"].coverage_kind_counts == {
-        "detachment_stratagem": 968
+    for capability, coverage_kind in coverage_kind_by_capability.items():
+        assert summary_by_family[capability].coverage_kind_counts == {
+            coverage_kind: blocked_counts[coverage_kind]
+        }
+
+    assert summary_by_family["source_text_not_available"].coverage_kind_counts == Counter(
+        row.coverage_kind.value
+        for row in report.classification_rows
+        if row.classification_source_kind
+        is classification_source.Phase17IClassificationSourceKind.PHASE17F_METADATA_ONLY
+    )
+    assert summary_by_family["unrepresented_rule_language"].coverage_kind_counts == Counter(
+        row.coverage_kind.value
+        for row in report.classification_rows
+        if row.unsupported_diagnostic_reasons
+    )
+
+    by_id = {row.execution_id: row for row in report.classification_rows}
+    assert (
+        "duration_and_expiry_state"
+        in by_id[
+            "phase17f:phase17e:adepta-sororitas:champions-of-faith:rule"
+        ].missing_capability_families
+    )
+    assert (
+        "faction_resource_ledger"
+        in by_id["phase17f:phase17e:drukhari:kabalite-cartel:rule"].missing_capability_families
+    )
+    assert (
+        "stratagem_cost_modifier_runtime"
+        in by_id[
+            "phase17f:phase17e:enhancement:chaos-knights:lords-of-dread:000010308006"
+        ].missing_capability_families
+    )
+
+    assert summary_by_family.keys() == {
+        family.value
+        for row in report.classification_rows
+        for family in row.missing_capability_families
     }
-    assert summary_by_family["stratagem_effect_execution"].coverage_kind_counts == {
-        "detachment_stratagem": 968
-    }
-    assert summary_by_family["enhancement_assignment_effect"].coverage_kind_counts == {
-        "detachment_enhancement": 654
-    }
-    assert summary_by_family["stratagem_cost_modifier_runtime"].row_count == 1
-    assert summary_by_family["stratagem_cost_modifier_runtime"].coverage_kind_counts == {
-        "detachment_enhancement": 1,
-    }
-    assert summary_by_family["detachment_rule_state"].coverage_kind_counts == {
-        "detachment_rule": 256
-    }
-    assert summary_by_family["army_rule_state"].coverage_kind_counts == {"faction_army_rule": 5}
-    assert summary_by_family["source_text_not_available"].coverage_kind_counts == {
-        "detachment_enhancement": 4,
-        "detachment_rule": 84,
-        "detachment_stratagem": 6,
-        "faction_army_rule": 5,
-    }
+    for family, summary in summary_by_family.items():
+        member_rows = tuple(
+            row for row in report.classification_rows if family in row.missing_capability_families
+        )
+        assert summary.row_count == len(member_rows)
+        assert summary.coverage_kind_counts == Counter(
+            row.coverage_kind.value for row in member_rows
+        )
+        assert summary.example_execution_ids == tuple(
+            sorted(row.execution_id for row in member_rows)[:5]
+        )
 
 
 def test_phase17i_existing_template_report_uses_phase17c_template_families() -> None:
@@ -166,19 +211,32 @@ def test_phase17i_existing_template_report_uses_phase17c_template_families() -> 
     phase17c_family_values = {family.value for family in RuleTemplateFamily}
 
     assert set(template_summary_by_family) <= phase17c_family_values
-    assert template_summary_by_family["selected_target_constraint"].row_count == 1067
-    assert template_summary_by_family["characteristic_set"].row_count == 18
-    assert template_summary_by_family["keyword_gate"].row_count == 715
-    assert template_summary_by_family["dice_roll_modification"].row_count == 170
-    assert template_summary_by_family["conditional_weapon_ability_grant"].row_count == 148
-    assert template_summary_by_family["characteristic_modification"].row_count == 122
-    assert template_summary_by_family["grant_ability"].row_count == 87
+    assert {
+        "selected_target_constraint",
+        "characteristic_set",
+        "keyword_gate",
+        "dice_roll_modification",
+        "conditional_weapon_ability_grant",
+        "characteristic_modification",
+        "grant_ability",
+    } <= template_summary_by_family.keys()
     for row in report.classification_rows:
         assert set(row.existing_template_families) <= phase17c_family_values
         assert set(row.existing_template_families) == {
             rule_template_by_id(template_id).family.value
             for template_id in row.existing_template_ids
         }
+    assert template_summary_by_family.keys() == {
+        family for row in report.classification_rows for family in row.existing_template_families
+    }
+    for family, summary in template_summary_by_family.items():
+        member_rows = tuple(
+            row for row in report.classification_rows if family in row.existing_template_families
+        )
+        assert summary.row_count == len(member_rows)
+        assert summary.coverage_kind_counts == Counter(
+            row.coverage_kind.value for row in member_rows
+        )
 
 
 def test_phase17i_payload_is_deterministic_json_safe_and_round_trips() -> None:
