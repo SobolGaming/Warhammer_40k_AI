@@ -9,7 +9,7 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.event_log import EventRecord, validate_json_value
+from warhammer40k_core.engine.event_log import EventRecord, canonical_json, validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.shooting_surge_distance import (
@@ -288,7 +288,14 @@ def validate_pending_timing_stratagem_request(
             if (
                 actor_index is None
                 or record.disabled
-                or record not in actor_index.records_for(record.definition.timing.trigger_kind)
+                or not any(
+                    live_record.record_id == record.record_id
+                    and canonical_json(live_record.to_payload())
+                    == canonical_json(record.to_payload())
+                    for live_record in actor_index.records_for(
+                        record.definition.timing.trigger_kind
+                    )
+                )
             ):
                 raise GameLifecycleError("Pending Stratagem option lacks live catalog authority.")
         validated = validate_timing_stratagem_source(

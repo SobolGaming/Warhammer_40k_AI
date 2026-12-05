@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9c89e454f48b9776283b4c43bf0836972fe903b0af8b092bf6d31b719ac41ac3",
-  "fingerprint": "9c89e454f48b9776283b4c43bf0836972fe903b0af8b092bf6d31b719ac41ac3",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:24fc44c4f6b1745c06c330b07717c36fb286249e925fb74f15e4248ec618db66",
+  "fingerprint": "24fc44c4f6b1745c06c330b07717c36fb286249e925fb74f15e4248ec618db66",
   "resource_count": 3361,
   "resources": [
     {
@@ -13425,9 +13425,9 @@
       "sha256": "5313ca7012e37857b1ac8019f662f0b9180707b862973cca1946829d7951220b"
     },
     {
-      "byte_length": 13943,
+      "byte_length": 14243,
       "path": "warhammer40k_core/engine/stratagem_timing_candidates.py",
-      "sha256": "eeb0b123d72e8dcbf8b07ec1387ce80b2c8af38f2bcc44c3e08a87cf6c34418f"
+      "sha256": "a03fb07e3d72b21135718fb5592e1f25dffe66a3be9ac6d516fead5dfea70a09"
     },
     {
       "byte_length": 30406,

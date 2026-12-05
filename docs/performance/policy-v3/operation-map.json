@@ -44149,10 +44149,12 @@
     },
     "court-spectacle-finite-stratagem-catalog-authority": {
       "paths": [
-        "src/warhammer40k_core/engine/stratagem_timing_candidates.py"
+        "src/warhammer40k_core/engine/stratagem_timing_candidates.py",
+        "tests/factions/emperors_children/test_shared_attack_consumers.py"
       ],
       "owners": [
-        "validate_pending_timing_stratagem_request"
+        "validate_pending_timing_stratagem_request",
+        "test_restored_court_stratagem_catalog_preserves_json_value_types"
       ],
       "families": [],
       "sensitive": false,
