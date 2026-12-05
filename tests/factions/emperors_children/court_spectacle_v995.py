@@ -56,12 +56,12 @@ _DEPLOYMENT = {
     "fulgrim": (4.0, 55.5, 1.7, 1),
     "daemon-prince-of-slaanesh": (9.0, 56.0, 1.7, 1),
     "maulerfiend": (22.0, 56.0, 1.7, 1),
-    "flawless-blades-lucius": (15.0, 55.5, 1.7, 3),
+    "flawless-blades-lucius": (15.0, 55.5, 1.9, 4),
     "flawless-blades-2": (28.0, 55.5, 1.7, 3),
     "flawless-blades-3": (35.0, 54.0, 1.7, 3),
     "infractors": (40.5, 50.5, 1.7, 3),
     "noise-marines-1": (5.0, 47.5, 1.7, 3),
-    "noise-marines-2": (13.5, 44.5, 1.7, 3),
+    "noise-marines-2": (15.5, 44.5, 1.7, 3),
 }
 
 _OPTIONS = {
