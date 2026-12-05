@@ -131,7 +131,7 @@ def _from_beyond_the_veil_record() -> StratagemCatalogRecord:
             stratagem_id=FROM_BEYOND_THE_VEIL_STRATAGEM_ID,
             name="From Beyond the Veil",
             source_id=FROM_BEYOND_THE_VEIL_SOURCE_RULE_ID,
-            command_point_cost=1,
+            command_point_cost=2,
             category=StratagemCategory.STRATEGIC_PLOY,
             when_descriptor="End of the Movement phase, from the start of the battle.",
             target_descriptor="One friendly LEGIONES DAEMONICA MOUNTED unit in Strategic Reserves.",

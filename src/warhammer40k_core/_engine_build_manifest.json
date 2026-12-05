@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
-  "fingerprint": "730bd603be5fa6d67b3b9460ce47902c57da9639759263b892c67810e4b21051",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c58ad9cb45fd4298185c8d9d2ed82409e3d4e0d2ff9cbc530d760d609001ad01",
+  "fingerprint": "c58ad9cb45fd4298185c8d9d2ed82409e3d4e0d2ff9cbc530d760d609001ad01",
   "resource_count": 3352,
   "resources": [
     {
@@ -4832,7 +4832,7 @@
     {
       "byte_length": 8801,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py",
-      "sha256": "ad84d06870ec6d6889d72bbb967652fabef9172772582f6fc97cdd766ffcf930"
+      "sha256": "b4b75ff212f4b55a658cfc259e0a43381f82fcfa38fe668cd6ab1e4c3c0cc851"
     },
     {
       "byte_length": 172,
@@ -4860,9 +4860,9 @@
       "sha256": "01800af19c6c157193294fdf1b244bb225f73e6fc39e70a6c180e894a0160427"
     },
     {
-      "byte_length": 13916,
+      "byte_length": 13910,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/stratagems.py",
-      "sha256": "fe54324b141a17d4dab10d92b56cbe89dc79542690f6a8b42f98e817f57d0761"
+      "sha256": "0692fdf059e5b4f78de7de35835fff1df52eb8cdae1bae07706f0f0bead2bc99"
     },
     {
       "byte_length": 172,
@@ -4990,9 +4990,9 @@
       "sha256": "0488119a17db07058da1cc9cdc3dff146ab25dba078dd9bc9536f8017c342a22"
     },
     {
-      "byte_length": 6819,
+      "byte_length": 7254,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py",
-      "sha256": "f5cebf221db59eea20e41a38d20f3ca88c400b7ba970e6f2528188c7e2a71b08"
+      "sha256": "a0c14d1efb816ddded123d816b28318006ee3b5bc09597d56a7171ebdb802877"
     },
     {
       "byte_length": 4018,

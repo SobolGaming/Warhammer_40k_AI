@@ -53,9 +53,11 @@ Open gates: F03 rule semantics, force-disposition eligibility, DP validation, be
 | --- | --- | --- | --- | --- | --- |
 | Enhancement / Upgrade | Apocalyptic Steeds (Upgrade) | 10 pts | E | source_only | Review exact source effect; revalidate baseline execution |
 | Enhancement / Upgrade | Soul-shattering Charge (Upgrade) | 10 pts | E | source_only | Review movement; revalidate baseline execution |
-| Stratagem | From Beyond the Veil | 1 CP | E | engine_consumed | Review reserves / setup, movement; revalidate baseline execution |
+| Stratagem | From Beyond the Veil | 2 CP | E | engine_consumed | Grants the eligible Strategic Reserves unit an ingress move at Movement end |
 | Stratagem | Inescapable Manifestations | 1 CP | E | engine_consumed | Review movement; revalidate baseline execution |
 | Stratagem | Warp-riders | 1 CP | E | engine_consumed | Review movement; revalidate baseline execution |
+
+The September 30 Chaos Daemons Faction Pack identifies itself as v1.2. Its page 120 reprint and first-page erratum set From Beyond the Veil to 2 CP. The Movement-end window, MOUNTED and LEGIONES DAEMONICA restrictions, and Strategic Reserves ingress still use the existing generic ingress handler. October MFM v1.6 is the points and Detachment Points authority for the v995 rosters. [September Chaos Daemons Faction Pack](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf)
 
 Observation SHA-256: `2f89565967d16c504f6237420bb194584853ed323a774e86cd871efbe6feb394`.
 
