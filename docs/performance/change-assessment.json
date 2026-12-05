@@ -32,11 +32,11 @@
       }
     },
     "docs/performance/current/daemons-v995-deep-strike-visibility.json": {
-      "after_sha256": "6831c985c4296a3aa003e4a48e883ac22fc93af86ee73ac167d6cf14f0ab0543",
+      "after_sha256": "b52ab15e5837e675c01bfd7adc3487ab1ffba9799b3eb4fe82643b0f220bebea",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6831c985c4296a3aa003e4a48e883ac22fc93af86ee73ac167d6cf14f0ab0543",
+          "after": "b52ab15e5837e675c01bfd7adc3487ab1ffba9799b3eb4fe82643b0f220bebea",
           "before": null
         }
       }
