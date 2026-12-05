@@ -5,6 +5,15 @@ from __future__ import annotations
 
 from warhammer40k_core.engine.reserve_arrival_hooks import ReserveArrivalDistanceGrant
 from typing import TYPE_CHECKING
+
+from warhammer40k_core.engine.battlefield_state import battlefield_placement_kind_from_token
+from warhammer40k_core.engine.stratagems_model import (
+    DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID,
+    StratagemCatalogRecord,
+)
+from warhammer40k_core.engine.stratagems_requests import (
+    request_phase_preselection_stratagem,
+)
 from warhammer40k_core.engine.ingress_placement_restrictions import IngressPlacementRestrictions
 from warhammer40k_core.engine.reserve_arrival_restriction_resolution import (
     inherited_restrictions_for_arrival,
@@ -93,6 +102,195 @@ def _overdue_required_reinforcement_reserve_states(*, state: GameState) -> tuple
     )
 
 
+INGRESS_PLACEMENT_KIND_KEY = "ingress_placement_kind"
+INGRESS_MOVEMENT_RESULT_KEY = "movement_selection_result_id"
+INGRESS_WINDOW_PREFIX = "committed-deep-strike:"
+INGRESS_CONTEXT_KEY = "committed_deep_strike"
+
+
+def ingress_commitment_records(
+    *,
+    state: GameState,
+    index: StratagemCatalogIndex,
+) -> tuple[StratagemCatalogRecord, ...]:
+    army = state.army_definition_for_player(_active_player_id(state))
+    if army is None:
+        return ()
+    return tuple(
+        record
+        for record in index.records_for(TimingTriggerKind.DURING_PHASE)
+        if record.definition.timing.phase is BattlePhase.MOVEMENT
+        and record.definition.target_spec.target_policy_id == DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID
+        and not record.disabled
+        and (
+            record.detachment_id is None
+            or record.detachment_id in army.detachment_selection.detachment_ids
+        )
+    )
+
+
+def reinforcement_selection_payload(
+    *,
+    game_id: str,
+    battle_round: int,
+    player_id: str,
+    unit_instance_id: str,
+    result: DecisionResult,
+    committed_kind: BattlefieldPlacementKind | None,
+    movement_selection_result_id: str | None,
+) -> dict[str, JsonValue]:
+    payload: dict[str, JsonValue] = {
+        "game_id": game_id,
+        "battle_round": battle_round,
+        "active_player_id": player_id,
+        "phase": BattlePhase.MOVEMENT.value,
+        "step": MovementPhaseStepKind.MOVE_UNITS.value,
+        "unit_instance_id": unit_instance_id,
+        "request_id": result.request_id,
+        "result_id": result.result_id,
+        "selected_move_type": MovementPhaseActionKind.INGRESS.value,
+        "phase_body_status": "reinforcement_unit_selected",
+    }
+    if committed_kind is not None:
+        if movement_selection_result_id is None:
+            raise GameLifecycleError("Committed ingress requires its movement selection.")
+        payload[INGRESS_PLACEMENT_KIND_KEY] = committed_kind.value
+        payload[INGRESS_MOVEMENT_RESULT_KEY] = movement_selection_result_id
+    return payload
+
+
+def current_ingress_commitment(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+) -> tuple[DecisionResult, ReserveState, BattlefieldPlacementKind] | None:
+    movement = state.movement_phase_state
+    selection = None if movement is None else movement.active_selection
+    if state.current_battle_phase is not BattlePhase.MOVEMENT or selection is None:
+        return None
+    reserve = state.reserve_state_for_unit(selection.unit_instance_id)
+    if reserve is None or not reserve.arrival_is_eligible_at(
+        battle_round=state.battle_round, phase=BattlePhase.MOVEMENT
+    ):
+        return None
+    evidence = [
+        event.payload
+        for event in decisions.event_log.records
+        if event.event_type == "reinforcement_unit_selected"
+        and isinstance(event.payload, dict)
+        and event.payload.get(INGRESS_MOVEMENT_RESULT_KEY) == selection.result_id
+    ]
+    if not evidence:
+        return None
+    if len(evidence) != 1:
+        raise GameLifecycleError("Multiple commitments for one ingress selection.")
+    (payload,) = evidence
+    records = [
+        record
+        for record in decisions.records
+        if record.result.request_id == payload.get("request_id")
+        and record.result.result_id == payload.get("result_id")
+    ]
+    if len(records) != 1:
+        raise GameLifecycleError("Committed ingress lacks an accepted movement action.")
+    (record,) = records
+    result = record.result
+    kind = battlefield_placement_kind_from_token(payload.get(INGRESS_PLACEMENT_KIND_KEY))
+    if (
+        record.request.decision_type != SELECT_MOVEMENT_ACTION_DECISION_TYPE
+        or record.request.payload
+        != {
+            "game_id": state.game_id,
+            "battle_round": state.battle_round,
+            "phase": BattlePhase.MOVEMENT.value,
+            "active_player_id": selection.player_id,
+            "unit_instance_id": selection.unit_instance_id,
+            "source_rule_id": core_movement_phase_2026_08.MOVE_UNITS_STEP_SOURCE_ID,
+        }
+        or result.actor_id != _active_player_id(state)
+        or reserve.player_id != selection.player_id
+        or result.payload
+        != {
+            "movement_phase_action": MovementPhaseActionKind.INGRESS.value,
+            "unit_instance_id": selection.unit_instance_id,
+            "unit_location": MovementUnitLocationKind.STRATEGIC_RESERVES.value,
+            "reserve_kind": reserve.reserve_kind.value,
+            "reserve_origin": reserve.reserve_origin.value,
+            INGRESS_PLACEMENT_KIND_KEY: kind.value,
+        }
+        or payload
+        != reinforcement_selection_payload(
+            game_id=state.game_id,
+            battle_round=state.battle_round,
+            player_id=selection.player_id,
+            unit_instance_id=selection.unit_instance_id,
+            result=result,
+            committed_kind=kind,
+            movement_selection_result_id=selection.result_id,
+        )
+    ):
+        raise GameLifecycleError("Committed ingress decision and event disagree.")
+    result.validate_for_request(record.request)
+    unit = _unit_for_reserve_state(scenario=_battlefield_scenario(state), reserve_state=reserve)
+    if kind not in _reserve_placement_kinds_for_unit(reserve_state=reserve, unit=unit):
+        raise GameLifecycleError("Committed ingress uses an ineligible placement kind.")
+    return result, reserve, kind
+
+
+def committed_deep_strike_context(
+    *, state: GameState, unit_instance_id: str, result_id: str
+) -> StratagemEligibilityContext:
+    return StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=_active_player_id(state),
+        trigger_kind=TimingTriggerKind.DURING_PHASE,
+        timing_window_id=f"{INGRESS_WINDOW_PREFIX}{result_id}",
+        trigger_payload={
+            INGRESS_CONTEXT_KEY: unit_instance_id,
+            "ingress_result_id": result_id,
+        },
+    )
+
+
+def resume_committed_ingress(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    ruleset_descriptor: RulesetDescriptor,
+    index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+) -> LifecycleStatus | None:
+    commitment = current_ingress_commitment(state=state, decisions=decisions)
+    if commitment is None:
+        return None
+    result, reserve_state, kind = commitment
+    if kind is BattlefieldPlacementKind.DEEP_STRIKE:
+        context = committed_deep_strike_context(
+            state=state, unit_instance_id=reserve_state.unit_instance_id, result_id=result.result_id
+        )
+        records = ingress_commitment_records(state=state, index=index)
+        if records and not any(
+            use.timing_window_id == context.timing_window_id for use in state.stratagem_use_records
+        ):
+            offer = request_phase_preselection_stratagem(
+                state=state,
+                decisions=decisions,
+                stratagem_index=StratagemCatalogIndex.from_records(records),
+                cost_modifiers=cost_modifiers,
+                context=context,
+            )
+            if offer is not None:
+                return offer
+    return _request_reinforcement_placement(
+        state=state,
+        decisions=decisions,
+        result=result,
+        reserve_state=reserve_state,
+        ruleset_descriptor=ruleset_descriptor,
+        committed_kind=kind,
+    )
+
+
 def _request_reinforcement_placement(
     *,
     state: GameState,
@@ -100,6 +298,7 @@ def _request_reinforcement_placement(
     result: DecisionResult,
     reserve_state: ReserveState,
     ruleset_descriptor: RulesetDescriptor,
+    committed_kind: BattlefieldPlacementKind | None = None,
 ) -> LifecycleStatus:
     active_player_id = _active_player_id(state)
     scenario = _battlefield_scenario(state)
@@ -111,6 +310,10 @@ def _request_reinforcement_placement(
         reserve_state=reserve_state,
         unit=rules_unit,
     )
+    if committed_kind is not None:
+        if committed_kind not in placement_kinds:
+            raise GameLifecycleError("Committed ingress placement kind is no longer legal.")
+        placement_kinds = (committed_kind,)
     proposal_kind = _reserve_proposal_kind(reserve_state)
     proposal_request = MovementProposalRequest(
         request_id=state.next_decision_request_id(),
@@ -127,6 +330,7 @@ def _request_reinforcement_placement(
         placement_kinds=placement_kinds,
         context={
             "step": MovementPhaseStepKind.MOVE_UNITS.value,
+            **({INGRESS_PLACEMENT_KIND_KEY: committed_kind.value} if committed_kind else {}),
             "reserve_state": validate_json_value(reserve_state.to_payload()),
             "component_unit_instance_ids": [
                 component.unit.unit_instance_id for component in rules_unit.living_components

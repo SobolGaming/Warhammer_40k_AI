@@ -293,10 +293,14 @@ def _target_binding_error(
         if _require_target_unit_id(target_binding) not in _deep_strike_arriving_unit_ids(
             state=state,
             player_id=player_id,
+            context=context,
         ):
             return "unit_not_eligible_for_deep_strike_arrival"
         return None
     if target_spec.target_policy_id == CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID:
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id)
+        if unit.unit_instance_id != target_unit_instance_id:
+            return "target_not_canonical_rules_unit"
         if not _target_unit_within_controlled_objective_range(
             state=state,
             player_id=player_id,
@@ -769,21 +773,41 @@ def _strategic_reserves_ingress_unit_ids(
     )
 
 
-def _deep_strike_arriving_unit_ids(*, state: GameState, player_id: str) -> tuple[str, ...]:
-    army = state.army_definition_for_player(player_id)
-    if army is None:
+def _deep_strike_arriving_unit_ids(
+    *, state: GameState, player_id: str, context: StratagemEligibilityContext | None
+) -> tuple[str, ...]:
+    from warhammer40k_core.engine.phases.movement_reinforcements import (
+        INGRESS_CONTEXT_KEY,
+        committed_deep_strike_context,
+    )
+
+    movement = state.movement_phase_state
+    selection = None if movement is None else movement.active_selection
+    if (
+        selection is None
+        or selection.player_id != player_id
+        or state.active_player_id != player_id
+        or state.current_battle_phase is not BattlePhase.MOVEMENT
+        or context is None
+        or not isinstance(context.trigger_payload, dict)
+    ):
         return ()
-    units_by_id = {unit.unit_instance_id: unit for unit in army.units}
-    unit_ids: list[str] = []
-    for reserve_state in state.unarrived_reserve_states_for_player(player_id):
-        unit = units_by_id.get(reserve_state.unit_instance_id)
-        if unit is None:
-            raise GameLifecycleError("ReserveState references an unknown unit.")
-        if reserve_state.status is ReserveStatus.IN_RESERVES and (
-            reserve_state.reserve_kind is ReserveKind.DEEP_STRIKE or unit_has_deep_strike(unit)
-        ):
-            unit_ids.append(reserve_state.unit_instance_id)
-    return tuple(sorted(unit_ids))
+    result_id = context.trigger_payload.get("ingress_result_id")
+    if (
+        not isinstance(result_id, str)
+        or context.trigger_payload.get(INGRESS_CONTEXT_KEY) != selection.unit_instance_id
+        or context
+        != committed_deep_strike_context(
+            state=state, unit_instance_id=selection.unit_instance_id, result_id=result_id
+        )
+    ):
+        return ()
+    reserve = state.reserve_state_for_unit(selection.unit_instance_id)
+    if reserve is None or not reserve.arrival_is_eligible_at(
+        battle_round=state.battle_round, phase=BattlePhase.MOVEMENT
+    ):
+        return ()
+    return (selection.unit_instance_id,)
 
 
 def _command_reroll_context_error(

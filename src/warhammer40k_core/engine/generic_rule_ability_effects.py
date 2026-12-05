@@ -23,6 +23,9 @@ from warhammer40k_core.rules.rule_ir import (
     RuleTargetKind,
     parameter_payload,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_coverage_2026_27 import (
+    Phase17ECoverageKind,
+)
 
 
 def rule_ir_grants_any_ability(rule_ir: RuleIR, *, abilities: tuple[str, ...]) -> bool:
@@ -45,6 +48,7 @@ def generic_rule_ability_effects_for_unit(
     source: GenericRuleAbilitySource,
     unit_instance_id: str,
     ability: str,
+    native_stratagem_execution: bool = False,
 ) -> tuple[PersistingEffect, ...]:
     if type(state) is not GameState:
         raise GameLifecycleError("Generic RuleIR ability effects require GameState.")
@@ -60,6 +64,7 @@ def generic_rule_ability_effects_for_unit(
             source=source,
             rules_unit=rules_unit,
             ability=requested_ability,
+            native_stratagem_execution=native_stratagem_execution,
         ):
             continue
         matches.append(effect)
@@ -174,8 +179,13 @@ def _generic_rule_effect_grants_ability(
     source: GenericRuleAbilitySource,
     rules_unit: RulesUnitView,
     ability: str,
+    native_stratagem_execution: bool,
 ) -> bool:
-    payload = _generic_rule_effect_payload_or_none(effect=effect, source=source)
+    if native_stratagem_execution and effect.owner_player_id != rules_unit.owner_player_id:
+        return False
+    payload = _generic_rule_effect_payload_or_none(
+        effect=effect, source=source, native_stratagem_execution=native_stratagem_execution
+    )
     if payload is None:
         return False
     rule_effect = _payload_object(payload, key="effect")
@@ -191,6 +201,7 @@ def _generic_rule_effect_payload_or_none(
     *,
     effect: PersistingEffect,
     source: GenericRuleAbilitySource,
+    native_stratagem_execution: bool,
 ) -> dict[str, JsonValue] | None:
     if type(effect) is not PersistingEffect:
         raise GameLifecycleError("Generic RuleIR ability lookup requires PersistingEffect.")
@@ -199,7 +210,13 @@ def _generic_rule_effect_payload_or_none(
         return None
     if payload.get("effect_kind") != GENERIC_RULE_EFFECT_KIND:
         return None
-    if payload.get("coverage_descriptor_id") != source.record.coverage_descriptor_id:
+    if (not native_stratagem_execution or "coverage_descriptor_id" in payload) and payload.get(
+        "coverage_descriptor_id"
+    ) != source.record.coverage_descriptor_id:
+        return None
+    if native_stratagem_execution and not _matches_native_stratagem_effect(
+        effect=effect, payload=payload, source=source
+    ):
         return None
     target_payload = payload.get("target")
     if target_payload is not None:
@@ -208,6 +225,33 @@ def _generic_rule_effect_payload_or_none(
         if target_payload.get("kind") != RuleTargetKind.THIS_UNIT.value:
             raise GameLifecycleError("Generic RuleIR ability effect target drift.")
     return dict(payload)
+
+
+def _matches_native_stratagem_effect(
+    *,
+    effect: PersistingEffect,
+    payload: Mapping[str, JsonValue],
+    source: GenericRuleAbilitySource,
+) -> bool:
+    rule_ir = source.rule_ir
+    effect_index = payload.get("effect_index")
+    if (
+        source.record.coverage_kind is not Phase17ECoverageKind.DETACHMENT_STRATAGEM
+        or effect.source_rule_id != rule_ir.source_id
+        or payload.get("source_id") != rule_ir.source_id
+        or payload.get("rule_id") != rule_ir.rule_id
+        or payload.get("rule_ir_hash") != source.record.rule_ir_hash
+        or type(effect_index) is not int
+        or payload.get("target_unit_instance_ids") != list(effect.target_unit_instance_ids)
+    ):
+        return False
+    return any(
+        clause.clause_id == payload.get("clause_id")
+        and 0 <= effect_index < len(clause.effects)
+        and payload.get("effect") == clause.effects[effect_index].to_payload()
+        and payload.get("target") == (None if clause.target is None else clause.target.to_payload())
+        for clause in rule_ir.clauses
+    )
 
 
 def _payload_object(payload: Mapping[str, JsonValue], *, key: str) -> dict[str, JsonValue]:

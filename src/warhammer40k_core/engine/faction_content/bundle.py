@@ -1776,6 +1776,7 @@ class RuntimeContentBundle:
             ),
         )
         from warhammer40k_core.engine.stratagem_boundary_registries import (
+            with_command_start_objective_stratagems,
             with_stratagem_boundary_rules,
         )
 
@@ -1803,6 +1804,11 @@ class RuntimeContentBundle:
                 faction_rule_execution_registry=faction_registry,
                 activation=activation,
             ),
+        )
+        command_phase_start_hook_registry = with_command_start_objective_stratagems(
+            command_phase_start_hook_registry,
+            stratagems=stratagem_indexes,
+            costs=stratagem_cost_modifier_registry,
         )
         turn_end_hook_registry, shooting_phase_start_hook_registry = with_stratagem_boundary_rules(
             turn_end_hook_registry,

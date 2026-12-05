@@ -9,6 +9,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
 from warhammer40k_core.engine.stratagems_model import (
+    CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
     StratagemDefinition,
     StratagemEligibilityContext,
     StratagemTargetBinding,
@@ -236,6 +237,7 @@ def companion_effect_selections_for_binding(
 def controlled_objective_effect_selections_for_binding(
     *,
     state: GameState,
+    definition: StratagemDefinition,
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding,
 ) -> tuple[JsonValue, ...]:
@@ -251,6 +253,10 @@ def controlled_objective_effect_selections_for_binding(
             context=context,
             target_binding=target_binding,
             ruleset_descriptor=None,
+            require_unit_control=(
+                definition.target_spec.target_policy_id
+                != CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID
+            ),
         )
     )
 
@@ -325,6 +331,7 @@ def companion_selection_error(
 def objective_selection_error(
     *,
     state: GameState,
+    definition: StratagemDefinition,
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding | None,
     effect_selection: JsonValue,
@@ -338,6 +345,7 @@ def objective_selection_error(
         _validate_identifier(OBJECTIVE_MARKER_CONTEXT_KEY, eligible_id)
         for eligible_id in controlled_objective_effect_selection_ids_for_binding(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
         )
@@ -345,6 +353,8 @@ def objective_selection_error(
     if not eligible_objective_ids:
         return "no_controlled_objective_marker"
     if objective_id not in eligible_objective_ids:
+        if definition.target_spec.target_policy_id == CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID:
+            return "objective_marker_not_controlled_or_in_target_range"
         return "objective_marker_not_controlled_by_target_unit"
     return None
 
@@ -352,6 +362,7 @@ def objective_selection_error(
 def controlled_objective_effect_selection_ids_for_binding(
     *,
     state: GameState,
+    definition: StratagemDefinition,
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding,
 ) -> tuple[str, ...]:
@@ -377,6 +388,9 @@ def controlled_objective_effect_selection_ids_for_binding(
         context=context,
         target_binding=target_binding,
         ruleset_descriptor=None,
+        require_unit_control=(
+            definition.target_spec.target_policy_id != CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID
+        ),
     )
 
 
