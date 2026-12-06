@@ -27,7 +27,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 212 | 43 | 11 |
+| Detachment | 210 | 43 | 13 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Deathwatch | `placeholder` | 1 | 0 | 0 |
 | Grey Knights | `partial` | 9 | 0 | 0 |
 | Chaos Space Marines | `partial` | 13 | 4 | 0 |
-| World Eaters | `partial` | 8 | 0 | 0 |
+| World Eaters | `partial` | 6 | 0 | 2 |
 | Emperor's Children | `partial` | 6 | 2 | 2 |
 | Death Guard | `partial` | 9 | 0 | 0 |
 | Thousand Sons | `partial` | 8 | 1 | 0 |
@@ -209,7 +209,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Deathwatch | 1 | 0 | 0 | 1 | 0 | [deathwatch](factions/deathwatch.md) |
 | Grey Knights | 9 | 0 | 0 | 9 | 1 | [grey-knights](factions/grey-knights.md) |
 | Chaos Space Marines | 17 | 0 | 0 | 17 | 5 | [chaos-space-marines](factions/chaos-space-marines.md) |
-| World Eaters | 8 | 0 | 0 | 8 | 1 | [world-eaters](factions/world-eaters.md) |
+| World Eaters | 8 | 0 | 0 | 8 | 18 | [world-eaters](factions/world-eaters.md) |
 | Emperor's Children | 10 | 2 | 1 | 7 | 20 | [emperors-children](factions/emperors-children.md) |
 | Death Guard | 9 | 0 | 0 | 9 | 1 | [death-guard](factions/death-guard.md) |
 | Thousand Sons | 9 | 0 | 0 | 9 | 2 | [thousand-sons](factions/thousand-sons.md) |

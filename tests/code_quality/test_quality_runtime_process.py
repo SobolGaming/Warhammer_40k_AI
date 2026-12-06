@@ -9,8 +9,9 @@ import sys
 import threading
 import time
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 
+import pytest
 from scripts import quality_evidence as evidence
 from scripts import quality_runner as runner
 
@@ -29,6 +30,7 @@ def transport(
     nodes: list[str],
     *,
     restart: int = 0,
+    distribution: Literal["load", "worksteal"] = "worksteal",
     extra: tuple[str, ...] = (),
     collect: bool = True,
     deadlines: runner.Deadlines = runner.DEFAULT_DEADLINES,
@@ -110,7 +112,7 @@ def transport(
                     "pytest_cov.plugin",
                     "-n",
                     "4",
-                    "--dist=worksteal",
+                    f"--dist={distribution}",
                     f"--max-worker-restart={restart}",
                     f"--junitxml={reports / 'junit.xml'}",
                     *extra,
@@ -182,20 +184,42 @@ def test_positive():
     status, _, _ = transport(tmp_path / "deselection", NORMAL, NODES, extra=("-k", "[0]"))
     assert status != 0
 
-    crashed = NORMAL.replace(
+    crashed = NORMAL.replace("range(12)", "range(8)").replace(
         "    assert number >= 0",
         "    if number == 0:\n        import os\n        os._exit(17)\n    assert number >= 0",
     )
+    # Two initially assigned cases per worker leave no spare work to send to the dying worker.
+    death_nodes = NODES[:8]
     for restart in (0, 1):
         status, _, reports = transport(
             tmp_path / f"worker-death-{restart}",
             crashed,
-            NODES,
+            death_nodes,
             restart=restart,
+            distribution="load",
         )
         assert status != 0
         events = evidence.journal_events(reports, "execute-controller", "bounded-real-transport")
-        assert any(event["kind"] == "worker_end" and event["error"] is not None for event in events)
+        (lost_worker,) = [
+            event["worker"]
+            for event in events
+            if event["kind"] == "worker_end" and event["error"] is not None
+        ]
+        (diagnostic,) = [event for event in events if event["kind"] == "worker_crash_report"]
+        assert diagnostic["worker"] == lost_worker
+        assert diagnostic["node"] == death_nodes[0]
+        assert not any(event["kind"] == "mirror" and event["phase"] == "???" for event in events)
+        log = (reports / "execute.log").read_text()
+        assert "BrokenPipeError" not in log
+        assert "KeyError: 'quality_origin'" not in log
+        if restart:
+            assert "Unexpected/restarted worker" in log
+        else:
+            assert status == pytest.ExitCode.TESTS_FAILED
+            assert sum(event["kind"] == "worker_start" for event in events) == 4
+            assert events[-1]["kind"] == "session_finish"
+        with pytest.raises(evidence.EvidenceError, match="Worker did not close cleanly"):
+            evidence.validate_execution(reports, "bounded-real-transport", death_nodes)
 
     hanging = NORMAL.replace(
         "    assert number >= 0",

@@ -195,9 +195,9 @@ def registered_provenance_text(
     ):
         if path.is_symlink():
             raise ValueError("Registered provenance must be a regular file.")
-        report = json.loads(raw, object_pairs_hook=inputs.unique_input_object)
-        comparison_binding = report["input_binding"]
-        common = comparison_binding["common"]
+        report = inputs.input_object(json.loads(raw, object_pairs_hook=inputs.unique_input_object))
+        comparison_binding = inputs.input_object(report["input_binding"])
+        common = inputs.input_object(comparison_binding["common"])
         if (
             report["policy"] != "rules-engine-performance-v3"
             or report["family"] != inputs.FAMILY

@@ -1,8 +1,8 @@
 {
   "detachment_status_counts": {
-    "implemented": 11,
+    "implemented": 13,
     "partial": 43,
-    "placeholder": 212
+    "placeholder": 210
   },
   "faction_status_counts": {
     "implemented": 0,
@@ -4131,9 +4131,9 @@
     },
     {
       "detachment_status_counts": {
-        "implemented": 0,
+        "implemented": 2,
         "partial": 0,
-        "placeholder": 8
+        "placeholder": 6
       },
       "detachments": [
         {
@@ -4161,32 +4161,16 @@
         {
           "detachment_id": "vessels-of-wrath",
           "detachment_name": "Vessels of Wrath",
-          "execution_record_count": 11,
+          "execution_record_count": 6,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath.manifest",
-          "semantic_status": "placeholder",
+          "semantic_status": "implemented",
           "source_ids": [
-            "gw-11e-faction-detachments-2026-27:detachment:world-eaters:vessels-of-wrath",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009847002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009847003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009847004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009847005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009848002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009848003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009848004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009848005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009848006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009848007",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:world-eaters:vessels-of-wrath:000009847002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:world-eaters:vessels-of-wrath:000009847003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:world-eaters:vessels-of-wrath:000009847004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:world-eaters:vessels-of-wrath:000009847005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:vessels-of-wrath:000009848002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:vessels-of-wrath:000009848003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:vessels-of-wrath:000009848004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:vessels-of-wrath:000009848005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:vessels-of-wrath:000009848006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:vessels-of-wrath:000009848007",
-            "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters"
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:archslaughterer",
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:aspire-to-infamy",
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory",
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:punish-the-craven",
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:scorn-the-witch",
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne"
           ]
         },
         {
@@ -4194,8 +4178,18 @@
           "detachment_name": "Berzerker Warband",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband.manifest",
-          "semantic_status": "placeholder",
+          "semantic_status": "implemented",
           "source_ids": [
+            "40k.app:995:world-eaters:berzerker-warband:apoplectic-frenzy",
+            "40k.app:995:world-eaters:berzerker-warband:battle-lust",
+            "40k.app:995:world-eaters:berzerker-warband:berzerker-glaive",
+            "40k.app:995:world-eaters:berzerker-warband:blood-offering",
+            "40k.app:995:world-eaters:berzerker-warband:favoured-of-khorne",
+            "40k.app:995:world-eaters:berzerker-warband:helm-of-brazen-ire",
+            "40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne",
+            "40k.app:approved-card:world-eaters:berzerker-warband:berzerkers-wrath",
+            "40k.app:world-eaters:berzerker-warband:frenzied-resilience",
+            "40k.app:world-eaters:berzerker-warband:hack-and-slash",
             "gw-11e-faction-detachments-2026-27:detachment:world-eaters:berzerker-warband",
             "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000008432002",
             "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000008432003",
@@ -4217,7 +4211,8 @@
             "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:berzerker-warband:000008431005",
             "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:berzerker-warband:000008431006",
             "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:berzerker-warband:000008431007",
-            "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters"
+            "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters",
+            "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage"
           ]
         },
         {
@@ -7007,6 +7002,6 @@
     }
   ],
   "schema_version": "runtime-content-semantic-coverage-v1",
-  "source_package_hash": "1ad5b0c396b07c78db2d95a6e6b712225562ca15f3de76d46058817987cdb351",
+  "source_package_hash": "16d599a3f1679dede2c1a0dc23777e02599793b8c154f981bfb54ca4962d3b68",
   "source_package_id": "gw-11e-phase17f-faction-execution-2026-07"
 }

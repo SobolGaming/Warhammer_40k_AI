@@ -15,7 +15,7 @@ from tools import performance_tool_inputs_v4 as scopes
 from tools import source_scope_provenance as provenance
 from tools.performance_policy import validate_comparison
 
-from tests.code_quality.tool_input_history import projection_input
+from tests.code_quality.tool_input_history import projection_input, source_scope_projection_input
 from tests.support.source_provenance import (
     historical_snapshot_inputs,
     historical_source_report,
@@ -606,7 +606,7 @@ def test_sorcerer_overlay_projects_only_exact_historical_base(
         )
         assert text is not None
         assert retired_identity_tokens()[0] in text
-    helper = projection_input(ROOT, "tools/source_scope_provenance.py")
+    helper = source_scope_projection_input(ROOT)
     assert hashlib.sha256(defiler_provenance_predecessor(helper)).hexdigest() == (
         "40ef539dc75aa669df54a099d7788b74ca68453c7ae18a1e009194c48a42f64a"
     )
@@ -672,7 +672,7 @@ def test_aeldari_overlay_projects_only_exact_historical_base(
         )
         assert text is not None
         assert retired_identity_tokens()[0] in text
-    helper = projection_input(ROOT, "tools/source_scope_provenance.py")
+    helper = source_scope_projection_input(ROOT)
     assert hashlib.sha256(defiler_provenance_predecessor(helper)).hexdigest() == (
         "40ef539dc75aa669df54a099d7788b74ca68453c7ae18a1e009194c48a42f64a"
     )
@@ -694,9 +694,7 @@ def test_banshee_eldrad_provenance_successor_preserves_exact_base_and_original_c
         starfang_provenance_predecessor,
     )
 
-    current = starfang_provenance_predecessor(
-        projection_input(ROOT, "tools/source_scope_provenance.py")
-    )
+    current = starfang_provenance_predecessor(source_scope_projection_input(ROOT))
     prior = subprocess.check_output(
         [
             "git",
@@ -721,7 +719,7 @@ def test_banshee_eldrad_provenance_successor_preserves_exact_base_and_original_c
 def test_banshee_eldrad_provenance_successor_rechecks_complete_bytes_after_success() -> None:
     from tests.support.acts_preservation import defiler_provenance_predecessor
 
-    current = projection_input(ROOT, "tools/source_scope_provenance.py")
+    current = source_scope_projection_input(ROOT)
     block_start = current.index(b"BANSHEE_ELDRAD_OVERLAY = (")
     block_end = current.index(b"def current_ec_overlay_provenance(")
     block = current[block_start:block_end]

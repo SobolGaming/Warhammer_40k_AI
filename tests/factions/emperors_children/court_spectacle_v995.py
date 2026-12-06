@@ -308,7 +308,9 @@ def _write_checkpoint(path: Path, session: LocalGameSession) -> None:
     checkpoint.replace(path)
 
 
-def _play(session: LocalGameSession, *, rounds: int, max_seconds: float, checkpoint: Path) -> None:
+def play_court_spectacle(
+    session: LocalGameSession, *, rounds: int, max_seconds: float, checkpoint: Path | None = None
+) -> None:
     deadline = monotonic() + max_seconds
     saved_boundary: tuple[GameLifecycleStage, int | None, int, str | None] | None = None
     for _ in range(800):
@@ -318,7 +320,7 @@ def _play(session: LocalGameSession, *, rounds: int, max_seconds: float, checkpo
         state = session.lifecycle.state
         assert state is not None
         boundary = (state.stage, state.setup_step_index, state.battle_round, state.active_player_id)
-        if boundary != saved_boundary:
+        if checkpoint is not None and boundary != saved_boundary:
             _write_checkpoint(checkpoint, session)
             saved_boundary = boundary
         if status.status_kind is LifecycleStatusKind.TERMINAL:
@@ -336,7 +338,7 @@ def _play(session: LocalGameSession, *, rounds: int, max_seconds: float, checkpo
     raise RuntimeError("The native Court and Spectacle smoke exceeded its decision budget.")
 
 
-def _evidence(session: LocalGameSession, rounds: int) -> dict[str, object]:
+def phase_progression_evidence(session: LocalGameSession, rounds: int) -> dict[str, object]:
     state = session.lifecycle.state
     assert state is not None
     events = session.lifecycle.decision_controller.event_log.records
@@ -400,8 +402,10 @@ def main() -> None:
             parser.error("Checkpoint exists. Choose another file or pass --resume.")
         session = new_session()
     started = monotonic()
-    _play(session, rounds=args.rounds, max_seconds=args.max_seconds, checkpoint=checkpoint)
-    evidence = _evidence(session, args.rounds)
+    play_court_spectacle(
+        session, rounds=args.rounds, max_seconds=args.max_seconds, checkpoint=checkpoint
+    )
+    evidence = phase_progression_evidence(session, args.rounds)
     if args.verify_replay:
         checkpoint_payload = session.to_persistence_payload()
         restored = LocalGameSession.from_persistence_payload(checkpoint_payload)

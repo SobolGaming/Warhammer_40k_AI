@@ -39,6 +39,10 @@ GATEWAYS_TO_GLORY_ID = "000009847005"
 GATEWAYS_TO_GLORY_SOURCE_ID = f"{faction_pack.SOURCE_PACKAGE_ID}:p4:gateways-to-glory"
 DAEMON_PRINCE_KEYWORD = "DAEMON PRINCE"
 GATEWAYS_MOVEMENT_KEYWORD = "MOBILE"
+GATEWAYS_TO_GLORY_TEXT = (
+    f"World Eaters Daemon Prince bearer only. The bearer has {GATEWAYS_MOVEMENT_KEYWORD}. "
+    "Add 1 to the bearer's Charge rolls."
+)
 
 
 def vessels_enhancement_definitions() -> tuple[EnhancementDefinition, ...]:

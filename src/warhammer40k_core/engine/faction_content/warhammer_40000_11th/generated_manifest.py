@@ -17,7 +17,6 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_detachments_2026_27,
     faction_execution_2026_27,
-    faction_subrules_2026_27,
 )
 
 _BASE = "warhammer40k_core.engine.faction_content.warhammer_40000_11th"
@@ -107,28 +106,7 @@ def generated_runtime_content_rows() -> tuple[RuntimeContentManifestRow, ...]:
             _detachment_row(execution_index, row)
             for row in faction_detachments_2026_27.detachment_rows()
         ),
-        *tuple(
-            _enhancement_row(execution_index, row)
-            for row in faction_subrules_2026_27.enhancement_rows()
-            if _executable_execution_ids_for_rule(
-                execution_index,
-                faction_id=row.faction_id,
-                detachment_id=row.detachment_id,
-                rule_id=row.enhancement_id,
-                coverage_kind="detachment_enhancement",
-            )
-        ),
-        *tuple(
-            _stratagem_row(execution_index, row)
-            for row in faction_subrules_2026_27.stratagem_rows()
-            if _executable_execution_ids_for_rule(
-                execution_index,
-                faction_id=row.faction_id,
-                detachment_id=row.detachment_id,
-                rule_id=row.stratagem_id,
-                coverage_kind="detachment_stratagem",
-            )
-        ),
+        *_subrule_rows(execution_index),
         *_pilot_runtime_content_rows(
             execution_index,
         ),
@@ -194,68 +172,49 @@ def _detachment_row(
     )
 
 
-def _enhancement_row(
+def _subrule_rows(
     execution_index: _ExecutionRecordIndex,
-    row: faction_subrules_2026_27.SourceEnhancementRow,
-) -> RuntimeContentManifestRow:
-    faction_module = _module_name_for_id(row.faction_id)
-    detachment_module = _module_name_for_id(row.detachment_id)
-    execution_record_ids = _executable_execution_ids_for_rule(
-        execution_index,
-        faction_id=row.faction_id,
-        detachment_id=row.detachment_id,
-        rule_id=row.enhancement_id,
-        coverage_kind="detachment_enhancement",
-    )
-    return _row(
-        execution_index,
-        content_id=row.enhancement_id,
-        family=RuntimeContentModuleFamily.ENHANCEMENT,
-        source_ids=_source_ids_for_rule(
+) -> tuple[RuntimeContentManifestRow, ...]:
+    families = {
+        "detachment_enhancement": RuntimeContentModuleFamily.ENHANCEMENT,
+        "detachment_stratagem": RuntimeContentModuleFamily.STRATAGEM,
+    }
+    rows: list[RuntimeContentManifestRow] = []
+    for faction_id, detachment_id, rule_id, kind in execution_index.by_rule:
+        if kind not in families:
+            continue
+        if detachment_id is None or rule_id is None:
+            raise GameLifecycleError("Detachment subrule lacks a source identity.")
+        execution_ids = _executable_execution_ids_for_rule(
             execution_index,
-            faction_id=row.faction_id,
-            detachment_id=row.detachment_id,
-            rule_id=row.enhancement_id,
-            coverage_kind="detachment_enhancement",
-        ),
-        owner_faction_id=row.faction_id,
-        owner_detachment_id=row.detachment_id,
-        execution_record_ids=execution_record_ids,
-        module_path=(f"{_BASE}.{faction_module}.detachments.{detachment_module}.manifest"),
-        semantic_status=_semantic_status_for_execution_ids(execution_index, execution_record_ids),
-    )
-
-
-def _stratagem_row(
-    execution_index: _ExecutionRecordIndex,
-    row: faction_subrules_2026_27.SourceStratagemRow,
-) -> RuntimeContentManifestRow:
-    faction_module = _module_name_for_id(row.faction_id)
-    detachment_module = _module_name_for_id(row.detachment_id)
-    execution_record_ids = _executable_execution_ids_for_rule(
-        execution_index,
-        faction_id=row.faction_id,
-        detachment_id=row.detachment_id,
-        rule_id=row.stratagem_id,
-        coverage_kind="detachment_stratagem",
-    )
-    return _row(
-        execution_index,
-        content_id=row.stratagem_id,
-        family=RuntimeContentModuleFamily.STRATAGEM,
-        source_ids=_source_ids_for_rule(
-            execution_index,
-            faction_id=row.faction_id,
-            detachment_id=row.detachment_id,
-            rule_id=row.stratagem_id,
-            coverage_kind="detachment_stratagem",
-        ),
-        owner_faction_id=row.faction_id,
-        owner_detachment_id=row.detachment_id,
-        execution_record_ids=execution_record_ids,
-        module_path=(f"{_BASE}.{faction_module}.detachments.{detachment_module}.manifest"),
-        semantic_status=_semantic_status_for_execution_ids(execution_index, execution_record_ids),
-    )
+            faction_id=faction_id,
+            detachment_id=detachment_id,
+            rule_id=rule_id,
+            coverage_kind=kind,
+        )
+        if not execution_ids:
+            continue
+        faction_module = _module_name_for_id(faction_id)
+        detachment_module = _module_name_for_id(detachment_id)
+        rows.append(
+            _row(
+                execution_index,
+                content_id=rule_id,
+                family=families[kind],
+                source_ids=_source_ids_for_rule(
+                    execution_index,
+                    faction_id=faction_id,
+                    detachment_id=detachment_id,
+                    rule_id=rule_id,
+                    coverage_kind=kind,
+                ),
+                owner_faction_id=faction_id,
+                owner_detachment_id=detachment_id,
+                execution_record_ids=execution_ids,
+                module_path=f"{_BASE}.{faction_module}.detachments.{detachment_module}.manifest",
+            )
+        )
+    return tuple(rows)
 
 
 def _pilot_runtime_content_rows(
@@ -371,13 +330,7 @@ def _semantic_status_for_execution_ids(
         raise GameLifecycleError(
             "Generated runtime manifest references unknown Phase 17F execution IDs."
         )
-    executable_statuses = {
-        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR,
-        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_NAMED_HANDLER,
-    }
-    executable_count = sum(
-        1 for record in records if record.execution_status in executable_statuses
-    )
+    executable_count = sum(not record.is_blocked for record in records)
     if executable_count == len(records):
         return RuntimeContentSemanticStatus.IMPLEMENTED
     if executable_count > 0:
@@ -414,10 +367,6 @@ def _executable_execution_ids_for_rule(
     rule_id: str,
     coverage_kind: str,
 ) -> tuple[str, ...]:
-    executable_statuses = {
-        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR,
-        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_NAMED_HANDLER,
-    }
     return tuple(
         sorted(
             record.execution_id
@@ -428,7 +377,7 @@ def _executable_execution_ids_for_rule(
             and record.detachment_id == detachment_id
             and record.rule_id == rule_id
             and record.coverage_kind.value == coverage_kind
-            and record.execution_status in executable_statuses
+            and not record.is_blocked
         )
     )
 

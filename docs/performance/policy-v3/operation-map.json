@@ -44833,6 +44833,176 @@
       "families": [],
       "sensitive": false,
       "mandatory": true
+    },
+    "native-faction-binding-bundle": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/bundle.py"
+      ],
+      "owners": [
+        "RuntimeContentBundle",
+        "RuntimeContentBundle.__post_init__"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "native-faction-binding-inventory": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/runtime_evidence.py"
+      ],
+      "owners": [
+        "active_runtime_evidence_inventory"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "native-faction-binding-subrule-manifest": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/generated_manifest.py"
+      ],
+      "owners": [
+        "_subrule_rows"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "native-faction-binding-execution": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_rule_execution.py"
+      ],
+      "owners": [
+        "FactionRuleExecutionRegistry.active_execution_record_ids",
+        "FactionRuleExecutionRegistry.execute"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "world-eaters-two-round-driver": {
+      "paths": [
+        "tests/factions/world_eaters/berzerkers_battle_smoke.py"
+      ],
+      "owners": [
+        "@module",
+        "ContinuationChoices.choose_option",
+        "ContinuationChoices.generate_payload",
+        "_submit_native_continuation",
+        "play_berzerkers_battle"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-two-round-driver": {
+      "paths": [
+        "tests/support/daemons_v995_native_smoke.py"
+      ],
+      "owners": [
+        "play_daemons_two_rounds",
+        "start_daemons_matchup"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "court-two-round-driver": {
+      "paths": [
+        "tests/factions/emperors_children/court_spectacle_v995.py"
+      ],
+      "owners": [
+        "play_court_spectacle",
+        "phase_progression_evidence"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "world-eaters-two-round-test": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py"
+      ],
+      "owners": [
+        "@module",
+        "test_berzerkers_plays_two_rounds_on_official_meatgrinder_layout"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-two-round-test": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py"
+      ],
+      "owners": [
+        "@module",
+        "test_monster_mash_and_cavalcade_play_two_rounds"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "court-two-round-test": {
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py"
+      ],
+      "owners": [
+        "@module",
+        "test_court_spectacle_plays_two_rounds_on_official_layout"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "native-world-eaters-semantic-audit": {
+      "paths": [
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_faction_pack_2026_09.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/world_eaters_vessels_enhancements_2026_09.py",
+        "tools/cross_source_semantic_equivalence.py"
+      ],
+      "owners": [
+        "@module",
+        "_SourceInventory.source_text_for_execution",
+        "_execution_semantic_context",
+        "_execution_status",
+        "_world_eaters_native_enhancement_points"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "canonical-deployment-behavioral-shard-selectors": {
+      "paths": [
+        "scripts/live_behavioral_shards.py",
+        "tests/code_quality/test_parallel_pr_validation.py"
+      ],
+      "owners": [
+        "@module",
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "court-source-provenance-identity-controls": {
+      "paths": [
+        "tests/code_quality/test_category_migration_preservation.py"
+      ],
+      "owners": [
+        "_assert_court_comparison_provenance_preserves_active_identity_and_hash_checks"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

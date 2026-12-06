@@ -195,8 +195,10 @@ def test_cross_source_semantic_audit_covers_every_supported_content_surface() ->
         SemanticContentKind.FACTION_RULE: 28,
         SemanticContentKind.DATASHEET_ABILITY: 2049,
         SemanticContentKind.DETACHMENT_RULE: 266,
-        SemanticContentKind.ENHANCEMENT: 701,
-        SemanticContentKind.STRATAGEM: 1050,
+        # September Vessels of Wrath retires two Enhancements and replaces four Stratagems
+        # with Scorn the Witch in the active audit.
+        SemanticContentKind.ENHANCEMENT: 699,
+        SemanticContentKind.STRATAGEM: 1047,
     }
     assert CrossSourceSemanticAudit.from_payload(audit.to_payload()) == audit
     assert (

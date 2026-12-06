@@ -33,6 +33,7 @@ class Phase17FFactionExecutionError(ValueError):
 class Phase17FExecutionStatus(StrEnum):
     EXECUTABLE_GENERIC_IR = "executable_generic_ir"
     EXECUTABLE_NAMED_HANDLER = "executable_named_handler"
+    EXECUTABLE_RUNTIME_BINDING = "executable_runtime_binding"
     BLOCKED_STRUCTURED_SEMANTICS_REQUIRED = "blocked_structured_semantics_required"
     BLOCKED_APPROVED_UNSUPPORTED_SOURCE_GAP = "blocked_approved_unsupported_source_gap"
 
@@ -245,6 +246,14 @@ class Phase17FExecutionRecord:
             and self.handler_id is None
         ):
             raise Phase17FFactionExecutionError("Named-handler executable rows require handler_id.")
+        if execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING and (
+            self.coverage_status is not Phase17ECoverageStatus.NATIVE_RUNTIME_BOUND
+            or self.runtime_support_status != "engine_consumed"
+            or not self.runtime_consumer_ids
+            or self.handler_id is not None
+            or self.rule_ir_hash is not None
+        ):
+            raise Phase17FFactionExecutionError("Executable native rows require bound consumers.")
         if (
             execution_status is Phase17FExecutionStatus.BLOCKED_APPROVED_UNSUPPORTED_SOURCE_GAP
             and self.phase17e_unsupported_reason is None
@@ -454,6 +463,10 @@ def _execution_record(row: Phase17ECoverageRow) -> Phase17FExecutionRecord:
         phase17e_unsupported_reason = None
     elif row.status is Phase17ECoverageStatus.GENERIC_SUPPORTED:
         execution_status = Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR
+        block_reason = None
+        phase17e_unsupported_reason = None
+    elif row.status is Phase17ECoverageStatus.NATIVE_RUNTIME_BOUND:
+        execution_status = Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
         block_reason = None
         phase17e_unsupported_reason = None
     elif row.status is Phase17ECoverageStatus.IMPLEMENTED:

@@ -373,6 +373,7 @@ class FactionRuleExecutionRegistry:
         self,
         *,
         active_handler_ids: frozenset[str] = frozenset(),
+        active_native_consumer_ids: frozenset[str] = frozenset(),
     ) -> tuple[str, ...]:
         """Return executable records backed by a registry executor or typed runtime handler."""
 
@@ -383,6 +384,12 @@ class FactionRuleExecutionRegistry:
             for handler_id in active_handler_ids
         )
 
+        if type(active_native_consumer_ids) is not frozenset:
+            raise GameLifecycleError("Active native consumer IDs must be a frozenset.")
+        validated_native_consumer_ids = frozenset(
+            _validate_identifier("active_native_consumer_ids value", consumer_id)
+            for consumer_id in active_native_consumer_ids
+        )
         active_ids: list[str] = []
         for record in self.all_records():
             if record.execution_status in {
@@ -411,6 +418,14 @@ class FactionRuleExecutionRegistry:
                     raise GameLifecycleError(
                         "Executable faction named-handler evidence requires a registered handler: "
                         f"{record.execution_id} -> {record.handler_id}."
+                    )
+                active_ids.append(record.execution_id)
+                continue
+            if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+                if not set(record.runtime_consumer_ids) <= validated_native_consumer_ids:
+                    raise GameLifecycleError(
+                        "Executable faction native evidence requires registered consumers: "
+                        f"{record.execution_id}."
                     )
                 active_ids.append(record.execution_id)
                 continue
@@ -491,6 +506,12 @@ class FactionRuleExecutionRegistry:
                     context=context,
                 )
             return _validate_executor_result(record=record, result=handler(record, context))
+        if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+            return FactionRuleExecutionResult.unsupported(
+                record=record,
+                reason="runtime_binding_requires_native_timing",
+                context=context,
+            )
         raise GameLifecycleError("Unsupported Phase17F execution status.")
 
 

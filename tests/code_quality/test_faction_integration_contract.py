@@ -133,7 +133,17 @@ def test_faction_integration_records_phase17e_completion_gate() -> None:
         "source-payload SHA-256 checksum",
         identity["source_payload_checksum_sha256"],
     )
-    assert "all 28 faction-pack PDF manifest records" in document
+    archive = faction_coverage_source.phase17e_archived_coverage_package()
+    current = faction_coverage_source.phase17e_coverage_package()
+    assert len(archive.pdf_records) == 28
+    assert len(current.pdf_records) == 29
+    assert (
+        f"archive preserves {len(archive.pdf_records)} July faction-pack PDF" in normalized_document
+    )
+    assert (
+        f"validates {len(current.pdf_records)} faction-pack PDF manifest records"
+        in normalized_document
+    )
     assert "no unapproved unsupported descriptor remains" in normalized_document
     assert "not runtime fallbacks" in document
 
@@ -469,6 +479,8 @@ def _execution_matrix_groups(
 
 
 def _engine_result(record: Phase17FExecutionRecord) -> str:
+    if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+        return "native_timing"
     if record.execution_status in {
         Phase17FExecutionStatus.BLOCKED_STRUCTURED_SEMANTICS_REQUIRED,
         Phase17FExecutionStatus.BLOCKED_APPROVED_UNSUPPORTED_SOURCE_GAP,

@@ -24,6 +24,8 @@ DEFAULT_CASE_SECONDS = 2.5
 SPLIT_MODULES = frozenset(
     {
         "tests/infrastructure/adapters/test_canonical_coverage_preflight.py",
+        # Independent reference-case measurements dominate the module's covered runtime.
+        "tests/infrastructure/adapters/test_canonical_deployment_coverage.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_b.py",
         "tests/rules/rules04/unit/test_s25_permission_relevance.py",
