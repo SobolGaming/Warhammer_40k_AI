@@ -18,6 +18,11 @@ from tests.factions.world_eaters.gameplay_helpers import (
     select_blessings,
     submit_gameplay_request,
 )
+from tests.factions.world_eaters.unit.skulls_for_the_skull_throne_scenarios import (
+    SKULLS_OPTION_PREFIX,
+    exercise_fight_casualty_offers_skulls_to_its_destroying_unit,
+    exercise_fight_destruction_of_vehicle_model_never_offers_skulls,
+)
 from tests.factions.world_eaters.world_eaters_helpers import _unit_by_id
 from tests.phase15c_fight_order_helpers import fight_config, fight_lifecycle
 from tests.psychic_modifier_helpers import pending_request
@@ -69,9 +74,6 @@ from warhammer40k_core.engine.fight_phase_start_hooks import (
 from warhammer40k_core.engine.fight_resolution import MeleeDeclarationProposalRequest
 from warhammer40k_core.engine.interaction_metadata import interaction_descriptor_for_request
 from warhammer40k_core.engine.lifecycle import GameLifecycle
-from warhammer40k_core.engine.lifecycle_destruction_prevalidation import (
-    SELECT_MODEL_DESTROYED_RULE_OPTION_DECISION_TYPE,
-)
 from warhammer40k_core.engine.list_validation import (
     AttachmentDeclaration,
     UnitMusterSelection,
@@ -110,133 +112,10 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_favoured_of_khorne_v995 as favoured,
 )
 
-_PREFIX = f"use-stratagem:{skulls.STRATAGEM_ID}:target:"
-
 
 @pytest.mark.parametrize("accept", [True, False])
 def test_fight_casualty_offers_skulls_to_its_destroying_unit(accept: bool) -> None:
-    session = gameplay_session(game_id="we-icon-outcome-0", lethal=True, skulls=True)
-    state = session.lifecycle.state
-    assert state is not None
-    decisions = session.lifecycle.decision_controller
-    state.gain_command_points(
-        player_id="player-a",
-        amount=3,
-        source_kind=CommandPointSourceKind.OTHER,
-        cap_exempt=True,
-        source_id="fixture:initial-cp",
-    )
-    existing = army_rule.BlessingOfKhorne.UNBRIDLED_BLOODLUST
-    select_blessings(session, existing)
-    initial = session.lifecycle.to_payload()
-    for _ in range(35):
-        request = pending_request(session)
-        if any(option.option_id.startswith(_PREFIX) for option in request.options):
-            break
-        submit_gameplay_request(session, request)
-    else:
-        raise AssertionError(
-            ("Character death did not offer Skulls.", events(session, "model_destroyed"))
-        )
-
-    assert request.actor_id == "player-a"
-    assert {option.option_id for option in request.options} == {
-        f"{_PREFIX}{SOURCE}",
-        DECLINE_STRATAGEM_WINDOW_OPTION_ID,
-    }
-    context = payload_object(payload_object(request.payload)["stratagem_context"])
-    trigger = payload_object(context["trigger_payload"])
-    assert trigger[skulls.DESTROYING_UNITS] == [SOURCE]
-    (victim,) = _unit_by_id(state, ENEMY).own_models
-    assert trigger["destroyed_model_instance_id"] == victim.model_instance_id
-    assert not victim.is_alive
-    assert state.current_battle_phase is BattlePhase.FIGHT
-
-    option_id = f"{_PREFIX}{SOURCE}" if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID
-    status = session.submit_option(
-        request_id=request.request_id,
-        result_id="choose-skulls",
-        option_id=option_id,
-    )
-    assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
-    assert state.command_point_total("player-a") == (2 if accept else 3)
-    additional_roll_id = None
-    if accept:
-        pending = pending_request(session)
-        assert pending.decision_type == SELECT_MODEL_DESTROYED_RULE_OPTION_DECISION_TYPE
-        (rolled,) = events(session, army_rule.ADDITIONAL_BLESSINGS_ROLLED_EVENT)
-        checkpoint = session.lifecycle.to_payload()
-        assert GameLifecycle.from_payload(checkpoint).to_payload() == checkpoint
-        wrong_actor = replace(
-            DecisionResult.for_request(
-                request=pending,
-                result_id="wrong-actor",
-                selected_option_id=pending.options[0].option_id,
-            ),
-            actor_id="player-b",
-        )
-        status = session.lifecycle.submit_decision(wrong_actor)
-        assert status.status_kind is LifecycleStatusKind.INVALID
-        assert session.lifecycle.to_payload() == checkpoint
-        additional_roll_id = rolled["roll_id"]
-        assert rolled[skulls.TRIGGER_EVENT_ID] == trigger[skulls.TRIGGER_EVENT_ID]
-        assert rolled["bloodshed_points_spent"] == 1
-        assert not any("reborn" in option.option_id for option in pending.options)
-        assert all(
-            payload_object(option.payload)["selected_blessing_ids"] != [existing.value]
-            for option in pending.options
-        )
-        option = pending.options[0]
-        selected = payload_object(option.payload)["selected_blessing_ids"]
-        assert isinstance(selected, list)
-        assert len(selected) == 1
-        (selected_id,) = selected
-        assert isinstance(selected_id, str)
-        status = session.submit_option(
-            request_id=pending.request_id,
-            result_id="choose-additional-blessing",
-            option_id=option.option_id,
-        )
-        assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
-        assert set(army_rule.active_blessings_for_player(state, player_id="player-a")) == {
-            existing,
-            selected_id,
-        }
-        assert (
-            army_rule.bloodshed_points_available(
-                state, event_log=decisions.event_log, player_id="player-a"
-            )
-            == 0
-        )
-        active = [
-            effect
-            for effect in state.persisting_effects
-            if effect.effect_id.endswith(":additional-blessing")
-        ]
-        assert len(active) == 1
-        assert active[0].expiration.expiration_kind is EffectExpirationKind.END_BATTLE_ROUND
-        assert active[0].expiration.battle_round == state.battle_round
-        assert active[0].started_phase is not None
-        assert active[0].started_phase.value == "fight"
-    else:
-        assert not events(session, army_rule.ADDITIONAL_BLESSINGS_ROLLED_EVENT)
-        assert army_rule.active_blessings_for_player(state, player_id="player-a") == (existing,)
-
-    replay = ReplayRunner(
-        ReplayArtifact.capture(
-            artifact_id="skulls-native-fight",
-            initial_lifecycle_payload=initial,
-            final_lifecycle=session.lifecycle,
-        )
-    ).run()
-    assert replay.reproduced_exactly, replay
-    if accept:
-        next_roll = reach(session, "select_faction_rule_battle_round_option", limit=80)
-        assert state.battle_round == 2
-        assert not army_rule.active_blessings_for_player(state, player_id="player-a")
-        next_pool = payload_object(payload_object(next_roll.payload)["roll_state"])
-        original_result = payload_object(next_pool["original_result"])
-        assert original_result["roll_id"] != additional_roll_id
+    exercise_fight_casualty_offers_skulls_to_its_destroying_unit(accept)
 
 
 def test_skulls_waits_for_both_targets_of_a_split_melee_sequence() -> None:
@@ -299,7 +178,9 @@ def test_skulls_waits_for_both_targets_of_a_split_melee_sequence() -> None:
             skulls.SOURCE_ID in option.option_id for option in order.options
         ):
             break
-        assert not any(option.option_id.startswith(_PREFIX) for option in order.options)
+        assert not any(
+            option.option_id.startswith(SKULLS_OPTION_PREFIX) for option in order.options
+        )
         assert not events(session, "attack_sequence_completed")
         assert state.command_point_total("player-a") == 3
         assert army_rule.active_blessings_for_player(state, player_id="player-a") == (existing,)
@@ -351,7 +232,9 @@ def test_skulls_waits_for_both_targets_of_a_split_melee_sequence() -> None:
     pending_offer = lifecycle.to_payload()
     assert GameLifecycle.from_payload(pending_offer).to_payload() == pending_offer
     status = session.submit_option(
-        request_id=offer.request_id, result_id="use-split-skulls", option_id=f"{_PREFIX}{SOURCE}"
+        request_id=offer.request_id,
+        result_id="use-split-skulls",
+        option_id=f"{SKULLS_OPTION_PREFIX}{SOURCE}",
     )
     assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
     selection = pending_request(session)
@@ -389,7 +272,7 @@ def test_skulls_waits_for_both_targets_of_a_split_melee_sequence() -> None:
                 for event in log.records
                 if event.event_type == "decision_requested"
                 and payload_object(event.payload)["decision_type"] == "use_stratagem"
-                and _PREFIX in str(event.payload)
+                and SKULLS_OPTION_PREFIX in str(event.payload)
             ]
         )
         == 1
@@ -405,26 +288,7 @@ def test_skulls_waits_for_both_targets_of_a_split_melee_sequence() -> None:
 
 
 def test_fight_destruction_of_vehicle_model_never_offers_skulls() -> None:
-    session = gameplay_session(
-        game_id="we-icon-outcome-0", lethal=True, skulls=True, infantry_target=False
-    )
-    state = session.lifecycle.state
-    assert state is not None
-    state.gain_command_points(
-        player_id="player-a",
-        amount=3,
-        source_kind=CommandPointSourceKind.OTHER,
-        cap_exempt=True,
-        source_id="fixture:initial-cp",
-    )
-    complete_activation(session, SOURCE)
-    assert len(events(session, "model_destroyed")) == 1
-    assert not events(session, army_rule.ADDITIONAL_BLESSINGS_ROLLED_EVENT)
-    assert all(
-        not option.option_id.startswith(_PREFIX)
-        for decision in session.lifecycle.decision_controller.records
-        for option in decision.request.options
-    )
+    exercise_fight_destruction_of_vehicle_model_never_offers_skulls()
 
 
 def test_nonterminal_character_in_opponents_fight_and_phase_limit() -> None:
@@ -479,7 +343,7 @@ def test_nonterminal_character_in_opponents_fight_and_phase_limit() -> None:
     )
     for _ in range(20):
         request = pending_request(session)
-        if any(option.option_id.startswith(_PREFIX) for option in request.options):
+        if any(option.option_id.startswith(SKULLS_OPTION_PREFIX) for option in request.options):
             break
         assert state.current_battle_phase is BattlePhase.FIGHT
         submit_gameplay_request(session, request)
@@ -490,14 +354,16 @@ def test_nonterminal_character_in_opponents_fight_and_phase_limit() -> None:
     assert context["active_player_id"] == "player-b"
     assert payload_object(context["trigger_payload"])[skulls.TRIGGER_EVENT_ID] == first.event_id
     assert [
-        option.option_id for option in request.options if option.option_id.startswith(_PREFIX)
+        option.option_id
+        for option in request.options
+        if option.option_id.startswith(SKULLS_OPTION_PREFIX)
     ] == [
-        f"{_PREFIX}{SOURCE}",
+        f"{SKULLS_OPTION_PREFIX}{SOURCE}",
     ]
     status = session.submit_option(
         request_id=request.request_id,
         result_id="opponent-fight-skulls",
-        option_id=f"{_PREFIX}{SOURCE}",
+        option_id=f"{SKULLS_OPTION_PREFIX}{SOURCE}",
     )
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
     selection = pending_request(session)
@@ -523,7 +389,9 @@ def test_nonterminal_character_in_opponents_fight_and_phase_limit() -> None:
         if second_trigger.trigger_id in rule_trigger_history(decisions).completed:
             break
         request = pending_request(session)
-        assert all(not option.option_id.startswith(_PREFIX) for option in request.options)
+        assert all(
+            not option.option_id.startswith(SKULLS_OPTION_PREFIX) for option in request.options
+        )
         assert state.current_battle_phase is BattlePhase.FIGHT
         submit_gameplay_request(session, request)
     else:
@@ -659,7 +527,7 @@ def _ready_skulls(session: LocalGameSession) -> DecisionRequest:
     for _ in range(50):
         request = pending_request(session)
         if request.actor_id == "player-a" and any(
-            option.option_id.startswith(_PREFIX) for option in request.options
+            option.option_id.startswith(SKULLS_OPTION_PREFIX) for option in request.options
         ):
             return request
         if request.decision_type == "select_faction_rule_battle_round_option":
@@ -799,9 +667,9 @@ def test_slaughterbound_deadly_demise_qualifies_friendly_character(
     assert payload_object(trigger["trigger_payload"])["destroyed_model_instance_id"] == (
         victim.model_instance_id
     )
-    assert f"{_PREFIX}{target_id}" in {option.option_id for option in request.options}
+    assert f"{SKULLS_OPTION_PREFIX}{target_id}" in {option.option_id for option in request.options}
     assert any(model.is_alive for model in _unit_by_id(state, "army-alpha:bodyguard").own_models)
-    _choose(session, request, f"{_PREFIX}{target_id}")
+    _choose(session, request, f"{SKULLS_OPTION_PREFIX}{target_id}")
     assert state.command_point_total("player-a") == 0
 
 
@@ -852,7 +720,7 @@ def test_native_favoured_rerolls_round_start_and_skulls_in_same_round(
     request = _ready_skulls(session)
     assert state.battle_round == 1
     assert state.current_battle_phase is BattlePhase.FIGHT
-    _choose(session, request, f"{_PREFIX}army-alpha:killer")
+    _choose(session, request, f"{SKULLS_OPTION_PREFIX}army-alpha:killer")
     order = pending_request(session)
     assert {option.option_id for option in order.options} == {
         _ANGRON_REROLL,
@@ -933,7 +801,7 @@ def test_skulls_triple_six_cannot_return_destroyed_angron(
         source_kind=CommandPointSourceKind.OTHER,
         source_id="fixture:skulls-reborn-cp",
     )
-    _choose(session, _ready_skulls(session), f"{_PREFIX}{killer.unit_instance_id}")
+    _choose(session, _ready_skulls(session), f"{SKULLS_OPTION_PREFIX}{killer.unit_instance_id}")
     selection = pending_request(session)
     roll = latest_roll_state(decisions=decisions, roll_id=_roll_id(selection))
     assert roll.current_values.count(6) >= 3
@@ -1595,7 +1463,7 @@ def test_stock_favoured_rerolls_round_avalanche_and_skulls_with_exact_replay(
     _choose(
         session,
         request,
-        next(o.option_id for o in request.options if o.option_id.startswith(_PREFIX)),
+        next(o.option_id for o in request.options if o.option_id.startswith(SKULLS_OPTION_PREFIX)),
     )
     request = pending_request(session)
     skulls_id = _roll_id(request)

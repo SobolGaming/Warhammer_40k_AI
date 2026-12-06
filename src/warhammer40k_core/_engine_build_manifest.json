@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1da8a07a20595753f1317175a7c9d8ff47c9ed227cac56db653c5445f672a828",
-  "fingerprint": "1da8a07a20595753f1317175a7c9d8ff47c9ed227cac56db653c5445f672a828",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bad79e19ca0b074487c14bb6b6b0ffd1707f6704d4516625f4cd7ab2dbabafb1",
+  "fingerprint": "bad79e19ca0b074487c14bb6b6b0ffd1707f6704d4516625f4cd7ab2dbabafb1",
   "resource_count": 3362,
   "resources": [
     {
@@ -14385,9 +14385,9 @@
       "sha256": "18b1800abe19163fb9cbb3624cd75349d6ab47e8a531e0889051d27e44e1d643"
     },
     {
-      "byte_length": 3347,
+      "byte_length": 3876,
       "path": "warhammer40k_core/geometry/visibility_occlusion.py",
-      "sha256": "e87c6a2af8d677b693220dcc071ccdcccf570677b85bbfc48de5036429549cda"
+      "sha256": "81e7a396965401490214c211592c1c46979f5e4e7c1854f25987e7f25abc25cb"
     },
     {
       "byte_length": 6875,
@@ -14405,9 +14405,9 @@
       "sha256": "f42cb6e021ba8316d798cd25a136c02832a696dfc6cce832d0957499ba2b3d14"
     },
     {
-      "byte_length": 23867,
+      "byte_length": 23996,
       "path": "warhammer40k_core/geometry/visibility_witnesses.py",
-      "sha256": "979c068d49288c85338f002b6af580282a864c2d550fe272e907ac6cae2765a8"
+      "sha256": "c04027ddcd5af7bf73e2ce6999fb445ca3d805cd902c939332ca4e26a75a9018"
     },
     {
       "byte_length": 11749,
