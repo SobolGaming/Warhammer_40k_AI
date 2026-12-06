@@ -1,0 +1,129 @@
+{
+  "schema_version": "chaos-daemons-mono-god-source-review-v1",
+  "baseline": "v995-mfm-1.6",
+  "rules_source": {
+    "source_id": "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2",
+    "version": "1.2",
+    "matched_play_date": "2026-09-30",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf",
+    "sha256": "de3f7c0319fa96530dfa687a516668cf7e52dc9d5a87954c44c7e38842569075"
+  },
+  "points_source": {
+    "source_id": "gw-11e-mfm-2026-10",
+    "version": "v1.6",
+    "date": "2026-10-14",
+    "sha256": "e4cf58412dc37ad198511e556f7eb881feb862d111f226dce95922a309a63ba4",
+    "capture": "data/source_audits/mfm_2026_10/chaos-daemons.html.gz"
+  },
+  "detachments": {
+    "legion-of-excess": {
+      "observation_sha256": "1702e16b6070f96cacc83783ab5e01d653811cc4cae3869e00cab07536d594cb",
+      "rules_page": 129,
+      "stratagems_page": 130,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "rules": [
+        "Beguiling Aura",
+        "Seductive Gambit"
+      ],
+      "enhancements": {
+        "Avatar of Perfection": 15,
+        "Dreaming Crown": 30,
+        "False Majesty": 30,
+        "Soul Glutton": 10
+      },
+      "stratagems": {
+        "Archagonists": 2,
+        "Cavalcade of Blades": 1,
+        "Overwhelming Excess": 1,
+        "Phantasmal Longing": 1,
+        "Rapturous Agony": 1,
+        "Sensory Excruciation": 1
+      }
+    },
+    "plague-legion": {
+      "observation_sha256": "73b53557461ebd6e74a304d071ba19b1e0226882e0bc651f7ca047a5ce40e775",
+      "rules_page": 127,
+      "stratagems_page": 128,
+      "detachment_points": 2,
+      "force_disposition": "take-and-hold",
+      "rules": [
+        "Melancholic Miasma"
+      ],
+      "enhancements": {
+        "Cankerblight": 15,
+        "Droning Shroud": 35,
+        "Font of Spores": 20,
+        "Maggot Maws": 15
+      },
+      "stratagems": {
+        "Fever Visions": 1,
+        "Foetid Resurgence": 2,
+        "Murkshadows": 1,
+        "Plague of Woes": 1,
+        "Rot and Renewal": 1,
+        "Seeping Virulence": 1
+      }
+    },
+    "scintillating-legion": {
+      "observation_sha256": "1531cff31f5677f93e8f2b20ebad5501cd83ba93add86e57457f540247b9c2a6",
+      "rules_page": 125,
+      "stratagems_page": 126,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "rules": [
+        "Fates in Flux"
+      ],
+      "enhancements": {
+        "Improbable Shield": 30,
+        "Inescapable Eye": 15,
+        "Infernal Puppeteer": 20,
+        "Neverblade": 25
+      },
+      "stratagems": {
+        "Delirium Unmade": 1,
+        "Fateborne Nightmares": 1,
+        "Ficklefire": 1,
+        "Flickering Reality": 1,
+        "Impossible Eclipse": 1,
+        "Pyrogenesis": 1
+      }
+    }
+  },
+  "reconciliation": {
+    "legion-of-excess/rapturous-agony": {
+      "replaces_bridge_stratagem_id": "000009807002",
+      "app_update_version": 963,
+      "app_update_capture": "data/source_audits/daemons_next_three_2026_11/daemons-update-963.json",
+      "official_page": 130,
+      "official_page_text_sha256": "56a564f74f78182c7d79ba4debd8d493a19a2a00fe935b0ca81b3b2dd236a54"
+    },
+    "plague-legion/cankerblight": {
+      "official_page": 127,
+      "official_page_text_sha256": "320c176a33ada2a78723629e47eef105ea77d95023cd60de0b32b4f6637d40bf",
+      "distance_inches": 6,
+      "target_allegiance": "enemy",
+      "excluded_target_keywords": [
+        "MONSTER",
+        "VEHICLE"
+      ],
+      "trigger": "failed_battle_shock_test",
+      "bearer_use_optional": true,
+      "destroyed_models": 1,
+      "casualty_selection": "target_controller",
+      "suppresses_daemonic_terror_mortal_wounds": true
+    },
+    "scintillating-legion/infernal-puppeteer": {
+      "official_page": 125,
+      "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
+      "bearer_required_keywords": [
+        "TZEENTCH",
+        "MONSTER"
+      ],
+      "trigger": "bearer_unit_selected_to_shoot",
+      "detection_bonus_inches": 9,
+      "visibility": "enemy_visible_to_a_friendly_legiones_daemonica_tzeentch_unit",
+      "duration": "until_bearer_unit_has_shot"
+    }
+  }
+}
