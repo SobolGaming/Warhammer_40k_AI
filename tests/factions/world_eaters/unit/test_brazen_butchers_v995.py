@@ -16,7 +16,7 @@ from tests.support.section04_fixtures import (
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import CharacteristicValue
 from warhammer40k_core.core.detachment import StratagemDefinition
-from warhammer40k_core.core.weapon_profiles import AbilityKind
+from warhammer40k_core.core.weapon_profiles import AbilityKind, RangeProfileKind
 from warhammer40k_core.engine.army_mustering import validate_roster_legality
 from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
@@ -24,6 +24,7 @@ from warhammer40k_core.engine.catalog_modifier_ignore import (
 )
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
+from warhammer40k_core.engine.modifier_permission_context import ModifierPermissionAttackContext
 from warhammer40k_core.engine.movement_keyword_effects import movement_keywords_granted_by_effects
 from warhammer40k_core.engine.objective_control import model_objective_control_characteristic
 from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
@@ -302,6 +303,17 @@ def test_rampaging_terrors_selects_an_enemy_only_once_per_phase(
         and event.payload.get("target_unit_instance_id") == TERROR_TARGET
     ]
     assert len(results) == int(accept)
+    if accept:
+        (event,) = results
+        shock_result = event["battle_shock_result"]
+        assert isinstance(shock_result, dict)
+        modified = shock_result["modified_roll"]
+        assert isinstance(modified, dict)
+        raw = modified["unmodified"]
+        assert isinstance(raw, dict)
+        unmodified = raw["value"]
+        assert isinstance(unmodified, int)
+        assert shock_result["total"] == unmodified - 1
     artifact = ReplayArtifact.capture(
         artifact_id="rampaging-terrors",
         initial_lifecycle_payload=initial,
@@ -424,8 +436,31 @@ def _assert_clarity(
 ) -> None:
     state = session.lifecycle.state
     assert state is not None
+    config = session.lifecycle.config
     runtime = build_runtime_content_bundle_for_armies(
-        config=session.lifecycle.config, armies=tuple(state.army_definitions)
+        config=config, armies=tuple(state.army_definitions)
+    )
+    phase = state.current_battle_phase
+    assert phase is BattlePhase.SHOOTING or phase is BattlePhase.FIGHT
+    owner = state.army_definition_for_player(player_id)
+    assert owner is not None
+    model = owner.unit_by_id(unit_id).own_models[0]
+    weapon = next(
+        profile
+        for gear in config.army_catalog.wargear
+        if gear.wargear_id in model.wargear_ids
+        for profile in gear.weapon_profiles
+        if (profile.range_profile.kind is RangeProfileKind.MELEE) == (phase is BattlePhase.FIGHT)
+    )
+    context = ModifierPermissionAttackContext(
+        attacking_unit_instance_id=unit_id,
+        attacker_model_instance_id=model.model_instance_id,
+        target_unit_instance_id=TERROR_TARGET if phase is BattlePhase.FIGHT else TERMINATORS,
+        subject_role="attacker",
+        source_phase=phase,
+        weapon_profile=weapon,
+        attack_strength=None,
+        target_toughness=None,
     )
     for kind in (
         ModifierIgnoreKind.BALLISTIC_SKILL_CHARACTERISTIC,
@@ -438,7 +473,10 @@ def _assert_clarity(
             state=state,
             ability_index=runtime.ability_indexes_by_player_id[player_id],
             unit_instance_id=unit_id,
+            model_instance_id=model.model_instance_id,
+            weapon_profile_id=weapon.profile_id,
             kind=kind,
+            attack_context=context,
         )
         assert any(row.source_id == source.APOPLECTIC_CLARITY.source_id for row in permissions) is (
             accept and kind is not ModifierIgnoreKind.DAMAGE_ROLL
@@ -497,6 +535,7 @@ def test_movement_and_shooting_cards(
         active_player=PLAYER if moving else "player-b",
     )
     initial = session.lifecycle.to_payload()
+    base_damage: int | None = None
     if moving:
         request = pending_request(session)
         assert request.decision_type == "select_movement_unit"
@@ -524,7 +563,14 @@ def test_movement_and_shooting_cards(
             choose(session, request, "normal")
             request = pending_request(session)
             assert request.decision_type == "submit_shooting_declaration"
-            weapon = next(row for row in weapon_rows(request) if TERMINATORS in str(row))
+            weapon = weapon_rows(request)[0]
+            profile = next(
+                profile
+                for gear in session.lifecycle.config.army_catalog.wargear
+                for profile in gear.weapon_profiles
+                if profile.profile_id == weapon["weapon_profile_id"]
+            )
+            base_damage = profile.damage_profile.fixed_damage
             declare_shooting(session, request, [weapon], [TERMINATORS])
             request = pending_request(session)
 
@@ -555,6 +601,22 @@ def test_movement_and_shooting_cards(
         _assert_clarity(session, player_id=owner, unit_id=unit_id, accept=accept)
     if retaliating:
         finish_attacks(session)
+        assert base_damage is not None
+        assert base_damage > 1
+        damage_amounts: set[int] = set()
+        for event in session.lifecycle.decision_controller.event_log.records:
+            if event.event_type != "attack_sequence_step" or not isinstance(event.payload, dict):
+                continue
+            if event.payload.get("step") != "damage":
+                continue
+            step = event.payload.get("payload")
+            assert isinstance(step, dict)
+            damage = step.get("damage_application")
+            if isinstance(damage, dict) and damage.get("target_unit_instance_id") == TERMINATORS:
+                amount = damage["requested_damage"]
+                assert isinstance(amount, int)
+                damage_amounts.add(amount)
+        assert damage_amounts == {base_damage - int(accept)}
         assert all(effect.source_rule_id != card.source_id for effect in state.persisting_effects)
     artifact = ReplayArtifact.capture(
         artifact_id=card.stratagem_id,

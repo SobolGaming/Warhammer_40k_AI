@@ -13,6 +13,7 @@ from warhammer40k_core.core.detachment import (
 )
 from warhammer40k_core.rules.parsed_tokens import TextSpan
 from warhammer40k_core.rules.rule_ir import (
+    APPLY_ON_ATTACK_ALLOCATION_PARAMETER,
     RuleClause,
     RuleCondition,
     RuleConditionKind,
@@ -306,6 +307,7 @@ def wrath_beyond_reason_rule_ir() -> RuleIR:
             RuleParameter("weapon_scope", "ranged"),
             RuleParameter("attack_role", "target"),
             RuleParameter("attacker_scope", "triggering_attacking_unit"),
+            RuleParameter(APPLY_ON_ATTACK_ALLOCATION_PARAMETER, True),
         ),
         endpoint="attacking_unit_attacks",
     )

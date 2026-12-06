@@ -421,7 +421,7 @@ def _validate_phase_start_request(
             }
         ),
     )
-    previously_selected = (
+    previously_selected: frozenset[str] = (
         fight_start_previously_selected_targets(
             event_records=prior_events,
             game_id=historical.game_id,

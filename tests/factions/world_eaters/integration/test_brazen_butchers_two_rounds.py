@@ -65,13 +65,13 @@ def test_daemon_engine_terminator_strike_force_plays_two_rounds() -> None:
         "take-and-hold",
         "disruption",
     )
-    for army, request in zip(
+    for army, muster_request in zip(
         state.army_definitions, session.lifecycle.config.army_muster_requests, strict=True
     ):
         assert army.roster_legality_report.is_legal
         assert (
             sum(row.points for row in army.unit_points)
-            + sum(row.points for row in request.enhancement_point_values)
+            + sum(row.points for row in muster_request.enhancement_point_values)
             == 2_000
         )
     records = session.lifecycle.decision_controller.records

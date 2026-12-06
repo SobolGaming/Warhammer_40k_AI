@@ -236,7 +236,7 @@ def _promote_brazen_butchers_rows(
             "battle_tactic",
         ),
     }
-    current = []
+    current: list[Phase17ECoverageRow] = []
     for row in rows:
         detachment_id = row.detachment_id
         if (
