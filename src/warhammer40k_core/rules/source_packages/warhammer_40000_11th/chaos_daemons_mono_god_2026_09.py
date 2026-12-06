@@ -36,6 +36,8 @@ PLAGUE_LEGION: Final = "plague-legion"
 SCINTILLATING_LEGION: Final = "scintillating-legion"
 LEGIONES_DAEMONICA: Final = "LEGIONES DAEMONICA"
 FLUX_RESOURCE_KIND: Final = "flux_token"
+FLUX_OWNER_ATTACK_ROLLS: Final = ("hit", "wound", "damage", "save")
+FLUX_OPPONENT_ATTACK_ROLLS: Final = ("hit", "wound", "save")
 
 BEGUILING_AURA_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:beguiling-aura"
 CANKERBLIGHT_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p127:cankerblight"
@@ -165,9 +167,9 @@ SEEPING_VIRULENCE = TimedStratagemRule(
 )
 
 
-def flickering_reality_hit_failure(face: int) -> TimedStratagemRule:
+def flickering_reality_hit_failure(face: int | None = None) -> TimedStratagemRule:
     """Bind the chosen physical die face to the verified page 126 effect."""
-    if type(face) is not int or not 1 <= face <= 6:
+    if face is not None and (type(face) is not int or not 1 <= face <= 6):
         raise RuleIRError("Flickering Reality requires the result of one d6.")
     return TimedStratagemRule(
         detachment_id=SCINTILLATING_LEGION,
@@ -182,6 +184,6 @@ def flickering_reality_hit_failure(face: int) -> TimedStratagemRule:
             ("attack_role", "target"),
             ("roll_type", "hit"),
             ("source_phase", "fight"),
-            ("face", face),
+            ("face", "paid_roll_final_face" if face is None else face),
         ),
     )

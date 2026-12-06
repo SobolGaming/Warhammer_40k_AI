@@ -178,6 +178,7 @@
   "reduced_catalog_geometry_evidence": {
     "base_size_source": "event_companion_base_size_rows.json",
     "source_page": 65,
+    "publisher_base_table": "https://assets.warhammer-community.com/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf#page=65",
     "keeper-of-secrets": {"record_id": "page-65-chaos-daemons-keeper-of-secrets", "base_mm": [100], "official_datasheet_pages": [90, 91]},
     "hellflayers": {"record_id": "page-65-chaos-daemons-hellflayers", "base_mm": [120, 92], "official_datasheet_pages": [102, 103]},
     "great-unclean-one": {"record_id": "page-65-chaos-daemons-great-unclean-one", "base_mm": [130], "official_datasheet_pages": [66, 67]},
@@ -194,7 +195,13 @@
       "official_datasheet_pages": [60, 61],
       "requires_reviewed_flying_stem_geometry": true
     },
-    "reviewed_representative_model_heights": "pending"
+    "reviewed_representative_model_heights": {
+      "keeper-of-secrets": "Table surface to highest part of a representative assembled 2019 Keeper of Secrets, with weapon and pose recorded. Shalaxi height is distinct.",
+      "hellflayers": "Table surface to highest part of the standard assembled Hellflayer chariot with crew, with frontal spikes and crew configuration recorded.",
+      "great-unclean-one": "Table surface to highest part of the modern plastic 83-41 assembled Great Unclean One, with armament and head recorded. The old resin 99599915005 and Rotigus measurements do not qualify.",
+      "screamers": "Record the mounted body pose, 32 mm flying base, table-to-body clearance and maximum assembled height for the chosen stock stem. Neither stem height nor body envelope has been verified."
+    },
+    "screamers_flying_base_diameter_crosscheck": "https://wahapedia.ru/wh40k10ed/factions/chaos-daemons/Screamers"
   },
   "reduced_catalog_admission_candidates": {
     "verification": "October points and occurrence caps; native roster admission pending",

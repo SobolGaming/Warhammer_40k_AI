@@ -51,7 +51,22 @@ def request_command_reroll_if_available(
 ) -> LifecycleStatus | None:
     if roll_state is not None and (roll_state.rerolls or roll_state.result_override is not None):
         return None
-    if roll_state is None or stratagem_index is None:
+    if roll_state is None:
+        return None
+    from warhammer40k_core.engine.paid_attack_reroll_windows import (
+        request_paid_attack_reroll_if_available,
+    )
+
+    paid_status = request_paid_attack_reroll_if_available(
+        state=state,
+        decisions=decisions,
+        roll=roll_state,
+        affected_unit_instance_id=affected_unit_instance_id,
+        phase=source_phase,
+    )
+    if paid_status is not None:
+        return paid_status
+    if stratagem_index is None:
         return None
     actor_id = roll_state.original_result.spec.actor_id
     if actor_id is None:

@@ -6,8 +6,10 @@ from typing import cast
 import pytest
 
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
-from tests.support.faction_batch01 import Scene, anchor, scene, selection
+from tests.support.faction_batch01 import Scene, anchor, events, locate, request, scene, selection
 from tests.support.section02_fixtures import Section02Definitions
+from tests.support.section04_fixtures import pending
+from tests.support.section12_fixtures import checkpoint, declare, finish_activation, select_fight
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.detachment import DetachmentDefinition, EnhancementDefinition
@@ -18,6 +20,7 @@ from warhammer40k_core.core.dice import (
     RerollComponentSelectionPolicy,
     RerollPermission,
 )
+from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind
 from warhammer40k_core.core.weapon_ability_sources import grant_weapon_ability
 from warhammer40k_core.core.weapon_profiles import (
     AbilityDescriptor,
@@ -40,11 +43,13 @@ from warhammer40k_core.engine.decision import DiceRollManager
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.dice_roll_history import latest_roll_state
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.fall_back_hooks import FallBackEligibilityContext
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.hit_thresholds import classify_hit_roll, resolve_hit_thresholds
+from warhammer40k_core.engine.paid_attack_reroll_windows import register_paid_attack_reroll_policy
 from warhammer40k_core.engine.paid_rerolls import (
     PAID_REROLL_TRANSFER_EVENT,
     PaidReroll,
@@ -52,7 +57,7 @@ from warhammer40k_core.engine.paid_rerolls import (
     build_paid_reroll_request,
     validate_pending_paid_reroll,
 )
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, GameLifecycleStage
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
@@ -65,6 +70,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WeaponProfileModifierContext,
 )
 from warhammer40k_core.engine.shooting_types import ShootingType
+from warhammer40k_core.engine.start_battle_hooks import StartBattleRequestContext
 from warhammer40k_core.engine.stratagems import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     STRATAGEM_DECISION_TYPE,
@@ -76,6 +82,7 @@ from warhammer40k_core.engine.unit_rule_effects import (
     movement_transit_through_terrain_features_allowed,
 )
 from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
+from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
@@ -100,6 +107,7 @@ def _scene(
     *,
     enhancement_id: str | None = None,
     phase: BattlePhase = BattlePhase.MOVEMENT,
+    flickering_fixture: bool = False,
 ) -> Scene:
     package = native.catalog_package()
     catalog = package.army_catalog
@@ -164,11 +172,22 @@ def _scene(
         ),
         (selection(definitions, datasheets[sheet_name], "enemy"),),
         phase=phase,
+        active="opponent" if flickering_fixture else "owner",
         detachment_id_by_faction={"chaos-daemons": rule.detachment_id},
         own_enhancement_assignments=assignments,
     )
     grant_cp(battle.state, player_id="owner", amount=1)
-    anchor(battle, physical=False)
+    if flickering_fixture:
+        locate(battle, "own:subject", (Pose.at(10, 10),))
+        locate(battle, "foe:enemy", (Pose.at(14.4, 10),))
+        checkpoint(battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:subject", "foe:enemy"))
+        battle.state.gain_faction_resource(
+            player_id="owner",
+            resource_kind=source.FLUX_RESOURCE_KIND,
+            amount=1,
+            source_id="fixture:prior-flux",
+        )
+    anchor(battle, physical=flickering_fixture)
     return battle
 
 
@@ -698,3 +717,173 @@ def test_command_flux_and_inescapable_eye_require_an_opposing_balance(
         state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
         == expected
     )
+
+
+def test_start_battle_grants_three_flux_once_per_scintillating_army() -> None:
+    battle = _scene(source.FATEBORNE_NIGHTMARES, "Lord of Change")
+    state = battle.state
+    state.stage = GameLifecycleStage.SETUP
+    state.battle_round = 0
+    state.battle_phase_index = None
+    state.active_player_id = None
+    state.setup_step_index = len(state.setup_sequence) - 1
+    decisions = DecisionController()
+    config = battle.session.lifecycle.config
+    registry = runtime_content_bundle(battle.session.lifecycle).start_battle_hook_registry
+    context = StartBattleRequestContext(state=state, decisions=decisions, config=config)
+    pending_start = registry.next_request_for(context)
+    if pending_start is not None:
+        registry.validate_pending_request(context=context, request=pending_start)
+        decisions.request_decision(pending_start)
+        choices = pending_start.options
+        decisions.submit_result(
+            DecisionResult.for_request(
+                result_id="start-flux-order",
+                request=pending_start,
+                selected_option_id=choices[0].option_id,
+            )
+        )
+        assert registry.next_request_for(context) is None
+    assert registry.next_request_for(context) is None
+    for player in state.player_ids:
+        ledger = state.faction_resource_ledger_for_player(player)
+        assert ledger.total(source.FLUX_RESOURCE_KIND) == 3
+        assert len(ledger.transactions) == 1
+    restored = StartBattleRequestContext(
+        state=GameState.from_payload(state.to_payload()),
+        decisions=DecisionController.from_payload(decisions.to_payload()),
+        config=config,
+    )
+    assert registry.next_request_for(restored) is None
+    assert restored.state.faction_resource_ledgers == state.faction_resource_ledgers
+
+
+@pytest.mark.parametrize("pay", [True, False])
+def test_flickering_reality_fight_target_window_and_exact_replay(pay: bool) -> None:
+    battle = _scene(
+        source.flickering_reality_hit_failure(),
+        "Lord of Change",
+        phase=BattlePhase.FIGHT,
+        flickering_fixture=True,
+    )
+    session = battle.session
+    r = select_fight(session, "foe:enemy")
+    assert r.decision_type == "submit_melee_declaration"
+    offered = request(declare(session), STRATAGEM_DECISION_TYPE)
+    (choice,) = (
+        option.option_id for option in offered.options if "000009811004" in option.option_id
+    )
+    reroll = request(
+        session.submit_option(
+            request_id=offered.request_id, option_id=choice, result_id="flickering-use"
+        )
+    )
+    assert reroll.request_id.startswith("paid-hit-failure:")
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    pending_request = pending(restored)
+    restored.submit_option(
+        request_id=pending_request.request_id,
+        option_id="reroll:0" if pay else "decline",
+        result_id="flickering-final-face",
+    )
+    finish_activation(restored)
+    state = restored.lifecycle.state
+    assert state is not None
+    assert state.faction_resource_total(
+        player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND
+    ) == (0 if pay else 1)
+    assert state.faction_resource_total(
+        player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND
+    ) == int(pay)
+    assert state.command_point_total("owner") == 0
+    assert len(events(restored, PAID_REROLL_TRANSFER_EVENT)) == int(pay)
+    assert isinstance(pending_request.payload, dict)
+    roll_id = pending_request.payload["roll_id"]
+    assert isinstance(roll_id, str)
+    face = latest_roll_state(
+        decisions=restored.lifecycle.decision_controller, roll_id=roll_id
+    ).current_total
+    hits = [
+        row["payload"] for row in events(restored, "attack_sequence_step") if row["step"] == "hit"
+    ]
+    matching_hits = [
+        row for row in hits if isinstance(row, dict) and row.get("unmodified_roll") == face
+    ]
+    assert hits
+    for hit in hits:
+        assert isinstance(hit, dict)
+        failures = hit["failure_faces"]
+        assert isinstance(failures, list)
+        assert any(isinstance(failure, dict) and failure["face"] == face for failure in failures)
+    if pay:
+        assert matching_hits, (face, hits)
+    for hit in matching_hits:
+        assert isinstance(hit, dict)
+        assert hit["successful"] is False
+        assert hit["critical"] is False
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="flickering-reality")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+def test_fates_in_flux_opponent_can_pay_for_a_live_hit_reroll() -> None:
+    battle = _scene(
+        source.flickering_reality_hit_failure(),
+        "Lord of Change",
+        phase=BattlePhase.FIGHT,
+        flickering_fixture=True,
+    )
+    register_paid_attack_reroll_policy(
+        state=battle.state,
+        owner_player_id="owner",
+        source_rule_id=source.FATES_IN_FLUX_SOURCE_ID,
+        resource_kind=source.FLUX_RESOURCE_KIND,
+        owner_attack_rolls=source.FLUX_OWNER_ATTACK_ROLLS,
+        opponent_attack_rolls=source.FLUX_OPPONENT_ATTACK_ROLLS,
+        owner_keyword="TZEENTCH",
+        owner_faction_keyword=source.LEGIONES_DAEMONICA,
+    )
+    battle.state.gain_faction_resource(
+        player_id="opponent",
+        resource_kind=source.FLUX_RESOURCE_KIND,
+        amount=1,
+        source_id="fixture:prior-flux",
+    )
+    session = battle.session
+    select_fight(session, "foe:enemy")
+    reaction = request(declare(session), STRATAGEM_DECISION_TYPE)
+    offer = request(
+        session.submit_option(
+            request_id=reaction.request_id,
+            option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id="decline-target-reaction",
+        )
+    )
+    assert offer.request_id.startswith("paid-attack-reroll:"), offer
+    assert offer.actor_id == "opponent"
+    assert isinstance(offer.payload, dict)
+    assert offer.payload["roll_type"] == "attack_sequence.hit"
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    restored.submit_option(
+        request_id=offer.request_id, option_id="reroll:0", result_id="paid-attack-hit"
+    )
+    state = restored.lifecycle.state
+    assert state is not None
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == 2
+    )
+    assert (
+        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
+        == 0
+    )
+    assert len(events(restored, PAID_REROLL_TRANSFER_EVENT)) == 1
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="paid-attack-hit")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()

@@ -14,8 +14,13 @@ from warhammer40k_core.engine.enhancement_bearers import (
 )
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
+from warhammer40k_core.engine.paid_attack_reroll_windows import register_paid_attack_reroll_policy
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
+from warhammer40k_core.engine.start_battle_hooks import (
+    StartBattleHookBinding,
+    StartBattleRequestContext,
+)
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
@@ -31,6 +36,13 @@ _COMMAND_FLUX_HOOK_ID = f"{CONTRIBUTION_ID}:command-flux"
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        hook_bindings=(
+            StartBattleHookBinding(
+                hook_id=f"{CONTRIBUTION_ID}:start-battle-flux",
+                source_id=source.FATES_IN_FLUX_SOURCE_ID,
+                candidate_handler=_starting_flux_candidates,
+            ),
+        ),
         command_phase_start_hook_bindings=(
             CommandPhaseStartHookBinding(
                 hook_id=_COMMAND_FLUX_HOOK_ID,
@@ -38,6 +50,57 @@ def runtime_contribution() -> RuntimeContentContribution:
                 candidate_handler=_command_flux_candidates,
             ),
         ),
+    )
+
+
+def _starting_flux_candidates(
+    context: StartBattleRequestContext,
+) -> tuple[TimingRuleCandidate, ...]:
+    candidates: list[TimingRuleCandidate] = []
+    for army in context.state.army_definitions:
+        if source.SCINTILLATING_LEGION not in army.detachment_selection.detachment_ids:
+            continue
+        source_id = f"{source.FATES_IN_FLUX_SOURCE_ID}:start-battle:{army.player_id}"
+        ledger = context.state.faction_resource_ledger_for_player(army.player_id)
+        if not context.include_resolved and any(
+            transaction.source_id == source_id for transaction in ledger.transactions
+        ):
+            continue
+        candidates.append(
+            TimingRuleCandidate(
+                participant=SequencingParticipant(
+                    participant_id=source_id,
+                    player_id=army.player_id,
+                    source_rule_id=source.FATES_IN_FLUX_SOURCE_ID,
+                    requirement=SequencingRequirement.MANDATORY,
+                ),
+                activate=partial(_gain_starting_flux, context, army.player_id, source_id),
+            )
+        )
+    return tuple(candidates)
+
+
+def _gain_starting_flux(context: StartBattleRequestContext, player_id: str, source_id: str) -> None:
+    gain = context.state.gain_starting_faction_resource(
+        player_id=player_id, resource_kind=source.FLUX_RESOURCE_KIND, amount=3, source_id=source_id
+    )
+    context.decisions.event_log.append(
+        "faction_resource_gained",
+        {
+            "reason": "start_battle",
+            "source_rule_id": source.FATES_IN_FLUX_SOURCE_ID,
+            "resource_result": validate_json_value(gain.to_payload()),
+        },
+    )
+    register_paid_attack_reroll_policy(
+        state=context.state,
+        owner_player_id=player_id,
+        source_rule_id=source.FATES_IN_FLUX_SOURCE_ID,
+        resource_kind=source.FLUX_RESOURCE_KIND,
+        owner_attack_rolls=source.FLUX_OWNER_ATTACK_ROLLS,
+        opponent_attack_rolls=source.FLUX_OPPONENT_ATTACK_ROLLS,
+        owner_keyword="TZEENTCH",
+        owner_faction_keyword=source.LEGIONES_DAEMONICA,
     )
 
 

@@ -41,6 +41,7 @@ class PaidReroll:
     roll_id: str
     resource_kind: str
     cost_per_die: int = 1
+    charge_per_component: bool = True
 
     def __post_init__(self) -> None:
         if type(self.permission) is not RerollPermission or self.permission.mandatory:
@@ -48,7 +49,12 @@ class PaidReroll:
         _validate_identifier("Paid reroll roll_id", self.roll_id)
         _validate_identifier("Paid reroll resource_kind", self.resource_kind)
         if type(self.cost_per_die) is not int or self.cost_per_die < 1:
-            raise DecisionError("A paid reroll requires a positive per-die cost.")
+            raise DecisionError("A paid reroll requires a positive cost.")
+        if type(self.charge_per_component) is not bool:
+            raise DecisionError("A paid reroll requires a valid charge policy.")
+
+    def cost(self, selected_count: int) -> int:
+        return self.cost_per_die * (selected_count if self.charge_per_component else 1)
 
     @property
     def request_id(self) -> str:
@@ -157,9 +163,7 @@ def _build_request(
             "Paid reroll permission no longer applies to the physical roll."
         ) from exc
     affordable = tuple(
-        selection
-        for selection in selections
-        if len(selection) * offer.cost_per_die <= offered_balance
+        selection for selection in selections if offer.cost(len(selection)) <= offered_balance
     )
     if not affordable:
         return None
@@ -175,6 +179,7 @@ def _build_request(
             PAID_REROLL_CONTEXT_KEY: {
                 "resource_kind": offer.resource_kind,
                 "cost_per_die": offer.cost_per_die,
+                "charge_per_component": offer.charge_per_component,
                 "offered_balance": offered_balance,
                 "battle_round": state.battle_round,
                 "turn_owner_id": state.effective_active_player_id(),
@@ -245,7 +250,7 @@ def _prepare_reroll(
         for transaction in ledger.transactions
     ):
         raise DecisionError("This paid reroll's transfer is already in a resource ledger.")
-    amount = len(indices) * offer.cost_per_die
+    amount = offer.cost(len(indices))
     debited, spend = payer.spend(
         battle_round=state.battle_round,
         resource_kind=offer.resource_kind,
