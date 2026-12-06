@@ -62,91 +62,91 @@
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-dice-sustained.json": {
-      "after_sha256": "28cf81e89bf9a7498fee9bf180aeb2cc738791d697d0d481494fd95a95f307ec",
+      "after_sha256": "edefec4c103792405a20054502de4f6f8384257e63aeb53a242558686ffae648",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "28cf81e89bf9a7498fee9bf180aeb2cc738791d697d0d481494fd95a95f307ec",
+          "after": "edefec4c103792405a20054502de4f6f8384257e63aeb53a242558686ffae648",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-dice.json": {
-      "after_sha256": "48996a820c8da62f28679a8652c1eac917d143c11a9516318590349cfed66061",
+      "after_sha256": "a8d3a11f04ddae1d4aa56e5eae7b62ca869e3d6e6d243a2d4db38c5f691877fe",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "48996a820c8da62f28679a8652c1eac917d143c11a9516318590349cfed66061",
+          "after": "a8d3a11f04ddae1d4aa56e5eae7b62ca869e3d6e6d243a2d4db38c5f691877fe",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-external_contract_source_reuse.json": {
-      "after_sha256": "96e44fac70e48471b263df65442b2c65422cb6f159246000acaa8d6903d26b58",
+      "after_sha256": "f9dad4a587bab1cc5c0cfb0b857934af99578d16d3523466ebfc8ba23ce27128",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "96e44fac70e48471b263df65442b2c65422cb6f159246000acaa8d6903d26b58",
+          "after": "f9dad4a587bab1cc5c0cfb0b857934af99578d16d3523466ebfc8ba23ce27128",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-fight.json": {
-      "after_sha256": "64a6e93de5c1791f24fc83b1c37d650ce98ff2df66d3a135ee84100d01c5d2db",
+      "after_sha256": "de3306a2cf0146602ce01157c957ea9c51ab64039f4617226bbe378d3dba4a5a",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "64a6e93de5c1791f24fc83b1c37d650ce98ff2df66d3a135ee84100d01c5d2db",
+          "after": "de3306a2cf0146602ce01157c957ea9c51ab64039f4617226bbe378d3dba4a5a",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-movement.json": {
-      "after_sha256": "850e40bf84057a1225678b5d612aa1e8566348eb10bc152f86c6669483c128c6",
+      "after_sha256": "d3dd72ddb976dded8e29d3f24c48d7b1b5b21eaca6bdcfce2c8d394c002059dc",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "850e40bf84057a1225678b5d612aa1e8566348eb10bc152f86c6669483c128c6",
+          "after": "d3dd72ddb976dded8e29d3f24c48d7b1b5b21eaca6bdcfce2c8d394c002059dc",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-objective_control.json": {
-      "after_sha256": "6108edd33fe905f36b458e422e29e2a5327bb563a851d6651823cecb9132e871",
+      "after_sha256": "88e72ca0420d643c608da6452cdb96af613bf7176966ad263e01f5b8db18a13f",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "6108edd33fe905f36b458e422e29e2a5327bb563a851d6651823cecb9132e871",
+          "after": "88e72ca0420d643c608da6452cdb96af613bf7176966ad263e01f5b8db18a13f",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-reconstruction.json": {
-      "after_sha256": "5e066ad27faec8946f8c46b1358446ff8cf7a36892e8c274399c1ee47ca23fe7",
+      "after_sha256": "85cc39afaac47273019c9869fd99feff95e58b71f72eb19c839280ffca578043",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "5e066ad27faec8946f8c46b1358446ff8cf7a36892e8c274399c1ee47ca23fe7",
+          "after": "85cc39afaac47273019c9869fd99feff95e58b71f72eb19c839280ffca578043",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-shock-reconstruction.json": {
-      "after_sha256": "9522cc397b893b1e100433ee00556c374113d38c927f6c705383e3bb19099270",
+      "after_sha256": "fd7b44b395e64b5c0e378e40fbe990283ee5e2cff79702be2eee45e0cc27a914",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9522cc397b893b1e100433ee00556c374113d38c927f6c705383e3bb19099270",
+          "after": "fd7b44b395e64b5c0e378e40fbe990283ee5e2cff79702be2eee45e0cc27a914",
           "before": null
         }
       }
     },
     "docs/performance/current/court-spectacle-v995-requalified-visibility.json": {
-      "after_sha256": "85ef83c4c54a87aec317cc1f4659a1a2e506e1b5059b9551237c508ce2bb823b",
+      "after_sha256": "10ee75147af5ccdd37ef0050ce906c1056af40a62035e159bf0cb55cd2c64773",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "85ef83c4c54a87aec317cc1f4659a1a2e506e1b5059b9551237c508ce2bb823b",
+          "after": "10ee75147af5ccdd37ef0050ce906c1056af40a62035e159bf0cb55cd2c64773",
           "before": null
         }
       }
@@ -1682,11 +1682,11 @@
       }
     },
     "tests/wave_serpent_frame_helpers.py": {
-      "after_sha256": "d9164aea66d1659ca4c87019a8d3f8221861c3b5f0c974a32055d83bdfb9507b",
+      "after_sha256": "a96d8f1876791fc4bcfb2bb274af2ceb04fa28babe19bd4623a003fedcf0b2f1",
       "before_sha256": "f1c8181127f6767e2c5f3d8a3985b64c1216139f63c397b65c023cde997ef899",
       "owners": {
         "before_wave_provenance": {
-          "after": "e12f837e4d66841bdb0844b28ddd38121d301a7dfb870d4d7ab04e4a3167b73b",
+          "after": "e1c24f98b787d3ce2286f941dc9f4f55b5874e2f48e4e277780233e8731f2f26",
           "before": "fc3b9c852b6ae72a2acedb34928a05a763e7ea95f8bab54f7eb60c942f522cba"
         }
       }
@@ -1702,11 +1702,11 @@
       }
     },
     "tools/source_scope_provenance.py": {
-      "after_sha256": "0c303cea12635c25d77017b2dc770cbb05b5869d21026c646edb3651cc562599",
+      "after_sha256": "c5a4a80093d0f8a15bb7d5562212f554049097fd97564c1303753d6b3ba4b746",
       "before_sha256": "ac08d79980f07e99dce26c8734e27926bc5fa55371997bde692527fa31c06038",
       "owners": {
         "registered_provenance_text": {
-          "after": "0e4905fc422780b4cbe3c6af527687c3daae59ec12073e88f2059ed45bbf16c9",
+          "after": "1cf5ff373441f2f6dd6e7f04951d01c3e04a4ae719a07bc7cd10582c6b08abf4",
           "before": "566d10a21e15afcbca5d708bba0f76a284757f8038f00ae5c6408241913e15ac"
         }
       }
