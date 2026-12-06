@@ -125,5 +125,257 @@
       "visibility": "enemy_visible_to_a_friendly_legiones_daemonica_tzeentch_unit",
       "duration": "until_bearer_unit_has_shot"
     }
+  },
+  "roster_candidates": {
+    "legion-of-excess": {
+      "verification": "points_and_detachment_cost",
+      "warlord_unit_id": "shalaxi-helbane",
+      "total_points": 2000,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "units": [
+        {
+          "unit_id": "shalaxi-helbane",
+          "instance_number": 1,
+          "models": 1,
+          "points": 315,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-shalaxi-helbane:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "keeper-of-secrets",
+          "instance_number": 1,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-keeper-of-secrets:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "keeper-of-secrets",
+          "instance_number": 2,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-keeper-of-secrets:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "keeper-of-secrets",
+          "instance_number": 3,
+          "models": 1,
+          "points": 280,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-keeper-of-secrets:cost:your-3rd-unit-costs:1"
+        },
+        {
+          "unit_id": "fiends",
+          "instance_number": 1,
+          "models": 6,
+          "points": 190,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-fiends:cost:your-1st-to-2nd-units-cost:2"
+        },
+        {
+          "unit_id": "fiends",
+          "instance_number": 2,
+          "models": 6,
+          "points": 190,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-fiends:cost:your-1st-to-2nd-units-cost:2"
+        },
+        {
+          "unit_id": "fiends",
+          "instance_number": 3,
+          "models": 6,
+          "points": 215,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-fiends:cost:your-3rd-unit-costs:2"
+        },
+        {
+          "unit_id": "the-masque-of-slaanesh",
+          "instance_number": 1,
+          "models": 1,
+          "points": 95,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-the-masque-of-slaanesh:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "hellflayers",
+          "instance_number": 1,
+          "models": 2,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-hellflayers:cost:your-unit-costs:2"
+        }
+      ],
+      "enhancements": [
+        {
+          "enhancement_id": "avatar-of-perfection",
+          "bearer_unit_id": "keeper-of-secrets",
+          "bearer_instance_number": 1,
+          "points": 15,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:legion-of-excess:enhancement:avatar-of-perfection"
+        },
+        {
+          "enhancement_id": "soul-glutton",
+          "bearer_unit_id": "keeper-of-secrets",
+          "bearer_instance_number": 2,
+          "points": 10,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:legion-of-excess:enhancement:soul-glutton"
+        }
+      ]
+    },
+    "plague-legion": {
+      "verification": "points_and_detachment_cost",
+      "warlord_unit_id": "rotigus",
+      "total_points": 2000,
+      "detachment_points": 2,
+      "force_disposition": "take-and-hold",
+      "units": [
+        {
+          "unit_id": "rotigus",
+          "instance_number": 1,
+          "models": 1,
+          "points": 280,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-rotigus:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "great-unclean-one",
+          "instance_number": 1,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-great-unclean-one:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "great-unclean-one",
+          "instance_number": 2,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-great-unclean-one:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "great-unclean-one",
+          "instance_number": 3,
+          "models": 1,
+          "points": 280,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-great-unclean-one:cost:your-3rd-unit-costs:1"
+        },
+        {
+          "unit_id": "plague-drones",
+          "instance_number": 1,
+          "models": 6,
+          "points": 220,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plague-drones:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "plague-drones",
+          "instance_number": 2,
+          "models": 6,
+          "points": 220,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plague-drones:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "plague-drones",
+          "instance_number": 3,
+          "models": 6,
+          "points": 220,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plague-drones:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "plaguebearers",
+          "instance_number": 1,
+          "models": 10,
+          "points": 115,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plaguebearers:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "horticulous-slimux",
+          "instance_number": 1,
+          "models": 1,
+          "points": 120,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-horticulous-slimux:cost:your-unit-costs:1"
+        }
+      ],
+      "enhancements": [
+        {
+          "enhancement_id": "cankerblight",
+          "bearer_unit_id": "great-unclean-one",
+          "bearer_instance_number": 1,
+          "points": 15,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:plague-legion:enhancement:cankerblight"
+        }
+      ]
+    },
+    "scintillating-legion": {
+      "verification": "points_and_detachment_cost",
+      "warlord_unit_id": "kairos-fateweaver",
+      "total_points": 2000,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "units": [
+        {
+          "unit_id": "kairos-fateweaver",
+          "instance_number": 1,
+          "models": 1,
+          "points": 305,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-kairos-fateweaver:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "lord-of-change",
+          "instance_number": 1,
+          "models": 1,
+          "points": 320,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-lord-of-change:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "lord-of-change",
+          "instance_number": 2,
+          "models": 1,
+          "points": 320,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-lord-of-change:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "lord-of-change",
+          "instance_number": 3,
+          "models": 1,
+          "points": 340,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-lord-of-change:cost:your-3rd-unit-costs:1"
+        },
+        {
+          "unit_id": "screamers",
+          "instance_number": 1,
+          "models": 6,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-screamers:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "screamers",
+          "instance_number": 2,
+          "models": 6,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-screamers:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "screamers",
+          "instance_number": 3,
+          "models": 6,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-screamers:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "flamers",
+          "instance_number": 1,
+          "models": 3,
+          "points": 65,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-flamers:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "pink-horrors",
+          "instance_number": 1,
+          "models": 10,
+          "points": 150,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-pink-horrors:cost:your-unit-costs:1"
+        }
+      ],
+      "enhancements": [
+        {
+          "enhancement_id": "infernal-puppeteer",
+          "bearer_unit_id": "lord-of-change",
+          "bearer_instance_number": 1,
+          "points": 20,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:scintillating-legion:enhancement:infernal-puppeteer"
+        }
+      ]
+    }
   }
 }
