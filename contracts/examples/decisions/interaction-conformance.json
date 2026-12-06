@@ -7535,6 +7535,74 @@
       "submission_variant_id": "strategic_reserves_placement"
     },
     {
+      "case_id": "parameterized:submit_faction_rule_battle_round_quantity",
+      "proposal_payload": {
+        "quantity": 2,
+        "submission_kind": "submit_faction_rule_battle_round_quantity"
+      },
+      "request": {
+        "actor_id": "player-a",
+        "decision_type": "submit_faction_rule_battle_round_quantity",
+        "interaction": {
+          "constraints": {
+            "candidate_option_ids": [
+              "submit_parameterized_payload"
+            ],
+            "entity_kinds": [],
+            "exact_model_count": null,
+            "maximum_distance_in": null,
+            "maximum_selections": null,
+            "may_enter_engagement_range": null,
+            "minimum_enemy_distance_in": null,
+            "minimum_selections": null,
+            "must_preserve_coherency": null,
+            "placement_kinds": [],
+            "proposal_schema_ref": "proposal-payload.schema.json#/$defs/battle_round_quantity",
+            "submission_schema_ref": "parameterized-submission.schema.json"
+          },
+          "display_hints": {
+            "confirm_label": "Confirm Quantity",
+            "decline_label": null
+          },
+          "interaction_kind": "quantity_selection",
+          "proposal_kind": "battle_round_quantity",
+          "required_inputs": [
+            "quantity"
+          ],
+          "schema_version": "interaction-descriptor-v2-variants",
+          "selected_entity_ids": [],
+          "submission_kind": "parameterized",
+          "submission_variants": [
+            {
+              "display_label": "Confirm Quantity",
+              "interaction_kind": "quantity_selection",
+              "proposal_schema_ref": "proposal-payload.schema.json#/$defs/battle_round_quantity",
+              "required_inputs": [
+                "quantity"
+              ],
+              "variant_id": "battle_round_quantity"
+            }
+          ]
+        },
+        "is_parameterized": true,
+        "options": [
+          {
+            "label": "Submit Parameterized Payload",
+            "option_id": "submit_parameterized_payload",
+            "payload": {
+              "submission_kind": "parameterized"
+            }
+          }
+        ],
+        "payload": {
+          "proposal_kind": "battle_round_quantity"
+        },
+        "request_id": "interaction-conformance:submit_faction_rule_battle_round_quantity",
+        "schema_version": "annotated-decision-request-v2-primary-assignments"
+      },
+      "submission_variant_id": "battle_round_quantity"
+    },
+    {
       "case_id": "parameterized:submit_return_on_death_placement",
       "proposal_payload": {
         "attempted_placement": {

@@ -1,0 +1,9 @@
+{
+  "actor_id": "player-a",
+  "payload": {
+    "quantity": 2,
+    "submission_kind": "submit_faction_rule_battle_round_quantity"
+  },
+  "result_id": "phase18d-submit_faction_rule_battle_round_quantity-result-000001",
+  "schema_version": "parameterized-submission-v2-weapon-instances"
+}

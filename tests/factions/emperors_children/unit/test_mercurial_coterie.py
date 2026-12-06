@@ -18,20 +18,38 @@ from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.advance_hooks import AdvanceMoveContext
 from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+from warhammer40k_core.engine.battle_round_flow import BattleRoundFlow
+from warhammer40k_core.engine.battle_round_hooks import (
+    SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
+    BattleRoundStartRequestContext,
+)
 from warhammer40k_core.engine.battle_shock import BattleShockedUnitState
 from warhammer40k_core.engine.decision_controller import DecisionController
-from warhammer40k_core.engine.decision_request import DecisionError
+from warhammer40k_core.engine.decision_request import (
+    PARAMETERIZED_DECISION_OPTION_ID,
+    DecisionError,
+)
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
+from warhammer40k_core.engine.faction_content.events import (
+    RuntimeContentEvent,
+    RuntimeContentEventContext,
+)
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
     mortal_pain,
 )
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
+    rule as coterie_rule,
+)
 from warhammer40k_core.engine.game_state import GameConfig, GameState
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage
+from warhammer40k_core.engine.interaction_metadata import interaction_descriptor_for_request
+from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import UnitCharacteristicModifierContext
 from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartRequestContext
 from warhammer40k_core.engine.stratagems import (
@@ -372,6 +390,96 @@ def test_honour_the_prince_sets_only_the_selected_units_advance(accept: bool) ->
             )
     assert state.to_payload() == restored_state.to_payload()
     assert decisions.to_payload() == restored_decisions.to_payload()
+
+
+@pytest.mark.parametrize("quantity", [0, 20])
+def test_coterie_round_pledge_validates_and_settles_after_restore(quantity: int) -> None:
+    config = mercurial_coterie_config()
+    assert config.army_catalog is not None
+    state, runtime, descriptor = _phase_fixture(
+        config, phase=BattlePhase.COMMAND, player_id="player-a"
+    )
+    hooks = runtime.battle_round_start_hook_registry
+    decisions = DecisionController()
+    request = hooks.next_request_for(BattleRoundStartRequestContext(state, decisions))
+    assert request is not None
+    assert request.actor_id == "player-b"
+    assert request.decision_type == SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE
+    assert interaction_descriptor_for_request(request)["required_inputs"] == ["quantity"]
+    decisions.request_decision(request)
+    flow = BattleRoundFlow(phase_handlers={}, battle_round_start_hooks=hooks)
+    result = DecisionResult(
+        request_id=request.request_id,
+        result_id="coterie-quantity",
+        decision_type=request.decision_type,
+        actor_id=request.actor_id,
+        selected_option_id=PARAMETERIZED_DECISION_OPTION_ID,
+        payload={"submission_kind": request.decision_type, "quantity": quantity},
+    )
+    expected_state = state.to_payload()
+    expected_decisions = decisions.to_payload()
+    lifecycle = GameLifecycle(
+        state=state,
+        decision_controller=decisions,
+        _battle_round_flow=flow,
+    )
+    for bad in ("2", True, -1):
+        status = lifecycle.submit_decision(
+            replace(result, payload={"submission_kind": request.decision_type, "quantity": bad})
+        )
+        assert status.status_kind is LifecycleStatusKind.INVALID
+        assert state.to_payload() == expected_state
+        assert decisions.to_payload() == expected_decisions
+
+    states = (state, GameState.from_payload(expected_state))
+    controllers = (decisions, DecisionController.from_payload(expected_decisions))
+    target_id = "wave2-b:fulgrim"
+    for game, controller in zip(states, controllers, strict=True):
+        assert flow.quantity_request_is_current(state=game, decisions=controller, request=request)
+        controller.submit_result(result)
+        flow.apply_decision(state=game, result=result, decisions=controller)
+        assert hooks.next_request_for(BattleRoundStartRequestContext(game, controller)) is None
+        game.active_player_id = "player-b"
+        game.battle_phase_index = game.battle_phase_sequence.index(BattlePhase.FIGHT)
+        view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
+        before = view.own_models[0].current_wounds
+        context = RuntimeContentEventContext(
+            event=RuntimeContentEvent(
+                event_id="coterie-end-round",
+                game_id=game.game_id,
+                player_id="player-b",
+                battle_round=1,
+                trigger_kind=TimingTriggerKind.END_BATTLE_ROUND,
+                phase=BattlePhase.FIGHT,
+                active_player_id="player-b",
+            ),
+            state=game,
+            decisions=controller,
+            ruleset_descriptor=descriptor,
+            army_catalog=config.army_catalog,
+            runtime_modifier_registry=runtime.runtime_modifier_registry,
+        )
+        (candidate,) = runtime.event_index.candidates_for(context)
+        assert candidate.activate() is None
+        assert runtime.event_index.candidates_for(context) == ()
+        assert coterie_rule.pact_points(game, "player-b") == 0
+        after = (
+            rules_unit_view_by_id(state=game, unit_instance_id=target_id)
+            .own_models[0]
+            .current_wounds
+        )
+        if quantity:
+            assert 1 <= before - after <= 3
+        else:
+            assert before == after
+        (settlement,) = game.faction_rule_states_for_player(
+            player_id="player-b", state_kind=coterie_rule.SETTLEMENT_STATE_KIND
+        )
+        assert isinstance(settlement.payload, dict)
+        assert settlement.payload["quantity"] == quantity
+        assert settlement.payload["passed"] is (quantity == 0)
+    assert states[0].to_payload() == states[1].to_payload()
+    assert controllers[0].to_payload() == controllers[1].to_payload()
 
 
 def _phase_fixture(

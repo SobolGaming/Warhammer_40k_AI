@@ -111,7 +111,7 @@ from warhammer40k_core.engine.decision_dispatch import (
     build_decision_dispatch_registry,
 )
 from warhammer40k_core.engine.decision_record import DecisionRecord
-from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.deployment import (
     SELECT_DEPLOYMENT_UNIT_DECISION_TYPE,
@@ -499,11 +499,13 @@ _BATTLE_ROUND_DECISION_TYPES = frozenset(
     (
         SELECT_CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECISION_TYPE,
         _br.SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
+        _br.SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
         SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE,
     )
 )
 _PARAMETERIZED_DISPATCH_DECISION_TYPES = frozenset(
     (
+        _br.SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
         DICE_REROLL_COMPONENTS_DECISION_TYPE,
         SUBMIT_CULT_AMBUSH_MARKER_PLACEMENT_DECISION_TYPE,
         SUBMIT_DEPLOYMENT_PLACEMENT_DECISION_TYPE,
@@ -1570,6 +1572,23 @@ class GameLifecycle:
                 decisions=self.decision_controller,
                 request=request,
                 result=result,
+            )
+        if request.decision_type == _br.SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE:
+            state = self._require_state()
+            try:
+                result.validate_for_request(request)
+                _br.battle_round_submitted_quantity(result)
+                if self._require_battle_round_flow().quantity_request_is_current(
+                    state=state, decisions=self.decision_controller, request=request
+                ):
+                    return None
+                message = "Round-start request differs from its selected source."
+            except (DecisionError, GameLifecycleError) as exc:
+                message = str(exc)
+            return LifecycleStatus.invalid(
+                stage=state.stage,
+                message=message,
+                payload={"invalid_reason": "invalid_faction_rule_battle_round_quantity"},
             )
         if request.decision_type == _br.SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE:
             return _invalid_finite_decision_status(

@@ -12,6 +12,9 @@ from tests.factions.emperors_children.mercurial_coterie_v995 import (
     mercurial_coterie_config,
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.battle_round_hooks import (
+    SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
+)
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatusKind
 
 
@@ -30,7 +33,15 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
 
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
         assert status.decision_request is not None
-        result = submit_standard_smoke_decision(session, status, status.decision_request)
+        request = status.decision_request
+        if request.decision_type == SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE:
+            result = session.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id=f"coterie-pledge:{request.request_id}",
+                payload={"submission_kind": request.decision_type, "quantity": 1},
+            )
+        else:
+            result = submit_standard_smoke_decision(session, status, request)
         assert result.status_kind not in {
             LifecycleStatusKind.INVALID,
             LifecycleStatusKind.UNSUPPORTED,

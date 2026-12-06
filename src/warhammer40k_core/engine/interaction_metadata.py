@@ -361,6 +361,10 @@ _PARAMETERIZED_INTERACTION_SPECS = MappingProxyType(
             ("unit", "model"),
             request_layout=ParameterizedRequestLayout.NESTED,
         ),
+        "submit_faction_rule_battle_round_quantity": ParameterizedInteractionSpec(
+            InteractionKind.QUANTITY_SELECTION,
+            request_layout=ParameterizedRequestLayout.FLAT,
+        ),
         "submit_return_on_death_placement": ParameterizedInteractionSpec(
             InteractionKind.MODEL_POSE_PLACEMENT,
             ("model",),
@@ -392,6 +396,7 @@ _PARAMETERIZED_INTERACTION_SPECS = MappingProxyType(
 _PROPOSAL_SCHEMA_DEFINITION_BY_KIND = MappingProxyType(
     {
         "advance": "movement",
+        "battle_round_quantity": "battle_round_quantity",
         "charge_move": "charge_move",
         "consolidate": "fight_movement",
         "cult_ambush_placement": "generic_placement",
@@ -420,6 +425,7 @@ _SPECIAL_PROPOSAL_KIND_BY_DECISION_TYPE = MappingProxyType(
     {
         "submit_dice_reroll_components": "dice_reroll_components",
         "submit_cult_ambush_marker_placement": "cult_ambush_marker_placement",
+        "submit_faction_rule_battle_round_quantity": "battle_round_quantity",
         "submit_healing_revival_placement": "healing_revival_placement",
         "submit_return_on_death_placement": "return_on_death_placement",
     }
@@ -428,6 +434,7 @@ _SPECIAL_PROPOSAL_KIND_BY_DECISION_TYPE = MappingProxyType(
 _SPECIAL_PROPOSAL_SCHEMA_DEFINITION_BY_DECISION_TYPE = MappingProxyType(
     {
         "submit_cult_ambush_marker_placement": "cult_ambush_marker_placement",
+        "submit_faction_rule_battle_round_quantity": "battle_round_quantity",
         "submit_healing_revival_placement": "generic_placement",
         "submit_return_on_death_placement": "return_on_death_placement",
     }
