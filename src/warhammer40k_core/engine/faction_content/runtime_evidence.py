@@ -266,7 +266,9 @@ def active_runtime_evidence_inventory(
             if field_name == "handler_id":
                 active_handler_ids.add(value)
     active_execution_ids = bundle.faction_rule_execution_registry.active_execution_record_ids(
-        active_handler_ids=frozenset(active_handler_ids)
+        active_handler_ids=frozenset(active_handler_ids),
+        active_native_consumer_ids=frozenset(active_handler_ids)
+        | bundle.native_catalog_consumer_ids,
     )
     records.update(
         ActiveRuntimeEvidenceRecord(

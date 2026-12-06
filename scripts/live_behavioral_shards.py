@@ -20,6 +20,13 @@ from scripts.build_test_shards import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CASE_SECONDS = 2.5
+CANONICAL_DEPLOYMENT_COVERAGE_MODULE = (
+    "tests/infrastructure/adapters/test_canonical_deployment_coverage.py"
+)
+CANONICAL_REFERENCE_CASE_PREFIX = (
+    f"{CANONICAL_DEPLOYMENT_COVERAGE_MODULE}::"
+    "test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps["
+)
 # Keep the existing long-running modules divisible between jobs.
 SPLIT_MODULES = frozenset(
     {
@@ -66,7 +73,13 @@ def assign_nodes(
         owner, separator, _ = node.partition("::")
         if not separator or "\n" in node or "\r" in node:
             raise ValueError(f"Invalid pytest node ID: {node!r}")
-        selector = node if node == SERIAL_BEHAVIORAL_CASE or owner in SPLIT_MODULES else owner
+        selector = owner
+        if (
+            node == SERIAL_BEHAVIORAL_CASE
+            or owner in SPLIT_MODULES
+            or node.startswith(CANONICAL_REFERENCE_CASE_PREFIX)
+        ):
+            selector = node
         groups[selector].append(node)
     if not covered_native_checkpoint_cohort() <= groups.keys():
         raise ValueError("Behavioral collection omitted a mirror/native checkpoint test selector.")
@@ -75,16 +88,21 @@ def assign_nodes(
         for selector, members in groups.items()
     }
     shards = _balanced_shards(durations=seconds, case_seconds=weights, shard_count=shard_count)
-    plan = tuple(
-        (
-            shard.test_files,
-            tuple(sorted(node for selector in shard.test_files for node in groups[selector])),
-        )
-        for shard in shards
-    )
+    plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
+    for shard in shards:
+        selectors: list[str] = []
+        members: list[str] = []
+        for selector in shard.test_files:
+            members.extend(groups[selector])
+            if selector == CANONICAL_DEPLOYMENT_COVERAGE_MODULE:
+                # Keep the other cases together without selecting the split variants again.
+                selectors.extend(groups[selector])
+            else:
+                selectors.append(selector)
+        plan.append((tuple(selectors), tuple(sorted(members))))
     if sorted(node for _, members in plan for node in members) != sorted(nodes):
         raise ValueError("Behavioral shard plan does not cover every collected node exactly once.")
-    return plan
+    return tuple(plan)
 
 
 class Collection:

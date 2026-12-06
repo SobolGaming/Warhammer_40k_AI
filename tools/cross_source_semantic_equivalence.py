@@ -45,6 +45,18 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_generic_ir_support_2026_27,
     faction_subrules_2026_27,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_berzerker_warband_enhancements_v995 as world_eaters_warband,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_faction_pack_2026_09 as world_eaters,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_favoured_of_khorne_v995 as favoured,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_vessels_enhancements_2026_09 as vessels,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_coverage_2026_27 import (
     Phase17ECoverageKind,
 )
@@ -100,6 +112,32 @@ _FACTION_SLUG_OVERRIDES = {
 _BRIDGE_SOURCE_ROW_RE = re.compile(
     r"bridge-source-row:(?P<table>Enhancements|Stratagems):(?P<row_id>[^:]+)$"
 )
+
+
+_WORLD_EATERS_NATIVE_RULE_TEXT = {
+    world_eaters.APOPLECTIC_FRENZY_SOURCE_ID: world_eaters.apoplectic_frenzy_rule_ir,
+    world_eaters.BERZERKERS_WRATH_SOURCE_ID: world_eaters.berzerkers_wrath_rule_ir,
+    world_eaters.BLOOD_OFFERING_SOURCE_ID: world_eaters.blood_offering_rule_ir,
+    world_eaters.FRENZIED_RESILIENCE_SOURCE_ID: world_eaters.frenzied_resilience_rule_ir,
+    world_eaters.HACK_AND_SLASH_SOURCE_ID: world_eaters.hack_and_slash_rule_ir,
+    world_eaters.WRATH_OF_KHORNE_SOURCE_ID: world_eaters.wrath_of_khorne_rule_ir,
+    world_eaters.ASPIRE_TO_INFAMY_SOURCE_ID: world_eaters.aspire_to_infamy_rule_ir,
+    world_eaters.PUNISH_THE_CRAVEN_SOURCE_ID: world_eaters.punish_the_craven_rule_ir,
+    world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.scorn_the_witch_rule_ir,
+    world_eaters_warband.BATTLE_LUST_SOURCE_ID: world_eaters_warband.battle_lust_rule_ir,
+    vessels.ARCHSLAUGHTERER_SOURCE_ID: vessels.archslaughterer_rule_ir,
+}
+
+_WORLD_EATERS_COMPLETE_NATIVE_TEXT = {
+    world_eaters.RELENTLESS_RAGE_SOURCE_ID: world_eaters.RELENTLESS_RAGE_TEXT,
+    vessels.GATEWAYS_TO_GLORY_SOURCE_ID: vessels.GATEWAYS_TO_GLORY_TEXT,
+}
+
+_WORLD_EATERS_SEPTEMBER_STRATAGEM_COST = {
+    world_eaters.ASPIRE_TO_INFAMY_SOURCE_ID: world_eaters.ASPIRE_TO_INFAMY_CP,
+    world_eaters.PUNISH_THE_CRAVEN_SOURCE_ID: world_eaters.PUNISH_THE_CRAVEN_CP,
+    world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.SCORN_THE_WITCH_CP,
+}
 
 
 class CrossSourceSemanticGeneratorError(ValueError):
@@ -205,6 +243,17 @@ class _SourceInventory:
         self,
         record: Phase17FExecutionRecord,
     ) -> _SourceRuleText | None:
+        if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+            source_id = record.source_ids[0]
+            full_text = _WORLD_EATERS_COMPLETE_NATIVE_TEXT.get(source_id)
+            if full_text is not None:
+                return _SourceRuleText((source_id,), (source_id,), full_text)
+            factory = _WORLD_EATERS_NATIVE_RULE_TEXT.get(source_id)
+            if factory is not None:
+                rule = factory()
+                if rule.source_id != record.source_ids[0]:
+                    raise CrossSourceSemanticGeneratorError("Native rule source identity differs.")
+                return _SourceRuleText((rule.source_id,), (rule.source_id,), rule.normalized_text)
         if record.coverage_kind in {
             Phase17ECoverageKind.DETACHMENT_ENHANCEMENT,
             Phase17ECoverageKind.DETACHMENT_STRATAGEM,
@@ -671,6 +720,7 @@ def _content_kind_for_execution(
 
 def _execution_status(record: Phase17FExecutionRecord) -> SemanticExecutionStatus:
     return {
+        Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING: SemanticExecutionStatus.ENGINE_CONSUMED,
         Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR: (
             SemanticExecutionStatus.GENERIC_IR_EXECUTABLE
         ),
@@ -686,11 +736,31 @@ def _execution_status(record: Phase17FExecutionRecord) -> SemanticExecutionStatu
     }[record.execution_status]
 
 
+@cache
+def _world_eaters_native_enhancement_points() -> dict[str, int | None]:
+    definitions = (
+        world_eaters_warband.berzerker_glaive_definition(),
+        world_eaters_warband.helm_of_brazen_ire_definition(),
+        favoured.favoured_of_khorne_definition(),
+        world_eaters_warband.battle_lust_definition(),
+        *vessels.vessels_enhancement_definitions(),
+    )
+    return {definition.source_id: definition.points for definition in definitions}
+
+
 def _execution_semantic_context(
     record: Phase17FExecutionRecord,
 ) -> Mapping[str, object]:
     context: dict[str, object] = {}
     if record.coverage_kind is Phase17ECoverageKind.DETACHMENT_ENHANCEMENT:
+        if (
+            record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
+            and record.faction_id == world_eaters.WORLD_EATERS_FACTION_ID
+        ):
+            points = _world_eaters_native_enhancement_points().get(record.source_ids[0])
+            if points is None:
+                raise CrossSourceSemanticGeneratorError("Current World Eaters points are missing.")
+            return {"points": points}
         enhancement_matches = tuple(
             row
             for row in faction_subrules_2026_27.enhancement_rows()
@@ -704,6 +774,18 @@ def _execution_semantic_context(
             )
         context["points"] = enhancement_matches[0].points
     elif record.coverage_kind is Phase17ECoverageKind.DETACHMENT_STRATAGEM:
+        if (
+            record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
+            and record.source_pdf_package_id == world_eaters.SOURCE_PACKAGE_ID
+        ):
+            cost = _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST.get(record.source_ids[0])
+            if cost is None or record.timing_descriptor is None or record.rule_category is None:
+                raise CrossSourceSemanticGeneratorError("September stratagem metadata is missing.")
+            return {
+                "command_point_cost": cost,
+                "timing": record.timing_descriptor,
+                "category": record.rule_category,
+            }
         stratagem_matches = tuple(
             row
             for row in faction_subrules_2026_27.stratagem_rows()
@@ -716,8 +798,14 @@ def _execution_semantic_context(
                 "Stratagem semantic context requires one exact source row."
             )
         context["command_point_cost"] = stratagem_matches[0].command_point_cost
-        context["timing"] = stratagem_matches[0].timing_descriptor
-        context["category"] = stratagem_matches[0].category
+        if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+            if record.timing_descriptor is None or record.rule_category is None:
+                raise CrossSourceSemanticGeneratorError("Native stratagem metadata is missing.")
+            context["timing"] = record.timing_descriptor
+            context["category"] = record.rule_category
+        else:
+            context["timing"] = stratagem_matches[0].timing_descriptor
+            context["category"] = stratagem_matches[0].category
     return context
 
 

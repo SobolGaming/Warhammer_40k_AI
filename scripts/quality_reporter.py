@@ -34,6 +34,8 @@ class Reporter:
         self.bad = False
         self.deferred: list[str] = []
         self.started: set[str] = set()
+        self.crashed_nodes: set[object] = set()
+        self.crash_report: pytest.TestReport | None = None
         self.config = config
 
     def problem(self, kind: str, **payload: Any) -> None:
@@ -141,6 +143,7 @@ def pytest_testnodedown(node: Any, error: Any) -> None:
     state = reporter()
     if error is not None:
         state.bad = True
+        state.crashed_nodes.add(node)
     state.journal.emit(
         "worker_end",
         worker=node.gateway.id,
@@ -219,10 +222,35 @@ def pytest_runtest_makereport(
     return report
 
 
+@pytest.hookimpl(optionalhook=True)
+def pytest_handlecrashitem(crashitem: str, report: pytest.TestReport) -> None:
+    """Record the controller's worker-loss diagnostic outside the phase mirror."""
+    state = reporter()
+    node = report.__dict__["node"]
+    require(
+        state.mode == "execute"
+        and state.worker == "controller"
+        and node in state.crashed_nodes
+        and report.nodeid == crashitem
+        and crashitem in state.admitted["inventory"]["shards"][state.shard]["nodes"]
+        and report.failed
+        and "quality_origin" not in report.__dict__,
+        "Invalid xdist crash diagnostic",
+    )
+    failure = state.journal.failure(crashitem, "worker_crash", str(report.longrepr))
+    state.problem("worker_crash_report", worker=node.gateway.id, node=crashitem, failure=failure)
+    state.crashed_nodes.remove(node)
+    state.crash_report = report
+
+
 def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     state = reporter()
     if state.worker != "controller":
         return
+    if report is state.crash_report:
+        state.crash_report = None
+        return
+    require("quality_origin" in report.__dict__, "Missing report origin")
     origin = report.__dict__["quality_origin"]
     require(origin["worker"] in WORKERS and origin["generation"] == 0, "Unknown report origin")
     state.journal.emit(

@@ -4370,6 +4370,7 @@ _EXECUTABLE_PHASE17F_EXECUTION_STATUSES = frozenset(
     (
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR,
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_NAMED_HANDLER,
+        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING,
     )
 )
 

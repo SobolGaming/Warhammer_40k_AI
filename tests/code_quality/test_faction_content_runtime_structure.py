@@ -411,6 +411,7 @@ def test_generated_manifest_covers_every_executable_detachment_subrule() -> None
     executable_statuses = {
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR,
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_NAMED_HANDLER,
+        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING,
     }
     family_by_coverage_kind = {
         "detachment_enhancement": RuntimeContentModuleFamily.ENHANCEMENT,
@@ -433,6 +434,228 @@ def test_generated_manifest_covers_every_executable_detachment_subrule() -> None
         assert row.semantic_status is RuntimeContentSemanticStatus.IMPLEMENTED
         assert record.execution_id in row.execution_record_ids
         assert set(record.source_ids) <= set(row.source_ids)
+
+
+def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -> None:
+    import hashlib
+    import json
+    from dataclasses import replace
+
+    from tools import cross_source_semantic_equivalence
+    from tools import generate_ability_support_matrix as matrix
+
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband import (  # noqa: E501
+        manifest as warband,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath import (  # noqa: E501
+        manifest as vessels,
+    )
+    from warhammer40k_core.engine.semantic_equivalence import SemanticExecutionStatus
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_coverage_2026_27,
+        faction_subrules_2026_27,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_faction_pack_2026_09 as source,
+    )
+
+    records = faction_execution_2026_27.execution_records()
+    current = faction_coverage_2026_27.phase17e_coverage_package()
+    current_rows = {row.descriptor_id: row for row in current.coverage_rows}
+    current_pdfs = {row.package_id: row for row in current.pdf_records}
+    assert current_pdfs[source.SOURCE_PACKAGE_ID].sha256 == source.OFFICIAL_PDF_SHA256
+    archived = faction_coverage_2026_27.phase17e_archived_coverage_package()
+    archived_pdfs = {row.package_id: row for row in archived.pdf_records}
+    assert current_pdfs == {
+        **archived_pdfs,
+        source.SOURCE_PACKAGE_ID: current_pdfs[source.SOURCE_PACKAGE_ID],
+    }
+    assert source.SOURCE_PACKAGE_ID not in archived_pdfs
+    (july_pdf,) = (
+        row for row in archived.pdf_records if row.faction_id == source.WORLD_EATERS_FACTION_ID
+    )
+    (current_scorn,) = (
+        row for row in current.coverage_rows if row.rule_id == source.SCORN_THE_WITCH_STRATAGEM_ID
+    )
+    wrong_version = replace(current_scorn, source_pdf_package_id=july_pdf.package_id)
+    with pytest.raises(
+        faction_coverage_2026_27.Phase17EFactionCoverageError,
+        match=r"September World Eaters source must match its PDF package\.",
+    ):
+        replace(
+            current,
+            coverage_rows=tuple(
+                wrong_version if row is current_scorn else row for row in current.coverage_rows
+            ),
+        )
+    archived_rows = {row.descriptor_id: row for row in archived.coverage_rows}
+    assert {
+        archived_rows[descriptor_id].rule_id
+        for descriptor_id in archived_rows.keys() - current_rows.keys()
+    } == {
+        "000009847003",
+        "000009847004",
+        "000009848003",
+        "000009848004",
+        "000009848006",
+        "000009848007",
+    }
+    assert {
+        current_rows[descriptor_id].rule_id
+        for descriptor_id in current_rows.keys() - archived_rows.keys()
+    } == {source.SCORN_THE_WITCH_STRATAGEM_ID}
+    for descriptor_id, row in archived_rows.items():
+        if row.faction_id != source.WORLD_EATERS_FACTION_ID:
+            assert current_rows[descriptor_id] == row
+    audit = cross_source_semantic_equivalence.cross_source_semantic_audit()
+    assert (
+        audit.upstream_execution_checksum_sha256
+        == (
+            faction_execution_2026_27.source_package_identity_payload()[
+                "source_payload_checksum_sha256"
+            ]
+        )
+    )
+    members = {member.member_id: member.to_payload() for member in audit.members}
+    for source_id, text in (
+        (
+            source.RELENTLESS_RAGE_SOURCE_ID,
+            "Friendly World Eaters units' melee attacks have +1 Attack.",
+        ),
+        (
+            f"{source.SOURCE_PACKAGE_ID}:p4:gateways-to-glory",
+            "World Eaters Daemon Prince bearer only. The bearer has MOBILE. "
+            "Add 1 to the bearer's Charge rolls.",
+        ),
+    ):
+        (audit_member,) = (row for row in audit.members if row.source_text_ids == (source_id,))
+        assert audit_member.normalized_text_hash == hashlib.sha256(text.encode()).hexdigest()
+    for rule_id, points in (("000008432004", 20), ("000008432005", 20), ("000009847002", 30)):
+        (record,) = (
+            row for row in records if row.faction_id == "world-eaters" and row.rule_id == rule_id
+        )
+        member = members[f"runtime-content:{record.execution_id}"]
+        expected_context = json.dumps({"points": points}, sort_keys=True, separators=(",", ":"))
+        assert (
+            member["semantic_context_hash"] == hashlib.sha256(expected_context.encode()).hexdigest()
+        )
+    for detachment_id, contribution, expected_count in (
+        ("berzerker-warband", warband.runtime_contribution(), 11),
+        ("vessels-of-wrath", vessels.runtime_contribution(), 6),
+    ):
+        owned = tuple(
+            record
+            for record in records
+            if record.faction_id == "world-eaters" and record.detachment_id == detachment_id
+        )
+        assert len(owned) == expected_count
+        assert all(
+            record.execution_status
+            is faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
+            for record in owned
+        )
+        for record in owned:
+            row = current_rows[record.coverage_descriptor_id]
+            assert matrix._coverage_row_is_engine_consumed(row)  # pyright: ignore[reportPrivateUsage]
+            member = members[f"runtime-content:{record.execution_id}"]
+            assert member["execution_status"] == SemanticExecutionStatus.ENGINE_CONSUMED.value
+            assert member["runtime_consumer_ids"] == list(record.runtime_consumer_ids)
+        costs = {
+            record.definition.stratagem_id: record.definition.command_point_cost
+            for record in contribution.stratagem_records
+        }
+        for record in owned:
+            if record.coverage_kind.value != "detachment_stratagem":
+                continue
+            assert record.rule_id is not None
+            context = cross_source_semantic_equivalence._execution_semantic_context(  # pyright: ignore[reportPrivateUsage]
+                record
+            )
+            assert context["command_point_cost"] == costs[record.rule_id]
+        assert {
+            record.rule_id: record.runtime_consumer_ids
+            for record in owned
+            if record.coverage_kind.value == "detachment_stratagem"
+        } == {
+            record.definition.stratagem_id: (record.record_id,)
+            for record in contribution.stratagem_records
+        }
+
+    current_stratagems = {
+        record.rule_id: record for record in records if record.faction_id == "world-eaters"
+    }
+    apoplectic = current_stratagems[source.APOPLECTIC_FRENZY_STRATAGEM_ID]
+    aspire = current_stratagems[source.ASPIRE_TO_INFAMY_STRATAGEM_ID]
+    scorn = current_stratagems[source.SCORN_THE_WITCH_STRATAGEM_ID]
+    assert apoplectic.timing_descriptor == "just_after_friendly_unit_selected_to_advance:movement"
+    assert aspire.rule_category == "epic_deed"
+    assert scorn.source_ids == (source.SCORN_THE_WITCH_SOURCE_ID,)
+    assert scorn.source_pdf_package_id == source.SOURCE_PACKAGE_ID
+    assert members[f"runtime-content:{scorn.execution_id}"]["source_row_ids"] == [
+        source.SCORN_THE_WITCH_SOURCE_ID
+    ]
+    archive = {
+        row.stratagem_id: row
+        for row in faction_subrules_2026_27.stratagem_rows()
+        if row.faction_id == "world-eaters"
+    }
+    assert archive[source.APOPLECTIC_FRENZY_STRATAGEM_ID].timing_descriptor == (
+        "Your turn; Charge phase"
+    )
+    assert archive[source.ASPIRE_TO_INFAMY_STRATAGEM_ID].category == (
+        "Vessels of Wrath - Battle Tactic Stratagem"
+    )
+    assert {
+        row.stratagem_id for row in archive.values() if row.detachment_id == "vessels-of-wrath"
+    } == {
+        "000009848002",
+        "000009848003",
+        "000009848004",
+        "000009848005",
+        "000009848006",
+        "000009848007",
+    }
+
+
+def test_selected_detachment_capability_requires_declared_native_consumers() -> None:
+    from dataclasses import replace
+
+    from scripts.smoke_berzerkers_opening import _new_session  # pyright: ignore[reportPrivateUsage]
+
+    from warhammer40k_core.adapters.capability_manifest import build_capability_manifest
+    from warhammer40k_core.engine.faction_content.runtime import (
+        build_runtime_content_bundle_for_armies,
+        runtime_content_manifest_for_ruleset,
+    )
+    from warhammer40k_core.engine.faction_content.runtime_evidence import (
+        active_runtime_evidence_inventory,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    session = _new_session()
+    state = session.lifecycle.state
+    assert state is not None
+    config = session.lifecycle.config
+    armies = tuple(state.army_definitions)
+    bundle = build_runtime_content_bundle_for_armies(config=config, armies=armies)
+    manifest = runtime_content_manifest_for_ruleset(
+        ruleset_descriptor=config.ruleset_descriptor, config=config
+    )
+    assert not bundle.activation.selected_enhancement_assignments
+    build_capability_manifest(
+        config=config, armies=armies, runtime_manifest=manifest, runtime_bundle=bundle
+    )
+    native_ids = {
+        record.execution_id
+        for record in bundle.faction_rule_execution_registry.all_records()
+        if record.execution_status
+        is faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
+    }
+    assert len(native_ids) == 17
+    assert native_ids <= active_runtime_evidence_inventory(bundle).evidence_ids
+
+    with pytest.raises(GameLifecycleError, match="requires registered consumers"):
+        active_runtime_evidence_inventory(replace(bundle, native_catalog_consumer_ids=frozenset()))
 
 
 def test_generated_manifest_semantic_status_is_source_backed() -> None:
@@ -481,6 +704,7 @@ def _expected_semantic_status(
     executable_statuses = {
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_GENERIC_IR,
         faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_NAMED_HANDLER,
+        faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING,
     }
     executable_count = sum(
         1 for record in records if record.execution_status in executable_statuses

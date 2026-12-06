@@ -25,7 +25,12 @@ from warhammer40k_core.engine.battle_round_hooks import (
 )
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleStage, LifecycleStatusKind
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleStage,
+    LifecycleStatus,
+    LifecycleStatusKind,
+)
 from warhammer40k_core.engine.stratagems import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     stratagem_decline_payload,
@@ -54,7 +59,9 @@ _FIXED_OPTIONS = {
 class ContinuationChoices:
     """Take the scenario's remaining legal stationary and decline choices."""
 
-    def choose_option(self, *, request: DecisionRequest, view: GameViewPayload) -> str:
+    def choose_option(
+        self, *, request: DecisionRequest, view: GameViewPayload | None = None
+    ) -> str:
         family = request.decision_type
         issued = tuple(option.option_id for option in request.options)
         if family == SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE:
@@ -75,12 +82,33 @@ class ContinuationChoices:
         assert selected in issued, (family, request.actor_id, issued)
         return selected
 
-    def generate_payload(self, *, request: DecisionRequest, view: GameViewPayload) -> JsonValue:
+    def generate_payload(
+        self, *, request: DecisionRequest, view: GameViewPayload | None = None
+    ) -> JsonValue:
         payload = request.payload
         assert request.decision_type == "submit_stratagem_target_proposal"
         assert isinstance(payload, dict)
         assert payload["declinable"] is True
         return stratagem_decline_payload()
+
+
+def _submit_native_continuation(
+    session: LocalGameSession,
+    request: DecisionRequest,
+    choices: ContinuationChoices,
+    result_id: str,
+) -> LifecycleStatus:
+    if request.is_parameterized_submission_request():
+        return session.submit_parameterized_payload(
+            request_id=request.request_id,
+            payload=choices.generate_payload(request=request),
+            result_id=result_id,
+        )
+    return session.submit_option(
+        request_id=request.request_id,
+        option_id=choices.choose_option(request=request),
+        result_id=result_id,
+    )
 
 
 def _receipt(stage: str, **fields: object) -> None:
@@ -191,8 +219,10 @@ def _restore(checkpoint: Path) -> LocalGameSession:
     return session
 
 
-def _report_boundary(session: LocalGameSession, rounds: int, output: Path) -> None:
+def _report_boundary(session: LocalGameSession, rounds: int, output: Path | None) -> None:
     _check_boundary(session, rounds)
+    if output is None:
+        return
     events = session.lifecycle.decision_controller.event_log.records
     path = output / f"round-{rounds}.json"
     digest = write_smoke_json(path, session.to_persistence_payload())
@@ -207,14 +237,14 @@ def _report_boundary(session: LocalGameSession, rounds: int, output: Path) -> No
     )
 
 
-def _play(
-    output: Path,
+def play_berzerkers_battle(
+    output: Path | None,
     rounds: int,
     *,
     resume: Path | None = None,
     resume_round: int | None = None,
 ) -> None:
-    assert output.is_dir()
+    assert output is None or output.is_dir()
     if resume is None:
         assert resume_round is None
         session = _new_session()
@@ -268,14 +298,18 @@ def _play(
             battle_round=state.battle_round,
         )
         result_id = f"berzerkers-v995-battle:{count + 1}"
-        status = submit_headless_decision(
-            session=session,
-            status=status,
-            viewer_player_id=request.actor_id,
-            result_id=result_id,
-            finite_option_ranker=choices,
-            parameterized_payload_generator=choices,
-        )
+        if output is None and choices is continuation:
+            # The stationary and decline policy only needs the issued local request.
+            status = _submit_native_continuation(session, request, continuation, result_id)
+        else:
+            status = submit_headless_decision(
+                session=session,
+                status=status,
+                viewer_player_id=request.actor_id,
+                result_id=result_id,
+                finite_option_ranker=choices,
+                parameterized_payload_generator=choices,
+            )
         assert status.status_kind in (
             LifecycleStatusKind.ADVANCED,
             LifecycleStatusKind.TERMINAL,
@@ -315,7 +349,9 @@ def main() -> None:
     faulthandler.dump_traceback_later(args.seconds, exit=True)
     try:
         if args.stage == "play":
-            _play(args.output, args.rounds, resume=args.resume, resume_round=args.resume_round)
+            play_berzerkers_battle(
+                args.output, args.rounds, resume=args.resume, resume_round=args.resume_round
+            )
         else:
             session = _restore(args.checkpoint)
             _check_boundary(session, args.rounds)

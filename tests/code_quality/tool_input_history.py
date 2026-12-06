@@ -37,6 +37,15 @@ def projection_input(root: Path, path: str) -> bytes:
     )
 
 
+def source_scope_projection_input(root: Path) -> bytes:
+    """Read the retained predecessor for historical source-scope reconstruction."""
+    from tools.performance_wave_frame import BASE as frame_base
+
+    return subprocess.check_output(
+        ["git", "show", frame_base + ":tools/source_scope_provenance.py"], cwd=root
+    )
+
+
 def projection_checkout(root: Path, destination: Path, members: tuple[str, ...]) -> None:
     """Materialize a retained source slice for historical admission controls."""
     with tempfile.TemporaryFile() as stream:

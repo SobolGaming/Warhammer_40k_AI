@@ -14,9 +14,9 @@ from types import MappingProxyType
 from typing import TypedDict, cast
 
 from tests.support.acts_preservation import (
+    PROVENANCE_ARCHIVE,
+    PROVENANCE_BEFORE_SHA256,
     acts_predecessor,
-    acts_provenance_predecessor,
-    defiler_provenance_predecessor,
 )
 from tests.support.faction_layout_preservation import (
     ORIGINALS as FACTION_LAYOUT_ORIGINALS,
@@ -593,10 +593,6 @@ EDITION_REGISTERED_IMPORT_SHA256 = (
     "f67ec0a0ffcb37b984562549e1d3e4cb84211849e215160d29655045e7bfc1df"
 )
 EDITION_REGISTERED_ROUTE_SHA256 = "1402402bbc5c2fed88a1d8bd9fbce244757ce18d582a5eb26631bb4ef8ea987b"
-EDITION_REGISTERED_HELPER = "tools/source_scope_provenance.py"
-EDITION_REGISTERED_HELPER_SHA256 = (
-    "ae603f64b1b154f785ac33735c63bc62c8167d9e5e150268c3c08debf7aa14fd"
-)
 
 
 def edition_registered_predecessor(root: Path, current: bytes) -> bytes:
@@ -604,12 +600,7 @@ def edition_registered_predecessor(root: Path, current: bytes) -> bytes:
     predecessor = _read(root, EDITION_REGISTERED_PREDECESSOR_ARCHIVE)
     if (
         hashlib.sha256(predecessor).hexdigest() != EDITION_REGISTERED_PREDECESSOR_SHA256
-        or hashlib.sha256(
-            acts_provenance_predecessor(
-                root, defiler_provenance_predecessor(_read(root, EDITION_REGISTERED_HELPER))
-            )
-        ).hexdigest()
-        != EDITION_REGISTERED_HELPER_SHA256
+        or hashlib.sha256(_read(root, PROVENANCE_ARCHIVE)).hexdigest() != PROVENANCE_BEFORE_SHA256
     ):
         raise ValueError("Exact registered edition provenance inputs changed.")
     tree = ast.parse(current)

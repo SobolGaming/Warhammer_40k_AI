@@ -968,8 +968,11 @@ class RuntimeContentBundle:
     runtime_modifier_registry: RuntimeModifierRegistry
     contribution_ids: tuple[str, ...] = ()
     hook_bindings_by_event: RuntimeHookBindingsByEvent = EMPTY_HOOK_BINDINGS_BY_EVENT
+    native_catalog_consumer_ids: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
+        if type(self.native_catalog_consumer_ids) is not frozenset:
+            raise GameLifecycleError("Native catalog consumer IDs must be a frozenset.")
         if type(self.activation) is not RuntimeContentActivation:
             raise GameLifecycleError("RuntimeContentBundle requires RuntimeContentActivation.")
         object.__setattr__(
@@ -1867,6 +1870,22 @@ class RuntimeContentBundle:
             stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
             runtime_modifier_registry=runtime_modifier_registry,
             contribution_ids=contribution_ids,
+            native_catalog_consumer_ids=frozenset(
+                record.record_id
+                for contribution in validated_contributions
+                for record in contribution.ability_records
+            ).union(
+                (
+                    record.record_id
+                    for contribution in validated_contributions
+                    for record in contribution.stratagem_records
+                ),
+                (
+                    modifier.source_id
+                    for contribution in validated_contributions
+                    for modifier in contribution.enhancement_allocated_damage_modifiers
+                ),
+            ),
             hook_bindings_by_event=hook_bindings_by_event_from_sources(
                 emitted_bindings=(),
                 contribution_bindings=_contribution_values(

@@ -13,6 +13,8 @@ from tools import performance_policy as policy
 from tools.performance_policy import object_value, read_object
 from tools.performance_private_randomness import private_randomness_policy_predecessor
 
+from tests.code_quality.tool_input_history import source_scope_projection_input
+
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "79a27e4a26e180a28457712818d47e274df7c99a"
 SCOPE = ROOT / "docs/performance/policy-v3/starfang-deep-strike-smoke-scope.json"
@@ -356,7 +358,7 @@ def test_starfang_overlay_projects_only_exact_historical_base(
         )
         assert text is not None
         assert retired_identity_tokens()[0] in text
-    helper = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    helper = source_scope_projection_input(ROOT)
     assert hashlib.sha256(defiler_provenance_predecessor(helper)).hexdigest() == (
         "40ef539dc75aa669df54a099d7788b74ca68453c7ae18a1e009194c48a42f64a"
     )
@@ -373,7 +375,7 @@ def test_starfang_overlay_projects_only_exact_historical_base(
 def test_starfang_provenance_predecessor_preserves_exact_bytes_and_rejects_drift() -> None:
     from tests.support.acts_preservation import starfang_provenance_predecessor
 
-    current = (ROOT / "tools/source_scope_provenance.py").read_bytes()
+    current = source_scope_projection_input(ROOT)
     prior = subprocess.check_output(
         ["git", "show", BASE + ":tools/source_scope_provenance.py"], cwd=ROOT
     )
@@ -585,39 +587,32 @@ def test_wave_frame_performance_scope_is_exact_and_preserves_policy_chain(
     )
 
 
-def test_wave_frame_source_provenance_admission_is_exact() -> None:
+def test_wave_frame_source_provenance_admission_is_exact(monkeypatch: pytest.MonkeyPatch) -> None:
+    import hashlib
+    import json
+
     from tools import source_scope_provenance as provenance
 
     from tests.support.source_provenance import historical_snapshot_inputs
-    from tests.wave_serpent_frame_helpers import before_wave_provenance
 
     path = ROOT / provenance.WAVE_FRAME_OVERLAY
     raw = path.read_bytes()
     projected = provenance.registered_provenance_text(ROOT, path, raw, historical_snapshot_inputs)
     assert projected is not None
-    import json
-
     expected = json.loads(raw)
     del expected["base_source_package_id"]["version"]
     assert json.loads(projected) == expected
     with pytest.raises(ValueError, match="exact reviewed bytes"):
         provenance.registered_provenance_text(ROOT, path, raw + b" ", historical_snapshot_inputs)
-    helper = (ROOT / "tools/source_scope_provenance.py").read_bytes()
-    prior = subprocess.check_output(
-        [
-            "git",
-            "show",
-            "6ca0ee47d44b227d805b15b5c1de8ca321003da8:tools/source_scope_provenance.py",
-        ],
-        cwd=ROOT,
+
+    changed = json.loads(raw)
+    changed["base_source_package_id"]["package_name"] = "wrong-package"
+    changed_raw = json.dumps(changed).encode()
+    monkeypatch.setattr(
+        provenance, "WAVE_FRAME_OVERLAY_SHA256", hashlib.sha256(changed_raw).hexdigest()
     )
-    assert before_wave_provenance(helper) == prior
-    for drift in (
-        helper + b"\n",
-        helper.replace(b"WAVE_FRAME_OVERLAY_SHA256", b"UNREVIEWED_OVERLAY_SHA256"),
-    ):
-        with pytest.raises(ValueError, match="registered edition provenance inputs changed"):
-            before_wave_provenance(drift)
+    with pytest.raises(ValueError, match="historical base identity changed"):
+        provenance.registered_provenance_text(ROOT, path, changed_raw, historical_snapshot_inputs)
 
 
 def test_daemons_native_performance_scope_is_exact_and_preserves_policy_chain(

@@ -55,9 +55,26 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     native_nodes = tuple(
         f"{selector}::test_checkpoint" for selector in cohort if selector != SERIAL_BEHAVIORAL_CASE
     )
+    canonical_module = "tests/infrastructure/adapters/test_canonical_deployment_coverage.py"
+    geometry_selector = (
+        f"{canonical_module}::test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps"
+    )
+    retained_canonical_nodes = (
+        f"{canonical_module}::"
+        "test_complete_canonical_coverage_reconciles_reproduces_and_rejects_false_denominator",
+        f"{canonical_module}::test_reference_suite_definition_is_pinned_and_closed",
+    )
+    canonical_nodes = (
+        *retained_canonical_nodes,
+        *(
+            f"{geometry_selector}[{case_id}]"
+            for case_id in ("deep-scout-vehicle", "vehicle-scout-deep", "scout-deep-vehicle")
+        ),
+    )
     nodes = (
         SERIAL_BEHAVIORAL_CASE,
         *native_nodes,
+        *canonical_nodes,
         *(f"tests/factions/test_{i:02d}.py::test_game" for i in range(30)),
     )
     hint = tmp_path / "durations.json"
@@ -71,6 +88,11 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     measured = assign_nodes(nodes, hints, 12)
     assert sorted(node for _, batch in measured for node in batch) == sorted(nodes)
     assert sum(cohort <= set(selectors) for selectors, _ in measured) == 1
+    selectors = tuple(selector for batch, _ in measured for selector in batch)
+    assert canonical_module not in selectors
+    assert all(selectors.count(node) == 1 for node in canonical_nodes)
+    retained = set(retained_canonical_nodes)
+    assert sum(retained <= set(batch) for batch, _ in measured) == 1
     assert len(measured) == 12
     with pytest.raises(ValueError, match="unique nodes"):
         assign_nodes((*nodes, nodes[0]), hints, 12)

@@ -1,4 +1,4 @@
-"""Opt-in two-round game and replay for the pinned v995 Daemons rosters.
+"""Native two-round game and opt-in replay for the pinned v995 Daemons rosters.
 
 Run with python -m tests.support.daemons_v995_native_smoke --evidence-dir PATH.
 """
@@ -143,7 +143,7 @@ def _sequencing_option_id(eligible_option_ids: list[str]) -> str:
     return min(eligible_option_ids)
 
 
-def _start_matchup() -> LocalGameSession:
+def start_daemons_matchup() -> LocalGameSession:
     session = LocalGameSession()
     config = monster_mash_vs_cavalcade_config()
     catalog = catalog_correction.monster_mash_catalog_package().army_catalog
@@ -184,18 +184,19 @@ def _assert_completed_phases(session: LocalGameSession) -> None:
         (
             payload.get("battle_round"),
             payload.get("active_player_id"),
-            payload.get("completed_phase"),
+            payload.get(
+                "phase" if event.event_type == "fight_phase_completed" else "completed_phase"
+            ),
         )
         for event in session.lifecycle.decision_controller.event_log.records
-        if event.event_type == "battle_phase_completed"
+        if event.event_type in {"battle_phase_completed", "fight_phase_completed"}
         and isinstance(payload := event.payload, dict)
         and type(payload.get("battle_round")) is int
         and isinstance(payload.get("active_player_id"), str)
-        and isinstance(payload.get("completed_phase"), str)
     }
     for battle_round in (1, 2):
         for player in (MONSTER_MASH_PLAYER, CAVALCADE_PLAYER):
-            for phase in (BattlePhase.MOVEMENT, BattlePhase.SHOOTING):
+            for phase in BattlePhase:
                 assert (battle_round, player, phase.value) in completed, (
                     battle_round,
                     player,
@@ -223,7 +224,9 @@ def _assert_reserve_history(session: LocalGameSession) -> None:
     assert reserve.status is ReserveStatus.ARRIVED
 
 
-def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int = 0) -> Path:
+def play_daemons_two_rounds(
+    session: LocalGameSession, *, evidence_dir: Path | None = None, first_step: int = 0
+) -> None:
     state = session.lifecycle.state
     assert state is not None
     taken_stratagems = {use.stratagem_id for use in state.stratagem_use_records}
@@ -256,19 +259,20 @@ def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int =
                 flush=True,
             )
             if (
-                last_boundary is not None
+                evidence_dir is not None
+                and last_boundary is not None
                 and state.battle_round == 2
                 and active == CAVALCADE_PLAYER
                 and last_boundary[1] == MONSTER_MASH_PLAYER
             ):
                 paused_seconds += _write_checkpoint(
-                    session, tmp_path / "round-2-cavalcade-checkpoint.json"
+                    session, evidence_dir / "round-2-cavalcade-checkpoint.json"
                 )
             last_boundary = boundary
         if state.battle_round == 3:
             break
-        if state.battle_round == 2 and not restored:
-            checkpoint = tmp_path / "round-2-checkpoint.json"
+        if evidence_dir is not None and state.battle_round == 2 and not restored:
+            checkpoint = evidence_dir / "round-2-checkpoint.json"
             paused_seconds += _write_checkpoint(session, checkpoint)
             restore_started = perf_counter()
             saved = validate_json_value(json.loads(checkpoint.read_text(encoding="utf-8")))
@@ -284,8 +288,19 @@ def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int =
         assert request is not None, status
         assert request.actor_id is not None, status
         actor = request.actor_id
+        scripted_move = _KAIROS if actor == MONSTER_MASH_PLAYER else _RIDERS
         viewer = ViewerContext.for_player(actor)
-        pending = session.view_for_context(viewer=viewer)["pending_decision"]
+        native_stationary = (
+            evidence_dir is None
+            and request.decision_type == "select_movement_action"
+            and isinstance(request.payload, dict)
+            and request.payload["unit_instance_id"] not in (scripted_move, _RESERVE)
+        )
+        pending = (
+            request.to_payload()
+            if native_stationary
+            else session.view_for_context(viewer=viewer)["pending_decision"]
+        )
         assert pending is not None
         options = [option["option_id"] for option in pending["options"]]
         family = pending["decision_type"]
@@ -298,7 +313,6 @@ def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int =
             "select_charging_unit": "complete_charge_phase",
             "resolve_reaction_window": "decline",
         }.get(family)
-        scripted_move = _KAIROS if actor == MONSTER_MASH_PLAYER else _RIDERS
         if family == "select_reserve_declaration":
             option_id = "complete_reserve_declarations"
             if actor == CAVALCADE_PLAYER and state.reserve_state_for_unit(_RESERVE) is None:
@@ -448,14 +462,20 @@ def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int =
         result_id = f"daemons-v995-battle:{request.request_id}"
         if proposal is None:
             if option_id is None or option_id not in options:
-                _write_checkpoint(session, tmp_path / "unhandled-decision-checkpoint.json")
+                if evidence_dir is not None:
+                    _write_checkpoint(session, evidence_dir / "unhandled-decision-checkpoint.json")
                 raise AssertionError((family, actor, option_id, options))
-            status = session.submit_viewer_option(
-                viewer=viewer,
-                request_id=pending["request_id"],
-                option_id=option_id,
-                result_id=result_id,
-            )
+            if native_stationary:
+                status = session.submit_option(
+                    request_id=request.request_id, option_id=option_id, result_id=result_id
+                )
+            else:
+                status = session.submit_viewer_option(
+                    viewer=viewer,
+                    request_id=pending["request_id"],
+                    option_id=option_id,
+                    result_id=result_id,
+                )
         else:
             status = session.submit_viewer_parameterized_payload(
                 viewer=viewer,
@@ -470,14 +490,15 @@ def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int =
             flush=True,
         )
         if status.status_kind in {LifecycleStatusKind.INVALID, LifecycleStatusKind.UNSUPPORTED}:
-            _write_checkpoint(session, tmp_path / "rejected-decision-checkpoint.json")
+            if evidence_dir is not None:
+                _write_checkpoint(session, evidence_dir / "rejected-decision-checkpoint.json")
             raise AssertionError(json.dumps(status.to_payload()))
     else:
         raise AssertionError("The two-round Daemons smoke exceeded its predeclared request budget.")
 
     _assert_completed_phases(session)
     _assert_reserve_history(session)
-    assert restored
+    assert evidence_dir is None or restored
     state = session.lifecycle.state
     assert state is not None
     assert state.mission_setup is not None
@@ -499,10 +520,9 @@ def _drive_smoke(session: LocalGameSession, tmp_path: Path, *, first_step: int =
         (MONSTER_MASH_PLAYER, DRAUGHT_OF_TERROR_STRATAGEM_ID),
         (CAVALCADE_PLAYER, WARP_RIDERS_STRATAGEM_ID),
     }
-    checkpoint = tmp_path / "round-3-checkpoint.json"
-    _write_checkpoint(session, checkpoint)
+    if evidence_dir is not None:
+        _write_checkpoint(session, evidence_dir / "round-3-checkpoint.json")
     print("Two rounds completed", flush=True)
-    return checkpoint
 
 
 def _verify_replay(checkpoint: Path, output: Path) -> None:
@@ -529,8 +549,8 @@ def main() -> None:
     parser.add_argument("--evidence-dir", required=True, type=Path)
     output = parser.parse_args().evidence_dir
     output.mkdir(parents=True, exist_ok=False)
-    checkpoint = _drive_smoke(_start_matchup(), output)
-    _verify_replay(checkpoint, output / "replay-result.json")
+    play_daemons_two_rounds(start_daemons_matchup(), evidence_dir=output)
+    _verify_replay(output / "round-3-checkpoint.json", output / "replay-result.json")
 
 
 if __name__ == "__main__":

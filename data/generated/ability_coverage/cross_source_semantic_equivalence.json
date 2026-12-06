@@ -7000,9 +7000,9 @@
     }
   ],
   "equivalent_group_count": 321,
-  "exact_text_only_member_count": 3155,
+  "exact_text_only_member_count": 3150,
   "generated_by": "uv run python tools/generate_ability_support_matrix.py",
-  "member_count": 4094,
+  "member_count": 4089,
   "members": [
     {
       "content_kind": "datasheet_ability",
@@ -87740,7 +87740,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "e0a4be94790ca90844d24aa145f77a88f9e47482c0c7a22b74c008f585adc61d",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:berzerker-warband:000008432002",
@@ -87750,7 +87750,9 @@
       "rule_id": "000008432002",
       "rule_name": "Berzerker Glaive",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:995:world-eaters:berzerker-warband:berzerker-glaive:weapon-profile"
+      ],
       "semantic_context_hash": "5cb1248285d9e048953918e0b6eb995b3633539154fe39e58104827aaa20ad1e",
       "semantic_hash": null,
       "source_row_ids": [
@@ -87766,7 +87768,7 @@
       "diagnostic_reasons": [],
       "equivalence_basis": "structured_rule_ir",
       "equivalence_hash": "703832f2d06d2b46ee2715cd546e6ab2e39593007f5ae84d2e0175dfc1f56087",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:berzerker-warband:000008432003",
@@ -87776,7 +87778,9 @@
       "rule_id": "000008432003",
       "rule_name": "Helm of Brazen Ire",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:995:world-eaters:berzerker-warband:helm-of-brazen-ire"
+      ],
       "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": "ce507e4d0badebdd49b66fdb5721ef63f8910f6cf04e042c319dceaa82c97b57",
       "source_row_ids": [
@@ -87793,8 +87797,8 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "c6ec56ed28cd9662cd5f7cda557cea3d7efe2f9943243f84327d0e600c4efeab",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "0ea46b1da9df5e63fd1d51d1a528f34de1f33f9f7117b2e0d2fe80de915256b6",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:berzerker-warband:000008432004",
@@ -87804,8 +87808,10 @@
       "rule_id": "000008432004",
       "rule_name": "Favoured of Khorne",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:world_eaters:army_rule:blessings_of_khorne"
+      ],
+      "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
       "semantic_hash": null,
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000008432004"
@@ -87821,25 +87827,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "9525099d9e73288d577db237b80021fe26b7b434f331e9ca708fe1846e38c79e",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "082298245c45848697939cb5b65f81c7d0deb4f3b1c74c4c05b4dde87ddb1032",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:berzerker-warband:000008432005",
-      "normalized_text_hash": "437da0b0447db4c8bab7d40603f78ffa7c9383dd7d740449c64465754d18d68b",
+      "normalized_text_hash": "3968f0c565962c5c8e9edc4830a6c1aa4e1cecff8a56eec02bd42a5cddd0f664",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
       "rule_id": "000008432005",
       "rule_name": "Battle-lust",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
+      "runtime_consumer_ids": [
+        "40k.app:995:world-eaters:berzerker-warband:battle-lust:charge"
+      ],
+      "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000008432005"
+        "40k.app:995:world-eaters:berzerker-warband:battle-lust"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000008432005:description"
+        "40k.app:995:world-eaters:berzerker-warband:battle-lust"
       ],
       "support_transfer": "none"
     },
@@ -88297,25 +88305,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "27f2d0dd3a2d97c9038edaa140349c3b4e1905bb3687ee26d612cfcff068e68a",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "0042cd933a8bc0b7feb53568c7b83f659bb8543ba34ebc0eff61200b238c18ec",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:vessels-of-wrath:000009847002",
-      "normalized_text_hash": "f0a6bb6ba3018bbf78c92bea695aca10db68bcc0b95d342e7992e42149dec2ce",
+      "normalized_text_hash": "4e9b3715023f3ba8e803f3f3da48bb337869cb4c2714b476ef6de3bcf4bfa148",
       "owner_id": "vessels-of-wrath",
       "owner_name": "Vessels of Wrath",
       "rule_id": "000009847002",
       "rule_name": "Archslaughterer",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:archslaughterer:rule"
+      ],
+      "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847002"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:archslaughterer"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847002:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:archslaughterer"
       ],
       "support_transfer": "none"
     },
@@ -88325,81 +88335,28 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "4caf9f44f2c1a99c5d93aa64dc6bfd64cf84da1d5800028aafcaf647d495063a",
-      "execution_status": "blocked_structured_semantics",
-      "faction_id": "world-eaters",
-      "faction_name": "World Eaters",
-      "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:vessels-of-wrath:000009847003",
-      "normalized_text_hash": "37ad0e7d56c7dd3eaa6ee55fa70bb233926a3707b0645145296f6c09be87ce9e",
-      "owner_id": "vessels-of-wrath",
-      "owner_name": "Vessels of Wrath",
-      "rule_id": "000009847003",
-      "rule_name": "Vox-diabolus",
-      "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
-      "semantic_hash": null,
-      "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847003"
-      ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847003:description"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "enhancement",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "91742ffe63d05cce8c30f280af4588826ba691dcacdd050c5e15430cf2b93f4d",
-      "execution_status": "blocked_structured_semantics",
-      "faction_id": "world-eaters",
-      "faction_name": "World Eaters",
-      "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:vessels-of-wrath:000009847004",
-      "normalized_text_hash": "e468b45c163e90e93335ebd98beb1e70fb3a73e0a72b36c6e1c5689cd6368cfb",
-      "owner_id": "vessels-of-wrath",
-      "owner_name": "Vessels of Wrath",
-      "rule_id": "000009847004",
-      "rule_name": "Avenger's Crown",
-      "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
-      "semantic_hash": null,
-      "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847004"
-      ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847004:description"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "enhancement",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "27aec170d7b8045d3c61b7d86add39b683297fc0c7a5aec752837cdd98521b37",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "d851b5eb031f7b9a8e6eda0f688eafb3991c8ab4380158ebf5953e8d35638916",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:vessels-of-wrath:000009847005",
-      "normalized_text_hash": "f4fae6332d8dde4bef1f9b726259482467a443090e2273e7f302624675ae8b86",
+      "normalized_text_hash": "3aa8c83ae5dc3fcf63b2eb56c9008d8f909c6ae679cf86897941efa0502cebaa",
       "owner_id": "vessels-of-wrath",
       "owner_name": "Vessels of Wrath",
       "rule_id": "000009847005",
       "rule_name": "Gateways to Glory",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:charge",
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:movement-keyword"
+      ],
       "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847005"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009847005:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory"
       ],
       "support_transfer": "none"
     },
@@ -119897,25 +119854,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "19bb479b35ab9edd09349079abd198f4040ee7daa045aa896fd91399e2d43b06",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "a2249fc0001d6e3177acc56d39b8590b440c65f26f7e490d37891402fb269a86",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:berzerker-warband:000008431002",
-      "normalized_text_hash": "6066bd5c19429a23e91e1d4b41835b36bba9f30c59cf5135826505bc4b37ab23",
+      "normalized_text_hash": "4c1462919ea41306fdd711bf3fc15dd41b7f1833687ee6f20507c5ce1b685b02",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
       "rule_id": "000008431002",
       "rule_name": "BLOOD OFFERING",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:995:world-eaters:berzerker-warband:blood-offering"
+      ],
       "semantic_context_hash": "70db01e22e6c89e4b39967c538be50680c6dccc805c78645c74f4915446e1e64",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431002"
+        "40k.app:995:world-eaters:berzerker-warband:blood-offering"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431002:description"
+        "40k.app:995:world-eaters:berzerker-warband:blood-offering"
       ],
       "support_transfer": "none"
     },
@@ -119925,25 +119884,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "482a6a290efe66d38d40bd8746767f8e69b13f4a1654a3fea97a8cf92680c45b",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "73db32661d2c5333797537c50711e1df903e2a0651c75648b0453072110e1a40",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:berzerker-warband:000008431003",
-      "normalized_text_hash": "7911d1d485d8cfc85ed045dc19d48c2d52654072ccc5a55204edbf03ec327334",
+      "normalized_text_hash": "0a2aac4d18f693a1f9788d0b0cba615bafbb002ae7aebdd497b8e2cede44b27a",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
       "rule_id": "000008431003",
       "rule_name": "HACK AND SLASH",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:berzerker-warband:hack-and-slash"
+      ],
       "semantic_context_hash": "5217b7e98a08416bb7cf6453de9b6ed9b39bfd4e1e6741816512e4aebb167630",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431003"
+        "40k.app:world-eaters:berzerker-warband:hack-and-slash"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431003:description"
+        "40k.app:world-eaters:berzerker-warband:hack-and-slash"
       ],
       "support_transfer": "none"
     },
@@ -119953,25 +119914,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "1c2ad079b202bab369fb197ee03ee2a5e6659134f4745f98da2bed01bb678eae",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "dd805efe32961381863cac52082b05303642248b7b4a2684598e814554e3e4ab",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:berzerker-warband:000008431004",
-      "normalized_text_hash": "10b6bae24fe4b2fc4da922bc9d9e20dddc5409f001bb957b6316b345f4eb9090",
+      "normalized_text_hash": "b723daee4f6068d71758da6e50563971b6eb6309651b689639215dd88c0d0303",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
       "rule_id": "000008431004",
       "rule_name": "FRENZIED RESILIENCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:berzerker-warband:frenzied-resilience"
+      ],
       "semantic_context_hash": "cc3e915dc0eaa10a75aa3020edf280b6218b851589f2999d95d32a6a42855dbc",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431004"
+        "40k.app:world-eaters:berzerker-warband:frenzied-resilience"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431004:description"
+        "40k.app:world-eaters:berzerker-warband:frenzied-resilience"
       ],
       "support_transfer": "none"
     },
@@ -119982,7 +119945,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "3757ffdc34c796f59e7d02da98eacbbaac9080879279155a1a2ba6f8bdbb990b",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:berzerker-warband:000008431005",
@@ -119992,7 +119955,9 @@
       "rule_id": "000008431005",
       "rule_name": "SKULLS FOR THE SKULL THRONE!",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne"
+      ],
       "semantic_context_hash": "e0ba049062608edfb774d26581f0aacdafd9abd83cef3661d124cf99c852438c",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120009,25 +119974,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "f8845307f21a35f32a9c6b5bd2c2feb07ef501a88b2f6cb0440f529c504e0e06",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "68977fc8de7904a38c70569724ca49d81b142a45f3ca852da4c8e5b344098683",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:berzerker-warband:000008431006",
-      "normalized_text_hash": "91eb7d2e39bdb2d6ef3d23565dec2ba57f1a9bd570607928ba27e2f742fe4a0b",
+      "normalized_text_hash": "030d48c1f9dabf160b35a90b0ec18feb13e0b88f7ec14ee66089bcbd248ebbd3",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
       "rule_id": "000008431006",
       "rule_name": "APOPLECTIC FRENZY",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "0dce54ea2ed6baab39e7cbdc0c6927797d2133da1d78a4ffeba43643d67121e0",
+      "runtime_consumer_ids": [
+        "40k.app:995:world-eaters:berzerker-warband:apoplectic-frenzy"
+      ],
+      "semantic_context_hash": "9ca9f2963718c46cd9f1e6c74e5aed6d0a90abf387d539eae4dedb15a0d7390e",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431006"
+        "40k.app:995:world-eaters:berzerker-warband:apoplectic-frenzy"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431006:description"
+        "40k.app:995:world-eaters:berzerker-warband:apoplectic-frenzy"
       ],
       "support_transfer": "none"
     },
@@ -120037,25 +120004,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "19bfc7a0436bb16e0ed5464edaed84b069909c697869168696ff17287ea8f60d",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "fcfda7a82dbce8aa32acfef2d164b114c51a0d055f5ffd4e271557b2a6e9d053",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:berzerker-warband:000008431007",
-      "normalized_text_hash": "be143fba3eeeb8e91248b503ef2f2ad0b61883c3298a21f9077e1594195af184",
+      "normalized_text_hash": "1cc3762913e4ca431572e7590f3e822bd2970484c234fa780a05c4cc23b2c0a7",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
-      "rule_id": "000008431007",
+      "rule_id": "berzerkers-wrath",
       "rule_name": "BERZERKER'S WRATH",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:approved-card:world-eaters:berzerker-warband:berzerkers-wrath"
+      ],
       "semantic_context_hash": "da0e493822a9bf6908870d5542f9be60a869ca49c9bdd05f0bc9b0f0daf7376e",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431007"
+        "40k.app:approved-card:world-eaters:berzerker-warband:berzerkers-wrath"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000008431007:description"
+        "40k.app:approved-card:world-eaters:berzerker-warband:berzerkers-wrath"
       ],
       "support_transfer": "none"
     },
@@ -120737,25 +120706,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "ea405ab1b99d6f1e58419db7a6bf9b83066494407e44b98b56f22024d054de9e",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "f3d538ad86e680c11301b78f6e465cbade9ba19032da60cd16a12defaf7395d8",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:000009848002",
-      "normalized_text_hash": "d36e5615ff9c50a6bbe6f17ee97b5ed3bcdb1e1f641d28fb7a6af59b22639ba0",
+      "normalized_text_hash": "42b0cc3811e46ca963cb3aa7b5e6f6618553658aee1c17733beea73dbfcac93d",
       "owner_id": "vessels-of-wrath",
       "owner_name": "Vessels of Wrath",
       "rule_id": "000009848002",
       "rule_name": "ASPIRE TO INFAMY",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "1725e283f557242f02eca6b366caa0d1266f9356b20e519852b13507b0a1e7c4",
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:aspire-to-infamy"
+      ],
+      "semantic_context_hash": "85a5f16778240f67996fcdfc1b6a89f260552479242ed8a0cac2dff3d789f892",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848002"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:aspire-to-infamy"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848002:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:aspire-to-infamy"
       ],
       "support_transfer": "none"
     },
@@ -120765,81 +120736,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "accf10e89a40f48f193d6c50b9188fa7c464816f75e34dd3deb21d5040949e36",
-      "execution_status": "blocked_structured_semantics",
-      "faction_id": "world-eaters",
-      "faction_name": "World Eaters",
-      "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:000009848003",
-      "normalized_text_hash": "b2af60e79fac0dea23017a353a486967aed1a12cbad446b8cda2f7e9126ce5ae",
-      "owner_id": "vessels-of-wrath",
-      "owner_name": "Vessels of Wrath",
-      "rule_id": "000009848003",
-      "rule_name": "OVERSHADOWED BY NONE",
-      "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "1725e283f557242f02eca6b366caa0d1266f9356b20e519852b13507b0a1e7c4",
-      "semantic_hash": null,
-      "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848003"
-      ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848003:description"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "stratagem",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "97ddf70e2878ceca68379578a3f0b3ad97a5995bc6380d33b41c4444f687c1ba",
-      "execution_status": "blocked_structured_semantics",
-      "faction_id": "world-eaters",
-      "faction_name": "World Eaters",
-      "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:000009848004",
-      "normalized_text_hash": "00d18050789fab9a3efdf09e353e5b7a1a4777be032695c4d16900e281450dab",
-      "owner_id": "vessels-of-wrath",
-      "owner_name": "Vessels of Wrath",
-      "rule_id": "000009848004",
-      "rule_name": "GORY DEDICATION",
-      "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "0deec2a1e79d1ae30003f55b131628cf5fbc12df2228f954b92e68aebd5c4cc6",
-      "semantic_hash": null,
-      "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848004"
-      ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848004:description"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "stratagem",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "552ca94f25b6773edf6135a4740fe88b55da24d5acbe7699363659a4a4934e8e",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "aeedbd518ae29b08ceac68e353abad066584f68d16b661a49ff84363429c8cd4",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:000009848005",
-      "normalized_text_hash": "a152dcdea2e9f97a57ed1957e0b73f76ef518723925bcbaf9e25d4e895574c41",
+      "normalized_text_hash": "01d37a448a5d3d04db25881d8aef7f66def3d377e9df413e1f806acf5563df4c",
       "owner_id": "vessels-of-wrath",
       "owner_name": "Vessels of Wrath",
       "rule_id": "000009848005",
       "rule_name": "PUNISH THE CRAVEN",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:punish-the-craven"
+      ],
       "semantic_context_hash": "94052589a8b1b84bc413e9d9dd0786fd32a81ba8569f14de27eee274037d9a08",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848005"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:punish-the-craven"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848005:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:punish-the-craven"
       ],
       "support_transfer": "none"
     },
@@ -120849,53 +120766,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "49eb8495f3549306c9212c7b1b4e321494ade128023573661487aded7737151c",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "5266ef3ab4d113a6eb25e375085a1ed725a55f2c7cee7351e73903324ffde8d1",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
-      "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:000009848006",
-      "normalized_text_hash": "ab96f8fd3ed89612d66c94e96b70b114d09963b7d12021bff003ff4aaf8993fd",
+      "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:scorn-the-witch",
+      "normalized_text_hash": "11b1dc2fb133cacd9dc2d5ad06d435e91564e174d10b463452a06b252fcf4faf",
       "owner_id": "vessels-of-wrath",
       "owner_name": "Vessels of Wrath",
-      "rule_id": "000009848006",
-      "rule_name": "MEET FORCE WITH FORCE",
+      "rule_id": "scorn-the-witch",
+      "rule_name": "Scorn the Witch",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "d20c2077d91b855b232c4f29156804f825aac19062f4947e4e6731d60f748af2",
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:scorn-the-witch"
+      ],
+      "semantic_context_hash": "64f56490f777c7392cecec70059a77aa7ea4408c54ddfc424269612e18ff8e55",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848006"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:scorn-the-witch"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848006:description"
-      ],
-      "support_transfer": "none"
-    },
-    {
-      "content_kind": "stratagem",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "77a1a36cf3b1ea327699b5fada8bc7f945b6ee6f5518ff274e460ca58ccec65c",
-      "execution_status": "blocked_structured_semantics",
-      "faction_id": "world-eaters",
-      "faction_name": "World Eaters",
-      "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:vessels-of-wrath:000009848007",
-      "normalized_text_hash": "499209212b9776f031bcc65080d3781ca78c7eddc52e29324adc7c7aa18b1e0f",
-      "owner_id": "vessels-of-wrath",
-      "owner_name": "Vessels of Wrath",
-      "rule_id": "000009848007",
-      "rule_name": "BRAZEN CONTEMPT",
-      "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "34dabe711e0c2b173947a1d54b3b443cd24149dd20a49bf2ea4f826da57e3e27",
-      "semantic_hash": null,
-      "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848007"
-      ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009848007:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:scorn-the-witch"
       ],
       "support_transfer": "none"
     },
@@ -121760,25 +121651,27 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "011b84c5af6b56a0989afe2201b7b9fbb920db28dba4803b82983cc97fab148f",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "dbdea1437b5cea875470f763f3952c66086913272639ccc83b4857b4d5b3e0ef",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:world-eaters:berzerker-warband:rule",
-      "normalized_text_hash": "0afc0d2111dcd6631774acda5c5c6e754427225accc8b35464cf48e3e1358e9c",
+      "normalized_text_hash": "24a1d17156d7bbba0e6d93f12317536c0bc27a1a911e52ba5b4a0f352142a832",
       "owner_id": "berzerker-warband",
       "owner_name": "Berzerker Warband",
       "rule_id": "phase17e:world-eaters:berzerker-warband:rule",
       "rule_name": "Berzerker Warband detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage:weapon-profile"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000008430"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000008430:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage"
       ],
       "support_transfer": "none"
     },
@@ -121954,25 +121847,28 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "a29ed7a0cdaee7fbe2cdce8f317c40ac4635eaa210306cb40c80dacdbc342d24",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "a15978b7dd3df86013bd3b75a6c213226d2ce6bcc3114d3306d0ebf808dc10d3",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:world-eaters:vessels-of-wrath:rule",
-      "normalized_text_hash": "0e1f586d66a492900643c118645cfcef755a8a752ef7228f30ed60fd68ab46ff",
+      "normalized_text_hash": "5b52494925a21185688dd43716d88c60732b10b5a52fe189827a2780110546bf",
       "owner_id": "vessels-of-wrath",
       "owner_name": "Vessels of Wrath",
       "rule_id": "phase17e:world-eaters:vessels-of-wrath:rule",
       "rule_name": "Vessels of Wrath detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:ap",
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:cleave"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009846"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009846:description"
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne"
       ],
       "support_transfer": "none"
     }
@@ -121988,8 +121884,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "af254dbbfe056cfbb4a8efab635829cd4077b4789790b36b6a07b203cad65a34",
+  "source_payload_checksum_sha256": "676dd52acd6e8560bc3779b8d0289a72c634fdfa5ad789be73a519f7f7ec5eb9",
   "source_text_unavailable_member_count": 111,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "1ad5b0c396b07c78db2d95a6e6b712225562ca15f3de76d46058817987cdb351"
+  "upstream_execution_checksum_sha256": "16d599a3f1679dede2c1a0dc23777e02599793b8c154f981bfb54ca4962d3b68"
 }

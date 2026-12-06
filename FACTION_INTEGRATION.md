@@ -116,10 +116,12 @@ coverage package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17e-faction-coverage-v3`
 - source-payload SHA-256 checksum:
-  `55c85567ad82d4474a7d255d6cc2633f0cff515b36c6786281edd1c0e0deaffa`
+  `6e9ad28d94b2c8d887bae205ee2789b2144b02ddb9a625fb47e82d77d771da0a`
 
-The package validates all 28 faction-pack PDF manifest records and emits
-coverage rows for every seeded faction and detachment. Faction army rules and
+The archive preserves 28 July faction-pack PDF manifest records. The current
+coverage package validates 29 faction-pack PDF manifest records, including the
+September World Eaters faction pack, and emits coverage rows for every seeded
+faction and detachment. Faction army rules and
 detachment rules are source-linked named-handler rows: source-only rows remain
 named-handler-required, while rows with existing runtime consumers are marked
 implemented. Datasheet intake is fail-closed as an approved unsupported
@@ -153,10 +155,13 @@ a generic-supported detachment rule, one Enhancement, and four Stratagem rows,
 and Emperor's Children Mercurial Host adds a generic-supported Quicksilver Grace
 detachment rule. All 29 exact incoming-AP modifier Stratagem rows, including
 the 15 Space Marines Armour of Contempt rows and their cross-faction semantic
-equivalents, add source-backed incoming AP modification. Phase 17E has 137
+equivalents, add source-backed incoming AP modification. Phase 17E has 139
 generic-supported rows;
 exact rows outside generic IR with existing runtime consumers are marked
-implemented. No aggregate faction-pack Enhancement or Stratagem row is used to
+implemented. The World Eaters coverage overlay links current rules to their
+native bindings. The September Vessels of Wrath has two Enhancements and three
+Stratagems. Its six superseded rows remain in the retained bridge inventory.
+No aggregate faction-pack Enhancement or Stratagem row is used to
 hide missing detail, and no unapproved unsupported descriptor remains for Phase
 17E matched-play coverage.
 The exact subrule source package also exposes checksum-covered
@@ -186,15 +191,18 @@ Phase 17E coverage row. The execution package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17f-faction-execution-v3`
 - source-payload SHA-256 checksum:
-  `1ad5b0c396b07c78db2d95a6e6b712225562ca15f3de76d46058817987cdb351`
+  `16d599a3f1679dede2c1a0dc23777e02599793b8c154f981bfb54ca4962d3b68`
 - upstream Phase 17E checksum:
-  `55c85567ad82d4474a7d255d6cc2633f0cff515b36c6786281edd1c0e0deaffa`
+  `6e9ad28d94b2c8d887bae205ee2789b2144b02ddb9a625fb47e82d77d771da0a`
 
-The package emits 2073 execution records, one for every Phase 17E coverage row:
-1881 rows are blocked as `structured_rule_semantics_required`, 28 rows are
+The package emits 2068 execution records, one for every Phase 17E coverage row:
+1859 rows are blocked as `structured_rule_semantics_required`, 28 rows are
 blocked as `approved_phase17e_source_gap`, 139 rows are executable generic IR
-rows, and 25 rows are executable named-handler rows because they already have
-runtime consumers.
+rows, and 25 rows are executable named-handler rows. A further 17 rows execute
+through native runtime bindings for Berzerker Warband and the September
+1-DP Vessels of Wrath. These records link to the active rule, Enhancement, and
+Stratagem consumers. Standalone execution returns a typed diagnostic requiring
+the native timing window.
 The engine dispatcher can route every record and returns typed `unsupported`
 diagnostics unless a matching executor is registered. No Phase 17E row remains a
 missing handler, runtime no-op, raw-PDF parse, or silent fallback. Future
@@ -453,15 +461,15 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `189a8c14262769bcad1cf4ea26a9da5a7f3e36727aebcdd84279010ddcc1ea15`
+  `ecfb8ad862114c83942bdd2449f9f0186298780ffdda8ba3fc50dfd6d3f20dba`
 - upstream Phase 17F checksum:
-  `1ad5b0c396b07c78db2d95a6e6b712225562ca15f3de76d46058817987cdb351`
+  `16d599a3f1679dede2c1a0dc23777e02599793b8c154f981bfb54ca4962d3b68`
 - bridge source version: `10th-edition-2026-06-14`
 - bridge JSON source:
   `data/source_snapshots/wahapedia/10th-edition/2026-06-14/json`
 
-The report emits 1881 classification rows, one for every Phase 17F row blocked
-as `blocked_structured_semantics_required`. It compiles 1783 rows from Wahapedia
+The report emits 1859 classification rows, one for every Phase 17F row blocked
+as `blocked_structured_semantics_required`. It compiles 1761 rows from Wahapedia
 bridge descriptions through Phase 17C and marks 98 rows as
 `source_text_not_available` metadata-only rows. Each row records the existing
 Phase 17C template IDs and template families that can already express clauses,
@@ -495,9 +503,9 @@ WS14 step 3 is enforced as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-named-handler-budget-v1`
 - source-payload SHA-256 checksum:
-  `72df319997bab8d843af87bb97a4f5e246b39571d5ff975a8ca84e9a15ec6acc`
+  `9cb0334189a7dba60996a2147cc83ae30f137d7c7c7b50d82e666fedc0be96b4`
 - upstream Phase 17F checksum:
-  `1ad5b0c396b07c78db2d95a6e6b712225562ca15f3de76d46058817987cdb351`
+  `16d599a3f1679dede2c1a0dc23777e02599793b8c154f981bfb54ca4962d3b68`
 
 The budget report tracks 25 executable named-handler Phase 17F rows and 25
 approved entries. The current approved reason is
@@ -709,9 +717,12 @@ already engine-consumed named handlers.
 | Covered item family | Rows | Execution status | Engine result | Source block |
 |---|---:|---|---|---|
 | Army rule | 1 | `executable_named_handler` | `applied` | `none` |
-| Detachment rules | 8 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
-| Enhancements | 24 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
-| Stratagems | 36 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 6 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 2 | `executable_runtime_binding` | `native_timing` | `none` |
+| Enhancements | 16 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Enhancements | 6 | `executable_runtime_binding` | `native_timing` | `none` |
+| Stratagems | 24 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Stratagems | 9 | `executable_runtime_binding` | `native_timing` | `none` |
 | Datasheet intake | 1 | `blocked_approved_unsupported_source_gap` | `unsupported` | `approved_phase17e_source_gap:datasheet_intake_requires_generated_source_rows` |
 
 ### Emperor's Children Execution Status

@@ -17,7 +17,12 @@ from tools.core_rules_order95_audit import (
 )
 
 from tests import category_migration_preservation as migration
-from tests.code_quality.tool_input_history import projection_checkout, projection_input
+from tests.code_quality.tool_input_history import (
+    projection_checkout,
+    projection_input,
+    source_scope_projection_input,
+)
+from tests.support.acts_preservation import PROVENANCE_ARCHIVE
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = "tests/unit/test_phase11e_mission_scoring_cleanup.py"
@@ -401,8 +406,7 @@ def edition_root(tmp_path: Path) -> Path:
         migration.EDITION_ARCHIVE,
         migration.EDITION_PREDECESSOR_ARCHIVE,
         migration.EDITION_REGISTERED_PREDECESSOR_ARCHIVE,
-        migration.EDITION_REGISTERED_HELPER,
-        "docs/performance/policy-v3/acts-provenance-20261031/source-scope-predecessor.py.txt",
+        PROVENANCE_ARCHIVE,
     ):
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -413,7 +417,7 @@ def edition_root(tmp_path: Path) -> Path:
 def test_edition_maintenance_preserves_all_original_assertions(edition_root: Path) -> None:
     original = migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
     assert hashlib.sha256(original).hexdigest() == migration.EDITION_BEFORE_SHA256
-    _assert_court_comparison_provenance_preserves_active_identity_and_hash_checks()
+    _assert_content_comparison_provenance_preserves_active_identity_and_hash_checks()
 
 
 @pytest.mark.parametrize("member", ["live", "archive"])
@@ -631,7 +635,7 @@ def test_registered_provenance_inputs_rechecked_after_success(
     relative = (
         migration.EDITION_REGISTERED_PREDECESSOR_ARCHIVE
         if member == "predecessor"
-        else migration.EDITION_REGISTERED_HELPER
+        else PROVENANCE_ARCHIVE
     )
     target = edition_root / relative
     target.write_bytes(target.read_bytes() + b"\n")
@@ -639,39 +643,64 @@ def test_registered_provenance_inputs_rechecked_after_success(
         migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
 
 
-def _assert_court_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
+def _assert_content_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
     from tools import performance_tool_inputs as inputs
     from tools.source_scope_provenance import registered_provenance_text
 
     from tests.support.source_provenance import historical_snapshot_inputs
 
-    path = ROOT / (
-        "docs/performance/current/"
-        "court-spectacle-v995-requalified-external_contract_source_reuse.json"
-    )
-    raw = path.read_bytes()
-    report = json.loads(raw)
-    binding = report["input_binding"]
     historical = historical_snapshot_inputs()
-    key = min(inputs.AUDIT_INPUTS & historical.keys())
-    report["active_identity"] = key
+    snapshot_keys = inputs.AUDIT_INPUTS & historical.keys()
+    key = min(snapshot_keys)
 
-    def project() -> str | None:
-        raw_report = json.dumps(report).encode()
-        return registered_provenance_text(ROOT, path, raw_report, lambda: historical)
+    def project(path: Path, report: dict[str, object]) -> str | None:
+        return registered_provenance_text(
+            ROOT, path, json.dumps(report).encode(), lambda: historical
+        )
 
-    projected = project()
-    assert projected is not None
-    projected_report = json.loads(projected)
-    assert projected_report["active_identity"] == key
-    assert key not in projected_report["input_binding"]["common"]
-    assert path.read_bytes() == raw
+    for filename in (
+        "court-spectacle-v995-requalified-external_contract_source_reuse.json",
+        "pre-wave2-hygiene-external-contract-source-reuse.json",
+    ):
+        path = ROOT / "docs/performance/current" / filename
+        raw = path.read_bytes()
+        report = json.loads(raw)
+        binding = report["input_binding"]
+        common = binding["common"]
+        # A second occurrence remains visible outside the authenticated map.
+        report["historical_failures"].append({"active_identity": key})
+        projected = project(path, report)
+        assert projected is not None
+        projected_report = json.loads(projected)
+        projected_binding = projected_report["input_binding"]
+        assert projected_report["historical_failures"][-1] == {"active_identity": key}
+        assert projected_binding["common"] == {
+            reference: digest
+            for reference, digest in common.items()
+            if reference not in snapshot_keys
+        }
+        assert path.read_bytes() == raw
 
-    common = binding["common"]
-    common[key] = "0" * 64
-    binding["common_sha256"] = inputs.digest(common)
-    with pytest.raises(ValueError, match="historical inventory path/hash changed"):
-        project()
+        report["workload_id"] = "unregistered-workload"
+        with pytest.raises(ValueError, match="comparison common inventory changed"):
+            project(path, report)
+        report["workload_id"] = inputs.WORKLOAD_ID
+
+        original_digest = common[key]
+        common[key] = "0" * 64
+        binding["common_sha256"] = inputs.digest(common)
+        with pytest.raises(ValueError, match="historical inventory path/hash changed"):
+            project(path, report)
+
+        common[key] = original_digest
+        common[key + ".unknown"] = original_digest
+        binding["common_sha256"] = inputs.digest(common)
+        with pytest.raises(ValueError, match="comparison common inventory changed"):
+            project(path, report)
+
+        report["input_binding"] = []
+        with pytest.raises(TypeError, match="Expected input-role object"):
+            project(path, report)
 
 
 @pytest.mark.parametrize("mutation", ["import", "route", "initializer"])
@@ -752,9 +781,7 @@ def test_acts_comparison_registration_preserves_exact_historical_helper(
     target = tmp_path / acts.PROVENANCE_ARCHIVE
     target.parent.mkdir(parents=True)
     target.write_bytes((ROOT / acts.PROVENANCE_ARCHIVE).read_bytes())
-    current = acts.defiler_provenance_predecessor(
-        projection_input(ROOT, "tools/source_scope_provenance.py")
-    )
+    current = acts.defiler_provenance_predecessor(source_scope_projection_input(ROOT))
     if mutation is None:
         assert acts.acts_provenance_predecessor(tmp_path, current) == target.read_bytes()
         return
@@ -905,7 +932,7 @@ def test_defiler_registration_retains_exact_acts_predecessor(mutation: str | Non
     from tests.daemons_native_source_preservation import before_pr2_comparison_provenance
     from tests.support import acts_preservation as acts
 
-    historical = projection_input(ROOT, "tools/source_scope_provenance.py")
+    historical = source_scope_projection_input(ROOT)
     raw = before_pr2_comparison_provenance(historical)
     addition = b"COMPARISON_ONLY_SCOPE_BASES = (scopes.ACTS_BASE, scopes.DEFILER_BASE)"
     if mutation is None:
