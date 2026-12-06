@@ -45000,7 +45000,8 @@
       ],
       "owners": [
         "_assert_content_comparison_provenance_preserves_active_identity_and_hash_checks",
-        "_assert_court_comparison_provenance_preserves_active_identity_and_hash_checks"
+        "_assert_court_comparison_provenance_preserves_active_identity_and_hash_checks",
+        "test_edition_maintenance_preserves_all_original_assertions"
       ],
       "families": [],
       "mandatory": true,
