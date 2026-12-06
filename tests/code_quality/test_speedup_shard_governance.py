@@ -5,10 +5,12 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import multiprocessing
 import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import coverage
 import pytest
@@ -21,6 +23,9 @@ from tests.support.cross_worker_fixture_cache import (
 )
 from warhammer40k_core.ai.canonical_deployment import CanonicalDeploymentAdmission
 from warhammer40k_core.engine.event_log import JsonValue
+
+if TYPE_CHECKING:
+    from multiprocessing.synchronize import Event
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARD_DIR = ROOT / "ci/test_shards"
@@ -112,6 +117,80 @@ def test_multi_worker_worksteal_relevance_spreads_heavy_s25_cases() -> None:
         assert seen_heavy == len(heavy)
 
 
+def _restore_warm_checkpoint(
+    basetemp: Path,
+    run_uid: str,
+    source_probe: Path,
+    restore_entered: Event | None = None,
+    release_restore: Event | None = None,
+) -> None:
+    with pytest.MonkeyPatch.context() as environment:
+        environment.setenv("PYTEST_XDIST_TESTRUNUID", run_uid)
+        environment.setenv("PYTEST_XDIST_WORKER", basetemp.name)
+        environment.delenv("WH40K_COVERED_FIXTURE_CACHE", raising=False)
+        environment.delenv("WH40K_COVERED_FIXTURE_RUN_ID", raising=False)
+        config = pytest.Config.fromdictargs({}, ["--basetemp", str(basetemp)])
+        factory = pytest.TempPathFactory.from_config(config, _ispytest=True)
+
+        def reject_build() -> JsonValue:
+            pytest.fail("A warm worker must restore the existing checkpoint")
+
+        def restore(payload: JsonValue) -> JsonValue:
+            if restore_entered is not None:
+                assert release_restore is not None
+                restore_entered.set()
+                assert release_restore.wait(60), "Parent did not release the paused restore"
+            return payload
+
+        assert load_or_build_json_fixture(
+            key="unit-cache-probe",
+            source_files=(source_probe,),
+            tmp_path_factory=factory,
+            pytestconfig=config,
+            build_payload=reject_build,
+            restore_value=restore,
+            require_cached=True,
+        ) == {"value": 42}
+
+
+def _assert_warm_checkpoint_restores_overlap(
+    cache_parent: Path, run_uid: str, source_probe: Path
+) -> None:
+    context = multiprocessing.get_context("spawn")
+    restore_entered = context.Event()
+    release_restore = context.Event()
+    first = context.Process(
+        target=_restore_warm_checkpoint,
+        args=(
+            cache_parent / f"{run_uid}-first",
+            run_uid,
+            source_probe,
+            restore_entered,
+            release_restore,
+        ),
+    )
+    second = context.Process(
+        target=_restore_warm_checkpoint,
+        args=(cache_parent / f"{run_uid}-second", run_uid, source_probe),
+    )
+    first.start()
+    try:
+        assert restore_entered.wait(30), "First worker did not enter its restore callback"
+        second.start()
+        second.join(30)
+        assert second.exitcode == 0, "Second worker did not restore while the first was paused"
+        assert first.is_alive(), "First worker exited before the parent released its restore"
+    finally:
+        release_restore.set()
+        for worker in (first, second):
+            if worker.pid is not None:
+                worker.join(5)
+                if worker.is_alive():
+                    worker.kill()
+                    worker.join(5)
+    assert first.exitcode == 0, "First worker did not finish its restore after release"
+
+
 def test_cross_worker_fixture_cache_builds_once_and_rejects_corruption(
     tmp_path: Path,
     tmp_path_factory: pytest.TempPathFactory,
@@ -158,6 +237,9 @@ def test_cross_worker_fixture_cache_builds_once_and_rejects_corruption(
     )
     assert first == second == {"value": 42}
     assert builds == 1
+    _assert_warm_checkpoint_restores_overlap(
+        tmp_path_factory.getbasetemp().parent, run_uid, source_probe
+    )
 
     # Source file modification invalidates the digest and forces a fresh build.
     source_probe.write_text("VERSION = 2\n", encoding="utf-8")

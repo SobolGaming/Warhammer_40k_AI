@@ -1,6 +1,38 @@
 {
   "base": "07b297dc1ce461b6711207a5f1af41a75f9e9312",
   "changes": {
+    "tests/code_quality/test_speedup_shard_governance.py": {
+      "after_sha256": "23c77fa1dde22d2d567739e607477abdecfdd20ae744de927a94b12b6f1fcfdc",
+      "before_sha256": "0e425753142064f446c7d914b11bcd6fa4e3a3a3128f10b2a4c1f3a2fbf7fcdc",
+      "owners": {
+        "@module": {
+          "after": "82dc6bdd4c2ed57d51dc254a6f50306bc67cdbdf6aa5c26eceff3c7c445f3419",
+          "before": "79c1b3efffe22b33f6cafb71759f45ccbe34212c619eceb98983e2faed8269a7"
+        },
+        "_assert_warm_checkpoint_restores_overlap": {
+          "after": "cfe5c9df5f3c0784867a254ef0f9b6d89c39e0d3b93a3738455e12a6bb97efec",
+          "before": null
+        },
+        "_restore_warm_checkpoint": {
+          "after": "2167171d6da8fa8ea624b7497dacc690fbbabda9fa8de6876c024d094ad9aff8",
+          "before": null
+        },
+        "test_cross_worker_fixture_cache_builds_once_and_rejects_corruption": {
+          "after": "782ad08f81f5e1e83d49acdbf6efbc4b55979d13e64c92ebd687c750368e443c",
+          "before": "bf1778776922f7ea3e4b0f4df5a5ba66235e9f4bc46adf0b584cf7dd645e6c14"
+        }
+      }
+    },
+    "tests/support/cross_worker_fixture_cache.py": {
+      "after_sha256": "25f93215406d0f0ada0d733d23ea360efd248ed0d668c39753b572a75bf9badf",
+      "before_sha256": "b736e7ae442f4acdeb3af9d1c60509dd38291ecdfd2704eb111f391b03b7287a",
+      "owners": {
+        "load_or_build_json_fixture": {
+          "after": "5f03f43908c9fc817fe8eac6561b3342d86dc01ea414c1434c5936f9ec26b3b4",
+          "before": "43eb11f86187746baaf1072716000fcaff6efee36933978a2d3c3785b42e6e3d"
+        }
+      }
+    },
     "uv.lock": {
       "after_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
       "before_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
@@ -18,6 +50,24 @@
   "operation_map_sha256": "4f951eb586eb30bfa6ba64a00f82320cd4176d2f8e64cc44116281f3d4a41080",
   "policy": "rules-engine-performance-v3",
   "rows": {
+    "tests/code_quality/test_speedup_shard_governance.py": {
+      "category": "governance",
+      "operations": [],
+      "rationale": "Coordinate two separate cache workers with bounded events to prove a second warm worker restores before the paused first restore is released. Retain the existing single-build, invalidation, corruption and required-hit checks.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/support/cross_worker_fixture_cache.py": {
+      "category": "cache_policy",
+      "operations": [
+        "speedup-test-admission"
+      ],
+      "rationale": "Capture the committed test checkpoint under FileLock and release it before JSON parsing, validation and strict restoration. Covered four-worker matched-attack measurements isolated serialized warm restores on both FileLock versions.",
+      "selected_families": [],
+      "source_obligation": null,
+      "unchanged_work": "The cold producer, atomic publication, required-hit behavior, checkpoint schema, validation and replay authorities are retained. The warm-only lock change leaves cold fixture construction on the producer's critical path."
+    },
     "uv.lock": {
       "category": "dependency_environment",
       "operations": [

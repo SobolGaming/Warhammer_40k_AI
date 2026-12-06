@@ -138,33 +138,39 @@ def load_or_build_json_fixture[T](
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"{digest}.json"
     lock_path = directory / f"{digest}.lock"
+    checkpoint: bytes | None = None
+    payload: JsonValue = None
     with FileLock(str(lock_path), timeout=900):
         if target.is_file():
-            envelope = validate_json_value(json.loads(target.read_text(encoding="utf-8")))
-            if (
-                not isinstance(envelope, dict)
-                or envelope.get("schema") != SCHEMA
-                or envelope.get("build_id") != build_id
-                or envelope.get("key") != key
-                or "payload" not in envelope
-            ):
-                raise ValueError(f"Corrupted cross-worker fixture cache entry: {target}")
-            return restore_value(validate_json_value(envelope["payload"]))
+            # Hold the lock only long enough to capture the committed snapshot.
+            checkpoint = target.read_bytes()
+        else:
+            if require_cached:
+                raise ValueError(f"Required covered fixture checkpoint is missing: {key}")
+            payload = validate_json_value(build_payload())
+            encoded = canonical_json(
+                {
+                    "schema": SCHEMA,
+                    "build_id": build_id,
+                    "key": key,
+                    "payload": payload,
+                }
+            )
+            temporary = directory / f"{digest}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
+            temporary.write_text(encoded + "\n", encoding="utf-8", newline="\n")
+            temporary.replace(target)
 
-        if require_cached:
-            raise ValueError(f"Required covered fixture checkpoint is missing: {key}")
-        payload = validate_json_value(build_payload())
-        encoded = canonical_json(
-            {
-                "schema": SCHEMA,
-                "build_id": build_id,
-                "key": key,
-                "payload": payload,
-            }
-        )
-        temporary = directory / f"{digest}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
-        temporary.write_text(encoded + "\n", encoding="utf-8", newline="\n")
-        temporary.replace(target)
+    if checkpoint is not None:
+        envelope = validate_json_value(json.loads(checkpoint.decode("utf-8")))
+        if (
+            not isinstance(envelope, dict)
+            or envelope.get("schema") != SCHEMA
+            or envelope.get("build_id") != build_id
+            or envelope.get("key") != key
+            or "payload" not in envelope
+        ):
+            raise ValueError(f"Corrupted cross-worker fixture cache entry: {target}")
+        payload = validate_json_value(envelope["payload"])
     return restore_value(payload)
 
 
