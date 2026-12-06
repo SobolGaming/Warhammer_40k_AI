@@ -49,6 +49,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_berzerker_warband_enhancements_v995 as world_eaters_warband,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_brazen_butchers_v995 as pair,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as world_eaters,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -126,17 +129,38 @@ _WORLD_EATERS_NATIVE_RULE_TEXT = {
     world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.scorn_the_witch_rule_ir,
     world_eaters_warband.BATTLE_LUST_SOURCE_ID: world_eaters_warband.battle_lust_rule_ir,
     vessels.ARCHSLAUGHTERER_SOURCE_ID: vessels.archslaughterer_rule_ir,
+    pair.RAMPAGING_TERRORS_SOURCE_ID: pair.rampaging_terrors_rule_ir,
+    pair.APOPLECTIC_CLARITY.source_id: pair.apoplectic_clarity_rule_ir,
+    pair.TRAIL_OF_DESTRUCTION.source_id: pair.trail_of_destruction_rule_ir,
+    world_eaters.GOADED_TO_FURY_SOURCE_ID: world_eaters.goaded_to_fury_rule_ir,
+    pair.FOCUSED_FEROCITY.source_id: pair.focused_ferocity_rule_ir,
+    pair.A_TROPHY_FOR_THE_THRONE.source_id: pair.a_trophy_for_the_throne_rule_ir,
+    pair.WRATH_BEYOND_REASON.source_id: pair.wrath_beyond_reason_rule_ir,
 }
 
 _WORLD_EATERS_COMPLETE_NATIVE_TEXT = {
     world_eaters.RELENTLESS_RAGE_SOURCE_ID: world_eaters.RELENTLESS_RAGE_TEXT,
     vessels.GATEWAYS_TO_GLORY_SOURCE_ID: vessels.GATEWAYS_TO_GLORY_TEXT,
+    world_eaters.ADAMANTINE_AVALANCHE_SOURCE_ID: (
+        "At Fight start, if a friendly Terminator Squad is engaged, roll Blessings of Khorne. "
+        "Activate one available Blessing for friendly Terminator Squads until the phase ends. "
+        "This is additional to any active Blessings."
+    ),
+    pair.MURDER_FORGED_ENTITY_SOURCE_ID: "A World Eaters Vehicle unit gains DAEMON.",
+    pair.TALONS_OF_BUTCHERY_SOURCE_ID: "The upgraded Maulerfiend's fists have Cleave 2.",
+    pair.GORE_STAINED_VETERANS_SOURCE_ID: "The Terminator Squad's melee attacks gain 1 WS.",
+    pair.SANCTIFIED_IN_SLAUGHTER_SOURCE_ID: "The upgraded Terminator Squad gains 1 OC.",
 }
 
 _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST = {
     world_eaters.ASPIRE_TO_INFAMY_SOURCE_ID: world_eaters.ASPIRE_TO_INFAMY_CP,
     world_eaters.PUNISH_THE_CRAVEN_SOURCE_ID: world_eaters.PUNISH_THE_CRAVEN_CP,
     world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.SCORN_THE_WITCH_CP,
+    **{
+        card.source_id: card.command_point_cost
+        for cards in pair.STRATAGEMS_BY_DETACHMENT.values()
+        for card in cards
+    },
 }
 
 
@@ -744,6 +768,8 @@ def _world_eaters_native_enhancement_points() -> dict[str, int | None]:
         favoured.favoured_of_khorne_definition(),
         world_eaters_warband.battle_lust_definition(),
         *vessels.vessels_enhancement_definitions(),
+        *pair.upgrade_definitions(world_eaters.BRAZEN_ENGINES_ID),
+        *pair.upgrade_definitions(world_eaters.BUTCHERS_OF_KHORNE_ID),
     )
     return {definition.source_id: definition.points for definition in definitions}
 

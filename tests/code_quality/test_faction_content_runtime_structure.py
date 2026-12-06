@@ -447,6 +447,12 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.berzerker_warband import (  # noqa: E501
         manifest as warband,
     )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.brazen_engines import (  # noqa: E501
+        manifest as brazen,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.butchers_of_khorne import (  # noqa: E501
+        manifest as butchers,
+    )
     from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.vessels_of_wrath import (  # noqa: E501
         manifest as vessels,
     )
@@ -454,6 +460,9 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         faction_coverage_2026_27,
         faction_subrules_2026_27,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        world_eaters_brazen_butchers_v995 as pair,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_faction_pack_2026_09 as source,
@@ -503,7 +512,15 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
     assert {
         current_rows[descriptor_id].rule_id
         for descriptor_id in current_rows.keys() - archived_rows.keys()
-    } == {source.SCORN_THE_WITCH_STRATAGEM_ID}
+    } == {
+        source.SCORN_THE_WITCH_STRATAGEM_ID,
+        *(
+            upgrade.enhancement_id
+            for detachment_id in pair.STRATAGEMS_BY_DETACHMENT
+            for upgrade in pair.upgrade_definitions(detachment_id)
+        ),
+        *(card.stratagem_id for cards in pair.STRATAGEMS_BY_DETACHMENT.values() for card in cards),
+    }
     for descriptor_id, row in archived_rows.items():
         if row.faction_id != source.WORLD_EATERS_FACTION_ID:
             assert current_rows[descriptor_id] == row
@@ -542,6 +559,8 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
     for detachment_id, contribution, expected_count in (
         ("berzerker-warband", warband.runtime_contribution(), 11),
         ("vessels-of-wrath", vessels.runtime_contribution(), 6),
+        (source.BRAZEN_ENGINES_ID, brazen.runtime_contribution(), 6),
+        (source.BUTCHERS_OF_KHORNE_ID, butchers.runtime_contribution(), 6),
     ):
         owned = tuple(
             record
@@ -577,8 +596,14 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
             for record in owned
             if record.coverage_kind.value == "detachment_stratagem"
         } == {
-            record.definition.stratagem_id: (record.record_id,)
-            for record in contribution.stratagem_records
+            card_id: tuple(
+                sorted(
+                    record.record_id
+                    for record in contribution.stratagem_records
+                    if record.definition.stratagem_id == card_id
+                )
+            )
+            for card_id in costs
         }
 
     current_stratagems = {

@@ -127,16 +127,21 @@ def generic_effect_target_keyword_gate_applies(
     target_unit_instance_id: str | None,
 ) -> bool:
     required_keyword = effect.parameters.get("target_required_keyword")
-    if required_keyword is None:
+    raw_alternatives = effect.parameters.get("target_keywords_any")
+    if required_keyword is None and raw_alternatives is None:
         return True
-    if type(required_keyword) is not str:
+    alternatives = _keyword_sequence_parameter(raw_alternatives, field="target_keywords_any")
+    if required_keyword is not None and type(required_keyword) is not str:
         raise GameLifecycleError("Generic RuleIR target_required_keyword must be a string.")
     if target_unit_instance_id is None:
         return False
-    return _unit_has_keyword(
-        state=state,
-        unit_instance_id=target_unit_instance_id,
-        keyword=required_keyword,
+    if required_keyword is not None and not _unit_has_keyword(
+        state=state, unit_instance_id=target_unit_instance_id, keyword=required_keyword
+    ):
+        return False
+    return not alternatives or any(
+        _unit_has_keyword(state=state, unit_instance_id=target_unit_instance_id, keyword=keyword)
+        for keyword in alternatives
     )
 
 
@@ -219,20 +224,20 @@ def _unit_has_keyword(*, state: object, unit_instance_id: str, keyword: str) -> 
     )
 
 
-def _keyword_sequence_parameter(value: object) -> tuple[str, ...]:
+def _keyword_sequence_parameter(
+    value: object, *, field: str = "required_keyword_sequence"
+) -> tuple[str, ...]:
     if value is None:
         return ()
     if not isinstance(value, list):
-        raise GameLifecycleError("Generic RuleIR required_keyword_sequence must be a list.")
+        raise GameLifecycleError(f"Generic RuleIR {field} must be a list.")
     keywords: list[str] = []
     for item in cast(list[object], value):
         if type(item) is not str:
-            raise GameLifecycleError(
-                "Generic RuleIR required_keyword_sequence must contain strings."
-            )
-        keywords.append(_validate_identifier("required_keyword_sequence", item))
+            raise GameLifecycleError(f"Generic RuleIR {field} must contain strings.")
+        keywords.append(_validate_identifier(field, item))
     if not keywords:
-        raise GameLifecycleError("Generic RuleIR required_keyword_sequence must not be empty.")
+        raise GameLifecycleError(f"Generic RuleIR {field} must not be empty.")
     return tuple(keywords)
 
 

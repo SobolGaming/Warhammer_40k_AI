@@ -92,6 +92,9 @@ from warhammer40k_core.engine.catalog_selected_target_effects_support import (
     eligible_selection_target_unit_ids as _eligible_selection_target_unit_ids,
 )
 from warhammer40k_core.engine.catalog_selected_target_effects_support import (
+    fight_start_unit_records,
+)
+from warhammer40k_core.engine.catalog_selected_target_effects_support import (
     has_fight_start_selected_target_runtime_records as _has_runtime_fight_start_records,
 )
 from warhammer40k_core.engine.catalog_selected_target_effects_support import (
@@ -170,6 +173,9 @@ from warhammer40k_core.engine.catalog_selected_target_mortal_wounds import (
 from warhammer40k_core.engine.catalog_selected_target_pair_support import (
     effect_is_immediate_selected_target_mortal_wounds as _is_immediate_mortal_wounds,
 )
+from warhammer40k_core.engine.catalog_selected_target_pair_support import (
+    fight_start_target_once_per_phase,
+)
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
@@ -180,7 +186,7 @@ from warhammer40k_core.engine.effects import (
     EffectExpirationPayload,
     generic_rule_persisting_effect,
 )
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.fight_phase_start_hooks import (
     SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE,
     FightPhaseStartHookBinding,
@@ -634,15 +640,16 @@ def _fight_start_selected_target_groups(
             )
             if not current_model_ids:
                 continue
-            for record in _unit_scoped_generic_records_for_timing(
+            for record in fight_start_unit_records(
                 ability_index=index,
                 unit=unit,
                 current_model_instance_ids=current_model_ids,
-                trigger_kind=TimingTriggerKind.START_PHASE,
+                army=army,
             ):
                 groups.extend(
                     _fight_start_groups_for_record(
                         state=context.state,
+                        decisions=context.decisions,
                         army=army,
                         unit=unit,
                         current_model_instance_ids=current_model_ids,
@@ -759,9 +766,37 @@ def post_shoot_hit_target_effect_groups(
     return tuple(sorted(groups, key=lambda group: group.sort_key))
 
 
+def fight_start_previously_selected_targets(
+    *,
+    event_records: tuple[EventRecord, ...],
+    game_id: str,
+    battle_round: int,
+    active_player_id: str | None,
+    player_id: str,
+    source_rule_id: str,
+    selection_clause_id: str,
+) -> frozenset[str]:
+    return frozenset(
+        target_id
+        for event in event_records
+        if event.event_type == CATALOG_SELECTED_TARGET_EFFECT_SELECTED_EVENT
+        and isinstance(payload := event.payload, dict)
+        and payload.get("game_id") == game_id
+        and payload.get("battle_round") == battle_round
+        and payload.get("phase") == BattlePhase.FIGHT.value
+        and payload.get("active_player_id") == active_player_id
+        and payload.get("player_id") == player_id
+        and payload.get("source_rule_id") == source_rule_id
+        and payload.get("selection_clause_id") == selection_clause_id
+        and payload.get("use_ability") is True
+        and isinstance(target_id := payload.get("target_unit_instance_id"), str)
+    )
+
+
 def _fight_start_groups_for_record(
     *,
     state: GameState,
+    decisions: DecisionController,
     army: ArmyDefinition,
     unit: UnitInstance,
     current_model_instance_ids: tuple[str, ...],
@@ -789,6 +824,19 @@ def _fight_start_groups_for_record(
                 selection_clause=selection_clause,
                 explicit_target_unit_ids=None,
             )
+            if fight_start_target_once_per_phase(selection_clause):
+                previously_selected = fight_start_previously_selected_targets(
+                    event_records=decisions.event_log.records,
+                    game_id=state.game_id,
+                    battle_round=state.battle_round,
+                    active_player_id=state.active_player_id,
+                    player_id=army.player_id,
+                    source_rule_id=record.definition.source_id,
+                    selection_clause_id=selection_clause.clause_id,
+                )
+                target_ids = tuple(
+                    unit_id for unit_id in target_ids if unit_id not in previously_selected
+                )
             options = options_for_targets(
                 state=state,
                 record=record,

@@ -277,6 +277,146 @@
     }
   },
   "operations": {
+    "world-eaters-brazen-butchers-roster": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "data/army_lists/daemon-engine-terminator-strike-force.json"
+      ],
+      "sensitive": false
+    },
+    "fight-start-detachment-target-selection": {
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_fight_start_groups_for_record",
+        "_fight_start_selected_target_groups",
+        "fight_start_previously_selected_targets"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects.py"
+      ],
+      "sensitive": true
+    },
+    "fight-start-detachment-target-source": {
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "fight_start_detachment_source_applies",
+        "fight_start_unit_records",
+        "has_fight_start_selected_target_runtime_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": true
+    },
+    "fight-start-detachment-target-reconstruction": {
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_phase_start_contract",
+        "_validate_phase_start_request",
+        "validate_catalog_selected_target_loaded_source_authority"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_history_authority.py"
+      ],
+      "sensitive": true
+    },
+    "fight-start-selected-target-frequency": {
+      "families": [
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "fight_start_selected_target_selection_is_supported",
+        "fight_start_target_once_per_phase",
+        "selected_target_selection_condition_is_supported"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py"
+      ],
+      "sensitive": true
+    },
+    "brazen-engines-native-content": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_apoplectic_clarity_record",
+        "_daemon_keyword",
+        "_talons_of_butchery",
+        "_trail_of_destruction_record",
+        "runtime_contribution"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "butchers-of-khorne-native-content": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_gore_stained_veterans",
+        "_sanctified_in_slaughter",
+        "_selected_to_fight_record",
+        "_unit_has_upgrade",
+        "_wrath_beyond_reason_record",
+        "runtime_contribution"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "world-eaters-brazen-butchers-native-tests": {
+      "families": [],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_assert_clarity",
+        "_assert_fight_effect",
+        "_resolve_card",
+        "_submit",
+        "muster_request",
+        "opening",
+        "pair_config",
+        "pair_session",
+        "roster_and_catalog",
+        "test_brazen_engines_cannot_pair_with_goretrack_onslaught",
+        "test_daemon_engine_terminator_strike_force_plays_two_rounds",
+        "test_fight_card_accept_decline_wrong_target_and_replay",
+        "test_movement_and_shooting_cards",
+        "test_october_points_and_catalog_inventory",
+        "test_rampaging_terrors_selects_an_enemy_only_once_per_phase",
+        "test_upgrade_runtime_and_illegal_bearer"
+      ],
+      "paths": [
+        "tests/factions/world_eaters/brazen_butchers_v995.py",
+        "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py",
+        "tests/factions/world_eaters/unit/test_brazen_butchers_v995.py"
+      ],
+      "sensitive": false
+    },
     "favoured-bonus-roll-authority": {
       "paths": [
         "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/army_rule.py",

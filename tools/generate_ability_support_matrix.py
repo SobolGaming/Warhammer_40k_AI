@@ -3246,10 +3246,10 @@ def _world_eaters_support_markdown(
         ),
         "brazen-engines": (
             ("Rampaging Terrors",),
-            "Missing",
-            "None recorded.",
-            "Source review only.",
-            "Bind Terror of Khorne at Fight start, including the one-test-per-target limit.",
+            "Supported",
+            "Daemon Vehicles force Battle-shock at -1 against an engaged enemy at Fight start.",
+            "Two eligible Daemon Vehicles, optional use, one test per target, and replay.",
+            "Evidence covers the v995 development catalog.",
         ),
         "butchers-of-khorne": (
             ("Adamantine Avalanche",),

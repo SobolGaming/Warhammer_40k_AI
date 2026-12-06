@@ -27,7 +27,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 210 | 43 | 13 |
+| Detachment | 208 | 43 | 15 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Deathwatch | `placeholder` | 1 | 0 | 0 |
 | Grey Knights | `partial` | 9 | 0 | 0 |
 | Chaos Space Marines | `partial` | 13 | 4 | 0 |
-| World Eaters | `partial` | 6 | 0 | 2 |
+| World Eaters | `partial` | 4 | 0 | 4 |
 | Emperor's Children | `partial` | 6 | 2 | 2 |
 | Death Guard | `partial` | 9 | 0 | 0 |
 | Thousand Sons | `partial` | 8 | 1 | 0 |
@@ -209,7 +209,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Deathwatch | 1 | 0 | 0 | 1 | 0 | [deathwatch](factions/deathwatch.md) |
 | Grey Knights | 9 | 0 | 0 | 9 | 1 | [grey-knights](factions/grey-knights.md) |
 | Chaos Space Marines | 17 | 0 | 0 | 17 | 5 | [chaos-space-marines](factions/chaos-space-marines.md) |
-| World Eaters | 8 | 0 | 0 | 8 | 18 | [world-eaters](factions/world-eaters.md) |
+| World Eaters | 8 | 0 | 0 | 8 | 30 | [world-eaters](factions/world-eaters.md) |
 | Emperor's Children | 10 | 2 | 1 | 7 | 20 | [emperors-children](factions/emperors-children.md) |
 | Death Guard | 9 | 0 | 0 | 9 | 1 | [death-guard](factions/death-guard.md) |
 | Thousand Sons | 9 | 0 | 0 | 9 | 2 | [thousand-sons](factions/thousand-sons.md) |
@@ -446,7 +446,11 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `descriptor:prebattle:scouts` | Scouts |
 | `descriptor:reserve-declaration:deep-strike` | Deep Strike |
 | `descriptor:shooting-target:lone-operative` | Lone Operative |
-| `generic:rule-ir` | Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>Punish the Craven<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>The Realm of Chaos<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders |
+| `generic:rule-ir` | A Trophy for the Throne<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>Punish the Craven<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:murder-forged-entity:keyword` | Murder Forged Entity |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:talons-of-butchery:weapon-profile` | Weapon Profile |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:gore-stained-veterans:weapon-profile` | Weapon Profile |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:sanctified-in-slaughter:objective-control` | Objective Control |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:charge` | Charge |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:movement-keyword` | 000009847005 |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:ap` | AP |

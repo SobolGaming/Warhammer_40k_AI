@@ -206,13 +206,27 @@ def fight_start_selected_target_selection_is_supported(clause: RuleClause) -> bo
         and _fight_start_selection_trigger_is_supported(clause)
         and _fight_start_selection_target_is_supported(clause.target)
         and all(
-            condition.kind
-            not in {RuleConditionKind.FREQUENCY_LIMIT, RuleConditionKind.KEYWORD_GATE}
-            and selected_target_selection_condition_is_supported(condition)
+            (
+                fight_start_target_once_per_phase(clause)
+                if condition.kind is RuleConditionKind.FREQUENCY_LIMIT
+                else condition.kind is not RuleConditionKind.KEYWORD_GATE
+                and selected_target_selection_condition_is_supported(condition)
+            )
             for condition in clause.conditions
         )
         and not clause.effects
         and clause.duration is None
+    )
+
+
+def fight_start_target_once_per_phase(clause: RuleClause) -> bool:
+    frequency_limits = tuple(
+        parameter_payload(condition.parameters)
+        for condition in clause.conditions
+        if condition.kind is RuleConditionKind.FREQUENCY_LIMIT
+    )
+    return frequency_limits == (
+        {"maximum_uses": 1, "scope": "phase", "subject": "selected_target_unit"},
     )
 
 
@@ -231,9 +245,9 @@ def selected_target_selection_condition_is_supported(condition: RuleCondition) -
     if condition.kind is RuleConditionKind.VISIBILITY_PREDICATE:
         return _selection_visibility_condition_is_supported(parameters)
     if condition.kind is RuleConditionKind.FREQUENCY_LIMIT:
-        return parameters == {
+        return parameters.get("scope") in {"phase", "turn"} and parameters == {
             "maximum_uses": 1,
-            "scope": "turn",
+            "scope": parameters["scope"],
             "subject": "selected_target_unit",
         }
     return False
