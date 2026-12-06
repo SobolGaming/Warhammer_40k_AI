@@ -9,6 +9,7 @@ from typing import Any, cast
 
 import pytest
 
+from tests.factions.emperors_children.court_spectacle_v995 import faction_option_id
 from tests.support.faction_batch01 import (
     INFRACTORS,
     LORD,
@@ -28,7 +29,12 @@ from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.engine.catalog_once_per_battle_runtime import CatalogOncePerBattleRuntime
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.deployment_ability_queries import rules_unit_has_infiltrators
-from warhammer40k_core.engine.effects import EffectExpirationBoundary
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    EffectExpirationBoundary,
+    EffectExpirationKind,
+    PersistingEffect,
+)
 from warhammer40k_core.engine.fight_phase_start_hooks import FightPhaseStartRequestContext
 from warhammer40k_core.engine.list_validation import AttachmentDeclaration
 from warhammer40k_core.engine.phase import (
@@ -512,6 +518,69 @@ def test_infractors_leading_lord_scouts_moves_all_physical_models_natively(
     for p in starts:
         assert ends[p.model_instance_id].position.x == p.pose.position.x + 0.25
     assert len(events(s.session, "prebattle_scout_move_completed")) == 1
+
+
+def test_catalog_static_effects_expire_and_stay_expired_in_terminal_restore(
+    faction_definitions: Section02Definitions,
+) -> None:
+    d = faction_definitions
+    s = scene(
+        d,
+        (selection(d, LORD, "lord-exultant"),),
+        (selection(d, LORD, "lord-exultant"),),
+        phase=BattlePhase.FIGHT,
+        active="opponent",
+        seed="catalog-static-terminal-restore",
+    )
+    s.state.battle_round = 5
+    anchor(s)
+    static_effects = tuple(s.state.persisting_effects)
+    assert len(static_effects) == 4
+    assert all(
+        effect.expiration.expiration_kind is EffectExpirationKind.END_OF_BATTLE
+        for effect in static_effects
+    )
+
+    # This effect's start-phase boundary never occurs after the last turn.
+    retained = PersistingEffect(
+        effect_id="fixture:retained-through-battle-end",
+        source_rule_id="fixture:future-command-boundary",
+        owner_player_id="owner",
+        target_unit_instance_ids=(s.units["own:lord-exultant"].unit_instance_id,),
+        started_battle_round=5,
+        started_phase=BattlePhase.FIGHT,
+        expiration=EffectExpiration.start_phase(
+            battle_round=6, phase=BattlePhase.COMMAND, player_id="owner"
+        ),
+        effect_payload={"fixture": "future-command-boundary"},
+    )
+    s.state.record_persisting_effect(retained)
+
+    active_save = s.session.to_persistence_payload()
+    active = LocalGameSession.from_persistence_payload(active_save)
+    assert active.to_persistence_payload() == active_save
+    assert active.lifecycle.state is not None
+    assert tuple(active.lifecycle.state.persisting_effects) == tuple(s.state.persisting_effects)
+
+    result = active.advance_until_decision_or_terminal()
+    for _ in range(len(s.units)):
+        if result.decision_request is None:
+            break
+        choice = result.decision_request
+        result = active.submit_option(
+            request_id=choice.request_id,
+            option_id=faction_option_id(choice),
+            result_id=f"{choice.request_id}:decline-euphoric-strikes",
+        )
+    assert result.status_kind is LifecycleStatusKind.TERMINAL, result
+    assert active.lifecycle.state.stage is GameLifecycleStage.COMPLETE
+    assert active.lifecycle.state.persisting_effects == [retained]
+
+    terminal_save = active.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(terminal_save)
+    assert restored.to_persistence_payload() == terminal_save
+    assert restored.lifecycle.state is not None
+    assert restored.lifecycle.state.persisting_effects == [retained]
 
 
 def test_current_lord_exultant_profile_reaches_native_muster_and_restore(

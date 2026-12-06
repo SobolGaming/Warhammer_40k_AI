@@ -29,7 +29,7 @@ from warhammer40k_core.engine.effects import (
     generic_rule_persisting_effect,
 )
 from warhammer40k_core.engine.event_log import validate_json_value
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStage
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
     generic_rule_effect_payload,
@@ -50,6 +50,8 @@ def record_catalog_static_rule_effects(
     armies: tuple[ArmyDefinition, ...],
 ) -> tuple[PersistingEffect, ...]:
     _require_game_state(state)
+    if state.stage is GameLifecycleStage.COMPLETE:
+        return ()
     conditional_effects = CatalogConditionalLeaderAbilityRuntime(
         ability_indexes_by_player_id,
         armies,

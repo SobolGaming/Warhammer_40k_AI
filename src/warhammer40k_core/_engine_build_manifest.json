@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:521c67e3f4327416c15fe5cfea452a2a7fa7d04d4b5e4d8edee3815c7ac2783a",
-  "fingerprint": "521c67e3f4327416c15fe5cfea452a2a7fa7d04d4b5e4d8edee3815c7ac2783a",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1da8a07a20595753f1317175a7c9d8ff47c9ed227cac56db653c5445f672a828",
+  "fingerprint": "1da8a07a20595753f1317175a7c9d8ff47c9ed227cac56db653c5445f672a828",
   "resource_count": 3362,
   "resources": [
     {
@@ -2010,9 +2010,9 @@
       "sha256": "72e95053b075fe263cc010a4fd422203f8a3c8c10df0a1e4ec2bbf3e66d41c4a"
     },
     {
-      "byte_length": 9757,
+      "byte_length": 9846,
       "path": "warhammer40k_core/engine/catalog_static_attack_modifier_runtime.py",
-      "sha256": "573d96b9cb91f6da37c707746351748c2bd398c1c000da9664f18958e91ad2e0"
+      "sha256": "2dde31ab2e1109d4f5398c0b87c1fd62aeb982d9adc6ff023a1dc4e96f80fa06"
     },
     {
       "byte_length": 2435,

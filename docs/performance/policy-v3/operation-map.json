@@ -17582,7 +17582,8 @@
       ],
       "owners": [
         "@module",
-        "_persisting_effect_for_source"
+        "_persisting_effect_for_source",
+        "record_catalog_static_rule_effects"
       ],
       "families": [
         "reconstruction",
@@ -44630,6 +44631,18 @@
       "families": [],
       "sensitive": false,
       "mandatory": false
+    },
+    "catalog-static-terminal-persistence-regression": {
+      "paths": [
+        "tests/factions/emperors_children/test_selected_consumers.py"
+      ],
+      "owners": [
+        "@module",
+        "test_catalog_static_effects_expire_and_stay_expired_in_terminal_restore"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     },
     "court-spectacle-corsair-fall-back-native-regression": {
       "paths": [
