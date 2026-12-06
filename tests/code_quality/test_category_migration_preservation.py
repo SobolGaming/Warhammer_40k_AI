@@ -413,6 +413,7 @@ def edition_root(tmp_path: Path) -> Path:
 def test_edition_maintenance_preserves_all_original_assertions(edition_root: Path) -> None:
     original = migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
     assert hashlib.sha256(original).hexdigest() == migration.EDITION_BEFORE_SHA256
+    _assert_court_comparison_provenance_preserves_active_identity_and_hash_checks()
 
 
 @pytest.mark.parametrize("member", ["live", "archive"])
@@ -638,7 +639,7 @@ def test_registered_provenance_inputs_rechecked_after_success(
         migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
 
 
-def test_court_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
+def _assert_court_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
     from tools import performance_tool_inputs as inputs
     from tools.source_scope_provenance import registered_provenance_text
 
