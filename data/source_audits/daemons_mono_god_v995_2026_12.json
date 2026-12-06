@@ -124,6 +124,86 @@
       "detection_bonus_inches": 9,
       "visibility": "enemy_visible_to_a_friendly_legiones_daemonica_tzeentch_unit",
       "duration": "until_bearer_unit_has_shot"
+    },
+    "scintillating-legion/flickering-reality": {
+      "official_page": 126,
+      "official_page_text_sha256": "cef2fe53ffa144cd7e6e30f9447dc9c9cdf8d544365c5ce09ee6ec16d28bebcc",
+      "retained_bridge_phase": "charge",
+      "official_phase": "fight",
+      "trigger": "enemy_unit_selects_attack_targets",
+      "effect_roll_sides": 6,
+      "optional_effect_reroll_flux_cost": 1,
+      "matching_attack_face": "final_unmodified_hit_roll",
+      "suppresses_critical_hit_effects": true
+    },
+    "scintillating-legion/neverblade": {
+      "official_page": 125,
+      "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
+      "bearer_required_keywords": [
+        "TZEENTCH",
+        "MONSTER"
+      ],
+      "strength_delta": 2,
+      "attack_count_delta": 1,
+      "armor_penetration_delta": -1,
+      "hit_roll_delta": 1,
+      "weapon_scope": "bearer_melee"
+    }
+  },
+  "reviewed_native_roster_upper_bound": {
+    "method": "Use the highest October cost per allowed unit occurrence and sum all four enhancement prices as a permissive upper bound, before checking actual bearer restrictions.",
+    "legion-of-excess": {
+      "units": {"shalaxi-helbane": 315, "seekers": 465},
+      "enhancements": 85,
+      "total_points": 865
+    },
+    "plague-legion": {
+      "units": {"rotigus": 280, "plaguebearers": 690, "nurglings": 540, "feculent-gnarlmaw": 300},
+      "enhancements": 85,
+      "total_points": 1895
+    },
+    "scintillating-legion": {
+      "units": {"kairos-fateweaver": 305, "lord-of-change": 980, "flamers": 390},
+      "enhancements": 90,
+      "total_points": 1765
+    }
+  },
+  "reduced_catalog_admission_candidates": {
+    "verification": "October points and occurrence caps; native roster admission pending",
+    "legion-of-excess": {
+      "unit_model_counts": {
+        "shalaxi-helbane": [1],
+        "seekers": [5, 10, 10],
+        "keeper-of-secrets": [1, 1, 1],
+        "hellflayers": [2, 2, 2]
+      },
+      "total_points": 2000,
+      "missing_reviewed_native_datasheets": ["keeper-of-secrets", "hellflayers"]
+    },
+    "plague-legion": {
+      "unit_model_counts": {
+        "rotigus": [1],
+        "plaguebearers": [10, 10, 10, 10],
+        "nurglings": [3, 3, 6, 6, 6, 6],
+        "great-unclean-one": [1, 1, 1]
+      },
+      "total_points": 2000,
+      "missing_reviewed_native_datasheets": ["great-unclean-one"]
+    },
+    "scintillating-legion": {
+      "unit_model_counts": {
+        "kairos-fateweaver": [1],
+        "lord-of-change": [1, 1, 1],
+        "flamers": [6, 6, 6],
+        "pink-horrors": [10, 10]
+      },
+      "enhancement": {
+        "enhancement_id": "neverblade",
+        "bearer_unit_id": "lord-of-change",
+        "bearer_instance_number": 1
+      },
+      "total_points": 2000,
+      "missing_reviewed_native_datasheets": ["pink-horrors"]
     }
   },
   "roster_candidates": {
@@ -213,6 +293,12 @@
           "points": 10,
           "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:legion-of-excess:enhancement:soul-glutton"
         }
+      ],
+      "missing_reviewed_native_datasheets": [
+        "fiends",
+        "hellflayers",
+        "keeper-of-secrets",
+        "the-masque-of-slaanesh"
       ]
     },
     "plague-legion": {
@@ -294,6 +380,11 @@
           "points": 15,
           "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:plague-legion:enhancement:cankerblight"
         }
+      ],
+      "missing_reviewed_native_datasheets": [
+        "great-unclean-one",
+        "horticulous-slimux",
+        "plague-drones"
       ]
     },
     "scintillating-legion": {
@@ -375,6 +466,10 @@
           "points": 20,
           "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:scintillating-legion:enhancement:infernal-puppeteer"
         }
+      ],
+      "missing_reviewed_native_datasheets": [
+        "pink-horrors",
+        "screamers"
       ]
     }
   }

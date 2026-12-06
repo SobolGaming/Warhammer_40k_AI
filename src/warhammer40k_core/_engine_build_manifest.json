@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e2d2c519fadc6a2a8d81b31284c504f89ffbdbde9ea410434252426eed26ce8a",
-  "fingerprint": "e2d2c519fadc6a2a8d81b31284c504f89ffbdbde9ea410434252426eed26ce8a",
-  "resource_count": 3366,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bd5380b78ef7a1e9fda766927738cabc9508d438d26c00a2f66b4cad4b6a4609",
+  "fingerprint": "bd5380b78ef7a1e9fda766927738cabc9508d438d26c00a2f66b4cad4b6a4609",
+  "resource_count": 3367,
   "resources": [
     {
       "byte_length": 113,
@@ -1230,9 +1230,9 @@
       "sha256": "f6bef97eb658ca613228c742dd3d425e08ca815f468f20f17b50095dd0cfe60d"
     },
     {
-      "byte_length": 70560,
+      "byte_length": 71250,
       "path": "warhammer40k_core/engine/attack_sequence_dice_rerolls.py",
-      "sha256": "e90c99f9779acebb75abad6e66bcf65ff4701a46d565abda67aff567d4ba718a"
+      "sha256": "f3ab86b042fde8d48a895a796a563d30763e35b59f480a8e892c3b1e663cbea1"
     },
     {
       "byte_length": 20889,
@@ -1260,9 +1260,9 @@
       "sha256": "ad5fe9f89b4a074a6fa54da7739738cb88e2a88ca564d0e5f20c288cf8ede5f9"
     },
     {
-      "byte_length": 37724,
+      "byte_length": 39494,
       "path": "warhammer40k_core/engine/attack_sequence_hit_wound.py",
-      "sha256": "d037557183fe4f085b934349e694adab02c0dcc6d430570fa28ef3afb3460adc"
+      "sha256": "616c10460c036ecc321b37abaccf3599d2c287c3ac0f087c0c1edd961849c5be"
     },
     {
       "byte_length": 17155,
@@ -1270,9 +1270,9 @@
       "sha256": "c8ef0b591db3606386901f9b22fa64e7b96ab7949f5d2cdc7f3c08eb74c3ac49"
     },
     {
-      "byte_length": 67707,
+      "byte_length": 68670,
       "path": "warhammer40k_core/engine/attack_sequence_model.py",
-      "sha256": "7b47ff8730c6b907a7564e65aab9472ae3e7476d170c13412dd2b405a07008cf"
+      "sha256": "40820e7b6e35fe8f778a8f9960ce012988a179d9a226c52eae7ae2020d72ece8"
     },
     {
       "byte_length": 3953,
@@ -4955,9 +4955,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 896,
+      "byte_length": 4206,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/enhancements.py",
-      "sha256": "cdfd54174186b7a5908b597bfbc580af7f15cb40ee321ad10f653e0763ce12df"
+      "sha256": "2f004b8dffc0a8edf435c0a4437ce09a829bbedcc1ae652a452ccd137b6ca257"
     },
     {
       "byte_length": 1020,
@@ -10750,9 +10750,9 @@
       "sha256": "c283456cdaee769a0478d4765caae1f15fd9a2903bcf41ab6c61409674f76240"
     },
     {
-      "byte_length": 6166,
+      "byte_length": 6293,
       "path": "warhammer40k_core/engine/gathered_attack_dice.py",
-      "sha256": "ee3fcb019fb5a23d344061ca4cd87585b92040a0ae34fd3ad8f62229aa0c8511"
+      "sha256": "b2d61669b96a31c56376af54b02dfefc0371e4fa1dc602a1e62833226cab3c79"
     },
     {
       "byte_length": 6570,
@@ -10995,9 +10995,14 @@
       "sha256": "eaf765156c1fc8a92d32b9575f8003567104e76390a2a90b6c8327c94c977029"
     },
     {
-      "byte_length": 6387,
+      "byte_length": 1512,
+      "path": "warhammer40k_core/engine/hit_failure_faces.py",
+      "sha256": "f714e2d3db8524d34b96671d872090b92df7e37a76ab97ff1181454c649b76f1"
+    },
+    {
+      "byte_length": 7137,
       "path": "warhammer40k_core/engine/hit_thresholds.py",
-      "sha256": "607c564042957532c566b7020a7311549f61aa7495b4b62ccc18c7e5b81f1cfc"
+      "sha256": "327b8af01765aa98184c72cc2817f44012e824bc9dd3daf97fb13817ab28d7c1"
     },
     {
       "byte_length": 5186,
@@ -14900,9 +14905,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 6123,
+      "byte_length": 7134,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "872b95484cd4891cba2fc8b381754fb47ca66522cabc5672a61b1f43f2cf963c"
+      "sha256": "c46826f02447fb2d1a56f2c3f70f180432d3f63dddee9548100a730519fd273f"
     },
     {
       "byte_length": 1951,

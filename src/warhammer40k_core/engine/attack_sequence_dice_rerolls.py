@@ -35,6 +35,7 @@ from warhammer40k_core.engine.dice_roll_history import (
 from warhammer40k_core.engine.attack_sequence_imports import *
 from warhammer40k_core.engine.objective_geometry import measure_rules_unit_to_objective
 from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
+from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.lethal_hits import lethal_hit_wound_choice
 from warhammer40k_core.engine.dice_result_overrides import (
     request_dice_result_override_if_available,
@@ -107,7 +108,7 @@ def _roll_hit_step(
         str, tuple[RangedAttackPool, PsychicAttackModifierIgnoreSelection | None, tuple[str, ...]]
     ]
     | None = None,
-    rolled_hits: dict[str, HitRoll] | None = None,
+    rolled_hits: dict[str, tuple[HitRoll, tuple[ExactHitFailure, ...]]] | None = None,
 ) -> tuple[HitRoll | None, LifecycleStatus | None]:
     pool = attack_sequence.current_pool() if gathered_pool is None else gathered_pool
     attack_context_id = attack_sequence.attack_context_id()
@@ -180,9 +181,9 @@ def _roll_hit_step(
         is_psychic_attack = is_psychic_weapon_profile(pool.weapon_profile)
         if hit_stage == "prepare":
             return None, None
-        hit_roll = None if rolled_hits is None else rolled_hits.get(attack_context_id)
-        if hit_roll is None:
-            hit_roll = _roll_hit(
+        evaluated_hit = None if rolled_hits is None else rolled_hits.get(attack_context_id)
+        if evaluated_hit is None:
+            evaluated_hit = _roll_hit(
                 state=state,
                 manager=manager,
                 pool=pool,
@@ -195,7 +196,8 @@ def _roll_hit_step(
                 allocated_model_ids=allocated_model_ids,
             )
             if rolled_hits is not None:
-                rolled_hits[attack_context_id] = hit_roll
+                rolled_hits[attack_context_id] = evaluated_hit
+        hit_roll, failure_faces = evaluated_hit
         if hit_stage == "roll":
             return hit_roll, None
         status = _request_source_backed_hit_reroll_if_available(
@@ -265,6 +267,20 @@ def _roll_hit_step(
                         "roll_id": hit_roll.roll_state.original_result.roll_id,
                     },
                 ),
+            )
+        if failure_faces:
+            from warhammer40k_core.engine.attack_sequence_hit_wound import (
+                finalize_exact_hit_failure,
+            )
+
+            hit_roll = finalize_exact_hit_failure(
+                hit=hit_roll,
+                failure_faces=failure_faces,
+                state=state,
+                manager=manager,
+                pool=pool,
+                attacker_player_id=attack_sequence.attacker_player_id,
+                attack_context_id=attack_context_id,
             )
         _emit_event(
             decisions=decisions,

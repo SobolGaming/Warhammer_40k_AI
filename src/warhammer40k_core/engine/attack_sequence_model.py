@@ -9,6 +9,11 @@ from warhammer40k_core.engine.psychic_modifier_selection import PsychicAttackMod
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.attack_sequence_imports import *
+from warhammer40k_core.engine.hit_failure_faces import (
+    ExactHitFailure,
+    ExactHitFailurePayload,
+    validate_exact_hit_failures,
+)
 from warhammer40k_core.engine.deferred_mortal_wounds import (
     DeferredMortalWounds,
     DeferredMortalWoundsPayload,
@@ -236,6 +241,7 @@ class AttackSequenceEventPayload(TypedDict):
 
 
 class HitRollPayload(TypedDict):
+    failure_faces: NotRequired[list[ExactHitFailurePayload]]
     target_number: int | None
     roll_state: DiceRollStatePayload | None
     unmodified_roll: int | None
@@ -471,6 +477,7 @@ class HitRoll:
     unmodified_success_threshold_active: bool = False
     skipped: bool = False
     generated_hits: int = 1
+    failure_faces: tuple[ExactHitFailure, ...] = ()
 
     def __post_init__(self) -> None:
         if self.target_number is not None:
@@ -487,6 +494,7 @@ class HitRoll:
         )
         _validate_d6_minimum_success("HitRoll critical_threshold", self.critical_threshold)
         _validate_identifier_tuple("HitRoll threshold_source_ids", self.threshold_source_ids)
+        validate_exact_hit_failures(self.failure_faces)
         if self.critical_threshold < self.minimum_unmodified_success:
             raise GameLifecycleError("HitRoll critical threshold is below its failure floor.")
         if type(self.modifier) is not int:
@@ -508,6 +516,8 @@ class HitRoll:
             _validate_positive_int("HitRoll generated_hits", self.generated_hits),
         )
         if self.skipped:
+            if self.failure_faces:
+                raise GameLifecycleError("Skipped HitRoll cannot carry exact-face failure rules.")
             if self.roll_state is not None or self.unmodified_roll is not None:
                 raise GameLifecycleError("Skipped HitRoll must not include a roll.")
             if self.final_roll is not None:
@@ -548,9 +558,12 @@ class HitRoll:
                 self.threshold_source_ids,
                 self.critical_is_threshold,
                 self.success_requires_exact,
+                self.failure_faces,
             ),
             unmodified_success_threshold_active=threshold_flag,
         )
+        if self.failure_faces and not expected_success and self.generated_hits != 1:
+            raise GameLifecycleError("A failed Hit roll cannot generate additional hits.")
         if self.successful != expected_success:
             raise GameLifecycleError("HitRoll success flag does not match roll semantics.")
         if self.critical != expected_critical:
@@ -574,7 +587,7 @@ class HitRoll:
         )
 
     def to_payload(self) -> HitRollPayload:
-        return {
+        payload: HitRollPayload = {
             "target_number": self.target_number,
             "roll_state": None if self.roll_state is None else self.roll_state.to_payload(),
             "unmodified_roll": self.unmodified_roll,
@@ -592,6 +605,9 @@ class HitRoll:
             "skipped": self.skipped,
             "generated_hits": self.generated_hits,
         }
+        if self.failure_faces:
+            payload["failure_faces"] = [rule.to_payload() for rule in self.failure_faces]
+        return payload
 
     @classmethod
     def from_payload(cls, payload: HitRollPayload) -> Self:
@@ -614,6 +630,9 @@ class HitRoll:
             unmodified_success_threshold_active=payload["unmodified_success_threshold_active"],
             skipped=payload["skipped"],
             generated_hits=payload["generated_hits"],
+            failure_faces=tuple(
+                ExactHitFailure.from_payload(rule) for rule in payload.get("failure_faces", ())
+            ),
         )
 
 

@@ -13,6 +13,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleEffectKind,
     RuleEffectSpec,
     RuleIR,
+    RuleIRError,
     RuleParameter,
     RuleParameterValue,
     RuleTargetKind,
@@ -38,6 +39,8 @@ LEGIONES_DAEMONICA: Final = "LEGIONES DAEMONICA"
 BEGUILING_AURA_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:beguiling-aura"
 CANKERBLIGHT_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p127:cankerblight"
 FATES_IN_FLUX_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p125:fates-in-flux"
+NEVERBLADE_ENHANCEMENT_ID: Final = "000009810004"
+NEVERBLADE_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p125:neverblade"
 RETIRED_THIEVES_OF_PAIN_ID: Final = "000009807002"
 RAPTUROUS_AGONY_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p130:rapturous-agony"
 
@@ -157,3 +160,25 @@ SEEPING_VIRULENCE = TimedStratagemRule(
         ("critical_threshold", 5),
     ),
 )
+
+
+def flickering_reality_hit_failure(face: int) -> TimedStratagemRule:
+    """Bind the chosen physical die face to the verified page 126 effect."""
+    if type(face) is not int or not 1 <= face <= 6:
+        raise RuleIRError("Flickering Reality requires the result of one d6.")
+    return TimedStratagemRule(
+        detachment_id=SCINTILLATING_LEGION,
+        stratagem_id="000009811004",
+        retained_name="FLICKERING REALITY",
+        source_page=126,
+        legion_keyword="TZEENTCH",
+        effect_summary="The chosen final unmodified Hit face causes attacks to fail",
+        effect_kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
+        effect_parameters=(
+            ("status", "exact_hit_failure"),
+            ("attack_role", "target"),
+            ("roll_type", "hit"),
+            ("source_phase", "fight"),
+            ("face", face),
+        ),
+    )
