@@ -478,11 +478,12 @@ def scripted_wrack_rolls(
     result_ids: tuple[str, ...],
     target_id: str,
     *,
+    profile_id: str = "000004085:agonising-energies:witchfire",
     hit_face: int = 5,
     expect_hit: bool = True,
     out_of_phase: bool = False,
 ) -> Generator[None]:
-    """Prescribe individual Witchfire rolls at the native Shooting executor boundary."""
+    """Prescribe individual native weapon rolls at the native Shooting executor boundary."""
     from typing import Any
     from unittest.mock import patch
 
@@ -499,7 +500,6 @@ def scripted_wrack_rolls(
     )
     from warhammer40k_core.engine.weapon_abilities import SNAP_SHOOTING_RULE_ID
 
-    profile = "000004085:agonising-energies:witchfire"
     sequence_kind = "out-of-phase-attack-sequence" if out_of_phase else "attack-sequence"
     sequence_ids = {f"{sequence_kind}:{result_id}" for result_id in result_ids}
     resolver = shooting_handler.resolve_attack_sequence_until_blocked
@@ -513,27 +513,27 @@ def scripted_wrack_rolls(
         assert kwargs.get("dice_manager") is None
         assert sequence.source_phase is BattlePhase.SHOOTING
         (pool,) = sequence.attack_pools
-        assert pool.weapon_profile_id == profile
+        assert pool.weapon_profile_id == profile_id
         assert pool.target_unit_instance_id == target_id
         if key not in plans:
-            forbidden: tuple[str, ...]
+            forbidden: tuple[str, ...] = ()
             if out_of_phase:
                 # Retained attacks have already gathered their random attack count
                 # during declaration. Preserve that native count.
                 assert pool.pending_attack_count_bonus is None
+                forbidden = (SNAP_SHOOTING_RULE_ID,)
+            if pool.pending_attack_count_bonus is None:
                 assert pool.attacks > 0
                 attack_count = pool.attacks
                 entries = []
-                forbidden = (SNAP_SHOOTING_RULE_ID,)
             else:
                 _, count = _count_roll_spec(key, sequence.attacker_player_id, 0, pool)
                 attack_count = 1
                 entries = [(count, 1)]
-                forbidden = ()
             context_id = f"{key}:pool-001:attack-001"
             for index in range(1, attack_count + 1):
                 hit = attack_sequence_hit_roll_spec(
-                    weapon_profile_id=profile,
+                    weapon_profile_id=profile_id,
                     attack_context_id=f"{key}:pool-001:attack-{index:03d}",
                     attacker_player_id=sequence.attacker_player_id,
                     reroll_forbidden_rule_ids=forbidden,
@@ -541,7 +541,7 @@ def scripted_wrack_rolls(
                 entries.append((hit, hit_face if index == 1 else 1))
             if expect_hit:
                 wound = attack_sequence_wound_roll_spec(
-                    weapon_profile_id=profile,
+                    weapon_profile_id=profile_id,
                     attack_context_id=context_id,
                     attacker_player_id=sequence.attacker_player_id,
                 )

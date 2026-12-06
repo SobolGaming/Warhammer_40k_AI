@@ -1529,6 +1529,7 @@ def test_sorcerer_native_bolt_pistol_hits_do_not_offer_wracking(
         native_choice,
         native_declaration,
         native_fire,
+        scripted_wrack_rolls,
         translate_native,
     )
 
@@ -1545,9 +1546,12 @@ def test_sorcerer_native_bolt_pistol_hits_do_not_offer_wracking(
         raise AssertionError("Native second owner turn not reached")
     native_declaration(session, "attached-unit:owner:bodyguard")
     before = len(events(session, "attack_sequence_step"))
-    seen = native_fire(
-        session, profile_id="000004085:bolt-pistol:standard", result_id="native:pistol-private-2"
-    )
+    profile_id = "000004085:bolt-pistol:standard"
+    result_id = "native:pistol-private-2"
+    with scripted_wrack_rolls(
+        (result_id,), "attached-unit:opponent:bodyguard", profile_id=profile_id
+    ):
+        seen = native_fire(session, profile_id=profile_id, result_id=result_id)
     assert "select_catalog_post_shoot_hit_target_effect" not in seen
     attacks = events(session, "attack_sequence_step")[before:]
     assert any(
