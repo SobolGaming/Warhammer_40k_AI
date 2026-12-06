@@ -207,7 +207,7 @@ def fight_start_selected_target_selection_is_supported(clause: RuleClause) -> bo
         and _fight_start_selection_target_is_supported(clause.target)
         and all(
             (
-                fight_start_target_once_per_phase(clause)
+                fight_start_phase_limited_engagement_parameters(clause) is not None
                 if condition.kind is RuleConditionKind.FREQUENCY_LIMIT
                 else condition.kind is not RuleConditionKind.KEYWORD_GATE
                 and selected_target_selection_condition_is_supported(condition)
@@ -230,6 +230,25 @@ def fight_start_target_once_per_phase(clause: RuleClause) -> bool:
     )
 
 
+def fight_start_phase_limited_engagement_parameters(
+    clause: RuleClause,
+) -> dict[str, RuleParameterValue] | None:
+    """Limit phase-frequency support to the range test replay can reconstruct."""
+    if len(clause.conditions) != 2 or not fight_start_target_once_per_phase(clause):
+        return None
+    for condition in clause.conditions:
+        if condition.kind is not RuleConditionKind.DISTANCE_PREDICATE:
+            continue
+        parameters = parameter_payload(condition.parameters)
+        if (
+            parameters.get("range_kind") == "engagement_range"
+            and parameters.get("object_kind") == "unit"
+            and _selection_distance_condition_is_supported(parameters)
+        ):
+            return parameters
+    return None
+
+
 def selected_target_selection_condition_is_supported(condition: RuleCondition) -> bool:
     if type(condition) is not RuleCondition:
         raise GameLifecycleError(
@@ -245,9 +264,9 @@ def selected_target_selection_condition_is_supported(condition: RuleCondition) -
     if condition.kind is RuleConditionKind.VISIBILITY_PREDICATE:
         return _selection_visibility_condition_is_supported(parameters)
     if condition.kind is RuleConditionKind.FREQUENCY_LIMIT:
-        return parameters.get("scope") in {"phase", "turn"} and parameters == {
+        return parameters == {
             "maximum_uses": 1,
-            "scope": parameters["scope"],
+            "scope": "turn",
             "subject": "selected_target_unit",
         }
     return False

@@ -579,6 +579,9 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
             member = members[f"runtime-content:{record.execution_id}"]
             assert member["execution_status"] == SemanticExecutionStatus.ENGINE_CONSUMED.value
             assert member["runtime_consumer_ids"] == list(record.runtime_consumer_ids)
+            if detachment_id in pair.STRATAGEMS_BY_DETACHMENT:
+                assert member["equivalence_basis"] == "source_text_unavailable"
+                assert member["normalized_text_hash"] is None
         costs = {
             record.definition.stratagem_id: record.definition.command_point_cost
             for record in contribution.stratagem_records
@@ -591,6 +594,11 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
                 record
             )
             assert context["command_point_cost"] == costs[record.rule_id]
+            if record.rule_id == pair.TRAIL_OF_DESTRUCTION.stratagem_id:
+                assert (
+                    context["timing"]
+                    == "just_after_friendly_unit_selected_to_move:movement:own-turn"
+                )
         assert {
             record.rule_id: record.runtime_consumer_ids
             for record in owned

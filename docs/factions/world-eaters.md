@@ -140,7 +140,7 @@ The focused World Eaters cases cover Relentless Rage, Adamantine Avalanche, and 
 | Detachment | Rule status | Runtime evidence | Focused tests | What remains / notes |
 | --- | --- | --- | --- | --- |
 | Berzerker Warband | **Supported** | +1 Attack on eligible World Eaters melee profiles, including without a charge. | Native Invocatus Fight on either turn, with opponent-only Warband, pistol, and Strength controls. | Evidence covers the v995 development catalog. |
-| Brazen Engines | **Supported** | Daemon Vehicles force Battle-shock at -1 against an engaged enemy at Fight start. | Two eligible Daemon Vehicles, optional use, one test per target, and replay. | Evidence covers the v995 development catalog. |
+| Brazen Engines | **Supported** | Daemon Vehicles force Battle-shock at -1 against an engaged enemy at Fight start. | Two eligible Daemon Vehicles, optional use, one test per target, and replay. | The September pack tags Brazen Engines ONSLAUGHT. The retained October capture does not establish a second World Eaters ONSLAUGHT tag. |
 | Butchers of Khorne | **Supported** | A separate Fight-start Blessings pool grants one Blessing to friendly Terminator Squads through that phase. | Stock Warband and Butchers gameplay with round-start and Skulls coexistence, engagement control, scoped expiry, and replay. | Evidence covers the default Terminator kit in the v995 development catalog. |
 | Cult of Blood | **Missing** | None recorded. | Source review only. | Verify the keyword grants and Idol effects. |
 | Goretrack Onslaught | **Missing** | None recorded. | Source review only. | Verify the transport-dependent rule through native movement and combat. |

@@ -216,7 +216,7 @@ def _promote_brazen_butchers_rows(
             "battle_tactic",
         ),
         pair.TRAIL_OF_DESTRUCTION.stratagem_id: (
-            "just_after_friendly_unit_selected_to_move:movement",
+            "just_after_friendly_unit_selected_to_move:movement:own-turn",
             "strategic_ploy",
         ),
         source.GOADED_TO_FURY_STRATAGEM_ID: (

@@ -311,6 +311,7 @@
       "mandatory": true,
       "owners": [
         "@module",
+        "_runtime_selection_conditions_are_supported",
         "fight_start_detachment_source_applies",
         "fight_start_unit_records",
         "has_fight_start_selected_target_runtime_records"
@@ -328,6 +329,7 @@
       "mandatory": true,
       "owners": [
         "@module",
+        "_historical_fight_start_engaged_targets",
         "_phase_start_contract",
         "_validate_phase_start_request",
         "validate_catalog_selected_target_loaded_source_authority"
@@ -337,12 +339,27 @@
       ],
       "sensitive": true
     },
+    "fight-start-selected-target-modifier-authority": {
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "_validate_loaded_modifier_applications"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_event_authority.py"
+      ],
+      "sensitive": true
+    },
     "fight-start-selected-target-frequency": {
       "families": [
         "fight"
       ],
       "mandatory": true,
       "owners": [
+        "fight_start_phase_limited_engagement_parameters",
         "fight_start_selected_target_selection_is_supported",
         "fight_start_target_once_per_phase",
         "selected_target_selection_condition_is_supported"
@@ -395,6 +412,7 @@
         "@module",
         "_assert_clarity",
         "_assert_fight_effect",
+        "_forged_engagement_request",
         "_resolve_card",
         "_submit",
         "muster_request",
@@ -402,11 +420,13 @@
         "pair_config",
         "pair_session",
         "roster_and_catalog",
-        "test_brazen_engines_cannot_pair_with_goretrack_onslaught",
         "test_daemon_engine_terminator_strike_force_plays_two_rounds",
+        "test_development_catalog_rejects_unreviewed_selected_detachment",
         "test_fight_card_accept_decline_wrong_target_and_replay",
         "test_movement_and_shooting_cards",
         "test_october_points_and_catalog_inventory",
+        "test_post_shoot_selected_target_frequency_is_scoped_to_supported_timing",
+        "test_rampaging_terrors_reconstructs_both_engaged_enemies_from_history",
         "test_rampaging_terrors_selects_an_enemy_only_once_per_phase",
         "test_upgrade_runtime_and_illegal_bearer"
       ],

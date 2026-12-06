@@ -216,10 +216,7 @@ def eligible_selection_target_unit_ids(
     selection_target = selection_clause.target
     if selection_target is None:
         raise GameLifecycleError("Catalog selected-target selection requires a target.")
-    if not all(
-        selected_target_selection_condition_is_supported(condition)
-        for condition in selection_clause.conditions
-    ):
+    if not _runtime_selection_conditions_are_supported(selection_clause):
         raise GameLifecycleError("Catalog selected-target selection condition is unsupported.")
     target_allegiance = parameter_payload(selection_target.parameters).get("allegiance")
     if target_allegiance not in {"enemy", "friendly"}:
@@ -270,10 +267,7 @@ def selection_target_conditions_apply(
     target_rules_unit: RulesUnitView,
     selection_clause: RuleClause,
 ) -> bool:
-    if not all(
-        selected_target_selection_condition_is_supported(condition)
-        for condition in selection_clause.conditions
-    ):
+    if not _runtime_selection_conditions_are_supported(selection_clause):
         raise GameLifecycleError("Catalog selected-target selection condition is unsupported.")
     if not selection_distance_conditions_apply(
         state=state,
@@ -294,6 +288,13 @@ def selection_target_conditions_apply(
         target_rules_unit=target_rules_unit,
         selection_clause=selection_clause,
     )
+
+
+def _runtime_selection_conditions_are_supported(clause: RuleClause) -> bool:
+    return all(
+        selected_target_selection_condition_is_supported(condition)
+        for condition in clause.conditions
+    ) or clause_is_fight_start_selection(clause)
 
 
 def selection_distance_conditions_apply(

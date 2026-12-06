@@ -1,10 +1,12 @@
 """Native source, scope and persistence checks for the two World Eaters detachments."""
 
+import json
 from dataclasses import replace
+from typing import cast
 
 import pytest
 from tests.factions.world_eaters.berzerkers_v995_fixtures import staged_mirror_fight
-from tests.factions.world_eaters.brazen_butchers_v995 import pair_session
+from tests.factions.world_eaters.brazen_butchers_v995 import pair_session, roster_and_catalog
 from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
 from tests.support.section04_fixtures import (
     choose,
@@ -12,22 +14,37 @@ from tests.support.section04_fixtures import (
     finish_attacks,
     weapon_rows,
 )
+from tools.generate_berzerkers_development_catalog import (
+    build_catalog_package,
+    retained_source_rows,
+)
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import CharacteristicValue
 from warhammer40k_core.core.detachment import StratagemDefinition
 from warhammer40k_core.core.weapon_profiles import AbilityKind, RangeProfileKind
 from warhammer40k_core.engine.army_mustering import validate_roster_legality
+from warhammer40k_core.engine.battle_shock import (
+    BattleShockTestRequest,
+    BattleShockTestRequestPayload,
+)
 from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
     modifier_ignore_permissions_for_subject,
 )
+from warhammer40k_core.engine.catalog_rule_selected_target_classification import (
+    rule_has_post_shoot_hit_target_effect,
+)
+from warhammer40k_core.engine.catalog_selected_target_history_authority import (
+    validate_catalog_selected_target_loaded_source_authority,
+)
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.modifier_permission_context import ModifierPermissionAttackContext
 from warhammer40k_core.engine.movement_keyword_effects import movement_keywords_granted_by_effects
 from warhammer40k_core.engine.objective_control import model_objective_control_characteristic
-from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatusKind
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayArtifact, ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import (
     WeaponProfileModifierContext,
@@ -35,6 +52,13 @@ from warhammer40k_core.engine.runtime_modifiers import (
 )
 from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
 from warhammer40k_core.engine.weapon_abilities import weapon_ability_int_value
+from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
+from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
+from warhammer40k_core.rules.rule_ir import RuleCondition, RuleConditionKind, parameters_from_pairs
+from warhammer40k_core.rules.source_data import RuleSourceText
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    datasheet_keyword_lexicon_2026_06_14 as datasheet_keyword_lexicon,
+)
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_brazen_butchers_v995 as source,
 )
@@ -125,28 +149,17 @@ def test_october_points_and_catalog_inventory(
         )
 
 
-def test_brazen_engines_cannot_pair_with_goretrack_onslaught(opening: LocalGameSession) -> None:
-    config = opening.lifecycle.config
-    request = config.army_muster_requests[0]
-    illegality = validate_roster_legality(
-        catalog=config.army_catalog,
-        model_geometries=config.model_geometries,
-        request=replace(
-            request,
-            force_disposition_id="disruption",
-            detachment_selection=replace(
-                request.detachment_selection,
-                detachment_ids=(pack.BRAZEN_ENGINES_ID, "goretrack-onslaught"),
-                enhancement_ids=(),
-            ),
-            enhancement_assignments=(),
-            enhancement_point_values=(),
-        ),
+@pytest.mark.parametrize("unreviewed", ["goretrack-onslaught", "cult-of-blood"])
+def test_development_catalog_rejects_unreviewed_selected_detachment(unreviewed: str) -> None:
+    roster, _ = roster_and_catalog()
+    selection = replace(
+        roster.detachment_selection,
+        detachment_ids=(pack.BRAZEN_ENGINES_ID, unreviewed),
+        enhancement_ids=(),
     )
-    assert not illegality.is_legal
-    assert any(
-        row.source_id == source.RAMPAGING_TERRORS_SOURCE_ID for row in illegality.violations
-    ), illegality
+    unsupported = replace(roster, detachment_selection=selection, enhancement_assignments=())
+    with pytest.raises(KeyError, match=unreviewed):
+        build_catalog_package(unsupported, retained_source_rows(unsupported))
 
 
 @pytest.mark.parametrize(("upgrade_id", "unit_id", "invalid_unit_id"), UPGRADES)
@@ -237,6 +250,52 @@ def test_upgrade_runtime_and_illegal_bearer(
             assert profile.skill.final == underlying.skill.final - 1
 
 
+@pytest.mark.parametrize(("scope", "admitted"), [("turn", True), ("phase", False)])
+def test_post_shoot_selected_target_frequency_is_scoped_to_supported_timing(
+    scope: str, admitted: bool
+) -> None:
+    rule = compile_rule_source_text(
+        RuleSourceText.from_raw(
+            objective_scope=ObjectiveRuleScope.CORE_RULES,
+            source_id="test:post-shoot:selected-target",
+            raw_text=(
+                "In your Shooting phase, after this model has shot, select one enemy unit that "
+                "was hit by one or more of those attacks. That unit must take a Battle-shock test."
+            ),
+        ),
+        source_keyword_sequence_parts=(
+            datasheet_keyword_lexicon.canonical_datasheet_keyword_sequence_parts()
+        ),
+    ).rule_ir
+    assert rule_has_post_shoot_hit_target_effect(rule)
+    (selection,) = (
+        clause
+        for clause in rule.clauses
+        if clause.template_id == "phase17c:selected-target-constraint"
+    )
+    frequency = RuleCondition(
+        kind=RuleConditionKind.FREQUENCY_LIMIT,
+        parameters=parameters_from_pairs(
+            (
+                ("maximum_uses", 1),
+                ("scope", scope),
+                ("subject", "selected_target_unit"),
+            )
+        ),
+        source_span=selection.source_span,
+    )
+    scoped_rule = replace(
+        rule,
+        clauses=tuple(
+            replace(clause, conditions=(*clause.conditions, frequency))
+            if clause is selection
+            else clause
+            for clause in rule.clauses
+        ),
+    )
+    assert rule_has_post_shoot_hit_target_effect(scoped_rule) is admitted
+
+
 @pytest.mark.parametrize("accept", [True, False], ids=("accept", "decline"))
 def test_rampaging_terrors_selects_an_enemy_only_once_per_phase(
     opening: LocalGameSession, accept: bool
@@ -320,6 +379,143 @@ def test_rampaging_terrors_selects_an_enemy_only_once_per_phase(
         final_lifecycle=session.lifecycle,
     )
     assert ReplayRunner(artifact).run().reproduced_exactly
+
+
+def _forged_engagement_request(
+    request: DecisionRequest, *, unused_target: str, distant_target: str | None
+) -> DecisionRequest:
+    payload = cast(dict[str, JsonValue], request.payload)
+    entries = cast(list[dict[str, str]], payload["available_catalog_selected_target_options"])
+    (unused_entry,) = (row for row in entries if row["target_unit_instance_id"] == unused_target)
+    (unused_option,) = (
+        row for row in request.options if row.option_id == unused_entry["option_id"]
+    )
+    options = tuple(option for option in request.options if option != unused_option)
+    rewritten_entries = [row for row in entries if row != unused_entry]
+    if distant_target is not None:
+        forged_option = replace(
+            unused_option,
+            option_id=unused_option.option_id.replace(unused_target, distant_target),
+            label=f"Select {distant_target}",
+            payload=validate_json_value(
+                json.loads(json.dumps(unused_option.payload).replace(unused_target, distant_target))
+            ),
+        )
+        options = (*request.options, forged_option)
+        rewritten_entries = [
+            *entries,
+            {"option_id": forged_option.option_id, "target_unit_instance_id": distant_target},
+        ]
+    rewritten_entries.sort(key=lambda row: row["option_id"])
+    return replace(
+        request,
+        options=tuple(sorted(options, key=lambda option: option.option_id)),
+        payload=validate_json_value(
+            {
+                **payload,
+                "available_target_unit_instance_ids": [
+                    row["target_unit_instance_id"] for row in rewritten_entries
+                ],
+                "available_catalog_selected_target_options": rewritten_entries,
+            }
+        ),
+    )
+
+
+def test_rampaging_terrors_reconstructs_both_engaged_enemies_from_history(
+    opening: LocalGameSession,
+) -> None:
+    second_enemy = "army-b:chaos-terminators-2"
+    session = staged_mirror_fight(
+        opening,
+        fixture_id="rampaging-terrors-history",
+        positions={
+            CLARITY_FIGHTER: DOUBLE_TERROR[CLARITY_FIGHTER],
+            TERROR_TARGET: DOUBLE_TERROR[TERROR_TARGET],
+            second_enemy: ((47.5, 27.9), (47.5, 26.2), (45.8, 26.2), (49.2, 26.2), (47.5, 24.5)),
+        },
+        command_points={},
+    )
+    initial = session.lifecycle.to_payload()
+    for _ in range(24):
+        offer = pending_request(session)
+        if (
+            offer.actor_id == PLAYER
+            and isinstance(offer.payload, dict)
+            and offer.payload.get("source_rule_id") == source.RAMPAGING_TERRORS_SOURCE_ID
+        ):
+            break
+        submit_fixture_request(session, offer)
+    else:
+        pytest.fail("Fight start did not offer Rampaging Terrors.")
+    assert isinstance(offer.payload, dict)
+    assert set(cast(list[str], offer.payload["available_target_unit_instance_ids"])) == {
+        TERROR_TARGET,
+        second_enemy,
+    }
+    (accepted,) = (option for option in offer.options if option.label == f"Select {TERROR_TARGET}")
+    status = session.submit_option(
+        request_id=offer.request_id,
+        result_id=f"{offer.request_id}:history",
+        option_id=accepted.option_id,
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
+    session = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+    artifact = ReplayArtifact.capture(
+        artifact_id="rampaging-terrors-history",
+        initial_lifecycle_payload=initial,
+        final_lifecycle=session.lifecycle,
+    )
+    assert ReplayRunner(artifact).run().reproduced_exactly
+
+    state = session.lifecycle.state
+    assert state is not None
+    controller = session.lifecycle.decision_controller
+    events = controller.event_log.records
+    decisions = controller.records
+    (source_decision,) = (row for row in decisions if row.request.request_id == offer.request_id)
+    (request_index,) = (
+        index
+        for index, event in enumerate(events)
+        if event.event_type == "battle_shock_test_requested"
+        and isinstance(event.payload, dict)
+        and event.payload.get("source_rule_id") == source.RAMPAGING_TERRORS_SOURCE_ID
+    )
+    request_base = cast(dict[str, JsonValue], events[request_index].payload).copy()
+    shock = BattleShockTestRequest.from_payload(
+        cast(BattleShockTestRequestPayload, request_base.pop("battle_shock_test_request"))
+    )
+    bundle = build_runtime_content_bundle_for_armies(
+        config=session.lifecycle.config, armies=tuple(state.army_definitions)
+    )
+    for distant_target in (None, SHOOTER):
+        forged_request = _forged_engagement_request(
+            offer, unused_target=second_enemy, distant_target=distant_target
+        )
+        forged_record = replace(source_decision, request=forged_request)
+        # Keep the request and decision ledger mutually consistent.
+        forged_events = tuple(
+            replace(event, payload=cast(JsonValue, forged_request.to_payload()))
+            if event.event_type == "decision_requested" and event.payload == offer.to_payload()
+            else replace(event, payload=cast(JsonValue, forged_record.to_payload()))
+            if event.event_type == "decision_recorded"
+            and event.payload == source_decision.to_payload()
+            else event
+            for event in events
+        )
+        with pytest.raises(GameLifecycleError, match="engagement inventory drifted"):
+            validate_catalog_selected_target_loaded_source_authority(
+                state=state,
+                event_records=forged_events,
+                decision_records=tuple(
+                    forged_record if row is source_decision else row for row in decisions
+                ),
+                request_event_index=request_index,
+                request=shock,
+                source_decision_record=forged_record,
+                request_base=request_base,
+                runtime_content_bundle=bundle,
+            )
 
 
 @pytest.mark.parametrize(

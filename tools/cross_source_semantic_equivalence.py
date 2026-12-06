@@ -129,27 +129,11 @@ _WORLD_EATERS_NATIVE_RULE_TEXT = {
     world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.scorn_the_witch_rule_ir,
     world_eaters_warband.BATTLE_LUST_SOURCE_ID: world_eaters_warband.battle_lust_rule_ir,
     vessels.ARCHSLAUGHTERER_SOURCE_ID: vessels.archslaughterer_rule_ir,
-    pair.RAMPAGING_TERRORS_SOURCE_ID: pair.rampaging_terrors_rule_ir,
-    pair.APOPLECTIC_CLARITY.source_id: pair.apoplectic_clarity_rule_ir,
-    pair.TRAIL_OF_DESTRUCTION.source_id: pair.trail_of_destruction_rule_ir,
-    world_eaters.GOADED_TO_FURY_SOURCE_ID: world_eaters.goaded_to_fury_rule_ir,
-    pair.FOCUSED_FEROCITY.source_id: pair.focused_ferocity_rule_ir,
-    pair.A_TROPHY_FOR_THE_THRONE.source_id: pair.a_trophy_for_the_throne_rule_ir,
-    pair.WRATH_BEYOND_REASON.source_id: pair.wrath_beyond_reason_rule_ir,
 }
 
 _WORLD_EATERS_COMPLETE_NATIVE_TEXT = {
     world_eaters.RELENTLESS_RAGE_SOURCE_ID: world_eaters.RELENTLESS_RAGE_TEXT,
     vessels.GATEWAYS_TO_GLORY_SOURCE_ID: vessels.GATEWAYS_TO_GLORY_TEXT,
-    world_eaters.ADAMANTINE_AVALANCHE_SOURCE_ID: (
-        "At Fight start, if a friendly Terminator Squad is engaged, roll Blessings of Khorne. "
-        "Activate one available Blessing for friendly Terminator Squads until the phase ends. "
-        "This is additional to any active Blessings."
-    ),
-    pair.MURDER_FORGED_ENTITY_SOURCE_ID: "A World Eaters Vehicle unit gains DAEMON.",
-    pair.TALONS_OF_BUTCHERY_SOURCE_ID: "The upgraded Maulerfiend's fists have Cleave 2.",
-    pair.GORE_STAINED_VETERANS_SOURCE_ID: "The Terminator Squad's melee attacks gain 1 WS.",
-    pair.SANCTIFIED_IN_SLAUGHTER_SOURCE_ID: "The upgraded Terminator Squad gains 1 OC.",
 }
 
 _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST = {
@@ -268,6 +252,14 @@ class _SourceInventory:
         record: Phase17FExecutionRecord,
     ) -> _SourceRuleText | None:
         if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+            if (
+                record.faction_id == world_eaters.WORLD_EATERS_FACTION_ID
+                and record.detachment_id in pair.STRATAGEMS_BY_DETACHMENT
+                and record.source_pdf_package_id == world_eaters.SOURCE_PACKAGE_ID
+            ):
+                # The runtime retains reviewed mechanics and a PDF locator for this pair.
+                # Earlier bridge text and runtime descriptions cannot attest the reprint.
+                return None
             source_id = record.source_ids[0]
             full_text = _WORLD_EATERS_COMPLETE_NATIVE_TEXT.get(source_id)
             if full_text is not None:

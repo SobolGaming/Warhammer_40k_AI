@@ -385,12 +385,6 @@ def build_catalog_package(
         if detachment_id in detachment_ids
         for card in cards
     )
-    catalog_detachment_ids = set(detachment_ids)
-    if pack.BRAZEN_ENGINES_ID in detachment_ids:
-        selector = pair.BRAZEN_ONSLAUGHT_CONSTRAINT.detachment_selector
-        if selector is None:
-            raise ValueError("Brazen Engines requires its source-backed Onslaught exclusion.")
-        catalog_detachment_ids.update(selector.detachment_ids)
     detachments = tuple(
         DetachmentDefinition(
             canonical_detachment_id=row.detachment_id,
@@ -399,9 +393,6 @@ def build_catalog_package(
             faction_id=roster.faction_id,
             detachment_point_cost=row.detachment_point_cost,
             unit_datasheet_ids=retained_source_rows.datasheet_ids,
-            construction_constraints=(pair.BRAZEN_ONSLAUGHT_CONSTRAINT,)
-            if row.detachment_id == pack.BRAZEN_ENGINES_ID
-            else (),
             force_disposition_ids=(row.force_disposition_id,),
             enhancement_ids=tuple(
                 enhancement.enhancement_id
@@ -416,7 +407,7 @@ def build_catalog_package(
                 if row.detachment_id == pack.BRAZEN_ENGINES_ID
                 else row.source_ids
             ),
-            stratagem_ids=adopted_stratagem_ids.get(row.detachment_id, ()),
+            stratagem_ids=adopted_stratagem_ids[row.detachment_id],
             source_ids=(
                 (*row.source_ids, pack.FRENZIED_RESILIENCE_V995_CARD_REFERENCE)
                 if row.detachment_id == pack.BERZERKER_WARBAND_ID
@@ -424,7 +415,7 @@ def build_catalog_package(
             ),
         )
         for row in faction_detachments_2026_27.detachment_rows()
-        if row.faction_id == roster.faction_id and row.detachment_id in catalog_detachment_ids
+        if row.faction_id == roster.faction_id and row.detachment_id in detachment_ids
     )
     catalog = catalog_with_mfm_points(
         catalog=replace(

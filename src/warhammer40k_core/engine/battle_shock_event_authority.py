@@ -547,6 +547,16 @@ def _validate_loaded_modifier_applications(
             for application in applications
             if application.hook_id != fight_start_consumer_id
         )
+    elif source_kind == "catalog_selected_target_effect":
+        from warhammer40k_core.engine.catalog_selected_target_battle_shock import (
+            SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID,
+        )
+
+        applications = tuple(
+            application
+            for application in applications
+            if application.hook_id != SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID
+        )
     if source_kind != "stratagem_battle_shock" and any(
         application.hook_id not in binding_hook_ids for application in applications
     ):

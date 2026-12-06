@@ -19,7 +19,7 @@ A registered static RuleIR is eligible for this audit when its normalized text e
 | `stratagem` | 1053 | 82 |
 | **Total** | **4099** | **828** |
 
-Equivalent groups: **321**; cross-faction groups: **158**; exact-text-only members: **3162**; source-text-unavailable members: **109**.
+Equivalent groups: **321**; cross-faction groups: **158**; exact-text-only members: **3150**; source-text-unavailable members: **121**.
 
 ## Equivalence Groups
 

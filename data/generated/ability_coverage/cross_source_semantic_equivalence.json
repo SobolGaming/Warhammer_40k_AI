@@ -7000,7 +7000,7 @@
     }
   ],
   "equivalent_group_count": 321,
-  "exact_text_only_member_count": 3162,
+  "exact_text_only_member_count": 3150,
   "generated_by": "uv run python tools/generate_ability_support_matrix.py",
   "member_count": 4099,
   "members": [
@@ -87854,15 +87854,15 @@
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "1dace237f266a4dabbcd3a3a409dc83b13d6b11017db7451585ac0c36c35017a",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:brazen-engines:murder-forged-entity",
-      "normalized_text_hash": "335db8bc54892c26a135d1832396bfe5c960c7de3999d2a5f57a43b1037f8c5d",
+      "normalized_text_hash": null,
       "owner_id": "brazen-engines",
       "owner_name": "Brazen Engines",
       "rule_id": "murder-forged-entity",
@@ -87876,23 +87876,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:murder-forged-entity"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:murder-forged-entity"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "06946b32d1b1d5def57791aa48d4d1b55cee81d85b7de868c34e399f72c72ea3",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:brazen-engines:talons-of-butchery",
-      "normalized_text_hash": "ab9ec5e31dcf414e5728b66efc61a06e401df526cc67519c1d84d041d0a1bc8f",
+      "normalized_text_hash": null,
       "owner_id": "brazen-engines",
       "owner_name": "Brazen Engines",
       "rule_id": "talons-of-butchery",
@@ -87906,23 +87904,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:talons-of-butchery"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:talons-of-butchery"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "734bc17fee8bfccfae8ef5eb6fa0f92c9799a930ad6df8ab564bd7c98b85b668",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:butchers-of-khorne:gore-stained-veterans",
-      "normalized_text_hash": "279c69a509f1730dffc08730327b7434a152689394d1bbaeb928c208ad3f216f",
+      "normalized_text_hash": null,
       "owner_id": "butchers-of-khorne",
       "owner_name": "Butchers of Khorne",
       "rule_id": "gore-stained-veterans",
@@ -87936,23 +87932,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:gore-stained-veterans"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:gore-stained-veterans"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "953c2c8cd7664baf013b2e78bf5a1e4338ce6d2b78481a4781960a9ba87dab53",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:butchers-of-khorne:sanctified-in-slaughter",
-      "normalized_text_hash": "ecfe4a7ce83b2b2bc5720b67ce8089816c69667442e40fcb43d79fe34f7aef51",
+      "normalized_text_hash": null,
       "owner_id": "butchers-of-khorne",
       "owner_name": "Butchers of Khorne",
       "rule_id": "sanctified-in-slaughter",
@@ -87966,9 +87960,7 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:sanctified-in-slaughter"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:sanctified-in-slaughter"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -120151,15 +120143,15 @@
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "4c116be2a42f0716a87e1df19c00888685b76bca3840d34fa061b968c15d9e4c",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:brazen-engines:apoplectic-clarity",
-      "normalized_text_hash": "07ef2f70fdd1e68221cee15aa347cea0d5f82b1a072a233d522629dbb7181745",
+      "normalized_text_hash": null,
       "owner_id": "brazen-engines",
       "owner_name": "Brazen Engines",
       "rule_id": "apoplectic-clarity",
@@ -120174,23 +120166,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:apoplectic-clarity"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:apoplectic-clarity"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "33974e04444c4dbc9bdb3efdab4eb95b5ecd48ccacdbdea306d41ae09fb94c02",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:brazen-engines:goaded-to-fury",
-      "normalized_text_hash": "c881b2359b79650f53d5076d9aa85f7d9e9b4b9a069edbf132527a8f7b938cb0",
+      "normalized_text_hash": null,
       "owner_id": "brazen-engines",
       "owner_name": "Brazen Engines",
       "rule_id": "goaded-to-fury",
@@ -120204,23 +120194,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:goaded-to-fury"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:goaded-to-fury"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "22dabe78df6a8ebff762f7a21877d37e0a8a4ccafe28587325829a7c0a47f04f",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:brazen-engines:trail-of-destruction",
-      "normalized_text_hash": "300628207344cee79095856e8bfd6ec6549e31bff90494727d1cfc2888a1e746",
+      "normalized_text_hash": null,
       "owner_id": "brazen-engines",
       "owner_name": "Brazen Engines",
       "rule_id": "trail-of-destruction",
@@ -120229,28 +120217,26 @@
       "runtime_consumer_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:trail-of-destruction"
       ],
-      "semantic_context_hash": "7792fec6a1f70813b47fce305a6689e2782ba3a08a252b104ab860caa4ffdde7",
+      "semantic_context_hash": "1d74122ebd48ea9b8c3633a122d2bf713702080f7a1e62ccba6362492d7f3393",
       "semantic_hash": null,
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:trail-of-destruction"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:trail-of-destruction"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "a7ed6bb0cc5525210e0e2bb97cbc3b2604984fa1de27a60481683c96bfd6f800",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:butchers-of-khorne:a-trophy-for-the-throne",
-      "normalized_text_hash": "3fb30774cf00f2efa4057b8c28fbaead7ac426b10cf6f3506fa0cfcdaa55074d",
+      "normalized_text_hash": null,
       "owner_id": "butchers-of-khorne",
       "owner_name": "Butchers of Khorne",
       "rule_id": "a-trophy-for-the-throne",
@@ -120264,23 +120250,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:a-trophy-for-the-throne"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:a-trophy-for-the-throne"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "8fcb96c22e80e4d345ba8971d344d199b6e55ad0dd175d561159fad20285bbd8",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:butchers-of-khorne:focused-ferocity",
-      "normalized_text_hash": "31c13c4c5ab895e9a327ebc287bc8af15151b8925a9ca06789b47093ab5d3fb1",
+      "normalized_text_hash": null,
       "owner_id": "butchers-of-khorne",
       "owner_name": "Butchers of Khorne",
       "rule_id": "focused-ferocity",
@@ -120294,23 +120278,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:focused-ferocity"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:focused-ferocity"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "a1ba39e0ce034ca0344a107ae82a634ae33ac8a789de8cef1b9c69e26ae25d79",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:butchers-of-khorne:wrath-beyond-reason",
-      "normalized_text_hash": "fb665332184ad9e8a497227f643ac8bf5681a184f8cd44336c8ab2295570ea3a",
+      "normalized_text_hash": null,
       "owner_id": "butchers-of-khorne",
       "owner_name": "Butchers of Khorne",
       "rule_id": "wrath-beyond-reason",
@@ -120324,9 +120306,7 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:wrath-beyond-reason"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:wrath-beyond-reason"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -121979,15 +121959,15 @@
     {
       "content_kind": "detachment_rule",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "529a3d8a92e70a146949c9422d079cbf6496015f68efb910b2e9323e96594375",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:world-eaters:brazen-engines:rule",
-      "normalized_text_hash": "c88fee8aa7a3248a184a92b8570de56cb8c995411e382892ff2b8ea54e0c292c",
+      "normalized_text_hash": null,
       "owner_id": "brazen-engines",
       "owner_name": "Brazen Engines",
       "rule_id": "phase17e:world-eaters:brazen-engines:rule",
@@ -122001,23 +121981,21 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:rampaging-terrors"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:rampaging-terrors"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "detachment_rule",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "920dc1a202d12d5f4e2e676a6b65d6e15a9c3c24220297f48c60c6ac5f0a0392",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
       "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:world-eaters:butchers-of-khorne:rule",
-      "normalized_text_hash": "a366cd90c395fca98ecbfcfaa6ebbd5a2469e4bc28cec7176352cb241e0c29c5",
+      "normalized_text_hash": null,
       "owner_id": "butchers-of-khorne",
       "owner_name": "Butchers of Khorne",
       "rule_id": "phase17e:world-eaters:butchers-of-khorne:rule",
@@ -122031,9 +122009,7 @@
       "source_row_ids": [
         "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:adamantine-avalanche"
       ],
-      "source_text_ids": [
-        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:adamantine-avalanche"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -122191,8 +122167,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "e4ce863b8eaa26fb59295b89c6737f2d494d027fff19a36ee18aefdaff974e69",
-  "source_text_unavailable_member_count": 109,
+  "source_payload_checksum_sha256": "92b2b412630e4e95c4da745d71d1795b1ea1d3a3c710827707600718366b5c1d",
+  "source_text_unavailable_member_count": 121,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "9972f420c05147edf1e19e284fbce36eb5ddc62af6e59f11cbde06b554e49d1b"
+  "upstream_execution_checksum_sha256": "89c09759e52f121f75da3132b5f063ef62912dc8fa2e502b60264e9d3010a549"
 }

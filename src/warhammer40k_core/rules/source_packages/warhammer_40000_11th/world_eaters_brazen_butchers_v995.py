@@ -1,11 +1,6 @@
 """Brazen Engines and Butchers of Khorne from September pp. 2-3 and October MFM."""
 
 from warhammer40k_core.core.attributes import Characteristic
-from warhammer40k_core.core.construction_constraints import (
-    ConstructionConstraint,
-    ConstructionConstraintKind,
-    DetachmentSelector,
-)
 from warhammer40k_core.core.detachment import (
     EnhancementDefinition,
     EnhancementSubtype,
@@ -49,12 +44,6 @@ _BRAZEN_SOURCE = f"{pack.SOURCE_PACKAGE_ID}:p2"
 _BUTCHERS_SOURCE = f"{pack.SOURCE_PACKAGE_ID}:p3"
 
 RAMPAGING_TERRORS_SOURCE_ID = f"{_BRAZEN_SOURCE}:rampaging-terrors"
-BRAZEN_ONSLAUGHT_CONSTRAINT = ConstructionConstraint(
-    constraint_id=f"{RAMPAGING_TERRORS_SOURCE_ID}:unique-onslaught",
-    source_id=RAMPAGING_TERRORS_SOURCE_ID,
-    kind=ConstructionConstraintKind.PROHIBITED_OTHER_DETACHMENT,
-    detachment_selector=DetachmentSelector(("goretrack-onslaught",)),
-)
 MURDER_FORGED_ENTITY_ID = "murder-forged-entity"
 MURDER_FORGED_ENTITY_SOURCE_ID = f"{_BRAZEN_SOURCE}:{MURDER_FORGED_ENTITY_ID}"
 TALONS_OF_BUTCHERY_ID = "talons-of-butchery"

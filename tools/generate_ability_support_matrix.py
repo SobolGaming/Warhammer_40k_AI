@@ -3249,7 +3249,8 @@ def _world_eaters_support_markdown(
             "Supported",
             "Daemon Vehicles force Battle-shock at -1 against an engaged enemy at Fight start.",
             "Two eligible Daemon Vehicles, optional use, one test per target, and replay.",
-            "Evidence covers the v995 development catalog.",
+            "The September pack tags Brazen Engines ONSLAUGHT. The retained October "
+            "capture does not establish a second World Eaters ONSLAUGHT tag.",
         ),
         "butchers-of-khorne": (
             ("Adamantine Avalanche",),
