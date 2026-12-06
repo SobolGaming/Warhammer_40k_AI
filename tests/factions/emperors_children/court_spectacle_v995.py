@@ -242,7 +242,7 @@ def faction_option_id(request: DecisionRequest) -> str:
     return matches[0]
 
 
-def _submit(
+def submit_standard_smoke_decision(
     session: LocalGameSession, status: LifecycleStatus, request: DecisionRequest
 ) -> LifecycleStatus:
     result_id = f"court-smoke:{request.request_id}"
@@ -332,7 +332,7 @@ def play_court_spectacle(
             return
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.to_payload()
         assert status.decision_request is not None
-        result = _submit(session, status, status.decision_request)
+        result = submit_standard_smoke_decision(session, status, status.decision_request)
         if result.status_kind in {LifecycleStatusKind.INVALID, LifecycleStatusKind.UNSUPPORTED}:
             raise RuntimeError(result.to_payload())
     raise RuntimeError("The native Court and Spectacle smoke exceeded its decision budget.")
