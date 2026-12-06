@@ -417,7 +417,7 @@ def edition_root(tmp_path: Path) -> Path:
 def test_edition_maintenance_preserves_all_original_assertions(edition_root: Path) -> None:
     original = migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
     assert hashlib.sha256(original).hexdigest() == migration.EDITION_BEFORE_SHA256
-    _assert_court_comparison_provenance_preserves_active_identity_and_hash_checks()
+    _assert_content_comparison_provenance_preserves_active_identity_and_hash_checks()
 
 
 @pytest.mark.parametrize("member", ["live", "archive"])
@@ -643,43 +643,64 @@ def test_registered_provenance_inputs_rechecked_after_success(
         migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
 
 
-def _assert_court_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
+def _assert_content_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
     from tools import performance_tool_inputs as inputs
     from tools.source_scope_provenance import registered_provenance_text
 
     from tests.support.source_provenance import historical_snapshot_inputs
 
-    path = ROOT / (
-        "docs/performance/current/"
-        "court-spectacle-v995-requalified-external_contract_source_reuse.json"
-    )
-    raw = path.read_bytes()
-    report = json.loads(raw)
-    binding = report["input_binding"]
     historical = historical_snapshot_inputs()
-    key = min(inputs.AUDIT_INPUTS & historical.keys())
-    report["active_identity"] = key
+    snapshot_keys = inputs.AUDIT_INPUTS & historical.keys()
+    key = min(snapshot_keys)
 
-    def project() -> str | None:
-        raw_report = json.dumps(report).encode()
-        return registered_provenance_text(ROOT, path, raw_report, lambda: historical)
+    def project(path: Path, report: dict[str, object]) -> str | None:
+        return registered_provenance_text(
+            ROOT, path, json.dumps(report).encode(), lambda: historical
+        )
 
-    projected = project()
-    assert projected is not None
-    projected_report = json.loads(projected)
-    assert projected_report["active_identity"] == key
-    assert key not in projected_report["input_binding"]["common"]
-    assert path.read_bytes() == raw
+    for filename in (
+        "court-spectacle-v995-requalified-external_contract_source_reuse.json",
+        "pre-wave2-hygiene-external-contract-source-reuse.json",
+    ):
+        path = ROOT / "docs/performance/current" / filename
+        raw = path.read_bytes()
+        report = json.loads(raw)
+        binding = report["input_binding"]
+        common = binding["common"]
+        # A second occurrence remains visible outside the authenticated map.
+        report["historical_failures"].append({"active_identity": key})
+        projected = project(path, report)
+        assert projected is not None
+        projected_report = json.loads(projected)
+        projected_binding = projected_report["input_binding"]
+        assert projected_report["historical_failures"][-1] == {"active_identity": key}
+        assert projected_binding["common"] == {
+            reference: digest
+            for reference, digest in common.items()
+            if reference not in snapshot_keys
+        }
+        assert path.read_bytes() == raw
 
-    common = binding["common"]
-    common[key] = "0" * 64
-    binding["common_sha256"] = inputs.digest(common)
-    with pytest.raises(ValueError, match="historical inventory path/hash changed"):
-        project()
+        report["workload_id"] = "unregistered-workload"
+        with pytest.raises(ValueError, match="comparison common inventory changed"):
+            project(path, report)
+        report["workload_id"] = inputs.WORKLOAD_ID
 
-    report["input_binding"] = []
-    with pytest.raises(TypeError, match="Expected input-role object"):
-        project()
+        original_digest = common[key]
+        common[key] = "0" * 64
+        binding["common_sha256"] = inputs.digest(common)
+        with pytest.raises(ValueError, match="historical inventory path/hash changed"):
+            project(path, report)
+
+        common[key] = original_digest
+        common[key + ".unknown"] = original_digest
+        binding["common_sha256"] = inputs.digest(common)
+        with pytest.raises(ValueError, match="comparison common inventory changed"):
+            project(path, report)
+
+        report["input_binding"] = []
+        with pytest.raises(TypeError, match="Expected input-role object"):
+            project(path, report)
 
 
 @pytest.mark.parametrize("mutation", ["import", "route", "initializer"])
