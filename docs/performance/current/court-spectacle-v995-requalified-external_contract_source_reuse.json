@@ -7,23 +7,23 @@
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359330304,
+      "memory_bytes": 67359354880,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
     },
     "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3e8f5832d36f49a6636fad349931479d5a479a58c9ab9d92f6cfdcfacacff520",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:56dae444be6cee28bdb664acf21e96d2eb300a96812e3651b723a302117f1c84",
     "samples": {
       "orphan-write-independent-check": [
-        97.358,
-        97.522,
-        97.181
+        98.09,
+        97.526,
+        97.587
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "base_revision": "22ee78cdfb2450194972f615906eb330802670d9",
+  "base_revision": "925b105d65ef5507ad79c0611585fd44180da1ef",
   "budget_profile": "current-change-relative-v1",
   "family": "external_contract_source_reuse",
   "generated_output_binding": {
@@ -46,24 +46,24 @@
     "host": {
       "cpu": "x86_64",
       "logical_cpus": 64,
-      "memory_bytes": 67359330304,
+      "memory_bytes": 67359354880,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
     },
     "lock_sha256": "659a2d81e02176d23168861529651506ac87a4eab1982109f144cd62a63fce71",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1da8a07a20595753f1317175a7c9d8ff47c9ed227cac56db653c5445f672a828",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bad79e19ca0b074487c14bb6b6b0ffd1707f6704d4516625f4cd7ab2dbabafb1",
     "samples": {
       "orphan-write-independent-check": [
-        97.61,
-        97.698,
-        97.681
+        97.952,
+        97.53,
+        97.505
       ]
     },
     "workload_sha256": "f17e5933472c77b9fe096a698ed083c6e1574490882e6422c6ec70f08db288be"
   },
-  "head_input_digest": "8d10a7bd5e73d0b241ddadb819d0e087653ebfadc4df8bb4a12a205d6130be67",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1da8a07a20595753f1317175a7c9d8ff47c9ed227cac56db653c5445f672a828",
+  "head_input_digest": "ad7b789a66501c4f50be4106aa31cdfb25becda700b95e0b32ec9c3b02cfcc52",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bad79e19ca0b074487c14bb6b6b0ffd1707f6704d4516625f4cd7ab2dbabafb1",
   "historical_failures": [],
   "input_binding": {
     "common": {
@@ -89,10 +89,10 @@
       "head": "e7ab2da564eec61b4b140f9c9d4ec29a4f4c4af1398f603db2fbdf14c17e3791"
     },
     "family": "external_contract_source_reuse",
-    "head_input_digest": "8d10a7bd5e73d0b241ddadb819d0e087653ebfadc4df8bb4a12a205d6130be67",
+    "head_input_digest": "ad7b789a66501c4f50be4106aa31cdfb25becda700b95e0b32ec9c3b02cfcc52",
     "inventories_sha256": {
-      "base": "ebdaaa520a34987aad79c49fdc1454a0631d52b0a0152680d68c7cefdfa3c6f5",
-      "head": "7fb43e0c9f318ba214b16099539df252499d5a5cc91f04bb16ed79db1eef0e6a"
+      "base": "68e1a465052a0bc713dd5a3ab0c21dd31ae0fe66109e9d1f25f0f1a933f41bf4",
+      "head": "ed846949665a538afb4335c1966974cef64af99e942952ca72508bbe2ece7845"
     },
     "schema": "tool-input-content-v1"
   },
