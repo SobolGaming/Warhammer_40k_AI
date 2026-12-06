@@ -17,6 +17,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     UnitCharacteristicModifierContext,
 )
 
+from . import mortal_pain
 from .stratagems import DETACHMENT_ID
 
 PLEDGE_OF_DARK_GLORY_ID = "000010014003"
@@ -29,6 +30,8 @@ PLEDGE_OF_DARK_GLORY_SOURCE_ID = (
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id="warhammer_40000_11th:emperors_children:coterie:enhancements",
+        shooting_phase_start_hook_bindings=(mortal_pain.shooting_start_binding(),),
+        mortal_wound_feel_no_pain_hook_bindings=(mortal_pain.mortal_wound_binding(),),
         unit_characteristic_modifier_bindings=(
             UnitCharacteristicModifierBinding(
                 modifier_id=f"{PLEDGE_OF_DARK_GLORY_SOURCE_ID}:leadership",

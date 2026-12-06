@@ -138,13 +138,18 @@ def _roster(
             enhancement_ids=tuple(assignment.enhancement_id for assignment in selected),
         ),
         force_disposition_id=force_disposition_id,
-        declared_total_points=2000,
+        declared_total_points=sum(row.declared_points for row in units),
         units=tuple(units),
         enhancement_assignments=tuple(selected),
     )
 
 
-def mercurial_coterie_config() -> GameConfig:
+def mercurial_coterie_config(
+    *,
+    coterie_assignments: tuple[tuple[str, str], ...] = (
+        ("lord-kakophonist-1", "pledge-of-dark-glory"),
+    ),
+) -> GameConfig:
     package = court_of_slaughter_anvanth_2026_08.catalog_package()
     catalog = _catalog(october_catalog(package.army_catalog))
     rosters = (
@@ -161,7 +166,7 @@ def mercurial_coterie_config() -> GameConfig:
             catalog,
             COTERIE,
             "priority-assets",
-            (("lord-kakophonist-1", "pledge-of-dark-glory"),),
+            coterie_assignments,
         ),
     )
     mission = MissionSetup.from_mission_pack(
