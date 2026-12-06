@@ -745,6 +745,12 @@ def selection_source_model_ids_for_record(
     ):
         return (None,)
     source_model_ids = current_model_instance_ids
+    if record.source_kind is AbilitySourceKind.ENHANCEMENT:
+        from warhammer40k_core.engine.catalog_source_model_presence import (
+            bound_enhancement_bearer_model_ids,
+        )
+
+        return bound_enhancement_bearer_model_ids(record, source_model_ids)
     if record.source_kind is not AbilitySourceKind.WARGEAR:
         return source_model_ids
     bearer_ids = frozenset(
@@ -854,13 +860,13 @@ def has_post_shoot_hit_target_effect_runtime_records(
         if index is None:
             raise GameLifecycleError("Catalog selected-target runtime missing ability index.")
         for unit in army.units:
-            current_model_ids = tuple(
-                sorted(model.model_instance_id for model in unit.own_models if model.is_alive)
-            )
+            # Bundle registration follows the roster. The attack-completion handler
+            # authenticates active or rule-retained models at the shooting boundary.
+            roster_model_ids = tuple(sorted(unit.own_model_ids()))
             for record in unit_scoped_generic_records_for_timing(
                 ability_index=index,
                 unit=unit,
-                current_model_instance_ids=current_model_ids,
+                current_model_instance_ids=roster_model_ids,
                 trigger_kind=TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT,
             ):
                 clauses = catalog_selected_target_clauses_from_record(record)
@@ -882,7 +888,7 @@ def has_post_shoot_hit_target_effect_runtime_records(
                             unit,
                             selection_clause,
                             effect_clauses,
-                            current_model_ids,
+                            roster_model_ids,
                         )
                     ):
                         return True

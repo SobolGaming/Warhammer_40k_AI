@@ -46,6 +46,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_subrules_2026_27,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_enhancement_ir_validation_2026_27 as enhancement_validation,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_generic_ir_static_payloads_2026_27 as static_payloads,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -69,6 +72,8 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_warptide_ir_support_2026_27 as warptide_ir,
 )
+
+Phase17FGenericIrSupportError = enhancement_validation.Phase17FGenericIrSupportError
 
 SOURCE_PACKAGE_ID = static_payloads.SOURCE_PACKAGE_ID
 CAVALCADE_OF_CHAOS_DETACHMENT_RULE_DESCRIPTOR_ID = "phase17e:chaos-daemons:cavalcade-of-chaos:rule"
@@ -118,7 +123,6 @@ _SUPPORTED_GRANT_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS = frozenset(
         blood_legion_ir.GATEWAY_UNTO_DAMNATION_SOURCE_ROW_ID,
         warptide_ir.SOUL_HUNGRY_SLAUGHTERERS_SOURCE_ROW_ID,
         "enhancement:emperors-children:court-of-the-phoenician:000010654002",
-        "enhancement:emperors-children:court-of-the-phoenician:000010654004",
         "enhancement:emperors-children:spectacle-of-slaughter:000010900002",
         "enhancement:genestealer-cults:outlander-claw:000009079002",
         "enhancement:orks:more-dakka:000009991005",
@@ -271,10 +275,6 @@ _SUPPORTED_AURA_WEAPON_ABILITY_TEMPLATE_IDS = frozenset(
         KEYWORD_GATE_TEMPLATE_ID,
     }
 )
-
-
-class Phase17FGenericIrSupportError(ValueError):
-    """Raised when Phase 17F generic IR support metadata is inconsistent."""
 
 
 _STATIC_GENERIC_RULE_IR_PAYLOADS_BY_COVERAGE_DESCRIPTOR_ID = (
@@ -531,6 +531,13 @@ def supported_generic_enhancement_source_row_ids() -> tuple[str, ...]:
     return tuple(sorted(_supported_enhancement_source_row_ids()))
 
 
+_SUPPORTED_FIGHT_START_SELECTION_ENHANCEMENT_SOURCE_ROW_IDS = frozenset(
+    {
+        "enhancement:emperors-children:court-of-the-phoenician:000010654004",
+    }
+)
+
+
 def _validate_supported_enhancement_ir(
     *,
     rule_ir: RuleIR,
@@ -546,7 +553,7 @@ def _validate_supported_enhancement_ir(
     elif (
         source_row.source_row_id in _SUPPORTED_CONDITIONAL_WEAPON_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS
     ):
-        _validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=rule_ir,
             source_row=source_row,
             expected_template_ids=_SUPPORTED_CONDITIONAL_WEAPON_ABILITY_TEMPLATE_IDS,
@@ -556,8 +563,23 @@ def _validate_supported_enhancement_ir(
                 2 if source_row.source_row_id == "enhancement:orks:more-dakka:000009991002" else 1
             ),
         )
+    elif source_row.source_row_id in _SUPPORTED_FIGHT_START_SELECTION_ENHANCEMENT_SOURCE_ROW_IDS:
+        enhancement_validation.validate_supported_effect_family_ir(
+            rule_ir=rule_ir,
+            source_row=source_row,
+            expected_template_ids=frozenset(
+                {
+                    KEYWORD_GATE_TEMPLATE_ID,
+                    "phase17c:selected-target-constraint",
+                    "phase17c:selected-target-battle-shock",
+                }
+            ),
+            effect_kind=RuleEffectKind.SET_CONTEXTUAL_STATUS,
+            effect_family_name="selected Battle-shock test",
+            expected_effect_count=1,
+        )
     elif source_row.source_row_id in _SUPPORTED_GRANT_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS:
-        _validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=rule_ir,
             source_row=source_row,
             expected_template_ids=_SUPPORTED_GRANT_ABILITY_TEMPLATE_IDS,
@@ -575,7 +597,7 @@ def _validate_supported_enhancement_ir(
             == "enhancement:emperors-children:court-of-the-phoenician:000010654005"
             else 1
         )
-        _validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=rule_ir,
             source_row=source_row,
             expected_template_ids=_SUPPORTED_CHARACTERISTIC_MODIFICATION_TEMPLATE_IDS,
@@ -584,7 +606,7 @@ def _validate_supported_enhancement_ir(
             expected_effect_count=expected_effect_count,
         )
     elif source_row.source_row_id in _SUPPORTED_DICE_ROLL_MODIFICATION_ENHANCEMENT_SOURCE_ROW_IDS:
-        _validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=rule_ir,
             source_row=source_row,
             expected_template_ids=_SUPPORTED_DICE_ROLL_MODIFICATION_TEMPLATE_IDS,
@@ -593,7 +615,7 @@ def _validate_supported_enhancement_ir(
             expected_effect_count=1,
         )
     elif source_row.source_row_id in _SUPPORTED_AURA_WEAPON_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS:
-        _validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=rule_ir,
             source_row=source_row,
             expected_template_ids=_SUPPORTED_AURA_WEAPON_ABILITY_TEMPLATE_IDS,
@@ -602,7 +624,7 @@ def _validate_supported_enhancement_ir(
             expected_effect_count=1,
         )
     elif source_row.source_row_id in _SUPPORTED_MOVEMENT_DISTANCE_ENHANCEMENT_SOURCE_ROW_IDS:
-        _validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=rule_ir,
             source_row=source_row,
             expected_template_ids=_SUPPORTED_MOVEMENT_DISTANCE_TEMPLATE_IDS,
@@ -620,46 +642,6 @@ def _validate_supported_enhancement_ir(
         )
     else:
         raise Phase17FGenericIrSupportError("Generic enhancement support row is not registered.")
-
-
-def _validate_supported_effect_family_ir(
-    *,
-    rule_ir: RuleIR,
-    source_row: faction_subrules_2026_27.SourceEnhancementRow,
-    expected_template_ids: frozenset[str],
-    effect_kind: RuleEffectKind,
-    effect_family_name: str,
-    expected_effect_count: int,
-) -> None:
-    if not rule_ir.is_supported:
-        raise Phase17FGenericIrSupportError(
-            "Generic enhancement support row must deserialize to supported RuleIR."
-        )
-    template_ids = frozenset(
-        clause.template_id for clause in rule_ir.clauses if clause.template_id is not None
-    )
-    if template_ids != expected_template_ids:
-        raise Phase17FGenericIrSupportError(
-            "Generic enhancement support row must use only its registered template family."
-        )
-    effect_count = 0
-    for clause in rule_ir.clauses:
-        if clause.unsupported_reason is not None or clause.diagnostics:
-            raise Phase17FGenericIrSupportError(
-                "Generic enhancement support row includes unsupported clause diagnostics."
-            )
-        for effect in clause.effects:
-            if effect.kind is effect_kind:
-                effect_count += 1
-    if effect_count != expected_effect_count:
-        raise Phase17FGenericIrSupportError(
-            f"Generic enhancement support row has an unexpected {effect_family_name} effect count."
-        )
-    expected_source_id = f"{SOURCE_PACKAGE_ID}:phase17e:{source_row.source_row_id}:source-text"
-    if rule_ir.source_id != expected_source_id:
-        raise Phase17FGenericIrSupportError(
-            "Generic enhancement support row produced an unexpected source ID."
-        )
 
 
 def _validate_supported_court_of_the_phoenician_mixed_enhancement_ir(
@@ -1492,6 +1474,7 @@ def _supported_enhancement_source_row_ids() -> frozenset[str]:
         | frozenset({blood_legion_ir.FURYS_CAGE_SOURCE_ROW_ID})
         | _SUPPORTED_MOVEMENT_DISTANCE_ENHANCEMENT_SOURCE_ROW_IDS
         | _SUPPORTED_COURT_OF_THE_PHOENICIAN_MIXED_ENHANCEMENT_SOURCE_ROW_IDS
+        | _SUPPORTED_FIGHT_START_SELECTION_ENHANCEMENT_SOURCE_ROW_IDS
     )
 
 

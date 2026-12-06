@@ -64,7 +64,6 @@ from warhammer40k_core.engine.generic_rule_ability_registry import (
     ShootingUnitSelectedGrantBuilder,
 )
 from warhammer40k_core.engine.generic_rule_ability_registry_aeldari_defaults import (
-    aeldari_corsair_coterie_battle_formation_abilities,
     aeldari_corsair_coterie_enhancement_effect_abilities,
     aeldari_corsair_coterie_objective_control_modifier_abilities,
     aeldari_corsair_coterie_save_option_modifier_abilities,
@@ -84,6 +83,7 @@ from warhammer40k_core.engine.generic_rule_ability_registry_daemonic_incursion_d
     daemonic_incursion_weapon_profile_modifier_abilities,
 )
 from warhammer40k_core.engine.generic_rule_ability_registry_emperors_children_defaults import (
+    emperors_children_court_of_the_phoenician_stratagem_cost_choice_abilities,
     emperors_children_court_of_the_phoenician_stratagem_cost_modifier_abilities,
 )
 from warhammer40k_core.engine.generic_rule_ability_registry_warptide_defaults import (
@@ -1375,7 +1375,6 @@ DEFAULT_GENERIC_RULE_ABILITY_REGISTRY = GenericRuleAbilityRegistry(
             state_builder=_blood_legion_blood_tainted_sticky_states,
         ),
     ),
-    battle_formation_abilities=(*aeldari_corsair_coterie_battle_formation_abilities(),),
     enhancement_effect_abilities=(
         *aeldari_path_of_the_outcast_enhancement_effect_abilities(),
         *aeldari_corsair_coterie_enhancement_effect_abilities(),
@@ -1401,7 +1400,10 @@ DEFAULT_GENERIC_RULE_ABILITY_REGISTRY = GenericRuleAbilityRegistry(
         ),
         *aeldari_corsair_coterie_objective_control_modifier_abilities(),
     ),
-    stratagem_cost_choice_abilities=(*aeldari_corsair_coterie_stratagem_cost_choice_abilities(),),
+    stratagem_cost_choice_abilities=(
+        *aeldari_corsair_coterie_stratagem_cost_choice_abilities(),
+        *emperors_children_court_of_the_phoenician_stratagem_cost_choice_abilities(),
+    ),
     stratagem_cost_modifier_abilities=(
         *aeldari_corsair_coterie_stratagem_cost_modifier_abilities(),
         *emperors_children_court_of_the_phoenician_stratagem_cost_modifier_abilities(),

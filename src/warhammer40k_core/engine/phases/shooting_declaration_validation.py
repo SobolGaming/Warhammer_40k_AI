@@ -23,6 +23,7 @@ from warhammer40k_core.engine.phases.shooting_decisions import *
 
 # fmt: off
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.event_log import EventLog
     from warhammer40k_core.engine.game_state import GameState, OneShotWeaponUseRecord, RangedAttackHistoryRecord
     from warhammer40k_core.engine.reaction_queue import ReactionQueue
     from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
@@ -63,6 +64,7 @@ __all__ = (
 def _validate_declaration_submission(
     *,
     pending_request: DecisionRequest | None = None,
+    event_log: EventLog,
     state: GameState,
     proposal: ShootingDeclarationProposal,
     ruleset_descriptor: RulesetDescriptor,
@@ -78,6 +80,7 @@ def _validate_declaration_submission(
     ):
         return _validate_out_of_phase_declaration_submission(
             pending_request=pending_request,
+            event_log=event_log,
             state=state,
             proposal=proposal,
             out_of_phase_state=out_of_phase_state,
@@ -172,6 +175,7 @@ def _validate_declaration_submission(
 def _validate_out_of_phase_declaration_submission(
     *,
     pending_request: DecisionRequest | None = None,
+    event_log: EventLog,
     state: GameState,
     proposal: ShootingDeclarationProposal,
     out_of_phase_state: OutOfPhaseShootingState,
@@ -209,6 +213,7 @@ def _validate_out_of_phase_declaration_submission(
         )
     attack_validation = _attack_pools_or_validation(
         pending_request=pending_request,
+        event_log=event_log,
         state=state,
         proposal=proposal,
         ruleset_descriptor=ruleset_descriptor,
@@ -245,6 +250,7 @@ def _attack_pools_for_proposal(
         raise GameLifecycleError("Shooting modifier selection requires its accepted declaration.")
     result = _attack_pools_or_validation(
         pending_request=accepted_requests[0],
+        event_log=decisions.event_log,
         state=state,
         proposal=proposal,
         ruleset_descriptor=ruleset_descriptor,
@@ -270,6 +276,7 @@ type _AttackPoolValidationResult = (
 def _attack_pools_or_validation(
     *,
     pending_request: DecisionRequest | None = None,
+    event_log: EventLog | None = None,
     state: GameState,
     proposal: ShootingDeclarationProposal,
     ruleset_descriptor: RulesetDescriptor,
@@ -360,6 +367,23 @@ def _attack_pools_or_validation(
             proposal_request_id=proposal.proposal_request_id,
             violation_code="out_of_phase_target_unit_drift",
             message="Out-of-phase shooting declaration target is not allowed by its source.",
+            field="declarations",
+        )
+    from warhammer40k_core.engine.fight_activation_target_history import (
+        retained_fight_shooting_target_ids,
+    )
+
+    eligible_retained_target_ids = retained_fight_shooting_target_ids(
+        state=state,
+        out_of_phase_state=out_of_phase_state,
+        target_ids=proposal_target_unit_ids,
+        event_log=event_log,
+    )
+    if eligible_retained_target_ids != proposal_target_unit_ids:
+        return ShootingProposalValidationResult.invalid(
+            proposal_request_id=proposal.proposal_request_id,
+            violation_code="target_runtime_target_restriction",
+            message="Retained shot target is forbidden by a Fight phase activation effect.",
             field="declarations",
         )
     hidden_target_model_ids = _hidden_target_model_ids(

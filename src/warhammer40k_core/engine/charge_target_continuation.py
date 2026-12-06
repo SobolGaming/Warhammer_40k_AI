@@ -319,6 +319,9 @@ def continue_charge_move(
     decisions: DecisionController,
     handler: ChargePhaseHandler,
 ) -> LifecycleStatus:
+    from warhammer40k_core.engine.charge_move_start_stratagems import (
+        request_charge_move_start_stratagem,
+    )
     from warhammer40k_core.engine.phases.charge_proposal_flow import request_charge_move_proposal
 
     phase = pending_charge(state)
@@ -344,6 +347,11 @@ def continue_charge_move(
     distance = phase.move_pending_distance_state()
     if distance is None:
         raise GameLifecycleError("Charge continuation lost its rolled action.")
+    stratagem = request_charge_move_start_stratagem(
+        state=state, decisions=decisions, handler=handler
+    )
+    if stratagem is not None:
+        return stratagem
     return request_charge_move_proposal(
         state=state,
         decisions=decisions,

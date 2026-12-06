@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validate_hook_bindings
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 
@@ -21,10 +21,12 @@ USE_FIGHT_ACTIVATION_ABILITY_SUBMISSION_KIND = "use_fight_activation_ability"
 DECLINE_FIGHT_ACTIVATION_ABILITY_SUBMISSION_KIND = "decline_fight_activation_ability"
 FIGHT_ACTIVATION_MELEE_TARGETING_EFFECT_KIND = "fight_activation_melee_targeting_distance"
 FIGHT_ACTIVATION_MOVEMENT_DISTANCE_EFFECT_KIND = "fight_activation_movement_distance"
+FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND = "fight_activation_melee_restrictions"
 FIGHT_ACTIVATION_ABILITY_EFFECT_KINDS = frozenset(
     {
         FIGHT_ACTIVATION_MELEE_TARGETING_EFFECT_KIND,
         FIGHT_ACTIVATION_MOVEMENT_DISTANCE_EFFECT_KIND,
+        FIGHT_ACTIVATION_MELEE_RESTRICTIONS_EFFECT_KIND,
     }
 )
 
@@ -77,6 +79,7 @@ class FightActivationAbilityContext:
     unit_instance_id: str
     activation: FightActivationSelection
     target_unit_instance_ids: tuple[str, ...]
+    events: tuple[EventRecord, ...] = ()
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.fight_order import FightActivationSelection
@@ -184,6 +187,15 @@ class FightActivationAbilityOption:
                     self.consolidate_distance_inches,
                 ),
             )
+        elif any(
+            distance is not None
+            for distance in (
+                self.model_proximity_inches,
+                self.pile_in_distance_inches,
+                self.consolidate_distance_inches,
+            )
+        ):
+            raise GameLifecycleError("Fight activation melee restrictions cannot set distances.")
         object.__setattr__(self, "replay_payload", validate_json_value(self.replay_payload))
         object.__setattr__(
             self,
@@ -390,6 +402,15 @@ class FightActivationAbilityUse:
                     self.consolidate_distance_inches,
                 ),
             )
+        elif any(
+            distance is not None
+            for distance in (
+                self.model_proximity_inches,
+                self.pile_in_distance_inches,
+                self.consolidate_distance_inches,
+            )
+        ):
+            raise GameLifecycleError("Fight activation melee restrictions cannot set distances.")
         object.__setattr__(self, "replay_payload", validate_json_value(self.replay_payload))
         object.__setattr__(
             self,

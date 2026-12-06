@@ -4,15 +4,10 @@ from typing import Protocol, cast
 
 from warhammer40k_core.core.modifiers import ModifierTerm
 from warhammer40k_core.engine.attack_gathering_dependencies import AttackGatheringDependency
-from warhammer40k_core.engine.battle_formation_hooks import (
-    BattleFormationRequestContext,
-    BattleFormationResultContext,
-)
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.enhancement_effects import EnhancementEffectContext
 from warhammer40k_core.engine.generic_rule_ability_registry import (
     GenericRuleAbilitySource,
-    GenericRuleBattleFormationAbility,
     GenericRuleEnhancementEffectAbility,
     GenericRuleObjectiveControlModifierAbility,
     GenericRuleSaveOptionModifierAbility,
@@ -58,7 +53,6 @@ class _PathOfTheOutcastEnhancementsModule(Protocol):
 
 class _CorsairCoterieEnhancementsModule(Protocol):
     ARCHRAIDER_EFFECT_ID: str
-    ARCHRAIDER_SETUP_HOOK_ID: str
     ARCHRAIDER_COST_CHOICE_HOOK_ID: str
     ARCHRAIDER_COST_MODIFIER_ID: str
     INFAMY_EFFECT_ID: str
@@ -73,16 +67,6 @@ class _CorsairCoterieEnhancementsModule(Protocol):
         self,
         context: EnhancementEffectContext,
     ) -> tuple[object, ...]: ...
-
-    def archraider_model_selection_request(
-        self,
-        context: BattleFormationRequestContext,
-    ) -> DecisionRequest | None: ...
-
-    def apply_archraider_model_selection_result(
-        self,
-        context: BattleFormationResultContext,
-    ) -> bool: ...
 
     def archraider_command_point_cost_choice_request(
         self,
@@ -213,21 +197,6 @@ def aeldari_corsair_coterie_enhancement_effect_abilities() -> tuple[
             effect_id_builder=_corsair_webway_pathstone_deep_strike_effect_id,
             context_predicate=_corsair_enhancement_context_predicate,
             effect_builder=_corsair_webway_pathstone_deep_strike_effect,
-        ),
-    )
-
-
-def aeldari_corsair_coterie_battle_formation_abilities() -> tuple[
-    GenericRuleBattleFormationAbility, ...
-]:
-    return (
-        GenericRuleBattleFormationAbility(
-            ability_id=corsair_ir.ARCHRAIDER_MODEL_SELECTION_ABILITY,
-            coverage_descriptor_id=corsair_ir.ARCHRAIDER_ENHANCEMENT_DESCRIPTOR_ID,
-            source_rule_id=corsair_ir.ARCHRAIDER_SOURCE_RULE_ID,
-            hook_id_builder=_corsair_archraider_setup_hook_id,
-            request_builder=_corsair_archraider_model_selection_request,
-            result_builder=_corsair_apply_archraider_model_selection_result,
         ),
     )
 
@@ -420,30 +389,6 @@ def _corsair_archraider_effect(
     if type(source) is not GenericRuleAbilitySource:
         raise GameLifecycleError("Archraider effect requires source.")
     return _corsair_coterie_enhancements().archraider_effect(context)
-
-
-def _corsair_archraider_setup_hook_id(source: GenericRuleAbilitySource) -> str:
-    if type(source) is not GenericRuleAbilitySource:
-        raise GameLifecycleError("Archraider setup hook ID requires source.")
-    return _corsair_coterie_enhancements().ARCHRAIDER_SETUP_HOOK_ID
-
-
-def _corsair_archraider_model_selection_request(
-    context: BattleFormationRequestContext,
-    source: GenericRuleAbilitySource,
-) -> DecisionRequest | None:
-    if type(source) is not GenericRuleAbilitySource:
-        raise GameLifecycleError("Archraider model selection request requires source.")
-    return _corsair_coterie_enhancements().archraider_model_selection_request(context)
-
-
-def _corsair_apply_archraider_model_selection_result(
-    context: BattleFormationResultContext,
-    source: GenericRuleAbilitySource,
-) -> bool:
-    if type(source) is not GenericRuleAbilitySource:
-        raise GameLifecycleError("Archraider model selection result requires source.")
-    return _corsair_coterie_enhancements().apply_archraider_model_selection_result(context)
 
 
 def _corsair_archraider_cost_choice_hook_id(source: GenericRuleAbilitySource) -> str:

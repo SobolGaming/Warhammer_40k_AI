@@ -6,11 +6,60 @@ Observed on 5 September 2026. This evidence index records source presence and hi
 
 `E` = baseline report classifies the row as executable; `Source` = recorded without that classification; `Missing` = no matching row. These are separate from the source labels shown below; discrepancies require F-EVID-01 review. Each status still needs source-ID, current wording, lifecycle, and replay verification. All unit field gates remain open until the evidence required in the roadmap is recorded.
 
+## Court of Slaughter roster
+
+The checked-in Court of Slaughter army list preserves the v925 export and its
+July 2026 MFM provenance. It musters at 2,000 points under that source. October
+2026 MFM v1.6 prices the same selections at **2,065 points**, 65 above the
+Strike Force limit.
+
+| Selection | July | October |
+| --- | ---: | ---: |
+| Lucius the Eternal | 120 | 130 |
+| Lord Exultant | 80 | 95 |
+| Infractors (5) | 85 | 95 |
+| Noise Marines (6), each of two units | 145 | 160 |
+| Daemon Prince of Slaanesh | 170 | 165 |
+| Tormentors (5) | 80 | 85 |
+
+The two detachments use 3 DP and provide Purge the Foe and Disruption. The
+four attachments, five Enhancement and Upgrade assignments, and their
+bearers pass native muster once the 2,065-point roster is evaluated against
+the Onslaught cap. The September pack reprints both detachments and covers
+the roster's profile amendments and the stacking clarification for Terrifying
+Crescendo. [September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
+
+The v995 Strike Force test roster drops the five Tormentors for 85 points and
+passes native muster at **1,980 points**. Each cheaper option is a 70-point
+Lord Kakophonist attached to Noise Marines. The 13 remaining units retain
+both detachments, all four attachments, all five bearers, and Fulgrim as
+Warlord.
+
 ## Army-rule inventory
 
 [40k.app army rules](https://www.40k.app/factions/emperors-children/army-rules)
 
 Thrill Seekers; Pact of Excess.
+
+## September detachment qualification
+
+The earlier execution labels below are historical. The Court runtime offers
+Sensational Performance at Fight activation. Acceptance applies its weapon
+modifiers and target exclusions through the end of the phase, including targets
+of another unit's out-of-phase shooting in Fight. Prideful Superiority costs
+2 CP and is offered between Fight activations to units that have yet to be
+selected. Master of the Pageant offers Fulgrim an optional cost reduction for
+Sinuous Breach and Prideful Superiority. Catalytic Stimulus requires wounds
+lost to the enemy shooting sequence and grants a D6 Surge. Spectacle offers
+Single-minded Strike after Charge target selection and limits it to the
+charging Flawless Blades unit.
+
+Intoxicated by Triumph uses the enemy's completed Fall Back and its
+starting Engagement Range evidence. For 1 CP, a previously engaged Flawless
+Blades unit that is now outside Engagement Range can make a Normal move of
+up to D3+3 inches. Both detachments and the October roster remain open for
+full native match qualification.
+[September Faction Pack v1.3](https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_emperors_children-xp2mhzppxs-1cvykicdxu.pdf)
 
 ## Detachment inventories
 

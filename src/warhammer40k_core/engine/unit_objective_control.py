@@ -5,10 +5,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.objective_control import (
+    ObjectiveControlRecord,
     ObjectiveControlResult,
+    ObjectiveControlTiming,
     model_objective_control_characteristic,
 )
+from warhammer40k_core.engine.objective_geometry import measure_rules_unit_to_objective
+from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.profile_snapshot import profile_snapshot_from_json
 from warhammer40k_core.engine.rules_units import (
@@ -39,6 +44,46 @@ class UnitObjectiveControl:
             row.player_id == self.player_id and row.unit_instance_id in self.component_unit_ids
             for row in result.contributors
         )
+
+
+def latest_completed_objective_control(state: GameState) -> ObjectiveControlRecord | None:
+    """Return ownership established at the most recent completed boundary."""
+    return next(
+        (
+            record
+            for record in reversed(state.objective_control_records)
+            if record.timing in {ObjectiveControlTiming.PHASE_END, ObjectiveControlTiming.TURN_END}
+        ),
+        None,
+    )
+
+
+def unit_within_controlled_objective_range(
+    *, state: GameState, unit_instance_id: str, controlling_player_id: str
+) -> bool:
+    """Combine recorded ownership with the unit's current per-model geometry."""
+    if state.mission_setup is None or state.battlefield_state is None:
+        return False
+    record = latest_completed_objective_control(state)
+    if record is None:
+        return False
+    objective_ids = {
+        row.objective_id
+        for row in record.results
+        if row.controlled_by_player_id == controlling_player_id
+    }
+    if not objective_ids:
+        return False
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
+    scenario = battlefield_scenario_for_state(state=state)
+    return any(
+        measurement.within_control_range
+        for objective in mission_objective_geometries(state)
+        if objective.objective_id in objective_ids
+        for measurement in measure_rules_unit_to_objective(
+            scenario=scenario, rules_unit=unit, objective=objective
+        )
+    )
 
 
 def current_unit_objective_control(

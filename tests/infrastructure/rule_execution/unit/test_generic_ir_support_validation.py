@@ -42,6 +42,9 @@ from tests.shared.category_migration.generic_ir_support_validation import (
     pytest,
     shadow_legion_ir,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_enhancement_ir_validation_2026_27 as enhancement_validation,
+)
 
 
 def test_generic_ir_support_public_entry_points_fail_fast_on_invalid_inputs() -> None:
@@ -79,7 +82,7 @@ def test_supported_effect_family_validation_rejects_static_payload_drift() -> No
     source_id = _enhancement_source_id(source_row.source_row_id)
 
     with pytest.raises(generic_ir_support.Phase17FGenericIrSupportError, match="supported RuleIR"):
-        generic_ir_support._validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=_rule_ir(
                 source_id=source_id,
                 clauses=(
@@ -97,7 +100,7 @@ def test_supported_effect_family_validation_rejects_static_payload_drift() -> No
             expected_effect_count=1,
         )
     with pytest.raises(generic_ir_support.Phase17FGenericIrSupportError, match="template family"):
-        generic_ir_support._validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=_rule_ir(
                 source_id=source_id,
                 clauses=(
@@ -114,7 +117,7 @@ def test_supported_effect_family_validation_rejects_static_payload_drift() -> No
             expected_effect_count=1,
         )
     with pytest.raises(generic_ir_support.Phase17FGenericIrSupportError, match="diagnostics"):
-        generic_ir_support._validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=_rule_ir(
                 source_id=source_id,
                 clauses=(
@@ -132,7 +135,7 @@ def test_supported_effect_family_validation_rejects_static_payload_drift() -> No
             expected_effect_count=1,
         )
     with pytest.raises(generic_ir_support.Phase17FGenericIrSupportError, match="effect count"):
-        generic_ir_support._validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=_rule_ir(
                 source_id=source_id,
                 clauses=(
@@ -149,7 +152,7 @@ def test_supported_effect_family_validation_rejects_static_payload_drift() -> No
             expected_effect_count=2,
         )
     with pytest.raises(generic_ir_support.Phase17FGenericIrSupportError, match="source ID"):
-        generic_ir_support._validate_supported_effect_family_ir(
+        enhancement_validation.validate_supported_effect_family_ir(
             rule_ir=_rule_ir(
                 source_id="wrong-source",
                 clauses=(

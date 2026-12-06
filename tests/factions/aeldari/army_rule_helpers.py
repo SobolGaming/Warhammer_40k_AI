@@ -684,6 +684,13 @@ def _shooting_declaration_request_for_aeldari_vehicle(
     return _decision_request(declaration_status)
 
 
+def _aspect_shrine_shooting_unit_request(lifecycle: GameLifecycle) -> DecisionRequest:
+    request = _decision_request(lifecycle.advance_until_decision_or_terminal())
+    assert request.decision_type == SELECT_SHOOTING_UNIT_DECISION_TYPE
+    assert _AELDARI_UNIT_ID in {option.option_id for option in request.options}
+    return request
+
+
 def _aspect_shrine_lifecycle_override_request(
     *, replacement_value: int = 6, twin_linked: bool = False
 ) -> tuple[GameLifecycle, DecisionRequest]:
@@ -752,14 +759,7 @@ def _aspect_shrine_lifecycle_override_request(
         _advance_lifecycle_state_to_phase(lifecycle, BattlePhase.SHOOTING)
         lifecycle = _rehydrate_lifecycle_with_empty_decisions(lifecycle)
 
-    unit_request = _decision_request(
-        _decline_stratagem_window_if_present(
-            lifecycle,
-            lifecycle.advance_until_decision_or_terminal(),
-            result_id="aspect-token-decline-shooting-start-window",
-        )
-    )
-    assert unit_request.decision_type == SELECT_SHOOTING_UNIT_DECISION_TYPE
+    unit_request = _aspect_shrine_shooting_unit_request(lifecycle)
     type_status = lifecycle.submit_decision(
         DecisionResult.for_request(
             result_id="aspect-token-select-shooting-unit",

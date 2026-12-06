@@ -701,9 +701,17 @@ def post_shoot_hit_target_effect_groups(
     context: AttackSequenceCompletedContext,
 ) -> tuple[_SelectedTargetGroup, ...]:
     if (
-        context.source_phase is not BattlePhase.SHOOTING
+        context.state.current_battle_phase is not BattlePhase.SHOOTING
+        or context.source_phase is not BattlePhase.SHOOTING
         or context.attack_sequence.source_phase is not BattlePhase.SHOOTING
         or context.attack_sequence.attacker_player_id != context.state.active_player_id
+    ):
+        return ()
+    # This consumer admits only clauses triggered in the shooter's Shooting phase.
+    reaction = context.state.out_of_phase_shooting_state
+    if reaction is not None and any(
+        sequence is not None and sequence.sequence_id == context.attack_sequence.sequence_id
+        for sequence in (reaction.attack_sequence, reaction.pending_completed_attack_sequence)
     ):
         return ()
     player_id = _validate_identifier("player_id", context.attack_sequence.attacker_player_id)
@@ -809,6 +817,13 @@ def _fight_start_groups_for_record(
                         phase=BattlePhase.FIGHT,
                         hook_id=CATALOG_IR_SELECTED_TARGET_EFFECT_CONSUMER_ID,
                         submission_kind=_FIGHT_START_SUBMISSION_KIND,
+                        optional=(
+                            selection_clause.trigger is not None
+                            and parameter_payload(selection_clause.trigger.parameters).get(
+                                "optional"
+                            )
+                            is True
+                        ),
                     )
                 )
     return tuple(groups)

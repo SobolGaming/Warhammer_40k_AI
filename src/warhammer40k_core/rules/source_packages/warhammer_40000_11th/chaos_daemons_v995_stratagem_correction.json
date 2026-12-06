@@ -1,0 +1,109 @@
+{
+  "corrections": [
+    {
+      "after": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "during_phase:charge"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "start_phase:charge"
+        ]
+      },
+      "detachment_id": "daemonic-incursion",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:daemonic-incursion:000008437003",
+      "stratagem_id": "000008437003"
+    },
+    {
+      "after": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "during_phase:fight | during_phase:shooting"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "start_phase:fight | start_phase:shooting"
+        ]
+      },
+      "detachment_id": "daemonic-incursion",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:daemonic-incursion:000008437004",
+      "stratagem_id": "000008437004"
+    },
+    {
+      "after": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "during_phase:movement"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "start_phase:movement"
+        ]
+      },
+      "detachment_id": "daemonic-incursion",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:daemonic-incursion:000008437005",
+      "stratagem_id": "000008437005"
+    },
+    {
+      "after": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "during_phase:fight"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "start_phase:fight"
+        ]
+      },
+      "detachment_id": "shadow-legion",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:shadow-legion:000009979003",
+      "stratagem_id": "000009979003"
+    },
+    {
+      "after": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "during_phase:shooting"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "start_phase:shooting"
+        ]
+      },
+      "detachment_id": "shadow-legion",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:shadow-legion:000009979005",
+      "stratagem_id": "000009979005"
+    },
+    {
+      "after": {
+        "command_point_cost": 2,
+        "timing_tags": [
+          "end_phase:movement"
+        ]
+      },
+      "before": {
+        "command_point_cost": 1,
+        "timing_tags": [
+          "end_phase:movement"
+        ]
+      },
+      "detachment_id": "cavalcade-of-chaos",
+      "source_id": "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:cavalcade-of-chaos:chaos-daemons:cavalcade-of-chaos:from-beyond-the-veil",
+      "stratagem_id": "chaos-daemons:cavalcade-of-chaos:from-beyond-the-veil"
+    }
+  ],
+  "official_pack_sha256": "de3f7c0319fa96530dfa687a516668cf7e52dc9d5a87954c44c7e38842569075",
+  "official_pack_source_id": "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2",
+  "schema_version": "chaos-daemons-v995-stratagem-correction-v1"
+}

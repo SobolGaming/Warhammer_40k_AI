@@ -129,6 +129,12 @@ def test_starfang_source_smoke_binding_and_predecessor_are_exact() -> None:
                 and not any(ROOT.glob(path))
             )
         ]
+        if name == "cumulative-exact-016":
+            # Terminal restore adds one owner to the existing operation.
+            expected_operation["owners"] = [
+                *cast(list[str], expected_operation["owners"]),
+                "record_catalog_static_rule_effects",
+            ]
         assert object_value(mapping["operations"])[name] == expected_operation
 
 

@@ -475,8 +475,10 @@ def effect_is_immediate_selected_target_battle_shock(effect: RuleEffectSpec) -> 
     if effect.kind is not RuleEffectKind.SET_CONTEXTUAL_STATUS:
         return False
     parameters = parameter_payload(effect.parameters)
+    roll_modifier = parameters.pop("roll_modifier", 0)
     return (
-        frozenset(parameters) == _IMMEDIATE_BATTLE_SHOCK_PARAMETER_KEYS
+        type(roll_modifier) is int
+        and frozenset(parameters) == _IMMEDIATE_BATTLE_SHOCK_PARAMETER_KEYS
         and parameters.get("reason") == "forced_by_ability"
         and parameters.get("rules_context") == "battle_shock"
         and parameters.get("status") == "force_battle_shock_test"
@@ -534,7 +536,13 @@ def _fight_start_selection_trigger_is_supported(clause: RuleClause) -> bool:
     parameters = parameter_payload(trigger.parameters)
     parameter_keys = frozenset(parameters)
     return (
-        parameter_keys == _FIGHT_START_TRIGGER_PARAMETER_KEYS
+        (
+            parameter_keys == _FIGHT_START_TRIGGER_PARAMETER_KEYS
+            or (
+                parameter_keys == _FIGHT_START_TRIGGER_PARAMETER_KEYS | {"optional"}
+                and parameters["optional"] is True
+            )
+        )
         and parameters.get("edge") == "start"
         and parameters.get("owner") is None
         and parameters.get("phase") == BattlePhase.FIGHT.value

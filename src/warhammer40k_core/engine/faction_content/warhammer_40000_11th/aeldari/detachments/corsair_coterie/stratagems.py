@@ -62,12 +62,9 @@ from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     resolve_mortal_wound_decision,
 )
-from warhammer40k_core.engine.objective_control import (
-    ObjectiveControlContext,
-    ObjectiveControlRecord,
-    ObjectiveControlResult,
-    ObjectiveControlTiming,
-    resolve_objective_control,
+from warhammer40k_core.engine.movement_phase_engagement_history import (
+    ALLOW_EMPTY_PHASE_START_ENGAGEMENT,
+    REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT,
 )
 from warhammer40k_core.engine.phase import (
     BattlePhase,
@@ -83,15 +80,13 @@ from warhammer40k_core.engine.physical_engagement import (
 from warhammer40k_core.engine.profile_modifiers import profile_with_delta
 from warhammer40k_core.engine.reaction_windows import ReactionWindow, ReactionWindowKind
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-from warhammer40k_core.engine.runtime_modifiers import (
-    RuntimeModifierRegistry,
-    WeaponProfileModifierContext,
-)
+from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
 from warhammer40k_core.engine.source_backed_rerolls import (
     source_backed_reroll_permission_effect_payload,
 )
 from warhammer40k_core.engine.stratagems import (
     DESTROYED_ENEMY_UNIT_CONTEXT_KEY,
+    DESTROYED_TARGET_BY_JUST_SHOT_UNIT_TARGET_POLICY_ID,
     DESTROYED_TARGET_UNIT_CONTEXT_KEY,
     ENGAGED_ENEMY_UNIT_CONTEXT_KEY,
     ENGAGED_ENEMY_UNIT_EFFECT_SELECTION_KIND,
@@ -125,6 +120,7 @@ from warhammer40k_core.engine.triggered_movement_selection import (
     triggered_movement_unit_selection_request,
 )
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.unit_objective_control import unit_within_controlled_objective_range
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_aeldari_corsair_coterie_ir_support_2026_27 as corsair_coterie_ir,
 )
@@ -543,7 +539,11 @@ def validate_cloak_and_shadow(context: StratagemHandlerContext) -> StratagemHand
             handler_id=CLOAK_AND_SHADOW_HANDLER_ID,
             reason="target_not_infantry",
         )
-    if not _unit_within_controlled_objective_range(context, unit_instance_id=unit_id):
+    if not unit_within_controlled_objective_range(
+        state=context.state,
+        unit_instance_id=unit_id,
+        controlling_player_id=context.use_record.player_id,
+    ):
         return StratagemHandlerExecutionResult.invalid(
             handler_id=CLOAK_AND_SHADOW_HANDLER_ID,
             reason="target_not_within_controlled_objective",
@@ -679,7 +679,7 @@ def _pirates_due_record() -> StratagemCatalogRecord:
             target_kind=StratagemTargetKind.FRIENDLY_UNIT,
             enumerable=True,
             target_policy_id=NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
-            required_faction_keywords=(AELDARI,),
+            required_keywords=(AELDARI,),
         ),
         effect_payload=_generic_rule_ir_payload(
             corsair_coterie_ir.PIRATES_DUE_DESCRIPTOR_ID,
@@ -711,12 +711,15 @@ def _lethal_ruse_record() -> StratagemCatalogRecord:
             target_kind=StratagemTargetKind.FRIENDLY_UNIT,
             enumerable=True,
             target_policy_id=JUST_FELL_BACK_UNIT_TARGET_POLICY_ID,
-            required_faction_keywords=(AELDARI,),
+            required_keywords=(AELDARI,),
         ),
         effect_payload={
             **_generic_rule_ir_payload(corsair_coterie_ir.LETHAL_RUSE_DESCRIPTOR_ID),
             "effect_selection_kind": ENGAGED_ENEMY_UNIT_EFFECT_SELECTION_KIND,
             "effect_selection_required_target_keywords": [ANHRATHE],
+            REQUIRES_MOVEMENT_PHASE_START_ENGAGEMENT: True,
+            ALLOW_EMPTY_PHASE_START_ENGAGEMENT: True,
+            "requires_own_turn": True,
         },
     )
 
@@ -742,11 +745,11 @@ def _outcast_ambush_record() -> StratagemCatalogRecord:
             enumerable=True,
             target_policy_id=NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
             required_keywords_any=(RANGERS, SHROUD_RUNNERS),
-            required_faction_keywords=(AELDARI,),
         ),
-        effect_payload=_generic_rule_ir_payload(
-            corsair_coterie_ir.OUTCAST_AMBUSH_DESCRIPTOR_ID,
-        ),
+        effect_payload={
+            **_generic_rule_ir_payload(corsair_coterie_ir.OUTCAST_AMBUSH_DESCRIPTOR_ID),
+            "requires_own_turn": True,
+        },
     )
 
 
@@ -774,10 +777,10 @@ def _into_the_breach_record() -> StratagemCatalogRecord:
             enumerable=True,
             target_policy_id=JUST_SHOT_UNIT_TARGET_POLICY_ID,
             required_keywords=(ANHRATHE,),
-            required_faction_keywords=(AELDARI,),
         ),
         effect_payload={
             **_generic_rule_ir_payload(corsair_coterie_ir.INTO_THE_BREACH_DESCRIPTOR_ID),
+            "requires_own_turn": True,
             "required_non_empty_trigger_context_keys": [DESTROYED_ENEMY_UNIT_CONTEXT_KEY],
         },
     )
@@ -808,12 +811,12 @@ def _cloak_and_shadow_record() -> StratagemCatalogRecord:
             target_kind=StratagemTargetKind.FRIENDLY_UNIT,
             enumerable=True,
             target_policy_id=SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID,
-            required_keywords=(INFANTRY,),
-            required_faction_keywords=(AELDARI,),
+            required_keywords=(AELDARI, INFANTRY),
         ),
-        effect_payload=_generic_rule_ir_payload(
-            corsair_coterie_ir.CLOAK_AND_SHADOW_DESCRIPTOR_ID,
-        ),
+        effect_payload={
+            **_generic_rule_ir_payload(corsair_coterie_ir.CLOAK_AND_SHADOW_DESCRIPTOR_ID),
+            "requires_opponent_turn": True,
+        },
     )
 
 
@@ -836,11 +839,12 @@ def _vengeful_sorrow_record() -> StratagemCatalogRecord:
         target_spec=StratagemTargetSpec(
             target_kind=StratagemTargetKind.FRIENDLY_UNIT,
             enumerable=True,
-            required_keywords=(INFANTRY,),
-            required_faction_keywords=(AELDARI,),
+            target_policy_id=DESTROYED_TARGET_BY_JUST_SHOT_UNIT_TARGET_POLICY_ID,
+            required_keywords=(AELDARI, INFANTRY),
         ),
         effect_payload={
             **_generic_rule_ir_payload(corsair_coterie_ir.VENGEFUL_SORROW_DESCRIPTOR_ID),
+            "requires_opponent_turn": True,
             "required_non_empty_trigger_context_keys": [DESTROYED_TARGET_UNIT_CONTEXT_KEY],
             "target_forbidden_if_battle_shocked": True,
             "target_forbidden_if_within_engagement_range": True,
@@ -1229,44 +1233,6 @@ def _ability_integer_value(ability: AbilityDescriptor) -> int:
     if type(parameter.value) is not int:
         raise GameLifecycleError("Rapid Fire ability value must be an integer.")
     return parameter.value
-
-
-def _unit_within_controlled_objective_range(
-    context: StratagemHandlerContext,
-    *,
-    unit_instance_id: str,
-) -> bool:
-    record = _objective_control_record(context)
-    return any(
-        result.controlled_by_player_id == context.use_record.player_id
-        and _objective_result_has_unit(result=result, unit_instance_id=unit_instance_id)
-        for result in record.results
-    )
-
-
-def _objective_control_record(context: StratagemHandlerContext) -> ObjectiveControlRecord:
-    if context.state.mission_setup is None or context.state.battlefield_state is None:
-        raise GameLifecycleError("Corsair Coterie objective checks require mission setup.")
-    return resolve_objective_control(
-        ObjectiveControlContext.from_game_state(
-            context.state,
-            timing=ObjectiveControlTiming.PHASE_END,
-            phase=context.eligibility_context.phase,
-            ruleset_descriptor=context.ruleset_descriptor,
-            runtime_modifier_registry=RuntimeModifierRegistry.empty(),
-        )
-    )
-
-
-def _objective_result_has_unit(
-    *,
-    result: ObjectiveControlResult,
-    unit_instance_id: str,
-) -> bool:
-    requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
-    return any(
-        contribution.unit_instance_id == requested_unit_id for contribution in result.contributors
-    )
 
 
 def _unit_is_engaged(

@@ -887,6 +887,184 @@
       "sensitive": true,
       "mandatory": true
     },
+    "world-eaters-wave1-test-evidence": {
+      "paths": [
+        "tests/factions/world_eaters/berzerkers_battle_smoke.py",
+        "tests/factions/world_eaters/berzerkers_v995_fixtures.py",
+        "tests/factions/world_eaters/unit/test_v995_detachments.py",
+        "tests/rules/section13/test_visibility.py",
+        "tests/rules/section13/world_eaters_round_two_cover.json"
+      ],
+      "owners": [
+        "@document",
+        "@module",
+        "ContinuationChoices",
+        "ContinuationChoices.choose_option",
+        "ContinuationChoices.generate_payload",
+        "_CoverPrismPayload",
+        "_check_boundary",
+        "_check_rosters",
+        "_completed_phases",
+        "_exact_cover_prism",
+        "_first_attack_completed",
+        "_play",
+        "_receipt",
+        "_report_boundary",
+        "_restore",
+        "declare_mirror_melee",
+        "main",
+        "staged_mirror_fight",
+        "test_aspire_to_infamy_modifies_only_character_melee_and_replays",
+        "test_round_two_circular_model_terrain_cause",
+        "test_v995_detachment_inventory_is_available_to_the_native_roster"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "world-eaters-v995-detachment-test-scenarios": {
+      "paths": [
+        "tests/factions/world_eaters/unit/apoplectic_frenzy_scenarios.py",
+        "tests/factions/world_eaters/unit/battle_lust_scenarios.py",
+        "tests/factions/world_eaters/unit/berzerker_glaive_scenarios.py",
+        "tests/factions/world_eaters/unit/berzerkers_v995_roster_source_scenarios.py",
+        "tests/factions/world_eaters/unit/berzerkers_wrath_scenarios.py",
+        "tests/factions/world_eaters/unit/blood_offering_scenarios.py",
+        "tests/factions/world_eaters/unit/favoured_of_khorne_scenarios.py",
+        "tests/factions/world_eaters/unit/frenzied_resilience_scenarios.py",
+        "tests/factions/world_eaters/unit/helm_of_brazen_ire_scenarios.py",
+        "tests/factions/world_eaters/unit/relentless_rage_scenarios.py",
+        "tests/factions/world_eaters/unit/scorn_the_witch_scenarios.py",
+        "tests/factions/world_eaters/unit/skulls_for_the_skull_throne_scenarios.py",
+        "tests/factions/world_eaters/unit/test_v995_detachments.py",
+        "tests/factions/world_eaters/unit/vessels_enhancements_scenarios.py"
+      ],
+      "owners": [
+        "@module",
+        "_action",
+        "_answer_unrelated_choice",
+        "_apply_rage_eternal",
+        "_assert_keyword_grant_authentication",
+        "_assert_native_fight",
+        "_assert_replay",
+        "_assert_restored_grant_authority",
+        "_battle",
+        "_catalog_reroll_abilities",
+        "_cavalcade_vs_berzerkers_retreat_session",
+        "_check_blessings_consumers",
+        "_check_native_wall",
+        "_checkpoint",
+        "_choose",
+        "_completed_pools",
+        "_decline_command_reroll",
+        "_deploy",
+        "_equip_glaive",
+        "_finish_movement",
+        "_fire_at",
+        "_grant_conditional_leader_charge_rerolls",
+        "_hazardous_checkpoint",
+        "_move",
+        "_muster_request",
+        "_normal_damage",
+        "_options",
+        "_pose",
+        "_reach_battle_movement",
+        "_reach_hazardous_scorn",
+        "_resolve_fight_request",
+        "_restored",
+        "_shooting_checkpoint",
+        "_stage_rage_eternal_casualty",
+        "_strict_round_trip",
+        "_surge_event",
+        "_surge_rolls",
+        "_terrain_objective",
+        "advance_to_death",
+        "blood_offering_checkpoint",
+        "blood_offering_package",
+        "build_development_catalog",
+        "build_native_package",
+        "build_opening",
+        "build_package",
+        "build_prince_rows",
+        "build_roster",
+        "build_shooting_session",
+        "build_v995",
+        "build_v995_roster",
+        "build_vessels_package",
+        "charge_session",
+        "complete_hack_and_slash_charge",
+        "exercise_archslaughterer_activates_only_for_attached_unit_and_spends_army_use",
+        "exercise_battle_lust_attached_charge_whole_roll_choice_and_replay",
+        "exercise_battle_lust_requires_a_living_assigned_bearer_in_the_charging_unit",
+        "exercise_berzerkers_wrath_pays_once_replaces_the_roll_and_replays",
+        "exercise_berzerkers_wrath_requires_cp_and_a_native_surge_grant",
+        "exercise_blood_offering_does_not_offer_without_both_authorities_and_cp",
+        "exercise_blood_offering_native_death_accept_decline_restore_and_replay",
+        "exercise_blood_offering_native_desperate_escape_uses_pre_removal_range",
+        "exercise_favoured_native_blessings_roll",
+        "exercise_fight_casualty_offers_skulls_to_its_destroying_unit",
+        "exercise_fight_destruction_of_vehicle_model_never_offers_skulls",
+        "exercise_frenzy_grants_attached_unit_a_legal_charge_until_turn_end",
+        "exercise_frenzy_offers_before_roll_and_decline_preserves_cp",
+        "exercise_frenzy_requires_cp_and_own_movement",
+        "exercise_gateways_is_legal_on_source_princes_and_grants_native_mobile_and_charge",
+        "exercise_gateways_rejects_a_non_prince_and_archslaughterer_cannot_use_full_export",
+        "exercise_glaive_does_not_modify_the_bearers_plasma_pistol",
+        "exercise_glaive_fight_modifies_only_the_bearers_eligible_weapons",
+        "exercise_hack_and_slash_later_fight_window_changes_armour_saves_and_expires",
+        "exercise_hack_and_slash_reopens_after_an_eligible_fight_pass",
+        "exercise_native_allocated_damage_and_replay",
+        "exercise_native_catalog_battle_lust_cost_and_bearer_eligibility",
+        "exercise_native_relentless_rage_uses_the_selected_detachment_rule",
+        "exercise_native_wrath_of_khorne_excludes_invocatus_formation",
+        "exercise_punish_the_craven_native_fall_back",
+        "exercise_relentless_rage_resolves_native_fight_on_the_opponents_turn",
+        "exercise_scorn_resumes_native_hazardous_after_restore_and_replay",
+        "exercise_scorn_the_witch_interrupts_native_mortal_wound_allocation",
+        "exercise_stock_frenzied_resilience_protects_both_fight_activations",
+        "exercise_stock_helm_cost_and_eligibility",
+        "favoured_package",
+        "favoured_session",
+        "frenzy_roster",
+        "glaive_opening",
+        "grant_persisting_charge_reroll",
+        "hack_and_slash_options",
+        "hack_and_slash_session",
+        "pick_vessels_option",
+        "place_rule_test_unit",
+        "place_scorn_unit",
+        "reach_archslaughterer",
+        "reach_charge",
+        "reach_player_a_blessings",
+        "resolved_charge_roll",
+        "scoped_vessels_roster",
+        "select_charger",
+        "shooting",
+        "skip_vessels_request",
+        "submit_blessings_choice",
+        "submit_lethal_escape",
+        "submitted_package",
+        "test_v995_apoplectic_frenzy",
+        "test_v995_archslaughterer",
+        "test_v995_berzerker_glaive",
+        "test_v995_berzerkers_wrath",
+        "test_v995_blood_offering",
+        "test_v995_detachment_session_clauses",
+        "test_v995_favoured_of_khorne",
+        "test_v995_gateways_to_glory",
+        "test_v995_hack_and_slash",
+        "test_v995_scorn_the_witch_hazardous_replay",
+        "test_v995_skulls_excludes_vehicle_casualty",
+        "test_v995_skulls_for_the_skull_throne",
+        "test_v995_wrath_of_khorne_excludes_ineligible_native_fighters",
+        "test_v995_wrath_of_khorne_native_fight",
+        "vessels_session",
+        "vessels_state"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
     "world-eaters-fight-source-and-audit": {
       "paths": [
         "docs/factions/audit/berzerkers-v995.md",
@@ -17582,7 +17760,8 @@
       ],
       "owners": [
         "@module",
-        "_persisting_effect_for_source"
+        "_persisting_effect_for_source",
+        "record_catalog_static_rule_effects"
       ],
       "families": [
         "reconstruction",
@@ -40020,6 +40199,7 @@
         "request_charge_preselection_stratagem",
         "_stratagem_use_options_for_records",
         "_not_selected_to_charge_target_error",
+        "not_selected_to_charge_target_error",
         "_target_binding_error"
       ],
       "families": [],
@@ -43162,6 +43342,1497 @@
         "tests/rules/section06/test_visibility.py"
       ],
       "sensitive": false
+    },
+    "daemons-v995-cavalcade-stratagem-timing": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py"
+      ],
+      "owners": [
+        "_from_beyond_the_veil_record"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-incursion-distance-grant": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/rule.py"
+      ],
+      "owners": [
+        "denizens_of_the_warp_distance_grants"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-incursion-stratagem-rules": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/daemonic_incursion/stratagems.py"
+      ],
+      "owners": [
+        "_denizens_of_the_warp_record",
+        "_draught_of_terror_fight_record",
+        "_draught_of_terror_shooting_record",
+        "_warp_surge_record"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-shadow-legion-stratagem-rules": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/shadow_legion/stratagems.py"
+      ],
+      "owners": [
+        "_shadow_legion_effect_metadata",
+        "_shadow_legion_timing"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "committed-deep-strike-rule-ability-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_effects.py"
+      ],
+      "owners": [
+        "_generic_rule_effect_grants_ability",
+        "_generic_rule_effect_payload_or_none",
+        "_matches_native_stratagem_effect",
+        "generic_rule_ability_effects_for_unit"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "attached-reserve-checkpoint-projection": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_state_queries.py"
+      ],
+      "owners": [
+        "@module",
+        "unarrived_reserve_unit_ids_for_player"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "committed-deep-strike-checkpoint-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py"
+      ],
+      "owners": [
+        "_validate_committed_deep_strike_request"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "committed-deep-strike-placement-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_reserve_arrival_integrity.py"
+      ],
+      "owners": [
+        "_validate_ordinary_arrival_selection_chain"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "committed-deep-strike-target-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_targeting.py"
+      ],
+      "owners": [
+        "_deep_strike_arriving_unit_ids"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-detachment-window-tests": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_v995_detachment_stratagem_windows.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_corrupt_attached_reserve_restore_rejected",
+        "_assert_denizens_source_identity",
+        "_denizens_reserve_session",
+        "_denizens_scene",
+        "_incursion_component_definitions",
+        "test_attached_flamers_normal_movement_selection_restores",
+        "test_denizens_requires_committed_deep_strike",
+        "test_detachment_stratagem_cost_and_window",
+        "test_draught_of_terror_viewer_submission_and_replay",
+        "test_native_v995_roster_metadata_correction"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-stratagem-catalog-generator": {
+      "paths": [
+        "tools/generate_chaos_daemons_v995_stratagem_correction.py"
+      ],
+      "owners": [
+        "@module",
+        "_runtime_metadata",
+        "build_artifact",
+        "main"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-denizens-archived-target-test": {
+      "paths": [
+        "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py"
+      ],
+      "owners": [
+        "@module",
+        "test_denizens_target_policy_requires_deep_strike_arriving_unit"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "daemons-v995-two-round-opt-in-fixture": {
+      "paths": [
+        "tests/support/daemons_v995_native_smoke.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_completed_phases",
+        "_assert_reserve_history",
+        "_drive_smoke",
+        "_placements",
+        "_reserve_action",
+        "_sequencing_option_id",
+        "_start_matchup",
+        "_verify_replay",
+        "_write_checkpoint",
+        "main"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "command-start-pause-history-reconstruction": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_phase_start_history.py"
+      ],
+      "owners": [
+        "validate_occurrence"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "command-start-objective-stratagem-provider": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_boundary_registries.py"
+      ],
+      "owners": [
+        "@module",
+        "command_start_stratagem_candidates",
+        "with_command_start_objective_stratagems"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "command-start-objective-stratagem-source-predicate": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_timing_candidates.py"
+      ],
+      "owners": [
+        "is_command_start_objective_stratagem"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "record-only-stratagem-target-discovery": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "owners": [
+        "_record_can_enumerate_targets"
+      ],
+      "families": [
+        "reconstruction",
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "daemons-v995-native-detachment-matrix": {
+      "paths": [
+        "tests/factions/chaos_daemons/unit/test_v995_detachment_stratagem_windows.py"
+      ],
+      "owners": [
+        "_cavalcade_apocalyptic_steeds_applies_movement_upgrade_through_lifecycle",
+        "_cavalcade_from_beyond_the_veil_arrives_from_strategic_reserves_round_one",
+        "_cavalcade_soul_shattering_charge_extends_melee_targeting_through_lifecycle",
+        "_cavalcade_unholy_avalanche_grants_fall_back_shoot_and_charge_permissions",
+        "_cavalcade_warp_riders_moves_bloodcrushers_through_exact_event_ruin",
+        "_component_definitions",
+        "_decline_stratagem_window_if_present",
+        "_drain_fight_movement_requests",
+        "_engaged_target_ids",
+        "_melee_declaration_for_weapon",
+        "_melee_proposal_payload",
+        "_request_carries_generic_rule_effect",
+        "_required_generic_rule_effect_for_unit",
+        "_required_melee_weapon_for_model",
+        "_rewrite_carried_ingress_effect_as_non_placement",
+        "_rule_effect_parameters",
+        "_state_at_phase",
+        "test_cavalcade_inescapable_manifestations_native_window",
+        "test_cavalcade_native_lifecycle",
+        "test_corrupt_realspace_marker_and_rules_unit_authority",
+        "test_corrupt_realspace_native_command_window",
+        "test_inescapable_manifestations_targets_mounted_friend_of_attached_fallback",
+        "test_phase_stratagem_viewer_submission_and_replay"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "cavalcade-native-detachment-fixture": {
+      "paths": [
+        "tests/support/cavalcade_detachment_fixtures.py"
+      ],
+      "owners": [
+        "@module",
+        "_cavalcade_datasheet",
+        "_exact_phase17n_warp_riders_ruin",
+        "_longest_ground_wall",
+        "_selected_cavalcade_enhancement_ids",
+        "_unit_muster_selection",
+        "_with_model_poses",
+        "advance_to_movement_unit_selection_with_reserve",
+        "army_muster_request",
+        "bloodcrushers_cavalcade_config_with_traversal_ruins",
+        "bloodcrushers_deployment_pose",
+        "cavalcade_catalog",
+        "cavalcade_config",
+        "decline_stratagem_target_proposal_if_present",
+        "event_payload",
+        "grant_cp",
+        "mission_setup",
+        "move_enemy_unit_into_coherent_side_engagement",
+        "place_warp_riders_ruins_traversal_positions",
+        "rehydrate_lifecycle_with_empty_decisions",
+        "require_unit_placement",
+        "required_option_id_containing",
+        "runtime_content_bundle",
+        "soul_shattering_charge_fixture",
+        "strategic_reserve_placement",
+        "submit_placement_proposal",
+        "warp_riders_ruins_traversal_vector",
+        "warp_riders_traversal_ruin_from_state"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "sticky-objective-attached-lineage-provenance": {
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_record_authority.py"
+      ],
+      "owners": [
+        "_validate_sticky_state_provenance"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "cavalcade-inescapable-canonical-target-source": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/cavalcade_of_chaos/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_inescapable_manifestations_record"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-corrupt-realspace-archived-target-test": {
+      "paths": [
+        "tests/unit/test_phase17g_chaos_daemons_daemonic_incursion.py"
+      ],
+      "owners": [
+        "test_corrupt_realspace_target_policy_uses_controlled_objective_selection"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "aeldari-wave1-enhancement-bearer-keywords": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "EnhancementDefinition",
+        "EnhancementDefinition.__post_init__",
+        "EnhancementDefinition.from_payload",
+        "EnhancementDefinition.to_payload",
+        "EnhancementDefinitionPayload"
+      ],
+      "paths": [
+        "src/warhammer40k_core/core/detachment.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-formation-keyword-sources": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "core_keyword_sources_after_grant"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/core_ability_state.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-enhancement-keyword-scope": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "EnhancementUnitKeywordGrant",
+        "EnhancementUnitKeywordGrant.__post_init__",
+        "EnhancementUnitKeywordGrant.to_payload",
+        "EnhancementUnitKeywordGrantPayload",
+        "_apply_unit_keyword_grant"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/enhancement_effects.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-battle-focus-movement-identity": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_battle_focus_spend_payload_for_context",
+        "_eligible_agile_manoeuvre_army_and_unit",
+        "_movement_replay_payload",
+        "_unit_by_id",
+        "flitting_shadows_movement_grant",
+        "star_engines_movement_grant",
+        "swift_as_the_wind_movement_grant"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/army_rule.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-enhancement-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_archraider_character_models",
+        "_archraider_model_options",
+        "_archraider_model_selection_requests",
+        "_owner_for_unit",
+        "_unit_geometry_models",
+        "_unit_has_persisting_effect",
+        "_unit_is_afflicted_by_infamy",
+        "apply_archraider_model_selection_result",
+        "archraider_model_selection_candidates",
+        "archraider_model_selection_request",
+        "runtime_contribution",
+        "webway_pathstone_deep_strike_effect"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/enhancements.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-detachment-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_result_has_unit_in_range",
+        "_unit_has_keyword",
+        "_void_thieves_states_for_army",
+        "relentless_raiders_mortal_wound_effects"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/rule.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-corsair-stratagem-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_cloak_and_shadow_record",
+        "_into_the_breach_record",
+        "_lethal_ruse_record",
+        "_objective_control_record",
+        "_objective_result_has_unit",
+        "_outcast_ambush_record",
+        "_pirates_due_record",
+        "_unit_within_controlled_objective_range",
+        "_vengeful_sorrow_record",
+        "validate_cloak_and_shadow"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/corsair_coterie/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-outcast-detachment-rules": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_enemy_placed_unit_ids",
+        "_unit_has_keyword",
+        "_unit_in_army",
+        "apply_far_reaching_doom"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/rule.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-enhancement-bearer-validation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_append_enhancement_target_requirement_violations"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/roster_bearer_validation.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-objective-ownership-range": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "latest_completed_objective_control",
+        "unit_within_controlled_objective_range"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/unit_objective_control.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-roster-fixture": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "anvanth_mirror_config",
+        "october_muster_request",
+        "pinned_anvanth"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-native-game-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_submit_decision",
+        "play_anvanth_mirror"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-integration-package": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module"
+      ],
+      "paths": [
+        "tests/factions/aeldari/integration/__init__.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-round-smoke-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "test_anvanth_plays_two_rounds_on_official_reconnaissance_layout"
+      ],
+      "paths": [
+        "tests/factions/aeldari/integration/test_anvanth_two_rounds.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-october-muster-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "test_anvanth_strictly_musters_with_october_points",
+        "test_outcast_upgrade_native_bearer_eligibility"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_anvanth_october_muster.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-archraider-previous-start-binding": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_CorsairCoterieEnhancementsModule",
+        "_CorsairCoterieEnhancementsModule.apply_archraider_model_selection_result",
+        "_CorsairCoterieEnhancementsModule.archraider_model_selection_request",
+        "_corsair_apply_archraider_model_selection_result",
+        "_corsair_archraider_model_selection_request",
+        "_corsair_archraider_setup_hook_id",
+        "aeldari_corsair_coterie_battle_formation_abilities"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry_aeldari_defaults.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-native-card-fixtures": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_assert_archraider_replay",
+        "_assert_start_battle_history_rejected",
+        "_opponent_ambush_window",
+        "_restore_archraider_choice",
+        "assert_archraider_native_decisions",
+        "assert_detachment_inventory",
+        "assert_infamy_objective_control",
+        "assert_outcast_ambush_shot",
+        "assert_outcast_upgrade_shot",
+        "assert_pirates_due_fight",
+        "assert_simultaneous_archraider_and_piratical_raiders",
+        "assert_veterans_native_muster",
+        "assert_voidstone_save",
+        "card_assignment",
+        "committed_rifle_pool"
+      ],
+      "paths": [
+        "tests/factions/aeldari/wave1_card_scenarios.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-detachment-regression-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_pathstone_component_config",
+        "pathstone_window",
+        "test_archraider_native_start_battle_and_cost",
+        "test_cloak_and_shadow_uses_core_stealth_for_every_model_in_attached_unit",
+        "test_cloak_and_shadow_uses_recorded_owner_and_live_range",
+        "test_far_reaching_doom_grants_and_expires_on_canonical_rules_unit",
+        "test_infamy_uses_native_objective_control_modifier",
+        "test_into_the_breach_accepts_the_attached_shooter_after_destroying_an_enemy_unit",
+        "test_lethal_ruse_attached_offer_uses_movement_opening_engagement",
+        "test_lethal_ruse_native_damage_and_charge_permission_replay_after_restore",
+        "test_outcast_upgrade_changes_native_shooting",
+        "test_pinned_detachment_inventory_loads",
+        "test_pirates_due_changes_native_fight_rerolls",
+        "test_relentless_raiders_requires_a_recorded_owner_and_qualifying_move",
+        "test_simultaneous_archraider_and_piratical_raiders",
+        "test_vengeful_sorrow_only_offers_the_formation_that_lost_a_model",
+        "test_veterans_and_archraider_bearer_eligibility",
+        "test_void_thieves_secures_an_objective_once_per_attached_rules_unit",
+        "test_voidstone_changes_native_saves",
+        "test_webway_pathstone_accept_decline_and_exact_replay",
+        "test_webway_pathstone_applies_at_native_attached_reserve_declaration"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-anvanth-catalog-generation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_enhancement_definitions"
+      ],
+      "paths": [
+        "tools/generate_court_of_slaughter_anvanth_catalog.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-outcast-post-shot-stratagem-definition": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_post_shot_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/aeldari/detachments/path_of_the_outcast/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-detachment-component-fixtures": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "component_detachment_definitions",
+        "detachment_checkpoint"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-pathstone-component-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "commit_pathstone_deep_strike",
+        "submit_pathstone_opening_decision"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-turn-gate-and-post-shot-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_cloak_and_shadow_native_offer_keeps_canonical_target_after_restore",
+        "test_outcast_ambush_offers_only_on_own_shooting_turn",
+        "test_outcast_post_shooting_cards_restore_and_replay"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-pathstone-component-muster": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "pathstone_component_muster_requests"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-post-shooting-native-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "assert_eldritch_suppression_result",
+        "assert_later_veil_shot",
+        "assert_outcast_expiration",
+        "assert_outcast_hit_target_rejections",
+        "assert_post_shot_distance",
+        "commit_corsair_post_shot_movement",
+        "corsair_shooting_casualty_window"
+      ],
+      "paths": [
+        "tests/factions/aeldari/anvanth_v995_game.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-retain-post-shoot-catalog-hook": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "has_post_shoot_hit_target_effect_runtime_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": true
+    },
+    "aeldari-wave1-corsair-casualty-native-test": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_corsair_casualty_stratagem_commits_attached_movement_after_restore"
+      ],
+      "paths": [
+        "tests/factions/aeldari/unit/test_wave1_detachments.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-start-battle-tracked-target-candidates": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "CatalogTrackedTargetRuntime.battle_round_start_candidates",
+        "CatalogTrackedTargetRuntime.start_battle_bindings",
+        "CatalogTrackedTargetRuntime.start_battle_candidates",
+        "_build_request_from_effect",
+        "_tracked_target_candidates"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_tracked_target_runtime.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-start-battle-choice-authority": {
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "StartBattleHookBinding",
+        "StartBattleHookBinding.__post_init__",
+        "StartBattleHookRegistry._candidates_for",
+        "StartBattleHookRegistry._legacy_request_for",
+        "StartBattleHookRegistry._sequenced_request_for",
+        "StartBattleHookRegistry._validate_retained_sequence",
+        "StartBattleHookRegistry.next_request_for",
+        "StartBattleHookRegistry.validate_pending_request",
+        "StartBattleHookRegistry.validate_pending_sequence",
+        "StartBattleRequestContext",
+        "StartBattleRequestContext.__post_init__",
+        "_request_matches_candidate",
+        "_start_battle_timing_context",
+        "_validate_completed_choice"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/start_battle_hooks.py"
+      ],
+      "sensitive": true
+    },
+    "aeldari-wave1-start-battle-tracked-target-projection": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "build_select_tracked_target_request"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/tracked_targets.py"
+      ],
+      "sensitive": false
+    },
+    "aeldari-wave1-archraider-legacy-static-fixture": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "test_archraider_setup_choice_records_selected_model_state_and_event"
+      ],
+      "paths": [
+        "tests/unit/test_phase17g_aeldari_corsair_coterie.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-fight-event-reader": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "EventLog.newest_first"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/event_log.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-retained-declaration-validation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_validate_declaration_submission",
+        "_validate_out_of_phase_declaration_submission"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_declaration_validation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-shooting-declaration-dispatch": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "ShootingPhaseHandler.invalid_declaration_submission_status"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_handler.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-fight-test-driver": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_finish_sensational_fight_activation"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-attack-sequence-completion-hooks": {
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "owners": [
+        "wound_loss_target_unit_ids_for_sequence"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py"
+      ],
+      "sensitive": true
+    },
+    "court-spectacle-charge-move-start-stratagems": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_charge_move_start_context",
+        "is_charge_move_start_stratagem_request",
+        "request_charge_move_start_stratagem",
+        "validate_charge_move_start_stratagem"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/charge_move_start_stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-charge-target-continuation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "continue_charge_move"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/charge_target_continuation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-court-of-slaughter-strike-force-v995": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@document"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/fixtures/court-of-slaughter-strike-force-v995.json"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-court-of-the-phoenician-stratagems": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_stratagem_record",
+        "_stratagem_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-court-spectacle-v995": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_deployment_pose",
+        "_evidence",
+        "faction_option_id",
+        "_play",
+        "punishment_option_id",
+        "_submit",
+        "_write_checkpoint",
+        "main",
+        "new_session",
+        "october_catalog"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/court_spectacle_v995.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-rule-ability-registry-emperors-children-defaults": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_CourtOfThePhoenicianRuleModule",
+        "_CourtOfThePhoenicianRuleModule.apply_master_of_the_pageant_cost_choice",
+        "_CourtOfThePhoenicianRuleModule.master_of_the_pageant_cost_choice_request",
+        "emperors_children_court_of_the_phoenician_stratagem_cost_choice_abilities"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_ability_registry_emperors_children_defaults.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-rule-attack-hooks": {
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "_generic_effect_required_ability_gate_applies"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "sensitive": true
+    },
+    "court-spectacle-generic-rule-lifecycle-hooks": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_detachment_fight_activation_bindings",
+        "_detachment_fight_activation_handler",
+        "fight_activation_ability_hook_bindings",
+        "stratagem_cost_choice_hook_bindings"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-lifecycle-stratagem-prevalidation": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "validate_restored_stratagem_timing"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_stratagem_prevalidation.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-move-completed-stratagem-candidates": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "enemy_fall_back_move_stratagem_candidates"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/move_completed_stratagem_candidates.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-optional-stratagem-discounts": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "optional_stratagem_discount_request",
+        "recorded_stratagem_discount_choice",
+        "validate_optional_stratagem_discount_result"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/optional_stratagem_discounts.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-rule": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_master_of_the_pageant_is_eligible",
+        "_master_of_the_pageant_used_this_battle_round",
+        "_player_has_master_of_the_pageant_effect",
+        "_unit_by_id",
+        "_unit_has_keyword",
+        "apply_master_of_the_pageant_cost_choice",
+        "master_of_the_pageant_command_point_cost_modifier",
+        "master_of_the_pageant_cost_choice_request"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/rule.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-spectacle-of-slaughter-stratagems": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_stratagem_record",
+        "_stratagem_records"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/spectacle_of_slaughter/stratagems.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagem-cost-choice-hooks": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "StratagemCostChoiceRequestContext"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_cost_choice_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagem-cost-modifiers": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "StratagemCostModifierContext"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_cost_modifiers.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagems-apply": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "invalid_stratagem_use_status"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_apply.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-stratagems-requests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "request_phase_stratagem_opportunity"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-test-court-spectacle-baseline": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "_assert_sensational_retained_shooting_targets",
+        "_court_spectacle_phase_session",
+        "_move_in_opponent_movement",
+        "test_catalytic_stimulus_uses_one_native_d6",
+        "test_court_of_slaughter_mfm_repricing_preserves_native_muster_selections",
+        "test_court_roster_catalog_matches_september_model_errata",
+        "test_court_roster_catalog_matches_september_weapon_errata",
+        "test_court_roster_catalog_uses_fulgrims_mobile_keyword",
+        "test_detachment_records_bind_native_selected_unit_policies",
+        "test_detachment_stratagem_costs_match_september_faction_pack",
+        "test_intoxicated_by_triumph_at_enemy_fall_back_completion",
+        "test_master_of_the_pageant_commits_only_the_chosen_discount",
+        "test_native_runtime_bundle_selects_both_detachments_for_their_owner",
+        "test_prideful_superiority_returns_after_passing_opening_fight_window",
+        "test_sensational_performance_restricts_melee_targets_on_acceptance",
+        "test_shooting_wound_loss_evidence_survives_restore",
+        "test_single_minded_strike_after_charge_target_selection",
+        "test_smoke_chooses_only_issued_faction_options",
+        "test_smoke_chooses_stable_issued_punishment_targets",
+        "test_spectacle_targets_the_native_flawless_blades_unit_keyword",
+        "test_strike_force_variant_cuts_only_tormentors",
+        "test_terrifying_crescendo_accepts_its_owner_after_normal_shooting"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-turn-start-engagement": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "turn_start_enemy_unit_ids_for_friendly_unit"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/turn_start_engagement.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-ability-catalog": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_bind_enhancement_ability_bearers",
+        "build_player_ability_index"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/ability_catalog.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-battle-shock-source-family-authority": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_validate_pending_selected_target_source"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_source_family_authority.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-rule-consumption": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_record_source_matches_unit",
+        "catalog_rule_bound_enhancement_bearer_model_ids"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-battle-shock": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "resolve_selected_target_battle_shock_effect",
+        "selected_target_battle_shock_modifier_applications"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_battle_shock.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-effects": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_fight_start_groups_for_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-effects-support": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "selection_source_model_ids_for_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-selected-target-pair-support": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_fight_start_selection_trigger_is_supported",
+        "effect_is_immediate_selected_target_battle_shock"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_selected_target_pair_support.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-enhancements": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "runtime_contribution"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/court_of_the_phoenician/enhancements.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-enhancement-effects": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_rule_ir_has_specialized_runtime_hook_family"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_enhancement_effects.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-rule-attack-hooks-enhancement-and-reroll": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_generic_charge_reroll_aura_contexts",
+        "_generic_effect_living_source_model_applies",
+        "generic_rule_reroll_permission_contexts_for_unit"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-test-court-spectacle-baseline-enhancement-and-reroll": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_court_place_models_for_rule_range",
+        "test_euphoric_inspiration_grants_charge_rerolls_only_inside_its_aura",
+        "test_soulstain_selects_one_enemy_at_the_bearer_and_modifies_its_test",
+        "test_tears_of_the_phoenix_applies_only_three_melee_modifier_permissions",
+        "test_tears_of_the_phoenix_native_fight_modifier_choice_replays"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-shooting-preselection": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_request_active_shooting_phase_stratagem_if_available"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_reactions.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-unselected-stratagem-targets": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_not_selected_to_move_target_error",
+        "_not_selected_to_shoot_target_error"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_targeting.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-phase-stratagem-tests": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_court_timing_shooting_session",
+        "test_court_phase_stratagems_return_after_an_ordinary_activation",
+        "test_court_shooting_stratagem_reaches_native_attack_resolution",
+        "test_master_of_the_pageant_movement_offer_uses_real_attached_rules_unit"
+      ],
+      "paths": [
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-catalog-source-bearer-queries": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "bound_enhancement_bearer_model_ids",
+        "record_current_wargear_bearer_model_ids"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_source_model_presence.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-counteroffensive-fixture-window": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_decline_court_fight_window"
+      ],
+      "paths": [
+        "tests/rules/section12/test_counteroffensive_fight_type.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-extracted-attack-hook-owners": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_generic_effect_charge_move_gate_applies",
+        "_generic_effect_required_keyword_sequence_applies",
+        "_generic_effect_selected_target_gate_applies",
+        "_generic_effect_source_phase_applies",
+        "_generic_effect_target_keyword_gate_applies",
+        "_keyword_sequence_parameter",
+        "_source_phase_value_or_none"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-extracted-catalog-bearer-owner": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_record_current_wargear_bearer_model_ids"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_rule_consumption.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-extracted-fight-lifecycle-owners": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "_army_for_player",
+        "_army_uses_detachment_record",
+        "_fall_back_grant_for_context",
+        "_fight_activation_hook_id",
+        "_fight_activation_option_for_context"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_hooks.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-generic-attack-context-gates": {
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "@module",
+        "_keyword_sequence_parameter",
+        "_source_phase_value_or_none",
+        "_unit_has_keyword",
+        "generic_effect_charge_move_gate_applies",
+        "generic_effect_fight_activation_applies",
+        "generic_effect_living_source_model_applies",
+        "generic_effect_required_keyword_sequence_applies",
+        "generic_effect_selected_target_gate_applies",
+        "generic_effect_source_phase_applies",
+        "generic_effect_target_keyword_gate_applies"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_attack_gates.py"
+      ],
+      "sensitive": true
+    },
+    "court-spectacle-generic-detachment-ownership-queries": {
+      "families": [],
+      "mandatory": false,
+      "owners": [
+        "@module",
+        "army_for_player",
+        "army_uses_detachment_record"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/generic_rule_lifecycle_ability_sources.py"
+      ],
+      "sensitive": false
+    },
+    "court-spectacle-pinned-source-audit": {
+      "paths": [
+        "docs/factions/audit/emperors-children.md"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": false
+    },
+    "court-spectacle-real-just-shot-target-window": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_targeting.py",
+        "src/warhammer40k_core/engine/stratagems_shot_target.py"
+      ],
+      "owners": [
+        "@module",
+        "_just_shot_target_context_error",
+        "_just_shot_unit_id_or_none",
+        "just_shot_target_context_error",
+        "just_shot_unit_id_or_none"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": false
+    },
+    "court-spectacle-source-only-warhost-activation": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/stratagem_activation.py",
+        "tests/factions/aeldari/unit/test_aspect_shrine_tokens.py"
+      ],
+      "owners": [
+        "source_backed_detachment_stratagem_activation_records",
+        "test_shared_just_shot_identity_is_independent_of_turn",
+        "test_warhost_fire_and_fade_profile_is_binding_only"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": false
+    },
+    "court-spectacle-finite-stratagem-catalog-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_timing_candidates.py",
+        "tests/factions/emperors_children/test_shared_attack_consumers.py"
+      ],
+      "owners": [
+        "validate_pending_timing_stratagem_request",
+        "test_restored_court_stratagem_catalog_preserves_json_value_types"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": false
+    },
+    "catalog-static-terminal-persistence-regression": {
+      "paths": [
+        "tests/factions/emperors_children/test_selected_consumers.py"
+      ],
+      "owners": [
+        "@module",
+        "test_catalog_static_effects_expire_and_stay_expired_in_terminal_restore"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "court-spectacle-corsair-fall-back-native-regression": {
+      "paths": [
+        "tests/factions/emperors_children/integration/test_corsair_fall_back_reactions.py"
+      ],
+      "owners": [
+        "@module",
+        "test_corsair_and_spectacle_fall_back_reactions_survive_strict_restore"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",

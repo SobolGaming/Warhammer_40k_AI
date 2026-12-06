@@ -79,7 +79,7 @@ class CatalogTrackedTargetRuntime:
             StartBattleHookBinding(
                 hook_id=f"{CATALOG_IR_TRACKED_TARGET_SELECTION_CONSUMER_ID}:start-battle",
                 source_id=CATALOG_IR_TRACKED_TARGET_SELECTION_CONSUMER_ID,
-                request_handler=self.start_battle_request,
+                candidate_handler=self.start_battle_candidates,
             ),
         )
 
@@ -120,34 +120,24 @@ class CatalogTrackedTargetRuntime:
             armies=self.armies,
             context=replace(context, authoritative_request_id="timing-request-template"),
         )
-        candidates: list[TimingRuleCandidate] = []
-        for request in requests:
-            payload = request.payload
-            if not isinstance(payload, dict):
-                raise GameLifecycleError("Tracked-target request requires source context.")
-            source_id = payload["source_rule_id"]
-            if type(source_id) is not str:
-                raise GameLifecycleError("Tracked-target source ID must be a string.")
-            identity = {
-                key: payload[key]
-                for key in (
-                    "source_rule_id",
-                    "source_clause_id",
-                    "source_effect_index",
-                    "source_unit_instance_id",
-                    "source_model_instance_id",
-                )
-            }
-            candidates.append(
-                timing_candidate_for_request(
-                    template=request,
-                    participant_id=f"tracked-target:{canonical_payload_sha256(identity)}",
-                    source_rule_id=source_id,
-                    requirement=SequencingRequirement.MANDATORY,
-                    next_request_id=context.state.next_decision_request_id,
-                )
-            )
-        return tuple(candidates)
+        return _tracked_target_candidates(requests, context.state.next_decision_request_id)
+
+    def start_battle_candidates(
+        self, context: StartBattleRequestContext
+    ) -> tuple[TimingRuleCandidate, ...]:
+        requests = _tracked_target_start_battle_selection_requests(
+            ability_indexes_by_player_id=self.ability_indexes_by_player_id,
+            armies=self.armies,
+            context=replace(context, authoritative_request_id="timing-request-template"),
+        )
+        if not requests:
+            return ()
+        names = {
+            record.definition.source_id: record.definition.name
+            for index in self.ability_indexes_by_player_id.values()
+            for record in index.all_records()
+        }
+        return _tracked_target_candidates(requests, context.issue_request_id, source_names=names)
 
     def battle_round_start_request(
         self,
@@ -332,6 +322,47 @@ def _tracked_target_initial_selection_requests(
                     )
                 )
     return tuple(sorted(requests, key=lambda request: request.request_id))
+
+
+def _tracked_target_candidates(
+    requests: tuple[DecisionRequest, ...],
+    next_request_id: Callable[[], str],
+    *,
+    source_names: Mapping[str, str] | None = None,
+) -> tuple[TimingRuleCandidate, ...]:
+    candidates: list[TimingRuleCandidate] = []
+    for request in requests:
+        payload = request.payload
+        if not isinstance(payload, dict):
+            raise GameLifecycleError("Tracked-target request requires source context.")
+        source_id = payload["source_rule_id"]
+        if type(source_id) is not str:
+            raise GameLifecycleError("Tracked-target source ID must be a string.")
+        identity = {
+            key: payload[key]
+            for key in (
+                "source_rule_id",
+                "source_clause_id",
+                "source_effect_index",
+                "source_unit_instance_id",
+                "source_model_instance_id",
+            )
+        }
+        candidates.append(
+            timing_candidate_for_request(
+                template=request,
+                participant_id=f"tracked-target:{canonical_payload_sha256(identity)}",
+                source_rule_id=source_id,
+                requirement=SequencingRequirement.MANDATORY,
+                next_request_id=next_request_id,
+                label=(
+                    None
+                    if source_names is None
+                    else f"{source_names[source_id]} ({identity['source_unit_instance_id']})"
+                ),
+            )
+        )
+    return tuple(candidates)
 
 
 def _tracked_target_start_battle_selection_requests(
@@ -536,6 +567,9 @@ def _build_request_from_effect(
         return None
     return build_select_tracked_target_request(
         state=context.state,
+        include_resolved=(
+            isinstance(context, StartBattleRequestContext) and context.include_resolved
+        ),
         request_id=context.issue_request_id(),
         actor_player_id=actor_player_id,
         source_rule_id=record.definition.source_id,

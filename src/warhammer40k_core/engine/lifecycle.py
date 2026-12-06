@@ -300,7 +300,11 @@ from warhammer40k_core.engine.shooting_phase_start_hooks import (
 from warhammer40k_core.engine.shooting_unit_selected_hooks import (
     SELECT_SHOOTING_UNIT_GRANT_DECISION_TYPE,
 )
-from warhammer40k_core.engine.start_battle_hooks import StartBattleHookRegistry
+from warhammer40k_core.engine.start_battle_hooks import (
+    StartBattleHookRegistry,
+    StartBattleRequestContext,
+    is_start_battle_boundary,
+)
 from warhammer40k_core.engine.stratagem_cost_choice_hooks import (
     SELECT_STRATAGEM_COST_MODIFIER_OPTION_DECISION_TYPE,
     StratagemCostChoiceRequestContext,
@@ -1068,11 +1072,11 @@ class GameLifecycle:
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )
         from warhammer40k_core.engine.lifecycle_stratagem_prevalidation import (
-            validate_restored_shooting_surge_stratagem,
+            validate_restored_stratagem_timing,
         )
         from warhammer40k_core.engine.surge_authority import validate_restored_surge
 
-        validate_restored_shooting_surge_stratagem(lifecycle)
+        validate_restored_stratagem_timing(lifecycle)
         validate_restored_surge(
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )
@@ -1163,20 +1167,18 @@ class GameLifecycle:
         from warhammer40k_core.engine.lifecycle_destruction_prevalidation import (
             validate_destruction_request_authority,
         )
-        from warhammer40k_core.engine.sequencing_submission_authority import (
-            validate_loaded_sequencing_authority,
-        )
 
         for pending in lifecycle.decision_controller.queue.pending_requests:
             if pending.decision_type == SEQUENCING_DECISION_TYPE:
-                validate_loaded_sequencing_authority(
-                    state=lifecycle._require_state(),
-                    decisions=lifecycle.decision_controller,
-                    request=pending,
-                    config=lifecycle._require_config(),
-                    reaction_queue=lifecycle.reaction_queue,
-                    runtime_bundle_provider=lifecycle._require_runtime_content_bundle,
-                    shooting_handler_provider=lambda: lifecycle._shooting_phase_handler,
+                lifecycle._validate_sequencing_authority(pending)
+            elif is_start_battle_boundary(lifecycle._require_state()):
+                lifecycle._setup_flow.start_battle_hooks.validate_pending_sequence(
+                    StartBattleRequestContext(
+                        state=lifecycle._require_state(),
+                        decisions=lifecycle.decision_controller,
+                        config=lifecycle._require_config(),
+                    ),
+                    pending,
                 )
             validate_destruction_request_authority(
                 state=lifecycle._require_state(),
@@ -2857,13 +2859,31 @@ class GameLifecycle:
         request: DecisionRequest,
         result: DecisionResult,
     ) -> LifecycleStatus | None:
+        validate_sequencing_result_from_request(request=request, result=result)
+        # Setup submissions have already been reconstructed by SetupFlow.
+        if self._require_state().stage is not GameLifecycleStage.SETUP:
+            self._validate_sequencing_authority(request)
+        return None
+
+    def _validate_sequencing_authority(self, request: DecisionRequest) -> None:
         from warhammer40k_core.engine.sequencing_submission_authority import (
             validate_loaded_sequencing_authority,
         )
 
-        validate_sequencing_result_from_request(request=request, result=result)
+        state = self._require_state()
+        if state.stage is GameLifecycleStage.SETUP:
+            invalid = self._setup_flow.invalid_pending_request_status(
+                state=state,
+                decisions=self.decision_controller,
+                config=self._require_config(),
+                pending_request=request,
+                reaction_frame_count=len(self.reaction_queue.frames),
+            )
+            if invalid is not None:
+                raise GameLifecycleError(f"Invalid restored setup sequencing: {invalid.payload}")
+            return
         validate_loaded_sequencing_authority(
-            state=self._require_state(),
+            state=state,
             decisions=self.decision_controller,
             request=request,
             config=self._require_config(),
@@ -2871,7 +2891,6 @@ class GameLifecycle:
             runtime_bundle_provider=self._require_runtime_content_bundle,
             shooting_handler_provider=lambda: self._shooting_phase_handler,
         )
-        return None
 
     def _apply_sequencing_decision(
         self,
@@ -3141,9 +3160,28 @@ class GameLifecycle:
         if selection is None:
             raise GameLifecycleError("Prevalidated stratagem result is missing selection.")
         context, catalog_record, target_binding, effect_selection = selection
-        cost_choice_hooks = (
-            self._require_runtime_content_bundle().stratagem_cost_choice_hook_registry
-        )
+        from warhammer40k_core.engine.stratagems_selection import _selected_command_point_cost
+
+        bundle = self._require_runtime_content_bundle()
+        cost_choice_hooks = bundle.stratagem_cost_choice_hook_registry
+        if not cost_choice_hooks.all_bindings():
+            return None
+        state = self._require_state()
+
+        def discount_decline_is_affordable() -> bool:
+            cost = _selected_command_point_cost(
+                state=state,
+                definition=catalog_record.definition,
+                context=context,
+                target_binding=target_binding,
+                effect_selection=effect_selection,
+                decisions=self.decision_controller,
+                source_decision_request_id=source_request.request_id,
+                source_decision_result_id=source_result.result_id,
+                stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+            )
+            return state.command_point_total(context.player_id) >= cost
+
         request = cost_choice_hooks.next_request_for(
             StratagemCostChoiceRequestContext(
                 state=self._require_state(),
@@ -3154,6 +3192,7 @@ class GameLifecycle:
                 eligibility_context=context,
                 target_binding=target_binding,
                 effect_selection=effect_selection,
+                discount_decline_is_affordable=discount_decline_is_affordable,
             )
         )
         if request is None:

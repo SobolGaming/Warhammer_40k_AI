@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
+    OBJECTIVE_MARKER_CONTEXT_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
     companion_effect_selections_for_binding,
     controlled_objective_effect_selections_for_binding,
@@ -296,7 +297,7 @@ def request_post_roll_movement_stratagem(
         timing_window_id=f"{phase.value}-post-roll:{action_id}",
         trigger_payload={POST_ROLL_MOVEMENT_ACTION_KEY: action_id},
     )
-    return _request_phase_stratagem_opportunity(
+    return request_phase_stratagem_opportunity(
         state=state,
         decisions=decisions,
         cost_modifiers=cost_modifiers,
@@ -319,7 +320,7 @@ def request_phase_preselection_stratagem(
         for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
         if record.definition.timing.phase is context.phase
     )
-    return _request_phase_stratagem_opportunity(
+    return request_phase_stratagem_opportunity(
         state=state,
         decisions=decisions,
         cost_modifiers=cost_modifiers,
@@ -329,7 +330,7 @@ def request_phase_preselection_stratagem(
     )
 
 
-def _request_phase_stratagem_opportunity(
+def request_phase_stratagem_opportunity(
     *,
     state: GameState,
     decisions: DecisionController,
@@ -494,8 +495,12 @@ def _stratagem_use_options_for_records(
         definition = record.definition
         if not definition.target_spec.enumerable:
             continue
-        if definition.target_spec.target_policy_id == NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID:
-            # Charge selection uses canonical Rules Units, including attached units.
+        if definition.target_spec.target_policy_id in {
+            NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+            NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID,
+            NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
+        }:
+            # Selection history uses canonical Rules Units, including attached units.
             bindings = tuple(
                 StratagemTargetBinding(
                     target_kind=definition.target_spec.target_kind,
@@ -565,7 +570,12 @@ def _record_can_enumerate_targets(
         context=context,
         target_binding=None,
     )
-    return unavailable is None or unavailable == "insufficient_command_points"
+    # A concrete objective is supplied by effect enumeration for each legal binding.
+    return unavailable in (
+        None,
+        "insufficient_command_points",
+        f"{OBJECTIVE_MARKER_CONTEXT_KEY}_required",
+    )
 
 
 def _effect_selections_for_binding(
@@ -606,6 +616,15 @@ def _effect_selections_for_binding(
             return (None,)
         engaged_enemy_ids = _engaged_enemy_unit_ids_or_empty(context)
         if not engaged_enemy_ids:
+            from warhammer40k_core.engine.movement_phase_engagement_history import (
+                ALLOW_EMPTY_PHASE_START_ENGAGEMENT,
+                has_known_empty_movement_phase_start_engagement,
+            )
+
+            if payload.get(
+                ALLOW_EMPTY_PHASE_START_ENGAGEMENT
+            ) is True and has_known_empty_movement_phase_start_engagement(context.trigger_payload):
+                return (None,)
             return ()
         return tuple(engaged_enemy_unit_effect_selection(unit_id) for unit_id in engaged_enemy_ids)
     if selection_kind == VISIBLE_ENEMY_UNIT_EFFECT_SELECTION_KIND:
@@ -644,6 +663,7 @@ def _effect_selections_for_binding(
     if selection_kind == CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND:
         return controlled_objective_effect_selections_for_binding(
             state=state,
+            definition=definition,
             context=context,
             target_binding=target_binding,
         )

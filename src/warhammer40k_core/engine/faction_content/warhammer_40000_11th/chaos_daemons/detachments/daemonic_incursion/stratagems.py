@@ -93,11 +93,11 @@ def _warp_surge_record() -> StratagemCatalogRecord:
         source_row_id=daemonic_ir.WARP_SURGE_SOURCE_ROW_ID,
         coverage_descriptor_id=daemonic_ir.WARP_SURGE_DESCRIPTOR_ID,
         category=StratagemCategory.STRATEGIC_PLOY,
-        when_descriptor="Start of your Charge phase.",
+        when_descriptor="Your Charge phase.",
         target_descriptor="One friendly Legiones Daemonica unit within your Shadow of Chaos.",
         effect_descriptor="Until the end of the phase, your unit can charge after Advancing.",
         timing=StratagemTimingDescriptor(
-            trigger_kind=TimingTriggerKind.START_PHASE,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
             phase=BattlePhase.CHARGE,
         ),
         target_policy_id=FRIENDLY_UNIT_TARGET_POLICY_ID,
@@ -125,7 +125,7 @@ def _draught_of_terror_shooting_record() -> StratagemCatalogRecord:
             "Battle-shocked units."
         ),
         timing=StratagemTimingDescriptor(
-            trigger_kind=TimingTriggerKind.START_PHASE,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
             phase=BattlePhase.SHOOTING,
         ),
         target_policy_id=NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID,
@@ -150,7 +150,7 @@ def _draught_of_terror_fight_record() -> StratagemCatalogRecord:
             "Battle-shocked units."
         ),
         timing=StratagemTimingDescriptor(
-            trigger_kind=TimingTriggerKind.START_PHASE,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
             phase=BattlePhase.FIGHT,
         ),
         target_policy_id=NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID,
@@ -174,7 +174,7 @@ def _denizens_of_the_warp_record() -> StratagemCatalogRecord:
             "horizontally away from all enemy models."
         ),
         timing=StratagemTimingDescriptor(
-            trigger_kind=TimingTriggerKind.START_PHASE,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
             phase=BattlePhase.MOVEMENT,
         ),
         target_policy_id=DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID,

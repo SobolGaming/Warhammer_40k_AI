@@ -40,7 +40,7 @@ from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.faction_aliases import CHAOS_SPACE_MARINES_FACTION_ID
 from warhammer40k_core.core.ruleset_descriptor import FightEligibilityKind, FightPhaseStepKind
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
-from warhammer40k_core.engine.decision_request import DecisionRequestPayload
+from warhammer40k_core.engine.decision_request import DecisionRequest, DecisionRequestPayload
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.fight_order import (
@@ -52,10 +52,14 @@ from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.movement_proposals import MovementProposalRequest, ProposalKind
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.stratagems import (
+    DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+    STRATAGEM_DECISION_TYPE,
     StratagemTargetProposal,
     StratagemTargetProposalPayload,
     stratagem_decline_payload,
+    stratagem_window_context_from_request,
 )
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry.pose import Pose
 
 __all__ = ("faction_definitions",)
@@ -64,6 +68,33 @@ NEXT_OWNER = "own:next"
 LATE = "foe:late-first"
 ORIGINAL = "foe:target"
 REACTOR = "opponent"
+
+
+def _decline_court_fight_window(
+    session: LocalGameSession, request: DecisionRequest
+) -> DecisionRequest:
+    if request.decision_type != STRATAGEM_DECISION_TYPE:
+        return request
+    context = stratagem_window_context_from_request(request)
+    assert request.actor_id == REACTOR
+    assert context.phase is BattlePhase.FIGHT
+    assert context.trigger_kind is TimingTriggerKind.DURING_PHASE
+    option_ids = {option.option_id for option in request.options}
+    assert DECLINE_STRATAGEM_WINDOW_OPTION_ID in option_ids
+    court_ids = {"000010655002", "000010655003"}
+    assert option_ids - {DECLINE_STRATAGEM_WINDOW_OPTION_ID}
+    assert option_ids - {DECLINE_STRATAGEM_WINDOW_OPTION_ID} <= {
+        f"use-stratagem:{stratagem_id}:target:{unit_id}"
+        for stratagem_id in court_ids
+        for unit_id in (ORIGINAL, LATE)
+    }
+    result = session.submit_option(
+        request_id=request.request_id,
+        result_id=f"{request.request_id}:decline-court-fight",
+        option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+    )
+    assert result.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, result
+    return pending(session)
 
 
 def _after_enemy_overrun(
@@ -112,6 +143,7 @@ def _after_enemy_overrun(
         cap_exempt=True,
     )
     anchor(prepared)
+    _decline_court_fight_window(session, begin(session))
     select_fight(session, attacker.unit_instance_id, "overrun")
     move = submit_move(
         session,
@@ -198,7 +230,7 @@ def test_counteroffensive_preserves_native_fight_type(
     )
     assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
     assert state.command_point_total(REACTOR) == (4 if branch == "decline" else 2)
-    request = pending(session)
+    request = _decline_court_fight_window(session, pending(session))
     if branch == "decline":
         assert not state.stratagem_use_records
         assert request.decision_type == "select_fight_activation"

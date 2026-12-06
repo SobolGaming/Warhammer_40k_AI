@@ -474,8 +474,16 @@ def assert_native_movement_budget(
 
 
 @contextmanager
-def scripted_wrack_rolls(result_ids: tuple[str, ...], target_id: str) -> Generator[None]:
-    """Two successful Witchfire shots with no damage through the native Shooting owner."""
+def scripted_wrack_rolls(
+    result_ids: tuple[str, ...],
+    target_id: str,
+    *,
+    profile_id: str = "000004085:agonising-energies:witchfire",
+    hit_face: int = 5,
+    expect_hit: bool = True,
+    out_of_phase: bool = False,
+) -> Generator[None]:
+    """Prescribe individual native weapon rolls at the native Shooting executor boundary."""
     from typing import Any
     from unittest.mock import patch
 
@@ -490,9 +498,10 @@ def scripted_wrack_rolls(result_ids: tuple[str, ...], target_id: str) -> Generat
     from warhammer40k_core.engine.ranged_attack_count_gathering import (
         _count_roll_spec,  # pyright: ignore[reportPrivateUsage]
     )
+    from warhammer40k_core.engine.weapon_abilities import SNAP_SHOOTING_RULE_ID
 
-    profile = "000004085:agonising-energies:witchfire"
-    sequence_ids = {f"attack-sequence:{result_id}" for result_id in result_ids}
+    sequence_kind = "out-of-phase-attack-sequence" if out_of_phase else "attack-sequence"
+    sequence_ids = {f"{sequence_kind}:{result_id}" for result_id in result_ids}
     resolver = shooting_handler.resolve_attack_sequence_until_blocked
     plans: dict[str, ScriptedAttackRolls] = {}
 
@@ -504,32 +513,40 @@ def scripted_wrack_rolls(result_ids: tuple[str, ...], target_id: str) -> Generat
         assert kwargs.get("dice_manager") is None
         assert sequence.source_phase is BattlePhase.SHOOTING
         (pool,) = sequence.attack_pools
-        assert pool.weapon_profile_id == profile
+        assert pool.weapon_profile_id == profile_id
         assert pool.target_unit_instance_id == target_id
         if key not in plans:
-            _, count = _count_roll_spec(key, sequence.attacker_player_id, 0, pool)
+            forbidden: tuple[str, ...] = ()
+            if out_of_phase:
+                # Retained attacks have already gathered their random attack count
+                # during declaration. Preserve that native count.
+                assert pool.pending_attack_count_bonus is None
+                forbidden = (SNAP_SHOOTING_RULE_ID,)
+            if pool.pending_attack_count_bonus is None:
+                assert pool.attacks > 0
+                attack_count = pool.attacks
+                entries = []
+            else:
+                _, count = _count_roll_spec(key, sequence.attacker_player_id, 0, pool)
+                attack_count = 1
+                entries = [(count, 1)]
             context_id = f"{key}:pool-001:attack-001"
-            plans[key] = ScriptedAttackRolls(
-                (
-                    (count, 1),
-                    (
-                        attack_sequence_hit_roll_spec(
-                            weapon_profile_id=profile,
-                            attack_context_id=context_id,
-                            attacker_player_id=sequence.attacker_player_id,
-                        ),
-                        5,
-                    ),
-                    (
-                        attack_sequence_wound_roll_spec(
-                            weapon_profile_id=profile,
-                            attack_context_id=context_id,
-                            attacker_player_id=sequence.attacker_player_id,
-                        ),
-                        1,
-                    ),
+            for index in range(1, attack_count + 1):
+                hit = attack_sequence_hit_roll_spec(
+                    weapon_profile_id=profile_id,
+                    attack_context_id=f"{key}:pool-001:attack-{index:03d}",
+                    attacker_player_id=sequence.attacker_player_id,
+                    reroll_forbidden_rule_ids=forbidden,
                 )
-            )
+                entries.append((hit, hit_face if index == 1 else 1))
+            if expect_hit:
+                wound = attack_sequence_wound_roll_spec(
+                    weapon_profile_id=profile_id,
+                    attack_context_id=context_id,
+                    attacker_player_id=sequence.attacker_player_id,
+                )
+                entries.append((wound, 1))
+            plans[key] = ScriptedAttackRolls(tuple(entries))
         return plans[key].run(resolver, kwargs, manager_parameter="dice_manager")
 
     with patch.object(shooting_handler, "resolve_attack_sequence_until_blocked", resolve):

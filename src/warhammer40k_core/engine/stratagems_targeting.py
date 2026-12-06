@@ -8,7 +8,10 @@ from warhammer40k_core.engine.unit_keyword_queries import (
 )
 
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
-from warhammer40k_core.engine.unit_objective_control import current_unit_objective_control
+from warhammer40k_core.engine.unit_objective_control import (
+    current_unit_objective_control,
+    unit_within_controlled_objective_range,
+)
 
 from warhammer40k_core.engine.rapid_ingress_eligibility import (
     rapid_ingress_window_error,
@@ -46,6 +49,12 @@ from warhammer40k_core.engine.stratagems_requests import *
 from warhammer40k_core.engine.stratagems_apply import *
 from warhammer40k_core.engine.stratagems_selection import *
 from warhammer40k_core.engine.stratagems_eligibility import *
+from warhammer40k_core.engine.stratagems_shot_target import (
+    just_shot_target_context_error as _just_shot_target_context_error,
+)
+from warhammer40k_core.engine.stratagems_shot_target import (
+    just_shot_unit_id_or_none as _just_shot_unit_id_or_none,
+)
 
 # fmt: off
 if TYPE_CHECKING:
@@ -128,6 +137,7 @@ def _target_binding_error(
     ruleset_descriptor: RulesetDescriptor | None,
     army_catalog: ArmyCatalog | None,
     shooting_target_restriction_hooks: ShootingTargetRestrictionHookRegistry | None = None,
+    allow_shooting_start_before_selection: bool = False,
 ) -> str | None:
     if target_spec.target_kind is StratagemTargetKind.NONE:
         if target_binding.target_kind is not StratagemTargetKind.NONE:
@@ -251,8 +261,20 @@ def _target_binding_error(
                 target_spec.target_policy_id == SELECTED_TO_FIGHT_CHARGED_TARGET_POLICY_ID
             ),
         )
-    if target_spec.target_policy_id == NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID:
-        return _not_selected_to_charge_target_error(
+    if target_spec.target_policy_id == NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID or (
+        target_spec.target_policy_id == NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID
+        and context is not None
+        and context.phase is BattlePhase.CHARGE
+    ):
+        from warhammer40k_core.engine.charge_preselection_stratagems import (
+            not_selected_to_charge_target_error,
+        )
+
+        return not_selected_to_charge_target_error(
+            state=state, context=context, unit_id=target_unit_instance_id
+        )
+    if target_spec.target_policy_id == NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID:
+        return _not_selected_to_move_target_error(
             state=state,
             context=context,
             target_binding=target_binding,
@@ -262,6 +284,7 @@ def _target_binding_error(
             state=state,
             context=context,
             target_binding=target_binding,
+            allow_shooting_start_before_selection=allow_shooting_start_before_selection,
         )
     if target_spec.target_policy_id == NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID:
         return _not_selected_to_fight_target_error(
@@ -293,10 +316,14 @@ def _target_binding_error(
         if _require_target_unit_id(target_binding) not in _deep_strike_arriving_unit_ids(
             state=state,
             player_id=player_id,
+            context=context,
         ):
             return "unit_not_eligible_for_deep_strike_arrival"
         return None
     if target_spec.target_policy_id == CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID:
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id)
+        if unit.unit_instance_id != target_unit_instance_id:
+            return "target_not_canonical_rules_unit"
         if not _target_unit_within_controlled_objective_range(
             state=state,
             player_id=player_id,
@@ -326,6 +353,10 @@ def _target_binding_error(
         target_spec.target_policy_id
         == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
     ):
+        unit_id = _require_target_unit_id(target_binding)
+        unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+        if unit.unit_instance_id != unit_id:
+            return "target_not_canonical_rules_unit"
         if context is not None:
             selected_context_error = _selected_target_context_error(
                 state=state,
@@ -340,12 +371,10 @@ def _target_binding_error(
             keyword="INFANTRY",
         ):
             return "unit_not_infantry"
-        if not _target_unit_within_controlled_objective_range(
+        if not unit_within_controlled_objective_range(
             state=state,
-            player_id=player_id,
-            context=context,
-            target_binding=target_binding,
-            ruleset_descriptor=ruleset_descriptor,
+            unit_instance_id=_require_target_unit_id(target_binding),
+            controlling_player_id=player_id,
         ):
             return "unit_not_within_controlled_objective"
         return None
@@ -769,21 +798,41 @@ def _strategic_reserves_ingress_unit_ids(
     )
 
 
-def _deep_strike_arriving_unit_ids(*, state: GameState, player_id: str) -> tuple[str, ...]:
-    army = state.army_definition_for_player(player_id)
-    if army is None:
+def _deep_strike_arriving_unit_ids(
+    *, state: GameState, player_id: str, context: StratagemEligibilityContext | None
+) -> tuple[str, ...]:
+    from warhammer40k_core.engine.phases.movement_reinforcements import (
+        INGRESS_CONTEXT_KEY,
+        committed_deep_strike_context,
+    )
+
+    movement = state.movement_phase_state
+    selection = None if movement is None else movement.active_selection
+    if (
+        selection is None
+        or selection.player_id != player_id
+        or state.active_player_id != player_id
+        or state.current_battle_phase is not BattlePhase.MOVEMENT
+        or context is None
+        or not isinstance(context.trigger_payload, dict)
+    ):
         return ()
-    units_by_id = {unit.unit_instance_id: unit for unit in army.units}
-    unit_ids: list[str] = []
-    for reserve_state in state.unarrived_reserve_states_for_player(player_id):
-        unit = units_by_id.get(reserve_state.unit_instance_id)
-        if unit is None:
-            raise GameLifecycleError("ReserveState references an unknown unit.")
-        if reserve_state.status is ReserveStatus.IN_RESERVES and (
-            reserve_state.reserve_kind is ReserveKind.DEEP_STRIKE or unit_has_deep_strike(unit)
-        ):
-            unit_ids.append(reserve_state.unit_instance_id)
-    return tuple(sorted(unit_ids))
+    result_id = context.trigger_payload.get("ingress_result_id")
+    if (
+        not isinstance(result_id, str)
+        or context.trigger_payload.get(INGRESS_CONTEXT_KEY) != selection.unit_instance_id
+        or context
+        != committed_deep_strike_context(
+            state=state, unit_instance_id=selection.unit_instance_id, result_id=result_id
+        )
+    ):
+        return ()
+    reserve = state.reserve_state_for_unit(selection.unit_instance_id)
+    if reserve is None or not reserve.arrival_is_eligible_at(
+        battle_round=state.battle_round, phase=BattlePhase.MOVEMENT
+    ):
+        return ()
+    return (selection.unit_instance_id,)
 
 
 def _command_reroll_context_error(
@@ -916,26 +965,25 @@ def _selected_target_unit_ids_or_none(
     return selected_target_unit_ids_or_none(context.trigger_payload)
 
 
-def _not_selected_to_charge_target_error(
+def _not_selected_to_move_target_error(
     *,
     state: GameState,
     context: StratagemEligibilityContext | None,
     target_binding: StratagemTargetBinding,
 ) -> str | None:
-    from warhammer40k_core.engine.charge_preselection_stratagems import charge_preselection_context
-
-    charge = state.charge_phase_state
-    if context is None or charge is None or context != charge_preselection_context(state):
-        return "not_selected_to_charge_requires_current_preselection"
+    if context is None or context.phase is not BattlePhase.MOVEMENT:
+        return "not_selected_to_move_requires_movement_phase"
     unit_id = _require_target_unit_id(target_binding)
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
     if unit_id != unit.unit_instance_id:
         return "target_not_canonical_rules_unit"
-    if unit_id in charge.selected_unit_ids:
-        return "unit_already_selected_to_charge"
-    if not unit.alive_models():
-        return "target_unit_destroyed"
-    return None
+    movement = state.movement_phase_state
+    if movement is None:
+        if context.trigger_kind is not TimingTriggerKind.START_PHASE:
+            return "missing_movement_phase_state"
+    elif unit_id in movement.selected_unit_ids:
+        return "unit_already_selected_to_move"
+    return None if unit.alive_models() else "target_unit_destroyed"
 
 
 def _not_selected_to_shoot_target_error(
@@ -943,13 +991,17 @@ def _not_selected_to_shoot_target_error(
     state: GameState,
     context: StratagemEligibilityContext | None,
     target_binding: StratagemTargetBinding,
+    allow_shooting_start_before_selection: bool,
 ) -> str | None:
     if context is not None and context.phase is not BattlePhase.SHOOTING:
         return "not_selected_to_shoot_requires_shooting_phase"
+    target_unit_id = _require_target_unit_id(target_binding)
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_id)
+    if target_unit_id != unit.unit_instance_id:
+        return "target_not_canonical_rules_unit"
     shooting_state = state.shooting_phase_state
     if shooting_state is None:
-        return "missing_shooting_phase_state"
-    target_unit_id = _require_target_unit_id(target_binding)
+        return None if allow_shooting_start_before_selection else "missing_shooting_phase_state"
     if target_unit_id in shooting_state.selected_unit_ids:
         return "unit_already_selected_to_shoot"
     if target_unit_id in shooting_state.shot_unit_ids:
@@ -1118,35 +1170,6 @@ def _just_fell_back_unit_id_or_none(context: StratagemEligibilityContext) -> str
     if type(raw_unit_id) is not str:
         return None
     return _validate_identifier("Just-fell-back unit id", raw_unit_id)
-
-
-def _just_shot_target_context_error(
-    *,
-    context: StratagemEligibilityContext,
-    target_binding: StratagemTargetBinding | None,
-) -> str | None:
-    if context.trigger_kind is not TimingTriggerKind.JUST_AFTER_FRIENDLY_UNIT_HAS_SHOT:
-        return "just_shot_requires_unit_has_shot_trigger"
-    if context.phase is not BattlePhase.SHOOTING:
-        return "just_shot_requires_shooting_phase"
-    shot_unit_id = _just_shot_unit_id_or_none(context)
-    if shot_unit_id is None:
-        return "missing_just_shot_unit_context"
-    if target_binding is None:
-        return None
-    if _require_target_unit_id(target_binding) != shot_unit_id:
-        return "unit_not_just_shot"
-    return None
-
-
-def _just_shot_unit_id_or_none(context: StratagemEligibilityContext) -> str | None:
-    trigger_payload = context.trigger_payload
-    if not isinstance(trigger_payload, dict):
-        return None
-    raw_unit_id = trigger_payload.get(JUST_SHOT_UNIT_CONTEXT_KEY)
-    if type(raw_unit_id) is not str:
-        return None
-    return _validate_identifier("Just-shot unit id", raw_unit_id)
 
 
 def _destroyed_target_by_just_shot_unit_target_context_error(

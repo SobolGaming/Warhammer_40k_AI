@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.reserve_state_queries import validate_reserve_state_rules_unit
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.attack_sequence import AttackSequence
@@ -40,9 +41,15 @@ def embarked_unit_ids_for_player(*, state: GameState, player_id: str) -> set[str
 
 
 def unarrived_reserve_unit_ids_for_player(*, state: GameState, player_id: str) -> set[str]:
+    """Return physical components for the owner's canonical unarrived reserve records."""
+    armies = tuple(state.army_definitions)
     return {
-        reserve_state.unit_instance_id
+        component_id
         for reserve_state in state.unarrived_reserve_states_for_player(player_id)
+        for component_id in validate_reserve_state_rules_unit(
+            armies=armies,
+            reserve_state=reserve_state,
+        ).component_unit_instance_ids
     }
 
 

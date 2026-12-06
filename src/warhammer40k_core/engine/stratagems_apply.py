@@ -64,6 +64,7 @@ def invalid_stratagem_use_status(
     result: DecisionResult,
     decisions: DecisionController | None = None,
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None = None,
+    preview_optional_discounts: bool = False,
 ) -> LifecycleStatus | None:
     selection = _stratagem_selection_from_result_payload(result.payload)
     if selection is None:
@@ -87,6 +88,7 @@ def invalid_stratagem_use_status(
         source_decision_request_id=result.request_id,
         source_decision_result_id=result.result_id,
         stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
+        preview_optional_discounts=preview_optional_discounts,
     )
     if violation is not None:
         return _invalid(state, "Stratagem decision is no longer legal.", violation)

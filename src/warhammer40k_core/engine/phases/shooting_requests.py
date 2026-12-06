@@ -188,6 +188,16 @@ def _request_shooting_declaration(
         candidate_target_unit_ids = tuple(
             uid for uid in candidate_target_unit_ids if uid in allowed_targets
         )
+    from warhammer40k_core.engine.fight_activation_target_history import (
+        retained_fight_shooting_target_ids,
+    )
+
+    candidate_target_unit_ids = retained_fight_shooting_target_ids(
+        state=state,
+        out_of_phase_state=state.out_of_phase_shooting_state,
+        target_ids=candidate_target_unit_ids,
+        event_log=decisions.event_log,
+    )
     hidden_target_model_ids = _hidden_target_model_ids(
         state=state,
         ruleset_descriptor=ruleset_descriptor,

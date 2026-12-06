@@ -88,6 +88,7 @@ __all__ = (
     "NEW_ORDERS_TARGET_POLICY_ID",
     "NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID",
     "NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID",
+    "NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID",
     "NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID",
     "RAPID_INGRESS_TARGET_POLICY_ID",
     "SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID",
@@ -190,6 +191,7 @@ ENEMY_UNIT_TARGET_POLICY_ID = "enemy_unit"
 SELECTED_TARGET_UNIT_TARGET_POLICY_ID = "selected_target_unit"
 CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID = "canonical_friendly_rules_unit"
 NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID = "not_selected_to_charge_unit"
+NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID = "not_selected_to_move_or_charge_unit"
 NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID = "not_selected_to_shoot_unit"
 NOT_SELECTED_TO_FIGHT_TARGET_POLICY_ID = "not_selected_to_fight_unit"
 EXPLOSIVES_TARGET_CONTEXT_KEY = "enemy_target_unit_instance_id"
@@ -205,6 +207,7 @@ SELECTED_TO_FIGHT_UNIT_CONTEXT_KEY = "selected_to_fight_unit_instance_id"
 JUST_FELL_BACK_UNIT_CONTEXT_KEY = "fell_back_unit_instance_id"
 JUST_SHOT_UNIT_CONTEXT_KEY = "shot_unit_instance_id"
 TARGETED_UNIT_CONTEXT_KEY = "targeted_unit_instance_ids"
+WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY = "wound_loss_target_unit_instance_ids"
 HIT_TARGET_UNIT_CONTEXT_KEY = "hit_target_unit_instance_ids"
 DESTROYED_TARGET_UNIT_CONTEXT_KEY = "destroyed_target_unit_instance_ids"
 DESTROYED_ENEMY_UNIT_CONTEXT_KEY = "destroyed_enemy_unit_instance_ids"

@@ -42,14 +42,20 @@ from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatus, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.runtime_modifiers import WeaponProfileModifierContext
 from warhammer40k_core.engine.stratagems import (
     StratagemEligibilityContext,
+    create_stratagem_use_decision_request,
     request_stratagem_use_from_index,
     stratagem_decline_payload,
+    stratagem_use_options_from_index,
+)
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY,
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry.pose import Pose
@@ -313,9 +319,9 @@ def test_excessive_assault_real_ranged_attack_has_no_melee_reroll(
     )
 
 
-@pytest.mark.parametrize("distance", [8, 14, 20])
+@pytest.mark.parametrize(("distance", "phase_issued"), [(8, False), (14, True), (20, False)])
 def test_native_court_close_quarters_owns_ranged_distance_and_physical_profile(
-    faction_definitions: Section02Definitions, distance: int
+    faction_definitions: Section02Definitions, distance: int, phase_issued: bool
 ) -> None:
     d = faction_definitions
     s = scene(
@@ -333,18 +339,23 @@ def test_native_court_close_quarters_owns_ranged_distance_and_physical_profile(
     )
     anchor(s)
     bundle = s.session.lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
-    context = StratagemEligibilityContext.from_state(
-        state=s.state, player_id="owner", trigger_kind=TimingTriggerKind.START_PHASE
-    )
-    r = request(
-        request_stratagem_use_from_index(
-            state=s.state,
-            decisions=s.session.lifecycle.decision_controller,
-            index=bundle.stratagem_indexes_by_player_id["owner"],
-            context=context,
-            stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+    if phase_issued:
+        r = request(s.session.advance_until_decision_or_terminal())
+    else:
+        context = StratagemEligibilityContext.from_state(
+            state=s.state, player_id="owner", trigger_kind=TimingTriggerKind.START_PHASE
         )
-    )
+        r = request(
+            request_stratagem_use_from_index(
+                state=s.state,
+                decisions=s.session.lifecycle.decision_controller,
+                index=bundle.stratagem_indexes_by_player_id["owner"],
+                context=context,
+                stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+            )
+        )
+    assert isinstance(r.payload, dict)
+    assert ("timing_participant_id" in r.payload) is phase_issued
     option = next(
         o
         for o in r.options
@@ -391,6 +402,64 @@ def test_native_court_close_quarters_owns_ranged_distance_and_physical_profile(
         )
     )
     assert bundle.runtime_modifier_registry.modified_weapon_profile(ctx) == pistol
+
+
+def test_restored_court_stratagem_catalog_preserves_json_value_types(
+    faction_definitions: Section02Definitions,
+) -> None:
+    d = faction_definitions
+    s = scene(
+        d,
+        (selection(d, INFRACTORS, "body"),),
+        (selection(d, LORD, "target"),),
+        phase=BattlePhase.SHOOTING,
+    )
+    s.state.gain_command_points(
+        player_id="owner",
+        amount=1,
+        source_id="batch02:constructed-cp",
+        source_kind=CommandPointSourceKind.OTHER,
+    )
+    anchor(s)
+    lifecycle = s.session.lifecycle
+    bundle = lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    context = StratagemEligibilityContext.from_state(
+        state=s.state, player_id="owner", trigger_kind=TimingTriggerKind.START_PHASE
+    )
+    options = stratagem_use_options_from_index(
+        state=s.state,
+        index=bundle.stratagem_indexes_by_player_id["owner"],
+        context=context,
+        stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+    )
+    option_id = "use-stratagem:000010655005:target:own:body"
+    option = next(option for option in options if option.option_id == option_id)
+    modified = validate_json_value(option.payload)
+    assert isinstance(modified, dict)
+    catalog_record = modified["catalog_record"]
+    assert isinstance(catalog_record, dict)
+    definition = catalog_record["definition"]
+    assert isinstance(definition, dict)
+    effect = definition["effect_payload"]
+    assert isinstance(effect, dict)
+    assert effect[ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY] is True
+    effect[ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY] = 1
+    assert modified == option.payload
+    assert canonical_json(modified) != canonical_json(option.payload)
+    pending = create_stratagem_use_decision_request(
+        state=s.state, context=context, options=(replace(option, payload=modified),)
+    )
+    lifecycle.decision_controller.request_decision(pending)
+    restored = GameLifecycle.from_payload(lifecycle.to_payload())
+    before = canonical_json(restored.to_payload())
+
+    status = LocalGameSession(restored).submit_option(
+        request_id=pending.request_id, option_id=option_id, result_id="batch02:catalog-type-drift"
+    )
+
+    assert status.status_kind is LifecycleStatusKind.INVALID
+    assert status.payload == {"invalid_reason": "stratagem_timing_authority_drift"}
+    assert canonical_json(restored.to_payload()) == before
 
 
 @pytest.mark.parametrize(
@@ -513,6 +582,21 @@ def test_native_terrain_transit_witness_and_committed_consequences(
             use = s.state.stratagem_use_records[0]
             assert use.stratagem_id == SINUOUS
             assert use.targeted_unit_instance_ids == ("own:mover",)
+        else:
+            # Passing at phase opening leaves the preselection offer available.
+            r = request(s.session.advance_until_decision_or_terminal(), "use_stratagem")
+            assert breach_options(r) == options
+            status = s.session.submit_option(
+                request_id=r.request_id,
+                option_id="decline_stratagem_window",
+                result_id="b03:breach-preselection-decline",
+            )
+            assert status.status_kind not in {
+                LifecycleStatusKind.INVALID,
+                LifecycleStatusKind.UNSUPPORTED,
+            }
+            assert not s.state.stratagem_use_records
+            assert s.state.command_point_total("owner") == 1
     r = movement_request(s, "fall_back:ordered_retreat" if action == "fall_back" else action)
     capability = terrain_capability(s, "normal" if action == "normal_move" else action)
     assert capability.horizontal_terrain_feature_transit is (sheet == DEFILER or breach is True)

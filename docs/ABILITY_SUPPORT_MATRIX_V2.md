@@ -27,12 +27,12 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 212 | 45 | 9 |
+| Detachment | 212 | 43 | 11 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
 | Orks | `partial` | 9 | 2 | 1 |
-| Aeldari | `partial` | 13 | 2 | 0 |
+| Aeldari | `partial` | 13 | 0 | 2 |
 | Drukhari | `partial` | 9 | 0 | 0 |
 | Tyranids | `partial` | 8 | 2 | 0 |
 | Genestealer Cults | `partial` | 7 | 2 | 0 |
@@ -194,7 +194,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Faction | Detachments | Implemented | Partial | Source-only | Executable exact rules | File |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Orks | 12 | 1 | 0 | 11 | 14 | [orks](factions/orks.md) |
-| Aeldari | 15 | 2 | 0 | 13 | 16 | [aeldari](factions/aeldari.md) |
+| Aeldari | 15 | 2 | 0 | 13 | 18 | [aeldari](factions/aeldari.md) |
 | Drukhari | 9 | 0 | 0 | 9 | 1 | [drukhari](factions/drukhari.md) |
 | Tyranids | 10 | 0 | 0 | 10 | 3 | [tyranids](factions/tyranids.md) |
 | Genestealer Cults | 9 | 0 | 0 | 9 | 3 | [genestealer-cults](factions/genestealer-cults.md) |
@@ -446,7 +446,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `descriptor:prebattle:scouts` | Scouts |
 | `descriptor:reserve-declaration:deep-strike` | Deep Strike |
 | `descriptor:shooting-target:lone-operative` | Lone Operative |
-| `generic:rule-ir` | Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>Punish the Craven<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>The Realm of Chaos<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders |
+| `generic:rule-ir` | Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>Punish the Craven<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>The Realm of Chaos<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:charge` | Charge |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:movement-keyword` | 000009847005 |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:ap` | AP |
