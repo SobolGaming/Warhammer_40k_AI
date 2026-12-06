@@ -555,6 +555,7 @@ def test_original_edition_assertion_preserves_active_reference_boundary(
         "tools/__init__.py",
         "tools/source_scope_provenance.py",
         "tools/performance_tool_inputs.py",
+        "tools/performance_tool_inputs_content.py",
         "tools/performance_tool_inputs_v2.py",
         "tools/performance_tool_inputs_v4.py",
     )
