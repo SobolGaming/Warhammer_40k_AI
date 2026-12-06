@@ -638,6 +638,41 @@ def test_registered_provenance_inputs_rechecked_after_success(
         migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
 
 
+def test_court_comparison_provenance_preserves_active_identity_and_hash_checks() -> None:
+    from tools import performance_tool_inputs as inputs
+    from tools.source_scope_provenance import registered_provenance_text
+
+    from tests.support.source_provenance import historical_snapshot_inputs
+
+    path = ROOT / (
+        "docs/performance/current/"
+        "court-spectacle-v995-requalified-external_contract_source_reuse.json"
+    )
+    raw = path.read_bytes()
+    report = json.loads(raw)
+    binding = report["input_binding"]
+    historical = historical_snapshot_inputs()
+    key = min(inputs.AUDIT_INPUTS & historical.keys())
+    report["active_identity"] = key
+
+    def project() -> str | None:
+        raw_report = json.dumps(report).encode()
+        return registered_provenance_text(ROOT, path, raw_report, lambda: historical)
+
+    projected = project()
+    assert projected is not None
+    projected_report = json.loads(projected)
+    assert projected_report["active_identity"] == key
+    assert key not in projected_report["input_binding"]["common"]
+    assert path.read_bytes() == raw
+
+    common = binding["common"]
+    common[key] = "0" * 64
+    binding["common_sha256"] = inputs.digest(common)
+    with pytest.raises(ValueError, match="historical inventory path/hash changed"):
+        project()
+
+
 @pytest.mark.parametrize("mutation", ["import", "route", "initializer"])
 def test_registered_projection_rejects_repin_of_changed_successor(
     edition_root: Path, monkeypatch: pytest.MonkeyPatch, mutation: str

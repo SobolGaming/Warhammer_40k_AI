@@ -81,6 +81,19 @@ def before_wave_registry(value: dict[str, Any]) -> dict[str, Any]:
 def before_wave_provenance(raw: bytes) -> bytes:
     from tests.daemons_native_source_preservation import before_daemons_provenance
 
+    # Remove only the reviewed Court comparison projection before the older proof.
+    start = b'    if relative == (\n        "docs/performance/current/"\n'
+    end = b"    context = registered_provenance_context(relative)\n"
+    if start in raw:
+        if raw.count(start) != 1 or raw.count(end) != 1:
+            raise ValueError("Exact registered edition provenance inputs changed.")
+        before = raw.index(start)
+        after = raw.index(end, before)
+        if sha256(raw[before:after]).hexdigest() != (
+            "f3d52874865503203b41066fb1ec66e3def49d01a9c1cc3c38ea5eaa05bbd3ac"
+        ):
+            raise ValueError("Exact registered edition provenance inputs changed.")
+        raw = raw[:before] + raw[after:]
     raw = before_daemons_provenance(raw)
     audit = frame_audit("provenance-delta")
     observed = sha256(raw).hexdigest()
