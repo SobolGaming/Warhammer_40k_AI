@@ -88,10 +88,10 @@ def assign_nodes(
         for selector, members in groups.items()
     }
     shards = _balanced_shards(durations=seconds, case_seconds=weights, shard_count=shard_count)
-    plan = []
+    plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for shard in shards:
-        selectors = []
-        members = []
+        selectors: list[str] = []
+        members: list[str] = []
         for selector in shard.test_files:
             members.extend(groups[selector])
             if selector == CANONICAL_DEPLOYMENT_COVERAGE_MODULE:
