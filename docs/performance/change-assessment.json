@@ -2,7 +2,7 @@
   "policy": "rules-engine-performance-v3",
   "base": "b6d76a50026e64b73cb4aefa3c4bcef6118afb45",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d57560c481317dabef9dd89655a89f293a906d12dda71ccb80057b44872a63fd",
-  "operation_map_sha256": "676b931614e3e0d17ab67f0b10892058d8910e2d47404ddd7680fb1d037e1597",
+  "operation_map_sha256": "97f207d36c0bc2209a14491f525aa7d418211de75a277d4cb527a370a9a38f7a",
   "changes": {
     "FACTION_INTEGRATION.md": {
       "before_sha256": "7c2308289ba40fea717597e7ac6086aa7ffce796ce82d7a97e22f2b5105c53a0",
@@ -76,31 +76,31 @@
     },
     "docs/performance/current/pre-wave2-hygiene-external-contract-source-reuse.json": {
       "before_sha256": null,
-      "after_sha256": "d3053a7a0183c0b067468c8241410186a4eee11939ad4e68a990c783320c364d",
+      "after_sha256": "520e59751d311196c5863263ae2393e5aca292e401ac38a75a58ee2bb99ca3fd",
       "owners": {
         "@document": {
           "before": null,
-          "after": "d3053a7a0183c0b067468c8241410186a4eee11939ad4e68a990c783320c364d"
+          "after": "520e59751d311196c5863263ae2393e5aca292e401ac38a75a58ee2bb99ca3fd"
         }
       }
     },
     "docs/performance/current/pre-wave2-hygiene-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "3d912a46759698a358f62813e8bbc386dc898a8b2d0d22c6a5292952579415f6",
+      "after_sha256": "8872c20aec2e492a9cc0d7a2170e855807baa1527a7d21928e080c10a20c1d69",
       "owners": {
         "@document": {
           "before": null,
-          "after": "3d912a46759698a358f62813e8bbc386dc898a8b2d0d22c6a5292952579415f6"
+          "after": "8872c20aec2e492a9cc0d7a2170e855807baa1527a7d21928e080c10a20c1d69"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "8b82da96f3b6db264dbaba13205bab005be1a1319ff043bbcda5adccb79f100c",
-      "after_sha256": "74c168856461cb569829c420c39785c7c1312f78a63707bc10d31081591433b3",
+      "after_sha256": "1899c2df19f081a09a47787cc396e5f246ae9f58e4d6a7fb3043d8b9fa7fd3f5",
       "owners": {
         "@document": {
           "before": "8b82da96f3b6db264dbaba13205bab005be1a1319ff043bbcda5adccb79f100c",
-          "after": "74c168856461cb569829c420c39785c7c1312f78a63707bc10d31081591433b3"
+          "after": "1899c2df19f081a09a47787cc396e5f246ae9f58e4d6a7fb3043d8b9fa7fd3f5"
         }
       }
     },
@@ -332,15 +332,19 @@
     },
     "tests/code_quality/test_category_migration_preservation.py": {
       "before_sha256": "aeb540bfba9e846b4d8c58ceab752ed9a31d0e9ab9a73cbb74a762e72ebbeffe",
-      "after_sha256": "d6e7008e027c018c9a991c7e3e566cc7dc5983aaaa9f196fbe79b79240f989c9",
+      "after_sha256": "f3c51652f0ab93d2ec49a12c4e9c577a10659175cd2a8b2734643815a35479e9",
       "owners": {
         "@module": {
           "before": "a9298061cf4b7de718c4c6c9baeaf11607fc0d6b1f9a2e7cb1c28487c252dc4a",
           "after": "084c2aeaedca3159a115adc5964b2f4438b10797fc7e1d6ddc5fde09d8275423"
         },
+        "_assert_content_comparison_provenance_preserves_active_identity_and_hash_checks": {
+          "before": null,
+          "after": "c4ba37325bdd9983b44ffc3c07675aa3a83b754d4a379f9940e818b18710d99f"
+        },
         "_assert_court_comparison_provenance_preserves_active_identity_and_hash_checks": {
           "before": "39539b3068a6da153ac6d0018b15f2553240a4ad3f47551c0ab5b64e6734f21e",
-          "after": "09770f312efe7a9c5d15a8e25b0d29ff210ab067f5abd297e6fa31398e331392"
+          "after": null
         },
         "edition_root": {
           "before": "28e7fe5072c31be9dff40f3c2cb9f2412255e475c10d732efb303189c79b75f3",
@@ -353,6 +357,10 @@
         "test_defiler_registration_retains_exact_acts_predecessor": {
           "before": "6491eb5c24ce93c903467fdbbaefd8438d9317bd206d2af42a051316f70f9ce3",
           "after": "eeb0de17d99bf2e8a692adbc456fca1a6d0c42da3ff7b32746363bbd4ede39c2"
+        },
+        "test_edition_maintenance_preserves_all_original_assertions": {
+          "before": "8b2dcb4e7650b78cfa2666e55b930767e68fd8ec46e54d4d5df2e8bcc13d0d57",
+          "after": "2ce52a3f7c54ffb541b74230e4c528b89b94eeafe316103fc2a9ec4c17767505"
         },
         "test_registered_provenance_inputs_rechecked_after_success": {
           "before": "5ddf998839600c15cbda2316c65532e8aba0e0f28ba32daa579e0f167a6e2a9d",
@@ -704,11 +712,15 @@
     },
     "tools/source_scope_provenance.py": {
       "before_sha256": "c5a4a80093d0f8a15bb7d5562212f554049097fd97564c1303753d6b3ba4b746",
-      "after_sha256": "f4ef66e7431039a95bf78be83d53bd1920d686b269b2e0f77069ff64e32c1327",
+      "after_sha256": "c77813862da946bcb96199d3662a34d76cbcbb4d57bc92edb2345f89694c2f8f",
       "owners": {
+        "@module": {
+          "before": "8f9ba6054c915e2baa80b0261111d29a05183635302f7f5eb93e0058d0df4f99",
+          "after": "d00960b115ea5b14bad527b447d67d633ab0a07cbffd2596c90adcc26c25b2f5"
+        },
         "registered_provenance_text": {
           "before": "1cf5ff373441f2f6dd6e7f04951d01c3e04a4ae719a07bc7cd10582c6b08abf4",
-          "after": "ce7109ccead5a56bfae9e3e4f6ccece08ef2d9384b873f309dbae49817070651"
+          "after": "4345e83077134828f887076fdbc2f9a3d004f2a7fefce6c47dad21e2a4ad159e"
         }
       }
     }
@@ -1170,7 +1182,11 @@
     "tools/source_scope_provenance.py": {
       "category": "rule_semantics",
       "operations": [
-        "registered-source-provenance-projection"
+        "berzerkers-v995-finite-scope-control-source-scope-provenance",
+        "favoured-native-and-exact-source-evidence",
+        "helm-of-brazen-ire-activation-and-evidence",
+        "registered-source-provenance-projection",
+        "world-eaters-fight-qualification"
       ],
       "selected_families": [
         "external_contract_source_reuse"
