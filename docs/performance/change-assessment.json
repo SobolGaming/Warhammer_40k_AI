@@ -76,21 +76,21 @@
     },
     "docs/performance/current/pre-wave2-hygiene-external-contract-source-reuse.json": {
       "before_sha256": null,
-      "after_sha256": "520e59751d311196c5863263ae2393e5aca292e401ac38a75a58ee2bb99ca3fd",
+      "after_sha256": "af9bba7580e538cc9e236bf5619dd19af56dba9f1618a78e2e74a1645e5b6572",
       "owners": {
         "@document": {
           "before": null,
-          "after": "520e59751d311196c5863263ae2393e5aca292e401ac38a75a58ee2bb99ca3fd"
+          "after": "af9bba7580e538cc9e236bf5619dd19af56dba9f1618a78e2e74a1645e5b6572"
         }
       }
     },
     "docs/performance/current/pre-wave2-hygiene-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "8872c20aec2e492a9cc0d7a2170e855807baa1527a7d21928e080c10a20c1d69",
+      "after_sha256": "a8e3352b25da006a7fe0eebe546c52967775fc143f99884143d51395c3a48889",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8872c20aec2e492a9cc0d7a2170e855807baa1527a7d21928e080c10a20c1d69"
+          "after": "a8e3352b25da006a7fe0eebe546c52967775fc143f99884143d51395c3a48889"
         }
       }
     },
@@ -421,6 +421,16 @@
         "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
           "before": "107a8654f430233add7162bf28f32d328d7e64a1b6230f4559e852cec4ee7286",
           "after": "e79d68832b1ed6bb20501376fda6417b18a37770f0034d82b1accb520d4722b5"
+        }
+      }
+    },
+    "tests/code_quality/test_performance_tool_inputs.py": {
+      "before_sha256": "643c8bffdaa57f2e228c3b951d57a2bfc2b3950f98a85713d42cf67dd59ebc88",
+      "after_sha256": "521076846a8063e39b973f3162acce390622d4e252e0c2ce88921f77eb11d29a",
+      "owners": {
+        "test_original_edition_assertion_preserves_active_reference_boundary": {
+          "before": "0c09b762409422785978577a2c5aba992e4a62938f3faf761e59c3c4bd8db3d4",
+          "after": "22ac52b4f346ba0e04686596762815646bb5949bee1396606962cae277ce773c"
         }
       }
     },
@@ -1016,6 +1026,18 @@
       ],
       "selected_families": [],
       "rationale": "Prove the canonical deployment cases retain exact once-only selectors through the current behavioral planner.",
+      "source_obligation": "Preserve exact archived provenance and qualify current source statements through their typed source and runtime bindings.",
+      "unchanged_work": "Preserve owned source data and legacy identities while validating the current source inventory through the existing generation and admission gates."
+    },
+    "tests/code_quality/test_performance_tool_inputs.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-scratch-consumer-controls"
+      ],
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "rationale": "Copy the scanner dependency into the isolated repository so the child pytest process validates the expected import origins and exercises all edition boundaries.",
       "source_obligation": "Preserve exact archived provenance and qualify current source statements through their typed source and runtime bindings.",
       "unchanged_work": "Preserve owned source data and legacy identities while validating the current source inventory through the existing generation and admission gates."
     },
