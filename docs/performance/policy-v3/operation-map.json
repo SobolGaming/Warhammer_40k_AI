@@ -44987,6 +44987,7 @@
       ],
       "owners": [
         "@module",
+        "assign_nodes",
         "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints"
       ],
       "families": [],

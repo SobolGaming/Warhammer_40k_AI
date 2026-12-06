@@ -59,9 +59,13 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     geometry_selector = (
         f"{canonical_module}::test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps"
     )
-    canonical_nodes = (
+    retained_canonical_nodes = (
         f"{canonical_module}::"
         "test_complete_canonical_coverage_reconciles_reproduces_and_rejects_false_denominator",
+        f"{canonical_module}::test_reference_suite_definition_is_pinned_and_closed",
+    )
+    canonical_nodes = (
+        *retained_canonical_nodes,
         *(
             f"{geometry_selector}[{case_id}]"
             for case_id in ("deep-scout-vehicle", "vehicle-scout-deep", "scout-deep-vehicle")
@@ -87,6 +91,8 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     selectors = tuple(selector for batch, _ in measured for selector in batch)
     assert canonical_module not in selectors
     assert all(selectors.count(node) == 1 for node in canonical_nodes)
+    retained = set(retained_canonical_nodes)
+    assert sum(retained <= set(batch) for batch, _ in measured) == 1
     assert len(measured) == 12
     with pytest.raises(ValueError, match="unique nodes"):
         assign_nodes((*nodes, nodes[0]), hints, 12)
