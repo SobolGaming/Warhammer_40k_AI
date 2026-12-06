@@ -11,7 +11,13 @@ from tests.support.section02_fixtures import Section02Definitions
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.detachment import DetachmentDefinition, EnhancementDefinition
-from warhammer40k_core.core.dice import DiceRollResult
+from warhammer40k_core.core.dice import (
+    DiceExpression,
+    DiceRollResult,
+    DiceRollSpec,
+    RerollComponentSelectionPolicy,
+    RerollPermission,
+)
 from warhammer40k_core.core.weapon_ability_sources import grant_weapon_ability
 from warhammer40k_core.core.weapon_profiles import (
     AbilityDescriptor,
@@ -28,13 +34,24 @@ from warhammer40k_core.engine.attack_sequence_model import (
     attack_sequence_hit_roll_spec,
 )
 from warhammer40k_core.engine.attack_sequence_state import AttackSequence
+from warhammer40k_core.engine.command_phase_start_hooks import CommandPhaseStartEffectContext
+from warhammer40k_core.engine.command_phase_start_sequencing import resolve_command_start_candidates
 from warhammer40k_core.engine.decision import DiceRollManager
+from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.fall_back_hooks import FallBackEligibilityContext
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.hit_thresholds import classify_hit_roll, resolve_hit_thresholds
+from warhammer40k_core.engine.paid_rerolls import (
+    PAID_REROLL_TRANSFER_EVENT,
+    PaidReroll,
+    apply_paid_reroll,
+    build_paid_reroll_request,
+    validate_pending_paid_reroll,
+)
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rule_execution import (
@@ -81,7 +98,7 @@ def _scene(
     rule: source.TimedStratagemRule,
     sheet_name: str,
     *,
-    with_neverblade: bool = False,
+    enhancement_id: str | None = None,
     phase: BattlePhase = BattlePhase.MOVEMENT,
 ) -> Scene:
     package = native.catalog_package()
@@ -93,15 +110,19 @@ def _scene(
         if row.detachment_id == rule.detachment_id
     )
     enhancements: tuple[EnhancementDefinition, ...] = ()
-    if with_neverblade:
-        (priced,) = tuple(row for row in points_row.enhancements if row.name == "Neverblade")
+    if enhancement_id is not None:
+        name, keywords = {
+            source.NEVERBLADE_ENHANCEMENT_ID: ("Neverblade", ("TZEENTCH", "MONSTER")),
+            source.INESCAPABLE_EYE_ENHANCEMENT_ID: ("Inescapable Eye", ("TZEENTCH",)),
+        }[enhancement_id]
+        (priced,) = tuple(row for row in points_row.enhancements if row.name == name)
         enhancements = (
             EnhancementDefinition(
-                enhancement_id=source.NEVERBLADE_ENHANCEMENT_ID,
+                enhancement_id=enhancement_id,
                 name=priced.name,
                 source_id=priced.source_id,
                 points=priced.points,
-                target_required_keywords=("TZEENTCH", "MONSTER"),
+                target_required_keywords=keywords,
                 target_required_faction_keywords=(source.LEGIONES_DAEMONICA,),
             ),
         )
@@ -412,7 +433,11 @@ def test_exact_face_failure_reads_the_final_reroll_and_uses_target_lineage() -> 
 
 
 def test_neverblade_modifies_only_the_mustered_bearers_melee_attacks() -> None:
-    battle = _scene(source.FATEBORNE_NIGHTMARES, "Lord of Change", with_neverblade=True)
+    battle = _scene(
+        source.FATEBORNE_NIGHTMARES,
+        "Lord of Change",
+        enhancement_id=source.NEVERBLADE_ENHANCEMENT_ID,
+    )
     lifecycle = battle.session.lifecycle
     registry = runtime_content_bundle(lifecycle).runtime_modifier_registry
     model = battle.units["own:subject"].own_models[0]
@@ -473,4 +498,203 @@ def test_neverblade_modifies_only_the_mustered_bearers_melee_attacks() -> None:
                 target_unit_instance_id="own:subject",
             )
         ).source_ids
+    )
+
+
+def test_paid_reroll_restores_and_replays_one_transfer_for_selected_dice() -> None:
+    battle = _scene(source.FATEBORNE_NIGHTMARES, "Lord of Change", phase=BattlePhase.FIGHT)
+    state = battle.state
+    decisions = battle.session.lifecycle.decision_controller
+    resource = "test-resource"
+    for player_id, amount in (("owner", 2), ("opponent", 1)):
+        state.gain_faction_resource(
+            player_id=player_id, resource_kind=resource, amount=amount, source_id="fixture"
+        )
+    spec = DiceRollSpec(
+        expression=DiceExpression(quantity=3, sides=6),
+        reason="Paid reroll choice over three dice",
+        roll_type="test.paid-reroll",
+        actor_id="owner",
+    )
+    roll = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll_fixed(
+        spec, (1, 2, 3)
+    )
+    offer = PaidReroll(
+        permission=RerollPermission(
+            source_id="test:paid-reroll-source",
+            timing_window="test:fight-roll-1",
+            owning_player_id="owner",
+            eligible_roll_type=spec.roll_type,
+            component_selection_policy=RerollComponentSelectionPolicy.COMPONENT_SELECTION,
+            allowed_component_selections=((0,), (2,), (0, 2)),
+        ),
+        roll_id=roll.original_result.roll_id,
+        resource_kind=resource,
+    )
+    pending = build_paid_reroll_request(state=state, decisions=decisions, offer=offer)
+    assert pending is not None
+    assert {option.option_id for option in pending.options} == {
+        "decline",
+        "reroll:0",
+        "reroll:2",
+        "reroll:0,2",
+    }
+    decisions.request_decision(pending)
+    state_payload = state.to_payload()
+    decision_payload = decisions.to_payload()
+    accept = DecisionResult.for_request(
+        result_id="pay-for-two", request=pending, selected_option_id="reroll:0,2"
+    )
+    decline = DecisionResult.for_request(
+        result_id="decline-paid-reroll", request=pending, selected_option_id="decline"
+    )
+
+    wrong_actor = replace(accept, actor_id="opponent")
+    ineligible = replace(accept, payload={"selected_indices": [0, 1]})
+    for invalid in (wrong_actor, ineligible):
+        with pytest.raises(DecisionError):
+            validate_pending_paid_reroll(
+                state=state, decisions=decisions, offer=offer, result=invalid
+            )
+        assert decisions.to_payload() == decision_payload
+        assert state.to_payload() == state_payload
+    with pytest.raises(DecisionError, match="stale or no longer eligible"):
+        validate_pending_paid_reroll(
+            state=state,
+            decisions=decisions,
+            offer=replace(offer, permission=replace(offer.permission, source_id="wrong-source")),
+            result=accept,
+        )
+
+    stale_decisions = DecisionController.from_payload(decision_payload)
+    manager = DiceRollManager(state.private_rng_seed, event_log=stale_decisions.event_log)
+    prior = manager.request_reroll(roll, permission=offer.permission)
+    prior_result = DecisionResult.for_request(
+        result_id="already-rerolled", request=prior, selected_option_id="reroll:0"
+    )
+    manager.resolve_reroll(roll, request=prior, result=prior_result)
+    stale_payload = stale_decisions.to_payload()
+    with pytest.raises(DecisionError, match="physical roll"):
+        validate_pending_paid_reroll(
+            state=state, decisions=stale_decisions, offer=offer, result=accept
+        )
+    assert stale_decisions.to_payload() == stale_payload
+    assert state.to_payload() == state_payload
+
+    poor_state = GameState.from_payload(state_payload)
+    poor_decisions = DecisionController.from_payload(decision_payload)
+    poor_state.spend_faction_resource(
+        player_id="owner", resource_kind=resource, amount=1, source_id="fixture:other-spend"
+    )
+    poor_payload = poor_state.to_payload()
+    with pytest.raises(DecisionError, match="no longer has enough"):
+        validate_pending_paid_reroll(
+            state=poor_state, decisions=poor_decisions, offer=offer, result=accept
+        )
+    assert poor_state.to_payload() == poor_payload
+    assert poor_decisions.to_payload() == decision_payload
+    validate_pending_paid_reroll(
+        state=poor_state, decisions=poor_decisions, offer=offer, result=decline
+    )
+    declined = poor_decisions.submit_result(decline)
+    assert (
+        apply_paid_reroll(state=poor_state, decisions=poor_decisions, offer=offer, record=declined)
+        == roll
+    )
+    assert poor_state.to_payload() == poor_payload
+    assert not any(
+        event.event_type == PAID_REROLL_TRANSFER_EVENT for event in poor_decisions.event_log.records
+    )
+    with pytest.raises(DecisionError, match="already resolved"):
+        apply_paid_reroll(state=poor_state, decisions=poor_decisions, offer=offer, record=declined)
+
+    validate_pending_paid_reroll(state=state, decisions=decisions, offer=offer, result=accept)
+    recorded = decisions.submit_result(accept)
+    updated = apply_paid_reroll(state=state, decisions=decisions, offer=offer, record=recorded)
+    assert updated.rerolled_indices() == (0, 2)
+    assert updated.current_values[1] == 2
+    assert state.faction_resource_total(player_id="owner", resource_kind=resource) == 0
+    assert state.faction_resource_total(player_id="opponent", resource_kind=resource) == 3
+    (transfer,) = (
+        event
+        for event in decisions.event_log.records
+        if event.event_type == PAID_REROLL_TRANSFER_EVENT
+    )
+    assert isinstance(transfer.payload, dict)
+    assert transfer.payload["request_id"] == pending.request_id
+    assert transfer.payload["decision_id"] == accept.result_id
+    final_state = state.to_payload()
+    final_decisions = decisions.to_payload()
+    with pytest.raises(DecisionError, match="already resolved"):
+        apply_paid_reroll(state=state, decisions=decisions, offer=offer, record=recorded)
+    assert state.to_payload() == final_state
+    assert decisions.to_payload() == final_decisions
+
+    replay_state = GameState.from_payload(state_payload)
+    replay_decisions = DecisionController.from_payload(decision_payload)
+    validate_pending_paid_reroll(
+        state=replay_state, decisions=replay_decisions, offer=offer, result=accept
+    )
+    replayed = apply_paid_reroll(
+        state=replay_state,
+        decisions=replay_decisions,
+        offer=offer,
+        record=replay_decisions.submit_result(accept),
+    )
+    assert replayed == updated
+    assert replay_state.to_payload() == final_state
+    assert replay_decisions.to_payload() == final_decisions
+
+
+@pytest.mark.parametrize(
+    ("with_eye", "opponent_tokens", "expected"),
+    [
+        (False, 1, 1),
+        (True, 1, 2),
+        (True, 0, 0),
+    ],
+)
+def test_command_flux_and_inescapable_eye_require_an_opposing_balance(
+    with_eye: bool, opponent_tokens: int, expected: int
+) -> None:
+    battle = _scene(
+        source.FATEBORNE_NIGHTMARES,
+        "Lord of Change",
+        enhancement_id=source.INESCAPABLE_EYE_ENHANCEMENT_ID if with_eye else None,
+        phase=BattlePhase.COMMAND,
+    )
+    state = battle.state
+    decisions = battle.session.lifecycle.decision_controller
+    registry = runtime_content_bundle(battle.session.lifecycle).command_phase_start_hook_registry
+    if opponent_tokens:
+        state.gain_faction_resource(
+            player_id="opponent",
+            resource_kind=source.FLUX_RESOURCE_KIND,
+            amount=opponent_tokens,
+            source_id="fixture:opposing-flux",
+        )
+    context = CommandPhaseStartEffectContext(
+        state=state, decisions=decisions, active_player_id="owner"
+    )
+    assert resolve_command_start_candidates(context, registry) is None
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == expected
+    )
+    assert (
+        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
+        == opponent_tokens
+    )
+    transaction_sources = [
+        transaction.source_id
+        for transaction in state.faction_resource_ledger_for_player("owner").transactions
+    ]
+    if expected:
+        assert transaction_sources[0].startswith(source.FATES_IN_FLUX_SOURCE_ID)
+    if expected == 2:
+        assert transaction_sources[1].startswith(source.INESCAPABLE_EYE_SOURCE_ID)
+    assert resolve_command_start_candidates(context, registry) is None
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == expected
     )

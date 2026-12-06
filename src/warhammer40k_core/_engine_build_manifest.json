@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bd5380b78ef7a1e9fda766927738cabc9508d438d26c00a2f66b4cad4b6a4609",
-  "fingerprint": "bd5380b78ef7a1e9fda766927738cabc9508d438d26c00a2f66b4cad4b6a4609",
-  "resource_count": 3367,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:62d028502de526c5a5727c162f14d14469df1ec4002e8b0324feeec98649161e",
+  "fingerprint": "62d028502de526c5a5727c162f14d14469df1ec4002e8b0324feeec98649161e",
+  "resource_count": 3368,
   "resources": [
     {
       "byte_length": 113,
@@ -4965,9 +4965,9 @@
       "sha256": "bf0b1face2c7d0184d45ff5bea8665aec74ee7a8a862ae3d09ab5ae9e45f36ef"
     },
     {
-      "byte_length": 800,
+      "byte_length": 4499,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/rule.py",
-      "sha256": "d0d965bca62d9d22714285952e11450089dee624b09dead1addccebd50666379"
+      "sha256": "615f825d29d89fed5eb010285189babbdb947627f6a1f70e8087ad21156790f9"
     },
     {
       "byte_length": 630,
@@ -11785,6 +11785,11 @@
       "sha256": "fbbc04f3474735e378f2937dd21b05ffa689e2e11bdc62de157a8531b581d2a6"
     },
     {
+      "byte_length": 10777,
+      "path": "warhammer40k_core/engine/paid_rerolls.py",
+      "sha256": "45044ea907f6f6a1a3ffa33252bfccd197528372cfabe4555e303c4e1e02e3b6"
+    },
+    {
       "byte_length": 10299,
       "path": "warhammer40k_core/engine/phase.py",
       "sha256": "6a6f229a96b8fc64cdfe5fabf686b1a45f296784e1ae5995c24176e253bbcdd9"
@@ -14905,9 +14910,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 7134,
+      "byte_length": 7315,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "c46826f02447fb2d1a56f2c3f70f180432d3f63dddee9548100a730519fd273f"
+      "sha256": "fe18680013322bdb3c8e8fa71620cba5076ef6de746593199a70ee6d4068e357"
     },
     {
       "byte_length": 1951,

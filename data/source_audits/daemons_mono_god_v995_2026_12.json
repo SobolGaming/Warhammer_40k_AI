@@ -136,6 +136,13 @@
       "matching_attack_face": "final_unmodified_hit_roll",
       "suppresses_critical_hit_effects": true
     },
+    "scintillating-legion/inescapable-eye": {
+      "official_page": 125,
+      "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
+      "bearer_must_be_on_battlefield": true,
+      "requires_opposing_flux_balance": true,
+      "additional_flux_in_own_command_phase": 1
+    },
     "scintillating-legion/neverblade": {
       "official_page": 125,
       "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
@@ -168,6 +175,27 @@
       "total_points": 1765
     }
   },
+  "reduced_catalog_geometry_evidence": {
+    "base_size_source": "event_companion_base_size_rows.json",
+    "source_page": 65,
+    "keeper-of-secrets": {"record_id": "page-65-chaos-daemons-keeper-of-secrets", "base_mm": [100], "official_datasheet_pages": [90, 91]},
+    "hellflayers": {"record_id": "page-65-chaos-daemons-hellflayers", "base_mm": [120, 92], "official_datasheet_pages": [102, 103]},
+    "great-unclean-one": {"record_id": "page-65-chaos-daemons-great-unclean-one", "base_mm": [130], "official_datasheet_pages": [66, 67]},
+    "pink-horrors": {
+      "record_id": "page-65-chaos-daemons-pink-horrors",
+      "base_mm": [32],
+      "official_datasheet_pages": [54, 55],
+      "datasheet_observation": "data/source_audits/later_ir_icon_2026_11/cd-pink-current.json",
+      "model_roles": ["Pink Horror", "Blue Horror", "Brimstone Horror"]
+    },
+    "screamers": {
+      "record_id": "page-65-chaos-daemons-screamers",
+      "source_base_text": "Small Flying Base",
+      "official_datasheet_pages": [60, 61],
+      "requires_reviewed_flying_stem_geometry": true
+    },
+    "reviewed_representative_model_heights": "pending"
+  },
   "reduced_catalog_admission_candidates": {
     "verification": "October points and occurrence caps; native roster admission pending",
     "legion-of-excess": {
@@ -194,16 +222,15 @@
       "unit_model_counts": {
         "kairos-fateweaver": [1],
         "lord-of-change": [1, 1, 1],
-        "flamers": [6, 6, 6],
-        "pink-horrors": [10, 10]
+        "flamers": [3, 3, 3],
+        "screamers": [6, 6, 6]
       },
-      "enhancement": {
-        "enhancement_id": "neverblade",
-        "bearer_unit_id": "lord-of-change",
-        "bearer_instance_number": 1
-      },
+      "enhancements": [
+        {"enhancement_id": "neverblade", "bearer_unit_id": "lord-of-change", "bearer_instance_number": 1},
+        {"enhancement_id": "inescapable-eye", "bearer_unit_id": "lord-of-change", "bearer_instance_number": 2}
+      ],
       "total_points": 2000,
-      "missing_reviewed_native_datasheets": ["pink-horrors"]
+      "missing_reviewed_native_datasheets": ["screamers"]
     }
   },
   "roster_candidates": {
