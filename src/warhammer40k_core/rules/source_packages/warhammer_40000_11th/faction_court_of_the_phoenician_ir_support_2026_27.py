@@ -219,12 +219,16 @@ def _tears_of_the_phoenix_payload() -> RuleIRPayload:
             target_kind="this_unit",
             target_text="bearer's unit",
             effect_text="ignore any or all modifiers",
-            ability="ignore_melee_attack_ws_hit_wound_modifiers",
+            ability="modifier_ignore_permission",
             duration=None,
             extra_parameters=(
-                _parameter("attack_scope", "melee"),
-                _parameter("characteristics", ("weapon_skill",)),
-                _parameter("roll_types", ("hit", "wound")),
+                _parameter("selection", "any_or_all"),
+                _parameter("weapon_scope", "melee"),
+                _parameter("attack_role", "attacker"),
+                _parameter("requires_living_source_model", True),
+                _parameter(
+                    "modifier_kinds", ("weapon_skill_characteristic", "hit_roll", "wound_roll")
+                ),
             ),
         ),
     )
@@ -280,10 +284,11 @@ def _exalted_patron_payload() -> RuleIRPayload:
 
 def _soulstain_made_manifest_payload() -> RuleIRPayload:
     source_row_id = "enhancement:emperors-children:court-of-the-phoenician:000010654004"
+    opening = "At the start of the Fight phase"
+    target_text = "one enemy unit within Engagement Range of the bearer"
+    resolution = "that unit must take a Battle-shock test, subtracting 1 from the result."
     normalized_text = (
-        "EMPEROR'S CHILDREN model only. At the start of the Fight phase, you can select one "
-        "enemy unit within Engagement Range of the bearer; that unit must take a "
-        "Battle-shock test, subtracting 1 from the result."
+        f"EMPEROR'S CHILDREN model only. {opening}, you can select {target_text}; {resolution}"
     )
     clauses = (
         _keyword_gate_clause(
@@ -293,26 +298,75 @@ def _soulstain_made_manifest_payload() -> RuleIRPayload:
             keyword_text="EMPEROR'S CHILDREN",
             required_keyword=EMPERORS_CHILDREN_KEYWORD,
         ),
-        _ability_clause(
-            clause_id=_coverage_clause_id(source_row_id, "effect:001"),
-            template_id=GRANT_ABILITY_TEMPLATE_ID,
+        _effect_clause(
+            clause_id=_coverage_clause_id(source_row_id, "selection:001"),
+            template_id="phase17c:selected-target-constraint",
             normalized_text=normalized_text,
-            source_text=(
-                "At the start of the Fight phase, you can select one enemy unit within "
-                "Engagement Range of the bearer; that unit must take a Battle-shock test, "
-                "subtracting 1 from the result."
+            source_text=f"{opening}, you can select {target_text}",
+            trigger=cast(
+                RuleTriggerPayload,
+                {
+                    "kind": "timing_window",
+                    "source_span": _span(normalized_text, opening),
+                    "parameters": [
+                        _parameter("edge", "start"),
+                        _parameter("owner", None),
+                        _parameter("phase", "fight"),
+                        _parameter("optional", True),
+                    ],
+                },
             ),
-            target_kind="this_model",
-            target_text="bearer",
-            effect_text="that unit must take a Battle-shock test",
-            ability="start_fight_enemy_engagement_battleshock",
+            target=_target(
+                "enemy_unit",
+                normalized_text,
+                "one enemy unit",
+                (_parameter("allegiance", "enemy"),),
+            ),
+            conditions=(
+                cast(
+                    RuleConditionPayload,
+                    {
+                        "kind": "distance_predicate",
+                        "source_span": _span(
+                            normalized_text, "within Engagement Range of the bearer"
+                        ),
+                        "parameters": [
+                            _parameter("distance_inches", None),
+                            _parameter("negated", False),
+                            _parameter("object_kind", "model"),
+                            _parameter("object_reference", "this"),
+                            _parameter("predicate", "within_engagement_range"),
+                            _parameter("qualifier", None),
+                            _parameter("range_kind", "engagement_range"),
+                        ],
+                    },
+                ),
+            ),
+            effects=(),
             duration=None,
-            extra_parameters=(
-                _parameter("timing", "start_fight_phase"),
-                _parameter("target_allegiance", "enemy"),
-                _parameter("range_kind", "engagement_range"),
-                _parameter("battle_shock_result_modifier", -1),
+        ),
+        _effect_clause(
+            clause_id=_coverage_clause_id(source_row_id, "effect:001"),
+            template_id="phase17c:selected-target-battle-shock",
+            normalized_text=normalized_text,
+            source_text=resolution,
+            target=_target("selected_unit", normalized_text, "that unit"),
+            effects=(
+                _effect(
+                    "set_contextual_status",
+                    normalized_text,
+                    resolution,
+                    (
+                        _parameter("reason", "forced_by_ability"),
+                        _parameter("required", True),
+                        _parameter("rules_context", "battle_shock"),
+                        _parameter("status", "force_battle_shock_test"),
+                        _parameter("target_scope", "selected_unit"),
+                        _parameter("roll_modifier", -1),
+                    ),
+                ),
             ),
+            duration=None,
         ),
     )
     return _coverage_payload(source_row_id, normalized_text, clauses)
@@ -607,10 +661,10 @@ def _euphoric_inspiration_payload(*, rule_id: str, source_id: str) -> RuleIRPayl
                     normalized_text,
                     "you can re-roll Charge rolls",
                     (
-                        _parameter("roll_type", "charge"),
+                        _parameter("roll_type", "charge_roll"),
+                        _parameter("timing_window", "after_charge_roll"),
                         _parameter("aura_distance_inches", 6),
                         _parameter("required_faction_keyword", EMPERORS_CHILDREN_KEYWORD),
-                        _parameter("source_required_keyword", DAEMON_KEYWORD),
                     ),
                 ),
             ),
@@ -638,6 +692,7 @@ def _catalytic_stimulus_payload(*, rule_id: str, source_id: str) -> RuleIRPayloa
             duration=None,
             extra_parameters=(
                 _parameter("distance_expression", "D6"),
+                _parameter("roll_sides", 6),
                 _parameter("movement_mode", "normal"),
                 _parameter("movement_kind", "surge"),
                 _parameter("trigger_context", "enemy_shooting_wounds_lost"),

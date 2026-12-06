@@ -933,6 +933,7 @@ def _request_fight_activation_ability_if_available(
         unit_instance_id=activation.unit_instance_id,
         activation=activation,
         target_unit_instance_ids=target_unit_instance_ids,
+        events=decisions.event_log.records,
     )
     ability_options = handler.fight_activation_ability_hooks.options_for(context)
     if not ability_options:
@@ -2299,6 +2300,7 @@ def _request_active_fight_phase_stratagem_if_available(
             state=state,
             index=handler.stratagem_index,
             context=context,
+            stratagem_cost_modifier_registry=handler.stratagem_cost_modifier_registry,
         )
         if options:
             break

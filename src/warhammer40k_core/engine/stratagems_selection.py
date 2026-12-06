@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
+    ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY,
     COMPANION_OPTIONAL_KEY,
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
     OBJECTIVE_MARKER_CONTEXT_KEY,
@@ -285,6 +286,7 @@ def _stratagem_unavailable_reason(
     source_decision_result_id: str | None = None,
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None = None,
     ignore_command_point_affordability: bool = False,
+    preview_optional_discounts: bool = False,
     shooting_target_restriction_hooks: ShootingTargetRestrictionHookRegistry | None = None,
 ) -> str | None:
     if (
@@ -321,6 +323,7 @@ def _stratagem_unavailable_reason(
         source_decision_request_id=source_decision_request_id,
         source_decision_result_id=source_decision_result_id,
         stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
+        preview_optional_discounts=preview_optional_discounts or decisions is None,
     )
     if (
         not ignore_command_point_affordability
@@ -346,6 +349,7 @@ def _stratagem_unavailable_reason(
     if turn_reason is not None:
         return turn_reason
     if target_binding is not None:
+        payload = record.definition.effect_payload
         target_error = _target_binding_error(
             state=state,
             player_id=context.player_id,
@@ -356,6 +360,11 @@ def _stratagem_unavailable_reason(
             ruleset_descriptor=ruleset_descriptor,
             army_catalog=army_catalog,
             shooting_target_restriction_hooks=shooting_target_restriction_hooks,
+            allow_shooting_start_before_selection=(
+                context.trigger_kind is TimingTriggerKind.START_PHASE
+                and isinstance(payload, dict)
+                and payload.get(ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY) is True
+            ),
         )
         if target_error is not None:
             return target_error
@@ -576,6 +585,7 @@ def _selected_command_point_cost(
     source_decision_request_id: str | None = None,
     source_decision_result_id: str | None = None,
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None = None,
+    preview_optional_discounts: bool = False,
 ) -> int:
     return _selected_command_point_cost_result(
         state=state,
@@ -587,6 +597,7 @@ def _selected_command_point_cost(
         source_decision_request_id=source_decision_request_id,
         source_decision_result_id=source_decision_result_id,
         stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
+        preview_optional_discounts=preview_optional_discounts,
     ).command_point_cost
 
 
@@ -601,6 +612,7 @@ def _selected_command_point_cost_result(
     source_decision_request_id: str | None = None,
     source_decision_result_id: str | None = None,
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None = None,
+    preview_optional_discounts: bool = False,
 ) -> StratagemCostModificationResult:
     base_cost: int
     if definition.handler_id != CORE_HEROIC_INTERVENTION_HANDLER_ID:
@@ -626,6 +638,7 @@ def _selected_command_point_cost_result(
             decisions=decisions,
             source_decision_request_id=source_decision_request_id,
             source_decision_result_id=source_decision_result_id,
+            preview_optional_discounts=preview_optional_discounts,
         )
     )
 

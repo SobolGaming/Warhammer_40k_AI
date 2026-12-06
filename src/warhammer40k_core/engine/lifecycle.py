@@ -1072,11 +1072,11 @@ class GameLifecycle:
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )
         from warhammer40k_core.engine.lifecycle_stratagem_prevalidation import (
-            validate_restored_shooting_surge_stratagem,
+            validate_restored_stratagem_timing,
         )
         from warhammer40k_core.engine.surge_authority import validate_restored_surge
 
-        validate_restored_shooting_surge_stratagem(lifecycle)
+        validate_restored_stratagem_timing(lifecycle)
         validate_restored_surge(
             state=lifecycle._require_state(), decisions=lifecycle.decision_controller
         )
@@ -3160,9 +3160,28 @@ class GameLifecycle:
         if selection is None:
             raise GameLifecycleError("Prevalidated stratagem result is missing selection.")
         context, catalog_record, target_binding, effect_selection = selection
-        cost_choice_hooks = (
-            self._require_runtime_content_bundle().stratagem_cost_choice_hook_registry
-        )
+        from warhammer40k_core.engine.stratagems_selection import _selected_command_point_cost
+
+        bundle = self._require_runtime_content_bundle()
+        cost_choice_hooks = bundle.stratagem_cost_choice_hook_registry
+        if not cost_choice_hooks.all_bindings():
+            return None
+        state = self._require_state()
+
+        def discount_decline_is_affordable() -> bool:
+            cost = _selected_command_point_cost(
+                state=state,
+                definition=catalog_record.definition,
+                context=context,
+                target_binding=target_binding,
+                effect_selection=effect_selection,
+                decisions=self.decision_controller,
+                source_decision_request_id=source_request.request_id,
+                source_decision_result_id=source_result.result_id,
+                stratagem_cost_modifier_registry=bundle.stratagem_cost_modifier_registry,
+            )
+            return state.command_point_total(context.player_id) >= cost
+
         request = cost_choice_hooks.next_request_for(
             StratagemCostChoiceRequestContext(
                 state=self._require_state(),
@@ -3173,6 +3192,7 @@ class GameLifecycle:
                 eligibility_context=context,
                 target_binding=target_binding,
                 effect_selection=effect_selection,
+                discount_decline_is_affordable=discount_decline_is_affordable,
             )
         )
         if request is None:

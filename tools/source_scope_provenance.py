@@ -189,6 +189,31 @@ def registered_provenance_text(
     current = current_ec_overlay_provenance(root, path, raw)
     if current is not None:
         return current
+    if relative == (
+        "docs/performance/current/"
+        "court-spectacle-v995-requalified-external_contract_source_reuse.json"
+    ):
+        if path.is_symlink():
+            raise ValueError("Registered provenance must be a regular file.")
+        report = json.loads(raw, object_pairs_hook=inputs.unique_input_object)
+        comparison_binding = report["input_binding"]
+        common = comparison_binding["common"]
+        if (
+            report["policy"] != "rules-engine-performance-v3"
+            or report["family"] != inputs.FAMILY
+            or report["workload_id"] != inputs.WORKLOAD_ID
+            or comparison_binding["schema"] != "tool-input-content-v1"
+            or comparison_binding["family"] != inputs.FAMILY
+            or comparison_binding["head_input_digest"] != report["head_input_digest"]
+            or comparison_binding["common_sha256"] != inputs.digest(common)
+        ):
+            raise ValueError("Registered comparison common inventory changed.")
+        historical = historical_inputs()
+        for reference in inputs.AUDIT_INPUTS & historical.keys():
+            if common.get(reference) != historical[reference]:
+                raise ValueError("Registered historical inventory path/hash changed.")
+            del common[reference]
+        return json.dumps(report)
     context = registered_provenance_context(relative)
     if context is None:
         return None

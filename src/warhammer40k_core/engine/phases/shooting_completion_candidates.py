@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 from warhammer40k_core.engine.attack_sequence import AttackSequence
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    wound_loss_target_unit_ids_for_sequence,
+)
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.phases import shooting_reactions as reactions
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
+from warhammer40k_core.engine.rules_units import current_rules_unit_views_for_identity
 from warhammer40k_core.engine.stratagem_timing_candidates import stratagem_timing_candidates
 from warhammer40k_core.engine.stratagems import (
     DESTROYED_ENEMY_UNIT_CONTEXT_KEY,
@@ -13,7 +18,13 @@ from warhammer40k_core.engine.stratagems import (
     JUST_SHOT_UNIT_CONTEXT_KEY,
     StratagemEligibilityContext,
 )
-from warhammer40k_core.engine.stratagems_model import TARGETED_UNIT_CONTEXT_KEY
+from warhammer40k_core.engine.stratagems_generic_metadata import (
+    TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
+)
+from warhammer40k_core.engine.stratagems_model import (
+    TARGETED_UNIT_CONTEXT_KEY,
+    WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY,
+)
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 
@@ -30,6 +41,31 @@ def shooting_completion_candidates(
 
     if not sequence.attack_pools:
         return ()
+    wound_loss_payload: dict[str, JsonValue] = {}
+    if any(
+        not record.disabled
+        and isinstance(payload := record.definition.effect_payload, dict)
+        and payload.get(TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY)
+        == WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY
+        for record in handler.stratagem_index.records_for(
+            TimingTriggerKind.JUST_AFTER_ENEMY_UNIT_HAS_SHOT
+        )
+    ):
+        affected_ids = wound_loss_target_unit_ids_for_sequence(
+            decisions=decisions, sequence=sequence
+        )
+        wound_loss_payload[WOUND_LOSS_TARGET_UNIT_CONTEXT_KEY] = validate_json_value(
+            sorted(
+                {
+                    view.unit_instance_id
+                    for unit_id in affected_ids
+                    for view in current_rules_unit_views_for_identity(
+                        state=state, unit_instance_id=unit_id
+                    )
+                    if view.alive_models()
+                }
+            )
+        )
     candidates: list[TimingRuleCandidate] = []
     for player_id in state.player_ids:
         friendly = player_id == sequence.attacker_player_id
@@ -69,6 +105,7 @@ def shooting_completion_candidates(
                     if friendly
                     else {
                         "shooting_player_id": sequence.attacker_player_id,
+                        **wound_loss_payload,
                         TARGETED_UNIT_CONTEXT_KEY: list(
                             reactions._target_unit_ids_for_attack_sequence(sequence)
                         ),

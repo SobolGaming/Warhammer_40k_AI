@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.phase import BattlePhase, LifecycleStatus
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.stratagems_model import (
     StratagemCatalogIndex,
     StratagemEligibilityContext,
@@ -39,6 +40,25 @@ def charge_preselection_context(state: GameState) -> StratagemEligibilityContext
             f"player-{charge.active_player_id}:selected-{len(charge.selected_unit_ids)}"
         ),
     )
+
+
+def not_selected_to_charge_target_error(
+    *,
+    state: GameState,
+    context: StratagemEligibilityContext | None,
+    unit_id: str,
+) -> str | None:
+    charge = state.charge_phase_state
+    if context is None or charge is None or context != charge_preselection_context(state):
+        return "not_selected_to_charge_requires_current_preselection"
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+    if unit_id != unit.unit_instance_id:
+        return "target_not_canonical_rules_unit"
+    if unit_id in charge.selected_unit_ids:
+        return "unit_already_selected_to_charge"
+    if not unit.alive_models():
+        return "target_unit_destroyed"
+    return None
 
 
 def request_charge_preselection_stratagem(

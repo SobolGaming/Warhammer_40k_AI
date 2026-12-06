@@ -151,7 +151,7 @@ def anvanth_mirror_config() -> GameConfig:
     )
 
 
-def component_detachment_definitions(detachment_id: str) -> Section02Definitions:
+def component_detachment_definitions(*detachment_ids: str) -> Section02Definitions:
     package = court_of_slaughter_anvanth_2026_08.catalog_package()
     catalog = replace(
         package.army_catalog,
@@ -164,7 +164,7 @@ def component_detachment_definitions(detachment_id: str) -> Section02Definitions
                     "purge-the-foe",
                 ),
             )
-            if row.detachment_id == detachment_id
+            if row.detachment_id in detachment_ids
             else row
             for row in package.army_catalog.detachments
         ),

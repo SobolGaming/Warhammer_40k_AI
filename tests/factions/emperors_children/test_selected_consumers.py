@@ -9,6 +9,7 @@ from typing import Any, cast
 
 import pytest
 
+from tests.factions.emperors_children.court_spectacle_v995 import faction_option_id
 from tests.support.faction_batch01 import (
     INFRACTORS,
     LORD,
@@ -28,7 +29,12 @@ from warhammer40k_core.core.weapon_profiles import WeaponKeyword
 from warhammer40k_core.engine.catalog_once_per_battle_runtime import CatalogOncePerBattleRuntime
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.deployment_ability_queries import rules_unit_has_infiltrators
-from warhammer40k_core.engine.effects import EffectExpirationBoundary
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    EffectExpirationBoundary,
+    EffectExpirationKind,
+    PersistingEffect,
+)
 from warhammer40k_core.engine.fight_phase_start_hooks import FightPhaseStartRequestContext
 from warhammer40k_core.engine.list_validation import AttachmentDeclaration
 from warhammer40k_core.engine.phase import (
@@ -512,6 +518,69 @@ def test_infractors_leading_lord_scouts_moves_all_physical_models_natively(
     for p in starts:
         assert ends[p.model_instance_id].position.x == p.pose.position.x + 0.25
     assert len(events(s.session, "prebattle_scout_move_completed")) == 1
+
+
+def test_catalog_static_effects_expire_and_stay_expired_in_terminal_restore(
+    faction_definitions: Section02Definitions,
+) -> None:
+    d = faction_definitions
+    s = scene(
+        d,
+        (selection(d, LORD, "lord-exultant"),),
+        (selection(d, LORD, "lord-exultant"),),
+        phase=BattlePhase.FIGHT,
+        active="opponent",
+        seed="catalog-static-terminal-restore",
+    )
+    s.state.battle_round = 5
+    anchor(s)
+    static_effects = tuple(s.state.persisting_effects)
+    assert len(static_effects) == 4
+    assert all(
+        effect.expiration.expiration_kind is EffectExpirationKind.END_OF_BATTLE
+        for effect in static_effects
+    )
+
+    # This effect's start-phase boundary never occurs after the last turn.
+    retained = PersistingEffect(
+        effect_id="fixture:retained-through-battle-end",
+        source_rule_id="fixture:future-command-boundary",
+        owner_player_id="owner",
+        target_unit_instance_ids=(s.units["own:lord-exultant"].unit_instance_id,),
+        started_battle_round=5,
+        started_phase=BattlePhase.FIGHT,
+        expiration=EffectExpiration.start_phase(
+            battle_round=6, phase=BattlePhase.COMMAND, player_id="owner"
+        ),
+        effect_payload={"fixture": "future-command-boundary"},
+    )
+    s.state.record_persisting_effect(retained)
+
+    active_save = s.session.to_persistence_payload()
+    active = LocalGameSession.from_persistence_payload(active_save)
+    assert active.to_persistence_payload() == active_save
+    assert active.lifecycle.state is not None
+    assert tuple(active.lifecycle.state.persisting_effects) == tuple(s.state.persisting_effects)
+
+    result = active.advance_until_decision_or_terminal()
+    for _ in range(len(s.units)):
+        if result.decision_request is None:
+            break
+        choice = result.decision_request
+        result = active.submit_option(
+            request_id=choice.request_id,
+            option_id=faction_option_id(choice),
+            result_id=f"{choice.request_id}:decline-euphoric-strikes",
+        )
+    assert result.status_kind is LifecycleStatusKind.TERMINAL, result
+    assert active.lifecycle.state.stage is GameLifecycleStage.COMPLETE
+    assert active.lifecycle.state.persisting_effects == [retained]
+
+    terminal_save = active.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(terminal_save)
+    assert restored.to_persistence_payload() == terminal_save
+    assert restored.lifecycle.state is not None
+    assert restored.lifecycle.state.persisting_effects == [retained]
 
 
 def test_current_lord_exultant_profile_reaches_native_muster_and_restore(
@@ -1214,18 +1283,23 @@ def test_sorcerer_bodyguard_hits_do_not_activate_its_wracking_agony(
 def test_sorcerer_native_misses_do_not_offer_wracking(
     sorcerer_native_shooting_checkpoint: Any,
 ) -> None:
-    from tests.support.sorcerer_native import native_fire
+    from tests.support.sorcerer_native import native_fire, scripted_wrack_rolls
 
     session = LocalGameSession.from_persistence_payload(sorcerer_native_shooting_checkpoint)
-    seen = native_fire(
-        session,
-        profile_id="000004085:agonising-energies:witchfire",
-        result_id="ec-miss-0-private-6",
-    )
-    assert "select_catalog_post_shoot_hit_target_effect" not in seen
+    result_id = "wracking:miss"
+    with scripted_wrack_rolls(
+        (result_id,), "attached-unit:opponent:bodyguard", hit_face=1, expect_hit=False
+    ):
+        seen = native_fire(
+            session,
+            profile_id="000004085:agonising-energies:witchfire",
+            result_id=result_id,
+        )
     hits = [p["payload"] for p in events(session, "attack_sequence_step") if p["step"] == "hit"]
-    assert hits
-    assert all(isinstance(hit, dict) and hit["successful"] is False for hit in hits)
+    (hit,) = hits
+    assert isinstance(hit, dict)
+    assert hit["successful"] is False
+    assert "select_catalog_post_shoot_hit_target_effect" not in seen
 
 
 def test_sorcerer_muster_rejects_illegal_bodyguard_counts_equipment_and_missing_geometry() -> None:
@@ -1425,6 +1499,7 @@ def test_sorcerer_native_agonising_hits_on_non_infantry_do_not_offer_wracking() 
         native_declaration,
         native_fire,
         native_session,
+        scripted_wrack_rolls,
         translate_native,
     )
 
@@ -1432,14 +1507,19 @@ def test_sorcerer_native_agonising_hits_on_non_infantry_do_not_offer_wracking() 
     deploy_native(session)
     translate_native(session, "attached-unit:owner:bodyguard", 7.0)
     native_declaration(session, "attached-unit:owner:bodyguard")
-    seen = native_fire(
-        session,
-        profile_id="000004085:agonising-energies:witchfire",
-        target_id="opponent:sorcerer",
-    )
-    assert "select_catalog_post_shoot_hit_target_effect" not in seen
+    result_id = "wracking:non-infantry-hit"
+    with scripted_wrack_rolls((result_id,), "opponent:sorcerer"):
+        seen = native_fire(
+            session,
+            profile_id="000004085:agonising-energies:witchfire",
+            target_id="opponent:sorcerer",
+            result_id=result_id,
+        )
     hits = [p["payload"] for p in events(session, "attack_sequence_step") if p["step"] == "hit"]
-    assert any(isinstance(hit, dict) and hit["successful"] is True for hit in hits)
+    (hit,) = hits
+    assert isinstance(hit, dict)
+    assert hit["successful"] is True
+    assert "select_catalog_post_shoot_hit_target_effect" not in seen
 
 
 def test_sorcerer_native_bolt_pistol_hits_do_not_offer_wracking(
@@ -1449,6 +1529,7 @@ def test_sorcerer_native_bolt_pistol_hits_do_not_offer_wracking(
         native_choice,
         native_declaration,
         native_fire,
+        scripted_wrack_rolls,
         translate_native,
     )
 
@@ -1465,9 +1546,12 @@ def test_sorcerer_native_bolt_pistol_hits_do_not_offer_wracking(
         raise AssertionError("Native second owner turn not reached")
     native_declaration(session, "attached-unit:owner:bodyguard")
     before = len(events(session, "attack_sequence_step"))
-    seen = native_fire(
-        session, profile_id="000004085:bolt-pistol:standard", result_id="native:pistol-private-2"
-    )
+    profile_id = "000004085:bolt-pistol:standard"
+    result_id = "native:pistol-private-2"
+    with scripted_wrack_rolls(
+        (result_id,), "attached-unit:opponent:bodyguard", profile_id=profile_id
+    ):
+        seen = native_fire(session, profile_id=profile_id, result_id=result_id)
     assert "select_catalog_post_shoot_hit_target_effect" not in seen
     attacks = events(session, "attack_sequence_step")[before:]
     assert any(
@@ -1515,6 +1599,7 @@ def test_sorcerer_native_overwatch_hits_cannot_trigger_own_shooting_wracking(
     from tests.support.sorcerer_native import (
         native_fire,
         native_sorcerer_overwatch,
+        scripted_wrack_rolls,
         translate_native,
     )
 
@@ -1522,13 +1607,18 @@ def test_sorcerer_native_overwatch_hits_cannot_trigger_own_shooting_wracking(
     native_fire(session, profile_id="000004079:boltgun:standard", result_id="ec-ow-0")
     translate_native(session, "attached-unit:opponent:bodyguard", -7.0)
     before = len(events(session, "attack_sequence_step"))
-    seen = native_sorcerer_overwatch(session)
-    assert "select_catalog_post_shoot_hit_target_effect" not in seen
+    with scripted_wrack_rolls(
+        ("native:reactive",), "attached-unit:opponent:bodyguard", hit_face=6, out_of_phase=True
+    ):
+        seen = native_sorcerer_overwatch(session)
     steps = events(session, "attack_sequence_step")[before:]
-    assert any(
-        p["step"] == "hit" and isinstance(p["payload"], dict) and p["payload"]["successful"] is True
-        for p in steps
-    )
+    hits = [p["payload"] for p in steps if p["step"] == "hit"]
+    assert hits
+    assert [hit["successful"] for hit in hits if isinstance(hit, dict)] == [
+        True,
+        *([False] * (len(hits) - 1)),
+    ]
+    assert "select_catalog_post_shoot_hit_target_effect" not in seen
     state = session.lifecycle.state
     assert state is not None
     assert state.active_player_id == "opponent"

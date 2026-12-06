@@ -5,6 +5,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
+from warhammer40k_core.engine.charge_move_start_stratagems import (
+    is_charge_move_start_stratagem_request,
+    validate_charge_move_start_stratagem,
+)
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.mortal_wound_stratagems import (
@@ -82,6 +86,7 @@ def prevalidate_stratagem_decision(
         result=result,
         decisions=lifecycle.decision_controller,
         stratagem_cost_modifier_registry=lifecycle._require_runtime_content_bundle().stratagem_cost_modifier_registry,
+        preview_optional_discounts=True,
     )
 
 
@@ -142,8 +147,18 @@ def _validate_committed_deep_strike_request(
 
 def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: DecisionRequest) -> None:
     _validate_committed_deep_strike_request(lifecycle, request)
+    if is_charge_move_start_stratagem_request(request):
+        validate_charge_move_start_stratagem(
+            state=lifecycle._require_state(),
+            decisions=lifecycle.decision_controller,
+            request=request,
+            handler=lifecycle._charge_phase_handler,
+        )
+    bundle = lifecycle._require_runtime_content_bundle()
     batch = validate_pending_timing_stratagem_request(
-        decisions=lifecycle.decision_controller, request=request
+        decisions=lifecycle.decision_controller,
+        request=request,
+        stratagem_indexes_by_player_id=bundle.stratagem_indexes_by_player_id,
     )
     if batch is not None:
         nested_surge = (
@@ -161,13 +176,13 @@ def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: Decisio
         )
 
 
-def validate_restored_shooting_surge_stratagem(lifecycle: GameLifecycle) -> None:
+def validate_restored_stratagem_timing(lifecycle: GameLifecycle) -> None:
     request = lifecycle._pending_decision_request()
-    if request is not None:
-        _validate_committed_deep_strike_request(lifecycle, request)
-    if (
-        request is not None
-        and isinstance(request.payload, dict)
-        and SURGE_PARTICIPANT_KEY in request.payload
+    if request is None:
+        return
+    if is_charge_move_start_stratagem_request(request) or (
+        isinstance(request.payload, dict) and SURGE_PARTICIPANT_KEY in request.payload
     ):
         validate_loaded_stratagem_request(lifecycle, request)
+    else:
+        _validate_committed_deep_strike_request(lifecycle, request)

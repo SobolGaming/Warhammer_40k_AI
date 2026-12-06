@@ -346,8 +346,6 @@ def validate_pending_battle_shock_source_family_authority(
             runtime_content_bundle=runtime_content_bundle,
         )
         return
-    if authority.additional_modifier_applications:
-        raise GameLifecycleError("Pending Battle-shock has unsupported source applications.")
     if source_kind == _CATALOG_SELECTED_SOURCE:
         _validate_pending_selected_target_source(
             state=state,
@@ -358,6 +356,8 @@ def validate_pending_battle_shock_source_family_authority(
             runtime_content_bundle=runtime_content_bundle,
         )
         return
+    if authority.additional_modifier_applications:
+        raise GameLifecycleError("Pending Battle-shock has unsupported source applications.")
     if source_kind == _MOVE_COMPLETED_SOURCE:
         from warhammer40k_core.engine.battle_shock_event_authority import (
             validate_unit_move_completed_battle_shock_request_authority,
@@ -491,6 +491,20 @@ def validate_battle_shock_runtime_source_family_authority(
             base=authority.base_payload,
             runtime_content_bundle=runtime_content_bundle,
         )
+        from warhammer40k_core.engine.catalog_selected_target_battle_shock import (
+            SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID,
+            selected_target_battle_shock_modifier_applications,
+        )
+
+        source_applications = tuple(
+            item
+            for item in modifier_applications
+            if item.hook_id == SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID
+        )
+        if source_applications != selected_target_battle_shock_modifier_applications(
+            request=result.request, base=authority.base_payload
+        ):
+            raise GameLifecycleError("Completed selected-target Battle-shock modifiers drifted.")
         return
     if source_kind == _MOVE_COMPLETED_SOURCE:
         from warhammer40k_core.engine.battle_shock_event_authority import (
@@ -718,6 +732,17 @@ def _validate_pending_selected_target_source(
         base=base,
         runtime_content_bundle=runtime_content_bundle,
     )
+    from warhammer40k_core.engine.catalog_selected_target_battle_shock import (
+        selected_target_battle_shock_modifier_applications,
+    )
+
+    if (
+        authority.additional_modifier_applications
+        != selected_target_battle_shock_modifier_applications(
+            request=authority.test_request, base=base
+        )
+    ):
+        raise GameLifecycleError("Pending selected-target Battle-shock modifiers drifted.")
 
 
 def _validate_loaded_selected_target_source_history(

@@ -10,6 +10,7 @@ from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.move_completed_stratagem_candidates import (
     charge_move_stratagem_candidates,
+    enemy_fall_back_move_stratagem_candidates,
 )
 from warhammer40k_core.engine.movement_charge_stratagem import fall_back_charge_trigger_payload
 from warhammer40k_core.engine.movement_end_surge_hooks import (
@@ -167,6 +168,11 @@ def move_reaction_candidates(
                     activate=partial(_activate_surge, context, player_id, grants),
                 )
             )
+    candidates.extend(
+        enemy_fall_back_move_stratagem_candidates(
+            context, stratagem_index=stratagem_index, cost_modifiers=cost_modifiers
+        )
+    )
     return tuple(candidates)
 
 

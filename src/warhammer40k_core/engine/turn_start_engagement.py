@@ -108,6 +108,7 @@ def turn_start_enemy_unit_ids_for_friendly_unit(
     player_id: str,
     battle_round: int,
     friendly_unit_instance_id: str,
+    invert_player_side: bool = False,
 ) -> tuple[str, ...]:
     from warhammer40k_core.engine.game_state import GameState
 
@@ -141,6 +142,8 @@ def turn_start_enemy_unit_ids_for_friendly_unit(
             "enemy_unit_instance_id",
             pair.get("enemy_unit_instance_id"),
         )
+        if invert_player_side:
+            friendly_id, enemy_id = enemy_id, friendly_id
         if rules_unit_identities_share_lineage(
             state=state,
             first_unit_instance_id=friendly_id,

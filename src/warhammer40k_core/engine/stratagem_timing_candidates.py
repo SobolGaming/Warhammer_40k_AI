@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import replace
 from functools import partial
 from typing import TYPE_CHECKING
@@ -8,7 +9,7 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.event_log import EventRecord, validate_json_value
+from warhammer40k_core.engine.event_log import EventRecord, canonical_json, validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.sequencing import SequencingParticipant, SequencingRequirement
 from warhammer40k_core.engine.shooting_surge_distance import (
@@ -22,6 +23,7 @@ from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModif
 from warhammer40k_core.engine.stratagems import (
     CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
     GENERIC_RULE_IR_STRATAGEM_HANDLER_ID,
+    StratagemAvailabilityKind,
     StratagemCatalogIndex,
     StratagemCatalogRecord,
     StratagemEligibilityContext,
@@ -236,7 +238,10 @@ def validate_timing_stratagem_source(
 
 
 def validate_pending_timing_stratagem_request(
-    *, decisions: DecisionController, request: DecisionRequest
+    *,
+    decisions: DecisionController,
+    request: DecisionRequest,
+    stratagem_indexes_by_player_id: Mapping[str, StratagemCatalogIndex] | None = None,
 ) -> TimingBatch | None:
     payload = request.payload
     if not isinstance(payload, dict):
@@ -273,6 +278,26 @@ def validate_pending_timing_stratagem_request(
         if selection is None:
             raise GameLifecycleError("Pending Stratagem use option has no typed selection.")
         context, record, _, _ = selection
+        if context.player_id != request.actor_id:
+            raise GameLifecycleError("Pending Stratagem option actor drifted.")
+        if (
+            stratagem_indexes_by_player_id is not None
+            and record.availability_kind is StratagemAvailabilityKind.DETACHMENT
+        ):
+            actor_index = stratagem_indexes_by_player_id.get(context.player_id)
+            if (
+                actor_index is None
+                or record.disabled
+                or not any(
+                    live_record.record_id == record.record_id
+                    and canonical_json(live_record.to_payload())
+                    == canonical_json(record.to_payload())
+                    for live_record in actor_index.records_for(
+                        record.definition.timing.trigger_kind
+                    )
+                )
+            ):
+                raise GameLifecycleError("Pending Stratagem option lacks live catalog authority.")
         validated = validate_timing_stratagem_source(
             request=request,
             record=record,

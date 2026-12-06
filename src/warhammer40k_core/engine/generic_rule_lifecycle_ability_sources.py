@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from warhammer40k_core.core.validation import IdentifierValidator
+from warhammer40k_core.engine.army_mustering import ArmyDefinition
 from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.generic_rule_ability_effects import rule_ir_grants_any_ability
 from warhammer40k_core.engine.generic_rule_ability_registry import GenericRuleAbilitySource
 from warhammer40k_core.engine.phase import GameLifecycleError
@@ -74,3 +76,24 @@ def _validate_record_rule_ir_hash(*, record: _Phase17FExecutionRecord, rule_ir: 
         raise GameLifecycleError("Generic lifecycle RuleIR hash failed.") from exc
     if actual_hash != record.rule_ir_hash:
         raise GameLifecycleError("Generic lifecycle RuleIR hash drift.")
+
+
+def army_for_player(*, state: GameState, player_id: str) -> ArmyDefinition:
+    requested_player_id = _validate_identifier("player_id", player_id)
+    for army in state.army_definitions:
+        if army.player_id == requested_player_id:
+            return army
+    raise GameLifecycleError("Generic lifecycle player army is unknown.")
+
+
+def army_uses_detachment_record(
+    *,
+    army: ArmyDefinition,
+    record: _Phase17FExecutionRecord,
+) -> bool:
+    if record.detachment_id is None:
+        raise GameLifecycleError("Generic lifecycle detachment record requires detachment_id.")
+    return (
+        army.detachment_selection.faction_id == record.faction_id
+        and record.detachment_id in army.detachment_selection.detachment_ids
+    )

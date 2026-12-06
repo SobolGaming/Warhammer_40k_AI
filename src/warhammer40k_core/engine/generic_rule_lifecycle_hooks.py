@@ -55,6 +55,10 @@ from warhammer40k_core.engine.fight_unit_selected_hooks import (
     FightUnitSelectedGrantBinding,
 )
 from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.generic_detachment_fight_activation import (
+    detachment_fight_activation_bindings,
+    fight_activation_hook_id,
+)
 from warhammer40k_core.engine.generic_rule_ability_effects import (
     generic_rule_ability_effects_for_unit,
     rule_ir_grants_any_ability,
@@ -78,6 +82,10 @@ from warhammer40k_core.engine.generic_rule_ability_registry_defaults import (
 )
 from warhammer40k_core.engine.generic_rule_effect_payloads import (
     generic_rule_effect_payload_grants_ability,
+)
+from warhammer40k_core.engine.generic_rule_lifecycle_ability_sources import (
+    army_for_player,
+    army_uses_detachment_record,
 )
 from warhammer40k_core.engine.generic_rule_lifecycle_ability_sources import (
     generic_rule_ability_sources as _generic_rule_ability_sources,
@@ -287,6 +295,10 @@ def fight_activation_ability_hook_bindings(
     for record in execution_records:
         if type(record) is not _Phase17FExecutionRecord:
             raise GameLifecycleError("Generic fight activation bindings require execution records.")
+        if _record_is_generic_detachment_rule(record):
+            rule_ir = _rule_ir_for_record(record, rule_ir_resolver=rule_ir_resolver)
+            bindings.extend(detachment_fight_activation_bindings(record=record, rule_ir=rule_ir))
+            continue
         if not _record_is_generic_enhancement(record):
             continue
         enhancement_id = _record_rule_id(record)
@@ -306,7 +318,7 @@ def fight_activation_ability_hook_bindings(
         )
         bindings.append(
             FightActivationAbilityHookBinding(
-                hook_id=_fight_activation_hook_id(record),
+                hook_id=fight_activation_hook_id(record),
                 source_id=rule_ir.source_id,
                 handler=_fight_activation_handler_for_source(source),
             )
@@ -564,12 +576,21 @@ def stratagem_cost_choice_hook_bindings(
 ) -> tuple[StratagemCostChoiceHookBinding, ...]:
     bindings: list[StratagemCostChoiceHookBinding] = []
     for descriptor in DEFAULT_GENERIC_RULE_ABILITY_REGISTRY.stratagem_cost_choice_abilities:
-        for source in _generic_rule_enhancement_ability_sources(
-            activation=activation,
-            execution_records=execution_records,
-            coverage_descriptor_id=descriptor.coverage_descriptor_id,
-            ability_ids=descriptor.ability_ids(),
-        ):
+        sources = (
+            *_generic_rule_ability_sources(
+                activation=activation,
+                execution_records=execution_records,
+                coverage_descriptor_id=descriptor.coverage_descriptor_id,
+                ability_ids=descriptor.ability_ids(),
+            ),
+            *_generic_rule_enhancement_ability_sources(
+                activation=activation,
+                execution_records=execution_records,
+                coverage_descriptor_id=descriptor.coverage_descriptor_id,
+                ability_ids=descriptor.ability_ids(),
+            ),
+        )
+        for source in sources:
             bindings.append(
                 StratagemCostChoiceHookBinding(
                     hook_id=descriptor.hook_id(source),
@@ -1090,8 +1111,8 @@ def _fall_back_grant_for_context(
         raise GameLifecycleError("Generic Fall Back grant requires context.")
     if type(source) is not _GenericFallBackEligibilitySource:
         raise GameLifecycleError("Generic Fall Back grant requires source.")
-    army = _army_for_player(state=context.state, player_id=context.player_id)
-    if not _army_uses_detachment_record(army=army, record=source.record):
+    army = army_for_player(state=context.state, player_id=context.player_id)
+    if not army_uses_detachment_record(army=army, record=source.record):
         return None
     unit = _unit_in_army(army=army, unit_instance_id=context.unit_instance_id)
     result = execute_rule_ir(
@@ -1216,7 +1237,7 @@ def _fight_activation_option_for_context(
     ):
         return None
     return FightActivationAbilityOption(
-        hook_id=_fight_activation_hook_id(source.record),
+        hook_id=fight_activation_hook_id(source.record),
         source_id=source.rule_ir.source_id,
         ability_id=_record_rule_id(source.record),
         enhancement_id=_record_rule_id(source.record),
@@ -1405,27 +1426,6 @@ def _unit_made_charge_move(*, state: GameState, unit_instance_id: str) -> bool:
     return False
 
 
-def _army_for_player(*, state: GameState, player_id: str) -> ArmyDefinition:
-    requested_player_id = _validate_identifier("player_id", player_id)
-    for army in state.army_definitions:
-        if army.player_id == requested_player_id:
-            return army
-    raise GameLifecycleError("Generic lifecycle player army is unknown.")
-
-
-def _army_uses_detachment_record(
-    *,
-    army: ArmyDefinition,
-    record: _Phase17FExecutionRecord,
-) -> bool:
-    if record.detachment_id is None:
-        raise GameLifecycleError("Generic lifecycle detachment record requires detachment_id.")
-    return (
-        army.detachment_selection.faction_id == record.faction_id
-        and record.detachment_id in army.detachment_selection.detachment_ids
-    )
-
-
 def _unit_in_army(*, army: ArmyDefinition, unit_instance_id: str) -> UnitInstance:
     requested_unit_id = _validate_identifier("unit_instance_id", unit_instance_id)
     for unit in army.units:
@@ -1477,13 +1477,6 @@ def _fall_back_hook_id(record: _Phase17FExecutionRecord) -> str:
     return _validate_identifier(
         "generic fall back hook_id",
         f"{record.execution_id}:fall-back-eligibility",
-    )
-
-
-def _fight_activation_hook_id(record: _Phase17FExecutionRecord) -> str:
-    return _validate_identifier(
-        "generic fight activation hook_id",
-        f"{record.execution_id}:fight-activation-ability",
     )
 
 

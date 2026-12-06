@@ -745,6 +745,12 @@ def selection_source_model_ids_for_record(
     ):
         return (None,)
     source_model_ids = current_model_instance_ids
+    if record.source_kind is AbilitySourceKind.ENHANCEMENT:
+        from warhammer40k_core.engine.catalog_source_model_presence import (
+            bound_enhancement_bearer_model_ids,
+        )
+
+        return bound_enhancement_bearer_model_ids(record, source_model_ids)
     if record.source_kind is not AbilitySourceKind.WARGEAR:
         return source_model_ids
     bearer_ids = frozenset(

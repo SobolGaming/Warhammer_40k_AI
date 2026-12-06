@@ -868,6 +868,8 @@ def _require_permission_restriction_schema(
         "selected_target_unit_instance_id",
         "target_allegiance",
         "attacker_scope",
+        "weapon_scope",
+        "requires_living_source_model",
     }
     if set(effect.parameters) - supported_keys:
         raise GameLifecycleError("Persisted modifier-ignore restriction is unsupported.")

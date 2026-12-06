@@ -22,6 +22,14 @@ RULE_IR_PARSER_VERSION = "phase17s-stratagem-activation-template-v2"
 RULE_IR_SCHEMA_VERSION = "phase17c-rule-ir-v1"
 RULE_IR_TEMPLATE_ID = "phase17s:stratagem-activation-target-binding"
 
+# Retained profiles that describe timing and targets but lack their printed effects.
+SOURCE_ONLY_ACTIVATION_ROW_IDS = frozenset(
+    {
+        "stratagem:aeldari:warhost:000009900005",  # Blitzing Firepower
+        "stratagem:aeldari:warhost:000009900006",  # Fire and Fade
+    }
+)
+
 
 @dataclass(frozen=True, slots=True)
 class SourceStratagemActivationProfile:
@@ -143,7 +151,7 @@ class ActivationArtifact(msgspec.Struct, frozen=True, forbid_unknown_fields=True
     effect_selection_kind_by_profile_id: dict[str, str]
 
 
-EXPECTED_ARTIFACT_SHA256 = "336e02fa9554d73f82d88d3522eedff5bc62c27d1cdcbd2ef9b1dfc3e9fc3c3e"
+EXPECTED_ARTIFACT_SHA256 = "c8696663bbf7787d9137ddfd2b57d780b20e02439111816311bb5ff97739d46a"
 
 
 def validate_artifact_bytes(raw: bytes) -> ActivationArtifact:
