@@ -90,7 +90,7 @@ def before_wave_provenance(raw: bytes) -> bytes:
         before = raw.index(start)
         after = raw.index(end, before)
         if sha256(raw[before:after]).hexdigest() != (
-            "f3d52874865503203b41066fb1ec66e3def49d01a9c1cc3c38ea5eaa05bbd3ac"
+            "1d6bfaf24e38e5a910e9fbe129bb61760e7c73480721b4bdda42aa3891233efc"
         ):
             raise ValueError("Exact registered edition provenance inputs changed.")
         raw = raw[:before] + raw[after:]

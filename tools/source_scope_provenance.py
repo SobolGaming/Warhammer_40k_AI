@@ -196,16 +196,16 @@ def registered_provenance_text(
         if path.is_symlink():
             raise ValueError("Registered provenance must be a regular file.")
         report = json.loads(raw, object_pairs_hook=inputs.unique_input_object)
-        binding = report["input_binding"]
-        common = binding["common"]
+        comparison_binding = report["input_binding"]
+        common = comparison_binding["common"]
         if (
             report["policy"] != "rules-engine-performance-v3"
             or report["family"] != inputs.FAMILY
             or report["workload_id"] != inputs.WORKLOAD_ID
-            or binding["schema"] != "tool-input-content-v1"
-            or binding["family"] != inputs.FAMILY
-            or binding["head_input_digest"] != report["head_input_digest"]
-            or binding["common_sha256"] != inputs.digest(common)
+            or comparison_binding["schema"] != "tool-input-content-v1"
+            or comparison_binding["family"] != inputs.FAMILY
+            or comparison_binding["head_input_digest"] != report["head_input_digest"]
+            or comparison_binding["common_sha256"] != inputs.digest(common)
         ):
             raise ValueError("Registered comparison common inventory changed.")
         historical = historical_inputs()
