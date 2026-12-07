@@ -99,6 +99,41 @@ def historical_engaged_enemy_rules_unit_ids(
     )
 
 
+def historical_rules_units_are_engaged(
+    *,
+    state: GameState,
+    event_records: tuple[EventRecord, ...],
+    decision_records: tuple[DecisionRecord, ...],
+    event_index: int,
+    first_unit_instance_id: str,
+    second_unit_instance_id: str,
+) -> bool:
+    """Measure one exact rules-unit pair immediately before its source event."""
+    geometry = _historical_geometry_by_model_id(
+        state=state,
+        physical_rows=physical_model_authority_before_event(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            event_index=event_index,
+        ),
+    )
+
+    def models_for(unit_id: str) -> tuple[GeometryModel, ...]:
+        ids = historical_rules_unit_model_ids(
+            state=state, event_records=event_records, unit_instance_id=unit_id
+        )
+        return tuple(
+            geometry[model_id].geometry_model for model_id in sorted(ids) if model_id in geometry
+        )
+
+    return geometry_models_are_physically_engaged(
+        first_models=models_for(first_unit_instance_id),
+        second_models=models_for(second_unit_instance_id),
+        ruleset_descriptor=state.runtime_ruleset_descriptor(),
+    )
+
+
 def forced_fight_eligibility_contexts_before_event(
     *,
     state: GameState,

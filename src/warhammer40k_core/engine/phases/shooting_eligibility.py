@@ -3,6 +3,7 @@
 from __future__ import annotations
 from warhammer40k_core.engine.random_weapon_range import has_unresolved_weapon_range
 
+from warhammer40k_core.engine.ranged_engagement import disregarded_ranged_engagement_unit_ids
 from warhammer40k_core.engine.shooting_eligibility_state import shooting_state_restriction_reason
 
 from typing import TYPE_CHECKING
@@ -406,7 +407,9 @@ def _legal_shooting_types_for_rules_unit(
     advanced = _rules_unit_advanced_this_turn(
         state=state, rules_unit=rules_unit, player_id=actor_id
     )
-    engaged = _rules_unit_within_enemy_engagement_range(
+    engaged = rules_unit.unit_instance_id not in disregarded_ranged_engagement_unit_ids(
+        state, actor_id
+    ) and _rules_unit_within_enemy_engagement_range(
         scenario=_battlefield_scenario(state),
         ruleset_descriptor=ruleset_descriptor,
         rules_unit=rules_unit,
@@ -459,6 +462,11 @@ def _cached_shooting_target_candidate_for_model(
     player_id: str | None = None,
     shooting_type: ShootingType | None = None,
 ) -> ShootingTargetCandidate:
+    disregarded = (
+        ()
+        if state is None or player_id is None
+        else disregarded_ranged_engagement_unit_ids(state, player_id)
+    )
     cache_key = _shooting_model_candidate_cache_key(
         weapon=weapon,
         target_unit_id=target_unit_id,
@@ -467,6 +475,7 @@ def _cached_shooting_target_candidate_for_model(
             target_unit_id in target_unit_ids_with_recent_ranged_attacks
         ),
         target_detection_range_bonus_inches=target_detection_range_bonus_inches,
+        disregard_engagement_unit_ids=disregarded,
     )
     if cache_key not in cache:
         candidate = shooting_target_candidate_for_model(
@@ -481,6 +490,7 @@ def _cached_shooting_target_candidate_for_model(
             hidden_target_model_ids=hidden_target_model_ids,
             target_unit_ids_with_recent_ranged_attacks=(target_unit_ids_with_recent_ranged_attacks),
             target_detection_range_bonus_inches=target_detection_range_bonus_inches,
+            disregard_engagement_unit_ids=disregarded,
         )
         if shooting_target_restriction_hooks is not None:
             if state is None or player_id is None:
@@ -521,6 +531,7 @@ def _shooting_model_candidate_cache_key(
     hidden_target_model_ids: tuple[str, ...],
     target_made_recent_ranged_attacks: bool,
     target_detection_range_bonus_inches: int,
+    disregard_engagement_unit_ids: tuple[str, ...] = (),
 ) -> _ShootingModelCandidateCacheKey:
     profile = weapon["weapon_profile"]
     return (
@@ -534,6 +545,7 @@ def _shooting_model_candidate_cache_key(
         hidden_target_model_ids,
         target_made_recent_ranged_attacks,
         target_detection_range_bonus_inches,
+        disregard_engagement_unit_ids,
     )
 
 

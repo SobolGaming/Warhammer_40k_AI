@@ -199,6 +199,7 @@ def _scene(
     rng_seed_label: str | None = None,
     miasma_distance_fixture: float | None = None,
     woes_fixture: bool = False,
+    shooting_enemy_x: float = 22.0,
 ) -> Scene:
     package = native.catalog_package()
     catalog = package.army_catalog
@@ -301,7 +302,7 @@ def _scene(
         )
     if phase is BattlePhase.SHOOTING:
         locate(battle, "own:subject", (Pose.at(14, 18),))
-        locate(battle, "foe:enemy", (Pose.at(22, 18),))
+        locate(battle, "foe:enemy", (Pose.at(shooting_enemy_x, 18),))
     if miasma_distance_fixture is not None:
         locate(battle, "own:subject", (Pose.at(15, 20),))
         locate(battle, "foe:enemy", (Pose.at(miasma_distance_fixture, 20),))
@@ -3482,4 +3483,154 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
         LocalGameSession.from_persistence_payload(completed).to_persistence_payload() == completed
     )
     replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="plague-of-woes")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("mode", ["accept", "decline", "unengaged"])
+def test_ficklefire_changes_native_engagement_gate_and_replays(mode: str) -> None:
+    battle = _scene(
+        source.FATEBORNE_NIGHTMARES,
+        "Lord of Change",
+        phase=BattlePhase.SHOOTING,
+        rng_seed_label="ficklefire-engaged-casualty",
+        shooting_enemy_x=22.0 if mode == "unengaged" else 18.5,
+    )
+    if mode == "accept":
+        enemy = battle.units["foe:enemy"].own_models[0]
+        decisions = battle.session.lifecycle.decision_controller
+        prior = apply_direct_mortal_wounds_to_unit(
+            state=battle.state,
+            decisions=decisions,
+            application_id="fixture:ficklefire-prior-wounds",
+            source_rule_id="fixture:ficklefire-prior-wounds:source",
+            source_context={"source_kind": "fixture_preexisting_damage"},
+            destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+                state=battle.state,
+                destroying_player_id="owner",
+                source_rules_unit_instance_id=None,
+                source_model_instance_id=None,
+                destruction_source_kind=DestructionSourceKind.ABILITY,
+                action_phase=BattlePhase.SHOOTING,
+                source_step="fixture_preexisting_damage",
+            ),
+            target_unit_instance_id="foe:enemy",
+            mortal_wounds=enemy.current_wounds - 1,
+            dice_manager=DiceRollManager(
+                battle.state.private_rng_seed, event_log=decisions.event_log
+            ),
+            defender_player_id="opponent",
+        )
+        assert sum(row.wounds_lost for row in prior.applications) == enemy.current_wounds - 1
+    magicks = request(
+        battle.session.advance_until_decision_or_terminal(),
+        "select_faction_rule_shooting_phase_start_option",
+    )
+    offered = request(
+        battle.session.submit_option(
+            request_id=magicks.request_id,
+            option_id=magicks.options[0].option_id,
+            result_id="ficklefire:magicks",
+        ),
+        STRATAGEM_DECISION_TYPE,
+    )
+    options = tuple(
+        option for option in offered.options if source.FICKLEFIRE_STRATAGEM_ID in option.option_id
+    )
+    if mode == "unengaged":
+        assert not options
+        return
+    (option,) = options
+    assert ":own:subject" in option.option_id
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    with pytest.raises(DecisionError, match="option"):
+        session.submit_option(
+            request_id=offered.request_id,
+            option_id=option.option_id.replace("own:subject", "own:wrong-keyword"),
+            result_id="ficklefire:illegal-source",
+        )
+    assert session.to_persistence_payload() == saved
+    next_status = session.submit_option(
+        request_id=offered.request_id,
+        option_id=option.option_id if mode == "accept" else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="ficklefire:use",
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("owner") == int(mode == "decline")
+    choose_unit = request(next_status, "select_shooting_unit")
+    choose_type = request(
+        session.submit_option(
+            request_id=choose_unit.request_id,
+            option_id="own:subject",
+            result_id="ficklefire:shooter",
+        ),
+        "select_shooting_type",
+    )
+    available_types = {choice.option_id for choice in choose_type.options}
+    if mode == "decline":
+        assert "normal" not in available_types
+        assert "close_quarters" in available_types
+        assert not events(session, "ficklefire_reflection_resolved")
+    else:
+        assert "normal" in available_types
+        assert "close_quarters" not in available_types
+        declaration = request(
+            session.submit_option(
+                request_id=choose_type.request_id,
+                option_id="normal",
+                result_id="ficklefire:normal",
+            ),
+            "submit_shooting_declaration",
+        )
+        weapon = next(
+            row
+            for row in weapon_rows(declaration)
+            if row["weapon_profile_id"] == "000001120:bolt-of-change:witchfire"
+        )
+        accepted = session.submit_parameterized_payload(
+            request_id=declaration.request_id,
+            result_id="ficklefire:declare",
+            payload=shooting_payload(declaration, [weapon], ("foe:enemy",)),
+        )
+        assert accepted.status_kind is not LifecycleStatusKind.INVALID, accepted.payload
+        finish_attacks(session)
+        (reflected,) = events(session, "ficklefire_reflection_resolved")
+        event_log = session.lifecycle.decision_controller.event_log.records
+        (casualty,) = (
+            event
+            for event in event_log
+            if event.event_type == "model_destroyed"
+            and isinstance(event.payload, dict)
+            and event.payload["rules_unit_instance_id"] == "foe:enemy"
+        )
+        (completed,) = (
+            event for event in event_log if event.event_type == "attack_sequence_completed"
+        )
+        assert reflected["casualty_event_ids"] == [casualty.event_id]
+        assert reflected["attack_completed_event_id"] == completed.event_id
+        assert reflected["affected_unit_instance_id"] == "own:subject"
+        rolled = reflected["roll"]
+        assert isinstance(rolled, dict)
+        (face,) = cast(list[int], rolled["current_values"])
+        assert face >= 5
+        assert reflected["mortal_wounds"] == 1
+        application = reflected["application"]
+        assert isinstance(application, dict)
+        hits = application["applications"]
+        assert isinstance(hits, list)
+        (hit,) = hits
+        assert isinstance(hit, dict)
+        assert hit["wounds_lost"] == 1
+        (resolution,) = (
+            item for item in event_log if item.event_type == "ficklefire_reflection_resolved"
+        )
+        assert event_log.index(casualty) < event_log.index(completed) < event_log.index(resolution)
+        completed_save = session.to_persistence_payload()
+        assert (
+            LocalGameSession.from_persistence_payload(completed_save).to_persistence_payload()
+            == completed_save
+        )
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="ficklefire")).run()
     assert replay.reproduced_exactly, replay.to_payload()

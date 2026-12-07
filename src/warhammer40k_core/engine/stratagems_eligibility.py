@@ -40,6 +40,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     unit_has_contextual_status,
     visible_enemy_requires_unengaged,
 )
+from warhammer40k_core.engine.ranged_engagement import TARGET_REQUIRES_ENGAGEMENT_KEY
 from warhammer40k_core.engine.stratagems_model import *
 from warhammer40k_core.engine.stratagems_model import (
     CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
@@ -166,6 +167,18 @@ def _handler_unavailable_reason(
     effect_selection: JsonValue,
     ruleset_descriptor: RulesetDescriptor | None,
 ) -> str | None:
+    if (
+        target_binding is not None
+        and (target_id := target_binding.target_unit_instance_id) is not None
+        and isinstance(definition.effect_payload, dict)
+        and _optional_generic_metadata_bool(
+            definition.effect_payload, key=TARGET_REQUIRES_ENGAGEMENT_KEY
+        )
+        and not _unit_is_within_enemy_engagement_range(
+            state=state, player_id=context.player_id, unit_instance_id=target_id
+        )
+    ):
+        return "target_requires_engagement_range"
     if definition.handler_id == CORE_COMMAND_REROLL_HANDLER_ID:
         return _command_reroll_context_error(
             state=state,

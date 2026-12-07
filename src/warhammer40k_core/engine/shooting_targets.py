@@ -410,6 +410,7 @@ def shooting_target_candidates_for_unit(
     hidden_target_model_ids: tuple[str, ...] = (),
     target_unit_ids_with_recent_ranged_attacks: tuple[str, ...] = (),
     target_detection_range_bonus_inches_by_unit_id: Mapping[str, int] | None = None,
+    disregard_engagement_unit_ids: tuple[str, ...] = (),
 ) -> tuple[ShootingTargetCandidate, ...]:
     _validate_target_query_inputs(
         scenario=scenario,
@@ -450,6 +451,7 @@ def shooting_target_candidates_for_unit(
             target_detection_range_bonus_inches=(
                 detection_range_bonus_by_unit_id.get(target_unit_id, 0)
             ),
+            disregard_engagement_unit_ids=disregard_engagement_unit_ids,
         )
         for target_unit_id in canonical_target_unit_ids
     )
@@ -468,6 +470,7 @@ def shooting_target_candidate_for_model(
     hidden_target_model_ids: tuple[str, ...] = (),
     target_unit_ids_with_recent_ranged_attacks: tuple[str, ...] = (),
     target_detection_range_bonus_inches: int = 0,
+    disregard_engagement_unit_ids: tuple[str, ...] = (),
 ) -> ShootingTargetCandidate:
     _validate_target_query_inputs(
         scenario=scenario,
@@ -504,6 +507,7 @@ def shooting_target_candidate_for_model(
             "target_detection_range_bonus_inches",
             target_detection_range_bonus_inches,
         ),
+        disregard_engagement_unit_ids=disregard_engagement_unit_ids,
     )
 
 
@@ -699,6 +703,7 @@ def _target_candidate(
     hidden_target_model_ids: tuple[str, ...],
     target_unit_ids_with_recent_ranged_attacks: tuple[str, ...],
     target_detection_range_bonus_inches: int,
+    disregard_engagement_unit_ids: tuple[str, ...],
 ) -> ShootingTargetCandidate:
     target_rules_unit = scenario_rules_unit_view(
         scenario=scenario,
@@ -875,6 +880,7 @@ def _target_candidate(
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
         attacker_unit=attacker_unit,
+        disregard_engagement_unit_ids=disregard_engagement_unit_ids,
     )
     target_engagement_context = _target_engagement_context(
         scenario=scenario,
@@ -882,6 +888,7 @@ def _target_candidate(
         attacker_owner=attacker_owner,
         target_rules_unit=target_rules_unit,
         target_unit_id=target_unit_id,
+        disregard_engagement_unit_ids=disregard_engagement_unit_ids,
     )
     if locked_context.is_locked:
         locked_validation = _locked_in_combat_validation(
@@ -1256,7 +1263,16 @@ def _locked_in_combat_context(
     scenario: BattlefieldScenario,
     ruleset_descriptor: RulesetDescriptor,
     attacker_unit: UnitInstance,
+    disregard_engagement_unit_ids: tuple[str, ...],
 ) -> _LockedInCombatContext:
+    if (
+        disregard_engagement_unit_ids
+        and scenario_rules_unit_view(
+            scenario=scenario, unit_instance_id=attacker_unit.unit_instance_id
+        ).unit_instance_id
+        in disregard_engagement_unit_ids
+    ):
+        return _LockedInCombatContext(is_locked=False, engaged_target_unit_ids=())
     engaged_unit_ids = scenario_physically_engaged_enemy_rules_unit_ids(
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
@@ -1275,6 +1291,7 @@ def _target_engagement_context(
     attacker_owner: str,
     target_rules_unit: RulesUnitView,
     target_unit_id: str,
+    disregard_engagement_unit_ids: tuple[str, ...],
 ) -> _TargetEngagementContext:
     engaged_friendly_unit_ids = {
         unit_id
@@ -1283,7 +1300,8 @@ def _target_engagement_context(
             ruleset_descriptor=ruleset_descriptor,
             unit_instance_id=target_unit_id,
         )
-        if _player_id_for_unit(scenario, unit_id) == attacker_owner
+        if unit_id not in disregard_engagement_unit_ids
+        and _player_id_for_unit(scenario, unit_id) == attacker_owner
     }
     if target_unit_id in engaged_friendly_unit_ids:
         raise GameLifecycleError("Target engagement context included the target unit.")
