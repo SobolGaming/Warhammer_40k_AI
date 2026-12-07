@@ -1,10 +1,12 @@
 """Exercise source-linked mono-god bindings through the normal lifecycle bundle."""
 
+from copy import deepcopy
 from dataclasses import replace
 from typing import cast
 
 import pytest
 
+from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
 from tests.support.faction_batch01 import (
     Scene,
@@ -64,6 +66,7 @@ from warhammer40k_core.engine.attack_sequence_model import (
 )
 from warhammer40k_core.engine.attack_sequence_state import AttackSequence
 from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
+from warhammer40k_core.engine.battlefield_state import UnitPlacement
 from warhammer40k_core.engine.command_phase_start_hooks import (
     SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
     CommandPhaseStartEffectContext,
@@ -73,7 +76,11 @@ from warhammer40k_core.engine.decision import DiceRollManager
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
 from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
+from warhammer40k_core.engine.direct_mortal_wound_application import (
+    apply_direct_mortal_wounds_to_unit,
+)
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.army_rule import (
     unit_within_shadow_of_chaos,
@@ -86,6 +93,9 @@ from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.hit_thresholds import classify_hit_roll, resolve_hit_thresholds
 from warhammer40k_core.engine.list_validation import MusteringOptionSelection
+from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
+    MortalWoundDestructionEvidence,
+)
 from warhammer40k_core.engine.movement_budget_modifiers import (
     MovementBudgetModifierContext,
     model_movement_characteristic,
@@ -2013,4 +2023,182 @@ def test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy(
     assert isinstance(healed, int)
     assert updated_bearer.current_wounds == before_healing + healed
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="soul-glutton")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize(
+    ("sheet_id", "accept"), [("000001465", True), ("000001465", False), ("000001132", True)]
+)
+def test_foetid_resurgence_heals_monster_or_revives_battleline_and_replays(
+    sheet_id: str,
+    accept: bool,
+) -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    monster = sheet_id == "000001465"
+    battle = scene(
+        definitions,
+        (selection(definitions, sheet_id, "target"),),
+        (selection(definitions, "000002582", "enemy"),),
+        phase=BattlePhase.COMMAND,
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+    )
+    models = battle.units["own:target"].own_models
+    locate(
+        battle,
+        "own:target",
+        tuple(
+            Pose.at(14 + 1.5 * (index % 3), 18 + 1.5 * (index // 3))
+            for index, _model in enumerate(models)
+        ),
+    )
+    locate(battle, "foe:enemy", (Pose.at(43, 18),))
+    model = models[-1]
+    field = battle.state.battlefield_state
+    assert field is not None
+    placement = field.model_placement_by_id(model.model_instance_id)
+    grant_cp(battle.state, player_id="owner", amount=2)
+    anchor(battle)
+    decisions = battle.session.lifecycle.decision_controller
+    if monster:
+        apply_direct_mortal_wounds_to_unit(
+            state=battle.state,
+            decisions=decisions,
+            application_id="fixture:foetid-prior-wounds",
+            source_rule_id="fixture:foetid-prior-wounds:source",
+            source_context={"source_kind": "fixture_preexisting_casualties"},
+            destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+                state=battle.state,
+                destroying_player_id="opponent",
+                source_rules_unit_instance_id=None,
+                source_model_instance_id=None,
+                destruction_source_kind=DestructionSourceKind.ABILITY,
+                action_phase=BattlePhase.COMMAND,
+                source_step="fixture_preexisting_casualties",
+            ),
+            target_unit_instance_id="own:target",
+            mortal_wounds=6,
+            dice_manager=DiceRollManager(
+                battle.state.private_rng_seed, event_log=decisions.event_log
+            ),
+            defender_player_id="owner",
+        )
+    else:
+        destroy_models_with_recorded_mortal_wounds(
+            state=battle.state,
+            decisions=decisions,
+            unit_instance_id="own:target",
+            model_instance_ids=(model.model_instance_id,),
+            application_id="fixture:foetid-prior-casualty",
+            destroying_player_id="opponent",
+        )
+    start = (
+        rules_unit_view_by_id(state=battle.state, unit_instance_id="own:target")
+        .model_by_id(model.model_instance_id)
+        .current_wounds
+    )
+    if monster:
+        assert start < model.initial_wounds
+    else:
+        assert start == 0
+    # The recorded prior-casualty premise precedes the choices under test.
+    battle.session._initial_replay_lifecycle_payload = deepcopy(  # pyright: ignore[reportPrivateUsage]
+        battle.session.lifecycle.to_payload()
+    )
+
+    for _ in range(5):
+        offered = request(
+            battle.session.advance_until_decision_or_terminal(), STRATAGEM_DECISION_TYPE
+        )
+        if any(
+            source.FOETID_RESURGENCE_STRATAGEM_ID in option.option_id for option in offered.options
+        ):
+            break
+        finite_default(battle.session)
+    else:
+        raise AssertionError("Native Command phase did not offer Foetid Resurgence.")
+    (option,) = tuple(
+        row for row in offered.options if source.FOETID_RESURGENCE_STRATAGEM_ID in row.option_id
+    )
+    assert "own:target" in option.option_id
+    assert all("foe:enemy" not in row.option_id for row in offered.options)
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    with pytest.raises(DecisionError):
+        session.submit_option(
+            request_id=offered.request_id,
+            option_id=option.option_id.replace("own:target", "foe:enemy"),
+            result_id="foetid-resurgence:wrong-owner",
+        )
+    assert session.to_persistence_payload() == saved
+    status = session.submit_option(
+        request_id=offered.request_id,
+        option_id=option.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="foetid-resurgence:use",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    if accept and not monster:
+        selection_request = request(status, "select_healing_model")
+        choice = next(
+            o
+            for o in selection_request.options
+            if o.option_id.endswith(f":model:{model.model_instance_id}")
+        )
+        location = request(
+            session.submit_option(
+                request_id=selection_request.request_id,
+                option_id=choice.option_id,
+                result_id="foetid-resurgence:revive",
+            ),
+            "submit_healing_revival_placement",
+        )
+        checkpoint_payload = session.to_persistence_payload()
+        session = LocalGameSession.from_persistence_payload(checkpoint_payload)
+        assert session.to_persistence_payload() == checkpoint_payload
+        placed = session.submit_parameterized_payload(
+            request_id=location.request_id,
+            result_id="foetid-resurgence:placement",
+            payload={
+                "proposal_request_id": location.request_id,
+                "proposal_kind": "healing_revival_placement",
+                "unit_instance_id": placement.unit_instance_id,
+                "placement_kind": "return_to_battlefield",
+                "attempted_placement": validate_json_value(
+                    UnitPlacement(
+                        army_id=placement.army_id,
+                        player_id=placement.player_id,
+                        unit_instance_id=placement.unit_instance_id,
+                        model_placements=(placement,),
+                    ).to_payload()
+                ),
+            },
+        )
+        assert placed.status_kind is not LifecycleStatusKind.INVALID, placed.payload
+
+    state = session.lifecycle.state
+    assert state is not None
+    updated = rules_unit_view_by_id(state=state, unit_instance_id="own:target").model_by_id(
+        model.model_instance_id
+    )
+    if not accept:
+        assert updated.current_wounds == start
+        assert not events(session, "healing_resolved")
+    elif monster:
+        (resolved,) = events(session, "healing_resolved")
+        effect = resolved["effect"]
+        assert isinstance(effect, dict)
+        amount = effect["amount"]
+        assert isinstance(amount, int)
+        assert 2 <= amount <= 4
+        assert updated.current_wounds == min(start + amount, model.initial_wounds)
+    else:
+        assert updated.current_wounds == updated.initial_wounds
+    assert sum(
+        row["command_point_cost"] == 2
+        for row in events(session, "stratagem_used")
+        if row["source_id"] == source.FOETID_RESURGENCE_SOURCE_ID
+    ) == int(accept)
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="foetid-resurgence")
+    ).run()
     assert replay.reproduced_exactly, replay.to_payload()

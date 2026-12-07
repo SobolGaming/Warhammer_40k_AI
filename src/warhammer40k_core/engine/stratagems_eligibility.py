@@ -41,6 +41,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
 )
 from warhammer40k_core.engine.stratagems_model import *
 from warhammer40k_core.engine.stratagems_model import (
+    CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
     CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID,
 )
@@ -1318,10 +1319,10 @@ def _enumerated_target_bindings(
                 state=state, player_id=player_id, context=context, canonical=True
             )
         )
-    elif (
-        target_spec.target_policy_id
-        == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
-    ):
+    elif target_spec.target_policy_id in {
+        CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
+        SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID,
+    }:
         if state.battlefield_state is None:
             return ()
         unit_candidates = (

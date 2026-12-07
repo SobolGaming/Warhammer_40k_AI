@@ -8,6 +8,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 from ..mono_god_stratagems import bind_record, retained_records, terrain_transit_records
+from . import foetid_resurgence
 from .murkshadows import movement_modifier_binding, normal_move_grant_binding, stratagem_record
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
@@ -22,7 +23,9 @@ def runtime_contribution() -> RuntimeContentContribution:
             *terrain_transit_records(source.ROT_AND_RENEWAL),
             bind_record(fight_record, rule, trigger=TimingTriggerKind.DURING_PHASE),
             stratagem_record(),
+            foetid_resurgence.stratagem_record(),
         ),
+        stratagem_handler_bindings=(foetid_resurgence.handler_binding(),),
         movement_budget_modifier_bindings=(movement_modifier_binding(),),
         advance_move_hook_bindings=(normal_move_grant_binding(),),
     )

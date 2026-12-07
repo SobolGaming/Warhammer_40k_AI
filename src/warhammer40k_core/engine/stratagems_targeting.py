@@ -42,6 +42,7 @@ from warhammer40k_core.engine.selected_target_context import selected_target_uni
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_model import *
 from warhammer40k_core.engine.stratagems_model import (
+    CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
     CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
 )
@@ -487,11 +488,24 @@ def _target_binding_error(
         if target_unit_instance_id != expected_id:
             return "command_reroll_target_drift"
         return None
-    if target_spec.target_policy_id == CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID:
+    if target_spec.target_policy_id in {
+        CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
+        CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
+    }:
         unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id)
         if unit.unit_instance_id != target_unit_instance_id:
             return "target_not_canonical_rules_unit"
-        return None if unit.alive_models() else "target_unit_destroyed"
+        if not unit.alive_models():
+            return "target_unit_destroyed"
+        if target_spec.target_policy_id == CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID:
+            from warhammer40k_core.engine.rules_units import placed_alive_rules_unit_views
+
+            if state.battlefield_state is None or not any(
+                candidate.unit_instance_id == target_unit_instance_id
+                for candidate in placed_alive_rules_unit_views(state=state)
+            ):
+                return "target_unit_not_on_battlefield"
+        return None
     if target_spec.target_policy_id not in {"friendly_unit", "any_unit"}:
         return "unsupported_target_policy"
     return None

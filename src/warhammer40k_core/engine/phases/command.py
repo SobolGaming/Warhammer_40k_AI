@@ -107,6 +107,7 @@ from warhammer40k_core.engine.stratagems import (
     stratagem_use_options_for_handler_from_index,
     stratagem_window_declined_for_context,
 )
+from warhammer40k_core.engine.stratagems_requests import request_phase_preselection_stratagem
 from warhammer40k_core.engine.timing_windows import (
     TimingTriggerKind,
 )
@@ -276,6 +277,11 @@ class CommandPhaseHandler:
                 return stratagem_status
 
         if not command_state.battle_shock_step_resolved:
+            phase_stratagem = self._during_command_stratagem(
+                state=state, decisions=decisions, boundary="before_battle_shock"
+            )
+            if phase_stratagem is not None:
+                return phase_stratagem
             battle_shock_status = _resolve_battle_shock_step(
                 state=state,
                 decisions=decisions,
@@ -314,6 +320,12 @@ class CommandPhaseHandler:
         if abilities_status is not None:
             return abilities_status
 
+        phase_stratagem = self._during_command_stratagem(
+            state=state, decisions=decisions, boundary="after_command_abilities"
+        )
+        if phase_stratagem is not None:
+            return phase_stratagem
+
         if not command_state.tactical_secondary_replacement_resolved:
             replacement_status = _request_tactical_secondary_replacement_if_available(
                 state=state,
@@ -335,6 +347,22 @@ class CommandPhaseHandler:
                 "command_step": "complete",
                 "battle_shock_step": "complete",
             },
+        )
+
+    def _during_command_stratagem(
+        self, *, state: GameState, decisions: DecisionController, boundary: str
+    ) -> LifecycleStatus | None:
+        return request_phase_preselection_stratagem(
+            state=state,
+            decisions=decisions,
+            stratagem_index=self.stratagem_index,
+            cost_modifiers=self.stratagem_cost_modifier_registry,
+            context=StratagemEligibilityContext.from_state(
+                state=state,
+                player_id=_active_player_id(state),
+                trigger_kind=TimingTriggerKind.DURING_PHASE,
+                timing_window_id=f"command-phase:{boundary}",
+            ),
         )
 
     def apply_decision(

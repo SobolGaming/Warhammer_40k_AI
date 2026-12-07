@@ -190,6 +190,7 @@ CANONICAL_ENGAGED_WITH_FALL_BACK_UNIT_TARGET_POLICY_ID = "canonical_engaged_with
 ENEMY_UNIT_TARGET_POLICY_ID = "enemy_unit"
 SELECTED_TARGET_UNIT_TARGET_POLICY_ID = "selected_target_unit"
 CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID = "canonical_friendly_rules_unit"
+CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID = "canonical_friendly_on_battlefield_unit"
 NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID = "not_selected_to_charge_unit"
 NOT_SELECTED_TO_MOVE_OR_CHARGE_TARGET_POLICY_ID = "not_selected_to_move_or_charge_unit"
 NOT_SELECTED_TO_SHOOT_TARGET_POLICY_ID = "not_selected_to_shoot_unit"
