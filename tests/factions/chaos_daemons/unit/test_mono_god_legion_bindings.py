@@ -2417,14 +2417,27 @@ def test_foetid_resurgence_heals_monster_or_revives_and_replays(
     )
 
     for _ in range(5):
-        offered = request(
-            battle.session.advance_until_decision_or_terminal(), STRATAGEM_DECISION_TYPE
-        )
+        offered = request(battle.session.advance_until_decision_or_terminal())
+        if offered.decision_type == "submit_stratagem_target_proposal":
+            assert proposal_from_native_request(offered).stratagem_id == "insane-bravery"
+            status = battle.session.submit_parameterized_payload(
+                request_id=offered.request_id,
+                payload=stratagem_decline_payload(),
+                result_id="foetid-resurgence:decline-insane-bravery",
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+            continue
+        assert offered.decision_type == STRATAGEM_DECISION_TYPE, offered
         if any(
             source.FOETID_RESURGENCE_STRATAGEM_ID in option.option_id for option in offered.options
         ):
             break
-        finite_default(battle.session)
+        status = battle.session.submit_option(
+            request_id=offered.request_id,
+            option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id=f"{offered.request_id}:decline-other-command-stratagem",
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
     else:
         raise AssertionError("Native Command phase did not offer Foetid Resurgence.")
     (option,) = tuple(
