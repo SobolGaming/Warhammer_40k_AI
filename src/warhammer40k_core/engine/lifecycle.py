@@ -98,6 +98,7 @@ from warhammer40k_core.engine.cult_ambush import (
     invalid_cult_ambush_resurgence_status,
     is_cult_ambush_placement_request,
 )
+from warhammer40k_core.engine.decision import DICE_REROLL_COMPONENTS_DECISION_TYPE
 from warhammer40k_core.engine.decision_controller import (
     DecisionController,
     DecisionControllerPayload,
@@ -502,6 +503,7 @@ _BATTLE_ROUND_DECISION_TYPES = frozenset(
 )
 _PARAMETERIZED_DISPATCH_DECISION_TYPES = frozenset(
     (
+        DICE_REROLL_COMPONENTS_DECISION_TYPE,
         SUBMIT_CULT_AMBUSH_MARKER_PLACEMENT_DECISION_TYPE,
         SUBMIT_DEPLOYMENT_PLACEMENT_DECISION_TYPE,
         SUBMIT_MELEE_DECLARATION_DECISION_TYPE,
@@ -1309,6 +1311,9 @@ class GameLifecycle:
                 ),
                 modifier_evaluation_dispatch_handler(self),
                 attack_reroll_dispatch_handler(self),
+                attack_reroll_dispatch_handler(
+                    self, decision_type=DICE_REROLL_COMPONENTS_DECISION_TYPE
+                ),
                 dice_extremum_dispatch_handler(
                     state_provider=self._require_state,
                     decisions=self.decision_controller,

@@ -132,6 +132,7 @@ _SPECIAL_PARAMETERIZED_PAYLOAD_KINDS = frozenset(
     {
         "cult_ambush_marker_placement",
         "cult_ambush_no_marker",
+        "dice_reroll_components",
         "submit_return_on_death_placement",
     }
 )
@@ -862,14 +863,17 @@ def _write_interaction_conformance_examples() -> None:
             payload_kind=payload_kind,
             proposal_payload=proposal_payload,
         )
+        context: dict[str, JsonValue] = {"proposal_kind": proposal_kind}
+        if payload_kind == "dice_reroll_components":
+            context["max_selected_indices"] = 2
         request = DecisionRequest(
             request_id=f"interaction-conformance:{payload_kind}",
             decision_type=decision_type,
             actor_id="player-a",
             payload=(
-                {"proposal_kind": proposal_kind}
+                context
                 if parameterized_request_layout(decision_type) is ParameterizedRequestLayout.FLAT
-                else {"proposal_request": {"proposal_kind": proposal_kind}}
+                else {"proposal_request": context}
             ),
             options=(parameterized_decision_option(),),
         )
@@ -942,6 +946,8 @@ def _parameterized_decision_type(payload_kind: str) -> str:
         return "submit_cult_ambush_marker_placement"
     if payload_kind == "submit_return_on_death_placement":
         return "submit_return_on_death_placement"
+    if payload_kind == "dice_reroll_components":
+        return "submit_dice_reroll_components"
     raise ExternalContractError(
         f"Parameterized payload {payload_kind} is missing a decision-family mapping."
     )
@@ -952,6 +958,8 @@ def _interaction_proposal_kind(*, payload_kind: str, proposal_payload: JsonValue
         return "cult_ambush_marker_placement"
     if payload_kind == "submit_return_on_death_placement":
         return "return_on_death_placement"
+    if payload_kind == "dice_reroll_components":
+        return payload_kind
     return _required_string(_json_object(proposal_payload, "proposal payload"), "proposal_kind")
 
 
@@ -999,6 +1007,10 @@ def _supplemental_proposal_examples() -> dict[str, JsonValue]:
             "movement_phase_action": "advance",
             "movement_mode": "advance",
             "witness": empty_witness,
+        },
+        "dice_reroll_components": {
+            "submission_kind": "dice_reroll_components",
+            "selected_indices": [0, 2],
         },
         "cult_ambush_marker_placement": {
             "request_id": "contract-cult-ambush-marker-request-000001",

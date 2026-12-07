@@ -36,8 +36,15 @@ PLAGUE_LEGION: Final = "plague-legion"
 SCINTILLATING_LEGION: Final = "scintillating-legion"
 LEGIONES_DAEMONICA: Final = "LEGIONES DAEMONICA"
 FLUX_RESOURCE_KIND: Final = "flux_token"
-FLUX_OWNER_ATTACK_ROLLS: Final = ("hit", "wound", "damage", "save")
-FLUX_OPPONENT_ATTACK_ROLLS: Final = ("hit", "wound", "save")
+FLUX_OWNER_ATTACK_ROLLS: Final = ("advance", "hit", "wound", "damage", "save", "hazardous")
+FLUX_OPPONENT_ATTACK_ROLLS: Final = ("advance", "hit", "wound", "save")
+
+DREAMING_CROWN_ENHANCEMENT_ID: Final = "000009806003"
+DREAMING_CROWN_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:dreaming-crown"
+FALSE_MAJESTY_ENHANCEMENT_ID: Final = "000009806002"
+FALSE_MAJESTY_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:false-majesty"
+FONT_OF_SPORES_ENHANCEMENT_ID: Final = "000009819005"
+FONT_OF_SPORES_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p127:font-of-spores"
 
 BEGUILING_AURA_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:beguiling-aura"
 CANKERBLIGHT_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p127:cankerblight"

@@ -38,6 +38,7 @@ from warhammer40k_core.engine.decision_request import (
     DecisionOption,
     DecisionRequest,
     DecisionRequestPayload,
+    parameterized_decision_option,
 )
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import (
@@ -53,6 +54,7 @@ from warhammer40k_core.engine.mortal_wound_application_authority import (
 )
 
 __all__ = [
+    "DICE_REROLL_COMPONENTS_DECISION_TYPE",
     "DICE_REROLL_DECISION_TYPE",
     "DecisionError",
     "DecisionOption",
@@ -63,6 +65,7 @@ __all__ = [
 
 
 DICE_REROLL_DECISION_TYPE = "select_dice_reroll"
+DICE_REROLL_COMPONENTS_DECISION_TYPE = "submit_dice_reroll_components"
 
 _RNG_HISTORY_NEUTRAL_EVENT_TYPES = frozenset(
     {
@@ -583,6 +586,7 @@ class DiceRollManager:
         permission: RerollPermission | None = None,
         extra_payload: dict[str, JsonValue] | None = None,
         ignored_reroll_forbidden_rule_ids: tuple[str, ...] = (),
+        max_selected_indices: int | None = None,
     ) -> DecisionRequest:
         _validate_unassigned_reroll_state(state)
         if state.original_result.spec.roll_type == "roll_off":
@@ -616,6 +620,18 @@ class DiceRollManager:
             "allowed_selections": [list(selection) for selection in selections],
             "current_values": list(state.current_values),
         }
+        if max_selected_indices is not None:
+            if (
+                type(max_selected_indices) is not int
+                or not 1 <= max_selected_indices <= len(selections)
+                or any(len(selection) != 1 for selection in selections)
+                or permission is None
+                or permission.mandatory
+            ):
+                raise DecisionError(
+                    "Bounded rerolls require optional, independently eligible dice."
+                )
+            payload["max_selected_indices"] = max_selected_indices
         if permission_payload is not None:
             payload["permission"] = permission_payload
         if extra_payload is not None:
@@ -623,6 +639,14 @@ class DiceRollManager:
             if not isinstance(extra_json, dict):
                 raise DecisionError("Reroll request extra_payload must be an object.")
             payload.update(extra_json)
+        if max_selected_indices is not None:
+            return DecisionRequest(
+                request_id=request_id,
+                decision_type=DICE_REROLL_COMPONENTS_DECISION_TYPE,
+                actor_id=actor_id,
+                payload=payload,
+                options=(parameterized_decision_option(),),
+            )
         return DecisionRequest(
             request_id=request_id,
             decision_type=DICE_REROLL_DECISION_TYPE,
@@ -641,7 +665,7 @@ class DiceRollManager:
         result: DecisionResult,
         record_decision: bool = True,
     ) -> DiceRollState:
-        self._validate_reroll_decision(state, request, result)
+        self.validate_reroll_decision(state, request, result)
         if record_decision:
             self.record_decision(request=request, result=result)
         selected_indices = _extract_index_list(result.payload, key="selected_indices")
@@ -809,14 +833,15 @@ class DiceRollManager:
         self._rng_history_neutral_event_count = neutral_event_count
         self._rng_history_scanned_event_count = len(records)
 
-    def _validate_reroll_decision(
+    def validate_reroll_decision(
         self,
         state: DiceRollState,
         request: DecisionRequest,
         result: DecisionResult,
     ) -> None:
         _validate_unassigned_reroll_state(state)
-        if request.decision_type != DICE_REROLL_DECISION_TYPE:
+        bounded = request.decision_type == DICE_REROLL_COMPONENTS_DECISION_TYPE
+        if not bounded and request.decision_type != DICE_REROLL_DECISION_TYPE:
             raise DecisionError("Reroll request has the wrong decision_type.")
         result.validate_for_request(request)
         request_roll_id = _extract_string(request.payload, key="roll_id")
@@ -832,7 +857,27 @@ class DiceRollManager:
             _extract_index_selections(request.payload, key="allowed_selections")
         )
         selected_indices = _extract_index_list(result.payload, key="selected_indices")
-        if selected_indices and selected_indices not in allowed_selections:
+        if bounded:
+            submission = result.payload
+            if (
+                not isinstance(submission, dict)
+                or set(submission) != {"submission_kind", "selected_indices"}
+                or submission["submission_kind"] != "dice_reroll_components"
+            ):
+                raise DecisionError("A bounded reroll requires a dice component submission.")
+            cap = (
+                request.payload.get("max_selected_indices")
+                if isinstance(request.payload, dict)
+                else None
+            )
+            if (
+                type(cap) is not int
+                or not 1 <= cap <= len(allowed_selections)
+                or len(selected_indices) > cap
+                or any((index,) not in allowed_selections for index in selected_indices)
+            ):
+                raise DecisionError("Reroll selection exceeds its eligible dice or count.")
+        elif selected_indices and selected_indices not in allowed_selections:
             raise DecisionError("Reroll selected_indices must match an allowed selection.")
         permission_payload = _extract_optional_object(request.payload, key="permission")
         if permission_payload is not None:
@@ -843,8 +888,14 @@ class DiceRollManager:
                 if permission.mandatory:
                     raise DecisionError("A mandatory reroll cannot be declined.")
                 return
+            if bounded and permission.mandatory:
+                raise DecisionError("Bounded reroll permission must be optional.")
             try:
-                permission.validate_selection(state, RerollSelection(indices=selected_indices))
+                if bounded:
+                    for index in selected_indices:
+                        permission.validate_selection(state, RerollSelection(indices=(index,)))
+                else:
+                    permission.validate_selection(state, RerollSelection(indices=selected_indices))
             except DiceRollSpecError as exc:
                 raise DecisionError("Reroll selected_indices violate permission.") from exc
 

@@ -1075,13 +1075,34 @@ def _apply_advance_roll_reroll_decision(
     initial_roll_state = DiceRollState.from_payload(
         cast(DiceRollStatePayload, initial_roll_payload)
     )
-    dice_manager = _dice_roll_manager_for_state(state=state, decisions=decisions)
-    rerolled_state = dice_manager.resolve_reroll(
-        initial_roll_state,
-        request=record.request,
-        result=result,
-        record_decision=False,
+    from warhammer40k_core.engine.paid_advance_reroll import (
+        is_paid_advance_reroll_request,
+        paid_advance_reroll_authority,
+        request_paid_advance_reroll_if_available,
     )
+    from warhammer40k_core.engine.paid_rerolls import apply_paid_reroll
+
+    if is_paid_advance_reroll_request(record.request):
+        offer = paid_advance_reroll_authority(
+            state=state, decisions=decisions, request=record.request
+        )
+        rerolled_state = apply_paid_reroll(
+            state=state, decisions=decisions, offer=offer, record=record
+        )
+    else:
+        dice_manager = _dice_roll_manager_for_state(state=state, decisions=decisions)
+        rerolled_state = dice_manager.resolve_reroll(
+            initial_roll_state,
+            request=record.request,
+            result=result,
+            record_decision=False,
+        )
+        if not rerolled_state.rerolls:
+            paid_status = request_paid_advance_reroll_if_available(
+                state=state, decisions=decisions, roll=rerolled_state, context=context_payload
+            )
+            if paid_status is not None:
+                return paid_status
     advance_roll = AdvanceRollResult.from_roll_state(
         request=advance_request,
         roll_state=rerolled_state,

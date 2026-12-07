@@ -203,6 +203,174 @@
     },
     "screamers_flying_base_diameter_crosscheck": "https://wahapedia.ru/wh40k10ed/factions/chaos-daemons/Screamers"
   },
+  "retained_geometry_roster_alternatives": {
+    "verification": "All three rosters passed strict October MFM muster without geometry replacements or relaxed legality. Official-layout two-round play awaits the serialized desktop validation slot.",
+    "retained_geometry_source": "tools/generate_ability_support_matrix.py:UNDIVIDED_DAEMON_HEIGHT_OVERRIDES",
+    "construction_audit": "data/source_audits/daemons_final_four_2026_11/accepted-scope-review.json",
+    "retained_model_dimensions": {
+      "daemon-prince-of-chaos": {
+        "datasheet_id": "000001149",
+        "base_mm": 60,
+        "height_inches": 4.75
+      },
+      "daemon-prince-of-chaos-with-wings": {
+        "datasheet_id": "000002758",
+        "base_mm": 60,
+        "height_inches": 5.5
+      },
+      "soul-grinder": {
+        "datasheet_id": "000001151",
+        "base_mm": 160,
+        "height_inches": 6.5
+      }
+    },
+    "legion-of-excess": {
+      "allegiance": "slaanesh",
+      "warlord": "shalaxi-helbane",
+      "detachment_points": 2,
+      "total_points": 2000,
+      "units": {
+        "shalaxi-helbane": {
+          "model_counts": [
+            1
+          ],
+          "points": 315
+        },
+        "seekers": {
+          "model_counts": [
+            5,
+            5,
+            5
+          ],
+          "points": 255
+        },
+        "daemon-prince-of-chaos": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 495
+        },
+        "daemon-prince-of-chaos-with-wings": {
+          "model_counts": [
+            1,
+            1
+          ],
+          "points": 380
+        },
+        "soul-grinder": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 555
+        }
+      },
+      "test_scope": "Seekers provide non-Monster recipients. Daemon Princes provide eligible Monster enhancement bearers in dedicated tests. This exact roster does not carry enhancements and excludes Keeper of Secrets and Hellflayer datasheet-specific mechanics."
+    },
+    "plague-legion": {
+      "allegiance": "nurgle",
+      "warlord": "rotigus",
+      "detachment_points": 2,
+      "total_points": 2000,
+      "units": {
+        "rotigus": {
+          "model_counts": [
+            1
+          ],
+          "points": 280
+        },
+        "plaguebearers": {
+          "model_counts": [
+            10
+          ],
+          "points": 115
+        },
+        "nurglings": {
+          "model_counts": [
+            6,
+            6
+          ],
+          "points": 180
+        },
+        "daemon-prince-of-chaos": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 495
+        },
+        "daemon-prince-of-chaos-with-wings": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 570
+        },
+        "soul-grinder": {
+          "model_counts": [
+            1,
+            1
+          ],
+          "points": 360
+        }
+      },
+      "test_scope": "Plaguebearers exercise Battleline and Infantry targeting. Princes provide Monster enhancement bearers in dedicated tests. This roster excludes Great Unclean One and Feculent Gnarlmaw datasheet effects and carries no enhancements."
+    },
+    "scintillating-legion": {
+      "allegiance": "tzeentch",
+      "warlord": "kairos-fateweaver",
+      "detachment_points": 2,
+      "total_points": 2000,
+      "units": {
+        "kairos-fateweaver": {
+          "model_counts": [
+            1
+          ],
+          "points": 305
+        },
+        "lord-of-change": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 980
+        },
+        "daemon-prince-of-chaos": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 495
+        },
+        "soul-grinder": {
+          "model_counts": [
+            1
+          ],
+          "points": 180
+        }
+      },
+      "enhancements": [
+        {
+          "enhancement_id": "inescapable-eye",
+          "bearer": "lord-of-change-1",
+          "points": 15
+        },
+        {
+          "enhancement_id": "neverblade",
+          "bearer": "lord-of-change-2",
+          "points": 25
+        }
+      ],
+      "test_scope": "Lord of Change has the native Hazardous Bolt of Change profile. Individual tests still cover the other enhancements. This roster excludes Pink Horror splitting and Screamer datasheet-specific mechanics."
+    }
+  },
   "reduced_catalog_admission_candidates": {
     "verification": "October points and occurrence caps; native roster admission pending",
     "legion-of-excess": {

@@ -1062,6 +1062,26 @@ def _resolve_pending_advance_action(
                 "unit_instance_id": pending_action.unit_instance_id,
             },
         )
+    from warhammer40k_core.engine.paid_advance_reroll import (
+        request_paid_advance_reroll_if_available,
+    )
+    from warhammer40k_core.engine.phases.movement_options_dice import advance_reroll_context
+
+    paid_status = request_paid_advance_reroll_if_available(
+        state=state,
+        decisions=decisions,
+        roll=advance_roll_state,
+        context=advance_reroll_context(
+            state=state,
+            dice_roll_state=advance_roll_state,
+            advance_roll_request=advance_roll_request,
+            action_result=action_result,
+            movement_mode=pending_action.movement_mode,
+            selected_advance_move_grants=selected_advance_move_grants,
+        ),
+    )
+    if paid_status is not None:
+        return paid_status
     advance_roll = AdvanceRollResult.from_roll_state(
         request=advance_roll_request,
         roll_state=advance_roll_state,

@@ -501,15 +501,20 @@ def _historical_unit_within_shadow(
     target: RulesUnitView,
 ) -> bool | None:
     from . import shadow_objective_authority
+    from .detachments.plague_legion.rule import historical_melancholic_miasma_reaches
 
     player_id = daemon_army.player_id
     target_models = context.geometry_models(target.unit_instance_id, include_retained=True)
     if not target_models:
         return False
-    if shadow_objective_authority.historical_unit_intersects_owner_deployment(
-        context=context, player_id=player_id, target=target, include_retained=True
-    ) or _historical_greater_daemon_shadow_aura(
-        context=context, daemon_army=daemon_army, target=target
+    if (
+        historical_melancholic_miasma_reaches(context=context, army=daemon_army, enemy=target)
+        or shadow_objective_authority.historical_unit_intersects_owner_deployment(
+            context=context, player_id=player_id, target=target, include_retained=True
+        )
+        or _historical_greater_daemon_shadow_aura(
+            context=context, daemon_army=daemon_army, target=target
+        )
     ):
         return True
     sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
@@ -1348,8 +1353,13 @@ def _unit_within_shadow(
         )
     ):
         return True
+    from .detachments.plague_legion.rule import melancholic_miasma_reaches
+
     return (
-        _unit_within_greater_daemon_shadow_aura(
+        melancholic_miasma_reaches(
+            state=state, player_id=player_id, enemy_unit_instance_id=unit_instance_id
+        )
+        or _unit_within_greater_daemon_shadow_aura(
             state=state,
             player_id=player_id,
             unit_instance_id=unit_instance_id,

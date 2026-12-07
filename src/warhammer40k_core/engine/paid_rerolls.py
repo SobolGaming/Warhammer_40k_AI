@@ -42,16 +42,35 @@ class PaidReroll:
     resource_kind: str
     cost_per_die: int = 1
     charge_per_component: bool = True
+    context_payload: dict[str, JsonValue] | None = None
+    physical_actor_id: str | None = None
+    select_components_independently: bool = False
 
     def __post_init__(self) -> None:
         if type(self.permission) is not RerollPermission or self.permission.mandatory:
             raise DecisionError("A paid reroll requires an optional reroll permission.")
         _validate_identifier("Paid reroll roll_id", self.roll_id)
         _validate_identifier("Paid reroll resource_kind", self.resource_kind)
+        if self.physical_actor_id is not None:
+            _validate_identifier("Paid reroll physical actor", self.physical_actor_id)
         if type(self.cost_per_die) is not int or self.cost_per_die < 1:
             raise DecisionError("A paid reroll requires a positive cost.")
         if type(self.charge_per_component) is not bool:
             raise DecisionError("A paid reroll requires a valid charge policy.")
+        if self.select_components_independently and not self.charge_per_component:
+            raise DecisionError("Independently selected dice must be charged individually.")
+        if self.context_payload is not None and set(self.context_payload).intersection(
+            {
+                PAID_REROLL_CONTEXT_KEY,
+                "roll_id",
+                "roll_type",
+                "current_values",
+                "allowed_selections",
+                "max_selected_indices",
+                "permission",
+            }
+        ):
+            raise DecisionError("Paid reroll context cannot override its physical roll authority.")
 
     def cost(self, selected_count: int) -> int:
         return self.cost_per_die * (selected_count if self.charge_per_component else 1)
@@ -75,7 +94,7 @@ class _PreparedReroll:
 def build_paid_reroll_request(
     *, state: GameState, decisions: DecisionController, offer: PaidReroll
 ) -> DecisionRequest | None:
-    """Build a finite choice from the physical roll and affordable legal selections."""
+    """Build a choice from the physical roll and affordable legal selections."""
     roll, payer, _ = _current_authority(state=state, decisions=decisions, offer=offer)
     return _build_request(
         state=state,
@@ -139,8 +158,8 @@ def _current_authority(
     if payer_id not in state.player_ids or len(recipient_ids) != 1:
         raise DecisionError("A paid reroll requires a payer and exactly one opponent.")
     roll = latest_roll_state(decisions=decisions, roll_id=offer.roll_id)
-    if roll.original_result.spec.actor_id != payer_id:
-        raise DecisionError("The paid reroll actor must own the physical roll.")
+    if roll.original_result.spec.actor_id != (offer.physical_actor_id or payer_id):
+        raise DecisionError("The paid reroll requires its authorized physical roll actor.")
     return (
         roll,
         state.faction_resource_ledger_for_player(payer_id),
@@ -167,15 +186,21 @@ def _build_request(
     )
     if not affordable:
         return None
+    max_selected_indices = None
+    if offer.select_components_independently:
+        max_selected_indices = min(len(affordable), offered_balance // offer.cost_per_die)
     return manager.build_reroll_request(
         roll,
         request_id=offer.request_id,
+        actor_id=offer.permission.owning_player_id,
+        max_selected_indices=max_selected_indices,
         permission=replace(
             offer.permission,
             component_selection_policy=RerollComponentSelectionPolicy.COMPONENT_SELECTION,
             allowed_component_selections=affordable,
         ),
         extra_payload={
+            **(offer.context_payload or {}),
             PAID_REROLL_CONTEXT_KEY: {
                 "resource_kind": offer.resource_kind,
                 "cost_per_die": offer.cost_per_die,
@@ -184,7 +209,7 @@ def _build_request(
                 "battle_round": state.battle_round,
                 "turn_owner_id": state.effective_active_player_id(),
                 "phase": state.current_battle_phase.value if state.current_battle_phase else None,
-            }
+            },
         },
     )
 
@@ -235,6 +260,8 @@ def _prepare_reroll(
         state=state, manager=manager, offer=offer, roll=roll, offered_balance=offered_balance
     ):
         raise DecisionError("The paid reroll is stale or no longer eligible.")
+    if offer.select_components_independently:
+        manager.validate_reroll_decision(roll, request, result)
     payload = result.payload
     indices = payload.get("selected_indices") if isinstance(payload, dict) else None
     if not isinstance(indices, list):

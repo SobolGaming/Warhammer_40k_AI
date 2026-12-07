@@ -158,8 +158,7 @@ def _derive_offer(
         or roll.result_override is not None
     ):
         return None
-    policies = _policies(state)
-    if not policies:
+    if not _policies(state):
         return None
     sequence = active_attack_sequence_for_state(state)
     if sequence is None or sequence.source_phase is not phase:
@@ -170,6 +169,32 @@ def _derive_offer(
         }:
             return None
     elif actor != sequence.attacker_player_id or unit_id != sequence.attacking_unit_instance_id:
+        return None
+    policy = paid_reroll_policy_for_unit(
+        state=state, actor=actor, unit_id=unit_id, roll_class=roll_class
+    )
+    if policy is None:
+        return None
+    source_id, resource = policy
+    return PaidReroll(
+        permission=RerollPermission(
+            source_id=source_id,
+            timing_window=f"{_REQUEST_PREFIX}{sequence.sequence_id}:{phase.value}:{unit_id}",
+            owning_player_id=actor,
+            eligible_roll_type=spec.roll_type,
+            component_selection_policy=RerollComponentSelectionPolicy.WHOLE_ROLL,
+        ),
+        roll_id=roll.original_result.roll_id,
+        resource_kind=resource,
+        charge_per_component=False,
+    )
+
+
+def paid_reroll_policy_for_unit(
+    *, state: GameState, actor: str, unit_id: str, roll_class: str
+) -> tuple[str, str] | None:
+    policies = _policies(state)
+    if not policies:
         return None
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
     if unit.owner_player_id != actor:
@@ -192,18 +217,7 @@ def _derive_offer(
             )
         ):
             continue
-        return PaidReroll(
-            permission=RerollPermission(
-                source_id=effect.source_rule_id,
-                timing_window=f"{_REQUEST_PREFIX}{sequence.sequence_id}:{phase.value}:{unit_id}",
-                owning_player_id=actor,
-                eligible_roll_type=spec.roll_type,
-                component_selection_policy=RerollComponentSelectionPolicy.WHOLE_ROLL,
-            ),
-            roll_id=roll.original_result.roll_id,
-            resource_kind=resource,
-            charge_per_component=False,
-        )
+        return effect.source_rule_id, resource
     return None
 
 
