@@ -2163,8 +2163,15 @@ Source-backed generic RuleIR Stratagems may also include `effect_selection` with
 `companion_unit_instance_id` when an effect needs a second friendly rules unit
 that is engine-enumerated with the primary target. If the source-backed effect
 marks that companion optional, the emitted option may carry a null companion ID.
-Adapters must submit one emitted option and must not invent companion unit IDs,
-keyword pairings, reserve-arrival evidence, or affected-unit lists.
+Adapters submit one emitted option. The engine supplies companion unit IDs,
+keyword pairings, reserve-arrival evidence, and affected-unit lists.
+
+A source-backed Stratagem can use `effect_selection_kind: "effect_mode"` with a
+finite `mode_id`. An emitted mode option can also carry `companion_unit_instance_id`
+when that mode permits a second target. Both targets use canonical rules-unit
+IDs. The engine checks the modeâ€™s targeting restrictions and resource cost before
+accepting the option. The engine records any resource debit and credit with the
+accepted Stratagem use.
 
 Shooting defensive Corsair windows use the same finite Stratagem contract. Just
 after an enemy unit selects targets, the reacting player may receive trigger kind

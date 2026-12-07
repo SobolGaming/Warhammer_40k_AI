@@ -13,6 +13,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 from ..mono_god_enhancement_auras import friendly_unit_within_enhancement
+from . import avatar_of_perfection
 from .soul_glutton import fight_end_binding
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:enhancements"
@@ -21,6 +22,8 @@ CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:legion_of_exces
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        event_subscriptions=(avatar_of_perfection.SUBSCRIPTION,),
+        event_handler_bindings=(avatar_of_perfection.binding(),),
         fight_phase_end_hook_bindings=(fight_end_binding(),),
         hit_roll_modifier_bindings=(
             HitRollModifierBinding(

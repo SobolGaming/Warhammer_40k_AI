@@ -61,6 +61,7 @@ from warhammer40k_core.core.weapon_profiles import (
     RangeProfileKind,
     WeaponKeyword,
 )
+from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.army_mustering import EnhancementAssignment
 from warhammer40k_core.engine.attack_sequence_dice_rerolls import (
     _roll_hit_step,
@@ -73,6 +74,10 @@ from warhammer40k_core.engine.attack_sequence_model import (
 from warhammer40k_core.engine.attack_sequence_state import AttackSequence
 from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
 from warhammer40k_core.engine.battlefield_state import UnitPlacement
+from warhammer40k_core.engine.catalog_modifier_ignore import (
+    ModifierIgnoreKind,
+    modifier_ignore_permissions_for_subject,
+)
 from warhammer40k_core.engine.command_phase_start_hooks import (
     SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
     CommandPhaseStartEffectContext,
@@ -2877,4 +2882,155 @@ def test_delirium_unmade_live_fight_end_moves_canonical_units_to_reserves(mode: 
         else:
             assert state.battlefield_state.is_unit_placed(unit_id)
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="delirium-unmade")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize(
+    ("phase", "isolated", "accept"),
+    [
+        (BattlePhase.MOVEMENT, True, True),
+        (BattlePhase.MOVEMENT, True, False),
+        (BattlePhase.MOVEMENT, False, False),
+        (BattlePhase.CHARGE, True, True),
+        (BattlePhase.CHARGE, False, False),
+    ],
+)
+def test_avatar_of_perfection_phase_start_scope_and_native_rerolls(
+    phase: BattlePhase, isolated: bool, accept: bool
+) -> None:
+    definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
+
+    def prince(suffix: str) -> UnitMusterSelection:
+        return replace(
+            selection(definitions, "000001149", suffix),
+            mustering_option_selections=(
+                MusteringOptionSelection("000001149:daemonic-allegiance:slaanesh"),
+            ),
+        )
+
+    bearer = prince("bearer")
+    enhancement = next(
+        row
+        for row in definitions.package.army_catalog.enhancements
+        if row.enhancement_id == source.AVATAR_OF_PERFECTION_ENHANCEMENT_ID
+    )
+    battle = scene(
+        definitions,
+        (bearer, selection(definitions, "000001145", "neighbor")),
+        (prince("enemy"),),
+        phase=phase,
+        detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
+        own_enhancement_assignments=(
+            EnhancementAssignment(
+                model_profile_id=bearer.model_profile_selections[0].model_profile_id,
+                model_index=1,
+                enhancement_id=enhancement.enhancement_id,
+                target_unit_selection_id=bearer.unit_selection_id,
+                source_id=enhancement.source_id,
+            ),
+        ),
+    )
+    locate(battle, "own:bearer", (Pose.at(16.25, 18),))
+    locate(
+        battle,
+        "own:neighbor",
+        tuple(
+            Pose.at(8.5 - 1.5 * (index // 3), (28 if isolated else 18) + 1.5 * (index % 3))
+            for index, _model in enumerate(battle.units["own:neighbor"].own_models)
+        ),
+    )
+    locate(battle, "foe:enemy", (Pose.at(21, 18),))
+    anchor(battle)
+    session = battle.session
+    phase_start_choices: list[tuple[str, str]] = []
+    for _ in range(8):
+        offered_unit = request(session.advance_until_decision_or_terminal())
+        phase_start_choices.append((offered_unit.decision_type, offered_unit.request_id))
+        if offered_unit.decision_type not in {
+            "resolve_sequencing_order",
+            "select_catalog_any_phase_once_per_battle_ability",
+            "select_core_ability_instance",
+        }:
+            break
+        finite_default(session)
+    else:
+        raise AssertionError(
+            ("Avatar of Perfection did not reach its phase body", phase_start_choices)
+        )
+    assert offered_unit.decision_type == (
+        "select_movement_unit" if phase is BattlePhase.MOVEMENT else "select_charging_unit"
+    )
+    for unit_id in ("own:bearer", "own:neighbor"):
+        model = battle.units[unit_id].own_models[0]
+        for kind in (
+            ModifierIgnoreKind.MOVEMENT_CHARACTERISTIC,
+            ModifierIgnoreKind.ADVANCE_ROLL,
+            ModifierIgnoreKind.CHARGE_ROLL,
+            ModifierIgnoreKind.WOUND_ROLL,
+        ):
+            matches = modifier_ignore_permissions_for_subject(
+                state=battle.state,
+                ability_index=AbilityCatalogIndex.from_records(()),
+                unit_instance_id=unit_id,
+                kind=kind,
+                model_instance_id=model.model_instance_id,
+            )
+            assert any(
+                row.source_id == source.AVATAR_OF_PERFECTION_SOURCE_ID for row in matches
+            ) is (
+                isolated and unit_id == "own:bearer" and kind is not ModifierIgnoreKind.WOUND_ROLL
+            )
+    offered = request(
+        session.submit_option(
+            request_id=offered_unit.request_id,
+            option_id="own:bearer",
+            result_id="avatar:unit",
+        )
+    )
+    if phase is BattlePhase.MOVEMENT:
+        assert offered.decision_type == "select_movement_action"
+        offered = request(
+            session.submit_option(
+                request_id=offered.request_id, option_id="advance", result_id="avatar:advance"
+            )
+        )
+    if not isolated:
+        assert offered.decision_type == (
+            "submit_movement_proposal" if phase is BattlePhase.MOVEMENT else "select_charge_targets"
+        )
+        return
+    for _ in range(4):
+        if offered.decision_type != "select_modifier_ignores":
+            break
+        finite_default(session)
+        offered = request(session.advance_until_decision_or_terminal())
+    assert offered.decision_type == "select_dice_reroll", (
+        offered.decision_type,
+        [option.option_id for option in offered.options],
+    )
+    assert isinstance(offered.payload, dict)
+    permission = offered.payload["permission"]
+    assert isinstance(permission, dict)
+    assert source.AVATAR_OF_PERFECTION_SOURCE_ID in str(permission["source_id"])
+    saved = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    with pytest.raises(DecisionError):
+        restored.submit_option(
+            request_id=offered.request_id, option_id="reroll:9", result_id="avatar:invalid-die"
+        )
+    assert restored.to_persistence_payload() == saved
+    option = next(
+        option.option_id for option in offered.options if option.option_id.startswith("reroll:")
+    )
+    status = restored.submit_option(
+        request_id=offered.request_id,
+        option_id=option if accept else "decline",
+        result_id="avatar:reroll",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    assert len(events(restored, "dice_reroll_resolved")) == int(accept)
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="avatar-of-perfection")
+    ).run()
     assert replay.reproduced_exactly, replay.to_payload()

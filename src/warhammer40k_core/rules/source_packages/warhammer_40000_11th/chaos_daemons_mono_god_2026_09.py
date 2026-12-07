@@ -39,6 +39,9 @@ FLUX_RESOURCE_KIND: Final = "flux_token"
 FLUX_OWNER_ATTACK_ROLLS: Final = ("advance", "hit", "wound", "damage", "save", "hazardous")
 FLUX_OPPONENT_ATTACK_ROLLS: Final = ("advance", "hit", "wound", "save")
 
+AVATAR_OF_PERFECTION_ENHANCEMENT_ID: Final = "000009806004"
+AVATAR_OF_PERFECTION_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:avatar-of-perfection"
+AVATAR_OF_PERFECTION_ISOLATION_RANGE: Final = 6.0
 SOUL_GLUTTON_ENHANCEMENT_ID: Final = "000009806005"
 SOUL_GLUTTON_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:soul-glutton"
 DREAMING_CROWN_ENHANCEMENT_ID: Final = "000009806003"
@@ -79,6 +82,57 @@ CAVALCADE_OF_BLADES_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p130:cavalcad
 ARCHAGONISTS_STRATAGEM_ID: Final = "000009807003"
 RETIRED_THIEVES_OF_PAIN_ID: Final = "000009807002"
 RAPTUROUS_AGONY_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p130:rapturous-agony"
+
+
+def avatar_of_perfection_rule_ir() -> RuleIR:
+    reroll_text = "The isolated bearer may reroll its Advance and Charge rolls this phase."
+    modifier_text = "It may ignore any or all of its Move, Advance and Charge modifiers."
+    normalized = f"{reroll_text}\n{modifier_text}"
+    rerolls = TextSpan(reroll_text, 0, len(reroll_text))
+    modifiers = TextSpan(modifier_text, len(reroll_text) + 1, len(normalized))
+    return RuleIR(
+        rule_id=f"{AVATAR_OF_PERFECTION_SOURCE_ID}:rule-ir",
+        source_id=AVATAR_OF_PERFECTION_SOURCE_ID,
+        normalized_text=normalized,
+        parser_version="chaos-daemons-september-2026-typed-bindings-v1",
+        clauses=(
+            RuleClause(
+                clause_id=f"{AVATAR_OF_PERFECTION_SOURCE_ID}:rerolls",
+                source_span=rerolls,
+                target=RuleTargetSpec(RuleTargetKind.THIS_UNIT, rerolls),
+                effects=tuple(
+                    RuleEffectSpec(
+                        RuleEffectKind.REROLL_PERMISSION,
+                        rerolls,
+                        (
+                            RuleParameter("roll_type", f"{roll}_roll"),
+                            RuleParameter("timing_window", f"after_{roll}_roll"),
+                        ),
+                    )
+                    for roll in ("advance", "charge")
+                ),
+            ),
+            RuleClause(
+                clause_id=f"{AVATAR_OF_PERFECTION_SOURCE_ID}:modifiers",
+                source_span=modifiers,
+                target=RuleTargetSpec(RuleTargetKind.THIS_MODEL, modifiers),
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.GRANT_ABILITY,
+                        modifiers,
+                        (
+                            RuleParameter("ability", "modifier_ignore_permission"),
+                            RuleParameter("selection", "any_or_all"),
+                            RuleParameter(
+                                "modifier_kinds",
+                                ("movement_characteristic", "advance_roll", "charge_roll"),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
 
 
 def delirium_unmade_rule_ir() -> RuleIR:
