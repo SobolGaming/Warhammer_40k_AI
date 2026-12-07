@@ -10,6 +10,7 @@ from warhammer40k_core.engine.stratagem_effect_modes import EFFECT_MODE_SELECTIO
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
+    DECLARE_ANY_PHASE_STRATAGEM_WINDOW,
     OBJECTIVE_MARKER_CONTEXT_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
     companion_effect_selections_for_binding,
@@ -307,6 +308,53 @@ def request_post_roll_movement_stratagem(
         records=records,
         status="post_roll",
     )
+
+
+def declares_any_phase_opportunity(record: StratagemCatalogRecord) -> bool:
+    definition = record.definition
+    return (
+        not record.disabled
+        and definition.timing.phase is None
+        and definition.timing.trigger_kind is TimingTriggerKind.DURING_PHASE
+        and isinstance(payload := definition.effect_payload, dict)
+        and payload.get(DECLARE_ANY_PHASE_STRATAGEM_WINDOW) is True
+    )
+
+
+def request_any_phase_stratagem_opportunity(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+    boundary_id: str,
+) -> LifecycleStatus | None:
+    """Discover source-declared general opportunities at a phase owner's idle boundary."""
+    records = tuple(
+        record
+        for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
+        if declares_any_phase_opportunity(record)
+    )
+    if not records:
+        return None
+    active = state.effective_active_player_id()
+    for player_id in sorted(state.player_ids, key=lambda player: player != active):
+        status = request_phase_stratagem_opportunity(
+            state=state,
+            decisions=decisions,
+            cost_modifiers=cost_modifiers,
+            context=StratagemEligibilityContext.from_state(
+                state=state,
+                player_id=player_id,
+                trigger_kind=TimingTriggerKind.DURING_PHASE,
+                timing_window_id=f"any-phase:{boundary_id}:{player_id}",
+            ),
+            records=records,
+            status="any_phase",
+        )
+        if status is not None:
+            return status
+    return None
 
 
 def request_phase_preselection_stratagem(

@@ -352,6 +352,19 @@ class CommandPhaseHandler:
     def _during_command_stratagem(
         self, *, state: GameState, decisions: DecisionController, boundary: str
     ) -> LifecycleStatus | None:
+        from warhammer40k_core.engine.stratagems_requests import (
+            request_any_phase_stratagem_opportunity,
+        )
+
+        any_phase = request_any_phase_stratagem_opportunity(
+            state=state,
+            decisions=decisions,
+            stratagem_index=self.stratagem_index,
+            cost_modifiers=self.stratagem_cost_modifier_registry,
+            boundary_id=f"command:{boundary}",
+        )
+        if any_phase is not None:
+            return any_phase
         return request_phase_preselection_stratagem(
             state=state,
             decisions=decisions,

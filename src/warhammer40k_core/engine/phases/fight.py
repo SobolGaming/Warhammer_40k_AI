@@ -745,6 +745,19 @@ def advance_fight_phase_body(
             policy=policy,
         )
         if selected_context.fight_state.phase_complete:
+            from warhammer40k_core.engine.stratagems_requests import (
+                request_any_phase_stratagem_opportunity,
+            )
+
+            any_phase = request_any_phase_stratagem_opportunity(
+                state=state,
+                decisions=decisions,
+                stratagem_index=handler.stratagem_index,
+                cost_modifiers=handler.stratagem_cost_modifier_registry,
+                boundary_id="fight:after-activations",
+            )
+            if any_phase is not None:
+                return any_phase
             updated_fight_state = selected_context.fight_state.with_current_step(
                 current_step=FightPhaseStepKind.CONSOLIDATE,
                 policy=policy,

@@ -6,6 +6,7 @@ from typing import cast
 
 import pytest
 
+from tests.battle_shock_historical_helpers import historical_battle_shock_context_for_unit
 from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
 from tests.support.faction_batch01 import (
@@ -72,7 +73,11 @@ from warhammer40k_core.engine.attack_sequence_model import (
     attack_sequence_hit_roll_spec,
 )
 from warhammer40k_core.engine.attack_sequence_state import AttackSequence
-from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
+from warhammer40k_core.engine.battle_shock import (
+    BattleShockResult,
+    BattleShockResultPayload,
+    BattleShockTestReason,
+)
 from warhammer40k_core.engine.battlefield_state import UnitPlacement
 from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
@@ -94,10 +99,15 @@ from warhammer40k_core.engine.direct_mortal_wound_application import (
 )
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.army_rule import (
+    ShadowRegion,
+    shadow_regions_for_player,
     unit_within_shadow_of_chaos,
 )
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.plague_legion.rule import (  # noqa: E501
     melancholic_miasma_reaches,
+)
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.scintillating_legion import (  # noqa: E501
+    impossible_eclipse,
 )
 from warhammer40k_core.engine.fall_back_hooks import FallBackEligibilityContext
 from warhammer40k_core.engine.feel_no_pain_conditions import feel_no_pain_source_applies_to_attack
@@ -888,6 +898,16 @@ def test_start_battle_grants_three_flux_once_per_scintillating_army() -> None:
     assert restored.state.faction_resource_ledgers == state.faction_resource_ledgers
 
 
+def _decline_fight_preselection_stratagems(session: LocalGameSession) -> None:
+    offered = request(session.advance_until_decision_or_terminal(), STRATAGEM_DECISION_TYPE)
+    result = session.submit_option(
+        request_id=offered.request_id,
+        option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id=f"{offered.request_id}:decline-fight-preselection",
+    )
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result.payload
+
+
 @pytest.mark.parametrize("pay", [True, False])
 def test_flickering_reality_fight_target_window_and_exact_replay(pay: bool) -> None:
     battle = _scene(
@@ -895,8 +915,10 @@ def test_flickering_reality_fight_target_window_and_exact_replay(pay: bool) -> N
         "Lord of Change",
         phase=BattlePhase.FIGHT,
         flickering_fixture=True,
+        rng_seed_label="flickering-after-phase-preselection" if pay else None,
     )
     session = battle.session
+    _decline_fight_preselection_stratagems(session)
     r = select_fight(session, "foe:enemy")
     assert r.decision_type == "submit_melee_declaration"
     offered = request(declare(session), STRATAGEM_DECISION_TYPE)
@@ -983,6 +1005,7 @@ def test_fates_in_flux_opponent_can_pay_for_a_live_hit_reroll() -> None:
         source_id="fixture:prior-flux",
     )
     session = battle.session
+    _decline_fight_preselection_stratagems(session)
     select_fight(session, "foe:enemy")
     reaction = request(declare(session), STRATAGEM_DECISION_TYPE)
     offer = request(
@@ -3165,3 +3188,131 @@ def test_seeping_virulence_native_fight_window_and_critical_hit_threshold(accept
         session.replay_artifact(artifact_id="seeping-virulence")
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize(
+    ("phase", "active", "mode"),
+    [
+        (BattlePhase.SHOOTING, "owner", "both"),
+        (BattlePhase.CHARGE, "opponent", "no_mans_land"),
+        (BattlePhase.CHARGE, "owner", "decline"),
+    ],
+)
+def test_impossible_eclipse_live_phase_opportunity_restore_and_replay(
+    phase: BattlePhase, active: str, mode: str
+) -> None:
+    definitions = _aura_component_definitions(source.SCINTILLATING_LEGION)
+    battle = scene(
+        definitions,
+        (selection(definitions, "000001120", "caster"),),
+        (selection(definitions, "000001120", "enemy"),),
+        phase=phase,
+        active=active,
+        detachment_id_by_faction={"chaos-daemons": source.SCINTILLATING_LEGION},
+    )
+    locate(battle, "own:caster", (Pose.at(13, 16),))
+    locate(battle, "foe:enemy", (Pose.at(20, 16),))
+    grant_cp(battle.state, player_id="owner", amount=1)
+    funded = int(mode == "both")
+    if funded:
+        battle.state.gain_faction_resource(
+            player_id="owner",
+            resource_kind=source.FLUX_RESOURCE_KIND,
+            amount=funded,
+            source_id="eclipse:fixture-flux",
+        )
+    original = set(shadow_regions_for_player(state=battle.state, player_id="owner"))
+    anchor(battle, physical=True)
+    for _ in range(8):
+        offered = request(battle.session.advance_until_decision_or_terminal())
+        choices = {
+            option.option_id.rsplit(":", 1)[-1]: option.option_id
+            for option in offered.options
+            if source.IMPOSSIBLE_ECLIPSE_STRATAGEM_ID in option.option_id
+        }
+        if choices:
+            break
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            battle.session.submit_option(
+                request_id=offered.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id=f"{offered.request_id}:eclipse-decline-unrelated",
+            )
+            continue
+        assert offered.decision_type in {
+            "resolve_sequencing_order",
+            "select_faction_rule_shooting_phase_start_option",
+            "select_catalog_any_phase_once_per_battle_ability",
+            "select_core_ability_instance",
+        }, offered.decision_type
+        finite_default(battle.session)
+    else:
+        raise AssertionError("Impossible Eclipse did not reach its native phase opportunity.")
+    assert offered.actor_id == "owner"
+    assert "no_mans_land" in choices
+    assert "opponent_deployment_zone" in choices
+    assert ("both" in choices) == bool(funded)
+    assert all("own:caster" in option for option in choices.values())
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    with pytest.raises(DecisionError):
+        restored.submit_option(
+            request_id=offered.request_id,
+            option_id=choices["no_mans_land"].replace("own:caster", "foe:enemy"),
+            result_id="eclipse:illegal-target",
+        )
+    assert restored.to_persistence_payload() == saved
+    choice = DECLINE_STRATAGEM_WINDOW_OPTION_ID if mode == "decline" else choices[mode]
+    status = restored.submit_option(
+        request_id=offered.request_id,
+        option_id=choice,
+        result_id="eclipse:answer",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    state = restored.lifecycle.state
+    assert state is not None
+    assert state.current_battle_phase is phase
+    added: set[ShadowRegion] = set()
+    if mode != "decline":
+        added.add(ShadowRegion.NO_MANS_LAND)
+    if mode == "both":
+        added.add(ShadowRegion.OPPONENT_DEPLOYMENT_ZONE)
+    assert set(shadow_regions_for_player(state=state, player_id="owner")) == original | added
+    assert state.command_point_total("owner") == int(mode == "decline")
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == 0
+    )
+    assert (
+        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
+        == funded
+    )
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="impossible-eclipse")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+    if mode == "both":
+        decisions = restored.lifecycle.decision_controller
+        historical = historical_battle_shock_context_for_unit(
+            state=state,
+            decisions=decisions,
+            unit_instance_id="foe:enemy",
+            active_player_id=active,
+            phase=phase,
+            reason=BattleShockTestReason.FORCED_BY_STRATAGEM,
+        )
+        (use_index,) = tuple(
+            index
+            for index, event in enumerate(historical.event_records)
+            if event.event_type == "stratagem_used"
+            and isinstance(event.payload, dict)
+            and event.payload.get("stratagem_id") == source.IMPOSSIBLE_ECLIPSE_STRATAGEM_ID
+        )
+        assert impossible_eclipse.historical_regions(historical, "owner") == {
+            "no_mans_land",
+            "opponent_deployment_zone",
+        }
+        earlier = replace(historical, boundary_event_index=use_index)
+        assert not impossible_eclipse.historical_regions(earlier, "owner")
+        assert not impossible_eclipse.historical_regions(historical, "opponent")

@@ -502,6 +502,7 @@ def historical_unit_within_shadow_of_chaos(
 ) -> bool | None:
     from . import shadow_objective_authority
     from .detachments.plague_legion.rule import historical_melancholic_miasma_reaches
+    from .detachments.scintillating_legion import impossible_eclipse
 
     player_id = daemon_army.player_id
     target_models = context.geometry_models(target.unit_instance_id, include_retained=True)
@@ -519,7 +520,11 @@ def historical_unit_within_shadow_of_chaos(
         return True
     sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
     territory = shadow_objective_authority.historical_objective_shadow_control(
-        context=context, player_id=player_id, models=target_models, sticky=sticky
+        context=context,
+        player_id=player_id,
+        models=target_models,
+        sticky=sticky,
+        additional_regions=impossible_eclipse.historical_regions(context, player_id),
     )
     if territory is True or _historical_semantic_shadow_aura(
         context=context, daemon_army=daemon_army, target=target
@@ -1207,6 +1212,9 @@ def shadow_regions_for_player(
         raise GameLifecycleError("Shadow of Chaos requires battlefield_state.")
     requested_player_id = _validate_identifier("player_id", player_id)
     regions: list[ShadowRegion] = [ShadowRegion.OWN_DEPLOYMENT_ZONE]
+    from .detachments.scintillating_legion import impossible_eclipse
+
+    additional_regions = impossible_eclipse.live_regions(state, requested_player_id)
     from warhammer40k_core.engine.fight_opening_objective_control import fight_opening_control
 
     active_player_id = state.effective_active_player_id()
@@ -1239,20 +1247,26 @@ def shadow_regions_for_player(
             check_expiry=False,
         )
     no_mans_land_objective_ids = shadow_objective_authority.no_mans_land_objective_ids(state)
-    if shadow_objective_authority.controls_at_least_half(
-        objective_record=objective_record,
-        objective_ids=no_mans_land_objective_ids,
-        player_id=requested_player_id,
+    if (
+        ShadowRegion.NO_MANS_LAND.value in additional_regions
+        or shadow_objective_authority.controls_at_least_half(
+            objective_record=objective_record,
+            objective_ids=no_mans_land_objective_ids,
+            player_id=requested_player_id,
+        )
     ):
         regions.append(ShadowRegion.NO_MANS_LAND)
     opponent_deployment_objective_ids = _opponent_deployment_objective_ids(
         state,
         player_id=requested_player_id,
     )
-    if shadow_objective_authority.controls_at_least_half(
-        objective_record=objective_record,
-        objective_ids=opponent_deployment_objective_ids,
-        player_id=requested_player_id,
+    if (
+        ShadowRegion.OPPONENT_DEPLOYMENT_ZONE.value in additional_regions
+        or shadow_objective_authority.controls_at_least_half(
+            objective_record=objective_record,
+            objective_ids=opponent_deployment_objective_ids,
+            player_id=requested_player_id,
+        )
     ):
         regions.append(ShadowRegion.OPPONENT_DEPLOYMENT_ZONE)
     return tuple(regions)

@@ -21,7 +21,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 from ..mono_god_stratagems import bind_record, retained_records, terrain_transit_records
-from . import delirium_unmade, pyrogenesis
+from . import delirium_unmade, impossible_eclipse, pyrogenesis
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
 _FLICKERING_HANDLER = f"{CONTRIBUTION_ID}:flickering-reality"
@@ -44,6 +44,7 @@ def runtime_contribution() -> RuntimeContentContribution:
             *terrain_transit_records(source.FATEBORNE_NIGHTMARES),
             *pyrogenesis.records(),
             delirium_unmade.stratagem_record(),
+            impossible_eclipse.stratagem_record(),
             replace(
                 defense,
                 definition=replace(
@@ -57,6 +58,7 @@ def runtime_contribution() -> RuntimeContentContribution:
         weapon_profile_modifier_bindings=(pyrogenesis.profile_binding(),),
         stratagem_handler_bindings=(
             pyrogenesis.handler_binding(),
+            impossible_eclipse.handler_binding(),
             StratagemHandlerBinding(
                 handler_id=_FLICKERING_HANDLER,
                 handler=_flickering_reality,

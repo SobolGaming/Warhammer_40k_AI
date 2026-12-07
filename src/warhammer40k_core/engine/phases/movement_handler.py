@@ -397,6 +397,19 @@ class MovementPhaseHandler:
             movement_state=movement_state,
         )
 
+        from warhammer40k_core.engine.stratagems_requests import (
+            request_any_phase_stratagem_opportunity,
+        )
+
+        any_phase = request_any_phase_stratagem_opportunity(
+            state=state,
+            decisions=decisions,
+            stratagem_index=self.stratagem_index,
+            cost_modifiers=self.stratagem_cost_modifier_registry,
+            boundary_id=f"movement:units:{len(movement_state.selected_unit_ids)}",
+        )
+        if any_phase is not None:
+            return any_phase
         if not unit_candidates:
             return _complete_move_units_step(
                 state=state,

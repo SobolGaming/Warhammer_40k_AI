@@ -52,6 +52,7 @@ def historical_objective_shadow_control(
     player_id: str,
     models: tuple[GeometryModel, ...],
     sticky: tuple[StickyObjectiveControlState, ...],
+    additional_regions: frozenset[str] = frozenset(),
 ) -> bool | None:
     """Derive the two controlled regions from past geometry and opening Battle-shock."""
     mission = context.mission_setup
@@ -62,6 +63,8 @@ def historical_objective_shadow_control(
         if zone.player_id != player_id
         for model in models
     ):
+        if "opponent_deployment_zone" in additional_regions:
+            return True
         groups.append(_opponent_deployment_objective_ids_for_mission(mission, player_id=player_id))
     if any(
         shapely_backend.base_footprint_intersects_no_mans_land(
@@ -77,6 +80,8 @@ def historical_objective_shadow_control(
         )
         for model in models
     ):
+        if "no_mans_land" in additional_regions:
+            return True
         groups.append(_no_mans_land_objective_ids_for_mission(mission))
     from warhammer40k_core.engine.fight_opening_objective_control import (
         opening_control_for_test,

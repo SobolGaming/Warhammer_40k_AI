@@ -43,6 +43,7 @@ COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
 )
 VISIBLE_ENEMY_REQUIRES_UNENGAGED_KEY = "visible_enemy_requires_unengaged"
 TARGET_FORBIDDEN_IF_FELL_BACK_THIS_TURN_KEY = "target_forbidden_if_fell_back_this_turn"
+DECLARE_ANY_PHASE_STRATAGEM_WINDOW = "declare_any_phase_stratagem_window"
 DECLARE_FIGHT_END_STRATAGEM_WINDOW = "declare_fight_end_stratagem_window"
 EFFECT_SELECTION_KIND_KEY = "effect_selection_kind"
 TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY = "target_required_contextual_status"
