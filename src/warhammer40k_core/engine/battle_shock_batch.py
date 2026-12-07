@@ -6,7 +6,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.modifiers import RollModifier
-from warhammer40k_core.engine.battle_shock import BattleShockTestReason, BattleShockTestRequest
+from warhammer40k_core.engine.battle_shock import (
+    BattleShockResult,
+    BattleShockTestReason,
+    BattleShockTestRequest,
+)
 from warhammer40k_core.engine.battle_shock_hooks import BattleShockModifierApplication
 from warhammer40k_core.engine.battle_shock_model_authority import battle_shock_model_ids
 from warhammer40k_core.engine.battle_shock_resolution import BattleShockPassedStatePolicy
@@ -161,6 +165,14 @@ class BattleShockBatchSourceContext:
     historical: HistoricalBattleShockAuthorityContext | None
 
 
+@dataclass(frozen=True, slots=True)
+class BattleShockBatchCompletionContext:
+    batch: BattleShockBatch
+    state: GameState
+    decisions: DecisionController
+    batch_event_id: str
+
+
 def observe_batch(decisions: DecisionController, batch: BattleShockBatch) -> None:
     decisions.event_log.append(_STARTED, batch.to_payload())
 
@@ -177,6 +189,27 @@ def _batch_observation(
         raise GameLifecycleError("Battle-shock test lacks its exact batch observation.")
     index, event = matches[0]
     return index, BattleShockBatch.from_event(event)
+
+
+def batch_for_resolved_test(
+    events: tuple[EventRecord, ...], result: BattleShockResult
+) -> BattleShockBatch | None:
+    result_payload = validate_json_value(result.to_payload())
+    for index, event in enumerate(events):
+        payload = event.payload
+        if (
+            event.event_type == _RESOLVED
+            and isinstance(payload, dict)
+            and payload.get("source_kind") == SOURCE_KIND
+            and payload.get("battle_shock_result") == result_payload
+            and isinstance(batch_event_id := payload.get("batch_event_id"), str)
+        ):
+            _, batch = _batch_observation(events=events[:index], batch_event_id=batch_event_id)
+            if result.request.request_id in tuple(
+                batch.request_id(target) for target in batch.target_unit_ids
+            ):
+                return batch
+    return None
 
 
 def _resolved_test_ids(events: tuple[EventRecord, ...], batch_event_id: str) -> tuple[str, ...]:
@@ -359,6 +392,17 @@ def advance_batch(
             bundle=bundle,
         )
     if completed == batch.target_unit_ids:
+        provider = next(
+            binding
+            for binding in bundle.battle_shock_hook_registry.bindings
+            if binding.hook_id == batch.hook_id and binding.source_id == batch.source_id
+        )
+        if provider.batch_completion_handler is not None:
+            status = provider.batch_completion_handler(
+                BattleShockBatchCompletionContext(batch, state, decisions, event.event_id)
+            )
+            if status is not None:
+                return status
         decisions.event_log.append(_COMPLETED, {"batch_event_id": event.event_id})
         return None
     unit_id = batch.target_unit_ids[len(completed)]

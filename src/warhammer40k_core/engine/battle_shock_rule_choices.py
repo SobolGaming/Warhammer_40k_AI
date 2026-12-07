@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 from typing import TYPE_CHECKING
 
@@ -65,6 +65,25 @@ def validate_choice_request(
     *, registry: BattleShockHookRegistry, context: BattleShockRuleChoiceContext
 ) -> None:
     binding_for_choice(registry=registry, request=context.request).validate_request(context)
+
+
+def request_phase_rule_choice(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    registry: BattleShockHookRegistry,
+) -> LifecycleStatus | None:
+    for binding in registry.bindings:
+        requester = binding.phase_rule_choice_requester
+        if requester is None:
+            continue
+        template = requester(state, decisions)
+        if template is None:
+            continue
+        request = replace(template, request_id=state.next_decision_request_id())
+        decisions.request_decision(request)
+        return LifecycleStatus.waiting_for_decision(stage=state.stage, decision_request=request)
+    return None
 
 
 def decision_dispatch_handlers(host: GameLifecycle) -> tuple[DecisionDispatchHandler, ...]:

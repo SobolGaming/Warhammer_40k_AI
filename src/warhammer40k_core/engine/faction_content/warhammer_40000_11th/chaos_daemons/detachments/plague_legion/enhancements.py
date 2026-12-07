@@ -20,6 +20,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 from ..mono_god_enhancement_auras import friendly_unit_within_enhancement
+from . import maggot_maws
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:enhancements"
 DRONING_SHROUD_HOOK_ID = f"{source.DRONING_SHROUD_SOURCE_ID}:ranged-targeting"
@@ -28,6 +29,8 @@ DRONING_SHROUD_HOOK_ID = f"{source.DRONING_SHROUD_SOURCE_ID}:ranged-targeting"
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        battle_shock_hook_bindings=(maggot_maws.battle_shock_binding(),),
+        mortal_wound_feel_no_pain_hook_bindings=(maggot_maws.damage_binding(),),
         shooting_target_restriction_hook_bindings=(
             ShootingTargetRestrictionHookBinding(
                 hook_id=DRONING_SHROUD_HOOK_ID,

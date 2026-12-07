@@ -3907,3 +3907,120 @@ def test_fever_visions_native_shooting_tests_a_hit_target_and_replays(accept: bo
     )
     replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="fever")).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("mode", ["accept", "no_damage", "decline", "far"])
+def test_maggot_maws_links_native_test_and_damage_with_exact_replay(mode: str) -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    definition = next(
+        e
+        for e in definitions.package.army_catalog.enhancements
+        if e.enhancement_id == source.MAGGOT_MAWS_ENHANCEMENT_ID
+    )
+    bearer = replace(
+        selection(definitions, "000001149", "bearer"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    sheets = {row.name: row.datasheet_id for row in definitions.package.army_catalog.datasheets}
+    battle = scene(
+        definitions,
+        (bearer,),
+        (selection(definitions, sheets["Bloodthirster"], "enemy"),),
+        phase=BattlePhase.SHOOTING,
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+        rng_seed_label=(
+            "maggot-maws-casualty-7" if mode == "accept" else "maggot-maws-failed-then-damage"
+        ),
+        own_enhancement_assignments=(
+            EnhancementAssignment(
+                model_profile_id=bearer.model_profile_selections[0].model_profile_id,
+                model_index=1,
+                enhancement_id=definition.enhancement_id,
+                target_unit_selection_id=bearer.unit_selection_id,
+                source_id=definition.source_id,
+            ),
+        ),
+    )
+    locate(battle, "own:bearer", (Pose.at(14, 18),))
+    locate(battle, "foe:enemy", (Pose.at(46 if mode == "far" else 22, 18),))
+    anchor(battle)
+    status = battle.session.advance_until_decision_or_terminal()
+    for _ in range(6):
+        choice = status.decision_request
+        if choice is None or choice.decision_type not in {
+            "select_catalog_any_phase_once_per_battle_ability",
+            "select_core_ability_instance",
+            "resolve_sequencing_order",
+        }:
+            break
+        finite_default(battle.session)
+        status = battle.session.advance_until_decision_or_terminal()
+    if mode == "far":
+        assert (
+            status.decision_request is None
+            or status.decision_request.decision_type != "select_battle_shock_rule_option"
+        )
+        assert not events(battle.session, "battle_shock_batch_started")
+        return
+    choice = request(status, "select_battle_shock_rule_option")
+    assert choice.actor_id == "owner"
+
+    assert len(choice.options) == 2
+    enemy = next(option for option in choice.options if option.option_id.endswith(":foe:enemy"))
+    decline = next(option for option in choice.options if option.option_id.endswith(":decline"))
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    with pytest.raises(DecisionError, match="option"):
+        session.submit_option(
+            request_id=choice.request_id,
+            option_id=enemy.option_id.replace("foe:enemy", "own:bearer"),
+            result_id="maggot:wrong-side",
+        )
+    assert session.to_persistence_payload() == saved
+    status = session.submit_option(
+        request_id=choice.request_id,
+        option_id=decline.option_id if mode == "decline" else enemy.option_id,
+        result_id="maggot:selection",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("owner") == 0
+    if mode != "decline":
+        (tested,) = events(session, "battle_shock_test_resolved")
+        happened = BattleShockResult.from_payload(
+            cast(BattleShockResultPayload, tested["battle_shock_result"])
+        )
+        assert happened.request.unit_instance_id == "foe:enemy"
+        assert happened.request.player_id == "opponent"
+        assert happened.request.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
+        if mode == "no_damage":
+            assert not happened.passed
+            assert any(
+                modifier.operand == -1 and ":daemonic-terror:" in modifier.modifier_id
+                for modifier in happened.modified_roll.modifiers
+            )
+        assert not events(session, "chaos_daemons_daemonic_terror_mortal_wounds_applied")
+        (damage,) = events(session, "maggot_maws_resolved")
+        (test_event,) = (
+            event
+            for event in session.lifecycle.decision_controller.event_log.records
+            if event.event_type == "battle_shock_test_resolved"
+        )
+        assert damage["test_resolved_event_id"] == test_event.event_id
+        roll = damage["roll"]
+        assert isinstance(roll, dict)
+        (face,) = cast(list[int], roll["current_values"])
+        assert (face >= 3) is (mode == "accept"), (mode, face, happened.passed)
+        assert isinstance(damage["application"], dict) is (mode == "accept")
+    else:
+        assert not events(session, "battle_shock_batch_started")
+        assert not events(session, "maggot_maws_resolved")
+    completed = session.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(completed).to_persistence_payload() == completed
+    )
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="maggot-maws")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
