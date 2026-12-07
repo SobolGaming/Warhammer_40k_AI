@@ -20,7 +20,7 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
 from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
-from warhammer40k_core.core.weapon_profiles import DamageProfile, RangeProfileKind
+from warhammer40k_core.core.weapon_profiles import DamageProfile, RangeProfileKind, WeaponKeyword
 from warhammer40k_core.engine import return_on_death as revival
 from warhammer40k_core.engine.advance_hooks import AdvanceMoveContext
 from warhammer40k_core.engine.army_mustering import muster_army
@@ -82,8 +82,13 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
     rule as coterie_rule,
 )
+from warhammer40k_core.engine.faction_rule_states import FactionRuleState
 from warhammer40k_core.engine.fight_order import FightPhaseState, FightsFirstRegistry
 from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.generic_rule_attack_hooks import (
+    generic_rule_reroll_permission_contexts_for_unit,
+)
+from warhammer40k_core.engine.hit_thresholds import resolve_hit_thresholds
 from warhammer40k_core.engine.interaction_metadata import interaction_descriptor_for_request
 from warhammer40k_core.engine.leadership_evaluation import leadership_for_model
 from warhammer40k_core.engine.lifecycle import GameLifecycle
@@ -108,6 +113,7 @@ from warhammer40k_core.engine.phase import (
     GameLifecycleStage,
     LifecycleStatus,
     LifecycleStatusKind,
+    SetupStep,
 )
 from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
@@ -120,9 +126,15 @@ from warhammer40k_core.engine.return_on_death import (
     invalid_return_on_death_placement_status,
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-from warhammer40k_core.engine.runtime_modifiers import UnitCharacteristicModifierContext
+from warhammer40k_core.engine.runtime_modifiers import (
+    AttackRerollPermissionContext,
+    HitRollMinimumUnmodifiedSuccessContext,
+    UnitCharacteristicModifierContext,
+    WeaponProfileModifierContext,
+)
 from warhammer40k_core.engine.saves import SaveKind, saving_throw_roll_spec
 from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartRequestContext
+from warhammer40k_core.engine.shooting_types import ShootingType
 from warhammer40k_core.engine.stratagems import (
     StratagemEligibilityContext,
     apply_stratagem_decision,
@@ -136,7 +148,8 @@ from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
 from warhammer40k_core.engine.unit_destruction_sequencing import resolve_unit_destroyed_candidates
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
-from warhammer40k_core.engine.weapon_declaration import RangedAttackPool, ShootingType
+from warhammer40k_core.engine.weapon_abilities import SNAP_SHOOTING_RULE_ID
+from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
 from warhammer40k_core.engine.weapon_instances import equipped_weapon_profile_instances_for_model
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_10
@@ -233,6 +246,119 @@ def test_active_stratagem_variants_load_at_the_printed_timing(
     )
     assert record.definition.command_point_cost == cost
     assert record.definition.target_spec.required_faction_keywords == ("EMPEROR'S CHILDREN",)
+
+
+@pytest.mark.parametrize("coterie", [False, True])
+@pytest.mark.parametrize("accept", [False, True])
+def test_fight_stratagem_grants_only_the_selected_unit_its_attack_effect(
+    coterie: bool, accept: bool
+) -> None:
+    config = mercurial_coterie_config()
+    assert config.army_catalog is not None
+    player, army, opponent = (
+        ("player-b", "wave2-b", "wave2-a") if coterie else ("player-a", "wave2-a", "wave2-b")
+    )
+    label = "martial perfection" if coterie else "violent excess"
+    state, runtime, descriptor = _phase_fixture(config, phase=BattlePhase.FIGHT, player_id=player)
+    state.fight_phase_state = FightPhaseState.start(
+        battle_round=1,
+        active_player_id=player,
+        policy=descriptor.fight_policy,
+        engaged_at_fight_step_start_unit_ids=(),
+        fights_first_registry=FightsFirstRegistry(),
+    )
+    _grant_cp(state, player_id=player, amount=1)
+    decisions = DecisionController()
+    target = f"{army}:daemon-prince-of-slaanesh"
+    enemy = f"{opponent}:fulgrim"
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=player,
+        trigger_kind=TimingTriggerKind.DURING_PHASE,
+        timing_window_id="fight-stratagem-fixture",
+        trigger_payload={"selected_to_fight_unit_instance_ids": []},
+    )
+    options = stratagem_use_options_from_index(
+        state=state,
+        index=runtime.stratagem_indexes_by_player_id[player],
+        context=context,
+        stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+    )
+    (use,) = tuple(
+        option
+        for option in options
+        if option.label.casefold().startswith(label) and target in option.option_id
+    )
+    assert all(enemy not in option.option_id for option in options)
+    decline = stratagem_decline_option()
+    request = create_stratagem_use_decision_request(
+        state=state, context=context, options=(*options, decline)
+    )
+    decisions.request_decision(request)
+    result = DecisionResult.for_request(
+        result_id="fight-stratagem-result",
+        request=request,
+        selected_option_id=use.option_id if accept else decline.option_id,
+    )
+    with pytest.raises(DecisionError):
+        decisions.submit_result(replace(result, selected_option_id=f"ineligible:{enemy}"))
+
+    restored_state = GameState.from_payload(state.to_payload())
+    restored_decisions = DecisionController.from_payload(decisions.to_payload())
+    for game, controller in ((state, decisions), (restored_state, restored_decisions)):
+        controller.submit_result(result)
+        if accept:
+            record = apply_stratagem_decision(
+                state=game,
+                result=result,
+                decisions=controller,
+                ruleset_descriptor=descriptor,
+                army_catalog=config.army_catalog,
+                runtime_content_bundle=runtime,
+                stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+            )
+            assert record.targeted_unit_instance_ids == (target,)
+            assert record.effects_resolved
+        else:
+            assert is_stratagem_window_decline_result(result)
+        assert game.command_point_total(player) == (0 if accept else 1)
+        for unit_id in (target, f"{army}:fulgrim"):
+            unit = rules_unit_view_by_id(state=game, unit_instance_id=unit_id)
+            (model,) = unit.alive_models()
+            applies = accept and unit_id == target
+            if coterie:
+                permissions = generic_rule_reroll_permission_contexts_for_unit(
+                    state=game,
+                    player_id=player,
+                    unit_instance_id=unit_id,
+                    model_instance_id=model.model_instance_id,
+                    roll_type="attack_sequence.hit",
+                    timing_window="attack_sequence.hit",
+                    target_unit_instance_id=enemy,
+                )
+                assert bool(permissions) is applies
+            else:
+                profile = next(
+                    item.weapon_profile
+                    for item in equipped_weapon_profile_instances_for_model(
+                        model=model, army_catalog=config.army_catalog
+                    )
+                    if item.weapon_profile.range_profile.kind is RangeProfileKind.MELEE
+                )
+                profile = replace(profile, keywords=(), abilities=(), ability_sources=())
+                modified = runtime.runtime_modifier_registry.modified_weapon_profile(
+                    WeaponProfileModifierContext(
+                        state=game,
+                        source_phase=BattlePhase.FIGHT,
+                        attacking_unit_instance_id=unit_id,
+                        attacker_model_instance_id=model.model_instance_id,
+                        target_unit_instance_id=enemy,
+                        weapon_profile=profile,
+                    )
+                )
+                assert (WeaponKeyword.SUSTAINED_HITS in modified.keywords) is applies
+    assert state.to_payload() == restored_state.to_payload()
+    assert decisions.to_payload() == restored_decisions.to_payload()
 
 
 @pytest.fixture(scope="module")
@@ -1377,13 +1503,38 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
     assert decisions.to_payload() == restored_decisions.to_payload()
 
 
-@pytest.mark.parametrize("quantity", [0, 1, 20])
-def test_coterie_round_pledge_validates_and_settles_after_restore(quantity: int) -> None:
+@pytest.mark.parametrize(
+    ("quantity", "previous_points"), [(0, 0), (1, 0), (1, 2), (1, 4), (1, 6), (20, 0)]
+)
+def test_coterie_round_pledge_validates_and_settles_after_restore(
+    quantity: int, previous_points: int
+) -> None:
     config = mercurial_coterie_config()
     assert config.army_catalog is not None
     state, runtime, descriptor = _phase_fixture(
         config, phase=BattlePhase.COMMAND, player_id="player-a", with_mission=quantity == 1
     )
+    if previous_points:
+        state.battle_round = 2
+        state.record_faction_rule_state(
+            FactionRuleState(
+                state_id="previous-coterie-settlement",
+                player_id="player-b",
+                faction_id=coterie_rule.FACTION_ID,
+                source_rule_id=coterie_rule.SOURCE_ID,
+                state_kind=coterie_rule.SETTLEMENT_STATE_KIND,
+                setup_step=SetupStep.DECLARE_BATTLE_FORMATIONS,
+                request_id="previous-coterie-request",
+                result_id="previous-coterie-result",
+                payload={
+                    "battle_round": 1,
+                    "quantity": previous_points,
+                    "destruction_ids": [],
+                    "passed": True,
+                    "points": previous_points,
+                },
+            )
+        )
     hooks = runtime.battle_round_start_hook_registry
     decisions = DecisionController()
     request = hooks.next_request_for(BattleRoundStartRequestContext(state, decisions))
@@ -1443,7 +1594,7 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(quantity: int)
                 event_id="coterie-end-round",
                 game_id=game.game_id,
                 player_id="player-b",
-                battle_round=1,
+                battle_round=game.battle_round,
                 trigger_kind=TimingTriggerKind.END_BATTLE_ROUND,
                 phase=BattlePhase.FIGHT,
                 active_player_id="player-b",
@@ -1457,7 +1608,9 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(quantity: int)
         (candidate,) = runtime.event_index.candidates_for(context)
         assert candidate.activate() is None
         assert runtime.event_index.candidates_for(context) == ()
-        assert coterie_rule.pact_points(game, "player-b") == (1 if quantity == 1 else 0)
+        points = previous_points + (1 if quantity == 1 else 0)
+        assert coterie_rule.pact_points(game, "player-b") == points
+        _assert_coterie_pact_point_effects(game, config, runtime, points)
         after = (
             rules_unit_view_by_id(state=game, unit_instance_id=target_id)
             .own_models[0]
@@ -1467,14 +1620,85 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(quantity: int)
             assert 1 <= before - after <= 3
         else:
             assert before == after
-        (settlement,) = game.faction_rule_states_for_player(
-            player_id="player-b", state_kind=coterie_rule.SETTLEMENT_STATE_KIND
+        (settlement,) = tuple(
+            record
+            for record in game.faction_rule_states_for_player(
+                player_id="player-b", state_kind=coterie_rule.SETTLEMENT_STATE_KIND
+            )
+            if record.request_id == request.request_id
         )
         assert isinstance(settlement.payload, dict)
         assert settlement.payload["quantity"] == quantity
         assert settlement.payload["passed"] is (quantity < 20)
     assert states[0].to_payload() == states[1].to_payload()
     assert controllers[0].to_payload() == controllers[1].to_payload()
+
+
+def _assert_coterie_pact_point_effects(
+    state: GameState, config: GameConfig, runtime: RuntimeContentBundle, points: int
+) -> None:
+    assert config.army_catalog is not None
+    attacker = rules_unit_view_by_id(
+        state=state, unit_instance_id="wave2-b:daemon-prince-of-slaanesh"
+    )
+    (model,) = attacker.alive_models()
+    target_id = "wave2-a:fulgrim"
+    for roll_type, required in (("attack_sequence.hit", 1), ("attack_sequence.wound", 3)):
+        permissions = runtime.runtime_modifier_registry.attack_reroll_permission_contexts(
+            AttackRerollPermissionContext(
+                state=state,
+                player_id="player-b",
+                attacking_unit_instance_id=attacker.unit_instance_id,
+                attacker_model_instance_id=model.model_instance_id,
+                target_unit_instance_id=target_id,
+                source_phase=BattlePhase.FIGHT,
+                roll_type=roll_type,
+                timing_window=roll_type,
+            )
+        )
+        assert any(
+            context.permission.source_id == coterie_rule.SOURCE_ID for context in permissions
+        ) is (points >= required)
+
+    weapon = next(
+        item.weapon_profile
+        for item in equipped_weapon_profile_instances_for_model(
+            model=model, army_catalog=config.army_catalog
+        )
+        if item.weapon_profile.range_profile.kind is RangeProfileKind.MELEE
+    )
+    weapon = replace(weapon, keywords=(), abilities=(), ability_sources=())
+    modified = runtime.runtime_modifier_registry.modified_weapon_profile(
+        WeaponProfileModifierContext(
+            state=state,
+            source_phase=BattlePhase.FIGHT,
+            attacking_unit_instance_id=attacker.unit_instance_id,
+            attacker_model_instance_id=model.model_instance_id,
+            target_unit_instance_id=target_id,
+            weapon_profile=weapon,
+        )
+    )
+    assert {WeaponKeyword.LETHAL_HITS, WeaponKeyword.SUSTAINED_HITS}.issubset(
+        modified.keywords
+    ) is (points >= 5)
+    hits = HitRollMinimumUnmodifiedSuccessContext(
+        state=state,
+        source_phase=BattlePhase.FIGHT,
+        attacking_unit_instance_id=attacker.unit_instance_id,
+        attacker_model_instance_id=model.model_instance_id,
+        target_unit_instance_id=target_id,
+        weapon_profile=modified,
+        targeting_rule_ids=(),
+        current_minimum_unmodified_success=2,
+    )
+    assert resolve_hit_thresholds(hits).critical_threshold == (5 if points >= 7 else 6)
+    snap = resolve_hit_thresholds(
+        replace(
+            hits, targeting_rule_ids=(SNAP_SHOOTING_RULE_ID,), source_phase=BattlePhase.SHOOTING
+        )
+    )
+    assert snap.critical_threshold == 6
+    assert snap.success_requires_exact
 
 
 def _phase_fixture(

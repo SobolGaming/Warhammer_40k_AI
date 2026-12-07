@@ -140,7 +140,6 @@ def runtime_contribution() -> RuntimeContentContribution:
                 modifier_id=f"{CONTRIBUTION_ID}:melee-abilities",
                 source_id=SOURCE_ID,
                 handler=_melee_abilities,
-                required_detachment_id=DETACHMENT_ID,
             ),
         ),
     )
@@ -505,7 +504,10 @@ def pact_points(state: GameState, player_id: str) -> int:
 
 def _attacking_points(state: GameState, unit_instance_id: str, model_instance_id: str) -> int:
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
-    if "EMPEROR'S CHILDREN" not in unit.model_by_id(model_instance_id).faction_keywords:
+    if (
+        _coterie_army(state, unit.owner_player_id) is None
+        or "EMPEROR'S CHILDREN" not in unit.model_by_id(model_instance_id).faction_keywords
+    ):
         return 0
     return pact_points(state, unit.owner_player_id)
 
