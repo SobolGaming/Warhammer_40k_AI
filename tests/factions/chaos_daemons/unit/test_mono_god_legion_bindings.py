@@ -2398,6 +2398,7 @@ def test_improbable_shield_applies_to_psychic_damage_within_the_aura(nearby: boo
     assert bool(mortal_wound.feel_no_pain_resolutions) is nearby
     if nearby:
         (resolution,) = mortal_wound.feel_no_pain_resolutions
+        assert resolution.source is not None
         assert resolution.source.source_id == source.IMPROBABLE_SHIELD_SOURCE_ID
         assert resolution.source.threshold == 4
         assert not feel_no_pain_source_applies_to_attack(
@@ -2440,4 +2441,110 @@ def test_improbable_shield_applies_to_psychic_damage_within_the_aura(nearby: boo
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="improbable-shield")
     ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("mode", ["decline", "strength", "flux"])
+def test_pyrogenesis_native_shooting_modes_spend_and_replay(mode: str) -> None:
+    battle = _scene(source.FATEBORNE_NIGHTMARES, "Lord of Change", phase=BattlePhase.SHOOTING)
+    initial_flux = int(mode != "decline")
+    if initial_flux:
+        battle.state.gain_faction_resource(
+            player_id="owner",
+            resource_kind=source.FLUX_RESOURCE_KIND,
+            amount=initial_flux,
+            source_id="fixture:prior-flux",
+        )
+    magicks = request(
+        battle.session.advance_until_decision_or_terminal(),
+        "select_faction_rule_shooting_phase_start_option",
+    )
+    offered = request(
+        battle.session.submit_option(
+            request_id=magicks.request_id,
+            option_id=magicks.options[0].option_id,
+            result_id="pyrogenesis:magicks",
+        )
+    )
+    for _ in range(6):
+        if any(source.PYROGENESIS_STRATAGEM_ID in option.option_id for option in offered.options):
+            break
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            declined = battle.session.submit_option(
+                request_id=offered.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id=f"{offered.request_id}:decline-unrelated",
+            )
+            assert declined.status_kind is not LifecycleStatusKind.INVALID, declined
+        else:
+            assert offered.decision_type == "resolve_sequencing_order"
+            finite_default(battle.session)
+        offered = request(battle.session.advance_until_decision_or_terminal())
+    else:
+        raise AssertionError("Native Shooting did not offer Pyrogenesis.")
+    assert offered.decision_type == STRATAGEM_DECISION_TYPE
+    legal = {
+        option.option_id.rsplit(":", 1)[-1]: option
+        for option in offered.options
+        if source.PYROGENESIS_STRATAGEM_ID in option.option_id
+    }
+    assert set(legal) == ({"strength", "flux"} if initial_flux else {"strength"})
+    assert all("own:subject" in option.option_id for option in legal.values())
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    if not initial_flux:
+        with pytest.raises(DecisionError):
+            restored.submit_option(
+                request_id=offered.request_id,
+                option_id=legal["strength"].option_id.removesuffix("strength") + "flux",
+                result_id="pyrogenesis:unaffordable",
+            )
+        assert restored.to_persistence_payload() == saved
+    choice = DECLINE_STRATAGEM_WINDOW_OPTION_ID if mode == "decline" else legal[mode].option_id
+    result = restored.submit_option(
+        request_id=offered.request_id, option_id=choice, result_id="pyrogenesis:answer"
+    )
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result.payload
+    state = restored.lifecycle.state
+    assert state is not None
+    spent = int(mode == "flux")
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == initial_flux - spent
+    )
+    assert (
+        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
+        == spent
+    )
+    assert state.command_point_total("owner") == int(mode == "decline")
+    transfers = events(restored, "stratagem_faction_resource_transferred")
+    assert len(transfers) == spent
+    if spent:
+        assert transfers[0]["source_rule_id"] == source.PYROGENESIS_SOURCE_ID
+    model = battle.units["own:subject"].own_models[0]
+    profile = next(
+        profile
+        for item in restored.lifecycle.config.army_catalog.wargear
+        if item.wargear_id in model.wargear_ids
+        for profile in item.weapon_profiles
+        if profile.profile_id == "000001120:bolt-of-change:witchfire"
+    )
+    registry = runtime_content_bundle(restored.lifecycle).runtime_modifier_registry
+    attack = WeaponProfileModifierContext(
+        state=state,
+        source_phase=BattlePhase.SHOOTING,
+        attacking_unit_instance_id="own:subject",
+        attacker_model_instance_id=model.model_instance_id,
+        target_unit_instance_id="foe:enemy",
+        weapon_profile=profile,
+    )
+    modified = registry.modified_weapon_profile(attack)
+    before = registry.modified_weapon_profile(replace(attack, state=battle.state))
+    assert modified.strength.final == before.strength.final + (
+        0 if mode == "decline" else 2 + spent
+    )
+    assert modified.armor_penetration.final == before.armor_penetration.final - spent
+    assert (source.PYROGENESIS_SOURCE_ID in modified.source_ids) is (mode != "decline")
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="pyrogenesis")).run()
     assert replay.reproduced_exactly, replay.to_payload()

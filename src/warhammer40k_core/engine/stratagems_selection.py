@@ -8,6 +8,11 @@ from warhammer40k_core.engine.explosives_selection import ExplosivesSelection, S
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.stratagem_effect_modes import (
+    EFFECT_MODE_SELECTION_KIND,
+    effect_mode_id,
+    selected_effect_mode,
+)
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     ALLOW_SHOOTING_START_BEFORE_SELECTION_KEY,
@@ -113,9 +118,10 @@ def _stratagem_decision_option(
     )
     if effect_selection is not None:
         option_id = f"{option_id}:effect:{_effect_selection_token(effect_selection)}"
+    mode = selected_effect_mode(definition.effect_payload, effect_selection)
     return DecisionOption(
         option_id=option_id,
-        label=definition.name,
+        label=definition.name if mode is None else f"{definition.name} ({mode.label})",
         payload=validate_json_value(
             {
                 "submission_kind": STRATAGEM_DECISION_TYPE,
@@ -129,6 +135,9 @@ def _stratagem_decision_option(
 
 
 def _effect_selection_token(effect_selection: JsonValue) -> str:
+    mode_id = effect_mode_id(effect_selection)
+    if mode_id is not None:
+        return f"{EFFECT_MODE_SELECTION_KIND}:{mode_id}"
     if isinstance(effect_selection, dict) and CRUSHING_IMPACT_MODEL_CONTEXT_KEY in effect_selection:
         from warhammer40k_core.engine.crushing_impact_selection import CrushingImpactSelection
 
@@ -313,6 +322,9 @@ def _stratagem_unavailable_reason(
     )
     if effect_selection_error is not None:
         return effect_selection_error
+    mode = selected_effect_mode(record.definition.effect_payload, effect_selection)
+    if mode is not None and not mode.affordable(state=state, player_id=context.player_id):
+        return "insufficient_faction_resources_for_effect_mode"
     command_point_cost = _selected_command_point_cost(
         state=state,
         definition=record.definition,
@@ -458,6 +470,12 @@ def _effect_selection_error(
     selection_kind = (
         payload_object.get("effect_selection_kind") if payload_object is not None else None
     )
+    if selection_kind == EFFECT_MODE_SELECTION_KIND:
+        if effect_selection is None:
+            return None
+        if selected_effect_mode(payload, effect_selection) is None:
+            return "invalid_stratagem_effect_mode"
+        return None
     if selection_kind == HIT_ENEMY_UNIT_EFFECT_SELECTION_KIND:
         if effect_selection is None:
             return None

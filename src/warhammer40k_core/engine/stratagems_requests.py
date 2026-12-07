@@ -6,6 +6,7 @@ from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRest
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.stratagem_effect_modes import EFFECT_MODE_SELECTION_KIND, effect_modes
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
@@ -603,6 +604,12 @@ def _effect_selections_for_binding(
     if not isinstance(payload, dict):
         return (None,)
     selection_kind = payload.get("effect_selection_kind")
+    if selection_kind == EFFECT_MODE_SELECTION_KIND:
+        return tuple(
+            mode.result_payload()
+            for mode in effect_modes(payload)
+            if mode.affordable(state=state, player_id=context.player_id)
+        )
     if selection_kind == HIT_ENEMY_UNIT_EFFECT_SELECTION_KIND:
         hit_target_ids = _hit_target_unit_ids_or_empty(context)
         return tuple(hit_enemy_unit_effect_selection(unit_id) for unit_id in hit_target_ids)

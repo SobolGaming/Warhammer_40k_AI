@@ -19,11 +19,9 @@ from warhammer40k_core.engine.decision_request import DecisionError, DecisionReq
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
-from warhammer40k_core.engine.faction_resources import (
-    FactionResourceLedger,
-    FactionResourceStatus,
-)
-from warhammer40k_core.engine.phase import GameLifecycleStage
+from warhammer40k_core.engine.faction_resource_transfer import prepare_faction_resource_transfer
+from warhammer40k_core.engine.faction_resources import FactionResourceLedger
+from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStage
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -254,7 +252,7 @@ def _prepare_reroll(
     if request.request_id != offer.request_id:
         raise DecisionError("The paid reroll does not match the current occurrence.")
     offered_balance = _offered_balance(decisions=decisions, request=request, result=result)
-    roll, payer, recipient = _current_authority(state=state, decisions=decisions, offer=offer)
+    roll, payer, _ = _current_authority(state=state, decisions=decisions, offer=offer)
     manager = _manager(state=state, decisions=decisions)
     if request != _build_request(
         state=state, manager=manager, offer=offer, roll=roll, offered_balance=offered_balance
@@ -271,41 +269,30 @@ def _prepare_reroll(
             manager=manager, roll=roll, updated_ledgers=None, transfer_event=None
         )
     source_id = f"{offer.permission.source_id}:{request.request_id}"
-    if any(
-        transaction.source_id == source_id and transaction.resource_kind == offer.resource_kind
-        for ledger in (payer, recipient)
-        for transaction in ledger.transactions
-    ):
-        raise DecisionError("This paid reroll's transfer is already in a resource ledger.")
     amount = offer.cost(len(indices))
-    debited, spend = payer.spend(
-        battle_round=state.battle_round,
-        resource_kind=offer.resource_kind,
-        amount=amount,
-        source_id=source_id,
-    )
-    if spend.status is not FactionResourceStatus.APPLIED:
+    if amount > payer.total(offer.resource_kind):
         raise DecisionError("The payer no longer has enough resources for the selected dice.")
-    credited, gain = recipient.gain(
-        battle_round=state.battle_round,
-        resource_kind=offer.resource_kind,
-        amount=amount,
-        source_id=source_id,
-    )
-    replacements = {payer.player_id: debited, recipient.player_id: credited}
+    try:
+        transfer = prepare_faction_resource_transfer(
+            state=state,
+            payer_id=payer.player_id,
+            resource_kind=offer.resource_kind,
+            amount=amount,
+            source_id=source_id,
+        )
+    except GameLifecycleError as exc:
+        raise DecisionError(str(exc)) from exc
     return _PreparedReroll(
         manager=manager,
         roll=roll,
-        updated_ledgers=[
-            replacements[ledger.player_id] for ledger in state.faction_resource_ledgers
-        ],
+        updated_ledgers=list(transfer.updated_ledgers),
         transfer_event=validate_json_value(
             {
                 "request_id": request.request_id,
                 "decision_id": result.result_id,
                 "roll_id": offer.roll_id,
-                "spend": spend.to_payload(),
-                "gain": gain.to_payload(),
+                "spend": transfer.spend.to_payload(),
+                "gain": transfer.gain.to_payload(),
             }
         ),
     )
