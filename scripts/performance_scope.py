@@ -36,6 +36,7 @@ _EXEMPT_PREFIXES = (
 _EXEMPT_FILES = frozenset(
     {
         "AGENTS.md",
+        "FACTION_INTEGRATION.md",
         "README.md",
         "src/warhammer40k_core/_engine_build_manifest.json",
         _GENERATED_MANIFEST,
@@ -54,6 +55,20 @@ _EXEMPT_FILES = frozenset(
         "tools/performance_tool_inputs_content.py",
     }
 )
+_OFFLINE_GENERATORS = frozenset(
+    {
+        "cross_source_semantic_equivalence.py",
+        "generate_ability_support_matrix.py",
+        "generate_faction_content_scaffold.py",
+    }
+)
+
+
+def _is_offline_generator(path: str) -> bool:
+    directory, _, name = path.rpartition("/")
+    return directory == "tools" and (
+        name in _OFFLINE_GENERATORS or fnmatch.fnmatchcase(name, "generate_*_catalog.py")
+    )
 
 
 def _git_bytes(root: Path, *args: str) -> bytes:
@@ -85,7 +100,7 @@ def _category_exempts(root: Path, path: str, base: str, head: str) -> bool:
     if path == _REGISTRY_LOADER:
         old = _registry_loader_without_pin(root, base)
         return old is not None and old == _registry_loader_without_pin(root, head)
-    return path in _EXEMPT_FILES or path.startswith(_EXEMPT_PREFIXES)
+    return path in _EXEMPT_FILES or path.startswith(_EXEMPT_PREFIXES) or _is_offline_generator(path)
 
 
 def _mandatory_operations(
@@ -211,7 +226,11 @@ def skip_receipt(root: Path, base_ref: str, pr_head: str | None) -> dict[str, ob
     paths = sorted(changes)
     if any(not _category_exempts(root, path, base, head) for path in paths):
         return None
-    python_changes = [path for path in paths if path.startswith("src/") and path.endswith(".py")]
+    python_changes = [
+        path
+        for path in paths
+        if path.endswith(".py") and (path.startswith("src/") or _is_offline_generator(path))
+    ]
     if python_changes:
         try:
             operations = _mandatory_operations(root, base)

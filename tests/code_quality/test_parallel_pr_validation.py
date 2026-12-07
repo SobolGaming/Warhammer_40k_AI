@@ -101,7 +101,8 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         timing_hints(hint)
 
 
-def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(tmp_path: Path) -> None:
+@pytest.fixture
+def performance_checkout(tmp_path: Path) -> Path:
     checkout = tmp_path / "checkout"
     checkout.mkdir()
     _git(checkout, "init", "-q")
@@ -111,6 +112,70 @@ def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(tmp_
         operation_map.as_posix(),
         (Path(__file__).resolve().parents[2] / operation_map).read_text(encoding="utf-8"),
     )
+    return checkout
+
+
+def test_faction_batch_and_offline_generators_skip_performance(performance_checkout: Path) -> None:
+    checkout = performance_checkout
+    edition = "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th"
+    hot_owner = f"{edition}/thousand_sons/army_rule.py"
+    catalog_generator = "tools/generate_berzerkers_development_catalog.py"
+    matrix_generator = "tools/generate_ability_support_matrix.py"
+    generator_changes = (catalog_generator, matrix_generator)
+    _write(checkout, hot_owner, "def ritual_targets(targets):\n    return tuple(targets)\n")
+    for path in generator_changes:
+        _write(checkout, path, "def main():\n    return ()\n")
+    base = _commit(checkout)
+    faction_changes = (
+        f"{edition}/aeldari/detachments/aspect_host/stratagems.py",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/"
+        "aeldari_current_2026_11.py",
+        "FACTION_INTEGRATION.md",
+        "docs/factions/aeldari.md",
+        "data/generated/ability_coverage/aeldari_datasheet_semantic_coverage.json",
+        "tools/cross_source_semantic_equivalence.py",
+        "tools/generate_faction_content_scaffold.py",
+        "tests/factions/aeldari/unit/test_aeldari_army_rule.py",
+    )
+    for path in faction_changes:
+        _write(checkout, path)
+    for path in generator_changes:
+        _write(
+            checkout,
+            path,
+            "def main():\n    return ()\n\ndef _fixture_metadata():\n    return 'draft'\n",
+        )
+    faction_head = _commit(checkout)
+    receipt = skip_receipt(checkout, base, faction_head)
+    assert receipt is not None
+    assert receipt["status"] == "skipped"
+    assert receipt["changed_paths"] == sorted((*faction_changes, *generator_changes))
+    assert not (checkout / "docs/performance/change-assessment.json").exists()
+
+    _write(checkout, hot_owner, "def ritual_targets(targets):\n    return tuple(sorted(targets))\n")
+    mixed_head = _commit(checkout)
+    assert skip_receipt(checkout, base, mixed_head) is None
+
+    _write(checkout, catalog_generator, "def main():\n    return ('changed',)\n")
+    generator_head = _commit(checkout)
+    assert skip_receipt(checkout, mixed_head, generator_head) is None
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["tools/generate_factions.py", "tools/nested/generate_faction_catalog.py"],
+)
+def test_other_tools_require_performance_assessment(performance_checkout: Path, path: str) -> None:
+    base = _commit(performance_checkout)
+    _write(performance_checkout, path)
+    head = _commit(performance_checkout)
+    assert skip_receipt(performance_checkout, base, head) is None
+
+
+def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(
+    tmp_path: Path, performance_checkout: Path
+) -> None:
+    checkout = performance_checkout
     hot = "src/warhammer40k_core/geometry/kernel.py"
     rules = "src/warhammer40k_core/rules/source_packages/pack.json"
     _write(checkout, hot)

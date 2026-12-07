@@ -69,12 +69,14 @@ assessment and serial smoke, including the shared faction runtime
 reconstruction in `engine/faction_content/runtime.py`. Unclassified changes and
 runtime dependency changes also trigger the gate. The closed exempt paths in
 `scripts/performance_scope.py` cover data, faction sources, RuleIR declarations,
-AI, tests and CI bookkeeping. A matching content-pin update for the typed
+AI, tests and CI bookkeeping, plus `FACTION_INTEGRATION.md` and the named offline
+catalog and coverage generators. A matching content-pin update for the typed
 source registry is included when the loader's code is unchanged. Changes to
 Python owners of mandatory sensitive operations in the maintained operation map
-require the gate even inside an exempt category. The generated faction manifest
-can refresh its faction-to-module table independently of its shared algorithms.
-Mixed changes always run the gate when any path requires it. The shard 2 producer and the
+require the gate even inside an exempt runtime category or offline generator.
+The generated faction manifest can refresh its faction-to-module table
+independently of its shared algorithms. Mixed changes always run the gate
+when any path requires it. The shard 2 producer and the
 `code-quality` aggregate independently verify each skip using the run's checkout,
 base and PR head. All required quality and live semantic checks still run on PRs.
 
