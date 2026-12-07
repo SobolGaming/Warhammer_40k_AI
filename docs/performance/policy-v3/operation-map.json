@@ -281,6 +281,22 @@
     }
   },
   "operations": {
+    "queue8-model-feel-no-pain-query": {
+      "paths": [
+        "src/warhammer40k_core/engine/game_state_queries.py"
+      ],
+      "owners": [
+        "@module",
+        "feel_no_pain_sources_for_model"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "queue8-round-quantity-submission-example": {
       "paths": [
         "contracts/examples/decisions/parameterized/submit_faction_rule_battle_round_quantity.json"
