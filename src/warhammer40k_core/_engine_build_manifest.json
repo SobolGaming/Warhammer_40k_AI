@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:afb193c1f67c0b431910829337b90814ee6058f3d4c3dd9b87ceba8375067c68",
-  "fingerprint": "afb193c1f67c0b431910829337b90814ee6058f3d4c3dd9b87ceba8375067c68",
-  "resource_count": 3375,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:b7e36b0a3b15de95b96f2d8a3e9db6c32dfa63f7a9a23d2cd5e7c207707399e1",
+  "fingerprint": "b7e36b0a3b15de95b96f2d8a3e9db6c32dfa63f7a9a23d2cd5e7c207707399e1",
+  "resource_count": 3376,
   "resources": [
     {
       "byte_length": 113,
@@ -4760,9 +4760,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 75940,
+      "byte_length": 75972,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
-      "sha256": "3c5c4cc7e869f2dea276f747b66e367925a127ed4d680fe5c9d3734b8e7f4fa7"
+      "sha256": "7e2415fb67ec1b20f55cee69ee3519357185f911879ddd64300040e3cec8e947"
     },
     {
       "byte_length": 58139,
@@ -4935,9 +4935,14 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 1951,
+      "byte_length": 14713,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/command_miasma.py",
+      "sha256": "62d04697219736057b3e181aac628440327cae5df98666b8a8af8dc3f4fcc117"
+    },
+    {
+      "byte_length": 3761,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/enhancements.py",
-      "sha256": "dd816db54da7e996d95eea9c50a3e0da46521a1ff9ddd94e2cd15e667e478878"
+      "sha256": "bcea93707e59bfaf4ae044b462e24af3992218d30455946cf05a4aa78999ee24"
     },
     {
       "byte_length": 925,
@@ -4945,9 +4950,9 @@
       "sha256": "53b44541f3f774e8909893532600c19129d4804f5a7ecbc1334acf665ed46447"
     },
     {
-      "byte_length": 3370,
+      "byte_length": 3508,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/rule.py",
-      "sha256": "b352e3f7e187c1c219637fb1be2772468f6b9c61279c6c348a870e3d77ce755e"
+      "sha256": "2281e9274be05358803e67bd98222c0348c8860b1b5e199c589f28aba181416c"
     },
     {
       "byte_length": 988,
@@ -14935,9 +14940,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 7969,
+      "byte_length": 8250,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "ac63fce0bf50f0d9467e199783c42b40e31e8c504cf16e9ce35e0d7a704b8226"
+      "sha256": "3dd3c96bf541b4930196ee00bb604895affd61eed22160fa2560a473d1d5a3fc"
     },
     {
       "byte_length": 113027,

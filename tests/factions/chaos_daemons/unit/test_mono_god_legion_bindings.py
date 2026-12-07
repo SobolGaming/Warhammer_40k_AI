@@ -42,7 +42,11 @@ from warhammer40k_core.engine.attack_sequence_model import (
     attack_sequence_hit_roll_spec,
 )
 from warhammer40k_core.engine.attack_sequence_state import AttackSequence
-from warhammer40k_core.engine.command_phase_start_hooks import CommandPhaseStartEffectContext
+from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
+from warhammer40k_core.engine.command_phase_start_hooks import (
+    SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
+    CommandPhaseStartEffectContext,
+)
 from warhammer40k_core.engine.command_phase_start_sequencing import resolve_command_start_candidates
 from warhammer40k_core.engine.decision import DiceRollManager
 from warhammer40k_core.engine.decision_controller import DecisionController
@@ -69,7 +73,12 @@ from warhammer40k_core.engine.paid_rerolls import (
     build_paid_reroll_request,
     validate_pending_paid_reroll,
 )
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, GameLifecycleStage
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatusKind,
+)
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
@@ -126,6 +135,7 @@ def _scene(
     flickering_fixture: bool = False,
     fight_actor: str = "opponent",
     rng_seed_label: str | None = None,
+    miasma_distance_fixture: float | None = None,
 ) -> Scene:
     package = native.catalog_package()
     catalog = package.army_catalog
@@ -188,9 +198,17 @@ def _scene(
             subject,
             selection(definitions, datasheets["Bloodcrushers"], "wrong-keyword"),
         ),
-        (selection(definitions, datasheets[sheet_name], "enemy"),),
+        (
+            selection(
+                definitions,
+                datasheets["Bloodthirster" if miasma_distance_fixture is not None else sheet_name],
+                "enemy",
+            ),
+        ),
         phase=phase,
-        active=fight_actor if flickering_fixture else "owner",
+        active=fight_actor
+        if flickering_fixture or miasma_distance_fixture is not None
+        else "owner",
         rng_seed_label=rng_seed_label,
         detachment_id_by_faction={"chaos-daemons": rule.detachment_id},
         own_enhancement_assignments=assignments,
@@ -209,7 +227,17 @@ def _scene(
     if phase is BattlePhase.SHOOTING:
         locate(battle, "own:subject", (Pose.at(14, 18),))
         locate(battle, "foe:enemy", (Pose.at(22, 18),))
-    anchor(battle, physical=flickering_fixture or phase is BattlePhase.SHOOTING)
+    if miasma_distance_fixture is not None:
+        locate(battle, "own:subject", (Pose.at(15, 20),))
+        locate(battle, "foe:enemy", (Pose.at(miasma_distance_fixture, 20),))
+    anchor(
+        battle,
+        physical=(
+            flickering_fixture
+            or phase is BattlePhase.SHOOTING
+            or miasma_distance_fixture is not None
+        ),
+    )
     return battle
 
 
@@ -1228,6 +1256,22 @@ def test_fates_in_flux_live_hazardous(pay: bool) -> None:
     assert replay.reproduced_exactly, replay.to_payload()
 
 
+def _aura_component_definitions(detachment_id: str) -> Section02Definitions:
+    package = roster_catalog.catalog_package()
+    # The component fixture uses the common flat shooting map. The strict
+    # detachment/disposition binding is exercised in the roster smoke.
+    catalog = replace(
+        package.army_catalog,
+        detachments=tuple(
+            replace(row, force_disposition_ids=("take-and-hold", "purge-the-foe"))
+            if row.detachment_id == detachment_id
+            else row
+            for row in package.army_catalog.detachments
+        ),
+    )
+    return Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+
+
 @pytest.mark.parametrize(
     ("enhancement_id", "effect_source_id", "god", "detachment_id", "recipient_sheet"),
     [
@@ -1257,19 +1301,8 @@ def test_fates_in_flux_live_hazardous(pay: bool) -> None:
 def test_mono_god_enhancement_aura_range_and_restore(
     enhancement_id: str, effect_source_id: str, god: str, detachment_id: str, recipient_sheet: str
 ) -> None:
-    package = roster_catalog.catalog_package()
-    # The component fixture uses the common flat shooting map; strict
-    # detachment/disposition binding is exercised in the separate roster smoke.
-    catalog = replace(
-        package.army_catalog,
-        detachments=tuple(
-            replace(row, force_disposition_ids=("take-and-hold", "purge-the-foe"))
-            if row.detachment_id == detachment_id
-            else row
-            for row in package.army_catalog.detachments
-        ),
-    )
-    definitions = Section02Definitions(replace(package, army_catalog=catalog), 0.0)
+    definitions = _aura_component_definitions(detachment_id)
+    catalog = definitions.package.army_catalog
     prince = replace(
         selection(definitions, "000001149", "bearer"),
         mustering_option_selections=(
@@ -1393,3 +1426,186 @@ def test_melancholic_miasma_extends_shadow_only_to_enemies_in_range() -> None:
     assert not melancholic_miasma_reaches(
         state=battle.state, player_id="owner", enemy_unit_instance_id="foe:enemy"
     )
+
+
+@pytest.mark.parametrize("active", ["owner", "opponent"])
+def test_melancholic_miasma_mandatory_command_target_restore_and_replay(active: str) -> None:
+    battle = _scene(
+        source.ROT_AND_RENEWAL,
+        "Rotigus",
+        phase=BattlePhase.COMMAND,
+        fight_actor=active,
+        miasma_distance_fixture=25,
+    )
+    status = battle.session.advance_until_decision_or_terminal()
+    offered = status.decision_request
+    assert offered is not None
+    assert offered.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+    assert offered.actor_id == "owner"
+    assert isinstance(offered.payload, dict)
+    assert offered.payload["active_player_id"] == active
+    (target,) = offered.options
+    assert isinstance(target.payload, dict)
+    assert target.payload["selected_unit_instance_id"] == "foe:enemy"
+
+    snapshot = battle.session.to_persistence_payload()
+    with pytest.raises(DecisionError):
+        battle.session.submit_option(
+            request_id=offered.request_id,
+            option_id="chaos_daemons:melancholic_miasma:own:subject",
+            result_id="miasma:illegal-friendly",
+        )
+    assert battle.session.to_persistence_payload() == snapshot
+    restored = LocalGameSession.from_persistence_payload(snapshot)
+    assert restored.to_persistence_payload() == snapshot
+
+    for session in (battle.session, restored):
+        session.lifecycle.submit_decision(
+            DecisionResult.for_request(
+                result_id="miasma:target",
+                request=offered,
+                selected_option_id=target.option_id,
+            )
+        )
+        miasma_tests = [
+            row
+            for row in events(session, "battle_shock_test_resolved")
+            if isinstance(source_state := row.get("source_faction_rule_state"), dict)
+            and source_state["source_rule_id"] == source.MELANCHOLIC_MIASMA_SOURCE_ID
+        ]
+        (resolution,) = miasma_tests
+        result = BattleShockResult.from_payload(
+            cast(BattleShockResultPayload, resolution["battle_shock_result"])
+        )
+        assert result.request.player_id == "opponent"
+        assert result.request.unit_instance_id == "foe:enemy"
+        assert result.request.spec.expression == DiceExpression(quantity=2, sides=6)
+        assert result.request.reason.value == "forced_by_army_rule"
+        assert result.total == result.roll_state.current_total - 1
+        assert result.passed == (result.total >= result.leadership_target)
+        current_state = session.lifecycle.state
+        assert current_state is not None
+        assert ("foe:enemy" in current_state.battle_shocked_unit_ids) is not result.passed
+
+    completed = restored.to_persistence_payload()
+    assert battle.session.to_persistence_payload() == completed
+    assert (
+        LocalGameSession.from_persistence_payload(completed).to_persistence_payload() == completed
+    )
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="miasma")).run()
+    assert replay.reproduced_exactly
+
+
+def test_melancholic_miasma_command_has_no_out_of_shadow_target() -> None:
+    battle = _scene(
+        source.ROT_AND_RENEWAL,
+        "Rotigus",
+        phase=BattlePhase.COMMAND,
+        miasma_distance_fixture=42,
+    )
+    assert not unit_within_shadow_of_chaos(
+        state=battle.state, player_id="owner", unit_instance_id="foe:enemy"
+    )
+    status = battle.session.advance_until_decision_or_terminal()
+    offered = status.decision_request
+    assert offered is None or offered.decision_type != (
+        SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+    )
+    assert not events(battle.session, "battle_shock_test_requested")
+
+
+@pytest.mark.parametrize(
+    ("bearer_x", "attacker_x", "blocked"),
+    [(20, 37, True), (11, 30, False), (4, 37, False)],
+)
+def test_droning_shroud_shooting_declaration_and_restore(
+    bearer_x: float, attacker_x: float, blocked: bool
+) -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    catalog = definitions.package.army_catalog
+    by_name = {row.name: row.datasheet_id for row in catalog.datasheets}
+    prince = replace(
+        selection(definitions, by_name["Daemon Prince of Chaos"], "bearer"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    plaguebearers = selection(definitions, by_name["Plaguebearers"], "recipient")
+    unprotected = selection(definitions, by_name["Bloodthirster"], "unprotected")
+    attacker = selection(definitions, by_name["Kairos Fateweaver"], "enemy")
+    shroud = next(
+        row
+        for row in catalog.enhancements
+        if row.enhancement_id == source.DRONING_SHROUD_ENHANCEMENT_ID
+    )
+    battle = scene(
+        definitions,
+        (prince, plaguebearers, unprotected),
+        (attacker,),
+        phase=BattlePhase.SHOOTING,
+        active="opponent",
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+        own_enhancement_assignments=(
+            EnhancementAssignment(
+                model_profile_id=prince.model_profile_selections[0].model_profile_id,
+                model_index=1,
+                enhancement_id=shroud.enhancement_id,
+                target_unit_selection_id=prince.unit_selection_id,
+                source_id=shroud.source_id,
+            ),
+        ),
+    )
+    locate(battle, "own:bearer", (Pose.at(bearer_x, 18),))
+    recipient_unit = battle.units["own:recipient"]
+    locate(
+        battle,
+        "own:recipient",
+        tuple(
+            Pose.at(14 + index % 3, 17 + index // 3)
+            for index, _model in enumerate(recipient_unit.own_models)
+        ),
+    )
+    locate(battle, "own:unprotected", (Pose.at(31, 27),))
+    locate(battle, "foe:enemy", (Pose.at(attacker_x, 18),))
+    anchor(battle, physical=True)
+    vigour = request(
+        battle.session.advance_until_decision_or_terminal(),
+        "select_catalog_any_phase_once_per_battle_ability",
+    )
+    request(
+        battle.session.submit_option(
+            request_id=vigour.request_id,
+            option_id=next(
+                option.option_id
+                for option in vigour.options
+                if option.option_id.endswith(":decline")
+            ),
+            result_id="droning-shroud:decline-unholy-vigour",
+        ),
+        "select_shooting_unit",
+    )
+    declaration = shooting_request(battle.session, "foe:enemy")
+    assert declaration.decision_type == "submit_shooting_declaration", declaration.decision_type
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    chosen = next(
+        row
+        for row in weapon_rows(declaration)
+        if row["weapon_profile_id"] == "000001117:infernal-gateway:witchfire"
+    )
+    payload = shooting_payload(declaration, [chosen], ("own:recipient",))
+    status = restored.submit_parameterized_payload(
+        request_id=declaration.request_id, result_id="droning-shroud:declaration", payload=payload
+    )
+    if blocked:
+        assert status.status_kind is LifecycleStatusKind.INVALID, status
+        assert "Droning Shroud" in str(status.to_payload())
+        assert pending(restored).decision_type == declaration.decision_type
+        assert not events(restored, "attack_sequence_started")
+    else:
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status
+        replay = ReplayRunner.from_payload(
+            restored.replay_artifact(artifact_id="droning-shroud")
+        ).run()
+        assert replay.reproduced_exactly, replay.to_payload()

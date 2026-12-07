@@ -378,7 +378,7 @@ def historical_daemonic_manifestation_applies(
 ) -> bool:
     if not _rules_unit_has_faction_keyword(target, LEGIONES_DAEMONICA):
         return False
-    territory = _historical_unit_within_shadow(
+    territory = historical_unit_within_shadow_of_chaos(
         context=context, daemon_army=daemon_army, target=target
     )
     if territory is None:
@@ -410,7 +410,7 @@ def historical_daemonic_terror_applies(
             context=context, daemon_army=daemon_army, target=target, include_retained=True
         ):
             return True
-        eligibility = _historical_unit_within_shadow(
+        eligibility = historical_unit_within_shadow_of_chaos(
             context=context, daemon_army=daemon_army, target=target
         )
         if eligibility is None:
@@ -444,7 +444,7 @@ def historical_daemonic_terror_applies(
         )
     ):
         return True
-    territory = _historical_unit_within_shadow(
+    territory = historical_unit_within_shadow_of_chaos(
         context=context, daemon_army=daemon_army, target=target
     )
     if territory is None and restores_manifestation:
@@ -494,7 +494,7 @@ def _historical_manifestation_restored_by_wounds(
     )
 
 
-def _historical_unit_within_shadow(
+def historical_unit_within_shadow_of_chaos(
     *,
     context: HistoricalBattleShockAuthorityContext,
     daemon_army: ArmyDefinition,
