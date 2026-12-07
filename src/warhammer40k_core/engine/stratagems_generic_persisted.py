@@ -57,7 +57,12 @@ def validate_restored_mortal_feel_no_pain_effects(
     records = {
         (player_id, record.definition.stratagem_id): record
         for player_id, index in bundle.stratagem_indexes_by_player_id.items()
-        for record in index.records_for(TimingTriggerKind.UNIT_SUFFERS_MORTAL_WOUND)
+        for trigger in (
+            TimingTriggerKind.UNIT_SUFFERS_MORTAL_WOUND,
+            TimingTriggerKind.MORTAL_WOUND_ALLOCATED,
+            TimingTriggerKind.ATTACK_ALLOCATED,
+        )
+        for record in index.records_for(trigger)
         if record.definition.handler_id == GENERIC_RULE_IR_STRATAGEM_HANDLER_ID
     }
     if not records:
@@ -158,6 +163,8 @@ def validate_restored_mortal_feel_no_pain_effects(
             )
             or parameters["occasion_id"] != use.timing_window_id
             or parameters["threshold"] != _rule_effect_parameter(grants[0], "threshold")
+            or parameters.get("attack_threshold")
+            != _rule_effect_parameter(grants[0], "attack_threshold")
             or parameters["decline_allowed"] is not False
             or parameters["target_model_instance_ids"]
             != list(
@@ -208,6 +215,9 @@ def record_generic_mortal_feel_no_pain_effect(
         raise GameLifecycleError(
             "Mortal-wound Feel No Pain requires a threshold and timing window."
         )
+    attack_threshold = _rule_effect_parameter(effect_payload, "attack_threshold")
+    if attack_threshold is not None and type(attack_threshold) is not int:
+        raise GameLifecycleError("Attack Feel No Pain requires an integer threshold.")
     effect = mortal_wound_allocation_permission_effect(
         state=state,
         effect_id=_mortal_feel_no_pain_effect_id(use_record, unit_id),
@@ -215,6 +225,7 @@ def record_generic_mortal_feel_no_pain_effect(
         target_unit_instance_id=unit_id,
         occasion_id=context.timing_window_id,
         threshold=threshold,
+        attack_threshold=attack_threshold,
     )
     if effect.expiration != _expiration_for_rule_effect_payload(
         effect_payload=effect_payload, context=context, use_record=use_record

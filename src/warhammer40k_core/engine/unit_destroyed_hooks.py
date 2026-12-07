@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Self, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -11,6 +11,7 @@ from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue,
 from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validate_hook_bindings
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rules_unit_starting_inventory import starting_rules_unit_inventory
+from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 
 if TYPE_CHECKING:
@@ -74,6 +75,9 @@ class UnitDestroyedContext:
     sequencing_active_player_id: str
     authoritative_request_id: str | None = None
     allows_self_destruction: bool = False
+    stratagem_cost_modifiers: StratagemCostModifierRegistry = field(
+        default_factory=StratagemCostModifierRegistry.empty
+    )
 
     def __post_init__(self) -> None:
         from warhammer40k_core.engine.game_state import GameState
@@ -177,6 +181,9 @@ class UnitDestroyedHookBinding:
 class UnitDestroyedHookRegistry:
     bindings: tuple[UnitDestroyedHookBinding, ...]
     active_stratagem_ids: tuple[str, ...] = ()
+    stratagem_cost_modifiers: StratagemCostModifierRegistry = field(
+        default_factory=StratagemCostModifierRegistry.empty
+    )
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "bindings", _validate_bindings(self.bindings))
@@ -225,6 +232,7 @@ class UnitDestroyedHookRegistry:
         if type(context) is not UnitDestroyedContext:
             raise GameLifecycleError("Unit-destroyed hooks require context.")
         before = context.state.to_payload(), context.decisions.event_log.records
+        context = replace(context, stratagem_cost_modifiers=self.stratagem_cost_modifiers)
         candidates: list[TimingRuleCandidate] = []
         for binding in self.bindings:
             if binding.candidate_handler is None or (

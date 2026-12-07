@@ -3022,6 +3022,9 @@ class GameLifecycle:
         from warhammer40k_core.engine.mortal_wound_stratagems import MortalWoundStratagemRuntime
 
         self._runtime_content_bundle = bundle
+        self.decision_controller.enhancement_dice_override_bindings = (
+            bundle.enhancement_dice_override_bindings
+        )
         self.decision_controller.mortal_wound_stratagem_runtime = MortalWoundStratagemRuntime(
             bundle.stratagem_indexes_by_player_id, bundle.stratagem_cost_modifier_registry
         )

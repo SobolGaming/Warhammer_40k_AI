@@ -98,6 +98,7 @@ def _roster(
     detachment_id: str,
     force_disposition_id: str,
     assignments: tuple[tuple[str, str], ...],
+    omitted_unit_ids: tuple[str, ...] = (),
 ) -> PlayerArmyList:
     base = load_player_army_list(ROSTER)
     enhancements = {entry.enhancement_id: entry for entry in catalog.enhancements}
@@ -107,6 +108,8 @@ def _roster(
     for row in base.units:
         selection = row.selection
         unit_id = selection.unit_selection_id
+        if unit_id in omitted_unit_ids:
+            continue
         points = _BARE_POINTS.get(unit_id, row.declared_points)
         if unit_id == "flawless-blades-3":
             (profile,) = selection.model_profile_selections
@@ -149,6 +152,7 @@ def mercurial_coterie_config(
     coterie_assignments: tuple[tuple[str, str], ...] = (
         ("lord-kakophonist-1", "pledge-of-dark-glory"),
     ),
+    coterie_omitted_unit_ids: tuple[str, ...] = (),
 ) -> GameConfig:
     package = court_of_slaughter_anvanth_2026_08.catalog_package()
     catalog = _catalog(october_catalog(package.army_catalog))
@@ -167,6 +171,7 @@ def mercurial_coterie_config(
             COTERIE,
             "priority-assets",
             coterie_assignments,
+            omitted_unit_ids=coterie_omitted_unit_ids,
         ),
     )
     mission = MissionSetup.from_mission_pack(

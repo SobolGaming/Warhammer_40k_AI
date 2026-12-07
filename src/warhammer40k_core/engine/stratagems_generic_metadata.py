@@ -54,6 +54,10 @@ TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
     "target_required_reinforcement_arrival_this_turn"
 )
 TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY = "target_required_trigger_context_list_key"
+ENEMY_MOVE_REACTION_RANGE_KEY = "enemy_move_reaction_range_inches"
+UNITS_WITHIN_ENEMY_MOVE_RANGE_KEY = "units_within_enemy_move_range"
+PHASE_END_EDGE_BAND_UNIT_IDS_KEY = "phase_end_edge_band_unit_ids"
+PHASE_END_EDGE_BAND_KEY = "phase_end_edge_band"
 SELECTED_TO_ADVANCE_UNIT_IDS_CONTEXT_KEY = "selected_to_advance_unit_instance_ids"
 TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY = "target_requires_surge_eligibility"
 TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY = "target_requires_charge_move_this_turn"

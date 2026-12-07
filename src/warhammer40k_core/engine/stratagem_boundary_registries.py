@@ -15,6 +15,9 @@ from warhammer40k_core.engine.command_phase_start_sequencing import command_star
 from warhammer40k_core.engine.faction_content.stratagem_record_merge import (
     combine_stratagem_indexes_with_runtime_overrides,
 )
+from warhammer40k_core.engine.geometric_phase_end_stratagems import (
+    phase_end_edge_band_stratagem_candidates,
+)
 from warhammer40k_core.engine.movement_phase_end_sequencing import with_movement_end_rules
 from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
@@ -59,6 +62,21 @@ def with_stratagem_boundary_rules(
         )
         for player, index in stratagems.items()
     }
+    end = TurnEndHookRegistry.from_bindings(
+        (
+            *end.bindings,
+            TurnEndHookBinding(
+                hook_id="core-rules:phase-end-edge-band-stratagems",
+                source_id="core-rules-lifecycle-timing",
+                trigger_kind=TimingTriggerKind.END_PHASE,
+                candidate_handler=partial(
+                    phase_end_edge_band_stratagem_candidates,
+                    indexes=stratagems,
+                    costs=costs,
+                ),
+            ),
+        )
+    )
     movement_end = with_movement_end_rules(
         end,
         abilities=abilities,

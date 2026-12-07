@@ -1835,8 +1835,16 @@ class GameState:
         *,
         model_instance_id: str,
     ) -> tuple[FeelNoPainSource, ...]:
+        from warhammer40k_core.engine.mortal_wound_allocation_permissions import (
+            stratagem_attack_feel_no_pain_sources,
+        )
+
         model_id = _validate_identifier("model_instance_id", model_instance_id)
-        return self.feel_no_pain_sources_by_model_id.get(model_id, ())
+        innate = self.feel_no_pain_sources_by_model_id.get(model_id, ())
+        grants = stratagem_attack_feel_no_pain_sources(state=self, model_instance_id=model_id)
+        if not grants:
+            return innate
+        return tuple(sorted((*innate, *grants), key=lambda source: source.source_id))
 
     def feel_no_pain_decline_allowed_for_model(
         self,

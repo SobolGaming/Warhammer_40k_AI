@@ -247,7 +247,25 @@ def request_dice_result_override_if_available(
                 continue
             eligible.append((component, descriptor, current_count))
     if not eligible:
-        return None
+        from warhammer40k_core.engine.enhancement_dice_overrides import (
+            EnhancementDiceOverrideOccurrence,
+            enhancement_dice_override_request,
+        )
+
+        return enhancement_dice_override_request(
+            state=state,
+            decisions=decisions,
+            occurrence=EnhancementDiceOverrideOccurrence(
+                roll_type,
+                sequence_id,
+                attack_context_id,
+                attacking_unit_instance_id,
+                attacker_model_instance_id,
+                roll_state,
+            ),
+            request_id=request_id,
+            exclude_request_id=just_recorded_request_id,
+        )
     if len(eligible) != 1:
         raise GameLifecycleError(
             "An attack roll must not have multiple eligible dice result override sources."
@@ -309,8 +327,16 @@ def apply_dice_result_override_decision(
     request: DecisionRequest,
     result: DecisionResult,
 ) -> None:
+    from warhammer40k_core.engine.enhancement_dice_overrides import (
+        apply_enhancement_dice_override,
+        is_enhancement_dice_override_request,
+    )
+
     if request.decision_type != DICE_RESULT_OVERRIDE_DECISION_TYPE:
         raise GameLifecycleError("Dice result override applier received another decision type.")
+    if is_enhancement_dice_override_request(request):
+        apply_enhancement_dice_override(decisions=decisions, request=request, result=result)
+        return
     payload = _request_payload(request)
     roll_state = DiceRollState.from_payload(payload["roll_state"])
     if latest_roll_state(decisions=decisions, roll_id=payload["roll_id"]) != roll_state:

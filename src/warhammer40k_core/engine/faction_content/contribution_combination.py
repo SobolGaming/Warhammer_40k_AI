@@ -96,6 +96,11 @@ def combine_runtime_content_contributions(
             ),
             lambda binding: binding.effect_id,
         ),
+        enhancement_dice_override_bindings=tuple(
+            binding
+            for contribution in contributions
+            for binding in contribution.enhancement_dice_override_bindings
+        ),
         enhancement_allocated_damage_modifiers=_combine_contribution_values(
             validated_contributions,
             "Enhancement allocated Damage modifier",

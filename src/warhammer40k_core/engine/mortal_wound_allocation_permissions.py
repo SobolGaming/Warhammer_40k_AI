@@ -48,6 +48,7 @@ def mortal_wound_allocation_permission_effect(
     occasion_id: str,
     threshold: int,
     decline_allowed: bool = False,
+    attack_threshold: int | None = None,
 ) -> PersistingEffect:
     """Freeze the targeted formation's physical model identities, including revivable members."""
     if type(state) is not GameState:
@@ -74,6 +75,7 @@ def mortal_wound_allocation_permission_effect(
             "occasion_id": occasion_id,
             "target_model_instance_ids": list(model_ids),
             "threshold": threshold,
+            **({} if attack_threshold is None else {"attack_threshold": attack_threshold}),
             "decline_allowed": decline_allowed,
             "turn_player_id": turn_player_id,
         },
@@ -98,7 +100,7 @@ def validate_mortal_wound_allocation_permission(effect: PersistingEffect) -> dic
     }
     if (
         not isinstance(payload, dict)
-        or set(payload) != keys
+        or set(payload) not in (keys, keys | {"attack_threshold"})
         or payload["effect_kind"] != MORTAL_WOUND_ALLOCATION_PERMISSION_KIND
         or payload["trigger_kind"] != TimingTriggerKind.MORTAL_WOUND_ALLOCATED.value
         or payload["rule_kind"] != MORTAL_WOUND_ALLOCATION_PREVENTION_RULE_KIND
@@ -109,6 +111,10 @@ def validate_mortal_wound_allocation_permission(effect: PersistingEffect) -> dic
         or effect.started_phase is None
     ):
         raise GameLifecycleError("Mortal wound allocation permission schema drift.")
+    if "attack_threshold" in payload and (
+        type(payload["attack_threshold"]) is not int or not 2 <= payload["attack_threshold"] <= 6
+    ):
+        raise GameLifecycleError("Attack Feel No Pain threshold must be a valid D6 target.")
     for key in ("occasion_id", "turn_player_id"):
         value = payload[key]
         if type(value) is not str or not value.strip() or value != value.strip():
@@ -170,3 +176,29 @@ def mortal_wound_allocation_preventions(
             )
         )
     return tuple(sorted(bindings, key=lambda binding: binding.permission.effect_id))
+
+
+def stratagem_attack_feel_no_pain_sources(
+    *, state: GameState, model_instance_id: str
+) -> tuple[FeelNoPainSource, ...]:
+    if not any(
+        isinstance(payload := effect.effect_payload, dict)
+        and payload.get("effect_kind") == MORTAL_WOUND_ALLOCATION_PERMISSION_KIND
+        and "attack_threshold" in payload
+        for effect in state.persisting_effects
+    ):
+        return ()
+    sources: list[FeelNoPainSource] = []
+    for prevention in mortal_wound_allocation_preventions(
+        state=state, model_instance_id=model_instance_id
+    ):
+        payload = validate_mortal_wound_allocation_permission(prevention.permission)
+        threshold = payload.get("attack_threshold")
+        if type(threshold) is int:
+            sources.append(
+                FeelNoPainSource(
+                    source_id=f"{prevention.permission.effect_id}:attack-allocation-feel-no-pain",
+                    threshold=threshold,
+                )
+            )
+    return tuple(sources)

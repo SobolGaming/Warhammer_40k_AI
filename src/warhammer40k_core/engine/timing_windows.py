@@ -51,6 +51,7 @@ class TimingTriggerKind(StrEnum):
     AFTER_DICE_ROLL = "after_dice_roll"
     UNIT_SUFFERS_MORTAL_WOUND = "unit_suffers_mortal_wound"
     MORTAL_WOUND_ALLOCATED = "mortal_wound_allocated"
+    ATTACK_ALLOCATED = "attack_allocated"
 
 
 class TimingWindowDescriptorPayload(TypedDict):

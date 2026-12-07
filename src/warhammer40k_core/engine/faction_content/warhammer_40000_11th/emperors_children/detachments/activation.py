@@ -19,7 +19,7 @@ def stratagem_record(
     *,
     detachment_id: str,
     stratagem_id: str,
-    phase: BattlePhase,
+    phase: BattlePhase | None,
     trigger: TimingTriggerKind | None = None,
     target_policy_id: str | None = None,
     own_turn: bool = False,

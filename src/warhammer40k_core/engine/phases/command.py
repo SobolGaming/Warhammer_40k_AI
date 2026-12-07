@@ -59,6 +59,7 @@ from warhammer40k_core.engine.command_step_authority import (
 from warhammer40k_core.engine.command_step_authority import (
     ensure_command_step_state as _ensure_command_step_state,
 )
+from warhammer40k_core.engine.command_stratagems import resolve_command_stratagems
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
@@ -276,6 +277,14 @@ class CommandPhaseHandler:
             )
             if stratagem_status is not None:
                 return stratagem_status
+            status = resolve_command_stratagems(
+                state=state,
+                decisions=decisions,
+                index=self.stratagem_index,
+                costs=self.stratagem_cost_modifier_registry,
+            )
+            if status is not None:
+                return status
 
         if not command_state.battle_shock_step_resolved:
             phase_stratagem = self._during_command_stratagem(

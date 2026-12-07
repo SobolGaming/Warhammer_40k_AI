@@ -7,6 +7,7 @@ from warhammer40k_core.engine.battle_shock_historical_authority import (
     HistoricalBattleShockAuthorityContext,
 )
 from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
+from warhammer40k_core.engine.enhancement_dice_overrides import EnhancementDiceOverrideBinding
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
@@ -17,10 +18,15 @@ from warhammer40k_core.engine.runtime_modifiers import (
     UnitCharacteristicModifierContext,
 )
 
-from . import mortal_pain
+from . import eternal_servitude, mortal_pain
 from .stratagems import DETACHMENT_ID
 
 PLEDGE_OF_DARK_GLORY_ID = "000010014003"
+PLEDGE_OF_UNHOLY_FORTUNE_ID = "000010014005"
+PLEDGE_OF_UNHOLY_FORTUNE_SOURCE_ID = (
+    "gw-11e-phase17e-exact-faction-subrules-2026-27:"
+    f"enhancement:emperors-children:{DETACHMENT_ID}:{PLEDGE_OF_UNHOLY_FORTUNE_ID}"
+)
 PLEDGE_OF_DARK_GLORY_SOURCE_ID = (
     "gw-11e-phase17e-exact-faction-subrules-2026-27:"
     f"enhancement:emperors-children:{DETACHMENT_ID}:{PLEDGE_OF_DARK_GLORY_ID}"
@@ -31,6 +37,16 @@ def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id="warhammer_40000_11th:emperors_children:coterie:enhancements",
         shooting_phase_start_hook_bindings=(mortal_pain.shooting_start_binding(),),
+        turn_end_hook_bindings=(eternal_servitude.phase_end_binding(),),
+        enhancement_dice_override_bindings=(
+            EnhancementDiceOverrideBinding(
+                enhancement_id=PLEDGE_OF_UNHOLY_FORTUNE_ID,
+                source_rule_id=PLEDGE_OF_UNHOLY_FORTUNE_SOURCE_ID,
+                label="Pledge of Unholy Fortune",
+                roll_types=("hit", "wound", "save"),
+                replacement_value=6,
+            ),
+        ),
         mortal_wound_feel_no_pain_hook_bindings=(mortal_pain.mortal_wound_binding(),),
         unit_characteristic_modifier_bindings=(
             UnitCharacteristicModifierBinding(

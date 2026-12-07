@@ -1144,7 +1144,12 @@ def _generic_triggered_move_distance_roll(
     effect_payload: dict[str, JsonValue],
     moving_unit_id: str,
 ) -> tuple[JsonValue, int]:
+    fixed_distance = _optional_rule_effect_int_parameter(effect_payload, "fixed_distance_inches")
     roll_sides = _optional_rule_effect_int_parameter(effect_payload, "roll_sides")
+    if fixed_distance is not None:
+        if fixed_distance <= 0 or roll_sides is not None:
+            raise GameLifecycleError("Triggered movement requires one positive distance policy.")
+        return None, fixed_distance
     if roll_sides is None:
         d3_result = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll_d3(
             reason=f"{definition.stratagem_id} triggered normal move for {moving_unit_id}",

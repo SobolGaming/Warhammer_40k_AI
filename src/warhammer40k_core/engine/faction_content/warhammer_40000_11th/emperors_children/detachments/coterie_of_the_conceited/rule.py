@@ -3,8 +3,6 @@ from __future__ import annotations
 from dataclasses import replace
 
 from warhammer40k_core.core.dice import (
-    DiceExpression,
-    DiceRollSpec,
     RerollComponentSelectionPolicy,
     RerollPermission,
 )
@@ -81,7 +79,8 @@ from warhammer40k_core.rules.rule_ir import (
     RuleTargetSpec,
 )
 
-from .stratagems import DETACHMENT_ID
+from .unbound_arrogance import DETACHMENT_ID
+from .unbound_arrogance import STRATAGEM_ID as UNBOUND_ARROGANCE_ID
 
 CONTRIBUTION_ID = "warhammer_40000_11th:emperors_children:coterie:pledges"
 FACTION_ID = "emperors-children"
@@ -93,7 +92,6 @@ HOOK_ID = f"{CONTRIBUTION_ID}:start"
 PLEDGE_STATE_KIND = "emperors_children_coterie_pledge"
 SETTLEMENT_STATE_KIND = "emperors_children_coterie_pledge_settlement"
 PENALTY_SOURCE_KIND = "emperors_children_coterie_pledge_penalty"
-UNBOUND_ARROGANCE_ID = "000010015006"
 _END_ROUND = RuntimeContentEventSubscription(
     subscription_id=f"{CONTRIBUTION_ID}:end-round",
     source_rule_id=SOURCE_ID,
@@ -429,13 +427,10 @@ def _apply_penalty(
         state=state, unit_instance_id=state.unit_instance_id_for_model(model_instance_id)
     )
     manager = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
-    roll = manager.roll(
-        DiceRollSpec(
-            expression=DiceExpression(quantity=1, sides=3),
-            reason=f"Failed pledge for {model_instance_id}",
-            roll_type=PENALTY_SOURCE_KIND,
-            actor_id=player_id,
-        )
+    roll = manager.roll_d3(
+        reason=f"Failed pledge for {model_instance_id}",
+        roll_type=PENALTY_SOURCE_KIND,
+        actor_id=player_id,
     )
     progress = MortalWoundApplicationProgress.start(
         application_id=f"{settlement.state_id}:mortal-wounds",
@@ -449,7 +444,7 @@ def _apply_penalty(
         target_unit_instance_id=target.unit_instance_id,
         defender_player_id=player_id,
         priority_model_ids=(model_instance_id,),
-        mortal_wounds=roll.current_total,
+        mortal_wounds=roll.value,
         spill_over=False,
         destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
             state=state,
