@@ -175,7 +175,7 @@ def generic_effect_required_keyword_sequence_applies(
 
 
 def generic_effect_living_source_model_applies(
-    *, state: object, effect: GenericAttackEffect, unit_id: str
+    *, state: object, effect: GenericAttackEffect, unit_id: str | None
 ) -> bool:
     required = effect.parameters.get("requires_living_source_model")
     if required is None:
@@ -187,6 +187,8 @@ def generic_effect_living_source_model_applies(
         raise GameLifecycleError("Generic RuleIR living source model identity is required.")
     if type(state) is not GameState:
         raise GameLifecycleError("Generic RuleIR living source model requires GameState.")
+    if unit_id is None:
+        return False
     rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
     return any(
         model.model_instance_id == effect.source_model_instance_id

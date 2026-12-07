@@ -149,6 +149,11 @@ def _roster(
 
 def mercurial_coterie_config(
     *,
+    mercurial_assignments: tuple[tuple[str, str], ...] = (
+        ("lord-exultant", "loathsome-dexterity"),
+        ("lord-kakophonist-1", "tactical-perfection"),
+    ),
+    mercurial_omitted_unit_ids: tuple[str, ...] = (),
     coterie_assignments: tuple[tuple[str, str], ...] = (
         ("lord-kakophonist-1", "pledge-of-dark-glory"),
     ),
@@ -161,10 +166,8 @@ def mercurial_coterie_config(
             catalog,
             MERCURIAL,
             "reconnaissance",
-            (
-                ("lord-exultant", "loathsome-dexterity"),
-                ("lord-kakophonist-1", "tactical-perfection"),
-            ),
+            mercurial_assignments,
+            omitted_unit_ids=mercurial_omitted_unit_ids,
         ),
         _roster(
             catalog,

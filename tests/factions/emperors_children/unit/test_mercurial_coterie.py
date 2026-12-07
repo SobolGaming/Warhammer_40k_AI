@@ -47,9 +47,14 @@ from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
     modifier_ignore_permissions_for_subject,
 )
+from warhammer40k_core.engine.catalog_prebattle_redeploy import (
+    available_catalog_redeploy_permissions,
+)
 from warhammer40k_core.engine.command_stratagems import resolve_command_stratagems
 from warhammer40k_core.engine.damage_allocation import (
+    DamageKind,
     MortalWoundApplicationProgress,
+    apply_damage_to_model,
     destroy_model_by_rule,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
@@ -76,6 +81,7 @@ from warhammer40k_core.engine.enhancement_dice_overrides import (
     EnhancementDiceOverrideOccurrence,
     enhancement_dice_override_request,
 )
+from warhammer40k_core.engine.enhancement_effects import apply_enhancement_effects
 from warhammer40k_core.engine.event_log import EventLog
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
 from warhammer40k_core.engine.faction_content.events import (
@@ -148,6 +154,7 @@ from warhammer40k_core.engine.return_on_death import (
     apply_return_on_death_placement_decision,
     invalid_return_on_death_placement_status,
 )
+from warhammer40k_core.engine.rules_unit_effects import rules_unit_effect_applications
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionContext,
@@ -184,6 +191,9 @@ from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
 from warhammer40k_core.engine.unit_destruction_sequencing import resolve_unit_destroyed_candidates
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
+from warhammer40k_core.engine.unit_rule_effects import (
+    movement_model_transit_permissions_from_effects,
+)
 from warhammer40k_core.engine.weapon_abilities import SNAP_SHOOTING_RULE_ID
 from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
 from warhammer40k_core.engine.weapon_instances import equipped_weapon_profile_instances_for_model
@@ -765,6 +775,115 @@ def test_defensive_stratagem_affects_the_printed_roll_or_characteristic(
         ) is (armour and accept)
     assert state.to_payload() == restored_state.to_payload()
     assert decisions.to_payload() == restored_decisions.to_payload()
+
+
+def test_mercurial_redeploy_and_movement_enhancements_have_live_consumers() -> None:
+    config = mercurial_coterie_config()
+    state, runtime, _ = _phase_fixture(config, phase=BattlePhase.MOVEMENT, player_id="player-a")
+    apply_enhancement_effects(
+        state=state, registry=runtime.enhancement_effect_registry, decisions=DecisionController()
+    )
+    restored = GameState.from_payload(state.to_payload())
+    for game in (state, restored):
+        (redeploy,) = available_catalog_redeploy_permissions(state=game, player_id="player-a")
+        assert redeploy.source_unit_instance_id == "wave2-a:lord-kakophonist-1"
+        assert redeploy.maximum_units == 2
+        assert redeploy.allow_strategic_reserves
+        assert redeploy.ignore_strategic_reserves_limit
+        assert not available_catalog_redeploy_permissions(state=game, player_id="player-b")
+        for source_id, applies in (
+            ("wave2-a:lord-exultant", True),
+            ("wave2-a:lord-kakophonist-1", False),
+        ):
+            effects = tuple(item.effect for item in rules_unit_effect_applications(game, source_id))
+            for mode in ("normal", "advance", "fall_back", "charge"):
+                permissions = movement_model_transit_permissions_from_effects(
+                    effects,
+                    owner_player_id="player-a",
+                    movement_mode=mode,
+                    model_allegiance="enemy",
+                )
+                if applies and mode != "charge":
+                    (permission,) = permissions
+                    assert permission.enemy_engagement_range_transit
+                    assert not permission.enemy_engagement_range_end_allowed
+                    assert permission.desperate_escape_tests_auto_passed
+                else:
+                    assert not permissions
+
+
+@pytest.mark.parametrize("target_state", ["full", "below_starting", "below_half"])
+def test_mercurial_attack_enhancements_reach_the_native_dice_modifiers(target_state: str) -> None:
+    config = mercurial_coterie_config(
+        mercurial_assignments=(
+            ("daemon-prince-of-slaanesh", "steeped-in-suffering"),
+            ("lord-kakophonist-1", "intoxicating-musk"),
+        ),
+        mercurial_omitted_unit_ids=("maulerfiend",),
+    )
+    assert config.army_catalog is not None
+    state, runtime, _ = _phase_fixture(config, phase=BattlePhase.FIGHT, player_id="player-a")
+    apply_enhancement_effects(
+        state=state, registry=runtime.enhancement_effect_registry, decisions=DecisionController()
+    )
+    mercurial = "wave2-a:daemon-prince-of-slaanesh"
+    defender = "wave2-b:daemon-prince-of-slaanesh"
+    (model,) = rules_unit_view_by_id(state=state, unit_instance_id=defender).alive_models()
+    if target_state != "full":
+        apply_damage_to_model(
+            state=state,
+            target_unit_instance_id=defender,
+            model_instance_id=model.model_instance_id,
+            damage=1 if target_state == "below_starting" else model.current_wounds - 1,
+            damage_kind=DamageKind.NORMAL,
+        )
+    registry = runtime.runtime_modifier_registry
+    for game in (state, GameState.from_payload(state.to_payload())):
+        for attacker, victim, strength, expected in (
+            (
+                mercurial,
+                defender,
+                6,
+                (int(target_state != "full"), int(target_state == "below_half")),
+            ),
+            (defender, "wave2-a:lord-kakophonist-1", 6, (0, -1)),
+            (defender, "wave2-a:lord-kakophonist-1", 4, (0, 0)),
+        ):
+            (source,) = rules_unit_view_by_id(state=game, unit_instance_id=attacker).alive_models()
+            victim = rules_unit_view_by_id(state=game, unit_instance_id=victim).unit_instance_id
+            profile = next(
+                weapon.weapon_profile
+                for weapon in equipped_weapon_profile_instances_for_model(
+                    model=source, army_catalog=config.army_catalog
+                )
+                if weapon.weapon_profile.range_profile.kind is RangeProfileKind.MELEE
+            )
+            hit = registry.hit_roll_modifiers(
+                HitRollModifierContext(
+                    state=game,
+                    attacking_unit_instance_id=attacker,
+                    attacker_model_instance_id=source.model_instance_id,
+                    target_unit_instance_id=victim,
+                    weapon_profile=profile,
+                    source_phase=BattlePhase.FIGHT,
+                )
+            )
+            wound = registry.wound_roll_modifiers(
+                WoundRollModifierContext(
+                    state=game,
+                    source_phase=BattlePhase.FIGHT,
+                    attacking_unit_instance_id=attacker,
+                    attacker_model_instance_id=source.model_instance_id,
+                    target_unit_instance_id=victim,
+                    weapon_profile=profile,
+                    strength=strength,
+                    toughness=4,
+                )
+            )
+            assert (
+                sum(modifier.operand for modifier in hit),
+                sum(modifier.operand for modifier in wound),
+            ) == expected
 
 
 @pytest.fixture(scope="module")
