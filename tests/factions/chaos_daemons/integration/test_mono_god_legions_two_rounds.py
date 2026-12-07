@@ -270,54 +270,97 @@ def _start_matchup(attacker: Legion, defender: Legion) -> LocalGameSession:
     return session
 
 
+# Each tuple specifies the first model's table coordinates and the formation width.
+# The placements use the retained October terrain and the roster's actual base geometry.
+_DEPLOYMENT_ANCHORS = {
+    ("take-and-hold-vs-priority-assets-layout-1", "player-a"): {
+        "nurglings-1": (2, 53, 3),
+        "nurglings-2": (21, 53, 3),
+        "plaguebearers-1": (8, 49, 3),
+        "prince-1": (2, 34, 3),
+        "prince-2": (4, 36, 3),
+        "prince-3": (8, 38, 3),
+        "rotigus-1": (19, 50, 3),
+        "soul-grinder-1": (4, 42, 3),
+        "soul-grinder-2": (10, 45, 3),
+        "winged-prince-1": (17, 44, 3),
+        "winged-prince-2": (15, 46, 3),
+        "winged-prince-3": (2, 47, 3),
+    },
+    ("take-and-hold-vs-priority-assets-layout-1", "player-b"): {
+        "prince-1": (6, 2, 3),
+        "prince-2": (41, 2, 3),
+        "prince-3": (31, 4, 3),
+        "seekers-1": (25, 2, 3),
+        "seekers-2": (26, 13, 3),
+        "seekers-3": (34, 13, 3),
+        "shalaxi-1": (41, 6, 3),
+        "soul-grinder-1": (13, 4, 3),
+        "soul-grinder-2": (20, 4, 3),
+        "soul-grinder-3": (36, 4, 3),
+        "winged-prince-1": (25, 6, 3),
+        "winged-prince-2": (23, 8, 3),
+    },
+    ("priority-assets-vs-priority-assets-layout-1", "player-a"): {
+        "kairos-1": (3, 10, 3),
+        "lord-of-change-1": (3, 15, 3),
+        "lord-of-change-2": (5, 19, 3),
+        "lord-of-change-3": (3, 23, 3),
+        "prince-1": (6, 25, 3),
+        "prince-2": (2, 27, 3),
+        "prince-3": (4, 29, 3),
+        "soul-grinder-1": (4, 4, 3),
+    },
+    ("priority-assets-vs-priority-assets-layout-1", "player-b"): {
+        "prince-1": (35, 2, 1),
+        "prince-2": (38, 2, 1),
+        "prince-3": (41, 2, 1),
+        "seekers-1": (32, 2, 1),
+        "seekers-2": (32, 10, 1),
+        "seekers-3": (32, 18, 2),
+        "shalaxi-1": (40, 30, 1),
+        "soul-grinder-1": (40, 10, 1),
+        "soul-grinder-2": (40, 17, 1),
+        "soul-grinder-3": (40, 24, 1),
+        "winged-prince-1": (35, 5, 1),
+        "winged-prince-2": (42, 5, 1),
+    },
+}
+
+
 def _deploy_unit(session: LocalGameSession, request: DecisionRequest) -> None:
     state = session.lifecycle.state
     assert state is not None
     context = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
-    zone = next(zone for zone in context.deployment_zones if zone.player_id == context.player_id)
+    anchors = _DEPLOYMENT_ANCHORS[context.mission_setup.terrain_layout_id, context.player_id]
+    unit_selection_id = context.unit_instance_id.split(":", 1)[1]
+    x, y, columns = anchors[unit_selection_id]
     unit = rules_unit_view_by_id(state=state, unit_instance_id=context.unit_instance_id)
     facing = Pose.at(0, 0).facing
     bases = tuple(model.geometry.base_shape() for model in unit.own_models)
     x_spacing = max(base.radius_at_angle(0, facing) for base in bases) * 2 + 0.15
     y_spacing = max(base.radius_at_angle(90, facing) for base in bases) * 2 + 0.15
-    width = int(context.mission_setup.battlefield_width_inches)
-    depth = int(context.mission_setup.battlefield_depth_inches)
-    xs = range(4, width - 2, 4)
-    if context.player_id == "player-b":
-        xs = xs[::-1]
 
-    for y in range(4, depth - 2, 4):
-        for x in xs:
-            if not zone.contains_point(x, y):
-                continue
+    def pose_factory(index: int, _player: str, _model: str) -> Pose:
+        row, column = divmod(index, columns)
+        return Pose.at(x + column * x_spacing, y + row * y_spacing)
 
-            def pose_factory(
-                index: int, _player: str, _model: str, *, left: int = x, bottom: int = y
-            ) -> Pose:
-                row, column = divmod(index, 3)
-                return Pose.at(left + column * x_spacing, bottom + row * y_spacing)
-
-            proposal = deployment_proposal_for_request(
-                session.lifecycle, request=request, pose_factory=pose_factory
-            )
-            resolution = resolve_deployment_placement(
-                state=state,
-                ruleset_descriptor=session.lifecycle.config.ruleset_descriptor,
-                request=context,
-                proposal=proposal,
-            )
-            if not resolution.is_valid:
-                continue
-            status = session.submit_parameterized_payload(
-                request_id=request.request_id,
-                payload=validate_json_value(proposal.to_payload()),
-                result_id=f"{request.request_id}:strict-deployment",
-            )
-            assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
-            return
-    pytest.fail(
-        f"No legal deployment slot for {context.unit_instance_id} in {zone.deployment_zone_id}"
+    proposal = deployment_proposal_for_request(
+        session.lifecycle, request=request, pose_factory=pose_factory
     )
+    resolution = resolve_deployment_placement(
+        state=state,
+        ruleset_descriptor=session.lifecycle.config.ruleset_descriptor,
+        request=context,
+        proposal=proposal,
+    )
+    assert resolution.is_valid, (context.unit_instance_id, resolution.violations)
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id,
+        payload=validate_json_value(proposal.to_payload()),
+        result_id=f"{request.request_id}:strict-deployment",
+    )
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status
 
 
 _PHASE_CHOICES = {
