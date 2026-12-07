@@ -93,14 +93,10 @@ class MortalWoundStratagemRuntime:
             return None
         window_id = f"{progress.application_id}:suffers-mortal-wounds"
         trigger_payload: dict[str, JsonValue] = {TARGET_IDS_KEY: [progress.target_unit_instance_id]}
-        payload_extra = {
-            PROGRESS_KEY: validate_json_value(mortal_wound_progress_to_payload(progress))
-        }
         if allocation is not None:
             wound_index = progress.mortal_wounds - progress.remaining_mortal_wounds + 1
             window_id = f"{progress.application_id}:allocation:{wound_index:06d}"
             trigger_payload[ALLOCATION_KEY] = allocation.to_payload()
-            payload_extra[ALLOCATION_KEY] = allocation.to_payload()
         context = StratagemEligibilityContext.from_state(
             state=state,
             player_id=progress.defender_player_id,
@@ -116,6 +112,11 @@ class MortalWoundStratagemRuntime:
         )
         if not options:
             return None
+        payload_extra = {
+            PROGRESS_KEY: validate_json_value(mortal_wound_progress_to_payload(progress))
+        }
+        if allocation is not None:
+            payload_extra[ALLOCATION_KEY] = trigger_payload[ALLOCATION_KEY]
         return create_stratagem_use_decision_request(
             state=state,
             context=context,

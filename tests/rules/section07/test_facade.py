@@ -10,6 +10,10 @@ from warhammer40k_core.adapters.event_stream import EventStreamCursor
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.mission_setup import MissionSetup
 from warhammer40k_core.engine.phase import LifecycleStatusKind
+from warhammer40k_core.engine.stratagems_model import (
+    DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+    STRATAGEM_DECISION_TYPE,
+)
 from warhammer40k_core.engine.stratagems_requests import stratagem_decline_payload
 
 
@@ -41,7 +45,9 @@ def test_public_two_round_order_fixed_first_player_and_boundary_recurrence(
                 or option.option_id in {"remain_stationary", "continue_to_shooting", "decline"}
                 or option.option_id.endswith(":decline")
             )
-            if request.decision_type == "select_movement_unit":
+            if request.decision_type == STRATAGEM_DECISION_TYPE:
+                options = (request.option_by_id(DECLINE_STRATAGEM_WINDOW_OPTION_ID),)
+            elif request.decision_type == "select_movement_unit":
                 options = request.options[:1]
             assert options, request
             status = session.submit_option(
