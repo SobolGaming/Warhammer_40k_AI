@@ -6,7 +6,16 @@ from typing import cast
 import pytest
 
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
-from tests.support.faction_batch01 import Scene, anchor, events, locate, request, scene, selection
+from tests.support.faction_batch01 import (
+    Scene,
+    anchor,
+    events,
+    locate,
+    request,
+    scene,
+    selection,
+    submit_translation,
+)
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section04_fixtures import (
     pending,
@@ -65,6 +74,10 @@ from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.hit_thresholds import classify_hit_roll, resolve_hit_thresholds
 from warhammer40k_core.engine.list_validation import MusteringOptionSelection
+from warhammer40k_core.engine.movement_budget_modifiers import (
+    MovementBudgetModifierContext,
+    model_movement_characteristic,
+)
 from warhammer40k_core.engine.paid_attack_reroll_windows import register_paid_attack_reroll_policy
 from warhammer40k_core.engine.paid_rerolls import (
     PAID_REROLL_TRANSFER_EVENT,
@@ -1609,3 +1622,153 @@ def test_droning_shroud_shooting_declaration_and_restore(
             restored.replay_artifact(artifact_id="droning-shroud")
         ).run()
         assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("accept", [False, True])
+def test_rapturous_agony_scopes_wound_modifier_to_triggering_fight_and_replays(
+    accept: bool,
+) -> None:
+    definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
+    battle = scene(
+        definitions,
+        (selection(definitions, "000001145", "recipient"),),
+        (selection(definitions, "000001120", "enemy"),),
+        phase=BattlePhase.FIGHT,
+        active="opponent",
+        detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
+    )
+    recipient = battle.units["own:recipient"]
+    locate(
+        battle,
+        "own:recipient",
+        tuple(
+            Pose.at(15.3 + 2.4 * (index // 2), 18 + 2.2 * (index % 2))
+            for index, _model in enumerate(recipient.own_models)
+        ),
+    )
+    locate(battle, "foe:enemy", (Pose.at(12, 18),))
+    checkpoint(battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:recipient", "foe:enemy"))
+    grant_cp(battle.state, player_id="owner", amount=1)
+    anchor(battle)
+    select_fight(battle.session, "foe:enemy")
+    use_request = request(declare(battle.session), STRATAGEM_DECISION_TYPE)
+    agonic_choice = next(
+        option
+        for option in use_request.options
+        if source.RETIRED_THIEVES_OF_PAIN_ID in option.option_id
+    )
+    assert "Rapturous Agony" in agonic_choice.label
+    assert all("Thieves of Pain" not in option.label for option in use_request.options)
+    before = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(before)
+    assert session.to_persistence_payload() == before
+    activation = session.submit_option(
+        request_id=use_request.request_id,
+        option_id=agonic_choice.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="rapturous-agony:activation",
+    )
+    assert activation.status_kind is not LifecycleStatusKind.INVALID, activation
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("owner") == int(not accept)
+    assert state.fight_phase_state is not None
+    attack_sequence = state.fight_phase_state.attack_sequence
+    assert attack_sequence is not None
+    (attack,) = attack_sequence.attack_pools
+    context = WoundRollModifierContext(
+        state=state,
+        source_phase=BattlePhase.FIGHT,
+        attacking_unit_instance_id="foe:enemy",
+        attacker_model_instance_id=attack.attacker_model_instance_id,
+        target_unit_instance_id="own:recipient",
+        weapon_profile=attack.weapon_profile,
+        strength=9,
+        toughness=4,
+    )
+    registry = runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+
+    def rapturous_delta(context: WoundRollModifierContext) -> int:
+        return sum(
+            modifier.operand
+            for modifier in registry.wound_roll_modifiers(context)
+            if modifier.source_id == source.RAPTUROUS_AGONY_SOURCE_ID
+        )
+
+    assert rapturous_delta(context) == -int(accept)
+    assert rapturous_delta(replace(context, strength=4)) == 0
+    assert rapturous_delta(replace(context, strength=3)) == 0
+    assert rapturous_delta(replace(context, target_unit_instance_id="foe:enemy")) == 0
+    finish_activation(session)
+    assert rapturous_delta(context) == 0
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="rapturous-agony")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize(
+    ("action", "accept"), [("normal_move", True), ("normal_move", False), ("advance", True)]
+)
+def test_murkshadows_modifies_only_native_normal_move_and_replays(
+    action: str, accept: bool
+) -> None:
+    battle = _scene(source.ROT_AND_RENEWAL, "Plaguebearers")
+    offered = request(battle.session.advance_until_decision_or_terminal(), STRATAGEM_DECISION_TYPE)
+    (option,) = tuple(
+        row for row in offered.options if source.MURKSHADOWS_STRATAGEM_ID in row.option_id
+    )
+    assert "own:subject" in option.option_id
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    assert all("own:wrong-keyword" not in row.option_id for row in offered.options)
+    unit_req = request(
+        session.submit_option(
+            request_id=offered.request_id,
+            option_id=option.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id="murkshadows:use",
+        ),
+        "select_movement_unit",
+    )
+    action_req = request(
+        session.submit_option(
+            request_id=unit_req.request_id,
+            option_id="own:subject",
+            result_id="murkshadows:select-unit",
+        ),
+        "select_movement_action",
+    )
+    next_status = session.submit_option(
+        request_id=action_req.request_id,
+        option_id=action,
+        result_id="murkshadows:move-action",
+    )
+    if (
+        next_status.decision_request is not None
+        and next_status.decision_request.decision_type == STRATAGEM_DECISION_TYPE
+    ):
+        next_status = session.submit_option(
+            request_id=next_status.decision_request.request_id,
+            option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id="murkshadows:decline-transit",
+        )
+    proposal = request(next_status, "submit_movement_proposal")
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("owner") == int(not accept)
+    model = battle.units["own:subject"].own_models[0]
+    movement = model_movement_characteristic(model)
+    modifier = runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+    assert modifier.modified_movement_inches(
+        MovementBudgetModifierContext(
+            state=state,
+            unit_instance_id="own:subject",
+            model_instance_id=model.model_instance_id,
+            movement=movement,
+        )
+    ) == movement.final + (5 if accept and action == "normal_move" else 0)
+    if accept and action == "normal_move":
+        resumed = replace(battle, session=session, state=state)
+        applied = submit_translation(resumed, proposal, "own:subject", float(movement.final + 1))
+        assert applied.status_kind is not LifecycleStatusKind.INVALID, applied
+        assert state.normal_move_states
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="murkshadows")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
