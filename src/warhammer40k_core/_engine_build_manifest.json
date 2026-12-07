@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bbb01b5e1f0dbf6bd95b0284026abab88b11c5801d1e780af39c991cda9cb4d4",
-  "fingerprint": "bbb01b5e1f0dbf6bd95b0284026abab88b11c5801d1e780af39c991cda9cb4d4",
-  "resource_count": 3379,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a308fcf0dc338bc5df84506065302163166af793964c57d05d929f001902aeeb",
+  "fingerprint": "a308fcf0dc338bc5df84506065302163166af793964c57d05d929f001902aeeb",
+  "resource_count": 3380,
   "resources": [
     {
       "byte_length": 113,
@@ -4875,9 +4875,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 2182,
+      "byte_length": 2288,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/enhancements.py",
-      "sha256": "14a551dc0dcfae250b91acf554e57e1937e2a7d1ef008191ae5b2ee466a366fa"
+      "sha256": "986361b7254001a8a5bfd88036e7cd19027a0579b938bf48ed7ae0394057756e"
     },
     {
       "byte_length": 928,
@@ -4893,6 +4893,11 @@
       "byte_length": 1989,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/rule.py",
       "sha256": "fc6fff35b493d1557775cf42a876d4338a608b615ec0b7276deb45e56320bf97"
+    },
+    {
+      "byte_length": 9061,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/soul_glutton.py",
+      "sha256": "cf1cb024e138fd57527ab22a5dad9bf9ea8e89f26b50461529f0442f0cba1a87"
     },
     {
       "byte_length": 1479,
@@ -14955,9 +14960,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 8612,
+      "byte_length": 8743,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "cd06759255f969764244b7abfdca8a9061cafbc7512accef30628a5843bea867"
+      "sha256": "cf5057851579402e1a11f15b113a48478633c700853d5946834b302bbb1ef681"
     },
     {
       "byte_length": 113027,

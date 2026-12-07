@@ -24,7 +24,18 @@ from tests.support.section04_fixtures import (
     shooting_request,
     weapon_rows,
 )
-from tests.support.section12_fixtures import checkpoint, declare, finish_activation, select_fight
+from tests.support.section12_fixtures import (
+    begin as begin_fight,
+)
+from tests.support.section12_fixtures import (
+    checkpoint,
+    declare,
+    finish_activation,
+    finite_default,
+    melee_payload,
+    select_fight,
+    submit_move,
+)
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.detachment import DetachmentDefinition, EnhancementDefinition
@@ -100,6 +111,7 @@ from warhammer40k_core.engine.rule_execution import (
     RuleExecutionStatus,
     execute_rule_ir,
 )
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     HitRollMinimumUnmodifiedSuccessContext,
     HitRollModifierContext,
@@ -1842,4 +1854,163 @@ def test_infernal_puppeteer_grants_detection_to_visible_enemies_until_bearer_has
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="infernal-puppeteer")
     ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("accept", [False, True, None])
+def test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy(
+    accept: bool | None,
+) -> None:
+    definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
+    prince = replace(
+        selection(definitions, "000001149", "bearer"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:slaanesh"),
+        ),
+    )
+    enhancement = next(
+        row
+        for row in definitions.package.army_catalog.enhancements
+        if row.enhancement_id == source.SOUL_GLUTTON_ENHANCEMENT_ID
+    )
+    battle = scene(
+        definitions,
+        (prince,),
+        (selection(definitions, "000001132", "enemy"),),
+        phase=BattlePhase.FIGHT,
+        active="owner",
+        rng_seed_label="soul-glutton-fight",
+        detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
+        own_enhancement_assignments=(
+            EnhancementAssignment(
+                model_profile_id=prince.model_profile_selections[0].model_profile_id,
+                model_index=1,
+                enhancement_id=enhancement.enhancement_id,
+                target_unit_selection_id=prince.unit_selection_id,
+                source_id=enhancement.source_id,
+            ),
+        ),
+    )
+    locate(battle, "own:bearer", (Pose.at(12, 18),))
+    locate(
+        battle,
+        "foe:enemy",
+        tuple(
+            Pose.at(14.5 + 1.5 * (index % 3), 17 + 1.5 * (index // 3))
+            for index, _model in enumerate(battle.units["foe:enemy"].own_models)
+        ),
+    )
+    bearer = battle.units["own:bearer"].own_models[0]
+    if accept is None:
+        checkpoint(battle.state, FightPhaseStepKind.END, engaged_ids=())
+        anchor(battle)
+        status = battle.session.advance_until_decision_or_terminal()
+        pending_fight_end = status.decision_request
+        assert pending_fight_end is None or (
+            pending_fight_end.decision_type != "select_faction_rule_fight_phase_end_option"
+        )
+        assert not events(battle.session, "soul_glutton_fight_end_resolved")
+        return
+    checkpoint(battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:bearer", "foe:enemy"))
+    anchor(battle)
+    initial = begin_fight(battle.session)
+    if initial.decision_type == "select_catalog_any_phase_once_per_battle_ability":
+        finite_default(battle.session)
+    declaration = select_fight(battle.session, "own:bearer")
+    sweep = next(
+        row
+        for row in weapon_rows(declaration)
+        if row["weapon_profile_id"] == "000001149:hellforged-weapons:sweep"
+    )
+    attack_payload = melee_payload(declaration, attack=False)
+    assert isinstance(attack_payload, dict)
+    attack_payload["declarations"] = [
+        {
+            "attacker_model_instance_id": bearer.model_instance_id,
+            "wargear_id": sweep["wargear_id"],
+            "weapon_profile_id": sweep["weapon_profile_id"],
+            "weapon_instance_id": sweep["weapon_instance_id"],
+            "selected_weapon_ability_ids": [],
+            "target_allocations": [{"target_unit_instance_id": "foe:enemy"}],
+        }
+    ]
+    own_attack = battle.session.submit_parameterized_payload(
+        request_id=declaration.request_id,
+        result_id="soul-glutton:bearer-fights",
+        payload=validate_json_value(attack_payload),
+    )
+    assert own_attack.status_kind is not LifecycleStatusKind.INVALID, own_attack.message
+    for _ in range(40):
+        status = battle.session.advance_until_decision_or_terminal()
+        assert battle.state.current_battle_phase is BattlePhase.FIGHT, {
+            "destruction": len(events(battle.session, "model_destroyed")),
+            "attack_steps": len(events(battle.session, "attack_sequence_step")),
+        }
+        assert status.decision_request is not None
+        offered = status.decision_request
+        if offered.decision_type == "submit_movement_proposal":
+            move = submit_move(battle.session)
+            assert move.status_kind is not LifecycleStatusKind.INVALID, move
+            continue
+        if offered.decision_type == "select_faction_rule_fight_phase_end_option":
+            break
+        if offered.decision_type == "select_fight_activation":
+            enemy_declaration = select_fight(battle.session, "foe:enemy")
+            payload = melee_payload(enemy_declaration, attack=False)
+            assert isinstance(payload, dict)
+            payload["declarations"] = [
+                {
+                    "attacker_model_instance_id": row["model_instance_id"],
+                    "wargear_id": row["wargear_id"],
+                    "weapon_profile_id": row["weapon_profile_id"],
+                    "weapon_instance_id": row["weapon_instance_id"],
+                    "selected_weapon_ability_ids": [],
+                    "target_allocations": [{"target_unit_instance_id": "own:bearer"}],
+                }
+                for row in weapon_rows(enemy_declaration)
+                if row["engaged_target_unit_instance_ids"]
+            ]
+            enemy_attack = battle.session.submit_parameterized_payload(
+                request_id=enemy_declaration.request_id,
+                result_id="soul-glutton:enemy-fights",
+                payload=validate_json_value(payload),
+            )
+            assert enemy_attack.status_kind is not LifecycleStatusKind.INVALID, enemy_attack.payload
+        else:
+            finite_default(battle.session)
+    else:
+        raise AssertionError("Soul Glutton did not reach its Fight phase-end choice.")
+    assert isinstance(offered.payload, dict)
+    assert offered.payload["source_model_instance_id"] == bearer.model_instance_id
+    assert offered.payload["destroyed_model_event_ids"]
+    before_healing = (
+        rules_unit_view_by_id(state=battle.state, unit_instance_id="own:bearer")
+        .model_by_id(bearer.model_instance_id)
+        .current_wounds
+    )
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    status = session.submit_option(
+        request_id=offered.request_id,
+        option_id="soul-glutton:use" if accept else "soul-glutton:decline",
+        result_id="soul-glutton:answer",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status
+    (resolved,) = events(session, "soul_glutton_fight_end_resolved")
+    healed = resolved["wounds_restored"]
+    if accept:
+        assert healed in (1, 2, 3)
+        assert isinstance(resolved["d3_result"], dict)
+    else:
+        assert healed == 0
+        assert resolved["d3_result"] is None
+    current = session.lifecycle.state
+    assert current is not None
+    updated_bearer = rules_unit_view_by_id(
+        state=current, unit_instance_id="own:bearer"
+    ).model_by_id(bearer.model_instance_id)
+    assert isinstance(healed, int)
+    assert updated_bearer.current_wounds == before_healing + healed
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="soul-glutton")).run()
     assert replay.reproduced_exactly, replay.to_payload()

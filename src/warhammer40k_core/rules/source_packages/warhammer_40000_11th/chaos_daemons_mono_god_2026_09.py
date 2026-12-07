@@ -39,6 +39,8 @@ FLUX_RESOURCE_KIND: Final = "flux_token"
 FLUX_OWNER_ATTACK_ROLLS: Final = ("advance", "hit", "wound", "damage", "save", "hazardous")
 FLUX_OPPONENT_ATTACK_ROLLS: Final = ("advance", "hit", "wound", "save")
 
+SOUL_GLUTTON_ENHANCEMENT_ID: Final = "000009806005"
+SOUL_GLUTTON_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:soul-glutton"
 DREAMING_CROWN_ENHANCEMENT_ID: Final = "000009806003"
 DREAMING_CROWN_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p129:dreaming-crown"
 FALSE_MAJESTY_ENHANCEMENT_ID: Final = "000009806002"
