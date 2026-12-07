@@ -24,6 +24,7 @@ from warhammer40k_core.engine.runtime_read_only import runtime_read_only_snapsho
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.battle_shock_batch import BattleShockBatchSourceContext
     from warhammer40k_core.engine.battle_shock_historical_authority import (
         HistoricalBattleShockAuthorityContext,
     )
@@ -588,6 +589,7 @@ class BattleShockHookBinding:
         None
     )
     historical_contribution_handler: HistoricalBattleShockContributionHandler | None = None
+    batch_source_validator: Callable[[BattleShockBatchSourceContext], None] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -599,8 +601,13 @@ class BattleShockHookBinding:
             and self.reroll_permission_handler is None
             and self.outcome_handler is None
             and self.outcome_state_handler is None
+            and self.batch_source_validator is None
         ):
             raise GameLifecycleError("BattleShockHookBinding requires at least one handler.")
+        if self.batch_source_validator is not None and not callable(self.batch_source_validator):
+            raise GameLifecycleError(
+                "BattleShockHookBinding batch source validator must be callable."
+            )
         if self.forced_test_handler is not None and not callable(self.forced_test_handler):
             raise GameLifecycleError("BattleShockHookBinding forced_test_handler must be callable.")
         if self.dice_expression_handler is not None and not callable(self.dice_expression_handler):

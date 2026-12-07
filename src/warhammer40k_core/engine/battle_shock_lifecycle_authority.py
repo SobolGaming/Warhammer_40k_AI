@@ -50,6 +50,7 @@ def apply_global_reroll_if_applicable(
         if resolves_reaction_frame:
             reaction_queue.resolve_reaction(result=result, decisions=decisions)
         return advance_until_decision_or_terminal()
+    from warhammer40k_core.engine.battle_shock_batch import SOURCE_KIND as BATCH_SOURCE_KIND
     from warhammer40k_core.engine.battle_shock_resolution import (
         BattleShockPassedStatePolicy,
         apply_battle_shock_reroll_resolution_decision,
@@ -57,13 +58,21 @@ def apply_global_reroll_if_applicable(
     )
     from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import SOURCE_KIND
 
-    if is_battle_shock_reroll_request(request, source_kind=SOURCE_KIND):
+    resumable_source = next(
+        (
+            source_kind
+            for source_kind in (SOURCE_KIND, BATCH_SOURCE_KIND)
+            if is_battle_shock_reroll_request(request, source_kind=source_kind)
+        ),
+        None,
+    )
+    if resumable_source is not None:
         resolution = apply_battle_shock_reroll_resolution_decision(
             state=state,
             decisions=decisions,
             result=result,
             battle_shock_hooks=runtime_content_bundle.battle_shock_hook_registry,
-            expected_source_kind=SOURCE_KIND,
+            expected_source_kind=resumable_source,
             expected_passed_state_policy=BattleShockPassedStatePolicy.PRESERVE,
         )
         if resolution.pending_status is not None:
@@ -157,6 +166,7 @@ def validate_loaded(
         registry=runtime_content_bundle.command_phase_start_hook_registry,
         runtime_content_bundle=runtime_content_bundle,
     )
+    from warhammer40k_core.engine.battle_shock_batch import validate_active_batch
     from warhammer40k_core.engine.battle_shock_event_authority import (
         validate_battle_shock_runtime_content_authority,
     )
@@ -167,6 +177,7 @@ def validate_loaded(
         decision_records=decisions.records,
         runtime_content_bundle=runtime_content_bundle,
     )
+    validate_active_batch(state=state, decisions=decisions, bundle=runtime_content_bundle)
     from warhammer40k_core.engine.command_insane_bravery_authority import (
         validate_loaded_command_auto_pass_authority,
     )

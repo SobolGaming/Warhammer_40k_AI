@@ -150,6 +150,12 @@ def validate_battle_shock_source_family_authority(
             == request_base.get("fall_back_result")
         ):
             certified_fall_back = _fall_back_source(request_base, None, certified_paths=True)
+    from warhammer40k_core.engine.battle_shock_batch import SOURCE_KIND as BATCH_SOURCE_KIND
+    from warhammer40k_core.engine.battle_shock_batch import validate_batch_test_envelope
+
+    if source_kind == BATCH_SOURCE_KIND:
+        validate_batch_test_envelope(events=prior_events, base=request_base, request=result.request)
+        return
     if source_kind == _COMMAND_SOURCE:
         if (
             frozenset(request_base) != _COMMAND_BASE_KEYS
@@ -267,7 +273,11 @@ def validate_pending_battle_shock_source_family_authority(
     source_kind = authority.source_kind
     request = authority.test_request
     base = authority.base_payload
+    from warhammer40k_core.engine.battle_shock_batch import SOURCE_KIND as BATCH_SOURCE_KIND
+    from warhammer40k_core.engine.battle_shock_batch import validate_runtime_batch_test
+
     expected_event_types = {
+        BATCH_SOURCE_KIND: ("battle_shock_test_resolved",),
         _COMMAND_SOURCE: ("battle_shock_test_resolved",),
         _COMMAND_START_SOURCE: ("battle_shock_test_resolved",),
         _STRATAGEM_SOURCE: ("battle_shock_test_resolved",),
@@ -293,6 +303,19 @@ def validate_pending_battle_shock_source_family_authority(
         raise GameLifecycleError("Pending Battle-shock source kind is unsupported.")
     if authority.resolved_event_types != expected_event_types:
         raise GameLifecycleError("Pending Battle-shock resolved-event inventory drifted.")
+    if source_kind == BATCH_SOURCE_KIND:
+        validate_runtime_batch_test(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            request_event_index=request_event_index,
+            request=request,
+            base=base,
+            phase_start_ids=authority.phase_start_battle_shocked_unit_ids,
+            applications=authority.additional_modifier_applications,
+            bundle=runtime_content_bundle,
+        )
+        return
     if source_kind == _COMMAND_SOURCE:
         if (
             frozenset(base) != _COMMAND_BASE_KEYS
@@ -423,6 +446,23 @@ def validate_battle_shock_runtime_source_family_authority(
     """Rebind a completed source occurrence to exact loaded, event-bound authority."""
     source_kind = authority.base_payload.get("source_kind")
     result = authority.result
+    from warhammer40k_core.engine.battle_shock_batch import SOURCE_KIND as BATCH_SOURCE_KIND
+    from warhammer40k_core.engine.battle_shock_batch import validate_runtime_batch_test
+
+    if source_kind == BATCH_SOURCE_KIND:
+        validate_runtime_batch_test(
+            state=state,
+            event_records=event_records,
+            decision_records=decision_records,
+            request_event_index=authority.request_event_index,
+            request=result.request,
+            base=authority.base_payload,
+            phase_start_ids=authority.phase_start_battle_shocked_unit_ids,
+            applications=modifier_applications,
+            bundle=runtime_content_bundle,
+            historical_test=historical,
+        )
+        return
     if source_kind == _FIGHT_START_SOURCE:
         from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import CONSUMER_ID
 

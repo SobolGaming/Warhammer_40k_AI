@@ -51,6 +51,13 @@ def advance_once(host: GameLifecycle) -> LifecycleStatus:
     )
     if trigger_status is not None:
         return trigger_status
+    from warhammer40k_core.engine.battle_shock_batch import advance_batch
+
+    batch_status = advance_batch(
+        state=state, decisions=host.decision_controller, bundle=host._runtime_content_bundle
+    )
+    if batch_status is not None:
+        return batch_status
     interrupted = advance_interrupted_charge(
         state=state,
         decisions=host.decision_controller,

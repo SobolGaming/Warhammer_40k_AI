@@ -557,6 +557,15 @@ def _validate_loaded_modifier_applications(
             for application in applications
             if application.hook_id != SELECTED_TARGET_BATTLE_SHOCK_MODIFIER_HOOK_ID
         )
+    from warhammer40k_core.engine.battle_shock_batch import SOURCE_KIND as BATCH_SOURCE_KIND
+    from warhammer40k_core.engine.battle_shock_batch import validate_batch_test_envelope
+
+    if source_kind == BATCH_SOURCE_KIND:
+        # The loaded batch source validator reconstructs this source application at the test.
+        _, batch = validate_batch_test_envelope(
+            events=event_records[:modifier_event_index], base=request_base, request=result.request
+        )
+        applications = tuple(item for item in applications if item.hook_id != batch.hook_id)
     if source_kind != "stratagem_battle_shock" and any(
         application.hook_id not in binding_hook_ids for application in applications
     ):

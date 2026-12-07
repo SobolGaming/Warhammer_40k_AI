@@ -3634,3 +3634,135 @@ def test_ficklefire_changes_native_engagement_gate_and_replays(mode: str) -> Non
         )
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="ficklefire")).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("accept", [True, False])
+def test_sensory_excruciation_tests_both_sides_within_shadow_and_replays(accept: bool) -> None:
+    definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
+    prince = selection(definitions, "000001149", "bearer")
+    bearer = replace(
+        prince,
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:slaanesh"),
+        ),
+    )
+    enemy = replace(
+        selection(definitions, "000001149", "enemy"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    battle = scene(
+        definitions,
+        (bearer,),
+        (enemy, replace(enemy, unit_selection_id="outside")),
+        phase=BattlePhase.COMMAND,
+        detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
+    )
+    locate(battle, "own:bearer", (Pose.at(4, 15),))
+    locate(battle, "foe:enemy", (Pose.at(6, 28),))
+    locate(battle, "foe:outside", (Pose.at(44, 29),))
+    anchor(battle)
+    assert {
+        unit_id
+        for unit_id in battle.units
+        if unit_within_shadow_of_chaos(
+            state=battle.state, player_id="owner", unit_instance_id=unit_id
+        )
+    } == {"own:bearer", "foe:enemy"}
+
+    original = battle.units["foe:enemy"].own_models[0]
+    decisions = battle.session.lifecycle.decision_controller
+    damage = original.current_wounds - (original.initial_wounds - 1) // 2
+    burn = apply_direct_mortal_wounds_to_unit(
+        state=battle.state,
+        decisions=decisions,
+        application_id="fixture:sensory-prior-wounds",
+        source_rule_id="fixture:sensory-prior-wounds:source",
+        source_context={"source_kind": "fixture_preexisting_damage"},
+        destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+            state=battle.state,
+            destroying_player_id="owner",
+            source_rules_unit_instance_id=None,
+            source_model_instance_id=None,
+            destruction_source_kind=DestructionSourceKind.ABILITY,
+            action_phase=BattlePhase.COMMAND,
+            source_step="fixture_preexisting_damage",
+        ),
+        target_unit_instance_id="foe:enemy",
+        mortal_wounds=damage,
+        dice_manager=DiceRollManager(battle.state.private_rng_seed, event_log=decisions.event_log),
+        defender_player_id="opponent",
+    )
+    assert sum(row.wounds_lost for row in burn.applications) == damage
+    offered = request(battle.session.advance_until_decision_or_terminal())
+    for _ in range(8):
+        if offered.decision_type not in {
+            "select_catalog_any_phase_once_per_battle_ability",
+            "resolve_sequencing_order",
+        }:
+            break
+        finite_default(battle.session)
+        offered = request(battle.session.advance_until_decision_or_terminal())
+    assert offered.decision_type == STRATAGEM_DECISION_TYPE
+    (option,) = (
+        choice
+        for choice in offered.options
+        if source.SENSORY_EXCRUCIATION_STRATAGEM_ID in choice.option_id
+    )
+    assert offered.actor_id == "owner"
+    assert ":own:bearer" in option.option_id
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    with pytest.raises(DecisionError, match="option"):
+        restored.submit_option(
+            request_id=offered.request_id,
+            option_id=option.option_id.replace("own:bearer", "foe:enemy"),
+            result_id="sensory:enemy-source",
+        )
+    assert restored.to_persistence_payload() == saved
+    outcome = restored.submit_option(
+        request_id=offered.request_id,
+        option_id=option.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="sensory:choice",
+    )
+    assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome.payload
+    for _ in range(8):
+        pending = outcome.decision_request
+        if pending is None or pending.decision_type != "allocate_mortal_wound":
+            break
+        finite_default(restored)
+        outcome = restored.advance_until_decision_or_terminal()
+
+    batches = events(restored, "battle_shock_batch_started")
+    shock = [
+        BattleShockResult.from_payload(cast(BattleShockResultPayload, row["battle_shock_result"]))
+        for row in events(restored, "battle_shock_test_resolved")
+        if row["source_kind"] == "rule_battle_shock_batch"
+    ]
+    if accept:
+        (batch,) = batches
+        assert batch["source_id"] == source.SENSORY_EXCRUCIATION_SOURCE_ID
+        assert batch["target_unit_ids"] == ["foe:enemy", "own:bearer"]
+        assert [
+            (result.request.unit_instance_id, result.request.player_id) for result in shock
+        ] == [
+            ("foe:enemy", "opponent"),
+            ("own:bearer", "owner"),
+        ]
+        assert all(
+            result.request.reason is BattleShockTestReason.FORCED_BY_STRATAGEM for result in shock
+        )
+        (penalty,) = tuple(
+            modifier
+            for outcome in shock
+            for modifier in outcome.modified_roll.modifiers
+            if modifier.source_id == source.SENSORY_EXCRUCIATION_SOURCE_ID
+        )
+        assert ":foe:enemy:" in penalty.modifier_id
+        assert penalty.operand == -1
+    else:
+        assert not batches
+        assert not shock
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="sensory")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
