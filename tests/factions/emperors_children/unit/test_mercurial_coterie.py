@@ -15,12 +15,14 @@ from tests.factions.emperors_children.mercurial_coterie_v995 import (
     MERCURIAL,
     mercurial_coterie_config,
 )
+from tests.fire_overwatch_helpers import pending_overwatch
 from tests.order135_transport_helpers import (
     CARRIER,
     PASSENGER,
     submit_transport_choice,
     transport_config,
 )
+from tests.phase17n_primary_mission_helpers import append_authenticated_normal_move
 from tests.psychic_modifier_helpers import submit_fixture_request
 from tests.secondary_destruction_helpers import record_current_turn_start_evidence_for_fixture
 from tests.shared.category_migration.return_on_death import _placement_result
@@ -28,6 +30,8 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
     _grant_cp,
     _replace_unit_poses,
 )
+from tests.support.section04_fixtures import shooting_payload, weapon_rows
+from tests.support.section12_fixtures import melee_payload, move_payload
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
 from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec, DiceRollState
@@ -74,6 +78,7 @@ from warhammer40k_core.engine.damage_allocation import (
     MortalWoundApplicationProgress,
     apply_damage_to_model,
     destroy_model_by_rule,
+    feel_no_pain_roll_spec,
 )
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import (
@@ -101,7 +106,7 @@ from warhammer40k_core.engine.enhancement_dice_overrides import (
     enhancement_dice_override_request,
 )
 from warhammer40k_core.engine.enhancement_effects import apply_enhancement_effects
-from warhammer40k_core.engine.event_log import EventLog
+from warhammer40k_core.engine.event_log import EventLog, JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
 from warhammer40k_core.engine.faction_content.events import (
     RuntimeContentEvent,
@@ -226,6 +231,10 @@ from warhammer40k_core.engine.stratagem_timing_candidates import (
 )
 from warhammer40k_core.engine.stratagems import (
     StratagemEligibilityContext,
+    StratagemTargetBinding,
+    StratagemTargetKind,
+    StratagemTargetProposal,
+    StratagemTargetProposalPayload,
     apply_stratagem_decision,
     create_stratagem_use_decision_request,
     is_stratagem_window_decline_result,
@@ -692,6 +701,295 @@ def test_embrace_the_pain_compels_only_the_engaged_model(active_player: str, acc
         ) == (selected, alternative)
     assert state.to_payload() == restored_state.to_payload()
     assert decisions.to_payload() == restored_decisions.to_payload()
+
+
+def test_embrace_the_pain_native_fight_and_fire_overwatch_declarations() -> None:
+    config = mercurial_coterie_config()
+    state, _, descriptor = _phase_fixture(
+        config, phase=BattlePhase.FIGHT, player_id="player-b", with_mission=True
+    )
+    shooter = "wave2-a:daemon-prince-of-slaanesh"
+    compelled = "wave2-b:flawless-blades-2"
+    alternative = "wave2-b:fulgrim"
+    for unit_id, x in ((shooter, 22), (alternative, 26)):
+        _replace_unit_poses(state, unit_instance_id=unit_id, poses=(Pose.at(x, 30),))
+    _replace_unit_poses(
+        state,
+        unit_instance_id=compelled,
+        poses=tuple(Pose.at(19.5 - index * 1.8, 30) for index in range(6)),
+    )
+    _grant_cp(state, player_id="player-b", amount=1)
+    _grant_cp(state, player_id="player-a", amount=1)
+    (model,) = rules_unit_view_by_id(state=state, unit_instance_id=shooter).alive_models()
+    assert {compelled, alternative} <= set(
+        _melee_target_unit_ids_for_model(
+            scenario=battlefield_scenario_for_state(state=state),
+            ruleset_descriptor=descriptor,
+            unit_instance_id=shooter,
+            model_instance_id=model.model_instance_id,
+            state=state,
+            source_decision_result_id=None,
+        )
+    )
+    fight = _native_coterie_session(config, state)
+    movement = _submit_coterie_fight_declaration(fight, shooter, compelled, alternative)
+    movement.expire_persisting_effects_at_boundary(
+        EffectExpirationBoundary.phase_end(
+            battle_round=1, phase=BattlePhase.FIGHT, player_id="player-b"
+        )
+    )
+    movement.battle_round = 2
+    movement.active_player_id = "player-b"
+    movement.battle_phase_index = movement.battle_phase_sequence.index(BattlePhase.MOVEMENT)
+    movement.fight_phase_state = None
+    _replace_unit_poses(
+        movement,
+        unit_instance_id=compelled,
+        poses=tuple(Pose.at(29 + index * 1.8, 29) for index in range(6)),
+    )
+    _replace_unit_poses(movement, unit_instance_id=alternative, poses=(Pose.at(18, 37),))
+    overwatch = _native_coterie_session(config, movement)
+    _submit_coterie_overwatch_declaration(overwatch, shooter, compelled, alternative)
+
+
+def _native_coterie_session(config: GameConfig, state: GameState) -> LocalGameSession:
+    lifecycle = GameLifecycle()
+    lifecycle.start(config)
+    lifecycle.state = state
+    lifecycle._require_runtime_content_bundle()  # pyright: ignore[reportPrivateUsage]
+    record_current_turn_start_evidence_for_fixture(
+        state=state, event_log=lifecycle.decision_controller.event_log
+    )
+    return LocalGameSession(lifecycle=lifecycle)
+
+
+def _submit_coterie_fight_declaration(
+    session: LocalGameSession, shooter: str, compelled: str, alternative: str
+) -> GameState:
+    status = session.advance_until_decision_or_terminal()
+    trace: list[tuple[str, str | None, str]] = []
+    payload: JsonValue
+    for _ in range(36):
+        request = status.decision_request
+        assert request is not None, status.to_payload()
+        kind = request.decision_type
+        if kind == "submit_melee_declaration":
+            assert isinstance(request.payload, dict)
+            proposal = cast(dict[str, JsonValue], request.payload["proposal_request"])
+            if proposal["unit_instance_id"] == shooter:
+                break
+            payload = _complete_fixture_melee_declaration(request)
+        elif kind == "submit_movement_proposal":
+            payload = move_payload(request)
+        elif kind == SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE:
+            payload = {"submission_kind": kind, "quantity": 0}
+        elif kind == "submit_stratagem_target_proposal":
+            assert isinstance(request.payload, dict)
+            stratagem = StratagemTargetProposal.from_payload(
+                cast(StratagemTargetProposalPayload, request.payload["proposal_request"])
+            )
+            trace.append((kind, request.actor_id, stratagem.stratagem_id))
+            payload = (
+                validate_json_value(
+                    {
+                        "proposal": stratagem.with_binding(
+                            StratagemTargetBinding(
+                                StratagemTargetKind.FRIENDLY_UNIT, "player-b", compelled
+                            )
+                        ).to_payload()
+                    }
+                )
+                if stratagem.stratagem_id == "000010015004"
+                else {"submission_kind": "decline_stratagem_window"}
+            )
+        else:
+            assert request.options[0].option_id != PARAMETERIZED_DECISION_OPTION_ID, kind
+            if kind == SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE:
+                option_id = faction_option_id(request)
+            elif kind == SEQUENCING_DECISION_TYPE:
+                option_id = next(
+                    (
+                        option.option_id
+                        for option in request.options
+                        if "Euphoric Strikes" in option.label
+                    ),
+                    request.options[0].option_id,
+                )
+            else:
+                preferred = next(
+                    (
+                        option
+                        for option in request.options
+                        if (
+                            option.label.casefold().startswith("embrace the pain")
+                            and compelled in option.option_id
+                        )
+                        or (
+                            isinstance(option.payload, dict)
+                            and option.payload.get("unit_instance_id") == shooter
+                            and option.payload.get("fight_type") == "normal"
+                        )
+                    ),
+                    None,
+                )
+                if preferred is None:
+                    preferred = next(
+                        (
+                            option
+                            for option in request.options
+                            if "decline" in option.option_id or "pass" in option.option_id
+                        ),
+                        request.options[0],
+                    )
+                option_id = preferred.option_id
+            trace.append((kind, request.actor_id, option_id))
+            status = session.submit_option(
+                request_id=request.request_id,
+                option_id=option_id,
+                result_id=f"use:{request.request_id}",
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
+            continue
+        trace.append((kind, request.actor_id, str(request.request_id)))
+        status = session.submit_parameterized_payload(
+            request_id=request.request_id, payload=payload, result_id=f"skip:{request.request_id}"
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
+    else:
+        raise AssertionError(f"Compelled model did not reach melee declaration: {trace!r}")
+    state = session.lifecycle.state
+    assert state is not None
+    assert any(
+        use.stratagem_id == "000010015004" and use.targeted_unit_instance_ids == (compelled,)
+        for use in state.stratagem_use_records
+    ), "\n".join(str(entry) for entry in trace)
+    assert all(
+        row["engaged_target_unit_instance_ids"] == [compelled] for row in weapon_rows(request)
+    ), (trace, weapon_rows(request))
+    payload = cast(dict[str, JsonValue], melee_payload(request))
+    allocation = cast(
+        list[dict[str, JsonValue]],
+        cast(list[dict[str, JsonValue]], payload["declarations"])[0]["target_allocations"],
+    )
+    assert allocation == [{"target_unit_instance_id": compelled}]
+    invalid_payload = deepcopy(payload)
+    invalid_allocation = cast(
+        list[dict[str, JsonValue]],
+        cast(list[dict[str, JsonValue]], invalid_payload["declarations"])[0]["target_allocations"],
+    )
+    invalid_allocation[0]["target_unit_instance_id"] = alternative
+    before = session.lifecycle.to_payload()
+    rejected = session.submit_parameterized_payload(
+        request_id=request.request_id, payload=invalid_payload, result_id="invalid-compelled-target"
+    )
+    assert rejected.status_kind is LifecycleStatusKind.INVALID
+    assert session.lifecycle.to_payload() == before
+    checkpoint = GameState.from_payload(state.to_payload())
+    accepted = session.submit_parameterized_payload(
+        request_id=request.request_id, payload=payload, result_id="legal-compelled-target"
+    )
+    assert accepted.status_kind is not LifecycleStatusKind.INVALID, accepted.to_payload()
+    assert any(
+        event.event_type == "melee_declaration_accepted"
+        and isinstance(event.payload, dict)
+        and event.payload.get("result_id") == "legal-compelled-target"
+        for event in session.lifecycle.decision_controller.event_log.records
+    )
+    return checkpoint
+
+
+def _complete_fixture_melee_declaration(request: DecisionRequest) -> JsonValue:
+    payload = cast(dict[str, JsonValue], melee_payload(request, attack=False))
+    by_model: dict[str, dict[str, JsonValue]] = {}
+    for row in weapon_rows(request):
+        targets = cast(list[str], row["engaged_target_unit_instance_ids"])
+        if not targets:
+            continue
+        by_model.setdefault(
+            cast(str, row["model_instance_id"]),
+            {
+                "attacker_model_instance_id": row["model_instance_id"],
+                "wargear_id": row["wargear_id"],
+                "weapon_profile_id": row["weapon_profile_id"],
+                "weapon_instance_id": row["weapon_instance_id"],
+                "selected_weapon_ability_ids": [],
+                "target_allocations": [{"target_unit_instance_id": targets[0]}],
+            },
+        )
+    payload["declarations"] = list(by_model.values())
+    return payload
+
+
+def _submit_coterie_overwatch_declaration(
+    session: LocalGameSession, shooter: str, compelled: str, alternative: str
+) -> None:
+    lifecycle = session.lifecycle
+    state = lifecycle.state
+    assert state is not None
+    state.movement_phase_state = MovementPhaseState(
+        battle_round=state.battle_round,
+        active_player_id="player-b",
+        move_units_completed=True,
+        selected_unit_ids=(compelled,),
+        moved_unit_ids=(compelled,),
+    )
+    append_authenticated_normal_move(
+        state=state,
+        decisions=lifecycle.decision_controller,
+        unit_instance_id=compelled,
+        suffix="coterie-overwatch",
+        pose_transform=lambda pose: Pose.at(pose.position.x + 0.1, pose.position.y),
+    )
+    reaction = session.advance_until_decision_or_terminal().decision_request
+    assert reaction is not None
+    assert reaction.decision_type == "use_stratagem"
+    assert any("dark vigour" in option.label.casefold() for option in reaction.options)
+    status = session.submit_option(
+        request_id=reaction.request_id,
+        option_id=stratagem_decline_option().option_id,
+        result_id="coterie-decline-dark-vigour",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
+    request = pending_overwatch(session)
+    assert isinstance(request.payload, dict)
+    proposal = StratagemTargetProposal.from_payload(
+        cast(StratagemTargetProposalPayload, request.payload["proposal_request"])
+    )
+    status = session.submit_parameterized_payload(
+        request_id=request.request_id,
+        result_id="coterie-use-overwatch",
+        payload=validate_json_value(
+            {
+                "proposal": proposal.with_binding(
+                    StratagemTargetBinding(StratagemTargetKind.FRIENDLY_UNIT, "player-a", shooter)
+                ).to_payload()
+            }
+        ),
+    )
+    declaration = status.decision_request
+    assert declaration is not None, status.to_payload()
+    assert declaration.decision_type == "submit_shooting_declaration"
+    payload = cast(
+        dict[str, JsonValue],
+        shooting_payload(declaration, weapon_rows(declaration)[:1], [alternative]),
+    )
+    (weapon,) = cast(list[dict[str, JsonValue]], payload["declarations"])
+    weapon["shooting_type"] = "snap"
+    status = session.submit_parameterized_payload(
+        request_id=declaration.request_id, payload=payload, result_id="coterie-snap-at-alternative"
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.to_payload()
+    (event,) = tuple(
+        event
+        for event in lifecycle.decision_controller.event_log.records
+        if event.event_type == "out_of_phase_shooting_declaration_accepted"
+    )
+    assert isinstance(event.payload, dict)
+    pools = cast(list[dict[str, JsonValue]], event.payload["attack_pools"])
+    assert pools
+    assert all(pool["target_unit_instance_id"] == alternative for pool in pools)
+    assert all(pool["shooting_type"] == "snap" for pool in pools)
+    assert state.command_point_total("player-a") == 0
 
 
 @pytest.mark.parametrize(
@@ -1941,10 +2239,13 @@ def test_unholy_fortune_replaces_one_bearer_unit_die_per_turn(roll_type: str, ac
     assert decisions.to_payload() == restored_decisions.to_payload()
 
 
-@pytest.mark.parametrize("protection", [False, True])
+@pytest.mark.parametrize(
+    "protection_roll", [None, 1, 6], ids=["unholy-save", "fnp-fails", "fnp-passes"]
+)
 def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
-    protection: bool,
+    protection_roll: int | None,
 ) -> None:
+    protection = protection_roll is not None
     config = (
         mercurial_coterie_config()
         if protection
@@ -2007,6 +2308,13 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
     _replace_unit_poses(state, unit_instance_id=defender_id, poses=(Pose.at(25, 36),))
     if protection:
         _grant_cp(state, player_id="player-b", amount=1)
+        apply_damage_to_model(
+            state=state,
+            target_unit_instance_id=defender_id,
+            model_instance_id=defender.model_instance_id,
+            damage=defender.current_wounds - 1,
+            damage_kind=DamageKind.NORMAL,
+        )
     attack_id = seq.attack_context_id()
     hit_spec = attack_sequence_hit_roll_spec(
         weapon_profile_id=profile.profile_id,
@@ -2092,11 +2400,17 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
                 stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
             )
             assert record.targeted_unit_instance_ids == (defender_id,)
-            assert any(
-                source.threshold == 6
-                for source in game.feel_no_pain_sources_for_model(
-                    model_instance_id=defender.model_instance_id
-                )
+            assert protection_roll is not None
+            _finish_protected_attack(
+                game,
+                controller,
+                runtime,
+                descriptor,
+                remaining,
+                allocated,
+                defender_id,
+                defender.model_instance_id,
+                protection_roll,
             )
         else:
             use = DecisionResult.for_request(
@@ -2140,6 +2454,59 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
         _assert_unholy_fortune_next_turn(
             restored_state, restored_decisions, runtime, descriptor, pool, seq
         )
+
+
+def _finish_protected_attack(
+    state: GameState,
+    decisions: DecisionController,
+    runtime: RuntimeContentBundle,
+    descriptor: RulesetDescriptor,
+    remaining: AttackSequence,
+    allocated: tuple[str, ...],
+    defender_id: str,
+    defender_model_id: str,
+    roll: int,
+) -> None:
+    (source,) = tuple(
+        source
+        for source in state.feel_no_pain_sources_for_model(model_instance_id=defender_model_id)
+        if source.threshold == 6
+    )
+    assert state.command_point_total("player-b") == 0
+    spec = feel_no_pain_roll_spec(
+        source=source, player_id="player-b", model_instance_id=defender_model_id, wound_index=1
+    )
+    manager = DiceRollManager(
+        state.private_rng_seed,
+        event_log=decisions.event_log,
+        injected_results=(DiceRollResult("roll-000004", spec, (roll,), roll, "injected"),),
+    )
+    sequence, _, status = resolve_attack_sequence_until_blocked(
+        state=state,
+        decisions=decisions,
+        ruleset_descriptor=descriptor,
+        attack_sequence=remaining,
+        already_allocated_model_ids=allocated,
+        dice_manager=manager,
+        stratagem_index=runtime.stratagem_indexes_by_player_id["player-b"],
+        stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+        runtime_modifier_registry=runtime.runtime_modifier_registry,
+    )
+    assert sequence is None
+    assert latest_roll_state(decisions=decisions, roll_id="roll-000004").current_total == roll
+    assert status is None
+    remaining_models = rules_unit_view_by_id(
+        state=state, unit_instance_id=defender_id
+    ).alive_models()
+    assert tuple(model.current_wounds for model in remaining_models) == ((1,) if roll == 6 else ())
+    destroyed = tuple(
+        event
+        for event in decisions.event_log.records
+        if event.event_type == "model_destroyed"
+        and isinstance(event.payload, dict)
+        and event.payload.get("model_instance_id") == defender_model_id
+    )
+    assert len(destroyed) == (roll != 6)
 
 
 def _assert_unholy_fortune_owning_turn(

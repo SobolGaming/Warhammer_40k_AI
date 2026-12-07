@@ -16,6 +16,7 @@ from tests.factions.emperors_children.mercurial_coterie_v995 import (
     mercurial_coterie_config,
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.battle_round_hooks import (
     SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
 )
@@ -26,6 +27,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_10
 
 _NOISE_MARINE_FORMATIONS = {
     ("player-a", "noise-marines-1"): (3.75, 48.3),
@@ -44,8 +46,9 @@ def _noise_marine_pose(x: float, y: float, index: int, player: str, _model_id: s
 
 
 def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
+    config = mercurial_coterie_config()
     session = LocalGameSession()
-    session.start(mercurial_coterie_config())
+    session.start(config)
 
     deadline = monotonic() + 300
     for _ in range(800):
@@ -138,6 +141,25 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
         (MERCURIAL,),
         (COTERIE,),
     )
+    assert config.army_catalog is not None
+    for army, muster, disposition in zip(
+        state.army_definitions,
+        config.army_muster_requests,
+        ("reconnaissance", "priority-assets"),
+        strict=True,
+    ):
+        assert army.force_disposition_id == disposition
+        assert army.warlord_selection is not None
+        assert army.warlord_selection.unit_selection_id == "fulgrim"
+        assert sum(unit.datasheet_id == "000004088" for unit in army.units) == 2
+        assert (
+            calculate_mfm_army_points(
+                catalog=config.army_catalog,
+                request=muster,
+                source_package=mfm_2026_10.source_package(),
+            ).total_points
+            == 2000
+        )
     assert any(use.stratagem_id == "000010015004" for use in state.stratagem_use_records)
     settlements = state.faction_rule_states_for_player(
         player_id=PLAYERS[1], state_kind=coterie_rule.SETTLEMENT_STATE_KIND
