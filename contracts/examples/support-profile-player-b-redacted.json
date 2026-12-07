@@ -127,6 +127,13 @@
         "submission_kind": "finite"
       },
       {
+        "decision_type": "select_battle_shock_rule_option",
+        "interaction_kinds": [
+          "finite_option_list"
+        ],
+        "submission_kind": "finite"
+      },
+      {
         "decision_type": "select_beacon_unit",
         "interaction_kinds": [
           "entity_selection"
@@ -2128,6 +2135,13 @@
       "decision_type": "select_attack_weapon_group",
       "interaction_kinds": [
         "weapon_allocation_matrix"
+      ],
+      "submission_kind": "finite"
+    },
+    {
+      "decision_type": "select_battle_shock_rule_option",
+      "interaction_kinds": [
+        "finite_option_list"
       ],
       "submission_kind": "finite"
     },

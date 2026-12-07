@@ -38,12 +38,16 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_gnarlmaw_2026_11 as gnarlmaw,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    chaos_daemons_mono_god_2026_09 as mono_god_daemons,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_maulerfiend_datasheet_overlay_2026_07,
     datasheet_keyword_lexicon_2026_06_14,
     faction_detachments_2026_27,
     faction_execution_2026_27,
     faction_generic_ir_support_2026_27,
     faction_subrules_2026_27,
+    mfm_2026_10,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_berzerker_warband_enhancements_v995 as world_eaters_warband,
@@ -251,6 +255,9 @@ class _SourceInventory:
         self,
         record: Phase17FExecutionRecord,
     ) -> _SourceRuleText | None:
+        if record.source_pdf_package_id == mono_god_daemons.OFFICIAL_PACK_SOURCE_ID:
+            # The retained bridge text predates the bound September cards.
+            return None
         if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
             if (
                 record.faction_id == world_eaters.WORLD_EATERS_FACTION_ID
@@ -771,6 +778,18 @@ def _execution_semantic_context(
 ) -> Mapping[str, object]:
     context: dict[str, object] = {}
     if record.coverage_kind is Phase17ECoverageKind.DETACHMENT_ENHANCEMENT:
+        if record.source_pdf_package_id == mono_god_daemons.OFFICIAL_PACK_SOURCE_ID:
+            (detachment,) = (
+                row
+                for row in mfm_2026_10.faction_record("chaos-daemons").detachments
+                if row.detachment_id == record.detachment_id
+            )
+            (enhancement,) = (
+                row
+                for row in detachment.enhancements
+                if row.name.removesuffix(" (Aura)") == record.rule_name.removesuffix(" (Aura)")
+            )
+            return {"points": enhancement.points}
         if (
             record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
             and record.faction_id == world_eaters.WORLD_EATERS_FACTION_ID
@@ -809,7 +828,11 @@ def _execution_semantic_context(
             for row in faction_subrules_2026_27.stratagem_rows()
             if row.faction_id == record.faction_id
             and row.detachment_id == record.detachment_id
-            and row.name == record.rule_name
+            and (
+                row.stratagem_id == record.rule_id
+                if record.source_pdf_package_id == mono_god_daemons.OFFICIAL_PACK_SOURCE_ID
+                else row.name == record.rule_name
+            )
         )
         if len(stratagem_matches) != 1:
             raise CrossSourceSemanticGeneratorError(

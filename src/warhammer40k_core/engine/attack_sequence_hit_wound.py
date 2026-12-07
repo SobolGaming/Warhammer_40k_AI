@@ -85,7 +85,36 @@ def _roll_hit(
     psychic_modifier_selection: PsychicAttackModifierIgnoreSelection | None = None,
     ignored_modifier_ids: tuple[str, ...] = (),
     allocated_model_ids: tuple[str, ...] | None = None,
+) -> HitRoll:
+    hit, _ = evaluate_hit_roll(
+        state=state,
+        manager=manager,
+        pool=pool,
+        attacker_player_id=attacker_player_id,
+        attack_context_id=attack_context_id,
+        source_phase=source_phase,
+        runtime_modifier_registry=runtime_modifier_registry,
+        psychic_modifier_selection=psychic_modifier_selection,
+        ignored_modifier_ids=ignored_modifier_ids,
+        allocated_model_ids=allocated_model_ids,
+    )
+    return hit
+
+
+def evaluate_hit_roll(
+    *,
+    state: GameState,
+    manager: DiceRollManager,
+    pool: RangedAttackPool,
+    attacker_player_id: str,
+    attack_context_id: str,
+    source_phase: BattlePhase,
+    runtime_modifier_registry: RuntimeModifierRegistry | None = None,
+    psychic_modifier_selection: PsychicAttackModifierIgnoreSelection | None = None,
+    ignored_modifier_ids: tuple[str, ...] = (),
+    allocated_model_ids: tuple[str, ...] | None = None,
 ) -> tuple[HitRoll, tuple[ExactHitFailure, ...]]:
+    """Return the Hit roll and the active rules that can cancel its final face."""
     from warhammer40k_core.engine.attack_modifier_snapshots import attack_modifier_snapshots
 
     if has_weapon_keyword(pool.weapon_profile, WeaponKeyword.TORRENT):

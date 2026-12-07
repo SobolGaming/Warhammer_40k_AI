@@ -765,16 +765,25 @@ class Phase17ECoveragePackage:
         return package
 
 
-def phase17e_coverage_package() -> Phase17ECoveragePackage:
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_world_eaters_current_coverage import (  # noqa: E501
-        promote_world_eaters_rows,
-        september_pdf_record,
+def _current_pdf_records() -> tuple[Phase17EFactionPdfRecord, ...]:
+    from . import faction_daemons_mono_god_current_coverage, faction_world_eaters_current_coverage
+
+    return (
+        faction_daemons_mono_god_current_coverage.september_pdf_record(),
+        faction_world_eaters_current_coverage.september_pdf_record(),
     )
+
+
+def phase17e_coverage_package() -> Phase17ECoveragePackage:
+    from .faction_daemons_mono_god_current_coverage import promote_mono_god_rows
+    from .faction_world_eaters_current_coverage import promote_world_eaters_rows
 
     pdf_records = faction_pdf_records()
     return Phase17ECoveragePackage(
-        pdf_records=(*pdf_records, september_pdf_record()),
-        coverage_rows=promote_world_eaters_rows(_archive_coverage_rows(pdf_records)),
+        pdf_records=(*pdf_records, *_current_pdf_records()),
+        coverage_rows=promote_mono_god_rows(
+            promote_world_eaters_rows(_archive_coverage_rows(pdf_records))
+        ),
     )
 
 
@@ -1208,16 +1217,12 @@ def _exact_subrule_handler_id(
 def _validate_pdf_records(
     records: tuple[Phase17EFactionPdfRecord, ...],
 ) -> tuple[Phase17EFactionPdfRecord, ...]:
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_world_eaters_current_coverage import (  # noqa: E501
-        september_pdf_record,
-    )
-
     if type(records) is not tuple:
         raise Phase17EFactionCoverageError("Phase17E pdf_records must be a tuple.")
     source_faction_ids = {row.faction_id for row in faction_detachments_2026_27.faction_rows()}
     seen: set[str] = set()
     package_ids: set[str] = set()
-    september = september_pdf_record()
+    current_by_id = {record.package_id: record for record in _current_pdf_records()}
     validated: list[Phase17EFactionPdfRecord] = []
     for record in records:
         if type(record) is not Phase17EFactionPdfRecord:
@@ -1227,9 +1232,9 @@ def _validate_pdf_records(
         if record.package_id in package_ids:
             raise Phase17EFactionCoverageError("Phase17E PDF package IDs must be unique.")
         package_ids.add(record.package_id)
-        if record.package_id == september.package_id:
-            if record != september:
-                raise Phase17EFactionCoverageError("World Eaters September PDF identity changed.")
+        if record.package_id in current_by_id:
+            if record != current_by_id[record.package_id]:
+                raise Phase17EFactionCoverageError("September faction PDF identity changed.")
         else:
             if record.faction_id in seen:
                 raise Phase17EFactionCoverageError(
@@ -1250,13 +1255,8 @@ def _validate_coverage_rows(
         raise Phase17EFactionCoverageError("Phase17E coverage_rows must be a tuple.")
     if not rows:
         raise Phase17EFactionCoverageError("Phase17E coverage_rows must not be empty.")
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-        world_eaters_faction_pack_2026_09,
-    )
-
     pdf_owners = {record.package_id: record.faction_id for record in pdf_records}
-    september_pdf = world_eaters_faction_pack_2026_09.SOURCE_PACKAGE_ID
-    september_source_prefix = f"{september_pdf}:"
+    current_by_faction = {record.faction_id: record for record in _current_pdf_records()}
     source_faction_ids = {row.faction_id for row in faction_detachments_2026_27.faction_rows()}
     source_detachment_ids = {
         (row.faction_id, row.detachment_id) for row in faction_detachments_2026_27.detachment_rows()
@@ -1276,13 +1276,15 @@ def _validate_coverage_rows(
             raise Phase17EFactionCoverageError(
                 "Phase17E coverage row references another PDF owner."
             )
-        has_september_source = any(
-            source_id.startswith(september_source_prefix) for source_id in row.source_ids
-        )
-        if has_september_source != (row.source_pdf_package_id == september_pdf):
-            raise Phase17EFactionCoverageError(
-                "September World Eaters source must match its PDF package."
+        current = current_by_faction.get(row.faction_id)
+        if current is not None:
+            has_current_source = any(
+                source_id.startswith(f"{current.package_id}:") for source_id in row.source_ids
             )
+            if has_current_source != (row.source_pdf_package_id == current.package_id):
+                raise Phase17EFactionCoverageError(
+                    f"September {current.faction_name} source must match its PDF package."
+                )
         if row.detachment_id is not None and (row.faction_id, row.detachment_id) not in (
             source_detachment_ids
         ):

@@ -995,7 +995,8 @@ def test_flickering_reality_fight_target_window_and_exact_replay(pay: bool) -> N
     assert replay.reproduced_exactly, replay.to_payload()
 
 
-def test_fates_in_flux_opponent_can_pay_for_a_live_hit_reroll() -> None:
+@pytest.mark.parametrize("pay_with_flux", [True, False], ids=["flux", "command-reroll"])
+def test_fates_in_flux_and_command_reroll_share_one_live_hit_roll(pay_with_flux: bool) -> None:
     battle = _scene(
         source.flickering_reality_hit_failure(),
         "Lord of Change",
@@ -1018,6 +1019,7 @@ def test_fates_in_flux_opponent_can_pay_for_a_live_hit_reroll() -> None:
         amount=1,
         source_id="fixture:prior-flux",
     )
+    grant_cp(battle.state, player_id="opponent", amount=1)
     session = battle.session
     _decline_fight_preselection_stratagems(session)
     select_fight(session, "foe:enemy")
@@ -1036,20 +1038,46 @@ def test_fates_in_flux_opponent_can_pay_for_a_live_hit_reroll() -> None:
     saved = session.to_persistence_payload()
     restored = LocalGameSession.from_persistence_payload(saved)
     assert restored.to_persistence_payload() == saved
-    restored.submit_option(
-        request_id=offer.request_id, option_id="reroll:0", result_id="paid-attack-hit"
+    roll_id = offer.payload["roll_id"]
+    assert isinstance(roll_id, str)
+    outcome = restored.submit_option(
+        request_id=offer.request_id,
+        option_id="reroll:0" if pay_with_flux else "decline",
+        result_id="paid-attack-hit",
     )
+    if not pay_with_flux:
+        ordinary = request(outcome, STRATAGEM_DECISION_TYPE)
+        assert ordinary.actor_id == "opponent"
+        (reroll_option,) = tuple(
+            option for option in ordinary.options if "command-reroll" in option.option_id
+        )
+        command_checkpoint = restored.to_persistence_payload()
+        restored = LocalGameSession.from_persistence_payload(command_checkpoint)
+        assert restored.to_persistence_payload() == command_checkpoint
+        outcome = restored.submit_option(
+            request_id=ordinary.request_id,
+            option_id=reroll_option.option_id,
+            result_id="ordinary-command-hit",
+        )
+        (resolved,) = events(restored, "command_reroll_resolved")
+        assert resolved["updated_roll_state"] == validate_json_value(
+            latest_roll_state(
+                decisions=restored.lifecycle.decision_controller, roll_id=roll_id
+            ).to_payload()
+        )
+    assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome.payload
     state = restored.lifecycle.state
     assert state is not None
-    assert (
-        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
-        == 2
-    )
-    assert (
-        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
-        == 0
-    )
-    assert len(events(restored, PAID_REROLL_TRANSFER_EVENT)) == 1
+    assert state.command_point_total("opponent") == int(pay_with_flux)
+    assert state.faction_resource_total(
+        player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND
+    ) == 1 + int(pay_with_flux)
+    assert state.faction_resource_total(
+        player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND
+    ) == int(not pay_with_flux)
+    assert len(events(restored, PAID_REROLL_TRANSFER_EVENT)) == int(pay_with_flux)
+    final = latest_roll_state(decisions=restored.lifecycle.decision_controller, roll_id=roll_id)
+    assert len(final.rerolls) == 1
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="paid-attack-hit")
     ).run()
@@ -1620,6 +1648,95 @@ def test_melancholic_miasma_command_has_no_out_of_shadow_target() -> None:
     assert not events(battle.session, "battle_shock_test_requested")
 
 
+def test_unholy_vigour_catalog_save_grant_survives_restore_and_replay() -> None:
+    from warhammer40k_core.engine.effects import EffectExpiration
+    from warhammer40k_core.engine.runtime_modifiers import SaveOptionModifierContext
+    from warhammer40k_core.engine.saves import SaveKind, SaveOption
+
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    prince = replace(
+        selection(definitions, "000001149", "prince"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    battle = scene(
+        definitions,
+        (prince,),
+        (selection(definitions, "000001117", "enemy"),),
+        phase=BattlePhase.SHOOTING,
+        active="opponent",
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+    )
+    locate(battle, "own:prince", (Pose.at(18, 18),))
+    locate(battle, "foe:enemy", (Pose.at(27, 18),))
+    anchor(battle)
+    offered = request(
+        battle.session.advance_until_decision_or_terminal(),
+        "select_catalog_any_phase_once_per_battle_ability",
+    )
+    assert isinstance(offered.payload, dict)
+    assert offered.payload["ability_id"] == "000001149:unholy-vigour"
+    source_id = offered.payload["source_rule_id"]
+    target = battle.units["own:prince"].own_models[0]
+    attacker = battle.units["foe:enemy"].own_models[0]
+    profile = next(
+        weapon
+        for gear in definitions.package.army_catalog.wargear
+        if gear.wargear_id in attacker.wargear_ids
+        for weapon in gear.weapon_profiles
+        if weapon.range_profile.kind is RangeProfileKind.DISTANCE
+    )
+    saved = battle.session.to_persistence_payload()
+    for accept in (False, True):
+        restored = LocalGameSession.from_persistence_payload(saved)
+        assert restored.to_persistence_payload() == saved
+        suffix = ":use" if accept else ":decline"
+        option = next(option for option in offered.options if option.option_id.endswith(suffix))
+        status = restored.submit_option(
+            request_id=offered.request_id,
+            option_id=option.option_id,
+            result_id=f"vigour{suffix}",
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+        state = restored.lifecycle.state
+        assert state is not None
+        registry = runtime_content_bundle(restored.lifecycle).runtime_modifier_registry
+        (save,) = registry.modified_save_options(
+            SaveOptionModifierContext(
+                state=state,
+                target_unit_instance_id="own:prince",
+                save_options=(SaveOption(SaveKind.INVULNERABLE, 4, 4, 0),),
+                source_phase=BattlePhase.SHOOTING,
+                attacking_unit_instance_id="foe:enemy",
+                attacker_model_instance_id=attacker.model_instance_id,
+                weapon_profile=profile,
+                allocated_model_instance_id=target.model_instance_id,
+            )
+        )
+        assert save.target_number == (3 if accept else 4)
+        effects = tuple(
+            effect
+            for effect in state.persisting_effects_for_unit("own:prince")
+            if effect.source_rule_id == source_id
+        )
+        assert tuple(effect.expiration for effect in effects) == (
+            (
+                EffectExpiration.end_phase(
+                    battle_round=1, phase=BattlePhase.SHOOTING, player_id="opponent"
+                ),
+            )
+            if accept
+            else ()
+        )
+        live = restored.to_persistence_payload()
+        assert LocalGameSession.from_persistence_payload(live).to_persistence_payload() == live
+        replay = ReplayRunner.from_payload(
+            restored.replay_artifact(artifact_id=f"unholy-vigour{suffix}")
+        ).run()
+        assert replay.reproduced_exactly, replay.to_payload()
+
+
 @pytest.mark.parametrize(
     ("bearer_x", "attacker_x", "blocked"),
     [(20, 37, True), (11, 30, False), (4, 37, False)],
@@ -2124,28 +2241,105 @@ def test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy(
     assert replay.reproduced_exactly, replay.to_payload()
 
 
+def _with_foetid_resurgence_beasts(definitions: Section02Definitions) -> Section02Definitions:
+    from tools.ability_support_sources import load_ability_support_sources
+    from tools.generate_ability_support_matrix import DEFAULT_SOURCE_JSON_DIR
+
+    from tests.support.wahapedia_source_fixtures import (
+        bridge_package_id,
+        catalog_package_id,
+        catalog_version,
+    )
+    from warhammer40k_core.core.model_geometry_catalog import (
+        GeometryEvidenceKind,
+        GeometryReviewStatus,
+        GeometrySourceUnits,
+    )
+    from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
+    from warhammer40k_core.rules.wahapedia_bridge import (
+        ModelHeightOverride,
+        build_wahapedia_canonical_bridge_artifacts,
+    )
+
+    sheet_id = "000001134"
+    tables = build_wahapedia_canonical_bridge_artifacts(
+        source_artifacts=load_ability_support_sources(DEFAULT_SOURCE_JSON_DIR),
+        bridge_package_id=bridge_package_id(),
+        datasheet_ids=(sheet_id,),
+        height_overrides=(
+            # Same planar test fixture premise as Disease of Mirth. The revival
+            # check uses the sourced footprint, and this does not enter the roster.
+            ModelHeightOverride(
+                datasheet_id=sheet_id,
+                model_name="Beasts Of Nurgle",
+                height=30.0,
+                height_units=GeometrySourceUnits.MILLIMETERS,
+                height_source_id="test:foetid-resurgence:beasts-of-nurgle:height",
+                height_document_reference="Disease of Mirth planar test geometry",
+                reviewer_status=GeometryReviewStatus.PROVISIONAL_ESTIMATE,
+                evidence_kind=GeometryEvidenceKind.UNVERIFIED_ESTIMATE,
+            ),
+        ),
+    )
+    beast = build_canonical_catalog_report(
+        package_id=catalog_package_id(), catalog_version=catalog_version(), source_artifacts=tables
+    ).require_success()
+    package = definitions.package
+    catalog = package.army_catalog
+    updated = replace(
+        catalog,
+        datasheets=(*catalog.datasheets, *beast.army_catalog.datasheets),
+        wargear=(*catalog.wargear, *beast.army_catalog.wargear),
+        detachments=tuple(
+            replace(row, unit_datasheet_ids=(*row.unit_datasheet_ids, sheet_id))
+            if row.detachment_id == source.PLAGUE_LEGION
+            else row
+            for row in catalog.detachments
+        ),
+    )
+    return Section02Definitions(
+        replace(
+            package,
+            army_catalog=updated,
+            model_geometries=(*package.model_geometries, *beast.model_geometries),
+        ),
+        definitions.preparation_seconds,
+    )
+
+
 @pytest.mark.parametrize(
-    ("sheet_id", "accept"), [("000001465", True), ("000001465", False), ("000001132", True)]
+    ("sheet_id", "accept"),
+    [
+        ("000001465", True),
+        ("000001465", False),
+        ("000001132", True),
+        ("000001134", True),
+    ],
+    ids=["monster-heal", "monster-decline", "battleline-revive", "ordinary-revive-one"],
 )
-def test_foetid_resurgence_heals_monster_or_revives_battleline_and_replays(
+def test_foetid_resurgence_heals_monster_or_revives_and_replays(
     sheet_id: str,
     accept: bool,
 ) -> None:
     definitions = _aura_component_definitions(source.PLAGUE_LEGION)
     monster = sheet_id == "000001465"
+    ordinary = sheet_id == "000001134"
+    if ordinary:
+        definitions = _with_foetid_resurgence_beasts(definitions)
     battle = scene(
         definitions,
-        (selection(definitions, sheet_id, "target"),),
+        (selection(definitions, sheet_id, "target", full=ordinary),),
         (selection(definitions, "000002582", "enemy"),),
         phase=BattlePhase.COMMAND,
         detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
     )
     models = battle.units["own:target"].own_models
+    spacing = 2.7 if ordinary else 1.5
     locate(
         battle,
         "own:target",
         tuple(
-            Pose.at(14 + 1.5 * (index % 3), 18 + 1.5 * (index // 3))
+            Pose.at(14 + spacing * (index % 3), 18 + spacing * (index // 3))
             for index, _model in enumerate(models)
         ),
     )
@@ -2291,6 +2485,16 @@ def test_foetid_resurgence_heals_monster_or_revives_battleline_and_replays(
         assert updated.current_wounds == min(start + amount, model.initial_wounds)
     else:
         assert updated.current_wounds == updated.initial_wounds
+        if ordinary:
+            target = rules_unit_view_by_id(state=state, unit_instance_id="own:target")
+            assert {"BATTLELINE", "MONSTER"}.isdisjoint(target.keywords)
+            (revival,) = events(session, "healing_resolved")
+            effect = revival["effect"]
+            assert isinstance(effect, dict)
+            assert effect["amount"] == 1
+            source_context = effect["source_context"]
+            assert isinstance(source_context, dict)
+            assert source_context["d3_result"] is None
     assert sum(
         row["command_point_cost"] == 2
         for row in events(session, "stratagem_used")
@@ -2302,7 +2506,7 @@ def test_foetid_resurgence_heals_monster_or_revives_battleline_and_replays(
     assert replay.reproduced_exactly, replay.to_payload()
 
 
-def _complete_legion_prince_charge(*, god: str, command_points: int = 0) -> Scene:
+def _complete_legion_charge(*, god: str, command_points: int = 0, monster: bool = True) -> Scene:
     definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
     charger = replace(
         selection(definitions, "000001149", "charger"),
@@ -2310,6 +2514,9 @@ def _complete_legion_prince_charge(*, god: str, command_points: int = 0) -> Scen
             MusteringOptionSelection(f"000001149:daemonic-allegiance:{god}"),
         ),
     )
+    if not monster:
+        assert god == "slaanesh"
+        charger = selection(definitions, "000001145", "charger")
     target = replace(
         selection(definitions, "000001149", "enemy"),
         mustering_option_selections=(
@@ -2323,11 +2530,28 @@ def _complete_legion_prince_charge(*, god: str, command_points: int = 0) -> Scen
         phase=BattlePhase.CHARGE,
         detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
     )
-    locate(battle, "own:charger", (Pose.at(16.25, 18),))
+    models = battle.units["own:charger"].own_models
+    locate(
+        battle,
+        "own:charger",
+        tuple(Pose.at(16.25 - index * 2.5, 18) for index in range(len(models))),
+    )
     locate(battle, "foe:enemy", (Pose.at(21, 18),))
     if command_points:
         grant_cp(battle.state, player_id="owner", amount=command_points)
     anchor(battle)
+    if not monster:
+        destroy_models_with_recorded_mortal_wounds(
+            state=battle.state,
+            decisions=battle.session.lifecycle.decision_controller,
+            unit_instance_id="own:charger",
+            model_instance_ids=tuple(model.model_instance_id for model in models[1:]),
+            application_id="fixture:cavalcade-prior-casualties",
+            destroying_player_id="opponent",
+        )
+        battle.session._initial_replay_lifecycle_payload = deepcopy(  # pyright: ignore[reportPrivateUsage]
+            battle.session.lifecycle.to_payload()
+        )
     charging = request(battle.session.advance_until_decision_or_terminal())
     for _ in range(6):
         if charging.decision_type == STRATAGEM_DECISION_TYPE:
@@ -2371,8 +2595,13 @@ def _complete_legion_prince_charge(*, god: str, command_points: int = 0) -> Scen
     )
     move = charge_targets(battle.session, ("foe:enemy",))
     assert move.decision_type == "submit_movement_proposal"
+    facing = Pose.at(0, 0).facing
+    enemy = battle.units["foe:enemy"].own_models[0]
+    contact = models[0].geometry.base_shape().radius_at_angle(
+        0, facing
+    ) + enemy.geometry.base_shape().radius_at_angle(180, facing)
     dx = min(
-        4.75 - 60 / 25.4 - 1e-9, charge_roll(battle.session).movement_budget.maximum_distance_inches
+        4.75 - contact - 1e-9, charge_roll(battle.session).movement_budget.maximum_distance_inches
     )
     finished = propose_charge(
         battle.session,
@@ -2387,7 +2616,7 @@ def _complete_legion_prince_charge(*, god: str, command_points: int = 0) -> Scen
 
 @pytest.mark.parametrize("answer", ["use", "decline", None])
 def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None) -> None:
-    battle = _complete_legion_prince_charge(god="nurgle" if answer is None else "slaanesh")
+    battle = _complete_legion_charge(god="nurgle" if answer is None else "slaanesh")
     offered = battle.session.advance_until_decision_or_terminal().decision_request
     assert offered is not None
     if answer is None:
@@ -2776,9 +3005,13 @@ def test_archagonists_targets_one_monster_or_two_unselected_non_monsters(target_
     assert replay.reproduced_exactly, replay.to_payload()
 
 
-@pytest.mark.parametrize("accept", [False, True])
-def test_cavalcade_of_blades_monster_rolls_six_dice_after_its_charge(accept: bool) -> None:
-    battle = _complete_legion_prince_charge(god="slaanesh", command_points=1)
+@pytest.mark.parametrize(
+    ("monster", "accept"),
+    [(True, False), (True, True), (False, True)],
+    ids=["monster-decline", "monster-six-dice", "seeker-one-die"],
+)
+def test_cavalcade_of_blades_uses_native_charge_engagement(monster: bool, accept: bool) -> None:
+    battle = _complete_legion_charge(god="slaanesh", command_points=1, monster=monster)
     for _ in range(5):
         offered = request(battle.session.advance_until_decision_or_terminal())
         if offered.decision_type == STRATAGEM_DECISION_TYPE:
@@ -2830,10 +3063,14 @@ def test_cavalcade_of_blades_monster_rolls_six_dice_after_its_charge(accept: boo
         roll = result["roll"]
         assert isinstance(roll, dict)
         faces = DiceRollState.from_payload(cast(DiceRollStatePayload, roll)).current_values
-        assert len(faces) == 6
+        assert len(faces) == (6 if monster else 1)
+        if monster:
+            assert result["mortal_wounds"]
+        else:
+            survivor = battle.units["own:charger"].own_models[0].model_instance_id
+            assert result["engaged_model_instance_ids"] == [survivor]
         assert result["mortal_wounds"] == sum(value >= 4 for value in faces)
-        assert result["mortal_wounds"]
-        assert isinstance(result["application"], dict)
+        assert isinstance(result["application"], dict) == bool(result["mortal_wounds"])
     else:
         assert not results
     assert state.command_point_total("owner") == int(not accept)
@@ -3768,8 +4005,12 @@ def test_sensory_excruciation_tests_both_sides_within_shadow_and_replays(accept:
     assert replay.reproduced_exactly, replay.to_payload()
 
 
+@pytest.mark.parametrize("phase", [BattlePhase.SHOOTING, BattlePhase.FIGHT])
 @pytest.mark.parametrize("accept", [True, False])
-def test_fever_visions_native_shooting_tests_a_hit_target_and_replays(accept: bool) -> None:
+def test_fever_visions_native_attacks_test_a_hit_target_and_replay(
+    phase: BattlePhase,
+    accept: bool,
+) -> None:
     definitions = _aura_component_definitions(source.PLAGUE_LEGION)
     prince = replace(
         selection(definitions, "000001149", "attacker"),
@@ -3785,12 +4026,26 @@ def test_fever_visions_native_shooting_tests_a_hit_target_and_replays(accept: bo
             selection(definitions, sheets["Bloodthirster"], "target"),
             selection(definitions, sheets["Rotigus"], "unhit"),
         ),
-        phase=BattlePhase.SHOOTING,
+        phase=phase,
         detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
         rng_seed_label="fever-visions-hit-target",
     )
     locate(battle, "own:attacker", (Pose.at(14, 18),))
-    locate(battle, "foe:target", (Pose.at(22, 18),))
+    target_x = 22.0
+    if phase is BattlePhase.FIGHT:
+        facing = Pose.at(0, 0).facing
+        attacker_model = battle.units["own:attacker"].own_models[0]
+        target_model = battle.units["foe:target"].own_models[0]
+        target_x = (
+            14.0
+            + attacker_model.geometry.base_shape().radius_at_angle(0, facing)
+            + target_model.geometry.base_shape().radius_at_angle(180, facing)
+            + 1e-9
+        )
+        checkpoint(
+            battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:attacker", "foe:target")
+        )
+    locate(battle, "foe:target", (Pose.at(target_x, 18),))
     locate(battle, "foe:unhit", (Pose.at(50, 34),))
     grant_cp(battle.state, player_id="owner", amount=1)
     anchor(battle)
@@ -3830,8 +4085,15 @@ def test_fever_visions_native_shooting_tests_a_hit_target_and_replays(accept: bo
     state = restored.lifecycle.state
     assert state is not None
     assert state.command_point_total("owner") == int(not accept)
-    declaration = shooting_request(restored, "own:attacker")
-    (row,) = weapon_rows(declaration)
+    if phase is BattlePhase.FIGHT:
+        declaration = select_fight(restored, "own:attacker")
+        assert declaration.decision_type == "submit_melee_declaration"
+        row = next(
+            row for row in weapon_rows(declaration) if row["engaged_target_unit_instance_ids"]
+        )
+    else:
+        declaration = shooting_request(restored, "own:attacker")
+        (row,) = weapon_rows(declaration)
     attacker = battle.units["own:attacker"].own_models[0]
     profile = next(
         profile
@@ -3848,17 +4110,21 @@ def test_fever_visions_native_shooting_tests_a_hit_target_and_replays(accept: bo
             attacker_model_instance_id=attacker.model_instance_id,
             target_unit_instance_id="foe:target",
             weapon_profile=profile,
-            source_phase=BattlePhase.SHOOTING,
+            source_phase=phase,
         )
     )
     fever_modifiers = tuple(
         row for row in modifiers if row.source_id == source.FEVER_VISIONS_SOURCE_ID
     )
     assert tuple(row.operand for row in fever_modifiers) == ((1,) if accept else ())
-    sent = restored.submit_parameterized_payload(
-        request_id=declaration.request_id,
-        result_id="fever:declare",
-        payload=shooting_payload(declaration, [row], ("foe:target",)),
+    sent = (
+        declare(restored)
+        if phase is BattlePhase.FIGHT
+        else restored.submit_parameterized_payload(
+            request_id=declaration.request_id,
+            result_id="fever:declare",
+            payload=shooting_payload(declaration, [row], ("foe:target",)),
+        )
     )
     assert sent.status_kind is not LifecycleStatusKind.INVALID, sent.payload
     finish_attacks(restored)

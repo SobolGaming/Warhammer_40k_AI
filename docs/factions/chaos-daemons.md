@@ -9,10 +9,10 @@ This page separates source data from executable rules. An `Implemented` row has 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
 | Detachment rules | 9 | 6 | 0 | 3 |
-| Enhancements | 29 | 17 | 0 | 12 |
-| Stratagems | 46 | 28 | 0 | 18 |
+| Enhancements | 29 | 29 | 0 | 0 |
+| Stratagems | 46 | 46 | 0 | 0 |
 
-Across army, detachment, Enhancement, and Stratagem records, 52 exact source rows currently have engine consumers.
+Across army, detachment, Enhancement, and Stratagem records, 85 exact source rows currently have engine consumers.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 
@@ -73,10 +73,10 @@ The checked-in v995 app roster [`cavalcade-shadow-bloodthirster.json`](../../dat
 | Blood Legion | Brazenmaw<br>Fury's Cage<br>Gateway Unto Damnation<br>Slaughterthirst (Aura) | None |
 | Cavalcade of Chaos | Apocalyptic Steeds (Upgrade)<br>Soul-shattering Charge (Upgrade) | None |
 | Daemonic Incursion | A'rgath, the King of Blades<br>Soulstealer<br>The Endless Gift<br>The Everstave | None |
-| Legion of Excess | None | Avatar of Perfection<br>Dreaming Crown (Aura)<br>False Majesty (Aura)<br>Soul Glutton |
+| Legion of Excess | Avatar of Perfection<br>Dreaming Crown (Aura)<br>False Majesty (Aura)<br>Soul Glutton | None |
 | Lords of the Warp | Swollen with Power (Upgrade) | None |
-| Plague Legion | None | Cankerblight<br>Droning Shroud (Aura)<br>Font of Spores (Aura)<br>Maggot Maws |
-| Scintillating Legion | None | Improbable Shield (Aura)<br>Inescapable Eye<br>Infernal Puppeteer<br>Neverblade |
+| Plague Legion | Cankerblight<br>Droning Shroud (Aura)<br>Font of Spores (Aura)<br>Maggot Maws | None |
+| Scintillating Legion | Improbable Shield (Aura)<br>Inescapable Eye<br>Infernal Puppeteer<br>Neverblade | None |
 | Shadow Legion | Fade to Darkness<br>Leaping Shadows<br>Malice Made Manifest<br>Mantle of Gloom (Aura) | None |
 | Warptide | Bane-forged Weapons (Upgrade)<br>Soul-hungry Slaughterers (Upgrade) | None |
 
@@ -87,10 +87,10 @@ The checked-in v995 app roster [`cavalcade-shadow-bloodthirster.json`](../../dat
 | Blood Legion | BLOOD BEGETS SKULLS<br>FOOLS' FLIGHT<br>GORE-HUNGRY ONSLAUGHT<br>SHEATHED IN BRASS<br>SKULLS BEGET BLOOD<br>WRATH UNDENIABLE | None |
 | Cavalcade of Chaos | From Beyond the Veil<br>Inescapable Manifestations<br>Warp-Riders | None |
 | Daemonic Incursion | Corrupt Realspace<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>The Realm of Chaos<br>Warp Surge | None |
-| Legion of Excess | None | ARCHAGONISTS<br>CAVALCADE OF BLADES<br>OVERWHELMING EXCESS<br>PHANTASMAL LONGING<br>SENSORY EXCRUCIATION<br>THIEVES OF PAIN |
+| Legion of Excess | ARCHAGONISTS<br>CAVALCADE OF BLADES<br>OVERWHELMING EXCESS<br>PHANTASMAL LONGING<br>Rapturous Agony<br>SENSORY EXCRUCIATION | None |
 | Lords of the Warp | Bilious Blessing<br>Call to Murder<br>Carnival of Excess<br>Skirling Magicks | None |
-| Plague Legion | None | FEVER VISIONS<br>FOETID RESURGENCE<br>MURKSHADOWS<br>PLAGUE OF WOES<br>ROT AND RENEWAL<br>SEEPING VIRULENCE |
-| Scintillating Legion | None | DELIRIUM UNMADE<br>FATEBORNE NIGHTMARES<br>FICKLEFIRE<br>FLICKERING REALITY<br>IMPOSSIBLE ECLIPSE<br>PYROGENESIS |
+| Plague Legion | FEVER VISIONS<br>FOETID RESURGENCE<br>MURKSHADOWS<br>PLAGUE OF WOES<br>ROT AND RENEWAL<br>SEEPING VIRULENCE | None |
+| Scintillating Legion | DELIRIUM UNMADE<br>FATEBORNE NIGHTMARES<br>FICKLEFIRE<br>FLICKERING REALITY<br>IMPOSSIBLE ECLIPSE<br>PYROGENESIS | None |
 | Shadow Legion | BINDING SHADOW<br>CHANNELLED WRATH<br>DEATH DENIED<br>ENCROACHING DARKNESS<br>SHADE PATH<br>SPITEFUL DEMISE | None |
 | Warptide | Daemonic Infestation<br>Incorporeal Entities<br>Soulseeing | None |
 

@@ -7000,7 +7000,7 @@
     }
   ],
   "equivalent_group_count": 321,
-  "exact_text_only_member_count": 3150,
+  "exact_text_only_member_count": 3117,
   "generated_by": "uv run python tools/generate_ability_support_matrix.py",
   "member_count": 4099,
   "members": [
@@ -66610,31 +66610,30 @@
     {
       "content_kind": "detachment_rule",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "272b900a092900063c3aafa47a8a6a835d5958b4fcf89a704338981598da5e5a",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:chaos-daemons:legion-of-excess:rule",
-      "normalized_text_hash": "a11f5ade7b57d9f76481fa2587182874be51607c699223152ad7fcb9944a74d4",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "phase17e:chaos-daemons:legion-of-excess:rule",
       "rule_name": "Legion of Excess detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:rule"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009804",
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009805"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:beguiling-aura",
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009804:description",
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009805:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -66667,57 +66666,57 @@
     {
       "content_kind": "detachment_rule",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "f3fe24aafdb65646d7af9d5f23805b5d6d4e687b58ca917c2b13606b3220b0c2",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:chaos-daemons:plague-legion:rule",
-      "normalized_text_hash": "6805808284212bf7b0018c24349a1254293b92cfbb0a104b0872c3ddec09ce37",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "phase17e:chaos-daemons:plague-legion:rule",
       "rule_name": "Plague Legion detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:rule"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009818"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:melancholic-miasma"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009818:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "detachment_rule",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "9c4d09b35b77f47986e3a6d575eb1d24686c417ff935a846e02fa51026a093c2",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:chaos-daemons:scintillating-legion:rule",
-      "normalized_text_hash": "fd3dc4eb51fed448a4795fd61ca0b626c132c1ac07ac6ace3b2780881746b57d",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "phase17e:chaos-daemons:scintillating-legion:rule",
       "rule_name": "Scintillating Legion detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:rule"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009809"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:fates-in-flux"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000009809:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -73533,113 +73532,113 @@
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "bdbb7b70d26d225eb1a00a23d3f976f41545f590edb5a281fb605782b0542bbb",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:legion-of-excess:000009806002",
-      "normalized_text_hash": "0b6f5f86328e18b08293158169b255bd050b9c64a19f4d633026988106983a1c",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009806002",
       "rule_name": "False Majesty (Aura)",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:enhancements"
+      ],
       "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806002"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:false-majesty"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806002:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "4ddf541e6acbee548c53b4eac2a94767700c0d3b3c83de3f4c92549efe8017bc",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:legion-of-excess:000009806003",
-      "normalized_text_hash": "657f48b19f988214bed0c8dfaefed16cdf672b622d585bbf1576ed1cd037ee7c",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009806003",
       "rule_name": "Dreaming Crown (Aura)",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:enhancements"
+      ],
       "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806003"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:dreaming-crown"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806003:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "ee2c6b9204b7c273124babd1dddef644951a1339d39492e5ae0f29845453d3a0",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:legion-of-excess:000009806004",
-      "normalized_text_hash": "aa338a139a2726f67419073c5a8f142d9eba232a18345490a93703c653d4875b",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009806004",
       "rule_name": "Avatar of Perfection",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:enhancements"
+      ],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806004"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:avatar-of-perfection"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806004:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "15eb12ab5d5bb09dbad882b68c461feda75d53c67dc9290ad10b26d99a8cbdac",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:legion-of-excess:000009806005",
-      "normalized_text_hash": "42512a382d2a9c5c53368d89aa6ac1f3a4f6a1953bc28ea87b85fcb0ee38259e",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009806005",
       "rule_name": "Soul Glutton",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:enhancements"
+      ],
       "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806005"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:soul-glutton"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009806005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -73674,225 +73673,225 @@
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "92abdd56569c837d7ccf991ca8484831fce623c81f689898649336d777f0bd59",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:plague-legion:000009819002",
-      "normalized_text_hash": "040dca4cf8e0cdeffc7381ff1d68bd1e63ce122924a9d15f90fe9b385831db91",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009819002",
       "rule_name": "Cankerblight",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:enhancements"
+      ],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819002"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:cankerblight"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819002:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "8cc3a802e592823b66f8ec0199d109fc4110a847808ecc24277ae2be046c994a",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:plague-legion:000009819003",
-      "normalized_text_hash": "b2ed2a3ebfad41d43d66dd39d5a4f0a0e1df399eca6139fb9268358fe2acbb1d",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009819003",
       "rule_name": "Maggot Maws",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:enhancements"
+      ],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819003"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:maggot-maws"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819003:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "3ef895cd9e6b2b528b535eabc984052feda9e3f2b50cfd9d1111bf729b154544",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:plague-legion:000009819004",
-      "normalized_text_hash": "025d3f2a85daeb4d7c52c09c70dbb634232652181c9e447772e89386d9e1b6e4",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009819004",
       "rule_name": "Droning Shroud (Aura)",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:enhancements"
+      ],
       "semantic_context_hash": "5cb1248285d9e048953918e0b6eb995b3633539154fe39e58104827aaa20ad1e",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819004"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:droning-shroud"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819004:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "92cf58e09e118c814308e51f26d087e2d99feed904e5dec947c9f5d0c81ba2f1",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:plague-legion:000009819005",
-      "normalized_text_hash": "2105b47df5307b370e153871338fda7c9933c1fc93feb82ee09f9a59cdc6e000",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009819005",
       "rule_name": "Font of Spores (Aura)",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:enhancements"
+      ],
       "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819005"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:font-of-spores"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009819005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "1cb6587d91d6e78458160863910a12e18352a0640dbd14dccd66dadd0906fa59",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:scintillating-legion:000009810002",
-      "normalized_text_hash": "61d8054cd798196d22fc47067819643b496b0a58b89b89dcc76e697c9cb8dc0f",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009810002",
       "rule_name": "Inescapable Eye",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:enhancements"
+      ],
+      "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810002"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:inescapable-eye"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810002:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "bf1f3659caac56212211863b788669427bea54d109842bfc5bb46a9437b5e55a",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:scintillating-legion:000009810003",
-      "normalized_text_hash": "ebef09e9d4bc753af1a4abbb13414af64fefd7d1502ef864cb5dcfc7eaf3ff27",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009810003",
       "rule_name": "Infernal Puppeteer",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:enhancements"
+      ],
+      "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810003"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:infernal-puppeteer"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810003:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "52d935af2ef972dc8d81ea46f2c304ac9ea5b40d13ccb0671a977f084b25b8ef",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:scintillating-legion:000009810004",
-      "normalized_text_hash": "9390e016410dee9f43856aa82b614f7e7eb3fc3035ab09e8d12d331de8a328e8",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009810004",
       "rule_name": "Neverblade",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:enhancements"
+      ],
+      "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810004"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810004:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "ed455bab6b3e18d74ba0d551eb4a0a28cd048ada85bb058fafe04b63399d82e2",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:chaos-daemons:scintillating-legion:000009810005",
-      "normalized_text_hash": "dbc34e94c3828d2bd4a97f178e2479e57dff542e5f57696cb9dab40b3cb99788",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009810005",
       "rule_name": "Improbable Shield (Aura)",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:enhancements"
+      ],
       "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810005"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:improbable-shield"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009810005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -98599,169 +98598,169 @@
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "afb97f81177f566ee47f3b83bd8a7a46807a8de1558dacd0ff8d76325eebc3be",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:legion-of-excess:000009807002",
-      "normalized_text_hash": "0247d9233ba613cb147c2a685887e9b69d7c161f943dd21195e052ba6dc67b05",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009807002",
-      "rule_name": "THIEVES OF PAIN",
+      "rule_name": "Rapturous Agony",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "5bc2dfe67a7b3d5b23c2c2932750c2a3e7fe867537cecd1d42ec9ff1e3a30e8d",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+      ],
+      "semantic_context_hash": "6d83b23493523da717ff1c03c9c267da380e31819d2b07dbddf3dcf66766672e",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807002"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:rapturous-agony"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807002:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "ecd2dc414f2c99ec5ec4b80081ba0eb33577de0f185738e9a95a2fae7b8dc126",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:legion-of-excess:000009807003",
-      "normalized_text_hash": "ccc8c26779e73e70bc5d0bf426ee638fd8881a10570e296aacc743151cbf9fe7",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009807003",
       "rule_name": "ARCHAGONISTS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+      ],
       "semantic_context_hash": "d2d1ecb8fb22ac19832e42c66b665fcba042e223228f61bcc829034de12be530",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807003"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:stratagem:000009807003"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807003:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "2f2be3a9f96b9dd55155a20670f3efd3a8dad6e01fdc26f51c7c95bc424b9491",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:legion-of-excess:000009807004",
-      "normalized_text_hash": "9ca29092fa2507d8b436c186c5bbbe9f533fffcad4826441d5102115f0bb69fc",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009807004",
       "rule_name": "SENSORY EXCRUCIATION",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+      ],
       "semantic_context_hash": "11458e0379ea7728cf75d2125c446305b57712046005fb1b1d2995283a79fc6b",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807004"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:sensory-excruciation"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807004:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "cee33ca998148d85c9554eaa1a452df5cac1ab5d8cfa38dc82558bc4caec8af2",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:legion-of-excess:000009807005",
-      "normalized_text_hash": "09e4403714f75bba610621d68610932c4554b78ad1f869e4a4b079ee5aebba77",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009807005",
       "rule_name": "PHANTASMAL LONGING",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+      ],
       "semantic_context_hash": "33ea687730264bbf9ab5c115349ae4594ab6c9f70de706eb009ed33e6df475c9",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807005"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:stratagem:000009807005"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "dc4c98e9e3cc896d48543cfa45a551031c04a18fd22d4909d212b18aa128805e",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:legion-of-excess:000009807006",
-      "normalized_text_hash": "bdae854379194efb602aa881f52e9e5d7773dab5d1324b5cacec0ad959da389b",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009807006",
       "rule_name": "CAVALCADE OF BLADES",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+      ],
       "semantic_context_hash": "dbbbca9884ca850e61d2cee91a2093b0b082a5fc6e4ecde72aa8d4a5636cce6a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807006"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:cavalcade-of-blades"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807006:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "e0293435164e888b3dfb4ae57ce253328cb0287f259b895dcc378e6025703c14",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:legion-of-excess:000009807007",
-      "normalized_text_hash": "470f32114c1757b2030fcf03d351d8aa941ce81ca15a71e6924e5cf404b55ab9",
+      "normalized_text_hash": null,
       "owner_id": "legion-of-excess",
       "owner_name": "Legion of Excess",
       "rule_id": "000009807007",
       "rule_name": "OVERWHELMING EXCESS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+      ],
       "semantic_context_hash": "f3e1e721c00a4973f09b34f645d16e378b99e7118f4b27511e3c515c7d3ea1e8",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807007"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:stratagem:000009807007"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009807007:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -98891,337 +98890,337 @@
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "b49b5e3d720595fdf577ad493a9da087012836594268ce74ef780497d67b7b1d",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:plague-legion:000009820002",
-      "normalized_text_hash": "2bc554d78d25c6feea3bf50ff17c6273285fae5a5844c0656763139a0de39aa8",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009820002",
       "rule_name": "SEEPING VIRULENCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+      ],
       "semantic_context_hash": "425dd4fd541ab61af5aac3cf3cab66498cdf142994130ad43a4769c1c8ca8c13",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820002"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:stratagem:000009820002"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820002:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "9cf2d080a2760f67f269c974637ba8324fc16057129d72cd65eeb932b1a58a77",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:plague-legion:000009820003",
-      "normalized_text_hash": "3bd1587da988adc7069546ad57d6d92414b1b6905ec8f18e93528f24ee4bbced",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009820003",
       "rule_name": "FEVER VISIONS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "6f02e63db0575a3d084e802e4618bfbca1ade7af76eaefd844be5cbc13f6eac5",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+      ],
+      "semantic_context_hash": "6be22b8ae970d2da7fbc44745ad39faac5633fd8a119ddd39d416e03469014b6",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820003"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:fever-visions"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820003:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "b6a3fd3e12dcb7d08155ea543813ee19e4360cd42b5ecc6b10dbad84e5fdd494",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:plague-legion:000009820004",
-      "normalized_text_hash": "d11cf222dfe28b08ed8cf1b0411e45b6b69d490763831ca9dfb9de7ba88c07d0",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009820004",
       "rule_name": "FOETID RESURGENCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+      ],
       "semantic_context_hash": "dc23a220b21f1503d0244458bb9d2ede2e3830f30b16426d948d9f84df2a27fe",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820004"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:foetid-resurgence"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820004:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "ec7df8f79048168b006a1ce4369ca7c62365443e0a224e674bd6f7d09b1c3a2b",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:plague-legion:000009820005",
-      "normalized_text_hash": "d7e4d614313e3dba8c06d184e59204e125395c8570430e9c276a1d8ff00d181c",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009820005",
       "rule_name": "ROT AND RENEWAL",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+      ],
       "semantic_context_hash": "b7ba955ba01eb28c5135c77acc9f6a6eba28e3ebb33e769e9f28cd1597e656aa",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820005"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:stratagem:000009820005"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "4dc3ec687d4de034a234be60d8bb21d5fb81abe6b67fc274efd97691878a973c",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:plague-legion:000009820006",
-      "normalized_text_hash": "9b9e098e8409b29e785eebc5c9b631b2848ca70c36fe34ec9ce0e4295d25e43b",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009820006",
       "rule_name": "MURKSHADOWS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+      ],
       "semantic_context_hash": "b261793ef0a0ff971903234efea6337584ef9301ed5c350c5e6d5fbf0dd1eaba",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820006"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:murkshadows"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820006:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "5752ed5a8849396ecdb1e41de77d9a17db28c5b81b710b3ef528c65bbd51d4fa",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:plague-legion:000009820007",
-      "normalized_text_hash": "0afd85075725e29419d1fb80998ab96e45e14f34b7961c64c67ffb22ec92a25e",
+      "normalized_text_hash": null,
       "owner_id": "plague-legion",
       "owner_name": "Plague Legion",
       "rule_id": "000009820007",
       "rule_name": "PLAGUE OF WOES",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "4db76df3ebb72d0052fa8bf59ec9e36a9ef6cc81c45a03635871a52b398e7266",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+      ],
+      "semantic_context_hash": "7da08e0447525dd6bdb0c5395c43e1395ec1fb1c36aa5a5458edef64a624084c",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820007"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:plague-of-woes"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009820007:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "fbb015cbad57fdcab484f73612dfdd9e6035facd8ea2d79e1caafb9d33a1128d",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:scintillating-legion:000009811002",
-      "normalized_text_hash": "900a93f2a6f0bb920d5ed268e44ba12fdbe21c5770489bc21dea71b44353012c",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009811002",
       "rule_name": "IMPOSSIBLE ECLIPSE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+      ],
       "semantic_context_hash": "65f2bb18bac1bd6bee3134c09609f7b9714e4c0db1b36868d4e4ceb4fcf16917",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811002"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:impossible-eclipse"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811002:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "65f1981a9e3c287af0b6ca4cfee1e5a346b05d83871bae2f345dfa058040b371",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:scintillating-legion:000009811003",
-      "normalized_text_hash": "2d5670e4a62d813d4a1e3f1e4883add830b09aa48741acf73697dfe6e078646c",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009811003",
       "rule_name": "PYROGENESIS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+      ],
       "semantic_context_hash": "cce5d8738a2f9cf8a855d5d1e73306448819450f4d3065a544b86023dd074c54",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811003"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:pyrogenesis"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811003:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "2e058e184ff6cdbb5047fb70be89e3877e6b3226dda45fe2506ade44ccf1abb6",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:scintillating-legion:000009811004",
-      "normalized_text_hash": "91f801b5d483385175acee318baa1db6512d10a7d07be7c71cef2d8c8ae8bb5c",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009811004",
       "rule_name": "FLICKERING REALITY",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "9d49ef03e98077cca9c9ce949c86211c72dfc5242b119ff5d4cbf9575c2391b5",
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+      ],
+      "semantic_context_hash": "1f0093fb5377491a34f1bc2c8c30b3441307800614d05a5f2bb88539e46dcdaa",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811004"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:stratagem:000009811004"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811004:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "38652b2f851a6f5973b87acb80f8122bd2d8ecff1e7f90e36bc9c66b8fdd98b0",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:scintillating-legion:000009811005",
-      "normalized_text_hash": "c773ebcfd95f65bfa22ba3383d816fff377b3c3bc5ef4acf8d8b946067f4c7cc",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009811005",
       "rule_name": "FATEBORNE NIGHTMARES",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+      ],
       "semantic_context_hash": "e92e4bd1cf814d3a857e446b6d17f487e4d1931e451417bc21773ab40d6140c0",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811005"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:stratagem:000009811005"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "5f9e73446631976041fbdfea2b445f7156feab22b958f0d5f4b67c0e9fb34da4",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:scintillating-legion:000009811006",
-      "normalized_text_hash": "8ef7df6754e273db9fdc52dde0f0b5496c175c755624e343472426f966760f5e",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009811006",
       "rule_name": "FICKLEFIRE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+      ],
       "semantic_context_hash": "15be810825653a8092c049ed593a596513532dd11c9a695bf89ef7a06e6cec6c",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811006"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:ficklefire"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811006:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "d0b7c5340e2278336e6b600cfdf4c725155b64ad429d207d12f2da14a758d319",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "chaos-daemons",
       "faction_name": "Chaos Daemons",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:chaos-daemons:scintillating-legion:000009811007",
-      "normalized_text_hash": "7ea4d4e1a20ec7544b5291f0fc1768eacf456ee30ac7cd8e3cebb0472e5ea2f5",
+      "normalized_text_hash": null,
       "owner_id": "scintillating-legion",
       "owner_name": "Scintillating Legion",
       "rule_id": "000009811007",
       "rule_name": "DELIRIUM UNMADE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+      ],
       "semantic_context_hash": "5983f3f16ce330161e6d6ae7f175de0005162b71ef596a17c528e37629b53cc7",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811007"
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:delirium-unmade"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000009811007:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -122167,8 +122166,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "92b2b412630e4e95c4da745d71d1795b1ea1d3a3c710827707600718366b5c1d",
-  "source_text_unavailable_member_count": 121,
+  "source_payload_checksum_sha256": "0240d2a291a37d4355bbe9998b025109943af54c173d30e791f07c83363d6ea1",
+  "source_text_unavailable_member_count": 154,
   "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "89c09759e52f121f75da3132b5f063ef62912dc8fa2e502b60264e9d3010a549"
+  "upstream_execution_checksum_sha256": "4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d"
 }

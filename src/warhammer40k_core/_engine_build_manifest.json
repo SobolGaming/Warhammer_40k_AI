@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:897f26182859f201abaaf0f68e0d912c191e1119d09895995f4b590a49e28688",
-  "fingerprint": "897f26182859f201abaaf0f68e0d912c191e1119d09895995f4b590a49e28688",
-  "resource_count": 3402,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:3f6cd752271e4f30b6e104bac0cbdee1ad5172f0b733e0161805dfdbf83125da",
+  "fingerprint": "3f6cd752271e4f30b6e104bac0cbdee1ad5172f0b733e0161805dfdbf83125da",
+  "resource_count": 3403,
   "resources": [
     {
       "byte_length": 113,
@@ -1230,9 +1230,9 @@
       "sha256": "f6bef97eb658ca613228c742dd3d425e08ca815f468f20f17b50095dd0cfe60d"
     },
     {
-      "byte_length": 71250,
+      "byte_length": 71328,
       "path": "warhammer40k_core/engine/attack_sequence_dice_rerolls.py",
-      "sha256": "f3ab86b042fde8d48a895a796a563d30763e35b59f480a8e892c3b1e663cbea1"
+      "sha256": "75b7d57c9a781c7dc1692a65f164cfc52b78fe0d886df9ba41ee620ae3190d50"
     },
     {
       "byte_length": 20889,
@@ -1260,9 +1260,9 @@
       "sha256": "c40d690eb2e660ab2798fc02d35efc0e852ebee6c05546487e15e8f45189fa99"
     },
     {
-      "byte_length": 39494,
+      "byte_length": 40518,
       "path": "warhammer40k_core/engine/attack_sequence_hit_wound.py",
-      "sha256": "616c10460c036ecc321b37abaccf3599d2c287c3ac0f087c0c1edd961849c5be"
+      "sha256": "f7f7ab5ca554ef97f22d2c22447eeba7f3fe070cfe46ab4b5664c3f921b63ea4"
     },
     {
       "byte_length": 17155,
@@ -16000,14 +16000,19 @@
       "sha256": "e2513ab7655637015defbc55b3d5961a41a5070dd986d6076f57c1e0f0127313"
     },
     {
-      "byte_length": 63713,
+      "byte_length": 63910,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_coverage_2026_27.py",
-      "sha256": "b13ebe7bc09c69d6181731afaba19fce73c57bda58a6a5eddd6e0cad62579298"
+      "sha256": "44b2c10061103807ab12b82af17d1898df126e0f2934c7917588b4f975176333"
     },
     {
       "byte_length": 35136,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_daemonic_incursion_ir_support_2026_27.py",
       "sha256": "40b8b6bd048364a0139ee36846971d1a096ae13db4e6594992db4abbbf584ce1"
+    },
+    {
+      "byte_length": 6637,
+      "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/faction_daemons_mono_god_current_coverage.py",
+      "sha256": "575d2024ac26c310bf08934dbd878715caf1821fb8c4d66d707bf6a871e9f29d"
     },
     {
       "byte_length": 34911,

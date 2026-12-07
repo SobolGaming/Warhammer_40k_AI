@@ -17530,7 +17530,7 @@
       "battle_shock_hook_ids": [
         "catalog-ir:selected-target-test-roll-modifier"
       ],
-      "bundle_summary_hash": "cdb40ab8bebb8a595157cc8873d8e01f6dcaa762ec6bef41ad08945d0b40f895",
+      "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
       "charge_declaration_hook_ids": [],
       "charge_roll_modifier_ids": [],
       "charge_target_restriction_hook_ids": [],
@@ -17560,6 +17560,7 @@
       "move_completion_rule_hook_ids": [
         "core-move-ability:super-heavy-walker:completion",
         "warhammer_40000_11th:aeldari:army_rule:sudden_strike",
+        "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit:charge-completion",
         "warhammer_40000_11th:genestealer_cults:army_rule:cult_ambush:marker-removal",
         "primary:surveil:move-marker-removal"
       ],
