@@ -26,6 +26,10 @@ from tests.support.section04_fixtures import (
     shooting_request,
     weapon_rows,
 )
+from tests.support.section11_fixtures import propose as propose_charge
+from tests.support.section11_fixtures import roll as charge_roll
+from tests.support.section11_fixtures import targets as charge_targets
+from tests.support.section11_fixtures import witness as charge_witness
 from tests.support.section12_fixtures import (
     begin as begin_fight,
 )
@@ -89,6 +93,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     melancholic_miasma_reaches,
 )
 from warhammer40k_core.engine.fall_back_hooks import FallBackEligibilityContext
+from warhammer40k_core.engine.fights_first import FightsFirstRegistry, fights_first_suppressed
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.hit_thresholds import classify_hit_roll, resolve_hit_thresholds
@@ -123,6 +128,7 @@ from warhammer40k_core.engine.rule_execution import (
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
+    AttackRerollPermissionContext,
     HitRollMinimumUnmodifiedSuccessContext,
     HitRollModifierContext,
     WeaponProfileModifierContext,
@@ -2200,5 +2206,131 @@ def test_foetid_resurgence_heals_monster_or_revives_battleline_and_replays(
     ) == int(accept)
     replay = ReplayRunner.from_payload(
         session.replay_artifact(artifact_id="foetid-resurgence")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("answer", ["use", "decline", None])
+def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None) -> None:
+    definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
+    god = "nurgle" if answer is None else "slaanesh"
+    charger = replace(
+        selection(definitions, "000001149", "charger"),
+        mustering_option_selections=(
+            MusteringOptionSelection(f"000001149:daemonic-allegiance:{god}"),
+        ),
+    )
+    target = replace(
+        selection(definitions, "000001149", "enemy"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    battle = scene(
+        definitions,
+        (charger,),
+        (target,),
+        phase=BattlePhase.CHARGE,
+        detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
+    )
+    locate(battle, "own:charger", (Pose.at(16.25, 18),))
+    locate(battle, "foe:enemy", (Pose.at(21, 18),))
+    anchor(battle)
+    charging = request(battle.session.advance_until_decision_or_terminal())
+    for _ in range(6):
+        if charging.decision_type != "select_catalog_any_phase_once_per_battle_ability":
+            break
+        finite_default(battle.session)
+        charging = request(battle.session.advance_until_decision_or_terminal())
+    assert charging.decision_type == "select_charging_unit", (
+        battle.state.current_battle_phase,
+        charging.decision_type,
+        charging.actor_id,
+    )
+    charge = next(
+        (option for option in charging.options if option.option_id == "own:charger"), None
+    )
+    assert charge is not None, charging.to_payload()
+    request(
+        battle.session.submit_option(
+            request_id=charging.request_id, option_id=charge.option_id, result_id="gambit:charger"
+        ),
+        "select_charge_targets",
+    )
+    move = charge_targets(battle.session, ("foe:enemy",))
+    assert move.decision_type == "submit_movement_proposal"
+    dx = min(
+        4.75 - 60 / 25.4 - 1e-9, charge_roll(battle.session).movement_budget.maximum_distance_inches
+    )
+    finished = propose_charge(
+        battle.session,
+        "own:charger",
+        ("foe:enemy",),
+        charge_witness(battle.state, "own:charger", dx=dx),
+        result_id="gambit:charge",
+    )
+    assert finished.status_kind is not LifecycleStatusKind.INVALID, finished.payload
+    offered = battle.session.advance_until_decision_or_terminal().decision_request
+    assert offered is not None
+    if answer is None:
+        assert offered.decision_type != "select_move_completion_effect"
+        assert not fights_first_suppressed(state=battle.state, unit_instance_id="own:charger")
+        return
+    assert offered.decision_type == "select_move_completion_effect"
+    assert isinstance(offered.payload, dict)
+    assert offered.payload["source_rule_id"] == source.SEDUCTIVE_GAMBIT_SOURCE_ID
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    result = restored.submit_option(
+        request_id=offered.request_id, option_id=answer, result_id="gambit:choose"
+    )
+    assert result.status_kind is not LifecycleStatusKind.INVALID, result.payload
+    state = restored.lifecycle.state
+    assert state is not None
+    accepted = answer == "use"
+    assert fights_first_suppressed(state=state, unit_instance_id="own:charger") is accepted
+    assert "own:charger" in FightsFirstRegistry.from_state(state).charged_unit_ids()
+    registry = runtime_content_bundle(restored.lifecycle).runtime_modifier_registry
+    for kind in ("hit", "wound"):
+        permission = registry.attack_reroll_permission_context(
+            AttackRerollPermissionContext(
+                state=state,
+                player_id="owner",
+                attacking_unit_instance_id="own:charger",
+                attacker_model_instance_id=battle.units["own:charger"]
+                .own_models[0]
+                .model_instance_id,
+                target_unit_instance_id="foe:enemy",
+                source_phase=BattlePhase.FIGHT,
+                roll_type=f"attack_sequence.{kind}",
+                timing_window=f"attack_sequence.{kind}",
+            )
+        )
+        if accepted:
+            assert permission is not None
+            assert permission.permission.source_id == source.SEDUCTIVE_GAMBIT_SOURCE_ID
+            condition = permission.source_payload.get(f"conditional_{kind}_reroll")
+            assert condition == ({"reroll_unmodified_values": [1]} if kind == "wound" else None)
+        else:
+            assert permission is None
+    for _ in range(8):
+        activation = request(restored.advance_until_decision_or_terminal())
+        if activation.decision_type == "select_fight_activation":
+            break
+        if activation.decision_type == "submit_movement_proposal":
+            moved = submit_move(restored)
+            assert moved.status_kind is not LifecycleStatusKind.INVALID, moved
+        else:
+            assert activation.decision_type == "select_catalog_any_phase_once_per_battle_ability"
+            finite_default(restored)
+    else:
+        raise AssertionError("Native Fight activation did not follow Charge completion.")
+    assert isinstance(activation.payload, dict)
+    assert activation.payload["ordering_band"] == (
+        "remaining_combats" if accepted else "fights_first"
+    )
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="seductive-gambit")
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()

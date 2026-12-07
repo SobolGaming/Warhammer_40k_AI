@@ -30,7 +30,10 @@ def core_ability_inventory(
     from warhammer40k_core.engine.catalog_conditional_leader_queries import (
         conditional_granted_ability_effects_for_unit,
     )
-    from warhammer40k_core.engine.fights_first import fights_first_model_inventory
+    from warhammer40k_core.engine.fights_first import (
+        fights_first_model_inventory,
+        fights_first_suppressed,
+    )
     from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
     from warhammer40k_core.engine.stealth import stealth_source_inventory
 
@@ -46,6 +49,9 @@ def core_ability_inventory(
         for source in sources
     }
     _, fight_grants = fights_first_model_inventory(state=state, view=view)
+    if fights_first_suppressed(state=state, unit_instance_id=view.unit_instance_id):
+        groups.pop(CoreAbilityFamily.FIGHTS_FIRST, None)
+        fight_grants = ()
     for source, model_ids in fight_grants:
         if (
             source.unit_instance_id == view.unit_instance_id
@@ -100,6 +106,7 @@ def _has_runtime_core_grants(state: GameState, registry: RuntimeModifierRegistry
     from warhammer40k_core.engine.fights_first import (
         CHARGE_FIGHTS_FIRST_EFFECT_KIND,
         FIGHTS_FIRST_EFFECT_KIND,
+        FIGHTS_FIRST_SUPPRESSION_EFFECT_KIND,
     )
     from warhammer40k_core.engine.generic_rule_effect_payloads import (
         generic_rule_effect_payload_grants_ability,
@@ -113,7 +120,11 @@ def _has_runtime_core_grants(state: GameState, registry: RuntimeModifierRegistry
         isinstance(payload := effect.effect_payload, dict)
         and (
             payload.get("effect_kind")
-            in {FIGHTS_FIRST_EFFECT_KIND, CHARGE_FIGHTS_FIRST_EFFECT_KIND}
+            in {
+                FIGHTS_FIRST_EFFECT_KIND,
+                CHARGE_FIGHTS_FIRST_EFFECT_KIND,
+                FIGHTS_FIRST_SUPPRESSION_EFFECT_KIND,
+            }
             or any(
                 generic_rule_effect_payload_grants_ability(payload, ability=ability)
                 for ability in ("fights_first", "infiltrators", "stealth")

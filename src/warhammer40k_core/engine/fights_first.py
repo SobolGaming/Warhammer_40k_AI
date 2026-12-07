@@ -33,6 +33,7 @@ if TYPE_CHECKING:
 
 FIGHTS_FIRST_EFFECT_KIND = "fights_first"
 CHARGE_FIGHTS_FIRST_EFFECT_KIND = "charge_grants_fights_first"
+FIGHTS_FIRST_SUPPRESSION_EFFECT_KIND = "suppress_fights_first"
 
 
 class FightsFirstSourcePayload(TypedDict):
@@ -165,6 +166,14 @@ class FightsFirstRegistry:
     @classmethod
     def from_payload(cls, payload: FightsFirstRegistryPayload) -> Self:
         return cls(tuple(FightsFirstSource.from_payload(source) for source in payload["sources"]))
+
+
+def fights_first_suppressed(*, state: GameState, unit_instance_id: str) -> bool:
+    return any(
+        isinstance(effect.effect_payload, dict)
+        and effect.effect_payload.get("effect_kind") == FIGHTS_FIRST_SUPPRESSION_EFFECT_KIND
+        for effect in state.persisting_effects_for_unit(unit_instance_id)
+    )
 
 
 def fights_first_model_inventory(

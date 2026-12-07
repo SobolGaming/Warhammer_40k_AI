@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:08ac9a752685488911f3af1a76837876c3792c478d4f9fe1729626a36e07aaa0",
-  "fingerprint": "08ac9a752685488911f3af1a76837876c3792c478d4f9fe1729626a36e07aaa0",
-  "resource_count": 3381,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a99017af11a969c3097897864fedd629ebdfb5454acda274da5fb44a6fe0ebf5",
+  "fingerprint": "a99017af11a969c3097897864fedd629ebdfb5454acda274da5fb44a6fe0ebf5",
+  "resource_count": 3382,
   "resources": [
     {
       "byte_length": 113,
@@ -2390,9 +2390,9 @@
       "sha256": "073836634699eeacc7a852b3b3d13bdc2fb498a384c1d293443baf17eb0809b9"
     },
     {
-      "byte_length": 5993,
+      "byte_length": 6358,
       "path": "warhammer40k_core/engine/core_ability_runtime_inventory.py",
-      "sha256": "c34e203db182dfff43f3adc2c2e35412709eb784a5ee26f171ef36a6b3ce3f0c"
+      "sha256": "b203f5869607172c5d1e3a8b4096889378934296c52ec0d900949abf3e15249b"
     },
     {
       "byte_length": 20951,
@@ -2880,9 +2880,9 @@
       "sha256": "6f5ca189898aee4672b9851ec746d22b4d2521d22561f7cfbdf9e34e7fb3916a"
     },
     {
-      "byte_length": 7249,
+      "byte_length": 7474,
       "path": "warhammer40k_core/engine/faction_content/unit_move_completed.py",
-      "sha256": "84cf1552373e443c00f9ca9193e0f882d3e2d9c38d58aacd410285b4217c23f6"
+      "sha256": "2f7b47cda8e699626e5c05c560d3d5f60c212688ed1d08c7c5f886aaacc30359"
     },
     {
       "byte_length": 76,
@@ -4890,9 +4890,14 @@
       "sha256": "5f343905fadb5c05cc054aecde40335179fc52120206d0f6e58e93c221ffec1c"
     },
     {
-      "byte_length": 1989,
+      "byte_length": 2098,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/rule.py",
-      "sha256": "fc6fff35b493d1557775cf42a876d4338a608b615ec0b7276deb45e56320bf97"
+      "sha256": "724dd1936e5dff2ddd4babfce7e89d51dae8e350f0386fbfac182bec794050c0"
+    },
+    {
+      "byte_length": 4000,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/seductive_gambit.py",
+      "sha256": "82ac246faecb7edd776b0b7eeeaa576d84e3217575f9aacd464b504c0e302e5c"
     },
     {
       "byte_length": 9061,
@@ -10605,9 +10610,9 @@
       "sha256": "775467d18fb6aa3f8a87f557d59a2c71d7caa5672badbd22d22829bab780e613"
     },
     {
-      "byte_length": 47120,
+      "byte_length": 47354,
       "path": "warhammer40k_core/engine/fight_order.py",
-      "sha256": "8937a8178db5ab185c1c3574accbf21b469ed0b4620b3a273985d3da4bebd7d4"
+      "sha256": "69e198df5faa88ce5ca544908c4fdba9335c973c249315a0a2450b47793ec0b7"
     },
     {
       "byte_length": 39879,
@@ -10685,9 +10690,9 @@
       "sha256": "a114eef1c3ddbdac8b05ad8c07575c280631e1b5164ad22ffd7a051186f67abf"
     },
     {
-      "byte_length": 10360,
+      "byte_length": 10743,
       "path": "warhammer40k_core/engine/fights_first.py",
-      "sha256": "495b6411b645b815161530d1ca715252759d6d2b3239031d38ff482c9ca29608"
+      "sha256": "0c4c61cf48f1a83736fe1149b3952297ded361ccaa336f470ee23b2bb0576e65"
     },
     {
       "byte_length": 3955,
@@ -14965,9 +14970,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 8887,
+      "byte_length": 8974,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "772ea9fd7f7eaff630a68c722a3a972a29931835fb1cf9eb61b4a3cc2e5362ab"
+      "sha256": "447cbc64e52aa417c9df8ca90e6df40449bfa845840df3afcedc2522bfc63d38"
     },
     {
       "byte_length": 113027,
