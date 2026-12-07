@@ -101,9 +101,7 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         timing_hints(hint)
 
 
-@pytest.fixture
-def performance_checkout(tmp_path: Path) -> Path:
-    checkout = tmp_path / "checkout"
+def _performance_checkout(checkout: Path) -> Path:
     checkout.mkdir()
     _git(checkout, "init", "-q")
     operation_map = Path("docs/performance/policy-v3/operation-map.json")
@@ -115,8 +113,7 @@ def performance_checkout(tmp_path: Path) -> Path:
     return checkout
 
 
-def test_faction_batch_and_offline_generators_skip_performance(performance_checkout: Path) -> None:
-    checkout = performance_checkout
+def _check_faction_batch_and_offline_generators(checkout: Path) -> None:
     edition = "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th"
     hot_owner = f"{edition}/thousand_sons/army_rule.py"
     catalog_generator = "tools/generate_berzerkers_development_catalog.py"
@@ -160,22 +157,15 @@ def test_faction_batch_and_offline_generators_skip_performance(performance_check
     generator_head = _commit(checkout)
     assert skip_receipt(checkout, mixed_head, generator_head) is None
 
-
-@pytest.mark.parametrize(
-    "path",
-    ["tools/generate_factions.py", "tools/nested/generate_faction_catalog.py"],
-)
-def test_other_tools_require_performance_assessment(performance_checkout: Path, path: str) -> None:
-    base = _commit(performance_checkout)
-    _write(performance_checkout, path)
-    head = _commit(performance_checkout)
-    assert skip_receipt(performance_checkout, base, head) is None
+    for path in ("tools/generate_factions.py", "tools/nested/generate_faction_catalog.py"):
+        _write(checkout, path)
+        head = _commit(checkout)
+        assert skip_receipt(checkout, generator_head, head) is None, path
+        generator_head = head
 
 
-def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(
-    tmp_path: Path, performance_checkout: Path
-) -> None:
-    checkout = performance_checkout
+def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(tmp_path: Path) -> None:
+    checkout = _performance_checkout(tmp_path / "checkout")
     hot = "src/warhammer40k_core/geometry/kernel.py"
     rules = "src/warhammer40k_core/rules/source_packages/pack.json"
     _write(checkout, hot)
@@ -256,6 +246,7 @@ def test_performance_scope_checks_all_changes_rename_endpoints_and_removals(
     _commit(checkout)
     assert skip_receipt(checkout, revision, None) is None
     _check_mandatory_scope_precedence(checkout)
+    _check_faction_batch_and_offline_generators(_performance_checkout(tmp_path / "faction-batch"))
 
 
 def _check_mandatory_scope_precedence(checkout: Path) -> None:
