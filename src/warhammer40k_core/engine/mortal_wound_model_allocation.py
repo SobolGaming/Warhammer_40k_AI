@@ -1174,6 +1174,9 @@ def mortal_wound_feel_no_pain_sources(
     include_allocation_permissions: bool = True,
 ) -> tuple[FeelNoPainSource, ...]:
     ability_damage_is_psychic_attack(source_context)
+    from warhammer40k_core.engine.faction_content.feel_no_pain_sources import (
+        feel_no_pain_sources_for_damage,
+    )
     from warhammer40k_core.engine.feel_no_pain_conditions import (
         feel_no_pain_source_applies_to_mortal_wounds,
     )
@@ -1181,7 +1184,7 @@ def mortal_wound_feel_no_pain_sources(
         mortal_wound_allocation_preventions,
     )
 
-    sources = state.feel_no_pain_sources_for_model(model_instance_id=model_instance_id)
+    sources = feel_no_pain_sources_for_damage(state=state, model_instance_id=model_instance_id)
     if type(include_allocation_permissions) is not bool:
         raise GameLifecycleError("Mortal wound allocation query policy must be a bool.")
     if include_allocation_permissions:

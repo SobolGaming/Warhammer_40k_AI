@@ -93,6 +93,7 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons
     melancholic_miasma_reaches,
 )
 from warhammer40k_core.engine.fall_back_hooks import FallBackEligibilityContext
+from warhammer40k_core.engine.feel_no_pain_conditions import feel_no_pain_source_applies_to_attack
 from warhammer40k_core.engine.fights_first import FightsFirstRegistry, fights_first_suppressed
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
@@ -2332,5 +2333,111 @@ def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None
     )
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="seductive-gambit")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("nearby", [False, True])
+def test_improbable_shield_applies_to_psychic_damage_within_the_aura(nearby: bool) -> None:
+    definitions = _aura_component_definitions(source.SCINTILLATING_LEGION)
+    bearer = selection(definitions, "000001120", "bearer")
+    recipient = replace(
+        selection(definitions, "000001149", "recipient"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:tzeentch"),
+        ),
+    )
+    enhancement = next(
+        row
+        for row in definitions.package.army_catalog.enhancements
+        if row.enhancement_id == source.IMPROBABLE_SHIELD_ENHANCEMENT_ID
+    )
+    battle = scene(
+        definitions,
+        (bearer, recipient),
+        (selection(definitions, "000001120", "enemy"),),
+        phase=BattlePhase.SHOOTING,
+        active="opponent",
+        rng_seed_label="improbable-shield-unsaved",
+        detachment_id_by_faction={"chaos-daemons": source.SCINTILLATING_LEGION},
+        own_enhancement_assignments=(
+            EnhancementAssignment(
+                model_profile_id=bearer.model_profile_selections[0].model_profile_id,
+                model_index=1,
+                enhancement_id=enhancement.enhancement_id,
+                target_unit_selection_id=bearer.unit_selection_id,
+                source_id=enhancement.source_id,
+            ),
+        ),
+    )
+    locate(battle, "own:bearer", (Pose.at(13 if nearby else 8, 18),))
+    locate(battle, "own:recipient", (Pose.at(20, 18),))
+    locate(battle, "foe:enemy", (Pose.at(29, 18),))
+    anchor(battle)
+    decisions = battle.session.lifecycle.decision_controller
+    mortal_wound = apply_direct_mortal_wounds_to_unit(
+        state=battle.state,
+        decisions=decisions,
+        application_id="fixture:improbable-shield-ordinary-mortal",
+        source_rule_id="fixture:improbable-shield-ordinary-mortal:source",
+        source_context={"source_kind": "fixture_preexisting_casualties"},
+        destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+            state=battle.state,
+            destroying_player_id="opponent",
+            source_rules_unit_instance_id=None,
+            source_model_instance_id=None,
+            destruction_source_kind=DestructionSourceKind.ABILITY,
+            action_phase=BattlePhase.SHOOTING,
+            source_step="fixture_preexisting_casualties",
+        ),
+        target_unit_instance_id="own:recipient",
+        mortal_wounds=1,
+        dice_manager=DiceRollManager(battle.state.private_rng_seed, event_log=decisions.event_log),
+        defender_player_id="owner",
+    )
+    assert bool(mortal_wound.feel_no_pain_resolutions) is nearby
+    if nearby:
+        (resolution,) = mortal_wound.feel_no_pain_resolutions
+        assert resolution.source.source_id == source.IMPROBABLE_SHIELD_SOURCE_ID
+        assert resolution.source.threshold == 4
+        assert not feel_no_pain_source_applies_to_attack(
+            source=resolution.source, is_psychic_attack=False
+        )
+    magicks = request(
+        battle.session.advance_until_decision_or_terminal(),
+        "select_faction_rule_shooting_phase_start_option",
+    )
+    after_magicks = request(
+        battle.session.submit_option(
+            request_id=magicks.request_id,
+            option_id=magicks.options[0].option_id,
+            result_id="improbable-shield:magicks",
+        )
+    )
+    assert after_magicks.decision_type == "select_catalog_any_phase_once_per_battle_ability"
+    finite_default(battle.session)
+    declaration = shooting_request(battle.session, "foe:enemy")
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    weapon = next(
+        row
+        for row in weapon_rows(declaration)
+        if row["weapon_profile_id"] == "000001120:bolt-of-change:focused-witchfire"
+    )
+    status = restored.submit_parameterized_payload(
+        request_id=declaration.request_id,
+        result_id="improbable-shield:shoot",
+        payload=shooting_payload(declaration, [weapon], ("own:recipient",)),
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    finish_attacks(restored)
+    shots = events(restored, "attack_sequence_step")
+    assert any(shot["step"] == "damage" for shot in shots)
+    assert any(source.IMPROBABLE_SHIELD_SOURCE_ID in str(row) for row in shots) is nearby, [
+        row["payload"] for row in shots if row["step"] == "damage"
+    ]
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="improbable-shield")
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()

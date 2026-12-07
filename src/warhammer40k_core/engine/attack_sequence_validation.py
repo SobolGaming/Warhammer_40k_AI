@@ -652,8 +652,11 @@ def _state_feel_no_pain_sources(
     state: GameState,
     model_instance_id: str,
 ) -> tuple[FeelNoPainSource, ...]:
-    lookup = state.feel_no_pain_sources_for_model
-    sources = lookup(model_instance_id=model_instance_id)
+    from warhammer40k_core.engine.faction_content.feel_no_pain_sources import (
+        feel_no_pain_sources_for_damage,
+    )
+
+    sources = feel_no_pain_sources_for_damage(state=state, model_instance_id=model_instance_id)
     if type(sources) is not tuple:
         raise GameLifecycleError("Feel No Pain source lookup must return a tuple.")
     for source in sources:
