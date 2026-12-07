@@ -153,10 +153,12 @@ Aeldari Corsair Coterie and Path of the Outcast add nine generic-supported
 Stratagem rows. Chaos Daemons Warptide adds a generic-supported detachment rule,
 two Enhancements, and three Stratagem rows. Chaos Daemons Lords of the Warp adds
 a generic-supported detachment rule, one Enhancement, and four Stratagem rows,
-and Emperor's Children Mercurial Host adds a generic-supported Quicksilver Grace
-detachment rule. All 29 exact incoming-AP modifier Stratagem rows, including
+and Emperor's Children Mercurial Host adds Quicksilver Grace and three
+Enhancements through generic IR. Current coverage also records all native
+Mercurial Host and Coterie of the Conceited bindings at the October MFM point
+costs and force dispositions. All 29 exact incoming-AP modifier Stratagem rows, including
 the 15 Space Marines Armour of Contempt rows and their cross-faction semantic
-equivalents, add source-backed incoming AP modification. Phase 17E has 139
+equivalents, add source-backed incoming AP modification. Phase 17E has 142
 generic-supported rows;
 exact rows outside generic IR with existing runtime consumers are marked
 implemented. The World Eaters coverage overlay links current rules to their
@@ -733,12 +735,15 @@ already engine-consumed named handlers.
 | Covered item family | Rows | Execution status | Engine result | Source block |
 |---|---:|---|---|---|
 | Army rule | 1 | `executable_named_handler` | `applied` | `none` |
-| Detachment rules | 7 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 6 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
 | Detachment rules | 3 | `executable_generic_ir` | `applied` | `none` |
-| Enhancements | 20 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
-| Enhancements | 6 | `executable_generic_ir` | `applied` | `none` |
-| Stratagems | 29 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 1 | `executable_runtime_binding` | `native_timing` | `none` |
+| Enhancements | 12 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Enhancements | 9 | `executable_generic_ir` | `applied` | `none` |
+| Enhancements | 5 | `executable_runtime_binding` | `native_timing` | `none` |
+| Stratagems | 18 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
 | Stratagems | 10 | `executable_generic_ir` | `applied` | `none` |
+| Stratagems | 11 | `executable_runtime_binding` | `native_timing` | `none` |
 | Datasheet intake | 1 | `blocked_approved_unsupported_source_gap` | `unsupported` | `approved_phase17e_source_gap:datasheet_intake_requires_generated_source_rows` |
 
 ### Death Guard Execution Status

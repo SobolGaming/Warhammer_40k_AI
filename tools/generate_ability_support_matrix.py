@@ -941,14 +941,22 @@ _DETACHMENT_RULE_SUPPORT_OVERRIDES: dict[tuple[str, str], SupportSectionRow] = {
         "mercurial-host",
     ): SupportSectionRow(
         subject="Mercurial Host",
-        engine="Static RuleIR for the Quicksilver Grace army-wide Advance-roll reroll",
-        documentation="Exact source row, execution record, and generated semantic matrix",
-        tests="Movement lifecycle, replay, target-scope, and runtime-boundary tests",
-        overall="Partial",
-        notes=(
-            "Quicksilver Grace is executable through the shared Advance-roll reroll path. "
-            "The detachment's four Enhancements and six Stratagems remain source-only."
-        ),
+        engine="Quicksilver Grace uses the shared Advance-roll reroll",
+        documentation="Current Phase 17F execution records and the generated semantic matrix",
+        tests="Movement, redeploy, Fight, shooting reactions, and replay",
+        overall="Full",
+        notes="The detachment rule, four Enhancements, and six Stratagems have runtime coverage.",
+    ),
+    (
+        "emperors-children",
+        "coterie-of-the-conceited",
+    ): SupportSectionRow(
+        subject="Coterie of the Conceited",
+        engine="Round-start pledge, end-of-round settlement, and Pact point bonuses",
+        documentation="Current Phase 17F execution records and the generated semantic matrix",
+        tests="Pledge settlement, damage allocation, Fight targeting, and replay",
+        overall="Full",
+        notes="The detachment rule, four Enhancements, and six Stratagems have runtime coverage.",
     ),
     (
         "emperors-children",

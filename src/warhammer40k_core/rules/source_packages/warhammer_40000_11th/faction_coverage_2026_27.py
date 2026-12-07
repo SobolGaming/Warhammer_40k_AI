@@ -9,6 +9,7 @@ from typing import Self, TypedDict
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_detachments_2026_27,
+    faction_mercurial_host_ir_support_2026_27,
     faction_source_promotion_2026_07,
     faction_subrules_2026_27,
 )
@@ -776,13 +777,16 @@ def _current_pdf_records() -> tuple[Phase17EFactionPdfRecord, ...]:
 
 def phase17e_coverage_package() -> Phase17ECoveragePackage:
     from .faction_daemons_mono_god_current_coverage import promote_mono_god_rows
+    from .faction_emperors_children_current_coverage import promote_emperors_children_rows
     from .faction_world_eaters_current_coverage import promote_world_eaters_rows
 
     pdf_records = faction_pdf_records()
     return Phase17ECoveragePackage(
         pdf_records=(*pdf_records, *_current_pdf_records()),
         coverage_rows=promote_mono_god_rows(
-            promote_world_eaters_rows(_archive_coverage_rows(pdf_records))
+            promote_emperors_children_rows(
+                promote_world_eaters_rows(_archive_coverage_rows(pdf_records))
+            )
         ),
     )
 
@@ -1100,7 +1104,13 @@ def _enhancement_row(
     detachment_row: faction_detachments_2026_27.SourceDetachmentRow,
     pdf_record: Phase17EFactionPdfRecord,
 ) -> Phase17ECoverageRow:
-    rule_ir_hash = generic_ir_support.generic_supported_enhancement_rule_ir_hash(source_row)
+    # v995 Mercurial enhancement support belongs to the current coverage projection.
+    rule_ir_hash = (
+        None
+        if source_row.source_row_id
+        in faction_mercurial_host_ir_support_2026_27.PASSIVE_ENHANCEMENT_SOURCE_ROW_IDS
+        else generic_ir_support.generic_supported_enhancement_rule_ir_hash(source_row)
+    )
     status = _exact_subrule_coverage_status(source_row.runtime_consumer_ids)
     handler_id: str | None = _exact_subrule_handler_id(
         default_handler_id=f"phase17e:{source_row.faction_id}:{source_row.detachment_id}:"
