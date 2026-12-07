@@ -1,9 +1,19 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "74cd9931bbd534ab8bbfc0f99314845221bfd087",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e598a63b94dab875ade534f73a15e73a8b2c13edba7cbcc2bc5bddf189b2b6ed",
-  "operation_map_sha256": "035218f77424df6be439588583073b8072a3e837b1db73aaf5d9b473ba676e8b",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c0ac52e0a4504b8d6c92fdc9d1b013fb74e834aea112c895327a5b24908662a0",
+  "operation_map_sha256": "1cc8518fbb404a43a5730c598268af99234bc3778e85adbe35e505baadb5fa49",
   "changes": {
+    "FACTION_INTEGRATION.md": {
+      "before_sha256": "bbb4c2976e78ab9daeb81e3d03a58ec6f3ec361f9485a20794553734b0665c47",
+      "after_sha256": "ce5b7bff367341aebcaddc5f2fff5cee323c9a21d55ed31a3193d0acfd9fb974",
+      "owners": {
+        "@document": {
+          "before": "bbb4c2976e78ab9daeb81e3d03a58ec6f3ec361f9485a20794553734b0665c47",
+          "after": "ce5b7bff367341aebcaddc5f2fff5cee323c9a21d55ed31a3193d0acfd9fb974"
+        }
+      }
+    },
     "data/army_lists/daemon-engine-terminator-strike-force.json": {
       "before_sha256": null,
       "after_sha256": "64f7ffe55ad1154267074eb37e1fda0742527dce830b0369d6e89ff4b81fb061",
@@ -66,51 +76,51 @@
     },
     "docs/performance/current/queue5-world-eaters-dice.json": {
       "before_sha256": null,
-      "after_sha256": "8633fcdc1dac0fee4ebebaebb64870c6cad3f10bc9b3ae1e45da075e186bfc59",
+      "after_sha256": "7bf66e210367cfcd1a180dc45cc5f6e632fd22ce2eee97784951561328c581ff",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8633fcdc1dac0fee4ebebaebb64870c6cad3f10bc9b3ae1e45da075e186bfc59"
+          "after": "7bf66e210367cfcd1a180dc45cc5f6e632fd22ce2eee97784951561328c581ff"
         }
       }
     },
     "docs/performance/current/queue5-world-eaters-external-contract-source-reuse.json": {
       "before_sha256": null,
-      "after_sha256": "500da24cc8fb698c8dab4dbcc0ab20744592b0882389acc3804e91a41aaf961b",
+      "after_sha256": "500e6b725dc8f4dbbe84ad62a1e482c90e6e74d2115af80f98d305ba08df7e6c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "500da24cc8fb698c8dab4dbcc0ab20744592b0882389acc3804e91a41aaf961b"
+          "after": "500e6b725dc8f4dbbe84ad62a1e482c90e6e74d2115af80f98d305ba08df7e6c"
         }
       }
     },
     "docs/performance/current/queue5-world-eaters-fight.json": {
       "before_sha256": null,
-      "after_sha256": "11fd6d4c67aeeb9df0cd50cf97169722c7d46cd550fc5244bc73c30828b54d0a",
+      "after_sha256": "d768b63b103a5df0a92467afd80e71ed0ff3799f5199bd8f413fab1873364f17",
       "owners": {
         "@document": {
           "before": null,
-          "after": "11fd6d4c67aeeb9df0cd50cf97169722c7d46cd550fc5244bc73c30828b54d0a"
+          "after": "d768b63b103a5df0a92467afd80e71ed0ff3799f5199bd8f413fab1873364f17"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "1899c2df19f081a09a47787cc396e5f246ae9f58e4d6a7fb3043d8b9fa7fd3f5",
-      "after_sha256": "3c77e2fd6d6b360a289d869e9ac6a1db9be3901e68d5697d259673cde1699628",
+      "after_sha256": "491b0c30656ff08e053268a4eceb6c2cfe8b17395783e58849a3993c24371c99",
       "owners": {
         "@document": {
           "before": "1899c2df19f081a09a47787cc396e5f246ae9f58e4d6a7fb3043d8b9fa7fd3f5",
-          "after": "3c77e2fd6d6b360a289d869e9ac6a1db9be3901e68d5697d259673cde1699628"
+          "after": "491b0c30656ff08e053268a4eceb6c2cfe8b17395783e58849a3993c24371c99"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "d138ec165261ab4882d49abcef93db8410c90abff99b5dadad5426b7ff4b3f5f",
-      "after_sha256": "5d088f960775eda5540e1e4e37c68610e970467cd76412a9c3bff586230c9f05",
+      "after_sha256": "0cd492782bc57c2fb41b8dbb411fd5a3b6182f803f12fda347253ece7b998164",
       "owners": {
         "@document": {
           "before": "d138ec165261ab4882d49abcef93db8410c90abff99b5dadad5426b7ff4b3f5f",
-          "after": "5d088f960775eda5540e1e4e37c68610e970467cd76412a9c3bff586230c9f05"
+          "after": "0cd492782bc57c2fb41b8dbb411fd5a3b6182f803f12fda347253ece7b998164"
         }
       }
     },
@@ -226,11 +236,11 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/enhancements.py": {
       "before_sha256": "d820f6d01695d585f0e69919436813f48ee37126b91d6b23541441ee7a5adc93",
-      "after_sha256": "1164a2550704840a00a34fd19cb0563feb1545a992c284c074d3ef879b8424c6",
+      "after_sha256": "1bcd420c55046f0f64ddd8c3fdb9f6d841db9b96865778771f55edc348fa070f",
       "owners": {
         "@module": {
           "before": "12d7f1ff1d799e7a1f17c9b441b53b6eec5872b37671e5a0930b37d712dd2632",
-          "after": "2714ee9e0f130da8909566ec29a9d062125da22cb117550855fc0f55505ba4b6"
+          "after": "ba60343579a197713e1f3a078d4783cd9c236fa77c86426558d3a50b301d03fd"
         },
         "_daemon_keyword": {
           "before": null,
@@ -238,7 +248,7 @@
         },
         "_talons_of_butchery": {
           "before": null,
-          "after": "0b30dcb014de5d82c80b4f8aee6d79362c51d0a654798c33fc87879fae104b69"
+          "after": "57f2c5d3a473cc99c83c354c19bab657863296b79212320435f9588ead5e0a5a"
         },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
@@ -284,11 +294,11 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/enhancements.py": {
       "before_sha256": "d02eb1548cd9591353be779cda47210b451769ae71f693870d5ebe0ffea5826e",
-      "after_sha256": "21a662f0d0d4b9b6c9b52f8759462dddf3925e63835a749f036b06091679d0ff",
+      "after_sha256": "80ee6f847420d4e7c5323c60890e42f1769cb52d65ce1f321acdd4c6347f9270",
       "owners": {
         "@module": {
           "before": "912bb631e390d373e8ffa883d7dd1e978dfb44b0ae4aa45db5251a94fed608ee",
-          "after": "1c2942461626fdeec379228af7f239a61cc5ecaaf45948b29b739e6a6475e7ae"
+          "after": "99bf342533698e66dc1eaf9b22920849a800b48af580b440c59e6b3372e33a54"
         },
         "_gore_stained_veterans": {
           "before": null,
@@ -300,7 +310,7 @@
         },
         "_unit_has_upgrade": {
           "before": null,
-          "after": "a32cc7dbbb32240361d1ae244ad35f4666e3a0cde559272b77b65b1daaaa4cec"
+          "after": "a25687bf7262db2760f7f55a61d2d79d648d414bbe4800989db7f694c818c06b"
         },
         "runtime_contribution": {
           "before": "4f386542452bc738740f32d604aac153e169482baf4354c869aa05fd0dbac6d9",
@@ -404,6 +414,16 @@
         }
       }
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "before_sha256": "f3c51652f0ab93d2ec49a12c4e9c577a10659175cd2a8b2734643815a35479e9",
+      "after_sha256": "3807a8d9bc8d89f5e252ff2cd22ffa57955295d8042669d25214ababd08c7f63",
+      "owners": {
+        "_assert_content_comparison_provenance_preserves_active_identity_and_hash_checks": {
+          "before": "c4ba37325bdd9983b44ffc3c07675aa3a83b754d4a379f9940e818b18710d99f",
+          "after": "0f05761955b25276b2416992b4c7b348d87439d5f2770ce1156cf34e855fa8d8"
+        }
+      }
+    },
     "tests/code_quality/test_faction_content_runtime_structure.py": {
       "before_sha256": "3dc4458a0f671fe4868d32a142f3fc5f6a2e9223c4a747cfb42c59730fa3d0bf",
       "after_sha256": "209ce9931c71cb343682069722d6282cf61b817704eafe0b59f4721306b9f22b",
@@ -411,6 +431,16 @@
         "test_world_eaters_execution_rows_match_current_runtime_stratagem_sources": {
           "before": "debaf9b76b74f4e56183c141d647c7a39347d7f5560e861130b749d2476e1377",
           "after": "675eb9808e7ef3cdc0c8ae322b59483bea6c7c597e4171364f05f963d4adab38"
+        }
+      }
+    },
+    "tests/code_quality/test_generated_ability_support_artifacts.py": {
+      "before_sha256": "137955ab587488fe48858aa3f053ee9d9cae2ff9940ccefbdaff0337d303c5bb",
+      "after_sha256": "c9d5182c0aa77b91b0a86b22c5d28c4fb917dc395700f8b4b88aea9eac55ca94",
+      "owners": {
+        "test_cross_source_semantic_audit_covers_every_supported_content_surface": {
+          "before": "3814501779547baf843f381e27b28fbdaa5e24fc78fd2706d55c82dd891b3f76",
+          "after": "5d06cf1e8e7313bd0a5fd17efaa67cddbcee624de5e701cf7e845e5a39b7d5fe"
         }
       }
     },
@@ -462,15 +492,15 @@
     },
     "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py": {
       "before_sha256": null,
-      "after_sha256": "c9246cfd874045bce1520d150a9c5bbb5a7236ca45f90dbf81eff87be186881d",
+      "after_sha256": "e5273ff52facf1971cf30cebe2ae1a7caf6e5a2d06536f99e0b2be1d2faf8975",
       "owners": {
         "@module": {
           "before": null,
-          "after": "54d2276509612cf71c200df6c9d70253145c15391d3388f94cb94ffc4d56558e"
+          "after": "de78fcaf13bf79882d53c98335b88c020ccb0d476429fbdd49b00afe50286be1"
         },
         "_submit": {
           "before": null,
-          "after": "e7a012f36496b400bb8a94a89f23306a7e0874d54aa0a2d4432b292f9029f028"
+          "after": "118940152879152d85fd9e1e863260878788ed4d474438b1cb2abcd576594694"
         },
         "test_daemon_engine_terminator_strike_force_plays_two_rounds": {
           "before": null,
@@ -480,11 +510,11 @@
     },
     "tests/factions/world_eaters/unit/test_brazen_butchers_v995.py": {
       "before_sha256": null,
-      "after_sha256": "a0a78fb53482997b773fbdbcbf1223392143ae894d593661255739ddac9eb7e6",
+      "after_sha256": "d9dfd8cc836ea2cb7a110b5f3ae6b5597bb64a02768758c446a3ce1d2f84225c",
       "owners": {
         "@module": {
           "before": null,
-          "after": "1c19bf70105dc8a345e2395d73423d81de589e59eb98c75ddba218d3461fa52e"
+          "after": "d078bb8798ade332c625221eec5a03aa7f3eecc3c383f36d21093ae74921cd53"
         },
         "_assert_clarity": {
           "before": null,
@@ -534,6 +564,18 @@
           "before": null,
           "after": "3918fb2c10bafb9351b321632b88ebbc21db3283d09df3fdc4ac4af340b9d39c"
         },
+        "test_squad_upgrade_survives_ordinary_champion_casualty": {
+          "before": null,
+          "after": "efc3107d0ce4f13a3d65790ff5df9891200e2c6928e8d87c990ee50406930594"
+        },
+        "test_talons_follow_authenticated_fight_on_death_until_removal": {
+          "before": null,
+          "after": "518a90e947386fc9ee36639470b0a0afdbe30206804395c127e085dc8bb753a3"
+        },
+        "test_upgrade_rejects_roster_selection_without_authenticated_bearer": {
+          "before": null,
+          "after": "329a1bfb28c0712e441a0c21214d947f942d40a4a317ef6c8b6b71131cc93299"
+        },
         "test_upgrade_runtime_and_illegal_bearer": {
           "before": null,
           "after": "1e3dcc2e490733b0c60760952e88336035dbfaf89d1c6825ad7af9ea0a35add1"
@@ -581,9 +623,39 @@
           "after": "594aca364417cb2152d77d9cbe74b5a5fa7624923f99999e84f348b0ef431d18"
         }
       }
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "before_sha256": "c27adc0480dcdd542d78846fda3546ece5ef20b31fde5805cc9c6c0cbde5bd8a",
+      "after_sha256": "26609a1b0d5816be37d86620dce9072e00f7c2d85b75951b1f635e0b8ff3a28d",
+      "owners": {
+        "@module": {
+          "before": "35bd0c80a4c125ebc3e2249ff97a8cef0fd1de227130dd7f811022697c7180bc",
+          "after": "d1175a25fd89582dc90935be8c90437831f713aae198fc389acd00ba801fc5df"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "before_sha256": "c77813862da946bcb96199d3662a34d76cbcbb4d57bc92edb2345f89694c2f8f",
+      "after_sha256": "55a140f0dabf78024e11844a9e56dad779e1934dab88cd8c75c4067ba5e21ed7",
+      "owners": {
+        "registered_provenance_text": {
+          "before": "4345e83077134828f887076fdbc2f9a3d004f2a7fefce6c47dad21e2a4ad159e",
+          "after": "28b98e19804aa5d13e5b5e5afafed4785f8a8dc4a2a328775c2f87f24ddd0c60"
+        }
+      }
     }
   },
   "rows": {
+    "FACTION_INTEGRATION.md": {
+      "category": "rule_semantics",
+      "operations": [
+        "supported-acts-current-source-documentation"
+      ],
+      "selected_families": [],
+      "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
+      "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
+      "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
+    },
     "data/army_lists/daemon-engine-terminator-strike-force.json": {
       "category": "rule_semantics",
       "operations": [
@@ -760,9 +832,13 @@
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/enhancements.py": {
       "category": "rule_semantics",
       "operations": [
-        "brazen-engines-native-content"
+        "brazen-engines-native-content",
+        "world-eaters-upgrade-bearer-ownership"
       ],
-      "selected_families": [],
+      "selected_families": [
+        "dice",
+        "fight"
+      ],
       "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
       "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
       "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
@@ -791,9 +867,13 @@
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/enhancements.py": {
       "category": "rule_semantics",
       "operations": [
-        "butchers-of-khorne-native-content"
+        "butchers-of-khorne-native-content",
+        "world-eaters-upgrade-bearer-ownership"
       ],
-      "selected_families": [],
+      "selected_families": [
+        "dice",
+        "fight"
+      ],
       "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
       "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
       "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
@@ -841,7 +921,25 @@
       "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
       "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "court-source-provenance-identity-controls"
+      ],
+      "selected_families": [],
+      "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
+      "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
+      "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
+    },
     "tests/code_quality/test_faction_content_runtime_structure.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_generated_ability_support_artifacts.py": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -933,6 +1031,28 @@
       "rationale": "Include native detachment, Upgrade, weapon-profile and datasheet rows required to muster the World Eaters pair.",
       "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
       "unchanged_work": "The external-contract generator uses the same source-check workflows and fully compared output inventories."
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "selected_families": [],
+      "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
+      "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
+      "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "rationale": "Bind and verify the September World Eaters rules and October Muster points for Brazen Engines and Butchers of Khorne.",
+      "source_obligation": "Bind the reviewed rule or source package, or verify native execution and replay for its declared scope.",
+      "unchanged_work": "Keep all performance workload bytes, sample counts, semantic checks and timing limits used by the selected families."
     }
   },
   "milestone": "ordinary",
