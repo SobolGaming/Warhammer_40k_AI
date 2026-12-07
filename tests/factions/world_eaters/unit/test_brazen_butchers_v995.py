@@ -5,6 +5,7 @@ from dataclasses import replace
 from typing import cast
 
 import pytest
+from tests.destruction_occurrence_fixture_helpers import begin_rule_model_destruction_for_fixture
 from tests.factions.world_eaters.berzerkers_v995_fixtures import staged_mirror_fight
 from tests.factions.world_eaters.brazen_butchers_v995 import pair_session, roster_and_catalog
 from tests.psychic_modifier_helpers import pending_request, submit_fixture_request
@@ -38,9 +39,19 @@ from warhammer40k_core.engine.catalog_rule_selected_target_classification import
 from warhammer40k_core.engine.catalog_selected_target_history_authority import (
     validate_catalog_selected_target_loaded_source_authority,
 )
+from warhammer40k_core.engine.damage_allocation import (
+    DamageKind,
+    DestructionReactionKind,
+    DestructionReactionSource,
+    apply_damage_to_model,
+    model_by_id,
+)
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
+from warhammer40k_core.engine.enhancement_bearers import enhancement_bearer_model
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
+from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.modifier_permission_context import ModifierPermissionAttackContext
 from warhammer40k_core.engine.movement_keyword_effects import movement_keywords_granted_by_effects
 from warhammer40k_core.engine.objective_control import model_objective_control_characteristic
@@ -51,7 +62,8 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WoundRollModifierContext,
 )
 from warhammer40k_core.engine.stratagems import DECLINE_STRATAGEM_WINDOW_OPTION_ID
-from warhammer40k_core.engine.weapon_abilities import weapon_ability_int_value
+from warhammer40k_core.engine.unit_factory import ModelInstance
+from warhammer40k_core.engine.weapon_abilities import cleave_rule_id, weapon_ability_int_value
 from warhammer40k_core.rules.objective_terminology import ObjectiveRuleScope
 from warhammer40k_core.rules.rule_compiler import compile_rule_source_text
 from warhammer40k_core.rules.rule_ir import RuleCondition, RuleConditionKind, parameters_from_pairs
@@ -318,6 +330,222 @@ def test_upgrade_rejects_roster_selection_without_authenticated_bearer(
     )
     with pytest.raises(GameLifecycleError, match=message):
         bundle.runtime_modifier_registry.modified_weapon_profile(context)
+
+
+@pytest.mark.parametrize(
+    ("upgrade_id", "unit_id"),
+    [
+        (source.GORE_STAINED_VETERANS_ID, TERMINATORS),
+        (source.SANCTIFIED_IN_SLAUGHTER_ID, "army-a:chaos-terminators-2"),
+    ],
+)
+def test_squad_upgrade_survives_ordinary_champion_casualty(
+    opening: LocalGameSession, upgrade_id: str, unit_id: str
+) -> None:
+    session = staged_mirror_fight(
+        opening, fixture_id="butchers-squad-casualty", positions={}, command_points={}
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    army = state.army_definition_for_player(PLAYER)
+    assert army is not None
+    squad = army.unit_by_id(unit_id)
+    assignment = next(
+        row for row in army.enhancement_assignments if row.enhancement_id == upgrade_id
+    )
+    champion = enhancement_bearer_model(army, assignment=assignment)
+    assert "CHARACTER" not in champion.keywords
+    survivor = next(model for model in squad.own_models if model != champion)
+    config = session.lifecycle.config
+    registry = build_runtime_content_bundle_for_armies(
+        config=config, armies=tuple(state.army_definitions)
+    ).runtime_modifier_registry
+    profile = next(
+        profile
+        for gear in config.army_catalog.wargear
+        for profile in gear.weapon_profiles
+        if profile.profile_id == "000002629:accursed-weapon:standard"
+    )
+
+    def delta(model: ModelInstance) -> int:
+        if upgrade_id == source.SANCTIFIED_IN_SLAUGHTER_ID:
+            modified = model_objective_control_characteristic(
+                model,
+                state=state,
+                unit_instance_id=unit_id,
+                battle_shocked=False,
+                runtime_modifier_registry=registry,
+            ).final
+            base = model_objective_control_characteristic(model, battle_shocked=False).final
+            return modified - base
+        modified_profile = registry.modified_weapon_profile(
+            WeaponProfileModifierContext(
+                state=state,
+                source_phase=BattlePhase.FIGHT,
+                attacking_unit_instance_id=unit_id,
+                attacker_model_instance_id=model.model_instance_id,
+                target_unit_instance_id=DAEMON_TARGET,
+                weapon_profile=profile,
+            )
+        )
+        assert isinstance(modified_profile.skill, CharacteristicValue)
+        assert isinstance(profile.skill, CharacteristicValue)
+        return modified_profile.skill.final - profile.skill.final
+
+    expected_delta = (
+        source.SANCTIFIED_IN_SLAUGHTER_OC_DELTA
+        if upgrade_id == source.SANCTIFIED_IN_SLAUGHTER_ID
+        else source.GORE_STAINED_VETERANS_SKILL_DELTA
+    )
+    assert delta(survivor) == expected_delta
+    result = apply_damage_to_model(
+        state=state,
+        target_unit_instance_id=unit_id,
+        model_instance_id=champion.model_instance_id,
+        damage=champion.current_wounds,
+        damage_kind=DamageKind.NORMAL,
+    )
+    assert result.destroyed
+    assert state.battlefield_state is not None
+    assert champion.model_instance_id in state.battlefield_state.removed_model_ids
+    assert model_by_id(state=state, model_instance_id=survivor.model_instance_id).is_alive
+    assert delta(survivor) == expected_delta
+
+    for model in squad.own_models:
+        if model == champion:
+            continue
+        assert apply_damage_to_model(
+            state=state,
+            target_unit_instance_id=unit_id,
+            model_instance_id=model.model_instance_id,
+            damage=model.current_wounds,
+            damage_kind=DamageKind.NORMAL,
+        ).destroyed
+    assert delta(model_by_id(state=state, model_instance_id=survivor.model_instance_id)) == 0
+
+
+@pytest.mark.parametrize("retain", [True, False], ids=("retained", "declined"))
+def test_talons_follow_authenticated_fight_on_death_until_removal(
+    opening: LocalGameSession, retain: bool
+) -> None:
+    session = staged_mirror_fight(
+        opening,
+        fixture_id="talons-retained-fight",
+        positions={
+            CLARITY_FIGHTER: DOUBLE_TERROR[CLARITY_FIGHTER],
+            TERROR_TARGET: DOUBLE_TERROR[TERROR_TARGET],
+        },
+        command_points={},
+        active_player="player-b",
+    )
+    state = session.lifecycle.state
+    assert state is not None
+    army = state.army_definition_for_player(PLAYER)
+    assert army is not None
+    bearer = army.unit_by_id(CLARITY_FIGHTER).own_models[0]
+    model_id = bearer.model_instance_id
+    retention_id = "fixture:talons-fight-on-death"
+    state.record_model_destruction_reaction_sources(
+        model_instance_id=model_id,
+        sources=(
+            DestructionReactionSource(
+                source_id=retention_id,
+                source_rule_id=retention_id,
+                reaction_kind=DestructionReactionKind.FIGHT_ON_DEATH,
+            ),
+        ),
+    )
+    config = session.lifecycle.config
+    registry = build_runtime_content_bundle_for_armies(
+        config=config, armies=tuple(state.army_definitions)
+    ).runtime_modifier_registry
+    fists = next(
+        profile
+        for gear in config.army_catalog.wargear
+        for profile in gear.weapon_profiles
+        if profile.profile_id == source.MAULERFIEND_FISTS_PROFILE_ID
+    )
+
+    def cleave(candidate: GameState) -> int | None:
+        profile = registry.modified_weapon_profile(
+            WeaponProfileModifierContext(
+                state=candidate,
+                source_phase=BattlePhase.FIGHT,
+                attacking_unit_instance_id=CLARITY_FIGHTER,
+                attacker_model_instance_id=model_id,
+                target_unit_instance_id=TERROR_TARGET,
+                weapon_profile=fists,
+            )
+        )
+        return weapon_ability_int_value(profile, AbilityKind.CLEAVE)
+
+    assert cleave(state) == source.TALONS_OF_BUTCHERY_CLEAVE
+    enemy = state.army_definition_for_player("player-b")
+    assert enemy is not None
+    killer = enemy.unit_by_id(TERROR_TARGET).own_models[0]
+    casualty = begin_rule_model_destruction_for_fixture(
+        state=state,
+        decisions=session.lifecycle.decision_controller,
+        model_id=model_id,
+        destroying_player_id="player-b",
+        source_unit_id=TERROR_TARGET,
+        source_model_id=killer.model_instance_id,
+    )
+    assert casualty.status is not None
+    request = casualty.status.decision_request
+    assert request is not None
+    assert request.decision_type == "select_destruction_reaction"
+    assert not model_by_id(state=state, model_instance_id=model_id).is_alive
+    assert state.battlefield_state is not None
+    assert state.battlefield_state.model_placement_or_none(model_id) is not None
+    assert cleave(state) is None
+
+    choose(session, request, retention_id if retain else "decline_destruction_reaction")
+    replay_start = None
+    for _ in range(60):
+        state = session.lifecycle.state
+        assert state is not None
+        assert state.battlefield_state is not None
+        if model_id in state.battlefield_state.removed_model_ids:
+            break
+        request = pending_request(session)
+        if request.actor_id == PLAYER and request.decision_type == "submit_melee_declaration":
+            assert retain
+            assert not model_by_id(state=state, model_instance_id=model_id).is_alive
+            assert cleave(state) == source.TALONS_OF_BUTCHERY_CLEAVE
+            replay_start = session.lifecycle.to_payload()
+            session = LocalGameSession(GameLifecycle.from_payload(replay_start))
+            assert session.lifecycle.to_payload() == replay_start
+            restored = session.lifecycle.state
+            assert restored is not None
+            assert cleave(restored) == source.TALONS_OF_BUTCHERY_CLEAVE
+            submit_fixture_request(session, request)
+            fight = restored.fight_phase_state
+            assert fight is not None
+            assert fight.attack_sequence is not None
+            (pool,) = tuple(
+                pool
+                for pool in fight.attack_sequence.attack_pools
+                if pool.weapon_profile_id == source.MAULERFIEND_FISTS_PROFILE_ID
+            )
+            assert cleave_rule_id(source.TALONS_OF_BUTCHERY_CLEAVE) in pool.targeting_rule_ids
+        else:
+            submit_fixture_request(session, request)
+    else:
+        pytest.fail("Maulerfiend destruction did not reach final removal.")
+
+    assert cleave(state) is None
+    if retain:
+        assert replay_start is not None
+        artifact = ReplayArtifact.capture(
+            artifact_id="talons-retained-fight",
+            initial_lifecycle_payload=replay_start,
+            final_lifecycle=session.lifecycle,
+        )
+        replay = ReplayRunner(artifact).run()
+        assert replay.reproduced_exactly, replay.diagnostics
+    else:
+        assert replay_start is None
 
 
 @pytest.mark.parametrize(("scope", "admitted"), [("turn", True), ("phase", False)])

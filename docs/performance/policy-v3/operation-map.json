@@ -445,6 +445,8 @@
         "test_post_shoot_selected_target_frequency_is_scoped_to_supported_timing",
         "test_rampaging_terrors_reconstructs_both_engaged_enemies_from_history",
         "test_rampaging_terrors_selects_an_enemy_only_once_per_phase",
+        "test_squad_upgrade_survives_ordinary_champion_casualty",
+        "test_talons_follow_authenticated_fight_on_death_until_removal",
         "test_upgrade_rejects_roster_selection_without_authenticated_bearer",
         "test_upgrade_runtime_and_illegal_bearer"
       ],

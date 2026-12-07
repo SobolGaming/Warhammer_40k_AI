@@ -7,8 +7,9 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.core.attributes import Characteristic
 from warhammer40k_core.core.modifiers import ModifierOperation, ModifierTerm
 from warhammer40k_core.core.weapon_profiles import RangeProfileKind, WeaponProfile
-from warhammer40k_core.engine.enhancement_bearers import living_rules_unit_enhancement_ids
+from warhammer40k_core.engine.enhancement_bearers import enhancement_bearer_unit
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
+from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_modified_weapon_profile
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
@@ -83,4 +84,13 @@ def _gore_stained_veterans(context: WeaponProfileModifierContext) -> WeaponProfi
 
 def _unit_has_upgrade(*, state: GameState, unit_instance_id: str, upgrade_id: str) -> bool:
     unit = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
-    return upgrade_id in living_rules_unit_enhancement_ids(state=state, unit=unit)
+    army = state.army_definition_for_player(unit.owner_player_id)
+    if army is None:
+        raise GameLifecycleError("Squad Upgrade requires an owning army.")
+    present_component_ids = {row.unit.unit_instance_id for row in unit.rules_present_components}
+    return any(
+        assignment.enhancement_id == upgrade_id
+        and enhancement_bearer_unit(army, assignment=assignment).unit_instance_id
+        in present_component_ids
+        for assignment in army.enhancement_assignments
+    )
