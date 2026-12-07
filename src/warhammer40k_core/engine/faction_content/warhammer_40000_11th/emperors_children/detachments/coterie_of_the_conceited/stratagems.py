@@ -37,9 +37,14 @@ MARTIAL_PERFECTION_ID = "000010015005"
 ARMOUR_OF_ABHORRENCE_ID = "000010015007"
 
 
+CONTRIBUTION_ID = (
+    "warhammer_40000_11th:emperors_children:detachment:coterie_of_the_conceited:stratagems:scaffold"
+)
+
+
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
-        contribution_id="warhammer_40000_11th:emperors_children:coterie-of-the-conceited:stratagems:rule-ir",
+        contribution_id=CONTRIBUTION_ID,
         unit_destroyed_hook_bindings=(unbound_arrogance.binding(),),
         shooting_target_restriction_hook_bindings=(embrace_the_pain.shooting_binding(),),
         stratagem_records=(

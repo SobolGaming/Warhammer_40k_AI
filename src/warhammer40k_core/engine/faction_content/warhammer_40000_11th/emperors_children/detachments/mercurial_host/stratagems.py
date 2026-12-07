@@ -50,9 +50,14 @@ _HONOUR_THE_PRINCE_SOURCE_ID = (
 _HONOUR_THE_PRINCE_HOOK_ID = f"{_HONOUR_THE_PRINCE_SOURCE_ID}:fixed-advance"
 
 
+CONTRIBUTION_ID = (
+    "warhammer_40000_11th:emperors_children:detachment:mercurial_host:stratagems:scaffold"
+)
+
+
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
-        contribution_id="warhammer_40000_11th:emperors_children:mercurial-host:stratagems:rule-ir",
+        contribution_id=CONTRIBUTION_ID,
         advance_move_hook_bindings=(
             AdvanceMoveHookBinding(
                 hook_id=_HONOUR_THE_PRINCE_HOOK_ID,

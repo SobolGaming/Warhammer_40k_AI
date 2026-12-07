@@ -172,10 +172,6 @@ def validate_enhancement_dice_override_request(
     request: DecisionRequest,
     just_recorded: bool,
 ) -> None:
-    from warhammer40k_core.engine.attack_allocation_reaction import current_attack_allocation
-    from warhammer40k_core.engine.gathered_dice_occurrence import unresolved_dice_occurrence
-    from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
-
     payload, _ = _request_data(request)
     issued = [
         event
@@ -190,10 +186,33 @@ def validate_enhancement_dice_override_request(
             raise GameLifecycleError("Enhancement dice override has no current accepted decision.")
     elif matching:
         raise GameLifecycleError("Enhancement dice override has already been answered.")
+    occurrence = _current_occurrence(
+        state=state, decisions=decisions, roll_type=payload["roll_type"]
+    )
+    if (
+        enhancement_dice_override_request(
+            state=state,
+            decisions=decisions,
+            occurrence=occurrence,
+            request_id=request.request_id,
+            exclude_request_id=request.request_id if just_recorded else None,
+        )
+        != request
+    ):
+        raise GameLifecycleError("Enhancement dice override escaped its exact roll occurrence.")
+
+
+def _current_occurrence(
+    *, state: GameState, decisions: DecisionController, roll_type: JsonValue
+) -> EnhancementDiceOverrideOccurrence:
+    from warhammer40k_core.engine.attack_allocation_reaction import current_attack_allocation
+    from warhammer40k_core.engine.gathered_dice_occurrence import unresolved_dice_occurrence
+    from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
+
     host = active_attack_sequence_for_state(state)
     if host is None:
         raise GameLifecycleError("Enhancement dice override has no active attack.")
-    if payload["roll_type"] == "save":
+    if roll_type == "save":
         model_id, die = current_attack_allocation(state, decisions)
         physical = DiceRollState.from_payload(die["roll_state"]).original_result
         attack = die["attack_context"]
@@ -221,18 +240,9 @@ def validate_enhancement_dice_override_request(
             sequence.current_pool().attacker_model_instance_id,
             latest_roll_state(decisions=decisions, roll_id=physical.roll_id),
         )
-    if (
-        occurrence.roll.original_result != physical
-        or enhancement_dice_override_request(
-            state=state,
-            decisions=decisions,
-            occurrence=occurrence,
-            request_id=request.request_id,
-            exclude_request_id=request.request_id if just_recorded else None,
-        )
-        != request
-    ):
-        raise GameLifecycleError("Enhancement dice override escaped its exact roll occurrence.")
+    if occurrence.roll.original_result != physical:
+        raise GameLifecycleError("Enhancement dice override physical die drifted.")
+    return occurrence
 
 
 def apply_enhancement_dice_override(
@@ -367,6 +377,19 @@ def validate_enhancement_dice_override_history(
                 and step.get("allocated_model_id") != context["model_id"]
             ):
                 raise GameLifecycleError("Enhancement override changed its saving model.")
+        else:
+            current = _current_occurrence(
+                state=state, decisions=decisions, roll_type=context["roll_type"]
+            )
+            if (
+                current.sequence_id != context["sequence_id"]
+                or current.attack_context_id != context["attack_context_id"]
+                or current.roll_type != context["roll_type"]
+                or current.unit_id != context["unit_id"]
+                or current.model_id != context["model_id"]
+                or current.roll.original_result != roll.original_result
+            ):
+                raise GameLifecycleError("Unfinished enhancement override lost its owning attack.")
         if result.selected_option_id == "use":
             if key in used:
                 raise GameLifecycleError("Enhancement dice override was used twice in one turn.")

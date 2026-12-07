@@ -23,10 +23,15 @@ TACTICAL_PERFECTION_EFFECT_ID = (
 )
 
 
+CONTRIBUTION_ID = (
+    "warhammer_40000_11th:emperors_children:detachment:mercurial_host:enhancements:scaffold"
+)
+
+
 def runtime_contribution() -> RuntimeContentContribution:
     rule_ir = source.tactical_perfection_rule_ir()
     return RuntimeContentContribution(
-        contribution_id="warhammer_40000_11th:emperors_children:mercurial-host:enhancements",
+        contribution_id=CONTRIBUTION_ID,
         enhancement_effect_bindings=(
             EnhancementEffectBinding(
                 effect_id=TACTICAL_PERFECTION_EFFECT_ID,

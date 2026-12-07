@@ -113,6 +113,7 @@ class BattleRoundStartHookBinding:
         ]
         | None
     ) = None
+    history_validator: Callable[[GameState, DecisionController], None] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -125,6 +126,8 @@ class BattleRoundStartHookBinding:
             )
         if self.result_handler is not None and not callable(self.result_handler):
             raise GameLifecycleError("BattleRoundStartHookBinding result_handler must be callable.")
+        if self.history_validator is not None and not callable(self.history_validator):
+            raise GameLifecycleError("Battle-round history validator must be callable.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,6 +147,11 @@ class BattleRoundStartHookRegistry:
 
     def all_bindings(self) -> tuple[BattleRoundStartHookBinding, ...]:
         return self.bindings
+
+    def validate_history(self, *, state: GameState, decisions: DecisionController) -> None:
+        for binding in self.bindings:
+            if binding.history_validator is not None:
+                binding.history_validator(state, decisions)
 
     def next_request_for(
         self,

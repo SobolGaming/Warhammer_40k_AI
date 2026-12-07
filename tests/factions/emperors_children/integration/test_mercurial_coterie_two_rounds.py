@@ -20,6 +20,9 @@ from warhammer40k_core.engine.battle_round_hooks import (
     SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
 )
 from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
+    rule as coterie_rule,
+)
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
 from warhammer40k_core.geometry.pose import Pose
@@ -136,3 +139,19 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
         (COTERIE,),
     )
     assert any(use.stratagem_id == "000010015004" for use in state.stratagem_use_records)
+    settlements = state.faction_rule_states_for_player(
+        player_id=PLAYERS[1], state_kind=coterie_rule.SETTLEMENT_STATE_KIND
+    )
+    assert len(settlements) == 2
+    for round_number, settlement in enumerate(settlements, start=1):
+        assert settlement.payload == {
+            "battle_round": round_number,
+            "quantity": 1,
+            "destruction_ids": [],
+            "passed": False,
+            "points": 0,
+        }
+    checkpoint = session.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(checkpoint).to_persistence_payload() == checkpoint
+    )

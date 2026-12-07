@@ -422,6 +422,13 @@ class BattleRoundFlow:
                 )
                 if round_status is not None:
                     return round_status
+                # Runtime effects journal their own casualties before the phase advances.
+                departure_ids_before_advance = tuple(
+                    value.departure_id for value in state.primary_battlefield_departure_states
+                )
+                destruction_ids_before_advance = tuple(
+                    value.destruction_id for value in state.primary_unit_destruction_states
+                )
         completed_phase = state.advance_to_next_battle_phase(
             decisions=decisions,
             runtime_modifier_registry=self._runtime_modifier_registry,

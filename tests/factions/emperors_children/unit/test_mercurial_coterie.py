@@ -5,6 +5,7 @@ from functools import partial
 
 import pytest
 
+from tests.critical_hit_helpers import hit_roll
 from tests.destruction_occurrence_fixture_helpers import destroy_rule_model_for_fixture
 from tests.factions.emperors_children.court_spectacle_v995 import faction_option_id
 from tests.factions.emperors_children.mercurial_coterie_v995 import (
@@ -18,7 +19,7 @@ from tests.order135_transport_helpers import (
     submit_transport_choice,
     transport_config,
 )
-from tests.secondary_destruction_helpers import record_secondary_destruction_for_fixture
+from tests.secondary_destruction_helpers import record_current_turn_start_evidence_for_fixture
 from tests.shared.category_migration.return_on_death import _placement_result
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
     _grant_cp,
@@ -95,6 +96,11 @@ from warhammer40k_core.engine.faction_content.bundle import RuntimeContentBundle
 from warhammer40k_core.engine.faction_content.events import (
     RuntimeContentEvent,
     RuntimeContentEventContext,
+    RuntimeContentEventHandlerBinding,
+    RuntimeContentEventHandlerRegistry,
+    RuntimeContentEventIndex,
+    RuntimeContentEventResult,
+    RuntimeContentEventSubscription,
 )
 from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
@@ -158,6 +164,7 @@ from warhammer40k_core.engine.phase import (
     LifecycleStatusKind,
     SetupStep,
 )
+from warhammer40k_core.engine.phases.fight import FightPhaseHandler
 from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.phases.shooting_model import ShootingPhaseState
@@ -175,10 +182,12 @@ from warhammer40k_core.engine.return_on_death import (
 )
 from warhammer40k_core.engine.rules_unit_effects import rules_unit_effect_applications
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+from warhammer40k_core.engine.runtime_event_candidates import runtime_event_candidate
 from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionContext,
     HitRollMinimumUnmodifiedSuccessContext,
     HitRollModifierContext,
+    ObjectiveControlModifierContext,
     SaveOptionModifierContext,
     UnitCharacteristicModifierContext,
     WeaponProfileModifierContext,
@@ -187,6 +196,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
 from warhammer40k_core.engine.saves import SaveKind, SaveOption, saving_throw_roll_spec
 from warhammer40k_core.engine.sequencing import (
     SEQUENCING_DECISION_TYPE,
+    SequencingRequirement,
     sequencing_decision_event_from_request,
 )
 from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartRequestContext
@@ -205,6 +215,7 @@ from warhammer40k_core.engine.stratagems import (
     stratagem_use_options_from_index,
 )
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
+from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
@@ -634,7 +645,26 @@ def test_embrace_the_pain_compels_only_the_engaged_model(active_player: str, acc
             attacking_model_instance_id=first.model_instance_id,
             legal_target_ids=(alternative,),
         ) == (() if accept else (alternative,))
-        game.battle_phase_index = game.battle_phase_sequence.index(BattlePhase.SHOOTING)
+        game.battle_phase_index = game.battle_phase_sequence.index(BattlePhase.MOVEMENT)
+        # Fire Overwatch uses the snap-shot target path in the next legal phase.
+        snap_restrictions = runtime.shooting_target_restriction_hook_registry.restrictions_for(
+            ShootingTargetRestrictionContext(
+                state=game,
+                player_id="player-a",
+                battle_round=1,
+                attacking_unit_instance_id=attacking,
+                target_unit_instance_id=alternative,
+                attacker_model_instance_id=first.model_instance_id,
+                shooting_type=ShootingType.SNAP,
+            )
+        )
+        assert not snap_restrictions
+        assert not hit_roll(
+            raw=4, mode="overwatch", status="minimum_unmodified_hit_success"
+        ).successful
+        assert hit_roll(
+            raw=4, mode="overwatch", status="minimum_unmodified_hit_success", explicit_snap=True
+        ).successful
         assert restrict_compelled_attack_targets(
             state=game,
             attacking_model_instance_id=first.model_instance_id,
@@ -934,16 +964,38 @@ def test_dark_glory_leadership_stays_with_the_assigned_leader(
         for group in army.attached_units
         if group.bodyguard_unit_instance_id == f"{army.army_id}:{noise_unit}"
     )
-    modifiers = runtime.runtime_modifier_registry.unit_characteristic_operations(
-        UnitCharacteristicModifierContext(
-            state=state,
-            unit_instance_id=group.attached_unit_instance_id,
-            characteristic=Characteristic.LEADERSHIP,
-            base_value=6,
-            current_value=6,
+    (leader_id,) = group.leader_unit_instance_ids
+    (leader,) = army.unit_by_id(leader_id).own_models
+    for bodyguard_alive in (True, False):
+        unit_id = group.attached_unit_instance_id if bodyguard_alive else leader_id
+        modifiers = runtime.runtime_modifier_registry.unit_characteristic_operations(
+            UnitCharacteristicModifierContext(
+                state=state,
+                unit_instance_id=unit_id,
+                characteristic=Characteristic.LEADERSHIP,
+                base_value=6,
+                current_value=6,
+            )
         )
-    )
-    assert sum(int(modifier.operand) for modifier in modifiers) == operand
+        assert sum(int(modifier.operand) for modifier in modifiers) == operand
+        objective_control = runtime.runtime_modifier_registry.objective_control_operations(
+            ObjectiveControlModifierContext(
+                state=state,
+                unit_instance_id=unit_id,
+                model_instance_id=leader.model_instance_id,
+                base_objective_control=1,
+                current_objective_control=1,
+            ),
+            value=CharacteristicValue(Characteristic.OBJECTIVE_CONTROL, 1, 1, 1),
+        )
+        assert sum(int(modifier.operand) for modifier in objective_control) == -operand
+        if bodyguard_alive:
+            for model in army.unit_by_id(group.bodyguard_unit_instance_id).own_models:
+                destroy_model_by_rule(
+                    state=state,
+                    model_instance_id=model.model_instance_id,
+                    remove_from_battlefield=False,
+                )
 
 
 @pytest.mark.parametrize("battle_shocked", [False, True])
@@ -1831,6 +1883,8 @@ def test_unholy_fortune_replaces_one_bearer_unit_die_per_turn(roll_type: str, ac
         )
         updated = latest_roll_state(decisions=controller, roll_id=first.original_result.roll_id)
         assert updated.current_total == (6 if accept else 2)
+        with pytest.raises(GameLifecycleError, match="has no active attack"):
+            validate_dice_result_override_history(state=game, decisions=controller)
         assert (
             enhancement_dice_override_request(
                 state=game,
@@ -2028,6 +2082,7 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
             apply_dice_result_override_decision(
                 state=game, decisions=controller, request=request, result=use
             )
+            validate_dice_result_override_history(state=game, decisions=controller)
             _, _, resumed = resolve_attack_sequence_until_blocked(
                 state=game,
                 decisions=controller,
@@ -2066,9 +2121,14 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
     quantity: int, previous_points: int, warlord_presence: str
 ) -> None:
     config = mercurial_coterie_config()
+    if warlord_presence == "reserves_lethal":
+        config = _single_fulgrim_rosters(config)
     assert config.army_catalog is not None
     state, runtime, descriptor = _phase_fixture(
-        config, phase=BattlePhase.COMMAND, player_id="player-a", with_mission=quantity == 1
+        config,
+        phase=BattlePhase.COMMAND,
+        player_id="player-a",
+        with_mission=warlord_presence == "reserves_lethal",
     )
     if previous_points:
         state.battle_round = 2
@@ -2134,13 +2194,18 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
     if quantity == 1:
         enemy_id = "wave2-a:daemon-prince-of-slaanesh"
         _replace_unit_poses(game, unit_instance_id=enemy_id, poses=(Pose.at(26, 21),))
-        record_secondary_destruction_for_fixture(
-            game,
-            destroyed_unit_instance_id=enemy_id,
-            destroying_player_id=None,
-            source_id="coterie-fixture:enemy-casualty",
-            event_log=controller.event_log,
+        (enemy_model,) = rules_unit_view_by_id(state=game, unit_instance_id=enemy_id).own_models
+        event = destroy_rule_model_for_fixture(
+            state=game,
+            decisions=controller,
+            model_id=enemy_model.model_instance_id,
+            destroying_player_id="player-a",
+            source_unit_id=None,
+            source_model_id=None,
         )
+        assert game.mission_setup is None
+        assert game.primary_unit_destruction_states == []
+        assert event.event_type == "model_destroyed"
     view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
     model_id = view.own_models[0].model_instance_id
     if warlord_presence == "destroyed":
@@ -2166,6 +2231,8 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
                 phase=BattlePhase.FIGHT,
             )
         )
+    if warlord_presence == "reserves_lethal":
+        record_current_turn_start_evidence_for_fixture(state=game, event_log=controller.event_log)
     fnp = FeelNoPainSource(source_id="fixture:coterie-pledge-fnp", threshold=2)
     if warlord_presence == "reserves_fnp":
         game.record_model_feel_no_pain_sources(model_instance_id=model_id, sources=(fnp,))
@@ -2193,13 +2260,40 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
             army_catalog=config.army_catalog,
             runtime_modifier_registry=runtime.runtime_modifier_registry,
         )
-        (candidate,) = runtime.event_index.candidates_for(context)
-
-        assert candidate.activate() is None
-        assert runtime.event_index.candidates_for(context) == ()
+        if warlord_presence == "reserves_lethal":
+            tail = BattleRoundFlow(
+                phase_handlers={
+                    BattlePhase.FIGHT: FightPhaseHandler(
+                        ruleset_descriptor=descriptor, army_catalog=config.army_catalog
+                    )
+                },
+                runtime_event_index=runtime.event_index,
+                runtime_modifier_registry=runtime.runtime_modifier_registry,
+                ruleset_descriptor=descriptor,
+                army_catalog=config.army_catalog,
+            )
+            status = tail.advance(state=game, decisions=controller)
+            assert game.battle_round == 2, status.to_payload()
+            runtime.battle_round_start_hook_registry.validate_history(
+                state=game, decisions=controller
+            )
+            for event_type in (
+                "unplaced_rule_model_destroyed",
+                "primary_battlefield_departure_recorded",
+                "primary_unit_destruction_recorded",
+            ):
+                assert (
+                    sum(event.event_type == event_type for event in controller.event_log.records)
+                    == 1
+                )
+        else:
+            (candidate,) = runtime.event_index.candidates_for(context)
+            assert candidate.activate() is None
+            assert runtime.event_index.candidates_for(context) == ()
         points = previous_points + (1 if quantity == 1 else 0)
         assert coterie_rule.pact_points(game, "player-b") == points
-        _assert_coterie_pact_point_effects(game, config, runtime, points)
+        if warlord_presence != "reserves_lethal":
+            _assert_coterie_pact_point_effects(game, config, runtime, points)
         after = (
             rules_unit_view_by_id(state=game, unit_instance_id=target_id)
             .own_models[0]
@@ -2253,7 +2347,69 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
     assert controllers[0].to_payload() == controllers[1].to_payload()
 
 
-def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore() -> None:
+def _single_fulgrim_rosters(config: GameConfig) -> GameConfig:
+    return replace(
+        config,
+        army_muster_requests=tuple(
+            replace(
+                request,
+                unit_selections=tuple(
+                    unit for unit in request.unit_selections if unit.unit_selection_id == "fulgrim"
+                ),
+                unit_points=tuple(
+                    points
+                    for points in request.unit_points
+                    if points.unit_selection_id == "fulgrim"
+                ),
+                detachment_selection=replace(request.detachment_selection, enhancement_ids=()),
+                attachment_declarations=(),
+                enhancement_assignments=(),
+                enhancement_point_values=(),
+            )
+            for request in config.army_muster_requests
+        ),
+    )
+
+
+def test_coterie_restore_rejects_eventless_pact_points_during_setup() -> None:
+    session = LocalGameSession()
+    session.start(_single_fulgrim_rosters(mercurial_coterie_config()))
+    status = session.advance_until_decision_or_terminal()
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.stage is GameLifecycleStage.SETUP
+    assert len(state.army_definitions) == 2, status.to_payload()
+    payload = session.lifecycle.to_payload()
+    assert GameLifecycle.from_payload(payload).to_payload() == payload
+    forged_state = payload["state"]
+    assert forged_state is not None
+    forged_state["faction_rule_states"].append(
+        FactionRuleState(
+            state_id=f"{coterie_rule.PLEDGE_RUNTIME_ID}:settle:1:player-b",
+            player_id="player-b",
+            faction_id=coterie_rule.FACTION_ID,
+            source_rule_id=coterie_rule.SOURCE_ID,
+            state_kind=coterie_rule.SETTLEMENT_STATE_KIND,
+            setup_step=SetupStep.DECLARE_BATTLE_FORMATIONS,
+            request_id="fixture:forged-request",
+            result_id="fixture:forged-result",
+            payload={
+                "battle_round": 1,
+                "quantity": 5,
+                "destruction_ids": [],
+                "passed": False,
+                "points": 5,
+            },
+        ).to_payload()
+    )
+    with pytest.raises(GameLifecycleError, match="Coterie pledge"):
+        GameLifecycle.from_payload(payload)
+
+
+@pytest.mark.parametrize("round_end", [False, True])
+def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore(
+    round_end: bool,
+) -> None:
     config = transport_config()
     alpha, beta = config.army_muster_requests
     warlord = WarlordSelection(
@@ -2283,6 +2439,16 @@ def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore() 
         state = lifecycle.state
         assert state is not None
         decisions = lifecycle.decision_controller
+        if round_end:
+            # The native setup supplies the transport and its physical cargo.
+            # This isolated tail begins with the final player's completed turn.
+            state.active_player_id = state.turn_order[-1]
+            state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+            decisions = DecisionController()
+            lifecycle.decision_controller = decisions
+            record_current_turn_start_evidence_for_fixture(
+                state=state, event_log=decisions.event_log
+            )
         owner = "player-a"
         phase = state.current_battle_phase
         assert phase is not None
@@ -2324,15 +2490,18 @@ def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore() 
             )
         assert lifecycle.to_payload() == before
 
-        routed = continue_rule_mortal_wound_application(
-            state=state,
-            decisions=decisions,
-            request_id=state.next_decision_request_id(),
-            progress=progress,
-            dice_manager=dice,
-            unplaced_target=frozen,
-        )
-        assert routed.request is None
+        if round_end:
+            _complete_native_cargo_round_boundary(config, state, decisions, progress, frozen)
+        else:
+            routed = continue_rule_mortal_wound_application(
+                state=state,
+                decisions=decisions,
+                request_id=state.next_decision_request_id(),
+                progress=progress,
+                dice_manager=dice,
+                unplaced_target=frozen,
+            )
+            assert routed.request is None
         assert state.transport_cargo_state_for_embarked_unit(PASSENGER) is None
         assert state.transport_cargo_state_for_transport(CARRIER) is not None
         assert state.battlefield_state is not None
@@ -2340,11 +2509,86 @@ def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore() 
         (loss,) = state.primary_unit_destruction_states
         assert loss.destroyed_unit_instance_id == PASSENGER
         assert loss.destroying_player_id == owner
-        assert (
-            GameLifecycle.from_payload(lifecycle.to_payload()).to_payload()
-            == lifecycle.to_payload()
-        )
+        if round_end:
+            for event_type in (
+                "unplaced_rule_model_destroyed",
+                "primary_battlefield_departure_recorded",
+                "primary_unit_destruction_recorded",
+            ):
+                assert (
+                    sum(event.event_type == event_type for event in decisions.event_log.records)
+                    == 1
+                )
+        else:
+            assert (
+                GameLifecycle.from_payload(lifecycle.to_payload()).to_payload()
+                == lifecycle.to_payload()
+            )
     assert results[0].to_payload() == results[1].to_payload()
+
+
+def _complete_native_cargo_round_boundary(
+    config: GameConfig,
+    state: GameState,
+    decisions: DecisionController,
+    progress: MortalWoundApplicationProgress,
+    frozen: MortalWoundTargetLineage,
+) -> None:
+    subscription = RuntimeContentEventSubscription(
+        subscription_id="fixture:native-cargo-round-end",
+        source_rule_id=progress.source_rule_id,
+        trigger_kind=TimingTriggerKind.END_BATTLE_ROUND,
+        handler_id="fixture:native-cargo-round-end-handler",
+    )
+
+    def apply(context: RuntimeContentEventContext) -> RuntimeContentEventResult:
+        game, controller = context.state, context.decisions
+        routed = continue_rule_mortal_wound_application(
+            state=game,
+            decisions=controller,
+            request_id=game.next_decision_request_id(),
+            progress=progress,
+            dice_manager=DiceRollManager(game.private_rng_seed, event_log=controller.event_log),
+            unplaced_target=frozen,
+        )
+        assert routed.request is None
+        return RuntimeContentEventResult.applied(subscription)
+
+    def candidates(context: RuntimeContentEventContext) -> tuple[TimingRuleCandidate, ...]:
+        if context.event.player_id != progress.defender_player_id:
+            return ()
+        item = runtime_event_candidate(
+            context,
+            subscription,
+            occurrence_id=progress.application_id,
+            requirement=SequencingRequirement.MANDATORY,
+            handler=apply,
+        )
+        return () if item is None else (item,)
+
+    index = RuntimeContentEventIndex.from_subscriptions(
+        (subscription,),
+        handler_registry=RuntimeContentEventHandlerRegistry.from_bindings(
+            (
+                RuntimeContentEventHandlerBinding(
+                    handler_id=subscription.handler_id, handler=apply, candidate_handler=candidates
+                ),
+            )
+        ),
+    )
+    descriptor = config.ruleset_descriptor
+    tail = BattleRoundFlow(
+        phase_handlers={
+            BattlePhase.FIGHT: FightPhaseHandler(
+                ruleset_descriptor=descriptor, army_catalog=config.army_catalog
+            )
+        },
+        runtime_event_index=index,
+        ruleset_descriptor=descriptor,
+        army_catalog=config.army_catalog,
+    )
+    status = tail.advance(state=state, decisions=decisions)
+    assert state.battle_round == 2, status.to_payload()
 
 
 def _assert_coterie_pact_point_effects(

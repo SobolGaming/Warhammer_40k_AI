@@ -1102,6 +1102,10 @@ class GameLifecycle:
             handler=lifecycle._charge_phase_handler,
         )
         refreshed_bundle = lifecycle._runtime_content_bundle
+        if refreshed_bundle is not None:
+            refreshed_bundle.battle_round_start_hook_registry.validate_history(
+                state=lifecycle._require_state(), decisions=lifecycle.decision_controller
+            )
         from warhammer40k_core.engine.stratagems_generic_persisted import (
             validate_restored_mortal_feel_no_pain_effects,
         )

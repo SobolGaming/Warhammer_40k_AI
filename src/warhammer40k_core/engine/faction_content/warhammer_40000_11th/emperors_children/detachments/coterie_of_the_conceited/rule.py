@@ -22,11 +22,12 @@ from warhammer40k_core.engine.battle_round_hooks import (
     battle_round_submitted_quantity,
 )
 from warhammer40k_core.engine.damage_allocation import MortalWoundApplicationProgress
+from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest, parameterized_decision_option
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.effects import EffectExpiration, generic_rule_persisting_effect
-from warhammer40k_core.engine.event_log import validate_json_value
+from warhammer40k_core.engine.event_log import EventLog, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.events import (
     RuntimeContentEventContext,
@@ -69,6 +70,7 @@ from warhammer40k_core.engine.stratagems_model import StratagemUseRecord
 from warhammer40k_core.engine.timing_request_candidates import timing_candidate_for_request
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
+from warhammer40k_core.engine.unit_destroyed_hooks import battle_round_unit_destruction_events
 from warhammer40k_core.rules.parsed_tokens import TextSpan
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
@@ -79,25 +81,31 @@ from warhammer40k_core.rules.rule_ir import (
     RuleTargetKind,
     RuleTargetSpec,
 )
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_detachments_2026_27,
+)
 
 from .unbound_arrogance import DETACHMENT_ID
 from .unbound_arrogance import STRATAGEM_ID as UNBOUND_ARROGANCE_ID
 
-CONTRIBUTION_ID = "warhammer_40000_11th:emperors_children:coterie:pledges"
-FACTION_ID = "emperors-children"
-SOURCE_ID = (
-    "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:"
-    "Detachment_abilities:000010013:description"
+CONTRIBUTION_ID = (
+    "warhammer_40000_11th:emperors_children:detachment:coterie_of_the_conceited:rule:scaffold"
 )
-HOOK_ID = f"{CONTRIBUTION_ID}:start"
+PLEDGE_RUNTIME_ID = "warhammer_40000_11th:emperors_children:coterie:pledges"
+FACTION_ID = "emperors-children"
+DETACHMENT_PACKAGE_ID = faction_detachments_2026_27.SOURCE_PACKAGE_ID
+SOURCE_ID = f"{DETACHMENT_PACKAGE_ID}:detachment:{FACTION_ID}:{DETACHMENT_ID}"
+HOOK_ID = f"{PLEDGE_RUNTIME_ID}:start"
 PLEDGE_STATE_KIND = "emperors_children_coterie_pledge"
 SETTLEMENT_STATE_KIND = "emperors_children_coterie_pledge_settlement"
 PENALTY_SOURCE_KIND = "emperors_children_coterie_pledge_penalty"
+_PLEDGED = "emperors_children_coterie_pledged"
+_SETTLED = "emperors_children_coterie_pledge_settled"
 _END_ROUND = RuntimeContentEventSubscription(
-    subscription_id=f"{CONTRIBUTION_ID}:end-round",
+    subscription_id=f"{PLEDGE_RUNTIME_ID}:end-round",
     source_rule_id=SOURCE_ID,
     trigger_kind=TimingTriggerKind.END_BATTLE_ROUND,
-    handler_id=f"{CONTRIBUTION_ID}:settle",
+    handler_id=f"{PLEDGE_RUNTIME_ID}:settle",
 )
 
 
@@ -111,6 +119,7 @@ def runtime_contribution() -> RuntimeContentContribution:
                 request_handler=_next_request,
                 candidate_handler=_pledge_candidates,
                 result_handler=_record_pledge,
+                history_validator=_validate_history,
             ),
         ),
         event_subscriptions=(_END_ROUND,),
@@ -123,7 +132,7 @@ def runtime_contribution() -> RuntimeContentContribution:
         ),
         mortal_wound_feel_no_pain_hook_bindings=(
             MortalWoundFeelNoPainContinuationHookBinding(
-                hook_id=f"{CONTRIBUTION_ID}:penalty",
+                hook_id=f"{PLEDGE_RUNTIME_ID}:penalty",
                 source_id=SOURCE_ID,
                 source_kind=PENALTY_SOURCE_KIND,
                 handler=_continue_penalty,
@@ -131,14 +140,14 @@ def runtime_contribution() -> RuntimeContentContribution:
         ),
         attack_reroll_permission_bindings=(
             AttackRerollPermissionBinding(
-                modifier_id=f"{CONTRIBUTION_ID}:reroll-ones",
+                modifier_id=f"{PLEDGE_RUNTIME_ID}:reroll-ones",
                 source_id=SOURCE_ID,
                 handler=_reroll_ones,
             ),
         ),
         weapon_profile_modifier_bindings=(
             WeaponProfileModifierBinding(
-                modifier_id=f"{CONTRIBUTION_ID}:melee-abilities",
+                modifier_id=f"{PLEDGE_RUNTIME_ID}:melee-abilities",
                 source_id=SOURCE_ID,
                 handler=_melee_abilities,
             ),
@@ -272,9 +281,7 @@ def _record_pledge(context: BattleRoundStartResultContext) -> bool:
         },
     )
     state.record_faction_rule_state(record)
-    context.decisions.event_log.append(
-        "emperors_children_coterie_pledged", validate_json_value(record.to_payload())
-    )
+    context.decisions.event_log.append(_PLEDGED, validate_json_value(record.to_payload()))
     return True
 
 
@@ -325,10 +332,11 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
     amount = (0 if pledge is None else _record_quantity(pledge, "quantity")) + int(
         unbound is not None
     )
-    casualties = tuple(
-        item.destruction_id
-        for item in state.primary_unit_destruction_states
-        if item.battle_round == state.battle_round and item.destroyed_player_id != player_id
+    casualties = _enemy_destructions(
+        state=state,
+        event_log=context.decisions.event_log,
+        player_id=player_id,
+        battle_round=state.battle_round,
     )
     passed = len(casualties) >= amount
     warlord_id = None if passed else _living_warlord(army)
@@ -347,7 +355,7 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
     choice = unbound if pledge is None else pledge
     assert choice is not None
     settlement = FactionRuleState(
-        state_id=f"{CONTRIBUTION_ID}:settle:{state.battle_round}:{player_id}",
+        state_id=f"{PLEDGE_RUNTIME_ID}:settle:{state.battle_round}:{player_id}",
         player_id=player_id,
         faction_id=FACTION_ID,
         source_rule_id=SOURCE_ID,
@@ -364,6 +372,7 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
         },
     )
     state.record_faction_rule_state(settlement)
+    context.decisions.event_log.append(_SETTLED, validate_json_value(settlement.to_payload()))
     total = pact_points(state, player_id)
     if passed and total - amount < 7 <= total:
         _grant_critical_hits(state, army)
@@ -376,6 +385,18 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
         )
     return RuntimeContentEventResult.applied(
         _END_ROUND, replay_payload=validate_json_value(settlement.to_payload())
+    )
+
+
+def _enemy_destructions(
+    *, state: GameState, event_log: EventLog, player_id: str, battle_round: int
+) -> tuple[str, ...]:
+    return tuple(
+        event_id
+        for event_id, owner in battle_round_unit_destruction_events(
+            state=state, event_log=event_log, battle_round=battle_round
+        )
+        if owner != player_id
     )
 
 
@@ -426,7 +447,7 @@ def _grant_critical_hits(state: GameState, army: ArmyDefinition) -> None:
         )
         state.record_persisting_effect(
             generic_rule_persisting_effect(
-                effect_id=f"{CONTRIBUTION_ID}:critical-hits:{unit.unit_instance_id}",
+                effect_id=f"{PLEDGE_RUNTIME_ID}:critical-hits:{unit.unit_instance_id}",
                 source_rule_id=SOURCE_ID,
                 owner_player_id=army.player_id,
                 target_unit_instance_ids=target,
@@ -511,6 +532,205 @@ def _continue_penalty(context: MortalWoundFeelNoPainContinuationContext) -> Life
     return LifecycleStatus.waiting_for_decision(
         stage=state.stage, decision_request=routed.request, payload={"source_rule_id": SOURCE_ID}
     )
+
+
+def _validate_history(state: GameState, decisions: DecisionController) -> None:
+    events = decisions.event_log.records
+    pledge_rows: dict[tuple[str, int], tuple[FactionRuleState, int]] = {}
+    settlements: dict[tuple[str, int], tuple[FactionRuleState, int]] = {}
+    for row in state.faction_rule_states:
+        if row.state_kind not in (PLEDGE_STATE_KIND, SETTLEMENT_STATE_KIND):
+            continue
+        round_number = _record_quantity(row, "battle_round")
+        key = (row.player_id, round_number)
+        event_type = _PLEDGED if row.state_kind == PLEDGE_STATE_KIND else _SETTLED
+        rows = pledge_rows if row.state_kind == PLEDGE_STATE_KIND else settlements
+        expected_id = (
+            f"{HOOK_ID}:{round_number}:{row.player_id}"
+            if row.state_kind == PLEDGE_STATE_KIND
+            else f"{PLEDGE_RUNTIME_ID}:settle:{round_number}:{row.player_id}"
+        )
+        if (
+            key in rows
+            or not 1 <= round_number <= state.battle_round
+            or _coterie_army(state, row.player_id) is None
+            or row.faction_id != FACTION_ID
+            or row.source_rule_id != SOURCE_ID
+            or row.setup_step is not SetupStep.DECLARE_BATTLE_FORMATIONS
+            or row.state_id != expected_id
+        ):
+            raise GameLifecycleError("Coterie pledge row has no valid round authority.")
+        (row_index,) = _history_positions(decisions, event_type, row.to_payload())
+        rows[key] = (row, row_index)
+    if sum(event.event_type == _PLEDGED for event in events) != len(pledge_rows) or sum(
+        event.event_type == _SETTLED for event in events
+    ) != len(settlements):
+        raise GameLifecycleError("Coterie pledge events and saved rows do not match.")
+
+    verified: set[tuple[str, int]] = set()
+    for decision in decisions.records:
+        request, result = decision.request, decision.result
+        if (
+            request.decision_type != SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE
+            or not isinstance(payload := request.payload, dict)
+            or payload.get("hook_id") != HOOK_ID
+        ):
+            continue
+        player_id = request.actor_id
+        request_round = payload.get("battle_round")
+        if type(player_id) is not str or type(request_round) is not int:
+            raise GameLifecycleError("Coterie pledge choice lacks an actor and round.")
+        key = (player_id, request_round)
+        entry = pledge_rows.get(key)
+        army = _coterie_army(state, player_id)
+        if entry is None or army is None or key in verified:
+            raise GameLifecycleError("Coterie pledge choice has no unique saved row.")
+        row, row_index = entry
+        (issued,) = _history_positions(decisions, "decision_requested", request.to_payload())
+        (accepted,) = _history_positions(decisions, "decision_recorded", decision.to_payload())
+        warlord = payload.get("model_instance_id")
+        if (
+            not issued < accepted < row_index
+            or payload.get("source_rule_id") != SOURCE_ID
+            or payload.get("game_id") != state.game_id
+            or not any(
+                model.model_instance_id == warlord
+                and "WARLORD" in model.keyword_assignment.keywords
+                for unit in army.units
+                for model in unit.own_models
+            )
+            or (row.request_id, row.result_id) != (request.request_id, result.result_id)
+            or row.payload
+            != {
+                "battle_round": request_round,
+                "warlord_model_instance_id": warlord,
+                "quantity": battle_round_submitted_quantity(result),
+            }
+        ):
+            raise GameLifecycleError("Coterie pledge row drifted from its accepted choice.")
+        verified.add(key)
+    if verified != set(pledge_rows):
+        raise GameLifecycleError("Coterie pledge row has no accepted choice.")
+
+    for (player_id, round_number), (settlement, index) in settlements.items():
+        entry = pledge_rows.get((player_id, round_number))
+        unbound = tuple(
+            use
+            for use in state.stratagem_use_records_for_player(player_id)
+            if use.stratagem_id == UNBOUND_ARROGANCE_ID
+            and use.battle_round == round_number
+            and use.effects_resolved
+        )
+        if len(unbound) > 1:
+            raise GameLifecycleError("Coterie settlement has duplicate Unbound Arrogance uses.")
+        if unbound:
+            (use_index,) = _history_positions(decisions, "stratagem_used", unbound[0].to_payload())
+            if use_index >= index:
+                raise GameLifecycleError("Coterie Unbound Arrogance occurred after settlement.")
+        choice: FactionRuleState | StratagemUseRecord
+        if entry is None:
+            if not unbound:
+                raise GameLifecycleError("Coterie settlement has no authenticated pledge.")
+            choice = unbound[0]
+            amount = 1
+        else:
+            choice = entry[0]
+            amount = _record_quantity(entry[0], "quantity") + len(unbound)
+        prefix = EventLog.from_payload([event.to_payload() for event in events[:index]])
+        casualties = _enemy_destructions(
+            state=state, event_log=prefix, player_id=player_id, battle_round=round_number
+        )
+        passed = len(casualties) >= amount
+        if (
+            (entry is not None and entry[1] >= index)
+            or (settlement.request_id, settlement.result_id)
+            != (choice.request_id, choice.result_id)
+            or not isinstance(settlement.payload, dict)
+            or type(settlement.payload.get("passed")) is not bool
+            or _record_quantity(settlement, "points") != (amount if passed else 0)
+            or _record_quantity(settlement, "quantity") != amount
+            or settlement.payload.get("passed") is not passed
+            or settlement.payload.get("destruction_ids") != list(casualties)
+        ):
+            raise GameLifecycleError("Coterie settlement drifted from its earned Pact points.")
+        _validate_settlement_boundary(state, decisions, settlement, round_number, index)
+
+
+def _history_positions(
+    decisions: DecisionController, event_type: str, payload: object
+) -> tuple[int]:
+    expected = validate_json_value(payload)
+    positions = tuple(
+        index
+        for index, event in enumerate(decisions.event_log.records)
+        if event.event_type == event_type and event.payload == expected
+    )
+    if len(positions) != 1:
+        raise GameLifecycleError("Coterie pledge history requires exactly one matching event.")
+    return (positions[0],)
+
+
+def _validate_settlement_boundary(
+    state: GameState,
+    decisions: DecisionController,
+    settlement: FactionRuleState,
+    round_number: int,
+    settlement_index: int,
+) -> None:
+    expected = validate_json_value(
+        RuntimeContentEventResult.applied(
+            _END_ROUND, replay_payload=validate_json_value(settlement.to_payload())
+        ).to_payload()
+    )
+    matches = [
+        (index, event.payload)
+        for index, event in enumerate(decisions.event_log.records)
+        if event.event_type == "runtime_content_event_resolved"
+        and isinstance(event.payload, dict)
+        and event.payload.get("result") == expected
+    ]
+    if len(matches) != 1:
+        raise GameLifecycleError("Coterie settlement lacks its exact runtime result.")
+    ((resolution_index, payload),) = matches
+    runtime_event = payload.get("runtime_event")
+    window_id = f"timing-window:{state.game_id}:round-{round_number:02d}:battle-round:end"
+    runtime_event_id = f"{window_id}:runtime:{settlement.player_id}"
+    participant_id = (
+        f"{runtime_event_id}:{_END_ROUND.subscription_id}:"
+        f"pledge:{settlement.player_id}:{round_number}"
+    )
+    if (
+        resolution_index <= settlement_index
+        or payload.get("game_id") != state.game_id
+        or payload.get("battle_round") != round_number
+        or payload.get("player_id") != settlement.player_id
+        or payload.get("trigger_kind") != TimingTriggerKind.END_BATTLE_ROUND.value
+        or not isinstance(runtime_event, dict)
+        or not isinstance(boundary := runtime_event.get("event_payload"), dict)
+        or not isinstance(window := boundary.get("timing_window"), dict)
+        or not isinstance(descriptor := window.get("descriptor"), dict)
+        or window.get("game_id") != state.game_id
+        or window.get("battle_round") != round_number
+        or window.get("active_player_id") != state.turn_order[0]
+        or window.get("window_id") != window_id
+        or window.get("phase") is not None
+        or descriptor.get("trigger_kind") != TimingTriggerKind.END_BATTLE_ROUND.value
+        or runtime_event.get("game_id") != state.game_id
+        or runtime_event.get("battle_round") != round_number
+        or runtime_event.get("player_id") != settlement.player_id
+        or runtime_event.get("active_player_id") != state.turn_order[0]
+        or runtime_event.get("trigger_kind") != TimingTriggerKind.END_BATTLE_ROUND.value
+        or runtime_event.get("phase") is not None
+        or runtime_event.get("event_id") != runtime_event_id
+        or payload.get("timing_participant_id") != participant_id
+    ):
+        raise GameLifecycleError("Coterie settlement round-end boundary drifted.")
+    (opened,) = _history_positions(decisions, "timing_window_opened", boundary)
+    if opened >= settlement_index or any(
+        event.event_type == "timing_window_resolved" and event.payload == boundary
+        for event in decisions.event_log.records[:resolution_index]
+    ):
+        raise GameLifecycleError("Coterie settlement occurred outside the round-end window.")
 
 
 def _record_quantity(record: FactionRuleState, key: str) -> int:

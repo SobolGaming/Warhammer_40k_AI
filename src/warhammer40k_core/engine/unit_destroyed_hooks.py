@@ -421,6 +421,114 @@ def unit_destruction_completion_events_from_starting_presence(
     )
 
 
+def battle_round_unit_destruction_events(
+    *,
+    state: GameState,
+    event_log: EventLog,
+    battle_round: int,
+) -> tuple[tuple[str, str], ...]:
+    """Return actual rules-unit destruction occurrences and destroyed owners."""
+    from warhammer40k_core.engine.unplaced_rule_mortal_wound_casualty import (
+        UNPLACED_RULE_CASUALTY_EVENT,
+    )
+
+    stride = 1 + sum(len(unit.own_models) for army in state.army_definitions for unit in army.units)
+    model_deaths: list[ModelDestroyedEvent] = []
+    for order, event in enumerate(event_log.records):
+        if event.event_type in {"model_destroyed", UNPLACED_RULE_CASUALTY_EVENT}:
+            if not isinstance(event.payload, dict):
+                raise GameLifecycleError("Battle-round destruction event must be an object.")
+            model_deaths.append((order * stride, event.event_id, event.payload))
+            continue
+        batch_round, model_ids = _round_no_trigger_casualties(state=state, event=event)
+        for offset, model_id in enumerate(model_ids, start=1):
+            model_deaths.append(
+                (
+                    order * stride + offset,
+                    f"{event.event_id}:{model_id}",
+                    {
+                        "game_id": state.game_id,
+                        "battle_round": batch_round,
+                        "model_instance_id": model_id,
+                        "target_unit_instance_id": state.unit_instance_id_for_model(model_id),
+                    },
+                )
+            )
+    restorations = tuple(
+        (order * stride, event_id, model_ids)
+        for order, event_id, model_ids in model_restoration_events_for_event_log_interval(
+            state=state, event_log=event_log, start_order_exclusive=-1
+        )
+    )
+    completions = unit_destruction_completion_events_from_starting_presence(
+        state=state,
+        model_destroyed_events=tuple(model_deaths),
+        model_restoration_events=restorations,
+    )
+    from warhammer40k_core.engine.damage_allocation import model_owner_player_id
+
+    return tuple(
+        (
+            event_id,
+            model_owner_player_id(
+                state=state,
+                model_instance_id=_payload_identifier(payload, key="model_instance_id"),
+            ),
+        )
+        for _order, event_id, payload in completions
+        if payload.get("battle_round") == battle_round
+    )
+
+
+def _round_no_trigger_casualties(
+    *, state: GameState, event: EventRecord
+) -> tuple[JsonValue, tuple[str, ...]]:
+    from warhammer40k_core.engine.coherency_cleanup_decisions import COHERENCY_CASUALTY_EVENT
+    from warhammer40k_core.engine.destroyed_transport_rules_unit_disembark import (
+        emergency_disembark_omitted_model_evidence_from_event_payload,
+    )
+    from warhammer40k_core.engine.emergency_disembark import (
+        transport_hazard_mortal_wounds_from_completion_event,
+    )
+    from warhammer40k_core.engine.transports import DestroyedTransportHazardRolls
+
+    if event.event_type == COHERENCY_CASUALTY_EVENT:
+        body = _json_object(event.payload, message="Coherency casualty event is invalid.")
+        cleanup_id = body.get("cleanup_id")
+        matches = tuple(
+            row for row in state.end_turn_cleanup_states if row.cleanup_id == cleanup_id
+        )
+        if len(matches) != 1 or body.get("cleanup") != validate_json_value(matches[0].to_payload()):
+            raise GameLifecycleError("Coherency casualty event has no exact cleanup authority.")
+        return matches[0].battle_round, matches[0].removed_model_instance_ids
+    if event.event_type == "movement_activation_completed":
+        body = _json_object(event.payload, message="Movement completion is invalid.")
+        if body.get("desperate_escape_source_mutation_id") is not None:
+            raw_ids = body.get("destroyed_model_ids")
+            if not isinstance(raw_ids, list) or any(
+                type(model_id) is not str for model_id in raw_ids
+            ):
+                raise GameLifecycleError("Desperate Escape completion lacks exact casualty IDs.")
+            return body.get("battle_round"), tuple(cast(list[str], raw_ids))
+    if event.event_type == "unit_disembarked":
+        evidence = emergency_disembark_omitted_model_evidence_from_event_payload(event.payload)
+        if evidence is not None:
+            body = _json_object(event.payload, message="Emergency Disembark evidence is invalid.")
+            return body.get("battle_round"), evidence.destroyed_model_instance_ids
+    hazard = transport_hazard_mortal_wounds_from_completion_event(event)
+    if (
+        hazard is not None
+        and isinstance(hazard.disembark, DestroyedTransportHazardRolls)
+        and hazard.mortal_wound_application is not None
+    ):
+        return hazard.disembark.battle_round, tuple(
+            application.model_instance_id
+            for application in hazard.mortal_wound_application.applications
+            if application.destroyed
+        )
+    return None, ()
+
+
 def component_destruction_completion_events_for_phase(
     *,
     state: GameState,
