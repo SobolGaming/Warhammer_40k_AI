@@ -386,6 +386,7 @@ def _stratagem_unavailable_reason(
         definition=record.definition,
         context=context,
         target_binding=target_binding,
+        effect_selection=effect_selection,
     )
     if restriction is not None:
         return restriction

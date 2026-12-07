@@ -8,6 +8,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 from ..mono_god_stratagems import bind_record, retained_records, terrain_transit_records
+from . import archagonists
 from .rapturous_agony import handler_binding, records, wound_modifier_binding
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
@@ -30,6 +31,7 @@ def runtime_contribution() -> RuntimeContentContribution:
         contribution_id=CONTRIBUTION_ID,
         stratagem_records=(
             *terrain_transit_records(source.PHANTASMAL_LONGING),
+            archagonists.stratagem_record(),
             *defense,
             *records(),
         ),

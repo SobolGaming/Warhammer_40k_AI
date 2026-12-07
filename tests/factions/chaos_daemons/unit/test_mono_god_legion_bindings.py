@@ -2548,3 +2548,112 @@ def test_pyrogenesis_native_shooting_modes_spend_and_replay(mode: str) -> None:
     assert (source.PYROGENESIS_SOURCE_ID in modified.source_ids) is (mode != "decline")
     replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="pyrogenesis")).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("target_kind", ["monster", "pair", "decline"])
+def test_archagonists_targets_one_monster_or_two_unselected_non_monsters(target_kind: str) -> None:
+    definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
+    prince = replace(
+        selection(definitions, "000001149", "monster"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:slaanesh"),
+        ),
+    )
+    battle = scene(
+        definitions,
+        (
+            prince,
+            selection(definitions, "000001145", "first"),
+            selection(definitions, "000001145", "second"),
+            selection(definitions, "000001132", "wrong-god"),
+        ),
+        (selection(definitions, "000001132", "enemy"),),
+        phase=BattlePhase.FIGHT,
+        detachment_id_by_faction={"chaos-daemons": source.LEGION_OF_EXCESS},
+    )
+    locate(battle, "own:monster", (Pose.at(12, 18),))
+    locate(
+        battle,
+        "foe:enemy",
+        tuple(
+            Pose.at(14.5 + 1.5 * (index % 3), 17 + 1.5 * (index // 3))
+            for index, _ in enumerate(battle.units["foe:enemy"].own_models)
+        ),
+    )
+    grant_cp(battle.state, player_id="owner", amount=2)
+    checkpoint(battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:monster", "foe:enemy"))
+    anchor(battle)
+    offered = request(battle.session.advance_until_decision_or_terminal())
+    if offered.decision_type == "select_catalog_any_phase_once_per_battle_ability":
+        finite_default(battle.session)
+        offered = request(battle.session.advance_until_decision_or_terminal())
+    assert offered.decision_type == STRATAGEM_DECISION_TYPE
+    choices = tuple(
+        option for option in offered.options if source.ARCHAGONISTS_STRATAGEM_ID in option.option_id
+    )
+    assert choices
+    assert all(
+        "wrong-god" not in option.option_id
+        and ("own:monster" not in option.option_id or ":effect:" not in option.option_id)
+        for option in choices
+    )
+    chosen = DECLINE_STRATAGEM_WINDOW_OPTION_ID
+    expected_targets: set[str] = set()
+    if target_kind == "monster":
+        chosen = next(option.option_id for option in choices if "own:monster" in option.option_id)
+        expected_targets = {"own:monster"}
+    if target_kind == "pair":
+        expected_targets = {"own:first", "own:second"}
+        chosen = next(
+            option.option_id
+            for option in choices
+            if all(target in option.option_id for target in expected_targets)
+        )
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    status = restored.submit_option(
+        request_id=offered.request_id, option_id=chosen, result_id="archagonists:choice"
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    state = restored.lifecycle.state
+    assert state is not None
+    records = tuple(
+        row
+        for row in state.stratagem_use_records_for_player("owner")
+        if row.stratagem_id == source.ARCHAGONISTS_STRATAGEM_ID
+    )
+    assert len(records) == int(bool(expected_targets))
+    if records:
+        assert set(records[0].targeted_unit_instance_ids) == expected_targets
+        assert set(records[0].affected_unit_instance_ids) == expected_targets
+    registry = runtime_content_bundle(restored.lifecycle).runtime_modifier_registry
+    for unit_id in ("own:monster", "own:first", "own:second", "own:wrong-god"):
+        model = battle.units[unit_id].own_models[0]
+        melee = next(
+            profile
+            for item in definitions.package.army_catalog.wargear
+            if item.wargear_id in model.wargear_ids
+            for profile in item.weapon_profiles
+            if profile.range_profile.kind is RangeProfileKind.MELEE
+        )
+        terms = registry.wound_roll_modifiers(
+            WoundRollModifierContext(
+                state=state,
+                source_phase=BattlePhase.FIGHT,
+                attacking_unit_instance_id=unit_id,
+                attacker_model_instance_id=model.model_instance_id,
+                target_unit_instance_id="foe:enemy",
+                weapon_profile=melee,
+                strength=4,
+                toughness=5,
+            )
+        )
+        assert sum(
+            term.operand
+            for term in terms
+            if term.source_id
+            == f"{source.OFFICIAL_PACK_SOURCE_ID}:p130:stratagem:{source.ARCHAGONISTS_STRATAGEM_ID}"
+        ) == int(unit_id in expected_targets)
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="archagonists")).run()
+    assert replay.reproduced_exactly, replay.to_payload()

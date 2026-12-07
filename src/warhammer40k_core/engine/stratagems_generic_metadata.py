@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.keyword_membership import keyword_inventory_contains
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -29,6 +29,10 @@ COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY = (
     "companion_forbidden_if_within_engagement_range"
 )
 COMPANION_REQUIRED_CONTEXTUAL_STATUS_KEY = "companion_required_contextual_status"
+COMPANION_CANONICAL_RULES_UNIT_KEY = "companion_canonical_rules_unit"
+COMPANION_IS_STRATAGEM_TARGET_KEY = "companion_is_stratagem_target"
+COMPANION_PAIR_EXCLUDED_KEYWORDS_KEY = "companion_pair_excluded_keywords"
+CONTEXTUAL_STATUS_NOT_SELECTED_TO_FIGHT = "not_selected_to_fight"
 COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY = "companion_required_keywords_by_target_keyword"
 COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
     "companion_required_reinforcement_arrival_this_turn"
@@ -109,6 +113,17 @@ def companion_unit_id_or_none(effect_selection: JsonValue) -> str | None:
     if type(value) is not str:
         raise GameLifecycleError("Companion unit effect selection must contain a unit ID.")
     return _validate_identifier(COMPANION_UNIT_CONTEXT_KEY, value)
+
+
+def companion_stratagem_target_id(
+    definition: StratagemDefinition, effect_selection: JsonValue
+) -> str | None:
+    payload = definition.effect_payload
+    if isinstance(payload, dict) and _payload_bool_or_false(
+        payload, COMPANION_IS_STRATAGEM_TARGET_KEY
+    ):
+        return companion_unit_id_or_none(effect_selection)
+    return None
 
 
 def objective_marker_effect_selection(objective_marker_id: str) -> JsonValue:
@@ -195,15 +210,23 @@ def companion_effect_selections_for_binding(
     if _payload_bool_or_false(payload, COMPANION_OPTIONAL_KEY):
         selections.append(None)
     target_unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_id)
-    for unit in friendly_units(state=state, player_id=context.player_id):
-        if unit.unit_instance_id == target_unit_id:
+    unit_ids = tuple(
+        unit.unit_instance_id for unit in friendly_units(state=state, player_id=context.player_id)
+    )
+    if _payload_bool_or_false(payload, COMPANION_CANONICAL_RULES_UNIT_KEY):
+        from warhammer40k_core.engine.rules_units import rules_unit_views_for_state
+
+        unit_ids = tuple(
+            unit.unit_instance_id
+            for unit in rules_unit_views_for_state(state=state)
+            if unit.owner_player_id == context.player_id and unit.alive_models()
+        )
+    for unit_id in unit_ids:
+        companion = rules_unit_view_by_id(state=state, unit_instance_id=unit_id)
+        if companion.unit_instance_id == target_unit.unit_instance_id:
             continue
         if not companion_keywords_match(
-            payload=payload,
-            target_unit=target_unit,
-            companion_unit=rules_unit_view_by_id(
-                state=state, unit_instance_id=unit.unit_instance_id
-            ),
+            payload=payload, target_unit=target_unit, companion_unit=companion
         ):
             continue
         if _payload_bool_or_false(
@@ -217,7 +240,7 @@ def companion_effect_selections_for_binding(
             if _unit_is_within_enemy_engagement_range(
                 state=state,
                 player_id=context.player_id,
-                unit_instance_id=unit.unit_instance_id,
+                unit_instance_id=unit_id,
             ):
                 continue
         companion_status = _payload_optional_string(
@@ -227,11 +250,11 @@ def companion_effect_selections_for_binding(
         if companion_status is not None and not unit_has_contextual_status(
             state=state,
             player_id=context.player_id,
-            unit_instance_id=unit.unit_instance_id,
+            unit_instance_id=unit_id,
             status=companion_status,
         ):
             continue
-        selections.append(companion_unit_effect_selection(unit.unit_instance_id))
+        selections.append(companion_unit_effect_selection(unit_id))
     return tuple(selections)
 
 
@@ -293,8 +316,20 @@ def companion_selection_error(
     ):
         return "companion_unit_is_target"
     companion = rules_unit_view_by_id(state=state, unit_instance_id=companion_id)
-    if unit_owner_player_id(state=state, unit_instance_id=companion_id) != context.player_id:
+    if companion.owner_player_id != context.player_id:
         return "companion_unit_not_friendly"
+    if companion_stratagem_target_id(definition, effect_selection) is not None:
+        from warhammer40k_core.engine.rules_units import rules_unit_is_battle_shocked
+
+        if (
+            not definition.restriction_policy.allow_battle_shocked_targets
+            and rules_unit_is_battle_shocked(state=state, unit_instance_id=companion_id)
+        ):
+            return "companion_stratagem_target_battle_shocked"
+    if _payload_bool_or_false(payload, COMPANION_CANONICAL_RULES_UNIT_KEY) and (
+        companion.unit_instance_id != companion_id or not companion.alive_models()
+    ):
+        return "companion_unit_not_canonical_or_alive"
     if _payload_bool_or_false(
         payload,
         COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY,
@@ -413,6 +448,15 @@ def unit_has_contextual_status(
             player_id=player_id,
             unit_instance_id=unit_instance_id,
         )
+    if contextual_status == CONTEXTUAL_STATUS_NOT_SELECTED_TO_FIGHT:
+        from warhammer40k_core.engine.fight_eligibility_queries import (
+            unit_was_selected_to_fight_this_phase,
+        )
+
+        fight = state.fight_phase_state
+        return fight is not None and not unit_was_selected_to_fight_this_phase(
+            state=state, fight_state=fight, unit_instance_id=unit_instance_id
+        )
     raise GameLifecycleError(f"Unsupported contextual status: {contextual_status}.")
 
 
@@ -422,6 +466,15 @@ def companion_keywords_match(
     target_unit: RulesUnitView,
     companion_unit: RulesUnitView,
 ) -> bool:
+    excluded = payload.get(COMPANION_PAIR_EXCLUDED_KEYWORDS_KEY, [])
+    if not isinstance(excluded, list) or any(type(keyword) is not str for keyword in excluded):
+        raise GameLifecycleError("Companion pair exclusions must contain keyword strings.")
+    if any(
+        unit_has_keyword(unit, keyword)
+        for unit in (target_unit, companion_unit)
+        for keyword in cast(list[str], excluded)
+    ):
+        return False
     mapping = payload.get(COMPANION_REQUIRED_KEYWORDS_BY_TARGET_KEYWORD_KEY)
     if mapping is None:
         return True

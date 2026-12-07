@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:a4ce3058ad4752091c5969a418bc8b0424964818d934389a6c808831bba5430f",
-  "fingerprint": "a4ce3058ad4752091c5969a418bc8b0424964818d934389a6c808831bba5430f",
-  "resource_count": 3387,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:af8b09abc1f60d156a6d01d1debeaa44f1faedd03e6b60b08f1f8d5689f73925",
+  "fingerprint": "af8b09abc1f60d156a6d01d1debeaa44f1faedd03e6b60b08f1f8d5689f73925",
+  "resource_count": 3388,
   "resources": [
     {
       "byte_length": 113,
@@ -4880,6 +4880,11 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
+      "byte_length": 3178,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/archagonists.py",
+      "sha256": "4d1e238fe886c1ae0fdea11439fd6cdc41c62cde0d11e95b30e7c38dee7489a2"
+    },
+    {
       "byte_length": 2288,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/enhancements.py",
       "sha256": "986361b7254001a8a5bfd88036e7cd19027a0579b938bf48ed7ae0394057756e"
@@ -4910,9 +4915,9 @@
       "sha256": "cf1cb024e138fd57527ab22a5dad9bf9ea8e89f26b50461529f0442f0cba1a87"
     },
     {
-      "byte_length": 1479,
+      "byte_length": 1551,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/stratagems.py",
-      "sha256": "d12b095a3807d1abbeb735e88585b7802abb6702e8cb8a55572e2d689ee6dd9c"
+      "sha256": "20d704ae09532431cf14f11766885a999ecb8fb2eaf2385245a5996fc4f17e9d"
     },
     {
       "byte_length": 172,
@@ -13545,9 +13550,9 @@
       "sha256": "a3b8c06f8317aff78c02ad465c48a29ca13339c6bc05d519ecd9815014f53d29"
     },
     {
-      "byte_length": 33404,
+      "byte_length": 33451,
       "path": "warhammer40k_core/engine/stratagems_apply.py",
-      "sha256": "235691bf6f0115486c543dc5a39f28a2453314fefea7db3a92bfe315b2b29fb1"
+      "sha256": "4e3c9168a45324e3aa24667d7279c85ee0313fed0082844b861b6efae379bae5"
     },
     {
       "byte_length": 1554,
@@ -13565,9 +13570,9 @@
       "sha256": "1a7115ec1131b04a9d52dcb89585d3af35992798020079ad64105cb813469306"
     },
     {
-      "byte_length": 63993,
+      "byte_length": 64386,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
-      "sha256": "0c7f672fe17ee261ebf1b037ee2baab6be3c9179e1d01ece9d028add023c6c3c"
+      "sha256": "719a1a7711f0eea4ad911903d47e438d09e476a5dd975cceb41e29454684fcc7"
     },
     {
       "byte_length": 3659,
@@ -13575,9 +13580,9 @@
       "sha256": "2fc56cfa207e8000bf44d6d28d673794aee67058591edc8b242f04f730bf6ffc"
     },
     {
-      "byte_length": 21367,
+      "byte_length": 23853,
       "path": "warhammer40k_core/engine/stratagems_generic_metadata.py",
-      "sha256": "3ca8b086788ddd1d2c87e94edac502d2eee68cb5813e1d573639b00bc54a9240"
+      "sha256": "229002584109f777145b3094c7a908487c9ac855523379399b2e404e422474d9"
     },
     {
       "byte_length": 20447,
@@ -13625,9 +13630,9 @@
       "sha256": "668a3546d0f42b5231c7011820e532443aa360892c4fdec0029ec76552af024e"
     },
     {
-      "byte_length": 38029,
+      "byte_length": 38072,
       "path": "warhammer40k_core/engine/stratagems_selection.py",
-      "sha256": "15f6a3bdc807088df787db3f0b3010e309b2206151e90417c9f159615ba3f01a"
+      "sha256": "883cb70455b8604b772476e3059c56318b89373ce9b957762f47758fd12e75e3"
     },
     {
       "byte_length": 3687,
@@ -14995,9 +15000,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 9246,
+      "byte_length": 9296,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "09a0bdb3bd8ad73b74a11740651e3087ac042ac5f6c6f2cd4c525f0c9a44060d"
+      "sha256": "b563383134dda25cc18e25f08d5ffb27160ac45f0bfc3e67ae27c38f9eef1e1c"
     },
     {
       "byte_length": 113027,

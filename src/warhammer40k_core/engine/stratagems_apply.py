@@ -234,6 +234,7 @@ def _apply_stratagem_use(
             definition=definition,
             context=context,
             target_binding=target_binding,
+            effect_selection=effect_selection,
         )
         affected_unit_ids = _stratagem_affected_unit_ids(
             state=state,
