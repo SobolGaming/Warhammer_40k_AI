@@ -15,11 +15,11 @@ A registered static RuleIR is eligible for this audit when its normalized text e
 | `faction_rule` | 28 | 0 |
 | `datasheet_ability` | 2049 | 664 |
 | `detachment_rule` | 266 | 12 |
-| `enhancement` | 699 | 70 |
-| `stratagem` | 1047 | 82 |
-| **Total** | **4089** | **828** |
+| `enhancement` | 703 | 70 |
+| `stratagem` | 1053 | 82 |
+| **Total** | **4099** | **828** |
 
-Equivalent groups: **321**; cross-faction groups: **158**; exact-text-only members: **3150**; source-text-unavailable members: **111**.
+Equivalent groups: **321**; cross-faction groups: **158**; exact-text-only members: **3150**; source-text-unavailable members: **121**.
 
 ## Equivalence Groups
 

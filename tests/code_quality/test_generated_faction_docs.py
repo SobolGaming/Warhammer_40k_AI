@@ -288,7 +288,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert len(detachments) == 8
     assert set(_item_names(overview[1])) == set(detachments.values())
     assert overview[1][:2] == [
-        "Berzerker Warband<br>Butchers of Khorne<br>Vessels of Wrath",
+        "Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Vessels of Wrath",
         "None",
     ]
 
@@ -300,6 +300,7 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
 
     rules = by_detachment("Detachment rules")
     assert rules["Berzerker Warband"] == ["Relentless Rage", "None", "None"]
+    assert rules["Brazen Engines"] == ["Rampaging Terrors", "None", "None"]
     assert rules["Butchers of Khorne"] == ["Adamantine Avalanche", "None", "None"]
     assert rules["Vessels of Wrath"] == ["Wrath of Khorne", "None", "None"]
     assert rules["Khorne Daemonkin"] == ["None", "None", "Restrictions<br>Blood Tithe"]
@@ -307,6 +308,16 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     enhancements = by_detachment("Enhancements")
     assert enhancements["Berzerker Warband"] == [
         "Battle-lust<br>Berzerker Glaive<br>Favoured of Khorne<br>Helm of Brazen Ire",
+        "None",
+        "None",
+    ]
+    assert enhancements["Brazen Engines"] == [
+        "Murder-forged Entity (Upgrade)<br>Talons of Butchery (Upgrade)",
+        "None",
+        "None",
+    ]
+    assert enhancements["Butchers of Khorne"] == [
+        "Gore-stained Veterans (Upgrade)<br>Sanctified in Slaughter (Upgrade)",
         "None",
         "None",
     ]
@@ -331,14 +342,14 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
         "None",
     ]
     assert stratagems["Brazen Engines"] == [
-        "Goaded to Fury",
+        "Apoplectic Clarity<br>Goaded to Fury<br>Trail of Destruction",
         "None",
-        "Apoplectic Clarity<br>Trail of Destruction",
+        "None",
     ]
-    assert _item_names(stratagems["Butchers of Khorne"]) == [
-        "A Trophy for the Throne",
-        "Focused Ferocity",
-        "Wrath Beyond Reason",
+    assert stratagems["Butchers of Khorne"] == [
+        "A Trophy for the Throne<br>Focused Ferocity<br>Wrath Beyond Reason",
+        "None",
+        "None",
     ]
     reprinted = {"Brazen Engines", "Butchers of Khorne", "Vessels of Wrath"}
     for name in set(stratagems) - reprinted:

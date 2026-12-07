@@ -1,0 +1,349 @@
+{
+  "artifact_schema": "core-v2-player-army-list-v2-model-bearers",
+  "army_list_id": "daemon-engine-terminator-strike-force",
+  "name": "Daemon Engine / Terminator Strike Force",
+  "faction_id": "world-eaters",
+  "detachment_selection": {
+    "faction_id": "world-eaters",
+    "detachment_ids": [
+      "brazen-engines",
+      "butchers-of-khorne"
+    ],
+    "enhancement_ids": [
+      "gore-stained-veterans",
+      "murder-forged-entity",
+      "sanctified-in-slaughter",
+      "talons-of-butchery"
+    ],
+    "stratagem_ids": []
+  },
+  "force_disposition_id": "take-and-hold",
+  "battle_size": "strike_force",
+  "declared_total_points": 2000,
+  "units": [
+    {
+      "selection": {
+        "unit_selection_id": "kharn-the-betrayer",
+        "datasheet_id": "000002622",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002622:kharn-the-betrayer-epic-hero",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 115
+    },
+    {
+      "selection": {
+        "unit_selection_id": "khorne-berzerkers-1",
+        "datasheet_id": "000002627",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002627:khorne-berzerker-champion",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "model_count": 9
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002627:khorne-berzerker-champion-plasma-pistol:option-1",
+            "model_profile_id": "000002627:khorne-berzerker-champion",
+            "wargear_ids": [
+              "000002627:plasma-pistol"
+            ]
+          },
+          {
+            "option_id": "000002627:bolt-pistol-plasma-pistol:option-2",
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "wargear_ids": [
+              "000002627:plasma-pistol"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002627:plasma-pistol",
+                "model_ordinal": 1,
+                "selection_count": 1
+              },
+              {
+                "wargear_id": "000002627:plasma-pistol",
+                "model_ordinal": 2,
+                "selection_count": 1
+              }
+            ]
+          },
+          {
+            "option_id": "000002627:chainblade-khornate-eviscerator:option-3",
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "wargear_ids": [
+              "000002627:khornate-eviscerator"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002627:khornate-eviscerator",
+                "model_ordinal": 1,
+                "selection_count": 1
+              },
+              {
+                "wargear_id": "000002627:khornate-eviscerator",
+                "model_ordinal": 2,
+                "selection_count": 1
+              }
+            ]
+          },
+          {
+            "option_id": "000002627:icon-of-khorne-khorne-berzerkers:option-4",
+            "model_profile_id": "000002627:khorne-berzerkers",
+            "wargear_ids": [
+              "000002627:icon-of-khorne"
+            ],
+            "bearer_assignments": [
+              {
+                "wargear_id": "000002627:icon-of-khorne",
+                "model_ordinal": 3,
+                "selection_count": 1
+              }
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 170
+    },
+    {
+      "selection": {
+        "unit_selection_id": "chaos-rhino",
+        "datasheet_id": "000002640",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002640:chaos-rhino",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [
+          {
+            "option_id": "000002640:equipment-choice:option-1",
+            "model_profile_id": "000002640:chaos-rhino",
+            "wargear_ids": [
+              "000002640:combi-weapon"
+            ]
+          },
+          {
+            "option_id": "000002640:havoc-launcher:option-2",
+            "model_profile_id": "000002640:chaos-rhino",
+            "wargear_ids": [
+              "000002640:havoc-launcher"
+            ]
+          }
+        ],
+        "mustering_option_selections": []
+      },
+      "declared_points": 90
+    },
+    {
+      "selection": {
+        "unit_selection_id": "forgefiend-1",
+        "datasheet_id": "000002638",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002638:forgefiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 140
+    },
+    {
+      "selection": {
+        "unit_selection_id": "forgefiend-2",
+        "datasheet_id": "000002638",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002638:forgefiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 140
+    },
+    {
+      "selection": {
+        "unit_selection_id": "forgefiend-3",
+        "datasheet_id": "000002638",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002638:forgefiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 155
+    },
+    {
+      "selection": {
+        "unit_selection_id": "maulerfiend-1",
+        "datasheet_id": "000002639",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002639:maulerfiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 160
+    },
+    {
+      "selection": {
+        "unit_selection_id": "maulerfiend-2",
+        "datasheet_id": "000002639",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002639:maulerfiend",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 140
+    },
+    {
+      "selection": {
+        "unit_selection_id": "chaos-terminators-1",
+        "datasheet_id": "000002629",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002629:terminator-champion",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000002629:chaos-terminators",
+            "model_count": 4
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 195
+    },
+    {
+      "selection": {
+        "unit_selection_id": "chaos-terminators-2",
+        "datasheet_id": "000002629",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002629:terminator-champion",
+            "model_count": 1
+          },
+          {
+            "model_profile_id": "000002629:chaos-terminators",
+            "model_count": 4
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 190
+    },
+    {
+      "selection": {
+        "unit_selection_id": "khorne-lord-of-skulls",
+        "datasheet_id": "000002642",
+        "model_profile_selections": [
+          {
+            "model_profile_id": "000002642:khorne-lord-of-skulls",
+            "model_count": 1
+          }
+        ],
+        "wargear_selections": [],
+        "mustering_option_selections": []
+      },
+      "declared_points": 505
+    }
+  ],
+  "attachment_declarations": [
+    {
+      "source_unit_selection_id": "kharn-the-betrayer",
+      "bodyguard_unit_selection_id": "khorne-berzerkers-1"
+    }
+  ],
+  "enhancement_assignments": [
+    {
+      "model_profile_id": "000002640:chaos-rhino",
+      "model_index": 1,
+      "enhancement_id": "murder-forged-entity",
+      "target_unit_selection_id": "chaos-rhino",
+      "source_id": "gw-11e-mfm-2026-10:faction:world-eaters:detachment:brazen-engines:enhancement:murder-forged-entity"
+    },
+    {
+      "model_profile_id": "000002639:maulerfiend",
+      "model_index": 1,
+      "enhancement_id": "talons-of-butchery",
+      "target_unit_selection_id": "maulerfiend-1",
+      "source_id": "gw-11e-mfm-2026-10:faction:world-eaters:detachment:brazen-engines:enhancement:talons-of-butchery"
+    },
+    {
+      "model_profile_id": "000002629:terminator-champion",
+      "model_index": 1,
+      "enhancement_id": "gore-stained-veterans",
+      "target_unit_selection_id": "chaos-terminators-1",
+      "source_id": "gw-11e-mfm-2026-10:faction:world-eaters:detachment:butchers-of-khorne:enhancement:gore-stained-veterans"
+    },
+    {
+      "model_profile_id": "000002629:terminator-champion",
+      "model_index": 1,
+      "enhancement_id": "sanctified-in-slaughter",
+      "target_unit_selection_id": "chaos-terminators-2",
+      "source_id": "gw-11e-mfm-2026-10:faction:world-eaters:detachment:butchers-of-khorne:enhancement:sanctified-in-slaughter"
+    }
+  ],
+  "warlord_selection": {
+    "model_profile_id": "000002622:kharn-the-betrayer-epic-hero",
+    "model_index": 1,
+    "unit_selection_id": "kharn-the-betrayer",
+    "source_id": "player-army-list:daemon-engine-terminator-strike-force:warlord"
+  },
+  "dedicated_transport_manifests": [
+    {
+      "transport_unit_selection_id": "chaos-rhino",
+      "embarked_unit_selection_ids": [
+        "kharn-the-betrayer",
+        "khorne-berzerkers-1"
+      ],
+      "capacity_profile": {
+        "transport_datasheet_id": "000002640",
+        "max_model_count": 12,
+        "allowed_keywords": [],
+        "excluded_keywords": [
+          "POSSESSED",
+          "TERMINATOR"
+        ],
+        "source_id": "gw-11e-world-eaters:chaos-rhino:transport-capacity",
+        "required_keywords": [
+          "INFANTRY",
+          "WORLD EATERS"
+        ]
+      },
+      "source_id": "player-army-list:daemon-engine-terminator-strike-force:starting-transport"
+    }
+  ],
+  "provenance": {
+    "source_format": "constructed-development-roster",
+    "app_version": "v2.8.1 (1)",
+    "data_version": "v995",
+    "points_source_package_id": "gw-11e-mfm-2026-10"
+  }
+}

@@ -206,14 +206,47 @@ def fight_start_selected_target_selection_is_supported(clause: RuleClause) -> bo
         and _fight_start_selection_trigger_is_supported(clause)
         and _fight_start_selection_target_is_supported(clause.target)
         and all(
-            condition.kind
-            not in {RuleConditionKind.FREQUENCY_LIMIT, RuleConditionKind.KEYWORD_GATE}
-            and selected_target_selection_condition_is_supported(condition)
+            (
+                fight_start_phase_limited_engagement_parameters(clause) is not None
+                if condition.kind is RuleConditionKind.FREQUENCY_LIMIT
+                else condition.kind is not RuleConditionKind.KEYWORD_GATE
+                and selected_target_selection_condition_is_supported(condition)
+            )
             for condition in clause.conditions
         )
         and not clause.effects
         and clause.duration is None
     )
+
+
+def fight_start_target_once_per_phase(clause: RuleClause) -> bool:
+    frequency_limits = tuple(
+        parameter_payload(condition.parameters)
+        for condition in clause.conditions
+        if condition.kind is RuleConditionKind.FREQUENCY_LIMIT
+    )
+    return frequency_limits == (
+        {"maximum_uses": 1, "scope": "phase", "subject": "selected_target_unit"},
+    )
+
+
+def fight_start_phase_limited_engagement_parameters(
+    clause: RuleClause,
+) -> dict[str, RuleParameterValue] | None:
+    """Limit phase-frequency support to the range test replay can reconstruct."""
+    if len(clause.conditions) != 2 or not fight_start_target_once_per_phase(clause):
+        return None
+    for condition in clause.conditions:
+        if condition.kind is not RuleConditionKind.DISTANCE_PREDICATE:
+            continue
+        parameters = parameter_payload(condition.parameters)
+        if (
+            parameters.get("range_kind") == "engagement_range"
+            and parameters.get("object_kind") == "unit"
+            and _selection_distance_condition_is_supported(parameters)
+        ):
+            return parameters
+    return None
 
 
 def selected_target_selection_condition_is_supported(condition: RuleCondition) -> bool:

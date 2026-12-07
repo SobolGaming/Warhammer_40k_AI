@@ -4,9 +4,13 @@ from dataclasses import replace
 
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_subrules_2026_27,
+    mfm_2026_10,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_berzerker_warband_enhancements_v995 as warband,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_brazen_butchers_v995 as pair,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as source,
@@ -173,4 +177,126 @@ def promote_world_eaters_rows(
             handler_id=None,
         )
     )
+    return _promote_brazen_butchers_rows(tuple(current))
+
+
+def _promote_brazen_butchers_rows(
+    rows: tuple[Phase17ECoverageRow, ...],
+) -> tuple[Phase17ECoverageRow, ...]:
+    brazen = source.BRAZEN_ENGINES_ID
+    butchers = source.BUTCHERS_OF_KHORNE_ID
+    rule_data = {
+        brazen: (
+            "Rampaging Terrors",
+            pair.RAMPAGING_TERRORS_SOURCE_ID,
+            pair.rampaging_terrors_rule_ir().rule_id,
+        ),
+        butchers: (
+            "Adamantine Avalanche",
+            source.ADAMANTINE_AVALANCHE_SOURCE_ID,
+            source.ADAMANTINE_AVALANCHE_SOURCE_ID,
+        ),
+    }
+    owner = source.WORLD_EATERS_FACTION_ID
+    points = {
+        row.detachment_id: row
+        for row in mfm_2026_10.faction_record(owner).detachments
+        if row.detachment_id in rule_data
+    }
+    upgrades = {
+        pair.MURDER_FORGED_ENTITY_ID: ("muster_armies", "keyword"),
+        pair.TALONS_OF_BUTCHERY_ID: ("melee_weapon_profile", "weapon-profile"),
+        pair.GORE_STAINED_VETERANS_ID: ("melee_weapon_profile", "weapon-profile"),
+        pair.SANCTIFIED_IN_SLAUGHTER_ID: ("objective_control", "objective-control"),
+    }
+    card_timing = {
+        pair.APOPLECTIC_CLARITY.stratagem_id: (
+            "just_after_friendly_unit_selected_to_shoot:shooting/"
+            "just_after_friendly_unit_selected_to_fight:fight",
+            "battle_tactic",
+        ),
+        pair.TRAIL_OF_DESTRUCTION.stratagem_id: (
+            "just_after_friendly_unit_selected_to_move:movement:own-turn",
+            "strategic_ploy",
+        ),
+        source.GOADED_TO_FURY_STRATAGEM_ID: (
+            "just_after_enemy_unit_has_shot:shooting",
+            "strategic_ploy",
+        ),
+        pair.FOCUSED_FEROCITY.stratagem_id: (
+            "just_after_friendly_unit_selected_to_fight:fight",
+            "battle_tactic",
+        ),
+        pair.A_TROPHY_FOR_THE_THRONE.stratagem_id: (
+            "just_after_friendly_unit_selected_to_fight:fight",
+            "battle_tactic",
+        ),
+        pair.WRATH_BEYOND_REASON.stratagem_id: (
+            "after_unit_selected_as_target:shooting",
+            "battle_tactic",
+        ),
+    }
+    current: list[Phase17ECoverageRow] = []
+    for row in rows:
+        detachment_id = row.detachment_id
+        if (
+            row.faction_id != owner
+            or detachment_id is None
+            or detachment_id not in rule_data
+            or row.coverage_kind is not Phase17ECoverageKind.DETACHMENT_RULE
+        ):
+            current.append(row)
+            continue
+        rule_name, source_id, consumer = rule_data[detachment_id]
+        primary = replace(
+            row,
+            rule_name=rule_name,
+            source_ids=(source_id,),
+            source_pdf_package_id=source.SOURCE_PACKAGE_ID,
+            status=Phase17ECoverageStatus.NATIVE_RUNTIME_BOUND,
+            runtime_support_status=faction_subrules_2026_27.SourceSubruleRuntimeStatus.ENGINE_CONSUMED,
+            runtime_consumer_ids=(consumer,),
+            detachment_point_cost=points[detachment_id].detachment_point_cost,
+            force_disposition_id=points[detachment_id].force_disposition_id,
+            handler_id=None,
+            unsupported_reason=None,
+        )
+        current.append(primary)
+        for upgrade in pair.upgrade_definitions(detachment_id):
+            upgrade_id = upgrade.enhancement_id
+            timing, effect_suffix = upgrades[upgrade_id]
+            current.append(
+                replace(
+                    primary,
+                    descriptor_id=f"phase17e:enhancement:{owner}:{detachment_id}:{upgrade_id}",
+                    coverage_kind=Phase17ECoverageKind.DETACHMENT_ENHANCEMENT,
+                    rule_id=upgrade_id,
+                    rule_name=upgrade.name,
+                    source_ids=(upgrade.source_id,),
+                    timing_descriptor=timing,
+                    rule_category="upgrade",
+                    runtime_consumer_ids=(f"{upgrade.source_id}:{effect_suffix}",),
+                )
+            )
+        for card in pair.STRATAGEMS_BY_DETACHMENT[detachment_id]:
+            card_id = card.stratagem_id
+            timing, category = card_timing[card_id]
+            consumers = (
+                (f"{card.source_id}:fight", f"{card.source_id}:shooting")
+                if card is pair.APOPLECTIC_CLARITY
+                else (card.source_id,)
+            )
+            current.append(
+                replace(
+                    primary,
+                    descriptor_id=f"phase17e:stratagem:{owner}:{detachment_id}:{card_id}",
+                    coverage_kind=Phase17ECoverageKind.DETACHMENT_STRATAGEM,
+                    rule_id=card_id,
+                    rule_name=card.name,
+                    source_ids=(card.source_id,),
+                    timing_descriptor=timing,
+                    rule_category=category,
+                    runtime_consumer_ids=consumers,
+                )
+            )
     return tuple(current)

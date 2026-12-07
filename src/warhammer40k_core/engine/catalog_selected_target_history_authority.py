@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.ruleset_descriptor import BattlePhaseKind
+from warhammer40k_core.engine.ability_presence import AbilitySpatialRelationship
 from warhammer40k_core.engine.attack_sequence import (
     AttackSequence,
     AttackSequencePayload,
@@ -29,8 +30,10 @@ from warhammer40k_core.engine.catalog_selected_target_effects import (
     CATALOG_SHOOTING_START_SELECTED_TARGET_EFFECT_SELECTED_EVENT,
     SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE,
     SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_SUBMISSION_KIND,
+    fight_start_previously_selected_targets,
 )
 from warhammer40k_core.engine.catalog_selected_target_effects_support import (
+    any_models_satisfy_distance,
     catalog_selected_target_clauses_from_record,
     clause_is_fight_start_selection,
     clause_is_post_shoot_hit_target_selection,
@@ -38,6 +41,7 @@ from warhammer40k_core.engine.catalog_selected_target_effects_support import (
     clause_requires_prior_mortal_wounds,
     effect_is_immediate_selected_target_battle_shock,
     effect_with_selected_target,
+    fight_start_detachment_source_applies,
     post_shoot_selected_target_effect_clauses_after,
     post_shoot_target_once_per_turn,
     post_shoot_target_selection_is_optional,
@@ -52,6 +56,7 @@ from warhammer40k_core.engine.catalog_selected_target_effects_support import (
 )
 from warhammer40k_core.engine.catalog_selected_target_pair_support import (
     effect_is_immediate_selected_target_mortal_wounds,
+    fight_start_phase_limited_engagement_parameters,
 )
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.effects import GENERIC_RULE_EFFECT_KIND, EffectExpiration
@@ -79,6 +84,7 @@ from warhammer40k_core.rules.rule_ir import (
     RuleClause,
     RuleConditionKind,
     RuleDurationKind,
+    RuleParameterValue,
     RuleTargetKind,
     parameter_payload,
 )
@@ -146,11 +152,17 @@ def validate_catalog_selected_target_loaded_source_authority(
     source_unit_id = _identifier(request_base.get("source_unit_instance_id"), "source unit ID")
     source_unit, source_army = historical.unit_and_army(source_unit_id)
     source_model_ids = historical.component_placed_alive_model_ids(source_unit_id)
-    if source_army.player_id != player_id or not catalog_rule_record_source_matches_unit(
+    source_applies = catalog_rule_record_source_matches_unit(
         record=loaded_record,
         unit=source_unit,
         current_model_instance_ids=source_model_ids,
-    ):
+    ) or (
+        phase is BattlePhase.FIGHT
+        and fight_start_detachment_source_applies(
+            record=loaded_record, army=source_army, unit=source_unit
+        )
+    )
+    if source_army.player_id != player_id or not source_applies:
         raise GameLifecycleError("Selected-target loaded source ownership drifted.")
     source_rules_unit_ids = tuple(
         rules_unit.unit_instance_id
@@ -172,6 +184,7 @@ def validate_catalog_selected_target_loaded_source_authority(
     }:
         _validate_phase_start_request(
             historical=historical,
+            prior_events=event_records[:selection_boundary],
             request=request,
             source_record=source_decision_record,
             loaded_record=loaded_record,
@@ -357,6 +370,7 @@ def _loaded_clauses(
 def _validate_phase_start_request(
     *,
     historical: HistoricalBattleShockAuthorityContext,
+    prior_events: tuple[EventRecord, ...],
     request: BattleShockTestRequest,
     source_record: DecisionRecord,
     loaded_record: AbilityCatalogRecord,
@@ -367,7 +381,7 @@ def _validate_phase_start_request(
     phase: BattlePhase,
 ) -> None:
     hook_id, submission_kind, decision_type, optional, timing_window_id = _phase_start_contract(
-        phase
+        phase, selection_clause
     )
     player_id = historical.rules_unit_containing_unit(source_unit.unit_instance_id).owner_player_id
     source_model_id = _optional_identifier(
@@ -410,6 +424,35 @@ def _validate_phase_start_request(
             }
         ),
     )
+    engagement_parameters = (
+        fight_start_phase_limited_engagement_parameters(selection_clause)
+        if phase is BattlePhase.FIGHT
+        else None
+    )
+    eligible_engaged_targets = (
+        _historical_fight_start_engaged_targets(
+            historical=historical,
+            source_unit_id=source_unit.unit_instance_id,
+            source_model_id=source_model_id,
+            selection_clause=selection_clause,
+            engagement_parameters=engagement_parameters,
+        )
+        if engagement_parameters is not None
+        else None
+    )
+    previously_selected: frozenset[str] = (
+        fight_start_previously_selected_targets(
+            event_records=prior_events,
+            game_id=historical.game_id,
+            battle_round=request.battle_round,
+            active_player_id=historical.active_player_id,
+            player_id=player_id,
+            source_rule_id=loaded_record.definition.source_id,
+            selection_clause_id=selection_clause.clause_id,
+        )
+        if engagement_parameters is not None
+        else frozenset()
+    )
     observed_options = source_record.request.options
     target_options: list[tuple[str, str]] = []
     decline_count = 0
@@ -442,7 +485,8 @@ def _validate_phase_start_request(
             attack_sequence_completed_event_id=None,
         )
         if (
-            selection != {"option_id": expected_option_id, "target_unit_instance_id": target_id}
+            target_id in previously_selected
+            or selection != {"option_id": expected_option_id, "target_unit_instance_id": target_id}
             or option.option_id != expected_option_id
             or option.label != f"Select {target_id}"
             or any(payload.get(key) != value for key, value in common.items())
@@ -470,6 +514,11 @@ def _validate_phase_start_request(
             timing_window_id=timing_window_id,
         )
         target_options.append((expected_option_id, target_id))
+    if eligible_engaged_targets is not None and (
+        frozenset(target_id for _, target_id in target_options)
+        != eligible_engaged_targets - previously_selected
+    ):
+        raise GameLifecycleError("Fight-start selected-target engagement inventory drifted.")
     if optional and decline_count != 1:
         raise GameLifecycleError("Phase-start selected-target decline inventory drifted.")
     if not optional and decline_count:
@@ -523,7 +572,9 @@ def _validate_phase_start_request(
         raise GameLifecycleError("Phase-start selected-target decision inventory drifted.")
 
 
-def _phase_start_contract(phase: BattlePhase) -> tuple[str, str, str, bool, str]:
+def _phase_start_contract(
+    phase: BattlePhase, selection_clause: RuleClause
+) -> tuple[str, str, str, bool, str]:
     if phase is BattlePhase.SHOOTING:
         return (
             CATALOG_IR_SHOOTING_START_SELECTED_TARGET_EFFECT_CONSUMER_ID,
@@ -537,10 +588,49 @@ def _phase_start_contract(phase: BattlePhase) -> tuple[str, str, str, bool, str]
             CATALOG_IR_SELECTED_TARGET_EFFECT_CONSUMER_ID,
             _FIGHT_START_SUBMISSION_KIND,
             SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE,
-            False,
+            selection_clause.trigger is not None
+            and parameter_payload(selection_clause.trigger.parameters).get("optional") is True,
             "fight_phase_start",
         )
     raise GameLifecycleError("Selected-target phase-start authority phase is unsupported.")
+
+
+def _historical_fight_start_engaged_targets(
+    *,
+    historical: HistoricalBattleShockAuthorityContext,
+    source_unit_id: str,
+    source_model_id: str | None,
+    selection_clause: RuleClause,
+    engagement_parameters: dict[str, RuleParameterValue],
+) -> frozenset[str]:
+    source = historical.rules_unit_containing_unit(source_unit_id)
+    active_source_ids = historical.ability_presence(source_unit_id).active_model_ids
+    if not active_source_ids or (
+        source_model_id is not None and source_model_id not in active_source_ids
+    ):
+        return frozenset()
+    source_models = historical.geometry_models(source.unit_instance_id, include_retained=True)
+    return frozenset(
+        target.unit_instance_id
+        for target in historical.all_rules_units()
+        if target.owner_player_id != source.owner_player_id
+        and selection_target_keywords_apply(
+            clause=selection_clause,
+            unit_keywords=target.keywords,
+            name_keywords=target.datasheet_name_keywords,
+            faction_keywords=target.faction_keywords,
+        )
+        and historical.ability_spatial_relationship(source_unit_id, target.unit_instance_id)
+        is AbilitySpatialRelationship.BATTLEFIELD
+        and any_models_satisfy_distance(
+            source_models=source_models,
+            target_models=historical.geometry_models(
+                target.unit_instance_id, include_retained=True
+            ),
+            parameters=engagement_parameters,
+            ruleset_descriptor=historical.ruleset_descriptor,
+        )
+    )
 
 
 def _validate_phase_start_target(

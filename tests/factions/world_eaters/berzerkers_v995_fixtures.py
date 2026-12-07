@@ -96,8 +96,10 @@ def staged_mirror_fight(
     fixture_id: str,
     positions: dict[str, tuple[tuple[float, float], ...]],
     command_points: dict[str, int],
+    phase: BattlePhase = BattlePhase.FIGHT,
+    active_player: str = "player-a",
 ) -> LocalGameSession:
-    """Start a focused native Fight with strict roster and placement evidence."""
+    """Start a focused battle phase with strict roster and placement evidence."""
     lifecycle = opening.fork().lifecycle
     state = lifecycle.state
     assert state is not None
@@ -148,9 +150,12 @@ def staged_mirror_fight(
     state.stage = GameLifecycleStage.BATTLE
     state.setup_step_index = None
     state.battle_round = 1
-    state.active_player_id = "player-a"
-    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    state.active_player_id = active_player
+    state.battle_phase_index = state.battle_phase_sequence.index(phase)
     decisions = DecisionController()
+    for event in lifecycle.decision_controller.event_log.records:
+        if event.event_type == "enhancement_effects_applied":
+            decisions.event_log.append(event.event_type, event.payload)
     for player in state.player_ids:
         state.record_secondary_mission_choice(
             SecondaryMissionChoice(

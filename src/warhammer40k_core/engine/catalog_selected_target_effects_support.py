@@ -12,6 +12,7 @@ from warhammer40k_core.engine.abilities import (
     AbilityCatalogIndex,
     AbilityCatalogRecord,
     AbilitySourceKind,
+    ability_record_is_active_generic_rule_ir,
 )
 from warhammer40k_core.engine.ability_presence import (
     AbilitySpatialRelationship,
@@ -89,6 +90,7 @@ from warhammer40k_core.engine.shooting_terrain_visibility import (
 )
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.unit_factory import UnitInstance
+from warhammer40k_core.engine.unit_keyword_queries import unit_datasheet_name_keywords
 from warhammer40k_core.geometry.volume import Model
 from warhammer40k_core.rules.rule_ir import (
     RuleClause,
@@ -214,10 +216,7 @@ def eligible_selection_target_unit_ids(
     selection_target = selection_clause.target
     if selection_target is None:
         raise GameLifecycleError("Catalog selected-target selection requires a target.")
-    if not all(
-        selected_target_selection_condition_is_supported(condition)
-        for condition in selection_clause.conditions
-    ):
+    if not _runtime_selection_conditions_are_supported(selection_clause):
         raise GameLifecycleError("Catalog selected-target selection condition is unsupported.")
     target_allegiance = parameter_payload(selection_target.parameters).get("allegiance")
     if target_allegiance not in {"enemy", "friendly"}:
@@ -268,10 +267,7 @@ def selection_target_conditions_apply(
     target_rules_unit: RulesUnitView,
     selection_clause: RuleClause,
 ) -> bool:
-    if not all(
-        selected_target_selection_condition_is_supported(condition)
-        for condition in selection_clause.conditions
-    ):
+    if not _runtime_selection_conditions_are_supported(selection_clause):
         raise GameLifecycleError("Catalog selected-target selection condition is unsupported.")
     if not selection_distance_conditions_apply(
         state=state,
@@ -292,6 +288,13 @@ def selection_target_conditions_apply(
         target_rules_unit=target_rules_unit,
         selection_clause=selection_clause,
     )
+
+
+def _runtime_selection_conditions_are_supported(clause: RuleClause) -> bool:
+    return all(
+        selected_target_selection_condition_is_supported(condition)
+        for condition in clause.conditions
+    ) or clause_is_fight_start_selection(clause)
 
 
 def selection_distance_conditions_apply(
@@ -806,11 +809,11 @@ def has_fight_start_selected_target_runtime_records(
             current_model_ids = tuple(
                 sorted(model.model_instance_id for model in unit.own_models if model.is_alive)
             )
-            for record in unit_scoped_generic_records_for_timing(
+            for record in fight_start_unit_records(
                 ability_index=index,
                 unit=unit,
                 current_model_instance_ids=current_model_ids,
-                trigger_kind=TimingTriggerKind.START_PHASE,
+                army=army,
             ):
                 clauses = catalog_selected_target_clauses_from_record(record)
                 runtime_clause_id = runtime_clause_id_from_record(record)
@@ -1063,6 +1066,54 @@ def record_has_supported_post_fight_selected_target_effect(
         and clause_is_post_fight_hit_target_selection(clause)
         and bool(post_fight_selected_target_effect_clauses_after(clauses, index))
         for index, clause in enumerate(clauses)
+    )
+
+
+def fight_start_unit_records(
+    *,
+    ability_index: AbilityCatalogIndex,
+    army: ArmyDefinition,
+    unit: UnitInstance,
+    current_model_instance_ids: tuple[str, ...],
+) -> tuple[AbilityCatalogRecord, ...]:
+    return (
+        *unit_scoped_generic_records_for_timing(
+            ability_index=ability_index,
+            unit=unit,
+            current_model_instance_ids=current_model_instance_ids,
+            trigger_kind=TimingTriggerKind.START_PHASE,
+        ),
+        *(
+            record
+            for record in ability_index.records_for(TimingTriggerKind.START_PHASE)
+            if fight_start_detachment_source_applies(record=record, army=army, unit=unit)
+        ),
+    )
+
+
+def fight_start_detachment_source_applies(
+    *, record: AbilityCatalogRecord, army: ArmyDefinition, unit: UnitInstance
+) -> bool:
+    if (
+        record.source_kind is not AbilitySourceKind.DETACHMENT
+        or not ability_record_is_active_generic_rule_ir(record)
+        or record.definition.timing.phase is not BattlePhase.FIGHT
+        or record.detachment_id not in army.detachment_selection.detachment_ids
+    ):
+        return False
+    payload = payload_object(record.definition.replay_payload)
+    if "fight_start_source_required_keywords" not in payload:
+        return False
+    from warhammer40k_core.engine.rule_target_resolution import unit_has_required_keywords
+
+    required = payload_string_tuple(payload, key="fight_start_source_required_keywords")
+    if not required:
+        raise GameLifecycleError("Fight-start detachment requires source keyword evidence.")
+    return unit_has_required_keywords(
+        unit_keywords=unit.keywords,
+        name_keywords=unit_datasheet_name_keywords(unit),
+        faction_keywords=unit.faction_keywords,
+        required_keywords=required,
     )
 
 

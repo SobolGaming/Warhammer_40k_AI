@@ -49,6 +49,9 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_berzerker_warband_enhancements_v995 as world_eaters_warband,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_brazen_butchers_v995 as pair,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_faction_pack_2026_09 as world_eaters,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -137,6 +140,11 @@ _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST = {
     world_eaters.ASPIRE_TO_INFAMY_SOURCE_ID: world_eaters.ASPIRE_TO_INFAMY_CP,
     world_eaters.PUNISH_THE_CRAVEN_SOURCE_ID: world_eaters.PUNISH_THE_CRAVEN_CP,
     world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.SCORN_THE_WITCH_CP,
+    **{
+        card.source_id: card.command_point_cost
+        for cards in pair.STRATAGEMS_BY_DETACHMENT.values()
+        for card in cards
+    },
 }
 
 
@@ -244,6 +252,14 @@ class _SourceInventory:
         record: Phase17FExecutionRecord,
     ) -> _SourceRuleText | None:
         if record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING:
+            if (
+                record.faction_id == world_eaters.WORLD_EATERS_FACTION_ID
+                and record.detachment_id in pair.STRATAGEMS_BY_DETACHMENT
+                and record.source_pdf_package_id == world_eaters.SOURCE_PACKAGE_ID
+            ):
+                # The runtime retains reviewed mechanics and a PDF locator for this pair.
+                # Earlier bridge text and runtime descriptions cannot attest the reprint.
+                return None
             source_id = record.source_ids[0]
             full_text = _WORLD_EATERS_COMPLETE_NATIVE_TEXT.get(source_id)
             if full_text is not None:
@@ -744,6 +760,8 @@ def _world_eaters_native_enhancement_points() -> dict[str, int | None]:
         favoured.favoured_of_khorne_definition(),
         world_eaters_warband.battle_lust_definition(),
         *vessels.vessels_enhancement_definitions(),
+        *pair.upgrade_definitions(world_eaters.BRAZEN_ENGINES_ID),
+        *pair.upgrade_definitions(world_eaters.BUTCHERS_OF_KHORNE_ID),
     )
     return {definition.source_id: definition.points for definition in definitions}
 

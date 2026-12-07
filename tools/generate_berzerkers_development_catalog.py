@@ -45,12 +45,14 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     faction_detachments_2026_27,
     mfm_2026_10,
     world_eaters_berzerker_warband_enhancements_v995,
+    world_eaters_brazen_butchers_v995,
     world_eaters_faction_pack_2026_09,
     world_eaters_favoured_of_khorne_v995,
     world_eaters_vessels_enhancements_2026_09,
 )
 from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
 from warhammer40k_core.rules.wahapedia_bridge_defaults import (
+    MAULERFIEND_HEIGHT_OVERRIDES,
     WORLD_EATERS_CHAOS_TERMINATORS_HEIGHT_OVERRIDES,
     ModelHeightOverride,
 )
@@ -238,6 +240,7 @@ def build_catalog_package(
         height_overrides=(
             *heights,
             *WORLD_EATERS_CHAOS_TERMINATORS_HEIGHT_OVERRIDES,
+            *MAULERFIEND_HEIGHT_OVERRIDES,
             ModelHeightOverride(
                 datasheet_id=RHINO,
                 model_name="Chaos Rhino",
@@ -275,7 +278,14 @@ def build_catalog_package(
         if pack.BERZERKER_WARBAND_ID in detachment_ids
         else ()
     )
+    pair = world_eaters_brazen_butchers_v995
+    pair_upgrades = {
+        detachment_id: pair.upgrade_definitions(detachment_id)
+        for detachment_id in pair.STRATAGEMS_BY_DETACHMENT
+        if detachment_id in detachment_ids
+    }
     enhancements_by_detachment = {
+        **pair_upgrades,
         pack.BERZERKER_WARBAND_ID: warband_enhancements,
         pack.VESSELS_OF_WRATH_ID: vessels_enhancements,
     }
@@ -290,8 +300,10 @@ def build_catalog_package(
             pack.HACK_AND_SLASH_STRATAGEM_ID,
             pack.SKULLS_FOR_THE_SKULL_THRONE_STRATAGEM_ID,
         ),
-        pack.BRAZEN_ENGINES_ID: (pack.GOADED_TO_FURY_STRATAGEM_ID,),
-        pack.BUTCHERS_OF_KHORNE_ID: (),
+        **{
+            detachment_id: tuple(card.stratagem_id for card in cards)
+            for detachment_id, cards in pair.STRATAGEMS_BY_DETACHMENT.items()
+        },
         pack.VESSELS_OF_WRATH_ID: (
             pack.ASPIRE_TO_INFAMY_STRATAGEM_ID,
             pack.PUNISH_THE_CRAVEN_STRATAGEM_ID,
@@ -367,16 +379,12 @@ def build_catalog_package(
                 timing_tags=("fight",),
             ),
         )
-    if pack.BRAZEN_ENGINES_ID in detachment_ids:
-        stratagems += (
-            StratagemDefinition(
-                stratagem_id=pack.GOADED_TO_FURY_STRATAGEM_ID,
-                name="Goaded to Fury",
-                source_id=pack.GOADED_TO_FURY_SOURCE_ID,
-                command_point_cost=pack.GOADED_TO_FURY_CP,
-                timing_tags=("shooting",),
-            ),
-        )
+    stratagems += tuple(
+        card
+        for detachment_id, cards in pair.STRATAGEMS_BY_DETACHMENT.items()
+        if detachment_id in detachment_ids
+        for card in cards
+    )
     detachments = tuple(
         DetachmentDefinition(
             canonical_detachment_id=row.detachment_id,
@@ -395,6 +403,8 @@ def build_catalog_package(
                 if row.detachment_id == pack.BERZERKER_WARBAND_ID
                 else (pack.ADAMANTINE_AVALANCHE_SOURCE_ID,)
                 if row.detachment_id == pack.BUTCHERS_OF_KHORNE_ID
+                else (pair.RAMPAGING_TERRORS_SOURCE_ID,)
+                if row.detachment_id == pack.BRAZEN_ENGINES_ID
                 else row.source_ids
             ),
             stratagem_ids=adopted_stratagem_ids[row.detachment_id],
@@ -412,7 +422,14 @@ def build_catalog_package(
             catalog,
             factions=(replace(faction, faction_id=roster.faction_id),),
             detachments=detachments,
-            enhancements=(*catalog.enhancements, *warband_enhancements, *vessels_enhancements),
+            enhancements=(
+                *catalog.enhancements,
+                *(
+                    upgrade
+                    for upgrades in enhancements_by_detachment.values()
+                    for upgrade in upgrades
+                ),
+            ),
             stratagems=(*catalog.stratagems, *stratagems),
         ),
         faction_id=roster.faction_id,

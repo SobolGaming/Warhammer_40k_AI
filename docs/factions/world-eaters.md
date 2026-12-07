@@ -38,14 +38,14 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 | Supported | Partial | Missing |
 | --- | --- | --- |
-| Berzerker Warband<br>Butchers of Khorne<br>Vessels of Wrath | None | Brazen Engines<br>Cult of Blood<br>Goretrack Onslaught<br>Khorne Daemonkin<br>Possessed Slaughterband |
+| Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Vessels of Wrath | None | Cult of Blood<br>Goretrack Onslaught<br>Khorne Daemonkin<br>Possessed Slaughterband |
 
 ### Detachment rules
 
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
 | Berzerker Warband | Relentless Rage | None | None |
-| Brazen Engines | None | None | Rampaging Terrors |
+| Brazen Engines | Rampaging Terrors | None | None |
 | Butchers of Khorne | Adamantine Avalanche | None | None |
 | Cult of Blood | None | None | Keywords<br>Idols of Khorne |
 | Goretrack Onslaught | None | None | Rush to the Fray |
@@ -93,8 +93,8 @@ Stratagem in this scope. Prince datasheet coverage is tracked separately.
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
 | Berzerker Warband | Battle-lust<br>Berzerker Glaive<br>Favoured of Khorne<br>Helm of Brazen Ire | None | None |
-| Brazen Engines | None | None | Murder-forged Entity (Upgrade)<br>Talons of Butchery (Upgrade) |
-| Butchers of Khorne | None | None | Gore-stained Veterans (Upgrade)<br>Sanctified in Slaughter (Upgrade) |
+| Brazen Engines | Murder-forged Entity (Upgrade)<br>Talons of Butchery (Upgrade) | None | None |
+| Butchers of Khorne | Gore-stained Veterans (Upgrade)<br>Sanctified in Slaughter (Upgrade) | None | None |
 | Cult of Blood | None | None | Brazen Form<br>Butcher Lord<br>Chosen of the Blood God<br>Strategic Slaughter |
 | Goretrack Onslaught | None | None | Aggressive Deployment<br>Infernal Infusion<br>Murderous Onslaught<br>Unleash Hell |
 | Khorne Daemonkin | None | None | Blade of Endless Bloodshed<br>Blood-Forged Armour<br>Disciple of Khorne<br>Icon of War |
@@ -116,8 +116,8 @@ Skulls for the Skull Throne! costs 1 CP in either Fight phase after a friendly W
 | Detachment | Supported | Partial | Missing |
 | --- | --- | --- | --- |
 | Berzerker Warband | Apoplectic Frenzy<br>Berzerker's Wrath<br>Blood Offering<br>Frenzied Resilience<br>Hack and Slash<br>Skulls for the Skull Throne! | None | None |
-| Brazen Engines | Goaded to Fury | None | Apoplectic Clarity<br>Trail of Destruction |
-| Butchers of Khorne | None | None | A Trophy for the Throne<br>Focused Ferocity<br>Wrath Beyond Reason |
+| Brazen Engines | Apoplectic Clarity<br>Goaded to Fury<br>Trail of Destruction | None | None |
+| Butchers of Khorne | A Trophy for the Throne<br>Focused Ferocity<br>Wrath Beyond Reason | None | None |
 | Cult of Blood | None | None | BLOODTHIRSTY HORDE<br>BLOODY VENGEANCE<br>BRAZEN IDOL<br>DRAWN TO THE SLAUGHTER<br>FAIL NOT THE BLOOD GOD<br>IN THE SHADOW OF BRASS IDOLS |
 | Goretrack Onslaught | None | None | AGGRESSIVE DISEMBARKATION<br>ENDLESS PURSUIT OF VIOLENCE<br>FULL-THROTTLE ASSAULT<br>FURY UNLEASHED<br>SMASH THROUGH<br>UNRELENTING ADVANCE |
 | Khorne Daemonkin | None | None | A WORTHY SKULL<br>BLESSING OF BURNING BLOOD<br>DAEMONIC FURY<br>DAEMONTIDE<br>MURDER-CALL<br>SUMMONED BY SLAUGHTER |
@@ -140,7 +140,7 @@ The focused World Eaters cases cover Relentless Rage, Adamantine Avalanche, and 
 | Detachment | Rule status | Runtime evidence | Focused tests | What remains / notes |
 | --- | --- | --- | --- | --- |
 | Berzerker Warband | **Supported** | +1 Attack on eligible World Eaters melee profiles, including without a charge. | Native Invocatus Fight on either turn, with opponent-only Warband, pistol, and Strength controls. | Evidence covers the v995 development catalog. |
-| Brazen Engines | **Missing** | None recorded. | Source review only. | Bind Terror of Khorne at Fight start, including the one-test-per-target limit. |
+| Brazen Engines | **Supported** | Daemon Vehicles force Battle-shock at -1 against an engaged enemy at Fight start. | Two eligible Daemon Vehicles, optional use, one test per target, and replay. | The September pack tags Brazen Engines ONSLAUGHT. The retained October capture does not establish a second World Eaters ONSLAUGHT tag. |
 | Butchers of Khorne | **Supported** | A separate Fight-start Blessings pool grants one Blessing to friendly Terminator Squads through that phase. | Stock Warband and Butchers gameplay with round-start and Skulls coexistence, engagement control, scoped expiry, and replay. | Evidence covers the default Terminator kit in the v995 development catalog. |
 | Cult of Blood | **Missing** | None recorded. | Source review only. | Verify the keyword grants and Idol effects. |
 | Goretrack Onslaught | **Missing** | None recorded. | Source review only. | Verify the transport-dependent rule through native movement and combat. |
