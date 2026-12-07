@@ -8,7 +8,7 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 )
 
 from ..mono_god_stratagems import bind_record, retained_records, terrain_transit_records
-from . import archagonists
+from . import archagonists, cavalcade_of_blades
 from .rapturous_agony import handler_binding, records, wound_modifier_binding
 
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
@@ -32,9 +32,11 @@ def runtime_contribution() -> RuntimeContentContribution:
         stratagem_records=(
             *terrain_transit_records(source.PHANTASMAL_LONGING),
             archagonists.stratagem_record(),
+            cavalcade_of_blades.stratagem_record(),
             *defense,
             *records(),
         ),
-        stratagem_handler_bindings=(handler_binding(),),
+        stratagem_handler_bindings=(handler_binding(), cavalcade_of_blades.handler_binding()),
+        mortal_wound_feel_no_pain_hook_bindings=(cavalcade_of_blades.continuation_binding(),),
         wound_roll_modifier_bindings=(wound_modifier_binding(),),
     )

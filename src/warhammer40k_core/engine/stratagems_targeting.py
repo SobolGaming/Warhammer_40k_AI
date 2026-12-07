@@ -45,6 +45,7 @@ from warhammer40k_core.engine.stratagems_model import (
     CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
     CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     NOT_SELECTED_TO_CHARGE_TARGET_POLICY_ID,
+    CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID,
 )
 from warhammer40k_core.engine.stratagems_requests import *
 from warhammer40k_core.engine.stratagems_apply import *
@@ -415,6 +416,19 @@ def _target_binding_error(
             target_binding=target_binding,
         )
     if target_spec.target_policy_id == COUNTEROFFENSIVE_TARGET_POLICY_ID:
+        return None
+    if target_spec.target_policy_id == CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID:
+        if (
+            context is None
+            or context.trigger_kind is not TimingTriggerKind.AFTER_UNIT_ENDS_CHARGE_MOVE
+        ):
+            return "requires_charge_completed_trigger"
+        trigger = context.trigger_payload
+        if (
+            not isinstance(trigger, dict)
+            or trigger.get("triggering_unit_instance_id") != target_unit_instance_id
+        ):
+            return "target_not_charge_source_unit"
         return None
     if target_spec.target_policy_id == CRUSHING_IMPACT_TARGET_POLICY_ID:
         if not (

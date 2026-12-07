@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:af8b09abc1f60d156a6d01d1debeaa44f1faedd03e6b60b08f1f8d5689f73925",
-  "fingerprint": "af8b09abc1f60d156a6d01d1debeaa44f1faedd03e6b60b08f1f8d5689f73925",
-  "resource_count": 3388,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:cf2532a47188df4b8e7131ede3b2e25a6bbb061a7ceda24859d8e83f4f515cd6",
+  "fingerprint": "cf2532a47188df4b8e7131ede3b2e25a6bbb061a7ceda24859d8e83f4f515cd6",
+  "resource_count": 3389,
   "resources": [
     {
       "byte_length": 113,
@@ -4885,6 +4885,11 @@
       "sha256": "4d1e238fe886c1ae0fdea11439fd6cdc41c62cde0d11e95b30e7c38dee7489a2"
     },
     {
+      "byte_length": 11266,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/cavalcade_of_blades.py",
+      "sha256": "16a6e9fa646e9049c113f7f30c1573ee42d1e220917339af5ec182a6e758e5e5"
+    },
+    {
       "byte_length": 2288,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/enhancements.py",
       "sha256": "986361b7254001a8a5bfd88036e7cd19027a0579b938bf48ed7ae0394057756e"
@@ -4915,9 +4920,9 @@
       "sha256": "cf1cb024e138fd57527ab22a5dad9bf9ea8e89f26b50461529f0442f0cba1a87"
     },
     {
-      "byte_length": 1551,
+      "byte_length": 1757,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/stratagems.py",
-      "sha256": "20d704ae09532431cf14f11766885a999ecb8fb2eaf2385245a5996fc4f17e9d"
+      "sha256": "46080d95ba0188a6b6c306292ec607b8028ad535f10eff8dc65888421385ca64"
     },
     {
       "byte_length": 172,
@@ -11565,9 +11570,9 @@
       "sha256": "3a98805387c938f4e3820d9317b41efe78b56cb313b90dd3b979c7e01d2209d7"
     },
     {
-      "byte_length": 4817,
+      "byte_length": 5886,
       "path": "warhammer40k_core/engine/move_completed_stratagem_candidates.py",
-      "sha256": "1cf50b11f156d81fc962ae2248410b6d04cb40e4d9261bb2796dfa553d6724cd"
+      "sha256": "299e2a9db2f86755a3362e7388bf55719363e9ceaefdd9ef71b5d93748caed68"
     },
     {
       "byte_length": 6878,
@@ -13570,9 +13575,9 @@
       "sha256": "1a7115ec1131b04a9d52dcb89585d3af35992798020079ad64105cb813469306"
     },
     {
-      "byte_length": 64386,
+      "byte_length": 64495,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
-      "sha256": "719a1a7711f0eea4ad911903d47e438d09e476a5dd975cceb41e29454684fcc7"
+      "sha256": "375700a31701a9c3a244a0f3360c051186b77a08964f24956142802b3b4eef35"
     },
     {
       "byte_length": 3659,
@@ -13620,9 +13625,9 @@
       "sha256": "b6cc97f11dcdb8aea0f9dbf30da9273ad3612f0dbc54f16500548ac65175c40c"
     },
     {
-      "byte_length": 60644,
+      "byte_length": 60709,
       "path": "warhammer40k_core/engine/stratagems_model.py",
-      "sha256": "b4abf63c7b1f65f1a9f2049b73e00de86a0a67c7cbf9ba30aa15e27a35517305"
+      "sha256": "8cc79b8af8a1e485c6130a63a318f1486a5863253b75c7fb598deb95ea9ff4f7"
     },
     {
       "byte_length": 47948,
@@ -13650,9 +13655,9 @@
       "sha256": "39a3ac3fcc867efd5aee105002ff7a497a2a9d3f76860026c7695f11a644fbc1"
     },
     {
-      "byte_length": 64774,
+      "byte_length": 65357,
       "path": "warhammer40k_core/engine/stratagems_targeting.py",
-      "sha256": "ddee37d38cc45cef8713dff2e866cd5516a2bda2a5666d305f0f7a2ee62986e0"
+      "sha256": "b9fa57ff6c830a75557afa7871f7797045431c48d6eea80766a2d32e1b3a9021"
     },
     {
       "byte_length": 1250,
@@ -15000,9 +15005,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 9296,
+      "byte_length": 9446,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "b563383134dda25cc18e25f08d5ffb27160ac45f0bfc3e67ae27c38f9eef1e1c"
+      "sha256": "765f8a7340a1b7770420756cad4221778723735188d08a1403fcf63373d284dc"
     },
     {
       "byte_length": 113027,

@@ -49,6 +49,8 @@ from warhammer40k_core.core.dice import (
     DiceExpression,
     DiceRollResult,
     DiceRollSpec,
+    DiceRollState,
+    DiceRollStatePayload,
     RerollComponentSelectionPolicy,
     RerollPermission,
 )
@@ -2211,10 +2213,8 @@ def test_foetid_resurgence_heals_monster_or_revives_battleline_and_replays(
     assert replay.reproduced_exactly, replay.to_payload()
 
 
-@pytest.mark.parametrize("answer", ["use", "decline", None])
-def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None) -> None:
+def _complete_legion_prince_charge(*, god: str, command_points: int = 0) -> Scene:
     definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
-    god = "nurgle" if answer is None else "slaanesh"
     charger = replace(
         selection(definitions, "000001149", "charger"),
         mustering_option_selections=(
@@ -2236,12 +2236,21 @@ def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None
     )
     locate(battle, "own:charger", (Pose.at(16.25, 18),))
     locate(battle, "foe:enemy", (Pose.at(21, 18),))
+    if command_points:
+        grant_cp(battle.state, player_id="owner", amount=command_points)
     anchor(battle)
     charging = request(battle.session.advance_until_decision_or_terminal())
     for _ in range(6):
-        if charging.decision_type != "select_catalog_any_phase_once_per_battle_ability":
+        if charging.decision_type == STRATAGEM_DECISION_TYPE:
+            battle.session.submit_option(
+                request_id=charging.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id=f"legion:decline-window:{charging.request_id}",
+            )
+        elif charging.decision_type == "select_catalog_any_phase_once_per_battle_ability":
+            finite_default(battle.session)
+        else:
             break
-        finite_default(battle.session)
         charging = request(battle.session.advance_until_decision_or_terminal())
     assert charging.decision_type == "select_charging_unit", (
         battle.state.current_battle_phase,
@@ -2252,11 +2261,24 @@ def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None
         (option for option in charging.options if option.option_id == "own:charger"), None
     )
     assert charge is not None, charging.to_payload()
-    request(
+    targets = request(
         battle.session.submit_option(
-            request_id=charging.request_id, option_id=charge.option_id, result_id="gambit:charger"
-        ),
-        "select_charge_targets",
+            request_id=charging.request_id, option_id=charge.option_id, result_id="legion:charger"
+        )
+    )
+    for _ in range(4):
+        if targets.decision_type != STRATAGEM_DECISION_TYPE:
+            break
+        targets = request(
+            battle.session.submit_option(
+                request_id=targets.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id=f"legion:decline-roll-window:{targets.request_id}",
+            )
+        )
+    assert targets.decision_type == "select_charge_targets", (
+        targets.decision_type,
+        [option.option_id for option in targets.options],
     )
     move = charge_targets(battle.session, ("foe:enemy",))
     assert move.decision_type == "submit_movement_proposal"
@@ -2268,9 +2290,15 @@ def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None
         "own:charger",
         ("foe:enemy",),
         charge_witness(battle.state, "own:charger", dx=dx),
-        result_id="gambit:charge",
+        result_id="legion:charge",
     )
     assert finished.status_kind is not LifecycleStatusKind.INVALID, finished.payload
+    return battle
+
+
+@pytest.mark.parametrize("answer", ["use", "decline", None])
+def test_seductive_gambit_live_charge_choice_and_exact_replay(answer: str | None) -> None:
+    battle = _complete_legion_prince_charge(god="nurgle" if answer is None else "slaanesh")
     offered = battle.session.advance_until_decision_or_terminal().decision_request
     assert offered is not None
     if answer is None:
@@ -2656,4 +2684,71 @@ def test_archagonists_targets_one_monster_or_two_unselected_non_monsters(target_
             == f"{source.OFFICIAL_PACK_SOURCE_ID}:p130:stratagem:{source.ARCHAGONISTS_STRATAGEM_ID}"
         ) == int(unit_id in expected_targets)
     replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="archagonists")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("accept", [False, True])
+def test_cavalcade_of_blades_monster_rolls_six_dice_after_its_charge(accept: bool) -> None:
+    battle = _complete_legion_prince_charge(god="slaanesh", command_points=1)
+    for _ in range(5):
+        offered = request(battle.session.advance_until_decision_or_terminal())
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            choices = tuple(
+                option
+                for option in offered.options
+                if source.CAVALCADE_OF_BLADES_STRATAGEM_ID in option.option_id
+            )
+            if choices:
+                (choice,) = choices
+                break
+            assert any("crushing-impact" in option.option_id for option in offered.options)
+            battle.session.submit_option(
+                request_id=offered.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id="cavalcade:decline-crushing-impact",
+            )
+            continue
+        assert offered.decision_type in {
+            "resolve_sequencing_order",
+            "select_move_completion_effect",
+        }, offered.decision_type
+        finite_default(battle.session)
+    else:
+        raise AssertionError("Cavalcade of Blades did not reach its source Charge window.")
+    assert "own:charger" in choice.option_id
+    assert "foe:enemy" in choice.option_id
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    with pytest.raises(DecisionError):
+        restored.submit_option(
+            request_id=offered.request_id,
+            option_id=choice.option_id.replace("foe:enemy", "own:charger"),
+            result_id="cavalcade:invalid-enemy",
+        )
+    assert restored.to_persistence_payload() == saved
+    status = restored.submit_option(
+        request_id=offered.request_id,
+        option_id=choice.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="cavalcade:answer",
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    state = restored.lifecycle.state
+    assert state is not None
+    results = events(restored, "cavalcade_of_blades_resolved")
+    if accept:
+        (result,) = results
+        roll = result["roll"]
+        assert isinstance(roll, dict)
+        faces = DiceRollState.from_payload(cast(DiceRollStatePayload, roll)).current_values
+        assert len(faces) == 6
+        assert result["mortal_wounds"] == sum(value >= 4 for value in faces)
+        assert result["mortal_wounds"]
+        assert isinstance(result["application"], dict)
+    else:
+        assert not results
+    assert state.command_point_total("owner") == int(not accept)
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="cavalcade-of-blades")
+    ).run()
     assert replay.reproduced_exactly, replay.to_payload()

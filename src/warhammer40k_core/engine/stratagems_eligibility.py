@@ -45,6 +45,7 @@ from warhammer40k_core.engine.stratagems_model import (
     CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
     CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID,
+    CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID,
 )
 from warhammer40k_core.engine.stratagems_requests import *
 from warhammer40k_core.engine.stratagems_apply import *
@@ -1045,7 +1046,10 @@ def _enumerated_target_bindings(
             is None
             else ()
         )
-    if target_spec.target_policy_id == CRUSHING_IMPACT_TARGET_POLICY_ID:
+    if target_spec.target_policy_id in {
+        CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID,
+        CRUSHING_IMPACT_TARGET_POLICY_ID,
+    }:
         if context is None or not isinstance(context.trigger_payload, dict):
             return ()
         source_id = context.trigger_payload.get("triggering_unit_instance_id")
