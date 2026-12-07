@@ -1,7 +1,10 @@
 """Native two-round progression with two separate October MFM detachments."""
 
+from copy import deepcopy
 from functools import partial
 from time import monotonic
+
+import pytest
 
 from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.emperors_children.court_spectacle_v995 import (
@@ -16,6 +19,7 @@ from tests.factions.emperors_children.mercurial_coterie_v995 import (
     mercurial_coterie_config,
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.battle_round_hooks import (
     SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
@@ -24,10 +28,21 @@ from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
     rule as coterie_rule,
 )
-from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatusKind
+from warhammer40k_core.engine.lifecycle import GameLifecycle
+from warhammer40k_core.engine.phase import (
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatusKind,
+)
+from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
 from warhammer40k_core.geometry.pose import Pose
-from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_10
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    faction_mercurial_host_ir_support_2026_27 as mercurial_source,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    mfm_2026_10,
+)
 
 _NOISE_MARINE_FORMATIONS = {
     ("player-a", "noise-marines-1"): (3.75, 48.3),
@@ -43,6 +58,102 @@ def _noise_marine_pose(x: float, y: float, index: int, player: str, _model_id: s
     if player == PLAYERS[0]:
         return Pose.at(px, py)
     return Pose.at(44 - px, 60 - py, facing_degrees=180)
+
+
+@pytest.mark.parametrize("with_grant", [True, False], ids=["tactical-perfection", "control-roster"])
+def test_tactical_perfection_restores_after_muster_and_replays_setup(with_grant: bool) -> None:
+    config = (
+        mercurial_coterie_config()
+        if with_grant
+        else mercurial_coterie_config(
+            mercurial_assignments=(("lord-exultant", "loathsome-dexterity"),)
+        )
+    )
+    session = LocalGameSession()
+    session.start(config)
+    status = session.advance_until_decision_or_terminal()
+    request = status.decision_request
+    assert request is not None
+    assert request.decision_type == "select_secondary_missions"
+    assert not session.lifecycle.decision_controller.records
+    initial = session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(initial)
+    assert restored.to_persistence_payload() == initial
+
+    assert config.army_catalog is not None
+    bare_army = muster_army(
+        catalog=config.army_catalog,
+        request=config.army_muster_requests[0],
+        model_geometries=config.model_geometries,
+    )
+    target = "wave2-a:lord-kakophonist-1"
+    bare_abilities = bare_army.unit_by_id(target).datasheet_abilities
+    state = restored.lifecycle.state
+    assert state is not None
+    grants = tuple(
+        (unit.unit_instance_id, ability)
+        for army in state.army_definitions
+        for unit in army.units
+        for ability in unit.datasheet_abilities
+        if ability.ability_id == mercurial_source.TACTICAL_PERFECTION_ID
+    )
+    if not with_grant:
+        assert grants == ()
+        army = state.army_definition_for_player(PLAYERS[0])
+        assert army is not None
+        assert army.unit_by_id(target).datasheet_abilities == bare_abilities
+        return
+
+    ((owner, grant),) = grants
+    source = mercurial_source.tactical_perfection_rule_ir()
+    assert owner == target
+    assert grant.source_id == source.source_id
+    assert grant.rule_ir_payload == source.to_payload()
+    _assert_tactical_perfection_rejects_altered_receipts(session)
+
+    for _ in PLAYERS:
+        request = status.decision_request
+        assert request is not None
+        assert request.decision_type == "select_secondary_missions"
+        status = submit_standard_smoke_decision(session, status, request)
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.to_payload()
+    assert len(session.lifecycle.decision_controller.records) == len(PLAYERS)
+    checkpoint = session.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(checkpoint).to_persistence_payload() == checkpoint
+    )
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="tactical-perfection")
+    ).run()
+    assert replay.reproduced_exactly, replay.diagnostics
+
+
+def _assert_tactical_perfection_rejects_altered_receipts(session: LocalGameSession) -> None:
+    for tamper in ("missing", "wrong-owner", "duplicate"):
+        lifecycle = deepcopy(session.lifecycle.to_payload())
+        (event,) = tuple(
+            row
+            for row in lifecycle["decisions"]["event_log"]
+            if row["event_type"] == "enhancement_effects_applied"
+        )
+        payload = event["payload"]
+        assert isinstance(payload, dict)
+        effects = payload["effects"]
+        assert isinstance(effects, list)
+        (receipt,) = tuple(
+            effect
+            for effect in effects
+            if isinstance(effect, dict) and "datasheet_ability" in effect
+        )
+        assert isinstance(receipt, dict)
+        if tamper == "missing":
+            effects.remove(receipt)
+        elif tamper == "wrong-owner":
+            receipt["target_unit_instance_id"] = "wave2-b:lord-kakophonist-1"
+        else:
+            effects.append(receipt)
+        with pytest.raises(GameLifecycleError, match="Enhancement army grant differs"):
+            GameLifecycle.from_payload(lifecycle)
 
 
 def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:

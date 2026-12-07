@@ -69,10 +69,10 @@ def validate_mustered_army_consistency(
         )
     if _state_requires_mustered_armies(state):
         from warhammer40k_core.engine.enhancement_effects import (
-            restore_mustered_enhancement_keyword_grants,
+            restore_mustered_enhancement_grants,
         )
 
-        expected_armies = restore_mustered_enhancement_keyword_grants(
+        expected_armies = restore_mustered_enhancement_grants(
             state=state, config=config, armies=expected_armies, event_records=event_records
         )
     _validate_starting_attached_mappings_against_muster(
