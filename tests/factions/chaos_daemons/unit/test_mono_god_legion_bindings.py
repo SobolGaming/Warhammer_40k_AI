@@ -100,7 +100,7 @@ from warhammer40k_core.engine.fights_first import FightsFirstRegistry, fights_fi
 from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.hit_thresholds import classify_hit_roll, resolve_hit_thresholds
-from warhammer40k_core.engine.list_validation import MusteringOptionSelection
+from warhammer40k_core.engine.list_validation import MusteringOptionSelection, UnitMusterSelection
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
 )
@@ -2751,4 +2751,130 @@ def test_cavalcade_of_blades_monster_rolls_six_dice_after_its_charge(accept: boo
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="cavalcade-of-blades")
     ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("mode", ["retreat", "flux_single", "flux_pair", "decline", "unfunded"])
+def test_delirium_unmade_live_fight_end_moves_canonical_units_to_reserves(mode: str) -> None:
+    definitions = _aura_component_definitions(source.SCINTILLATING_LEGION)
+
+    def prince(suffix: str, god: str) -> UnitMusterSelection:
+        return replace(
+            selection(definitions, "000001149", suffix),
+            mustering_option_selections=(
+                MusteringOptionSelection(f"000001149:daemonic-allegiance:{god}"),
+            ),
+        )
+
+    battle = scene(
+        definitions,
+        (prince("retreat", "tzeentch"), prince("engaged", "tzeentch"), prince("wrong", "nurgle")),
+        (prince("enemy", "nurgle"),),
+        phase=BattlePhase.FIGHT,
+        active="opponent",
+        detachment_id_by_faction={"chaos-daemons": source.SCINTILLATING_LEGION},
+    )
+    for unit_id, x, y in (
+        ("own:retreat", 12, 10),
+        ("own:engaged", 16, 18),
+        ("own:wrong", 23, 8),
+        ("foe:enemy", 18.5, 18),
+    ):
+        locate(battle, unit_id, (Pose.at(x, y),))
+    grant_cp(battle.state, player_id="owner", amount=1)
+    starting_flux = int(mode != "unfunded")
+    if starting_flux:
+        granted = battle.state.gain_faction_resource(
+            player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND, amount=1, source_id="scene"
+        )
+        assert granted is not None
+    checkpoint(battle.state, FightPhaseStepKind.END, engaged_ids=())
+    anchor(battle)
+    for _ in range(5):
+        offered = request(battle.session.advance_until_decision_or_terminal())
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            break
+        assert offered.decision_type in {
+            "resolve_sequencing_order",
+            "select_catalog_any_phase_once_per_battle_ability",
+        }, offered.decision_type
+        finite_default(battle.session)
+    else:
+        raise AssertionError("Delirium Unmade did not reach the opponent's Fight-end window.")
+    assert offered.actor_id == "owner"
+    choices = tuple(
+        option.option_id
+        for option in offered.options
+        if source.DELIRIUM_UNMADE_STRATAGEM_ID in option.option_id
+    )
+    assert choices
+    assert all("own:wrong" not in option and "foe:enemy" not in option for option in choices)
+    (standard,) = (option for option in choices if option.endswith("effect_mode:retreat"))
+    assert "target:own:retreat" in standard
+    assert sum("effect_mode:flux" in option for option in choices) == 4 * starting_flux
+    chosen = DECLINE_STRATAGEM_WINDOW_OPTION_ID
+    targets: tuple[str, ...] = ()
+    if mode == "retreat":
+        chosen, targets = standard, ("own:retreat",)
+    elif mode == "flux_single":
+        chosen = next(
+            option for option in choices if option.endswith("own:engaged:effect:effect_mode:flux")
+        )
+        targets = ("own:engaged",)
+    elif mode == "flux_pair":
+        chosen = next(
+            option
+            for option in choices
+            if "own:engaged" in option and option.endswith("companion:own:retreat")
+        )
+        targets = ("own:engaged", "own:retreat")
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    with pytest.raises(DecisionError):
+        session.submit_option(
+            request_id=offered.request_id,
+            option_id=standard.replace("own:retreat", "own:engaged"),
+            result_id="delirium:invalid-engaged-standard",
+        )
+    assert session.to_persistence_payload() == saved
+    status = session.submit_option(
+        request_id=offered.request_id, option_id=chosen, result_id="delirium:use"
+    )
+    assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.battlefield_state is not None
+    assert state.command_point_total("owner") == int(not targets)
+    spent = int(mode in {"flux_single", "flux_pair"})
+    transfers = events(session, "stratagem_faction_resource_transferred")
+    assert len(transfers) == spent
+    if spent:
+        (transfer,) = transfers
+        assert transfer["source_rule_id"] == source.DELIRIUM_UNMADE_SOURCE_ID
+        for key, actor in (("spend", "owner"), ("gain", "opponent")):
+            transaction = transfer[key]
+            assert isinstance(transaction, dict)
+            assert transaction["player_id"] == actor
+            assert transaction["applied_amount"] == 1
+    # This native submission advances to Command, where the new deficit gives the owner one Flux.
+    command_gains = events(session, "faction_resource_gained")
+    assert sum(event.get("reason") == "command_phase_start" for event in command_gains) == spent
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == starting_flux
+    )
+    assert (
+        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
+        == spent
+    )
+    for unit_id in ("own:retreat", "own:engaged", "own:wrong"):
+        if unit_id in targets:
+            reserve = state.reserve_state_for_unit(unit_id)
+            assert reserve is not None
+            assert reserve.reserve_kind.value == "strategic_reserves"
+            assert reserve.status.value == "in_reserves"
+        else:
+            assert state.battlefield_state.is_unit_placed(unit_id)
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="delirium-unmade")).run()
     assert replay.reproduced_exactly, replay.to_payload()

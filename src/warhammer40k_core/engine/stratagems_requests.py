@@ -13,6 +13,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     OBJECTIVE_MARKER_CONTEXT_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
     companion_effect_selections_for_binding,
+    companion_unit_id_or_none,
     controlled_objective_effect_selections_for_binding,
     visible_enemy_requires_unengaged,
 )
@@ -605,11 +606,23 @@ def _effect_selections_for_binding(
         return (None,)
     selection_kind = payload.get("effect_selection_kind")
     if selection_kind == EFFECT_MODE_SELECTION_KIND:
-        return tuple(
-            mode.result_payload()
-            for mode in effect_modes(payload)
-            if mode.affordable(state=state, player_id=context.player_id)
-        )
+        selections: list[JsonValue] = []
+        for mode in effect_modes(payload):
+            if not mode.affordable(state=state, player_id=context.player_id):
+                continue
+            if not mode.companion_allowed:
+                selections.append(mode.result_payload())
+                continue
+            selections.extend(
+                mode.result_payload(companion_unit_id_or_none(companion))
+                for companion in companion_effect_selections_for_binding(
+                    state=state,
+                    definition=definition,
+                    context=context,
+                    target_binding=target_binding,
+                )
+            )
+        return tuple(selections)
     if selection_kind == HIT_ENEMY_UNIT_EFFECT_SELECTION_KIND:
         hit_target_ids = _hit_target_unit_ids_or_empty(context)
         return tuple(hit_enemy_unit_effect_selection(unit_id) for unit_id in hit_target_ids)

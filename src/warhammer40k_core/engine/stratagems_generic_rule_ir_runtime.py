@@ -247,7 +247,22 @@ def apply_generic_rule_ir_reserve_removal(
         ReserveOrigin.DURING_BATTLE_STRATAGEM.value
     ):
         raise GameLifecycleError("Generic reserve removal requires Stratagem origin.")
+    from warhammer40k_core.engine.faction_resource_transfer import prepare_faction_resource_transfer
+    from warhammer40k_core.engine.stratagem_effect_modes import selected_effect_mode
+
     source_rule_id = _rule_effect_source_id(effect_payload)
+    mode = selected_effect_mode(use_record.effect_payload, use_record.effect_selection)
+    transfer = (
+        prepare_faction_resource_transfer(
+            state=state,
+            payer_id=use_record.player_id,
+            resource_kind=mode.resource_kind,
+            amount=mode.resource_cost,
+            source_id=use_record.use_id,
+        )
+        if mode is not None and mode.resource_kind is not None
+        else None
+    )
     required_arrival_round_offset = _optional_rule_effect_int_parameter(
         effect_payload,
         "required_arrival_battle_round_offset",
@@ -327,6 +342,17 @@ def apply_generic_rule_ir_reserve_removal(
         )
         reserve_payloads.append(validate_json_value(reserve_state.to_payload()))
         reserve_entries.append((provider, reserve_state))
+    if transfer is not None:
+        state.faction_resource_ledgers = list(transfer.updated_ledgers)
+        decisions.event_log.append(
+            "stratagem_faction_resource_transferred",
+            {
+                "use_id": use_record.use_id,
+                "source_rule_id": source_rule_id,
+                "spend": validate_json_value(transfer.spend.to_payload()),
+                "gain": validate_json_value(transfer.gain.to_payload()),
+            },
+        )
     source_terminal_event = decisions.event_log.append(
         GENERIC_STRATAGEM_RESERVE_REMOVAL_RESOLVED_EVENT,
         {

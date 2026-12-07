@@ -20,6 +20,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
     OBJECTIVE_MARKER_CONTEXT_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
+    companion_selection_error,
     companion_unit_id_or_none,
     objective_marker_id_or_none,
     stratagem_turn_unavailable_reason,
@@ -137,7 +138,9 @@ def _stratagem_decision_option(
 def _effect_selection_token(effect_selection: JsonValue) -> str:
     mode_id = effect_mode_id(effect_selection)
     if mode_id is not None:
-        return f"{EFFECT_MODE_SELECTION_KIND}:{mode_id}"
+        companion_id = companion_unit_id_or_none(effect_selection)
+        suffix = "" if companion_id is None else f":companion:{companion_id}"
+        return f"{EFFECT_MODE_SELECTION_KIND}:{mode_id}{suffix}"
     if isinstance(effect_selection, dict) and CRUSHING_IMPACT_MODEL_CONTEXT_KEY in effect_selection:
         from warhammer40k_core.engine.crushing_impact_selection import CrushingImpactSelection
 
@@ -323,8 +326,34 @@ def _stratagem_unavailable_reason(
     if effect_selection_error is not None:
         return effect_selection_error
     mode = selected_effect_mode(record.definition.effect_payload, effect_selection)
-    if mode is not None and not mode.affordable(state=state, player_id=context.player_id):
-        return "insufficient_faction_resources_for_effect_mode"
+    if mode is not None:
+        if not mode.affordable(state=state, player_id=context.player_id):
+            return "insufficient_faction_resources_for_effect_mode"
+        if companion_unit_id_or_none(effect_selection) is not None:
+            companion_error = companion_selection_error(
+                state=state,
+                definition=record.definition,
+                context=context,
+                target_binding=target_binding,
+                effect_selection=effect_selection,
+            )
+            if companion_error is not None:
+                return companion_error
+        if (
+            mode.unengaged_target_required
+            and target_binding is not None
+            and target_binding.target_unit_instance_id is not None
+        ):
+            from warhammer40k_core.engine.stratagems_geometry import (
+                _unit_is_within_enemy_engagement_range,
+            )
+
+            if _unit_is_within_enemy_engagement_range(
+                state=state,
+                player_id=context.player_id,
+                unit_instance_id=target_binding.target_unit_instance_id,
+            ):
+                return "effect_mode_target_within_engagement_range"
     command_point_cost = _selected_command_point_cost(
         state=state,
         definition=record.definition,

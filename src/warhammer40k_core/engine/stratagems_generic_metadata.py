@@ -8,6 +8,10 @@ from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
 from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
+from warhammer40k_core.engine.stratagem_effect_modes import (
+    COMPANION_UNIT_CONTEXT_KEY as COMPANION_UNIT_CONTEXT_KEY,
+)
+from warhammer40k_core.engine.stratagem_effect_modes import EFFECT_MODE_SELECTION_KIND
 from warhammer40k_core.engine.stratagems_model import (
     CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
     StratagemDefinition,
@@ -22,7 +26,6 @@ if TYPE_CHECKING:
 
 SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND = "selected_friendly_companion_unit"
 CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND = "controlled_objective_marker"
-COMPANION_UNIT_CONTEXT_KEY = "companion_unit_instance_id"
 OBJECTIVE_MARKER_CONTEXT_KEY = "objective_marker_id"
 COMPANION_OPTIONAL_KEY = "companion_optional"
 COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY = (
@@ -30,6 +33,7 @@ COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY = (
 )
 COMPANION_REQUIRED_CONTEXTUAL_STATUS_KEY = "companion_required_contextual_status"
 COMPANION_CANONICAL_RULES_UNIT_KEY = "companion_canonical_rules_unit"
+COMPANION_MATCHES_TARGET_POLICY_KEY = "companion_matches_target_policy"
 COMPANION_IS_STRATAGEM_TARGET_KEY = "companion_is_stratagem_target"
 COMPANION_PAIR_EXCLUDED_KEYWORDS_KEY = "companion_pair_excluded_keywords"
 CONTEXTUAL_STATUS_NOT_SELECTED_TO_FIGHT = "not_selected_to_fight"
@@ -39,6 +43,7 @@ COMPANION_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
 )
 VISIBLE_ENEMY_REQUIRES_UNENGAGED_KEY = "visible_enemy_requires_unengaged"
 TARGET_FORBIDDEN_IF_FELL_BACK_THIS_TURN_KEY = "target_forbidden_if_fell_back_this_turn"
+DECLARE_FIGHT_END_STRATAGEM_WINDOW = "declare_fight_end_stratagem_window"
 EFFECT_SELECTION_KIND_KEY = "effect_selection_kind"
 TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY = "target_required_contextual_status"
 TARGET_CONTEXTUAL_STATUS_SHADOW_OF_CHAOS = (
@@ -102,9 +107,9 @@ def companion_unit_effect_selection(unit_instance_id: str) -> JsonValue:
 def companion_unit_id_or_none(effect_selection: JsonValue) -> str | None:
     if not isinstance(effect_selection, dict):
         return None
-    if (
-        effect_selection.get(EFFECT_SELECTION_KIND_KEY)
-        != SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND
+    if effect_selection.get(EFFECT_SELECTION_KIND_KEY) not in (
+        SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
+        EFFECT_MODE_SELECTION_KIND,
     ):
         return None
     value = effect_selection.get(COMPANION_UNIT_CONTEXT_KEY)
@@ -326,6 +331,26 @@ def companion_selection_error(
             and rules_unit_is_battle_shocked(state=state, unit_instance_id=companion_id)
         ):
             return "companion_stratagem_target_battle_shocked"
+    if _payload_bool_or_false(payload, COMPANION_MATCHES_TARGET_POLICY_KEY):
+        from warhammer40k_core.engine.stratagems_targeting import _target_binding_error
+
+        target_spec = definition.target_spec
+        target_error = _target_binding_error(
+            state=state,
+            player_id=context.player_id,
+            target_spec=target_spec,
+            policy=definition.restriction_policy,
+            target_binding=StratagemTargetBinding(
+                target_kind=target_spec.target_kind,
+                target_player_id=context.player_id,
+                target_unit_instance_id=companion_id,
+            ),
+            context=context,
+            ruleset_descriptor=None,
+            army_catalog=None,
+        )
+        if target_error is not None:
+            return f"companion_{target_error}"
     if _payload_bool_or_false(payload, COMPANION_CANONICAL_RULES_UNIT_KEY) and (
         companion.unit_instance_id != companion_id or not companion.alive_models()
     ):

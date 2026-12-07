@@ -72,11 +72,55 @@ INESCAPABLE_EYE_ENHANCEMENT_ID: Final = "000009810002"
 INESCAPABLE_EYE_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p125:inescapable-eye"
 NEVERBLADE_ENHANCEMENT_ID: Final = "000009810004"
 NEVERBLADE_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p125:neverblade"
+DELIRIUM_UNMADE_STRATAGEM_ID: Final = "000009811007"
+DELIRIUM_UNMADE_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p126:delirium-unmade"
 CAVALCADE_OF_BLADES_STRATAGEM_ID: Final = "000009807006"
 CAVALCADE_OF_BLADES_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p130:cavalcade-of-blades"
 ARCHAGONISTS_STRATAGEM_ID: Final = "000009807003"
 RETIRED_THIEVES_OF_PAIN_ID: Final = "000009807002"
 RAPTUROUS_AGONY_SOURCE_ID: Final = f"{OFFICIAL_PACK_SOURCE_ID}:p130:rapturous-agony"
+
+
+def delirium_unmade_rule_ir() -> RuleIR:
+    target_text = (
+        "One friendly Legiones Daemonica Tzeentch unit outside enemy Engagement Range, "
+        "or spend one Flux to select up to two such friendly units including engaged units."
+    )
+    effect_text = "Remove the selected units from the battlefield into Strategic Reserves."
+    normalized = f"{target_text}\n{effect_text}"
+    target = TextSpan(target_text, 0, len(target_text))
+    effect = TextSpan(effect_text, len(target_text) + 1, len(normalized))
+    return RuleIR(
+        rule_id=f"{DELIRIUM_UNMADE_SOURCE_ID}:rule-ir",
+        source_id=DELIRIUM_UNMADE_SOURCE_ID,
+        normalized_text=normalized,
+        parser_version="chaos-daemons-september-2026-typed-bindings-v1",
+        clauses=(
+            RuleClause(
+                clause_id=f"{DELIRIUM_UNMADE_SOURCE_ID}:target",
+                source_span=target,
+                target=RuleTargetSpec(RuleTargetKind.FRIENDLY_UNIT, target),
+                template_id="phase17s:stratagem-activation-target-binding",
+            ),
+            RuleClause(
+                clause_id=f"{DELIRIUM_UNMADE_SOURCE_ID}:effect",
+                source_span=effect,
+                target=RuleTargetSpec(RuleTargetKind.SELECTED_UNIT, effect),
+                template_id="phase17c:placement-permission",
+                effects=(
+                    RuleEffectSpec(
+                        RuleEffectKind.PLACEMENT_PERMISSION,
+                        effect,
+                        (
+                            RuleParameter("placement_kind", "strategic_reserves"),
+                            RuleParameter("operation", "remove_to_reserves"),
+                            RuleParameter("reserve_origin", "during_battle_stratagem"),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
 
 
 @dataclass(frozen=True, slots=True)

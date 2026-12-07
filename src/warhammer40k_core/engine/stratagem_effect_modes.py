@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 EFFECT_MODE_SELECTION_KIND = "effect_mode"
+COMPANION_UNIT_CONTEXT_KEY = "companion_unit_instance_id"
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,6 +21,8 @@ class StratagemEffectMode:
     label: str
     resource_kind: str | None = None
     resource_cost: int = 0
+    companion_allowed: bool = False
+    unengaged_target_required: bool = False
 
     def __post_init__(self) -> None:
         for text in (self.mode_id, self.label):
@@ -33,17 +36,35 @@ class StratagemEffectMode:
             raise GameLifecycleError("Stratagem effect mode resource cost is invalid.")
         if (self.resource_kind is None) != (self.resource_cost == 0):
             raise GameLifecycleError("A paid effect mode requires its resource and positive cost.")
+        if (
+            type(self.companion_allowed) is not bool
+            or type(self.unengaged_target_required) is not bool
+        ):
+            raise GameLifecycleError("Stratagem effect mode target requirements must be bools.")
 
     def metadata(self) -> JsonValue:
-        return {
+        payload: dict[str, JsonValue] = {
             "mode_id": self.mode_id,
             "label": self.label,
             "resource_kind": self.resource_kind,
             "resource_cost": self.resource_cost,
         }
+        if self.companion_allowed:
+            payload["companion_allowed"] = True
+        if self.unengaged_target_required:
+            payload["unengaged_target_required"] = True
+        return payload
 
-    def result_payload(self) -> JsonValue:
-        return {"effect_selection_kind": EFFECT_MODE_SELECTION_KIND, "mode_id": self.mode_id}
+    def result_payload(self, companion_id: str | None = None) -> JsonValue:
+        selection: dict[str, JsonValue] = {
+            "effect_selection_kind": EFFECT_MODE_SELECTION_KIND,
+            "mode_id": self.mode_id,
+        }
+        if companion_id is not None:
+            if not self.companion_allowed:
+                raise GameLifecycleError("This effect mode does not allow a companion.")
+            selection[COMPANION_UNIT_CONTEXT_KEY] = companion_id
+        return selection
 
     def affordable(self, *, state: GameState, player_id: str) -> bool:
         return (
@@ -63,12 +84,11 @@ def effect_modes(payload: JsonValue) -> tuple[StratagemEffectMode, ...]:
         raise GameLifecycleError("Stratagem effect choices require supported modes.")
     modes: list[StratagemEffectMode] = []
     for value in values:
-        if not isinstance(value, dict) or set(value) != {
-            "mode_id",
-            "label",
-            "resource_kind",
-            "resource_cost",
-        }:
+        required_keys = {"mode_id", "label", "resource_kind", "resource_cost"}
+        optional_keys = {"companion_allowed", "unengaged_target_required"}
+        if not isinstance(value, dict) or not required_keys <= set(value) <= (
+            required_keys | optional_keys
+        ):
             raise GameLifecycleError("Stratagem effect mode metadata is invalid.")
         mode_id, label, kind, cost = (
             value["mode_id"],
@@ -76,14 +96,22 @@ def effect_modes(payload: JsonValue) -> tuple[StratagemEffectMode, ...]:
             value["resource_kind"],
             value["resource_cost"],
         )
+        companion_allowed = value.get("companion_allowed", False)
+        unengaged_target_required = value.get("unengaged_target_required", False)
         if (
-            type(mode_id) is not str
+            type(companion_allowed) is not bool
+            or type(unengaged_target_required) is not bool
+            or type(mode_id) is not str
             or type(label) is not str
             or type(cost) is not int
             or (kind is not None and type(kind) is not str)
         ):
             raise GameLifecycleError("Stratagem effect mode metadata has invalid types.")
-        modes.append(StratagemEffectMode(mode_id, label, kind, cost))
+        modes.append(
+            StratagemEffectMode(
+                mode_id, label, kind, cost, companion_allowed, unengaged_target_required
+            )
+        )
     if len({mode.mode_id for mode in modes}) != len(modes):
         raise GameLifecycleError("Stratagem effect modes require distinct IDs.")
     return tuple(modes)
@@ -92,7 +120,17 @@ def effect_modes(payload: JsonValue) -> tuple[StratagemEffectMode, ...]:
 def effect_mode_id(selection: JsonValue) -> str | None:
     if (
         isinstance(selection, dict)
-        and set(selection) == {"effect_selection_kind", "mode_id"}
+        and {"effect_selection_kind", "mode_id"}
+        <= set(selection)
+        <= {"effect_selection_kind", "mode_id", COMPANION_UNIT_CONTEXT_KEY}
+        and (
+            COMPANION_UNIT_CONTEXT_KEY not in selection
+            or (
+                isinstance(companion := selection[COMPANION_UNIT_CONTEXT_KEY], str)
+                and bool(companion.strip())
+                and companion == companion.strip()
+            )
+        )
         and selection.get("effect_selection_kind") == EFFECT_MODE_SELECTION_KIND
         and isinstance(mode_id := selection.get("mode_id"), str)
     ):
@@ -102,4 +140,14 @@ def effect_mode_id(selection: JsonValue) -> str | None:
 
 def selected_effect_mode(payload: JsonValue, selection: JsonValue) -> StratagemEffectMode | None:
     selected = effect_mode_id(selection)
-    return next((mode for mode in effect_modes(payload) if mode.mode_id == selected), None)
+    if selected is None or not isinstance(selection, dict):
+        return None
+    return next(
+        (
+            mode
+            for mode in effect_modes(payload)
+            if mode.mode_id == selected
+            and (mode.companion_allowed or COMPANION_UNIT_CONTEXT_KEY not in selection)
+        ),
+        None,
+    )
