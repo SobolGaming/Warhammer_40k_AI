@@ -156,7 +156,7 @@ def _coterie_army(state: GameState, player_id: str) -> ArmyDefinition | None:
     return army
 
 
-def _present_warlord(state: GameState, army: ArmyDefinition) -> str | None:
+def _living_warlord(army: ArmyDefinition) -> str | None:
     warlords = tuple(
         model
         for unit in army.units
@@ -166,10 +166,15 @@ def _present_warlord(state: GameState, army: ArmyDefinition) -> str | None:
     if not warlords:
         return None
     (warlord,) = warlords
-    if warlord.is_alive and model_is_present_on_battlefield(
-        state=state, model_instance_id=warlord.model_instance_id
+    return warlord.model_instance_id if warlord.is_alive else None
+
+
+def _present_warlord(state: GameState, army: ArmyDefinition) -> str | None:
+    warlord_id = _living_warlord(army)
+    if warlord_id is not None and model_is_present_on_battlefield(
+        state=state, model_instance_id=warlord_id
     ):
-        return warlord.model_instance_id
+        return warlord_id
     return None
 
 
@@ -325,6 +330,15 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
         if item.battle_round == state.battle_round and item.destroyed_player_id != player_id
     )
     passed = len(casualties) >= amount
+    warlord_id = None if passed else _living_warlord(army)
+    if warlord_id is not None and not model_is_present_on_battlefield(
+        state=state, model_instance_id=warlord_id
+    ):
+        return RuntimeContentEventResult.unsupported(
+            _END_ROUND,
+            reason="off_battlefield_pledge_penalty",
+            replay_payload={"model_instance_id": warlord_id, "battle_round": state.battle_round},
+        )
     choice = unbound if pledge is None else pledge
     assert choice is not None
     settlement = FactionRuleState(
@@ -348,7 +362,7 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
     total = pact_points(state, player_id)
     if passed and total - amount < 7 <= total:
         _grant_critical_hits(state, army)
-    if not passed and (warlord_id := _present_warlord(state, army)) is not None:
+    if warlord_id is not None:
         _apply_penalty(context, settlement=settlement, model_instance_id=warlord_id)
     return RuntimeContentEventResult.applied(
         _END_ROUND, replay_payload=validate_json_value(settlement.to_payload())

@@ -16,6 +16,7 @@ from warhammer40k_core.engine.battle_round_hooks import (
     SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
 )
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatusKind
+from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
 
 
 def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
@@ -40,6 +41,32 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
                 result_id=f"coterie-pledge:{request.request_id}",
                 payload={"submission_kind": request.decision_type, "quantity": 1},
             )
+        elif is_select_next_sequencing_participant_request(request):
+            result = session.submit_option(
+                request_id=request.request_id,
+                result_id=f"fight-start-order:{request.request_id}",
+                option_id=request.options[0].option_id,
+            )
+        elif (
+            request.decision_type == "use_stratagem"
+            and (
+                embrace := next(
+                    (
+                        option
+                        for option in request.options
+                        if option.label.casefold().startswith("embrace the pain")
+                        and "noise-marines-1" in option.option_id
+                    ),
+                    None,
+                )
+            )
+            is not None
+        ):
+            result = session.submit_option(
+                request_id=request.request_id,
+                result_id=f"embrace-the-pain:{request.request_id}",
+                option_id=embrace.option_id,
+            )
         else:
             result = submit_standard_smoke_decision(session, status, request)
         assert result.status_kind not in {
@@ -55,3 +82,4 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
         (COTERIE,),
     )
     assert all(len(army.units) == 13 for army in state.army_definitions)
+    assert any(use.stratagem_id == "000010015004" for use in state.stratagem_use_records)

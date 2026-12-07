@@ -6,6 +6,7 @@ from functools import partial
 import pytest
 
 from tests.destruction_occurrence_fixture_helpers import destroy_rule_model_for_fixture
+from tests.factions.emperors_children.court_spectacle_v995 import faction_option_id
 from tests.factions.emperors_children.mercurial_coterie_v995 import (
     COTERIE,
     MERCURIAL,
@@ -40,13 +41,17 @@ from warhammer40k_core.engine.battle_round_hooks import (
     BattleRoundStartRequestContext,
 )
 from warhammer40k_core.engine.battle_shock import BattleShockedUnitState
+from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
 from warhammer40k_core.engine.boundary_sequencing import resolve_boundary_candidates
 from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
     modifier_ignore_permissions_for_subject,
 )
 from warhammer40k_core.engine.command_stratagems import resolve_command_stratagems
-from warhammer40k_core.engine.damage_allocation import MortalWoundApplicationProgress
+from warhammer40k_core.engine.damage_allocation import (
+    MortalWoundApplicationProgress,
+    destroy_model_by_rule,
+)
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import (
     PARAMETERIZED_DECISION_OPTION_ID,
@@ -64,6 +69,9 @@ from warhammer40k_core.engine.dice_result_override_validation import (
 )
 from warhammer40k_core.engine.dice_result_overrides import apply_dice_result_override_decision
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
+from warhammer40k_core.engine.engaged_attack_target_restriction import (
+    restrict_compelled_attack_targets,
+)
 from warhammer40k_core.engine.enhancement_dice_overrides import (
     EnhancementDiceOverrideOccurrence,
     enhancement_dice_override_request,
@@ -84,7 +92,16 @@ from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_chil
 )
 from warhammer40k_core.engine.faction_rule_states import FactionRuleState
 from warhammer40k_core.engine.fight_order import FightPhaseState, FightsFirstRegistry
+from warhammer40k_core.engine.fight_phase_start_hooks import (
+    SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE,
+    apply_fight_phase_start_result,
+    request_fight_phase_start_rule_if_available,
+)
+from warhammer40k_core.engine.fight_resolution import _melee_target_unit_ids_for_model
 from warhammer40k_core.engine.game_state import GameConfig, GameState
+from warhammer40k_core.engine.generic_rule_attack_completion import (
+    generic_attack_sequence_expiration_ids,
+)
 from warhammer40k_core.engine.generic_rule_attack_hooks import (
     generic_rule_reroll_permission_contexts_for_unit,
 )
@@ -110,6 +127,7 @@ from warhammer40k_core.engine.move_completed_stratagem_candidates import (
 )
 from warhammer40k_core.engine.phase import (
     BattlePhase,
+    GameLifecycleError,
     GameLifecycleStage,
     LifecycleStatus,
     LifecycleStatusKind,
@@ -119,7 +137,12 @@ from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.phases.shooting_model import ShootingPhaseState
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
-from warhammer40k_core.engine.reserves import ReserveOrigin, ReserveStatus
+from warhammer40k_core.engine.reserves import (
+    ReserveKind,
+    ReserveOrigin,
+    ReserveState,
+    ReserveStatus,
+)
 from warhammer40k_core.engine.return_on_death import (
     RETURN_ON_DEATH_ROLL_RESOLVED_EVENT_TYPE,
     apply_return_on_death_placement_decision,
@@ -129,20 +152,33 @@ from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionContext,
     HitRollMinimumUnmodifiedSuccessContext,
+    HitRollModifierContext,
+    SaveOptionModifierContext,
     UnitCharacteristicModifierContext,
     WeaponProfileModifierContext,
+    WoundRollModifierContext,
 )
-from warhammer40k_core.engine.saves import SaveKind, saving_throw_roll_spec
+from warhammer40k_core.engine.saves import SaveKind, SaveOption, saving_throw_roll_spec
+from warhammer40k_core.engine.sequencing import (
+    SEQUENCING_DECISION_TYPE,
+    sequencing_decision_event_from_request,
+)
 from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartRequestContext
 from warhammer40k_core.engine.shooting_types import ShootingType
+from warhammer40k_core.engine.stratagem_timing_candidates import (
+    validate_pending_timing_stratagem_request,
+    validate_timing_stratagem_source,
+)
 from warhammer40k_core.engine.stratagems import (
     StratagemEligibilityContext,
     apply_stratagem_decision,
     create_stratagem_use_decision_request,
     is_stratagem_window_decline_result,
     stratagem_decline_option,
+    stratagem_selection_from_decision_result,
     stratagem_use_options_from_index,
 )
+from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
@@ -357,6 +393,376 @@ def test_fight_stratagem_grants_only_the_selected_unit_its_attack_effect(
                     )
                 )
                 assert (WeaponKeyword.SUSTAINED_HITS in modified.keywords) is applies
+    assert state.to_payload() == restored_state.to_payload()
+    assert decisions.to_payload() == restored_decisions.to_payload()
+
+
+@pytest.mark.parametrize("active_player", ["player-a", "player-b"])
+@pytest.mark.parametrize("accept", [False, True])
+def test_embrace_the_pain_compels_only_the_engaged_model(active_player: str, accept: bool) -> None:
+    config = mercurial_coterie_config()
+    assert config.army_catalog is not None
+    state, runtime, descriptor = _phase_fixture(
+        config, phase=BattlePhase.FIGHT, player_id=active_player
+    )
+    attacking = "wave2-a:flawless-blades-2"
+    selected = "wave2-b:flawless-blades-2"
+    alternative = "wave2-b:flawless-blades-3"
+    _replace_unit_poses(
+        state,
+        unit_instance_id=attacking,
+        poses=(
+            Pose.at(22.4, 20),
+            Pose.at(27, 20),
+            Pose.at(28, 18),
+            Pose.at(29.5, 18),
+            Pose.at(30, 19.5),
+            Pose.at(31, 18),
+        ),
+    )
+    _replace_unit_poses(
+        state,
+        unit_instance_id=selected,
+        poses=(
+            Pose.at(20, 20),
+            Pose.at(19, 21.5),
+            Pose.at(17.5, 21.5),
+            Pose.at(15.5, 21.5),
+            Pose.at(15.5, 20),
+            Pose.at(17, 20),
+        ),
+    )
+    _replace_unit_poses(
+        state,
+        unit_instance_id=alternative,
+        poses=(
+            Pose.at(24.8, 20),
+            Pose.at(24.8, 22),
+            Pose.at(24.8, 24),
+            Pose.at(26.8, 23.5),
+            Pose.at(28.8, 23.5),
+            Pose.at(30.8, 23.5),
+        ),
+    )
+    first, second, *_ = rules_unit_view_by_id(
+        state=state, unit_instance_id=attacking
+    ).alive_models()
+    _grant_cp(state, player_id="player-b", amount=1)
+    decisions = DecisionController()
+    hooks = runtime.fight_phase_start_hook_registry
+    prefix: list[tuple[str, str | None, str]] = []
+    for _ in range(10):
+        status = request_fight_phase_start_rule_if_available(
+            registry=hooks,
+            state=state,
+            decisions=decisions,
+            ruleset_descriptor=descriptor,
+            army_catalog=config.army_catalog,
+            runtime_modifier_registry=runtime.runtime_modifier_registry,
+            battle_shock_hooks=runtime.battle_shock_hook_registry,
+        )
+        assert isinstance(status, LifecycleStatus)
+        request = status.decision_request
+        assert request is not None
+        if request.decision_type == "use_stratagem":
+            break
+        if request.decision_type == SEQUENCING_DECISION_TYPE:
+            option_id = next(
+                option.option_id for option in request.options if "Euphoric Strikes" in option.label
+            )
+        else:
+            assert (
+                request.decision_type == SELECT_FACTION_RULE_FIGHT_PHASE_START_OPTION_DECISION_TYPE
+            )
+            option_id = faction_option_id(request)
+        prefix.append((request.decision_type, request.actor_id, option_id))
+        response = DecisionResult.for_request(
+            request=request,
+            result_id=f"embrace-prefix:{request.request_id}",
+            selected_option_id=option_id,
+        )
+        decisions.submit_result(response)
+        if request.decision_type == SEQUENCING_DECISION_TYPE:
+            event, payload = sequencing_decision_event_from_request(
+                request=request, result=response
+            )
+            decisions.event_log.append(event, payload)
+        else:
+            assert (
+                apply_fight_phase_start_result(
+                    registry=hooks,
+                    state=state,
+                    decisions=decisions,
+                    result=response,
+                    battle_shock_hooks=runtime.battle_shock_hook_registry,
+                    runtime_modifier_registry=runtime.runtime_modifier_registry,
+                    ability_indexes_by_player_id=runtime.ability_indexes_by_player_id,
+                )
+                is None
+            )
+    else:
+        raise AssertionError(f"Fight-start ordering did not reach the stratagem: {prefix!r}")
+    assert request.actor_id == "player-b"
+    (use,) = tuple(
+        option
+        for option in request.options
+        if option.label.casefold().startswith("embrace the pain") and selected in option.option_id
+    )
+    assert all(
+        "wave2-b:daemon-prince-of-slaanesh" not in option.option_id for option in request.options
+    )
+    qualified_use = DecisionResult.for_request(
+        request=request, result_id="embrace-source-test", selected_option_id=use.option_id
+    )
+    selection = stratagem_selection_from_decision_result(qualified_use)
+    assert selection is not None
+    eligibility, definition, _, _ = selection
+    assert isinstance(request.payload, dict)
+    unsequenced = replace(
+        request,
+        payload={
+            key: value for key, value in request.payload.items() if key != "timing_participant_id"
+        },
+    )
+    with pytest.raises(GameLifecycleError, match="lacks its timing participant"):
+        validate_timing_stratagem_source(
+            request=unsequenced,
+            record=definition,
+            context=eligibility,
+            events=(),
+            decisions=(),
+            requested_index=0,
+        )
+    decline = stratagem_decline_option()
+    result = DecisionResult.for_request(
+        request=request,
+        result_id="embrace-fixture-result",
+        selected_option_id=use.option_id if accept else decline.option_id,
+    )
+    with pytest.raises(DecisionError):
+        decisions.submit_result(replace(result, selected_option_id=f"ineligible:{attacking}"))
+
+    restored_state = GameState.from_payload(state.to_payload())
+    restored_decisions = DecisionController.from_payload(decisions.to_payload())
+    for game, controller in ((state, decisions), (restored_state, restored_decisions)):
+        assert (
+            validate_pending_timing_stratagem_request(
+                decisions=controller,
+                request=request,
+                stratagem_indexes_by_player_id=runtime.stratagem_indexes_by_player_id,
+            )
+            is not None
+        )
+        controller.submit_result(result)
+        if accept:
+            record = apply_stratagem_decision(
+                state=game,
+                result=result,
+                decisions=controller,
+                ruleset_descriptor=descriptor,
+                army_catalog=config.army_catalog,
+                runtime_content_bundle=runtime,
+                stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+            )
+            assert record.targeted_unit_instance_ids == (selected,)
+            assert record.effects_resolved
+        else:
+            assert is_stratagem_window_decline_result(result)
+        assert game.command_point_total("player-b") == (0 if accept else 1)
+        scenario = battlefield_scenario_for_state(state=game)
+        for model, legal in (
+            (first, (selected,) if accept else (selected, alternative)),
+            (second, (alternative,)),
+        ):
+            assert (
+                _melee_target_unit_ids_for_model(
+                    scenario=scenario,
+                    ruleset_descriptor=descriptor,
+                    unit_instance_id=attacking,
+                    model_instance_id=model.model_instance_id,
+                    state=game,
+                    source_decision_result_id=None,
+                )
+                == legal
+            )
+            restrictions = runtime.shooting_target_restriction_hook_registry.restrictions_for(
+                ShootingTargetRestrictionContext(
+                    state=game,
+                    player_id="player-a",
+                    battle_round=1,
+                    attacking_unit_instance_id=attacking,
+                    target_unit_instance_id=alternative,
+                    attacker_model_instance_id=model.model_instance_id,
+                    shooting_type=ShootingType.NORMAL,
+                )
+            )
+            assert any(
+                restriction.violation_code == "compelled_attack_target_while_engaged"
+                for restriction in restrictions
+            ) is (accept and model == first)
+        assert restrict_compelled_attack_targets(
+            state=game,
+            attacking_model_instance_id=first.model_instance_id,
+            legal_target_ids=(alternative,),
+        ) == (() if accept else (alternative,))
+        game.battle_phase_index = game.battle_phase_sequence.index(BattlePhase.SHOOTING)
+        assert restrict_compelled_attack_targets(
+            state=game,
+            attacking_model_instance_id=first.model_instance_id,
+            legal_target_ids=(selected, alternative),
+        ) == (selected, alternative)
+    assert state.to_payload() == restored_state.to_payload()
+    assert decisions.to_payload() == restored_decisions.to_payload()
+
+
+@pytest.mark.parametrize(
+    ("stratagem", "phase", "cost"),
+    [
+        ("combat stimms", BattlePhase.FIGHT, 2),
+        ("capricious reactions", BattlePhase.SHOOTING, 1),
+        ("armour of abhorrence", BattlePhase.SHOOTING, 1),
+        ("armour of abhorrence", BattlePhase.FIGHT, 1),
+    ],
+)
+@pytest.mark.parametrize("accept", [False, True])
+def test_defensive_stratagem_affects_the_printed_roll_or_characteristic(
+    stratagem: str,
+    phase: BattlePhase,
+    cost: int,
+    accept: bool,
+) -> None:
+    config = mercurial_coterie_config()
+    assert config.army_catalog is not None
+    armour = stratagem == "armour of abhorrence"
+    attacker, defender = ("player-a", "player-b") if armour else ("player-b", "player-a")
+    state, runtime, descriptor = _phase_fixture(config, phase=phase, player_id=attacker)
+    decisions = DecisionController()
+    _grant_cp(state, player_id=defender, amount=cost)
+    source_id = f"wave2-{attacker[-1]}:daemon-prince-of-slaanesh"
+    other_attacker_id = f"wave2-{attacker[-1]}:fulgrim"
+    target_id = f"wave2-{defender[-1]}:flawless-blades-2"
+    unselected_id = f"wave2-{defender[-1]}:flawless-blades-3"
+    context = StratagemEligibilityContext.from_state(
+        state=state,
+        player_id=defender,
+        trigger_kind=TimingTriggerKind.AFTER_UNIT_SELECTED_AS_TARGET,
+        timing_window_id="defence-stratagem-fixture",
+        trigger_payload={
+            "selected_target_unit_instance_ids": [target_id],
+            "attacking_unit_instance_id": source_id,
+            "attacking_player_id": attacker,
+            "attack_sequence_id": "defence-attack",
+        },
+    )
+    options = stratagem_use_options_from_index(
+        state=state,
+        index=runtime.stratagem_indexes_by_player_id[defender],
+        context=context,
+        stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+    )
+    (use,) = tuple(
+        option
+        for option in options
+        if option.label.casefold().startswith(stratagem) and target_id in option.option_id
+    )
+    assert all(unselected_id not in option.option_id for option in options)
+    decline = stratagem_decline_option()
+    request = create_stratagem_use_decision_request(
+        state=state, context=context, options=(*options, decline)
+    )
+    decisions.request_decision(request)
+    result = DecisionResult.for_request(
+        request=request,
+        result_id="defence-stratagem-choice",
+        selected_option_id=use.option_id if accept else decline.option_id,
+    )
+    with pytest.raises(DecisionError):
+        decisions.submit_result(replace(result, selected_option_id=f"ineligible:{unselected_id}"))
+    restored_state = GameState.from_payload(state.to_payload())
+    restored_decisions = DecisionController.from_payload(decisions.to_payload())
+    for game, controller in ((state, decisions), (restored_state, restored_decisions)):
+        controller.submit_result(result)
+        if accept:
+            record = apply_stratagem_decision(
+                state=game,
+                result=result,
+                decisions=controller,
+                ruleset_descriptor=descriptor,
+                army_catalog=config.army_catalog,
+                runtime_content_bundle=runtime,
+                stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+            )
+            assert record.targeted_unit_instance_ids == (target_id,)
+            assert record.effects_resolved
+        else:
+            assert is_stratagem_window_decline_result(result)
+        assert game.command_point_total(defender) == (0 if accept else cost)
+        registry = runtime.runtime_modifier_registry
+        for attacking, target in (
+            (source_id, target_id),
+            (source_id, unselected_id),
+            (other_attacker_id, target_id),
+        ):
+            (model,) = rules_unit_view_by_id(state=game, unit_instance_id=attacking).alive_models()
+            profile = next(
+                item.weapon_profile
+                for item in equipped_weapon_profile_instances_for_model(
+                    model=model, army_catalog=config.army_catalog
+                )
+                if (item.weapon_profile.range_profile.kind is RangeProfileKind.MELEE)
+                == (phase is BattlePhase.FIGHT)
+            )
+            applies = accept and target == target_id and (not armour or attacking == source_id)
+            if armour:
+                (save,) = registry.modified_save_options(
+                    SaveOptionModifierContext(
+                        state=game,
+                        target_unit_instance_id=target,
+                        save_options=(SaveOption(SaveKind.ARMOUR, 5, 3, -2),),
+                        source_phase=phase,
+                        attacking_unit_instance_id=attacking,
+                        attacker_model_instance_id=model.model_instance_id,
+                        weapon_profile=profile,
+                    )
+                )
+                assert save.armor_penetration == (-1 if applies else -2)
+            elif phase is BattlePhase.FIGHT:
+                modifiers = registry.wound_roll_modifiers(
+                    WoundRollModifierContext(
+                        state=game,
+                        source_phase=phase,
+                        attacking_unit_instance_id=attacking,
+                        attacker_model_instance_id=model.model_instance_id,
+                        target_unit_instance_id=target,
+                        weapon_profile=profile,
+                        strength=8,
+                        toughness=4,
+                    )
+                )
+                assert sum(modifier.operand for modifier in modifiers) == (-1 if applies else 0)
+            else:
+                modifiers = registry.hit_roll_modifiers(
+                    HitRollModifierContext(
+                        state=game,
+                        source_phase=phase,
+                        attacking_unit_instance_id=attacking,
+                        attacker_model_instance_id=model.model_instance_id,
+                        target_unit_instance_id=target,
+                        weapon_profile=profile,
+                    )
+                )
+                assert sum(modifier.operand for modifier in modifiers) == (-1 if applies else 0)
+        effects = tuple(game.persisting_effects)
+        assert not generic_attack_sequence_expiration_ids(
+            effects=effects,
+            sequence_id="unrelated-attack",
+        )
+        assert bool(
+            generic_attack_sequence_expiration_ids(
+                effects=effects,
+                sequence_id="defence-attack",
+            )
+        ) is (armour and accept)
     assert state.to_payload() == restored_state.to_payload()
     assert decisions.to_payload() == restored_decisions.to_payload()
 
@@ -1504,10 +1910,20 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
 
 
 @pytest.mark.parametrize(
-    ("quantity", "previous_points"), [(0, 0), (1, 0), (1, 2), (1, 4), (1, 6), (20, 0)]
+    ("quantity", "previous_points", "warlord_presence"),
+    [
+        (0, 0, "placed"),
+        (1, 0, "placed"),
+        (1, 2, "placed"),
+        (1, 4, "placed"),
+        (1, 6, "placed"),
+        (20, 0, "placed"),
+        (20, 0, "destroyed"),
+        (20, 0, "reserves"),
+    ],
 )
 def test_coterie_round_pledge_validates_and_settles_after_restore(
-    quantity: int, previous_points: int
+    quantity: int, previous_points: int, warlord_presence: str
 ) -> None:
     config = mercurial_coterie_config()
     assert config.army_catalog is not None
@@ -1588,6 +2004,26 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
                 event_log=controller.event_log,
             )
         view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
+        model_id = view.own_models[0].model_instance_id
+        if warlord_presence == "destroyed":
+            destroy_model_by_rule(state=game, model_instance_id=model_id)
+            view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
+        if warlord_presence == "reserves":
+            assert game.battlefield_state is not None
+            game.replace_battlefield_state(
+                game.battlefield_state.with_removed_models(
+                    (model_id,)
+                ).with_returned_unplaced_model(model_id)
+            )
+            game.record_reserve_state(
+                ReserveState.entered_during_battle(
+                    player_id="player-b",
+                    unit_instance_id=target_id,
+                    reserve_kind=ReserveKind.STRATEGIC_RESERVES,
+                    battle_round=game.battle_round,
+                    phase=BattlePhase.FIGHT,
+                )
+            )
         before = view.own_models[0].current_wounds
         context = RuntimeContentEventContext(
             event=RuntimeContentEvent(
@@ -1606,6 +2042,13 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
             runtime_modifier_registry=runtime.runtime_modifier_registry,
         )
         (candidate,) = runtime.event_index.candidates_for(context)
+        if warlord_presence == "reserves":
+            before_settlement, before_events = game.to_payload(), controller.to_payload()
+            with pytest.raises(GameLifecycleError, match="off_battlefield_pledge_penalty"):
+                candidate.activate()
+            assert game.to_payload() == before_settlement
+            assert controller.to_payload() == before_events
+            continue
         assert candidate.activate() is None
         assert runtime.event_index.candidates_for(context) == ()
         points = previous_points + (1 if quantity == 1 else 0)
@@ -1616,7 +2059,7 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
             .own_models[0]
             .current_wounds
         )
-        if quantity == 20:
+        if quantity == 20 and warlord_presence == "placed":
             assert 1 <= before - after <= 3
         else:
             assert before == after

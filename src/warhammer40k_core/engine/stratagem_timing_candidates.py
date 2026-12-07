@@ -40,6 +40,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 
+FIGHT_START_STRATAGEM_KEY = "requires_fight_start_boundary"
 COMMAND_START_OBJECTIVE_STRATAGEMS_HOOK_ID = "core-rules:command-start-objective-stratagems"
 COMMAND_START_OBJECTIVE_STRATAGEMS_SOURCE_ID = "core-rules-lifecycle-timing"
 
@@ -219,6 +220,12 @@ def validate_timing_stratagem_source(
         raise GameLifecycleError("Shooting Surge distance choice lacks a replacement rule.")
     identifier = payload.get("timing_participant_id")
     if identifier is None:
+        effect_payload = record.definition.effect_payload
+        if (
+            isinstance(effect_payload, dict)
+            and effect_payload.get(FIGHT_START_STRATAGEM_KEY) is True
+        ):
+            raise GameLifecycleError("Fight-start Stratagem lacks its timing participant.")
         if any(batch.selected_participant_id == expected.participant_id for batch in selected):
             raise GameLifecycleError("Stratagem timing request lost its selected participant.")
         return None

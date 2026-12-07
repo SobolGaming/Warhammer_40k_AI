@@ -15,6 +15,11 @@ from warhammer40k_core.engine.command_phase_start_sequencing import command_star
 from warhammer40k_core.engine.faction_content.stratagem_record_merge import (
     combine_stratagem_indexes_with_runtime_overrides,
 )
+from warhammer40k_core.engine.fight_phase_start_hooks import (
+    FightPhaseStartHookBinding,
+    FightPhaseStartHookRegistry,
+    FightPhaseStartRequestContext,
+)
 from warhammer40k_core.engine.geometric_phase_end_stratagems import (
     phase_end_edge_band_stratagem_candidates,
 )
@@ -31,10 +36,15 @@ from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModif
 from warhammer40k_core.engine.stratagem_timing_candidates import (
     COMMAND_START_OBJECTIVE_STRATAGEMS_HOOK_ID,
     COMMAND_START_OBJECTIVE_STRATAGEMS_SOURCE_ID,
+    FIGHT_START_STRATAGEM_KEY,
     is_command_start_objective_stratagem,
     stratagem_timing_candidates,
 )
-from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
+from warhammer40k_core.engine.stratagems import (
+    StratagemCatalogIndex,
+    StratagemCatalogRecord,
+    StratagemEligibilityContext,
+)
 from warhammer40k_core.engine.stratagems_generic_metadata import DECLARE_FIGHT_END_STRATAGEM_WINDOW
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
@@ -44,6 +54,74 @@ from warhammer40k_core.engine.turn_end_hooks import (
     TurnEndHookRegistry,
     TurnEndRequestContext,
 )
+
+
+def with_fight_start_stratagems(
+    start: FightPhaseStartHookRegistry,
+    *,
+    stratagems: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> FightPhaseStartHookRegistry:
+    indexes = {
+        player: StratagemCatalogIndex.from_records(
+            tuple(
+                record
+                for record in index.records_for(TimingTriggerKind.START_PHASE)
+                if _is_fight_start_stratagem(record)
+            )
+        )
+        for player, index in stratagems.items()
+    }
+    if not any(index.records_for(TimingTriggerKind.START_PHASE) for index in indexes.values()):
+        return start
+    return FightPhaseStartHookRegistry.from_bindings(
+        (
+            *start.bindings,
+            FightPhaseStartHookBinding(
+                hook_id="core-rules:fight-start-stratagems",
+                source_id="core-rules-lifecycle-timing",
+                candidate_handler=partial(_fight_start_candidates, indexes=indexes, costs=costs),
+            ),
+        )
+    )
+
+
+def _is_fight_start_stratagem(record: StratagemCatalogRecord) -> bool:
+    definition = record.definition
+    payload = definition.effect_payload
+    return (
+        not record.disabled
+        and definition.timing.phase is BattlePhase.FIGHT
+        and definition.target_spec.enumerable
+        and isinstance(payload, dict)
+        and payload.get(FIGHT_START_STRATAGEM_KEY) is True
+    )
+
+
+def _fight_start_candidates(
+    context: FightPhaseStartRequestContext,
+    *,
+    indexes: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> tuple[TimingRuleCandidate, ...]:
+    window = phase_start_context(context.state).timing_window
+    return tuple(
+        candidate
+        for player, index in indexes.items()
+        for candidate in stratagem_timing_candidates(
+            state=context.state,
+            decisions=context.decisions,
+            index=index,
+            context=StratagemEligibilityContext.from_state(
+                state=context.state,
+                player_id=player,
+                trigger_kind=TimingTriggerKind.START_PHASE,
+                timing_window_id=window.window_id,
+            ),
+            cost_modifiers=costs,
+            requested_event_type="phase_start_stratagem_requested",
+        )
+    )
 
 
 def with_stratagem_boundary_rules(

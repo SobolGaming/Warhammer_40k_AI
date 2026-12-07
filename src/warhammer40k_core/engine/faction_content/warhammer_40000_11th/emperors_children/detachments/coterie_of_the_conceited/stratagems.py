@@ -28,7 +28,7 @@ from warhammer40k_core.rules.rule_ir import (
 )
 
 from ..activation import stratagem_record
-from . import unbound_arrogance
+from . import embrace_the_pain, unbound_arrogance
 
 DETACHMENT_ID = unbound_arrogance.DETACHMENT_ID
 PROTECTION_OF_THE_DARK_PRINCE_ID = "000010015002"
@@ -41,8 +41,10 @@ def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id="warhammer_40000_11th:emperors_children:coterie-of-the-conceited:stratagems:rule-ir",
         unit_destroyed_hook_bindings=(unbound_arrogance.binding(),),
+        shooting_target_restriction_hook_bindings=(embrace_the_pain.shooting_binding(),),
         stratagem_records=(
             *unbound_arrogance.records(),
+            embrace_the_pain.record(),
             *(
                 _protection_record(trigger, target_key)
                 for trigger, target_key in (
