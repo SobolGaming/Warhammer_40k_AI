@@ -8,7 +8,6 @@ from tests.movement_submission_helpers import submit_default_movement_proposal_i
 
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.decision_request import DecisionRequest
-from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatus, LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.geometry.pose import Pose
@@ -93,8 +92,13 @@ def _submit(
     result_id = f"brazen-butchers:{request.request_id}"
     family = request.decision_type
     if family == "submit_deployment_placement":
-        deployment = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
-        unit = deployment.unit_instance_id.rsplit(":", 1)[-1]
+        # The proposal helper validates the full request before it calls the pose factory.
+        assert isinstance(request.payload, dict)
+        proposal = request.payload["proposal_request"]
+        assert isinstance(proposal, dict)
+        unit_instance_id = proposal["unit_instance_id"]
+        assert isinstance(unit_instance_id, str)
+        unit = unit_instance_id.rsplit(":", 1)[-1]
         x, y = _DEPLOYMENT[unit]
 
         def pose(index: int, player_id: str, _model_id: str) -> Pose:
