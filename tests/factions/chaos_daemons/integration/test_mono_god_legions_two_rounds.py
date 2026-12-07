@@ -271,59 +271,59 @@ def _start_matchup(attacker: Legion, defender: Legion) -> LocalGameSession:
 
 
 # Each tuple specifies the first model's table coordinates and the formation width.
-# The placements use the retained October terrain and the roster's actual base geometry.
+# The formations spread the Stealth auras across the retained October layouts.
 _DEPLOYMENT_ANCHORS = {
     ("take-and-hold-vs-priority-assets-layout-1", "player-a"): {
-        "nurglings-1": (2, 53, 3),
-        "nurglings-2": (21, 53, 3),
-        "plaguebearers-1": (8, 49, 3),
+        "nurglings-1": (8, 50, 2),
+        "nurglings-2": (13, 45, 3),
+        "plaguebearers-1": (1, 46, 3),
         "prince-1": (2, 34, 3),
-        "prince-2": (4, 36, 3),
-        "prince-3": (8, 38, 3),
-        "rotigus-1": (19, 50, 3),
+        "prince-2": (11, 58, 3),
+        "prince-3": (38, 58, 3),
+        "rotigus-1": (9, 46, 3),
         "soul-grinder-1": (4, 42, 3),
-        "soul-grinder-2": (10, 45, 3),
-        "winged-prince-1": (17, 44, 3),
-        "winged-prince-2": (15, 46, 3),
-        "winged-prince-3": (2, 47, 3),
+        "soul-grinder-2": (4, 55, 3),
+        "winged-prince-1": (2, 37, 3),
+        "winged-prince-2": (8, 38, 3),
+        "winged-prince-3": (8, 58, 3),
     },
     ("take-and-hold-vs-priority-assets-layout-1", "player-b"): {
-        "prince-1": (6, 2, 3),
-        "prince-2": (41, 2, 3),
-        "prince-3": (31, 4, 3),
-        "seekers-1": (25, 2, 3),
-        "seekers-2": (26, 13, 3),
-        "seekers-3": (34, 13, 3),
-        "shalaxi-1": (41, 6, 3),
+        "prince-1": (7, 2, 3),
+        "prince-2": (34, 2, 3),
+        "prince-3": (41, 25, 3),
+        "seekers-1": (24, 6, 2),
+        "seekers-2": (25, 2, 3),
+        "seekers-3": (34, 5, 3),
+        "shalaxi-1": (27, 14, 3),
         "soul-grinder-1": (13, 4, 3),
         "soul-grinder-2": (20, 4, 3),
-        "soul-grinder-3": (36, 4, 3),
-        "winged-prince-1": (25, 6, 3),
-        "winged-prince-2": (23, 8, 3),
+        "soul-grinder-3": (33, 15, 3),
+        "winged-prince-1": (31, 4, 3),
+        "winged-prince-2": (34, 9, 3),
     },
     ("priority-assets-vs-priority-assets-layout-1", "player-a"): {
-        "kairos-1": (3, 10, 3),
-        "lord-of-change-1": (3, 15, 3),
-        "lord-of-change-2": (5, 19, 3),
-        "lord-of-change-3": (3, 23, 3),
-        "prince-1": (6, 25, 3),
-        "prince-2": (2, 27, 3),
-        "prince-3": (4, 29, 3),
-        "soul-grinder-1": (4, 4, 3),
+        "kairos-1": (3, 6, 3),
+        "lord-of-change-1": (3, 11, 3),
+        "lord-of-change-2": (3, 26, 3),
+        "lord-of-change-3": (3, 35, 3),
+        "prince-1": (2, 31, 3),
+        "prince-2": (4, 2, 3),
+        "prince-3": (11, 58, 3),
+        "soul-grinder-1": (4, 20, 3),
     },
     ("priority-assets-vs-priority-assets-layout-1", "player-b"): {
-        "prince-1": (35, 2, 1),
-        "prince-2": (38, 2, 1),
-        "prince-3": (41, 2, 1),
-        "seekers-1": (32, 2, 1),
+        "prince-1": (33, 3, 3),
+        "prince-2": (38, 58, 3),
+        "prince-3": (42, 30, 3),
+        "seekers-1": (32, 5, 2),
         "seekers-2": (32, 10, 1),
-        "seekers-3": (32, 18, 2),
-        "shalaxi-1": (40, 30, 1),
-        "soul-grinder-1": (40, 10, 1),
-        "soul-grinder-2": (40, 17, 1),
-        "soul-grinder-3": (40, 24, 1),
-        "winged-prince-1": (35, 5, 1),
-        "winged-prince-2": (42, 5, 1),
+        "seekers-3": (38, 34, 2),
+        "shalaxi-1": (39, 40, 3),
+        "soul-grinder-1": (37, 19, 3),
+        "soul-grinder-2": (40, 10, 3),
+        "soul-grinder-3": (40, 25, 3),
+        "winged-prince-1": (32, 19, 3),
+        "winged-prince-2": (35, 28, 3),
     },
 }
 
@@ -408,6 +408,14 @@ def test_mono_god_legions_play_two_rounds_on_official_layout(
         else:
             assert not request.is_parameterized_submission_request(), request
             option = _PHASE_CHOICES.get(request.decision_type, request.options[0].option_id)
+            if (
+                request.decision_type == "select_catalog_any_phase_once_per_battle_ability"
+                and isinstance(request.payload, dict)
+                and request.payload.get("ability_id") == "000001149:unholy-vigour"
+            ):
+                (option,) = (
+                    row.option_id for row in request.options if row.option_id.endswith(":use")
+                )
             assert option in {row.option_id for row in request.options}, (request, option)
             status = session.submit_option(
                 request_id=request.request_id, option_id=option, result_id=result_id

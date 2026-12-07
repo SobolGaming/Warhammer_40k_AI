@@ -1411,6 +1411,60 @@ def _aura_component_definitions(detachment_id: str) -> Section02Definitions:
     return Section02Definitions(replace(package, army_catalog=catalog), 0.0)
 
 
+def test_overlapping_stealth_does_not_interrupt_command_start_sequencing() -> None:
+    definitions = _aura_component_definitions(source.SCINTILLATING_LEGION)
+    princes = tuple(
+        replace(
+            selection(definitions, "000001149", name),
+            mustering_option_selections=(
+                MusteringOptionSelection("000001149:daemonic-allegiance:tzeentch"),
+            ),
+        )
+        for name in ("prince-a", "prince-b")
+    )
+    battle = scene(
+        definitions,
+        (*princes, selection(definitions, "000001120", "recipient")),
+        (selection(definitions, "000001117", "enemy"),),
+        phase=BattlePhase.COMMAND,
+        detachment_id_by_faction={"chaos-daemons": source.SCINTILLATING_LEGION},
+    )
+    locate(battle, "own:prince-a", (Pose.at(12, 18),))
+    locate(battle, "own:prince-b", (Pose.at(18, 18),))
+    locate(battle, "own:recipient", (Pose.at(15, 23),))
+    locate(battle, "foe:enemy", (Pose.at(40, 33),))
+    anchor(battle)
+    session = battle.session
+    for _ in range(20):
+        offered = request(session.advance_until_decision_or_terminal())
+        command_order = any(
+            row["request_id"] == offered.request_id
+            for row in events(session, "command_phase_start_order_requested")
+        )
+        option = next(
+            (item for item in offered.options if item.option_id.endswith(":decline")),
+            offered.options[0],
+        )
+        status = session.submit_option(
+            request_id=offered.request_id,
+            option_id=option.option_id,
+            result_id=f"{offered.request_id}:overlapping-stealth",
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+        if command_order:
+            assert events(session, "core_ability_instance_selected")
+            request(status, "select_catalog_any_phase_once_per_battle_ability")
+            saved = session.to_persistence_payload()
+            restored = LocalGameSession.from_persistence_payload(saved)
+            assert restored.to_persistence_payload() == saved
+            replay = ReplayRunner.from_payload(
+                restored.replay_artifact(artifact_id="command-start-overlapping-stealth")
+            ).run()
+            assert replay.reproduced_exactly, replay.to_payload()
+            return
+    pytest.fail("Command-start sequencing was not offered with two placed Princes.")
+
+
 @pytest.mark.parametrize(
     ("enhancement_id", "effect_source_id", "god", "detachment_id", "recipient_sheet"),
     [
