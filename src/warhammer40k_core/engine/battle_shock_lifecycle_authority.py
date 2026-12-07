@@ -247,7 +247,17 @@ def validate_pending_outcome_request(
     from warhammer40k_core.engine.battle_shock_hooks import (
         BattleShockPendingOutcomeAuthorityContext,
     )
+    from warhammer40k_core.engine.battle_shock_rule_choices import (
+        SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE,
+        BattleShockRuleChoiceContext,
+        validate_choice_request,
+    )
 
+    if request.decision_type == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE:
+        validate_choice_request(
+            registry=runtime_content_bundle.battle_shock_hook_registry,
+            context=BattleShockRuleChoiceContext(state, decisions, request),
+        )
     provider_source_ids = (
         runtime_content_bundle.battle_shock_hook_registry.pending_outcome_authority_source_ids()
     )

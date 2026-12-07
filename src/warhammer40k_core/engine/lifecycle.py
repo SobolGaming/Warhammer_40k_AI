@@ -10,6 +10,7 @@ from warhammer40k_core.engine import battle_formation_hooks as _bf
 from warhammer40k_core.engine import battle_round_hooks as _br
 from warhammer40k_core.engine import battle_shock_continuation_restore as _bs_restore
 from warhammer40k_core.engine import battle_shock_lifecycle_authority as _bsa
+from warhammer40k_core.engine import battle_shock_rule_choices as _battle_shock_rule_choices
 from warhammer40k_core.engine import catalog_model_materialization_decision_dispatch as _cmmd
 from warhammer40k_core.engine import (
     catalog_selected_target_battle_shock_continuation as _selected_target_bs,
@@ -1456,6 +1457,7 @@ class GameLifecycle:
                 *_cmmd.decision_dispatch_handlers(self),
                 *_unit_split_dispatch.decision_dispatch_handlers(self),
                 *_move_completion_effects.decision_dispatch_handlers(self),
+                *_battle_shock_rule_choices.decision_dispatch_handlers(self),
                 *_coherency_cleanup.decision_dispatch_handlers(self),
                 *_target_replacement_dispatch.decision_dispatch_handlers(self),
                 *_melee_commitment_dispatch.decision_dispatch_handlers(self),

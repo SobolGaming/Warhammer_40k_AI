@@ -160,6 +160,7 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
             InteractionKind.WEAPON_ALLOCATION_MATRIX,
             ("weapon_group",),
         ),
+        "select_battle_shock_rule_option": InteractionSpec(InteractionKind.FINITE_OPTION_LIST),
         "select_beacon_unit": InteractionSpec(
             InteractionKind.ENTITY_SELECTION,
             ("unit",),

@@ -8,7 +8,7 @@ from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.attack_sequence import AttackSequence, AttackSequenceStep
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.dice import DiceRollManager
-from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.generic_rule_attack_completion import (
     expire_attack_sequence_scoped_generic_effects,
 )
@@ -247,6 +247,25 @@ def successful_hit_target_unit_ids_for_sequence(
 ) -> tuple[str, ...]:
     if type(decisions) is not DecisionController:
         raise GameLifecycleError("Attack sequence hit target lookup requires decisions.")
+    return successful_hit_target_unit_ids_from_events(
+        events=decisions.event_log.records,
+        sequence=sequence,
+        attacker_model_instance_id=attacker_model_instance_id,
+        wargear_ids=wargear_ids,
+        weapon_profile_ids=weapon_profile_ids,
+        weapon_names=weapon_names,
+    )
+
+
+def successful_hit_target_unit_ids_from_events(
+    *,
+    events: tuple[EventRecord, ...],
+    sequence: AttackSequence,
+    attacker_model_instance_id: str | None = None,
+    wargear_ids: tuple[str, ...] = (),
+    weapon_profile_ids: tuple[str, ...] = (),
+    weapon_names: tuple[str, ...] = (),
+) -> tuple[str, ...]:
     if type(sequence) is not AttackSequence:
         raise GameLifecycleError("Attack sequence hit target lookup requires sequence.")
     requested_model_id = (
@@ -261,7 +280,7 @@ def successful_hit_target_unit_ids_for_sequence(
     )
     requested_weapon_names = _validate_optional_identifier_tuple("weapon_names", weapon_names)
     target_ids: set[str] = set()
-    for record in decisions.event_log.records:
+    for record in events:
         if record.event_type != "attack_sequence_step":
             continue
         payload = record.payload

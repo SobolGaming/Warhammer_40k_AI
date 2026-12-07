@@ -3766,3 +3766,144 @@ def test_sensory_excruciation_tests_both_sides_within_shadow_and_replays(accept:
         assert not shock
     replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="sensory")).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("accept", [True, False])
+def test_fever_visions_native_shooting_tests_a_hit_target_and_replays(accept: bool) -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    prince = replace(
+        selection(definitions, "000001149", "attacker"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    sheets = {row.name: row.datasheet_id for row in definitions.package.army_catalog.datasheets}
+    battle = scene(
+        definitions,
+        (prince,),
+        (
+            selection(definitions, sheets["Bloodthirster"], "target"),
+            selection(definitions, sheets["Rotigus"], "unhit"),
+        ),
+        phase=BattlePhase.SHOOTING,
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+        rng_seed_label="fever-visions-hit-target",
+    )
+    locate(battle, "own:attacker", (Pose.at(14, 18),))
+    locate(battle, "foe:target", (Pose.at(22, 18),))
+    locate(battle, "foe:unhit", (Pose.at(50, 34),))
+    grant_cp(battle.state, player_id="owner", amount=1)
+    anchor(battle)
+    offered = request(battle.session.advance_until_decision_or_terminal())
+    for _ in range(12):
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            break
+        assert offered.decision_type in {
+            "select_catalog_any_phase_once_per_battle_ability",
+            "select_core_ability_instance",
+            "resolve_sequencing_order",
+        }
+        finite_default(battle.session)
+        offered = request(battle.session.advance_until_decision_or_terminal())
+    assert offered.decision_type == STRATAGEM_DECISION_TYPE
+    (choice,) = (
+        option
+        for option in offered.options
+        if source.FEVER_VISIONS_STRATAGEM_ID in option.option_id
+    )
+    assert ":own:attacker" in choice.option_id
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    with pytest.raises(DecisionError, match="option"):
+        restored.submit_option(
+            request_id=offered.request_id,
+            option_id=choice.option_id.replace("own:attacker", "foe:target"),
+            result_id="fever:wrong-owner",
+        )
+    assert restored.to_persistence_payload() == saved
+    used = restored.submit_option(
+        request_id=offered.request_id,
+        option_id=choice.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="fever:use",
+    )
+    assert used.status_kind is not LifecycleStatusKind.INVALID, used.payload
+    state = restored.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("owner") == int(not accept)
+    declaration = shooting_request(restored, "own:attacker")
+    (row,) = weapon_rows(declaration)
+    attacker = battle.units["own:attacker"].own_models[0]
+    profile = next(
+        profile
+        for gear in definitions.package.army_catalog.wargear
+        if gear.wargear_id in attacker.wargear_ids
+        for profile in gear.weapon_profiles
+        if profile.profile_id == row["weapon_profile_id"]
+    )
+    registry = runtime_content_bundle(restored.lifecycle).runtime_modifier_registry
+    modifiers = registry.hit_roll_modifiers(
+        HitRollModifierContext(
+            state=state,
+            attacking_unit_instance_id="own:attacker",
+            attacker_model_instance_id=attacker.model_instance_id,
+            target_unit_instance_id="foe:target",
+            weapon_profile=profile,
+            source_phase=BattlePhase.SHOOTING,
+        )
+    )
+    fever_modifiers = tuple(
+        row for row in modifiers if row.source_id == source.FEVER_VISIONS_SOURCE_ID
+    )
+    assert tuple(row.operand for row in fever_modifiers) == ((1,) if accept else ())
+    sent = restored.submit_parameterized_payload(
+        request_id=declaration.request_id,
+        result_id="fever:declare",
+        payload=shooting_payload(declaration, [row], ("foe:target",)),
+    )
+    assert sent.status_kind is not LifecycleStatusKind.INVALID, sent.payload
+    finish_attacks(restored)
+    offered_target = restored.advance_until_decision_or_terminal().decision_request
+    if accept:
+        assert offered_target is not None
+        assert offered_target.decision_type == "select_battle_shock_rule_option"
+        assert offered_target.actor_id == "owner"
+        (hit_target,) = offered_target.options
+        assert hit_target.option_id.endswith(":foe:target")
+        during_choice = restored.to_persistence_payload()
+        with pytest.raises(DecisionError, match="option"):
+            restored.submit_option(
+                request_id=offered_target.request_id,
+                option_id=hit_target.option_id.replace("foe:target", "foe:unhit"),
+                result_id="fever:unhit",
+            )
+        assert restored.to_persistence_payload() == during_choice
+        restored = LocalGameSession.from_persistence_payload(during_choice)
+        status = restored.submit_option(
+            request_id=offered_target.request_id,
+            option_id=hit_target.option_id,
+            result_id="fever:hit-target",
+        )
+        assert status.status_kind is not LifecycleStatusKind.INVALID, status.payload
+        (result,) = [
+            BattleShockResult.from_payload(
+                cast(BattleShockResultPayload, event["battle_shock_result"])
+            )
+            for event in events(restored, "battle_shock_test_resolved")
+            if event["source_kind"] == "rule_battle_shock_batch"
+        ]
+        assert result.request.unit_instance_id == "foe:target"
+        assert result.request.player_id == "opponent"
+        assert result.request.reason is BattleShockTestReason.FORCED_BY_STRATAGEM
+    else:
+        assert (
+            offered_target is None
+            or offered_target.decision_type != "select_battle_shock_rule_option"
+        )
+        assert not events(restored, "battle_shock_batch_started")
+    restored_save = restored.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(restored_save).to_persistence_payload()
+        == restored_save
+    )
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="fever")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
