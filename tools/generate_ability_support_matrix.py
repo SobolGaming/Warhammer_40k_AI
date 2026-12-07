@@ -330,19 +330,17 @@ AELDARI_YRIEL_VYPERS_STARFANGS_DATASHEET_IDS = (
 )
 CHAOS_DAEMONS_FACTION_ID = "chaos-daemons"
 CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES = (
+    "Beguiling Aura",
     "Blood Tainted",
+    "Fates in Flux",
     "Loci of Power",
+    "Melancholic Miasma",
     "Murdercall",
+    "Seductive Gambit",
     "Shadow Legion",
     "Shudderblink",
     "Unholy Avalanche",
     "Warp Rifts",
-)
-CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES = (
-    "Beguiling Aura",
-    "Fates In Flux",
-    "Melancholic Miasma",
-    "Seductive Gambit",
 )
 CHAOS_DAEMONS_SPLIT_SUPPORTED_SEMANTICS = (
     "Source-backed, faction-agnostic Split materialization and Pink-to-Blue datasheet "
@@ -868,6 +866,39 @@ _DETACHMENT_RULE_SUPPORT_OVERRIDES: dict[tuple[str, str], SupportSectionRow] = {
             "of Chaos or within 6 inches of a matching source-backed Greater Daemon anchor "
             "to use the 6 inch enemy distance."
         ),
+    ),
+    (
+        "chaos-daemons",
+        "legion-of-excess",
+    ): SupportSectionRow(
+        subject="Legion of Excess",
+        engine="Beguiling Aura charge eligibility and Seductive Gambit charge-completion choice",
+        documentation="September source audit, execution records, and generated matrix",
+        tests="Focused charge choice and replay tests plus official-layout two-round play",
+        overall="Full",
+        notes="Tracks the eligible Slaanesh source unit and applies the selected melee effects.",
+    ),
+    (
+        "chaos-daemons",
+        "plague-legion",
+    ): SupportSectionRow(
+        subject="Plague Legion",
+        engine="Melancholic Miasma Command-phase Leadership test and Shadow of Chaos coverage",
+        documentation="September source audit, execution records, and generated matrix",
+        tests="Focused target, timing and replay tests plus official-layout two-round play",
+        overall="Full",
+        notes="Records the selected enemy, test cause and Leadership result in the native window.",
+    ),
+    (
+        "chaos-daemons",
+        "scintillating-legion",
+    ): SupportSectionRow(
+        subject="Scintillating Legion",
+        engine="Fates in Flux start-of-battle grant and paid reroll windows",
+        documentation="September source audit, execution records, and generated matrix",
+        tests="Focused reroll, resource and replay tests plus official-layout two-round play",
+        overall="Full",
+        notes="Qualifies each pending roll and transfers the resource once on acceptance.",
     ),
     (
         "chaos-daemons",
@@ -4501,10 +4532,7 @@ def _chaos_daemons_detachment_snapshot_markdown() -> list[str]:
         "",
         "| Runtime supported / executable | Still source-only / blocked |",
         "| --- | --- |",
-        (
-            f"| {_markdown_line_list(CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES)} | "
-            f"{_markdown_line_list(CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES)} |"
-        ),
+        f"| {_markdown_line_list(CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES)} | None |",
     ]
 
 

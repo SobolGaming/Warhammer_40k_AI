@@ -8,7 +8,7 @@ This page separates source data from executable rules. An `Implemented` row has 
 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
-| Detachment rules | 9 | 6 | 0 | 3 |
+| Detachment rules | 9 | 9 | 0 | 0 |
 | Enhancements | 29 | 29 | 0 | 0 |
 | Stratagems | 46 | 46 | 0 | 0 |
 
@@ -58,13 +58,13 @@ The checked-in v995 app roster [`cavalcade-shadow-bloodthirster.json`](../../dat
 
 | Implemented detachment rules | Still needs semantic support |
 | --- | --- |
-| Blood Legion<br>Cavalcade of Chaos<br>Daemonic Incursion<br>Lords of the Warp<br>Shadow Legion<br>Warptide | Legion of Excess<br>Plague Legion<br>Scintillating Legion |
+| Blood Legion<br>Cavalcade of Chaos<br>Daemonic Incursion<br>Legion of Excess<br>Lords of the Warp<br>Plague Legion<br>Scintillating Legion<br>Shadow Legion<br>Warptide | None |
 
 ### Detachment rules
 
 | Runtime supported / executable | Still source-only / blocked |
 | --- | --- |
-| Blood Tainted<br>Loci of Power<br>Murdercall<br>Shadow Legion<br>Shudderblink<br>Unholy Avalanche<br>Warp Rifts | Beguiling Aura<br>Fates In Flux<br>Melancholic Miasma<br>Seductive Gambit |
+| Beguiling Aura<br>Blood Tainted<br>Fates in Flux<br>Loci of Power<br>Melancholic Miasma<br>Murdercall<br>Seductive Gambit<br>Shadow Legion<br>Shudderblink<br>Unholy Avalanche<br>Warp Rifts | None |
 
 ### Enhancements
 
@@ -113,10 +113,10 @@ This table reports rule execution, not whether an entire detachment or army can 
 | Blood Legion | **Implemented** | Murdercall surge and Blood Tainted sticky-objective hooks | Focused triggered-move and phase-end objective-control tests | Includes Khorne daemon, range, Aircraft, Battle-shock, and destruction-attribution gates. |
 | Cavalcade of Chaos | **Implemented** | Unholy Avalanche Fall Back eligibility hook, three named Stratagem records, and two Enhancement bindings | Focused Fall Back, Shoot, Charge, Stratagem, Enhancement, and handler-drift tests | Includes MOUNTED LEGIONES DAEMONICA Shoot and Charge permissions after Fall Back, Warp-Riders MOBILE, From Beyond the Veil ingress, Inescapable Manifestations Desperate Escape, Apocalyptic Steeds +1 Movement, and Soul-Shattering Charge melee targeting. |
 | Daemonic Incursion | **Implemented** | Warp Rifts generic IR reserve-arrival distance hook | Focused runtime hook and Deep Strike placement tests | Allows qualifying LEGIONES DAEMONICA Deep Strike units wholly within Shadow of Chaos or within 6 inches of a matching source-backed Greater Daemon anchor to use the 6 inch enemy distance. |
-| Legion of Excess | **Source-only** | Generated scaffold only | Source-row/catalog coverage | No semantic detachment-rule hook is implemented. |
+| Legion of Excess | **Implemented** | Beguiling Aura charge eligibility and Seductive Gambit charge-completion choice | Focused charge choice and replay tests plus official-layout two-round play | Tracks the eligible Slaanesh source unit and applies the selected melee effects. |
 | Lords of the Warp | **Implemented** | Loci of Power generic IR Leadership and Objective Control modifiers | Focused RuleIR, target-filtering, runtime manifest, and Stratagem targeting tests | Friendly LEGIONES DAEMONICA CHARACTER models excluding MONSTER models gain +1 Leadership and +1 Objective Control through the shared characteristic modifier path. |
-| Plague Legion | **Source-only** | Generated scaffold only | Source-row/catalog coverage | No semantic detachment-rule hook is implemented. |
-| Scintillating Legion | **Source-only** | Generated scaffold only | Source-row/catalog coverage | No semantic detachment-rule hook is implemented. |
+| Plague Legion | **Implemented** | Melancholic Miasma Command-phase Leadership test and Shadow of Chaos coverage | Focused target, timing and replay tests plus official-layout two-round play | Records the selected enemy, test cause and Leadership result in the native window. |
+| Scintillating Legion | **Implemented** | Fates in Flux start-of-battle grant and paid reroll windows | Focused reroll, resource and replay tests plus official-layout two-round play | Qualifies each pending roll and transfers the resource once on acceptance. |
 | Shadow Legion | **Implemented** | Mustering restrictions and keyword grants, Murderer's Cowl Advance eligibility, Penumbral Puppetry hit modifiers, Gloam Rot wound modifiers, Shadow's Caress snap-target restriction, Leaping Shadows Scouts grants, Mantle of Gloom Objective Control aura, Malice Made Manifest Fight-start mortal wounds, and Disciples of Be'lakor Dark Pacts hooks | Focused mustering, runtime hook, modifier, target-restriction, Scouts enhancement, Mantle of Gloom engagement aura, Malice Made Manifest target/FNP routing, out-of-phase shooting, Be'lakor auto-pass, and Feel No Pain routing tests | Includes Shadow Legion/Undivided/Deep Strike keyword grants, Thralls of the First Prince roster caps and exclusions, attached rules-unit Scouts 9 grants from Leaping Shadows, attached rules-unit Engagement Range OC reduction from Mantle of Gloom, Fight-start D6/D3 mortal wounds from Malice Made Manifest, Dark Pacts selected-to-shoot/fight grants for Undivided units, Be'lakor Leadership auto-pass, and Shadow-source D3 mortal-wound Feel No Pain continuation. |
 | Warptide | **Implemented** | Shudderblink generic IR advance-move and advance-eligibility hooks | Focused generic registry, advance-grant, and Warptide RuleIR tests | Qualifying LEGIONES DAEMONICA BATTLELINE units gain automatic Assault weapon-keyword effects after Advances and remain eligible to declare charges. |
 

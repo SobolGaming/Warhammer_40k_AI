@@ -45537,6 +45537,29 @@
       ],
       "mandatory": true,
       "sensitive": true
+    },
+    "daemons-mono-god-generated-detachment-summary": {
+      "paths": [
+        "tools/generate_ability_support_matrix.py"
+      ],
+      "owners": [
+        "@module",
+        "_chaos_daemons_detachment_snapshot_markdown"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-mono-god-generated-datasheet-summary": {
+      "paths": [
+        "data/generated/ability_coverage/datasheet_support_rows.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
