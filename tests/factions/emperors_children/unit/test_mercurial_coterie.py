@@ -17,13 +17,23 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
     _grant_cp,
     _replace_unit_poses,
 )
-from warhammer40k_core.core.attributes import Characteristic
+from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
 from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
+from warhammer40k_core.core.weapon_profiles import DamageProfile, RangeProfileKind
 from warhammer40k_core.engine import return_on_death as revival
 from warhammer40k_core.engine.advance_hooks import AdvanceMoveContext
 from warhammer40k_core.engine.army_mustering import muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
+from warhammer40k_core.engine.attack_allocation_reaction import (
+    validate_attack_allocation_stratagem_request,
+)
+from warhammer40k_core.engine.attack_sequence import (
+    AttackSequence,
+    attack_sequence_hit_roll_spec,
+    attack_sequence_wound_roll_spec,
+    resolve_attack_sequence_until_blocked,
+)
 from warhammer40k_core.engine.battle_round_flow import BattleRoundFlow
 from warhammer40k_core.engine.battle_round_hooks import (
     SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
@@ -46,6 +56,12 @@ from warhammer40k_core.engine.decision_request import (
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice import DiceRollManager
+from warhammer40k_core.engine.dice_result_override_history import (
+    validate_dice_result_override_history,
+)
+from warhammer40k_core.engine.dice_result_override_validation import (
+    validate_dice_result_override_request,
+)
 from warhammer40k_core.engine.dice_result_overrides import apply_dice_result_override_decision
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
 from warhammer40k_core.engine.enhancement_dice_overrides import (
@@ -95,6 +111,7 @@ from warhammer40k_core.engine.phase import (
 )
 from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
+from warhammer40k_core.engine.phases.shooting_model import ShootingPhaseState
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
 from warhammer40k_core.engine.reserves import ReserveOrigin, ReserveStatus
 from warhammer40k_core.engine.return_on_death import (
@@ -104,6 +121,7 @@ from warhammer40k_core.engine.return_on_death import (
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import UnitCharacteristicModifierContext
+from warhammer40k_core.engine.saves import SaveKind, saving_throw_roll_spec
 from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartRequestContext
 from warhammer40k_core.engine.stratagems import (
     StratagemEligibilityContext,
@@ -118,6 +136,7 @@ from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
 from warhammer40k_core.engine.unit_destruction_sequencing import resolve_unit_destroyed_candidates
 from warhammer40k_core.engine.unit_move_completed_hooks import UnitMoveCompletedContext
+from warhammer40k_core.engine.weapon_declaration import RangedAttackPool, ShootingType
 from warhammer40k_core.engine.weapon_instances import equipped_weapon_profile_instances_for_model
 from warhammer40k_core.geometry.pose import Pose
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import mfm_2026_10
@@ -1164,6 +1183,196 @@ def test_unholy_fortune_replaces_one_bearer_unit_die_per_turn(roll_type: str, ac
             )
             is not None
         )
+    assert state.to_payload() == restored_state.to_payload()
+    assert decisions.to_payload() == restored_decisions.to_payload()
+
+
+@pytest.mark.parametrize("protection", [False, True])
+def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
+    protection: bool,
+) -> None:
+    config = (
+        mercurial_coterie_config()
+        if protection
+        else mercurial_coterie_config(
+            coterie_assignments=(("daemon-prince-of-slaanesh", "pledge-of-unholy-fortune"),),
+            coterie_omitted_unit_ids=("maulerfiend",),
+        )
+    )
+    assert config.army_catalog is not None
+    state, runtime, descriptor = _phase_fixture(
+        config, phase=BattlePhase.SHOOTING, player_id="player-a"
+    )
+    decisions = DecisionController()
+    decisions.enhancement_dice_override_bindings = runtime.enhancement_dice_override_bindings
+    attacker = rules_unit_view_by_id(state=state, unit_instance_id="wave2-a:lord-kakophonist-1")
+    attack_model = next(
+        model
+        for model in attacker.alive_models()
+        if model.model_instance_id.startswith("wave2-a:lord-kakophonist-1:")
+    )
+    defender_id = "wave2-b:daemon-prince-of-slaanesh"
+    (defender,) = rules_unit_view_by_id(state=state, unit_instance_id=defender_id).alive_models()
+    item = next(
+        item
+        for item in equipped_weapon_profile_instances_for_model(
+            model=attack_model, army_catalog=config.army_catalog
+        )
+        if item.weapon_profile.range_profile.kind is not RangeProfileKind.MELEE
+    )
+    profile = replace(
+        item.weapon_profile,
+        armor_penetration=CharacteristicValue.from_raw(Characteristic.ARMOR_PENETRATION, 0),
+        damage_profile=DamageProfile.fixed(1),
+        abilities=(),
+        keywords=(),
+        ability_sources=(),
+    )
+    pool = RangedAttackPool(
+        weapon_instance_id=item.weapon_instance_id,
+        attacker_model_instance_id=attack_model.model_instance_id,
+        wargear_id=item.wargear_id,
+        weapon_profile_id=profile.profile_id,
+        weapon_profile=profile,
+        target_unit_instance_id=defender_id,
+        shooting_type=ShootingType.NORMAL,
+        attacks=1,
+        target_visible_model_ids=(defender.model_instance_id,),
+        target_in_range_model_ids=(defender.model_instance_id,),
+    )
+    seq = AttackSequence.start(
+        sequence_id="coterie-defence-fixture",
+        attacker_player_id="player-a",
+        attacking_unit_instance_id=attacker.unit_instance_id,
+        attack_pools=(pool,),
+    )
+    assert state.battlefield_state is not None
+    _replace_unit_poses(state, unit_instance_id=defender_id, poses=(Pose.at(25, 36),))
+    if protection:
+        _grant_cp(state, player_id="player-b", amount=1)
+    attack_id = seq.attack_context_id()
+    hit_spec = attack_sequence_hit_roll_spec(
+        weapon_profile_id=profile.profile_id,
+        attack_context_id=attack_id,
+        attacker_player_id="player-a",
+    )
+    wound_spec = attack_sequence_wound_roll_spec(
+        weapon_profile_id=profile.profile_id,
+        attack_context_id=attack_id,
+        attacker_player_id="player-a",
+    )
+    save_spec = saving_throw_roll_spec(
+        save_kind=SaveKind.INVULNERABLE,
+        player_id="player-b",
+        allocated_model_id=defender.model_instance_id,
+        attack_context_id=attack_id,
+    )
+    manager = DiceRollManager(
+        state.private_rng_seed,
+        event_log=decisions.event_log,
+        injected_results=(
+            DiceRollResult("roll-000001", hit_spec, (6,), 6, "injected"),
+            DiceRollResult("roll-000002", wound_spec, (6,), 6, "injected"),
+            DiceRollResult("roll-000003", save_spec, (1,), 1, "injected"),
+        ),
+    )
+    index = runtime.stratagem_indexes_by_player_id["player-b"]
+    remaining, allocated, status = resolve_attack_sequence_until_blocked(
+        state=state,
+        decisions=decisions,
+        ruleset_descriptor=descriptor,
+        attack_sequence=seq,
+        already_allocated_model_ids=(),
+        dice_manager=manager,
+        stratagem_index=index,
+        stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+        runtime_modifier_registry=runtime.runtime_modifier_registry,
+    )
+    assert remaining is not None
+    assert status is not None
+    request = status.decision_request
+    assert request is not None
+    assert request.decision_type == (
+        "use_stratagem" if protection else "select_dice_result_override"
+    )
+    state.shooting_phase_state = ShootingPhaseState(
+        battle_round=1,
+        active_player_id="player-a",
+        attack_pools=(pool,),
+        attack_sequence=remaining,
+        allocated_model_ids_this_phase=allocated,
+    )
+    restored_state = GameState.from_payload(state.to_payload())
+    restored_decisions = DecisionController.from_payload(decisions.to_payload())
+    for game, controller in ((state, decisions), (restored_state, restored_decisions)):
+        controller.enhancement_dice_override_bindings = runtime.enhancement_dice_override_bindings
+        if protection:
+            validate_attack_allocation_stratagem_request(
+                state=game,
+                decisions=controller,
+                request=request,
+                index=index,
+                costs=runtime.stratagem_cost_modifier_registry,
+            )
+            (valid,) = tuple(
+                option
+                for option in request.options
+                if option.label.casefold() == "protection of the dark prince"
+            )
+            use = DecisionResult.for_request(
+                request=request,
+                result_id="native-save-choice",
+                selected_option_id=valid.option_id,
+            )
+            controller.submit_result(use)
+            record = apply_stratagem_decision(
+                state=game,
+                decisions=controller,
+                result=use,
+                ruleset_descriptor=descriptor,
+                army_catalog=config.army_catalog,
+                runtime_content_bundle=runtime,
+                stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+            )
+            assert record.targeted_unit_instance_ids == (defender_id,)
+            assert any(
+                source.threshold == 6
+                for source in game.feel_no_pain_sources_for_model(
+                    model_instance_id=defender.model_instance_id
+                )
+            )
+        else:
+            use = DecisionResult.for_request(
+                request=request,
+                result_id="native-save-choice",
+                selected_option_id="use",
+            )
+            validate_dice_result_override_request(state=game, decisions=controller, request=request)
+            controller.submit_result(use)
+            validate_dice_result_override_request(
+                state=game,
+                decisions=controller,
+                request=request,
+                just_recorded=True,
+            )
+            apply_dice_result_override_decision(
+                state=game, decisions=controller, request=request, result=use
+            )
+            _, _, resumed = resolve_attack_sequence_until_blocked(
+                state=game,
+                decisions=controller,
+                ruleset_descriptor=descriptor,
+                attack_sequence=remaining,
+                already_allocated_model_ids=allocated,
+                stratagem_index=index,
+                stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+                runtime_modifier_registry=runtime.runtime_modifier_registry,
+            )
+            assert resumed is None
+            validate_dice_result_override_history(state=game, decisions=controller)
+            save = latest_roll_state(decisions=controller, roll_id="roll-000003")
+            assert save.current_total == 6
+            assert save.original_result.total == 1
     assert state.to_payload() == restored_state.to_payload()
     assert decisions.to_payload() == restored_decisions.to_payload()
 
