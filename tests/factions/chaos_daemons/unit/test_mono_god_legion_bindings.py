@@ -18,6 +18,7 @@ from tests.support.faction_batch01 import (
 )
 from tests.support.section02_fixtures import Section02Definitions
 from tests.support.section04_fixtures import (
+    finish_attacks,
     pending,
     shooting_payload,
     shooting_request,
@@ -92,6 +93,7 @@ from warhammer40k_core.engine.phase import (
     GameLifecycleStage,
     LifecycleStatusKind,
 )
+from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_inches_for_effects
 from warhammer40k_core.engine.replay import ReplayRunner
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
@@ -161,6 +163,10 @@ def _scene(
     enhancements: tuple[EnhancementDefinition, ...] = ()
     if enhancement_id is not None:
         name, keywords = {
+            source.INFERNAL_PUPPETEER_ENHANCEMENT_ID: (
+                "Infernal Puppeteer",
+                ("TZEENTCH", "MONSTER"),
+            ),
             source.NEVERBLADE_ENHANCEMENT_ID: ("Neverblade", ("TZEENTCH", "MONSTER")),
             source.INESCAPABLE_EYE_ENHANCEMENT_ID: ("Inescapable Eye", ("TZEENTCH",)),
         }[enhancement_id]
@@ -1771,4 +1777,69 @@ def test_murkshadows_modifies_only_native_normal_move_and_replays(
         assert applied.status_kind is not LifecycleStatusKind.INVALID, applied
         assert state.normal_move_states
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="murkshadows")).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("equipped", [False, True])
+def test_infernal_puppeteer_grants_detection_to_visible_enemies_until_bearer_has_shot(
+    equipped: bool,
+) -> None:
+    battle = _scene(
+        source.FATEBORNE_NIGHTMARES,
+        "Lord of Change",
+        phase=BattlePhase.SHOOTING,
+        enhancement_id=source.INFERNAL_PUPPETEER_ENHANCEMENT_ID if equipped else None,
+    )
+    battle.state.spend_command_points(player_id="owner", amount=1, source_id="fixture:cp-spent")
+    magicks = request(
+        battle.session.advance_until_decision_or_terminal(),
+        "select_faction_rule_shooting_phase_start_option",
+    )
+    request(
+        battle.session.submit_option(
+            request_id=magicks.request_id,
+            option_id=magicks.options[0].option_id,
+            result_id="puppeteer:master-of-magicks",
+        ),
+        "select_shooting_unit",
+    )
+    declaration = shooting_request(battle.session, "own:subject")
+    saved = battle.session.to_persistence_payload()
+    restored = LocalGameSession.from_persistence_payload(saved)
+    assert restored.to_persistence_payload() == saved
+    state = restored.lifecycle.state
+    assert state is not None
+    effects = state.persisting_effects_for_unit("foe:enemy")
+    assert detection_range_bonus_inches_for_effects(effects) == (9 if equipped else 0)
+    assert (
+        detection_range_bonus_inches_for_effects(
+            state.persisting_effects_for_unit("own:wrong-keyword")
+        )
+        == 0
+    )
+    assert (
+        any(effect.source_rule_id == source.INFERNAL_PUPPETEER_SOURCE_ID for effect in effects)
+        is equipped
+    )
+    chosen = next(
+        row
+        for row in weapon_rows(declaration)
+        if row["weapon_profile_id"] == "000001120:bolt-of-change:witchfire"
+    )
+    shot = restored.submit_parameterized_payload(
+        request_id=declaration.request_id,
+        result_id="puppeteer:shoot",
+        payload=shooting_payload(declaration, [chosen], ("foe:enemy",)),
+    )
+    assert shot.status_kind is not LifecycleStatusKind.INVALID, shot
+    finish_attacks(restored)
+    assert state.shooting_phase_state is not None
+    assert "own:subject" in state.shooting_phase_state.shot_unit_ids
+    assert not detection_range_bonus_inches_for_effects(
+        state.persisting_effects_for_unit("foe:enemy"),
+        shot_source_unit_ids=state.shooting_phase_state.shot_unit_ids,
+    )
+    replay = ReplayRunner.from_payload(
+        restored.replay_artifact(artifact_id="infernal-puppeteer")
+    ).run()
     assert replay.reproduced_exactly, replay.to_payload()

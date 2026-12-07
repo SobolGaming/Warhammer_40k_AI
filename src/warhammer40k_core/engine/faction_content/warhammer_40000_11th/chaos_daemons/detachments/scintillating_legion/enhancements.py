@@ -23,12 +23,15 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
+from .infernal_puppeteer import shooting_hook_binding
+
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:enhancements"
 
 
 def runtime_contribution() -> RuntimeContentContribution:
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
+        shooting_unit_selected_hook_bindings=(shooting_hook_binding(),),
         weapon_profile_modifier_bindings=(
             WeaponProfileModifierBinding(
                 modifier_id=f"{source.NEVERBLADE_SOURCE_ID}:melee-profile",

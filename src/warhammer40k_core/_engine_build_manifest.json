@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:1e052b0c25afa774c7e052c0ab869fad1c87e76fa16614aecb03dfdf463e7cc4",
-  "fingerprint": "1e052b0c25afa774c7e052c0ab869fad1c87e76fa16614aecb03dfdf463e7cc4",
-  "resource_count": 3378,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:bbb01b5e1f0dbf6bd95b0284026abab88b11c5801d1e780af39c991cda9cb4d4",
+  "fingerprint": "bbb01b5e1f0dbf6bd95b0284026abab88b11c5801d1e780af39c991cda9cb4d4",
+  "resource_count": 3379,
   "resources": [
     {
       "byte_length": 113,
@@ -4975,9 +4975,14 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 4206,
+      "byte_length": 4334,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/enhancements.py",
-      "sha256": "2f004b8dffc0a8edf435c0a4437ce09a829bbedcc1ae652a452ccd137b6ca257"
+      "sha256": "a0fd7df153ff2e1433f2dff5b5bedd3eea0faae4f6546df0f9f724d82d459164"
+    },
+    {
+      "byte_length": 5413,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/infernal_puppeteer.py",
+      "sha256": "db3daabc755b77b88a8554d6dfcf325a3cca8537f7f6192e1296630317bb1743"
     },
     {
       "byte_length": 1020,
@@ -14950,9 +14955,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 8417,
+      "byte_length": 8612,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "f79113d9c747c51b48b14946fabb5c7ca2be0ec19f3437891c80c3b958c70adf"
+      "sha256": "cd06759255f969764244b7abfdca8a9061cafbc7512accef30628a5843bea867"
     },
     {
       "byte_length": 113027,
