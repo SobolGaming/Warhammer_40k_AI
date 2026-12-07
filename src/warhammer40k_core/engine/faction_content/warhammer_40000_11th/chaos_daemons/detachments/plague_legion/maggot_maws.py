@@ -370,11 +370,12 @@ def _after_test(context: BattleShockBatchCompletionContext) -> LifecycleStatus |
         )
     if routed.application is None:
         raise GameLifecycleError("Maggot Maws did not finalize its mortal wounds.")
-    return _complete_damage(
+    _complete_damage(
         MortalWoundApplicationCompletionContext(
             state, decisions, routed.progress, routed.application
         )
     )
+    return None
 
 
 def _resume(context: MortalWoundFeelNoPainContinuationContext) -> LifecycleStatus | None:
@@ -394,11 +395,12 @@ def _resume(context: MortalWoundFeelNoPainContinuationContext) -> LifecycleStatu
         )
     if routed.application is None:
         raise GameLifecycleError("Maggot Maws did not finalize its mortal wounds.")
-    return _complete_damage(
+    _complete_damage(
         MortalWoundApplicationCompletionContext(
             state, decisions, routed.progress, routed.application
         )
     )
+    return None
 
 
 def _complete_damage(context: MortalWoundApplicationCompletionContext) -> None:

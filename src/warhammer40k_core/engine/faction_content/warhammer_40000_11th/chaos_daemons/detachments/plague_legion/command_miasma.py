@@ -331,7 +331,7 @@ def _claim_nested(
     elif request.decision_type == DICE_REROLL_DECISION_TYPE:
         authority = parse_pending_battle_shock_reroll_authority(request)
         base = authority.base_payload
-        test = authority.test_request.to_payload()
+        test = validate_json_value(authority.test_request.to_payload())
     else:
         outcome = context.battle_shock_hooks.pending_outcome_authority_for(
             BattleShockPendingOutcomeAuthorityContext(
@@ -344,12 +344,14 @@ def _claim_nested(
         if outcome is None:
             return False
         base = context.decisions.event_log.records[outcome.resolved_event_index].payload
-        test = outcome.result.request.to_payload()
+        test = validate_json_value(outcome.result.request.to_payload())
     if (
         not isinstance(base, dict)
         or base.get("source_kind") != COMMAND_PHASE_START_BATTLE_SHOCK_SOURCE_KIND
     ):
         return False
+    if not isinstance(test, dict):
+        raise GameLifecycleError("Command-phase Battle-shock test authority drifted.")
     source_state = base.get("source_faction_rule_state")
     if (
         not isinstance(source_state, dict)

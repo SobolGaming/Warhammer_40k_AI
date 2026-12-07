@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import partial
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.battle_shock import BattleShockResult, BattleShockResultPayload
@@ -171,6 +172,7 @@ def _request_for(
         "battle_shock_resolved_event_id": event.event_id,
         "step": "use" if prior is None else "select-model",
     }
+    options: tuple[DecisionOption, ...]
     if prior is None:
         actor = owner
         options = (
@@ -212,7 +214,7 @@ def _candidates(context: BattleShockOutcomeContext) -> tuple[TimingRuleCandidate
             source_rule_id=_SOURCE_ID,
             owner_player_id=targets.bearer.player_id,
             occurrence_id=_HOOK_ID,
-            activate=lambda targets=targets: _queue(context, targets),
+            activate=partial(_queue, context, targets),
         )
         for targets in eligible
     )
