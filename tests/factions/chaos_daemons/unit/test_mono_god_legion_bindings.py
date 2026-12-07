@@ -1667,8 +1667,10 @@ def test_droning_shroud_shooting_declaration_and_restore(
 
 
 @pytest.mark.parametrize("accept", [False, True])
-def test_rapturous_agony_scopes_wound_modifier_to_triggering_fight_and_replays(
+@pytest.mark.parametrize("stratagem", ["rapturous", "overwhelming"])
+def test_legion_defensive_stratagems_scope_native_fight_rolls_and_replay(
     accept: bool,
+    stratagem: str,
 ) -> None:
     definitions = _aura_component_definitions(source.LEGION_OF_EXCESS)
     battle = scene(
@@ -1694,20 +1696,21 @@ def test_rapturous_agony_scopes_wound_modifier_to_triggering_fight_and_replays(
     anchor(battle)
     select_fight(battle.session, "foe:enemy")
     use_request = request(declare(battle.session), STRATAGEM_DECISION_TYPE)
-    agonic_choice = next(
-        option
-        for option in use_request.options
-        if source.RETIRED_THIEVES_OF_PAIN_ID in option.option_id
+    rapturous = stratagem == "rapturous"
+    stratagem_id = (
+        source.RETIRED_THIEVES_OF_PAIN_ID if rapturous else source.OVERWHELMING_EXCESS.stratagem_id
     )
-    assert "Rapturous Agony" in agonic_choice.label
-    assert all("Thieves of Pain" not in option.label for option in use_request.options)
+    expected_name = "Rapturous Agony" if rapturous else "Overwhelming Excess"
+    choice = next(option for option in use_request.options if stratagem_id in option.option_id)
+    assert expected_name.casefold() in choice.label.casefold()
+    assert all("thieves of pain" not in option.label.casefold() for option in use_request.options)
     before = battle.session.to_persistence_payload()
     session = LocalGameSession.from_persistence_payload(before)
     assert session.to_persistence_payload() == before
     activation = session.submit_option(
         request_id=use_request.request_id,
-        option_id=agonic_choice.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
-        result_id="rapturous-agony:activation",
+        option_id=choice.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id=f"{expected_name.casefold().replace(' ', '-')}:activation",
     )
     assert activation.status_kind is not LifecycleStatusKind.INVALID, activation
     state = session.lifecycle.state
@@ -1728,6 +1731,36 @@ def test_rapturous_agony_scopes_wound_modifier_to_triggering_fight_and_replays(
         toughness=4,
     )
     registry = runtime_content_bundle(session.lifecycle).runtime_modifier_registry
+
+    if not rapturous:
+        hit = HitRollModifierContext(
+            state=state,
+            source_phase=BattlePhase.FIGHT,
+            attacking_unit_instance_id="foe:enemy",
+            attacker_model_instance_id=attack.attacker_model_instance_id,
+            target_unit_instance_id="own:recipient",
+            weapon_profile=attack.weapon_profile,
+        )
+        effect_source_id = source.OVERWHELMING_EXCESS.rule_ir("source target").source_id
+        assert sum(
+            row.operand
+            for row in registry.hit_roll_modifiers(hit)
+            if row.source_id == effect_source_id
+        ) == -int(accept)
+        invalid_target = choice.option_id.replace("own:recipient", "foe:enemy")
+        invalid_session = LocalGameSession.from_persistence_payload(before)
+        with pytest.raises(DecisionError):
+            invalid_session.submit_option(
+                request_id=use_request.request_id,
+                option_id=invalid_target,
+                result_id="overwhelming:invalid-target",
+            )
+        assert invalid_session.to_persistence_payload() == before
+        replay = ReplayRunner.from_payload(
+            session.replay_artifact(artifact_id="overwhelming-excess")
+        ).run()
+        assert replay.reproduced_exactly, replay.to_payload()
+        return
 
     def rapturous_delta(context: WoundRollModifierContext) -> int:
         return sum(
@@ -3032,5 +3065,103 @@ def test_avatar_of_perfection_phase_start_scope_and_native_rerolls(
     assert len(events(restored, "dice_reroll_resolved")) == int(accept)
     replay = ReplayRunner.from_payload(
         restored.replay_artifact(artifact_id="avatar-of-perfection")
+    ).run()
+    assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("accept", [False, True])
+def test_seeping_virulence_native_fight_window_and_critical_hit_threshold(accept: bool) -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    unit = selection(definitions, "000001132", "dripping")
+    battle = scene(
+        definitions,
+        (unit, selection(definitions, "000001145", "wrong-god")),
+        (selection(definitions, "000001120", "enemy"),),
+        phase=BattlePhase.FIGHT,
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+    )
+    subject = battle.units["own:dripping"]
+    locate(
+        battle,
+        "own:dripping",
+        tuple(
+            Pose.at(13.5 + 1.6 * (index // 3), 18 + 1.6 * (index % 3))
+            for index, _model in enumerate(subject.own_models)
+        ),
+    )
+    locate(battle, "foe:enemy", (Pose.at(11, 18),))
+    checkpoint(battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:dripping", "foe:enemy"))
+    grant_cp(battle.state, player_id="owner", amount=1)
+    anchor(battle)
+    for _ in range(5):
+        offered = request(battle.session.advance_until_decision_or_terminal())
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            break
+        assert offered.decision_type in {
+            "select_catalog_any_phase_once_per_battle_ability",
+            "select_core_ability_instance",
+        }
+        finite_default(battle.session)
+    else:
+        raise AssertionError("Seeping Virulence did not reach preselection in Fight.")
+    rule = source.SEEPING_VIRULENCE
+    (choice,) = (option for option in offered.options if rule.stratagem_id in option.option_id)
+    assert "own:dripping" in choice.option_id
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    with pytest.raises(DecisionError):
+        session.submit_option(
+            request_id=offered.request_id,
+            option_id=choice.option_id.replace("own:dripping", "own:wrong-god"),
+            result_id="virulence:invalid",
+        )
+    assert session.to_persistence_payload() == saved
+    outcome = session.submit_option(
+        request_id=offered.request_id,
+        option_id=choice.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="virulence:use",
+    )
+    assert outcome.status_kind is not LifecycleStatusKind.INVALID, outcome.payload
+    state = session.lifecycle.state
+    assert state is not None
+    assert state.command_point_total("owner") == int(not accept)
+    model = subject.own_models[0]
+    profile = next(
+        profile
+        for item in definitions.package.army_catalog.wargear
+        if item.wargear_id in model.wargear_ids
+        for profile in item.weapon_profiles
+        if profile.range_profile.kind is RangeProfileKind.MELEE
+    )
+    effect = resolve_hit_thresholds(
+        HitRollMinimumUnmodifiedSuccessContext(
+            state=state,
+            source_phase=BattlePhase.FIGHT,
+            attacking_unit_instance_id=subject.unit_instance_id,
+            attacker_model_instance_id=model.model_instance_id,
+            target_unit_instance_id="foe:enemy",
+            weapon_profile=profile,
+            targeting_rule_ids=(),
+            current_minimum_unmodified_success=2,
+        )
+    )
+    assert effect.critical_threshold == (5 if accept else 6)
+    assert classify_hit_roll(
+        unmodified_roll=5,
+        final_roll=2,
+        target_number=4,
+        thresholds=effect,
+        unmodified_success_threshold_active=False,
+    ) == (accept, accept)
+    assert classify_hit_roll(
+        unmodified_roll=4,
+        final_roll=4,
+        target_number=4,
+        thresholds=effect,
+        unmodified_success_threshold_active=False,
+    ) == (True, False)
+    replay = ReplayRunner.from_payload(
+        session.replay_artifact(artifact_id="seeping-virulence")
     ).run()
     assert replay.reproduced_exactly, replay.to_payload()
