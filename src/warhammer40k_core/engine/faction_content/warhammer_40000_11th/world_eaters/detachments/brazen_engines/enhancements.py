@@ -1,13 +1,13 @@
 """Runtime bindings for the Brazen Engines Upgrades."""
 
 from warhammer40k_core.core.weapon_profiles import WeaponKeyword, WeaponProfile
+from warhammer40k_core.engine.enhancement_bearers import living_rules_unit_enhancement_ids
 from warhammer40k_core.engine.enhancement_effects import (
     EnhancementEffectBinding,
     EnhancementEffectContext,
     EnhancementUnitKeywordGrant,
 )
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
-from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rule_ir_weapon_modifiers import rule_ir_weapon_ability_granted_profile
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
@@ -63,18 +63,8 @@ def _talons_of_butchery(context: WeaponProfileModifierContext) -> WeaponProfile:
     unit = rules_unit_view_by_id(
         state=context.state, unit_instance_id=context.attacking_unit_instance_id
     )
-    army = context.state.army_definition_for_player(unit.owner_player_id)
-    if army is None:
-        raise GameLifecycleError("Upgrade beneficiary requires an owning army.")
-    sources = {
-        component.unit.source_unit_instance_id
-        for component in unit.components
-        if component.unit.alive_own_models()
-    }
-    if not any(
-        assignment.enhancement_id == source.TALONS_OF_BUTCHERY_ID
-        and f"{army.army_id}:{assignment.target_unit_selection_id}" in sources
-        for assignment in army.enhancement_assignments
+    if source.TALONS_OF_BUTCHERY_ID not in living_rules_unit_enhancement_ids(
+        state=context.state, unit=unit
     ):
         return profile
     return rule_ir_weapon_ability_granted_profile(

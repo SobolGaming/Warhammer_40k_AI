@@ -406,6 +406,22 @@
       ],
       "sensitive": false
     },
+    "world-eaters-upgrade-bearer-ownership": {
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "owners": [
+        "_talons_of_butchery",
+        "_unit_has_upgrade"
+      ],
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/enhancements.py"
+      ],
+      "sensitive": true
+    },
     "world-eaters-brazen-butchers-native-tests": {
       "families": [],
       "mandatory": true,
@@ -429,6 +445,7 @@
         "test_post_shoot_selected_target_frequency_is_scoped_to_supported_timing",
         "test_rampaging_terrors_reconstructs_both_engaged_enemies_from_history",
         "test_rampaging_terrors_selects_an_enemy_only_once_per_phase",
+        "test_upgrade_rejects_roster_selection_without_authenticated_bearer",
         "test_upgrade_runtime_and_illegal_bearer"
       ],
       "paths": [

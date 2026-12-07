@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:e598a63b94dab875ade534f73a15e73a8b2c13edba7cbcc2bc5bddf189b2b6ed",
-  "fingerprint": "e598a63b94dab875ade534f73a15e73a8b2c13edba7cbcc2bc5bddf189b2b6ed",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d8468f273bf2209bb3968e6fc382e641736ee9b8d055ec5d6da2d2f27153332a",
+  "fingerprint": "d8468f273bf2209bb3968e6fc382e641736ee9b8d055ec5d6da2d2f27153332a",
   "resource_count": 3364,
   "resources": [
     {
@@ -10225,9 +10225,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 3636,
+      "byte_length": 3235,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/brazen_engines/enhancements.py",
-      "sha256": "1164a2550704840a00a34fd19cb0563feb1545a992c284c074d3ef879b8424c6"
+      "sha256": "debef925ab2ae870e4bc4fae635cbaffc859f79c9e744bdd6f59a722167753c1"
     },
     {
       "byte_length": 925,
@@ -10250,9 +10250,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 3918,
+      "byte_length": 3503,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/butchers_of_khorne/enhancements.py",
-      "sha256": "21a662f0d0d4b9b6c9b52f8759462dddf3925e63835a749f036b06091679d0ff"
+      "sha256": "b9526c7e3809496c544f6979c834dc1d60ef0b932e2b808a739e08d4e4bfa009"
     },
     {
       "byte_length": 1017,

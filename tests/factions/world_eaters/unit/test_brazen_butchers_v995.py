@@ -250,6 +250,76 @@ def test_upgrade_runtime_and_illegal_bearer(
             assert profile.skill.final == underlying.skill.final - 1
 
 
+@pytest.mark.parametrize(
+    ("upgrade_id", "unit_id"),
+    [
+        (source.TALONS_OF_BUTCHERY_ID, "maulerfiend-1"),
+        (source.GORE_STAINED_VETERANS_ID, "chaos-terminators-1"),
+        (source.SANCTIFIED_IN_SLAUGHTER_ID, "chaos-terminators-2"),
+    ],
+)
+def test_upgrade_rejects_roster_selection_without_authenticated_bearer(
+    opening: LocalGameSession, upgrade_id: str, unit_id: str
+) -> None:
+    session = opening.fork()
+    state = session.lifecycle.state
+    assert state is not None
+    army = state.army_definition_for_player(PLAYER)
+    assert army is not None
+    unit = army.unit_by_id(f"{army.army_id}:{unit_id}")
+    assignment = next(
+        row for row in army.enhancement_assignments if row.enhancement_id == upgrade_id
+    )
+    config = session.lifecycle.config
+    bundle = build_runtime_content_bundle_for_armies(
+        config=config, armies=tuple(state.army_definitions)
+    )
+
+    # The roster selection and points ledger still name this unit. Its selected model is absent.
+    missing_bearer = replace(assignment, model_index=len(unit.own_models) + 1)
+    drifted_army = replace(
+        army,
+        enhancement_assignments=tuple(
+            missing_bearer if row is assignment else row for row in army.enhancement_assignments
+        ),
+    )
+    state.replace_army_definitions(
+        [drifted_army if row is army else row for row in state.army_definitions]
+    )
+    message = "selected model is absent from source inventory"
+    if upgrade_id == source.SANCTIFIED_IN_SLAUGHTER_ID:
+        with pytest.raises(GameLifecycleError, match=message):
+            model_objective_control_characteristic(
+                unit.own_models[0],
+                state=state,
+                unit_instance_id=unit.unit_instance_id,
+                battle_shocked=False,
+                runtime_modifier_registry=bundle.runtime_modifier_registry,
+            )
+        return
+    profile_id = (
+        source.MAULERFIEND_FISTS_PROFILE_ID
+        if upgrade_id == source.TALONS_OF_BUTCHERY_ID
+        else "000002629:accursed-weapon:standard"
+    )
+    profile = next(
+        profile
+        for gear in config.army_catalog.wargear
+        for profile in gear.weapon_profiles
+        if profile.profile_id == profile_id
+    )
+    context = WeaponProfileModifierContext(
+        state=state,
+        source_phase=BattlePhase.FIGHT,
+        attacking_unit_instance_id=unit.unit_instance_id,
+        attacker_model_instance_id=unit.own_models[0].model_instance_id,
+        target_unit_instance_id=DAEMON_TARGET,
+        weapon_profile=profile,
+    )
+    with pytest.raises(GameLifecycleError, match=message):
+        bundle.runtime_modifier_registry.modified_weapon_profile(context)
+
+
 @pytest.mark.parametrize(("scope", "admitted"), [("turn", True), ("phase", False)])
 def test_post_shoot_selected_target_frequency_is_scoped_to_supported_timing(
     scope: str, admitted: bool

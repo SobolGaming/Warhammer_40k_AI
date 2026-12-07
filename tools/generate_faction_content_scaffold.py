@@ -83,11 +83,23 @@ IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.berzerker_warband.stratagems": (
         "warhammer_40000_11th:world_eaters:detachment:berzerker_warband:stratagems"
     ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.brazen_engines.enhancements": (
+        "warhammer_40000_11th:world_eaters:detachment:brazen_engines:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.brazen_engines.rule": (
+        "warhammer_40000_11th:world_eaters:detachment:brazen_engines:rule"
+    ),
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.brazen_engines.stratagems": (
         "warhammer_40000_11th:world_eaters:detachment:brazen_engines:stratagems"
     ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.butchers_of_khorne.enhancements": (
+        "warhammer_40000_11th:world_eaters:detachment:butchers_of_khorne:enhancements"
+    ),
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.butchers_of_khorne.rule": (
         "warhammer_40000_11th:world_eaters:detachment:butchers_of_khorne:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.butchers_of_khorne.stratagems": (
+        "warhammer_40000_11th:world_eaters:detachment:butchers_of_khorne:stratagems"
     ),
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.vessels_of_wrath.enhancements": (
         "warhammer_40000_11th:world_eaters:detachment:vessels_of_wrath:enhancements"
