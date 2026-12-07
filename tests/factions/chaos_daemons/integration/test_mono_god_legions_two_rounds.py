@@ -36,6 +36,7 @@ from warhammer40k_core.engine.player_army_list import (
     PlayerArmyListUnit,
     army_muster_request_from_player_army_list,
 )
+from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.stratagems import stratagem_decline_payload
 from warhammer40k_core.engine.wargear_selections import ModelProfileSelection
 from warhammer40k_core.geometry.pose import Pose
@@ -274,6 +275,11 @@ def _deploy_unit(session: LocalGameSession, request: DecisionRequest) -> None:
     assert state is not None
     context = DeploymentPlacementRequest.from_decision_request_payload(request.payload)
     zone = next(zone for zone in context.deployment_zones if zone.player_id == context.player_id)
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=context.unit_instance_id)
+    facing = Pose.at(0, 0).facing
+    bases = tuple(model.geometry.base_shape() for model in unit.own_models)
+    x_spacing = max(base.radius_at_angle(0, facing) for base in bases) * 2 + 0.15
+    y_spacing = max(base.radius_at_angle(90, facing) for base in bases) * 2 + 0.15
     width = int(context.mission_setup.battlefield_width_inches)
     depth = int(context.mission_setup.battlefield_depth_inches)
     xs = range(4, width - 2, 4)
@@ -289,7 +295,7 @@ def _deploy_unit(session: LocalGameSession, request: DecisionRequest) -> None:
                 index: int, _player: str, _model: str, *, left: int = x, bottom: int = y
             ) -> Pose:
                 row, column = divmod(index, 3)
-                return Pose.at(left + column * 1.9, bottom + row * 1.9)
+                return Pose.at(left + column * x_spacing, bottom + row * y_spacing)
 
             proposal = deployment_proposal_for_request(
                 session.lifecycle, request=request, pose_factory=pose_factory

@@ -141,8 +141,12 @@ def validate_occurrence(
         rows=by_type[authority.COMMAND_START_ORDER_REQUESTED_EVENT],
     )
     pauses = by_type[authority.COMMAND_START_EFFECT_PAUSED_EVENT]
-    # A subsequent provider pause also advances the boundary after a recorded response.
-    later_progress = tuple(index for index, _ in occurrence_events)
+    # A closed Command timing batch can hand off to a validated nested outcome
+    # before the phase-start boundary itself finishes recording its progress.
+    later_progress = (
+        *(index for index, _ in occurrence_events),
+        *(index for index, batch in snapshots if batch.current_batch_complete),
+    )
     unresolved_effects = authority.validate_effect_pauses(
         decisions=decisions,
         registry=registry,

@@ -1006,9 +1006,13 @@ def _daemonic_terror_outcome_applies(
     daemon_army: ArmyDefinition,
     target_rules_unit: RulesUnitView,
 ) -> bool:
-    from .detachments.plague_legion import maggot_maws
+    from .detachments.plague_legion import cankerblight, maggot_maws
 
-    if context.result.passed or maggot_maws.suppresses_terror(context, daemon_army.player_id):
+    if (
+        context.result.passed
+        or maggot_maws.suppresses_terror(context, daemon_army.player_id)
+        or cankerblight.defers_or_replaces_terror(context, daemon_army.player_id)
+    ):
         return False
     tested = _fight_outcome_test_history(context)
     return (

@@ -4024,3 +4024,165 @@ def test_maggot_maws_links_native_test_and_damage_with_exact_replay(mode: str) -
     )
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="maggot-maws")).run()
     assert replay.reproduced_exactly, replay.to_payload()
+
+
+@pytest.mark.parametrize("mode", ["accept", "decline", "monster"])
+def test_cankerblight_replaces_only_its_failed_tests_terror(mode: str) -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    definition = next(
+        e
+        for e in definitions.package.army_catalog.enhancements
+        if e.enhancement_id == source.CANKERBLIGHT_ENHANCEMENT_ID
+    )
+    bearer = replace(
+        selection(definitions, "000001149", "bearer"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    sheets = {row.name: row.datasheet_id for row in definitions.package.army_catalog.datasheets}
+    battle = scene(
+        definitions,
+        (bearer,),
+        (
+            selection(
+                definitions,
+                sheets["Bloodthirster" if mode == "monster" else "Bloodcrushers"],
+                "enemy",
+            ),
+        ),
+        phase=BattlePhase.COMMAND,
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+        rng_seed_label=(
+            "cankerblight-native-failure-4"
+            if mode == "monster"
+            else "cankerblight-native-failure-2"
+        ),
+        own_enhancement_assignments=(
+            EnhancementAssignment(
+                model_profile_id=bearer.model_profile_selections[0].model_profile_id,
+                model_index=1,
+                enhancement_id=definition.enhancement_id,
+                target_unit_selection_id=bearer.unit_selection_id,
+                source_id=definition.source_id,
+            ),
+        ),
+    )
+    locate(battle, "own:bearer", (Pose.at(14, 18),))
+    locations = (
+        (Pose.at(20, 18),)
+        if mode == "monster"
+        else (Pose.at(20, 18), Pose.at(24, 18), Pose.at(22, 21.5))
+    )
+    locate(battle, "foe:enemy", locations)
+    anchor(battle)
+    status = battle.session.advance_until_decision_or_terminal()
+    for _ in range(6):
+        choice = status.decision_request
+        if choice is None or choice.decision_type not in {
+            "select_catalog_any_phase_once_per_battle_ability",
+            "select_core_ability_instance",
+            "resolve_sequencing_order",
+        }:
+            break
+        finite_default(battle.session)
+        status = battle.session.advance_until_decision_or_terminal()
+    test_choice = request(status, SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE)
+    assert test_choice.actor_id == "owner"
+    (miasma_target,) = test_choice.options
+    original = battle.session.submit_option(
+        request_id=test_choice.request_id,
+        option_id=miasma_target.option_id,
+        result_id="cankerblight:original-test",
+    )
+    (tested,) = events(battle.session, "battle_shock_test_resolved")
+    result = BattleShockResult.from_payload(
+        cast(BattleShockResultPayload, tested["battle_shock_result"])
+    )
+    assert not result.passed, result.total
+    assert result.request.player_id == "opponent"
+    assert result.request.unit_instance_id == "foe:enemy"
+    assert result.request.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
+    for _ in range(4):
+        pending = original.decision_request
+        if pending is None or pending.decision_type not in {
+            "select_catalog_any_phase_once_per_battle_ability",
+            "resolve_sequencing_order",
+        }:
+            break
+        finite_default(battle.session)
+        original = battle.session.advance_until_decision_or_terminal()
+    if mode == "monster":
+        assert (
+            original.decision_request is None
+            or original.decision_request.decision_type != "select_battle_shock_rule_option"
+        )
+        assert not events(battle.session, "cankerblight_accepted")
+        assert events(battle.session, "chaos_daemons_daemonic_terror_mortal_wounds_applied")
+        return
+
+    offer = request(original, "select_battle_shock_rule_option")
+    assert offer.actor_id == "owner"
+    assert isinstance(offer.payload, dict)
+    assert offer.payload["battle_shock_result_id"] == result.result_id
+    assert offer.payload["tested_player_id"] == "opponent"
+    assert not events(battle.session, "chaos_daemons_daemonic_terror_mortal_wounds_applied")
+    saved = battle.session.to_persistence_payload()
+    session = LocalGameSession.from_persistence_payload(saved)
+    assert session.to_persistence_payload() == saved
+    selected = next(
+        option
+        for option in offer.options
+        if option.option_id.endswith(":use" if mode == "accept" else ":decline")
+    )
+    choice_result = session.submit_option(
+        request_id=offer.request_id,
+        option_id=selected.option_id,
+        result_id="cankerblight:use",
+    )
+    assert choice_result.status_kind is not LifecycleStatusKind.INVALID, choice_result.payload
+    if mode == "accept":
+        pick = request(choice_result, "select_battle_shock_rule_option")
+        assert pick.actor_id == "opponent"
+        assert len(pick.options) == len(locations)
+        candidate = pick.options[-1]
+        assert isinstance(candidate.payload, dict)
+        model_id = candidate.payload["selected_model_instance_id"]
+        pending_save = session.to_persistence_payload()
+        with pytest.raises(DecisionError, match="option"):
+            session.submit_option(
+                request_id=pick.request_id,
+                option_id=f"{candidate.option_id}:outside",
+                result_id="cankerblight:wrong-model",
+            )
+        assert session.to_persistence_payload() == pending_save
+        session = LocalGameSession.from_persistence_payload(pending_save)
+        applied = session.submit_option(
+            request_id=pick.request_id,
+            option_id=candidate.option_id,
+            result_id="cankerblight:chosen-model",
+        )
+        assert applied.status_kind is not LifecycleStatusKind.INVALID, applied.payload
+        (effect,) = events(session, "cankerblight_resolved")
+        assert effect["selected_model_instance_id"] == model_id
+        assert effect["battle_shock_result_id"] == result.result_id
+        (death,) = events(session, "model_destroyed")
+        assert death["model_instance_id"] == model_id
+        assert death["source_rule_id"] == source.CANKERBLIGHT_SOURCE_ID
+        assert not events(session, "chaos_daemons_daemonic_terror_mortal_wounds_applied")
+    else:
+        for _ in range(6):
+            waiting = session.lifecycle.pending_decision_request()
+            if waiting is None or waiting.decision_type != "select_mortal_wound_model":
+                break
+            finite_default(session)
+        assert not events(session, "cankerblight_accepted")
+        assert not events(session, "cankerblight_resolved")
+        (ordinary,) = events(session, "chaos_daemons_daemonic_terror_mortal_wounds_applied")
+        assert ordinary["battle_shock_result_id"] == result.result_id
+    completed = session.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(completed).to_persistence_payload() == completed
+    )
+    replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="cankerblight")).run()
+    assert replay.reproduced_exactly, replay.to_payload()

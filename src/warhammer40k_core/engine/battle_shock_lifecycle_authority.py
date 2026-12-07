@@ -90,7 +90,9 @@ def apply_global_reroll_if_applicable(
         decisions=decisions,
         result=result,
     )
-    nested_request = _stratagem_battle_shock_outcome_request(decisions)
+    nested_request = _stratagem_battle_shock_outcome_request(
+        state=state, decisions=decisions, runtime_content_bundle=runtime_content_bundle
+    )
     if resolves_reaction_frame:
         if nested_request is not None:
             advanced_status = advance_until_decision_or_terminal()
@@ -109,7 +111,7 @@ def apply_global_reroll_if_applicable(
 
 
 def _stratagem_battle_shock_outcome_request(
-    decisions: DecisionController,
+    *, state: GameState, decisions: DecisionController, runtime_content_bundle: RuntimeContentBundle
 ) -> DecisionRequest | None:
     pending_requests = decisions.queue.pending_requests
     if len(pending_requests) > 1:
@@ -120,9 +122,25 @@ def _stratagem_battle_shock_outcome_request(
 
     pending_request = pending_requests[0]
     if pending_request.decision_type not in HEALING_DECISION_TYPES:
-        raise GameLifecycleError(
-            "Stratagem Battle-shock outcome queued an unsupported decision type."
+        from warhammer40k_core.engine.battle_shock_hooks import (
+            BattleShockPendingOutcomeAuthorityContext,
         )
+
+        registry = runtime_content_bundle.battle_shock_hook_registry
+        if (
+            registry.pending_outcome_authority_for(
+                BattleShockPendingOutcomeAuthorityContext(
+                    state=state,
+                    decisions=decisions,
+                    request=pending_request,
+                    historical_effect_sources=registry.historical_effect_sources,
+                )
+            )
+            is None
+        ):
+            raise GameLifecycleError(
+                "Stratagem Battle-shock outcome lacks a loaded decision provider."
+            )
     return pending_request
 
 
