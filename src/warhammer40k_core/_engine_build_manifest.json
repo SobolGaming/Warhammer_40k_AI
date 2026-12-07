@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:71660ace4840ff673fbb22e70a3d6cc971977ce840340b822a1db78cd8892904",
-  "fingerprint": "71660ace4840ff673fbb22e70a3d6cc971977ce840340b822a1db78cd8892904",
-  "resource_count": 3392,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:d73d582f0a129d6c25653000433655daa1703aedd18e63382ed8cc036c77db97",
+  "fingerprint": "d73d582f0a129d6c25653000433655daa1703aedd18e63382ed8cc036c77db97",
+  "resource_count": 3393,
   "resources": [
     {
       "byte_length": 113,
@@ -1440,9 +1440,9 @@
       "sha256": "a9906fdaad964295e1fe58c42e1d7be0eb2c4d4cee46e1d6c671aec881713792"
     },
     {
-      "byte_length": 61254,
+      "byte_length": 61446,
       "path": "warhammer40k_core/engine/battle_shock_source_family_authority.py",
-      "sha256": "41362663efd311745ea7fa49c681a93cf08d97248b537789cc20124fed573c9b"
+      "sha256": "99ba66a990109542e40c017ea1cf5ab85e15888d57f8ba5d118c8e6d7ac53895"
     },
     {
       "byte_length": 6174,
@@ -4970,9 +4970,9 @@
       "sha256": "7b86867238e107650cfa8606cdbbd17df8037f98856a45f850ff6839b441b9f3"
     },
     {
-      "byte_length": 14713,
+      "byte_length": 16969,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/command_miasma.py",
-      "sha256": "62d04697219736057b3e181aac628440327cae5df98666b8a8af8dc3f4fcc117"
+      "sha256": "b9e886854bd2d98b5ca98e2b6cedd6a5d621e8424101266fbedec20f37c5f1ed"
     },
     {
       "byte_length": 3761,
@@ -4995,14 +4995,19 @@
       "sha256": "1ba8271c300972d275ba1e0f937e193eb886e9dd2d86ec57b1eddfa6134a4202"
     },
     {
-      "byte_length": 3508,
-      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/rule.py",
-      "sha256": "2281e9274be05358803e67bd98222c0348c8860b1b5e199c589f28aba181416c"
+      "byte_length": 10197,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/plague_of_woes.py",
+      "sha256": "34417fd6fa90a58aa7ecb1ee8bbd0c0be2e430ec03f7a9c5038d08c8631a0368"
     },
     {
-      "byte_length": 1414,
+      "byte_length": 3507,
+      "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/rule.py",
+      "sha256": "be5ec8d23cfdbc20fd1a9ddef0ed3e3b8f9c95d3198bb77ebe0f603f3cd6ea1a"
+    },
+    {
+      "byte_length": 1545,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/stratagems.py",
-      "sha256": "f764ded27ca101eae661c5f6b377e24d4549786098dd54ac801ff115615b2d50"
+      "sha256": "6eb40c6d67ea7a1c75cf2df2941556626c4952c52152317a2e63a89cfcf93d42"
     },
     {
       "byte_length": 172,
@@ -11945,9 +11950,9 @@
       "sha256": "9090677872cf4ea63f5daf9492516125198b5525ce4c39fc790332c30fc1aa9d"
     },
     {
-      "byte_length": 61662,
+      "byte_length": 62209,
       "path": "warhammer40k_core/engine/phases/command.py",
-      "sha256": "c3e583416c42940600e7c101ad76e35137ad17a6a347b24e0846a416d3cbb4e6"
+      "sha256": "2bc4ad4808ac6598ef65037f4775ed0df465a6c6cfbe96d866128b42095a63b0"
     },
     {
       "byte_length": 16669,
@@ -13645,9 +13650,9 @@
       "sha256": "8cc79b8af8a1e485c6130a63a318f1486a5863253b75c7fb598deb95ea9ff4f7"
     },
     {
-      "byte_length": 50238,
+      "byte_length": 51614,
       "path": "warhammer40k_core/engine/stratagems_requests.py",
-      "sha256": "32379dfede53f91e889de50b25c47993339fa058c2e947a3ceedddf07797e885"
+      "sha256": "2d15a097f195a9ddfbe6ca5d6467d8016e0c69f006e6a14d30974e7bc79f0b6f"
     },
     {
       "byte_length": 39300,
@@ -15020,9 +15025,9 @@
       "sha256": "19b23c7eaecfb4e20f21adf0e984b9030738ba988e457d84ca929c02cd0f1ac3"
     },
     {
-      "byte_length": 14008,
+      "byte_length": 14143,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py",
-      "sha256": "ed13d17aaec918cc9aa031b61032fd3510bedd710fb14ad064f8c9426e96d090"
+      "sha256": "ec2871581964965a59b805f150cc677c37d9d1fc15b6390f71d75f35ff43f5d6"
     },
     {
       "byte_length": 113027,

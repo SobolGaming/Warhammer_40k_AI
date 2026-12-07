@@ -1,8 +1,9 @@
-"""Melancholic Miasma's mandatory Command-phase target and Leadership test."""
+"""Source-bound Command opening Leadership tests for the Plague Legion."""
 
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
+from functools import partial
 from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.battle_shock import (
@@ -48,30 +49,60 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
 )
 
+from .plague_of_woes import historical_follow_up, live_follow_up
+
 if TYPE_CHECKING:
     from warhammer40k_core.engine.battle_shock import BattleShockTestRequest
 
 FACTION_ID = "chaos-daemons"
-HOOK_ID = "chaos_daemons:melancholic_miasma"
-SOURCE_ID = source.MELANCHOLIC_MIASMA_SOURCE_ID
-STATE_KIND = "melancholic_miasma_target_selected"
 
 
-def command_hook_binding() -> CommandPhaseStartHookBinding:
-    return CommandPhaseStartHookBinding(
-        hook_id=HOOK_ID,
-        source_id=SOURCE_ID,
-        request_handler=_request,
-        candidate_handler=_candidates,
-        result_handler=_apply,
-        nested_result_handler=_claim_nested,
-        nested_pending_authority_validator=_claim_nested,
-        completed_battle_shock_authority_validator=_validate_completed_test,
+@dataclass(frozen=True, slots=True)
+class _CommandTest:
+    hook_id: str
+    source_id: str
+    state_kind: str
+    suffix: str
+    name: str
+    reason: BattleShockTestReason
+
+
+_MIASMA = _CommandTest(
+    hook_id="chaos_daemons:melancholic_miasma",
+    source_id=source.MELANCHOLIC_MIASMA_SOURCE_ID,
+    state_kind="melancholic_miasma_target_selected",
+    suffix="melancholic-miasma",
+    name="Melancholic Miasma",
+    reason=BattleShockTestReason.FORCED_BY_ARMY_RULE,
+)
+_WOES = _CommandTest(
+    hook_id="chaos_daemons:plague_of_woes",
+    source_id=source.PLAGUE_OF_WOES_SOURCE_ID,
+    state_kind="plague_of_woes_target_selected",
+    suffix="plague-of-woes",
+    name="Plague of Woes",
+    reason=BattleShockTestReason.FORCED_BY_STRATAGEM,
+)
+
+
+def command_hook_bindings() -> tuple[CommandPhaseStartHookBinding, ...]:
+    return tuple(
+        CommandPhaseStartHookBinding(
+            hook_id=program.hook_id,
+            source_id=program.source_id,
+            request_handler=partial(_request, program),
+            candidate_handler=partial(_candidates, program),
+            result_handler=partial(_apply, program),
+            nested_result_handler=partial(_claim_nested, program),
+            nested_pending_authority_validator=partial(_claim_nested, program),
+            completed_battle_shock_authority_validator=partial(_validate_completed_test, program),
+        )
+        for program in (_MIASMA, _WOES)
     )
 
 
 def _common_payload(
-    *, game_id: str, battle_round: int, active_player_id: str, player_id: str
+    program: _CommandTest, *, game_id: str, battle_round: int, active_player_id: str, player_id: str
 ) -> dict[str, JsonValue]:
     return {
         "game_id": game_id,
@@ -81,13 +112,18 @@ def _common_payload(
         "actor_may_be_non_active": True,
         "player_id": player_id,
         "faction_id": FACTION_ID,
-        "source_rule_id": SOURCE_ID,
-        "hook_id": HOOK_ID,
+        "source_rule_id": program.source_id,
+        "hook_id": program.hook_id,
     }
 
 
 def _selection_request(
-    *, common: dict[str, JsonValue], player_id: str, targets: tuple[str, ...], request_id: str
+    program: _CommandTest,
+    *,
+    common: dict[str, JsonValue],
+    player_id: str,
+    targets: tuple[str, ...],
+    request_id: str,
 ) -> DecisionRequest:
     return DecisionRequest(
         request_id=request_id,
@@ -96,8 +132,8 @@ def _selection_request(
         payload=validate_json_value(common),
         options=tuple(
             DecisionOption(
-                option_id=f"{HOOK_ID}:{target}",
-                label=f"Select {target} for Melancholic Miasma",
+                option_id=f"{program.hook_id}:{target}",
+                label=f"Select {target} for {program.name}",
                 payload=validate_json_value({**common, "selected_unit_instance_id": target}),
             )
             for target in sorted(targets)
@@ -105,7 +141,9 @@ def _selection_request(
     )
 
 
-def _templates(context: CommandPhaseStartRequestContext) -> tuple[DecisionRequest, ...]:
+def _templates(
+    program: _CommandTest, context: CommandPhaseStartRequestContext
+) -> tuple[DecisionRequest, ...]:
     from ...army_rule import unit_within_shadow_of_chaos
 
     state = context.state
@@ -116,24 +154,35 @@ def _templates(context: CommandPhaseStartRequestContext) -> tuple[DecisionReques
         if source.PLAGUE_LEGION not in army.detachment_selection.detachment_ids:
             continue
         common = _common_payload(
+            program,
             game_id=state.game_id,
             battle_round=state.battle_round,
             active_player_id=context.active_player_id,
             player_id=player_id,
         )
-        if any(entry.state_id == _state_id(common) for entry in state.faction_rule_states):
+        if any(entry.state_id == _state_id(program, common) for entry in state.faction_rule_states):
             continue
-        eligible = tuple(
-            unit.unit_instance_id
-            for unit in targets
-            if unit.owner_player_id != player_id
-            and unit_within_shadow_of_chaos(
-                state=state, player_id=player_id, unit_instance_id=unit.unit_instance_id
+        if program is _WOES:
+            follow_up = live_follow_up(
+                state=state, events=context.decisions.event_log.records, player_id=player_id
             )
-        )
+            if follow_up is None:
+                continue
+            common.update(follow_up.payload())
+            eligible = follow_up.targets
+        else:
+            eligible = tuple(
+                unit.unit_instance_id
+                for unit in targets
+                if unit.owner_player_id != player_id
+                and unit_within_shadow_of_chaos(
+                    state=state, player_id=player_id, unit_instance_id=unit.unit_instance_id
+                )
+            )
         if eligible:
             requests.append(
                 _selection_request(
+                    program,
                     common=common,
                     player_id=player_id,
                     targets=eligible,
@@ -143,34 +192,39 @@ def _templates(context: CommandPhaseStartRequestContext) -> tuple[DecisionReques
     return tuple(requests)
 
 
-def _state_id(payload: dict[str, JsonValue]) -> str:
+def _state_id(program: _CommandTest, payload: dict[str, JsonValue]) -> str:
     return (
-        f"{HOOK_ID}:{payload['player_id']}:round-{payload['battle_round']}:"
+        f"{program.hook_id}:{payload['player_id']}:round-{payload['battle_round']}:"
         f"active-{payload['active_player_id']}"
     )
 
 
-def _request(context: CommandPhaseStartRequestContext) -> DecisionRequest | None:
-    requests = _templates(context)
+def _request(
+    program: _CommandTest, context: CommandPhaseStartRequestContext
+) -> DecisionRequest | None:
+    requests = _templates(program, context)
     if not requests:
         return None
     return replace(requests[0], request_id=context.issue_request_id())
 
 
-def _candidates(context: CommandPhaseStartEffectContext) -> tuple[TimingRuleCandidate, ...]:
+def _candidates(
+    program: _CommandTest, context: CommandPhaseStartEffectContext
+) -> tuple[TimingRuleCandidate, ...]:
     return tuple(
         timing_candidate_for_request(
             template=request,
-            participant_id=f"{HOOK_ID}:{request.actor_id}",
-            source_rule_id=SOURCE_ID,
+            participant_id=f"{program.hook_id}:{request.actor_id}",
+            source_rule_id=program.source_id,
             requirement=SequencingRequirement.MANDATORY,
             next_request_id=context.state.next_decision_request_id,
         )
-        for request in _templates(command_request_context(context))
+        for request in _templates(program, command_request_context(context))
     )
 
 
 def _state_record(
+    program: _CommandTest,
     *,
     selected_payload: dict[str, JsonValue],
     player_id: str,
@@ -179,11 +233,11 @@ def _state_record(
     shocked: tuple[str, ...],
 ) -> FactionRuleState:
     return FactionRuleState(
-        state_id=_state_id(selected_payload),
+        state_id=_state_id(program, selected_payload),
         player_id=player_id,
         faction_id=FACTION_ID,
-        source_rule_id=SOURCE_ID,
-        state_kind=STATE_KIND,
+        source_rule_id=program.source_id,
+        state_kind=program.state_kind,
         setup_step=SetupStep.DECLARE_BATTLE_FORMATIONS,
         request_id=request_id,
         result_id=result_id,
@@ -193,29 +247,30 @@ def _state_record(
     )
 
 
-def _test_id(decision_request_id: str) -> str:
-    return f"{decision_request_id}:melancholic-miasma"
+def _test_id(program: _CommandTest, decision_request_id: str) -> str:
+    return f"{decision_request_id}:{program.suffix}"
 
 
-def _apply(context: CommandPhaseStartResultContext) -> bool:
+def _apply(program: _CommandTest, context: CommandPhaseStartResultContext) -> bool:
     request = context.request
     if (
         request.decision_type != SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
         or not isinstance(request.payload, dict)
-        or request.payload.get("hook_id") != HOOK_ID
+        or request.payload.get("hook_id") != program.hook_id
     ):
         return False
     templates = _templates(
+        program,
         CommandPhaseStartRequestContext(
             state=context.state,
             decisions=context.decisions,
             active_player_id=context.active_player_id,
-        )
+        ),
     )
     if not any(
         replace(template, request_id=request.request_id) == request for template in templates
     ):
-        raise GameLifecycleError("Melancholic Miasma Command target authority drifted.")
+        raise GameLifecycleError(f"{program.name} Command target authority drifted.")
     result = context.result
     option = request.option_by_id(result.selected_option_id)
     selected = option.payload
@@ -226,9 +281,10 @@ def _apply(context: CommandPhaseStartResultContext) -> bool:
         or not isinstance(selected, dict)
         or not isinstance(unit_id := selected.get("selected_unit_instance_id"), str)
     ):
-        raise GameLifecycleError("Melancholic Miasma selection authority drifted.")
+        raise GameLifecycleError(f"{program.name} selection authority drifted.")
     shocked = tuple(sorted(context.state.battle_shocked_unit_ids))
     state_record = _state_record(
+        program,
         selected_payload=selected,
         player_id=result.actor_id,
         request_id=request.request_id,
@@ -244,9 +300,9 @@ def _apply(context: CommandPhaseStartResultContext) -> bool:
         ),
         state=context.state,
         decisions=context.decisions,
-        request_id=_test_id(request.request_id),
+        request_id=_test_id(program, request.request_id),
         target_unit_instance_id=unit_id,
-        reason=BattleShockTestReason.FORCED_BY_ARMY_RULE,
+        reason=program.reason,
         active_player_id=context.active_player_id,
         phase=BattlePhase.COMMAND,
         phase_start_battle_shocked_unit_ids=shocked,
@@ -262,6 +318,7 @@ def _apply(context: CommandPhaseStartResultContext) -> bool:
 
 
 def _claim_nested(
+    program: _CommandTest,
     context: CommandPhaseStartNestedPendingAuthorityContext | CommandPhaseStartNestedResultContext,
 ) -> bool:
     request = context.request
@@ -294,7 +351,10 @@ def _claim_nested(
     ):
         return False
     source_state = base.get("source_faction_rule_state")
-    if not isinstance(source_state, dict) or source_state.get("source_rule_id") != SOURCE_ID:
+    if (
+        not isinstance(source_state, dict)
+        or source_state.get("source_rule_id") != program.source_id
+    ):
         return False
     state = next(
         (
@@ -310,18 +370,20 @@ def _claim_nested(
         or not isinstance(unit_id := selected.get("selected_unit_instance_id"), str)
         or selected.get("active_player_id") != context.active_player_id
         or selected.get("battle_round") != context.state.battle_round
-        or selected.get("hook_id") != HOOK_ID
+        or selected.get("hook_id") != program.hook_id
         or not isinstance(source_request_id := source_state.get("request_id"), str)
-        or test.get("request_id") != _test_id(source_request_id)
+        or test.get("request_id") != _test_id(program, source_request_id)
+        or test.get("reason") != program.reason.value
         or test.get("unit_instance_id") != unit_id
         or rules_unit_view_by_id(state=context.state, unit_instance_id=unit_id).owner_player_id
         != test.get("player_id")
     ):
-        raise GameLifecycleError("Melancholic Miasma nested Battle-shock authority drifted.")
+        raise GameLifecycleError(f"{program.name} nested Battle-shock authority drifted.")
     return True
 
 
 def _validate_completed_test(
+    program: _CommandTest,
     context: CommandPhaseStartCompletedBattleShockAuthorityContext,
 ) -> None:
     from ...army_rule import historical_unit_within_shadow_of_chaos
@@ -332,32 +394,39 @@ def _validate_completed_test(
     record = context.source_decision_record
     army = historical.army_for_player(state.player_id)
     common = _common_payload(
+        program,
         game_id=historical.game_id,
         battle_round=test.battle_round,
         active_player_id=historical.active_player_id,
         player_id=state.player_id,
     )
-    targets = tuple(
-        unit.unit_instance_id
-        for unit in historical.all_rules_units()
-        if unit.owner_player_id != state.player_id
-        and historical.geometry_models(unit.unit_instance_id)
-        and historical_unit_within_shadow_of_chaos(
-            context=historical, daemon_army=army, target=unit
+    if program is _WOES:
+        follow_up = historical_follow_up(context=historical, player_id=state.player_id)
+        if follow_up is None:
+            raise GameLifecycleError("Plague of Woes lacks its prior Miasma outcome.")
+        common.update(follow_up.payload())
+        targets = follow_up.targets
+    else:
+        targets = tuple(
+            unit.unit_instance_id
+            for unit in historical.all_rules_units()
+            if unit.owner_player_id != state.player_id
+            and historical.geometry_models(unit.unit_instance_id)
+            and historical_unit_within_shadow_of_chaos(
+                context=historical, daemon_army=army, target=unit
+            )
+            is True
         )
-        is True
-    )
     if (
         source.PLAGUE_LEGION not in army.detachment_selection.detachment_ids
         or test.unit_instance_id not in targets
         or test.player_id != historical.rules_unit(test.unit_instance_id).owner_player_id
-        or test.reason is not BattleShockTestReason.FORCED_BY_ARMY_RULE
-        or test.request_id != _test_id(record.request.request_id)
+        or test.reason is not program.reason
+        or test.request_id != _test_id(program, record.request.request_id)
     ):
-        raise GameLifecycleError(
-            "Completed Melancholic Miasma test drifted from its eligible target."
-        )
+        raise GameLifecycleError(f"Completed {program.name} test drifted from its eligible target.")
     expected = _selection_request(
+        program,
         common=common,
         player_id=state.player_id,
         targets=targets,
@@ -366,10 +435,11 @@ def _validate_completed_test(
     selected = {**common, "selected_unit_instance_id": test.unit_instance_id}
     if (
         record.request != expected
-        or record.result.selected_option_id != f"{HOOK_ID}:{test.unit_instance_id}"
+        or record.result.selected_option_id != f"{program.hook_id}:{test.unit_instance_id}"
         or record.result.payload != selected
         or state
         != _state_record(
+            program,
             selected_payload=selected,
             player_id=state.player_id,
             request_id=record.request.request_id,
@@ -377,4 +447,4 @@ def _validate_completed_test(
             shocked=historical.phase_start_battle_shocked_unit_ids,
         )
     ):
-        raise GameLifecycleError("Completed Melancholic Miasma selection authority drifted.")
+        raise GameLifecycleError(f"Completed {program.name} selection authority drifted.")

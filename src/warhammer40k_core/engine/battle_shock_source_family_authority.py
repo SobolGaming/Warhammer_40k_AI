@@ -191,7 +191,11 @@ def validate_battle_shock_source_family_authority(
         source_state = request_base.get("source_faction_rule_state")
         if (
             frozenset(request_base) != _COMMAND_START_BASE_KEYS
-            or result.request.reason is not BattleShockTestReason.FORCED_BY_ARMY_RULE
+            or result.request.reason
+            not in (
+                BattleShockTestReason.FORCED_BY_ARMY_RULE,
+                BattleShockTestReason.FORCED_BY_STRATAGEM,
+            )
             or request_base.get("phase") != "command"
             or not isinstance(source_state, dict)
         ):
@@ -699,7 +703,11 @@ def _validate_pending_command_start_source(
         result_id=source_state.result_id,
     )
     if (
-        authority.test_request.reason is not BattleShockTestReason.FORCED_BY_ARMY_RULE
+        authority.test_request.reason
+        not in (
+            BattleShockTestReason.FORCED_BY_ARMY_RULE,
+            BattleShockTestReason.FORCED_BY_STRATAGEM,
+        )
         or authority.phase.value != "command"
     ):
         raise GameLifecycleError("Pending Command-start Battle-shock occurrence drifted.")

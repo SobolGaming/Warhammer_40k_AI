@@ -135,6 +135,7 @@ from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
     GameLifecycleStage,
+    LifecycleStatus,
     LifecycleStatusKind,
 )
 from warhammer40k_core.engine.ranged_rule_effects import detection_range_bonus_inches_for_effects
@@ -197,6 +198,7 @@ def _scene(
     fight_actor: str = "opponent",
     rng_seed_label: str | None = None,
     miasma_distance_fixture: float | None = None,
+    woes_fixture: bool = False,
 ) -> Scene:
     package = native.catalog_package()
     catalog = package.army_catalog
@@ -269,6 +271,14 @@ def _scene(
                 datasheets["Bloodthirster" if miasma_distance_fixture is not None else sheet_name],
                 "enemy",
             ),
+            *(
+                (
+                    selection(definitions, datasheets["Bloodthirster"], "other"),
+                    selection(definitions, datasheets["Bloodthirster"], "far"),
+                )
+                if woes_fixture
+                else ()
+            ),
         ),
         phase=phase,
         active=fight_actor
@@ -295,6 +305,9 @@ def _scene(
     if miasma_distance_fixture is not None:
         locate(battle, "own:subject", (Pose.at(15, 20),))
         locate(battle, "foe:enemy", (Pose.at(miasma_distance_fixture, 20),))
+    if woes_fixture:
+        locate(battle, "foe:other", (Pose.at(22, 25),))
+        locate(battle, "foe:far", (Pose.at(44, 30),))
     anchor(
         battle,
         physical=(
@@ -1506,6 +1519,22 @@ def test_melancholic_miasma_extends_shadow_only_to_enemies_in_range() -> None:
     )
 
 
+def _advance_past_optional_plague_of_woes(session: LocalGameSession) -> LifecycleStatus:
+    status = session.advance_until_decision_or_terminal()
+    pending = status.decision_request
+    if pending is not None and pending.decision_type == STRATAGEM_DECISION_TYPE:
+        assert any(
+            source.PLAGUE_OF_WOES_STRATAGEM_ID in option.option_id for option in pending.options
+        )
+        session.submit_option(
+            request_id=pending.request_id,
+            option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id="miasma:decline-optional-woes",
+        )
+        return session.advance_until_decision_or_terminal()
+    return status
+
+
 @pytest.mark.parametrize("active", ["owner", "opponent"])
 def test_melancholic_miasma_mandatory_command_target_restore_and_replay(active: str) -> None:
     battle = _scene(
@@ -1515,8 +1544,7 @@ def test_melancholic_miasma_mandatory_command_target_restore_and_replay(active: 
         fight_actor=active,
         miasma_distance_fixture=25,
     )
-    status = battle.session.advance_until_decision_or_terminal()
-    offered = status.decision_request
+    offered = _advance_past_optional_plague_of_woes(battle.session).decision_request
     assert offered is not None
     assert offered.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
     assert offered.actor_id == "owner"
@@ -1584,8 +1612,7 @@ def test_melancholic_miasma_command_has_no_out_of_shadow_target() -> None:
     assert not unit_within_shadow_of_chaos(
         state=battle.state, player_id="owner", unit_instance_id="foe:enemy"
     )
-    status = battle.session.advance_until_decision_or_terminal()
-    offered = status.decision_request
+    offered = _advance_past_optional_plague_of_woes(battle.session).decision_request
     assert offered is None or offered.decision_type != (
         SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
     )
@@ -3316,3 +3343,143 @@ def test_impossible_eclipse_live_phase_opportunity_restore_and_replay(
         earlier = replace(historical, boundary_event_index=use_index)
         assert not impossible_eclipse.historical_regions(earlier, "owner")
         assert not impossible_eclipse.historical_regions(historical, "opponent")
+
+
+@pytest.mark.parametrize("accept", [True, False])
+def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> None:
+    battle = _scene(
+        source.ROT_AND_RENEWAL,
+        "Rotigus",
+        phase=BattlePhase.COMMAND,
+        fight_actor="opponent",
+        miasma_distance_fixture=25,
+        woes_fixture=True,
+    )
+    initial = battle.session.advance_until_decision_or_terminal().decision_request
+    assert initial is not None
+    assert initial.actor_id == "owner"
+    assert initial.decision_type == STRATAGEM_DECISION_TYPE
+    (use,) = (
+        option
+        for option in initial.options
+        if source.PLAGUE_OF_WOES_STRATAGEM_ID in option.option_id
+    )
+    assert "own:subject" in use.option_id
+    assert not events(battle.session, "battle_shock_test_requested")
+    initial_save = battle.session.to_persistence_payload()
+    with pytest.raises(DecisionError, match="option"):
+        battle.session.submit_option(
+            request_id=initial.request_id,
+            option_id=use.option_id.replace("own:subject", "own:wrong-keyword"),
+            result_id="woes:illegal-source",
+        )
+    assert battle.session.to_persistence_payload() == initial_save
+    restored = LocalGameSession.from_persistence_payload(initial_save)
+    restored.submit_option(
+        request_id=initial.request_id,
+        option_id=use.option_id if accept else DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+        result_id="woes:opportunity",
+    )
+    first = restored.advance_until_decision_or_terminal().decision_request
+    assert first is not None
+    assert first.actor_id == "owner"
+    assert first.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+    assert {option.option_id for option in first.options} == {
+        "chaos_daemons:melancholic_miasma:foe:enemy",
+        "chaos_daemons:melancholic_miasma:foe:other",
+    }
+    restored.submit_option(
+        request_id=first.request_id,
+        option_id="chaos_daemons:melancholic_miasma:foe:enemy",
+        result_id="woes:first-target",
+    )
+    follow_up = restored.advance_until_decision_or_terminal().decision_request
+    (first_event,) = events(restored, "battle_shock_test_resolved")
+    original = BattleShockResult.from_payload(
+        cast(BattleShockResultPayload, first_event["battle_shock_result"])
+    )
+    assert original.request.unit_instance_id == "foe:enemy"
+    assert original.request.player_id == "opponent"
+    assert original.request.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
+    state = restored.lifecycle.state
+    assert state is not None
+    matching_uses = [
+        entry
+        for entry in state.stratagem_use_records
+        if entry.source_id == source.PLAGUE_OF_WOES_SOURCE_ID
+    ]
+    if not accept:
+        assert not matching_uses
+        assert not any(
+            "chaos_daemons:plague_of_woes" in option.option_id
+            for option in (() if follow_up is None else follow_up.options)
+        )
+    else:
+        (record,) = matching_uses
+        assert record.command_point_cost == 1
+        assert record.active_player_id == "opponent"
+        assert follow_up is not None
+        assert follow_up.actor_id == "owner"
+        assert (
+            follow_up.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+        )
+        assert follow_up.payload == {
+            "game_id": state.game_id,
+            "battle_round": state.battle_round,
+            "phase": "command",
+            "active_player_id": "opponent",
+            "actor_may_be_non_active": True,
+            "player_id": "owner",
+            "faction_id": "chaos-daemons",
+            "source_rule_id": source.PLAGUE_OF_WOES_SOURCE_ID,
+            "hook_id": "chaos_daemons:plague_of_woes",
+            "stratagem_use_id": record.use_id,
+            "source_unit_instance_id": "own:subject",
+            "prior_miasma_result_id": original.result_id,
+        }
+        (option,) = follow_up.options
+        assert option.option_id == "chaos_daemons:plague_of_woes:foe:other"
+        pending_save = restored.to_persistence_payload()
+        with pytest.raises(DecisionError, match="option"):
+            restored.submit_option(
+                request_id=follow_up.request_id,
+                option_id="chaos_daemons:plague_of_woes:foe:enemy",
+                result_id="woes:cannot-repeat-target",
+            )
+        assert restored.to_persistence_payload() == pending_save
+        restored = LocalGameSession.from_persistence_payload(pending_save)
+        assert restored.to_persistence_payload() == pending_save
+        restored.submit_option(
+            request_id=follow_up.request_id,
+            option_id=option.option_id,
+            result_id="woes:follow-up-target",
+        )
+        first_observed, second = (
+            event
+            for event in events(restored, "battle_shock_test_resolved")
+            if isinstance(cause := event.get("source_faction_rule_state"), dict)
+            and cause.get("source_rule_id")
+            in (source.MELANCHOLIC_MIASMA_SOURCE_ID, source.PLAGUE_OF_WOES_SOURCE_ID)
+        )
+        assert first_observed == first_event
+        triggered = BattleShockResult.from_payload(
+            cast(BattleShockResultPayload, second["battle_shock_result"])
+        )
+        assert triggered.request.unit_instance_id == "foe:other"
+        assert triggered.request.player_id == "opponent"
+        assert triggered.request.reason is BattleShockTestReason.FORCED_BY_STRATAGEM
+        terror = tuple(
+            modifier
+            for modifier in triggered.modified_roll.modifiers
+            if ":daemonic-terror:" in modifier.modifier_id
+        )
+        (owner_terror,) = terror
+        assert owner_terror.modifier_id.endswith(":owner")
+        assert owner_terror.operand == -1
+        assert triggered.passed == (triggered.total >= triggered.leadership_target)
+    completed = restored.to_persistence_payload()
+    assert (
+        LocalGameSession.from_persistence_payload(completed).to_persistence_payload() == completed
+    )
+    replay = ReplayRunner.from_payload(restored.replay_artifact(artifact_id="plague-of-woes")).run()
+    assert replay.reproduced_exactly, replay.to_payload()

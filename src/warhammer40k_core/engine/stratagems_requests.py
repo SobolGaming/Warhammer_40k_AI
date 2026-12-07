@@ -310,6 +310,45 @@ def request_post_roll_movement_stratagem(
     )
 
 
+BEFORE_COMMAND_START_RULES_WINDOW_ID = "before-command-start-rules"
+
+
+def request_before_command_start_rules_stratagem(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+) -> LifecycleStatus | None:
+    records = tuple(
+        record
+        for record in stratagem_index.records_for(TimingTriggerKind.START_PHASE)
+        if not record.disabled
+        and record.definition.timing.phase is BattlePhase.COMMAND
+        and record.definition.timing.timing_window_id == BEFORE_COMMAND_START_RULES_WINDOW_ID
+    )
+    if not records:
+        return None
+    active = state.effective_active_player_id()
+    for player_id in sorted(state.player_ids, key=lambda player: player != active):
+        status = request_phase_stratagem_opportunity(
+            state=state,
+            decisions=decisions,
+            cost_modifiers=cost_modifiers,
+            context=StratagemEligibilityContext.from_state(
+                state=state,
+                player_id=player_id,
+                trigger_kind=TimingTriggerKind.START_PHASE,
+                timing_window_id=BEFORE_COMMAND_START_RULES_WINDOW_ID,
+            ),
+            records=records,
+            status="before_start_rules",
+        )
+        if status is not None:
+            return status
+    return None
+
+
 def declares_any_phase_opportunity(record: StratagemCatalogRecord) -> bool:
     definition = record.definition
     return (
