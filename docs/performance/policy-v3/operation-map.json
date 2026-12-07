@@ -314,7 +314,8 @@
         "_runtime_selection_conditions_are_supported",
         "fight_start_detachment_source_applies",
         "fight_start_unit_records",
-        "has_fight_start_selected_target_runtime_records"
+        "has_fight_start_selected_target_runtime_records",
+        "selection_target_conditions_apply"
       ],
       "paths": [
         "src/warhammer40k_core/engine/catalog_selected_target_effects_support.py"
