@@ -25,6 +25,8 @@ than presenting local-only work as a created PR.
 
 ## Scope and execution discipline
 
+Use any approved coding agent or model at Standard (1x) speed.
+
 Correctness remains fail-closed. These rules control the order and scope of work;
 they never justify weakening an invariant, omitting required behavior, or skipping a
 required final gate.
@@ -193,12 +195,17 @@ Keep twelve shards, existing tests, the 69% branch floor, mirror 120-second boun
 serial smoke 180-second bound and quality 600-second limits unchanged.
 
 Before opening a draft, record focused regression, type, static and applicable
-performance results for the reviewed diff. Keep the PR draft during iteration and
-independent coding review. Bring the next PR onto the current base before marking
-it ready, and run one full ready PR at a time. Before merge, require both clean
-independent reviews and all required GitHub checks for the exact final head and
-base. GitHub runs the complete suite once with coverage in twelve behavioral
-shards and enforces combined full-package branch coverage of at least 69%.
+performance results for the committed diff. Faction-content, RuleIR/catalog and
+AI PRs use one implementation pass with the checks below and full hosted CI.
+Changes to `src/warhammer40k_core/geometry/`, `src/warhammer40k_core/core/`,
+`src/warhammer40k_core/engine/lifecycle.py`, or adapter security or redaction
+contracts require independent coding review and a separate parent audit,
+including mixed diffs. Keep the PR draft during iteration and any required
+coding review. Bring the next PR onto the current base before marking it ready,
+and run one full ready PR at a time. Before merge, require all applicable reviews
+and GitHub checks for the exact final head and base. GitHub runs the complete
+suite once with coverage in twelve behavioral shards and enforces combined
+full-package branch coverage of at least 69%.
 The complete local covered profile remains available for scheduling evidence and
 diagnosis. See `docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md`.
 
@@ -403,19 +410,32 @@ coverage in CI.
 
 ## Required local checks before opening a draft
 
-Run the affected regressions and applicable performance comparisons. Record their
-commands, observed outcomes and exact head/base. Use a clean committed candidate.
+Record the validation commands, observed outcomes and exact head and base.
+Use a clean committed candidate for the base-bound checks.
 The performance command below applies the CI scope classifier and writes either
 the skip receipt or the applicable serial smoke and diff-bound assessment.
 
-uv run ruff check .
-uv run ruff format --check .
+For faction-content, RuleIR/catalog and AI PRs, run the following local checks
+in one final validation pass after edits. Select the focused pytest targets
+for the changed behavior and run them with `--no-cov`.
+
+```sh
+uv run ruff check src tests scripts tools ci
+uv run ruff format --check src tests scripts tools ci
 uv run mypy src tests
 uv run pyright
+uv run lint-imports
+```
+
+Run both base-bound performance scope and shard inventory checks before opening a draft.
+
+```sh
 uv run --no-sync python -m scripts.check_performance_policy --base-ref <exact-PR-base-SHA>
 uv run --no-sync python scripts/build_test_shards.py --check --shard-count 12
-uv run lint-imports
-uv run pre-commit run --all-files
+```
+
+For other PRs, run Ruff check and format check against `.`, both type checkers,
+import lint, affected regressions and `uv run pre-commit run --all-files`.
 
 If a command cannot be run, say so. Do not claim it passed.
 

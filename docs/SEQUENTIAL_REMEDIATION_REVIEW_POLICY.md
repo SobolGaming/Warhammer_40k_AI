@@ -54,18 +54,25 @@ cannot be completed locally before asking for expansion.
 
 ## Pull request validation and delivery gates
 
-On 28 November 2026, the owner approved an earlier draft after focused local
-regressions, both type checkers, the applicable static checks and required
-performance comparisons. Record the exact head and base, check outcomes and any
-pending evidence in the draft. Run the independent coding review alongside
-validation. Draft CI runs the applicable hosted quality checks.
+Faction-content, RuleIR/catalog and AI PRs use one implementation pass on any
+approved coding agent or model at Standard (1x) speed. Before opening a draft,
+run Ruff lint and format checks, mypy, Pyright, import lint and focused pytest
+with `--no-cov` in one final pass. Record the exact head and base, check outcomes,
+applicable performance evidence and any pending evidence in the draft. Draft
+CI runs the applicable hosted quality checks.
+
+Require independent coding review and a separate parent audit when a PR
+modifies `src/warhammer40k_core/geometry/`, `src/warhammer40k_core/core/`,
+`src/warhammer40k_core/engine/lifecycle.py`, or adapter security or redaction
+contracts. This applies to mixed diffs as well. Run any required coding review
+alongside local validation and any required parent audit alongside hosted CI.
 
 Promote one PR at a time to ready for review for the full hosted run. Before doing
 so, bring the PR onto current main and verify the committed behavioral selectors
-and measured scheduling inventory. The fresh parent Astra audit can run alongside
-hosted CI. Merge requires both clean independent reviews and all required GitHub
-checks for the final head and actual base, including the complete twelve-shard
-behavioral suite and combined full-package branch coverage of at least 69%.
+and measured scheduling inventory. Merge requires all applicable independent
+reviews and GitHub checks for the final head and actual base, including the
+complete twelve-shard behavioral suite and combined full-package branch coverage
+of at least 69%.
 The complete local covered profile is available for scheduling evidence and
 diagnosis. Local focused results and scheduling evidence are recorded separately
 from hosted coverage and complete-suite outcomes.
@@ -78,8 +85,8 @@ by itself.
 
 ## Required prompt text
 
-Include the following in each subsequent implementation/reviewer prompt and parent
-Astra audit packet, together with the order's explicit acceptance criteria:
+Include the following with the order's explicit acceptance criteria in the
+implementation prompt and in any required review and parent audit:
 
 > Apply `docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md`. Prioritize the complete
 > playable behavior in this order. Block on incorrect rules, normal legal-play
@@ -91,10 +98,9 @@ Astra audit packet, together with the order's explicit acceptance criteria:
 > expansion requires an explicit decision. Preserve positive controls, regression
 > tests, source truthfulness and every required local/remote exact-head gate.
 
-The author must give reviewers the selected source obligations, affected owners,
-consumer paths, supported input boundaries, pending checks and exact base/head.
-Reviewers derive requirements from that evidence rather than treating the author's
-conclusions as approval.
+For each required review, the author provides the selected source obligations,
+affected owners, consumer paths, supported input boundaries, pending checks and
+exact base and head. Reviewers independently derive requirements from that evidence.
 
 ## Roadmap completion record
 
@@ -104,29 +110,10 @@ Replace generic audit-gap text with the concrete prior behavior and the resultin
 shared implementation, grounded in the scoped source, code and tests. Preserve
 unrelated table content and carry this requirement into the next-order handoff.
 
-## Subsequent-order model plan and evaluation
+## Historical coverage and delivery notes
 
-The owner's subsequent direction supersedes the earlier Sol High/Ultra plan:
-explicitly select GPT-6 Astra (`gpt-6-astra`) with High (`high`) for
-implementation and separate independent coding review, beginning with
-`THROUGHPUT-AFTER-101`. Preserve the additional fresh parent Astra audit and
-its exact-head verdict; an author's or coding reviewer's selection does not
-satisfy that separate audit. Stop rather than silently substitute a model.
-
-Verify accepted explicit model/effort selection and retain any limit on resolved
-runtime attestation. Do not silently substitute a model or claim effort tiers have
-independent capacity. No measured speed or quality advantage is asserted here.
-
-The owner updated this workflow on 2 October 2026 after Order 103: High replaces
-Extra High; use the requested 1.5x speed when the execution environment exposes
-that control, without claiming an unavailable runtime setting. Use one
-implementation/review cycle with necessary fixes. Run the independent coding
-review alongside validation and the fresh parent audit alongside hosted CI.
-Keep automatic evidence capture off the critical path; archive transfers are not
-publication prerequisites. Do not add repeated intermediate planning, benchmark,
-or evidence reviews. Preserve both clean exact-head reviews, complete correctness
-inventories, covered behavior at the active threshold below, quality/type/lint/contracts,
-required hosted CI and branch protections.
+Keep automatic evidence capture off the critical path and preserve the required
+check outcomes. Report the execution settings and durations that can be verified.
 
 On 29 October 2026, the owner raised the temporary coverage floor to 64%
 (from the 50% floor approved on 28 October),
@@ -154,7 +141,7 @@ durations, review findings and their normal reachability, repair/revalidation
 cycles, invalidated evidence, interruptions and first/final head identities. Track
 elapsed time and rework separately. Concurrent command sums are not wall time;
 unknown active time remains unknown. Evaluate measured results before claiming a
-throughput or quality improvement from this model plan.
+throughput or quality improvement.
 
 ## PR591 prototype cutover exception — 28 October 2026
 
@@ -230,8 +217,8 @@ CI goal is fifteen minutes; a per-step cutoff does not prove that goal passed.
 The complete branch denominator, selected tests and inventories, omissions and
 exclusions, exact 260 deferred quality cases, 120-second bounded mirror runner,
 180-second serial performance command and 600-second quality limits remain
-unchanged. Exact-base assessment, independent reviews and all other required
-local and remote gates remain mandatory. Later coverage work must restore 85%.
+unchanged. Exact-base assessment, applicable independent reviews and all other
+required local and remote gates remain mandatory. Later coverage work must restore 85%.
 
 Earlier thresholds and outcomes remain historical. PR647 main run 42625649279
 attempts 1 and 2 failed behavioral shard 8 at the fourteen-minute limit; combined
@@ -290,7 +277,7 @@ planning budgets on their original 18-minute basis. Keep all 6,282 behavioral
 cases, twelve shards, four hosted workers, local 32-worker qualification, 67%
 full-package branch coverage, exact 260 deferred quality cases, mirror 120-second
 bound, serial performance 180-second bound and quality 600-second limits. Fresh
-exact-head local and hosted gates and both independent reviews remain required.
+local and hosted gates and any required reviews must apply to the exact head.
 
 ## Current planning amendment - 14 November 2026
 
@@ -315,8 +302,9 @@ terminates the owned process group only above 1,800 seconds. Keep all 6,331 beha
 cases, 508 selectors, twelve shards, four hosted workers, local 32-worker qualification,
 67% full-package branch coverage, the unchanged 120-second bounded runner, 180-second
 serial performance command and 600-second quality limits. All required exact-head
-local and hosted gates and independent reviews remain mandatory. This planning change
-does not approve a workload, reclassify any prior failure or establish hosted robustness.
+local and hosted gates and applicable independent reviews remain mandatory. This
+planning change does not approve a workload, reclassify any prior failure or
+establish hosted robustness.
 
 ## Current planning alignment - 15 November 2026
 
@@ -332,8 +320,8 @@ Timing alone still permits execution through exactly 1,800 seconds, with termina
 only above that boundary. Keep all 6,331 behavioral cases, 508 selectors, twelve shards,
 four hosted workers, local 32-worker qualification, 67% full-package branch coverage,
 the 120-second bounded runner, 180-second serial performance command and 600-second
-quality limits. Fresh exact-head local and hosted gates and both independent reviews
-remain required. No actual allowed runtime or hard-stop limit increases.
+quality limits. Fresh exact-head local and hosted gates and applicable independent
+reviews remain required. No actual allowed runtime or hard-stop limit increases.
 
 Historical constants, source snapshots, costs, observations, memberships and outcomes
 retain their original meaning. The maximum-of-current-and-pinned-historical dispatch
