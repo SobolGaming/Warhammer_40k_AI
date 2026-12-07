@@ -238,7 +238,9 @@ def score_selected_secondary_mission_at_boundary(
         or record not in state.objective_control_records
     ):
         raise GameLifecycleError("Selected Secondary scoring boundary or card drifted.")
-    discovered = secondary_card_boundary_award(state=state, record=record, card=card_state)
+    discovered = secondary_card_boundary_award(
+        state=state, record=record, card=card_state, event_log=event_log
+    )
     if discovered is None:
         raise GameLifecycleError("State-backed secondary mission requirements are not met.")
     condition_context, required_award = discovered

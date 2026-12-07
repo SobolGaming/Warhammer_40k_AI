@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.event_log import EventLog
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
@@ -17,6 +17,7 @@ from warhammer40k_core.engine.scoring import (
     SecondaryMissionCardMode,
     SecondaryMissionCardState,
     SecondaryMissionCardStatus,
+    SecondaryUnitDestructionState,
     TacticalSecondaryAchievementContext,
     VictoryPointAward,
     VictoryPointSourceKind,
@@ -157,7 +158,9 @@ def score_or_record_secondary_card(
         ),
         allow_selected=allow_selected,
     )
-    discovered = secondary_card_boundary_award(state=state, record=record, card=card)
+    discovered = secondary_card_boundary_award(
+        state=state, record=record, card=card, event_log=event_log
+    )
     if discovered is None:
         return
     context, award = discovered
@@ -200,6 +203,7 @@ def secondary_card_boundary_award(
     state: GameState,
     record: ObjectiveControlRecord,
     card: SecondaryMissionCardState,
+    event_log: EventLog | None = None,
 ) -> tuple[SecondaryScoringConditionContext, VictoryPointAward] | None:
     """Qualify an achieved card without recording evidence, points or a choice."""
     if state.mission_setup is None:
@@ -236,6 +240,7 @@ def secondary_card_boundary_award(
         player_id=card.player_id,
         record=record,
         selection=selection,
+        event_log=event_log,
     )
     award = policies.secondary_award_from_mission_state(
         player_id=card.player_id,
@@ -246,7 +251,9 @@ def secondary_card_boundary_award(
         hidden=False,
         record=record,
         mission_setup=mission_setup,
-        unit_destruction_states=tuple(state.secondary_unit_destruction_states),
+        unit_destruction_states=cast(
+            tuple[SecondaryUnitDestructionState, ...], context.unit_destruction_states
+        ),
         objective_cleanse_states=tuple(state.secondary_objective_cleanse_states),
         terrain_plunder_states=tuple(state.secondary_terrain_plunder_states),
         enemy_unit_ids_in_player_deployment_zone=context.enemy_unit_ids_in_player_deployment_zone,

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.objective_control import ObjectiveControlRecord
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.primary_historical_events import primary_casualty_receipt_ids
 from warhammer40k_core.engine.secondary_deployment_zone_evidence import (
     enemy_unit_ids_in_player_deployment_zone_for_secondary_boundary,
     enemy_unit_ids_in_player_deployment_zone_from_battlefield,
@@ -22,6 +23,7 @@ from warhammer40k_core.engine.secondary_scoring_occupancy import (
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.battlefield_state import ModelPlacement
+    from warhammer40k_core.engine.event_log import EventLog
     from warhammer40k_core.engine.game_state import GameState
     from warhammer40k_core.engine.scoring import SecondaryMissionCardState
 
@@ -38,6 +40,7 @@ def secondary_scoring_condition_context_from_state(
     player_id: str,
     record: ObjectiveControlRecord,
     selection: SecondaryMissionSelection | None,
+    event_log: EventLog | None = None,
 ) -> SecondaryScoringConditionContext:
     from warhammer40k_core.engine.game_state import GameState as _GameState
 
@@ -101,17 +104,51 @@ def secondary_scoring_condition_context_from_state(
         raise GameLifecycleError(
             "Secondary scoring context requires deployment-zone occupancy evidence."
         )
+    unit_destruction_states = tuple(state.secondary_unit_destruction_states)
+    if (
+        len(authorities) == 1
+        and authorities[0].boundary_checkpoint.has_secondary_scoring_authority_witnesses
+    ):
+        from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
+            primary_unit_destruction_states_from_checkpoint,
+        )
+
+        primary_ids = frozenset(
+            row.destruction_id
+            for row in primary_unit_destruction_states_from_checkpoint(
+                authorities[0].boundary_checkpoint
+            )
+        )
+        unit_destruction_states = tuple(
+            row
+            for row in unit_destruction_states
+            if row.source_primary_destruction_id in primary_ids
+        )
+    boundary_departure_ids = None
+    if event_log is not None:
+        from warhammer40k_core.engine.objective_control_record_authority import (
+            objective_control_boundary_event_index_or_none,
+        )
+
+        events = event_log.records
+        boundary_index = objective_control_boundary_event_index_or_none(
+            event_records=events, record=record
+        )
+        if boundary_index is not None:
+            boundary_departure_ids = primary_casualty_receipt_ids(
+                events[:boundary_index], departures=True
+            )
     return SecondaryScoringConditionContext(
         record=record,
         mission_setup=mission_setup,
         player_id=player_id,
-        unit_destruction_states=tuple(state.secondary_unit_destruction_states),
+        unit_destruction_states=unit_destruction_states,
         objective_cleanse_states=tuple(state.secondary_objective_cleanse_states),
         terrain_plunder_states=tuple(state.secondary_terrain_plunder_states),
         enemy_unit_ids_in_player_deployment_zone=enemy_zone_ids,
         starting_strength_records=tuple(state.starting_strength_records),
         model_destruction_states=secondary_model_destructions_for_boundary(
-            state=state, record=record
+            state=state, record=record, boundary_departure_ids=boundary_departure_ids
         ),
         occupancy=occupancy,
         game_length_battle_rounds=(

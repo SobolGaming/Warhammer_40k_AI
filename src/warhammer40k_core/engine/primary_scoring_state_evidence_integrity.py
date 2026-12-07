@@ -34,6 +34,9 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.faction_content.activation import RuntimeContentActivation
     from warhammer40k_core.engine.faction_rule_execution import FactionRuleExecutionRegistry
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.primary_battlefield_departure import (
+        PrimaryBattlefieldDepartureState,
+    )
     from warhammer40k_core.engine.primary_scoring_state_evidence import (
         PrimaryScoringStateEvidence,
     )
@@ -309,12 +312,22 @@ def validate_primary_scoring_state_evidence_restore_authority(
         policies_by_id=policies_by_id,
         battle_phase_sequence=phase_sequence,
     )
-    _validate_authoritative_departures(evidence=evidence, state=state, record=record)
+    same_context_is_historical = (
+        record.timing is ObjectiveControlTiming.TURN_END
+        and evidence.scoring_boundary_kind.value == "ordinary"
+    )
+    _validate_authoritative_departures(
+        evidence=evidence,
+        state=state,
+        record=record,
+        same_context_is_historical=same_context_is_historical,
+    )
     validate_primary_scoring_destruction_history_authority(
         state=state,
         record=record,
         destruction_state_ids=evidence.primary_unit_destruction_state_ids,
         end_of_battle=evidence.scoring_boundary_kind.value == "end_of_battle",
+        same_context_is_historical=same_context_is_historical,
     )
     _validate_authoritative_progress(evidence=evidence, state=state, record=record)
     _validate_authoritative_position_identities(evidence=evidence, state=state)
@@ -621,6 +634,7 @@ def _validate_authoritative_departures(
     evidence: PrimaryScoringStateEvidence,
     state: GameState,
     record: ObjectiveControlRecord,
+    same_context_is_historical: bool,
 ) -> None:
     phase_sequence = tuple(phase.value for phase in state.battle_phase_sequence)
     record_key = _record_boundary_key(
@@ -628,10 +642,10 @@ def _validate_authoritative_departures(
         turn_order=state.turn_order,
         battle_phase_sequence=phase_sequence,
     )
-    expected = tuple(
-        departure
-        for departure in state.primary_battlefield_departure_states
-        if _event_boundary_key(
+    included_ids = {row.departure_id for row in evidence.primary_battlefield_departure_states}
+    expected: list[PrimaryBattlefieldDepartureState] = []
+    for departure in state.primary_battlefield_departure_states:
+        key = _event_boundary_key(
             label="Primary scoring authoritative battlefield departure",
             battle_round=departure.battle_round,
             active_player_id=departure.active_player_id,
@@ -639,9 +653,17 @@ def _validate_authoritative_departures(
             turn_order=state.turn_order,
             battle_phase_sequence=phase_sequence,
         )
-        <= record_key
-    )
-    if evidence.primary_battlefield_departure_states != expected:
+        if key > record_key:
+            continue
+        # The event-backed restore validates exact same-phase membership at commit.
+        if (
+            same_context_is_historical
+            and key[:3] == record_key[:3]
+            and departure.departure_id not in included_ids
+        ):
+            continue
+        expected.append(departure)
+    if evidence.primary_battlefield_departure_states != tuple(expected):
         raise GameLifecycleError(
             "Primary scoring battlefield departure history is incomplete for "
             "authoritative GameState."

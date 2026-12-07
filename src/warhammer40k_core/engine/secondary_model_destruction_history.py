@@ -63,7 +63,10 @@ class SecondaryModelDestructionState:
 
 
 def secondary_model_destructions_for_boundary(
-    *, state: GameState, record: ObjectiveControlRecord
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    boundary_departure_ids: frozenset[str] | None = None,
 ) -> tuple[SecondaryModelDestructionState, ...]:
     """Preserve occurrence turns and physical ownership without completing a unit."""
     models = {
@@ -76,6 +79,11 @@ def secondary_model_destructions_for_boundary(
     result: list[SecondaryModelDestructionState] = []
     for departure in state.primary_battlefield_departure_states:
         if departure.removal_kind is not BattlefieldRemovalKind.DESTROYED:
+            continue
+        if (
+            boundary_departure_ids is not None
+            and departure.departure_id not in boundary_departure_ids
+        ):
             continue
         if (
             _context_key(state, departure.battle_round, departure.active_player_id, departure.phase)
@@ -103,8 +111,17 @@ def validate_secondary_model_destruction_boundary_history(
     state: GameState,
     record: ObjectiveControlRecord,
     history: tuple[SecondaryModelDestructionState, ...],
+    boundary_departure_ids: frozenset[str] | None = None,
 ) -> None:
-    expected = secondary_model_destructions_for_boundary(state=state, record=record)
+    expected = secondary_model_destructions_for_boundary(
+        state=state, record=record, boundary_departure_ids=boundary_departure_ids
+    )
+    if boundary_departure_ids is not None:
+        if history != expected:
+            raise GameLifecycleError(
+                "Secondary model destruction history drifted from its boundary."
+            )
+        return
     by_id = {row.departure.departure_id: row for row in expected}
     if len({row.departure.departure_id for row in history}) != len(history):
         raise GameLifecycleError("Secondary model destruction history duplicates an occurrence.")

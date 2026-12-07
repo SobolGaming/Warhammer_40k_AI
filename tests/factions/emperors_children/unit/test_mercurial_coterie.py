@@ -19,6 +19,7 @@ from tests.order135_transport_helpers import (
     submit_transport_choice,
     transport_config,
 )
+from tests.psychic_modifier_helpers import submit_fixture_request
 from tests.secondary_destruction_helpers import record_current_turn_start_evidence_for_fixture
 from tests.shared.category_migration.return_on_death import _placement_result
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
@@ -60,6 +61,8 @@ from warhammer40k_core.engine.catalog_prebattle_redeploy import (
 )
 from warhammer40k_core.engine.command_stratagems import resolve_command_stratagems
 from warhammer40k_core.engine.damage_allocation import (
+    DECLINE_FEEL_NO_PAIN_OPTION_ID,
+    SELECT_FEEL_NO_PAIN_DECISION_TYPE,
     DamageKind,
     FeelNoPainSource,
     MortalWoundApplicationProgress,
@@ -142,6 +145,10 @@ from warhammer40k_core.engine.mortal_wound_destruction_routing import (
     continue_rule_mortal_wound_application,
     pending_rule_mortal_wound_destructions,
     progress_from_destruction_start,
+    queue_rule_mortal_wound_request,
+)
+from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
+    MortalWoundFeelNoPainContinuationHookRegistry,
 )
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     MORTAL_WOUND_MODEL_ALLOCATED_EVENT_TYPE,
@@ -156,6 +163,7 @@ from warhammer40k_core.engine.mortal_wound_target_lineage import MortalWoundTarg
 from warhammer40k_core.engine.move_completed_stratagem_candidates import (
     enemy_move_range_stratagem_candidates,
 )
+from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import (
     BattlePhase,
     GameLifecycleError,
@@ -169,6 +177,7 @@ from warhammer40k_core.engine.phases.movement_state import MovementPhaseState
 from warhammer40k_core.engine.phases.shooting_handler import ShootingPhaseHandler
 from warhammer40k_core.engine.phases.shooting_model import ShootingPhaseState
 from warhammer40k_core.engine.placement import create_deterministic_battlefield_scenario
+from warhammer40k_core.engine.reaction_queue import ReactionQueue
 from warhammer40k_core.engine.reserves import (
     ReserveKind,
     ReserveOrigin,
@@ -188,6 +197,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     HitRollMinimumUnmodifiedSuccessContext,
     HitRollModifierContext,
     ObjectiveControlModifierContext,
+    RuntimeModifierRegistry,
     SaveOptionModifierContext,
     UnitCharacteristicModifierContext,
     WeaponProfileModifierContext,
@@ -197,6 +207,7 @@ from warhammer40k_core.engine.saves import SaveKind, SaveOption, saving_throw_ro
 from warhammer40k_core.engine.sequencing import (
     SEQUENCING_DECISION_TYPE,
     SequencingRequirement,
+    is_select_next_sequencing_participant_request,
     sequencing_decision_event_from_request,
 )
 from warhammer40k_core.engine.shooting_phase_start_hooks import ShootingPhaseStartRequestContext
@@ -2406,10 +2417,14 @@ def test_coterie_restore_rejects_eventless_pact_points_during_setup() -> None:
         GameLifecycle.from_payload(payload)
 
 
-@pytest.mark.parametrize("round_end", [False, True])
-def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore(
-    round_end: bool,
-) -> None:
+def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore() -> None:
+    session, _ = _start_native_cargo_warlord_session()
+    initial = session.lifecycle.to_payload()
+    results = (session.lifecycle, GameLifecycle.from_payload(initial))
+    _exercise_native_cargo_destruction(results)
+
+
+def _start_native_cargo_warlord_session() -> tuple[LocalGameSession, GameConfig]:
     config = transport_config()
     alpha, beta = config.army_muster_requests
     warlord = WarlordSelection(
@@ -2429,26 +2444,25 @@ def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore(
             break
         request = status.decision_request
         assert request is not None, status.to_payload()
-        submit_transport_choice(session, request)
+        if request.decision_type == "select_secondary_missions":
+            submitted = session.submit_option(
+                request_id=request.request_id,
+                result_id=f"{request.request_id}:cargo-secondary",
+                option_id="fixed:assassination:bring_it_down",
+            )
+            assert submitted.status_kind is not LifecycleStatusKind.INVALID, submitted.to_payload()
+        else:
+            submit_transport_choice(session, request)
     else:
         raise AssertionError("Native cargo fixture did not enter the battle.")
+    return session, config
 
-    initial = session.lifecycle.to_payload()
-    results = (session.lifecycle, GameLifecycle.from_payload(initial))
+
+def _exercise_native_cargo_destruction(results: tuple[GameLifecycle, GameLifecycle]) -> None:
     for lifecycle in results:
         state = lifecycle.state
         assert state is not None
         decisions = lifecycle.decision_controller
-        if round_end:
-            # The native setup supplies the transport and its physical cargo.
-            # This isolated tail begins with the final player's completed turn.
-            state.active_player_id = state.turn_order[-1]
-            state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
-            decisions = DecisionController()
-            lifecycle.decision_controller = decisions
-            record_current_turn_start_evidence_for_fixture(
-                state=state, event_log=decisions.event_log
-            )
         owner = "player-a"
         phase = state.current_battle_phase
         assert phase is not None
@@ -2490,18 +2504,15 @@ def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore(
             )
         assert lifecycle.to_payload() == before
 
-        if round_end:
-            _complete_native_cargo_round_boundary(config, state, decisions, progress, frozen)
-        else:
-            routed = continue_rule_mortal_wound_application(
-                state=state,
-                decisions=decisions,
-                request_id=state.next_decision_request_id(),
-                progress=progress,
-                dice_manager=dice,
-                unplaced_target=frozen,
-            )
-            assert routed.request is None
+        routed = continue_rule_mortal_wound_application(
+            state=state,
+            decisions=decisions,
+            request_id=state.next_decision_request_id(),
+            progress=progress,
+            dice_manager=dice,
+            unplaced_target=frozen,
+        )
+        assert routed.request is None
         assert state.transport_cargo_state_for_embarked_unit(PASSENGER) is None
         assert state.transport_cargo_state_for_transport(CARRIER) is not None
         assert state.battlefield_state is not None
@@ -2509,86 +2520,308 @@ def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore(
         (loss,) = state.primary_unit_destruction_states
         assert loss.destroyed_unit_instance_id == PASSENGER
         assert loss.destroying_player_id == owner
-        if round_end:
-            for event_type in (
-                "unplaced_rule_model_destroyed",
-                "primary_battlefield_departure_recorded",
-                "primary_unit_destruction_recorded",
-            ):
-                assert (
-                    sum(event.event_type == event_type for event in decisions.event_log.records)
-                    == 1
-                )
-        else:
-            assert (
-                GameLifecycle.from_payload(lifecycle.to_payload()).to_payload()
-                == lifecycle.to_payload()
-            )
+        assert (
+            GameLifecycle.from_payload(lifecycle.to_payload()).to_payload()
+            == lifecycle.to_payload()
+        )
     assert results[0].to_payload() == results[1].to_payload()
 
 
-def _complete_native_cargo_round_boundary(
-    config: GameConfig,
-    state: GameState,
-    decisions: DecisionController,
-    progress: MortalWoundApplicationProgress,
-    frozen: MortalWoundTargetLineage,
+@pytest.mark.parametrize("late", [False, True], ids=["pre-checkpoint", "round-end"])
+@pytest.mark.parametrize("protection_choice", [False, True])
+def test_native_turn_end_scoring_freezes_cargo_casualties(
+    late: bool, protection_choice: bool, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    session, config = _start_native_cargo_warlord_session()
+    state = session.lifecycle.state
+    assert state is not None
+    (model,) = rules_unit_view_by_id(state=state, unit_instance_id=PASSENGER).own_models
+    if protection_choice:
+        state.record_model_feel_no_pain_sources(
+            model_instance_id=model.model_instance_id,
+            sources=(FeelNoPainSource(source_id="fixture:pending-cargo-protection", threshold=6),),
+            decline_allowed=True,
+        )
+    trigger = TimingTriggerKind.END_BATTLE_ROUND if late else TimingTriggerKind.START_PHASE
+    index = _cargo_casualty_timing_index(trigger)
+    runtime = build_runtime_content_bundle_for_armies(
+        config=config, armies=tuple(state.army_definitions)
+    )
+    if not late:
+        _inject_early_cargo_fight(monkeypatch, index, config)
+    (protection,) = coterie_rule.runtime_contribution().mortal_wound_feel_no_pain_hook_bindings
+    runtime = replace(
+        runtime,
+        event_index=index,
+        mortal_wound_feel_no_pain_hook_registry=(
+            MortalWoundFeelNoPainContinuationHookRegistry.from_bindings(
+                (
+                    *runtime.mortal_wound_feel_no_pain_hook_registry.all_bindings(),
+                    replace(
+                        protection,
+                        hook_id="fixture:cargo-protection",
+                        source_id="fixture:unplaced-warlord-rule",
+                        source_kind="fixture:cargo-penalty",
+                    ),
+                )
+            )
+        ),
+    )
+
+    def restore(run: LocalGameSession) -> LocalGameSession:
+        return LocalGameSession(
+            lifecycle=GameLifecycle.from_payload(
+                run.lifecycle.to_payload(), runtime_content_bundle=runtime
+            )
+        )
+
+    session = restore(session)
+    replay = restore(session)
+    if protection_choice:
+        pending = _advance_cargo_scoring_round(session, stop_at_protection=True)
+        assert pending is not None
+        restored = restore(session)
+        assert restored.lifecycle.to_payload() == session.lifecycle.to_payload()
+        assert restored.lifecycle.decision_controller.queue.pending_requests == (pending,)
+    else:
+        restored = restore(session)
+    # The Core transport fixture injects its timing binding into every playthrough.
+    for run in (session, restored, replay):
+        assert _advance_cargo_scoring_round(run, stop_at_protection=False) is None
+        _assert_cargo_scoring_round(run, late=late)
+    terminal = session.lifecycle.to_payload()
+    assert restored.lifecycle.to_payload() == terminal
+    assert replay.lifecycle.to_payload() == terminal
+    assert restore(session).lifecycle.to_payload() == terminal
+
+
+def _cargo_casualty_timing_index(trigger: TimingTriggerKind) -> RuntimeContentEventIndex:
     subscription = RuntimeContentEventSubscription(
-        subscription_id="fixture:native-cargo-round-end",
-        source_rule_id=progress.source_rule_id,
-        trigger_kind=TimingTriggerKind.END_BATTLE_ROUND,
-        handler_id="fixture:native-cargo-round-end-handler",
+        subscription_id=f"fixture:native-cargo-casualty:{trigger.value}",
+        source_rule_id="fixture:unplaced-warlord-rule",
+        trigger_kind=trigger,
+        handler_id="fixture:native-cargo-casualty-handler",
     )
 
     def apply(context: RuntimeContentEventContext) -> RuntimeContentEventResult:
-        game, controller = context.state, context.decisions
+        game, decisions = context.state, context.decisions
+        phase = game.current_battle_phase
+        assert phase is BattlePhase.FIGHT
+        (model,) = rules_unit_view_by_id(state=game, unit_instance_id=PASSENGER).own_models
+        frozen = MortalWoundTargetLineage.freeze_for_unplaced_rule(
+            state=game, target_unit_instance_id=PASSENGER, owner_player_id=context.event.player_id
+        )
+        progress = MortalWoundApplicationProgress.start(
+            application_id="fixture:paired-cargo-penalty",
+            source_rule_id=subscription.source_rule_id,
+            source_context={"source_kind": "fixture:cargo-penalty"},
+            target_unit_instance_id=PASSENGER,
+            defender_player_id=context.event.player_id,
+            priority_model_ids=(model.model_instance_id,),
+            mortal_wounds=model.current_wounds,
+            spill_over=False,
+            destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+                state=game,
+                destroying_player_id=context.event.player_id,
+                source_rules_unit_instance_id=None,
+                source_model_instance_id=None,
+                destruction_source_kind=DestructionSourceKind.ABILITY,
+                action_phase=phase,
+                source_step=subscription.source_rule_id,
+            ),
+        )
         routed = continue_rule_mortal_wound_application(
             state=game,
-            decisions=controller,
+            decisions=decisions,
             request_id=game.next_decision_request_id(),
             progress=progress,
-            dice_manager=DiceRollManager(game.private_rng_seed, event_log=controller.event_log),
+            dice_manager=DiceRollManager(game.private_rng_seed, event_log=decisions.event_log),
             unplaced_target=frozen,
         )
-        assert routed.request is None
+        if routed.request is not None:
+            queue_rule_mortal_wound_request(decisions, routed.request)
         return RuntimeContentEventResult.applied(subscription)
 
     def candidates(context: RuntimeContentEventContext) -> tuple[TimingRuleCandidate, ...]:
-        if context.event.player_id != progress.defender_player_id:
+        game, event = context.state, context.event
+        if (
+            event.battle_round != 1
+            or event.player_id != "player-a"
+            or game.active_player_id != game.turn_order[-1]
+            or game.current_battle_phase is not BattlePhase.FIGHT
+        ):
             return ()
         item = runtime_event_candidate(
             context,
             subscription,
-            occurrence_id=progress.application_id,
+            occurrence_id="fixture:paired-cargo-penalty",
             requirement=SequencingRequirement.MANDATORY,
             handler=apply,
         )
         return () if item is None else (item,)
 
-    index = RuntimeContentEventIndex.from_subscriptions(
-        (subscription,),
-        handler_registry=RuntimeContentEventHandlerRegistry.from_bindings(
-            (
-                RuntimeContentEventHandlerBinding(
-                    handler_id=subscription.handler_id, handler=apply, candidate_handler=candidates
+    registry = RuntimeContentEventHandlerRegistry.from_bindings(
+        (
+            RuntimeContentEventHandlerBinding(
+                handler_id=subscription.handler_id, handler=apply, candidate_handler=candidates
+            ),
+        )
+    )
+    return RuntimeContentEventIndex.from_subscriptions((subscription,), handler_registry=registry)
+
+
+def _advance_cargo_scoring_round(
+    session: LocalGameSession,
+    *,
+    stop_at_protection: bool,
+) -> DecisionRequest | None:
+    lifecycle = session.lifecycle
+    for _ in range(45):
+        status = session.advance_until_decision_or_terminal()
+        game = lifecycle.state
+        assert game is not None
+        if game.battle_round == 2:
+            return None
+        request = status.decision_request
+        assert request is not None, status.to_payload()
+        if request.decision_type == SELECT_FEEL_NO_PAIN_DECISION_TYPE:
+            if stop_at_protection:
+                return request
+            option_id = DECLINE_FEEL_NO_PAIN_OPTION_ID
+        elif request.decision_type == "select_movement_action":
+            option_id = "remain_stationary"
+        elif request.decision_type == "select_shooting_unit":
+            option_id = "complete_shooting_phase"
+        elif request.decision_type == "select_charging_unit":
+            option_id = "complete_charge_phase"
+        elif is_select_next_sequencing_participant_request(request):
+            option_id = request.options[0].option_id
+        elif request.decision_type == "use_stratagem":
+            option_id = "decline_stratagem_window"
+        else:
+            submit_fixture_request(session, request)
+            continue
+        result = session.submit_option(
+            request_id=request.request_id,
+            result_id=f"{request.request_id}:cargo-round",
+            option_id=option_id,
+        )
+        assert result.status_kind is not LifecycleStatusKind.INVALID, result.to_payload()
+    raise AssertionError("Native cargo scoring did not complete the round.")
+
+
+def _inject_early_cargo_fight(
+    monkeypatch: pytest.MonkeyPatch, index: RuntimeContentEventIndex, config: GameConfig
+) -> None:
+    original_begin = FightPhaseHandler.begin_phase
+    army_catalog = config.army_catalog
+    assert army_catalog is not None
+
+    def begin_phase(
+        self: FightPhaseHandler,
+        *,
+        state: GameState,
+        decisions: DecisionController,
+        reaction_queue: ReactionQueue | None = None,
+    ) -> LifecycleStatus:
+        assert state.active_player_id is not None
+        early = index.candidates_for(
+            RuntimeContentEventContext(
+                event=RuntimeContentEvent(
+                    event_id="fixture:pre-checkpoint-cargo-fight",
+                    game_id=state.game_id,
+                    battle_round=state.battle_round,
+                    player_id="player-a",
+                    active_player_id=state.active_player_id,
+                    phase=BattlePhase.FIGHT,
+                    trigger_kind=TimingTriggerKind.START_PHASE,
                 ),
+                state=state,
+                decisions=decisions,
+                ruleset_descriptor=config.ruleset_descriptor,
+                army_catalog=army_catalog,
+                runtime_modifier_registry=RuntimeModifierRegistry.empty(),
             )
-        ),
+        )
+        if early:
+            (candidate,) = early
+            status = candidate.activate()
+            if status is not None:
+                assert isinstance(status, LifecycleStatus)
+                return status
+        return original_begin(self, state=state, decisions=decisions, reaction_queue=reaction_queue)
+
+    monkeypatch.setattr(FightPhaseHandler, "begin_phase", begin_phase)
+
+
+def _assert_cargo_scoring_round(session: LocalGameSession, *, late: bool) -> None:
+    lifecycle = session.lifecycle
+    state = lifecycle.state
+    assert state is not None
+    events = lifecycle.decision_controller.event_log.records
+    assert state.transport_cargo_state_for_embarked_unit(PASSENGER) is None
+    assert state.transport_cargo_state_for_transport(CARRIER) is not None
+    (turn_end,) = (
+        row
+        for row in state.objective_control_records
+        if row.timing is ObjectiveControlTiming.TURN_END
+        and row.battle_round == 1
+        and row.active_player_id == state.turn_order[-1]
     )
-    descriptor = config.ruleset_descriptor
-    tail = BattleRoundFlow(
-        phase_handlers={
-            BattlePhase.FIGHT: FightPhaseHandler(
-                ruleset_descriptor=descriptor, army_catalog=config.army_catalog
-            )
-        },
-        runtime_event_index=index,
-        ruleset_descriptor=descriptor,
-        army_catalog=config.army_catalog,
+    (boundary_index,) = (
+        index
+        for index, event in enumerate(events)
+        if event.event_type == "end_boundary_objective_control_determined"
+        and isinstance(event.payload, dict)
+        and event.payload.get("record_ids") == [turn_end.record_id]
     )
-    status = tail.advance(state=state, decisions=decisions)
-    assert state.battle_round == 2, status.to_payload()
+    for event_type in (
+        "unplaced_rule_model_destroyed",
+        "primary_battlefield_departure_recorded",
+        "primary_unit_destruction_recorded",
+    ):
+        (index,) = (index for index, event in enumerate(events) if event.event_type == event_type)
+        assert (index > boundary_index) is late
+    evidence = tuple(
+        row
+        for row in state.secondary_scoring_state_evidence_records
+        if row.secondary_mission_id == "assassination"
+    )
+    assert len(evidence) == int(not late)
+    if evidence:
+        (row,) = evidence
+        assert row.objective_control_record_id == turn_end.record_id
+        assert len(row.model_destruction_states) == 1
+        assert row.scoring_player_id == "player-b"
+    awards = tuple(
+        transaction
+        for transaction in state.victory_point_ledger_for_player("player-b").transactions
+        if transaction.source_id == "assassination"
+    )
+    assert len(awards) == int(not late)
+    if awards:
+        assert awards[0].amount >= 3
+    (destruction,) = state.primary_unit_destruction_states
+    (departure,) = state.primary_battlefield_departure_states
+    primary_evidence = tuple(
+        row
+        for row in state.primary_scoring_state_evidence_records
+        if row.objective_control_record_id == turn_end.record_id
+    )
+    assert primary_evidence
+    for commit_evidence in primary_evidence:
+        assert (
+            destruction.destruction_id in commit_evidence.primary_unit_destruction_state_ids
+        ) is not late
+        assert (departure in commit_evidence.primary_battlefield_departure_states) is not late
+    commits = tuple(
+        event.payload
+        for event in events
+        if event.event_type == "primary_scoring_commit_checkpoint_recorded"
+        and isinstance(event.payload, dict)
+        and event.payload.get("objective_control_record_id") == turn_end.record_id
+    )
+    assert len(commits) == len(primary_evidence)
 
 
 def _assert_coterie_pact_point_effects(

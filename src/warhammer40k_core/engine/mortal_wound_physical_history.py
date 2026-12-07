@@ -62,10 +62,6 @@ def physical_mortal_wound_damage_snapshot_from_event(
     The application owner authenticates these events before physical history is
     replayed. Correlation uses that owner's exact start/completion relationship.
     """
-    snapshot = direct_mortal_wound_damage_snapshot_from_event(event)
-    if snapshot is not None:
-        application_id, applications = _nonlethal_snapshot(snapshot)
-        return application_id, applications, "battlefield"
     transport_hazard = transport_hazard_mortal_wounds_from_completion_event(event)
     if (
         transport_hazard is not None
@@ -109,6 +105,10 @@ def physical_mortal_wound_damage_snapshot_from_event(
                 return application_id, applications, "unplaced"
             return application_id, applications, "embarked" if embedded else "battlefield"
         return None
+    snapshot = direct_mortal_wound_damage_snapshot_from_event(event)
+    if snapshot is not None:
+        application_id, applications = _nonlethal_snapshot(snapshot)
+        return application_id, applications, "battlefield"
     if event.event_type == "rule_mortal_wound_destructions_started":
         from warhammer40k_core.engine.mortal_wound_destruction_routing import (
             progress_from_destruction_start,
