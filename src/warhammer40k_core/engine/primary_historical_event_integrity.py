@@ -46,6 +46,9 @@ from warhammer40k_core.engine.transports import (
     DisembarkModeKind,
     disembarked_unit_state_from_event_payload,
 )
+from warhammer40k_core.engine.unplaced_rule_mortal_wound_casualty import (
+    UNPLACED_RULE_CASUALTY_EVENT,
+)
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
@@ -415,7 +418,7 @@ def _validate_no_missing_model_destroyed_departures(
         for component_id in identity.component_unit_instance_ids
     }
     for record in event_records:
-        if record.event_type != "model_destroyed":
+        if record.event_type not in {"model_destroyed", UNPLACED_RULE_CASUALTY_EVENT}:
             continue
         payload = _event_payload(record, event_name="model_destroyed")
         if payload.get("game_id") != state.game_id:
@@ -483,7 +486,7 @@ def _model_destroyed_departure_source(
     component_by_model_id: dict[str, str],
 ) -> _DestroyedDepartureSource:
     event = events_by_id.get(event_id)
-    if event is None or event.event_type != "model_destroyed":
+    if event is None or event.event_type not in {"model_destroyed", UNPLACED_RULE_CASUALTY_EVENT}:
         raise GameLifecycleError(
             "Primary destroyed departure references no authoritative model_destroyed event."
         )
@@ -825,21 +828,29 @@ def _validate_attributed_destruction_events(
             "Attributed Primary destruction requires a model_destroyed event ID."
         )
     model_destroyed_event = events_by_id.get(model_destroyed_event_id)
-    if model_destroyed_event is None or model_destroyed_event.event_type != "model_destroyed":
+    if model_destroyed_event is None or model_destroyed_event.event_type not in {
+        "model_destroyed",
+        UNPLACED_RULE_CASUALTY_EVENT,
+    }:
         raise GameLifecycleError(
             "Attributed Primary destruction references no authoritative model_destroyed event."
         )
     payload = _event_payload(model_destroyed_event, event_name="model_destroyed")
-    attribution = ModelDestructionAttribution.from_model_destroyed_payload(payload)
+    unplaced = model_destroyed_event.event_type == UNPLACED_RULE_CASUALTY_EVENT
+    attribution = (
+        ModelDestructionAttribution.from_model_destroyed_payload(payload.get("attribution"))
+        if unplaced
+        else ModelDestructionAttribution.from_model_destroyed_payload(payload)
+    )
     if attribution != destruction.destruction_attribution:
         raise GameLifecycleError(
             "Attributed Primary destruction attribution drifted from model_destroyed evidence."
         )
-    if "source_rules_unit_objective_proximity_witness" not in payload:
+    if not unplaced and "source_rules_unit_objective_proximity_witness" not in payload:
         raise GameLifecycleError(
             "Attributed Primary destruction model_destroyed evidence lacks a source witness."
         )
-    raw_source_witness = payload["source_rules_unit_objective_proximity_witness"]
+    raw_source_witness = payload.get("source_rules_unit_objective_proximity_witness")
     event_source_witness = (
         None
         if raw_source_witness is None
@@ -849,13 +860,7 @@ def _validate_attributed_destruction_events(
         raise GameLifecycleError(
             "Attributed Primary destruction source witness drifted from model_destroyed evidence."
         )
-    if "destroyed_rules_unit_objective_proximity_witness" not in payload:
-        raise GameLifecycleError(
-            "Attributed Primary destruction model_destroyed evidence lacks a destroyed witness."
-        )
-    destroyed_witness = RulesUnitObjectiveProximityWitness.from_payload(
-        payload["destroyed_rules_unit_objective_proximity_witness"]
-    )
+
     destroyed_model_id = payload.get("model_instance_id")
     if type(destroyed_model_id) is not str:
         raise GameLifecycleError(
@@ -866,14 +871,25 @@ def _validate_attributed_destruction_events(
         raise GameLifecycleError(
             "Attributed Primary destruction model drifted from its starting rules unit."
         )
-    _validate_destroyed_witness_identity(
-        state=state,
-        identity=identity,
-        final_component_id=final_component_id,
-        witness=destroyed_witness,
-        model_ids_by_unit_id=model_ids_by_unit_id,
-        rules_unit_components_by_id=rules_unit_components_by_id,
-    )
+    if unplaced:
+        if (
+            raw_source_witness is not None
+            or "destroyed_rules_unit_objective_proximity_witness" in payload
+        ):
+            raise GameLifecycleError("Unplaced rule casualty cannot claim battlefield witnesses.")
+        if payload.get("phase") != destruction.phase:
+            raise GameLifecycleError("Unplaced rule casualty phase drift.")
+    else:
+        _validate_destroyed_witness_identity(
+            state=state,
+            identity=identity,
+            final_component_id=final_component_id,
+            witness=RulesUnitObjectiveProximityWitness.from_payload(
+                payload.get("destroyed_rules_unit_objective_proximity_witness")
+            ),
+            model_ids_by_unit_id=model_ids_by_unit_id,
+            rules_unit_components_by_id=rules_unit_components_by_id,
+        )
     if payload.get("game_id") != destruction.game_id:
         raise GameLifecycleError(
             "Attributed Primary destruction game drifted from model_destroyed evidence."
@@ -1223,7 +1239,10 @@ def _validate_no_omitted_event_backed_departures(
         if event_id is None:
             continue
         event = events_by_id.get(event_id)
-        if event is None or event.event_type != "model_destroyed":
+        if event is None or event.event_type not in {
+            "model_destroyed",
+            UNPLACED_RULE_CASUALTY_EVENT,
+        }:
             raise GameLifecycleError(
                 "Primary destruction departure references no model_destroyed event."
             )

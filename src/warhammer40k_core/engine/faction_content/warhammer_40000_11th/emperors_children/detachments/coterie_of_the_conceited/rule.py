@@ -48,6 +48,7 @@ from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
     MortalWoundFeelNoPainContinuationContext,
     MortalWoundFeelNoPainContinuationHookBinding,
 )
+from warhammer40k_core.engine.mortal_wound_target_lineage import MortalWoundTargetLineage
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus, SetupStep
 from warhammer40k_core.engine.retained_model_presence import model_is_present_on_battlefield
 from warhammer40k_core.engine.rule_execution import (
@@ -331,13 +332,17 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
     )
     passed = len(casualties) >= amount
     warlord_id = None if passed else _living_warlord(army)
+    unplaced_target = None
     if warlord_id is not None and not model_is_present_on_battlefield(
         state=state, model_instance_id=warlord_id
     ):
-        return RuntimeContentEventResult.unsupported(
-            _END_ROUND,
-            reason="off_battlefield_pledge_penalty",
-            replay_payload={"model_instance_id": warlord_id, "battle_round": state.battle_round},
+        target = rules_unit_view_by_id(
+            state=state, unit_instance_id=state.unit_instance_id_for_model(warlord_id)
+        )
+        unplaced_target = MortalWoundTargetLineage.freeze_for_unplaced_rule(
+            state=state,
+            target_unit_instance_id=target.unit_instance_id,
+            owner_player_id=player_id,
         )
     choice = unbound if pledge is None else pledge
     assert choice is not None
@@ -363,7 +368,12 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
     if passed and total - amount < 7 <= total:
         _grant_critical_hits(state, army)
     if warlord_id is not None:
-        _apply_penalty(context, settlement=settlement, model_instance_id=warlord_id)
+        _apply_penalty(
+            context,
+            settlement=settlement,
+            model_instance_id=warlord_id,
+            unplaced_target=unplaced_target,
+        )
     return RuntimeContentEventResult.applied(
         _END_ROUND, replay_payload=validate_json_value(settlement.to_payload())
     )
@@ -429,7 +439,11 @@ def _grant_critical_hits(state: GameState, army: ArmyDefinition) -> None:
 
 
 def _apply_penalty(
-    context: RuntimeContentEventContext, *, settlement: FactionRuleState, model_instance_id: str
+    context: RuntimeContentEventContext,
+    *,
+    settlement: FactionRuleState,
+    model_instance_id: str,
+    unplaced_target: MortalWoundTargetLineage | None,
 ) -> None:
     state, decisions = context.state, context.decisions
     phase = state.current_battle_phase
@@ -475,6 +489,7 @@ def _apply_penalty(
         request_id=state.next_decision_request_id(),
         progress=progress,
         dice_manager=manager,
+        unplaced_target=unplaced_target,
     )
     if routed.request is not None:
         queue_rule_mortal_wound_request(decisions, routed.request)

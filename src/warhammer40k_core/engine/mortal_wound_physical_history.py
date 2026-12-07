@@ -105,6 +105,8 @@ def physical_mortal_wound_damage_snapshot_from_event(
             application_id, applications = _nonlethal_snapshot(
                 (progress.application_id, progress.applications)
             )
+            if progress.target_lineage is not None and progress.target_lineage.is_unplaced_rule:
+                return application_id, applications, "unplaced"
             return application_id, applications, "embarked" if embedded else "battlefield"
         return None
     if event.event_type == "rule_mortal_wound_destructions_started":
@@ -113,6 +115,8 @@ def physical_mortal_wound_damage_snapshot_from_event(
         )
 
         progress = progress_from_destruction_start(event)
+        if progress.target_lineage is not None and progress.target_lineage.is_unplaced_rule:
+            return progress.application_id, progress.applications, "unplaced"
         application_id, applications = _nonlethal_snapshot(
             (progress.application_id, progress.applications)
         )

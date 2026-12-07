@@ -1,13 +1,17 @@
 """Native two-round progression with two separate October MFM detachments."""
 
+from functools import partial
 from time import monotonic
 
+from tests.deployment_submission_helpers import deployment_placement_payload_for_request
 from tests.factions.emperors_children.court_spectacle_v995 import (
+    PLAYERS,
     phase_progression_evidence,
     submit_standard_smoke_decision,
 )
 from tests.factions.emperors_children.mercurial_coterie_v995 import (
     COTERIE,
+    LAYOUT,
     MERCURIAL,
     mercurial_coterie_config,
 )
@@ -15,8 +19,25 @@ from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.battle_round_hooks import (
     SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
 )
+from warhammer40k_core.engine.deployment import DeploymentPlacementRequest
 from warhammer40k_core.engine.phase import GameLifecycleStage, LifecycleStatusKind
 from warhammer40k_core.engine.sequencing import is_select_next_sequencing_participant_request
+from warhammer40k_core.geometry.pose import Pose
+
+_NOISE_MARINE_FORMATIONS = {
+    ("player-a", "noise-marines-1"): (3.75, 48.3),
+    ("player-b", "noise-marines-1"): (2.75, 48.3),
+    ("player-a", "noise-marines-2"): (11.5, 43.4),
+    ("player-b", "noise-marines-2"): (11.5, 43.4),
+}
+
+
+def _noise_marine_pose(x: float, y: float, index: int, player: str, _model_id: str) -> Pose:
+    px = x + 1.7 * (index % 3 - 1)
+    py = y + 1.7 * (index // 3)
+    if player == PLAYERS[0]:
+        return Pose.at(px, py)
+    return Pose.at(44 - px, 60 - py, facing_degrees=180)
 
 
 def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
@@ -35,7 +56,39 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
         assert status.decision_request is not None
         request = status.decision_request
-        if request.decision_type == SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE:
+        if (
+            request.decision_type == "submit_deployment_placement"
+            and (
+                (
+                    deployment := DeploymentPlacementRequest.from_decision_request_payload(
+                        request.payload
+                    )
+                ).player_id,
+                deployment.unit_instance_id.rsplit(":", 1)[-1],
+            )
+            in _NOISE_MARINE_FORMATIONS
+        ):
+            result = session.submit_parameterized_payload(
+                request_id=request.request_id,
+                result_id=f"layout-2:{request.request_id}",
+                payload=deployment_placement_payload_for_request(
+                    session.lifecycle,
+                    request=request,
+                    pose_factory=partial(
+                        _noise_marine_pose,
+                        *_NOISE_MARINE_FORMATIONS[
+                            (deployment.player_id, deployment.unit_instance_id.rsplit(":", 1)[-1])
+                        ],
+                    ),
+                ),
+            )
+        elif request.decision_type == "select_redeploy_unit":
+            result = session.submit_option(
+                request_id=request.request_id,
+                result_id=f"complete-redeploys:{request.request_id}",
+                option_id="complete_redeploys",
+            )
+        elif request.decision_type == SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE:
             result = session.submit_parameterized_payload(
                 request_id=request.request_id,
                 result_id=f"coterie-pledge:{request.request_id}",
@@ -76,10 +129,10 @@ def test_mercurial_and_coterie_play_two_rounds_on_official_layout() -> None:
     else:
         raise AssertionError("Two-round smoke exceeded its decision budget.")
 
-    phase_progression_evidence(session, rounds=2)
+    evidence = phase_progression_evidence(session, rounds=2, expected_enhancements=(2, 1))
+    assert evidence["layout"] == LAYOUT
     assert tuple(army.detachment_selection.detachment_ids for army in state.army_definitions) == (
         (MERCURIAL,),
         (COTERIE,),
     )
-    assert all(len(army.units) == 13 for army in state.army_definitions)
     assert any(use.stratagem_id == "000010015004" for use in state.stratagem_use_records)

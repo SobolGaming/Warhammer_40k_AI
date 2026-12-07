@@ -12,19 +12,26 @@ from tests.factions.emperors_children.mercurial_coterie_v995 import (
     MERCURIAL,
     mercurial_coterie_config,
 )
+from tests.order135_transport_helpers import (
+    CARRIER,
+    PASSENGER,
+    submit_transport_choice,
+    transport_config,
+)
 from tests.secondary_destruction_helpers import record_secondary_destruction_for_fixture
 from tests.shared.category_migration.return_on_death import _placement_result
 from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle import (
     _grant_cp,
     _replace_unit_poses,
 )
+from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
 from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
 from warhammer40k_core.core.weapon_profiles import DamageProfile, RangeProfileKind, WeaponKeyword
 from warhammer40k_core.engine import return_on_death as revival
 from warhammer40k_core.engine.advance_hooks import AdvanceMoveContext
-from warhammer40k_core.engine.army_mustering import muster_army
+from warhammer40k_core.engine.army_mustering import WarlordSelection, muster_army
 from warhammer40k_core.engine.army_points import calculate_mfm_army_points
 from warhammer40k_core.engine.attack_allocation_reaction import (
     validate_attack_allocation_stratagem_request,
@@ -53,6 +60,7 @@ from warhammer40k_core.engine.catalog_prebattle_redeploy import (
 from warhammer40k_core.engine.command_stratagems import resolve_command_stratagems
 from warhammer40k_core.engine.damage_allocation import (
     DamageKind,
+    FeelNoPainSource,
     MortalWoundApplicationProgress,
     apply_damage_to_model,
     destroy_model_by_rule,
@@ -116,8 +124,18 @@ from warhammer40k_core.engine.interaction_metadata import interaction_descriptor
 from warhammer40k_core.engine.leadership_evaluation import leadership_for_model
 from warhammer40k_core.engine.lifecycle import GameLifecycle
 from warhammer40k_core.engine.modifier_permission_context import ModifierPermissionAttackContext
+from warhammer40k_core.engine.mortal_wound_application_authority import (
+    mortal_wound_application_authority_inventory,
+    validate_mortal_wound_application_authority_closure,
+)
 from warhammer40k_core.engine.mortal_wound_destruction_evidence import (
     MortalWoundDestructionEvidence,
+)
+from warhammer40k_core.engine.mortal_wound_destruction_routing import (
+    STARTED,
+    continue_rule_mortal_wound_application,
+    pending_rule_mortal_wound_destructions,
+    progress_from_destruction_start,
 )
 from warhammer40k_core.engine.mortal_wound_model_allocation import (
     MORTAL_WOUND_MODEL_ALLOCATED_EVENT_TYPE,
@@ -128,6 +146,7 @@ from warhammer40k_core.engine.mortal_wound_stratagems import (
     MortalWoundStratagemRuntime,
     validate_mortal_wound_stratagem_request,
 )
+from warhammer40k_core.engine.mortal_wound_target_lineage import MortalWoundTargetLineage
 from warhammer40k_core.engine.move_completed_stratagem_candidates import (
     enemy_move_range_stratagem_candidates,
 )
@@ -2039,6 +2058,8 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
         (20, 0, "placed"),
         (20, 0, "destroyed"),
         (20, 0, "reserves"),
+        (20, 0, "reserves_lethal"),
+        (20, 0, "reserves_fnp"),
     ],
 )
 def test_coterie_round_pledge_validates_and_settles_after_restore(
@@ -2102,48 +2123,60 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
         assert state.to_payload() == expected_state
         assert decisions.to_payload() == expected_decisions
 
-    states = (state, GameState.from_payload(expected_state))
-    controllers = (decisions, DecisionController.from_payload(expected_decisions))
     target_id = "wave2-b:fulgrim"
-    for game, controller in zip(states, controllers, strict=True):
-        assert flow.quantity_request_is_current(state=game, decisions=controller, request=request)
-        controller.submit_result(result)
-        flow.apply_decision(state=game, result=result, decisions=controller)
-        assert hooks.next_request_for(BattleRoundStartRequestContext(game, controller)) is None
-        game.active_player_id = "player-b"
-        game.battle_phase_index = game.battle_phase_sequence.index(BattlePhase.FIGHT)
-        if quantity == 1:
-            enemy_id = "wave2-a:daemon-prince-of-slaanesh"
-            _replace_unit_poses(game, unit_instance_id=enemy_id, poses=(Pose.at(26, 21),))
-            record_secondary_destruction_for_fixture(
-                game,
-                destroyed_unit_instance_id=enemy_id,
-                destroying_player_id=None,
-                source_id="coterie-fixture:enemy-casualty",
-                event_log=controller.event_log,
-            )
+    game, controller = state, decisions
+    assert flow.quantity_request_is_current(state=game, decisions=controller, request=request)
+    controller.submit_result(result)
+    flow.apply_decision(state=game, result=result, decisions=controller)
+    assert hooks.next_request_for(BattleRoundStartRequestContext(game, controller)) is None
+    game.active_player_id = "player-b"
+    game.battle_phase_index = game.battle_phase_sequence.index(BattlePhase.FIGHT)
+    if quantity == 1:
+        enemy_id = "wave2-a:daemon-prince-of-slaanesh"
+        _replace_unit_poses(game, unit_instance_id=enemy_id, poses=(Pose.at(26, 21),))
+        record_secondary_destruction_for_fixture(
+            game,
+            destroyed_unit_instance_id=enemy_id,
+            destroying_player_id=None,
+            source_id="coterie-fixture:enemy-casualty",
+            event_log=controller.event_log,
+        )
+    view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
+    model_id = view.own_models[0].model_instance_id
+    if warlord_presence == "destroyed":
+        destroy_model_by_rule(state=game, model_instance_id=model_id)
         view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
-        model_id = view.own_models[0].model_instance_id
-        if warlord_presence == "destroyed":
-            destroy_model_by_rule(state=game, model_instance_id=model_id)
-            view = rules_unit_view_by_id(state=game, unit_instance_id=target_id)
-        if warlord_presence == "reserves":
-            assert game.battlefield_state is not None
-            game.replace_battlefield_state(
-                game.battlefield_state.with_removed_models(
-                    (model_id,)
-                ).with_returned_unplaced_model(model_id)
+    if warlord_presence == "reserves_lethal":
+        apply_damage_to_model(
+            state=game,
+            target_unit_instance_id=target_id,
+            model_instance_id=model_id,
+            damage=view.own_models[0].current_wounds - 1,
+            damage_kind=DamageKind.MORTAL,
+        )
+    if warlord_presence.startswith("reserves"):
+        assert game.battlefield_state is not None
+        game.replace_battlefield_state(game.battlefield_state.without_unit_placement(target_id))
+        game.record_reserve_state(
+            ReserveState.entered_during_battle(
+                player_id="player-b",
+                unit_instance_id=target_id,
+                reserve_kind=ReserveKind.STRATEGIC_RESERVES,
+                battle_round=game.battle_round,
+                phase=BattlePhase.FIGHT,
             )
-            game.record_reserve_state(
-                ReserveState.entered_during_battle(
-                    player_id="player-b",
-                    unit_instance_id=target_id,
-                    reserve_kind=ReserveKind.STRATEGIC_RESERVES,
-                    battle_round=game.battle_round,
-                    phase=BattlePhase.FIGHT,
-                )
-            )
-        before = view.own_models[0].current_wounds
+        )
+    fnp = FeelNoPainSource(source_id="fixture:coterie-pledge-fnp", threshold=2)
+    if warlord_presence == "reserves_fnp":
+        game.record_model_feel_no_pain_sources(model_instance_id=model_id, sources=(fnp,))
+    states = (game, GameState.from_payload(game.to_payload()))
+    controllers = (controller, DecisionController.from_payload(controller.to_payload()))
+    for game, controller in zip(states, controllers, strict=True):
+        before = (
+            rules_unit_view_by_id(state=game, unit_instance_id=target_id)
+            .own_models[0]
+            .current_wounds
+        )
         context = RuntimeContentEventContext(
             event=RuntimeContentEvent(
                 event_id="coterie-end-round",
@@ -2161,13 +2194,7 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
             runtime_modifier_registry=runtime.runtime_modifier_registry,
         )
         (candidate,) = runtime.event_index.candidates_for(context)
-        if warlord_presence == "reserves":
-            before_settlement, before_events = game.to_payload(), controller.to_payload()
-            with pytest.raises(GameLifecycleError, match="off_battlefield_pledge_penalty"):
-                candidate.activate()
-            assert game.to_payload() == before_settlement
-            assert controller.to_payload() == before_events
-            continue
+
         assert candidate.activate() is None
         assert runtime.event_index.candidates_for(context) == ()
         points = previous_points + (1 if quantity == 1 else 0)
@@ -2178,7 +2205,37 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
             .own_models[0]
             .current_wounds
         )
-        if quantity == 20 and warlord_presence == "placed":
+        events = controller.event_log.records
+        if warlord_presence == "destroyed":
+            assert not any(event.event_type == STARTED for event in events)
+        if warlord_presence.startswith("reserves"):
+            assert pending_rule_mortal_wound_destructions(events) == ()
+            validate_mortal_wound_application_authority_closure(
+                state=game,
+                event_records=events,
+                pending_decision_requests=(),
+                inventory=mortal_wound_application_authority_inventory(
+                    event_records=events, game_id=game.game_id
+                ),
+            )
+        if warlord_presence == "reserves_lethal":
+            assert (before, after) == (1, 0)
+            reserve = game.reserve_state_for_unit(target_id)
+            assert reserve is not None
+            assert reserve.status is ReserveStatus.DESTROYED
+            assert game.battlefield_state is not None
+            assert model_id in game.battlefield_state.removed_model_ids
+        elif warlord_presence == "reserves_fnp":
+            (packet,) = (
+                progress_from_destruction_start(e) for e in events if e.event_type == STARTED
+            )
+            assert packet.feel_no_pain_resolutions
+            assert all(resolution.source == fnp for resolution in packet.feel_no_pain_resolutions)
+            assert before - after == sum(
+                resolution.remaining_wounds for resolution in packet.feel_no_pain_resolutions
+            )
+            assert sum(resolution.ignored_wounds for resolution in packet.feel_no_pain_resolutions)
+        elif quantity == 20 and warlord_presence != "destroyed":
             assert 1 <= before - after <= 3
         else:
             assert before == after
@@ -2194,6 +2251,100 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
         assert settlement.payload["passed"] is (quantity < 20)
     assert states[0].to_payload() == states[1].to_payload()
     assert controllers[0].to_payload() == controllers[1].to_payload()
+
+
+def test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore() -> None:
+    config = transport_config()
+    alpha, beta = config.army_muster_requests
+    warlord = WarlordSelection(
+        model_profile_id="core-character-leader",
+        model_index=1,
+        unit_selection_id="passenger",
+        source_id="fixture:cargo-warlord",
+    )
+    config = replace(config, army_muster_requests=(replace(alpha, warlord_selection=warlord), beta))
+    session = LocalGameSession()
+    session.start(config)
+    for _ in range(28):
+        status = session.advance_until_decision_or_terminal()
+        state = session.lifecycle.state
+        assert state is not None
+        if state.stage is GameLifecycleStage.BATTLE:
+            break
+        request = status.decision_request
+        assert request is not None, status.to_payload()
+        submit_transport_choice(session, request)
+    else:
+        raise AssertionError("Native cargo fixture did not enter the battle.")
+
+    initial = session.lifecycle.to_payload()
+    results = (session.lifecycle, GameLifecycle.from_payload(initial))
+    for lifecycle in results:
+        state = lifecycle.state
+        assert state is not None
+        decisions = lifecycle.decision_controller
+        owner = "player-a"
+        phase = state.current_battle_phase
+        assert phase is not None
+        (model,) = rules_unit_view_by_id(state=state, unit_instance_id=PASSENGER).own_models
+        assert "WARLORD" in model.keyword_assignment.keywords
+        assert model.model_instance_id in state.embarked_model_ids()
+        frozen = MortalWoundTargetLineage.freeze_for_unplaced_rule(
+            state=state, target_unit_instance_id=PASSENGER, owner_player_id=owner
+        )
+        progress = MortalWoundApplicationProgress.start(
+            application_id="fixture:unplaced-warlord-penalty",
+            source_rule_id="fixture:unplaced-warlord-rule",
+            source_context={},
+            target_unit_instance_id=PASSENGER,
+            defender_player_id=owner,
+            priority_model_ids=(model.model_instance_id,),
+            mortal_wounds=model.current_wounds,
+            spill_over=False,
+            destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+                state=state,
+                destroying_player_id=owner,
+                source_rules_unit_instance_id=None,
+                source_model_instance_id=None,
+                destruction_source_kind=DestructionSourceKind.ABILITY,
+                action_phase=phase,
+                source_step="fixture:unplaced-warlord-rule",
+            ),
+        )
+        dice = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log)
+        before = lifecycle.to_payload()
+        with pytest.raises(GameLifecycleError, match="requires the named living model"):
+            continue_rule_mortal_wound_application(
+                state=state,
+                decisions=decisions,
+                request_id="fixture:unknown-warlord",
+                progress=replace(progress, priority_model_ids=("missing-warlord",)),
+                dice_manager=dice,
+                unplaced_target=frozen,
+            )
+        assert lifecycle.to_payload() == before
+
+        routed = continue_rule_mortal_wound_application(
+            state=state,
+            decisions=decisions,
+            request_id=state.next_decision_request_id(),
+            progress=progress,
+            dice_manager=dice,
+            unplaced_target=frozen,
+        )
+        assert routed.request is None
+        assert state.transport_cargo_state_for_embarked_unit(PASSENGER) is None
+        assert state.transport_cargo_state_for_transport(CARRIER) is not None
+        assert state.battlefield_state is not None
+        assert model.model_instance_id in state.battlefield_state.removed_model_ids
+        (loss,) = state.primary_unit_destruction_states
+        assert loss.destroyed_unit_instance_id == PASSENGER
+        assert loss.destroying_player_id == owner
+        assert (
+            GameLifecycle.from_payload(lifecycle.to_payload()).to_payload()
+            == lifecycle.to_payload()
+        )
+    assert results[0].to_payload() == results[1].to_payload()
 
 
 def _assert_coterie_pact_point_effects(

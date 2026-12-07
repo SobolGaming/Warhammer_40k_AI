@@ -36,12 +36,18 @@ from warhammer40k_core.engine.mortal_wound_model_allocation import (
     mortal_wound_resolution_progress,
     resolve_mortal_wound_decision,
 )
+from warhammer40k_core.engine.mortal_wound_target_lineage import MortalWoundTargetLineage
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.retained_destruction_state import (
     RetainedDestructionStage,
     RetainedModelDestruction,
     destruction_cause_ancestor_ids,
     retained_destruction_for_model,
+)
+from warhammer40k_core.engine.unplaced_rule_mortal_wound_casualty import (
+    UNPLACED_RULE_CASUALTY_EVENT,
+    finalize_unplaced_rule_mortal_wound_casualty,
+    unplaced_rule_mortal_wound_casualty_payload,
 )
 
 if TYPE_CHECKING:
@@ -80,7 +86,14 @@ def validate_rule_mortal_wound_progress(progress: MortalWoundApplicationProgress
         or progress.logical_death_cause_binding != _binding(progress)
     ):
         raise GameLifecycleError("Rule mortal wound destruction binding drifted.")
-    _evidence(progress)
+    evidence = _evidence(progress)
+    if progress.target_lineage is not None and progress.target_lineage.is_unplaced_rule:
+        if progress.spill_over or len(progress.priority_model_ids) != 1:
+            raise GameLifecycleError(
+                "Unplaced rule wounds require one named model with no spillover."
+            )
+        if evidence.destruction_attribution.source_rules_unit_instance_id is not None:
+            raise GameLifecycleError("Unplaced rule wounds require a player-owned source.")
 
 
 def _binding(progress: MortalWoundApplicationProgress) -> MortalWoundLogicalDeathCauseBinding:
@@ -107,8 +120,17 @@ def continue_rule_mortal_wound_application(
     request_id: str,
     progress: MortalWoundApplicationProgress,
     dice_manager: DiceRollManager,
+    unplaced_target: MortalWoundTargetLineage | None = None,
 ) -> MortalWoundRoutingResult:
     progress = prepare_rule_mortal_wound_progress(progress)
+    if unplaced_target is not None:
+        if not unplaced_target.is_unplaced_rule or progress.target_lineage is not None:
+            raise GameLifecycleError("Rule mortal wounds require one unplaced target authority.")
+        progress = replace(progress, target_lineage=unplaced_target)
+        validate_rule_mortal_wound_progress(progress)
+        living, _ = unplaced_target.alive_models_for_policy(state=state)
+        if not any(model.model_instance_id in progress.priority_model_ids for model in living):
+            raise GameLifecycleError("Unplaced rule damage requires the named living model.")
     routed = continue_mortal_wound_application(
         state=state,
         decisions=decisions,
@@ -201,7 +223,7 @@ def _resume_destructions(
         completed = [
             event
             for event in decisions.event_log.records
-            if event.event_type == MODEL_COMPLETED
+            if event.event_type in (MODEL_COMPLETED, UNPLACED_RULE_CASUALTY_EVENT)
             and isinstance(event.payload, dict)
             and event.payload.get("application_id") == progress.application_id
             and event.payload.get("model_instance_id") == damage.model_instance_id
@@ -209,6 +231,15 @@ def _resume_destructions(
         if len(completed) > 1:
             raise GameLifecycleError("Rule mortal wound casualty completed twice.")
         if completed:
+            continue
+        if progress.target_lineage is not None and progress.target_lineage.is_unplaced_rule:
+            finalize_unplaced_rule_mortal_wound_casualty(
+                state=state,
+                decisions=decisions,
+                progress=progress,
+                evidence=evidence,
+                damage=damage,
+            )
             continue
         outcome = continue_applied_mortal_wound_destruction_with_rule_reactions(
             state=state,
@@ -239,7 +270,7 @@ def pending_rule_mortal_wound_destructions(
     retained_completions: set[tuple[str, str]] = set()
     retained_logical_events: set[str] = set()
     for event in events:
-        if event.event_type == MODEL_COMPLETED:
+        if event.event_type in (MODEL_COMPLETED, UNPLACED_RULE_CASUALTY_EVENT):
             payload = event.payload
             if not isinstance(payload, dict):
                 raise GameLifecycleError("Rule mortal wound casualty completion is malformed.")
@@ -252,6 +283,30 @@ def pending_rule_mortal_wound_destructions(
                 and (application_id, model_id) not in retained_completions
             ) or (application_id, model_id) in model_completions:
                 raise GameLifecycleError("Rule mortal wound casualty completion order drifted.")
+            progress = pending.get(application_id)
+            lineage = progress.target_lineage if progress is not None else None
+            if event.event_type == UNPLACED_RULE_CASUALTY_EVENT:
+                if progress is None or lineage is None or not lineage.is_unplaced_rule:
+                    raise GameLifecycleError("Unplaced rule casualty has no awaiting packet.")
+                casualties = tuple(
+                    damage
+                    for damage in progress.applications
+                    if damage.destroyed and damage.model_instance_id == model_id
+                )
+                if len(casualties) != 1:
+                    raise GameLifecycleError("Unplaced rule casualty has no completed application.")
+                expected = unplaced_rule_mortal_wound_casualty_payload(
+                    progress=progress, evidence=_evidence(progress), damage=casualties[0]
+                )
+                if set(payload) != {
+                    *expected,
+                    "game_id",
+                    "battle_round",
+                    "active_player_id",
+                } or any(payload[key] != value for key, value in expected.items()):
+                    raise GameLifecycleError("Unplaced rule casualty replay evidence drifted.")
+            elif lineage is not None and lineage.is_unplaced_rule:
+                raise GameLifecycleError("Unplaced rule damage requires its own casualty event.")
             model_completions.add((application_id, model_id))
         elif event.event_type == "fight_on_death_retention_opened":
             from warhammer40k_core.engine.retained_destruction_state import RetainedModelDestruction
@@ -275,6 +330,16 @@ def pending_rule_mortal_wound_destructions(
             if not isinstance(application_id, str) or application_id not in pending:
                 raise GameLifecycleError("Rule mortal wound destruction completion has no start.")
             progress = pending[application_id]
+            if (
+                progress.target_lineage is not None
+                and progress.target_lineage.is_unplaced_rule
+                and any(
+                    (application_id, damage.model_instance_id) not in model_completions
+                    for damage in progress.applications
+                    if damage.destroyed
+                )
+            ):
+                raise GameLifecycleError("Unplaced rule damage completed before its casualty.")
             from warhammer40k_core.engine.model_logical_death import (
                 model_logical_death_record_from_event,
             )

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Self, TypedDict, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
 FROZEN_RULES_UNIT_COMPONENTS_POLICY = "frozen_rules_unit_components"
 FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY = "frozen_embarked_rules_unit_components"
+FROZEN_UNPLACED_RULE_COMPONENTS_POLICY = "frozen_unplaced_rule_components"
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)
 
@@ -45,6 +46,7 @@ class MortalWoundTargetLineage:
         if self.policy not in {
             FROZEN_RULES_UNIT_COMPONENTS_POLICY,
             FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY,
+            FROZEN_UNPLACED_RULE_COMPONENTS_POLICY,
         }:
             raise GameLifecycleError("Mortal-wound target lineage policy is unsupported.")
         object.__setattr__(
@@ -143,6 +145,31 @@ class MortalWoundTargetLineage:
         embedded.validate_for_state(state)
         return embedded
 
+    @classmethod
+    def freeze_for_unplaced_rule(
+        cls,
+        *,
+        state: GameState,
+        target_unit_instance_id: str,
+        owner_player_id: str,
+    ) -> Self:
+        lineage = cls.freeze(
+            state=state,
+            target_unit_instance_id=target_unit_instance_id,
+            owner_player_id=owner_player_id,
+        )
+        unplaced = replace(lineage, policy=FROZEN_UNPLACED_RULE_COMPONENTS_POLICY)
+        unplaced.alive_models_for_policy(state=state)
+        return unplaced
+
+    @property
+    def is_unplaced_rule(self) -> bool:
+        return self.policy == FROZEN_UNPLACED_RULE_COMPONENTS_POLICY
+
+    @property
+    def is_unplaced(self) -> bool:
+        return self.policy != FROZEN_RULES_UNIT_COMPONENTS_POLICY
+
     def validate_for_state(self, state: GameState) -> tuple[RulesUnitView, ...]:
         views = current_rules_unit_views_for_canonical_identity(
             state=state,
@@ -204,8 +231,7 @@ class MortalWoundTargetLineage:
     ) -> tuple[tuple[ModelInstance, ...], tuple[str, ...]]:
         if self.policy == FROZEN_RULES_UNIT_COMPONENTS_POLICY:
             return self.alive_placed_models(state=state)
-        if self.policy != FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY:
-            raise GameLifecycleError("Mortal-wound target lineage policy is unsupported.")
+
         views = self.validate_for_state(state)
         battlefield = state.battlefield_state
         if battlefield is None:
@@ -222,13 +248,30 @@ class MortalWoundTargetLineage:
             raise GameLifecycleError("Mortal-wound target lineage model inventory is duplicated.")
         if placed_model_ids & set(model_ids):
             raise GameLifecycleError(
-                "Embarked mortal-wound target lineage contains a placed living model."
+                "Unplaced mortal-wound target lineage contains a placed living model."
             )
         removed_model_ids = set(battlefield.removed_model_ids)
         if removed_model_ids & set(model_ids):
             raise GameLifecycleError(
-                "Embarked mortal-wound target lineage contains a removed living model."
+                "Unplaced mortal-wound target lineage contains a removed living model."
             )
+        if self.is_unplaced_rule:
+            for view in views:
+                if not view.alive_models():
+                    continue
+                reserve = state.reserve_state_for_unit(view.unit_instance_id)
+                carrier = state.transport_cargo_state_for_transport(view.unit_instance_id)
+                if carrier is not None and carrier.embarked_unit_instance_ids:
+                    raise GameLifecycleError("Unplaced rule damage cannot select a loaded carrier.")
+                embarked = all(
+                    state.transport_cargo_state_for_embarked_unit(component.unit.unit_instance_id)
+                    is not None
+                    for component in view.living_components
+                )
+                if not embarked and (reserve is None or not reserve.is_unarrived):
+                    raise GameLifecycleError(
+                        "Unplaced rule damage requires reserves or embarkation."
+                    )
         character_model_ids = tuple(
             sorted(model.model_instance_id for model in models if "CHARACTER" in model.keywords)
         )
