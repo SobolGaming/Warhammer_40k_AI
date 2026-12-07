@@ -246,6 +246,7 @@ def test_parameterized_request_layouts_cover_dispatch_and_published_examples() -
         "submit_return_on_death_placement",
         "submit_catalog_model_materialization_placement",
         "submit_cult_ambush_marker_placement",
+        "submit_faction_rule_battle_round_quantity",
     }
     for decision_type in registered:
         expected = (

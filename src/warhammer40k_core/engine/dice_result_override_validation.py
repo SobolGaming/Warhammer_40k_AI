@@ -91,7 +91,12 @@ def _invalid_override_request_status(
             validate_enhancement_dice_override_request(
                 state=state, decisions=decisions, request=request, just_recorded=just_recorded
             )
-        except DiceError, GameLifecycleError, KeyError, TypeError:
+        except (
+            DiceError,
+            GameLifecycleError,
+            KeyError,
+            TypeError,
+        ):
             return _invalid_status(state, field="enhancement_source")
         return None
     try:

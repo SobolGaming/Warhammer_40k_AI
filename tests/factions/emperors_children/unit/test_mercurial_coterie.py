@@ -32,7 +32,9 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
 )
 from tests.support.section04_fixtures import shooting_payload, weapon_rows
 from tests.support.section12_fixtures import melee_payload, move_payload
+from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
+from warhammer40k_core.adapters.projection import public_decision_request_view
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
 from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec, DiceRollState
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
@@ -2810,7 +2812,17 @@ def test_coterie_round_pledge_validates_and_settles_after_restore(
     assert request is not None
     assert request.actor_id == "player-b"
     assert request.decision_type == SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE
-    assert interaction_descriptor_for_request(request)["required_inputs"] == ["quantity"]
+    assert isinstance(request.payload, dict)
+    assert "proposal_request" not in request.payload
+    public_request = public_decision_request_view(
+        request, viewer=ViewerContext.for_player("player-b")
+    )
+    assert public_request["is_parameterized"]
+    assert public_request["payload"] == request.payload
+    interaction = interaction_descriptor_for_request(request)
+    assert public_request["interaction"] == interaction
+    assert interaction["proposal_kind"] == "battle_round_quantity"
+    assert interaction["required_inputs"] == ["quantity"]
     decisions.request_decision(request)
     flow = BattleRoundFlow(phase_handlers={}, battle_round_start_hooks=hooks)
     result = DecisionResult(

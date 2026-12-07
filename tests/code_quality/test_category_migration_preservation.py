@@ -706,6 +706,7 @@ def _assert_content_comparison_provenance_preserves_active_identity_and_hash_che
         "pre-wave2-hygiene-external-contract-source-reuse.json",
         "queue5-world-eaters-external-contract-source-reuse.json",
         "queue10-daemons-external_contract_source_reuse.json",
+        "queue8-470a7cd5-external-contract-source-reuse.json",
     ):
         path = ROOT / "docs/performance/current" / filename
         raw = path.read_bytes()

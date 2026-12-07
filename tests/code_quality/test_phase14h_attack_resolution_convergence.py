@@ -103,7 +103,11 @@ ATTACK_DESTRUCTION_BOUNDARY_PATH = (
 ATTACK_DESTRUCTION_RESTORE_PATH = (
     "src/warhammer40k_core/engine/model_destruction_cause_attack_restore.py"
 )
+UNPLACED_RULE_MORTAL_WOUND_CASUALTY_PATH = (
+    "src/warhammer40k_core/engine/unplaced_rule_mortal_wound_casualty.py"
+)
 PRIMARY_UNIT_DESTRUCTION_TRACKING_CALLERS = {
+    UNPLACED_RULE_MORTAL_WOUND_CASUALTY_PATH,
     "src/warhammer40k_core/engine/attack_sequence_destroyed_transport.py",
     "src/warhammer40k_core/engine/reserve_lifetime_boundary.py",
     "src/warhammer40k_core/engine/phases/movement_fall_back_embark.py",
@@ -120,7 +124,11 @@ UNATTRIBUTED_PRIMARY_DESTRUCTION_CAUSES_BY_CALLER = {
     "src/warhammer40k_core/engine/primary_unit_destruction_tracking.py": ("UNIT_COHERENCY"),
 }
 PRIMARY_DESTRUCTION_LEFT_BATTLEFIELD_BY_CALLER = {
-    relative_path: relative_path != "src/warhammer40k_core/engine/reserve_lifetime_boundary.py"
+    relative_path: relative_path
+    not in {
+        "src/warhammer40k_core/engine/reserve_lifetime_boundary.py",
+        UNPLACED_RULE_MORTAL_WOUND_CASUALTY_PATH,
+    }
     for relative_path in PRIMARY_UNIT_DESTRUCTION_TRACKING_CALLERS
 }
 PRIMARY_BATTLEFIELD_DEPARTURE_CALLS = {
@@ -398,9 +406,15 @@ def test_primary_unit_destruction_tracking_covers_event_and_transition_owners() 
             callers.add(path.relative_to(ROOT).as_posix())
 
     assert callers == PRIMARY_UNIT_DESTRUCTION_TRACKING_CALLERS
-    for shared_function_name in (
-        "record_primary_destroyed_model_departures",
-        "record_primary_unit_destruction_for_logical_completion",
+    for shared_function_name, expected_callers in (
+        (
+            "record_primary_destroyed_model_departures",
+            PRIMARY_EVENT_DESTRUCTION_SHARED_OWNERS | {UNPLACED_RULE_MORTAL_WOUND_CASUALTY_PATH},
+        ),
+        (
+            "record_primary_unit_destruction_for_logical_completion",
+            PRIMARY_EVENT_DESTRUCTION_SHARED_OWNERS,
+        ),
     ):
         shared_callers = {
             path.relative_to(ROOT).as_posix()
@@ -412,7 +426,7 @@ def test_primary_unit_destruction_tracking_covers_event_and_transition_owners() 
                 for node in ast.walk(ast_for(path))
             )
         }
-        assert shared_callers == PRIMARY_EVENT_DESTRUCTION_SHARED_OWNERS
+        assert shared_callers == expected_callers
     for (
         relative_path,
         expected_left_battlefield,
