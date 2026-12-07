@@ -1203,7 +1203,15 @@ def _emit_grouped_save_die_event(
     allocation_group: AllocationGroup,
     allocated_model_id: str,
 ) -> None:
+    from warhammer40k_core.engine.enhancement_dice_overrides import enhancement_roll_owner_evidence
+
     save_option_payloads = [option.to_payload() for option in save_options]
+    owner = enhancement_roll_owner_evidence(
+        decisions=decisions,
+        roll_state=roll_state,
+        unit_id=attack_context["target_unit_instance_id"],
+        model_id=allocated_model_id,
+    )
     if saving_throw is None:
         payload = validate_json_value(
             {
@@ -1218,12 +1226,14 @@ def _emit_grouped_save_die_event(
                 "weapon_profile_id": attack_context["weapon_profile_id"],
                 "allocation_group_id": allocation_group.group_id,
                 "allocated_model_id": allocated_model_id,
+                **owner,
             }
         )
     else:
         payload = validate_json_value(
             {
                 **saving_throw.to_payload(),
+                **owner,
                 "save_options": save_option_payloads,
                 "weapon_profile_id": attack_context["weapon_profile_id"],
                 "allocation_group_id": allocation_group.group_id,

@@ -26,7 +26,11 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionRequest, parameterized_decision_option
 from warhammer40k_core.engine.destruction_provenance import DestructionSourceKind
 from warhammer40k_core.engine.dice import DiceRollManager
-from warhammer40k_core.engine.effects import EffectExpiration, generic_rule_persisting_effect
+from warhammer40k_core.engine.effects import (
+    EffectExpiration,
+    PersistingEffect,
+    generic_rule_persisting_effect,
+)
 from warhammer40k_core.engine.event_log import EventLog, validate_json_value
 from warhammer40k_core.engine.faction_content.bundle import RuntimeContentContribution
 from warhammer40k_core.engine.faction_content.events import (
@@ -50,7 +54,13 @@ from warhammer40k_core.engine.mortal_wound_feel_no_pain_hooks import (
     MortalWoundFeelNoPainContinuationHookBinding,
 )
 from warhammer40k_core.engine.mortal_wound_target_lineage import MortalWoundTargetLineage
-from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus, SetupStep
+from warhammer40k_core.engine.phase import (
+    BattlePhase,
+    GameLifecycleError,
+    GameLifecycleStage,
+    LifecycleStatus,
+    SetupStep,
+)
 from warhammer40k_core.engine.retained_model_presence import model_is_present_on_battlefield
 from warhammer40k_core.engine.rule_execution import (
     RuleExecutionContext,
@@ -101,6 +111,8 @@ SETTLEMENT_STATE_KIND = "emperors_children_coterie_pledge_settlement"
 PENALTY_SOURCE_KIND = "emperors_children_coterie_pledge_penalty"
 _PLEDGED = "emperors_children_coterie_pledged"
 _SETTLED = "emperors_children_coterie_pledge_settled"
+_CRITICAL_HITS_EFFECT_PREFIX = f"{PLEDGE_RUNTIME_ID}:critical-hits:"
+_CRITICAL_HITS_RULE_ID = f"{SOURCE_ID}:critical-hits"
 _END_ROUND = RuntimeContentEventSubscription(
     subscription_id=f"{PLEDGE_RUNTIME_ID}:end-round",
     source_rule_id=SOURCE_ID,
@@ -375,7 +387,13 @@ def _settle_pledge(context: RuntimeContentEventContext) -> RuntimeContentEventRe
     context.decisions.event_log.append(_SETTLED, validate_json_value(settlement.to_payload()))
     total = pact_points(state, player_id)
     if passed and total - amount < 7 <= total:
-        _grant_critical_hits(state, army)
+        for effect in _critical_hit_effects(
+            state=state,
+            army=army,
+            battle_round=state.battle_round,
+            active_player_id=state.turn_order[-1],
+        ):
+            state.record_persisting_effect(effect)
     if warlord_id is not None:
         _apply_penalty(
             context,
@@ -400,7 +418,13 @@ def _enemy_destructions(
     )
 
 
-def _grant_critical_hits(state: GameState, army: ArmyDefinition) -> None:
+def _critical_hit_effects(
+    *,
+    state: GameState,
+    army: ArmyDefinition,
+    battle_round: int,
+    active_player_id: str,
+) -> tuple[PersistingEffect, ...]:
     text = "At seven Pact points this unit scores Critical Hits on unmodified Hit rolls of 5+."
     span = TextSpan(text=text, start=0, end=len(text))
     effect = RuleEffectSpec(
@@ -420,12 +444,13 @@ def _grant_critical_hits(state: GameState, army: ArmyDefinition) -> None:
         effects=(effect,),
     )
     rule_ir = RuleIR(
-        rule_id=f"{SOURCE_ID}:critical-hits",
+        rule_id=_CRITICAL_HITS_RULE_ID,
         source_id=SOURCE_ID,
         normalized_text=text,
         parser_version="manual",
         clauses=(clause,),
     )
+    effects: list[PersistingEffect] = []
     for unit in army.units:
         if "EMPEROR'S CHILDREN" not in unit.faction_keywords:
             continue
@@ -433,9 +458,9 @@ def _grant_critical_hits(state: GameState, army: ArmyDefinition) -> None:
         context = RuleExecutionContext(
             game_id=state.game_id,
             player_id=army.player_id,
-            battle_round=state.battle_round,
-            phase=state.current_battle_phase,
-            active_player_id=state.active_player_id,
+            battle_round=battle_round,
+            phase=BattlePhase.FIGHT,
+            active_player_id=active_player_id,
             source_unit_instance_id=unit.unit_instance_id,
         )
         payload = generic_rule_effect_payload(
@@ -445,18 +470,19 @@ def _grant_critical_hits(state: GameState, army: ArmyDefinition) -> None:
             context=context,
             target_unit_instance_ids=target,
         )
-        state.record_persisting_effect(
+        effects.append(
             generic_rule_persisting_effect(
-                effect_id=f"{PLEDGE_RUNTIME_ID}:critical-hits:{unit.unit_instance_id}",
+                effect_id=f"{_CRITICAL_HITS_EFFECT_PREFIX}{unit.unit_instance_id}",
                 source_rule_id=SOURCE_ID,
                 owner_player_id=army.player_id,
                 target_unit_instance_ids=target,
-                started_battle_round=state.battle_round,
-                started_phase=state.current_battle_phase,
+                started_battle_round=battle_round,
+                started_phase=BattlePhase.FIGHT,
                 expiration=EffectExpiration.end_of_battle(),
                 effect_payload=payload,
             )
         )
+    return tuple(effects)
 
 
 def _apply_penalty(
@@ -612,7 +638,11 @@ def _validate_history(state: GameState, decisions: DecisionController) -> None:
     if verified != set(pledge_rows):
         raise GameLifecycleError("Coterie pledge row has no accepted choice.")
 
-    for (player_id, round_number), (settlement, index) in settlements.items():
+    validated_points: dict[str, int] = {}
+    critical_hits_round: dict[str, int] = {}
+    for (player_id, round_number), (settlement, index) in sorted(
+        settlements.items(), key=lambda pair: pair[1][1]
+    ):
         entry = pledge_rows.get((player_id, round_number))
         unbound = tuple(
             use
@@ -654,6 +684,42 @@ def _validate_history(state: GameState, decisions: DecisionController) -> None:
         ):
             raise GameLifecycleError("Coterie settlement drifted from its earned Pact points.")
         _validate_settlement_boundary(state, decisions, settlement, round_number, index)
+        previous = validated_points.get(player_id, 0)
+        total = previous + (amount if passed else 0)
+        if previous < 7 <= total:
+            critical_hits_round[player_id] = round_number
+        validated_points[player_id] = total
+
+    expected: dict[str, PersistingEffect] = {}
+    if state.stage is GameLifecycleStage.BATTLE:
+        for player_id, earned_round in critical_hits_round.items():
+            army = _coterie_army(state, player_id)
+            if army is None:
+                raise GameLifecycleError("Coterie Critical Hits bonus has no owning army.")
+            for effect in _critical_hit_effects(
+                state=state,
+                army=army,
+                battle_round=earned_round,
+                active_player_id=state.turn_order[-1],
+            ):
+                expected[effect.effect_id] = effect
+    actual = {
+        effect.effect_id: effect
+        for effect in state.persisting_effects
+        if (
+            effect.source_rule_id == SOURCE_ID
+            or effect.effect_id.startswith(_CRITICAL_HITS_EFFECT_PREFIX)
+            or (
+                isinstance(payload := effect.effect_payload, dict)
+                and (
+                    payload.get("source_id") == SOURCE_ID
+                    or payload.get("rule_id") == _CRITICAL_HITS_RULE_ID
+                )
+            )
+        )
+    }
+    if actual != expected:
+        raise GameLifecycleError("Coterie Critical Hits bonus drifted from earned Pact points.")
 
 
 def _history_positions(

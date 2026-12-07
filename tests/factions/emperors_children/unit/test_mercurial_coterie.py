@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import replace
 from functools import partial
+from typing import cast
 
 import pytest
 
@@ -28,7 +30,7 @@ from tests.shared.category_migration.ws14_generic_ir_lifecycle_shared_lifecycle 
 )
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.core.attributes import Characteristic, CharacteristicValue
-from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec
+from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollSpec, DiceRollState
 from warhammer40k_core.core.ruleset_descriptor import FightPhaseStepKind, RulesetDescriptor
 from warhammer40k_core.core.weapon_profiles import DamageProfile, RangeProfileKind, WeaponKeyword
 from warhammer40k_core.engine import return_on_death as revival
@@ -51,7 +53,11 @@ from warhammer40k_core.engine.battle_round_hooks import (
 )
 from warhammer40k_core.engine.battle_shock import BattleShockedUnitState
 from warhammer40k_core.engine.battlefield_presence import battlefield_scenario_for_state
-from warhammer40k_core.engine.boundary_sequencing import resolve_boundary_candidates
+from warhammer40k_core.engine.boundary_sequencing import (
+    boundary_context,
+    resolve_boundary_candidates,
+    start_turn_context,
+)
 from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
     modifier_ignore_permissions_for_subject,
@@ -86,6 +92,7 @@ from warhammer40k_core.engine.dice_result_override_validation import (
 )
 from warhammer40k_core.engine.dice_result_overrides import apply_dice_result_override_decision
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
+from warhammer40k_core.engine.effects import EffectExpirationBoundary
 from warhammer40k_core.engine.engaged_attack_target_restriction import (
     restrict_compelled_attack_targets,
 )
@@ -203,6 +210,7 @@ from warhammer40k_core.engine.runtime_modifiers import (
     WeaponProfileModifierContext,
     WoundRollModifierContext,
 )
+from warhammer40k_core.engine.runtime_timing_sequencing import resolve_runtime_timing_window
 from warhammer40k_core.engine.saves import SaveKind, SaveOption, saving_throw_roll_spec
 from warhammer40k_core.engine.sequencing import (
     SEQUENCING_DECISION_TYPE,
@@ -227,6 +235,7 @@ from warhammer40k_core.engine.stratagems import (
 )
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionContext
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.engine.timing_window_events import record_timing_window_boundary
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_end_hooks import TurnEndRequestContext
 from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedContext
@@ -1831,6 +1840,12 @@ def test_unholy_fortune_replaces_one_bearer_unit_die_per_turn(roll_type: str, ac
     state, runtime, _ = _phase_fixture(config, phase=BattlePhase.SHOOTING, player_id="player-b")
     decisions = DecisionController()
     decisions.enhancement_dice_override_bindings = runtime.enhancement_dice_override_bindings
+    for player_id in state.turn_order:
+        state.active_player_id = player_id
+        record_timing_window_boundary(
+            decisions=decisions, window=start_turn_context(state).timing_window, completed=False
+        )
+    assert state.active_player_id == "player-b"
     formation = rules_unit_view_by_id(state=state, unit_instance_id="wave2-b:lord-kakophonist-1")
     other = rules_unit_view_by_id(state=state, unit_instance_id="wave2-b:fulgrim")
     model_id = formation.alive_models()[0].model_instance_id
@@ -1909,7 +1924,11 @@ def test_unholy_fortune_replaces_one_bearer_unit_die_per_turn(roll_type: str, ac
             state=game, decisions=controller, occurrence=next_die
         )
         assert (next_offer is None) is accept
+        game.battle_round = 2
         game.active_player_id = "player-a"
+        record_timing_window_boundary(
+            decisions=controller, window=start_turn_context(game).timing_window, completed=False
+        )
         assert (
             enhancement_dice_override_request(
                 state=game,
@@ -1940,6 +1959,9 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
     )
     decisions = DecisionController()
     decisions.enhancement_dice_override_bindings = runtime.enhancement_dice_override_bindings
+    record_timing_window_boundary(
+        decisions=decisions, window=start_turn_context(state).timing_window, completed=False
+    )
     attacker = rules_unit_view_by_id(state=state, unit_instance_id="wave2-a:lord-kakophonist-1")
     attack_model = next(
         model
@@ -2111,6 +2133,259 @@ def test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier(
             assert save.original_result.total == 1
     assert state.to_payload() == restored_state.to_payload()
     assert decisions.to_payload() == restored_decisions.to_payload()
+    if not protection:
+        _assert_unholy_fortune_owning_turn(
+            state, decisions, unit_id=defender_id, model_id=defender.model_instance_id
+        )
+        _assert_unholy_fortune_next_turn(
+            restored_state, restored_decisions, runtime, descriptor, pool, seq
+        )
+
+
+def _assert_unholy_fortune_owning_turn(
+    state: GameState, decisions: DecisionController, *, unit_id: str, model_id: str
+) -> None:
+    for member, value, error in (
+        ("unit_id", "wave2-b:fulgrim", "changed its owning unit or model"),
+        ("turn_player_id", "player-b", "drifted from its active player turn"),
+    ):
+        payload = deepcopy(decisions.to_payload())
+        _rewrite_unholy_fortune_history(payload, member=member, value=value)
+        changed = DecisionController.from_payload(payload)
+        changed.enhancement_dice_override_bindings = decisions.enhancement_dice_override_bindings
+        with pytest.raises(GameLifecycleError, match=error):
+            validate_dice_result_override_history(state=state, decisions=changed)
+
+    restored = DecisionController.from_payload(decisions.to_payload())
+    restored.enhancement_dice_override_bindings = decisions.enhancement_dice_override_bindings
+    validate_dice_result_override_history(state=state, decisions=restored)
+    rolled = latest_roll_state(decisions=restored, roll_id="roll-000003").original_result
+    later_roll = DiceRollState.from_result(replace(rolled, roll_id="roll-next-turn-fixture"))
+    occurrence = EnhancementDiceOverrideOccurrence(
+        "save", "next-attack-sequence", "next-attack", unit_id, model_id, later_roll
+    )
+    assert (
+        enhancement_dice_override_request(
+            state=state, decisions=restored, occurrence=occurrence, request_id="same-turn"
+        )
+        is None
+    )
+
+
+def _assert_unholy_fortune_next_turn(
+    state: GameState,
+    decisions: DecisionController,
+    runtime: RuntimeContentBundle,
+    descriptor: RulesetDescriptor,
+    pool: RangedAttackPool,
+    previous: AttackSequence,
+) -> None:
+    state.active_player_id = "player-b"
+    record_timing_window_boundary(
+        decisions=decisions, window=start_turn_context(state).timing_window, completed=False
+    )
+    state.battle_round = 2
+    state.active_player_id = "player-a"
+    record_timing_window_boundary(
+        decisions=decisions, window=start_turn_context(state).timing_window, completed=False
+    )
+    sequence = AttackSequence.start(
+        sequence_id="next-turn-attack",
+        attacker_player_id=previous.attacker_player_id,
+        attacking_unit_instance_id=previous.attacking_unit_instance_id,
+        attack_pools=(pool,),
+    )
+    attack_id = sequence.attack_context_id()
+    rolls = (
+        attack_sequence_hit_roll_spec(
+            weapon_profile_id=pool.weapon_profile_id,
+            attack_context_id=attack_id,
+            attacker_player_id="player-a",
+        ),
+        attack_sequence_wound_roll_spec(
+            weapon_profile_id=pool.weapon_profile_id,
+            attack_context_id=attack_id,
+            attacker_player_id="player-a",
+        ),
+        saving_throw_roll_spec(
+            save_kind=SaveKind.INVULNERABLE,
+            player_id="player-b",
+            allocated_model_id=pool.target_visible_model_ids[0],
+            attack_context_id=attack_id,
+        ),
+    )
+    manager = DiceRollManager(
+        state.private_rng_seed,
+        event_log=decisions.event_log,
+        injected_results=tuple(
+            DiceRollResult(f"roll-{index:06d}", spec, (value,), value, "injected")
+            for index, (spec, value) in enumerate(zip(rolls, (6, 6, 1), strict=True), start=4)
+        ),
+    )
+    resolve = partial(
+        resolve_attack_sequence_until_blocked,
+        state=state,
+        decisions=decisions,
+        ruleset_descriptor=descriptor,
+        stratagem_index=runtime.stratagem_indexes_by_player_id["player-b"],
+        stratagem_cost_modifier_registry=runtime.stratagem_cost_modifier_registry,
+        runtime_modifier_registry=runtime.runtime_modifier_registry,
+    )
+    remaining, allocated, status = resolve(
+        attack_sequence=sequence, already_allocated_model_ids=(), dice_manager=manager
+    )
+    assert remaining is not None
+    assert status is not None
+    request = status.decision_request
+    assert request is not None
+    assert request.actor_id == "player-b"
+    assert request.decision_type == "select_dice_result_override"
+    state.shooting_phase_state = ShootingPhaseState(
+        battle_round=2,
+        active_player_id="player-a",
+        attack_pools=(pool,),
+        attack_sequence=remaining,
+        allocated_model_ids_this_phase=allocated,
+    )
+    result = DecisionResult.for_request(
+        request=request, result_id="second-turn-native-save", selected_option_id="use"
+    )
+    validate_dice_result_override_request(state=state, decisions=decisions, request=request)
+    decisions.submit_result(result)
+    apply_dice_result_override_decision(
+        state=state, decisions=decisions, request=request, result=result
+    )
+    _, _, status = resolve(attack_sequence=remaining, already_allocated_model_ids=allocated)
+    assert status is None
+    assert latest_roll_state(decisions=decisions, roll_id="roll-000006").current_total == 6
+    validate_dice_result_override_history(state=state, decisions=decisions)
+
+
+def _rewrite_unholy_fortune_history(payload: object, *, member: str, value: str) -> None:
+    if isinstance(payload, list):
+        for item in cast(list[object], payload):
+            _rewrite_unholy_fortune_history(item, member=member, value=value)
+    elif isinstance(payload, dict):
+        fields = cast(dict[str, object], payload)
+        entitlement = fields.get("enhancement_override")
+        if isinstance(entitlement, dict):
+            if member == "turn_player_id":
+                cast(dict[str, object], entitlement)[member] = value
+            elif member in fields:
+                fields[member] = value
+        for item in fields.values():
+            _rewrite_unholy_fortune_history(item, member=member, value=value)
+
+
+def test_coterie_critical_hits_restore_requires_earned_pact_points() -> None:
+    config = mercurial_coterie_config()
+    state, runtime, _ = _phase_fixture(config, phase=BattlePhase.FIGHT, player_id="player-b")
+    army = state.army_definition_for_player("player-b")
+    assert army is not None
+    forged = coterie_rule._critical_hit_effects(  # pyright: ignore[reportPrivateUsage]
+        state=state, army=army, battle_round=1, active_player_id="player-b"
+    )
+    assert forged
+    state.record_persisting_effect(forged[0])
+    with pytest.raises(GameLifecycleError, match="Critical Hits bonus drifted"):
+        runtime.battle_round_start_hook_registry.validate_history(
+            state=GameState.from_payload(state.to_payload()), decisions=DecisionController()
+        )
+
+
+def test_coterie_critical_hits_survive_restore_after_a_real_seven_point_pledge() -> None:
+    config = mercurial_coterie_config()
+    assert config.army_catalog is not None
+    state, runtime, descriptor = _phase_fixture(
+        config, phase=BattlePhase.COMMAND, player_id="player-a"
+    )
+    decisions = DecisionController()
+    hooks = runtime.battle_round_start_hook_registry
+    request = hooks.next_request_for(BattleRoundStartRequestContext(state, decisions))
+    assert request is not None
+    decisions.request_decision(request)
+    result = DecisionResult(
+        request_id=request.request_id,
+        result_id="critical-hits-pledge",
+        decision_type=request.decision_type,
+        actor_id=request.actor_id,
+        selected_option_id=PARAMETERIZED_DECISION_OPTION_ID,
+        payload={"submission_kind": request.decision_type, "quantity": 7},
+    )
+    decisions.submit_result(result)
+    BattleRoundFlow(phase_handlers={}, battle_round_start_hooks=hooks).apply_decision(
+        state=state, decisions=decisions, result=result
+    )
+    state.active_player_id = "player-b"
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.FIGHT)
+    army = state.army_definition_for_player("player-a")
+    assert army is not None
+    enemies = {
+        view.unit_instance_id: view
+        for unit in army.units
+        for view in (rules_unit_view_by_id(state=state, unit_instance_id=unit.unit_instance_id),)
+    }
+    targets = sorted(enemies.values(), key=lambda view: len(view.alive_models()))[:7]
+    assert len(targets) == 7
+    for view in targets:
+        for model in view.alive_models():
+            destroy_rule_model_for_fixture(
+                state=state,
+                decisions=decisions,
+                model_id=model.model_instance_id,
+                destroying_player_id="player-b",
+                source_unit_id=None,
+                source_model_id=None,
+            )
+
+    restored = GameState.from_payload(state.to_payload())
+    replay_decisions = DecisionController.from_payload(decisions.to_payload())
+    for game, journal in ((state, decisions), (restored, replay_decisions)):
+        status = resolve_runtime_timing_window(
+            state=game,
+            decisions=journal,
+            window=boundary_context(game, TimingTriggerKind.END_BATTLE_ROUND).timing_window,
+            index=runtime.event_index,
+            runtime_modifier_registry=runtime.runtime_modifier_registry,
+            ruleset_descriptor=descriptor,
+            army_catalog=config.army_catalog,
+        )
+        assert status is None
+        assert coterie_rule.pact_points(game, "player-b") == 7
+        _assert_coterie_pact_point_effects(game, config, runtime, 7)
+        hooks.validate_history(state=GameState.from_payload(game.to_payload()), decisions=journal)
+
+    assert restored.to_payload() == state.to_payload()
+    assert replay_decisions.to_payload() == decisions.to_payload()
+    payload = restored.to_payload()
+    for owner, target in (("player-a", None), (None, "wave2-a:fulgrim")):
+        changed = deepcopy(payload)
+        row = next(
+            effect
+            for effect in changed["persisting_effects"]
+            if effect["source_rule_id"] == coterie_rule.SOURCE_ID
+        )
+        if owner is not None:
+            row["owner_player_id"] = owner
+        if target is not None:
+            row["target_unit_instance_ids"] = [target]
+        with pytest.raises(GameLifecycleError, match="Critical Hits bonus drifted"):
+            hooks.validate_history(
+                state=GameState.from_payload(changed), decisions=replay_decisions
+            )
+
+    missing = deepcopy(payload)
+    missing["persisting_effects"] = [
+        effect
+        for effect in missing["persisting_effects"]
+        if effect["source_rule_id"] != coterie_rule.SOURCE_ID
+    ]
+    with pytest.raises(GameLifecycleError, match="Critical Hits bonus drifted"):
+        hooks.validate_history(state=GameState.from_payload(missing), decisions=replay_decisions)
+
+    restored.expire_persisting_effects_at_boundary(EffectExpirationBoundary.battle_end())
+    restored.stage = GameLifecycleStage.COMPLETE
+    hooks.validate_history(state=restored, decisions=replay_decisions)
 
 
 @pytest.mark.parametrize(

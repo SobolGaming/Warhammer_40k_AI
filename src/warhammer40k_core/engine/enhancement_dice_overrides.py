@@ -17,14 +17,20 @@ from warhammer40k_core.engine.dice_roll_history import (
     latest_roll_state,
 )
 from warhammer40k_core.engine.enhancement_bearers import assigned_enhancement_bearer_model_ids
-from warhammer40k_core.engine.event_log import EventLog, JsonValue, validate_json_value
+from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.rules_units import rules_unit_is_battle_shocked, rules_unit_view_by_id
+from warhammer40k_core.engine.timing_windows import (
+    TimingTriggerKind,
+    TimingWindow,
+    TimingWindowDescriptor,
+)
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 _ENHANCEMENT_CONTEXT_KEY = "enhancement_override"
+_STEP_OWNER_KEY = "enhancement_roll_owner"
 _identify = IdentifierValidator(GameLifecycleError)
 
 
@@ -284,6 +290,27 @@ def _resolution_event(
     }
 
 
+def enhancement_roll_owner_evidence(
+    *,
+    decisions: DecisionController,
+    roll_state: DiceRollState | None,
+    unit_id: str,
+    model_id: str,
+) -> dict[str, JsonValue]:
+    """Bind a completed step to the unit and model supplied by its attack resolver."""
+    if roll_state is None or not decisions.enhancement_dice_override_bindings:
+        return {}
+    roll_id = roll_state.original_result.roll_id
+    if not any(
+        is_enhancement_dice_override_request(record.request)
+        and isinstance(payload := record.request.payload, dict)
+        and payload.get("roll_id") == roll_id
+        for record in reversed(decisions.records)
+    ):
+        return {}
+    return {_STEP_OWNER_KEY: {"unit_id": unit_id, "model_id": model_id}}
+
+
 def validate_enhancement_dice_override_history(
     *, state: GameState, decisions: DecisionController
 ) -> None:
@@ -339,8 +366,12 @@ def validate_enhancement_dice_override_history(
             issued[0] < accepted[0] < effects[0]
         ):
             raise GameLifecycleError("Recorded enhancement dice override event order drifted.")
+        prefix_events = events[: issued[0]]
+        turn = _historical_turn(state, prefix_events)
+        if turn != (key[-1], key[-2]):
+            raise GameLifecycleError("Recorded dice override drifted from its active player turn.")
         prefix = DecisionController(
-            event_log=EventLog.from_payload([event.to_payload() for event in events[: issued[0]]])
+            event_log=EventLog.from_payload([event.to_payload() for event in prefix_events])
         )
         roll_id = _identify("roll_id", context["roll_id"])
         roll = latest_roll_state(decisions=prefix, roll_id=roll_id)
@@ -372,6 +403,13 @@ def validate_enhancement_dice_override_history(
                 or step.get("roll_state") != expected_roll
             ):
                 raise GameLifecycleError("Enhancement override owning step drifted.")
+            if _historical_turn(state, events[:step_index]) != turn:
+                raise GameLifecycleError("Enhancement override crossed a turn boundary.")
+            if step.get(_STEP_OWNER_KEY) != {
+                "unit_id": context["unit_id"],
+                "model_id": context["model_id"],
+            }:
+                raise GameLifecycleError("Enhancement override changed its owning unit or model.")
             if (
                 context["roll_type"] == "save"
                 and step.get("allocated_model_id") != context["model_id"]
@@ -394,6 +432,43 @@ def validate_enhancement_dice_override_history(
             if key in used:
                 raise GameLifecycleError("Enhancement dice override was used twice in one turn.")
             used.add(key)
+
+
+def _historical_turn(state: GameState, events: tuple[EventRecord, ...]) -> tuple[int, str] | None:
+    previous: tuple[int, str] | None = None
+    turn_index = 0
+    for event in events:
+        if event.event_type != "timing_window_opened" or not isinstance(event.payload, dict):
+            continue
+        window = event.payload.get("timing_window")
+        if (
+            not isinstance(window, dict)
+            or not isinstance(descriptor := window.get("descriptor"), dict)
+            or descriptor.get("trigger_kind") != TimingTriggerKind.START_TURN.value
+            or descriptor.get("source_rule_id") != "core-rules-lifecycle-timing"
+        ):
+            continue
+        round_number, player_index = divmod(turn_index, len(state.turn_order))
+        battle_round = round_number + 1
+        active = state.turn_order[player_index]
+        window_id = f"timing-window:{state.game_id}:round-{battle_round:02d}:turn:{active}:start"
+        expected = TimingWindow(
+            window_id=window_id,
+            game_id=state.game_id,
+            battle_round=battle_round,
+            active_player_id=active,
+            descriptor=TimingWindowDescriptor(
+                descriptor_id=f"{window_id}:descriptor",
+                trigger_kind=TimingTriggerKind.START_TURN,
+                source_rule_id="core-rules-lifecycle-timing",
+                source_step="player_turn",
+            ),
+        )
+        if window != expected.to_payload():
+            raise GameLifecycleError("Enhancement override turn-start history drifted.")
+        previous = battle_round, active
+        turn_index += 1
+    return previous
 
 
 def _physical_roll_matches_step(roll: DiceRollState, step: JsonValue) -> bool:
