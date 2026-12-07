@@ -7,6 +7,7 @@ from typing import cast
 import pytest
 
 from tests.battle_shock_historical_helpers import historical_battle_shock_context_for_unit
+from tests.order135_counteroffensive_helpers import proposal_from_native_request
 from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
 from tests.support.faction_batch01 import (
@@ -159,6 +160,7 @@ from warhammer40k_core.engine.stratagems import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     STRATAGEM_DECISION_TYPE,
     StratagemEligibilityContext,
+    stratagem_decline_payload,
 )
 from warhammer40k_core.engine.stratagems_requests import request_phase_preselection_stratagem
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
@@ -913,13 +915,21 @@ def test_start_battle_grants_three_flux_once_per_scintillating_army() -> None:
 
 
 def _decline_fight_preselection_stratagems(session: LocalGameSession) -> None:
-    offered = request(session.advance_until_decision_or_terminal(), STRATAGEM_DECISION_TYPE)
-    result = session.submit_option(
-        request_id=offered.request_id,
-        option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
-        result_id=f"{offered.request_id}:decline-fight-preselection",
-    )
-    assert result.status_kind is not LifecycleStatusKind.INVALID, result.payload
+    status = session.advance_until_decision_or_terminal()
+    request(status, STRATAGEM_DECISION_TYPE)
+    for _ in range(2):
+        offered = request(status)
+        if offered.decision_type == "select_fight_activation":
+            break
+        assert offered.decision_type == STRATAGEM_DECISION_TYPE, offered
+        assert isinstance(status.payload, dict)
+        assert status.payload.get("phase_body_status") == "active_fight_phase_stratagem_pending"
+        status = session.submit_option(
+            request_id=offered.request_id,
+            option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            result_id=f"{offered.request_id}:decline-fight-preselection",
+        )
+    request(status, "select_fight_activation")
 
 
 @pytest.mark.parametrize("pay", [True, False])
@@ -1022,7 +1032,16 @@ def test_fates_in_flux_and_command_reroll_share_one_live_hit_roll(pay_with_flux:
     grant_cp(battle.state, player_id="opponent", amount=1)
     session = battle.session
     _decline_fight_preselection_stratagems(session)
-    select_fight(session, "foe:enemy")
+    epic_challenge = select_fight(session, "foe:enemy")
+    assert proposal_from_native_request(epic_challenge).stratagem_id == "epic-challenge"
+    request(
+        session.submit_parameterized_payload(
+            request_id=epic_challenge.request_id,
+            payload=stratagem_decline_payload(),
+            result_id="decline-epic-challenge",
+        ),
+        "submit_melee_declaration",
+    )
     reaction = request(declare(session), STRATAGEM_DECISION_TYPE)
     offer = request(
         session.submit_option(
