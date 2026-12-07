@@ -45202,6 +45202,341 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "daemons-mono-god-native-rules": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/archagonists.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/avatar_of_perfection.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/cavalcade_of_blades.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/rapturous_agony.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/seductive_gambit.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/sensory_excruciation.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/soul_glutton.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/legion_of_excess/stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/mono_god_enhancement_auras.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/mono_god_stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/cankerblight.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/command_miasma.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/enhancement_targeting.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/fever_visions.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/foetid_resurgence.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/maggot_maws.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/murkshadows.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/plague_of_woes.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/stratagems.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/delirium_unmade.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/enhancements.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/ficklefire.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/impossible_eclipse.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/improbable_shield.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/infernal_puppeteer.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/pyrogenesis.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/scintillating_legion/stratagems.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "grouped-dice-external-proposals": {
+      "paths": [
+        "contracts/examples/decisions/parameterized/dice_reroll_components.json",
+        "contracts/examples/decisions/proposals/dice_reroll_components.json",
+        "contracts/schemas/proposal-payload.schema.json",
+        "scripts/build_external_contract.py",
+        "src/warhammer40k_core/engine/interaction_metadata.py"
+      ],
+      "owners": [
+        "@document",
+        "_constraints",
+        "_interaction_proposal_kind",
+        "_parameterized_decision_type",
+        "_supplemental_proposal_examples",
+        "_write_interaction_conformance_examples"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-mono-god-source-audit": {
+      "paths": [
+        "data/source_audits/daemons_mono_god_v995_2026_12.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-mono-god-native-regressions-shared": {
+      "paths": [
+        "tests/support/daemons_v995_native_smoke.py",
+        "tests/unit/test_phase11c_command_phase.py"
+      ],
+      "owners": [
+        "assert_completed_phases",
+        "test_section_eight_battle_shock_hook_and_value_boundaries_fail_closed"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-mono-god-native-regressions": {
+      "paths": [
+        "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py",
+        "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py"
+      ],
+      "owners": [
+        "*"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "paid-dice-resolution-and-final-face-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_hit_wound.py",
+        "src/warhammer40k_core/engine/attack_sequence_model.py",
+        "src/warhammer40k_core/engine/faction_resource_transfer.py",
+        "src/warhammer40k_core/engine/hazardous_completion.py",
+        "src/warhammer40k_core/engine/hit_failure_faces.py",
+        "src/warhammer40k_core/engine/hit_thresholds.py",
+        "src/warhammer40k_core/engine/paid_attack_reroll_windows.py",
+        "src/warhammer40k_core/engine/paid_hazardous_reroll.py",
+        "src/warhammer40k_core/engine/paid_hit_failure_window.py",
+        "src/warhammer40k_core/engine/paid_rerolls.py"
+      ],
+      "owners": [
+        "@module",
+        "ExactHitFailure",
+        "ExactHitFailure.__post_init__",
+        "ExactHitFailure.from_payload",
+        "ExactHitFailure.to_payload",
+        "ExactHitFailurePayload",
+        "FactionResourceTransfer",
+        "HitRoll",
+        "HitRoll.from_payload",
+        "HitRoll.to_payload",
+        "HitRollPayload",
+        "HitThresholds",
+        "PaidReroll",
+        "PaidReroll.__post_init__",
+        "PaidReroll.cost",
+        "PaidReroll.request_id",
+        "_PreparedReroll",
+        "_authority",
+        "_build_request",
+        "_current_authority",
+        "_derive_offer",
+        "_finish",
+        "_generated_hits_for_roll",
+        "_manager",
+        "_offer",
+        "_offered_balance",
+        "_policies",
+        "_prepare_reroll",
+        "_roll_class",
+        "_roll_spec",
+        "_rule_for_final_face",
+        "apply_paid_hit_failure",
+        "apply_paid_reroll",
+        "begin_paid_hit_failure",
+        "build_paid_reroll_request",
+        "evaluate_hit_roll",
+        "finalize_exact_hit_failure",
+        "is_paid_attack_reroll_request",
+        "is_paid_hazardous_reroll_request",
+        "is_paid_hit_failure_request",
+        "paid_attack_reroll_authority",
+        "paid_hazardous_decline_result",
+        "paid_hazardous_reroll_authority",
+        "paid_reroll_policy_for_unit",
+        "prepare_faction_resource_transfer",
+        "register_paid_attack_reroll_policy",
+        "request_paid_attack_reroll_if_available",
+        "request_paid_hazardous_reroll",
+        "retained_paid_hazardous_roll",
+        "selected_hazardous_completion_sequence",
+        "validate_exact_hit_failures",
+        "validate_paid_hit_failure_source",
+        "validate_pending_paid_hit_failure",
+        "validate_pending_paid_reroll"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "paid-advance-decision-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/paid_advance_reroll.py"
+      ],
+      "owners": [
+        "@module",
+        "_derive_offer",
+        "_validate_advance_history",
+        "is_paid_advance_reroll_request",
+        "paid_advance_reroll_authority",
+        "request_paid_advance_reroll_if_available"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "battle-shock-batch-and-follow-up-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_batch.py",
+        "src/warhammer40k_core/engine/battle_shock_hooks.py",
+        "src/warhammer40k_core/engine/battle_shock_lifecycle_authority.py",
+        "src/warhammer40k_core/engine/battle_shock_rule_choices.py",
+        "src/warhammer40k_core/engine/battle_shock_source_family_authority.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py"
+      ],
+      "owners": [
+        "@module",
+        "BattleShockBatch",
+        "BattleShockBatch.__post_init__",
+        "BattleShockBatch.from_event",
+        "BattleShockBatch.modifier_applications",
+        "BattleShockBatch.request_id",
+        "BattleShockBatch.to_payload",
+        "BattleShockBatchCompletionContext",
+        "BattleShockBatchSourceContext",
+        "BattleShockHookBinding",
+        "BattleShockHookBinding.__post_init__",
+        "BattleShockRuleChoice",
+        "BattleShockRuleChoiceContext",
+        "_apply",
+        "_assert_current",
+        "_batch_observation",
+        "_resolved_test_ids",
+        "_stratagem_battle_shock_outcome_request",
+        "_validate",
+        "_validate_pending_command_start_source",
+        "active_batch",
+        "advance_batch",
+        "batch_for_resolved_test",
+        "binding_for_choice",
+        "decision_dispatch_handlers",
+        "historical_unit_within_shadow_of_chaos",
+        "observe_batch",
+        "request_phase_rule_choice",
+        "validate_active_batch",
+        "validate_batch_source",
+        "validate_batch_test_envelope",
+        "validate_choice_request",
+        "validate_loaded",
+        "validate_runtime_batch_test"
+      ],
+      "families": [
+        "cavalcade-authority-comparison",
+        "fight",
+        "shock_reconstruction",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "ranged-engagement-and-target-query-consumers": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_eligibility.py",
+        "src/warhammer40k_core/engine/phases/shooting_model.py",
+        "src/warhammer40k_core/engine/phases/shooting_requests.py",
+        "src/warhammer40k_core/engine/phases/shooting_targeting.py",
+        "src/warhammer40k_core/engine/ranged_engagement.py"
+      ],
+      "owners": [
+        "@module",
+        "_heavy_hit_roll_modifier_applies",
+        "_legal_shooting_types_for_rules_unit",
+        "disregarded_ranged_engagement_unit_ids"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "source-based-faction-damage-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py",
+        "src/warhammer40k_core/engine/attack_sequence_validation.py",
+        "src/warhammer40k_core/engine/faction_content/feel_no_pain_sources.py"
+      ],
+      "owners": [
+        "@module",
+        "_providers",
+        "_state_feel_no_pain_sources",
+        "feel_no_pain_sources_for_damage",
+        "successful_hit_target_unit_ids_for_sequence",
+        "successful_hit_target_unit_ids_from_events"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "source-based-command-and-fight-opportunities": {
+      "paths": [
+        "src/warhammer40k_core/engine/core_ability_runtime_inventory.py",
+        "src/warhammer40k_core/engine/move_completed_stratagem_candidates.py",
+        "src/warhammer40k_core/engine/phases/command.py",
+        "src/warhammer40k_core/engine/start_battle_hooks.py",
+        "src/warhammer40k_core/engine/stratagem_boundary_registries.py",
+        "src/warhammer40k_core/engine/stratagem_effect_modes.py",
+        "src/warhammer40k_core/engine/stratagems_apply.py",
+        "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py",
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "owners": [
+        "@module",
+        "CommandPhaseHandler._during_command_stratagem",
+        "StratagemEffectMode",
+        "StratagemEffectMode.__post_init__",
+        "StratagemEffectMode.affordable",
+        "StratagemEffectMode.metadata",
+        "StratagemEffectMode.result_payload",
+        "_apply_stratagem_use",
+        "_complete_automatic_effect",
+        "_has_runtime_core_grants",
+        "_with_automatic_completion",
+        "apply_generic_rule_ir_reserve_removal",
+        "charge_move_stratagem_candidates",
+        "core_ability_inventory",
+        "declares_any_phase_opportunity",
+        "effect_mode_id",
+        "effect_modes",
+        "fight_end_candidates",
+        "request_any_phase_stratagem_opportunity",
+        "request_before_command_start_rules_stratagem",
+        "selected_effect_mode",
+        "with_stratagem_boundary_rules"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
