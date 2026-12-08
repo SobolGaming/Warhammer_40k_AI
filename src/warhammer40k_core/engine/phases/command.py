@@ -59,7 +59,7 @@ from warhammer40k_core.engine.command_step_authority import (
 from warhammer40k_core.engine.command_step_authority import (
     ensure_command_step_state as _ensure_command_step_state,
 )
-from warhammer40k_core.engine.command_stratagems import resolve_command_stratagems
+from warhammer40k_core.engine.command_stratagems import resolve_command_boundary_stratagem
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
@@ -108,10 +108,7 @@ from warhammer40k_core.engine.stratagems import (
     stratagem_use_options_for_handler_from_index,
     stratagem_window_declined_for_context,
 )
-from warhammer40k_core.engine.stratagems_requests import (
-    request_before_command_abilities_stratagem,
-    request_during_command_stratagem,
-)
+from warhammer40k_core.engine.stratagems_requests import request_before_command_abilities_stratagem
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_start_engagement import (
     record_turn_start_engagement_snapshot,
@@ -277,14 +274,6 @@ class CommandPhaseHandler:
             )
             if stratagem_status is not None:
                 return stratagem_status
-            status = resolve_command_stratagems(
-                state=state,
-                decisions=decisions,
-                index=self.stratagem_index,
-                costs=self.stratagem_cost_modifier_registry,
-            )
-            if status is not None:
-                return status
 
         if not command_state.battle_shock_step_resolved:
             phase_stratagem = self._during_command_stratagem(
@@ -370,7 +359,7 @@ class CommandPhaseHandler:
     def _during_command_stratagem(
         self, *, state: GameState, decisions: DecisionController, boundary: str
     ) -> LifecycleStatus | None:
-        return request_during_command_stratagem(
+        return resolve_command_boundary_stratagem(
             state=state,
             decisions=decisions,
             stratagem_index=self.stratagem_index,

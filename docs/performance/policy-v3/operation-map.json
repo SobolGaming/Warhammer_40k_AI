@@ -412,6 +412,7 @@
       "owners": [
         "@module",
         "_candidates",
+        "resolve_command_boundary_stratagem",
         "resolve_command_stratagems"
       ],
       "families": [

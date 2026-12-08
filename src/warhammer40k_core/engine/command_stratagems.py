@@ -10,6 +10,7 @@ from warhammer40k_core.engine.sequencing import SequencingConflictContext
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagem_timing_candidates import stratagem_timing_candidates
 from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
+from warhammer40k_core.engine.stratagems_requests import request_during_command_stratagem
 from warhammer40k_core.engine.timing_rule_candidates import (
     TimingRuleCandidate,
     resolve_timing_rule_candidates,
@@ -19,6 +20,29 @@ from warhammer40k_core.engine.timing_windows import (
     TimingWindow,
     TimingWindowDescriptor,
 )
+
+
+def resolve_command_boundary_stratagem(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+    boundary: str,
+) -> LifecycleStatus | None:
+    if boundary == "before_battle_shock":
+        status = resolve_command_stratagems(
+            state=state, decisions=decisions, index=stratagem_index, costs=cost_modifiers
+        )
+        if status is not None:
+            return status
+    return request_during_command_stratagem(
+        state=state,
+        decisions=decisions,
+        stratagem_index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+        boundary=boundary,
+    )
 
 
 def resolve_command_stratagems(
