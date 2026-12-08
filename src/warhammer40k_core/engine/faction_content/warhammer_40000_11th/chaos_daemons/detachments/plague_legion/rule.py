@@ -26,11 +26,13 @@ CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:r
 
 
 def runtime_contribution() -> RuntimeContentContribution:
-    from .command_miasma import command_hook_bindings
+    from . import command_miasma
 
     return RuntimeContentContribution(
         contribution_id=CONTRIBUTION_ID,
-        command_phase_start_hook_bindings=command_hook_bindings(),
+        event_subscriptions=command_miasma.SUBSCRIPTIONS,
+        event_handler_bindings=command_miasma.event_handlers(),
+        battle_shock_hook_bindings=command_miasma.battle_shock_bindings(),
     )
 
 

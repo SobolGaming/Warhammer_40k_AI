@@ -10,6 +10,10 @@ from warhammer40k_core.engine.battle_shock import (
     BattleShockResultPayload,
     BattleShockTestReason,
 )
+from warhammer40k_core.engine.battle_shock_batch import batch_for_resolved_test
+from warhammer40k_core.engine.battle_shock_rule_choices import (
+    SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.event_log import validate_json_value
 from warhammer40k_core.engine.faction_content.stratagem_activation import (
     source_backed_detachment_stratagem_activation_records,
@@ -26,7 +30,7 @@ from warhammer40k_core.engine.stratagems_model import (
     CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     StratagemCatalogRecord,
 )
-from warhammer40k_core.engine.stratagems_requests import BEFORE_COMMAND_START_RULES_WINDOW_ID
+from warhammer40k_core.engine.stratagems_requests import BEFORE_COMMAND_ABILITIES_WINDOW_ID
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.geometry import shapely_backend
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
@@ -71,7 +75,8 @@ def stratagem_record() -> StratagemCatalogRecord:
             source_id=source.PLAGUE_OF_WOES_SOURCE_ID,
             timing=replace(
                 definition.timing,
-                timing_window_id=BEFORE_COMMAND_START_RULES_WINDOW_ID,
+                trigger_kind=TimingTriggerKind.DURING_PHASE,
+                timing_window_id=BEFORE_COMMAND_ABILITIES_WINDOW_ID,
             ),
             handler_id=HANDLER_ID,
             target_spec=replace(
@@ -135,7 +140,7 @@ def _cause(
             or use.active_player_id == player_id
             or use.battle_round != battle_round
             or use.phase is not BattlePhase.COMMAND
-            or use.timing_window_id != BEFORE_COMMAND_START_RULES_WINDOW_ID
+            or use.timing_window_id != BEFORE_COMMAND_ABILITIES_WINDOW_ID
             or not use.effects_resolved
         ):
             continue
@@ -152,37 +157,39 @@ def _cause(
             continue
         (source_unit_id,) = use.targeted_unit_instance_ids
         requested: set[str] = set()
-        for event in events[use_index + 1 :]:
+        for index, event in enumerate(events[use_index + 1 :], start=use_index + 1):
             row = event.payload
             if not isinstance(row, dict):
                 continue
             if event.event_type == "decision_requested":
-                if isinstance(request_id := row.get("request_id"), str):
+                if (
+                    row.get("decision_type") == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
+                    and isinstance(payload := row.get("payload"), dict)
+                    and payload.get("source_rule_id") == source.MELANCHOLIC_MIASMA_SOURCE_ID
+                    and row.get("actor_id") == player_id
+                    and isinstance(request_id := row.get("request_id"), str)
+                ):
                     requested.add(request_id)
                 continue
             if event.event_type != "battle_shock_test_resolved":
                 continue
-            state_row = row.get("source_faction_rule_state")
             result_row = row.get("battle_shock_result")
-            if (
-                not isinstance(state_row, dict)
-                or state_row.get("source_rule_id") != source.MELANCHOLIC_MIASMA_SOURCE_ID
-                or state_row.get("player_id") != player_id
-                or not isinstance(selected := state_row.get("payload"), dict)
-                or selected.get("active_player_id") != active_player_id
-                or not isinstance(source_request_id := state_row.get("request_id"), str)
-                or source_request_id not in requested
-                or not isinstance(result_row, dict)
-            ):
+            if not isinstance(result_row, dict):
                 continue
             result = BattleShockResult.from_payload(cast(BattleShockResultPayload, result_row))
             original = result.request
+            batch = batch_for_resolved_test(events[: index + 1], result)
             if (
-                original.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
-                and original.request_id == f"{source_request_id}:melancholic-miasma"
+                batch is not None
+                and batch.source_id == source.MELANCHOLIC_MIASMA_SOURCE_ID
+                and batch.player_id == player_id
+                and batch.active_player_id == active_player_id
+                and batch.phase is BattlePhase.COMMAND
+                and batch.occurrence_id in requested
+                and original.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
                 and original.battle_round == battle_round
                 and original.player_id != player_id
-                and original.unit_instance_id == selected.get("selected_unit_instance_id")
+                and batch.target_unit_ids == (original.unit_instance_id,)
             ):
                 return _FollowUpCause(
                     use_id=use.use_id,

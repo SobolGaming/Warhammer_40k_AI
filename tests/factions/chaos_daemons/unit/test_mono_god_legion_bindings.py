@@ -7,6 +7,7 @@ from typing import cast
 import pytest
 
 from tests.battle_shock_historical_helpers import historical_battle_shock_context_for_unit
+from tests.d07_upper_floor_helpers import upper_floor_config
 from tests.order135_counteroffensive_helpers import proposal_from_native_request
 from tests.phase11c_command_phase_helpers import destroy_models_with_recorded_mortal_wounds
 from tests.support.cavalcade_detachment_fixtures import grant_cp, runtime_content_bundle
@@ -79,16 +80,16 @@ from warhammer40k_core.engine.battle_shock import (
     BattleShockResultPayload,
     BattleShockTestReason,
 )
+from warhammer40k_core.engine.battle_shock_batch import batch_for_resolved_test
+from warhammer40k_core.engine.battle_shock_rule_choices import (
+    CHOICE_HOOK_ID_FIELD,
+    SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.battlefield_state import UnitPlacement
 from warhammer40k_core.engine.catalog_modifier_ignore import (
     ModifierIgnoreKind,
     modifier_ignore_permissions_for_subject,
 )
-from warhammer40k_core.engine.command_phase_start_hooks import (
-    SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
-    CommandPhaseStartEffectContext,
-)
-from warhammer40k_core.engine.command_phase_start_sequencing import resolve_command_start_candidates
 from warhammer40k_core.engine.decision import DiceRollManager
 from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_request import DecisionError
@@ -146,6 +147,7 @@ from warhammer40k_core.engine.rule_execution import (
     RuleExecutionStatus,
     execute_rule_ir,
 )
+from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import (
     AttackRerollPermissionContext,
@@ -168,7 +170,9 @@ from warhammer40k_core.engine.unit_rule_effects import (
     movement_transit_through_terrain_features_allowed,
 )
 from warhammer40k_core.engine.weapon_declaration import RangedAttackPool
+from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
 from warhammer40k_core.rules.rule_ir import RuleIR, RuleIRPayload
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
@@ -202,6 +206,8 @@ def _scene(
     miasma_distance_fixture: float | None = None,
     woes_fixture: bool = False,
     shooting_enemy_x: float = 22.0,
+    starting_cp: int = 1,
+    starting_flux: tuple[int, int] = (0, 0),
 ) -> Scene:
     package = native.catalog_package()
     catalog = package.army_catalog
@@ -291,7 +297,16 @@ def _scene(
         detachment_id_by_faction={"chaos-daemons": rule.detachment_id},
         own_enhancement_assignments=assignments,
     )
-    grant_cp(battle.state, player_id="owner", amount=1)
+    if starting_cp:
+        grant_cp(battle.state, player_id="owner", amount=starting_cp)
+    for player_id, balance in zip(("owner", "opponent"), starting_flux, strict=True):
+        if balance:
+            battle.state.gain_faction_resource(
+                player_id=player_id,
+                resource_kind=source.FLUX_RESOURCE_KIND,
+                amount=balance,
+                source_id=f"fixture:{player_id}:starting-flux",
+            )
     if flickering_fixture:
         locate(battle, "own:subject", (Pose.at(10, 10),))
         locate(battle, "foe:enemy", (Pose.at(14.4, 10),))
@@ -317,6 +332,7 @@ def _scene(
             flickering_fixture
             or phase is BattlePhase.SHOOTING
             or miasma_distance_fixture is not None
+            or any(starting_flux)
         ),
     )
     return battle
@@ -822,57 +838,82 @@ def test_paid_reroll_restores_and_replays_one_transfer_for_selected_dice(
 
 
 @pytest.mark.parametrize(
-    ("with_eye", "opponent_tokens", "expected"),
+    ("with_eye", "opponent_tokens", "pay_for_eclipse", "expected_gain"),
     [
-        (False, 1, 1),
-        (True, 1, 2),
-        (True, 0, 0),
+        (False, 1, False, 1),
+        (True, 1, False, 2),
+        (True, 0, False, 0),
+        (True, 0, True, 2),
     ],
 )
 def test_command_flux_and_inescapable_eye_require_an_opposing_balance(
-    with_eye: bool, opponent_tokens: int, expected: int
+    with_eye: bool, opponent_tokens: int, pay_for_eclipse: bool, expected_gain: int
 ) -> None:
     battle = _scene(
         source.FATEBORNE_NIGHTMARES,
         "Lord of Change",
         enhancement_id=source.INESCAPABLE_EYE_ENHANCEMENT_ID if with_eye else None,
         phase=BattlePhase.COMMAND,
+        starting_flux=(3, opponent_tokens),
     )
-    state = battle.state
-    decisions = battle.session.lifecycle.decision_controller
-    registry = runtime_content_bundle(battle.session.lifecycle).command_phase_start_hook_registry
-    if opponent_tokens:
-        state.gain_faction_resource(
-            player_id="opponent",
-            resource_kind=source.FLUX_RESOURCE_KIND,
-            amount=opponent_tokens,
-            source_id="fixture:opposing-flux",
+    session = LocalGameSession.from_persistence_payload(battle.session.to_persistence_payload())
+    paid = False
+    for _ in range(8):
+        status = session.advance_until_decision_or_terminal()
+        state = session.lifecycle.state
+        assert state is not None
+        if state.current_battle_phase is BattlePhase.MOVEMENT:
+            break
+        offered = request(status)
+        if offered.decision_type != STRATAGEM_DECISION_TYPE:
+            finite_default(session)
+            continue
+        paid_options = [
+            option.option_id
+            for option in offered.options
+            if source.IMPOSSIBLE_ECLIPSE_STRATAGEM_ID in option.option_id
+            and option.option_id.endswith(":both")
+        ]
+        chosen = DECLINE_STRATAGEM_WINDOW_OPTION_ID
+        if pay_for_eclipse and not paid and offered.actor_id == "owner" and paid_options:
+            assert not events(session, "faction_resource_gained")
+            (chosen,) = paid_options
+            paid = True
+        session.submit_option(
+            request_id=offered.request_id,
+            option_id=chosen,
+            result_id=f"{offered.request_id}:command-flux",
         )
-    context = CommandPhaseStartEffectContext(
-        state=state, decisions=decisions, active_player_id="owner"
-    )
-    assert resolve_command_start_candidates(context, registry) is None
+    else:
+        raise AssertionError("Native Command phase never reached Movement.")
+
+    assert paid is pay_for_eclipse
     assert (
         state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
-        == expected
+        == 3 - int(paid) + expected_gain
     )
-    assert (
-        state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
-        == opponent_tokens
+    assert state.faction_resource_total(
+        player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND
+    ) == opponent_tokens + int(paid)
+    gains = events(session, "faction_resource_gained")
+    expected_sources = (source.FATES_IN_FLUX_SOURCE_ID, source.INESCAPABLE_EYE_SOURCE_ID)
+    assert [row["source_rule_id"] for row in gains] == list(expected_sources[:expected_gain])
+    ledger = session.lifecycle.decision_controller.event_log.records
+    ordinary_end = next(
+        i for i, event in enumerate(ledger) if event.event_type == "battle_shock_step_completed"
     )
-    transaction_sources = [
-        transaction.source_id
-        for transaction in state.faction_resource_ledger_for_player("owner").transactions
-    ]
-    if expected:
-        assert transaction_sources[0].startswith(source.FATES_IN_FLUX_SOURCE_ID)
-    if expected == 2:
-        assert transaction_sources[1].startswith(source.INESCAPABLE_EYE_SOURCE_ID)
-    assert resolve_command_start_candidates(context, registry) is None
-    assert (
-        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
-        == expected
+    assert all(
+        i > ordinary_end
+        for i, event in enumerate(ledger)
+        if event.event_type == "faction_resource_gained"
     )
+    if paid:
+        restored = LocalGameSession.from_persistence_payload(session.to_persistence_payload())
+        assert restored.to_persistence_payload() == session.to_persistence_payload()
+        replay = ReplayRunner.from_payload(
+            session.replay_artifact(artifact_id="command-flux")
+        ).run()
+        assert replay.reproduced_exactly, replay.to_payload()
 
 
 def test_start_battle_grants_three_flux_once_per_scintillating_army() -> None:
@@ -1621,20 +1662,18 @@ def test_melancholic_miasma_extends_shadow_only_to_enemies_in_range() -> None:
     )
 
 
-def _advance_past_optional_plague_of_woes(session: LocalGameSession) -> LifecycleStatus:
-    status = session.advance_until_decision_or_terminal()
-    pending = status.decision_request
-    if pending is not None and pending.decision_type == STRATAGEM_DECISION_TYPE:
-        assert any(
-            source.PLAGUE_OF_WOES_STRATAGEM_ID in option.option_id for option in pending.options
-        )
+def _advance_past_optional_command_stratagems(session: LocalGameSession) -> LifecycleStatus:
+    for _ in range(6):
+        status = session.advance_until_decision_or_terminal()
+        offered = status.decision_request
+        if offered is None or offered.decision_type != STRATAGEM_DECISION_TYPE:
+            return status
         session.submit_option(
-            request_id=pending.request_id,
+            request_id=offered.request_id,
             option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
-            result_id="miasma:decline-optional-woes",
+            result_id=f"{offered.request_id}:miasma-decline-optional-stratagem",
         )
-        return session.advance_until_decision_or_terminal()
-    return status
+    raise AssertionError("Optional Command stratagems did not resolve.")
 
 
 @pytest.mark.parametrize("active", ["owner", "opponent"])
@@ -1646,12 +1685,14 @@ def test_melancholic_miasma_mandatory_command_target_restore_and_replay(active: 
         fight_actor=active,
         miasma_distance_fixture=25,
     )
-    offered = _advance_past_optional_plague_of_woes(battle.session).decision_request
+    offered = _advance_past_optional_command_stratagems(battle.session).decision_request
     assert offered is not None
-    assert offered.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+    assert offered.decision_type == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
     assert offered.actor_id == "owner"
     assert isinstance(offered.payload, dict)
     assert offered.payload["active_player_id"] == active
+    assert len(events(battle.session, "command_points_gained")) == 2
+    assert len(events(battle.session, "battle_shock_step_completed")) == 1
     (target,) = offered.options
     assert isinstance(target.payload, dict)
     assert target.payload["selected_unit_instance_id"] == "foe:enemy"
@@ -1675,16 +1716,7 @@ def test_melancholic_miasma_mandatory_command_target_restore_and_replay(active: 
                 selected_option_id=target.option_id,
             )
         )
-        miasma_tests = [
-            row
-            for row in events(session, "battle_shock_test_resolved")
-            if isinstance(source_state := row.get("source_faction_rule_state"), dict)
-            and source_state["source_rule_id"] == source.MELANCHOLIC_MIASMA_SOURCE_ID
-        ]
-        (resolution,) = miasma_tests
-        result = BattleShockResult.from_payload(
-            cast(BattleShockResultPayload, resolution["battle_shock_result"])
-        )
+        (result,) = _command_rule_battle_shock_results(session, source.MELANCHOLIC_MIASMA_SOURCE_ID)
         assert result.request.player_id == "opponent"
         assert result.request.unit_instance_id == "foe:enemy"
         assert result.request.spec.expression == DiceExpression(quantity=2, sides=6)
@@ -1714,9 +1746,9 @@ def test_melancholic_miasma_command_has_no_out_of_shadow_target() -> None:
     assert not unit_within_shadow_of_chaos(
         state=battle.state, player_id="owner", unit_instance_id="foe:enemy"
     )
-    offered = _advance_past_optional_plague_of_woes(battle.session).decision_request
+    offered = _advance_past_optional_command_stratagems(battle.session).decision_request
     assert offered is None or offered.decision_type != (
-        SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+        SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
     )
     assert not events(battle.session, "battle_shock_test_requested")
 
@@ -1811,11 +1843,11 @@ def test_unholy_vigour_catalog_save_grant_survives_restore_and_replay() -> None:
 
 
 @pytest.mark.parametrize(
-    ("bearer_x", "attacker_x", "blocked"),
-    [(20, 37, True), (11, 30, False), (4, 37, False)],
+    ("bearer_x", "attacker_x", "elevation", "blocked"),
+    [(20, 37, 0, True), (11, 30, 0, False), (4, 37, 0, False), (13, 36, 3, False)],
 )
 def test_droning_shroud_shooting_declaration_and_restore(
-    bearer_x: float, attacker_x: float, blocked: bool
+    bearer_x: float, attacker_x: float, elevation: float, blocked: bool
 ) -> None:
     definitions = _aura_component_definitions(source.PLAGUE_LEGION)
     catalog = definitions.package.army_catalog
@@ -1834,12 +1866,18 @@ def test_droning_shroud_shooting_declaration_and_restore(
         for row in catalog.enhancements
         if row.enhancement_id == source.DRONING_SHROUD_ENHANCEMENT_ID
     )
+    terrain: tuple[TerrainFeatureDefinition, ...] = ()
+    if elevation:
+        mission = upper_floor_config(player="player-a").mission_setup
+        assert mission is not None
+        terrain = mission.terrain_features
     battle = scene(
         definitions,
         (prince, plaguebearers, unprotected),
         (attacker,),
         phase=BattlePhase.SHOOTING,
         active="opponent",
+        terrain_features=terrain,
         detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
         own_enhancement_assignments=(
             EnhancementAssignment(
@@ -1851,18 +1889,31 @@ def test_droning_shroud_shooting_declaration_and_restore(
             ),
         ),
     )
-    locate(battle, "own:bearer", (Pose.at(bearer_x, 18),))
+    recipient_x, recipient_y = (13, 20.71) if elevation else (14, 17)
+    locate(battle, "own:bearer", (Pose.at(bearer_x, 13 if elevation else 18, elevation),))
     recipient_unit = battle.units["own:recipient"]
     locate(
         battle,
         "own:recipient",
         tuple(
-            Pose.at(14 + index % 3, 17 + index // 3)
+            Pose.at(recipient_x + index % 3, recipient_y + index // 3)
             for index, _model in enumerate(recipient_unit.own_models)
         ),
     )
     locate(battle, "own:unprotected", (Pose.at(31, 27),))
-    locate(battle, "foe:enemy", (Pose.at(attacker_x, 18),))
+    locate(battle, "foe:enemy", (Pose.at(attacker_x, recipient_y if elevation else 18),))
+    if elevation:
+        (bearer,) = placed_alive_geometry_models_for_rules_unit(
+            state=battle.state, unit_instance_id="own:bearer"
+        )
+        members = placed_alive_geometry_models_for_rules_unit(
+            state=battle.state, unit_instance_id="own:recipient"
+        )
+        distance = min(
+            DistanceMeasurementContext.from_models(bearer, model).closest_distance_inches()
+            for model in members
+        )
+        assert distance == pytest.approx(6.0687, abs=0.01)
     anchor(battle, physical=True)
     vigour = request(
         battle.session.advance_until_decision_or_terminal(),
@@ -3669,6 +3720,21 @@ def test_impossible_eclipse_live_phase_opportunity_restore_and_replay(
         assert not impossible_eclipse.historical_regions(historical, "opponent")
 
 
+def _command_rule_battle_shock_results(
+    session: LocalGameSession, source_id: str
+) -> tuple[BattleShockResult, ...]:
+    records = session.lifecycle.decision_controller.event_log.records
+    results = []
+    for row in events(session, "battle_shock_test_resolved"):
+        result = BattleShockResult.from_payload(
+            cast(BattleShockResultPayload, row["battle_shock_result"])
+        )
+        batch = batch_for_resolved_test(records, result)
+        if batch is not None and batch.source_id == source_id:
+            results.append(result)
+    return tuple(results)
+
+
 @pytest.mark.parametrize("accept", [True, False])
 def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> None:
     battle = _scene(
@@ -3678,9 +3744,56 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
         fight_actor="opponent",
         miasma_distance_fixture=25,
         woes_fixture=True,
+        starting_cp=0,
     )
-    initial = battle.session.advance_until_decision_or_terminal().decision_request
-    assert initial is not None
+    assert battle.state.command_point_total("owner") == 0
+    # A distant enemy takes the ordinary test without qualifying as a Miasma target.
+    far = battle.units["foe:far"].own_models[0]
+    damage = far.current_wounds - (far.initial_wounds - 1) // 2
+    decisions = battle.session.lifecycle.decision_controller
+    receipt = apply_direct_mortal_wounds_to_unit(
+        state=battle.state,
+        decisions=decisions,
+        application_id="fixture:woes-prior-wounds",
+        source_rule_id="fixture:woes-prior-wounds:source",
+        source_context={"source_kind": "fixture_preexisting_damage"},
+        destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+            state=battle.state,
+            destroying_player_id="owner",
+            source_rules_unit_instance_id=None,
+            source_model_instance_id=None,
+            destruction_source_kind=DestructionSourceKind.ABILITY,
+            action_phase=BattlePhase.COMMAND,
+            source_step="fixture_preexisting_damage",
+        ),
+        target_unit_instance_id="foe:far",
+        mortal_wounds=damage,
+        dice_manager=DiceRollManager(battle.state.private_rng_seed, event_log=decisions.event_log),
+        defender_player_id="opponent",
+    )
+    assert sum(row.wounds_lost for row in receipt.applications) == damage
+    for _ in range(6):
+        initial = request(battle.session.advance_until_decision_or_terminal())
+        if initial.decision_type == "submit_stratagem_target_proposal":
+            assert proposal_from_native_request(initial).stratagem_id == "insane-bravery"
+            status = battle.session.submit_parameterized_payload(
+                request_id=initial.request_id,
+                payload=stratagem_decline_payload(),
+                result_id=f"{initial.request_id}:woes-decline-insane-bravery",
+            )
+            assert status.status_kind is not LifecycleStatusKind.INVALID
+        elif initial.decision_type == STRATAGEM_DECISION_TYPE:
+            if any(source.PLAGUE_OF_WOES_STRATAGEM_ID in row.option_id for row in initial.options):
+                break
+            battle.session.submit_option(
+                request_id=initial.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id=f"{initial.request_id}:woes-decline-unrelated",
+            )
+        else:
+            finite_default(battle.session)
+    else:
+        raise AssertionError("Plague of Woes did not follow the ordinary Command test.")
     assert initial.actor_id == "owner"
     assert initial.decision_type == STRATAGEM_DECISION_TYPE
     (use,) = (
@@ -3689,7 +3802,13 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
         if source.PLAGUE_OF_WOES_STRATAGEM_ID in option.option_id
     )
     assert "own:subject" in use.option_id
-    assert not events(battle.session, "battle_shock_test_requested")
+    assert battle.state.command_point_total("owner") == 1
+    assert len(events(battle.session, "command_points_gained")) == 2
+    (ordinary,) = events(battle.session, "battle_shock_step_completed")
+    assert ordinary["battle_shock_test_count"] == 1
+    assert not _command_rule_battle_shock_results(
+        battle.session, source.MELANCHOLIC_MIASMA_SOURCE_ID
+    )
     initial_save = battle.session.to_persistence_payload()
     with pytest.raises(DecisionError, match="option"):
         battle.session.submit_option(
@@ -3707,7 +3826,7 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
     first = restored.advance_until_decision_or_terminal().decision_request
     assert first is not None
     assert first.actor_id == "owner"
-    assert first.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
+    assert first.decision_type == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
     assert {option.option_id for option in first.options} == {
         "chaos_daemons:melancholic_miasma:foe:enemy",
         "chaos_daemons:melancholic_miasma:foe:other",
@@ -3718,10 +3837,7 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
         result_id="woes:first-target",
     )
     follow_up = restored.advance_until_decision_or_terminal().decision_request
-    (first_event,) = events(restored, "battle_shock_test_resolved")
-    original = BattleShockResult.from_payload(
-        cast(BattleShockResultPayload, first_event["battle_shock_result"])
-    )
+    (original,) = _command_rule_battle_shock_results(restored, source.MELANCHOLIC_MIASMA_SOURCE_ID)
     assert original.request.unit_instance_id == "foe:enemy"
     assert original.request.player_id == "opponent"
     assert original.request.reason is BattleShockTestReason.FORCED_BY_ARMY_RULE
@@ -3744,9 +3860,7 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
         assert record.active_player_id == "opponent"
         assert follow_up is not None
         assert follow_up.actor_id == "owner"
-        assert (
-            follow_up.decision_type == SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
-        )
+        assert follow_up.decision_type == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
         assert follow_up.payload == {
             "game_id": state.game_id,
             "battle_round": state.battle_round,
@@ -3756,7 +3870,7 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
             "player_id": "owner",
             "faction_id": "chaos-daemons",
             "source_rule_id": source.PLAGUE_OF_WOES_SOURCE_ID,
-            "hook_id": "chaos_daemons:plague_of_woes",
+            CHOICE_HOOK_ID_FIELD: "chaos_daemons:plague_of_woes",
             "stratagem_use_id": record.use_id,
             "source_unit_instance_id": "own:subject",
             "prior_miasma_result_id": original.result_id,
@@ -3778,17 +3892,10 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
             option_id=option.option_id,
             result_id="woes:follow-up-target",
         )
-        first_observed, second = (
-            event
-            for event in events(restored, "battle_shock_test_resolved")
-            if isinstance(cause := event.get("source_faction_rule_state"), dict)
-            and cause.get("source_rule_id")
-            in (source.MELANCHOLIC_MIASMA_SOURCE_ID, source.PLAGUE_OF_WOES_SOURCE_ID)
-        )
-        assert first_observed == first_event
-        triggered = BattleShockResult.from_payload(
-            cast(BattleShockResultPayload, second["battle_shock_result"])
-        )
+        assert _command_rule_battle_shock_results(
+            restored, source.MELANCHOLIC_MIASMA_SOURCE_ID
+        ) == (original,)
+        (triggered,) = _command_rule_battle_shock_results(restored, source.PLAGUE_OF_WOES_SOURCE_ID)
         assert triggered.request.unit_instance_id == "foe:other"
         assert triggered.request.player_id == "opponent"
         assert triggered.request.reason is BattleShockTestReason.FORCED_BY_STRATAGEM
@@ -4439,7 +4546,7 @@ def test_cankerblight_replaces_only_its_failed_tests_terror(mode: str) -> None:
             break
         finite_default(battle.session)
         status = battle.session.advance_until_decision_or_terminal()
-    test_choice = request(status, SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE)
+    test_choice = request(status, SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE)
     assert test_choice.actor_id == "owner"
     (miasma_target,) = test_choice.options
     original = battle.session.submit_option(

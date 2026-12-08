@@ -45498,6 +45498,7 @@
     },
     "source-based-command-and-fight-opportunities": {
       "paths": [
+        "src/warhammer40k_core/engine/command_abilities.py",
         "src/warhammer40k_core/engine/core_ability_runtime_inventory.py",
         "src/warhammer40k_core/engine/move_completed_stratagem_candidates.py",
         "src/warhammer40k_core/engine/phases/command.py",
@@ -45527,8 +45528,9 @@
         "effect_mode_id",
         "effect_modes",
         "fight_end_candidates",
+        "is_command_abilities_event",
         "request_any_phase_stratagem_opportunity",
-        "request_before_command_start_rules_stratagem",
+        "request_before_command_abilities_stratagem",
         "selected_effect_mode",
         "with_stratagem_boundary_rules"
       ],

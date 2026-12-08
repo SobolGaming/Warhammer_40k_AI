@@ -205,19 +205,6 @@ class CommandPhaseHandler:
         if choice is None:
             raise GameLifecycleError("Command phase requires secondary mission choices.")
 
-        if state.command_step_state is None:
-            from warhammer40k_core.engine.stratagems_requests import (
-                request_before_command_start_rules_stratagem,
-            )
-
-            before_start = request_before_command_start_rules_stratagem(
-                state=state,
-                decisions=decisions,
-                stratagem_index=self.stratagem_index,
-                cost_modifiers=self.stratagem_cost_modifier_registry,
-            )
-            if before_start is not None:
-                return before_start
         command_state = _ensure_command_step_state(state, active_player_id=active_player_id)
         if not command_state.command_points_granted:
             command_start_status = resolve_command_phase_start_boundary(
@@ -322,6 +309,18 @@ class CommandPhaseHandler:
                 payload={"phase": BattlePhase.COMMAND.value, "deferred_rules_ready": True},
             )
 
+        from warhammer40k_core.engine.stratagems_requests import (
+            request_before_command_abilities_stratagem,
+        )
+
+        before_abilities = request_before_command_abilities_stratagem(
+            state=state,
+            decisions=decisions,
+            stratagem_index=self.stratagem_index,
+            cost_modifiers=self.stratagem_cost_modifier_registry,
+        )
+        if before_abilities is not None:
+            return before_abilities
         abilities_status = resolve_command_abilities(
             state=state,
             decisions=decisions,

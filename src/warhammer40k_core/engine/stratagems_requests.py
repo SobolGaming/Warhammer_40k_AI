@@ -310,10 +310,10 @@ def request_post_roll_movement_stratagem(
     )
 
 
-BEFORE_COMMAND_START_RULES_WINDOW_ID = "before-command-start-rules"
+BEFORE_COMMAND_ABILITIES_WINDOW_ID = "before-command-abilities"
 
 
-def request_before_command_start_rules_stratagem(
+def request_before_command_abilities_stratagem(
     *,
     state: GameState,
     decisions: DecisionController,
@@ -322,12 +322,21 @@ def request_before_command_start_rules_stratagem(
 ) -> LifecycleStatus | None:
     records = tuple(
         record
-        for record in stratagem_index.records_for(TimingTriggerKind.START_PHASE)
+        for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
         if not record.disabled
         and record.definition.timing.phase is BattlePhase.COMMAND
-        and record.definition.timing.timing_window_id == BEFORE_COMMAND_START_RULES_WINDOW_ID
+        and record.definition.timing.timing_window_id == BEFORE_COMMAND_ABILITIES_WINDOW_ID
     )
     if not records:
+        return None
+
+    from warhammer40k_core.engine.command_abilities import command_abilities_window
+    from warhammer40k_core.engine.timing_window_events import timing_window_boundary_state
+
+    opened, _ = timing_window_boundary_state(
+        decisions=decisions, window=command_abilities_window(state)
+    )
+    if opened:
         return None
     active = state.effective_active_player_id()
     for player_id in sorted(state.player_ids, key=lambda player: player != active):
@@ -338,11 +347,11 @@ def request_before_command_start_rules_stratagem(
             context=StratagemEligibilityContext.from_state(
                 state=state,
                 player_id=player_id,
-                trigger_kind=TimingTriggerKind.START_PHASE,
-                timing_window_id=BEFORE_COMMAND_START_RULES_WINDOW_ID,
+                trigger_kind=TimingTriggerKind.DURING_PHASE,
+                timing_window_id=BEFORE_COMMAND_ABILITIES_WINDOW_ID,
             ),
             records=records,
-            status="before_start_rules",
+            status="before_command_abilities",
         )
         if status is not None:
             return status

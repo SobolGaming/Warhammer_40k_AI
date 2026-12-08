@@ -1,50 +1,48 @@
-"""Source-bound Command opening Leadership tests for the Plague Legion."""
+"""Resolve the Plague Legion's Command abilities through native Battle-shock choices."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from functools import partial
 from typing import TYPE_CHECKING
 
-from warhammer40k_core.engine.battle_shock import (
-    BattleShockTestReason,
+from warhammer40k_core.engine.battle_shock import BattleShockTestReason
+from warhammer40k_core.engine.battle_shock_batch import (
+    BattleShockBatch,
+    BattleShockBatchSourceContext,
+    observe_batch,
 )
-from warhammer40k_core.engine.battle_shock_hooks import BattleShockPendingOutcomeAuthorityContext
-from warhammer40k_core.engine.battle_shock_modifier_continuation import (
-    battle_shock_modifier_execution,
+from warhammer40k_core.engine.battle_shock_hooks import BattleShockHookBinding
+from warhammer40k_core.engine.battle_shock_rule_choices import (
+    CHOICE_HOOK_ID_FIELD,
+    SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE,
+    BattleShockRuleChoice,
+    BattleShockRuleChoiceContext,
 )
-from warhammer40k_core.engine.battle_shock_resolution import BattleShockPassedStatePolicy
-from warhammer40k_core.engine.battle_shock_resolution_authority import (
-    parse_pending_battle_shock_reroll_authority,
-)
-from warhammer40k_core.engine.battle_shock_test_service import (
-    BattleShockTestRuntime,
-    resolve_battle_shock_test,
-)
-from warhammer40k_core.engine.command_phase_start_candidates import command_request_context
-from warhammer40k_core.engine.command_phase_start_hooks import (
-    COMMAND_PHASE_START_BATTLE_SHOCK_SOURCE_KIND,
-    SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
-    CommandPhaseStartCompletedBattleShockAuthorityContext,
-    CommandPhaseStartEffectContext,
-    CommandPhaseStartHookBinding,
-    CommandPhaseStartNestedPendingAuthorityContext,
-    CommandPhaseStartNestedResultContext,
-    CommandPhaseStartRequestContext,
-    CommandPhaseStartResultContext,
+from warhammer40k_core.engine.command_abilities import (
+    COMMAND_ABILITIES_SOURCE_STEP,
+    command_abilities_window,
+    is_command_abilities_event,
 )
 from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
-from warhammer40k_core.engine.dice import DICE_REROLL_DECISION_TYPE
-from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
-from warhammer40k_core.engine.faction_rule_states import FactionRuleState
-from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, SetupStep
-from warhammer40k_core.engine.rules_units import (
-    placed_alive_rules_unit_views,
-    rules_unit_view_by_id,
+from warhammer40k_core.engine.decision_result import DecisionResult
+from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.faction_content.events import (
+    RuntimeContentEventContext,
+    RuntimeContentEventHandlerBinding,
+    RuntimeContentEventResult,
+    RuntimeContentEventSubscription,
 )
-from warhammer40k_core.engine.sequencing import SequencingRequirement
-from warhammer40k_core.engine.timing_request_candidates import timing_candidate_for_request
+from warhammer40k_core.engine.mutation_decision_authority import validate_record_event_closure
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
+from warhammer40k_core.engine.rules_units import placed_alive_rules_unit_views
+from warhammer40k_core.engine.sequencing import SequencingConflictContext, SequencingRequirement
+from warhammer40k_core.engine.timing_request_candidates import (
+    selected_timing_request_is_current,
+    timing_candidate_for_request,
+)
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
 )
@@ -52,52 +50,76 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
 from .plague_of_woes import historical_follow_up, live_follow_up
 
 if TYPE_CHECKING:
-    from warhammer40k_core.engine.battle_shock import BattleShockTestRequest
-
-FACTION_ID = "chaos-daemons"
+    from warhammer40k_core.engine.battle_shock_historical_authority import (
+        HistoricalBattleShockAuthorityContext,
+    )
+    from warhammer40k_core.engine.event_log import EventRecord
+    from warhammer40k_core.engine.game_state import GameState
 
 
 @dataclass(frozen=True, slots=True)
 class _CommandTest:
     hook_id: str
     source_id: str
-    state_kind: str
-    suffix: str
     name: str
     reason: BattleShockTestReason
+
+    def subscription(self) -> RuntimeContentEventSubscription:
+        return RuntimeContentEventSubscription(
+            subscription_id=self.hook_id,
+            source_rule_id=self.source_id,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
+            handler_id=self.hook_id,
+            filters={"phase": BattlePhase.COMMAND.value},
+        )
 
 
 _MIASMA = _CommandTest(
     hook_id="chaos_daemons:melancholic_miasma",
     source_id=source.MELANCHOLIC_MIASMA_SOURCE_ID,
-    state_kind="melancholic_miasma_target_selected",
-    suffix="melancholic-miasma",
     name="Melancholic Miasma",
     reason=BattleShockTestReason.FORCED_BY_ARMY_RULE,
 )
 _WOES = _CommandTest(
     hook_id="chaos_daemons:plague_of_woes",
     source_id=source.PLAGUE_OF_WOES_SOURCE_ID,
-    state_kind="plague_of_woes_target_selected",
-    suffix="plague-of-woes",
     name="Plague of Woes",
     reason=BattleShockTestReason.FORCED_BY_STRATAGEM,
 )
+_PROGRAMS = (_MIASMA, _WOES)
+SUBSCRIPTIONS = tuple(program.subscription() for program in _PROGRAMS)
 
 
-def command_hook_bindings() -> tuple[CommandPhaseStartHookBinding, ...]:
+def event_handlers() -> tuple[RuntimeContentEventHandlerBinding, ...]:
     return tuple(
-        CommandPhaseStartHookBinding(
+        RuntimeContentEventHandlerBinding(
+            handler_id=program.hook_id,
+            handler=partial(_unsupported_direct_dispatch, program),
+            candidate_handler=partial(_candidates, program),
+        )
+        for program in _PROGRAMS
+    )
+
+
+def battle_shock_bindings() -> tuple[BattleShockHookBinding, ...]:
+    return tuple(
+        BattleShockHookBinding(
             hook_id=program.hook_id,
             source_id=program.source_id,
-            request_handler=partial(_request, program),
-            candidate_handler=partial(_candidates, program),
-            result_handler=partial(_apply, program),
-            nested_result_handler=partial(_claim_nested, program),
-            nested_pending_authority_validator=partial(_claim_nested, program),
-            completed_battle_shock_authority_validator=partial(_validate_completed_test, program),
+            rule_choice=BattleShockRuleChoice(
+                partial(_validate_choice, program), partial(_select, program)
+            ),
+            batch_source_validator=partial(_validate_batch, program),
         )
-        for program in (_MIASMA, _WOES)
+        for program in _PROGRAMS
+    )
+
+
+def _unsupported_direct_dispatch(
+    program: _CommandTest, _context: RuntimeContentEventContext
+) -> RuntimeContentEventResult:
+    return RuntimeContentEventResult.unsupported(
+        program.subscription(), reason="command_abilities_require_sequencing"
     )
 
 
@@ -111,342 +133,257 @@ def _common_payload(
         "active_player_id": active_player_id,
         "actor_may_be_non_active": True,
         "player_id": player_id,
-        "faction_id": FACTION_ID,
+        "faction_id": "chaos-daemons",
         "source_rule_id": program.source_id,
-        "hook_id": program.hook_id,
+        CHOICE_HOOK_ID_FIELD: program.hook_id,
     }
 
 
-def _selection_request(
+def _request_for(
     program: _CommandTest,
     *,
-    common: dict[str, JsonValue],
+    state: GameState,
+    events: tuple[EventRecord, ...],
     player_id: str,
-    targets: tuple[str, ...],
+    active_player_id: str,
     request_id: str,
-) -> DecisionRequest:
-    return DecisionRequest(
-        request_id=request_id,
-        decision_type=SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE,
-        actor_id=player_id,
-        payload=validate_json_value(common),
-        options=tuple(
-            DecisionOption(
-                option_id=f"{program.hook_id}:{target}",
-                label=f"Select {target} for {program.name}",
-                payload=validate_json_value({**common, "selected_unit_instance_id": target}),
-            )
-            for target in sorted(targets)
-        ),
-    )
-
-
-def _templates(
-    program: _CommandTest, context: CommandPhaseStartRequestContext
-) -> tuple[DecisionRequest, ...]:
-    from ...army_rule import unit_within_shadow_of_chaos
-
-    state = context.state
-    targets = placed_alive_rules_unit_views(state=state)
-    requests: list[DecisionRequest] = []
-    for army in state.army_definitions:
-        player_id = army.player_id
-        if source.PLAGUE_LEGION not in army.detachment_selection.detachment_ids:
-            continue
-        common = _common_payload(
-            program,
-            game_id=state.game_id,
-            battle_round=state.battle_round,
-            active_player_id=context.active_player_id,
-            player_id=player_id,
-        )
-        if any(entry.state_id == _state_id(program, common) for entry in state.faction_rule_states):
-            continue
-        if program is _WOES:
-            follow_up = live_follow_up(
-                state=state, events=context.decisions.event_log.records, player_id=player_id
-            )
-            if follow_up is None:
-                continue
-            common.update(follow_up.payload())
-            eligible = follow_up.targets
-        else:
-            eligible = tuple(
-                unit.unit_instance_id
-                for unit in targets
-                if unit.owner_player_id != player_id
-                and unit_within_shadow_of_chaos(
-                    state=state, player_id=player_id, unit_instance_id=unit.unit_instance_id
-                )
-            )
-        if eligible:
-            requests.append(
-                _selection_request(
-                    program,
-                    common=common,
-                    player_id=player_id,
-                    targets=eligible,
-                    request_id="timing-request-template",
-                )
-            )
-    return tuple(requests)
-
-
-def _state_id(program: _CommandTest, payload: dict[str, JsonValue]) -> str:
-    return (
-        f"{program.hook_id}:{payload['player_id']}:round-{payload['battle_round']}:"
-        f"active-{payload['active_player_id']}"
-    )
-
-
-def _request(
-    program: _CommandTest, context: CommandPhaseStartRequestContext
+    historical: HistoricalBattleShockAuthorityContext | None = None,
 ) -> DecisionRequest | None:
-    requests = _templates(program, context)
-    if not requests:
+    from ...army_rule import historical_unit_within_shadow_of_chaos, unit_within_shadow_of_chaos
+
+    army = (
+        state.army_definition_for_player(player_id)
+        if historical is None
+        else historical.army_for_player(player_id)
+    )
+    if army is None or source.PLAGUE_LEGION not in army.detachment_selection.detachment_ids:
         return None
-    return replace(requests[0], request_id=context.issue_request_id())
-
-
-def _candidates(
-    program: _CommandTest, context: CommandPhaseStartEffectContext
-) -> tuple[TimingRuleCandidate, ...]:
-    return tuple(
-        timing_candidate_for_request(
-            template=request,
-            participant_id=f"{program.hook_id}:{request.actor_id}",
-            source_rule_id=program.source_id,
-            requirement=SequencingRequirement.MANDATORY,
-            next_request_id=context.state.next_decision_request_id,
-        )
-        for request in _templates(program, command_request_context(context))
-    )
-
-
-def _state_record(
-    program: _CommandTest,
-    *,
-    selected_payload: dict[str, JsonValue],
-    player_id: str,
-    request_id: str,
-    result_id: str,
-    shocked: tuple[str, ...],
-) -> FactionRuleState:
-    return FactionRuleState(
-        state_id=_state_id(program, selected_payload),
-        player_id=player_id,
-        faction_id=FACTION_ID,
-        source_rule_id=program.source_id,
-        state_kind=program.state_kind,
-        setup_step=SetupStep.DECLARE_BATTLE_FORMATIONS,
-        request_id=request_id,
-        result_id=result_id,
-        payload=validate_json_value(
-            {**selected_payload, "phase_start_battle_shocked_unit_ids": list(shocked)}
-        ),
-    )
-
-
-def _test_id(program: _CommandTest, decision_request_id: str) -> str:
-    return f"{decision_request_id}:{program.suffix}"
-
-
-def _apply(program: _CommandTest, context: CommandPhaseStartResultContext) -> bool:
-    request = context.request
-    if (
-        request.decision_type != SELECT_FACTION_RULE_COMMAND_PHASE_START_OPTION_DECISION_TYPE
-        or not isinstance(request.payload, dict)
-        or request.payload.get("hook_id") != program.hook_id
-    ):
-        return False
-    templates = _templates(
-        program,
-        CommandPhaseStartRequestContext(
-            state=context.state,
-            decisions=context.decisions,
-            active_player_id=context.active_player_id,
-        ),
-    )
-    if not any(
-        replace(template, request_id=request.request_id) == request for template in templates
-    ):
-        raise GameLifecycleError(f"{program.name} Command target authority drifted.")
-    result = context.result
-    option = request.option_by_id(result.selected_option_id)
-    selected = option.payload
-    if (
-        result.actor_id is None
-        or result.actor_id != request.actor_id
-        or result.payload != selected
-        or not isinstance(selected, dict)
-        or not isinstance(unit_id := selected.get("selected_unit_instance_id"), str)
-    ):
-        raise GameLifecycleError(f"{program.name} selection authority drifted.")
-    shocked = tuple(sorted(context.state.battle_shocked_unit_ids))
-    state_record = _state_record(
-        program,
-        selected_payload=selected,
-        player_id=result.actor_id,
-        request_id=request.request_id,
-        result_id=result.result_id,
-        shocked=shocked,
-    )
-    context.state.record_faction_rule_state(state_record)
-    resolve_battle_shock_test(
-        runtime=BattleShockTestRuntime(
-            ability_indexes_by_player_id=context.ability_indexes_by_player_id,
-            runtime_modifier_registry=context.runtime_modifier_registry,
-            battle_shock_hook_registry=context.battle_shock_hooks,
-        ),
-        state=context.state,
-        decisions=context.decisions,
-        request_id=_test_id(program, request.request_id),
-        target_unit_instance_id=unit_id,
-        reason=program.reason,
-        active_player_id=context.active_player_id,
-        phase=BattlePhase.COMMAND,
-        phase_start_battle_shocked_unit_ids=shocked,
-        passed_state_policy=BattleShockPassedStatePolicy.PRESERVE,
-        source_kind=COMMAND_PHASE_START_BATTLE_SHOCK_SOURCE_KIND,
-        source_payload={
-            "source_faction_rule_state": validate_json_value(state_record.to_payload())
-        },
-        resolved_event_types=("battle_shock_test_resolved",),
-        pending_phase_body_status="command_phase_start_battle_shock_reroll_pending",
-    )
-    return True
-
-
-def _claim_nested(
-    program: _CommandTest,
-    context: CommandPhaseStartNestedPendingAuthorityContext | CommandPhaseStartNestedResultContext,
-) -> bool:
-    request = context.request
-    execution = battle_shock_modifier_execution(request)
-    if execution is not None:
-        base = execution["base_payload"]
-        test = execution["request"]
-        if not isinstance(base, dict) or not isinstance(test, dict):
-            raise GameLifecycleError("Command-phase Battle-shock modifier authority drifted.")
-    elif request.decision_type == DICE_REROLL_DECISION_TYPE:
-        authority = parse_pending_battle_shock_reroll_authority(request)
-        base = authority.base_payload
-        test = validate_json_value(authority.test_request.to_payload())
-    else:
-        outcome = context.battle_shock_hooks.pending_outcome_authority_for(
-            BattleShockPendingOutcomeAuthorityContext(
-                state=context.state,
-                decisions=context.decisions,
-                request=request,
-                historical_effect_sources=context.battle_shock_hooks.historical_effect_sources,
-            )
-        )
-        if outcome is None:
-            return False
-        base = context.decisions.event_log.records[outcome.resolved_event_index].payload
-        test = validate_json_value(outcome.result.request.to_payload())
-    if (
-        not isinstance(base, dict)
-        or base.get("source_kind") != COMMAND_PHASE_START_BATTLE_SHOCK_SOURCE_KIND
-    ):
-        return False
-    if not isinstance(test, dict):
-        raise GameLifecycleError("Command-phase Battle-shock test authority drifted.")
-    source_state = base.get("source_faction_rule_state")
-    if (
-        not isinstance(source_state, dict)
-        or source_state.get("source_rule_id") != program.source_id
-    ):
-        return False
-    state = next(
-        (
-            entry
-            for entry in context.state.faction_rule_states
-            if entry.to_payload() == source_state
-        ),
-        None,
-    )
-    selected = state.payload if state is not None else None
-    if (
-        not isinstance(selected, dict)
-        or not isinstance(unit_id := selected.get("selected_unit_instance_id"), str)
-        or selected.get("active_player_id") != context.active_player_id
-        or selected.get("battle_round") != context.state.battle_round
-        or selected.get("hook_id") != program.hook_id
-        or not isinstance(source_request_id := source_state.get("request_id"), str)
-        or test.get("request_id") != _test_id(program, source_request_id)
-        or test.get("reason") != program.reason.value
-        or test.get("unit_instance_id") != unit_id
-        or rules_unit_view_by_id(state=context.state, unit_instance_id=unit_id).owner_player_id
-        != test.get("player_id")
-    ):
-        raise GameLifecycleError(f"{program.name} nested Battle-shock authority drifted.")
-    return True
-
-
-def _validate_completed_test(
-    program: _CommandTest,
-    context: CommandPhaseStartCompletedBattleShockAuthorityContext,
-) -> None:
-    from ...army_rule import historical_unit_within_shadow_of_chaos
-
-    historical = context.historical
-    test: BattleShockTestRequest = context.request
-    state = context.source_state
-    record = context.source_decision_record
-    army = historical.army_for_player(state.player_id)
     common = _common_payload(
         program,
-        game_id=historical.game_id,
-        battle_round=test.battle_round,
-        active_player_id=historical.active_player_id,
-        player_id=state.player_id,
+        game_id=state.game_id,
+        battle_round=state.battle_round if historical is None else historical.request.battle_round,
+        active_player_id=active_player_id,
+        player_id=player_id,
     )
     if program is _WOES:
-        follow_up = historical_follow_up(context=historical, player_id=state.player_id)
+        follow_up = (
+            live_follow_up(state=state, events=events, player_id=player_id)
+            if historical is None
+            else historical_follow_up(context=historical, player_id=player_id)
+        )
         if follow_up is None:
-            raise GameLifecycleError("Plague of Woes lacks its prior Miasma outcome.")
+            return None
         common.update(follow_up.payload())
         targets = follow_up.targets
+    elif historical is None:
+        targets = tuple(
+            unit.unit_instance_id
+            for unit in placed_alive_rules_unit_views(state=state)
+            if unit.owner_player_id != player_id
+            and unit_within_shadow_of_chaos(
+                state=state, player_id=player_id, unit_instance_id=unit.unit_instance_id
+            )
+        )
     else:
         targets = tuple(
             unit.unit_instance_id
             for unit in historical.all_rules_units()
-            if unit.owner_player_id != state.player_id
+            if unit.owner_player_id != player_id
             and historical.geometry_models(unit.unit_instance_id)
             and historical_unit_within_shadow_of_chaos(
                 context=historical, daemon_army=army, target=unit
             )
             is True
         )
-    if (
-        source.PLAGUE_LEGION not in army.detachment_selection.detachment_ids
-        or test.unit_instance_id not in targets
-        or test.player_id != historical.rules_unit(test.unit_instance_id).owner_player_id
-        or test.reason is not program.reason
-        or test.request_id != _test_id(program, record.request.request_id)
-    ):
-        raise GameLifecycleError(f"Completed {program.name} test drifted from its eligible target.")
-    expected = _selection_request(
-        program,
-        common=common,
-        player_id=state.player_id,
-        targets=targets,
-        request_id=record.request.request_id,
+    if not targets:
+        return None
+    return DecisionRequest(
+        request_id=request_id,
+        decision_type=SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE,
+        actor_id=player_id,
+        payload=common,
+        options=tuple(
+            DecisionOption(
+                option_id=f"{program.hook_id}:{target}",
+                label=f"Select {target} for {program.name}",
+                payload={**common, "selected_unit_instance_id": target},
+            )
+            for target in sorted(targets)
+        ),
     )
-    selected = {**common, "selected_unit_instance_id": test.unit_instance_id}
-    if (
-        record.request != expected
-        or record.result.selected_option_id != f"{program.hook_id}:{test.unit_instance_id}"
-        or record.result.payload != selected
-        or state
-        != _state_record(
-            program,
-            selected_payload=selected,
-            player_id=state.player_id,
-            request_id=record.request.request_id,
-            result_id=record.result.result_id,
-            shocked=historical.phase_start_battle_shocked_unit_ids,
-        )
+
+
+def _candidate(
+    program: _CommandTest, context: BattleShockRuleChoiceContext, template: DecisionRequest
+) -> TimingRuleCandidate:
+    return timing_candidate_for_request(
+        template=template,
+        participant_id=f"{program.hook_id}:{template.actor_id}",
+        source_rule_id=program.source_id,
+        requirement=SequencingRequirement.MANDATORY,
+        next_request_id=context.state.next_decision_request_id,
+    )
+
+
+def _candidates(
+    program: _CommandTest, context: RuntimeContentEventContext
+) -> tuple[TimingRuleCandidate, ...]:
+    event = context.event
+    if event.active_player_id is None or not is_command_abilities_event(event, context.state):
+        return ()
+    request = _request_for(
+        program,
+        state=context.state,
+        events=context.decisions.event_log.records,
+        player_id=event.player_id,
+        active_player_id=event.active_player_id,
+        request_id="timing-request-template",
+    )
+    if request is None or any(
+        record.request.payload == request.payload for record in context.decisions.records
     ):
-        raise GameLifecycleError(f"Completed {program.name} selection authority drifted.")
+        return ()
+    return (
+        _candidate(
+            program,
+            BattleShockRuleChoiceContext(context.state, context.decisions, request),
+            request,
+        ),
+    )
+
+
+def _validate_choice(program: _CommandTest, context: BattleShockRuleChoiceContext) -> None:
+    state, request = context.state, context.request
+    window = command_abilities_window(state)
+    active = window.active_player_id
+    if active is None:
+        raise GameLifecycleError("Command abilities choice lacks an active player.")
+    expected = _request_for(
+        program,
+        state=state,
+        events=context.decisions.event_log.records,
+        player_id=request.actor_id or "",
+        active_player_id=active,
+        request_id=request.request_id,
+    )
+    if expected is None or not selected_timing_request_is_current(
+        decisions=context.decisions,
+        context=SequencingConflictContext(
+            conflict_id=window.window_id,
+            game_id=state.game_id,
+            player_ids=state.player_ids,
+            active_player_id=active,
+            timing_window=window,
+        ),
+        request=request,
+        candidates=(_candidate(program, context, expected),),
+    ):
+        raise GameLifecycleError(f"{program.name} choice lost its Command abilities authority.")
+
+
+def _select(
+    program: _CommandTest, context: BattleShockRuleChoiceContext, result: DecisionResult
+) -> None:
+    state, payload = context.state, result.payload
+    if (
+        result.actor_id is None
+        or state.active_player_id is None
+        or not isinstance(payload, dict)
+        or not isinstance(target := payload.get("selected_unit_instance_id"), str)
+    ):
+        raise GameLifecycleError(f"{program.name} target selection is invalid.")
+    observe_batch(
+        context.decisions,
+        BattleShockBatch(
+            game_id=state.game_id,
+            battle_round=state.battle_round,
+            active_player_id=state.active_player_id,
+            player_id=result.actor_id,
+            phase=BattlePhase.COMMAND,
+            hook_id=program.hook_id,
+            source_id=program.source_id,
+            occurrence_id=context.request.request_id,
+            reason=program.reason,
+            target_unit_ids=(target,),
+            phase_start_shocked_ids=tuple(sorted(state.battle_shocked_unit_ids)),
+        ),
+    )
+
+
+def _validate_batch(program: _CommandTest, context: BattleShockBatchSourceContext) -> None:
+    batch, state = context.batch, context.state
+    records = tuple(
+        record
+        for record in context.decision_records
+        if record.request.request_id == batch.occurrence_id
+    )
+    if len(records) != 1:
+        raise GameLifecycleError(
+            f"{program.name} Battle-shock test lacks its unique target choice."
+        )
+    (record,) = records
+    validate_record_event_closure(
+        event_records=context.event_records,
+        mutation_index=context.activation_event_index,
+        record=record,
+    )
+    history = context.event_records[: context.activation_event_index]
+    request_index = next(
+        index
+        for index, event in enumerate(history)
+        if event.event_type == "decision_requested" and event.payload == record.request.to_payload()
+    )
+    # The shared Command-step restore authority authenticates the underlying CP and tests.
+    # Bind the source choice to the opening of their subsequent Command abilities window.
+    window_id = (
+        f"timing-window:{batch.game_id}:round-{batch.battle_round:02d}:"
+        f"turn:{batch.active_player_id}:phase:command:abilities"
+    )
+    ordinary = False
+    abilities = False
+    for event in history[:request_index]:
+        payload = event.payload
+        if not isinstance(payload, dict):
+            continue
+        if event.event_type == "battle_shock_step_completed" and (
+            payload.get("game_id"),
+            payload.get("battle_round"),
+            payload.get("active_player_id"),
+        ) == (batch.game_id, batch.battle_round, batch.active_player_id):
+            ordinary = True
+        if (
+            event.event_type == "timing_window_opened"
+            and isinstance(window := payload.get("timing_window"), dict)
+            and window.get("window_id") == window_id
+            and isinstance(descriptor := window.get("descriptor"), dict)
+            and descriptor.get("source_step") == COMMAND_ABILITIES_SOURCE_STEP
+        ):
+            abilities = ordinary
+    historical = context.historical
+    expected = _request_for(
+        program,
+        state=state,
+        events=history,
+        player_id=batch.player_id,
+        active_player_id=batch.active_player_id,
+        request_id=record.request.request_id,
+        historical=historical,
+    )
+    shocked = (
+        tuple(sorted(state.battle_shocked_unit_ids))
+        if historical is None
+        else historical.battle_shocked_unit_ids
+    )
+    (target,) = batch.target_unit_ids
+    if (
+        not abilities
+        or batch.phase is not BattlePhase.COMMAND
+        or batch.reason is not program.reason
+        or batch.below_half_strength_penalty != 0
+        or batch.phase_start_shocked_ids != shocked
+        or expected is None
+        or expected != record.request
+        or record.result.actor_id != batch.player_id
+        or record.result.selected_option_id != f"{program.hook_id}:{target}"
+    ):
+        raise GameLifecycleError(f"{program.name} test drifted from its Command abilities choice.")

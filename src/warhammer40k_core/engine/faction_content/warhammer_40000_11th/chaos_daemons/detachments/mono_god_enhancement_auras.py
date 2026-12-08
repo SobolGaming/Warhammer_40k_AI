@@ -8,7 +8,7 @@ from warhammer40k_core.engine.enhancement_bearers import (
 )
 from warhammer40k_core.engine.rules_unit_geometry import placed_alive_geometry_models_for_rules_unit
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
-from warhammer40k_core.geometry import shapely_backend
+from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
 )
@@ -56,10 +56,7 @@ def friendly_unit_within_enhancement(
             state=state, unit_instance_id=target.unit_instance_id
         )
         if any(
-            shapely_backend.base_footprint_distance(
-                bearer.base, bearer.pose, member.base, member.pose
-            )
-            <= 6.0
+            DistanceMeasurementContext.from_models(bearer, member).closest_distance_inches() <= 6.0
             for bearer in bearers
             if bearer.model_id == model.model_instance_id
             for member in targets
