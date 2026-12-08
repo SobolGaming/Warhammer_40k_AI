@@ -428,7 +428,11 @@ def _assert_daemons_roster_sources_are_bound(
         target = tmp_path / path
         target.parent.mkdir(parents=True)
         target.write_bytes(raw)
-    monkeypatch.setattr(roster, "render", lambda _root: (active, receipt))
+
+    def rendered_sources(_root: Path) -> tuple[bytes, bytes]:
+        return active, receipt
+
+    monkeypatch.setattr(roster, "render", rendered_sources)
     roster.validate_repository(tmp_path)
 
     for mutation in ("missing", "duplicate", "owner", "span"):
