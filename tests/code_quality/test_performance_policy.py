@@ -1789,15 +1789,15 @@ def _receipt(base: str, head: str, comparator: str) -> dict[str, object]:
     return report
 
 
-def test_policy_reuses_legacy_budget_only_after_registered_proof(tmp_path: Path) -> None:
-    import json
-
+@pytest.fixture
+def cavalcade_receipt(
+    tmp_path: Path,
+) -> tuple[str, str, str, dict[str, object], dict[str, object]]:
     from tools.performance_cavalcade_comparison import (
         COMPARATOR,
         COMPARATOR_POLICY,
         FAMILY,
         REGISTRATION,
-        budget_report,
     )
     from tools.performance_policy import MAP, digest, git
 
@@ -1844,6 +1844,15 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(tmp_path: Path)
     head = commit("Measured runtime")
 
     report = _receipt(base, head, digest(comparator.read_bytes()))
+    return legacy_base, base, head, spec, report
+
+
+def test_policy_reuses_legacy_budget_only_after_registered_proof(
+    tmp_path: Path, cavalcade_receipt: tuple[str, str, str, dict[str, object], dict[str, object]]
+) -> None:
+    from tools.performance_cavalcade_comparison import COMPARATOR_POLICY, budget_report
+
+    legacy_base, base, _, spec, report = cavalcade_receipt
     legacy: dict[str, object] = {"base": {"completed": True}, "head": {"completed": True}}
     assert budget_report(tmp_path, legacy, base=legacy_base, specification=spec) == legacy
     assert budget_report(tmp_path, report, base=base, specification=spec) == legacy
@@ -1855,7 +1864,7 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(tmp_path: Path)
     with pytest.raises(ValueError, match="registered Cavalcade workload changed"):
         budget_report(tmp_path, report, base=base, specification={**spec, "driver": None})
 
-    drifted = _receipt(base, head, digest(comparator.read_bytes()))
+    drifted = copy.deepcopy(report)
     arm = object_value(object_value(drifted["head"])["terminal_comparison"])
     object_value(arm["verified"])["gameplay_sha256"] = "f" * 64
     with pytest.raises(ValueError, match="matching gameplay on exact revisions"):
@@ -1867,14 +1876,187 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(tmp_path: Path)
         budget_report(tmp_path, report, base=base, specification=spec)
     object_value(before["verified"])["raw_event_log_sha256"] = "f" * 64
 
+    policy = tmp_path / COMPARATOR_POLICY
     policy.write_bytes(b"# changed comparator policy\\n")
     with pytest.raises(ValueError, match="comparator differs"):
         budget_report(tmp_path, report, base=base, specification=spec)
     policy.write_bytes(b"# exact comparator policy\\n")
 
-    (runtime.parent / "unexpected.py").write_bytes(b"# unmeasured input\n")
+    (tmp_path / "src/unexpected.py").write_bytes(b"# unmeasured input\n")
     with pytest.raises(ValueError, match="predates measurement input changes"):
         budget_report(tmp_path, report, base=base, specification=spec)
+
+
+@pytest.mark.parametrize(
+    ("variant", "failure"),
+    [
+        ("valid", ""),
+        ("pull_request", "genuine GitHub main push"),
+        ("other_ref", "genuine GitHub main push"),
+        ("wrong_repository", "exact main push and checkout"),
+        ("wrong_base", "exact main push and checkout"),
+        ("wrong_landed", "exact main push and checkout"),
+        ("direct_push", "one merged PR"),
+        ("ambiguous_pr", "one merged PR"),
+        ("wrong_pr_base", "landed commit and push base"),
+        ("wrong_pr_repository", "landed commit and push base"),
+        ("wrong_pr_head", "commit has unexpected parents"),
+        ("wrong_run_head", "authenticate the exact PR head"),
+        ("failed_run", "authenticate the exact PR head"),
+        ("no_artifact", "one exact quality checkout"),
+        ("ambiguous_artifact", "one exact quality checkout"),
+        ("wrong_artifact_run", "authenticate the PR CI attempt"),
+        ("wrong_tree", "tested merge and landed squash trees differ"),
+        ("missing_object", "returned non-zero exit status"),
+        ("unrelated_measured", "returned non-zero exit status"),
+        ("input_drift", "predates measurement input changes"),
+    ],
+)
+def test_policy_requires_authenticated_exact_squash_handoff(
+    tmp_path: Path,
+    cavalcade_receipt: tuple[str, str, str, dict[str, object], dict[str, object]],
+    monkeypatch: pytest.MonkeyPatch,
+    variant: str,
+    failure: str,
+) -> None:
+    from tools import performance_cavalcade_comparison as comparison
+    from tools.performance_policy import git
+
+    _, base, measured, spec, receipt = cavalcade_receipt
+    repo = {"id": 71, "full_name": "fixture/repository"}
+
+    def commit(tree: str, label: str, *parents: str) -> str:
+        ancestry = [arg for parent in parents for arg in ("-p", parent)]
+        return (
+            git(
+                tmp_path,
+                "-c",
+                "user.name=Cavalcade Test",
+                "-c",
+                "user.email=fixture@example.test",
+                "commit-tree",
+                tree,
+                *ancestry,
+                "-m",
+                label,
+            )
+            .decode()
+            .strip()
+        )
+
+    tree = git(tmp_path, "rev-parse", f"{measured}^{{tree}}").decode().strip()
+    base_tree = git(tmp_path, "rev-parse", f"{base}^{{tree}}").decode().strip()
+    unrelated = commit(tree, "Unrelated same-tree commit", base)
+    pr_head = commit(tree, "Publish measured receipt", measured)
+    tested_tree = base_tree if variant == "wrong_tree" else tree
+    tested = commit(tested_tree, "GitHub PR checkout", base, pr_head)
+    landed = commit(tree, "GitHub squash", base)
+    git(tmp_path, "checkout", "--quiet", "--detach", landed)
+    git(tmp_path, "remote", "add", "origin", f"https://github.com/{repo['full_name']}")
+    with pytest.raises(subprocess.CalledProcessError):
+        git(tmp_path, "merge-base", "--is-ancestor", measured, landed)
+    monkeypatch.delenv("PERFORMANCE_SQUASH_TOKEN", raising=False)
+    with pytest.raises(subprocess.CalledProcessError):
+        comparison.budget_report(tmp_path, receipt, base=base, specification=spec)
+
+    event_path = tmp_path.parent / f"{tmp_path.name}-event.json"
+    event = {
+        "repository": {**repo, "id": 72} if variant == "wrong_repository" else repo,
+        "ref": "refs/heads/main",
+        "before": unrelated if variant == "wrong_base" else base,
+        "after": unrelated if variant == "wrong_landed" else landed,
+        "created": False,
+        "deleted": False,
+        "forced": False,
+    }
+    event_path.write_text(json.dumps(event), encoding="utf-8")
+    environment = {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_SERVER_URL": "https://github.com",
+        "GITHUB_REPOSITORY": str(repo["full_name"]),
+        "GITHUB_REPOSITORY_ID": str(repo["id"]),
+        "GITHUB_EVENT_NAME": "pull_request" if variant == "pull_request" else "push",
+        "GITHUB_REF": "refs/heads/topic" if variant == "other_ref" else "refs/heads/main",
+        "GITHUB_SHA": landed,
+        "GITHUB_EVENT_PATH": str(event_path),
+        "PERFORMANCE_SQUASH_TOKEN": "fixture-token",
+    }
+    for key, value in environment.items():
+        monkeypatch.setenv(key, value)
+
+    actual_pr_head = unrelated if variant == "wrong_pr_head" else pr_head
+    pr = {
+        "state": "closed",
+        "merged_at": "2026-12-01T00:00:00Z",
+        "merge_commit_sha": landed,
+        "base": {
+            "repo": {**repo, "id": 72} if variant == "wrong_pr_repository" else repo,
+            "ref": "main",
+            "sha": unrelated if variant == "wrong_pr_base" else base,
+        },
+        "head": {"repo": repo, "sha": actual_pr_head},
+    }
+    run = {
+        "id": 84,
+        "path": ".github/workflows/ci.yml",
+        "event": "pull_request",
+        "head_sha": unrelated if variant == "wrong_run_head" else actual_pr_head,
+        "status": "completed",
+        "conclusion": "failure" if variant == "failed_run" else "success",
+        "repository": repo,
+        "head_repository": repo,
+        "run_attempt": 2,
+    }
+    witness = "f" * 40 if variant == "missing_object" else tested
+    artifact = {
+        "name": f"quality-71-84-2-{witness}-2",
+        "expired": False,
+        "workflow_run": {
+            "id": 85 if variant == "wrong_artifact_run" else 84,
+            "repository_id": 71,
+            "head_repository_id": 71,
+            "head_sha": actual_pr_head,
+        },
+    }
+    artifact_rows = [artifact] * {"no_artifact": 0, "ambiguous_artifact": 2}.get(variant, 1)
+    prefix = f"/repos/{repo['full_name']}"
+    routes: dict[str, object] = {
+        f"{prefix}/commits/{landed}/pulls?per_page=2": (
+            [pr] * {"direct_push": 0, "ambiguous_pr": 2}.get(variant, 1)
+        ),
+        f"{prefix}/actions/workflows/ci.yml/runs?event=pull_request&head_sha={actual_pr_head}"
+        "&status=success&per_page=2": {"total_count": 1, "workflow_runs": [run]},
+        f"{prefix}/actions/runs/84/artifacts?per_page=100": {
+            "total_count": len(artifact_rows),
+            "artifacts": artifact_rows,
+        },
+    }
+
+    def response(path: str, token: str) -> object:
+        assert token == "fixture-token"
+        return routes[path]
+
+    def without_network(root: Path, *args: str) -> bytes:
+        if args[0] == "fetch":
+            assert args[1:] == ("--no-tags", "--no-recurse-submodules", "origin", "f" * 40)
+            raise subprocess.CalledProcessError(1, ["git", *args])
+        return git(root, *args)
+
+    monkeypatch.setattr(comparison, "_github_object", response)
+    monkeypatch.setattr(comparison, "git", without_network)
+    if variant == "unrelated_measured":
+        comparator = tmp_path / comparison.COMPARATOR
+        receipt = _receipt(base, unrelated, sha256(comparator.read_bytes()).hexdigest())
+    if variant == "input_drift":
+        (tmp_path / "src/runtime.py").write_bytes(b"# modified after measurement\n")
+
+    if not failure:
+        expected = {"base": {"completed": True}, "head": {"completed": True}}
+        actual = comparison.budget_report(tmp_path, receipt, base=base, specification=spec)
+        assert actual == expected
+    else:
+        with pytest.raises((ValueError, subprocess.CalledProcessError), match=failure):
+            comparison.budget_report(tmp_path, receipt, base=base, specification=spec)
 
 
 @pytest.mark.parametrize(
