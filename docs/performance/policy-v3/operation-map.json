@@ -45269,10 +45269,42 @@
     },
     "daemons-mono-god-source-audit": {
       "paths": [
-        "data/source_audits/daemons_mono_god_v995_2026_12.json"
+        "data/source_audits/daemons_mono_god_v995_2026_12.json",
+        "data/source_audits/daemons_mono_god_v995_roster/legacy-catalog.json.gz",
+        "data/source_audits/daemons_mono_god_v995_roster/source-links.json",
+        "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_roster_components.json"
       ],
       "owners": [
         "@document"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "daemons-mono-god-roster-source-links": {
+      "paths": [
+        "tests/code_quality/test_category_migration_preservation.py",
+        "tools/generate_chaos_daemons_mono_god_provenance_catalog.py"
+      ],
+      "owners": [
+        "@module",
+        "_all_legacy",
+        "_assert_daemons_roster_sources_are_bound",
+        "_bind_scuttling_walker_ir",
+        "_bridge_rows",
+        "_json_bytes",
+        "_legacy",
+        "_named_span",
+        "_normalize",
+        "_record_descriptors",
+        "_section",
+        "_section_key",
+        "_sha",
+        "_verified_bytes",
+        "main",
+        "render",
+        "test_edition_maintenance_preserves_all_original_assertions",
+        "validate_repository"
       ],
       "families": [],
       "mandatory": true,

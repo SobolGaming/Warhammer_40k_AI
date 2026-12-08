@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:68787dc35b187baae8b029d0bf4cd279989b82383cad2f01ef0f86d82042a8e9",
-  "fingerprint": "68787dc35b187baae8b029d0bf4cd279989b82383cad2f01ef0f86d82042a8e9",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:87026b7e2afa83d02d9147b35bf373846eb9c04ae21bf69ea94082bd404ca963",
+  "fingerprint": "87026b7e2afa83d02d9147b35bf373846eb9c04ae21bf69ea94082bd404ca963",
   "resource_count": 3404,
   "resources": [
     {
@@ -15080,9 +15080,9 @@
       "sha256": "445da7c2b07c9b228349de51a160edb2e9d36fe2549033e555a727c0f0a8436d"
     },
     {
-      "byte_length": 113027,
+      "byte_length": 98862,
       "path": "warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_roster_components.json",
-      "sha256": "f94bd78971fbdd9bd2d3d78e3a907b5e4e6d7451d7fdd4cb0a3da1faefe62d7a"
+      "sha256": "70fb3c614f478dc37718c6057f79b7daa44d4f2ae184b03399070aa29cfea658"
     },
     {
       "byte_length": 5753,
