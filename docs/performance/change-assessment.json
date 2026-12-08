@@ -296,101 +296,101 @@
     },
     "docs/performance/current/queue10-daemons-cavalcade-authority-comparison.json": {
       "before_sha256": null,
-      "after_sha256": "0c1eddcf95eed4ca8c8ed82354c838f49cb20b4ac0309f7b8230237fb5bbb863",
+      "after_sha256": "009dc53f0df2731c2961f11d361a0cde3ecb0f25a1a3008d83e92b923e18aef4",
       "owners": {
         "@document": {
           "before": null,
-          "after": "0c1eddcf95eed4ca8c8ed82354c838f49cb20b4ac0309f7b8230237fb5bbb863"
+          "after": "009dc53f0df2731c2961f11d361a0cde3ecb0f25a1a3008d83e92b923e18aef4"
         }
       }
     },
     "docs/performance/current/queue10-daemons-dice.json": {
       "before_sha256": null,
-      "after_sha256": "2913bb41263fee556a7d660a1c13d3ea053d8445c0ff21ad1761bf8aa3b2222e",
+      "after_sha256": "45ce16fd0490c2573df5c92c15df8f41f5e2c51ba2a666ff4e8d166a1015e866",
       "owners": {
         "@document": {
           "before": null,
-          "after": "2913bb41263fee556a7d660a1c13d3ea053d8445c0ff21ad1761bf8aa3b2222e"
+          "after": "45ce16fd0490c2573df5c92c15df8f41f5e2c51ba2a666ff4e8d166a1015e866"
         }
       }
     },
     "docs/performance/current/queue10-daemons-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "2da61b47541126134a6e265e1e670c838151932bab5cf45842df295231c2a288",
+      "after_sha256": "573574aa00ec1a620451bc2b5c76ac79c718ffebad649cae15cf6c4ac33abbf2",
       "owners": {
         "@document": {
           "before": null,
-          "after": "2da61b47541126134a6e265e1e670c838151932bab5cf45842df295231c2a288"
+          "after": "573574aa00ec1a620451bc2b5c76ac79c718ffebad649cae15cf6c4ac33abbf2"
         }
       }
     },
     "docs/performance/current/queue10-daemons-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "03255fc9087b312cb3bf42648034d7f05166c9ee81c5956f721d630defc6a0b2",
+      "after_sha256": "d23fefb2aea9a9603ec68af490ba91f4cec3c57d0d0e570ba45ffda61cb9a605",
       "owners": {
         "@document": {
           "before": null,
-          "after": "03255fc9087b312cb3bf42648034d7f05166c9ee81c5956f721d630defc6a0b2"
+          "after": "d23fefb2aea9a9603ec68af490ba91f4cec3c57d0d0e570ba45ffda61cb9a605"
         }
       }
     },
     "docs/performance/current/queue10-daemons-fight.json": {
       "before_sha256": null,
-      "after_sha256": "5f0e24bbcae660920c740f26a1663b8b7f3e08e9e34a8fbcb22e82cd5482c297",
+      "after_sha256": "43d388ff4c37066f3d201e0accdcf52a53f19249e8d6552a1eb8c9173d9031f7",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5f0e24bbcae660920c740f26a1663b8b7f3e08e9e34a8fbcb22e82cd5482c297"
+          "after": "43d388ff4c37066f3d201e0accdcf52a53f19249e8d6552a1eb8c9173d9031f7"
         }
       }
     },
     "docs/performance/current/queue10-daemons-movement.json": {
       "before_sha256": null,
-      "after_sha256": "15fa541f6926a557818966c90769358d3843953962802c69b9da9200baac611f",
+      "after_sha256": "f15aef40a148127696fea2cfa11a44247b040afb20e828f86bcc08a3dd4d3869",
       "owners": {
         "@document": {
           "before": null,
-          "after": "15fa541f6926a557818966c90769358d3843953962802c69b9da9200baac611f"
+          "after": "f15aef40a148127696fea2cfa11a44247b040afb20e828f86bcc08a3dd4d3869"
         }
       }
     },
     "docs/performance/current/queue10-daemons-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "0205f013f7408abb63942162cde05ae67d03dfd10571c7704a7700590467c18e",
+      "after_sha256": "208622741ed305849b84f0804c71b433b1216e38b657e6f4dd95907377269d2d",
       "owners": {
         "@document": {
           "before": null,
-          "after": "0205f013f7408abb63942162cde05ae67d03dfd10571c7704a7700590467c18e"
+          "after": "208622741ed305849b84f0804c71b433b1216e38b657e6f4dd95907377269d2d"
         }
       }
     },
     "docs/performance/current/queue10-daemons-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "68af411a6d4334333842b6bbf69ae097804e37e24837704e7b570a94cf693447",
+      "after_sha256": "dee87f33ba1385ddec67c1fc27c7283e00538f25219f0f49f55116ec7d7de104",
       "owners": {
         "@document": {
           "before": null,
-          "after": "68af411a6d4334333842b6bbf69ae097804e37e24837704e7b570a94cf693447"
+          "after": "dee87f33ba1385ddec67c1fc27c7283e00538f25219f0f49f55116ec7d7de104"
         }
       }
     },
     "docs/performance/current/queue10-daemons-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "467abf55b5058220228205bf88f9e7d767170116c6d744edfbf721af7d56db17",
+      "after_sha256": "391c362866278f0265e2f22b64d99d952f8aa2d0aebf61e07ae90097813ac763",
       "owners": {
         "@document": {
           "before": null,
-          "after": "467abf55b5058220228205bf88f9e7d767170116c6d744edfbf721af7d56db17"
+          "after": "391c362866278f0265e2f22b64d99d952f8aa2d0aebf61e07ae90097813ac763"
         }
       }
     },
     "docs/performance/current/queue10-daemons-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "90ae25decb7ea7c56c9f20872d23461dbf89df1eefac26452f7dbe54b760e9c1",
+      "after_sha256": "012bc0a370fa5f5e3708c114c3ac7cf00dcac09cdfac63cbb2d3825acf3a761c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "90ae25decb7ea7c56c9f20872d23461dbf89df1eefac26452f7dbe54b760e9c1"
+          "after": "012bc0a370fa5f5e3708c114c3ac7cf00dcac09cdfac63cbb2d3825acf3a761c"
         }
       }
     },
@@ -3222,7 +3222,7 @@
     },
     "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py": {
       "before_sha256": null,
-      "after_sha256": "6fbeff7fc51509dad8b42fd96c5fce4c356f8cb59628f7f6f6cdfd9d4e1096bc",
+      "after_sha256": "2b7073feddcd1812ecafc19714a1055919add3bf25a97d8176c94cf74e9b3b36",
       "owners": {
         "@module": {
           "before": null,
@@ -3406,7 +3406,7 @@
         },
         "test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy": {
           "before": null,
-          "after": "2f89c7076b4defacf132c7aeb6b6974fe06ebee96537c22372c3363a71012aef"
+          "after": "18bdb9916d195bbd65dbefed5fbbbf67810939a8cf59c1d9f6b95d3aa38742e9"
         },
         "test_start_battle_grants_three_flux_once_per_scintillating_army": {
           "before": null,
@@ -3512,7 +3512,7 @@
     },
     "tools/generate_chaos_daemons_mono_god_provenance_catalog.py": {
       "before_sha256": null,
-      "after_sha256": "9a7b816e2e8d1d43ccef4fe7ac92e59fbc0533811bbe0bd4bbd113136d6e909e",
+      "after_sha256": "5c706786c6c967283f57ce1869a6b136b3f79ab4aabcbc6e8570bcc9321225d9",
       "owners": {
         "@module": {
           "before": null,
@@ -3572,7 +3572,7 @@
         },
         "render": {
           "before": null,
-          "after": "b14595473710586b73e3c0b11101a07d4c12edffa58f7de9fccb3e8f472865ea"
+          "after": "57175058838e35c3dd91af474da2d268960cd405dc9cf33a26fca608e7494c31"
         },
         "validate_repository": {
           "before": null,
