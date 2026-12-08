@@ -298,6 +298,7 @@ def render(root: Path) -> tuple[bytes, bytes]:
             raise ValueError(f"Unexpected historical source owner at {path}.")
         if record[:9] in OWNERS and record[:9] != owner:
             raise ValueError(f"Cross-owner historical source at {path}.")
+        name: str | None
         if table in {"Abilities", "Factions"}:
             if value not in {
                 f"{LEGACY_BRIDGE}Factions:CD",

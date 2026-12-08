@@ -2262,6 +2262,28 @@ def test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy(
         return
     checkpoint(battle.state, FightPhaseStepKind.FIGHT, engaged_ids=("own:bearer", "foe:enemy"))
     anchor(battle)
+    decisions = battle.session.lifecycle.decision_controller
+    prior_damage = apply_direct_mortal_wounds_to_unit(
+        state=battle.state,
+        decisions=decisions,
+        application_id="fixture:soul-glutton-prior-wounds",
+        source_rule_id="fixture:soul-glutton-prior-wounds:source",
+        source_context={"source_kind": "fixture_preexisting_damage"},
+        destruction_evidence=MortalWoundDestructionEvidence.for_non_attack_state(
+            state=battle.state,
+            destroying_player_id="opponent",
+            source_rules_unit_instance_id=None,
+            source_model_instance_id=None,
+            destruction_source_kind=DestructionSourceKind.ABILITY,
+            action_phase=BattlePhase.FIGHT,
+            source_step="fixture_preexisting_damage",
+        ),
+        target_unit_instance_id="own:bearer",
+        mortal_wounds=3,
+        dice_manager=DiceRollManager(battle.state.private_rng_seed, event_log=decisions.event_log),
+        defender_player_id="owner",
+    )
+    assert sum(application.wounds_lost for application in prior_damage.applications) == 3
     initial = begin_fight(battle.session)
     if initial.decision_type == "select_catalog_any_phase_once_per_battle_ability":
         finite_default(battle.session)
@@ -2337,6 +2359,7 @@ def test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy(
         .model_by_id(bearer.model_instance_id)
         .current_wounds
     )
+    assert 0 < before_healing <= bearer.initial_wounds - 3
     saved = battle.session.to_persistence_payload()
     session = LocalGameSession.from_persistence_payload(saved)
     assert session.to_persistence_payload() == saved
@@ -2348,12 +2371,14 @@ def test_soul_glutton_offers_healing_at_fight_end_after_bearer_destroys_enemy(
     assert status.status_kind is not LifecycleStatusKind.INVALID, status
     (resolved,) = events(session, "soul_glutton_fight_end_resolved")
     healed = resolved["wounds_restored"]
+    roll = resolved["d3_result"]
     if accept:
+        assert isinstance(roll, dict)
+        assert healed == roll["value"]
         assert healed in (1, 2, 3)
-        assert isinstance(resolved["d3_result"], dict)
     else:
         assert healed == 0
-        assert resolved["d3_result"] is None
+        assert roll is None
     current = session.lifecycle.state
     assert current is not None
     updated_bearer = rules_unit_view_by_id(
