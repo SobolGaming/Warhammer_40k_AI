@@ -108,7 +108,7 @@
     },
     "tests/code_quality/test_cavalcade_strict_comparison.py": {
       "before_sha256": null,
-      "after_sha256": "4637f4b3c6260122988038a060eda1b01bd22012d11523b17527bedd32e479e3",
+      "after_sha256": "8ac8e874d35ce3d2f538ba7ac4fe550724adddbd27b8084486c28eeb2c63eeb8",
       "owners": {
         "@module": {
           "before": null,
@@ -158,6 +158,10 @@
           "before": null,
           "after": "e0ab5224b50be28f8e33788be49500f8629a7cc8280bf505f8a2bd6dedf347d6"
         },
+        "test_history_loads_original_policy_blob_without_using_live_validator_bytes": {
+          "before": null,
+          "after": "ff65bf45b2f1da6b7ab265a2676301923e88546d439940f5f12818bb8e818408"
+        },
         "test_matching_revisions_reject_removal_rename_and_reorder": {
           "before": null,
           "after": "0eb748cbf91c9605d14a434bb1161a9ec34e2b7cee86967670e9e07c3e2d2f35"
@@ -193,20 +197,16 @@
         "test_shared_event_checks_still_require_trigger_payload_and_identity_equality": {
           "before": null,
           "after": "7770afd707ed6e48436a80f1fbbe56dc91d5e3680f2d6631d936dfb02ae463fd"
-        },
-        "test_strict_policy_preserves_the_retained_predecessor_and_rejects_drift": {
-          "before": null,
-          "after": "7641b1b132f59907dbf3736e57db46e38f68ae310bf666567fd97e8daa4a4299"
         }
       }
     },
     "tools/performance_cavalcade_comparison.py": {
       "before_sha256": null,
-      "after_sha256": "94142c9624cca9b87a73b032958dc18fbcda63301bb6a084e99a19d5b9a1235b",
+      "after_sha256": "124972e7a1fb4af52dc8e48f114e87d82ea549f6ae440f1ba0172267e6796579",
       "owners": {
         "@module": {
           "before": null,
-          "after": "0a9c45b78a7f2ecce7c5d46a7be79adf22936ab64490813de8a77306dc0daba9"
+          "after": "4295d9bce362a596f9d923bbdd8c96b4bb6d64ca00c7654e84de2bb8f3f29ee5"
         },
         "_hex": {
           "before": null,
@@ -231,20 +231,20 @@
         "require_ordered_registry_extension": {
           "before": null,
           "after": "b53df6380dc57a6e3047552610db3706b0d1ec919f19097bbaf9d0da44d97628"
-        },
-        "strict_comparison_policy_predecessor": {
-          "before": null,
-          "after": "f8583b635f01223d511e36b40ad16ef0ca703e342cb2437eb8acab5fbbdd9790"
         }
       }
     },
     "tools/performance_paid_fall_back.py": {
       "before_sha256": "63b6eb70063e5e30d212b52914afd995211dc82b9a8f364a737b58737a241979",
-      "after_sha256": "1258df14b0915365514b0ca231a4790f5fb21e0282885eb73a768a3d22a8c9c0",
+      "after_sha256": "d09f8fd87f942c99ffe5d4b9511c02c6c715db735a0923ee33c6eab447ff15bb",
       "owners": {
+        "@module": {
+          "before": "422d1ae6dfaf16ca3f9bdbca59f8fe14896aa051fb13d92823268224e11e3424",
+          "after": "22870a1aafadcf8c31987fbccf725541bbe230dbaf04a87cb420a324e663a827"
+        },
         "paid_fall_back_policy_predecessor": {
           "before": "dc15f4f1345c78c9765c69b3850c1958e17568ecde180cbdc921d8bfcd50d2b6",
-          "after": "f9e6a12fdf7fc6bd1d96275fd750c32d1a5b59b4cacaf7af844edf944f205b46"
+          "after": "0b185f86219db76bff73f94f0b4104a89016865a004b8a68d7c3bbd9f4b5332f"
         }
       }
     },

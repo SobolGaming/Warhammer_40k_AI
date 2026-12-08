@@ -13,18 +13,44 @@ from tools.performance_policy import canonical_digest, object_value
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 
 
-def test_strict_policy_preserves_the_retained_predecessor_and_rejects_drift() -> None:
-    from tools.performance_cavalcade_comparison import strict_comparison_policy_predecessor
+def test_history_loads_original_policy_blob_without_using_live_validator_bytes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tools import performance_policy
+    from tools.performance_paid_fall_back import (
+        _RETAINED_POLICY_BLOB,
+        paid_fall_back_policy_predecessor,
+    )
 
     root = Path(__file__).resolve().parents[2]
-    raw = (root / "tools/performance_policy.py").read_bytes()
-    retained = strict_comparison_policy_predecessor(raw)
-    assert sha256(retained).hexdigest() == (
-        "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
-    )
-    assert strict_comparison_policy_predecessor(retained) == retained
+    git = performance_policy.git
+    historical = git(root, "cat-file", "blob", _RETAINED_POLICY_BLOB)
+    committed = git(root, "show", "HEAD:tools/performance_policy.py")
+    retained_after = sha256(historical).hexdigest()
+    assert retained_after == "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
+    original_predecessor = paid_fall_back_policy_predecessor(historical)
+    assert paid_fall_back_policy_predecessor(committed) == original_predecessor
     with pytest.raises(ValueError, match="policy successor drifted"):
-        strict_comparison_policy_predecessor(raw + b"# unreviewed policy change\\n")
+        paid_fall_back_policy_predecessor(committed + b"# uncommitted drift\n")
+
+    future_committed = committed + b"# later reviewed policy change\n"
+
+    def retained_input(checkout: Path, *args: str) -> bytes:
+        if args == ("show", "HEAD:tools/performance_policy.py"):
+            return future_committed
+        return git(checkout, *args)
+
+    monkeypatch.setattr(performance_policy, "git", retained_input)
+    assert paid_fall_back_policy_predecessor(future_committed) == original_predecessor
+
+    def substituted_blob(checkout: Path, *args: str) -> bytes:
+        if args == ("cat-file", "blob", _RETAINED_POLICY_BLOB):
+            return historical + b"# substitute must fail authentication\n"
+        return retained_input(checkout, *args)
+
+    monkeypatch.setattr(performance_policy, "git", substituted_blob)
+    with pytest.raises(ValueError, match="policy successor drifted"):
+        paid_fall_back_policy_predecessor(future_committed)
 
 
 HOOKS = ("move-a", "move-b")
