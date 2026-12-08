@@ -196,7 +196,8 @@ def registered_provenance_text(
         "docs/performance/current/pre-wave2-hygiene-external-contract-source-reuse.json",
         "docs/performance/current/queue5-world-eaters-external-contract-source-reuse.json",
         "docs/performance/current/queue10-daemons-external_contract_source_reuse.json",
-        "docs/performance/current/queue8-470a7cd5-external-contract-source-reuse.json",
+        "docs/performance/historical/queue8-b887b2d9/"
+        "queue8-470a7cd5-external-contract-source-reuse.json",
         "docs/performance/current/queue8-21e155c2-external-contract-source-reuse.json",
     }:
         if path.is_symlink():
