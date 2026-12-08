@@ -45310,6 +45310,94 @@
       "mandatory": true,
       "sensitive": false
     },
+    "daemons-mono-god-skipped-hit-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_validation.py"
+      ],
+      "owners": [
+        "validate_skipped_hit_roll"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-mono-god-live-shadow-regions": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py",
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py"
+      ],
+      "owners": [
+        "ShadowRegion",
+        "controlled_live_regions"
+      ],
+      "families": [
+        "objective_control",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-mono-god-shooting-declaration-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/phases/shooting_eligibility.py"
+      ],
+      "owners": [
+        "_rules_unit_has_legal_shooting_declaration",
+        "_unit_has_legal_shooting_declaration"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-mono-god-command-stratagem-request": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_requests.py"
+      ],
+      "owners": [
+        "request_during_command_stratagem"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "daemons-mono-god-stratagem-target-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_unit_targeting.py"
+      ],
+      "owners": [
+        "@module",
+        "canonical_friendly_target_error",
+        "charge_completed_target_error"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "constructed-normal-move-retained-fixture": {
+      "paths": [
+        "tests/fixtures/constructed_normal_move_v1.json.gz"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
     "daemons-mono-god-native-regressions-shared": {
       "paths": [
         "tests/support/daemons_v995_native_smoke.py",
