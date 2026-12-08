@@ -11,7 +11,11 @@
       ],
       "samples_per_case": 1,
       "budget_profile": "current-change-relative-v1",
-      "workload_id": "cavalcade-v995-setup-to-complete-v1"
+      "workload_id": "cavalcade-v995-setup-to-complete-v1",
+      "terminal_comparison": {
+        "driver": "scripts/compare_cavalcade_full_game.py",
+        "schema": "cavalcade-exact-provenance-comparison-v1"
+      }
     },
     "visibility": {
       "driver": "scripts/measure_order78.py",
@@ -45182,6 +45186,18 @@
         "_assert_content_comparison_provenance_preserves_active_identity_and_hash_checks",
         "_assert_court_comparison_provenance_preserves_active_identity_and_hash_checks",
         "test_edition_maintenance_preserves_all_original_assertions"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "cavalcade-exact-revision-comparison": {
+      "paths": [
+        "scripts/compare_cavalcade_full_game.py",
+        "tools/performance_cavalcade_comparison.py"
+      ],
+      "owners": [
+        "*"
       ],
       "families": [],
       "mandatory": true,

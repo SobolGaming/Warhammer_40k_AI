@@ -1261,6 +1261,13 @@ def validate_comparison(
 ) -> list[dict[str, object]]:
     from tools import performance_reconstruction_campaign as campaign
 
+    if family == "cavalcade-authority-comparison":
+        from tools.performance_cavalcade_comparison import budget_report
+
+        report = budget_report(
+            Path(__file__).resolve().parents[1], report, base=base, specification=specification
+        )
+
     registered_fixture = specification.get("registered_full_game_fixture")
     if registered_fixture is not None:
         root = Path(__file__).resolve().parents[1]
