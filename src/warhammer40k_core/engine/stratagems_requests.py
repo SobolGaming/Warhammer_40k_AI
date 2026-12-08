@@ -6,12 +6,15 @@ from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRest
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.stratagem_effect_modes import EFFECT_MODE_SELECTION_KIND, effect_modes
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
+    DECLARE_ANY_PHASE_STRATAGEM_WINDOW,
     OBJECTIVE_MARKER_CONTEXT_KEY,
     SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND,
     companion_effect_selections_for_binding,
+    companion_unit_id_or_none,
     controlled_objective_effect_selections_for_binding,
     visible_enemy_requires_unengaged,
 )
@@ -305,6 +308,101 @@ def request_post_roll_movement_stratagem(
         records=records,
         status="post_roll",
     )
+
+
+BEFORE_COMMAND_ABILITIES_WINDOW_ID = "before-command-abilities"
+
+
+def request_before_command_abilities_stratagem(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+) -> LifecycleStatus | None:
+    records = tuple(
+        record
+        for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
+        if not record.disabled
+        and record.definition.timing.phase is BattlePhase.COMMAND
+        and record.definition.timing.timing_window_id == BEFORE_COMMAND_ABILITIES_WINDOW_ID
+    )
+    if not records:
+        return None
+
+    from warhammer40k_core.engine.command_abilities import command_abilities_window
+    from warhammer40k_core.engine.timing_window_events import timing_window_boundary_state
+
+    opened, _ = timing_window_boundary_state(
+        decisions=decisions, window=command_abilities_window(state)
+    )
+    if opened:
+        return None
+    active = state.effective_active_player_id()
+    for player_id in sorted(state.player_ids, key=lambda player: player != active):
+        status = request_phase_stratagem_opportunity(
+            state=state,
+            decisions=decisions,
+            cost_modifiers=cost_modifiers,
+            context=StratagemEligibilityContext.from_state(
+                state=state,
+                player_id=player_id,
+                trigger_kind=TimingTriggerKind.DURING_PHASE,
+                timing_window_id=BEFORE_COMMAND_ABILITIES_WINDOW_ID,
+            ),
+            records=records,
+            status="before_command_abilities",
+        )
+        if status is not None:
+            return status
+    return None
+
+
+def declares_any_phase_opportunity(record: StratagemCatalogRecord) -> bool:
+    definition = record.definition
+    return (
+        not record.disabled
+        and definition.timing.phase is None
+        and definition.timing.trigger_kind is TimingTriggerKind.DURING_PHASE
+        and isinstance(payload := definition.effect_payload, dict)
+        and payload.get(DECLARE_ANY_PHASE_STRATAGEM_WINDOW) is True
+    )
+
+
+def request_any_phase_stratagem_opportunity(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+    boundary_id: str,
+) -> LifecycleStatus | None:
+    """Discover source-declared general opportunities at a phase owner's idle boundary."""
+    records = tuple(
+        record
+        for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
+        if declares_any_phase_opportunity(record)
+    )
+    if not records:
+        return None
+    active = state.effective_active_player_id()
+    for player_id in sorted(state.player_ids, key=lambda player: player != active):
+        status = request_phase_stratagem_opportunity(
+            state=state,
+            decisions=decisions,
+            cost_modifiers=cost_modifiers,
+            context=StratagemEligibilityContext.from_state(
+                state=state,
+                player_id=player_id,
+                trigger_kind=TimingTriggerKind.DURING_PHASE,
+                timing_window_id=f"any-phase:{boundary_id}:{player_id}",
+            ),
+            records=records,
+            status="any_phase",
+        )
+        if status is not None:
+            return status
+    return None
 
 
 def request_phase_preselection_stratagem(
@@ -603,6 +701,24 @@ def _effect_selections_for_binding(
     if not isinstance(payload, dict):
         return (None,)
     selection_kind = payload.get("effect_selection_kind")
+    if selection_kind == EFFECT_MODE_SELECTION_KIND:
+        selections: list[JsonValue] = []
+        for mode in effect_modes(payload):
+            if not mode.affordable(state=state, player_id=context.player_id):
+                continue
+            if not mode.companion_allowed:
+                selections.append(mode.result_payload())
+                continue
+            selections.extend(
+                mode.result_payload(companion_unit_id_or_none(companion))
+                for companion in companion_effect_selections_for_binding(
+                    state=state,
+                    definition=definition,
+                    context=context,
+                    target_binding=target_binding,
+                )
+            )
+        return tuple(selections)
     if selection_kind == HIT_ENEMY_UNIT_EFFECT_SELECTION_KIND:
         hit_target_ids = _hit_target_unit_ids_or_empty(context)
         return tuple(hit_enemy_unit_effect_selection(unit_id) for unit_id in hit_target_ids)
@@ -1000,4 +1116,38 @@ def _parameterized_effect_selection_has_legal_target_context(
             mode=mode,
             maximum_distance_inches=int(HEROIC_INTERVENTION_TARGET_RANGE_INCHES),
         )
+    )
+
+
+def request_during_command_stratagem(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+    boundary: str,
+) -> LifecycleStatus | None:
+    any_phase = request_any_phase_stratagem_opportunity(
+        state=state,
+        decisions=decisions,
+        stratagem_index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+        boundary_id=f"command:{boundary}",
+    )
+    if any_phase is not None:
+        return any_phase
+    active_player_id = state.active_player_id
+    if active_player_id is None:
+        raise GameLifecycleError("Battle state requires an active player.")
+    return request_phase_preselection_stratagem(
+        state=state,
+        decisions=decisions,
+        stratagem_index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+        context=StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=active_player_id,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
+            timing_window_id=f"command-phase:{boundary}",
+        ),
     )

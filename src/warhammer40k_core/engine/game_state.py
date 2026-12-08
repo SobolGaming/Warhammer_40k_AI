@@ -2300,6 +2300,11 @@ class GameState:
         self.army_definitions = candidate.army_definitions
         self.starting_strength_records = candidate.starting_strength_records
 
+    def replace_faction_resource_ledgers(self, ledgers: list[FactionResourceLedger]) -> None:
+        self.faction_resource_ledgers = validate_faction_resource_ledgers(
+            ledgers, player_ids=self.player_ids
+        )
+
     def replace_unit_resource_ledgers(self, ledgers: list[UnitResourceLedger]) -> None:
         self.unit_resource_ledgers = validate_unit_resource_ledgers(
             ledgers,
@@ -2685,6 +2690,14 @@ class GameState:
                 return ledger
         raise GameLifecycleError("FactionResourceLedger player_id was not found.")
 
+    def _replace_faction_resource_ledger(self, updated: FactionResourceLedger) -> None:
+        self.replace_faction_resource_ledgers(
+            [
+                updated if stored.player_id == updated.player_id else stored
+                for stored in self.faction_resource_ledgers
+            ]
+        )
+
     def faction_resource_total(self, *, player_id: str, resource_kind: str) -> int:
         return self.faction_resource_ledger_for_player(player_id).total(resource_kind)
 
@@ -2705,11 +2718,7 @@ class GameState:
             source_id=source_id,
         )
         if updated is not ledger:
-            self.faction_resource_ledgers = [
-                updated if stored.player_id == requested_player_id else stored
-                for stored in self.faction_resource_ledgers
-            ]
-            self.faction_resource_ledgers.sort(key=lambda stored: stored.player_id)
+            self._replace_faction_resource_ledger(updated)
         return result
 
     def gain_starting_faction_resource(
@@ -2733,11 +2742,7 @@ class GameState:
             source_id=source_id,
         )
         if updated is not ledger:
-            self.faction_resource_ledgers = [
-                updated if stored.player_id == requested_player_id else stored
-                for stored in self.faction_resource_ledgers
-            ]
-            self.faction_resource_ledgers.sort(key=lambda stored: stored.player_id)
+            self._replace_faction_resource_ledger(updated)
         return result
 
     def spend_faction_resource(
@@ -2757,11 +2762,7 @@ class GameState:
             source_id=source_id,
         )
         if updated is not ledger:
-            self.faction_resource_ledgers = [
-                updated if stored.player_id == requested_player_id else stored
-                for stored in self.faction_resource_ledgers
-            ]
-            self.faction_resource_ledgers.sort(key=lambda stored: stored.player_id)
+            self._replace_faction_resource_ledger(updated)
         return result
 
     def gain_command_points(

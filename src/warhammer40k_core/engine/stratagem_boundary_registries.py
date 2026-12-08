@@ -16,6 +16,7 @@ from warhammer40k_core.engine.faction_content.stratagem_record_merge import (
     combine_stratagem_indexes_with_runtime_overrides,
 )
 from warhammer40k_core.engine.movement_phase_end_sequencing import with_movement_end_rules
+from warhammer40k_core.engine.phase import BattlePhase
 from warhammer40k_core.engine.phase_start_sequencing import phase_start_context
 from warhammer40k_core.engine.shooting_phase_start_hooks import (
     ShootingPhaseStartHookBinding,
@@ -31,10 +32,15 @@ from warhammer40k_core.engine.stratagem_timing_candidates import (
     stratagem_timing_candidates,
 )
 from warhammer40k_core.engine.stratagems import StratagemCatalogIndex, StratagemEligibilityContext
+from warhammer40k_core.engine.stratagems_generic_metadata import DECLARE_FIGHT_END_STRATAGEM_WINDOW
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 from warhammer40k_core.engine.timing_windows import TimingTriggerKind
-from warhammer40k_core.engine.turn_end_hooks import TurnEndHookRegistry
+from warhammer40k_core.engine.turn_end_hooks import (
+    TurnEndHookBinding,
+    TurnEndHookRegistry,
+    TurnEndRequestContext,
+)
 
 
 def with_stratagem_boundary_rules(
@@ -53,14 +59,42 @@ def with_stratagem_boundary_rules(
         )
         for player, index in stratagems.items()
     }
+    movement_end = with_movement_end_rules(
+        end,
+        abilities=abilities,
+        stratagems=stratagems,
+        costs=costs,
+        shooting_target_restriction_hooks=shooting_target_restriction_hooks,
+    )
+    fight_indexes = {
+        player: StratagemCatalogIndex.from_records(
+            tuple(
+                record
+                for record in index.records_for(TimingTriggerKind.END_PHASE)
+                if not record.disabled
+                and record.definition.timing.phase is BattlePhase.FIGHT
+                and isinstance(payload := record.definition.effect_payload, dict)
+                and payload.get(DECLARE_FIGHT_END_STRATAGEM_WINDOW) is True
+            )
+        )
+        for player, index in indexes.items()
+    }
+    if any(index.all_records() for index in fight_indexes.values()):
+        movement_end = TurnEndHookRegistry.from_bindings(
+            (
+                *movement_end.bindings,
+                TurnEndHookBinding(
+                    hook_id="core-rules:fight-end-stratagems",
+                    source_id="core-rules-lifecycle-timing",
+                    trigger_kind=TimingTriggerKind.END_PHASE,
+                    candidate_handler=partial(
+                        fight_end_candidates, indexes=fight_indexes, costs=costs
+                    ),
+                ),
+            )
+        )
     return (
-        with_movement_end_rules(
-            end,
-            abilities=abilities,
-            stratagems=stratagems,
-            costs=costs,
-            shooting_target_restriction_hooks=shooting_target_restriction_hooks,
-        ),
+        movement_end,
         ShootingPhaseStartHookRegistry.from_bindings(
             (
                 *start.bindings,
@@ -73,6 +107,34 @@ def with_stratagem_boundary_rules(
                 ),
             )
         ),
+    )
+
+
+def fight_end_candidates(
+    context: TurnEndRequestContext,
+    *,
+    indexes: Mapping[str, StratagemCatalogIndex],
+    costs: StratagemCostModifierRegistry,
+) -> tuple[TimingRuleCandidate, ...]:
+    if context.completed_phase is not BattlePhase.FIGHT:
+        return ()
+    state = context.state
+    return tuple(
+        candidate
+        for player in state.player_ids
+        for candidate in stratagem_timing_candidates(
+            state=state,
+            decisions=context.decisions,
+            index=indexes[player],
+            context=StratagemEligibilityContext.from_state(
+                state=state,
+                player_id=player,
+                trigger_kind=TimingTriggerKind.END_PHASE,
+                timing_window_id=f"end-fight:{state.battle_round}:{state.active_player_id}:{player}",
+            ),
+            cost_modifiers=costs,
+            requested_event_type="end_fight_stratagem_requested",
+        )
     )
 
 

@@ -11,6 +11,7 @@ from warhammer40k_core.core.ruleset import RulesetEdition
 from warhammer40k_core.core.weapon_profiles import AttackProfile
 from warhammer40k_core.engine.shooting_engagement import is_monster_or_vehicle
 from warhammer40k_core.engine.weapon_selection_context import WeaponSelectionContext
+from warhammer40k_core.engine.ranged_engagement import disregarded_ranged_engagement_unit_ids
 from warhammer40k_core.engine.shooting_target_cache import cached_target_candidate_for_model
 
 from warhammer40k_core.engine.phases.shooting_imports import *
@@ -572,6 +573,7 @@ def _attack_pools_or_validation(
                 declaration.target_unit_instance_id,
                 0,
             ),
+            disregard_engagement_unit_ids=disregarded_ranged_engagement_unit_ids(state, player_id),
         )
         candidate = _shooting_candidate_with_target_restrictions(
             candidate=candidate,

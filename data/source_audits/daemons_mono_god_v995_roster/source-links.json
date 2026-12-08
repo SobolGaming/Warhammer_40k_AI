@@ -1,0 +1,4354 @@
+{
+  "active_sha256": "70fb3c614f478dc37718c6057f79b7daa44d4f2ae184b03399070aa29cfea658",
+  "historical_generated_wargear": {
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:1:1:2": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "7bc8cf3cbca7a106e64a92e06e474f90a6164c0bbd18e3736e2db6f9d26bd447",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:1:1:3442",
+      "weapon_profile_id": "000001149:infernal-cannon:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:2:1:3": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "21cad2c3ddd8562e498d54622bbb11edafb7c27166137820d5919a856fa65763",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:2:1:3443",
+      "weapon_profile_id": "000001149:hellforged-weapons:strike"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:3:2:4": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "8f6d7e8982ed267789f832805c47ca44ec376b18607c312b20450968d5577729",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:3:2:3444",
+      "weapon_profile_id": "000001149:hellforged-weapons:sweep"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:1:1:8": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "edd53cfda1b52e118a913856f7b2dff0c5457348ae613b00667ac304791a6505",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:1:1:3446",
+      "weapon_profile_id": "000001151:harvester-cannon:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:2:1:9": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "6b1adb46430e6cf371a0449a3d5275bb71e351766fc5e0c6a82336e988aec97c",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:2:1:3447",
+      "weapon_profile_id": "000001151:torrent-of-burning-blood:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:3:1:10": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "402e9dcd0a222645286a4a25053498b8a23ac8dfa1533128b4d2ffcc3060391c",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:3:1:3448",
+      "weapon_profile_id": "000001151:phlegm-bombardment:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:4:1:11": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "882c11044b4b56423366f373a08cb876b206d2b08b1be710dbf6325f1b636154",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:4:1:3449",
+      "weapon_profile_id": "000001151:scream-of-despair:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:5:1:12": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "3ebc9e6411459a15e736b3bb41c69f741db5e95d98e71b71cfdfa4539733fcd4",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:5:1:3450",
+      "weapon_profile_id": "000001151:warp-gaze:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:6:1:13": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "0ae3931a32be1dcba71274855c8e734df90fda00b0e82f601f1a8aa1a9421360",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:6:1:3451",
+      "weapon_profile_id": "000001151:iron-claw:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:7:1:14": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "a3ef9c0a5f11139fc7783897513a8d02878d9dff3b097ab5761ac112fc3f5307",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:7:1:3452",
+      "weapon_profile_id": "000001151:warpclaw:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:8:1:15": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "19359d966d69ce6a372c8f9f82d2ea4ea31e56c64838c4154d4c1c7436082d58",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:8:1:3453",
+      "weapon_profile_id": "000001151:warpsword:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:1:1:5": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "2464b1d54156bc5dca5358f9c0accfc9219de0c36d33013df20e091fd7879633",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:1:1:5759",
+      "weapon_profile_id": "000002758:infernal-cannon:standard"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:2:1:6": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "39b46c640ce5f165281fd2971d4259b80f9aa44bbb7a6c16eaa3357e5f41b413",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:2:1:5760",
+      "weapon_profile_id": "000002758:hellforged-weapons:strike"
+    },
+    "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:3:2:7": {
+      "bridge_artifact_sha256": "139c7876ad238a24ed12f96b7755182b0a5f6d6180fcef97180e02de466aefd5",
+      "bridge_row_sha256": "d24e6e6bde62c7dee6fd36d76e1c927edc844ce8b38fa17d2edf909d01f16556",
+      "origin_row_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:3:2:5761",
+      "weapon_profile_id": "000002758:hellforged-weapons:sweep"
+    }
+  },
+  "historical_native_fixture": {
+    "receipt_sha256": "3b751a9d7d0960bc28d92e860121b85fb8966fa37aeed91a625ddd8d3833be37",
+    "source_ids": [
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000001149",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000001151",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000002758",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:10",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:11",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:3",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:4",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:5",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:6",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:7",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:8",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:9",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:3",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:4",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:5",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:10",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:3",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:4",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:5",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:6",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:7",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:8",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:9",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000001149:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000001151:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000002758:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.1.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.2.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.3.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.4.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.1.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.1.2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.2.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.2.2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.3.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.3.2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.4.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.4.2",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.1.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.2.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.3.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.4.1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_options:000001151:1",
+      "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Factions:CD",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Abilities:000008433:CD",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001149",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001151",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000002758",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:3",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:7",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:3",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:4:description",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:4:description:clause:001",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:5",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:3",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:6",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Chaos:global:false:4624",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Character:global:false:4619",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Daemon Prince of Chaos:global:false:4622",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Daemon:global:false:4623",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Legiones Daemonica:global:true:4618",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Monster:global:false:4620",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Shadow Legion:global:false:4621",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Chaos:global:false:4634",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Daemon:global:false:4635",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Legiones Daemonica:global:true:4632",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Shadow Legion:global:false:4638",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Soul Grinder:global:false:4636",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Vehicle:global:false:4637",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Walker:global:false:4633",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Chaos:global:false:7703",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Character:global:false:7702",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Daemon Prince of Chaos with Wings:global:false:7699",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Daemon:global:false:7700",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Fly:global:false:7701",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Legiones Daemonica:global:true:7696",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Monster:global:false:7697",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Shadow Legion:global:false:7698",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000001149:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000001151:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000002758:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000001149:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000001151:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000002758:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_options:000001151:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000001149:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000001151:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000002758:1",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:1:1:3442",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:2:1:3443",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:3:2:3444",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:1:1:3446",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:2:1:3447",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:3:1:3448",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:4:1:3449",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:5:1:3450",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:6:1:3451",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:7:1:3452",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:8:1:3453",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:1:1:5759",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:2:1:5760",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:3:2:5761",
+      "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Factions:CD"
+    ]
+  },
+  "historical_occurrences": [
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "army_rules",
+        0,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Factions:CD",
+      "owner": "chaos-daemons",
+      "record": "000008433"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-khorne",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        0,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:8",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-nurgle",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        1,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:10",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-slaanesh",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        2,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:11",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-tzeentch",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        3,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:9",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        4,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:7",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-lord",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        5,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:4",
+      "owner": "000001149",
+      "record": "000001149:daemonic-lord"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:prince-of-darkness-aura",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        6,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:5",
+      "owner": "000001149",
+      "record": "000001149:prince-of-darkness-aura"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:unholy-vigour",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        7,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:6",
+      "owner": "000001149",
+      "record": "000001149:unholy-vigour"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:000008339",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        8,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:1",
+      "owner": "000001149",
+      "record": "000008339"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:000008343",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        9,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:2",
+      "owner": "000001149",
+      "record": "000008343"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:000008433",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "abilities",
+        10,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001149:3",
+      "owner": "000001149",
+      "record": "000008433"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:models",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "model_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:models",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "model_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:costs",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "model_profiles",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:unit-composition",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "model_profiles",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.1.1",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:7",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.3.1",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:7",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.4.1",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        2,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:7",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        3,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001149:7.2.1",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "mustering_options",
+        3,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:7",
+      "owner": "000001149",
+      "record": "000001149:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:datasheet",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000001149",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:datasheet",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001149",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:chaos",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Chaos:global:false:4624",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:character",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        4
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Character:global:false:4619",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:daemon-prince-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        5
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Daemon Prince of Chaos:global:false:4622",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:daemon",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        6
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Daemon:global:false:4623",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:faction-abilities",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        7
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Legiones Daemonica:global:true:4618",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:monster",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        8
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Monster:global:false:4620",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keywords",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "source_ids",
+        9
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Shadow Legion:global:false:4621",
+      "owner": "000001149",
+      "record": "000001149"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "wargear_options",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:1:1:2",
+      "owner": "000001149",
+      "record": "000001149:1:1:2:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "wargear_options",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:1:1:3442",
+      "owner": "000001149",
+      "record": "000001149:1:1:2:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "wargear_options",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:2:1:3",
+      "owner": "000001149",
+      "record": "000001149:2:1:3:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        0,
+        "wargear_options",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:2:1:3443",
+      "owner": "000001149",
+      "record": "000001149:2:1:3:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        0,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:5",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scuttling-walker:clause:001",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        1,
+        "rule_ir_payload",
+        "clauses",
+        0,
+        "clause_id"
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:4:description:clause:001",
+      "owner": "000001151",
+      "record": "000001151:scuttling-walker"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scuttling-walker:rule",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        1,
+        "rule_ir_payload",
+        "rule_id"
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:4:description",
+      "owner": "000001151",
+      "record": "000001151:scuttling-walker"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scuttling-walker",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        1,
+        "rule_ir_payload",
+        "source_id"
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:4:description",
+      "owner": "000001151",
+      "record": "000001151:scuttling-walker"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scuttling-walker",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        1,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:4",
+      "owner": "000001151",
+      "record": "000001151:scuttling-walker"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:000008339",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        2,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:1",
+      "owner": "000001151",
+      "record": "000008339"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:000008343",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        3,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:2",
+      "owner": "000001151",
+      "record": "000008343"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:000008433",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "abilities",
+        4,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000001151:3",
+      "owner": "000001151",
+      "record": "000008433"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:damaged:-1-5-wounds-remaining",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "damaged_effects",
+        0,
+        "source_id"
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001151",
+      "owner": "000001151",
+      "record": "000001151:damaged:001"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:models",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "model_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:models",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "model_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:costs",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "model_profiles",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:unit-composition",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "model_profiles",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.1.1",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.1.2",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:5",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.3.1",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.3.2",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        1,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:5",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.4.1",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        2,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.4.2",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        2,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:5",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        3,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.2.1",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        3,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000001151:5.2.2",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "mustering_options",
+        3,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:5",
+      "owner": "000001151",
+      "record": "000001151:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:datasheet",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000001151",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:datasheet",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001151",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:chaos",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Chaos:global:false:4634",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:daemon",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        4
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Daemon:global:false:4635",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:faction-abilities",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        5
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Legiones Daemonica:global:true:4632",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keywords",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        6
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Shadow Legion:global:false:4638",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:soul-grinder",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        7
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Soul Grinder:global:false:4636",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:vehicle",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        8
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Vehicle:global:false:4637",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:walker",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "source_ids",
+        9
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Walker:global:false:4633",
+      "owner": "000001151",
+      "record": "000001151"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:1:1:8",
+      "owner": "000001151",
+      "record": "000001151:1:1:8:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:1:1:3446",
+      "owner": "000001151",
+      "record": "000001151:1:1:8:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:6:1:13",
+      "owner": "000001151",
+      "record": "000001151:6:1:13:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:6:1:3451",
+      "owner": "000001151",
+      "record": "000001151:6:1:13:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpsword:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:8:1:15",
+      "owner": "000001151",
+      "record": "000001151:8:1:15:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpsword:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        2,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:8:1:3453",
+      "owner": "000001151",
+      "record": "000001151:8:1:15:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:wargear-options",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        3,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_options:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:warpclaw:option-1"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:wargear-options",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        1,
+        "wargear_options",
+        3,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_options:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:warpclaw:option-1"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-khorne",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        0,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:7",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-nurgle",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        1,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:9",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-slaanesh",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        2,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:10",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-tzeentch",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        3,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:8",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        4,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:6",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:harbinger-of-death",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        5,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:5",
+      "owner": "000002758",
+      "record": "000002758:harbinger-of-death"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:malefic-destruction",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        6,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:4",
+      "owner": "000002758",
+      "record": "000002758:malefic-destruction"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:000008339",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        7,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:1",
+      "owner": "000002758",
+      "record": "000008339"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:000008343",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        8,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:2",
+      "owner": "000002758",
+      "record": "000008343"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:000008433",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "abilities",
+        9,
+        "source_id"
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_abilities:000002758:3",
+      "owner": "000002758",
+      "record": "000008433"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:models",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "model_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:models",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "model_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:costs",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "model_profiles",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:unit-composition",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "model_profiles",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.1.1",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:6",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:khorne"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.3.1",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:6",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:nurgle"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.4.1",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        2,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:6",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:slaanesh"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        3,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_mustering_options:000002758:6.2.1",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "mustering_options",
+        3,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:6",
+      "owner": "000002758",
+      "record": "000002758:daemonic-allegiance:tzeentch"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:datasheet",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000002758",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:datasheet",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000002758",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:chaos",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Chaos:global:false:7703",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:character",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        4
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Character:global:false:7702",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:daemon-prince-of-chaos-with-wings",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        5
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Daemon Prince of Chaos with Wings:global:false:7699",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:daemon",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        6
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Daemon:global:false:7700",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:fly",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        7
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Fly:global:false:7701",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:faction-abilities",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        8
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Legiones Daemonica:global:true:7696",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:monster",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        9
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Monster:global:false:7697",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keywords",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "source_ids",
+        10
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Shadow Legion:global:false:7698",
+      "owner": "000002758",
+      "record": "000002758"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "wargear_options",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:1:1:5",
+      "owner": "000002758",
+      "record": "000002758:1:1:5:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "wargear_options",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:1:1:5759",
+      "owner": "000002758",
+      "record": "000002758:1:1:5:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "wargear_options",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:2:1:6",
+      "owner": "000002758",
+      "record": "000002758:2:1:6:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "datasheets",
+        2,
+        "wargear_options",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:2:1:5760",
+      "owner": "000002758",
+      "record": "000002758:2:1:6:default"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "factions",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Factions:CD",
+      "owner": "chaos-daemons",
+      "record": "CD"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "factions",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Abilities:000008433:CD",
+      "owner": "chaos-daemons",
+      "record": "CD"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:000008433",
+      "field_path": [
+        "army_catalog",
+        "factions",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:3",
+      "owner": "000001149",
+      "record": "CD"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:000008433",
+      "field_path": [
+        "army_catalog",
+        "factions",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:3",
+      "owner": "000001151",
+      "record": "CD"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:000008433",
+      "field_path": [
+        "army_catalog",
+        "factions",
+        0,
+        "source_ids",
+        4
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:3",
+      "owner": "000002758",
+      "record": "CD"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "factions",
+        0,
+        "source_ids",
+        5
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Factions:CD",
+      "owner": "chaos-daemons",
+      "record": "CD"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:datasheet",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000001149",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:datasheet",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000001151",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:datasheet",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets:000002758",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Factions:CD",
+      "owner": "chaos-daemons",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        7
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Abilities:000008433:CD",
+      "owner": "chaos-daemons",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:datasheet",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        8
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001149",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:datasheet",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        9
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000001151",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:datasheet",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        10
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets:000002758",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:000008433",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        11
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001149:3",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:000008433",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        12
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000001151:3",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:000008433",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        13
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_abilities:000002758:3",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        14
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Chaos:global:false:4624",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:character",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        15
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Character:global:false:4619",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:daemon-prince-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        16
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Daemon Prince of Chaos:global:false:4622",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:daemon",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        17
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Daemon:global:false:4623",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:faction-abilities",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        18
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Legiones Daemonica:global:true:4618",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keyword:monster",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        19
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Monster:global:false:4620",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:keywords",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        20
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001149:Shadow Legion:global:false:4621",
+      "owner": "000001149",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        21
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Chaos:global:false:4634",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:daemon",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        22
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Daemon:global:false:4635",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:faction-abilities",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        23
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Legiones Daemonica:global:true:4632",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keywords",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        24
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Shadow Legion:global:false:4638",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:soul-grinder",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        25
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Soul Grinder:global:false:4636",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:vehicle",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        26
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Vehicle:global:false:4637",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:keyword:walker",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        27
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000001151:Walker:global:false:4633",
+      "owner": "000001151",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        28
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Chaos:global:false:7703",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:character",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        29
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Character:global:false:7702",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:daemon-prince-of-chaos-with-wings",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        30
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Daemon Prince of Chaos with Wings:global:false:7699",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:daemon",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        31
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Daemon:global:false:7700",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:fly",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        32
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Fly:global:false:7701",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:faction-abilities",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        33
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Legiones Daemonica:global:true:7696",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keyword:monster",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        34
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Monster:global:false:7697",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:keywords",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        35
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_keywords:000002758:Shadow Legion:global:false:7698",
+      "owner": "000002758",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos",
+      "field_path": [
+        "army_catalog",
+        "source_ids",
+        36
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Factions:CD",
+      "owner": "chaos-daemons",
+      "record": "chaos-daemons-bridge-catalog"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:2:1:3",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:2:1:3443",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:3:2:4",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:3:2:3444",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:2:1:3",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons:strike"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:2:1:3443",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons:strike"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "weapon_profiles",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:3:2:4",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons:sweep"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        0,
+        "weapon_profiles",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:3:2:3444",
+      "owner": "000001149",
+      "record": "000001149:hellforged-weapons:sweep"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:1:1:2",
+      "owner": "000001149",
+      "record": "000001149:infernal-cannon"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:1:1:3442",
+      "owner": "000001149",
+      "record": "000001149:infernal-cannon"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        1,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001149:1:1:2",
+      "owner": "000001149",
+      "record": "000001149:infernal-cannon:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        1,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001149:1:1:3442",
+      "owner": "000001149",
+      "record": "000001149:infernal-cannon:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:1:1:8",
+      "owner": "000001151",
+      "record": "000001151:harvester-cannon"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        2,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:1:1:3446",
+      "owner": "000001151",
+      "record": "000001151:harvester-cannon"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        2,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:1:1:8",
+      "owner": "000001151",
+      "record": "000001151:harvester-cannon:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        2,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:1:1:3446",
+      "owner": "000001151",
+      "record": "000001151:harvester-cannon:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        3,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:6:1:13",
+      "owner": "000001151",
+      "record": "000001151:iron-claw"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        3,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:6:1:3451",
+      "owner": "000001151",
+      "record": "000001151:iron-claw"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        3,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:6:1:13",
+      "owner": "000001151",
+      "record": "000001151:iron-claw:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        3,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:6:1:3451",
+      "owner": "000001151",
+      "record": "000001151:iron-claw:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:phlegm-bombardment:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        4,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:3:1:10",
+      "owner": "000001151",
+      "record": "000001151:phlegm-bombardment"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:phlegm-bombardment:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        4,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:3:1:3448",
+      "owner": "000001151",
+      "record": "000001151:phlegm-bombardment"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:phlegm-bombardment:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        4,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:3:1:10",
+      "owner": "000001151",
+      "record": "000001151:phlegm-bombardment:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:phlegm-bombardment:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        4,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:3:1:3448",
+      "owner": "000001151",
+      "record": "000001151:phlegm-bombardment:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scream-of-despair:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        5,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:4:1:11",
+      "owner": "000001151",
+      "record": "000001151:scream-of-despair"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scream-of-despair:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        5,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:4:1:3449",
+      "owner": "000001151",
+      "record": "000001151:scream-of-despair"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scream-of-despair:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        5,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:4:1:11",
+      "owner": "000001151",
+      "record": "000001151:scream-of-despair:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:scream-of-despair:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        5,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:4:1:3449",
+      "owner": "000001151",
+      "record": "000001151:scream-of-despair:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:torrent-of-burning-blood:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        6,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:2:1:9",
+      "owner": "000001151",
+      "record": "000001151:torrent-of-burning-blood"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:torrent-of-burning-blood:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        6,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:2:1:3447",
+      "owner": "000001151",
+      "record": "000001151:torrent-of-burning-blood"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:torrent-of-burning-blood:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        6,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:2:1:9",
+      "owner": "000001151",
+      "record": "000001151:torrent-of-burning-blood:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:torrent-of-burning-blood:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        6,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:2:1:3447",
+      "owner": "000001151",
+      "record": "000001151:torrent-of-burning-blood:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warp-gaze:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        7,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:5:1:12",
+      "owner": "000001151",
+      "record": "000001151:warp-gaze"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warp-gaze:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        7,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:5:1:3450",
+      "owner": "000001151",
+      "record": "000001151:warp-gaze"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warp-gaze:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        7,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:5:1:12",
+      "owner": "000001151",
+      "record": "000001151:warp-gaze:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warp-gaze:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        7,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:5:1:3450",
+      "owner": "000001151",
+      "record": "000001151:warp-gaze:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpclaw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        8,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:7:1:14",
+      "owner": "000001151",
+      "record": "000001151:warpclaw"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpclaw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        8,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:7:1:3452",
+      "owner": "000001151",
+      "record": "000001151:warpclaw"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpclaw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        8,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:7:1:14",
+      "owner": "000001151",
+      "record": "000001151:warpclaw:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpclaw:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        8,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:7:1:3452",
+      "owner": "000001151",
+      "record": "000001151:warpclaw:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpsword:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        9,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:8:1:15",
+      "owner": "000001151",
+      "record": "000001151:warpsword"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpsword:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        9,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:8:1:3453",
+      "owner": "000001151",
+      "record": "000001151:warpsword"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpsword:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        9,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000001151:8:1:15",
+      "owner": "000001151",
+      "record": "000001151:warpsword:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:warpsword:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        9,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000001151:8:1:3453",
+      "owner": "000001151",
+      "record": "000001151:warpsword:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:2:1:6",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:2:1:5760",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:3:2:7",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:3:2:5761",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:2:1:6",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons:strike"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:2:1:5760",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons:strike"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "weapon_profiles",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:3:2:7",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons:sweep"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:sweep",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        10,
+        "weapon_profiles",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:3:2:5761",
+      "owner": "000002758",
+      "record": "000002758:hellforged-weapons:sweep"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        11,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:1:1:5",
+      "owner": "000002758",
+      "record": "000002758:infernal-cannon"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        11,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:1:1:5759",
+      "owner": "000002758",
+      "record": "000002758:infernal-cannon"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        11,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_wargear:000002758:1:1:5",
+      "owner": "000002758",
+      "record": "000002758:infernal-cannon:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard",
+      "field_path": [
+        "army_catalog",
+        "wargear",
+        11,
+        "weapon_profiles",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_wargear:000002758:1:1:5759",
+      "owner": "000002758",
+      "record": "000002758:infernal-cannon:standard"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:models",
+      "field_path": [
+        "model_geometries",
+        0,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:models",
+      "field_path": [
+        "model_geometries",
+        0,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:costs",
+      "field_path": [
+        "model_geometries",
+        0,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001149:unit-composition",
+      "field_path": [
+        "model_geometries",
+        0,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000001149:1",
+      "owner": "000001149",
+      "record": "000001149:daemon-prince-of-chaos"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:models",
+      "field_path": [
+        "model_geometries",
+        1,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:models",
+      "field_path": [
+        "model_geometries",
+        1,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:costs",
+      "field_path": [
+        "model_geometries",
+        1,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000001151:unit-composition",
+      "field_path": [
+        "model_geometries",
+        1,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000001151:1",
+      "owner": "000001151",
+      "record": "000001151:soul-grinder"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:models",
+      "field_path": [
+        "model_geometries",
+        2,
+        "source_ids",
+        0
+      ],
+      "historical_id": "data-package:core-v2:wahapedia-10e-bridge:phase17k-generated:Datasheets_models:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:models",
+      "field_path": [
+        "model_geometries",
+        2,
+        "source_ids",
+        1
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:costs",
+      "field_path": [
+        "model_geometries",
+        2,
+        "source_ids",
+        2
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_models_cost:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    },
+    {
+      "current_id": "roster:chaos-daemons:v995:000002758:unit-composition",
+      "field_path": [
+        "model_geometries",
+        2,
+        "source_ids",
+        3
+      ],
+      "historical_id": "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Datasheets_unit_composition:000002758:1",
+      "owner": "000002758",
+      "record": "000002758:daemon-prince-of-chaos-with-wings"
+    }
+  ],
+  "historical_sha256": "f94bd78971fbdd9bd2d3d78e3a907b5e4e6d7451d7fdd4cb0a3da1faefe62d7a",
+  "inventory": {
+    "legacy_ids": 123,
+    "occurrences": 223
+  },
+  "repository_source_ids": {
+    "roster:chaos-daemons:v995:000001149:000008339": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 530,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "c7ce5b49d25196bf3c07f1798d496aa1a5da6aab083882f9c73cb4a9066e9848",
+          "start": 514
+        }
+      ],
+      "owner": "000001149",
+      "section": "CORE ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:000008339"
+    },
+    "roster:chaos-daemons:v995:000001149:000008343": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 542,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "00ae9aad61daaa858c6470908795ee8418d6b90e571c96f516949dbf14b391e7",
+          "start": 531
+        }
+      ],
+      "owner": "000001149",
+      "section": "CORE ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:000008343"
+    },
+    "roster:chaos-daemons:v995:000001149:000008433": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 580,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "fb08cebd9a2d761f9293781dc118cd371079ec7d6c410ca448f5ccf06b754626",
+          "start": 561
+        }
+      ],
+      "owner": "000001149",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:000008433"
+    },
+    "roster:chaos-daemons:v995:000001149:costs": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 388,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "46295967714b2aeefed42e5248eb4e98c63866c26ef84f7abad45fc948af6f14",
+          "start": 367
+        }
+      ],
+      "owner": "000001149",
+      "section": "COSTS",
+      "source_id": "roster:chaos-daemons:v995:000001149:costs"
+    },
+    "roster:chaos-daemons:v995:000001149:daemon-prince-of-khorne": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 1435,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "d6e22eab4feaf68ab60d374c19cfeb86a19924371313c9df02b09fde35322cab",
+          "start": 1300
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-khorne"
+    },
+    "roster:chaos-daemons:v995:000001149:daemon-prince-of-nurgle": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 1684,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "338178ac588db1db8d7acc92a298ca2a6cb9146776a533a01dff9678fd568cfd",
+          "start": 1574
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-nurgle"
+    },
+    "roster:chaos-daemons:v995:000001149:daemon-prince-of-slaanesh": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 1796,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "2632ebbaf9501e8d13edeeca2361164c8d40273dc10979158c13cb56e90ad7f2",
+          "start": 1686
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-slaanesh"
+    },
+    "roster:chaos-daemons:v995:000001149:daemon-prince-of-tzeentch": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 1572,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "0001dea388fcffdec1f9eefded650ca7b015a77110ebfba75fdf990943b53ac7",
+          "start": 1437
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:daemon-prince-of-tzeentch"
+    },
+    "roster:chaos-daemons:v995:000001149:daemonic-allegiance": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 1071,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "86747d344411bf77b525f960a74bbfee4cdc32b67e9b8be54f584abda9da6e15",
+          "start": 1052
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:daemonic-allegiance"
+    },
+    "roster:chaos-daemons:v995:000001149:daemonic-lord": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 609,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "0f00427b725355b750be9a0dee95ce8f236b0286496c07b41594e9566ef572c9",
+          "start": 596
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:daemonic-lord"
+    },
+    "roster:chaos-daemons:v995:000001149:datasheet": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 40,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "4abb6c8dcdcc4d131f55f5a7dc6b9c8b4434f313d013fc5819653d0cef3425fe",
+          "start": 23
+        }
+      ],
+      "owner": "000001149",
+      "section": "DATASHEET",
+      "source_id": "roster:chaos-daemons:v995:000001149:datasheet"
+    },
+    "roster:chaos-daemons:v995:000001149:faction-abilities": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 580,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "2d03ad7b17833f580f19febc5386fde6c8d4beeb74c1736b890c9d51c6958e7e",
+          "start": 543
+        }
+      ],
+      "owner": "000001149",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:faction-abilities"
+    },
+    "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 250,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "ee83f25706cf3f07d69afddee742e11ad33b4da32d34e748d00f0581a3eaf34a",
+          "start": 221
+        }
+      ],
+      "owner": "000001149",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:strike"
+    },
+    "roster:chaos-daemons:v995:000001149:hellforged-weapons:sweep": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 291,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "11957576eb8a43a33d5d8e39973682e96e7d6d85b49a12318f9190f73cc896f2",
+          "start": 263
+        }
+      ],
+      "owner": "000001149",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001149:hellforged-weapons:sweep"
+    },
+    "roster:chaos-daemons:v995:000001149:infernal-cannon:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 178,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "739701ee1344d78aaa649060d15c532fa88451266ce141a39f5e7bf8ee333aaf",
+          "start": 163
+        }
+      ],
+      "owner": "000001149",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001149:infernal-cannon:standard"
+    },
+    "roster:chaos-daemons:v995:000001149:keyword:chaos": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 318,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "dc1a2f9d7bd77176adf5cfec6d2efaddd343e7562000ee31f8f986f037d33ddf",
+          "start": 313
+        }
+      ],
+      "owner": "000001149",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001149:keyword:chaos"
+    },
+    "roster:chaos-daemons:v995:000001149:keyword:character": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 328,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "19cd78f5eaf2217b56fa720a0cce3aebd1c227e03b41360bc9d5a5a91f53a662",
+          "start": 319
+        }
+      ],
+      "owner": "000001149",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001149:keyword:character"
+    },
+    "roster:chaos-daemons:v995:000001149:keyword:daemon": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 335,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "c963b35d90b42f16d49e5854aa2d8276629ec5482034cf7246b16b6392b636b8",
+          "start": 329
+        }
+      ],
+      "owner": "000001149",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001149:keyword:daemon"
+    },
+    "roster:chaos-daemons:v995:000001149:keyword:daemon-prince-of-chaos": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 358,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "b11a435bf75058aea0ce2d3de2696492e3e9dd1a20afd05ec199799fb8464740",
+          "start": 336
+        }
+      ],
+      "owner": "000001149",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001149:keyword:daemon-prince-of-chaos"
+    },
+    "roster:chaos-daemons:v995:000001149:keyword:monster": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 366,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "7efff5860229425d05e8cdc130bfeb7630cf585485b04ecfd4ce8f51f4064241",
+          "start": 359
+        }
+      ],
+      "owner": "000001149",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001149:keyword:monster"
+    },
+    "roster:chaos-daemons:v995:000001149:keywords": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 366,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "a4fc60fb27e8e804a417078522b2fb687d894432cb3660a4ff740e876848c800",
+          "start": 304
+        }
+      ],
+      "owner": "000001149",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001149:keywords"
+    },
+    "roster:chaos-daemons:v995:000001149:models": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 131,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "e137c3ebd81ad230cdcebc92b538d3748fb2e4277b29c958ef6ad7a73d32f5d3",
+          "start": 41
+        }
+      ],
+      "owner": "000001149",
+      "section": "MODELS",
+      "source_id": "roster:chaos-daemons:v995:000001149:models"
+    },
+    "roster:chaos-daemons:v995:000001149:prince-of-darkness-aura": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 762,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "0ea026b9204f63a6a2a9a0de9fc0a6bc2ea4711b8e94e4074bfdb0e7652b8fdd",
+          "start": 744
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:prince-of-darkness-aura"
+    },
+    "roster:chaos-daemons:v995:000001149:unholy-vigour": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 893,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "2a134434359c19224a0d8101dfdd3e6918f46d03d2b6067b1def217c480ce478",
+          "start": 880
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001149:unholy-vigour"
+    },
+    "roster:chaos-daemons:v995:000001149:unit-composition": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 498,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "1300e8c826cf16d2d36a6587e3a776e1ecf007a95508f0ce07f356f7a70146ba",
+          "start": 389
+        }
+      ],
+      "owner": "000001149",
+      "section": "UNIT COMPOSITION",
+      "source_id": "roster:chaos-daemons:v995:000001149:unit-composition"
+    },
+    "roster:chaos-daemons:v995:000001151:000008339": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 847,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "c7ce5b49d25196bf3c07f1798d496aa1a5da6aab083882f9c73cb4a9066e9848",
+          "start": 831
+        }
+      ],
+      "owner": "000001151",
+      "section": "CORE ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:000008339"
+    },
+    "roster:chaos-daemons:v995:000001151:000008343": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 859,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "00ae9aad61daaa858c6470908795ee8418d6b90e571c96f516949dbf14b391e7",
+          "start": 848
+        }
+      ],
+      "owner": "000001151",
+      "section": "CORE ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:000008343"
+    },
+    "roster:chaos-daemons:v995:000001151:000008433": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 897,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "fb08cebd9a2d761f9293781dc118cd371079ec7d6c410ca448f5ccf06b754626",
+          "start": 878
+        }
+      ],
+      "owner": "000001151",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:000008433"
+    },
+    "roster:chaos-daemons:v995:000001151:costs": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 640,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "2241d93a482069fd2a5f938fe6211e2c9355a73ffd160705b25bb83524e01b05",
+          "start": 593
+        }
+      ],
+      "owner": "000001151",
+      "section": "COSTS",
+      "source_id": "roster:chaos-daemons:v995:000001151:costs"
+    },
+    "roster:chaos-daemons:v995:000001151:daemonic-allegiance": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 1135,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "86747d344411bf77b525f960a74bbfee4cdc32b67e9b8be54f584abda9da6e15",
+          "start": 1116
+        }
+      ],
+      "owner": "000001151",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:daemonic-allegiance"
+    },
+    "roster:chaos-daemons:v995:000001151:damaged:-1-5-wounds-remaining": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 1774,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "c54f945d7067cf112ff364965eb34c495cee41a844a8a4efc4089976c8fd2df4",
+          "start": 1632
+        }
+      ],
+      "owner": "000001151",
+      "section": "DAMAGED: 1-5 WOUNDS REMAINING",
+      "source_id": "roster:chaos-daemons:v995:000001151:damaged:-1-5-wounds-remaining"
+    },
+    "roster:chaos-daemons:v995:000001151:datasheet": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 30,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "4abb6c8dcdcc4d131f55f5a7dc6b9c8b4434f313d013fc5819653d0cef3425fe",
+          "start": 13
+        }
+      ],
+      "owner": "000001151",
+      "section": "DATASHEET",
+      "source_id": "roster:chaos-daemons:v995:000001151:datasheet"
+    },
+    "roster:chaos-daemons:v995:000001151:faction-abilities": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 897,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "2d03ad7b17833f580f19febc5386fde6c8d4beeb74c1736b890c9d51c6958e7e",
+          "start": 860
+        }
+      ],
+      "owner": "000001151",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:faction-abilities"
+    },
+    "roster:chaos-daemons:v995:000001151:harvester-cannon:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 160,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "ebf280a3b5a926f8a0231d64fdabfa255af3ee75794d4269bf7a79427b853215",
+          "start": 144
+        }
+      ],
+      "owner": "000001151",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:harvester-cannon:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:iron-claw:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 454,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "9ff6da77ecbef7ab004638214faa8eacffde2547ac79de6131e5ccbad4de677c",
+          "start": 445
+        }
+      ],
+      "owner": "000001151",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:iron-claw:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:keyword:chaos": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 557,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "dc1a2f9d7bd77176adf5cfec6d2efaddd343e7562000ee31f8f986f037d33ddf",
+          "start": 552
+        }
+      ],
+      "owner": "000001151",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001151:keyword:chaos"
+    },
+    "roster:chaos-daemons:v995:000001151:keyword:daemon": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 564,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "c963b35d90b42f16d49e5854aa2d8276629ec5482034cf7246b16b6392b636b8",
+          "start": 558
+        }
+      ],
+      "owner": "000001151",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001151:keyword:daemon"
+    },
+    "roster:chaos-daemons:v995:000001151:keyword:soul-grinder": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 577,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "1d8348128d0772033b5696bfe771bb831b3d2f9dc4f6f36c8dba3dc9bc2b8b36",
+          "start": 565
+        }
+      ],
+      "owner": "000001151",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001151:keyword:soul-grinder"
+    },
+    "roster:chaos-daemons:v995:000001151:keyword:vehicle": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 585,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "2ebd7ba49a638c7db085340eb8eb239118c3b37fd9036dacb3332a045ec51baf",
+          "start": 578
+        }
+      ],
+      "owner": "000001151",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001151:keyword:vehicle"
+    },
+    "roster:chaos-daemons:v995:000001151:keyword:walker": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 592,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "7082b96b8a57828255d54f1bd2206d98cbcfdb606925ab2ae39eb335c1b3055f",
+          "start": 586
+        }
+      ],
+      "owner": "000001151",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001151:keyword:walker"
+    },
+    "roster:chaos-daemons:v995:000001151:keywords": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 592,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "524d590a3265ccbfe66bfa10442a4d5650fc46975e65d82026026c7b5f40cfdc",
+          "start": 543
+        }
+      ],
+      "owner": "000001151",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000001151:keywords"
+    },
+    "roster:chaos-daemons:v995:000001151:models": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 112,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "312a17c0016ce23a3d9fd70ace1205145a4ab6cc5ac4d0abc97f6da0b7d947b0",
+          "start": 31
+        }
+      ],
+      "owner": "000001151",
+      "section": "MODELS",
+      "source_id": "roster:chaos-daemons:v995:000001151:models"
+    },
+    "roster:chaos-daemons:v995:000001151:phlegm-bombardment:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 196,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "c3692363174b921e5b6c1413df15360b3911453a2d2fd65f1dfe9c8672fdfc00",
+          "start": 178
+        }
+      ],
+      "owner": "000001151",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:phlegm-bombardment:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:scream-of-despair:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 265,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "0dce56927f74f9fc8a72f6790b1c384159f3585e1703e9245d26827b8ab71283",
+          "start": 248
+        }
+      ],
+      "owner": "000001151",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:scream-of-despair:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:scuttling-walker": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 1114,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "52346346979fe9cd70363345cba10c05a7a75971ba1985ec40410e7a2d2b527b",
+          "start": 913
+        }
+      ],
+      "owner": "000001151",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:scuttling-walker"
+    },
+    "roster:chaos-daemons:v995:000001151:scuttling-walker:clause:001": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 1114,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "52346346979fe9cd70363345cba10c05a7a75971ba1985ec40410e7a2d2b527b",
+          "start": 913
+        }
+      ],
+      "owner": "000001151",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:scuttling-walker"
+    },
+    "roster:chaos-daemons:v995:000001151:scuttling-walker:rule": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 1114,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "52346346979fe9cd70363345cba10c05a7a75971ba1985ec40410e7a2d2b527b",
+          "start": 913
+        }
+      ],
+      "owner": "000001151",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000001151:scuttling-walker"
+    },
+    "roster:chaos-daemons:v995:000001151:torrent-of-burning-blood:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 342,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "acd6df3fb78bcda58f924b7fad784dd0445dbd5493b07035ce8e04c822599ba9",
+          "start": 318
+        }
+      ],
+      "owner": "000001151",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:torrent-of-burning-blood:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:unit-composition": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 743,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "633a323d0ea3d606c783d2d6e50c0fab15da04c80036fb54f56b1e9178d4da75",
+          "start": 641
+        }
+      ],
+      "owner": "000001151",
+      "section": "UNIT COMPOSITION",
+      "source_id": "roster:chaos-daemons:v995:000001151:unit-composition"
+    },
+    "roster:chaos-daemons:v995:000001151:wargear-options": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 815,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "de85b92b83da0b9a24e51e747979dfead60072dba5b2fedab5ac10ec2c128a81",
+          "start": 744
+        }
+      ],
+      "owner": "000001151",
+      "section": "WARGEAR OPTIONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:wargear-options"
+    },
+    "roster:chaos-daemons:v995:000001151:warp-gaze:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 391,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "7f63d549b44eb48856eb346ea52a7c38b95a1c53c9eda3c86e25858d2b1b5256",
+          "start": 382
+        }
+      ],
+      "owner": "000001151",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:warp-gaze:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:warpclaw:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 479,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "94aac9a61dc44878fd3c227a2a2cda9d0e02f8f3922cd9b2525dc30cd74f492f",
+          "start": 471
+        }
+      ],
+      "owner": "000001151",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:warpclaw:standard"
+    },
+    "roster:chaos-daemons:v995:000001151:warpsword:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 515,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "440b9293c2d8219cb93db1e7482c9831481024108e26b103d9b78ac68cd5b41c",
+          "start": 506
+        }
+      ],
+      "owner": "000001151",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000001151:warpsword:standard"
+    },
+    "roster:chaos-daemons:v995:000002758:000008339": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 578,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "c7ce5b49d25196bf3c07f1798d496aa1a5da6aab083882f9c73cb4a9066e9848",
+          "start": 562
+        }
+      ],
+      "owner": "000002758",
+      "section": "CORE ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:000008339"
+    },
+    "roster:chaos-daemons:v995:000002758:000008343": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 590,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "00ae9aad61daaa858c6470908795ee8418d6b90e571c96f516949dbf14b391e7",
+          "start": 579
+        }
+      ],
+      "owner": "000002758",
+      "section": "CORE ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:000008343"
+    },
+    "roster:chaos-daemons:v995:000002758:000008433": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 628,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "fb08cebd9a2d761f9293781dc118cd371079ec7d6c410ca448f5ccf06b754626",
+          "start": 609
+        }
+      ],
+      "owner": "000002758",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:000008433"
+    },
+    "roster:chaos-daemons:v995:000002758:costs": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 425,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "d7ee2024294c22c25f0b3079a91749823beffcf6c40851f25f0e6159ac9bd8fa",
+          "start": 404
+        }
+      ],
+      "owner": "000002758",
+      "section": "COSTS",
+      "source_id": "roster:chaos-daemons:v995:000002758:costs"
+    },
+    "roster:chaos-daemons:v995:000002758:daemon-prince-of-khorne": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 1471,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "d6e22eab4feaf68ab60d374c19cfeb86a19924371313c9df02b09fde35322cab",
+          "start": 1336
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-khorne"
+    },
+    "roster:chaos-daemons:v995:000002758:daemon-prince-of-nurgle": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 1720,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "338178ac588db1db8d7acc92a298ca2a6cb9146776a533a01dff9678fd568cfd",
+          "start": 1610
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-nurgle"
+    },
+    "roster:chaos-daemons:v995:000002758:daemon-prince-of-slaanesh": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 1832,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "2632ebbaf9501e8d13edeeca2361164c8d40273dc10979158c13cb56e90ad7f2",
+          "start": 1722
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-slaanesh"
+    },
+    "roster:chaos-daemons:v995:000002758:daemon-prince-of-tzeentch": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 1608,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "0001dea388fcffdec1f9eefded650ca7b015a77110ebfba75fdf990943b53ac7",
+          "start": 1473
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:daemon-prince-of-tzeentch"
+    },
+    "roster:chaos-daemons:v995:000002758:daemonic-allegiance": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 1107,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "86747d344411bf77b525f960a74bbfee4cdc32b67e9b8be54f584abda9da6e15",
+          "start": 1088
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:daemonic-allegiance"
+    },
+    "roster:chaos-daemons:v995:000002758:datasheet": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 51,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "4abb6c8dcdcc4d131f55f5a7dc6b9c8b4434f313d013fc5819653d0cef3425fe",
+          "start": 34
+        }
+      ],
+      "owner": "000002758",
+      "section": "DATASHEET",
+      "source_id": "roster:chaos-daemons:v995:000002758:datasheet"
+    },
+    "roster:chaos-daemons:v995:000002758:faction-abilities": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 628,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "2d03ad7b17833f580f19febc5386fde6c8d4beeb74c1736b890c9d51c6958e7e",
+          "start": 591
+        }
+      ],
+      "owner": "000002758",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:faction-abilities"
+    },
+    "roster:chaos-daemons:v995:000002758:harbinger-of-death": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 879,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "db7e8e322952a8b66061eda71643eff552aaab5011f756885e99eed4c35273d8",
+          "start": 861
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:harbinger-of-death"
+    },
+    "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 272,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "ee83f25706cf3f07d69afddee742e11ad33b4da32d34e748d00f0581a3eaf34a",
+          "start": 243
+        }
+      ],
+      "owner": "000002758",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:strike"
+    },
+    "roster:chaos-daemons:v995:000002758:hellforged-weapons:sweep": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 313,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "11957576eb8a43a33d5d8e39973682e96e7d6d85b49a12318f9190f73cc896f2",
+          "start": 285
+        }
+      ],
+      "owner": "000002758",
+      "section": "MELEE WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000002758:hellforged-weapons:sweep"
+    },
+    "roster:chaos-daemons:v995:000002758:infernal-cannon:standard": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 200,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "739701ee1344d78aaa649060d15c532fa88451266ce141a39f5e7bf8ee333aaf",
+          "start": 185
+        }
+      ],
+      "owner": "000002758",
+      "section": "RANGED WEAPONS",
+      "source_id": "roster:chaos-daemons:v995:000002758:infernal-cannon:standard"
+    },
+    "roster:chaos-daemons:v995:000002758:keyword:chaos": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 340,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "dc1a2f9d7bd77176adf5cfec6d2efaddd343e7562000ee31f8f986f037d33ddf",
+          "start": 335
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keyword:chaos"
+    },
+    "roster:chaos-daemons:v995:000002758:keyword:character": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 350,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "19cd78f5eaf2217b56fa720a0cce3aebd1c227e03b41360bc9d5a5a91f53a662",
+          "start": 341
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keyword:character"
+    },
+    "roster:chaos-daemons:v995:000002758:keyword:daemon": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 357,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "c963b35d90b42f16d49e5854aa2d8276629ec5482034cf7246b16b6392b636b8",
+          "start": 351
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keyword:daemon"
+    },
+    "roster:chaos-daemons:v995:000002758:keyword:daemon-prince-of-chaos-with-wings": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 391,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "402cc3b37e945aed9a5705f5f6d0cab31e172d76df057a46e2cd08fc584fb977",
+          "start": 358
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keyword:daemon-prince-of-chaos-with-wings"
+    },
+    "roster:chaos-daemons:v995:000002758:keyword:fly": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 395,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "f6f3918986164de5f5d6ecc5b56a4769396cd7a5da01b4b79e5f28b453be1960",
+          "start": 392
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keyword:fly"
+    },
+    "roster:chaos-daemons:v995:000002758:keyword:monster": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 403,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "7efff5860229425d05e8cdc130bfeb7630cf585485b04ecfd4ce8f51f4064241",
+          "start": 396
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keyword:monster"
+    },
+    "roster:chaos-daemons:v995:000002758:keywords": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 403,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "cc1b3e0be60fe1a6b94a352b9cc254a5fa4884b5d140cd0c8c7fdf1e8f5c7d35",
+          "start": 326
+        }
+      ],
+      "owner": "000002758",
+      "section": "KEYWORDS",
+      "source_id": "roster:chaos-daemons:v995:000002758:keywords"
+    },
+    "roster:chaos-daemons:v995:000002758:malefic-destruction": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 663,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "9356de70c382fc201c8aff968ae18eede1f8042a066524115319995f69e80822",
+          "start": 644
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:000002758:malefic-destruction"
+    },
+    "roster:chaos-daemons:v995:000002758:models": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 153,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "14542cb29d38413d962a7834d63c77c9410f8c75a24d1ea3a8dbe5450eae9b6b",
+          "start": 52
+        }
+      ],
+      "owner": "000002758",
+      "section": "MODELS",
+      "source_id": "roster:chaos-daemons:v995:000002758:models"
+    },
+    "roster:chaos-daemons:v995:000002758:unit-composition": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 546,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "1446d8cf5abf2ec285313fc5a0b4db5d4159fcda8b789c94c9131ab0e2923a25",
+          "start": 426
+        }
+      ],
+      "owner": "000002758",
+      "section": "UNIT COMPOSITION",
+      "source_id": "roster:chaos-daemons:v995:000002758:unit-composition"
+    },
+    "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos": {
+      "evidence": [
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos",
+          "end": 580,
+          "observation_sha256": "ad7bee3e555c993bf1d884ebd1d83e5203789fab357d81ce43742f11f5cadab8",
+          "span_sha256": "fb08cebd9a2d761f9293781dc118cd371079ec7d6c410ca448f5ccf06b754626",
+          "start": 561
+        },
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:soul-grinder",
+          "end": 897,
+          "observation_sha256": "dac21c5f1e477287e2710b12ad9efea6b5d263d1e545c9ac3b3355ed1e1f94ad",
+          "span_sha256": "fb08cebd9a2d761f9293781dc118cd371079ec7d6c410ca448f5ccf06b754626",
+          "start": 878
+        },
+        {
+          "document_id": "faction-app:chaos-daemons:datasheet:daemon-prince-of-chaos-with-wings",
+          "end": 628,
+          "observation_sha256": "1a0b829089803cfd9338950253b3f10657d555d00b4fc036724b6128814b61a0",
+          "span_sha256": "fb08cebd9a2d761f9293781dc118cd371079ec7d6c410ca448f5ccf06b754626",
+          "start": 609
+        }
+      ],
+      "owner": "chaos-daemons",
+      "section": "FACTION ABILITIES",
+      "source_id": "roster:chaos-daemons:v995:chaos-daemons:shadow-of-chaos"
+    }
+  },
+  "schema": "mono-god-roster-source-links-v1"
+}

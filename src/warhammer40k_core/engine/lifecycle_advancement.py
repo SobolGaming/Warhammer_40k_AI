@@ -22,13 +22,20 @@ def advance_once(host: GameLifecycle) -> LifecycleStatus:
     host._modifier_evaluation_history_origin = capture_modifier_origin(
         host, host._modifier_evaluation_history_origin
     )
-    selection_status = request_core_ability_selection_if_needed(
-        state=state,
-        decisions=host.decision_controller,
-        registry=host._shooting_phase_handler.runtime_modifier_registry,
+    command_step = state.command_step_state
+    continuing_command_start = (
+        state.current_battle_phase is BattlePhase.COMMAND
+        and command_step is not None
+        and not command_step.command_phase_start_boundary_resolved
     )
-    if selection_status is not None:
-        return selection_status
+    if not continuing_command_start:
+        selection_status = request_core_ability_selection_if_needed(
+            state=state,
+            decisions=host.decision_controller,
+            registry=host._shooting_phase_handler.runtime_modifier_registry,
+        )
+        if selection_status is not None:
+            return selection_status
     from warhammer40k_core.engine.interrupted_charge import advance_interrupted_charge
 
     if state.current_battle_phase is BattlePhase.MOVEMENT:
@@ -51,6 +58,13 @@ def advance_once(host: GameLifecycle) -> LifecycleStatus:
     )
     if trigger_status is not None:
         return trigger_status
+    from warhammer40k_core.engine.battle_shock_batch import advance_batch
+
+    batch_status = advance_batch(
+        state=state, decisions=host.decision_controller, bundle=host._runtime_content_bundle
+    )
+    if batch_status is not None:
+        return batch_status
     interrupted = advance_interrupted_charge(
         state=state,
         decisions=host.decision_controller,

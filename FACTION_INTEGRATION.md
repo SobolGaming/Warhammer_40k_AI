@@ -116,13 +116,13 @@ coverage package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17e-faction-coverage-v3`
 - source-payload SHA-256 checksum:
-  `de289339a6b25f7471d7a263e62e7aeac8e392a084df58c981b4e9baf7a0ecef`
+  `deacbeb6002cd95d5fa03171665fe567afc2ea0f4c9da2ca363c57e98a5df43b`
 
 The checksum above identifies the current generated coverage payload. The
 archive preserves 28 July faction-pack PDF manifest records. The current
-coverage package validates 29 faction-pack PDF manifest records, including the
-September World Eaters faction pack, and emits coverage rows for every seeded
-faction and detachment. Faction army rules and
+coverage package validates 30 faction-pack PDF manifest records, including the
+September World Eaters and Chaos Daemons faction packs, and emits coverage
+rows for every seeded faction and detachment. Faction army rules and
 detachment rules are source-linked named-handler rows: source-only rows remain
 named-handler-required, while rows with existing runtime consumers are marked
 implemented. Datasheet intake is fail-closed as an approved unsupported
@@ -192,16 +192,18 @@ Phase 17E coverage row. The execution package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17f-faction-execution-v3`
 - source-payload SHA-256 checksum:
-  `89c09759e52f121f75da3132b5f063ef62912dc8fa2e502b60264e9d3010a549`
+  `4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d`
 - upstream Phase 17E checksum:
-  `de289339a6b25f7471d7a263e62e7aeac8e392a084df58c981b4e9baf7a0ecef`
+  `deacbeb6002cd95d5fa03171665fe567afc2ea0f4c9da2ca363c57e98a5df43b`
 
 The current package emits 2078 execution records, one for every Phase 17E coverage row:
-1857 rows are blocked as `structured_rule_semantics_required`, 28 rows are
+1824 rows are blocked as `structured_rule_semantics_required`, 28 rows are
 blocked as `approved_phase17e_source_gap`, 139 rows are executable generic IR
-rows, and 25 rows are executable named-handler rows. A further 29 rows execute
+rows, and 25 rows are executable named-handler rows. A further 62 rows execute
 through native runtime bindings for Berzerker Warband and the September 1-DP
-Vessels of Wrath, Brazen Engines, and Butchers of Khorne. These records link to
+Vessels of Wrath, Brazen Engines, and Butchers of Khorne for World Eaters,
+and Legion of Excess, Plague Legion, and Scintillating Legion for Chaos Daemons.
+These records link to
 the active rule, Enhancement, and Stratagem consumers. Standalone execution
 returns a typed diagnostic requiring the native timing window.
 The engine dispatcher can route every record and returns typed `unsupported`
@@ -462,15 +464,15 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `c98a7cfeec55d5bf1001760deb38bce8f1056736e5afc6d001d609e1445ed92a`
+  `d1f120ea94ea45e9e5cc0f6085a2650f15dae5b62c9546ecf325191ab741a01d`
 - upstream Phase 17F checksum:
-  `89c09759e52f121f75da3132b5f063ef62912dc8fa2e502b60264e9d3010a549`
+  `4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d`
 - bridge source version: `10th-edition-2026-06-14`
 - bridge JSON source:
   `data/source_snapshots/wahapedia/10th-edition/2026-06-14/json`
 
-The report emits 1857 classification rows, one for every Phase 17F row blocked
-as `blocked_structured_semantics_required`. It compiles 1761 rows from Wahapedia
+The report emits 1824 classification rows, one for every Phase 17F row blocked
+as `blocked_structured_semantics_required`. It compiles 1728 rows from Wahapedia
 bridge descriptions through Phase 17C and marks 96 rows as
 `source_text_not_available` metadata-only rows. Each row records the existing
 Phase 17C template IDs and template families that can already express clauses,
@@ -504,9 +506,9 @@ WS14 step 3 is enforced as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-named-handler-budget-v1`
 - source-payload SHA-256 checksum:
-  `a5905ced87bcdbe2bb52c857d1344f85bb8d31602083ae986652f780bd5e5090`
+  `56df831a422f646ef0f853b2b36c7be080fcf780ee055ba9e36f0140e2f26e58`
 - upstream Phase 17F checksum:
-  `89c09759e52f121f75da3132b5f063ef62912dc8fa2e502b60264e9d3010a549`
+  `4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d`
 
 The budget report tracks 25 executable named-handler Phase 17F rows and 25
 approved entries. The current approved reason is
@@ -776,11 +778,11 @@ already engine-consumed named handlers.
 | Covered item family | Rows | Execution status | Engine result | Source block |
 |---|---:|---|---|---|
 | Army rule | 1 | `executable_named_handler` | `applied` | `none` |
-| Detachment rules | 3 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 3 | `executable_runtime_binding` | `native_timing` | `none` |
 | Detachment rules | 6 | `executable_generic_ir` | `applied` | `none` |
-| Enhancements | 12 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Enhancements | 12 | `executable_runtime_binding` | `native_timing` | `none` |
 | Enhancements | 17 | `executable_generic_ir` | `applied` | `none` |
-| Stratagems | 18 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Stratagems | 18 | `executable_runtime_binding` | `native_timing` | `none` |
 | Stratagems | 28 | `executable_generic_ir` | `applied` | `none` |
 | Datasheet intake | 1 | `blocked_approved_unsupported_source_gap` | `unsupported` | `approved_phase17e_source_gap:datasheet_intake_requires_generated_source_rows` |
 

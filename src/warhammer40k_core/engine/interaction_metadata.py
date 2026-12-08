@@ -160,6 +160,7 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
             InteractionKind.WEAPON_ALLOCATION_MATRIX,
             ("weapon_group",),
         ),
+        "select_battle_shock_rule_option": InteractionSpec(InteractionKind.FINITE_OPTION_LIST),
         "select_beacon_unit": InteractionSpec(
             InteractionKind.ENTITY_SELECTION,
             ("unit",),
@@ -314,6 +315,11 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
 
 _PARAMETERIZED_INTERACTION_SPECS = MappingProxyType(
     {
+        "submit_dice_reroll_components": ParameterizedInteractionSpec(
+            InteractionKind.DICE_SELECTION,
+            ("die",),
+            request_layout=ParameterizedRequestLayout.FLAT,
+        ),
         "submit_cult_ambush_marker_placement": ParameterizedInteractionSpec(
             InteractionKind.BATTLEFIELD_POINT_PLACEMENT,
             ("marker",),
@@ -402,6 +408,7 @@ _PROPOSAL_SCHEMA_DEFINITION_BY_KIND = MappingProxyType(
         "reinforcement_placement": "generic_placement",
         "scout_move": "scout_move",
         "scout_reserve_setup": "prebattle_placement",
+        "dice_reroll_components": "dice_reroll_components",
         "shooting_declaration": "shooting_declaration",
         "stratagem_target_binding": "stratagem_target_binding",
         "strategic_reserves_placement": "generic_placement",
@@ -411,6 +418,7 @@ _PROPOSAL_SCHEMA_DEFINITION_BY_KIND = MappingProxyType(
 
 _SPECIAL_PROPOSAL_KIND_BY_DECISION_TYPE = MappingProxyType(
     {
+        "submit_dice_reroll_components": "dice_reroll_components",
         "submit_cult_ambush_marker_placement": "cult_ambush_marker_placement",
         "submit_healing_revival_placement": "healing_revival_placement",
         "submit_return_on_death_placement": "return_on_death_placement",
@@ -776,6 +784,13 @@ def _constraints(
         exact_model_count=exact_model_count,
         has_alternative=request.decision_type == "submit_cult_ambush_marker_placement",
     )
+    if request.decision_type == "submit_dice_reroll_components":
+        cap = context.get("max_selected_indices")
+        if type(cap) is not int or cap < 1:
+            raise GameLifecycleError(
+                "Bounded reroll interaction requires a positive selection cap."
+            )
+        minimum_selections, maximum_selections = 0, cap
     return {
         "candidate_option_ids": candidate_option_ids,
         "entity_kinds": list(spec.entity_kinds),

@@ -63,6 +63,19 @@ def begin_phase(
         return _charge._complete_charge_phase_or_request_heroic_intervention(
             handler=self, state=state, decisions=decisions, reaction_queue=reaction_queue
         )
+    from warhammer40k_core.engine.stratagems_requests import (
+        request_any_phase_stratagem_opportunity,
+    )
+
+    any_phase = request_any_phase_stratagem_opportunity(
+        state=state,
+        decisions=decisions,
+        stratagem_index=self.stratagem_index,
+        cost_modifiers=self.stratagem_cost_modifier_registry,
+        boundary_id=f"charge:units:{len(charge_state.selected_unit_ids)}",
+    )
+    if any_phase is not None:
+        return any_phase
     stratagem_status = request_charge_preselection_stratagem(
         state=state,
         decisions=decisions,

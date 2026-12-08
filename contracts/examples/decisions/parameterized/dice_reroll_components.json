@@ -1,0 +1,12 @@
+{
+  "actor_id": "player-a",
+  "payload": {
+    "selected_indices": [
+      0,
+      2
+    ],
+    "submission_kind": "dice_reroll_components"
+  },
+  "result_id": "phase18d-dice_reroll_components-result-000001",
+  "schema_version": "parameterized-submission-v2-weapon-instances"
+}

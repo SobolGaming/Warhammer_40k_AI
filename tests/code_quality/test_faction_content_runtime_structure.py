@@ -475,9 +475,15 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
     assert current_pdfs[source.SOURCE_PACKAGE_ID].sha256 == source.OFFICIAL_PDF_SHA256
     archived = faction_coverage_2026_27.phase17e_archived_coverage_package()
     archived_pdfs = {row.package_id: row for row in archived.pdf_records}
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_daemons_mono_god_current_coverage as daemons_coverage,
+    )
+
+    daemons_pdf = daemons_coverage.september_pdf_record()
     assert current_pdfs == {
         **archived_pdfs,
         source.SOURCE_PACKAGE_ID: current_pdfs[source.SOURCE_PACKAGE_ID],
+        daemons_pdf.package_id: daemons_pdf,
     }
     assert source.SOURCE_PACKAGE_ID not in archived_pdfs
     (july_pdf,) = (
@@ -522,8 +528,24 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
         *(card.stratagem_id for cards in pair.STRATAGEMS_BY_DETACHMENT.values() for card in cards),
     }
     for descriptor_id, row in archived_rows.items():
-        if row.faction_id != source.WORLD_EATERS_FACTION_ID:
-            assert current_rows[descriptor_id] == row
+        if row.faction_id == source.WORLD_EATERS_FACTION_ID:
+            continue
+        current_row = current_rows[descriptor_id]
+        if current_row.source_pdf_package_id != daemons_pdf.package_id:
+            assert current_row == row
+    assert {
+        detachment_id: sum(
+            binding.detachment_id == detachment_id
+            and binding.faction_id == daemons_coverage.FACTION_ID
+            and binding.source_pdf_package_id == daemons_pdf.package_id
+            and (
+                binding.execution_status
+                is faction_execution_2026_27.Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
+            )
+            for binding in records
+        )
+        for detachment_id in ("legion-of-excess", "plague-legion", "scintillating-legion")
+    } == {"legion-of-excess": 11, "plague-legion": 11, "scintillating-legion": 11}
     audit = cross_source_semantic_equivalence.cross_source_semantic_audit()
     assert (
         audit.upstream_execution_checksum_sha256

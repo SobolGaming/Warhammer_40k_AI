@@ -6,6 +6,7 @@ from warhammer40k_core.engine.random_weapon_range import prepare_selected_weapon
 from warhammer40k_core.engine.target_restriction_hooks import ShootingTargetRestrictionHookRegistry
 
 from warhammer40k_core.engine.weapon_selection_context import WeaponSelectionContext
+from warhammer40k_core.engine.ranged_engagement import disregarded_ranged_engagement_unit_ids
 from warhammer40k_core.engine.shooting_target_cache import cached_target_candidate_for_model
 from typing import TYPE_CHECKING
 
@@ -260,6 +261,9 @@ def _request_shooting_declaration(
             context
         )
     request_id = state.next_decision_request_id()
+    disregarded_engagement = disregarded_ranged_engagement_unit_ids(
+        state, active_selection.player_id
+    )
     for weapon in available_weapons:
         attacker_unit = _component_unit_for_available_weapon(rules_unit=rules_unit, weapon=weapon)
         if not candidate_target_unit_ids:
@@ -284,6 +288,7 @@ def _request_shooting_declaration(
                 target_detection_range_bonus_inches=detection_range_bonus_by_target_id.get(
                     target_id, 0
                 ),
+                disregard_engagement_unit_ids=disregarded_engagement,
             )
             candidate = _shooting_candidate_with_target_restrictions(
                 candidate=candidate,

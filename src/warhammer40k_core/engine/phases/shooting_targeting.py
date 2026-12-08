@@ -15,6 +15,7 @@ from warhammer40k_core.engine.phases.shooting_declaration_validation import *
 from warhammer40k_core.engine.physical_engagement import (
     scenario_physically_engaged_enemy_rules_unit_ids,
 )
+from warhammer40k_core.engine.ranged_engagement import disregarded_ranged_engagement_unit_ids
 from warhammer40k_core.engine.shooting_selection_range import (
     target_within_shooting_selection_range,
 )
@@ -240,7 +241,9 @@ def _heavy_hit_roll_modifier_applies(
         return False
     if _active_player_id(state) != actor_id:
         return False
-    if _rules_unit_within_enemy_engagement_range(
+    if rules_unit.unit_instance_id not in disregarded_ranged_engagement_unit_ids(
+        state, actor_id
+    ) and _rules_unit_within_enemy_engagement_range(
         scenario=scenario,
         ruleset_descriptor=ruleset_descriptor,
         rules_unit=rules_unit,

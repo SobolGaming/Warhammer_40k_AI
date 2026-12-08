@@ -38,9 +38,34 @@
     },
     {
       "$ref": "#/$defs/return_on_death_placement"
+    },
+    {
+      "$ref": "#/$defs/dice_reroll_components"
     }
   ],
   "$defs": {
+    "dice_reroll_components": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_indices": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "submission_kind": {
+          "const": "dice_reroll_components",
+          "type": "string"
+        }
+      },
+      "required": [
+        "submission_kind",
+        "selected_indices"
+      ],
+      "type": "object"
+    },
     "identifier": {
       "minLength": 1,
       "type": "string"

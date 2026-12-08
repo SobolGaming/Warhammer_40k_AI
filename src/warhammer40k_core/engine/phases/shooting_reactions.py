@@ -124,13 +124,20 @@ def _request_active_shooting_phase_stratagem_if_available(
 
     if type(shooting_state) is not ShootingPhaseState:
         raise GameLifecycleError("Active shooting stratagem trigger requires shooting state.")
+    from warhammer40k_core.engine.stratagems_requests import declares_any_phase_opportunity
+
     active = shooting_state.active_player_id
     opponent_records = tuple(
         record
         for record in stratagem_index.records_for(TimingTriggerKind.DURING_PHASE)
         if record.definition.timing.phase in (None, BattlePhase.SHOOTING)
-        and isinstance(record.definition.effect_payload, dict)
-        and record.definition.effect_payload.get("requires_opponent_turn") is True
+        and (
+            declares_any_phase_opportunity(record)
+            or (
+                isinstance(record.definition.effect_payload, dict)
+                and record.definition.effect_payload.get("requires_opponent_turn") is True
+            )
+        )
     )
     participants: tuple[tuple[str, StratagemCatalogIndex], ...] = ((active, stratagem_index),)
     if opponent_records:

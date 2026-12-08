@@ -99,12 +99,24 @@ def _resolve_hazardous_tests(
         weapon_profile_ids=hazardous_weapon_profile_ids,
     ):
         return None
-    roll_state = manager.roll(
-        _hazardous_roll_spec(
-            attack_sequence=attack_sequence,
-            quantity=len(hazardous_weapon_instance_ids),
-        )
+    from warhammer40k_core.engine.paid_hazardous_reroll import (
+        request_paid_hazardous_reroll,
+        retained_paid_hazardous_roll,
     )
+
+    spec = _hazardous_roll_spec(
+        attack_sequence=attack_sequence, quantity=len(hazardous_weapon_instance_ids)
+    )
+    roll_state = retained_paid_hazardous_roll(
+        decisions=decisions, sequence=attack_sequence, spec=spec
+    )
+    if roll_state is None:
+        roll_state = manager.roll(spec)
+        pending_reroll = request_paid_hazardous_reroll(
+            state=state, decisions=decisions, sequence=attack_sequence, roll=roll_state
+        )
+        if pending_reroll is not None:
+            return pending_reroll
     failed_roll_indices = failed_hazard_roll_indices(roll_state)
     failed_hazardous_weapon_instance_ids = tuple(
         hazardous_weapon_instance_ids[index] for index in failed_roll_indices
@@ -485,6 +497,16 @@ def _hazardous_weapon_identity_pairs(
                 "Hazardous physical weapon instance selected multiple profiles."
             )
     return tuple(weapon_instance_ids), tuple(weapon_profile_ids)
+
+
+def hazardous_roll_spec_for_sequence(sequence: AttackSequence) -> DiceRollSpec:
+    selected = tuple(
+        pool
+        for pool in sequence.selected_weapons
+        if has_weapon_keyword(pool.weapon_profile, WeaponKeyword.HAZARDOUS)
+    )
+    instance_ids, _ = _hazardous_weapon_identity_pairs(selected)
+    return _hazardous_roll_spec(attack_sequence=sequence, quantity=len(instance_ids))
 
 
 def _hazardous_roll_spec(

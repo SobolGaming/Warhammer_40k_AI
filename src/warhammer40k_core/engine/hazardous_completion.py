@@ -104,21 +104,11 @@ def hazardous_sequence_for_progress(
     sequence_id = source["sequence_id"]
     if type(sequence_id) is not str:
         raise GameLifecycleError("Hazardous completion sequence identifier is malformed.")
-    sequence = completed_attack_sequence(event_records=event_records, sequence_id=sequence_id)
-    batches: dict[str, TimingBatch] = {}
-    for event in event_records:
-        if event.event_type == TIMING_BATCH_EVENT_TYPE:
-            batch = timing_batch_from_event(event)
-            if batch.batch_id in batches:
-                del batches[batch.batch_id]
-            batches[batch.batch_id] = batch
-    selected = tuple(
-        batch for batch in batches.values() if batch.selected_participant_id is not None
+    sequence = selected_hazardous_completion_sequence(
+        event_records=event_records, sequence_id=sequence_id
     )
     if (
-        not selected
-        or selected[-1].selected_participant_id != f"hazardous-completion:{sequence_id}"
-        or progress.source_rule_id != HAZARDOUS_RULE_ID
+        progress.source_rule_id != HAZARDOUS_RULE_ID
         or progress.application_id != f"{sequence_id}:hazardous:mortal-wounds"
         or progress.target_unit_instance_id != sequence.attacking_unit_instance_id
         or progress.defender_player_id != sequence.attacker_player_id
@@ -132,6 +122,27 @@ def hazardous_sequence_for_progress(
         mortal_wounds=progress.mortal_wounds,
     )
     return sequence
+
+
+def selected_hazardous_completion_sequence(
+    *, event_records: tuple[EventRecord, ...], sequence_id: str
+) -> AttackSequence:
+    batches: dict[str, TimingBatch] = {}
+    for event in event_records:
+        if event.event_type == TIMING_BATCH_EVENT_TYPE:
+            batch = timing_batch_from_event(event)
+            if batch.batch_id in batches:
+                del batches[batch.batch_id]
+            batches[batch.batch_id] = batch
+    selected = tuple(
+        batch for batch in batches.values() if batch.selected_participant_id is not None
+    )
+    if (
+        not selected
+        or selected[-1].selected_participant_id != f"hazardous-completion:{sequence_id}"
+    ):
+        raise GameLifecycleError("Hazardous completion selected-rule authority drift.")
+    return completed_attack_sequence(event_records=event_records, sequence_id=sequence_id)
 
 
 def apply_hazardous_completion_decision(

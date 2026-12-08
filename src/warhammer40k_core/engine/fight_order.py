@@ -94,6 +94,9 @@ from warhammer40k_core.engine.fights_first import (
 from warhammer40k_core.engine.fights_first import (
     FightsFirstSource as FightsFirstSource,
 )
+from warhammer40k_core.engine.fights_first import (
+    fights_first_suppressed,
+)
 from warhammer40k_core.engine.forced_fight_context import (
     ForcedFightActivationContext as ForcedFightActivationContext,
 )
@@ -685,7 +688,11 @@ def eligible_fight_contexts_for_player(
     selected_units: list[tuple[RulesUnitView, tuple[FightEligibilityKind, ...]]] = []
     for rules_unit, reasons in eligible_units:
         if forced_context is None and respect_ordering_band:
-            has_fights_first = live_fights_first.has_unit(rules_unit.unit_instance_id)
+            has_fights_first = live_fights_first.has_unit(
+                rules_unit.unit_instance_id
+            ) and not fights_first_suppressed(
+                state=state, unit_instance_id=rules_unit.unit_instance_id
+            )
             if band is FightOrderingBandKind.FIGHTS_FIRST and not has_fights_first:
                 continue
             if band is FightOrderingBandKind.REMAINING_COMBATS and has_fights_first:

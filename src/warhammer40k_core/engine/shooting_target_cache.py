@@ -36,6 +36,7 @@ def cached_target_candidate_for_model(
     hidden_target_model_ids: tuple[str, ...],
     target_unit_ids_with_recent_ranged_attacks: tuple[str, ...],
     target_detection_range_bonus_inches: int,
+    disregard_engagement_unit_ids: tuple[str, ...] = (),
 ) -> ShootingTargetCandidate:
     from warhammer40k_core.engine.shooting_targets import shooting_target_candidate_for_model
 
@@ -58,6 +59,7 @@ def cached_target_candidate_for_model(
                     target_unit_ids_with_recent_ranged_attacks
                 ),
                 "target_detection_range_bonus_inches": target_detection_range_bonus_inches,
+                "disregard_engagement_unit_ids": list(disregard_engagement_unit_ids),
             }
         )
     )
@@ -76,6 +78,7 @@ def cached_target_candidate_for_model(
         hidden_target_model_ids=hidden_target_model_ids,
         target_unit_ids_with_recent_ranged_attacks=target_unit_ids_with_recent_ranged_attacks,
         target_detection_range_bonus_inches=target_detection_range_bonus_inches,
+        disregard_engagement_unit_ids=disregard_engagement_unit_ids,
     )
     # Publish the key/result together. Concurrent callers can only lose reuse,
     # never observe a key paired with a different query's answer.

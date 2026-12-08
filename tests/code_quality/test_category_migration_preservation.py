@@ -414,10 +414,53 @@ def edition_root(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def test_edition_maintenance_preserves_all_original_assertions(edition_root: Path) -> None:
+def _assert_daemons_roster_sources_are_bound(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tools import generate_chaos_daemons_mono_god_provenance_catalog as roster
+
+    active, receipt = roster.render(ROOT)
+    assert (ROOT / roster.ACTIVE).read_bytes() == active
+    assert (ROOT / roster.LINKS).read_bytes() == receipt
+    assert json.loads(receipt)["inventory"] == {"legacy_ids": 123, "occurrences": 223}
+
+    for path, raw in ((roster.ACTIVE, active), (roster.LINKS, receipt)):
+        target = tmp_path / path
+        target.parent.mkdir(parents=True)
+        target.write_bytes(raw)
+
+    def rendered_sources(_root: Path) -> tuple[bytes, bytes]:
+        return active, receipt
+
+    monkeypatch.setattr(roster, "render", rendered_sources)
+    roster.validate_repository(tmp_path)
+
+    for mutation in ("missing", "duplicate", "owner", "span"):
+        changed = json.loads(receipt)
+        occurrences = changed["historical_occurrences"]
+        if mutation == "missing":
+            occurrences.pop()
+        elif mutation == "duplicate":
+            occurrences.append(occurrences[0])
+        elif mutation == "owner":
+            occurrences[0]["owner"] = "unrelated-datasheet"
+        else:
+            source = next(iter(changed["repository_source_ids"].values()))
+            source["evidence"][0]["span_sha256"] = "0" * 64
+        (tmp_path / roster.LINKS).write_bytes(
+            (json.dumps(changed, indent=2, sort_keys=True) + "\n").encode()
+        )
+        with pytest.raises(ValueError, match=r"source-links\.json"):
+            roster.validate_repository(tmp_path)
+
+
+def test_edition_maintenance_preserves_all_original_assertions(
+    edition_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     original = migration.read_historical_test_bytes(edition_root, migration.EDITION_TEST)
     assert hashlib.sha256(original).hexdigest() == migration.EDITION_BEFORE_SHA256
     _assert_content_comparison_provenance_preserves_active_identity_and_hash_checks()
+    _assert_daemons_roster_sources_are_bound(edition_root, monkeypatch)
 
 
 @pytest.mark.parametrize("member", ["live", "archive"])
@@ -662,6 +705,7 @@ def _assert_content_comparison_provenance_preserves_active_identity_and_hash_che
         "court-spectacle-v995-requalified-external_contract_source_reuse.json",
         "pre-wave2-hygiene-external-contract-source-reuse.json",
         "queue5-world-eaters-external-contract-source-reuse.json",
+        "queue10-daemons-external_contract_source_reuse.json",
     ):
         path = ROOT / "docs/performance/current" / filename
         raw = path.read_bytes()

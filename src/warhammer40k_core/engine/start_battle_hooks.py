@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import partial
 from typing import TYPE_CHECKING, Self
 
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -15,6 +16,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStag
 from warhammer40k_core.engine.sequencing import (
     SEQUENCING_DECISION_TYPE,
     SequencingConflictContext,
+    SequencingRequirement,
 )
 from warhammer40k_core.engine.timing_batch_decisions import (
     recorded_timing_selection,
@@ -38,6 +40,8 @@ from warhammer40k_core.engine.timing_windows import (
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameConfig, GameState
+
+_AUTOMATIC_START_BATTLE_EFFECT_EVENT = "automatic_start_battle_effect_resolved"
 
 
 type StartBattleRequestHandler = Callable[["StartBattleRequestContext"], DecisionRequest | None]
@@ -230,15 +234,16 @@ class StartBattleHookRegistry:
         batches = timing_batches_for_context(context.decisions, timing_context)
         if len(candidates) == 1 and not batches:
             template = candidates[0].request_template
-            if template is None:
-                raise GameLifecycleError("Start-battle candidate has no finite request.")
-            return replace(template, request_id=context.issue_request_id())
+            if template is not None:
+                return replace(template, request_id=context.issue_request_id())
         if batches:
             self._validate_retained_sequence(context, batches, candidates)
         outcome = resolve_timing_rule_candidates(
             decisions=context.decisions,
             context=timing_context,
-            discover=lambda: candidates,
+            discover=lambda: tuple(
+                _with_automatic_completion(context.decisions, candidate) for candidate in candidates
+            ),
             next_request_id=context.issue_request_id,
         )
         if outcome is not None and type(outcome) is not DecisionRequest:
@@ -301,7 +306,8 @@ class StartBattleHookRegistry:
         if (
             len(batches) != 1
             or batch.deferred_participants
-            or len(opening) < 2
+            or not opening
+            or (len(opening) == 1 and opening[0].request_template is not None)
             or [row.to_payload() for row in batch.participants] != population
         ):
             raise GameLifecycleError("Start-battle opening source population drifted.")
@@ -441,11 +447,44 @@ def _request_matches_candidate(request: DecisionRequest, candidate: TimingRuleCa
     return template is not None and replace(template, request_id=request.request_id) == request
 
 
+def _with_automatic_completion(
+    decisions: DecisionController, candidate: TimingRuleCandidate
+) -> TimingRuleCandidate:
+    if candidate.request_template is not None:
+        return candidate
+    if candidate.participant.requirement is not SequencingRequirement.MANDATORY:
+        raise GameLifecycleError("A start-battle effect without a request must be mandatory.")
+    return replace(candidate, activate=partial(_complete_automatic_effect, decisions, candidate))
+
+
+def _complete_automatic_effect(
+    decisions: DecisionController, candidate: TimingRuleCandidate
+) -> None:
+    if candidate.activate() is not None:
+        raise GameLifecycleError(
+            "An automatic start-battle effect must complete without a request."
+        )
+    decisions.event_log.append(
+        _AUTOMATIC_START_BATTLE_EFFECT_EVENT, candidate.participant.to_payload()
+    )
+
+
 def _validate_completed_choice(
     candidate: TimingRuleCandidate,
     events: tuple[EventRecord, ...],
     records: tuple[DecisionRecord, ...],
 ) -> None:
+    if candidate.request_template is None:
+        if (
+            sum(
+                event.event_type == _AUTOMATIC_START_BATTLE_EFFECT_EVENT
+                and event.payload == candidate.participant.to_payload()
+                for event in events
+            )
+            != 1
+        ):
+            raise GameLifecycleError("Start-battle completion lacks its automatic effect.")
+        return
     matches = [
         record for record in records if _request_matches_candidate(record.request, candidate)
     ]

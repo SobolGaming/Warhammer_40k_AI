@@ -315,6 +315,14 @@ class ShootingPhaseHandler:
         if active_stratagem_status is not None:
             return active_stratagem_status
 
+        from warhammer40k_core.engine.battle_shock_rule_choices import request_phase_rule_choice
+
+        rule_choice_status = request_phase_rule_choice(
+            state=state, decisions=decisions, registry=self.battle_shock_hooks
+        )
+        if rule_choice_status is not None:
+            return rule_choice_status
+
         from warhammer40k_core.engine.mission_decisions import (
             request_mission_action_opportunity,
         )

@@ -183,6 +183,33 @@ IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
     CAVALCADE_OF_CHAOS_RULE_MODULE_PATH: (
         "warhammer_40000_11th:chaos_daemons:detachment:cavalcade_of_chaos:rule"
     ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.legion_of_excess.rule": (
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.legion_of_excess.enhancements": (
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.legion_of_excess.stratagems": (
+        "warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:stratagems"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.plague_legion.rule": (
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.plague_legion.enhancements": (
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.plague_legion.stratagems": (
+        "warhammer_40000_11th:chaos_daemons:detachment:plague_legion:stratagems"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.scintillating_legion.rule": (
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.scintillating_legion.enhancements": (
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.chaos_daemons.detachments.scintillating_legion.stratagems": (
+        "warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems"
+    ),
     f"{WARPTIDE_MODULE_PATH}.manifest": (
         "warhammer_40000_11th:chaos_daemons:detachment:warptide:manifest"
     ),

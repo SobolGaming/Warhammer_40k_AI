@@ -363,27 +363,46 @@ def _advance_roll_reroll_request(
         actor_id=advance_roll_request.player_id,
         permission=permission,
         extra_payload={
-            "movement_context": {
-                "game_id": state.game_id,
-                "battle_round": state.battle_round,
-                "phase": BattlePhase.MOVEMENT.value,
-                "movement_phase_action": MovementPhaseActionKind.ADVANCE.value,
-                "movement_mode": movement_mode.value,
-                "unit_instance_id": advance_roll_request.unit_instance_id,
-                "action_request_id": action_result.request_id,
-                "action_result_id": action_result.result_id,
-                "action_selected_option_id": action_result.selected_option_id,
-                "advance_roll_request": validate_json_value(advance_roll_request.to_payload()),
-                "advance_roll_state": validate_json_value(dice_roll_state.to_payload()),
-                "selected_movement_action_grant_hook_ids": [
-                    grant.hook_id for grant in selected_advance_move_grants
-                ],
-                "selected_movement_action_grants": validate_json_value(
-                    [grant.to_payload() for grant in selected_advance_move_grants]
-                ),
-            }
+            "movement_context": advance_reroll_context(
+                state=state,
+                dice_roll_state=dice_roll_state,
+                advance_roll_request=advance_roll_request,
+                action_result=action_result,
+                movement_mode=movement_mode,
+                selected_advance_move_grants=selected_advance_move_grants,
+            )
         },
     )
+
+
+def advance_reroll_context(
+    *,
+    state: GameState,
+    dice_roll_state: DiceRollState,
+    advance_roll_request: AdvanceRollRequest,
+    action_result: DecisionResult,
+    movement_mode: MovementMode,
+    selected_advance_move_grants: tuple[AdvanceMoveGrant, ...],
+) -> dict[str, JsonValue]:
+    return {
+        "game_id": state.game_id,
+        "battle_round": state.battle_round,
+        "phase": BattlePhase.MOVEMENT.value,
+        "movement_phase_action": MovementPhaseActionKind.ADVANCE.value,
+        "movement_mode": movement_mode.value,
+        "unit_instance_id": advance_roll_request.unit_instance_id,
+        "action_request_id": action_result.request_id,
+        "action_result_id": action_result.result_id,
+        "action_selected_option_id": action_result.selected_option_id,
+        "advance_roll_request": validate_json_value(advance_roll_request.to_payload()),
+        "advance_roll_state": validate_json_value(dice_roll_state.to_payload()),
+        "selected_movement_action_grant_hook_ids": [
+            grant.hook_id for grant in selected_advance_move_grants
+        ],
+        "selected_movement_action_grants": validate_json_value(
+            [grant.to_payload() for grant in selected_advance_move_grants]
+        ),
+    }
 
 
 def _dice_roll_manager_for_state(

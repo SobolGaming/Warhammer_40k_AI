@@ -18,6 +18,7 @@ from warhammer40k_core.engine.attack_sequence_model import (
     HitRollPayload,
     attack_sequence_wound_roll_spec,
 )
+from warhammer40k_core.engine.decision import DICE_REROLL_COMPONENTS_DECISION_TYPE
 from warhammer40k_core.engine.decision_dispatch import DecisionDispatchHandler
 from warhammer40k_core.engine.decision_record import DecisionRecord
 from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
@@ -26,6 +27,25 @@ from warhammer40k_core.engine.dice import DICE_REROLL_DECISION_TYPE
 from warhammer40k_core.engine.dice_roll_history import latest_roll_state
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue, canonical_json
 from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
+from warhammer40k_core.engine.paid_advance_reroll import (
+    is_paid_advance_reroll_request,
+    paid_advance_reroll_authority,
+)
+from warhammer40k_core.engine.paid_attack_reroll_windows import (
+    is_paid_attack_reroll_request,
+    paid_attack_reroll_authority,
+)
+from warhammer40k_core.engine.paid_hazardous_reroll import (
+    is_paid_hazardous_reroll_request,
+    paid_hazardous_decline_result,
+    paid_hazardous_reroll_authority,
+)
+from warhammer40k_core.engine.paid_hit_failure_window import (
+    apply_paid_hit_failure,
+    is_paid_hit_failure_request,
+    validate_pending_paid_hit_failure,
+)
+from warhammer40k_core.engine.paid_rerolls import apply_paid_reroll, validate_pending_paid_reroll
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 
@@ -34,13 +54,19 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.lifecycle import GameLifecycle
 
 
-def attack_reroll_dispatch_handler(lifecycle: GameLifecycle) -> DecisionDispatchHandler:
+def attack_reroll_dispatch_handler(
+    lifecycle: GameLifecycle, *, decision_type: str = DICE_REROLL_DECISION_TYPE
+) -> DecisionDispatchHandler:
     def validate(request: DecisionRequest, result: DecisionResult) -> LifecycleStatus | None:
-        if not _is_attack_reroll(lifecycle, request):
+        if (
+            request.decision_type != DICE_REROLL_COMPONENTS_DECISION_TYPE
+            and not _is_attack_reroll(lifecycle, request)
+            and not is_paid_advance_reroll_request(request)
+        ):
             return lifecycle._pre_validate_movement_phase_decision(request, result)
         try:
             result.validate_for_request(request)
-            validate_wound_reroll_request(lifecycle, request)
+            _validate_reroll_request(lifecycle, request, result)
         except (GameLifecycleError, DecisionError, KeyError, ValueError) as exc:
             return LifecycleStatus.invalid(
                 stage=lifecycle._require_state().stage,
@@ -50,6 +76,24 @@ def attack_reroll_dispatch_handler(lifecycle: GameLifecycle) -> DecisionDispatch
         return None
 
     def apply(record: DecisionRecord, result: DecisionResult) -> LifecycleStatus:
+        if is_paid_hazardous_reroll_request(record.request):
+            state = lifecycle._require_state()
+            decisions = lifecycle.decision_controller
+            offer = paid_hazardous_reroll_authority(
+                state=state, decisions=decisions, request=record.request
+            )
+            resolves_reaction = lifecycle._result_resolves_active_reaction_frame(result)
+            apply_paid_reroll(state=state, decisions=decisions, offer=offer, record=record)
+            if resolves_reaction and state.out_of_phase_shooting_state is not None:
+                handled = lifecycle._continue_or_resolve_out_of_phase_reaction(
+                    result=result, status=None
+                )
+                if handled is not None:
+                    return handled
+            status = lifecycle.advance_until_decision_or_terminal()
+            if resolves_reaction and state.fight_phase_state is not None:
+                lifecycle._continue_or_resolve_fight_reaction(result=result, status=status)
+            return status
         if not _is_attack_reroll(lifecycle, record.request):
             return lifecycle._apply_movement_phase_decision(record, result)
         state = lifecycle._require_state()
@@ -57,15 +101,26 @@ def attack_reroll_dispatch_handler(lifecycle: GameLifecycle) -> DecisionDispatch
         if sequence is None:
             raise GameLifecycleError("Attack reroll lost its active host.")
         resolves_reaction = lifecycle._result_resolves_active_reaction_frame(result)
-        apply_source_backed_attack_dice_reroll_decision(
-            state=state,
-            result=result,
-            decisions=lifecycle.decision_controller,
-            attack_sequence=sequence,
-            expected_phase=sequence.source_phase,
-            phase_label=sequence.source_phase.value,
-            runtime_modifier_registry=lifecycle._require_runtime_content_bundle().runtime_modifier_registry,
-        )
+        if is_paid_hit_failure_request(record.request):
+            apply_paid_hit_failure(
+                state=state, decisions=lifecycle.decision_controller, record=record
+            )
+        elif is_paid_attack_reroll_request(record.request):
+            decisions = lifecycle.decision_controller
+            offer = paid_attack_reroll_authority(
+                state=state, decisions=decisions, request=record.request
+            )
+            apply_paid_reroll(state=state, decisions=decisions, offer=offer, record=record)
+        else:
+            apply_source_backed_attack_dice_reroll_decision(
+                state=state,
+                result=result,
+                decisions=lifecycle.decision_controller,
+                attack_sequence=sequence,
+                expected_phase=sequence.source_phase,
+                phase_label=sequence.source_phase.value,
+                runtime_modifier_registry=lifecycle._require_runtime_content_bundle().runtime_modifier_registry,
+            )
         if resolves_reaction and sequence.source_phase is BattlePhase.SHOOTING:
             handled = lifecycle._continue_or_resolve_out_of_phase_reaction(
                 result=result, status=None
@@ -78,20 +133,62 @@ def attack_reroll_dispatch_handler(lifecycle: GameLifecycle) -> DecisionDispatch
         return status
 
     return DecisionDispatchHandler(
-        decision_type=DICE_REROLL_DECISION_TYPE, pre_validator=validate, applier=apply
+        decision_type=decision_type, pre_validator=validate, applier=apply
     )
 
 
 def validate_pending_attack_rerolls(lifecycle: GameLifecycle) -> None:
     for request in lifecycle.decision_controller.queue.pending_requests:
-        if _is_attack_reroll(lifecycle, request):
+        if request.decision_type == DICE_REROLL_COMPONENTS_DECISION_TYPE:
+            _validate_reroll_request(lifecycle, request, paid_hazardous_decline_result(request))
+        elif (
+            is_paid_hit_failure_request(request)
+            or is_paid_attack_reroll_request(request)
+            or is_paid_advance_reroll_request(request)
+        ):
+            _validate_reroll_request(
+                lifecycle,
+                request,
+                DecisionResult.for_request(
+                    result_id="validate-restored-paid-reroll",
+                    request=request,
+                    selected_option_id="decline",
+                ),
+            )
+        elif _is_attack_reroll(lifecycle, request):
             validate_wound_reroll_request(lifecycle, request)
+
+
+def _validate_reroll_request(
+    lifecycle: GameLifecycle, request: DecisionRequest, result: DecisionResult
+) -> None:
+    state = lifecycle._require_state()
+    decisions = lifecycle.decision_controller
+    if is_paid_hit_failure_request(request):
+        validate_pending_paid_hit_failure(
+            state=state, decisions=decisions, request=request, result=result
+        )
+    elif is_paid_attack_reroll_request(request):
+        offer = paid_attack_reroll_authority(state=state, decisions=decisions, request=request)
+        validate_pending_paid_reroll(state=state, decisions=decisions, offer=offer, result=result)
+    elif is_paid_advance_reroll_request(request):
+        offer = paid_advance_reroll_authority(state=state, decisions=decisions, request=request)
+        validate_pending_paid_reroll(state=state, decisions=decisions, offer=offer, result=result)
+    elif request.decision_type == DICE_REROLL_COMPONENTS_DECISION_TYPE:
+        offer = paid_hazardous_reroll_authority(state=state, decisions=decisions, request=request)
+        validate_pending_paid_reroll(state=state, decisions=decisions, offer=offer, result=result)
+    else:
+        validate_wound_reroll_request(lifecycle, request)
 
 
 def _is_attack_reroll(lifecycle: GameLifecycle, request: DecisionRequest) -> bool:
     if request.decision_type != DICE_REROLL_DECISION_TYPE:
         return False
-    if _issued_after_physical_wound(lifecycle, request):
+    if (
+        is_paid_hit_failure_request(request)
+        or is_paid_attack_reroll_request(request)
+        or _issued_after_physical_wound(lifecycle, request)
+    ):
         return True
     # A drifted pending payload cannot reclassify the originally issued choice.
     payloads = (

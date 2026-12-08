@@ -50,6 +50,7 @@ def apply_global_reroll_if_applicable(
         if resolves_reaction_frame:
             reaction_queue.resolve_reaction(result=result, decisions=decisions)
         return advance_until_decision_or_terminal()
+    from warhammer40k_core.engine.battle_shock_batch import SOURCE_KIND as BATCH_SOURCE_KIND
     from warhammer40k_core.engine.battle_shock_resolution import (
         BattleShockPassedStatePolicy,
         apply_battle_shock_reroll_resolution_decision,
@@ -57,13 +58,21 @@ def apply_global_reroll_if_applicable(
     )
     from warhammer40k_core.engine.catalog_fight_start_battle_shock_support import SOURCE_KIND
 
-    if is_battle_shock_reroll_request(request, source_kind=SOURCE_KIND):
+    resumable_source = next(
+        (
+            source_kind
+            for source_kind in (SOURCE_KIND, BATCH_SOURCE_KIND)
+            if is_battle_shock_reroll_request(request, source_kind=source_kind)
+        ),
+        None,
+    )
+    if resumable_source is not None:
         resolution = apply_battle_shock_reroll_resolution_decision(
             state=state,
             decisions=decisions,
             result=result,
             battle_shock_hooks=runtime_content_bundle.battle_shock_hook_registry,
-            expected_source_kind=SOURCE_KIND,
+            expected_source_kind=resumable_source,
             expected_passed_state_policy=BattleShockPassedStatePolicy.PRESERVE,
         )
         if resolution.pending_status is not None:
@@ -81,7 +90,9 @@ def apply_global_reroll_if_applicable(
         decisions=decisions,
         result=result,
     )
-    nested_request = _stratagem_battle_shock_outcome_request(decisions)
+    nested_request = _stratagem_battle_shock_outcome_request(
+        state=state, decisions=decisions, runtime_content_bundle=runtime_content_bundle
+    )
     if resolves_reaction_frame:
         if nested_request is not None:
             advanced_status = advance_until_decision_or_terminal()
@@ -100,7 +111,7 @@ def apply_global_reroll_if_applicable(
 
 
 def _stratagem_battle_shock_outcome_request(
-    decisions: DecisionController,
+    *, state: GameState, decisions: DecisionController, runtime_content_bundle: RuntimeContentBundle
 ) -> DecisionRequest | None:
     pending_requests = decisions.queue.pending_requests
     if len(pending_requests) > 1:
@@ -111,9 +122,25 @@ def _stratagem_battle_shock_outcome_request(
 
     pending_request = pending_requests[0]
     if pending_request.decision_type not in HEALING_DECISION_TYPES:
-        raise GameLifecycleError(
-            "Stratagem Battle-shock outcome queued an unsupported decision type."
+        from warhammer40k_core.engine.battle_shock_hooks import (
+            BattleShockPendingOutcomeAuthorityContext,
         )
+
+        registry = runtime_content_bundle.battle_shock_hook_registry
+        if (
+            registry.pending_outcome_authority_for(
+                BattleShockPendingOutcomeAuthorityContext(
+                    state=state,
+                    decisions=decisions,
+                    request=pending_request,
+                    historical_effect_sources=registry.historical_effect_sources,
+                )
+            )
+            is None
+        ):
+            raise GameLifecycleError(
+                "Stratagem Battle-shock outcome lacks a loaded decision provider."
+            )
     return pending_request
 
 
@@ -157,6 +184,7 @@ def validate_loaded(
         registry=runtime_content_bundle.command_phase_start_hook_registry,
         runtime_content_bundle=runtime_content_bundle,
     )
+    from warhammer40k_core.engine.battle_shock_batch import validate_active_batch
     from warhammer40k_core.engine.battle_shock_event_authority import (
         validate_battle_shock_runtime_content_authority,
     )
@@ -167,6 +195,7 @@ def validate_loaded(
         decision_records=decisions.records,
         runtime_content_bundle=runtime_content_bundle,
     )
+    validate_active_batch(state=state, decisions=decisions, bundle=runtime_content_bundle)
     from warhammer40k_core.engine.command_insane_bravery_authority import (
         validate_loaded_command_auto_pass_authority,
     )
@@ -236,7 +265,17 @@ def validate_pending_outcome_request(
     from warhammer40k_core.engine.battle_shock_hooks import (
         BattleShockPendingOutcomeAuthorityContext,
     )
+    from warhammer40k_core.engine.battle_shock_rule_choices import (
+        SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE,
+        BattleShockRuleChoiceContext,
+        validate_choice_request,
+    )
 
+    if request.decision_type == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE:
+        validate_choice_request(
+            registry=runtime_content_bundle.battle_shock_hook_registry,
+            context=BattleShockRuleChoiceContext(state, decisions, request),
+        )
     provider_source_ids = (
         runtime_content_bundle.battle_shock_hook_registry.pending_outcome_authority_source_ids()
     )

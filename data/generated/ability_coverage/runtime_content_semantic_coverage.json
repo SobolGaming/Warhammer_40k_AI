@@ -1,8 +1,8 @@
 {
   "detachment_status_counts": {
-    "implemented": 15,
+    "implemented": 18,
     "partial": 43,
-    "placeholder": 208
+    "placeholder": 205
   },
   "faction_status_counts": {
     "implemented": 0,
@@ -5305,9 +5305,9 @@
     },
     {
       "detachment_status_counts": {
-        "implemented": 6,
+        "implemented": 9,
         "partial": 0,
-        "placeholder": 3
+        "placeholder": 0
       },
       "detachments": [
         {
@@ -5447,30 +5447,20 @@
           "detachment_name": "Legion of Excess",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.legion_of_excess.manifest",
-          "semantic_status": "placeholder",
+          "semantic_status": "implemented",
           "source_ids": [
-            "gw-11e-faction-detachments-2026-27:detachment:chaos-daemons:legion-of-excess",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009806002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009806003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009806004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009806005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009807002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009807003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009807004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009807005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009807006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009807007",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:legion-of-excess:000009806002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:legion-of-excess:000009806003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:legion-of-excess:000009806004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:legion-of-excess:000009806005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:legion-of-excess:000009807002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:legion-of-excess:000009807003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:legion-of-excess:000009807004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:legion-of-excess:000009807005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:legion-of-excess:000009807006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:legion-of-excess:000009807007",
-            "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:chaos-daemons"
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:avatar-of-perfection",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:beguiling-aura",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:dreaming-crown",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:false-majesty",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:seductive-gambit",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:soul-glutton",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:cavalcade-of-blades",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:rapturous-agony",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:sensory-excruciation",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:stratagem:000009807003",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:stratagem:000009807005",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:stratagem:000009807007"
           ]
         },
         {
@@ -5478,30 +5468,19 @@
           "detachment_name": "Plague Legion",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.plague_legion.manifest",
-          "semantic_status": "placeholder",
+          "semantic_status": "implemented",
           "source_ids": [
-            "gw-11e-faction-detachments-2026-27:detachment:chaos-daemons:plague-legion",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009819002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009819003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009819004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009819005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009820002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009820003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009820004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009820005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009820006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009820007",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:plague-legion:000009819002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:plague-legion:000009819003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:plague-legion:000009819004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:plague-legion:000009819005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:plague-legion:000009820002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:plague-legion:000009820003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:plague-legion:000009820004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:plague-legion:000009820005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:plague-legion:000009820006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:plague-legion:000009820007",
-            "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:chaos-daemons"
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:cankerblight",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:droning-shroud",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:font-of-spores",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:maggot-maws",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:melancholic-miasma",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:fever-visions",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:foetid-resurgence",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:murkshadows",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:plague-of-woes",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:stratagem:000009820002",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:stratagem:000009820005"
           ]
         },
         {
@@ -5509,30 +5488,19 @@
           "detachment_name": "Scintillating Legion",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.chaos_daemons.detachments.scintillating_legion.manifest",
-          "semantic_status": "placeholder",
+          "semantic_status": "implemented",
           "source_ids": [
-            "gw-11e-faction-detachments-2026-27:detachment:chaos-daemons:scintillating-legion",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009810002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009810003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009810004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009810005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009811002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009811003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009811004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009811005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009811006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000009811007",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:scintillating-legion:000009810002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:scintillating-legion:000009810003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:scintillating-legion:000009810004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:chaos-daemons:scintillating-legion:000009810005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:scintillating-legion:000009811002",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:scintillating-legion:000009811003",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:scintillating-legion:000009811004",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:scintillating-legion:000009811005",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:scintillating-legion:000009811006",
-            "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:chaos-daemons:scintillating-legion:000009811007",
-            "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:chaos-daemons"
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:fates-in-flux",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:improbable-shield",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:inescapable-eye",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:infernal-puppeteer",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:delirium-unmade",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:ficklefire",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:impossible-eclipse",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:pyrogenesis",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:stratagem:000009811004",
+            "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:stratagem:000009811005"
           ]
         },
         {
@@ -7010,6 +6978,6 @@
     }
   ],
   "schema_version": "runtime-content-semantic-coverage-v1",
-  "source_package_hash": "89c09759e52f121f75da3132b5f063ef62912dc8fa2e502b60264e9d3010a549",
+  "source_package_hash": "4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d",
   "source_package_id": "gw-11e-phase17f-faction-execution-2026-07"
 }

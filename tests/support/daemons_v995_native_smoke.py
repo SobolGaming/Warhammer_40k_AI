@@ -179,7 +179,7 @@ def _reserve_action(offers: list[str], *, arrival_permitted: bool) -> str | None
     return next((offer for offer in choices if offer in offers), None)
 
 
-def _assert_completed_phases(session: LocalGameSession) -> None:
+def assert_completed_phases(session: LocalGameSession) -> None:
     completed = {
         (
             payload.get("battle_round"),
@@ -195,7 +195,7 @@ def _assert_completed_phases(session: LocalGameSession) -> None:
         and isinstance(payload.get("active_player_id"), str)
     }
     for battle_round in (1, 2):
-        for player in (MONSTER_MASH_PLAYER, CAVALCADE_PLAYER):
+        for player in session.lifecycle.config.player_ids:
             for phase in BattlePhase:
                 assert (battle_round, player, phase.value) in completed, (
                     battle_round,
@@ -496,7 +496,7 @@ def play_daemons_two_rounds(
     else:
         raise AssertionError("The two-round Daemons smoke exceeded its predeclared request budget.")
 
-    _assert_completed_phases(session)
+    assert_completed_phases(session)
     _assert_reserve_history(session)
     assert evidence_dir is None or restored
     state = session.lifecycle.state

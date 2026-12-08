@@ -3,6 +3,7 @@
 from __future__ import annotations
 from warhammer40k_core.engine.random_weapon_range import has_unresolved_weapon_range
 
+from warhammer40k_core.engine.ranged_engagement import disregarded_ranged_engagement_unit_ids
 from warhammer40k_core.engine.shooting_eligibility_state import shooting_state_restriction_reason
 
 from typing import TYPE_CHECKING
@@ -34,6 +35,21 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.phases.shooting_firing_deck import _declaration_source_model_id, _validate_firing_deck_selection, _validate_firing_deck_weapon_against_catalog, _available_weapon_by_declaration_key_for_rules_unit, _available_weapon_key, _component_unit_for_available_weapon, _component_unit_for_declaration, _component_unit_by_id, _declaration_available_weapon_key, _available_weapons_for_unit, _available_weapons_for_rules_unit, _available_weapons_for_model, _available_own_weapons_for_model, _available_firing_deck_weapons, _transport_firing_deck_model, _available_weapon_to_payload
     from warhammer40k_core.engine.phases.shooting_validation import _attack_sequence_for_selection_request, _invalid_if_current_option_payload_drifted, _invalid_finite_decision_status, _proposal_request_from_decision_request, _reject_invalid_declaration, _ensure_shooting_phase_state, _validate_shooting_phase_state, _battlefield_scenario, _terrain_features_for_state, _terrain_areas_for_state, _active_player_id, _active_player_placed_unit_ids, _enemy_placed_unit_ids, _unit_by_id, _model_by_id, _model_has_wargear_id, _wargear_by_id, _weapon_profile_for_wargear, _shooting_unit_options, _shooting_type_options, _shooting_phase_status_payload, _decision_payload_object, _payload_string, _payload_int, _army_catalog_for_handler, _ruleset_descriptor_for_handler, _firing_deck_value_for_unit, _firing_deck_value_for_rules_unit, _unit_has_vehicle_or_monster_keyword, _rules_unit_has_vehicle_or_monster_keyword, _rules_unit_label, _unit_has_keyword, _canonical_keyword, _validate_attack_pools, _validate_identifier, _validate_positive_int, _validate_identifier_tuple
 # fmt: on
+
+type _EngagementAwareCandidateKey = tuple[
+    str,
+    str,
+    str,
+    str | None,
+    str | None,
+    str,
+    str,
+    tuple[str, ...],
+    bool,
+    int,
+    tuple[str, ...],
+]
+type _EngagementAwareCandidateCache = dict[_EngagementAwareCandidateKey, ShootingTargetCandidate]
 
 __all__ = (
     "_advanced_unit_is_restricted_to_assault_weapons",
@@ -141,7 +157,7 @@ def _rules_unit_has_legal_shooting_declaration(
         state=state,
         target_unit_ids=resolved_target_unit_ids,
     )
-    candidate_cache: _ShootingModelCandidateCache = {}
+    candidate_cache: _EngagementAwareCandidateCache = {}
     for weapon in _available_weapons_for_rules_unit(
         state=state,
         rules_unit=rules_unit,
@@ -328,7 +344,7 @@ def _unit_has_legal_shooting_declaration(
         state=state,
         target_unit_ids=resolved_target_unit_ids,
     )
-    candidate_cache: _ShootingModelCandidateCache = {}
+    candidate_cache: _EngagementAwareCandidateCache = {}
     for weapon in _available_weapons_for_unit(
         state=state,
         unit=unit,
@@ -406,7 +422,9 @@ def _legal_shooting_types_for_rules_unit(
     advanced = _rules_unit_advanced_this_turn(
         state=state, rules_unit=rules_unit, player_id=actor_id
     )
-    engaged = _rules_unit_within_enemy_engagement_range(
+    engaged = rules_unit.unit_instance_id not in disregarded_ranged_engagement_unit_ids(
+        state, actor_id
+    ) and _rules_unit_within_enemy_engagement_range(
         scenario=_battlefield_scenario(state),
         ruleset_descriptor=ruleset_descriptor,
         rules_unit=rules_unit,
@@ -443,7 +461,7 @@ def _legal_shooting_types_for_rules_unit(
 
 def _cached_shooting_target_candidate_for_model(
     *,
-    cache: _ShootingModelCandidateCache,
+    cache: _EngagementAwareCandidateCache,
     scenario: BattlefieldScenario,
     ruleset_descriptor: RulesetDescriptor,
     attacker_unit: UnitInstance,
@@ -459,6 +477,11 @@ def _cached_shooting_target_candidate_for_model(
     player_id: str | None = None,
     shooting_type: ShootingType | None = None,
 ) -> ShootingTargetCandidate:
+    disregarded = (
+        ()
+        if state is None or player_id is None
+        else disregarded_ranged_engagement_unit_ids(state, player_id)
+    )
     cache_key = _shooting_model_candidate_cache_key(
         weapon=weapon,
         target_unit_id=target_unit_id,
@@ -467,6 +490,7 @@ def _cached_shooting_target_candidate_for_model(
             target_unit_id in target_unit_ids_with_recent_ranged_attacks
         ),
         target_detection_range_bonus_inches=target_detection_range_bonus_inches,
+        disregard_engagement_unit_ids=disregarded,
     )
     if cache_key not in cache:
         candidate = shooting_target_candidate_for_model(
@@ -481,6 +505,7 @@ def _cached_shooting_target_candidate_for_model(
             hidden_target_model_ids=hidden_target_model_ids,
             target_unit_ids_with_recent_ranged_attacks=(target_unit_ids_with_recent_ranged_attacks),
             target_detection_range_bonus_inches=target_detection_range_bonus_inches,
+            disregard_engagement_unit_ids=disregarded,
         )
         if shooting_target_restriction_hooks is not None:
             if state is None or player_id is None:
@@ -521,7 +546,8 @@ def _shooting_model_candidate_cache_key(
     hidden_target_model_ids: tuple[str, ...],
     target_made_recent_ranged_attacks: bool,
     target_detection_range_bonus_inches: int,
-) -> _ShootingModelCandidateCacheKey:
+    disregard_engagement_unit_ids: tuple[str, ...] = (),
+) -> _EngagementAwareCandidateKey:
     profile = weapon["weapon_profile"]
     return (
         weapon["model_instance_id"],
@@ -534,6 +560,7 @@ def _shooting_model_candidate_cache_key(
         hidden_target_model_ids,
         target_made_recent_ranged_attacks,
         target_detection_range_bonus_inches,
+        disregard_engagement_unit_ids,
     )
 
 

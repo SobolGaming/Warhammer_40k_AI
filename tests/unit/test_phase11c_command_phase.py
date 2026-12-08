@@ -6431,17 +6431,27 @@ def test_section_eight_battle_shock_hook_and_value_boundaries_fail_closed() -> N
         multiple_claim_registry.pending_outcome_authority_for(outcome_context)
 
     empty_outcome_decisions = DecisionController()
+    armies = tuple(state.army_definitions)
+    catalog = _config(game_id=state.game_id).army_catalog
+    outcome_bundle = RuntimeContentBundle.from_contributions(
+        activation=RuntimeContentActivation.from_armies(armies=armies, catalog=catalog),
+        armies=armies,
+        catalog=catalog,
+        contributions=(),
+    )
     assert (
         battle_shock_lifecycle_authority._stratagem_battle_shock_outcome_request(
-            empty_outcome_decisions
+            state=state, decisions=empty_outcome_decisions, runtime_content_bundle=outcome_bundle
         )
         is None
     )
     unsupported_outcome_decisions = DecisionController()
     unsupported_outcome_decisions.request_decision(pending_request)
-    with pytest.raises(GameLifecycleError, match="unsupported decision type"):
+    with pytest.raises(GameLifecycleError, match="lacks a loaded decision provider"):
         battle_shock_lifecycle_authority._stratagem_battle_shock_outcome_request(
-            unsupported_outcome_decisions
+            state=state,
+            decisions=unsupported_outcome_decisions,
+            runtime_content_bundle=outcome_bundle,
         )
     multiple_outcome_decisions = DecisionController.from_payload(
         unsupported_outcome_decisions.to_payload()
@@ -6451,7 +6461,9 @@ def test_section_eight_battle_shock_hook_and_value_boundaries_fail_closed() -> N
     )
     with pytest.raises(GameLifecycleError, match="queued multiple decisions"):
         battle_shock_lifecycle_authority._stratagem_battle_shock_outcome_request(
-            multiple_outcome_decisions
+            state=state,
+            decisions=multiple_outcome_decisions,
+            runtime_content_bundle=outcome_bundle,
         )
 
     assert (

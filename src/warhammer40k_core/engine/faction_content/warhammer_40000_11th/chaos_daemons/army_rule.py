@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections.abc import Callable
 from copy import copy
 from dataclasses import replace
-from enum import StrEnum
 from typing import Final, cast
 
 from warhammer40k_core.core.datasheet import (
@@ -110,6 +109,9 @@ from warhammer40k_core.rules.rule_ir import (
     parameter_payload,
 )
 
+from . import shadow_objective_authority
+from .shadow_objective_authority import ShadowRegion as ShadowRegion
+
 CONTRIBUTION_ID = "warhammer_40000_11th:chaos_daemons:army_rule:scaffold"
 HOOK_ID = "warhammer_40000_11th:chaos_daemons:army_rule:shadow_of_chaos"
 SOURCE_RULE_ID = "phase17f:phase17e:chaos-daemons:army-rule"
@@ -135,12 +137,6 @@ GREATER_DAEMON_SHADOW_AURA_KEYWORDS_BY_ABILITY_ID = (
     (chaos_daemons_datasheets.KEEPER_GREATER_DAEMON_ABILITY_ID, "SLAANESH"),
     (chaos_daemons_datasheets.SHALAXI_GREATER_DAEMON_ABILITY_ID, "SLAANESH"),
 )
-
-
-class ShadowRegion(StrEnum):
-    OWN_DEPLOYMENT_ZONE = "own_deployment_zone"
-    NO_MANS_LAND = "no_mans_land"
-    OPPONENT_DEPLOYMENT_ZONE = "opponent_deployment_zone"
 
 
 def runtime_contribution() -> RuntimeContentContribution:
@@ -378,7 +374,7 @@ def historical_daemonic_manifestation_applies(
 ) -> bool:
     if not _rules_unit_has_faction_keyword(target, LEGIONES_DAEMONICA):
         return False
-    territory = _historical_unit_within_shadow(
+    territory = historical_unit_within_shadow_of_chaos(
         context=context, daemon_army=daemon_army, target=target
     )
     if territory is None:
@@ -394,8 +390,6 @@ def historical_daemonic_terror_applies(
 ) -> bool:
     from warhammer40k_core.engine.fight_opening_objective_control import opening_control_for_test
 
-    from . import shadow_objective_authority
-
     if (
         opening_control_for_test(
             context.objective_control_records,
@@ -410,7 +404,7 @@ def historical_daemonic_terror_applies(
             context=context, daemon_army=daemon_army, target=target, include_retained=True
         ):
             return True
-        eligibility = _historical_unit_within_shadow(
+        eligibility = historical_unit_within_shadow_of_chaos(
             context=context, daemon_army=daemon_army, target=target
         )
         if eligibility is None:
@@ -444,7 +438,7 @@ def historical_daemonic_terror_applies(
         )
     ):
         return True
-    territory = _historical_unit_within_shadow(
+    territory = historical_unit_within_shadow_of_chaos(
         context=context, daemon_army=daemon_army, target=target
     )
     if territory is None and restores_manifestation:
@@ -494,27 +488,36 @@ def _historical_manifestation_restored_by_wounds(
     )
 
 
-def _historical_unit_within_shadow(
+def historical_unit_within_shadow_of_chaos(
     *,
     context: HistoricalBattleShockAuthorityContext,
     daemon_army: ArmyDefinition,
     target: RulesUnitView,
 ) -> bool | None:
-    from . import shadow_objective_authority
+    from .detachments.plague_legion.rule import historical_melancholic_miasma_reaches
+    from .detachments.scintillating_legion import impossible_eclipse
 
     player_id = daemon_army.player_id
     target_models = context.geometry_models(target.unit_instance_id, include_retained=True)
     if not target_models:
         return False
-    if shadow_objective_authority.historical_unit_intersects_owner_deployment(
-        context=context, player_id=player_id, target=target, include_retained=True
-    ) or _historical_greater_daemon_shadow_aura(
-        context=context, daemon_army=daemon_army, target=target
+    if (
+        historical_melancholic_miasma_reaches(context=context, army=daemon_army, enemy=target)
+        or shadow_objective_authority.historical_unit_intersects_owner_deployment(
+            context=context, player_id=player_id, target=target, include_retained=True
+        )
+        or _historical_greater_daemon_shadow_aura(
+            context=context, daemon_army=daemon_army, target=target
+        )
     ):
         return True
     sticky = battle_shock_territory_authority.prior_sticky_candidates(context, player_id)
     territory = shadow_objective_authority.historical_objective_shadow_control(
-        context=context, player_id=player_id, models=target_models, sticky=sticky
+        context=context,
+        player_id=player_id,
+        models=target_models,
+        sticky=sticky,
+        additional_regions=impossible_eclipse.historical_regions(context, player_id),
     )
     if territory is True or _historical_semantic_shadow_aura(
         context=context, daemon_army=daemon_army, target=target
@@ -996,7 +999,13 @@ def _daemonic_terror_outcome_applies(
     daemon_army: ArmyDefinition,
     target_rules_unit: RulesUnitView,
 ) -> bool:
-    if context.result.passed:
+    from .detachments.plague_legion import cankerblight, maggot_maws
+
+    if (
+        context.result.passed
+        or maggot_maws.suppresses_terror(context, daemon_army.player_id)
+        or cankerblight.defers_or_replaces_terror(context, daemon_army.player_id)
+    ):
         return False
     tested = _fight_outcome_test_history(context)
     return (
@@ -1192,7 +1201,6 @@ def shadow_regions_for_player(
     player_id: str,
     battle_shocked_unit_ids: tuple[str, ...] | None = None,
 ) -> tuple[ShadowRegion, ...]:
-    from . import shadow_objective_authority
 
     if type(state) is not GameState:
         raise GameLifecycleError("Shadow of Chaos requires a GameState.")
@@ -1201,7 +1209,9 @@ def shadow_regions_for_player(
     if state.battlefield_state is None:
         raise GameLifecycleError("Shadow of Chaos requires battlefield_state.")
     requested_player_id = _validate_identifier("player_id", player_id)
-    regions: list[ShadowRegion] = [ShadowRegion.OWN_DEPLOYMENT_ZONE]
+    from .detachments.scintillating_legion import impossible_eclipse
+
+    additional_regions = impossible_eclipse.live_regions(state, requested_player_id)
     from warhammer40k_core.engine.fight_opening_objective_control import fight_opening_control
 
     active_player_id = state.effective_active_player_id()
@@ -1233,24 +1243,13 @@ def shadow_regions_for_player(
             states=tuple(state.sticky_objective_control_states),
             check_expiry=False,
         )
-    no_mans_land_objective_ids = shadow_objective_authority.no_mans_land_objective_ids(state)
-    if shadow_objective_authority.controls_at_least_half(
-        objective_record=objective_record,
-        objective_ids=no_mans_land_objective_ids,
-        player_id=requested_player_id,
-    ):
-        regions.append(ShadowRegion.NO_MANS_LAND)
-    opponent_deployment_objective_ids = _opponent_deployment_objective_ids(
-        state,
-        player_id=requested_player_id,
+    return shadow_objective_authority.controlled_live_regions(
+        requested_player_id,
+        objective_record,
+        additional_regions,
+        no_mans_land_ids=shadow_objective_authority.no_mans_land_objective_ids(state),
+        opponent_ids=_opponent_deployment_objective_ids(state, player_id=requested_player_id),
     )
-    if shadow_objective_authority.controls_at_least_half(
-        objective_record=objective_record,
-        objective_ids=opponent_deployment_objective_ids,
-        player_id=requested_player_id,
-    ):
-        regions.append(ShadowRegion.OPPONENT_DEPLOYMENT_ZONE)
-    return tuple(regions)
 
 
 def unit_within_shadow_of_chaos(
@@ -1313,7 +1312,6 @@ def _unit_within_shadow(
     unit_instance_id: str,
     battle_shocked_unit_ids: tuple[str, ...],
 ) -> bool:
-    from . import shadow_objective_authority
 
     regions = shadow_regions_for_player(
         state=state,
@@ -1348,8 +1346,13 @@ def _unit_within_shadow(
         )
     ):
         return True
+    from .detachments.plague_legion.rule import melancholic_miasma_reaches
+
     return (
-        _unit_within_greater_daemon_shadow_aura(
+        melancholic_miasma_reaches(
+            state=state, player_id=player_id, enemy_unit_instance_id=unit_instance_id
+        )
+        or _unit_within_greater_daemon_shadow_aura(
             state=state,
             player_id=player_id,
             unit_instance_id=unit_instance_id,
@@ -1396,7 +1399,6 @@ def _corrupted_realspace_objectives_in_range(
     states: tuple[StickyObjectiveControlState, ...],
     player_id: str,
 ) -> tuple[tuple[str], ...]:
-    from . import shadow_objective_authority
 
     markers = {
         marker.objective_marker_id: marker.to_objective_marker()
@@ -1837,7 +1839,6 @@ def _unit_geometry_models(
 
 
 def _opponent_deployment_objective_ids(state: GameState, *, player_id: str) -> tuple[str, ...]:
-    from . import shadow_objective_authority
 
     return shadow_objective_authority.opponent_deployment_objective_ids(state, player_id=player_id)
 

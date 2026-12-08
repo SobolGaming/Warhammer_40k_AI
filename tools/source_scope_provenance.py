@@ -195,6 +195,7 @@ def registered_provenance_text(
         "court-spectacle-v995-requalified-external_contract_source_reuse.json",
         "docs/performance/current/pre-wave2-hygiene-external-contract-source-reuse.json",
         "docs/performance/current/queue5-world-eaters-external-contract-source-reuse.json",
+        "docs/performance/current/queue10-daemons-external_contract_source_reuse.json",
     }:
         if path.is_symlink():
             raise ValueError("Registered provenance must be a regular file.")

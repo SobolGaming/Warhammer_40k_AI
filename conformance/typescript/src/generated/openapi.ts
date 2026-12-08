@@ -675,8 +675,13 @@ export interface components {
             /** @constant */
             submission_kind: "submit_return_on_death_placement";
         };
+        "proposal-payload--dice_reroll_components.schema": {
+            selected_indices: number[];
+            /** @constant */
+            submission_kind: "dice_reroll_components";
+        };
         /** CORE V2 ParameterizedProposalPayload */
-        "proposal-payload.schema": components["schemas"]["proposal-payload--movement.schema"] | components["schemas"]["proposal-payload--charge_move.schema"] | components["schemas"]["proposal-payload--fight_movement.schema"] | components["schemas"]["proposal-payload--generic_placement.schema"] | components["schemas"]["proposal-payload--deployment_placement.schema"] | components["schemas"]["proposal-payload--prebattle_placement.schema"] | components["schemas"]["proposal-payload--scout_move.schema"] | components["schemas"]["proposal-payload--shooting_declaration.schema"] | components["schemas"]["proposal-payload--melee_declaration.schema"] | components["schemas"]["proposal-payload--stratagem_target_binding.schema"] | components["schemas"]["proposal-payload--cult_ambush_marker_placement.schema"] | components["schemas"]["proposal-payload--return_on_death_placement.schema"];
+        "proposal-payload.schema": components["schemas"]["proposal-payload--movement.schema"] | components["schemas"]["proposal-payload--charge_move.schema"] | components["schemas"]["proposal-payload--fight_movement.schema"] | components["schemas"]["proposal-payload--generic_placement.schema"] | components["schemas"]["proposal-payload--deployment_placement.schema"] | components["schemas"]["proposal-payload--prebattle_placement.schema"] | components["schemas"]["proposal-payload--scout_move.schema"] | components["schemas"]["proposal-payload--shooting_declaration.schema"] | components["schemas"]["proposal-payload--melee_declaration.schema"] | components["schemas"]["proposal-payload--stratagem_target_binding.schema"] | components["schemas"]["proposal-payload--cult_ambush_marker_placement.schema"] | components["schemas"]["proposal-payload--return_on_death_placement.schema"] | components["schemas"]["proposal-payload--dice_reroll_components.schema"];
         "session-command-envelope--parameterized_submission.schema": {
             payload: components["schemas"]["proposal-payload.schema"];
             /** @constant */

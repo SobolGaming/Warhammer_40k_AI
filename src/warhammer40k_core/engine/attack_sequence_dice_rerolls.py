@@ -32,9 +32,11 @@ from warhammer40k_core.engine.command_reroll_windows import (
 from warhammer40k_core.engine.dice_roll_history import (
     latest_reroll_state_for_original_roll as _latest_reroll_state_for_original_roll,
 )
+from warhammer40k_core.engine.attack_sequence_hit_wound import evaluate_hit_roll
 from warhammer40k_core.engine.attack_sequence_imports import *
 from warhammer40k_core.engine.objective_geometry import measure_rules_unit_to_objective
 from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
+from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.lethal_hits import lethal_hit_wound_choice
 from warhammer40k_core.engine.dice_result_overrides import (
     request_dice_result_override_if_available,
@@ -52,7 +54,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.attack_sequence_grouped_allocation import _continue_grouped_allocation_for_wound_contexts, _continue_after_grouped_allocation_order, _resolve_grouped_damage_from, _alive_allocated_model_ids, _alive_allocated_model_ids_for_target_unit, _advance_after_current_pool, _attack_sequence_for_context, _grouped_attack_context_payload, _emit_grouped_allocation_event, _roll_grouped_saves, _emit_grouped_save_die_event
     from warhammer40k_core.engine.attack_sequence_damage_resolution import _no_save_damage_order_roll_spec, _save_options_for_allocation, _resolve_lost_wound_stage, _apply_damage_after_feel_no_pain, _advance_after_resolved_hit, _destruction_reaction_status_if_needed, _optional_destruction_reaction_sources_after_trigger_rolls, _optional_destruction_reaction_trigger_descriptor, _optional_destruction_reaction_trigger_conditions_met, _optional_destruction_reaction_trigger_battle_round_is_current, _optional_destruction_reaction_active_effect_requirement_is_met, _destruction_reaction_trigger_threshold, _optional_destruction_reaction_trigger_roll_type, _resolve_mandatory_destruction_reactions_before_removal, _emit_mandatory_destruction_reaction_record, _resolve_deadly_demise_before_removal, _route_deadly_demise_mortal_wounds, _resolve_deadly_demise_secondary_destroyed_models, _continue_deadly_demise_after_secondary_destruction_reaction, _deadly_demise_secondary_continuation_payload, _is_deadly_demise_continuation, _destroyed_damage_applications, _deadly_demise_mortal_wounds_for_target, _emit_deadly_demise_mortal_wounds_applied, _deadly_demise_target_unit_ids, _deadly_demise_descriptor, _deadly_demise_source_context_payload, _deadly_demise_attack_context_from_source_context, _pre_removal_destruction_reaction_context_payload, _destruction_reaction_context_payload
     from warhammer40k_core.engine.attack_sequence_psychic_modifiers import _psychic_attack_modifier_ignore_request, _psychic_attack_modifier_ignore_options, _psychic_attack_modifier_ignore_selection_for_attack, validate_psychic_attack_modifier_ignore_decision, _has_detrimental_psychic_modifier, _has_beneficial_psychic_modifier
-    from warhammer40k_core.engine.attack_sequence_hit_wound import _roll_hit, _hit_reroll_forbidden_rule_ids, _roll_wound, _critical_wound_threshold, _emit_damage_event, _destroyed_model_removal_record, _destroyed_model_placement_payload, _emit_event, _target_has_effect_cover, _target_has_effect_cover_denial, _benefit_of_cover_ballistic_skill_penalty, _hit_skill_modifier, _hit_roll_modifier, _plunging_fire_ballistic_skill_improvement, _persisting_hit_roll_modifier, _unit_instance_id_for_model, _save_options_with_effect_invulnerable, _cover_result_with_effect_source, _melta_damage_modifier, _devastating_wounds_resolution_for_attack
+    from warhammer40k_core.engine.attack_sequence_hit_wound import _hit_reroll_forbidden_rule_ids, _roll_wound, _critical_wound_threshold, _emit_damage_event, _destroyed_model_removal_record, _destroyed_model_placement_payload, _emit_event, _target_has_effect_cover, _target_has_effect_cover_denial, _benefit_of_cover_ballistic_skill_penalty, _hit_skill_modifier, _hit_roll_modifier, _plunging_fire_ballistic_skill_improvement, _persisting_hit_roll_modifier, _unit_instance_id_for_model, _save_options_with_effect_invulnerable, _cover_result_with_effect_source, _melta_damage_modifier, _devastating_wounds_resolution_for_attack
     from warhammer40k_core.engine.attack_sequence_hazardous import _resolve_hazardous_tests, _emit_hazardous_test_resolved, _emit_hazardous_mortal_wounds_applied, _hazardous_feel_no_pain_status, _hazardous_source_context_payload, _hazardous_source_context_from_payload, _hazardous_mortal_wounds_for_attacker, _cover_for_allocated_model
     from warhammer40k_core.engine.attack_sequence_geometry_targets import cover_for_allocated_model, attack_pool_attacker_unit_id, _hit_skill, _target_unit_toughness, _highest_toughness_for_models, _toughness_values_for_models, _damage_value, _model_is_alive, _current_model_id_for_allocation_group, _legal_model_ids_for_allocation_group_damage, _current_allocation_group_for_order
     from warhammer40k_core.engine.attack_sequence_selection import identical_attack_signature, unresolved_target_unit_ids, gathered_attack_groups_for_target, build_select_resolve_target_unit_request, build_select_attack_weapon_group_request, selected_resolve_target_from_result, selected_attack_weapon_group_from_result, _fast_dice_pool_key, _pool_id, _resolve_target_option_id, _gathered_attack_group_from_indices, _gathered_attack_contribution, _gathered_attack_group_id, _synthetic_pool_for_gathered_group, _first_unresolved_pool_index, _first_unresolved_pool_index_from, _first_unresolved_pool_index_for_target, _first_unresolved_pool_index_for_target_from, _weapon_rule_tokens_for_signature, _validate_weapon_profile_signature_shape
@@ -107,7 +109,7 @@ def _roll_hit_step(
         str, tuple[RangedAttackPool, PsychicAttackModifierIgnoreSelection | None, tuple[str, ...]]
     ]
     | None = None,
-    rolled_hits: dict[str, HitRoll] | None = None,
+    rolled_hits: dict[str, tuple[HitRoll, tuple[ExactHitFailure, ...]]] | None = None,
 ) -> tuple[HitRoll | None, LifecycleStatus | None]:
     pool = attack_sequence.current_pool() if gathered_pool is None else gathered_pool
     attack_context_id = attack_sequence.attack_context_id()
@@ -180,9 +182,9 @@ def _roll_hit_step(
         is_psychic_attack = is_psychic_weapon_profile(pool.weapon_profile)
         if hit_stage == "prepare":
             return None, None
-        hit_roll = None if rolled_hits is None else rolled_hits.get(attack_context_id)
-        if hit_roll is None:
-            hit_roll = _roll_hit(
+        evaluated_hit = None if rolled_hits is None else rolled_hits.get(attack_context_id)
+        if evaluated_hit is None:
+            evaluated_hit = evaluate_hit_roll(
                 state=state,
                 manager=manager,
                 pool=pool,
@@ -195,7 +197,8 @@ def _roll_hit_step(
                 allocated_model_ids=allocated_model_ids,
             )
             if rolled_hits is not None:
-                rolled_hits[attack_context_id] = hit_roll
+                rolled_hits[attack_context_id] = evaluated_hit
+        hit_roll, failure_faces = evaluated_hit
         if hit_stage == "roll":
             return hit_roll, None
         status = _request_source_backed_hit_reroll_if_available(
@@ -265,6 +268,20 @@ def _roll_hit_step(
                         "roll_id": hit_roll.roll_state.original_result.roll_id,
                     },
                 ),
+            )
+        if failure_faces:
+            from warhammer40k_core.engine.attack_sequence_hit_wound import (
+                finalize_exact_hit_failure,
+            )
+
+            hit_roll = finalize_exact_hit_failure(
+                hit=hit_roll,
+                failure_faces=failure_faces,
+                state=state,
+                manager=manager,
+                pool=pool,
+                attacker_player_id=attack_sequence.attacker_player_id,
+                attack_context_id=attack_context_id,
             )
         _emit_event(
             decisions=decisions,

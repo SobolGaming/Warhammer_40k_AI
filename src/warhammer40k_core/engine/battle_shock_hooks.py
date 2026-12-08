@@ -24,9 +24,14 @@ from warhammer40k_core.engine.runtime_read_only import runtime_read_only_snapsho
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.battle_shock_batch import (
+        BattleShockBatchCompletionContext,
+        BattleShockBatchSourceContext,
+    )
     from warhammer40k_core.engine.battle_shock_historical_authority import (
         HistoricalBattleShockAuthorityContext,
     )
+    from warhammer40k_core.engine.battle_shock_rule_choices import BattleShockRuleChoice
     from warhammer40k_core.engine.game_state import GameState
 
 
@@ -588,6 +593,14 @@ class BattleShockHookBinding:
         None
     )
     historical_contribution_handler: HistoricalBattleShockContributionHandler | None = None
+    batch_source_validator: Callable[[BattleShockBatchSourceContext], None] | None = None
+    rule_choice: BattleShockRuleChoice | None = None
+    phase_rule_choice_requester: (
+        Callable[[GameState, DecisionController], DecisionRequest | None] | None
+    ) = None
+    batch_completion_handler: (
+        Callable[[BattleShockBatchCompletionContext], LifecycleStatus | None] | None
+    ) = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -599,8 +612,24 @@ class BattleShockHookBinding:
             and self.reroll_permission_handler is None
             and self.outcome_handler is None
             and self.outcome_state_handler is None
+            and self.batch_source_validator is None
+            and self.rule_choice is None
         ):
             raise GameLifecycleError("BattleShockHookBinding requires at least one handler.")
+        if self.batch_source_validator is not None and not callable(self.batch_source_validator):
+            raise GameLifecycleError(
+                "BattleShockHookBinding batch source validator must be callable."
+            )
+        if self.phase_rule_choice_requester is not None and (
+            self.rule_choice is None or not callable(self.phase_rule_choice_requester)
+        ):
+            raise GameLifecycleError(
+                "Phase Battle-shock choices require a finite source choice binding."
+            )
+        if self.batch_completion_handler is not None and (
+            self.batch_source_validator is None or not callable(self.batch_completion_handler)
+        ):
+            raise GameLifecycleError("Battle-shock batch completion requires source authority.")
         if self.forced_test_handler is not None and not callable(self.forced_test_handler):
             raise GameLifecycleError("BattleShockHookBinding forced_test_handler must be callable.")
         if self.dice_expression_handler is not None and not callable(self.dice_expression_handler):

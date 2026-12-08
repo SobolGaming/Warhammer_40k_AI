@@ -10,6 +10,15 @@ from warhammer40k_core.engine.decision_controller import DecisionController
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.fight_order import FightPhaseState
 from warhammer40k_core.engine.game_state import GameState
+from warhammer40k_core.engine.paid_attack_reroll_windows import (
+    is_paid_attack_reroll_request,
+    paid_attack_reroll_authority,
+)
+from warhammer40k_core.engine.paid_hit_failure_window import (
+    apply_paid_hit_failure,
+    is_paid_hit_failure_request,
+)
+from warhammer40k_core.engine.paid_rerolls import apply_paid_reroll
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
@@ -24,6 +33,16 @@ def apply_fight_dice_reroll_decision(
 ) -> LifecycleStatus | None:
     if type(state.fight_phase_state) is not FightPhaseState:
         raise GameLifecycleError("Fight phase state is unavailable.")
+    record = decisions.record_for_result(result)
+    if is_paid_hit_failure_request(record.request):
+        apply_paid_hit_failure(state=state, decisions=decisions, record=record)
+        return None
+    if is_paid_attack_reroll_request(record.request):
+        offer = paid_attack_reroll_authority(
+            state=state, decisions=decisions, request=record.request
+        )
+        apply_paid_reroll(state=state, decisions=decisions, offer=offer, record=record)
+        return None
     handled, status = selected_target_runtime.apply_reroll_if_applicable(
         state=state,
         decisions=decisions,

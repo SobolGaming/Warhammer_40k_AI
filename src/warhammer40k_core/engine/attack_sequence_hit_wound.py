@@ -2,6 +2,7 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
 from warhammer40k_core.engine.interpreted_dice import CriticalRollThreshold
 from warhammer40k_core.engine.dice_roll_history import roll_or_reuse_d3
 
@@ -10,6 +11,11 @@ from warhammer40k_core.core.modifiers import bound_modified_roll
 from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.attack_sequence_imports import *
+from warhammer40k_core.engine.weapon_abilities import (
+    INDIRECT_FIRE_NO_HIT_REROLLS_RULE_ID,
+    INDIRECT_SHOOTING_POLICY,
+    SNAP_SHOOTING_RULE_ID,
+)
 from warhammer40k_core.engine.battlefield_state import ModelPlacement, ModelPlacementPayload
 from warhammer40k_core.engine.model_destruction_cause_authority import (
     MODEL_DESTRUCTION_CAUSE_ID_FIELD,
@@ -80,11 +86,42 @@ def _roll_hit(
     ignored_modifier_ids: tuple[str, ...] = (),
     allocated_model_ids: tuple[str, ...] | None = None,
 ) -> HitRoll:
+    hit, _ = evaluate_hit_roll(
+        state=state,
+        manager=manager,
+        pool=pool,
+        attacker_player_id=attacker_player_id,
+        attack_context_id=attack_context_id,
+        source_phase=source_phase,
+        runtime_modifier_registry=runtime_modifier_registry,
+        psychic_modifier_selection=psychic_modifier_selection,
+        ignored_modifier_ids=ignored_modifier_ids,
+        allocated_model_ids=allocated_model_ids,
+    )
+    return hit
+
+
+def evaluate_hit_roll(
+    *,
+    state: GameState,
+    manager: DiceRollManager,
+    pool: RangedAttackPool,
+    attacker_player_id: str,
+    attack_context_id: str,
+    source_phase: BattlePhase,
+    runtime_modifier_registry: RuntimeModifierRegistry | None = None,
+    psychic_modifier_selection: PsychicAttackModifierIgnoreSelection | None = None,
+    ignored_modifier_ids: tuple[str, ...] = (),
+    allocated_model_ids: tuple[str, ...] | None = None,
+) -> tuple[HitRoll, tuple[ExactHitFailure, ...]]:
+    """Return the Hit roll and the active rules that can cancel its final face."""
     from warhammer40k_core.engine.attack_modifier_snapshots import attack_modifier_snapshots
 
     if has_weapon_keyword(pool.weapon_profile, WeaponKeyword.TORRENT):
         skill_value = pool.weapon_profile.skill
-        return HitRoll.auto_hit(target_number=skill_value.final if skill_value.is_numeric else None)
+        return HitRoll.auto_hit(
+            target_number=skill_value.final if skill_value.is_numeric else None
+        ), ()
     _hit_skill(pool.weapon_profile)
     snapshots = attack_modifier_snapshots(
         state=state,
@@ -174,9 +211,80 @@ def _roll_hit(
         unmodified_roll=unmodified,
         final_roll=final_roll,
         target_number=skill,
-        thresholds=thresholds,
+        thresholds=replace(thresholds, failure_faces=())
+        if thresholds.failure_faces
+        else thresholds,
         unmodified_success_threshold_active=unmodified_success_threshold_active,
     )
+    generated_hits = (
+        1
+        if thresholds.failure_faces
+        else _generated_hits_for_roll(
+            state=state,
+            manager=manager,
+            pool=pool,
+            attacker_player_id=attacker_player_id,
+            attack_context_id=attack_context_id,
+            critical=critical,
+        )
+    )
+    provisional = HitRoll(
+        target_number=skill,
+        roll_state=roll_state,
+        unmodified_roll=unmodified,
+        modifier=modifier,
+        capped_modifier=capped_modifier,
+        final_roll=final_roll,
+        successful=successful,
+        critical=critical,
+        critical_threshold=thresholds.critical_threshold,
+        critical_is_threshold=thresholds.critical_is_threshold,
+        success_requires_exact=thresholds.success_requires_exact,
+        threshold_source_ids=thresholds.source_ids,
+        minimum_unmodified_success=minimum_success,
+        unmodified_success_threshold_active=unmodified_success_threshold_active,
+        generated_hits=generated_hits,
+    )
+    return provisional, thresholds.failure_faces
+
+
+def finalize_exact_hit_failure(
+    *,
+    hit: HitRoll,
+    failure_faces: tuple[ExactHitFailure, ...],
+    state: GameState,
+    manager: DiceRollManager,
+    pool: RangedAttackPool,
+    attacker_player_id: str,
+    attack_context_id: str,
+) -> HitRoll:
+    if any(rule.face == hit.unmodified_roll for rule in failure_faces):
+        return replace(
+            hit, successful=False, critical=False, generated_hits=1, failure_faces=failure_faces
+        )
+    return replace(
+        hit,
+        generated_hits=_generated_hits_for_roll(
+            state=state,
+            manager=manager,
+            pool=pool,
+            attacker_player_id=attacker_player_id,
+            attack_context_id=attack_context_id,
+            critical=hit.critical,
+        ),
+        failure_faces=failure_faces,
+    )
+
+
+def _generated_hits_for_roll(
+    *,
+    state: GameState,
+    manager: DiceRollManager,
+    pool: RangedAttackPool,
+    attacker_player_id: str,
+    attack_context_id: str,
+    critical: bool,
+) -> int:
     target_keywords = rules_unit_view_by_id(
         state=state,
         unit_instance_id=pool.target_unit_instance_id,
@@ -202,7 +310,7 @@ def _roll_hit(
             roll_type="attack_sequence.sustained_hits.generated_hits",
             actor_id=attacker_player_id,
         ).value
-    generated_hits = sustained_hits_generated_hits(
+    return sustained_hits_generated_hits(
         pool.weapon_profile,
         critical_hit=critical,
         target_keywords=target_keywords,
@@ -210,23 +318,6 @@ def _roll_hit(
             state=state, unit_instance_id=pool.target_unit_instance_id
         ).datasheet_name_keywords,
         d3_value=sustained_hits_d3_value,
-    )
-    return HitRoll(
-        target_number=skill,
-        roll_state=roll_state,
-        unmodified_roll=unmodified,
-        modifier=modifier,
-        capped_modifier=capped_modifier,
-        final_roll=final_roll,
-        successful=successful,
-        critical=critical,
-        critical_threshold=thresholds.critical_threshold,
-        critical_is_threshold=thresholds.critical_is_threshold,
-        success_requires_exact=thresholds.success_requires_exact,
-        threshold_source_ids=thresholds.source_ids,
-        minimum_unmodified_success=minimum_success,
-        unmodified_success_threshold_active=unmodified_success_threshold_active,
-        generated_hits=generated_hits,
     )
 
 

@@ -652,8 +652,11 @@ def _state_feel_no_pain_sources(
     state: GameState,
     model_instance_id: str,
 ) -> tuple[FeelNoPainSource, ...]:
-    lookup = state.feel_no_pain_sources_for_model
-    sources = lookup(model_instance_id=model_instance_id)
+    from warhammer40k_core.engine.faction_content.feel_no_pain_sources import (
+        feel_no_pain_sources_for_damage,
+    )
+
+    sources = feel_no_pain_sources_for_damage(state=state, model_instance_id=model_instance_id)
     if type(sources) is not tuple:
         raise GameLifecycleError("Feel No Pain source lookup must return a tuple.")
     for source in sources:
@@ -918,3 +921,18 @@ def _validate_optional_identifier(field_name: str, value: object | None) -> str 
     if value is None:
         return None
     return _validate_identifier(field_name, value)
+
+
+def validate_skipped_hit_roll(hit: HitRoll) -> None:
+    if hit.failure_faces:
+        raise GameLifecycleError("Skipped HitRoll cannot carry exact-face failure rules.")
+    if hit.roll_state is not None or hit.unmodified_roll is not None:
+        raise GameLifecycleError("Skipped HitRoll must not include a roll.")
+    if hit.final_roll is not None:
+        raise GameLifecycleError("Skipped HitRoll must not include a final roll.")
+    if not hit.successful:
+        raise GameLifecycleError("Skipped HitRoll must generate successful hits.")
+    if hit.critical:
+        raise GameLifecycleError("Skipped HitRoll cannot be a Critical Hit.")
+    if hit.unmodified_success_threshold_active:
+        raise GameLifecycleError("Skipped HitRoll cannot use an unmodified success threshold.")

@@ -28,6 +28,7 @@ def test_every_engine_reroll_consumer_has_an_audited_authorizing_decision() -> N
             "faction_content/warhammer_40000_11th/world_eaters/blessings_reroll.py",
             "apply_component_result",
         ),
+        ("paid_rerolls.py", "apply_paid_reroll"),
         ("phases/movement_resolution_flow.py", "_apply_advance_roll_reroll_decision"),
         ("stratagems_core_handlers.py", "_apply_command_reroll_handler"),
         ("stratagems_core_handlers.py", "apply_command_reroll_decision"),
@@ -58,6 +59,14 @@ def test_every_engine_reroll_consumer_has_an_audited_authorizing_decision() -> N
             ):
                 synthetic.add(key)
     assert observed == expected
+    paid = (ENGINE / "paid_rerolls.py").read_text(encoding="utf-8")
+    apply_paid = paid.split("def apply_paid_reroll(", 1)[1].split("\ndef ", 1)[0]
+    assert apply_paid.index("decisions.record_for_result(record.result)") < apply_paid.index(
+        "prepared.manager.resolve_reroll("
+    )
+    assert apply_paid.index("_prepare_reroll(") < apply_paid.index(
+        "prepared.manager.resolve_reroll("
+    )
     assert synthetic == {
         ("stratagems_core_handlers.py", "_apply_command_reroll_handler"),
         (

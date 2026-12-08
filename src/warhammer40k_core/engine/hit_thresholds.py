@@ -6,6 +6,10 @@ from dataclasses import dataclass
 
 from warhammer40k_core.engine.abilities import AbilityCatalogIndex
 from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.hit_failure_faces import (
+    EXACT_HIT_FAILURE_STATUS,
+    ExactHitFailure,
+)
 from warhammer40k_core.engine.interpreted_dice import CriticalRollThreshold
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.runtime_modifiers import HitRollMinimumUnmodifiedSuccessContext
@@ -23,6 +27,7 @@ class HitThresholds:
     source_ids: tuple[str, ...]
     critical_is_threshold: bool
     success_requires_exact: bool
+    failure_faces: tuple[ExactHitFailure, ...] = ()
 
 
 def resolve_hit_thresholds(
@@ -45,6 +50,7 @@ def resolve_hit_thresholds(
     critical = 6
     critical_is_threshold = False
     source_ids: set[str] = {sources.CRITICAL_SUCCESS_SOURCE_ID}
+    failure_faces: set[ExactHitFailure] = set()
     snap_ids = {FIRE_OVERWATCH_RULE_ID, SNAP_SHOOTING_RULE_ID}
     is_snap = bool(snap_ids.intersection(context.targeting_rule_ids))
     success_requires_exact = is_snap
@@ -63,13 +69,25 @@ def resolve_hit_thresholds(
         legacy_target_role_allowed=lambda _candidate: False,
     ):
         status = _required_string_parameter(effect.parameters, key="status")
-        if status not in {"minimum_unmodified_hit_success", "critical_hit_threshold"}:
+        if status not in {
+            "minimum_unmodified_hit_success",
+            "critical_hit_threshold",
+            EXACT_HIT_FAILURE_STATUS,
+        }:
             continue
         if not _roll_type_matches(effect.parameters, expected="hit"):
             continue
         if not _targeting_rule_gate_applies(
             effect.parameters, targeting_rule_ids=context.targeting_rule_ids
         ):
+            continue
+        if status == EXACT_HIT_FAILURE_STATUS:
+            failure_faces.add(
+                ExactHitFailure(
+                    face=_required_int_parameter(effect.parameters, key="face"),
+                    source_id=generic_rule_modifier_source_id(effect),
+                )
+            )
             continue
         # A source-compiled Snap/Overwatch gate supplies explicit permission.
         gate = effect.parameters.get("required_targeting_rule_id")
@@ -107,6 +125,7 @@ def resolve_hit_thresholds(
         tuple(sorted(source_ids)),
         critical_is_threshold,
         success_requires_exact,
+        tuple(sorted(failure_faces)),
     )
 
 
@@ -119,6 +138,8 @@ def classify_hit_roll(
     unmodified_success_threshold_active: bool,
 ) -> tuple[bool, bool]:
     """One hit classification for execution and persisted hit validation."""
+    if any(failure.face == unmodified_roll for failure in thresholds.failure_faces):
+        return False, False
     critical_rule = CriticalRollThreshold(
         thresholds.critical_threshold, thresholds.critical_is_threshold
     )

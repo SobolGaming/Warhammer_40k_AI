@@ -27,7 +27,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 208 | 43 | 15 |
+| Detachment | 205 | 43 | 18 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
@@ -52,7 +52,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Death Guard | `partial` | 9 | 0 | 0 |
 | Thousand Sons | `partial` | 8 | 1 | 0 |
 | Chaos Knights | `partial` | 6 | 2 | 0 |
-| Chaos Daemons | `partial` | 3 | 0 | 6 |
+| Chaos Daemons | `partial` | 0 | 0 | 9 |
 | Astra Militarum | `partial` | 9 | 2 | 0 |
 | Adepta Sororitas | `partial` | 7 | 1 | 0 |
 | Adeptus Mechanicus | `partial` | 10 | 0 | 0 |
@@ -214,7 +214,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Death Guard | 9 | 0 | 0 | 9 | 1 | [death-guard](factions/death-guard.md) |
 | Thousand Sons | 9 | 0 | 0 | 9 | 2 | [thousand-sons](factions/thousand-sons.md) |
 | Chaos Knights | 8 | 0 | 0 | 8 | 3 | [chaos-knights](factions/chaos-knights.md) |
-| Chaos Daemons | 9 | 6 | 0 | 3 | 52 | [chaos-daemons](factions/chaos-daemons.md) |
+| Chaos Daemons | 9 | 9 | 0 | 0 | 85 | [chaos-daemons](factions/chaos-daemons.md) |
 | Astra Militarum | 11 | 0 | 0 | 11 | 3 | [astra-militarum](factions/astra-militarum.md) |
 | Adepta Sororitas | 8 | 0 | 0 | 8 | 2 | [adepta-sororitas](factions/adepta-sororitas.md) |
 | Adeptus Mechanicus | 10 | 0 | 0 | 10 | 1 | [adeptus-mechanicus](factions/adeptus-mechanicus.md) |
@@ -424,6 +424,8 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `catalog-ir:wound-roll-reroll` | A Challenge Worthy of Skill<br>Assured Destruction<br>Excessive Assault<br>Fated Hero<br>Storm of Silence |
 | `catalog-ir:wounds-characteristic-modifier` | No current generated rows |
 | `catalog-ir:wounds-characteristic-query` | No current generated rows |
+| `chaos_daemons:melancholic_miasma` | Melancholic Miasma |
+| `chaos_daemons:plague_of_woes` | Plague Of Woes |
 | `core:command-reroll` | Command Re-roll |
 | `core:counteroffensive` | Carnival of Excess<br>Counteroffensive |
 | `core:crushing-impact` | Crushing Impact |
@@ -446,7 +448,38 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `descriptor:prebattle:scouts` | Scouts |
 | `descriptor:reserve-declaration:deep-strike` | Deep Strike |
 | `descriptor:shooting-target:lone-operative` | Lone Operative |
-| `generic:rule-ir` | A Trophy for the Throne<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>One Head Looks Back<br>Outcast Ambush<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>Punish the Craven<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
+| `generic:rule-ir` | A Trophy for the Throne<br>ARCHAGONISTS<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DEATH DENIED<br>DELIRIUM UNMADE<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FATEBORNE NIGHTMARES<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>OVERWHELMING EXCESS<br>One Head Looks Back<br>Outcast Ambush<br>PHANTASMAL LONGING<br>PRIDEFUL SUPERIORITY<br>Pirates' Due<br>Punish the Craven<br>ROT AND RENEWAL<br>SEEPING VIRULENCE<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:infernal-puppeteer:selected-to-shoot` | Selected To Shoot |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade:hit-roll` | Hit Roll |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade:melee-profile` | Melee Profile |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:ficklefire:attack-completion` | Attack Completion |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:ficklefire:ranged-engagement` | FICKLEFIRE |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:ficklefire:wounds` | Wounds |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:impossible-eclipse:select-shadow-regions` | IMPOSSIBLE ECLIPSE |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p126:pyrogenesis:weapon-profile` | PYROGENESIS |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:cankerblight:replacement` | Replacement |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:droning-shroud:ranged-targeting` | Ranged Targeting |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:font-of-spores:armor-penetration` | Armor Penetration |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:maggot-maws:selection` | Selection |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p127:maggot-maws:wounds` | Wounds |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:fever-visions:attack-completed` | Attack Completed |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:fever-visions:fever` | FEVER VISIONS |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:fever-visions:hit` | Hit |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:fever-visions:hit-target-test` | Hit Target Test |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:foetid-resurgence:restoration` | FOETID RESURGENCE |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:murkshadows:normal-move` | Normal Move |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:murkshadows:normal-move-characteristic` | Normal Move Characteristic |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p128:plague-of-woes:miasma-follow-up` | PLAGUE OF WOES |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:avatar-of-perfection:start-phase` | Start Phase |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:dreaming-crown:hit-roll` | Hit Roll |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:false-majesty:wound-roll` | Wound Roll |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p129:soul-glutton:fight-end` | Fight End |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:cavalcade-of-blades:continuation` | Continuation |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:cavalcade-of-blades:mortal-wounds` | CAVALCADE OF BLADES |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:rapturous-agony:target-selection-defense` | Rapturous Agony |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:rapturous-agony:wound-roll` | Wound Roll |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:sensory-excruciation:batch` | SENSORY EXCRUCIATION |
+| `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p130:sensory-excruciation:shadow-battle-shock` | Shadow Battle Shock |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:murder-forged-entity:keyword` | Murder Forged Entity |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p2:talons-of-butchery:weapon-profile` | Weapon Profile |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p3:gore-stained-veterans:weapon-profile` | Weapon Profile |
@@ -457,6 +490,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:cleave` | Cleave |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage:weapon-profile` | Weapon Profile |
 | `phase17g:space-marines:space-marine-chapters` | Space Marine Chapters |
+| `record_only` | MURKSHADOWS |
 | `warhammer_40000_11th:adepta_sororitas:army_rule:acts_of_faith:turn-start` | Acts of Faith |
 | `warhammer_40000_11th:adepta_sororitas:army_rule:acts_of_faith:unit-destroyed` | Acts of Faith |
 | `warhammer_40000_11th:adepta_sororitas:triumph_of_saint_katherine:relics_of_the_matriarchs:battle-round-start` | Relics of the Matriarchs |
@@ -507,6 +541,9 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `warhammer_40000_11th:chaos_daemons:datasheet:rotigus:deluge_of_nurgle:movement` | Movement |
 | `warhammer_40000_11th:chaos_daemons:datasheet:rotigus:deluge_of_nurgle:objective_control` | Objective Control |
 | `warhammer_40000_11th:chaos_daemons:datasheet:skarbrand:rage_embodied` | Rage Embodied |
+| `warhammer_40000_11th:chaos_daemons:detachment:legion_of_excess:rule:beguiling-aura:fall-back-eligibility` | Fall Back Eligibility |
+| `warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:rule:command-flux` | Command Flux |
+| `warhammer_40000_11th:chaos_daemons:detachment:scintillating_legion:stratagems:flickering-reality` | FLICKERING REALITY |
 | `warhammer_40000_11th:chaos_knights:army_rule:harbingers_of_dread` | Harbingers of Dread |
 | `warhammer_40000_11th:chaos_knights:army_rule:harbingers_of_dread:battle-shock` | Harbingers of Dread - Battle-shock |
 | `warhammer_40000_11th:chaos_knights:army_rule:harbingers_of_dread:darkness:ability-grant` | Harbingers of Dread - Darkness |

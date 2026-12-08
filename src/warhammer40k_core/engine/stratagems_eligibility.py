@@ -32,6 +32,7 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
     companion_selection_error,
+    companion_stratagem_target_id,
     companion_unit_id_or_none,
     objective_selection_error,
     stratagem_turn_unavailable_reason,
@@ -39,10 +40,13 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     unit_has_contextual_status,
     visible_enemy_requires_unengaged,
 )
+from warhammer40k_core.engine.ranged_engagement import TARGET_REQUIRES_ENGAGEMENT_KEY
 from warhammer40k_core.engine.stratagems_model import *
 from warhammer40k_core.engine.stratagems_model import (
+    CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
     CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     DEEP_STRIKE_ARRIVING_TARGET_POLICY_ID,
+    CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID,
 )
 from warhammer40k_core.engine.stratagems_requests import *
 from warhammer40k_core.engine.stratagems_apply import *
@@ -100,6 +104,7 @@ def derive_stratagem_use_unit_ids(
             definition=definition,
             context=context,
             target_binding=target_binding,
+            effect_selection=effect_selection,
         ),
         _stratagem_affected_unit_ids(
             state=state,
@@ -129,6 +134,7 @@ def derive_recorded_stratagem_use_unit_ids(
         definition=definition,
         context=context,
         target_binding=target_binding,
+        effect_selection=effect_selection,
         unit_id_resolver=lambda raw_id: _recorded_stratagem_unit_id(
             state=state,
             raw_unit_id=raw_id,
@@ -161,6 +167,18 @@ def _handler_unavailable_reason(
     effect_selection: JsonValue,
     ruleset_descriptor: RulesetDescriptor | None,
 ) -> str | None:
+    if (
+        target_binding is not None
+        and (target_id := target_binding.target_unit_instance_id) is not None
+        and isinstance(definition.effect_payload, dict)
+        and _optional_generic_metadata_bool(
+            definition.effect_payload, key=TARGET_REQUIRES_ENGAGEMENT_KEY
+        )
+        and not _unit_is_within_enemy_engagement_range(
+            state=state, player_id=context.player_id, unit_instance_id=target_id
+        )
+    ):
+        return "target_requires_engagement_range"
     if definition.handler_id == CORE_COMMAND_REROLL_HANDLER_ID:
         return _command_reroll_context_error(
             state=state,
@@ -336,6 +354,7 @@ def _restriction_violation(
     definition: StratagemDefinition,
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding | None,
+    effect_selection: JsonValue = None,
 ) -> str | None:
     policy = definition.restriction_policy
     previous_uses = state.stratagem_use_records_for_player(player_id)
@@ -378,6 +397,7 @@ def _restriction_violation(
         definition=definition,
         context=context,
         target_binding=target_binding,
+        effect_selection=effect_selection,
     )
     if policy.same_unit_target_per_phase and targeted_unit_ids:
         targeted_unit_id_set = set(targeted_unit_ids)
@@ -404,11 +424,15 @@ def _stratagem_targeted_unit_ids(
     definition: StratagemDefinition,
     context: StratagemEligibilityContext,
     target_binding: StratagemTargetBinding | None,
+    effect_selection: JsonValue = None,
     unit_id_resolver: Callable[[str], str] | None = None,
 ) -> tuple[str, ...]:
     raw_unit_ids: list[str] = []
     if target_binding is not None and target_binding.target_unit_instance_id is not None:
         raw_unit_ids.append(target_binding.target_unit_instance_id)
+    companion = companion_stratagem_target_id(definition, effect_selection)
+    if companion is not None:
+        raw_unit_ids.append(companion)
     if not raw_unit_ids:
         return ()
     return _validate_stratagem_affected_unit_ids(
@@ -1035,7 +1059,10 @@ def _enumerated_target_bindings(
             is None
             else ()
         )
-    if target_spec.target_policy_id == CRUSHING_IMPACT_TARGET_POLICY_ID:
+    if target_spec.target_policy_id in {
+        CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID,
+        CRUSHING_IMPACT_TARGET_POLICY_ID,
+    }:
         if context is None or not isinstance(context.trigger_payload, dict):
             return ()
         source_id = context.trigger_payload.get("triggering_unit_instance_id")
@@ -1318,10 +1345,10 @@ def _enumerated_target_bindings(
                 state=state, player_id=player_id, context=context, canonical=True
             )
         )
-    elif (
-        target_spec.target_policy_id
-        == SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID
-    ):
+    elif target_spec.target_policy_id in {
+        CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
+        SELECTED_TARGET_CONTROLLED_OBJECTIVE_INFANTRY_TARGET_POLICY_ID,
+    }:
         if state.battlefield_state is None:
             return ()
         unit_candidates = (

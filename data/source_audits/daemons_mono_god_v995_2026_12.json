@@ -1,0 +1,708 @@
+{
+  "schema_version": "chaos-daemons-mono-god-source-review-v1",
+  "baseline": "v995-mfm-1.6",
+  "rules_source": {
+    "source_id": "gw-11e-chaos-daemons-faction-pack-2026-09-v1.2",
+    "version": "1.2",
+    "matched_play_date": "2026-09-30",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf",
+    "sha256": "de3f7c0319fa96530dfa687a516668cf7e52dc9d5a87954c44c7e38842569075",
+    "pymupdf_utf8_page_text_sha256": {
+      "125": "078c9a0ff8ef6b3cb3cb8bd58f549570798441a597638f62c807a2beb18f73b6",
+      "126": "d9aaaf9165bc794dc5764457c8cd919fd459576e5c8f021355662ee6847a479d",
+      "127": "368880b987a9dfc8c5f6379efc2f3ea00dd0846056b906142ec9a85fd0615d57",
+      "128": "9f4f6314b68638feb9c2741324b2d06aee340a6429391a6e7337408ddf833b51",
+      "129": "e27ad30a30c519a9f4cf68e4fede3dcee3fb74f529f2b551aee66fb99de6cdc0",
+      "130": "b959d520e513ebf1ce34baf8ed1a83ed05f2e665ce20b9b00cc73a8460ce81e5"
+    }
+  },
+  "points_source": {
+    "source_id": "gw-11e-mfm-2026-10",
+    "version": "v1.6",
+    "date": "2026-10-14",
+    "sha256": "e4cf58412dc37ad198511e556f7eb881feb862d111f226dce95922a309a63ba4",
+    "capture": "data/source_audits/mfm_2026_10/chaos-daemons.html.gz"
+  },
+  "detachments": {
+    "legion-of-excess": {
+      "observation_sha256": "1702e16b6070f96cacc83783ab5e01d653811cc4cae3869e00cab07536d594cb",
+      "rules_page": 129,
+      "stratagems_page": 130,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "rules": [
+        "Beguiling Aura",
+        "Seductive Gambit"
+      ],
+      "enhancements": {
+        "Avatar of Perfection": 15,
+        "Dreaming Crown": 30,
+        "False Majesty": 30,
+        "Soul Glutton": 10
+      },
+      "stratagems": {
+        "Archagonists": 2,
+        "Cavalcade of Blades": 1,
+        "Overwhelming Excess": 1,
+        "Phantasmal Longing": 1,
+        "Rapturous Agony": 1,
+        "Sensory Excruciation": 1
+      }
+    },
+    "plague-legion": {
+      "observation_sha256": "73b53557461ebd6e74a304d071ba19b1e0226882e0bc651f7ca047a5ce40e775",
+      "rules_page": 127,
+      "stratagems_page": 128,
+      "detachment_points": 2,
+      "force_disposition": "take-and-hold",
+      "rules": [
+        "Melancholic Miasma"
+      ],
+      "enhancements": {
+        "Cankerblight": 15,
+        "Droning Shroud": 35,
+        "Font of Spores": 20,
+        "Maggot Maws": 15
+      },
+      "stratagems": {
+        "Fever Visions": 1,
+        "Foetid Resurgence": 2,
+        "Murkshadows": 1,
+        "Plague of Woes": 1,
+        "Rot and Renewal": 1,
+        "Seeping Virulence": 1
+      }
+    },
+    "scintillating-legion": {
+      "observation_sha256": "1531cff31f5677f93e8f2b20ebad5501cd83ba93add86e57457f540247b9c2a6",
+      "rules_page": 125,
+      "stratagems_page": 126,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "rules": [
+        "Fates in Flux"
+      ],
+      "enhancements": {
+        "Improbable Shield": 30,
+        "Inescapable Eye": 15,
+        "Infernal Puppeteer": 20,
+        "Neverblade": 25
+      },
+      "stratagems": {
+        "Delirium Unmade": 1,
+        "Fateborne Nightmares": 1,
+        "Ficklefire": 1,
+        "Flickering Reality": 1,
+        "Impossible Eclipse": 1,
+        "Pyrogenesis": 1
+      }
+    }
+  },
+  "reconciliation": {
+    "legion-of-excess/rapturous-agony": {
+      "replaces_bridge_stratagem_id": "000009807002",
+      "app_update_version": 963,
+      "app_update_capture": "data/source_audits/daemons_next_three_2026_11/daemons-update-963.json",
+      "official_page": 130,
+      "official_page_text_sha256": "56a564f74f78182c7d79ba4debd8d493a19a2a00fe935b0ca81b3b2dd236a54",
+      "phases": ["opponent_shooting", "fight"],
+      "trigger": "enemy_unit_selects_attack_targets",
+      "excluded_friendly_target_keywords": ["MONSTER", "VEHICLE"],
+      "wound_roll_delta_if_strength_greater_than_toughness": -1,
+      "printed_duration": null
+    },
+    "plague-legion/melancholic-miasma": {
+      "official_page": 127,
+      "official_page_text_sha256": "320c176a33ada2a78723629e47eef105ea77d95023cd60de0b32b4f6637d40bf",
+      "shadow_extension_distance_inches": 9,
+      "shadow_extension_allegiance": "enemy",
+      "command_target": "one_enemy_unit_within_army_shadow",
+      "command_timing": "each_players_command_phase",
+      "command_effect": "battle_shock_test"
+    },
+    "plague-legion/droning-shroud": {
+      "official_page": 127,
+      "official_page_text_sha256": "320c176a33ada2a78723629e47eef105ea77d95023cd60de0b32b4f6637d40bf",
+      "fallback_source_url": "https://www.40k.app/factions/chaos-daemons/detachments/plague-legion",
+      "bearer_required_keywords": ["NURGLE", "MONSTER"],
+      "friendly_aura_inches": 6,
+      "maximum_ranged_targeting_distance_per_attacker_inches": 18
+    },
+    "plague-legion/cankerblight": {
+      "official_page": 127,
+      "official_page_text_sha256": "320c176a33ada2a78723629e47eef105ea77d95023cd60de0b32b4f6637d40bf",
+      "distance_inches": 6,
+      "target_allegiance": "enemy",
+      "excluded_target_keywords": [
+        "MONSTER",
+        "VEHICLE"
+      ],
+      "trigger": "failed_battle_shock_test",
+      "bearer_use_optional": true,
+      "destroyed_models": 1,
+      "casualty_selection": "target_controller",
+      "suppresses_daemonic_terror_mortal_wounds": true
+    },
+    "scintillating-legion/infernal-puppeteer": {
+      "official_page": 125,
+      "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
+      "bearer_required_keywords": [
+        "TZEENTCH",
+        "MONSTER"
+      ],
+      "trigger": "bearer_unit_selected_to_shoot",
+      "detection_bonus_inches": 9,
+      "visibility": "enemy_visible_to_a_friendly_legiones_daemonica_tzeentch_unit",
+      "duration": "until_bearer_unit_has_shot"
+    },
+    "scintillating-legion/flickering-reality": {
+      "official_page": 126,
+      "official_page_text_sha256": "cef2fe53ffa144cd7e6e30f9447dc9c9cdf8d544365c5ce09ee6ec16d28bebcc",
+      "retained_bridge_phase": "charge",
+      "official_phase": "fight",
+      "trigger": "enemy_unit_selects_attack_targets",
+      "effect_roll_sides": 6,
+      "optional_effect_reroll_flux_cost": 1,
+      "matching_attack_face": "final_unmodified_hit_roll",
+      "suppresses_critical_hit_effects": true
+    },
+    "scintillating-legion/inescapable-eye": {
+      "official_page": 125,
+      "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
+      "bearer_must_be_on_battlefield": true,
+      "requires_opposing_flux_balance": true,
+      "additional_flux_in_own_command_phase": 1
+    },
+    "scintillating-legion/neverblade": {
+      "official_page": 125,
+      "official_page_text_sha256": "b0e8e509dc7d75f7713998605770ac901e9e5788deb82ee3304d62ed0ac93f23",
+      "bearer_required_keywords": [
+        "TZEENTCH",
+        "MONSTER"
+      ],
+      "strength_delta": 2,
+      "attack_count_delta": 1,
+      "armor_penetration_delta": -1,
+      "hit_roll_delta": 1,
+      "weapon_scope": "bearer_melee"
+    }
+  },
+  "reviewed_native_roster_upper_bound": {
+    "method": "Use the highest October cost per allowed unit occurrence and sum all four enhancement prices as a permissive upper bound, before checking actual bearer restrictions.",
+    "legion-of-excess": {
+      "units": {"shalaxi-helbane": 315, "seekers": 465},
+      "enhancements": 85,
+      "total_points": 865
+    },
+    "plague-legion": {
+      "units": {"rotigus": 280, "plaguebearers": 690, "nurglings": 540, "feculent-gnarlmaw": 300},
+      "enhancements": 85,
+      "total_points": 1895
+    },
+    "scintillating-legion": {
+      "units": {"kairos-fateweaver": 305, "lord-of-change": 980, "flamers": 390},
+      "enhancements": 90,
+      "total_points": 1765
+    }
+  },
+  "reduced_catalog_geometry_evidence": {
+    "base_size_source": "event_companion_base_size_rows.json",
+    "source_page": 65,
+    "publisher_base_table": "https://assets.warhammer-community.com/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf#page=65",
+    "keeper-of-secrets": {"record_id": "page-65-chaos-daemons-keeper-of-secrets", "base_mm": [100], "official_datasheet_pages": [90, 91]},
+    "hellflayers": {"record_id": "page-65-chaos-daemons-hellflayers", "base_mm": [120, 92], "official_datasheet_pages": [102, 103]},
+    "great-unclean-one": {"record_id": "page-65-chaos-daemons-great-unclean-one", "base_mm": [130], "official_datasheet_pages": [66, 67]},
+    "pink-horrors": {
+      "record_id": "page-65-chaos-daemons-pink-horrors",
+      "base_mm": [32],
+      "official_datasheet_pages": [54, 55],
+      "datasheet_observation": "data/source_audits/later_ir_icon_2026_11/cd-pink-current.json",
+      "model_roles": ["Pink Horror", "Blue Horror", "Brimstone Horror"]
+    },
+    "screamers": {
+      "record_id": "page-65-chaos-daemons-screamers",
+      "source_base_text": "Small Flying Base",
+      "official_datasheet_pages": [60, 61],
+      "requires_reviewed_flying_stem_geometry": true
+    },
+    "reviewed_representative_model_heights": {
+      "keeper-of-secrets": "Table surface to highest part of a representative assembled 2019 Keeper of Secrets, with weapon and pose recorded. Shalaxi height is distinct.",
+      "hellflayers": "Table surface to highest part of the standard assembled Hellflayer chariot with crew, with frontal spikes and crew configuration recorded.",
+      "great-unclean-one": "Table surface to highest part of the modern plastic 83-41 assembled Great Unclean One, with armament and head recorded. The old resin 99599915005 and Rotigus measurements do not qualify.",
+      "screamers": "Record the mounted body pose, 32 mm flying base, table-to-body clearance and maximum assembled height for the chosen stock stem. Neither stem height nor body envelope has been verified."
+    },
+    "screamers_flying_base_diameter_crosscheck": "https://wahapedia.ru/wh40k10ed/factions/chaos-daemons/Screamers"
+  },
+  "retained_geometry_roster_alternatives": {
+    "verification": "All three rosters passed strict October MFM muster without geometry replacements or relaxed legality. Official-layout two-round play awaits the serialized desktop validation slot.",
+    "retained_geometry_source": "tools/generate_ability_support_matrix.py:UNDIVIDED_DAEMON_HEIGHT_OVERRIDES",
+    "construction_audit": "data/source_audits/daemons_final_four_2026_11/accepted-scope-review.json",
+    "retained_model_dimensions": {
+      "daemon-prince-of-chaos": {
+        "datasheet_id": "000001149",
+        "base_mm": 60,
+        "height_inches": 4.75
+      },
+      "daemon-prince-of-chaos-with-wings": {
+        "datasheet_id": "000002758",
+        "base_mm": 60,
+        "height_inches": 5.5
+      },
+      "soul-grinder": {
+        "datasheet_id": "000001151",
+        "base_mm": 160,
+        "height_inches": 6.5
+      }
+    },
+    "legion-of-excess": {
+      "allegiance": "slaanesh",
+      "warlord": "shalaxi-helbane",
+      "detachment_points": 2,
+      "total_points": 2000,
+      "units": {
+        "shalaxi-helbane": {
+          "model_counts": [
+            1
+          ],
+          "points": 315
+        },
+        "seekers": {
+          "model_counts": [
+            5,
+            5,
+            5
+          ],
+          "points": 255
+        },
+        "daemon-prince-of-chaos": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 495
+        },
+        "daemon-prince-of-chaos-with-wings": {
+          "model_counts": [
+            1,
+            1
+          ],
+          "points": 380
+        },
+        "soul-grinder": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 555
+        }
+      },
+      "test_scope": "Seekers provide non-Monster recipients. Daemon Princes provide eligible Monster enhancement bearers in dedicated tests. This exact roster does not carry enhancements and excludes Keeper of Secrets and Hellflayer datasheet-specific mechanics."
+    },
+    "plague-legion": {
+      "allegiance": "nurgle",
+      "warlord": "rotigus",
+      "detachment_points": 2,
+      "total_points": 2000,
+      "units": {
+        "rotigus": {
+          "model_counts": [
+            1
+          ],
+          "points": 280
+        },
+        "plaguebearers": {
+          "model_counts": [
+            10
+          ],
+          "points": 115
+        },
+        "nurglings": {
+          "model_counts": [
+            6,
+            6
+          ],
+          "points": 180
+        },
+        "daemon-prince-of-chaos": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 495
+        },
+        "daemon-prince-of-chaos-with-wings": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 570
+        },
+        "soul-grinder": {
+          "model_counts": [
+            1,
+            1
+          ],
+          "points": 360
+        }
+      },
+      "test_scope": "Plaguebearers exercise Battleline and Infantry targeting. Princes provide Monster enhancement bearers in dedicated tests. This roster excludes Great Unclean One and Feculent Gnarlmaw datasheet effects and carries no enhancements."
+    },
+    "scintillating-legion": {
+      "allegiance": "tzeentch",
+      "warlord": "kairos-fateweaver",
+      "detachment_points": 2,
+      "total_points": 2000,
+      "units": {
+        "kairos-fateweaver": {
+          "model_counts": [
+            1
+          ],
+          "points": 305
+        },
+        "lord-of-change": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 980
+        },
+        "daemon-prince-of-chaos": {
+          "model_counts": [
+            1,
+            1,
+            1
+          ],
+          "points": 495
+        },
+        "soul-grinder": {
+          "model_counts": [
+            1
+          ],
+          "points": 180
+        }
+      },
+      "enhancements": [
+        {
+          "enhancement_id": "inescapable-eye",
+          "bearer": "lord-of-change-1",
+          "points": 15
+        },
+        {
+          "enhancement_id": "neverblade",
+          "bearer": "lord-of-change-2",
+          "points": 25
+        }
+      ],
+      "test_scope": "Lord of Change has the native Hazardous Bolt of Change profile. Individual tests still cover the other enhancements. This roster excludes Pink Horror splitting and Screamer datasheet-specific mechanics."
+    }
+  },
+  "reduced_catalog_admission_candidates": {
+    "verification": "October points and occurrence caps; native roster admission pending",
+    "legion-of-excess": {
+      "unit_model_counts": {
+        "shalaxi-helbane": [1],
+        "seekers": [5, 10, 10],
+        "keeper-of-secrets": [1, 1, 1],
+        "hellflayers": [2, 2, 2]
+      },
+      "total_points": 2000,
+      "missing_reviewed_native_datasheets": ["keeper-of-secrets", "hellflayers"]
+    },
+    "plague-legion": {
+      "unit_model_counts": {
+        "rotigus": [1],
+        "plaguebearers": [10, 10, 10, 10],
+        "nurglings": [3, 3, 6, 6, 6, 6],
+        "great-unclean-one": [1, 1, 1]
+      },
+      "total_points": 2000,
+      "missing_reviewed_native_datasheets": ["great-unclean-one"]
+    },
+    "scintillating-legion": {
+      "unit_model_counts": {
+        "kairos-fateweaver": [1],
+        "lord-of-change": [1, 1, 1],
+        "flamers": [3, 3, 3],
+        "screamers": [6, 6, 6]
+      },
+      "enhancements": [
+        {"enhancement_id": "neverblade", "bearer_unit_id": "lord-of-change", "bearer_instance_number": 1},
+        {"enhancement_id": "inescapable-eye", "bearer_unit_id": "lord-of-change", "bearer_instance_number": 2}
+      ],
+      "total_points": 2000,
+      "missing_reviewed_native_datasheets": ["screamers"]
+    }
+  },
+  "roster_candidates": {
+    "legion-of-excess": {
+      "verification": "points_and_detachment_cost",
+      "warlord_unit_id": "shalaxi-helbane",
+      "total_points": 2000,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "units": [
+        {
+          "unit_id": "shalaxi-helbane",
+          "instance_number": 1,
+          "models": 1,
+          "points": 315,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-shalaxi-helbane:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "keeper-of-secrets",
+          "instance_number": 1,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-keeper-of-secrets:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "keeper-of-secrets",
+          "instance_number": 2,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-keeper-of-secrets:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "keeper-of-secrets",
+          "instance_number": 3,
+          "models": 1,
+          "points": 280,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-keeper-of-secrets:cost:your-3rd-unit-costs:1"
+        },
+        {
+          "unit_id": "fiends",
+          "instance_number": 1,
+          "models": 6,
+          "points": 190,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-fiends:cost:your-1st-to-2nd-units-cost:2"
+        },
+        {
+          "unit_id": "fiends",
+          "instance_number": 2,
+          "models": 6,
+          "points": 190,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-fiends:cost:your-1st-to-2nd-units-cost:2"
+        },
+        {
+          "unit_id": "fiends",
+          "instance_number": 3,
+          "models": 6,
+          "points": 215,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-fiends:cost:your-3rd-unit-costs:2"
+        },
+        {
+          "unit_id": "the-masque-of-slaanesh",
+          "instance_number": 1,
+          "models": 1,
+          "points": 95,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-the-masque-of-slaanesh:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "hellflayers",
+          "instance_number": 1,
+          "models": 2,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-hellflayers:cost:your-unit-costs:2"
+        }
+      ],
+      "enhancements": [
+        {
+          "enhancement_id": "avatar-of-perfection",
+          "bearer_unit_id": "keeper-of-secrets",
+          "bearer_instance_number": 1,
+          "points": 15,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:legion-of-excess:enhancement:avatar-of-perfection"
+        },
+        {
+          "enhancement_id": "soul-glutton",
+          "bearer_unit_id": "keeper-of-secrets",
+          "bearer_instance_number": 2,
+          "points": 10,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:legion-of-excess:enhancement:soul-glutton"
+        }
+      ],
+      "missing_reviewed_native_datasheets": [
+        "fiends",
+        "hellflayers",
+        "keeper-of-secrets",
+        "the-masque-of-slaanesh"
+      ]
+    },
+    "plague-legion": {
+      "verification": "points_and_detachment_cost",
+      "warlord_unit_id": "rotigus",
+      "total_points": 2000,
+      "detachment_points": 2,
+      "force_disposition": "take-and-hold",
+      "units": [
+        {
+          "unit_id": "rotigus",
+          "instance_number": 1,
+          "models": 1,
+          "points": 280,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-rotigus:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "great-unclean-one",
+          "instance_number": 1,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-great-unclean-one:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "great-unclean-one",
+          "instance_number": 2,
+          "models": 1,
+          "points": 265,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-great-unclean-one:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "great-unclean-one",
+          "instance_number": 3,
+          "models": 1,
+          "points": 280,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-great-unclean-one:cost:your-3rd-unit-costs:1"
+        },
+        {
+          "unit_id": "plague-drones",
+          "instance_number": 1,
+          "models": 6,
+          "points": 220,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plague-drones:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "plague-drones",
+          "instance_number": 2,
+          "models": 6,
+          "points": 220,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plague-drones:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "plague-drones",
+          "instance_number": 3,
+          "models": 6,
+          "points": 220,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plague-drones:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "plaguebearers",
+          "instance_number": 1,
+          "models": 10,
+          "points": 115,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-plaguebearers:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "horticulous-slimux",
+          "instance_number": 1,
+          "models": 1,
+          "points": 120,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-horticulous-slimux:cost:your-unit-costs:1"
+        }
+      ],
+      "enhancements": [
+        {
+          "enhancement_id": "cankerblight",
+          "bearer_unit_id": "great-unclean-one",
+          "bearer_instance_number": 1,
+          "points": 15,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:plague-legion:enhancement:cankerblight"
+        }
+      ],
+      "missing_reviewed_native_datasheets": [
+        "great-unclean-one",
+        "horticulous-slimux",
+        "plague-drones"
+      ]
+    },
+    "scintillating-legion": {
+      "verification": "points_and_detachment_cost",
+      "warlord_unit_id": "kairos-fateweaver",
+      "total_points": 2000,
+      "detachment_points": 2,
+      "force_disposition": "priority-assets",
+      "units": [
+        {
+          "unit_id": "kairos-fateweaver",
+          "instance_number": 1,
+          "models": 1,
+          "points": 305,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-kairos-fateweaver:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "lord-of-change",
+          "instance_number": 1,
+          "models": 1,
+          "points": 320,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-lord-of-change:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "lord-of-change",
+          "instance_number": 2,
+          "models": 1,
+          "points": 320,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-lord-of-change:cost:your-1st-to-2nd-units-cost:1"
+        },
+        {
+          "unit_id": "lord-of-change",
+          "instance_number": 3,
+          "models": 1,
+          "points": 340,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-lord-of-change:cost:your-3rd-unit-costs:1"
+        },
+        {
+          "unit_id": "screamers",
+          "instance_number": 1,
+          "models": 6,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-screamers:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "screamers",
+          "instance_number": 2,
+          "models": 6,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-screamers:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "screamers",
+          "instance_number": 3,
+          "models": 6,
+          "points": 160,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-screamers:cost:your-unit-costs:2"
+        },
+        {
+          "unit_id": "flamers",
+          "instance_number": 1,
+          "models": 3,
+          "points": 65,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-flamers:cost:your-unit-costs:1"
+        },
+        {
+          "unit_id": "pink-horrors",
+          "instance_number": 1,
+          "models": 10,
+          "points": 150,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:unit:units-pink-horrors:cost:your-unit-costs:1"
+        }
+      ],
+      "enhancements": [
+        {
+          "enhancement_id": "infernal-puppeteer",
+          "bearer_unit_id": "lord-of-change",
+          "bearer_instance_number": 1,
+          "points": 20,
+          "points_source_id": "gw-11e-mfm-2026-10:faction:chaos-daemons:detachment:scintillating-legion:enhancement:infernal-puppeteer"
+        }
+      ],
+      "missing_reviewed_native_datasheets": [
+        "pink-horrors",
+        "screamers"
+      ]
+    }
+  }
+}

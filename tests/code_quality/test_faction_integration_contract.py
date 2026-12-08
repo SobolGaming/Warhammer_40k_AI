@@ -136,7 +136,7 @@ def test_faction_integration_records_phase17e_completion_gate() -> None:
     archive = faction_coverage_source.phase17e_archived_coverage_package()
     current = faction_coverage_source.phase17e_coverage_package()
     assert len(archive.pdf_records) == 28
-    assert len(current.pdf_records) == 29
+    assert len(current.pdf_records) == 30
     assert (
         f"archive preserves {len(archive.pdf_records)} July faction-pack PDF" in normalized_document
     )

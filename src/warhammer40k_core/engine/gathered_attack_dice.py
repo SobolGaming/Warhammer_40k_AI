@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.dice import DiceRollManager
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.hit_failure_faces import ExactHitFailure
     from warhammer40k_core.engine.phase import LifecycleStatus
     from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
     from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
@@ -69,7 +70,9 @@ def resolve_gathered_attack_dice(
         ]
         | None
     ) = None if hooks.handlers else {}
-    rolled_hits: dict[str, HitRoll] | None = None if hooks.handlers else {}
+    rolled_hits: dict[str, tuple[HitRoll, tuple[ExactHitFailure, ...]]] | None = (
+        None if hooks.handlers else {}
+    )
     for stage in stages:
         for current in originals:
             hit, status = _roll_hit_step(

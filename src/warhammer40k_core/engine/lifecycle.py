@@ -10,6 +10,7 @@ from warhammer40k_core.engine import battle_formation_hooks as _bf
 from warhammer40k_core.engine import battle_round_hooks as _br
 from warhammer40k_core.engine import battle_shock_continuation_restore as _bs_restore
 from warhammer40k_core.engine import battle_shock_lifecycle_authority as _bsa
+from warhammer40k_core.engine import battle_shock_rule_choices as _battle_shock_rule_choices
 from warhammer40k_core.engine import catalog_model_materialization_decision_dispatch as _cmmd
 from warhammer40k_core.engine import (
     catalog_selected_target_battle_shock_continuation as _selected_target_bs,
@@ -98,6 +99,7 @@ from warhammer40k_core.engine.cult_ambush import (
     invalid_cult_ambush_resurgence_status,
     is_cult_ambush_placement_request,
 )
+from warhammer40k_core.engine.decision import DICE_REROLL_COMPONENTS_DECISION_TYPE
 from warhammer40k_core.engine.decision_controller import (
     DecisionController,
     DecisionControllerPayload,
@@ -502,6 +504,7 @@ _BATTLE_ROUND_DECISION_TYPES = frozenset(
 )
 _PARAMETERIZED_DISPATCH_DECISION_TYPES = frozenset(
     (
+        DICE_REROLL_COMPONENTS_DECISION_TYPE,
         SUBMIT_CULT_AMBUSH_MARKER_PLACEMENT_DECISION_TYPE,
         SUBMIT_DEPLOYMENT_PLACEMENT_DECISION_TYPE,
         SUBMIT_MELEE_DECLARATION_DECISION_TYPE,
@@ -1309,6 +1312,9 @@ class GameLifecycle:
                 ),
                 modifier_evaluation_dispatch_handler(self),
                 attack_reroll_dispatch_handler(self),
+                attack_reroll_dispatch_handler(
+                    self, decision_type=DICE_REROLL_COMPONENTS_DECISION_TYPE
+                ),
                 dice_extremum_dispatch_handler(
                     state_provider=self._require_state,
                     decisions=self.decision_controller,
@@ -1451,6 +1457,7 @@ class GameLifecycle:
                 *_cmmd.decision_dispatch_handlers(self),
                 *_unit_split_dispatch.decision_dispatch_handlers(self),
                 *_move_completion_effects.decision_dispatch_handlers(self),
+                *_battle_shock_rule_choices.decision_dispatch_handlers(self),
                 *_coherency_cleanup.decision_dispatch_handlers(self),
                 *_target_replacement_dispatch.decision_dispatch_handlers(self),
                 *_melee_commitment_dispatch.decision_dispatch_handlers(self),
