@@ -3916,6 +3916,111 @@ def test_plague_of_woes_follows_its_miasma_result_and_replays(accept: bool) -> N
     assert replay.reproduced_exactly, replay.to_payload()
 
 
+def test_plague_legion_command_targets_measure_elevation() -> None:
+    definitions = _aura_component_definitions(source.PLAGUE_LEGION)
+    datasheets = {row.name: row.datasheet_id for row in definitions.package.army_catalog.datasheets}
+    prince = replace(
+        selection(definitions, datasheets["Daemon Prince of Chaos"], "prince"),
+        mustering_option_selections=(
+            MusteringOptionSelection("000001149:daemonic-allegiance:nurgle"),
+        ),
+    )
+    mission = upper_floor_config(player="player-a").mission_setup
+    assert mission is not None
+    battle = scene(
+        definitions,
+        (prince,),
+        (
+            selection(definitions, datasheets["Bloodthirster"], "near"),
+            selection(definitions, datasheets["Plaguebearers"], "edge"),
+        ),
+        phase=BattlePhase.COMMAND,
+        active="opponent",
+        terrain_features=mission.terrain_features,
+        detachment_id_by_faction={"chaos-daemons": source.PLAGUE_LEGION},
+    )
+    locate(battle, "own:prince", (Pose.at(13, 13, 3),))
+    locate(battle, "foe:near", (Pose.at(7.5, 12.5, 3),))
+    locate(
+        battle,
+        "foe:edge",
+        tuple(
+            Pose.at(23.79 + 1.5 * (index % 3), 13 + 1.5 * (index // 3))
+            for index, _model in enumerate(battle.units["foe:edge"].own_models)
+        ),
+    )
+    (bearer,) = placed_alive_geometry_models_for_rules_unit(
+        state=battle.state, unit_instance_id="own:prince"
+    )
+    (near,) = placed_alive_geometry_models_for_rules_unit(
+        state=battle.state, unit_instance_id="foe:near"
+    )
+    edge_models = placed_alive_geometry_models_for_rules_unit(
+        state=battle.state, unit_instance_id="foe:edge"
+    )
+    assert DistanceMeasurementContext.from_models(bearer, near).closest_distance_inches() < 9
+    assert min(
+        DistanceMeasurementContext.from_models(bearer, model).closest_distance_inches()
+        for model in edge_models
+    ) == pytest.approx(9.0914, abs=0.01)
+    anchor(battle)
+
+    session = battle.session
+    woes_accepted = False
+    for _ in range(6):
+        offered = request(session.advance_until_decision_or_terminal())
+        if (
+            offered.decision_type == SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
+            and offered.actor_id == "owner"
+        ):
+            break
+        if offered.decision_type == STRATAGEM_DECISION_TYPE:
+            woes = [
+                option.option_id
+                for option in offered.options
+                if source.PLAGUE_OF_WOES_STRATAGEM_ID in option.option_id
+            ]
+            choice = DECLINE_STRATAGEM_WINDOW_OPTION_ID
+            if woes:
+                assert not woes_accepted
+                assert offered.actor_id == "owner"
+                (choice,) = woes
+                assert "own:prince" in choice
+                woes_accepted = True
+            session.submit_option(
+                request_id=offered.request_id,
+                option_id=choice,
+                result_id=f"{offered.request_id}:elevated-woes",
+            )
+        else:
+            finite_default(session)
+    else:
+        raise AssertionError("The same-height enemy never reached the Command target choice.")
+
+    assert woes_accepted
+    assert offered.actor_id == "owner"
+    (only_legal_target,) = offered.options
+    assert only_legal_target.option_id == "chaos_daemons:melancholic_miasma:foe:near"
+    session.submit_option(
+        request_id=offered.request_id,
+        option_id=only_legal_target.option_id,
+        result_id="miasma:elevated-valid-target",
+    )
+    (owned_test,) = (
+        test
+        for test in _command_rule_battle_shock_results(session, source.MELANCHOLIC_MIASMA_SOURCE_ID)
+        if test.request.player_id == "opponent"
+    )
+    assert owned_test.request.unit_instance_id == "foe:near"
+    after = _advance_past_optional_command_stratagems(session)
+    assert after.decision_request is None or after.decision_request.decision_type != (
+        SELECT_BATTLE_SHOCK_RULE_OPTION_DECISION_TYPE
+    )
+    assert not _command_rule_battle_shock_results(session, source.PLAGUE_OF_WOES_SOURCE_ID)
+    saved = session.to_persistence_payload()
+    assert LocalGameSession.from_persistence_payload(saved).to_persistence_payload() == saved
+
+
 @pytest.mark.parametrize("mode", ["accept", "decline", "unengaged"])
 def test_ficklefire_changes_native_engagement_gate_and_replays(mode: str) -> None:
     battle = _scene(

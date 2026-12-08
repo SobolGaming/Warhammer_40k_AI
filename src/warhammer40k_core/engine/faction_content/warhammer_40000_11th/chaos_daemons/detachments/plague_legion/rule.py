@@ -8,7 +8,7 @@ from warhammer40k_core.engine.rules_units import (
     placed_alive_rules_unit_views,
     rules_unit_view_by_id,
 )
-from warhammer40k_core.geometry import shapely_backend
+from warhammer40k_core.geometry.measurement import DistanceMeasurementContext
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     chaos_daemons_mono_god_2026_09 as source,
 )
@@ -96,8 +96,7 @@ def _miasma_is_in_range(
     models: tuple[GeometryModel, ...], targets: tuple[GeometryModel, ...]
 ) -> bool:
     return any(
-        shapely_backend.base_footprint_distance(model.base, model.pose, target.base, target.pose)
-        <= 9.0
+        DistanceMeasurementContext.from_models(model, target).closest_distance_inches() <= 9.0
         for model in models
         for target in targets
     )

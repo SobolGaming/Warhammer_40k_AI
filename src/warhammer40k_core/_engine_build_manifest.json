@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:149d93a9a5ff1c46ec5e338d5280653d425e95295b7b8cc4152735744ce02de4",
-  "fingerprint": "149d93a9a5ff1c46ec5e338d5280653d425e95295b7b8cc4152735744ce02de4",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:507aba5de74d67686e504ef76f6af5b02bc17b036e73e895ed228dd3eaa10b85",
+  "fingerprint": "507aba5de74d67686e504ef76f6af5b02bc17b036e73e895ed228dd3eaa10b85",
   "resource_count": 3403,
   "resources": [
     {
@@ -5030,14 +5030,14 @@
       "sha256": "1ba8271c300972d275ba1e0f937e193eb886e9dd2d86ec57b1eddfa6134a4202"
     },
     {
-      "byte_length": 10567,
+      "byte_length": 10583,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/plague_of_woes.py",
-      "sha256": "b8b0191e8e9c8d61aa883164d9ef602a797252c06d2684a540005c1fc8381507"
+      "sha256": "01297ee546234460dedc89711e93adb0034d198e57401afc55bb986eac78f376"
     },
     {
-      "byte_length": 3616,
+      "byte_length": 3621,
       "path": "warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/detachments/plague_legion/rule.py",
-      "sha256": "e06c6eaeb7d8d2a420c1cf668a80f22a12100f4b491d156a237ddea0fb9abc04"
+      "sha256": "0595cbaf533725a190129177b9032f85bbde1e856308a5d75a310920e95ae5cc"
     },
     {
       "byte_length": 1874,
