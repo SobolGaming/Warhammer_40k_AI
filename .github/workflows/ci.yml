@@ -302,6 +302,10 @@ jobs:
   quality-policy:
     if: github.event_name != 'schedule'
     runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
@@ -349,6 +353,7 @@ jobs:
         env:
           PERFORMANCE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           PERFORMANCE_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PERFORMANCE_SQUASH_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.token || '' }}
         run: |
           args=(--base-ref "$PERFORMANCE_BASE" --output reports/performance-smoke.json)
           if [ -n "$PERFORMANCE_PR_HEAD" ]; then
@@ -358,6 +363,8 @@ jobs:
 
       - name: Code-quality shard 2
         timeout-minutes: 10
+        env:
+          PERFORMANCE_SQUASH_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.token || '' }}
         run: >-
           uv run --no-sync python -B -m scripts.quality_runner run --shard 2
           --scratch "$RUNNER_TEMP/quality-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-2"

@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
+import re
+import subprocess
+from collections.abc import Mapping
+from email.message import Message
 from pathlib import Path
-from typing import cast
+from typing import IO, cast
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from tools.performance_policy import MAP, digest, git, object_value
 
@@ -14,6 +20,10 @@ COMPARATOR = "scripts/compare_cavalcade_full_game.py"
 COMPARATOR_POLICY = "tools/performance_cavalcade_comparison.py"
 REGISTRATION = {"driver": COMPARATOR, "schema": SCHEMA}
 ARMS = ("base", "head")
+_MAIN = "refs/heads/main"
+_CI_WORKFLOW = ".github/workflows/ci.yml"
+_GITHUB_API = "https://api.github.com"
+_SQUASH_TOKEN = "PERFORMANCE_SQUASH_TOKEN"
 
 
 def _hex(value: object, length: int) -> str:
@@ -89,6 +99,188 @@ def _terminal_proof(
     )
 
 
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(
+        self, req: Request, fp: IO[bytes], code: int, msg: str, headers: Message, newurl: str
+    ) -> None:
+        return None
+
+
+def _github_object(path: str, token: str) -> object:
+    request = Request(
+        _GITHUB_API + path,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+    )
+    with build_opener(_NoRedirect()).open(request, timeout=10) as response:
+        if response.headers.get("Link"):
+            raise ValueError("GitHub squash lineage has more than one page.")
+        payload = response.read(1_000_001)
+    if len(payload) > 1_000_000:
+        raise ValueError("GitHub squash lineage response is too large.")
+    return json.loads(payload)
+
+
+def _only_row(rows: object, evidence: str) -> dict[str, object]:
+    if not isinstance(rows, list) or len(rows) != 1:
+        raise ValueError(f"GitHub squash lineage requires one {evidence}.")
+    return object_value(cast(list[object], rows)[0])
+
+
+def _repo_matches(value: object, slug: str, repository_id: int) -> bool:
+    repo = object_value(value)
+    return repo.get("full_name") == slug and repo.get("id") == repository_id
+
+
+def _positive_int(value: object) -> int:
+    if type(value) is not int or value <= 0:
+        raise ValueError("Invalid GitHub squash lineage identifier.")
+    return value
+
+
+def _tested_merge(
+    slug: str, repository_id: int, token: str, *, base: str, landed: str
+) -> tuple[str, str]:
+    api = f"/repos/{slug}"
+    pr = _only_row(_github_object(f"{api}/commits/{landed}/pulls?per_page=2", token), "merged PR")
+    pr_base = object_value(pr.get("base"))
+    pr_head = object_value(pr.get("head"))
+    if (
+        pr.get("state") != "closed"
+        or not isinstance(pr.get("merged_at"), str)
+        or not pr["merged_at"]
+        or pr.get("merge_commit_sha") != landed
+        or pr_base.get("ref") != "main"
+        or pr_base.get("sha") != base
+        or not _repo_matches(pr_base.get("repo"), slug, repository_id)
+    ):
+        raise ValueError("GitHub merged PR does not match the landed commit and push base.")
+    head = _hex(pr_head.get("sha"), 40)
+    head_repo = object_value(pr_head.get("repo"))
+    head_repo_id = _positive_int(head_repo.get("id"))
+    head_slug = head_repo.get("full_name")
+    if not isinstance(head_slug, str) or not head_slug:
+        raise ValueError("GitHub squash lineage lacks the PR head repository.")
+    runs = object_value(
+        _github_object(
+            f"{api}/actions/workflows/ci.yml/runs?event=pull_request&head_sha={head}"
+            "&status=success&per_page=2",
+            token,
+        )
+    )
+    if runs.get("total_count") != 1:
+        raise ValueError("GitHub squash lineage requires one successful PR CI run.")
+    run = _only_row(runs.get("workflow_runs"), "successful PR CI run")
+    if (
+        run.get("path") != _CI_WORKFLOW
+        or run.get("event") != "pull_request"
+        or run.get("head_sha") != head
+        or run.get("status") != "completed"
+        or run.get("conclusion") != "success"
+        or not _repo_matches(run.get("repository"), slug, repository_id)
+        or not _repo_matches(run.get("head_repository"), head_slug, head_repo_id)
+    ):
+        raise ValueError("GitHub CI run does not authenticate the exact PR head.")
+    run_id = _positive_int(run.get("id"))
+    attempt = _positive_int(run.get("run_attempt"))
+    artifacts = object_value(
+        _github_object(f"{api}/actions/runs/{run_id}/artifacts?per_page=100", token)
+    )
+    rows = artifacts.get("artifacts")
+    if not isinstance(rows, list) or artifacts.get("total_count") != len(rows):
+        raise ValueError("GitHub squash lineage has an incomplete artifact inventory.")
+    # The existing quality-policy upload names the actual runner checkout SHA.
+    names = re.compile(rf"quality-{repository_id}-{run_id}-{attempt}-([0-9a-f]{{40}})-2")
+    witnesses = []
+    for value in cast(list[object], rows):
+        artifact = object_value(value)
+        name = artifact.get("name")
+        match = names.fullmatch(name) if isinstance(name, str) else None
+        if match is not None:
+            artifact_run = object_value(artifact.get("workflow_run"))
+            if artifact.get("expired") is not False or (
+                artifact_run.get("id"),
+                artifact_run.get("repository_id"),
+                artifact_run.get("head_repository_id"),
+                artifact_run.get("head_sha"),
+            ) != (run_id, repository_id, head_repo_id, head):
+                raise ValueError("GitHub quality artifact does not authenticate the PR CI attempt.")
+            witnesses.append(match[1])
+    if len(witnesses) != 1:
+        raise ValueError("GitHub squash lineage requires one exact quality checkout.")
+    return head, witnesses[0]
+
+
+def _fetch_commits(root: Path, *revisions: str) -> None:
+    missing = []
+    for revision in revisions:
+        try:
+            kind = git(root, "--no-replace-objects", "cat-file", "-t", revision).strip()
+        except subprocess.CalledProcessError:
+            missing.append(revision)
+        else:
+            if kind != b"commit":
+                raise ValueError("GitHub squash lineage object must be a Git commit.")
+    if missing:
+        git(root, "fetch", "--no-tags", "--no-recurse-submodules", "origin", *missing)
+    for revision in revisions:
+        if git(root, "--no-replace-objects", "cat-file", "-t", revision).strip() != b"commit":
+            raise ValueError("GitHub squash lineage object must be a Git commit.")
+
+
+def _commit_tree(root: Path, revision: str, *parents: str) -> str:
+    git(root, "--no-replace-objects", "cat-file", "-e", f"{revision}^{{commit}}")
+    raw = git(root, "--no-replace-objects", "show", "-s", "--format=%T %P", revision)
+    fields = raw.decode().split()
+    if len(fields) != len(parents) + 1 or tuple(fields[1:]) != parents:
+        raise ValueError("GitHub squash lineage commit has unexpected parents.")
+    return _hex(fields[0], 40)
+
+
+def _push_subject(root: Path, base: str, measured: str, environment: Mapping[str, str]) -> None:
+    slug = environment.get("GITHUB_REPOSITORY", "")
+    token = environment.get(_SQUASH_TOKEN, "")
+    if (
+        not token
+        or environment.get("GITHUB_ACTIONS") != "true"
+        or environment.get("GITHUB_SERVER_URL") != "https://github.com"
+        or environment.get("GITHUB_EVENT_NAME") != "push"
+        or environment.get("GITHUB_REF") != _MAIN
+        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", slug)
+        or slug.rsplit("/", 1)[1] in {".", ".."}
+    ):
+        raise ValueError("Cavalcade squash handoff requires a genuine GitHub main push.")
+    event_path = environment.get("GITHUB_EVENT_PATH")
+    if not event_path:
+        raise ValueError("GitHub squash lineage lacks the main push event.")
+    event = object_value(json.loads(Path(event_path).read_bytes()))
+    repository_id = _positive_int(object_value(event.get("repository")).get("id"))
+    landed = _hex(environment.get("GITHUB_SHA"), 40)
+    if (
+        str(repository_id) != environment.get("GITHUB_REPOSITORY_ID")
+        or not _repo_matches(event.get("repository"), slug, repository_id)
+        or event.get("ref") != _MAIN
+        or event.get("before") != base
+        or event.get("after") != landed
+        or any(event.get(key) is not False for key in ("created", "deleted", "forced"))
+        or git(root, "rev-parse", "HEAD").decode().strip() != landed
+        or git(root, "remote", "get-url", "origin").decode().strip()
+        not in {f"https://github.com/{slug}", f"https://github.com/{slug}.git"}
+    ):
+        raise ValueError("GitHub squash lineage disagrees with the exact main push and checkout.")
+    landed_tree = _commit_tree(root, landed, base)
+    head, tested_merge = _tested_merge(slug, repository_id, token, base=base, landed=landed)
+    _fetch_commits(root, head, tested_merge)
+    if _commit_tree(root, tested_merge, base, head) != landed_tree:
+        raise ValueError("GitHub tested merge and landed squash trees differ.")
+    if git(root, "--no-replace-objects", "cat-file", "-t", measured).strip() != b"commit":
+        raise ValueError("Cavalcade measured subject must be a Git commit.")
+    git(root, "--no-replace-objects", "merge-base", "--is-ancestor", measured, head)
+
+
 def budget_report(
     root: Path,
     report: dict[str, object],
@@ -135,7 +327,12 @@ def budget_report(
         raise ValueError("Cavalcade base event hash differs from the registered fixture.")
     if base_revision != base or head_revision == base or base_gameplay != head_gameplay:
         raise ValueError("Cavalcade evidence does not bind matching gameplay on exact revisions.")
-    git(root, "merge-base", "--is-ancestor", head_revision, "HEAD")
+    try:
+        git(root, "--no-replace-objects", "merge-base", "--is-ancestor", head_revision, "HEAD")
+    except subprocess.CalledProcessError:
+        if not os.environ.get(_SQUASH_TOKEN):
+            raise
+        _push_subject(root, base, head_revision, os.environ)
     measurement_paths = (
         "src",
         "tests",
@@ -146,9 +343,10 @@ def budget_report(
         "pyproject.toml",
         MAP,
     )
-    if git(root, "diff", "--name-only", head_revision, "--", *measurement_paths) or git(
-        root, "ls-files", "--others", "--exclude-standard", "--", *measurement_paths
-    ):
+    changed = git(
+        root, "--no-replace-objects", "diff", "--name-only", head_revision, "--", *measurement_paths
+    )
+    if changed or git(root, "ls-files", "--others", "--exclude-standard", "--", *measurement_paths):
         raise ValueError("Cavalcade terminal evidence predates measurement input changes.")
     return {
         **report,
