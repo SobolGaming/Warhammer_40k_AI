@@ -4,6 +4,26 @@
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c0ac52e0a4504b8d6c92fdc9d1b013fb74e834aea112c895327a5b24908662a0",
   "operation_map_sha256": "a3526523aa80bcb58fc9c415e05585011f0f3798577e9b85ba5aa25e8673705f",
   "changes": {
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "7236816a5b1f4261a521e81edf57a249b6f078741fe841c2be374fc08ccdc105",
+      "after_sha256": "2e8c1774a7501e5cca1102a5a706afeb617001bb79fe8088598d91f3f2706b3b",
+      "owners": {
+        "@document": {
+          "before": "7236816a5b1f4261a521e81edf57a249b6f078741fe841c2be374fc08ccdc105",
+          "after": "2e8c1774a7501e5cca1102a5a706afeb617001bb79fe8088598d91f3f2706b3b"
+        }
+      }
+    },
+    "ci/quality_shards/shard-2.txt": {
+      "before_sha256": "b32739f0cca65db2999a729b07cb354e8b664b2e21188d99f505c4c2a95c8aaf",
+      "after_sha256": "edd6d14567f38c15bb223cb680403811a2f6379abf91e805692ff8b52f4a136a",
+      "owners": {
+        "@document": {
+          "before": "b32739f0cca65db2999a729b07cb354e8b664b2e21188d99f505c4c2a95c8aaf",
+          "after": "edd6d14567f38c15bb223cb680403811a2f6379abf91e805692ff8b52f4a136a"
+        }
+      }
+    },
     "docs/performance/PERFORMANCE_POLICY.md": {
       "before_sha256": "e25b45a3b93542931e1d9cfa48b46a80426cd2f2a4b9de2fbc6787d76f1ba416",
       "after_sha256": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595",
@@ -106,13 +126,13 @@
         }
       }
     },
-    "tests/code_quality/test_cavalcade_strict_comparison.py": {
-      "before_sha256": null,
-      "after_sha256": "8ac8e874d35ce3d2f538ba7ac4fe550724adddbd27b8084486c28eeb2c63eeb8",
+    "tests/code_quality/test_performance_policy.py": {
+      "before_sha256": "d14b9aa7b06687d75fbc2e2273ead17f741a54dc3a8231ad46a0931a0eb82b9c",
+      "after_sha256": "65fc5636bb40cc4956f5d915f143ea7e0d009ce6b19709e0f45a9677ac8e5f33",
       "owners": {
         "@module": {
-          "before": null,
-          "after": "4ecff526626ecbe2bd2c1a81fdd22ddf97ef70fd0183abc077b8e3705f846c1c"
+          "before": "132c34fdde99d59e7cffaccf002fb3a78f10fe916fbceae64ec76b8e4bf01fda",
+          "after": "cae30f556674d93d8c9893a5cc088c46fb897bcb700e9683f27670f4df2de009"
         },
         "_arm": {
           "before": null,
@@ -260,6 +280,22 @@
     }
   },
   "rows": {
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-2.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "docs/performance/PERFORMANCE_POLICY.md": {
       "category": "governance",
       "operations": [],
@@ -292,13 +328,17 @@
       "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
       "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
     },
-    "tests/code_quality/test_cavalcade_strict_comparison.py": {
-      "category": "governance",
-      "operations": [],
+    "tests/code_quality/test_performance_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci64-provenance-c8a1c41e8f12a86f5176cb3116bad5fc710ca45c9bc40c0f0a8e9230613ff960",
+        "ci67-transaction-c8a1c41e8f12a86f5176cb3116bad5fc710ca45c9bc40c0f0a8e9230613ff960",
+        "speedup-test-admission"
+      ],
       "selected_families": [],
       "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
     },
     "tools/performance_cavalcade_comparison.py": {
       "category": "rule_semantics",
