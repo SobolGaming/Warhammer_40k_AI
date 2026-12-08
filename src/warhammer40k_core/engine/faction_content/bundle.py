@@ -1228,9 +1228,14 @@ class RuntimeContentBundle:
         named_handlers = _bundle_validation.merge_named_handlers(
             tuple(contribution.faction_named_handlers for contribution in validated_contributions)
         )
-        available_records = (
-            _xrecords() if faction_execution_records is None else faction_execution_records
-        )
+        available_records = faction_execution_records
+        if available_records is None:
+            available_records = (
+                _xrecords()
+                if include_unselected_faction_execution_records
+                or activation.selected_execution_record_ids
+                else ()
+            )
         records = (
             available_records
             if include_unselected_faction_execution_records
