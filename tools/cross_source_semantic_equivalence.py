@@ -779,9 +779,6 @@ def _execution_semantic_context(
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         faction_emperors_children_current_coverage as emperors_children,
     )
-    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
-        mfm_2026_10,
-    )
 
     context: dict[str, object] = {}
     if record.coverage_kind is Phase17ECoverageKind.DETACHMENT_ENHANCEMENT:

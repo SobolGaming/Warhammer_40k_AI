@@ -7000,7 +7000,7 @@
     }
   ],
   "equivalent_group_count": 321,
-  "exact_text_only_member_count": 3117,
+  "exact_text_only_member_count": 3114,
   "generated_by": "uv run python tools/generate_ability_support_matrix.py",
   "member_count": 4099,
   "members": [
@@ -68476,7 +68476,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "48630b68d1db241265591eadb4b78c8acb2b2fc5b0147efc9d0695db66245e21",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:emperors-children:coterie-of-the-conceited:rule",
@@ -68484,9 +68484,15 @@
       "owner_id": "coterie-of-the-conceited",
       "owner_name": "Coterie of the Conceited",
       "rule_id": "phase17e:emperors-children:coterie-of-the-conceited:rule",
-      "rule_name": "Coterie of the Conceited detachment rule",
+      "rule_name": "Pledges to the Dark Prince",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "warhammer_40000_11th:emperors_children:coterie:pledges:end-round",
+        "warhammer_40000_11th:emperors_children:coterie:pledges:melee-abilities",
+        "warhammer_40000_11th:emperors_children:coterie:pledges:penalty",
+        "warhammer_40000_11th:emperors_children:coterie:pledges:reroll-ones",
+        "warhammer_40000_11th:emperors_children:coterie:pledges:start"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
@@ -68591,7 +68597,7 @@
       "owner_id": "mercurial-host",
       "owner_name": "Mercurial Host",
       "rule_id": "phase17e:emperors-children:mercurial-host:rule",
-      "rule_name": "Mercurial Host detachment rule",
+      "rule_name": "Quicksilver Grace",
       "rules_surface": "detachment_rule",
       "runtime_consumer_ids": [
         "catalog-ir:advance-roll-reroll"
@@ -77609,7 +77615,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "12fcdb3738dbf0cb226d5410ac4f8757b514abdf2838481ba2b2d19038f01657",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:coterie-of-the-conceited:000010014002",
@@ -77619,7 +77625,9 @@
       "rule_id": "000010014002",
       "rule_name": "Pledge of Eternal Servitude",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014002:phase-end"
+      ],
       "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
       "semantic_hash": null,
       "source_row_ids": [
@@ -77637,7 +77645,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "f423252749f5d867338b956dfa14c0fbec050b09a30b0de24c061cf7c9f7f1d9",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:coterie-of-the-conceited:000010014003",
@@ -77647,7 +77655,10 @@
       "rule_id": "000010014003",
       "rule_name": "Pledge of Dark Glory",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014003:leadership",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014003:objective-control"
+      ],
       "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
       "semantic_hash": null,
       "source_row_ids": [
@@ -77665,7 +77676,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "3d6b4dc7c274fd502afefd4be81e613b697db81a9fe0dc3df475423f3fad4772",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:coterie-of-the-conceited:000010014004",
@@ -77675,7 +77686,10 @@
       "rule_id": "000010014004",
       "rule_name": "Pledge of Mortal Pain",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014004:mortal-wounds",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014004:shooting-start"
+      ],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
@@ -77693,7 +77707,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "2b3a8b0b2ca93652019009c790b3f944907e8ed3fb1fe23b5237a787828f5dff",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:coterie-of-the-conceited:000010014005",
@@ -77703,7 +77717,9 @@
       "rule_id": "000010014005",
       "rule_name": "Pledge of Unholy Fortune",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:coterie-of-the-conceited:000010014005"
+      ],
       "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": null,
       "source_row_ids": [
@@ -77838,12 +77854,10 @@
     },
     {
       "content_kind": "enhancement",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "22586e6c4841ee438a8c51be48d1256cbdc2d349f9ae7f1a28eebd644fddc023",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "0787a40d6b2ddd3a64f71dd6569246aa8e3db67a1ef8e20976832dd521caefc7",
+      "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:mercurial-host:000009998002",
@@ -77855,23 +77869,24 @@
       "rules_surface": "enhancement",
       "runtime_consumer_ids": [],
       "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
-      "semantic_hash": null,
+      "semantic_hash": "faf7be24f00d75505bcabae16017aa605a980a4fbfa9ff51bfbe5a7b2a54287c",
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009998002"
+        "gw-11e-faction-detachments-2026-27:detachment:emperors-children:mercurial-host",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009998002",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:mercurial-host:000009998002",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:emperors-children"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009998002:description"
+        "gw-11e-phase17e-faction-coverage-2026-27:phase17e:enhancement:emperors-children:mercurial-host:000009998002:source-text"
       ],
       "support_transfer": "none"
     },
     {
       "content_kind": "enhancement",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "d49b34072f0ccb7559b7b272b0682f7537d82650b72437d356b0f39ec9a0884e",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "ceab21533c29cf21c78762f0c63615003e0df7e5d189f76fdc3e2d147f90838a",
+      "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:mercurial-host:000009998003",
@@ -77883,12 +77898,15 @@
       "rules_surface": "enhancement",
       "runtime_consumer_ids": [],
       "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
-      "semantic_hash": null,
+      "semantic_hash": "6c1b833dae75f355c45a46d1cf9f04b34f4d8ee4f18ad45f307a0d0ba3792266",
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009998003"
+        "gw-11e-faction-detachments-2026-27:detachment:emperors-children:mercurial-host",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009998003",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:mercurial-host:000009998003",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:emperors-children"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009998003:description"
+        "gw-11e-phase17e-faction-coverage-2026-27:phase17e:enhancement:emperors-children:mercurial-host:000009998003:source-text"
       ],
       "support_transfer": "none"
     },
@@ -77899,7 +77917,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "cc78643bd49caaa2a103d2771340bd8ee6977dfca9c5af456fa2be7df86aad33",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:mercurial-host:000009998004",
@@ -77909,7 +77927,9 @@
       "rule_id": "000009998004",
       "rule_name": "Tactical Perfection",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17e-faction-coverage-2026-27:enhancement:emperors-children:mercurial-host:000009998004:redeploy"
+      ],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
@@ -77922,12 +77942,10 @@
     },
     {
       "content_kind": "enhancement",
-      "diagnostic_reasons": [
-        "unsupported_language"
-      ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "7532b6702fa25b1a65d74646921214d75d7c0319e2d555b0444a1ca3303bffd1",
-      "execution_status": "blocked_structured_semantics",
+      "diagnostic_reasons": [],
+      "equivalence_basis": "structured_rule_ir",
+      "equivalence_hash": "a903c0e18eb64665b8a4c290b1a693e787f9ecb7c11baabac84be9e8100beefc",
+      "execution_status": "generic_ir_executable",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:emperors-children:mercurial-host:000009998005",
@@ -77939,12 +77957,15 @@
       "rules_surface": "enhancement",
       "runtime_consumer_ids": [],
       "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
-      "semantic_hash": null,
+      "semantic_hash": "d001b9b96a8f503e068463ca0325450403bce00a5bb357c7f9c6dcd34c531bb2",
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009998005"
+        "gw-11e-faction-detachments-2026-27:detachment:emperors-children:mercurial-host",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009998005",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:enhancement:emperors-children:mercurial-host:000009998005",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:emperors-children"
       ],
       "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Enhancements:000009998005:description"
+        "gw-11e-phase17e-faction-coverage-2026-27:phase17e:enhancement:emperors-children:mercurial-host:000009998005:source-text"
       ],
       "support_transfer": "none"
     },
@@ -104722,7 +104743,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "30cf44474d8582b8cd8f5a311ac7a177662f48c8295c19bad5ec3d2014b12853",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:coterie-of-the-conceited:000010015002",
@@ -104732,7 +104753,10 @@
       "rule_id": "000010015002",
       "rule_name": "PROTECTION OF THE DARK PRINCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015002:phase:any:attack_allocated",
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015002:phase:any:mortal_wound_allocated"
+      ],
       "semantic_context_hash": "8f98510c966afc4eddf722e26b228078ad6172353de3d091a1df286fa4a005ad",
       "semantic_hash": null,
       "source_row_ids": [
@@ -104750,7 +104774,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "b3e65979e281c3a9c134f4cf8e4cf5cbf8959ee76c7ab5963b15dbb6936d231d",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:coterie-of-the-conceited:000010015003",
@@ -104760,7 +104784,9 @@
       "rule_id": "000010015003",
       "rule_name": "UNSHAKEABLE OPPONENTS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015003:phase:command"
+      ],
       "semantic_context_hash": "5578fa3266c44a94ab4ff97824d1d5c76b6f08ac569bd09b6b9746410a8132da",
       "semantic_hash": null,
       "source_row_ids": [
@@ -104778,7 +104804,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "9c67a2f3c6d62870395c84644fd070a133ecc7ddd556ea4c36be104c38bfd02f",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:coterie-of-the-conceited:000010015004",
@@ -104788,7 +104814,9 @@
       "rule_id": "000010015004",
       "rule_name": "EMBRACE THE PAIN",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015004:phase:fight"
+      ],
       "semantic_context_hash": "d4975f8215b31e71efdc24b173f8d9589e03a49453b2a23c9cbc331c6e721280",
       "semantic_hash": null,
       "source_row_ids": [
@@ -104806,7 +104834,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "917e2acfc8c1dfb31271ae91211ad5cd1ec2486fb912f1342aa8fd37eaf14f07",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:coterie-of-the-conceited:000010015005",
@@ -104816,7 +104844,9 @@
       "rule_id": "000010015005",
       "rule_name": "MARTIAL PERFECTION",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015005:phase:fight"
+      ],
       "semantic_context_hash": "a168f0f7e03c7a724ed7b229bb114432aeee0f1452713b7715ff6e58a9a3ff27",
       "semantic_hash": null,
       "source_row_ids": [
@@ -104834,7 +104864,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "ea4fd9be85232360201909b61fb9cbc2335c27aa66098f0a359d60922fe00777",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:coterie-of-the-conceited:000010015006",
@@ -104844,7 +104874,10 @@
       "rule_id": "000010015006",
       "rule_name": "UNBOUND ARROGANCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015006:phase:fight",
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015006:phase:shooting"
+      ],
       "semantic_context_hash": "0dc064711cb07c53823ac0b9a389944f00697fe8bf96c8e83b7ffe870ec8a587",
       "semantic_hash": null,
       "source_row_ids": [
@@ -104870,7 +104903,10 @@
       "rule_id": "000010015007",
       "rule_name": "ARMOUR OF ABHORRENCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015007:phase:fight",
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:coterie-of-the-conceited:000010015007:phase:shooting"
+      ],
       "semantic_context_hash": "1a16341bae544d821422b3bc058eb5612d1a35dbeb0eecc97ed6280333223dcd",
       "semantic_hash": "2ab7f25a11ec797918945831cb5f4fffdccdc16d362413063cdabe89cb0d52b2",
       "source_row_ids": [
@@ -105077,7 +105113,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "727d84d987df660abaa05f31b9a6872f9d674c2417c761a4e7ad450b37e330b8",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:mercurial-host:000009999002",
@@ -105087,7 +105123,9 @@
       "rule_id": "000009999002",
       "rule_name": "VIOLENT EXCESS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999002:phase:fight"
+      ],
       "semantic_context_hash": "084be3c8c50c8688b6e7d86f3614410a1e6885bfc409bb0c8535a576b61acd84",
       "semantic_hash": null,
       "source_row_ids": [
@@ -105105,7 +105143,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "c24cb07de0a731005e36da70570cbf2e48372b5eab6a0d88a8b0782b32b1f313",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:mercurial-host:000009999003",
@@ -105115,7 +105153,9 @@
       "rule_id": "000009999003",
       "rule_name": "COMBAT STIMMS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999003:phase:fight"
+      ],
       "semantic_context_hash": "3f78f63f7cff7a456fc1c150ac2e9cb088f560a0a9e108a8fcd9f40ede3c54a7",
       "semantic_hash": null,
       "source_row_ids": [
@@ -105133,7 +105173,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "e66f44accb2187d3e4990f236ced384dba33d297182e64a5d1f9d91c18d59575",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:mercurial-host:000009999004",
@@ -105143,7 +105183,10 @@
       "rule_id": "000009999004",
       "rule_name": "HONOUR THE PRINCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999004:phase:movement:during_phase",
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999004:phase:movement:start_phase"
+      ],
       "semantic_context_hash": "784e536c60baa07cbcc6dc602475398f8d17349586d935627e8202eeea11b47f",
       "semantic_hash": null,
       "source_row_ids": [
@@ -105161,7 +105204,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "5b686237805afc4aac9716e5309e2aeaf305f510927019f730db0d631d26d7ac",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:mercurial-host:000009999005",
@@ -105171,7 +105214,9 @@
       "rule_id": "000009999005",
       "rule_name": "DARK VIGOUR",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999005:phase:movement"
+      ],
       "semantic_context_hash": "c35b0d0fd343e4db79518b113b5f6ede9e16bbf96dbbe23ab11eb44628af5d13",
       "semantic_hash": null,
       "source_row_ids": [
@@ -105189,7 +105234,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "7005ab5064e6938258c9542838dff3ec952e79004a1712536395554df0030174",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:mercurial-host:000009999006",
@@ -105199,7 +105244,9 @@
       "rule_id": "000009999006",
       "rule_name": "CAPRICIOUS REACTIONS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999006:phase:shooting"
+      ],
       "semantic_context_hash": "5d9a2705ac512206a49d321a4f949041ca15023a978694a9a454083b1f5f37dd",
       "semantic_hash": null,
       "source_row_ids": [
@@ -105217,7 +105264,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "e6b024cdc9b6bd4a1b6ab34774ecfe98b80651e6d462a7fed5fca2e1cbe8021c",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "emperors-children",
       "faction_name": "Emperor's Children",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:emperors-children:mercurial-host:000009999007",
@@ -105227,7 +105274,9 @@
       "rule_id": "000009999007",
       "rule_name": "CRUEL RAIDERS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-phase17s-faction-stratagem-activation-2026-27:phase17s:stratagem:emperors-children:mercurial-host:000009999007:phase:fight"
+      ],
       "semantic_context_hash": "831be4024674055b9a62758cb46ad236dddd7e4b8b843143cc44a8041cbd0f92",
       "semantic_hash": null,
       "source_row_ids": [
@@ -122166,8 +122215,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "0240d2a291a37d4355bbe9998b025109943af54c173d30e791f07c83363d6ea1",
+  "source_payload_checksum_sha256": "bf1a39c6fa7ca217d44b0d5446a1644462485949239a8e11a6d28ba4087b886e",
   "source_text_unavailable_member_count": 154,
-  "structured_member_count": 828,
-  "upstream_execution_checksum_sha256": "4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d"
+  "structured_member_count": 831,
+  "upstream_execution_checksum_sha256": "19013e3c913ff761c773617ddaa5a5937e83244fd033af8b5e1ce69a341c42a3"
 }

@@ -1,6 +1,6 @@
 # CORE V2 external contract
 
-The current language-neutral bundle is Contract **49.1.0**. Start with
+The current language-neutral bundle is Contract **49.2.0**. Start with
 `openapi.yaml`, the canonical schemas and schema-validated examples. The
 [adapter decision contract](../docs/ADAPTER_DECISION_CONTRACT.md) defines current
 choice, projection, visibility and replay semantics. The

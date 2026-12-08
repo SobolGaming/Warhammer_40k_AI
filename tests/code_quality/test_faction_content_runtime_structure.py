@@ -613,7 +613,10 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
         and row.detachment_id in emperors_children.DETACHMENT_IDS
     }
     for descriptor_id, row in archived_rows.items():
-        if row.faction_id == source.WORLD_EATERS_FACTION_ID or descriptor_id in current_successor_ids:
+        if (
+            row.faction_id == source.WORLD_EATERS_FACTION_ID
+            or descriptor_id in current_successor_ids
+        ):
             continue
         current_row = current_rows[descriptor_id]
         if current_row.source_pdf_package_id != daemons_pdf.package_id:

@@ -41,9 +41,21 @@
     },
     {
       "$ref": "#/$defs/dice_reroll_components"
+    },
+    {
+      "$ref": "#/$defs/battle_round_quantity"
     }
   ],
   "$defs": {
+    "battle_round_quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "quantity": {"minimum": 0, "type": "integer"},
+        "submission_kind": {"const": "submit_faction_rule_battle_round_quantity", "type": "string"}
+      },
+      "required": ["submission_kind", "quantity"],
+      "type": "object"
+    },
     "dice_reroll_components": {
       "additionalProperties": false,
       "properties": {

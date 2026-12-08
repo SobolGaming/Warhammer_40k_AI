@@ -17530,7 +17530,7 @@
       "battle_shock_hook_ids": [
         "catalog-ir:selected-target-test-roll-modifier"
       ],
-      "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+      "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
       "charge_declaration_hook_ids": [],
       "charge_roll_modifier_ids": [],
       "charge_target_restriction_hook_ids": [],
@@ -17598,7 +17598,8 @@
       },
       "turn_end_hook_ids": [
         "core-rules:fight-end-boundary-providers",
-        "core-rules:movement-end-providers"
+        "core-rules:movement-end-providers",
+        "core-rules:phase-end-edge-band-stratagems"
       ],
       "unit_characteristic_modifier_ids": [],
       "unit_destroyed_hook_ids": [],

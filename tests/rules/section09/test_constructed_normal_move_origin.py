@@ -43,10 +43,9 @@ _GAME = "stage2-e-cooperation-screen-before-denial-v1"
 _PLAYERS = ("player-a", "player-b")
 _SCREEN = "army-alpha:screen"
 _CONFIG = "f94eb419965e3b3facb41f2691176fafac0f4bbbc57c59a148e5d8485399bc1d"
-# The phase-end edge-band provider updates the current and initial runtime audits.
-_ORIGIN = "4a3413d44f26745d29cf8944d65c493533bb0c903c5d0d31a267368db45542da"
+_ORIGIN = "8cc651e917b1beeb8bf413fd490ac0fd7cb54075d46eb654dedad3d95bc657aa"
 _ORIGIN_VIEWS = "0f0cc20286e9263047add26d9de74d7f9cca42339a5b03cf2e5c0c6927fed977"
-_S_OFFER = "b5435f06e2dedc7598db01aa336f6b725f6c779200dee4e1bb17b1e2b2b98193"
+_S_OFFER = "ae5fadf6a6d58dce668f928c82ab6a516ad2312634de8ebd773e57392a0cb45e"
 _S_VIEWS = "6ad816c71a5b1a3496db6e62c69a468e66168969eff4012ed5df31b627179db0"
 _S_EVENT_LOG = "111083e38972569788bb2a9bb906e25969e2acbb9f681f674f992964dd58b174"
 _RETAINED_OFFER = (
