@@ -107,10 +107,11 @@ from warhammer40k_core.engine.stratagems import (
     stratagem_use_options_for_handler_from_index,
     stratagem_window_declined_for_context,
 )
-from warhammer40k_core.engine.stratagems_requests import request_phase_preselection_stratagem
-from warhammer40k_core.engine.timing_windows import (
-    TimingTriggerKind,
+from warhammer40k_core.engine.stratagems_requests import (
+    request_before_command_abilities_stratagem,
+    request_during_command_stratagem,
 )
+from warhammer40k_core.engine.timing_windows import TimingTriggerKind
 from warhammer40k_core.engine.turn_start_engagement import (
     record_turn_start_engagement_snapshot,
 )
@@ -309,10 +310,6 @@ class CommandPhaseHandler:
                 payload={"phase": BattlePhase.COMMAND.value, "deferred_rules_ready": True},
             )
 
-        from warhammer40k_core.engine.stratagems_requests import (
-            request_before_command_abilities_stratagem,
-        )
-
         before_abilities = request_before_command_abilities_stratagem(
             state=state,
             decisions=decisions,
@@ -364,30 +361,12 @@ class CommandPhaseHandler:
     def _during_command_stratagem(
         self, *, state: GameState, decisions: DecisionController, boundary: str
     ) -> LifecycleStatus | None:
-        from warhammer40k_core.engine.stratagems_requests import (
-            request_any_phase_stratagem_opportunity,
-        )
-
-        any_phase = request_any_phase_stratagem_opportunity(
+        return request_during_command_stratagem(
             state=state,
             decisions=decisions,
             stratagem_index=self.stratagem_index,
             cost_modifiers=self.stratagem_cost_modifier_registry,
-            boundary_id=f"command:{boundary}",
-        )
-        if any_phase is not None:
-            return any_phase
-        return request_phase_preselection_stratagem(
-            state=state,
-            decisions=decisions,
-            stratagem_index=self.stratagem_index,
-            cost_modifiers=self.stratagem_cost_modifier_registry,
-            context=StratagemEligibilityContext.from_state(
-                state=state,
-                player_id=_active_player_id(state),
-                trigger_kind=TimingTriggerKind.DURING_PHASE,
-                timing_window_id=f"command-phase:{boundary}",
-            ),
+            boundary=boundary,
         )
 
     def apply_decision(

@@ -921,3 +921,18 @@ def _validate_optional_identifier(field_name: str, value: object | None) -> str 
     if value is None:
         return None
     return _validate_identifier(field_name, value)
+
+
+def validate_skipped_hit_roll(hit: HitRoll) -> None:
+    if hit.failure_faces:
+        raise GameLifecycleError("Skipped HitRoll cannot carry exact-face failure rules.")
+    if hit.roll_state is not None or hit.unmodified_roll is not None:
+        raise GameLifecycleError("Skipped HitRoll must not include a roll.")
+    if hit.final_roll is not None:
+        raise GameLifecycleError("Skipped HitRoll must not include a final roll.")
+    if not hit.successful:
+        raise GameLifecycleError("Skipped HitRoll must generate successful hits.")
+    if hit.critical:
+        raise GameLifecycleError("Skipped HitRoll cannot be a Critical Hit.")
+    if hit.unmodified_success_threshold_active:
+        raise GameLifecycleError("Skipped HitRoll cannot use an unmodified success threshold.")

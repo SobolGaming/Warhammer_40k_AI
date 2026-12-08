@@ -41,8 +41,10 @@ def test_modified_dice_and_targeting_ranges_use_the_shared_limits() -> None:
         "engine/lone_operative.py", "lone_operative_target_allowed"
     )
     # Initial and rerolled wounds now share the same modifier owner on resume.
-    for name in ("_roll_hit", "_roll_wound"):
-        assert "bound_modified_roll" in _calls("engine/attack_sequence_hit_wound.py", name)
+    hit_wound = "engine/attack_sequence_hit_wound.py"
+    assert "evaluate_hit_roll" in _calls(hit_wound, "_roll_hit")
+    for name in ("evaluate_hit_roll", "_roll_wound"):
+        assert "bound_modified_roll" in _calls(hit_wound, name)
     assert "_roll_wound" in _calls("engine/attack_sequence_dice_rerolls.py", "_roll_hit_and_wound")
     assert "bound_modified_roll" in _calls("engine/saves.py", "_final_roll_for_save_option")
 
@@ -169,7 +171,7 @@ def test_historical_leadership_uses_authenticated_generic_inventory_and_shared_r
 def test_psychic_selection_and_hit_resolution_share_individual_source_owner() -> None:
     for path, function in (
         ("engine/attack_sequence_psychic_modifiers.py", "_psychic_attack_modifier_ignore_request"),
-        ("engine/attack_sequence_hit_wound.py", "_roll_hit"),
+        ("engine/attack_sequence_hit_wound.py", "evaluate_hit_roll"),
     ):
         calls = _calls(path, function)
         assert "attack_modifier_snapshots" in calls

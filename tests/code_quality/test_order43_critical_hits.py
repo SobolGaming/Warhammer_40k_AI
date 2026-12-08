@@ -25,13 +25,20 @@ def test_attack_hit_resolution_has_one_threshold_authority() -> None:
     hit = next(
         node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_roll_hit"
     )
+    evaluator = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "evaluate_hit_roll"
+    )
     calls = [
         node.func.id
-        for node in ast.walk(hit)
+        for owner in (hit, evaluator)
+        for node in ast.walk(owner)
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
     ]
+    assert calls.count("evaluate_hit_roll") == 1
     assert calls.count("resolve_hit_thresholds") == 1
-    assert "unmodified == 6" not in ast.unparse(hit)
+    assert all("unmodified == 6" not in ast.unparse(owner) for owner in (hit, evaluator))
     resolver = (ROOT / "src/warhammer40k_core/engine/hit_thresholds.py").read_text()
     assert resolver.count("for effect in _matching_generic_attack_effects(") == 1
     assert "required_targeting_rule_id" in resolver

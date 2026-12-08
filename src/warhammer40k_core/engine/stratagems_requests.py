@@ -1117,3 +1117,37 @@ def _parameterized_effect_selection_has_legal_target_context(
             maximum_distance_inches=int(HEROIC_INTERVENTION_TARGET_RANGE_INCHES),
         )
     )
+
+
+def request_during_command_stratagem(
+    *,
+    state: GameState,
+    decisions: DecisionController,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+    boundary: str,
+) -> LifecycleStatus | None:
+    any_phase = request_any_phase_stratagem_opportunity(
+        state=state,
+        decisions=decisions,
+        stratagem_index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+        boundary_id=f"command:{boundary}",
+    )
+    if any_phase is not None:
+        return any_phase
+    active_player_id = state.active_player_id
+    if active_player_id is None:
+        raise GameLifecycleError("Battle state requires an active player.")
+    return request_phase_preselection_stratagem(
+        state=state,
+        decisions=decisions,
+        stratagem_index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+        context=StratagemEligibilityContext.from_state(
+            state=state,
+            player_id=active_player_id,
+            trigger_kind=TimingTriggerKind.DURING_PHASE,
+            timing_window_id=f"command-phase:{boundary}",
+        ),
+    )

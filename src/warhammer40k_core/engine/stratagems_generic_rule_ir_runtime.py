@@ -343,7 +343,7 @@ def apply_generic_rule_ir_reserve_removal(
         reserve_payloads.append(validate_json_value(reserve_state.to_payload()))
         reserve_entries.append((provider, reserve_state))
     if transfer is not None:
-        state.faction_resource_ledgers = list(transfer.updated_ledgers)
+        state.replace_faction_resource_ledgers(list(transfer.updated_ledgers))
         decisions.event_log.append(
             "stratagem_faction_resource_transferred",
             {

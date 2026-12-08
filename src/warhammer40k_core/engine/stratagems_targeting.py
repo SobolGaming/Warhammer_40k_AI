@@ -39,6 +39,10 @@ from warhammer40k_core.engine.rules_units import (
     rules_unit_view_by_id,
 )
 from warhammer40k_core.engine.selected_target_context import selected_target_unit_ids_or_none
+from warhammer40k_core.engine.stratagems_unit_targeting import (
+    canonical_friendly_target_error,
+    charge_completed_target_error,
+)
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_model import *
 from warhammer40k_core.engine.stratagems_model import (
@@ -418,18 +422,7 @@ def _target_binding_error(
     if target_spec.target_policy_id == COUNTEROFFENSIVE_TARGET_POLICY_ID:
         return None
     if target_spec.target_policy_id == CHARGE_COMPLETED_UNIT_TARGET_POLICY_ID:
-        if (
-            context is None
-            or context.trigger_kind is not TimingTriggerKind.AFTER_UNIT_ENDS_CHARGE_MOVE
-        ):
-            return "requires_charge_completed_trigger"
-        trigger = context.trigger_payload
-        if (
-            not isinstance(trigger, dict)
-            or trigger.get("triggering_unit_instance_id") != target_unit_instance_id
-        ):
-            return "target_not_charge_source_unit"
-        return None
+        return charge_completed_target_error(context, target_unit_instance_id)
     if target_spec.target_policy_id == CRUSHING_IMPACT_TARGET_POLICY_ID:
         if not (
             _target_unit_has_keyword(state=state, target_binding=target_binding, keyword="MONSTER")
@@ -506,20 +499,12 @@ def _target_binding_error(
         CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
         CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
     }:
-        unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_instance_id)
-        if unit.unit_instance_id != target_unit_instance_id:
-            return "target_not_canonical_rules_unit"
-        if not unit.alive_models():
-            return "target_unit_destroyed"
-        if target_spec.target_policy_id == CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID:
-            from warhammer40k_core.engine.rules_units import placed_alive_rules_unit_views
-
-            if state.battlefield_state is None or not any(
-                candidate.unit_instance_id == target_unit_instance_id
-                for candidate in placed_alive_rules_unit_views(state=state)
-            ):
-                return "target_unit_not_on_battlefield"
-        return None
+        return canonical_friendly_target_error(
+            state,
+            target_unit_instance_id,
+            require_battlefield=target_spec.target_policy_id
+            == CANONICAL_FRIENDLY_ON_BATTLEFIELD_TARGET_POLICY_ID,
+        )
     if target_spec.target_policy_id not in {"friendly_unit", "any_unit"}:
         return "unsupported_target_policy"
     return None

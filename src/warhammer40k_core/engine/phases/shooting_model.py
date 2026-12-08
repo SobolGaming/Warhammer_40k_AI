@@ -174,7 +174,6 @@ type _ShootingModelCandidateCacheKey = tuple[
     tuple[str, ...],
     bool,
     int,
-    tuple[str, ...],
 ]
 type _ShootingModelCandidateCache = dict[
     _ShootingModelCandidateCacheKey,

@@ -138,7 +138,7 @@ def apply_paid_reroll(
     )
     if prepared.updated_ledgers is not None:
         decisions.event_log.append(PAID_REROLL_TRANSFER_EVENT, prepared.transfer_event)
-        state.faction_resource_ledgers = prepared.updated_ledgers
+        state.replace_faction_resource_ledgers(prepared.updated_ledgers)
     return updated
 
 

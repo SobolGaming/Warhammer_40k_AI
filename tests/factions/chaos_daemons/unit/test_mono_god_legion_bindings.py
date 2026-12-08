@@ -2717,12 +2717,22 @@ def _complete_legion_charge(*, god: str, command_points: int = 0, monster: bool 
         )
     )
     for _ in range(4):
-        if targets.decision_type != STRATAGEM_DECISION_TYPE:
+        if targets.decision_type == STRATAGEM_DECISION_TYPE:
+            decline = DECLINE_STRATAGEM_WINDOW_OPTION_ID
+        elif targets.decision_type == "select_dice_reroll" and not monster:
+            assert isinstance(targets.payload, dict)
+            permission = targets.payload["permission"]
+            assert isinstance(permission, dict)
+            source_id = permission["source_id"]
+            assert isinstance(source_id, str)
+            assert ":000001145:unholy-speed:" in source_id
+            decline = "decline"
+        else:
             break
         targets = request(
             battle.session.submit_option(
                 request_id=targets.request_id,
-                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                option_id=decline,
                 result_id=f"legion:decline-roll-window:{targets.request_id}",
             )
         )
@@ -3320,12 +3330,12 @@ def test_delirium_unmade_live_fight_end_moves_canonical_units_to_reserves(mode: 
             assert isinstance(transaction, dict)
             assert transaction["player_id"] == actor
             assert transaction["applied_amount"] == 1
-    # This native submission advances to Command, where the new deficit gives the owner one Flux.
-    command_gains = events(session, "faction_resource_gained")
-    assert sum(event.get("reason") == "command_phase_start" for event in command_gains) == spent
+    # The submission pauses in Command-start sequencing. Flux is gained later in Command abilities.
+    assert state.current_battle_phase is BattlePhase.COMMAND
+    assert not events(session, "faction_resource_gained")
     assert (
         state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
-        == starting_flux
+        == starting_flux - spent
     )
     assert (
         state.faction_resource_total(player_id="opponent", resource_kind=source.FLUX_RESOURCE_KIND)
@@ -3339,6 +3349,35 @@ def test_delirium_unmade_live_fight_end_moves_canonical_units_to_reserves(mode: 
             assert reserve.status.value == "in_reserves"
         else:
             assert state.battlefield_state.is_unit_placed(unit_id)
+    for _ in range(16):
+        next_status = session.advance_until_decision_or_terminal()
+        state = session.lifecycle.state
+        assert state is not None
+        if state.current_battle_phase is BattlePhase.MOVEMENT:
+            break
+        decision = request(next_status)
+        if decision.decision_type == STRATAGEM_DECISION_TYPE:
+            session.submit_option(
+                request_id=decision.request_id,
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+                result_id=f"{decision.request_id}:delirium-command-decline",
+            )
+        else:
+            assert decision.decision_type in {
+                "resolve_sequencing_order",
+                "select_catalog_any_phase_once_per_battle_ability",
+            }, decision.to_payload()
+            finite_default(session)
+    else:
+        raise AssertionError("Delirium Unmade follow-up Command phase did not complete.")
+    command_gains = events(session, "faction_resource_gained")
+    assert [row["source_rule_id"] for row in command_gains] == [
+        source.FATES_IN_FLUX_SOURCE_ID
+    ] * spent
+    assert (
+        state.faction_resource_total(player_id="owner", resource_kind=source.FLUX_RESOURCE_KIND)
+        == starting_flux
+    )
     replay = ReplayRunner.from_payload(session.replay_artifact(artifact_id="delirium-unmade")).run()
     assert replay.reproduced_exactly, replay.to_payload()
 
@@ -4386,6 +4425,21 @@ def test_fever_visions_native_attacks_test_a_hit_target_and_replay(
     assert state.command_point_total("owner") == int(not accept)
     if phase is BattlePhase.FIGHT:
         declaration = select_fight(restored, "own:attacker")
+        if declaration.decision_type == "submit_stratagem_target_proposal":
+            assert not accept
+            assert isinstance(declaration.payload, dict)
+            proposal = declaration.payload["proposal_request"]
+            assert isinstance(proposal, dict)
+            catalog_record = proposal["catalog_record"]
+            assert isinstance(catalog_record, dict)
+            assert catalog_record["record_id"] == "gw-11e-core-stratagems:core:epic-challenge"
+            declaration = request(
+                restored.submit_parameterized_payload(
+                    request_id=declaration.request_id,
+                    result_id="fever:decline-epic-challenge",
+                    payload=stratagem_decline_payload(),
+                )
+            )
         assert declaration.decision_type == "submit_melee_declaration"
         row = next(
             row for row in weapon_rows(declaration) if row["engaged_target_unit_instance_ids"]

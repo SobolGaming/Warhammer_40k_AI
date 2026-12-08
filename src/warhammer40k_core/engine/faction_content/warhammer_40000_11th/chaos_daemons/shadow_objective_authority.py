@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import Protocol
 
 from warhammer40k_core.core.validation import IdentifierValidator
@@ -364,3 +365,33 @@ def unit_intersects_no_mans_land(
         ):
             return True
     return False
+
+
+class ShadowRegion(StrEnum):
+    OWN_DEPLOYMENT_ZONE = "own_deployment_zone"
+    NO_MANS_LAND = "no_mans_land"
+    OPPONENT_DEPLOYMENT_ZONE = "opponent_deployment_zone"
+
+
+def controlled_live_regions(
+    requested_player_id: str,
+    objective_record: ObjectiveControlRecord,
+    additional_regions: frozenset[str],
+    *,
+    no_mans_land_ids: tuple[str, ...],
+    opponent_ids: tuple[str, ...],
+) -> tuple[ShadowRegion, ...]:
+    regions: list[ShadowRegion] = [ShadowRegion.OWN_DEPLOYMENT_ZONE]
+    if ShadowRegion.NO_MANS_LAND.value in additional_regions or controls_at_least_half(
+        objective_record=objective_record,
+        objective_ids=no_mans_land_ids,
+        player_id=requested_player_id,
+    ):
+        regions.append(ShadowRegion.NO_MANS_LAND)
+    if ShadowRegion.OPPONENT_DEPLOYMENT_ZONE.value in additional_regions or controls_at_least_half(
+        objective_record=objective_record,
+        objective_ids=opponent_ids,
+        player_id=requested_player_id,
+    ):
+        regions.append(ShadowRegion.OPPONENT_DEPLOYMENT_ZONE)
+    return tuple(regions)

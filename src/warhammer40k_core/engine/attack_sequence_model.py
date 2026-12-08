@@ -484,23 +484,16 @@ class HitRoll:
             _validate_d6_target("HitRoll target_number", self.target_number)
         elif not self.skipped:
             raise GameLifecycleError("An actual Hit roll requires a target number.")
-        object.__setattr__(
-            self,
-            "minimum_unmodified_success",
-            _validate_d6_minimum_success(
-                "HitRoll minimum_unmodified_success",
-                self.minimum_unmodified_success,
-            ),
+        _validate_d6_minimum_success(
+            "HitRoll minimum_unmodified_success", self.minimum_unmodified_success
         )
         _validate_d6_minimum_success("HitRoll critical_threshold", self.critical_threshold)
         _validate_identifier_tuple("HitRoll threshold_source_ids", self.threshold_source_ids)
         validate_exact_hit_failures(self.failure_faces)
         if self.critical_threshold < self.minimum_unmodified_success:
             raise GameLifecycleError("HitRoll critical threshold is below its failure floor.")
-        if type(self.modifier) is not int:
-            raise GameLifecycleError("HitRoll modifier must be an integer.")
-        if type(self.capped_modifier) is not int:
-            raise GameLifecycleError("HitRoll capped_modifier must be an integer.")
+        _validate_int("HitRoll modifier", self.modifier)
+        _validate_int("HitRoll capped_modifier", self.capped_modifier)
         if self.capped_modifier != _cap_roll_modifier(self.modifier):
             raise GameLifecycleError("HitRoll capped_modifier does not match modifier cap.")
         threshold_flag = self.unmodified_success_threshold_active
@@ -510,26 +503,13 @@ class HitRoll:
         _validate_bool("HitRoll skipped", self.skipped)
         _validate_bool("HitRoll success_requires_exact", self.success_requires_exact)
         critical_rule = CriticalRollThreshold(self.critical_threshold, self.critical_is_threshold)
-        object.__setattr__(
-            self,
-            "generated_hits",
-            _validate_positive_int("HitRoll generated_hits", self.generated_hits),
-        )
+        _validate_positive_int("HitRoll generated_hits", self.generated_hits)
         if self.skipped:
-            if self.failure_faces:
-                raise GameLifecycleError("Skipped HitRoll cannot carry exact-face failure rules.")
-            if self.roll_state is not None or self.unmodified_roll is not None:
-                raise GameLifecycleError("Skipped HitRoll must not include a roll.")
-            if self.final_roll is not None:
-                raise GameLifecycleError("Skipped HitRoll must not include a final roll.")
-            if not self.successful:
-                raise GameLifecycleError("Skipped HitRoll must generate successful hits.")
-            if self.critical:
-                raise GameLifecycleError("Skipped HitRoll cannot be a Critical Hit.")
-            if self.unmodified_success_threshold_active:
-                raise GameLifecycleError(
-                    "Skipped HitRoll cannot use an unmodified success threshold."
-                )
+            from warhammer40k_core.engine.attack_sequence_validation import (
+                validate_skipped_hit_roll,
+            )
+
+            validate_skipped_hit_roll(self)
             return
         if self.roll_state is None:
             raise GameLifecycleError("HitRoll requires a roll_state unless skipped.")
