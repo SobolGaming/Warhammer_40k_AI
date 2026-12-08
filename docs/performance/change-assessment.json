@@ -2,55 +2,67 @@
   "policy": "rules-engine-performance-v3",
   "base": "7cfaf081520aa5ddb72db8532d53a393154ff19d",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c0ac52e0a4504b8d6c92fdc9d1b013fb74e834aea112c895327a5b24908662a0",
-  "operation_map_sha256": "b494fcbc8db6bb14eaf45d17402c4a03f4f027f027654528fd6df04092e80810",
+  "operation_map_sha256": "a3526523aa80bcb58fc9c415e05585011f0f3798577e9b85ba5aa25e8673705f",
   "changes": {
     "docs/performance/PERFORMANCE_POLICY.md": {
       "before_sha256": "e25b45a3b93542931e1d9cfa48b46a80426cd2f2a4b9de2fbc6787d76f1ba416",
-      "after_sha256": "75fe30dfc78aa52a9b8fbd2ff36002e68ff7127f4bcefd7dabe2b24e55298597",
+      "after_sha256": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595",
       "owners": {
         "@document": {
           "before": "e25b45a3b93542931e1d9cfa48b46a80426cd2f2a4b9de2fbc6787d76f1ba416",
-          "after": "75fe30dfc78aa52a9b8fbd2ff36002e68ff7127f4bcefd7dabe2b24e55298597"
+          "after": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "491b0c30656ff08e053268a4eceb6c2cfe8b17395783e58849a3993c24371c99",
-      "after_sha256": "4e657662256fdcb1e68294284d2cb08a5e7114affe7f6f0728a5f449d3e403d1",
+      "after_sha256": "672166a5c5a99fa24b2857baf0f192b79eeb9e5fea161df2d5e5ae2e0071daeb",
       "owners": {
         "@document": {
           "before": "491b0c30656ff08e053268a4eceb6c2cfe8b17395783e58849a3993c24371c99",
-          "after": "4e657662256fdcb1e68294284d2cb08a5e7114affe7f6f0728a5f449d3e403d1"
+          "after": "672166a5c5a99fa24b2857baf0f192b79eeb9e5fea161df2d5e5ae2e0071daeb"
         }
       }
     },
     "scripts/compare_cavalcade_full_game.py": {
       "before_sha256": null,
-      "after_sha256": "87ecfe53c1491e0c6d5011007cf2334eb549e028c87ceec0a07bce02e14b0808",
+      "after_sha256": "03221c3b4f95088c16714b2283219174364098bc5d9f9e91050954c1ff68021e",
       "owners": {
         "@module": {
           "before": null,
-          "after": "585caeacf3a7271281a36c790fbe6919734c37545607007d476ff94c69cf7afa"
+          "after": "6ee0ac4bd9c8ca701ff8735f955581281d87ec3400f3aea0a00ac415e493fd1f"
         },
         "_capture": {
           "before": null,
-          "after": "19b596eaafbde8d6682dce59dd463c01c989378e6ae9d770efc12a6e9e3a5695"
+          "after": "bef6d4af9003c36a14a10ca1b92945168cf89231eddbb34cdb4f398cac1779ec"
         },
         "_first_difference": {
           "before": null,
           "after": "fb62af8eca0aa722ed3646dfd8620e72bf148ff202ae00b9f98e9f1c9922b643"
         },
+        "_gameplay_events": {
+          "before": null,
+          "after": "38ff4eb9742e8d267ab77997f51e2dd66e2db27f82f494476d758e632d0197b9"
+        },
         "_gameplay_lifecycle": {
           "before": null,
-          "after": "66f239ffdabc0cc29835120ffb6f4cfaece82e172d96098aa12e51b0653aba3d"
+          "after": "959e1cbcb41697e86448f29839bd843818c5336cc66ac593a2a5075a9f34f222"
         },
         "_measure": {
           "before": null,
-          "after": "e168404d97733a514c3e60f020853fc1ceaeb590b8212f43a72b8ee057ddc783"
+          "after": "bfd063a3268d5d19f1382838c09b7e6e8278cd6fd94211e5e4c263e4002312db"
+        },
+        "_native_hook_ids": {
+          "before": null,
+          "after": "3b7a24deaaaa7fd20417c6920b72c76aa4764c38f4310d3cb9f1ccc8378a67b2"
+        },
+        "_payload_hash": {
+          "before": null,
+          "after": "cfd8e9bf29d821e84ff7bbc19fbc5479e89074169e264032d7877c80c4d65c11"
         },
         "_require_registered_terminal": {
           "before": null,
-          "after": "00b40f41100f6fb3211c1974c93cdb6c85d50dc05f296ee25f6d32cbb890a6f7"
+          "after": "3e2b304c3c0728a53440a6f50e8bcb790301213ec6a3ba614a93bcd69a34e1e9"
         },
         "_revision": {
           "before": null,
@@ -58,7 +70,7 @@
         },
         "_run_arm": {
           "before": null,
-          "after": "ba14fb444b3193c5fe5233848a5089a3120a31d4295deaec37e6ec7be8eaebf2"
+          "after": "4e1311f0fe0b67fcf910d2c655927dde404824547c82f8bed308e6ad317ddcd9"
         },
         "_sha256": {
           "before": null,
@@ -70,41 +82,57 @@
         },
         "_verify": {
           "before": null,
-          "after": "c1f78458bb1cd7bf5f8b2eba1f29c32d6413a1d555364d76fb2c25dffed7f8bb"
+          "after": "4c3f3a8a1c41e02bca9e3a04bb269e15c6fce08c508181be96169dedb6940b64"
         },
         "gameplay_evidence": {
           "before": null,
-          "after": "6c6b10ec8eb1e133f382547a08bd745246154040174f3aa82c2b0cc7e634bc70"
+          "after": "a02d0ce5403bbfc48cf5d14b7a1e5b89f14b6b151cd6e5446b21aad360cfdcea"
         },
         "main": {
           "before": null,
-          "after": "0bb602b0a3dbb32178aef8838a33c349e6fff1132ee43df76ce5366edfab9ac2"
+          "after": "f6336b61892189aa795fbb363fb385044119856de7a9de7d1c34872f83dac283"
+        },
+        "require_matching_arms": {
+          "before": null,
+          "after": "a24e6096003b1eb30956209a215ce4f106729a2a003cecfda2e11bc1f8e40459"
         },
         "require_matching_gameplay": {
           "before": null,
           "after": "d7eb7b6d765d0d8bd8112ebedaf382ef6e39da20e53cfed361b5546320f931ec"
+        },
+        "verify_checkpoint": {
+          "before": null,
+          "after": "f2d8cfa63f28fb218cda496763a70e473f7ca2fe1de3fca71dc7130715bc7391"
         }
       }
     },
     "tests/code_quality/test_cavalcade_strict_comparison.py": {
       "before_sha256": null,
-      "after_sha256": "09544adde577a38f1988aa2a81ebf571812253585d7601623c77a460d6aa63a0",
+      "after_sha256": "4637f4b3c6260122988038a060eda1b01bd22012d11523b17527bedd32e479e3",
       "owners": {
         "@module": {
           "before": null,
-          "after": "1984d84901ede721f2b6034a4ffbe01a44ea4f23b16db1c397c23a6f067fcdeb"
+          "after": "4ecff526626ecbe2bd2c1a81fdd22ddf97ef70fd0183abc077b8e3705f846c1c"
         },
         "_arm": {
           "before": null,
-          "after": "4e5067b7979a604046c903730da4665769fdfd240abe9c842247217898dde1c6"
+          "after": "dbf65f3d44b83d7990c918956c54d49fa327cca812ae7295af16f9544188539f"
         },
         "_audit": {
           "before": null,
-          "after": "83a696496982a9eced140fd0bd196a44e4bebb9f387df567ee997774f3048c29"
+          "after": "18e4f072dcc33795a2823d185b04b6172ee43f863ced4edc18c532810ed59402"
+        },
+        "_observed_arm": {
+          "before": null,
+          "after": "4f190bba43e122349fb6d01e846129d0849b97b8b4c882fb5d4e70c19b6e720b"
+        },
+        "_observed_gameplay": {
+          "before": null,
+          "after": "8a70d8ca6bdf684c4027f14fb70f9067d4105abc761b8bec4373b5c032b78ab3"
         },
         "_receipt": {
           "before": null,
-          "after": "94943aa4e4cecc2dfa840e06ecacbab9ad788b11c95b089ffecaef647afb8d2a"
+          "after": "0b87092e051ea32916b9d02776199b87088005939ea6a1f0b1a90d854bf24841"
         },
         "_replace": {
           "before": null,
@@ -112,31 +140,59 @@
         },
         "_seal": {
           "before": null,
-          "after": "c25b7f71d5fc07e3b7a69ac053f21e5769a39d466ccbeb2e4cc0dbd94f0b28cc"
+          "after": "2d86ebe38b0b1c7511d9466dffb0d634f06c9e9374ea613aa94c750420f3116b"
+        },
+        "test_checkpoint_move_registry_never_comes_from_its_own_audit": {
+          "before": null,
+          "after": "949f063ff30c0bf217d234286532a3fd0a7188bd7fddc6dad334386b4c8284bc"
+        },
+        "test_empty_observation_rejects_tampered_ordered_registry": {
+          "before": null,
+          "after": "3169f89668f9d770da8e6fab1de585933d5707b3b4bb2b85b0ebfee3b14c665d"
+        },
+        "test_empty_observations_allow_only_verified_appended_registry_members": {
+          "before": null,
+          "after": "da8c85b4c1b7c64958fff47c46207c7905a9fb66aacb39c768fd5aee925d4216"
+        },
+        "test_equal_nonempty_participants_still_require_matching_hook_fields": {
+          "before": null,
+          "after": "e0ab5224b50be28f8e33788be49500f8629a7cc8280bf505f8a2bd6dedf347d6"
+        },
+        "test_matching_revisions_reject_removal_rename_and_reorder": {
+          "before": null,
+          "after": "0eb748cbf91c9605d14a434bb1161a9ec34e2b7cee86967670e9e07c3e2d2f35"
         },
         "test_policy_rejects_invalid_terminal_proof": {
           "before": null,
-          "after": "255eaef95076476d5045b3ab83a35822db2ab2110c398ca3e607129effeb2196"
+          "after": "175f05a1acfa95cea0e7cfbc48ed062a4bbd612efd6dca488177663c4afbe4da"
         },
         "test_policy_reuses_legacy_budget_only_after_registered_proof": {
           "before": null,
-          "after": "8a305a7fc7428d63f82e734fb60f107770ab751a0c2b9be8130205e467d7f43e"
+          "after": "d0ea60e43b17d2b3d72e337022a884c7378deff5fba0158c82be17e4eb870a49"
+        },
+        "test_raw_event_log_hash_cannot_be_forged_with_resealed_content": {
+          "before": null,
+          "after": "009a20c59783991ca97ba83d33ff53f911151ad8142f435c43431a33bf9380c1"
         },
         "test_registered_gameplay_allows_exact_per_arm_provenance": {
           "before": null,
-          "after": "49bf57ba033a1a0a1a9c95b02c1ecb3245ee4caeab6277b1201c2e60171d6784"
+          "after": "94b839c8868ccd4911d84818c7eea6a316a62bcc2effa2dea580a2d6ea49c269"
         },
         "test_registered_gameplay_rejects_nonprovenance_drift": {
           "before": null,
-          "after": "87148f9b38641e633dfe494d943f24f5bbd78cd16f9ab9c31077fd9dc75fabe9"
+          "after": "3971422bceb0f6db5e916dd78919270ee0e47edd87f8a5da77180a2c9c4878df"
         },
         "test_registered_gameplay_rejects_unexpected_provenance": {
           "before": null,
-          "after": "031e44ded0aa4972d7da014befb4d37abbfb4d3628b861d6dde16b4b73ca8609"
+          "after": "bdb9ef703e118087d7489e13c510446d6ab9ab7833d161faf65fc4363a9665b8"
         },
         "test_registered_gameplay_requires_the_unprojected_checkpoint_hash": {
           "before": null,
-          "after": "ef5e0a4e922125a861550776f96ba49dba6cd427c93e89ed90d3de0094aee541"
+          "after": "34aac271c68e6e3f56d81f2e8347edc7e3ae482ecc291b5a74c544d4fac2a341"
+        },
+        "test_shared_event_checks_still_require_trigger_payload_and_identity_equality": {
+          "before": null,
+          "after": "7770afd707ed6e48436a80f1fbbe56dc91d5e3680f2d6631d936dfb02ae463fd"
         },
         "test_strict_policy_preserves_the_retained_predecessor_and_rejects_drift": {
           "before": null,
@@ -146,11 +202,11 @@
     },
     "tools/performance_cavalcade_comparison.py": {
       "before_sha256": null,
-      "after_sha256": "57ff5017cce9ba033bdde100d806ffb2ba6236c12fba31867feb2fead095f3a8",
+      "after_sha256": "94142c9624cca9b87a73b032958dc18fbcda63301bb6a084e99a19d5b9a1235b",
       "owners": {
         "@module": {
           "before": null,
-          "after": "9186655622728ba8814cf21be73090b6568ae2b9353b28392f95279b823337a0"
+          "after": "0a9c45b78a7f2ecce7c5d46a7be79adf22936ab64490813de8a77306dc0daba9"
         },
         "_hex": {
           "before": null,
@@ -162,11 +218,19 @@
         },
         "_terminal_proof": {
           "before": null,
-          "after": "4c2a147c44c21950457ac2a78a972103fb0f1d3d055b45646adcf4e669345388"
+          "after": "d488b19892cd57df82597d6c599b107b7ee278a7566b48421ac8e66a379b4a48"
         },
         "budget_report": {
           "before": null,
-          "after": "33921f6cd50c0a23920685e967a65bdaf069657b9d9ca8795d9b73db38e11b9a"
+          "after": "85e6718e3a3f52e4282973d368adc60e4db74d0d4480fae655a2b0d25aff22d6"
+        },
+        "registered_hook_ids": {
+          "before": null,
+          "after": "b11c10bff9fdf00467ad1aafda334ea51b9880e7a1b1550a3aae17f08b723874"
+        },
+        "require_ordered_registry_extension": {
+          "before": null,
+          "after": "b53df6380dc57a6e3047552610db3706b0d1ec919f19097bbaf9d0da44d97628"
         },
         "strict_comparison_policy_predecessor": {
           "before": null,

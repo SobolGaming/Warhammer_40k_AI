@@ -498,14 +498,24 @@ their source evidence.
 Both arms execute the registered v1 fixture and driver with the same bytes.
 The v1 `measure` and `verify` commands use the original exact workload
 expectations. The comparison authenticates the audit in the current
-lifecycle, the checkpoint replay origin, and the replay artifact origin.
-It verifies both complete checkpoint envelopes and includes every other
-field in the shared gameplay identity. The content and lifecycle hashes
-bind the full checkpoint on each arm. The terminal result, decisions,
-events, RNG, both viewer projections, and both event streams must match.
-The public persistence owner natively restores and replays each full
-checkpoint, including its audit. The game clock excludes evidence export
-and native verification.
+lifecycle, the two replay-origin copies, and the serialized psychic history
+origin when present. It verifies each unmodified checkpoint envelope and
+raw event-log hash. The base event log must also match the registered fixture.
+
+Each revision loads its own native move-completion rule registry. Every
+`move_rule_candidates_observed` record must carry that revision's full
+ordered registry. The registry can add hooks while preserving all earlier
+IDs and their order. Cross-revision comparison substitutes an empty hook list
+only for observations with no participants. It compares the exact remaining
+event payload, trigger identity, stable event ID and order, including the
+full records for non-empty observations. Every other checkpoint field,
+terminal result, decision, RNG value, viewer projection and viewer event
+stream is checked. The unmodified content, lifecycle and event-log hashes
+remain authenticated per revision.
+
+The public persistence owner natively restores and replays both full raw
+checkpoints, including the registry and audit, before the comparison can
+qualify. The game clock excludes evidence export and native verification.
 
 Retain the two raw checkpoints, viewer evidence, sample receipts, and native
 verification outputs. For the normal performance report, add `terminal_comparison` to each arm.

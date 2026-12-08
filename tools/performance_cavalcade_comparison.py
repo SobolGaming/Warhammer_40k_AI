@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import cast
 
 from tools.performance_policy import MAP, digest, git, object_value
 
 FAMILY = "cavalcade-authority-comparison"
-SCHEMA = "cavalcade-exact-provenance-comparison-v1"
+SCHEMA = "cavalcade-exact-provenance-comparison-v2"
 COMPARATOR = "scripts/compare_cavalcade_full_game.py"
+COMPARATOR_POLICY = "tools/performance_cavalcade_comparison.py"
 REGISTRATION = {"driver": COMPARATOR, "schema": SCHEMA}
 ARMS = ("base", "head")
 _POLICY_BEFORE = "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
@@ -51,7 +53,25 @@ def _require_keys(value: dict[str, object], required: set[str]) -> None:
         raise ValueError("Cavalcade terminal proof has unexpected or missing fields.")
 
 
-def _terminal_proof(evidence: object, comparator_sha256: str) -> tuple[str, str]:
+def registered_hook_ids(value: object) -> tuple[str, ...]:
+    if not isinstance(value, list) or not value:
+        raise ValueError("Cavalcade move-rule registry IDs must be a nonempty list.")
+    hooks: list[str] = []
+    for item in cast(list[object], value):
+        if not isinstance(item, str) or not item or item in hooks:
+            raise ValueError("Malformed or duplicate Cavalcade move-rule registry ID.")
+        hooks.append(item)
+    return tuple(hooks)
+
+
+def require_ordered_registry_extension(base: tuple[str, ...], head: tuple[str, ...]) -> None:
+    if tuple(hook for hook in head if hook in base) != base:
+        raise ValueError("Cavalcade move-rule hooks were removed, renamed, or reordered.")
+
+
+def _terminal_proof(
+    evidence: object, comparator_sha256: str
+) -> tuple[str, str, tuple[str, ...], str]:
     proof = object_value(evidence)
     _require_keys(proof, {"comparator_sha256", "expected", "verified"})
     if proof["comparator_sha256"] != comparator_sha256:
@@ -67,6 +87,8 @@ def _terminal_proof(evidence: object, comparator_sha256: str) -> tuple[str, str]
             "full_checkpoint_sha256",
             "lifecycle_sha256",
             "gameplay_sha256",
+            "raw_event_log_sha256",
+            "move_rule_hook_ids",
             "native_restore_and_replay_exact",
         },
     )
@@ -81,7 +103,12 @@ def _terminal_proof(evidence: object, comparator_sha256: str) -> tuple[str, str]
         or verified["native_restore_and_replay_exact"] is not True
     ):
         raise ValueError("Cavalcade terminal evidence disagrees with its pinned proof.")
-    return revision, _hex(verified["gameplay_sha256"], 64)
+    return (
+        revision,
+        _hex(verified["gameplay_sha256"], 64),
+        registered_hook_ids(verified["move_rule_hook_ids"]),
+        _hex(verified["raw_event_log_sha256"], 64),
+    )
 
 
 def budget_report(
@@ -108,13 +135,26 @@ def budget_report(
         for key in workload_fields
     ):
         raise ValueError("The registered Cavalcade workload changed between revisions.")
-    digest_at_base = digest(git(root, "show", f"{base}:{COMPARATOR}"))
-    if digest((root / COMPARATOR).read_bytes()) != digest_at_base:
+    comparator_at_base = git(root, "show", f"{base}:{COMPARATOR}")
+    policy_at_base = git(root, "show", f"{base}:{COMPARATOR_POLICY}")
+    if (root / COMPARATOR).read_bytes() != comparator_at_base or (
+        root / COMPARATOR_POLICY
+    ).read_bytes() != policy_at_base:
         raise ValueError("The registered Cavalcade comparator differs between revisions.")
+    digest_at_base = digest(comparator_at_base)
     if any("terminal_comparison" not in arm for arm in (before, after)):
         raise ValueError("Registered Cavalcade terminal proof is required for both arms.")
-    base_revision, base_gameplay = _terminal_proof(before["terminal_comparison"], digest_at_base)
-    head_revision, head_gameplay = _terminal_proof(after["terminal_comparison"], digest_at_base)
+    base_revision, base_gameplay, base_hooks, base_events = _terminal_proof(
+        before["terminal_comparison"], digest_at_base
+    )
+    head_revision, head_gameplay, head_hooks, _ = _terminal_proof(
+        after["terminal_comparison"], digest_at_base
+    )
+    require_ordered_registry_extension(base_hooks, head_hooks)
+    fixture = base_family["registered_full_game_fixture"]
+    workload = object_value(json.loads(git(root, "show", f"{base}:{fixture}")))
+    if base_events != object_value(workload["expected"])["event_log_sha256"]:
+        raise ValueError("Cavalcade base event hash differs from the registered fixture.")
     if base_revision != base or head_revision == base or base_gameplay != head_gameplay:
         raise ValueError("Cavalcade evidence does not bind matching gameplay on exact revisions.")
     git(root, "merge-base", "--is-ancestor", head_revision, "HEAD")

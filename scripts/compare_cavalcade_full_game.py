@@ -13,7 +13,16 @@ from pathlib import Path
 from typing import cast
 
 from tests.support.cavalcade_native_fight import view_evidence
-from tools.performance_policy import canonical_digest, digest, git, object_value, read_object
+from tools.performance_cavalcade_comparison import (
+    COMPARATOR,
+    COMPARATOR_POLICY,
+    FAMILY,
+    REGISTRATION,
+    SCHEMA,
+    registered_hook_ids,
+    require_ordered_registry_extension,
+)
+from tools.performance_policy import MAP, canonical_digest, digest, git, object_value, read_object
 
 from scripts.measure_cavalcade_full_game import (
     DRIVER,
@@ -29,10 +38,11 @@ from scripts.measure_order65 import _host_inventory
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.build_identity import verified_engine_build_identity
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
+from warhammer40k_core.engine.faction_content.unit_move_completed import (
+    move_completion_rule_registry,
+)
 from warhammer40k_core.engine.phase import BattlePhase
 
-SCHEMA = "cavalcade-exact-provenance-comparison-v1"
-COMPARATOR = "scripts/compare_cavalcade_full_game.py"
 AUDIT_FIELD = "runtime_content_audit"
 ARM_NAMES = ("base", "head")
 TIMEOUT_SECONDS = 3600
@@ -48,13 +58,55 @@ def _sha256(value: object) -> str:
     return value
 
 
-def _gameplay_lifecycle(value: object, expected_audit: str) -> dict[str, object]:
+def _native_hook_ids() -> tuple[str, ...]:
+    return registered_hook_ids(
+        [binding.hook_id for binding in move_completion_rule_registry().bindings]
+    )
+
+
+def _payload_hash(value: object) -> str:
+    return digest(canonical_json(value).encode("utf-8"))
+
+
+def _gameplay_events(value: object, hook_ids: tuple[str, ...]) -> list[object]:
+    if not isinstance(value, list):
+        raise TypeError("Cavalcade checkpoint event records must be a list.")
+    projected: list[object] = []
+    for entry in cast(list[object], value):
+        event = object_value(entry)
+        if event.get("event_type") == "move_rule_candidates_observed":
+            payload = object_value(event["payload"])
+            _require(
+                payload.keys() == {"game_id", "trigger_event_id", "hook_ids", "participants"}
+                and registered_hook_ids(payload["hook_ids"]) == hook_ids
+                and isinstance(payload["participants"], list),
+                "Cavalcade move-rule observation differs from its native ordered registry.",
+            )
+            if payload["participants"] == []:
+                projected_payload: dict[str, object] = {**payload, "hook_ids": []}
+                event = {**event, "payload": projected_payload}
+        projected.append(event)
+    return projected
+
+
+def _gameplay_lifecycle(
+    value: object, expected_audit: str, hook_ids: tuple[str, ...]
+) -> dict[str, object]:
     lifecycle = dict(object_value(value))
     audit = object_value(lifecycle.pop(AUDIT_FIELD, None))
     _require(
-        bool(audit) and canonical_digest(audit) == expected_audit,
+        canonical_digest(audit) == expected_audit,
         "Cavalcade runtime_content_audit differs from the exact revision's expected content.",
     )
+    _require(
+        registered_hook_ids(audit["move_completion_rule_hook_ids"]) == hook_ids,
+        "Cavalcade runtime audit differs from its native ordered move-rule registry.",
+    )
+    decisions = object_value(lifecycle["decisions"])
+    lifecycle["decisions"] = {
+        **decisions,
+        "event_log": _gameplay_events(decisions["event_log"], hook_ids),
+    }
     return lifecycle
 
 
@@ -63,37 +115,48 @@ def gameplay_evidence(
     terminal: dict[str, object],
     *,
     expected_audit: str,
+    hook_ids: tuple[str, ...],
 ) -> dict[str, object]:
-    """Authenticate the three explicit lifecycle copies; keep all other gameplay fields."""
+    """Authenticate raw checkpoint hashes and project only approved provenance."""
     _sha256(expected_audit)
     lifecycle = object_value(checkpoint["lifecycle"])
+    event_log = object_value(lifecycle["decisions"])["event_log"]
     without_content_hash = {
         key: value for key, value in checkpoint.items() if key != "content_hash"
     }
     for field, payload in (
         ("lifecycle_hash", lifecycle),
         ("content_hash", without_content_hash),
+        ("event_log_hash", event_log),
     ):
-        actual = digest(canonical_json(validate_json_value(payload)).encode("utf-8"))
-        _require(checkpoint[field] == actual, f"Cavalcade checkpoint {field} drifted.")
+        _require(
+            checkpoint[field] == _payload_hash(payload), f"Cavalcade checkpoint {field} drifted."
+        )
     initial = object_value(checkpoint["initial_replay_lifecycle"])
     replay = object_value(checkpoint["replay_artifact"])
     _require(
         canonical_digest(initial) == canonical_digest(replay["initial_lifecycle"]),
         "Cavalcade replay origin differs from the checkpoint origin.",
     )
-    # Integrity hashes above bind the full checkpoint, including provenance.
-    # Only their two derived values are omitted from cross-revision equality.
+    # Native replay retains the independently checked raw hashes and events.
+    # Cross-revision equality includes the actual ordered projected event records.
     gameplay = {
         key: value
         for key, value in checkpoint.items()
-        if key not in {"content_hash", "lifecycle_hash"}
+        if key not in {"content_hash", "lifecycle_hash", "event_log_hash"}
     }
-    gameplay["lifecycle"] = _gameplay_lifecycle(lifecycle, expected_audit)
-    gameplay["initial_replay_lifecycle"] = _gameplay_lifecycle(initial, expected_audit)
+    current = _gameplay_lifecycle(lifecycle, expected_audit, hook_ids)
+    if "psychic_modifier_history_origin" in current:
+        current["psychic_modifier_history_origin"] = _gameplay_lifecycle(
+            current["psychic_modifier_history_origin"], expected_audit, hook_ids
+        )
+    initial_gameplay = _gameplay_lifecycle(initial, expected_audit, hook_ids)
+    gameplay["lifecycle"] = current
+    gameplay["initial_replay_lifecycle"] = initial_gameplay
     gameplay["replay_artifact"] = {
         **replay,
-        "initial_lifecycle": _gameplay_lifecycle(replay["initial_lifecycle"], expected_audit),
+        "initial_lifecycle": initial_gameplay,
+        "event_records": _gameplay_events(replay["event_records"], hook_ids),
     }
     return {"checkpoint": gameplay, "terminal": terminal}
 
@@ -146,7 +209,11 @@ def _terminal(session: LocalGameSession) -> dict[str, object]:
 
 
 def _require_registered_terminal(
-    workload: dict[str, object], checkpoint: dict[str, object], terminal: dict[str, object]
+    workload: dict[str, object],
+    checkpoint: dict[str, object],
+    terminal: dict[str, object],
+    *,
+    side: str,
 ) -> None:
     expected = object_value(workload["expected"])
     rounds = expected["battle_rounds"]
@@ -169,7 +236,14 @@ def _require_registered_terminal(
         and canonical_digest(result) == expected["game_result_sha256"],
         "Cavalcade terminal trace drifted from the registered workload.",
     )
-    for name in ("decision_records", "event_log", "rng_state"):
+    # Anchor the comparison in the immutable fixture's full raw base history.
+    # The head's raw event hash is enforced by its checkpoint and native replay.
+    names = (
+        ("decision_records", "rng_state", "event_log")
+        if side == "base"
+        else ("decision_records", "rng_state")
+    )
+    for name in names:
         _require(checkpoint[f"{name}_hash"] == expected[f"{name}_sha256"], f"{name} drifted.")
     _require(
         canonical_digest(checkpoint["source_identity"])
@@ -203,7 +277,10 @@ def _capture(output: Path, revision: str, expected_audit: str) -> None:
     _write(output / "terminal.json", terminal)
     _require(_revision(ROOT) == revision, "Cavalcade revision changed during capture.")
     # Retain raw evidence even if a later provenance, equality or replay check rejects it.
-    gameplay_evidence(checkpoint, terminal, expected_audit=expected_audit)
+    hook_ids = _native_hook_ids()
+    gameplay = gameplay_evidence(
+        checkpoint, terminal, expected_audit=expected_audit, hook_ids=hook_ids
+    )
     cpu, memory = _host_inventory()
     _write(
         output / "sample.json",
@@ -213,6 +290,8 @@ def _capture(output: Path, revision: str, expected_audit: str) -> None:
             "fixture_sha256": digest((ROOT / fixture).read_bytes()),
             "workload_sha256": digest((ROOT / DRIVER).read_bytes()),
             "comparator_sha256": digest(Path(__file__).read_bytes()),
+            "gameplay_sha256": canonical_digest(gameplay),
+            "move_rule_hook_ids": list(hook_ids),
             "lock_sha256": digest((ROOT / "uv.lock").read_bytes()),
             "seconds": elapsed,
             "host": {
@@ -227,27 +306,56 @@ def _capture(output: Path, revision: str, expected_audit: str) -> None:
     )
 
 
-def _verify(output: Path, revision: str, expected_audit: str) -> None:
-    _require(_revision(ROOT) == revision, "Cavalcade verification revision drifted.")
-    _, workload = _load_workload()
-    sample = read_object(output / "sample.json")
-    _require(
-        sample["revision"] == revision
-        and sample["runtime_build_id"] == verified_engine_build_identity().build_id
-        and sample["comparator_sha256"] == digest(Path(__file__).read_bytes()),
-        "Cavalcade verification inputs differ from capture inputs.",
+def verify_checkpoint(
+    checkpoint: dict[str, object],
+    terminal: dict[str, object],
+    workload: dict[str, object],
+    *,
+    expected_audit: str,
+    side: str,
+) -> dict[str, object]:
+    """Verify saved evidence with the exact revision's native session and registry."""
+    hook_ids = _native_hook_ids()
+    gameplay = gameplay_evidence(
+        checkpoint, terminal, expected_audit=expected_audit, hook_ids=hook_ids
     )
-    checkpoint = read_object(output / "checkpoint.json")
-    terminal = read_object(output / "terminal.json")
-    gameplay = gameplay_evidence(checkpoint, terminal, expected_audit=expected_audit)
-    _require_registered_terminal(workload, checkpoint, terminal)
-    # The public persistence owner verifies the full integrity envelope and
-    # natively replays every decision to the exact, unprojected lifecycle.
+    _require_registered_terminal(workload, checkpoint, terminal, side=side)
     restored = LocalGameSession.from_persistence_payload(validate_json_value(checkpoint))
     _require(
         canonical_digest(restored.to_persistence_payload()) == canonical_digest(checkpoint)
         and canonical_digest(_terminal(restored)) == canonical_digest(terminal),
         "Cavalcade native restore/replay or the terminal viewer evidence drifted.",
+    )
+    return {
+        "gameplay_sha256": canonical_digest(gameplay),
+        "move_rule_hook_ids": list(hook_ids),
+        "raw_event_log_sha256": checkpoint["event_log_hash"],
+        "native_restore_and_replay_exact": True,
+    }
+
+
+def _verify(output: Path, revision: str, expected_audit: str, side: str) -> None:
+    _require(_revision(ROOT) == revision, "Cavalcade verification revision drifted.")
+    fixture, workload = _load_workload()
+    sample = read_object(output / "sample.json")
+    _require(
+        sample["revision"] == revision
+        and sample["runtime_build_id"] == verified_engine_build_identity().build_id
+        and sample["comparator_sha256"] == digest(Path(__file__).read_bytes())
+        and sample["fixture_sha256"] == digest((ROOT / fixture).read_bytes())
+        and sample["workload_sha256"] == digest((ROOT / DRIVER).read_bytes())
+        and sample["lock_sha256"] == digest((ROOT / "uv.lock").read_bytes()),
+        "Cavalcade verification inputs differ from capture inputs.",
+    )
+    checkpoint_path = output / "checkpoint.json"
+    checkpoint = read_object(checkpoint_path)
+    terminal = read_object(output / "terminal.json")
+    verified = verify_checkpoint(
+        checkpoint, terminal, workload, expected_audit=expected_audit, side=side
+    )
+    _require(
+        all(verified[key] == sample[key] for key in ("gameplay_sha256", "move_rule_hook_ids")),
+        "Cavalcade verified gameplay or registry differs from the capture.",
     )
     _require(_revision(ROOT) == revision, "Cavalcade revision changed during verification.")
     _write(
@@ -256,15 +364,14 @@ def _verify(output: Path, revision: str, expected_audit: str) -> None:
             "schema": SCHEMA,
             "revision": revision,
             "runtime_content_audit_sha256": expected_audit,
-            "full_checkpoint_sha256": digest((output / "checkpoint.json").read_bytes()),
+            "full_checkpoint_sha256": digest(checkpoint_path.read_bytes()),
             "lifecycle_sha256": checkpoint["lifecycle_hash"],
-            "gameplay_sha256": canonical_digest(gameplay),
-            "native_restore_and_replay_exact": True,
+            **verified,
         },
     )
 
 
-def _run_arm(root: Path, mode: str, output: Path, revision: str, audit: str) -> None:
+def _run_arm(root: Path, mode: str, output: Path, revision: str, audit: str, *, side: str) -> None:
     with (output / f"{mode}.log").open("xb") as log:
         subprocess.run(
             [
@@ -275,6 +382,7 @@ def _run_arm(root: Path, mode: str, output: Path, revision: str, audit: str) -> 
                 str(output),
                 revision,
                 audit,
+                *(("--side", side) if mode == "verify" else ()),
             ],
             cwd=root,
             env={**os.environ, "PYTHONPATH": os.pathsep.join((str(root / "src"), str(root)))},
@@ -285,12 +393,33 @@ def _run_arm(root: Path, mode: str, output: Path, revision: str, audit: str) -> 
         )
 
 
+def require_matching_arms(before: dict[str, object], after: dict[str, object]) -> str:
+    require_ordered_registry_extension(
+        registered_hook_ids(before["move_rule_hook_ids"]),
+        registered_hook_ids(after["move_rule_hook_ids"]),
+    )
+    gameplay_digest = _sha256(before["gameplay_sha256"])
+    _require(
+        gameplay_digest == after["gameplay_sha256"],
+        "Cavalcade terminal gameplay differs outside approved registry and audit provenance.",
+    )
+    return gameplay_digest
+
+
 def _measure(roots: dict[str, Path], pins: dict[str, str], output: Path) -> None:
     revisions = {side: _revision(root) for side, root in roots.items()}
     _require(revisions["base"] != revisions["head"], "Cavalcade comparison needs two revisions.")
     git(roots["head"], "merge-base", "--is-ancestor", revisions["base"], revisions["head"])
     fixture, _ = _load_workload()
-    for name in (DRIVER, fixture, "uv.lock"):
+    comparator = Path(__file__).read_bytes()
+    for root in roots.values():
+        families = object_value(read_object(root / MAP)["families"])
+        _require(
+            object_value(families[FAMILY]).get("terminal_comparison") == REGISTRATION
+            and (root / COMPARATOR).read_bytes() == comparator,
+            "Both Cavalcade revisions must register these exact comparator bytes.",
+        )
+    for name in (DRIVER, COMPARATOR_POLICY, fixture, "uv.lock"):
         _require(
             (roots["base"] / name).read_bytes() == (roots["head"] / name).read_bytes(),
             f"Cavalcade comparison input differs at {name}.",
@@ -303,28 +432,22 @@ def _measure(roots: dict[str, Path], pins: dict[str, str], output: Path) -> None
             for side in ARM_NAMES
         },
     )
-    gameplay: dict[str, dict[str, object]] = {}
     for side in ARM_NAMES:
         destination = output / side
         destination.mkdir()
         print(f"Capturing Cavalcade {side} at {revisions[side]}", flush=True)
-        _run_arm(roots[side], "capture", destination, revisions[side], pins[side])
-        gameplay[side] = gameplay_evidence(
-            read_object(destination / "checkpoint.json"),
-            read_object(destination / "terminal.json"),
-            expected_audit=pins[side],
-        )
-    gameplay_digest = require_matching_gameplay(gameplay["base"], gameplay["head"])
+        _run_arm(roots[side], "capture", destination, revisions[side], pins[side], side=side)
+    before, after = (read_object(output / side / "sample.json") for side in ARM_NAMES)
+    require_matching_arms(before, after)
+    verified: dict[str, dict[str, object]] = {}
     for side in ARM_NAMES:
         print(f"Verifying exact Cavalcade restore/replay for {side}", flush=True)
-        _run_arm(roots[side], "verify", output / side, revisions[side], pins[side])
+        _run_arm(roots[side], "verify", output / side, revisions[side], pins[side], side=side)
+        verified[side] = read_object(output / side / "verification.json")
+    gameplay_digest = require_matching_arms(verified["base"], verified["head"])
     _write(
         output / "terminal-comparison.json",
-        {
-            "schema": SCHEMA,
-            "gameplay_sha256": gameplay_digest,
-            **{side: read_object(output / side / "verification.json") for side in ARM_NAMES},
-        },
+        {"schema": SCHEMA, "gameplay_sha256": gameplay_digest, **verified},
     )
 
 
@@ -341,6 +464,8 @@ def main() -> None:
         arm.add_argument("output", type=Path)
         arm.add_argument("revision")
         arm.add_argument("audit", type=_sha256)
+        if mode == "verify":
+            arm.add_argument("--side", choices=ARM_NAMES, required=True)
     args = parser.parse_args()
     if args.mode == "measure":
         _measure(
@@ -351,7 +476,7 @@ def main() -> None:
     elif args.mode == "capture":
         _capture(args.output, args.revision, args.audit)
     else:
-        _verify(args.output, args.revision, args.audit)
+        _verify(args.output, args.revision, args.audit, args.side)
 
 
 if __name__ == "__main__":

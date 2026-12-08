@@ -14,7 +14,7 @@
       "workload_id": "cavalcade-v995-setup-to-complete-v1",
       "terminal_comparison": {
         "driver": "scripts/compare_cavalcade_full_game.py",
-        "schema": "cavalcade-exact-provenance-comparison-v1"
+        "schema": "cavalcade-exact-provenance-comparison-v2"
       }
     },
     "visibility": {
