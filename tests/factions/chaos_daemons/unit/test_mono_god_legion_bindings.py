@@ -1913,7 +1913,7 @@ def test_droning_shroud_shooting_declaration_and_restore(
             DistanceMeasurementContext.from_models(bearer, model).closest_distance_inches()
             for model in members
         )
-        assert distance == pytest.approx(6.0687, abs=0.01)
+        assert abs(distance - 6.0687) <= 0.01
     anchor(battle, physical=True)
     vigour = request(
         battle.session.advance_until_decision_or_terminal(),
@@ -3724,7 +3724,7 @@ def _command_rule_battle_shock_results(
     session: LocalGameSession, source_id: str
 ) -> tuple[BattleShockResult, ...]:
     records = session.lifecycle.decision_controller.event_log.records
-    results = []
+    results: list[BattleShockResult] = []
     for row in events(session, "battle_shock_test_resolved"):
         result = BattleShockResult.from_payload(
             cast(BattleShockResultPayload, row["battle_shock_result"])
@@ -3959,10 +3959,11 @@ def test_plague_legion_command_targets_measure_elevation() -> None:
         state=battle.state, unit_instance_id="foe:edge"
     )
     assert DistanceMeasurementContext.from_models(bearer, near).closest_distance_inches() < 9
-    assert min(
+    edge_distance = min(
         DistanceMeasurementContext.from_models(bearer, model).closest_distance_inches()
         for model in edge_models
-    ) == pytest.approx(9.0914, abs=0.01)
+    )
+    assert abs(edge_distance - 9.0914) <= 0.01
     anchor(battle)
 
     session = battle.session
