@@ -276,101 +276,101 @@
     },
     "docs/performance/current/queue10-daemons-cavalcade-authority-comparison.json": {
       "before_sha256": null,
-      "after_sha256": "b101d478e1a07cafae073185fe383e857b295f613296215fe46b679d8ebb257d",
+      "after_sha256": "1194c080d73fdd03a8fcc31c240d2cdbc27c317353bd09d998be1494a114ac38",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b101d478e1a07cafae073185fe383e857b295f613296215fe46b679d8ebb257d"
+          "after": "1194c080d73fdd03a8fcc31c240d2cdbc27c317353bd09d998be1494a114ac38"
         }
       }
     },
     "docs/performance/current/queue10-daemons-dice.json": {
       "before_sha256": null,
-      "after_sha256": "a2251f401ccbf2d5c96e8dba5f55b38773c71f769893b4deef6ef2e865c041b6",
+      "after_sha256": "bd57594a690fe38fdeea82b76c93ec6ea5d1cf136ccad25875e39ba358c79dc4",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a2251f401ccbf2d5c96e8dba5f55b38773c71f769893b4deef6ef2e865c041b6"
+          "after": "bd57594a690fe38fdeea82b76c93ec6ea5d1cf136ccad25875e39ba358c79dc4"
         }
       }
     },
     "docs/performance/current/queue10-daemons-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "e026f1a5edbf46bcb35282e976d39dec0a3aa53f278f1a06913cd3908aa53362",
+      "after_sha256": "486868a5c7ff6de75c937efa8997033c1eddcfc10b657750d74a7294fc95d785",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e026f1a5edbf46bcb35282e976d39dec0a3aa53f278f1a06913cd3908aa53362"
+          "after": "486868a5c7ff6de75c937efa8997033c1eddcfc10b657750d74a7294fc95d785"
         }
       }
     },
     "docs/performance/current/queue10-daemons-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "215cc1c6a660fc6662d42363cd2a5a3e790b18b0eab6df99134be44792666506",
+      "after_sha256": "73f75a996e72dc5c2491aa86d10ee83f9211d497159fe8b6d3cce5405bc66ea3",
       "owners": {
         "@document": {
           "before": null,
-          "after": "215cc1c6a660fc6662d42363cd2a5a3e790b18b0eab6df99134be44792666506"
+          "after": "73f75a996e72dc5c2491aa86d10ee83f9211d497159fe8b6d3cce5405bc66ea3"
         }
       }
     },
     "docs/performance/current/queue10-daemons-fight.json": {
       "before_sha256": null,
-      "after_sha256": "be6140ede5de88b3b32c1428d07c781d006b69c225a48ab153ed79f5f343893f",
+      "after_sha256": "a02286dab01dcefeb62f63a127a521617e6295efe5133ea8c53ef6338881869b",
       "owners": {
         "@document": {
           "before": null,
-          "after": "be6140ede5de88b3b32c1428d07c781d006b69c225a48ab153ed79f5f343893f"
+          "after": "a02286dab01dcefeb62f63a127a521617e6295efe5133ea8c53ef6338881869b"
         }
       }
     },
     "docs/performance/current/queue10-daemons-movement.json": {
       "before_sha256": null,
-      "after_sha256": "bff4a6f7420ba61cb950f374c282470b6f2f4ba522d3a527fdccf16cfe1b200f",
+      "after_sha256": "a2ae879258f0c9fc7356e9ac7ddbf323b11f09254de7fdff63fd223b6492934f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "bff4a6f7420ba61cb950f374c282470b6f2f4ba522d3a527fdccf16cfe1b200f"
+          "after": "a2ae879258f0c9fc7356e9ac7ddbf323b11f09254de7fdff63fd223b6492934f"
         }
       }
     },
     "docs/performance/current/queue10-daemons-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "c0320f4fe1088e383ccaad1280eeeebf118e5d248082ebea814047c8a586a1da",
+      "after_sha256": "1bcffc59791bd4d65e48187e5c118cbf0cd56dbb654514eaa3470027f09981e9",
       "owners": {
         "@document": {
           "before": null,
-          "after": "c0320f4fe1088e383ccaad1280eeeebf118e5d248082ebea814047c8a586a1da"
+          "after": "1bcffc59791bd4d65e48187e5c118cbf0cd56dbb654514eaa3470027f09981e9"
         }
       }
     },
     "docs/performance/current/queue10-daemons-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "87ca4e47dea8cdda82ae5d8993247437d9e5658728d519e40fa9e4adf2b7f481",
+      "after_sha256": "ce839f974bf14293726b8bb3aa88f4742da40c21ff4e14eb7abb946b994bbef4",
       "owners": {
         "@document": {
           "before": null,
-          "after": "87ca4e47dea8cdda82ae5d8993247437d9e5658728d519e40fa9e4adf2b7f481"
+          "after": "ce839f974bf14293726b8bb3aa88f4742da40c21ff4e14eb7abb946b994bbef4"
         }
       }
     },
     "docs/performance/current/queue10-daemons-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "8774284616eb202a9d99a7b42f2199d5f166f33bb9a104bd6d3051936623e83e",
+      "after_sha256": "1924796560f5a2efdea52a9b841f516e3a6bd5c00b02a52bbdff4ddd94e5b038",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8774284616eb202a9d99a7b42f2199d5f166f33bb9a104bd6d3051936623e83e"
+          "after": "1924796560f5a2efdea52a9b841f516e3a6bd5c00b02a52bbdff4ddd94e5b038"
         }
       }
     },
     "docs/performance/current/queue10-daemons-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "6f75a70ef2922ad2a9649c9eed3ee8e33eb9810852c8b5a0ebda9c8b62069876",
+      "after_sha256": "f089536acdae352e2cb2cc1d32de8f9f8b5e3ca829049b5939af5e583d7415ef",
       "owners": {
         "@document": {
           "before": null,
-          "after": "6f75a70ef2922ad2a9649c9eed3ee8e33eb9810852c8b5a0ebda9c8b62069876"
+          "after": "f089536acdae352e2cb2cc1d32de8f9f8b5e3ca829049b5939af5e583d7415ef"
         }
       }
     },
@@ -3062,7 +3062,7 @@
     },
     "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py": {
       "before_sha256": null,
-      "after_sha256": "232ca2aeb4d05f0b328046a8bc945e34078ccf1781544b1c6de16a074fd81d7a",
+      "after_sha256": "a59898a5b6eb1855f66d6b6de407adec7ce6a456311a46ba2f41b950b5708f5c",
       "owners": {
         "@module": {
           "before": null,
@@ -3078,7 +3078,7 @@
         },
         "_command_rule_battle_shock_results": {
           "before": null,
-          "after": "0237328ea3a3faf4d9dece95b078b9a0eb4c71674ab7c0343c5904ed0ba088ee"
+          "after": "4641f5a40be41377bdd7d405f6154b39d5328dd94ba6ac2d99e64ce4a81a0d83"
         },
         "_complete_legion_charge": {
           "before": null,
@@ -3126,7 +3126,7 @@
         },
         "test_droning_shroud_shooting_declaration_and_restore": {
           "before": null,
-          "after": "18b3b3ee72b351df811467c6c0ed643eefe92b97880d627689784c12d8960a2e"
+          "after": "cb8b9de03d80b1e54c5ae1c218502b434d9bc6ef1a4804782e9233b4ecfc918b"
         },
         "test_exact_face_failure_reads_the_final_reroll_and_uses_target_lineage": {
           "before": null,
@@ -3222,7 +3222,7 @@
         },
         "test_plague_legion_command_targets_measure_elevation": {
           "before": null,
-          "after": "3f0831384cbd2fa695c884908438ef33a5ea7376874b33ab3f02747d741c64c1"
+          "after": "200be5e6a6ab8b83cc37acaa171c57a5281dad355a40df453ff27ef61197cd2f"
         },
         "test_plague_of_woes_follows_its_miasma_result_and_replays": {
           "before": null,

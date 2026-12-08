@@ -7,7 +7,7 @@
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
-      "memory_bytes": 67359350784,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,7 +16,7 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c0ac52e0a4504b8d6c92fdc9d1b013fb74e834aea112c895327a5b24908662a0",
     "samples": {
       "setup-to-game-completed": [
-        779.692088365
+        775.495142387
       ]
     },
     "terminal_comparison": {
@@ -55,7 +55,7 @@
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
-      "memory_bytes": 67359350784,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -64,13 +64,13 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:507aba5de74d67686e504ef76f6af5b02bc17b036e73e895ed228dd3eaa10b85",
     "samples": {
       "setup-to-game-completed": [
-        780.635332632
+        778.9340218089999
       ]
     },
     "terminal_comparison": {
       "comparator_sha256": "03221c3b4f95088c16714b2283219174364098bc5d9f9e91050954c1ff68021e",
       "expected": {
-        "revision": "9a377e134aa89388f5c63716b88927dc5ce29c61",
+        "revision": "bee98cd6dcdb489504869fec25677454f15772b4",
         "runtime_content_audit_sha256": "3b39318b30d00eeab02b3079e8391c6d99cdf2ae824c5af67db3e2e6799be353"
       },
       "verified": {
@@ -86,14 +86,14 @@
         ],
         "native_restore_and_replay_exact": true,
         "raw_event_log_sha256": "e2c4b81f3d184993fbcffe311f97dfe689703441d25ca8b0f0c6a199b30ced37",
-        "revision": "9a377e134aa89388f5c63716b88927dc5ce29c61",
+        "revision": "bee98cd6dcdb489504869fec25677454f15772b4",
         "runtime_content_audit_sha256": "3b39318b30d00eeab02b3079e8391c6d99cdf2ae824c5af67db3e2e6799be353",
         "schema": "cavalcade-exact-provenance-comparison-v2"
       }
     },
     "workload_sha256": "77088906d4126c489a14f8260b95c032685f66294daeed3ed74bd23cd360b004"
   },
-  "head_input_digest": "0accea7d76f7f2ef9ad28d8bed0e7521a2da689563429b161046e174db988454",
+  "head_input_digest": "bdbc0f79eaa1d831983d47b78dc9af6a148f12f5ee8d92bb63abfb376eb09e04",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:507aba5de74d67686e504ef76f6af5b02bc17b036e73e895ed228dd3eaa10b85",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",
