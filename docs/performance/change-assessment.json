@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "dbb755a2caf339c274adf81ba64c7c7dbed53d3d",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:507aba5de74d67686e504ef76f6af5b02bc17b036e73e895ed228dd3eaa10b85",
-  "operation_map_sha256": "d20a11fa0bca1f1eaac9f759de9d0e10b5fe9b32a3d2238bb8ea83a265b01f8b",
+  "base": "3ca6feac889e4887dbb3fcab9c6ac237868f821f",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:87026b7e2afa83d02d9147b35bf373846eb9c04ae21bf69ea94082bd404ca963",
+  "operation_map_sha256": "8ed0167b2a176825ccf4287b4e26cbeda191932f698bbf30198a4e39fd3ecea3",
   "changes": {
     "FACTION_INTEGRATION.md": {
       "before_sha256": "ce5b7bff367341aebcaddc5f2fff5cee323c9a21d55ed31a3193d0acfd9fb974",
@@ -224,6 +224,26 @@
         }
       }
     },
+    "data/source_audits/daemons_mono_god_v995_roster/legacy-catalog.json.gz": {
+      "before_sha256": null,
+      "after_sha256": "ae3633c34cdf5a9cf39d9272c6169a378aa4b0927462a72fef3df2c08663b827",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "ae3633c34cdf5a9cf39d9272c6169a378aa4b0927462a72fef3df2c08663b827"
+        }
+      }
+    },
+    "data/source_audits/daemons_mono_god_v995_roster/source-links.json": {
+      "before_sha256": null,
+      "after_sha256": "a072004876dd5f874ecb0cfa6695b95062911f79308039aa6b1d318505a28d3b",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "a072004876dd5f874ecb0cfa6695b95062911f79308039aa6b1d318505a28d3b"
+        }
+      }
+    },
     "docs/ABILITY_SUPPORT_MATRIX_V2.md": {
       "before_sha256": "3774e673eb8fd84b9eae5ff924ef39a0e86c6148307c4d7b7a66dfff13d70842",
       "after_sha256": "f9cbf7cffd20cf3582b29c0ff0f62599955f4dd84860d67631e981504774dd32",
@@ -276,111 +296,111 @@
     },
     "docs/performance/current/queue10-daemons-cavalcade-authority-comparison.json": {
       "before_sha256": null,
-      "after_sha256": "1194c080d73fdd03a8fcc31c240d2cdbc27c317353bd09d998be1494a114ac38",
+      "after_sha256": "0c1eddcf95eed4ca8c8ed82354c838f49cb20b4ac0309f7b8230237fb5bbb863",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1194c080d73fdd03a8fcc31c240d2cdbc27c317353bd09d998be1494a114ac38"
+          "after": "0c1eddcf95eed4ca8c8ed82354c838f49cb20b4ac0309f7b8230237fb5bbb863"
         }
       }
     },
     "docs/performance/current/queue10-daemons-dice.json": {
       "before_sha256": null,
-      "after_sha256": "bd57594a690fe38fdeea82b76c93ec6ea5d1cf136ccad25875e39ba358c79dc4",
+      "after_sha256": "2913bb41263fee556a7d660a1c13d3ea053d8445c0ff21ad1761bf8aa3b2222e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "bd57594a690fe38fdeea82b76c93ec6ea5d1cf136ccad25875e39ba358c79dc4"
+          "after": "2913bb41263fee556a7d660a1c13d3ea053d8445c0ff21ad1761bf8aa3b2222e"
         }
       }
     },
     "docs/performance/current/queue10-daemons-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "486868a5c7ff6de75c937efa8997033c1eddcfc10b657750d74a7294fc95d785",
+      "after_sha256": "2da61b47541126134a6e265e1e670c838151932bab5cf45842df295231c2a288",
       "owners": {
         "@document": {
           "before": null,
-          "after": "486868a5c7ff6de75c937efa8997033c1eddcfc10b657750d74a7294fc95d785"
+          "after": "2da61b47541126134a6e265e1e670c838151932bab5cf45842df295231c2a288"
         }
       }
     },
     "docs/performance/current/queue10-daemons-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "73f75a996e72dc5c2491aa86d10ee83f9211d497159fe8b6d3cce5405bc66ea3",
+      "after_sha256": "03255fc9087b312cb3bf42648034d7f05166c9ee81c5956f721d630defc6a0b2",
       "owners": {
         "@document": {
           "before": null,
-          "after": "73f75a996e72dc5c2491aa86d10ee83f9211d497159fe8b6d3cce5405bc66ea3"
+          "after": "03255fc9087b312cb3bf42648034d7f05166c9ee81c5956f721d630defc6a0b2"
         }
       }
     },
     "docs/performance/current/queue10-daemons-fight.json": {
       "before_sha256": null,
-      "after_sha256": "a02286dab01dcefeb62f63a127a521617e6295efe5133ea8c53ef6338881869b",
+      "after_sha256": "5f0e24bbcae660920c740f26a1663b8b7f3e08e9e34a8fbcb22e82cd5482c297",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a02286dab01dcefeb62f63a127a521617e6295efe5133ea8c53ef6338881869b"
+          "after": "5f0e24bbcae660920c740f26a1663b8b7f3e08e9e34a8fbcb22e82cd5482c297"
         }
       }
     },
     "docs/performance/current/queue10-daemons-movement.json": {
       "before_sha256": null,
-      "after_sha256": "a2ae879258f0c9fc7356e9ac7ddbf323b11f09254de7fdff63fd223b6492934f",
+      "after_sha256": "15fa541f6926a557818966c90769358d3843953962802c69b9da9200baac611f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a2ae879258f0c9fc7356e9ac7ddbf323b11f09254de7fdff63fd223b6492934f"
+          "after": "15fa541f6926a557818966c90769358d3843953962802c69b9da9200baac611f"
         }
       }
     },
     "docs/performance/current/queue10-daemons-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "1bcffc59791bd4d65e48187e5c118cbf0cd56dbb654514eaa3470027f09981e9",
+      "after_sha256": "0205f013f7408abb63942162cde05ae67d03dfd10571c7704a7700590467c18e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1bcffc59791bd4d65e48187e5c118cbf0cd56dbb654514eaa3470027f09981e9"
+          "after": "0205f013f7408abb63942162cde05ae67d03dfd10571c7704a7700590467c18e"
         }
       }
     },
     "docs/performance/current/queue10-daemons-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "ce839f974bf14293726b8bb3aa88f4742da40c21ff4e14eb7abb946b994bbef4",
+      "after_sha256": "68af411a6d4334333842b6bbf69ae097804e37e24837704e7b570a94cf693447",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ce839f974bf14293726b8bb3aa88f4742da40c21ff4e14eb7abb946b994bbef4"
+          "after": "68af411a6d4334333842b6bbf69ae097804e37e24837704e7b570a94cf693447"
         }
       }
     },
     "docs/performance/current/queue10-daemons-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "1924796560f5a2efdea52a9b841f516e3a6bd5c00b02a52bbdff4ddd94e5b038",
+      "after_sha256": "467abf55b5058220228205bf88f9e7d767170116c6d744edfbf721af7d56db17",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1924796560f5a2efdea52a9b841f516e3a6bd5c00b02a52bbdff4ddd94e5b038"
+          "after": "467abf55b5058220228205bf88f9e7d767170116c6d744edfbf721af7d56db17"
         }
       }
     },
     "docs/performance/current/queue10-daemons-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "f089536acdae352e2cb2cc1d32de8f9f8b5e3ca829049b5939af5e583d7415ef",
+      "after_sha256": "90ae25decb7ea7c56c9f20872d23461dbf89df1eefac26452f7dbe54b760e9c1",
       "owners": {
         "@document": {
           "before": null,
-          "after": "f089536acdae352e2cb2cc1d32de8f9f8b5e3ca829049b5939af5e583d7415ef"
+          "after": "90ae25decb7ea7c56c9f20872d23461dbf89df1eefac26452f7dbe54b760e9c1"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "672166a5c5a99fa24b2857baf0f192b79eeb9e5fea161df2d5e5ae2e0071daeb",
-      "after_sha256": "7348ba9e7fbd0198c4b6a536f2c1db5ba36af34e16ca8a9e6aafe7becdc834d5",
+      "after_sha256": "c4a5a4e6fa32b6f9e4e616de3b78ed91d14d2ed62549e876c46fc53625503d82",
       "owners": {
         "@document": {
           "before": "672166a5c5a99fa24b2857baf0f192b79eeb9e5fea161df2d5e5ae2e0071daeb",
-          "after": "7348ba9e7fbd0198c4b6a536f2c1db5ba36af34e16ca8a9e6aafe7becdc834d5"
+          "after": "c4a5a4e6fa32b6f9e4e616de3b78ed91d14d2ed62549e876c46fc53625503d82"
         }
       }
     },
@@ -412,11 +432,11 @@
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "0cd492782bc57c2fb41b8dbb411fd5a3b6182f803f12fda347253ece7b998164",
-      "after_sha256": "5ae92e6168ccb98a440cdad0b72f2caaf74f78252bd9c5d080238ed1b9fd8ddb",
+      "after_sha256": "765472eb5e41ede70e9029d10a368db018def72a5aa7bfa02bf3605a32835172",
       "owners": {
         "@document": {
           "before": "0cd492782bc57c2fb41b8dbb411fd5a3b6182f803f12fda347253ece7b998164",
-          "after": "5ae92e6168ccb98a440cdad0b72f2caaf74f78252bd9c5d080238ed1b9fd8ddb"
+          "after": "765472eb5e41ede70e9029d10a368db018def72a5aa7bfa02bf3605a32835172"
         }
       }
     },
@@ -530,7 +550,7 @@
     },
     "src/warhammer40k_core/engine/attack_sequence_model.py": {
       "before_sha256": "7b47ff8730c6b907a7564e65aab9472ae3e7476d170c13412dd2b405a07008cf",
-      "after_sha256": "40820e7b6e35fe8f778a8f9960ce012988a179d9a226c52eae7ae2020d72ece8",
+      "after_sha256": "a717e99da786b4a33ac759be35a587322f1b7df65183353313b31555440ff590",
       "owners": {
         "@module": {
           "before": "a7df3dbb8ead3b8cff79c5cb2868a5a58c5fca9a0d8c232d24aa53d093ac6c3e",
@@ -542,7 +562,7 @@
         },
         "HitRoll.__post_init__": {
           "before": "0d21cb3c10cae371ee93d35b0960711d981701f67c0fb41b728161a6b4921a45",
-          "after": "576378ed6309f38d3a6f1d434fb09a2762f74d05bafdb21ebc827aaaac9b1ee8"
+          "after": "1d1c0a756736b4ea08db0d5fd749e3d54a6b5a847438a155897bb2197029d267"
         },
         "HitRoll.from_payload": {
           "before": "74dcc407def59e016ef99e05145f629f6ef452f96932fbc86d8e1e6b9b11a3ee",
@@ -560,11 +580,15 @@
     },
     "src/warhammer40k_core/engine/attack_sequence_validation.py": {
       "before_sha256": "f6d120d91becfedc5d9966c714042865d04e9baf89d49a60d981ee9e6aff09d2",
-      "after_sha256": "77ddabf27d9432136a4172b1b2e4ffc21840fc1456135a72781438519e762b46",
+      "after_sha256": "5ab9db3117ea5396aa4bd738d192bea68b964beb12a339fe02a17c2fef6fd571",
       "owners": {
         "_state_feel_no_pain_sources": {
           "before": "51e9c803db108ec3de4f3e4780205a526fec4348e95718c44d6906590baa314e",
           "after": "abd9ae0c64b41ecc68c85d9905cc12e327de58915a308088b456a63acda49dda"
+        },
+        "validate_skipped_hit_roll": {
+          "before": null,
+          "after": "2492f44820fb2a31b97b80528b60f1511ceac7ec0aa785d5b2e292a1fe444eb5"
         }
       }
     },
@@ -882,8 +906,20 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/army_rule.py": {
       "before_sha256": "893fd6d270d55aacb9bd2d6938fb980d1a1ae5d51656ebfe7d9c024adf59380f",
-      "after_sha256": "3d68499a5794504699a7c57e1837f0d71088a85781180bf52f0f55b9c5ca1ec5",
+      "after_sha256": "08f93e50550c85e27777bc1da5ac8a969256eb84cbab50db7ab56c08d7ea4ff8",
       "owners": {
+        "@module": {
+          "before": "ff3ce2cdc4acc26005f6cce7ccdbf9557160b859cd468be26bb9b8eab1924c71",
+          "after": "0946e128485b5b6f65199ecfb49fda30fde62eb1e1a317cb351173a11dff1563"
+        },
+        "ShadowRegion": {
+          "before": "da389cc59704071ec93d21992a11426f4cfc7e48a5c7978d2ff164dc96d07dca",
+          "after": null
+        },
+        "_corrupted_realspace_objectives_in_range": {
+          "before": "a37668b5f84a2a7a432e9d25ab70b752630a597d673b6aa6dd7bfa88f10c8328",
+          "after": "935e14e416da17bc529b85d3a49ed31d6d10bf8eeeff1117d908b7eb81d52cb2"
+        },
         "_daemonic_terror_outcome_applies": {
           "before": "df2d7c728b7e52b6aec14af46d356e3ebf6506dc4a0c4a79aad28c979c2a02ec",
           "after": "371afe2b5972f5c0b696ab8de20b90f2b83a2a844295685b660ed733af6230ae"
@@ -892,9 +928,13 @@
           "before": "52f2864f0ad88ac77be3f4f05e207e4b4021be138e4265d6bd6d254f3d2a1240",
           "after": null
         },
+        "_opponent_deployment_objective_ids": {
+          "before": "4e98ff2090e19ff5a29f0668e5f085589f71a58a9a429b52450122021e331910",
+          "after": "1e488e089f85af254cbb0a3c4bf841e3e0bc40d7bd6de48c8c2d4d92728fd9ef"
+        },
         "_unit_within_shadow": {
           "before": "e00529710435a492a13ebbf05e8c9a08eabf61e21de3ad5209f98ee98a5d592c",
-          "after": "574eb0551d401239cfac87f74c039bd29d2a958a54442de58709669b79031363"
+          "after": "e3d92a8f567dd09126fce647316aa09be20ae7a1620206e2b1d28d1cc5be6dba"
         },
         "historical_daemonic_manifestation_applies": {
           "before": "2747d4fa353281a4afd84884b936b4965c4d313ee0db1e8f310d8a46cfc5475c",
@@ -902,15 +942,15 @@
         },
         "historical_daemonic_terror_applies": {
           "before": "d320f13aacca190694fd5735d13a9dba6ecb0732e099974e13a7ffc7d91a319f",
-          "after": "ad9bcb2d20e118b7c943d91a1ab5517be714a55b54d5acba993bf5975040d1e5"
+          "after": "efb1714e01ae2c3afec7af4996d55b9aea708d794a078eb934cccf61dab8cc51"
         },
         "historical_unit_within_shadow_of_chaos": {
           "before": null,
-          "after": "d3c5b470359cfeba41e568ee7650cf264fd5c68404c1690e6b5cc0bb77df0f7e"
+          "after": "b819099e040a1bc3628556546335a312798ab049f7d87fb547b37facbed61cc4"
         },
         "shadow_regions_for_player": {
           "before": "3d3d71a5c9830b63726cfba4dba84d6a6d5432065a41a59e5fce326df031b398",
-          "after": "8808cf9e89476f58c044c78699fedf474194fcb5668c0e2b857d66ae5f8d6d2f"
+          "after": "9e68dbd2488b14e8ca79f203db0937110948f0639c1b0792d88087858ac520f1"
         }
       }
     },
@@ -1980,8 +2020,20 @@
     },
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": {
       "before_sha256": "f18a61a723592058904bd0bcc936e486261c58f12d07b9de3db323f5885c8fbc",
-      "after_sha256": "429a9c5965169f763d55bca302b5116704789780dd070f6ca73ef0aafc96b331",
+      "after_sha256": "b751356b63e39262f265765fbfe28407d98903fba184990a782d656507fbd38b",
       "owners": {
+        "@module": {
+          "before": "f7474df7c89cd4ff540d0e62b03d400b5121a1256be4f0149e4df268295d6232",
+          "after": "6eff73c2bbab20f01dd7dc7e2c9b7dce47324fd4a98f2f0f5195cc1a20c8d946"
+        },
+        "ShadowRegion": {
+          "before": null,
+          "after": "da389cc59704071ec93d21992a11426f4cfc7e48a5c7978d2ff164dc96d07dca"
+        },
+        "controlled_live_regions": {
+          "before": null,
+          "after": "742c22f243ef61ca3e069067333fbe1ba44ec62144315bc548ffa010eec9f8b4"
+        },
         "historical_objective_shadow_control": {
           "before": "d2c368313328a2768c31fcfeca951c4f528ef3d031470447e9b1d4be484c34d5",
           "after": "0e1ee1a9b823421d8ec9f199699af4c2c7e09065e25b528da05277fadc245e86"
@@ -2055,6 +2107,32 @@
         "fights_first_suppressed": {
           "before": null,
           "after": "8934179dcb6d08d38534c90405ea433915d9218c56c6204c980712c031801708"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "before_sha256": "f29955a2e120a96db26a09cda6a2c7e48f63360015f87704dde0e0be286e89fb",
+      "after_sha256": "996541ccf2ba99e6efa822c74ae0cab9a3c88276eabad1f885ea070d1c35db4e",
+      "owners": {
+        "GameState._replace_faction_resource_ledger": {
+          "before": null,
+          "after": "e88e3df48dd53eccfaa36876a5429626ecf719d48f958cbc0ddfdd32b4f6b624"
+        },
+        "GameState.gain_faction_resource": {
+          "before": "75c5cc4c210baab6e61ef24eb88d6218820ad66eec521bb39cc0ed43d792e937",
+          "after": "fab4bddba2f7e6e7c3c21cc0ecaabcbbe6fd1f7a391485f75c2fadfd3b3b86bb"
+        },
+        "GameState.gain_starting_faction_resource": {
+          "before": "ef947798c3ee4d209fc51eeb0efb218e0d5ca1206942920af500b4959d01ca91",
+          "after": "4da41333164775401fab40a1de3d5885a647889730fb7de8e7d3c5c1e03735ce"
+        },
+        "GameState.replace_faction_resource_ledgers": {
+          "before": null,
+          "after": "e71006e64e700ed3a1fa51232e808becc3b4fd727284ad999d0fe2daf105ca63"
+        },
+        "GameState.spend_faction_resource": {
+          "before": "7abf3b8b74f3f832250fdfebbbb80a3af961f7fafacd80fd1399a4f60971890a",
+          "after": "a007bbe72738ef3985570bcef54771efdae233af228a739fa02edceab282b04a"
         }
       }
     },
@@ -2362,7 +2440,7 @@
     },
     "src/warhammer40k_core/engine/paid_rerolls.py": {
       "before_sha256": null,
-      "after_sha256": "172344f5d1bd0f72aaf9b5c47ac4c55fd7fbef65ae92e053d91e8930fba176f7",
+      "after_sha256": "9edef23968d5ace96dd174761c7189e1d9708b1bb57358c2772a96c10fb228d9",
       "owners": {
         "@module": {
           "before": null,
@@ -2410,7 +2488,7 @@
         },
         "apply_paid_reroll": {
           "before": null,
-          "after": "c97ef1e39b985dbab7ea3ca14c08ab42f7abb6d091e979f6584c7f36285e68b8"
+          "after": "7a9e4d06faf15a043172a8948d36f1d022b24839eb33cfd781edc044f4db3d40"
         },
         "build_paid_reroll_request": {
           "before": null,
@@ -2424,19 +2502,19 @@
     },
     "src/warhammer40k_core/engine/phases/command.py": {
       "before_sha256": "b35ce309e10e8e00c307a37255e3a645705536bb6175acd198f39f560cca9a1b",
-      "after_sha256": "523c02ed83cdd80f9505bf70ef7d4f2f44e937071a902c317541536caab9879b",
+      "after_sha256": "5e024dce76725a139e82d80fbcf9e055d1be6c13b2adef8e49afdb086a20119c",
       "owners": {
         "@module": {
           "before": "be64fefed73cb212d92111160b689766aeb8ce0fd5b80a4039e88de02f1d554a",
-          "after": "d977c91cefe78c79352c548dd0006e27d7a54d7eb6a1c5e90547eb32b95d6464"
+          "after": "fed160d0bc24741d4774844290498a12c9abf935b64025cb13e896fd6da7561a"
         },
         "CommandPhaseHandler._during_command_stratagem": {
           "before": null,
-          "after": "6e61bcd42eadc6a808e4cb0311e149c318ab8600149d0edeb925e8a74432cc66"
+          "after": "6a25049309c829a6fa6df64b6109b0a0beeacda799c200493e0fee60cc1ea31f"
         },
         "CommandPhaseHandler.begin_phase": {
           "before": "f25b3bdcbe5fd0f3370d6f00882b20939ff537d6a03ce241bc78519345b19c3c",
-          "after": "ef61909df432fea735b5823e8626c5a3656e679adfd5cb87496f40a9c2169e64"
+          "after": "d8ca62cc1a44354545cd083ff075fba1d1f54c6040ca83ddf6cd105fdfa140a8"
         }
       }
     },
@@ -2510,23 +2588,31 @@
     },
     "src/warhammer40k_core/engine/phases/shooting_eligibility.py": {
       "before_sha256": "562ffa869c43d0e60bee9c056e72bd089485db8239c7a5e86928bffc833aac76",
-      "after_sha256": "f4a563bf2e4fbf7eae57d1c274eb991df7f96d73bd20ebfca23439484267eeae",
+      "after_sha256": "1429339f18ee1bf0359068c8a9a99f55d9046a85205ebceb104431d34a6afa95",
       "owners": {
         "@module": {
           "before": "cbca13a80004247b7dee4fab01b5a1ffb8b59be27b2713f22198d283c030d6af",
-          "after": "0a14fc29820af4012464303dcf3e2e1e852376173743f1106f163d25126f9561"
+          "after": "ede282c1b18708ffb6923b92506df1b2171d145e473dc2fa7e6587b78a93082a"
         },
         "_cached_shooting_target_candidate_for_model": {
           "before": "cd969d58ae2bbfb2ec9f87a71c994d89ea600c16048a734016e4de9c8b2f8070",
-          "after": "3ad41e26221e69984838c278c58743a02c3d3ca297013cadddcc13612e1b7b64"
+          "after": "706ee035f535ee4aaa61379a3311765789c34989b2e5cf98dafd970979574c48"
         },
         "_legal_shooting_types_for_rules_unit": {
           "before": "adf6c2b89576830224bf8a181bbfa31c864582d2e74025693030d93ac1a8247c",
           "after": "609acd093a62242961f0a663ecddd350d52abfd013ef02b24c37e340c3a1046e"
         },
+        "_rules_unit_has_legal_shooting_declaration": {
+          "before": "230278d60e81590c4d889a568b8a90bd8fd60a528fde6e12361f0cd58606e689",
+          "after": "80c5b2dba8f299837662d4c08bbcea09615df3a98d4b3709305b05d089418c9d"
+        },
         "_shooting_model_candidate_cache_key": {
           "before": "1f33fd9e958655431d2b57e3d9136f16d34ac6a190737a9b6d488d736a795026",
-          "after": "c40bc5bf3b8bad1611b18308f9970ff41d45d22c4554d4187f11935eb9f7f655"
+          "after": "998afa3f6647beef638d8c612418847218918c09fcad4a71c2577dd84ec196cb"
+        },
+        "_unit_has_legal_shooting_declaration": {
+          "before": "65e6a4393097361e21adc1a5b774d6e43636e4fbb01f918f8e67fcbaee003de3",
+          "after": "c70896ca2764991ae85d053c42cebce8e988bdea390a38e548300772f0c33fd8"
         }
       }
     },
@@ -2537,16 +2623,6 @@
         "ShootingPhaseHandler.begin_phase": {
           "before": "cf565ab83c726e3ab96e43877942a89e23406b1195fb25849250a526aa1d8e80",
           "after": "d9c06c7f001ff1bb8fdf3a74f837d91e43d61ee4c04d67f77cdfbe385fa6a497"
-        }
-      }
-    },
-    "src/warhammer40k_core/engine/phases/shooting_model.py": {
-      "before_sha256": "ae3c0e81bd916cde958aea22c7269e4846ada5fb4e2385b1760ac5f77d81ace2",
-      "after_sha256": "ea43e1aa27cf56c94dece295269dff987a4bf63f885ae85694bc892899d2dbd7",
-      "owners": {
-        "@module": {
-          "before": "117b291e2c94aa3e1492c0c0f6bb2afce135a064471993517f0ec53f0d513620",
-          "after": "c3d29923b3b0b5d62f4ae5097c931e4fd0c997c88ba29c254dda1f15180f6fc1"
         }
       }
     },
@@ -2808,11 +2884,11 @@
     },
     "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py": {
       "before_sha256": "8baf35e58c2b4c82a0c86025c4db3e2df7cf69290edde6085c6f2920ed2fcf3a",
-      "after_sha256": "533cc765b19a6d75effb878d6d9d8345f63403d9f58b9c1c347de68ab2d77481",
+      "after_sha256": "439b9dec823514776342c679738da8d46d9679335399440be7bfc7d0fcb5356f",
       "owners": {
         "apply_generic_rule_ir_reserve_removal": {
           "before": "e8fdd3c4fd724d62be86adde3b5891ecedd95960f39111cd380c7a943530c179",
-          "after": "382ad1df569643f03422bd577aecd1945af65146f55206ac1366647876ec5508"
+          "after": "e5fbeefdb5e66e1641edd87c3eb864c1bcefef98809798b90af9175b081e3cf1"
         }
       }
     },
@@ -2828,7 +2904,7 @@
     },
     "src/warhammer40k_core/engine/stratagems_requests.py": {
       "before_sha256": "028cd6817ac504b834986e5d53e64224816f14df9a2ee64ef6778d719b366b20",
-      "after_sha256": "405f2314b3ec184a2027e058d0f79e6a4c3c9e88d325f5798726d711560efd22",
+      "after_sha256": "b0a6f780db4c14508a0c6f4bc3262c9fa4fdb2e5b9ef6f990fbf6048649336c4",
       "owners": {
         "@module": {
           "before": "240272c3202c935327fcfe2a086300ef3e5cc5dded05b3f042482e361699c79b",
@@ -2849,6 +2925,10 @@
         "request_before_command_abilities_stratagem": {
           "before": null,
           "after": "79e510aa681be621e6c85a19a37223ce8776f20ed56da22f875cd98f7b66caf7"
+        },
+        "request_during_command_stratagem": {
+          "before": null,
+          "after": "1942f0f11d8bbb016bb7b915dda6f7fd2f05b31937dabb491e050a1b2d63db7e"
         }
       }
     },
@@ -2880,15 +2960,33 @@
     },
     "src/warhammer40k_core/engine/stratagems_targeting.py": {
       "before_sha256": "110dda06a49adc905112a0cf3b39cbc558beb279d7eb7fabada9e7eb42930aa0",
-      "after_sha256": "b9fa57ff6c830a75557afa7871f7797045431c48d6eea80766a2d32e1b3a9021",
+      "after_sha256": "6c405b2b6e90086d526648013a1c3831c265890a9658a355eda74c3fa18cab02",
       "owners": {
         "@module": {
           "before": "f819573a1a691a5345365178c9b190062086f0a71e9c7de2916f9d94b8701b5d",
-          "after": "2dab0fa03319ce62868f3a8e8fd249d7a69d7f3c938aae92d7139f123b36d8e6"
+          "after": "042956cb46a2ad5ba4ec8e8b578f578c195154b44403873dc2949f6b45f56158"
         },
         "_target_binding_error": {
           "before": "0c1a006a27afd15548ae1a378f85a8fcf08c337dca1a48cb0be0c0dddf1c1cdc",
-          "after": "a6d1a0a23981104bd5ff30ef7e80164a59cdf903b9524d4ea656c463081227d8"
+          "after": "3560f8110774c10f05982dcedd75e3d244c5b5f5c2bbd150ad516e62ccebcaac"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/stratagems_unit_targeting.py": {
+      "before_sha256": null,
+      "after_sha256": "d58b8d577633ab96f71f1c948b07a67c3bca0a20cb19cf7bce4e994f537a14db",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "cc7785f2589e0506beee428826ab545bcbfef322b64cc20164bb69b1737923c3"
+        },
+        "canonical_friendly_target_error": {
+          "before": null,
+          "after": "de39543947fb980fc7e0c99ae4f886aea35072c952677a6a478b9b7a8855b284"
+        },
+        "charge_completed_target_error": {
+          "before": null,
+          "after": "5d6ee0e379613169fc81b960803476c0132c95927a87d00a88ebfc946f007c77"
         }
       }
     },
@@ -2924,11 +3022,11 @@
     },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_roster_components.json": {
       "before_sha256": null,
-      "after_sha256": "f94bd78971fbdd9bd2d3d78e3a907b5e4e6d7451d7fdd4cb0a3da1faefe62d7a",
+      "after_sha256": "70fb3c614f478dc37718c6057f79b7daa44d4f2ae184b03399070aa29cfea658",
       "owners": {
         "@document": {
           "before": null,
-          "after": "f94bd78971fbdd9bd2d3d78e3a907b5e4e6d7451d7fdd4cb0a3da1faefe62d7a"
+          "after": "70fb3c614f478dc37718c6057f79b7daa44d4f2ae184b03399070aa29cfea658"
         }
       }
     },
@@ -2986,6 +3084,38 @@
         }
       }
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "before_sha256": "3807a8d9bc8d89f5e252ff2cd22ffa57955295d8042669d25214ababd08c7f63",
+      "after_sha256": "a3ece25bb1981dc56182724b76852e2e20af184187614647c73e8bc25cbdc304",
+      "owners": {
+        "_assert_content_comparison_provenance_preserves_active_identity_and_hash_checks": {
+          "before": "0f05761955b25276b2416992b4c7b348d87439d5f2770ce1156cf34e855fa8d8",
+          "after": "1d975943edf8d8d4b533630bda6e01a62686d1137db5a41858ac54fe28b14361"
+        },
+        "_assert_daemons_roster_sources_are_bound": {
+          "before": null,
+          "after": "219c096ff0ecfe1161febf91aa1e0aac4b1a2d6d50915544a51db8f5f558470c"
+        },
+        "test_edition_maintenance_preserves_all_original_assertions": {
+          "before": "2ce52a3f7c54ffb541b74230e4c528b89b94eeafe316103fc2a9ec4c17767505",
+          "after": "00064c9fe726b49e0a70e73aa843814d12d9c7783d19867d8079f4c88098ebae"
+        }
+      }
+    },
+    "tests/code_quality/test_core_modifier_boundaries.py": {
+      "before_sha256": "1fbce34c088f6cd77447cdb25fcc6b3c011ba5bfc92976e13e5b8c167f0c923a",
+      "after_sha256": "de1051cc04321d05103f0911864fd99d2e6f2384b59fffb7682136dfe07828a5",
+      "owners": {
+        "test_modified_dice_and_targeting_ranges_use_the_shared_limits": {
+          "before": "b3b489e0a16b6f2fbb084546735c80c83065030d322fb98658ef2d6244ff97ad",
+          "after": "d69789e23b66e75074966b41980ee3e383517472779379df6b83af6f5644fab6"
+        },
+        "test_psychic_selection_and_hit_resolution_share_individual_source_owner": {
+          "before": "1eeccdbe35cacc760835801de607b976cd74cb30d7ae30329f053df012b8618f",
+          "after": "18cc846fd938485ec90d80617ddd021480a2cdc22d00b4dbee656d35eb044295"
+        }
+      }
+    },
     "tests/code_quality/test_faction_content_runtime_structure.py": {
       "before_sha256": "209ce9931c71cb343682069722d6282cf61b817704eafe0b59f4721306b9f22b",
       "after_sha256": "a3ce283a1031703e91851a6a62e29c25a57a732c296b4a928a6b2a97b3ad3d6d",
@@ -3003,6 +3133,36 @@
         "test_faction_integration_records_phase17e_completion_gate": {
           "before": "75ce3c53726c8c0ca451449805b65e388a4b39b62597de477fdad6a8c0d97fb9",
           "after": "e24cd6ed56646ab5f56a591f52cb3336fc2f72ca0fd98aaba6dad2d743e67d3e"
+        }
+      }
+    },
+    "tests/code_quality/test_order43_critical_hits.py": {
+      "before_sha256": "95394b9ce08e45b3b92b36e4d597d2fc29385cad3dc381f2cc9ebf2936999260",
+      "after_sha256": "abd06581937571635be31cdb4396700d5d7271fc8eb50b38e934a30f165f14f8",
+      "owners": {
+        "test_attack_hit_resolution_has_one_threshold_authority": {
+          "before": "f4fc5d958b0a1e0a1d4e4d31562f1ecff0999925a3de71b6cd6cc946966d153b",
+          "after": "d10634240fcfe0d08b25628ee63c576546608752a8046771d39d2db10cd5cca6"
+        }
+      }
+    },
+    "tests/code_quality/test_order96_reroll_authority.py": {
+      "before_sha256": "898bf768b26ba17f6e0f985fdb7766ed1f0b15ce910c6a6956fc51cf6acb8f30",
+      "after_sha256": "cf548d03a95102326883399271b4bd64742faf1d3ca67415f42570f7b3910e88",
+      "owners": {
+        "test_every_engine_reroll_consumer_has_an_audited_authorizing_decision": {
+          "before": "08c700fb7318e19e4d7eaf523eeae8699758634c6a425e1478043af90990b842",
+          "after": "b1346fbfaa3efa18ea7b79c7fb50c84466f306e28a87ae11f44bbff4faa35fe7"
+        }
+      }
+    },
+    "tests/code_quality/test_phase18i_interaction_contract.py": {
+      "before_sha256": "dd583f22252248c5128a44b2a99708ef88294d89de88d52c8553521b4049cd17",
+      "after_sha256": "876885b5a3715cc9842eca68123e190cdff0da16f68b2f8d3a931376a48cb00a",
+      "owners": {
+        "test_parameterized_request_layouts_cover_dispatch_and_published_examples": {
+          "before": "10db7a893baa22a34d9883071e3b054fa446e9b97590ddd0f163e0a1eb78ebb9",
+          "after": "81ffee07ee5a6a0477d73a79ca92e0b32b7797cf3b35ef480d58c614b6815133"
         }
       }
     },
@@ -3062,7 +3222,7 @@
     },
     "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py": {
       "before_sha256": null,
-      "after_sha256": "a59898a5b6eb1855f66d6b6de407adec7ce6a456311a46ba2f41b950b5708f5c",
+      "after_sha256": "6fbeff7fc51509dad8b42fd96c5fce4c356f8cb59628f7f6f6cdfd9d4e1096bc",
       "owners": {
         "@module": {
           "before": null,
@@ -3082,7 +3242,7 @@
         },
         "_complete_legion_charge": {
           "before": null,
-          "after": "85a2d956e91169003148115d1f25f1cd3559c1d0fc57df386289e9cff24ac2dc"
+          "after": "4e2d079acfa820629ba58c1070c95e6ff7604deb0c08e0b9c7b59c16cb7b2a5d"
         },
         "_decline_fight_preselection_stratagems": {
           "before": null,
@@ -3122,7 +3282,7 @@
         },
         "test_delirium_unmade_live_fight_end_moves_canonical_units_to_reserves": {
           "before": null,
-          "after": "e438f7e20a563053582513d50213c66ed4ffdf7e375d97546a32a208869b2d5a"
+          "after": "58a77d18a42d65bcd28ae561427209c7f25635b1ffb789919771cd1f48bc9aa9"
         },
         "test_droning_shroud_shooting_declaration_and_restore": {
           "before": null,
@@ -3150,7 +3310,7 @@
         },
         "test_fever_visions_native_attacks_test_a_hit_target_and_replay": {
           "before": null,
-          "after": "1e2464238268804584d88acf74eeddf0fb8d695c930af5fbfe7e5ad3070750f3"
+          "after": "441db0054de64b1bac8e7d0770101d8c37d226cac6e50d428657737df1c2d30e"
         },
         "test_ficklefire_changes_native_engagement_gate_and_replays": {
           "before": null,
@@ -3258,6 +3418,34 @@
         }
       }
     },
+    "tests/fixtures/constructed_normal_move_v1.json.gz": {
+      "before_sha256": null,
+      "after_sha256": "494fde2d359fda7cd1d6b3214c789ce10b090260ff65ba706cfe1188641da623",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "494fde2d359fda7cd1d6b3214c789ce10b090260ff65ba706cfe1188641da623"
+        }
+      }
+    },
+    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+      "before_sha256": "276d349f2322a2e65f068e6a94651fd1e88c7002f134037e23b32d0fc820a76f",
+      "after_sha256": "57af0cd9efe4af15132be37762b9bb3c76995b496dbc053e8c5fca1a0766638e",
+      "owners": {
+        "@module": {
+          "before": "02483a561c06c7ce995c13dcf53c45b022a06a42018c0849770ad95e8e7cdb58",
+          "after": "2268336913ac6a533dbc151926d91684404dd9bfb6b3521e5cd8a5d816113590"
+        },
+        "test_constructed_normal_move_origin_v1_admits_only_test_fixture": {
+          "before": "5f47490bbccb81b10a162151e7e0f9585dc7b27881adee2246f872915470f801",
+          "after": "c399be537555f8a8941e1a9ac829b44743eb907e8c34cb919bd9ec33f247d33b"
+        },
+        "test_constructed_normal_move_v1_retains_native_origin_and_offer": {
+          "before": null,
+          "after": "8325b3a318b8477dcb70725d49aabd2d05b54376e2592981f413a73e020e987f"
+        }
+      }
+    },
     "tests/support/daemons_v995_native_smoke.py": {
       "before_sha256": "bc07c16b4de2485dd09ce62e7f5ebefb66706b4bf85ae53e8de8d5f029be929b",
       "after_sha256": "d2a26913cc3949082e8c80c1065e4177837e13b505f2a155765dd646f91ec5f3",
@@ -3306,15 +3494,109 @@
     },
     "tools/generate_ability_support_matrix.py": {
       "before_sha256": "41c2302d06490be5c53e8aa05e4f681a276d859404842ad6d36d50009c90379f",
-      "after_sha256": "3231aab488d2b05313c7c9b6bfdb2fa22bc6a84763cae0c5abc085ca2775fca6",
+      "after_sha256": "eb8b609782f467d07b8b33a09a0f0e4cd273cd8bf141761eac3ff88ec1c19f2c",
       "owners": {
-        "@module": {
-          "before": "257bacdfad0f12d6d3d9da84d7f58b75318188765a8592e03b5d74fa709473c0",
-          "after": "15f778bdc799e04e51547d405b62dbd4c573ea56fcb10c3dfe4c38721d119dff"
-        },
         "_chaos_daemons_detachment_snapshot_markdown": {
           "before": "989922dfcb616c18d965b3b86d4934853accbbb2ea2ee6d43b80d7d868bb9551",
-          "after": "6cef4c89541c1a75ee4756a1ae815e53a2925d02914e6ab70d5c3e02a359f4df"
+          "after": "c641db8e1910a3eeae4c0667f3a7b85671a06b3736d682d4ca571887ef1cd2c0"
+        },
+        "_chaos_daemons_mono_god_support_rows": {
+          "before": null,
+          "after": "826cafef0b4c7050be57e18194797e201c06bbf8fd5c6cf107a6cef1a57fe04f"
+        },
+        "_detachment_rule_support_rows": {
+          "before": "0f937427f2608df0bae25a31a32bd57b5968443286487548019fbc72221e67ba",
+          "after": "77e87250002e9f63228fa8297aa387ee04d04d73b3ba3ee4c736bc6a4d656886"
+        }
+      }
+    },
+    "tools/generate_chaos_daemons_mono_god_provenance_catalog.py": {
+      "before_sha256": null,
+      "after_sha256": "9a7b816e2e8d1d43ccef4fe7ac92e59fbc0533811bbe0bd4bbd113136d6e909e",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "4cdd0283642afe59713a7bc2033457471dd1cd40a19c98854b1a5d4fa3f704e5"
+        },
+        "_all_legacy": {
+          "before": null,
+          "after": "befc17a20ae3aef455b7595276b48c6af5337030c58bda404e1ab2a913858935"
+        },
+        "_bind_scuttling_walker_ir": {
+          "before": null,
+          "after": "d8bbade9f2b9152fa5013c6e9836ea7b7d0992cf3b7825debf710c5ab7f57bd8"
+        },
+        "_bridge_rows": {
+          "before": null,
+          "after": "0408aa76da0ca52ef55d25e5f916c6b6f49e70df68c65d7b6086f3505d793796"
+        },
+        "_json_bytes": {
+          "before": null,
+          "after": "980a82aefb0507710766c457c7e833b75423859cb82473649a55baf72bbf402c"
+        },
+        "_legacy": {
+          "before": null,
+          "after": "0824b9079c3415c5662bea995813b8b99f2b976f69641267023594b4b14d48a2"
+        },
+        "_named_span": {
+          "before": null,
+          "after": "1cfd9e8d3bbc2972a2ed35b4d60bbf14f8073b81447ce9fef0a7070789884252"
+        },
+        "_normalize": {
+          "before": null,
+          "after": "8a22d347f7261f6affe1bd183ee5c8af72546d6285820960ca31d89ba50c2c25"
+        },
+        "_record_descriptors": {
+          "before": null,
+          "after": "b05a9412e3d14d324bed4a7e1d4e4bb1cf5b3eb4f5a2e23b9d71574e091d4034"
+        },
+        "_section": {
+          "before": null,
+          "after": "6efc05b9d8fcafa4935a572cdeaccc1ecec2c9344322476f4d44ced4996dc0d5"
+        },
+        "_section_key": {
+          "before": null,
+          "after": "13a1c1e788946c226a19b6be068ae24c29f909830cc708918dc5a0d4a1360336"
+        },
+        "_sha": {
+          "before": null,
+          "after": "8f72dbfdc310957eeb857f007dc7be9414470c6878c7300c4da70e2c18567e8f"
+        },
+        "_verified_bytes": {
+          "before": null,
+          "after": "8201147310d9fa10d64c99acf5fc9b095e35f5765a9e1f7a21bdc3e1964c8dad"
+        },
+        "main": {
+          "before": null,
+          "after": "a2b2ed0b541716876d3386227d07f553be197fda54672d9a5a78bf44d4385e12"
+        },
+        "render": {
+          "before": null,
+          "after": "b14595473710586b73e3c0b11101a07d4c12edffa58f7de9fccb3e8f472865ea"
+        },
+        "validate_repository": {
+          "before": null,
+          "after": "2b3e88490e06f86e9df9973b8ca04626e88d6bb3e79b42e263cb6092d8c97a4e"
+        }
+      }
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "before_sha256": "26609a1b0d5816be37d86620dce9072e00f7c2d85b75951b1f635e0b8ff3a28d",
+      "after_sha256": "6f4d9c3d24cce9af3c1b2ab6215a4b04c97c960fc8d88b0c5cd8806c6df3dde8",
+      "owners": {
+        "@module": {
+          "before": "d1175a25fd89582dc90935be8c90437831f713aae198fc389acd00ba801fc5df",
+          "after": "79c90932ddadbf120e200ec9c47702ca2ba86a61f512c2efa007ec8b1b38d091"
+        }
+      }
+    },
+    "tools/source_scope_provenance.py": {
+      "before_sha256": "55a140f0dabf78024e11844a9e56dad779e1934dab88cd8c75c4067ba5e21ed7",
+      "after_sha256": "bd91b8d627e6fa0ba0f918404dcee0661803b56c086fc54777d7ab35defdc109",
+      "owners": {
+        "registered_provenance_text": {
+          "before": "28b98e19804aa5d13e5b5e5afafed4785f8a8dc4a2a328775c2f87f24ddd0c60",
+          "after": "f5446ae49b36de832ad4dd41631b067124fe109e0bb26fda1c6a2cff61472a07"
         }
       }
     }
@@ -3559,6 +3841,26 @@
       "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
     },
     "data/source_audits/daemons_mono_god_v995_2026_12.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-mono-god-source-audit"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "source_obligation": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
+    },
+    "data/source_audits/daemons_mono_god_v995_roster/legacy-catalog.json.gz": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-mono-god-source-audit"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "source_obligation": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
+    },
+    "data/source_audits/daemons_mono_god_v995_roster/source-links.json": {
       "category": "rule_semantics",
       "operations": [
         "daemons-mono-god-source-audit"
@@ -3833,10 +4135,12 @@
     "src/warhammer40k_core/engine/attack_sequence_validation.py": {
       "category": "rule_semantics",
       "operations": [
+        "daemons-mono-god-skipped-hit-authority",
         "source-based-faction-damage-authority"
       ],
       "selected_families": [
         "dice",
+        "dice_sustained",
         "fight",
         "reconstruction"
       ],
@@ -4037,17 +4341,22 @@
       "category": "rule_semantics",
       "operations": [
         "battle-shock-batch-and-follow-up-authority",
+        "cavalcade-hot-authority",
+        "cavalcade-round-five-contextual-shadow-rule",
         "daemonic-terror-ordered-retreat",
+        "daemons-mono-god-live-shadow-regions",
         "fight-battle-shock-shadow-source-parity",
         "fight-opening-battle-shock-outcome-eligibility",
         "fight-opening-objective-control-authority",
         "historical-shadow-objective-control-for-battle-shock",
+        "round4-battle-shock-event-wounds",
         "secured-objective-mid-phase-query",
         "shadow-objective-authority-relocation"
       ],
       "selected_families": [
         "cavalcade-authority-comparison",
         "fight",
+        "objective_control",
         "reconstruction",
         "shock_reconstruction"
       ],
@@ -4378,10 +4687,12 @@
     "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/chaos_daemons/shadow_objective_authority.py": {
       "category": "rule_semantics",
       "operations": [
+        "daemons-mono-god-live-shadow-regions",
         "shadow-objective-authority-extraction"
       ],
       "selected_families": [
         "fight",
+        "objective_control",
         "shock_reconstruction"
       ],
       "rationale": "Resolve legal Plague Legion and Legion of Excess Leadership and Battle-shock prompts with event-backed source causation.",
@@ -4437,6 +4748,16 @@
       "category": "rule_semantics",
       "operations": [
         "fight-rule-branch"
+      ],
+      "selected_families": [],
+      "rationale": "Apply the retained Daemons opportunities at the appropriate battle start, Command, Movement, Fight or phase end boundary.",
+      "source_obligation": "Apply the retained Daemons opportunities at the appropriate battle start, Command, Movement, Fight or phase end boundary.",
+      "unchanged_work": "The existing decision dispatcher and lifecycle still advance only after the current legal opportunity is resolved."
+    },
+    "src/warhammer40k_core/engine/game_state.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "phase-rule-branch"
       ],
       "selected_families": [],
       "rationale": "Apply the retained Daemons opportunities at the appropriate battle start, Command, Movement, Fight or phase end boundary.",
@@ -4709,6 +5030,7 @@
       "category": "cache_policy",
       "operations": [
         "cache-policy",
+        "daemons-mono-god-shooting-declaration-authority",
         "ranged-engagement-and-target-query-consumers"
       ],
       "selected_families": [
@@ -4726,19 +5048,6 @@
         "native-ranged-attack-count-reroll"
       ],
       "selected_families": [],
-      "rationale": "Apply Ficklefire within the permitted engagement, targeting and Shooting completion boundaries.",
-      "source_obligation": "Apply Ficklefire within the permitted engagement, targeting and Shooting completion boundaries.",
-      "unchanged_work": "Existing per-model geometry and visibility queries still determine legal shooting after the source-keyed exception is applied."
-    },
-    "src/warhammer40k_core/engine/phases/shooting_model.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "ranged-engagement-and-target-query-consumers"
-      ],
-      "selected_families": [
-        "reconstruction",
-        "visibility"
-      ],
       "rationale": "Apply Ficklefire within the permitted engagement, targeting and Shooting completion boundaries.",
       "source_obligation": "Apply Ficklefire within the permitted engagement, targeting and Shooting completion boundaries.",
       "unchanged_work": "Existing per-model geometry and visibility queries still determine legal shooting after the source-keyed exception is applied."
@@ -4928,6 +5237,7 @@
       "category": "rule_semantics",
       "operations": [
         "blood-begets-skulls-charge-preselection",
+        "daemons-mono-god-command-stratagem-request",
         "gore-hungry-onslaught-phase-opportunities",
         "skulls-beget-blood-shooting-resolution",
         "source-based-command-and-fight-opportunities"
@@ -4966,6 +5276,18 @@
       "source_obligation": "Apply the retained Daemons opportunities at the appropriate battle start, Command, Movement, Fight or phase end boundary.",
       "unchanged_work": "The existing decision dispatcher and lifecycle still advance only after the current legal opportunity is resolved."
     },
+    "src/warhammer40k_core/engine/stratagems_unit_targeting.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-mono-god-stratagem-target-authority"
+      ],
+      "selected_families": [
+        "reconstruction"
+      ],
+      "rationale": "Apply the retained Daemons opportunities at the appropriate battle start, Command, Movement, Fight or phase end boundary.",
+      "source_obligation": "Apply the retained Daemons opportunities at the appropriate battle start, Command, Movement, Fight or phase end boundary.",
+      "unchanged_work": "The existing decision dispatcher and lifecycle still advance only after the current legal opportunity is resolved."
+    },
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_2026_09.py": {
       "category": "rule_semantics",
       "operations": [
@@ -4979,7 +5301,7 @@
     "src/warhammer40k_core/rules/source_packages/warhammer_40000_11th/chaos_daemons_mono_god_roster_components.json": {
       "category": "rule_semantics",
       "operations": [
-        "source-record"
+        "daemons-mono-god-source-audit"
       ],
       "selected_families": [],
       "rationale": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
@@ -5016,6 +5338,25 @@
       "source_obligation": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
       "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
     },
+    "tests/code_quality/test_category_migration_preservation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "court-source-provenance-identity-controls",
+        "daemons-mono-god-roster-source-links"
+      ],
+      "selected_families": [],
+      "rationale": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "source_obligation": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "unchanged_work": "The tests reuse native mustering, decision resolution, historic validators and the official battlefield layout."
+    },
+    "tests/code_quality/test_core_modifier_boundaries.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact Queue 10 scope, generated summaries and live acceptance evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
     "tests/code_quality/test_faction_content_runtime_structure.py": {
       "category": "governance",
       "operations": [],
@@ -5025,6 +5366,32 @@
       "unchanged_work": null
     },
     "tests/code_quality/test_faction_integration_contract.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact Queue 10 scope, generated summaries and live acceptance evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_order43_critical_hits.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact Queue 10 scope, generated summaries and live acceptance evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_order96_reroll_authority.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "skulls-exact-source-and-native-qualification"
+      ],
+      "selected_families": [],
+      "rationale": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "source_obligation": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "unchanged_work": "The tests reuse native mustering, decision resolution, historic validators and the official battlefield layout."
+    },
+    "tests/code_quality/test_phase18i_interaction_contract.py": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
@@ -5046,6 +5413,29 @@
       "category": "rule_semantics",
       "operations": [
         "daemons-mono-god-native-regressions"
+      ],
+      "selected_families": [],
+      "rationale": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "source_obligation": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "unchanged_work": "The tests reuse native mustering, decision resolution, historic validators and the official battlefield layout."
+    },
+    "tests/fixtures/constructed_normal_move_v1.json.gz": {
+      "category": "rule_semantics",
+      "operations": [
+        "constructed-normal-move-retained-fixture"
+      ],
+      "selected_families": [
+        "movement",
+        "reconstruction"
+      ],
+      "rationale": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "source_obligation": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
+      "unchanged_work": "The tests reuse native mustering, decision resolution, historic validators and the official battlefield layout."
+    },
+    "tests/rules/section09/test_constructed_normal_move_origin.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "stage2-screen-movement-candidates"
       ],
       "selected_families": [],
       "rationale": "Exercise the retained Daemons timings, strict legal rosters, guarded proposals, persistence and exact replay.",
@@ -5087,8 +5477,37 @@
     "tools/generate_ability_support_matrix.py": {
       "category": "rule_semantics",
       "operations": [
-        "daemons-mono-god-generated-detachment-summary",
-        "qualification40-exact-ded6452f144f095b"
+        "daemons-mono-god-generated-detachment-summary"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "source_obligation": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
+    },
+    "tools/generate_chaos_daemons_mono_god_provenance_catalog.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "daemons-mono-god-roster-source-links"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "source_obligation": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
+    },
+    "tools/generate_faction_content_scaffold.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-audit-generate-faction-content-scaffold"
+      ],
+      "selected_families": [],
+      "rationale": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "source_obligation": "Bind the September Chaos Daemons Faction Pack to the October source-pinned roster and typed effect catalog.",
+      "unchanged_work": "The existing faction resolver, source IDs, and normal legality checks still drive rule admission."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
       ],
       "selected_families": [
         "external_contract_source_reuse"
