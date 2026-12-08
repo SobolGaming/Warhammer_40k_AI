@@ -330,17 +330,19 @@ AELDARI_YRIEL_VYPERS_STARFANGS_DATASHEET_IDS = (
 )
 CHAOS_DAEMONS_FACTION_ID = "chaos-daemons"
 CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES = (
-    "Beguiling Aura",
     "Blood Tainted",
-    "Fates in Flux",
     "Loci of Power",
-    "Melancholic Miasma",
     "Murdercall",
-    "Seductive Gambit",
     "Shadow Legion",
     "Shudderblink",
     "Unholy Avalanche",
     "Warp Rifts",
+)
+CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES = (
+    "Beguiling Aura",
+    "Fates In Flux",
+    "Melancholic Miasma",
+    "Seductive Gambit",
 )
 CHAOS_DAEMONS_SPLIT_SUPPORTED_SEMANTICS = (
     "Source-backed, faction-agnostic Split materialization and Pink-to-Blue datasheet "
@@ -866,39 +868,6 @@ _DETACHMENT_RULE_SUPPORT_OVERRIDES: dict[tuple[str, str], SupportSectionRow] = {
             "of Chaos or within 6 inches of a matching source-backed Greater Daemon anchor "
             "to use the 6 inch enemy distance."
         ),
-    ),
-    (
-        "chaos-daemons",
-        "legion-of-excess",
-    ): SupportSectionRow(
-        subject="Legion of Excess",
-        engine="Beguiling Aura charge eligibility and Seductive Gambit charge-completion choice",
-        documentation="September source audit, execution records, and generated matrix",
-        tests="Focused charge choice and replay tests plus official-layout two-round play",
-        overall="Full",
-        notes="Tracks the eligible Slaanesh source unit and applies the selected melee effects.",
-    ),
-    (
-        "chaos-daemons",
-        "plague-legion",
-    ): SupportSectionRow(
-        subject="Plague Legion",
-        engine="Melancholic Miasma Command-phase Leadership test and Shadow of Chaos coverage",
-        documentation="September source audit, execution records, and generated matrix",
-        tests="Focused target, timing and replay tests plus official-layout two-round play",
-        overall="Full",
-        notes="Records the selected enemy, test cause and Leadership result in the native window.",
-    ),
-    (
-        "chaos-daemons",
-        "scintillating-legion",
-    ): SupportSectionRow(
-        subject="Scintillating Legion",
-        engine="Fates in Flux start-of-battle grant and paid reroll windows",
-        documentation="September source audit, execution records, and generated matrix",
-        tests="Focused reroll, resource and replay tests plus official-layout two-round play",
-        overall="Full",
-        notes="Qualifies each pending roll and transfers the resource once on acceptance.",
     ),
     (
         "chaos-daemons",
@@ -4517,6 +4486,20 @@ def _chaos_daemons_semantic_snapshot_markdown() -> list[str]:
 
 
 def _chaos_daemons_detachment_snapshot_markdown() -> list[str]:
+    promoted_names = {
+        "Beguiling Aura": "Beguiling Aura",
+        "Fates In Flux": "Fates in Flux",
+        "Melancholic Miasma": "Melancholic Miasma",
+        "Seductive Gambit": "Seductive Gambit",
+    }
+    supported_names = sorted(
+        (*CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES, *promoted_names.values())
+    )
+    blocked_names = (
+        name
+        for name in CHAOS_DAEMONS_UNSUPPORTED_DETACHMENT_RULE_NAMES
+        if name not in promoted_names
+    )
     rows = _detachment_rule_support_rows_for_faction(CHAOS_DAEMONS_FACTION_ID)
     fully_supported = tuple(row.detachment for row in rows if _detachment_rule_is_supported(row))
     needs_support = tuple(row.detachment for row in rows if not _detachment_rule_is_supported(row))
@@ -4532,7 +4515,7 @@ def _chaos_daemons_detachment_snapshot_markdown() -> list[str]:
         "",
         "| Runtime supported / executable | Still source-only / blocked |",
         "| --- | --- |",
-        f"| {_markdown_line_list(CHAOS_DAEMONS_SUPPORTED_DETACHMENT_RULE_NAMES)} | None |",
+        (f"| {_markdown_line_list(supported_names)} | {_markdown_line_list(blocked_names)} |"),
     ]
 
 
@@ -7470,13 +7453,47 @@ def _detachment_rules_section_markdown() -> list[str]:
     return lines
 
 
+def _chaos_daemons_mono_god_support_rows() -> dict[tuple[str, str], SupportSectionRow]:
+    return {
+        (CHAOS_DAEMONS_FACTION_ID, "legion-of-excess"): SupportSectionRow(
+            subject="Legion of Excess",
+            engine=(
+                "Beguiling Aura charge eligibility and Seductive Gambit charge-completion choice"
+            ),
+            documentation="September source audit, execution records, and generated matrix",
+            tests="Focused charge choice and replay tests plus official-layout two-round play",
+            overall="Full",
+            notes=(
+                "Tracks the eligible Slaanesh source unit and applies the selected melee effects."
+            ),
+        ),
+        (CHAOS_DAEMONS_FACTION_ID, "plague-legion"): SupportSectionRow(
+            subject="Plague Legion",
+            engine="Melancholic Miasma Command-phase Leadership test and Shadow of Chaos coverage",
+            documentation="September source audit, execution records, and generated matrix",
+            tests="Focused target, timing and replay tests plus official-layout two-round play",
+            overall="Full",
+            notes=(
+                "Records the selected enemy, test cause and Leadership result in the native window."
+            ),
+        ),
+        (CHAOS_DAEMONS_FACTION_ID, "scintillating-legion"): SupportSectionRow(
+            subject="Scintillating Legion",
+            engine="Fates in Flux start-of-battle grant and paid reroll windows",
+            documentation="September source audit, execution records, and generated matrix",
+            tests="Focused reroll, resource and replay tests plus official-layout two-round play",
+            overall="Full",
+            notes="Qualifies each pending roll and transfers the resource once on acceptance.",
+        ),
+    }
+
+
 def _detachment_rule_support_rows() -> tuple[DetachmentRuleSupportRow, ...]:
     faction_names = {row.faction_id: row.name for row in faction_detachments_2026_27.faction_rows()}
+    overrides = _DETACHMENT_RULE_SUPPORT_OVERRIDES | _chaos_daemons_mono_god_support_rows()
     rows: list[DetachmentRuleSupportRow] = []
     for source_row in faction_detachments_2026_27.detachment_rows():
-        override = _DETACHMENT_RULE_SUPPORT_OVERRIDES.get(
-            (source_row.faction_id, source_row.detachment_id)
-        )
+        override = overrides.get((source_row.faction_id, source_row.detachment_id))
         if override is None:
             notes = "No semantic detachment-rule hook is implemented."
             if source_row.faction_id == AELDARI_FACTION_ID:

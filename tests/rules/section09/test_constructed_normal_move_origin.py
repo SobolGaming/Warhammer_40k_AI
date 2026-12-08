@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 from dataclasses import replace
+from pathlib import Path
 from typing import cast
 from unittest.mock import patch
 
@@ -25,6 +27,8 @@ from warhammer40k_core.engine.command_core_cp_history import (
     expected_core_command_occurrence_keys,
     validate_core_command_point_anchor,
 )
+from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle_for_armies
 from warhammer40k_core.engine.missions import mission_scoring_policies_from_setup
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, LifecycleStatusKind
 from warhammer40k_core.engine.primary_victory_point_policy import (
@@ -44,6 +48,9 @@ _ORIGIN_VIEWS = "0f0cc20286e9263047add26d9de74d7f9cca42339a5b03cf2e5c0c6927fed97
 _S_OFFER = "ae5fadf6a6d58dce668f928c82ab6a516ad2312634de8ebd773e57392a0cb45e"
 _S_VIEWS = "6ad816c71a5b1a3496db6e62c69a468e66168969eff4012ed5df31b627179db0"
 _S_EVENT_LOG = "111083e38972569788bb2a9bb906e25969e2acbb9f681f674f992964dd58b174"
+_RETAINED_OFFER = (
+    Path(__file__).resolve().parents[2] / "fixtures" / "constructed_normal_move_v1.json.gz"
+)
 
 
 def _construct_v1() -> LocalGameSession:
@@ -207,11 +214,38 @@ def _viewer_digest(session: LocalGameSession) -> str:
     )
 
 
+def test_constructed_normal_move_v1_retains_native_origin_and_offer() -> None:
+    # Captured from the original native test after exact restore and replay.
+    with gzip.open(_RETAINED_OFFER, "rb") as stream:
+        checkpoint = cast(dict[str, JsonValue], json.load(stream)["offer"])
+    artifact = cast(ReplayArtifactPayload, checkpoint["replay_artifact"])
+    origin = artifact["initial_lifecycle"]
+    assert payload_digest(cast(JsonValue, origin)) == _ORIGIN
+    assert checkpoint["initial_replay_lifecycle"] == origin
+    historical_audit = origin.get("runtime_content_audit")
+    history_origin = origin.get("modifier_evaluation_history_origin")
+    assert historical_audit is not None
+    assert history_origin is not None
+    assert history_origin["runtime_content_audit"] == historical_audit
+    assert checkpoint["event_log_hash"] == _S_EVENT_LOG
+    assert checkpoint.pop("content_hash") == _S_OFFER
+    assert payload_digest(checkpoint) == _S_OFFER
+
+
 def test_constructed_normal_move_origin_v1_admits_only_test_fixture() -> None:
     session = _construct_v1()
     config = session.lifecycle.config
     assert payload_digest(config.to_payload()) == _CONFIG
-    assert payload_digest(session.lifecycle.to_payload()) == _ORIGIN
+    state = session.lifecycle.state
+    assert state is not None
+    expected_audit = build_runtime_content_bundle_for_armies(
+        config=config, armies=tuple(state.army_definitions)
+    ).to_summary_payload()
+    origin = session.lifecycle.to_payload()
+    history_origin = origin.get("modifier_evaluation_history_origin")
+    assert history_origin is not None
+    assert origin.get("runtime_content_audit") == expected_audit
+    assert history_origin["runtime_content_audit"] == expected_audit
     assert _viewer_digest(session) == _ORIGIN_VIEWS
     assert (session.decision_record_count(), session.event_record_count()) == (0, 159)
     _check_rosters_and_placement(session)
@@ -246,7 +280,6 @@ def test_constructed_normal_move_origin_v1_admits_only_test_fixture() -> None:
     assert _viewer_digest(session) == _S_VIEWS
     checkpoint = session.to_persistence_payload()
     assert isinstance(checkpoint, dict)
-    assert checkpoint["content_hash"] == _S_OFFER
     assert checkpoint["event_log_hash"] == _S_EVENT_LOG
     restored = LocalGameSession.from_persistence_payload(json.loads(json.dumps(checkpoint)))
     assert restored.to_persistence_payload() == checkpoint

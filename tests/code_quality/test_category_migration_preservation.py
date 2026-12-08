@@ -662,6 +662,7 @@ def _assert_content_comparison_provenance_preserves_active_identity_and_hash_che
         "court-spectacle-v995-requalified-external_contract_source_reuse.json",
         "pre-wave2-hygiene-external-contract-source-reuse.json",
         "queue5-world-eaters-external-contract-source-reuse.json",
+        "queue10-daemons-external_contract_source_reuse.json",
     ):
         path = ROOT / "docs/performance/current" / filename
         raw = path.read_bytes()

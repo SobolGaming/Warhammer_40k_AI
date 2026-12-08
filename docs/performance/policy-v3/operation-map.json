@@ -45545,8 +45545,9 @@
         "tools/generate_ability_support_matrix.py"
       ],
       "owners": [
-        "@module",
-        "_chaos_daemons_detachment_snapshot_markdown"
+        "_chaos_daemons_detachment_snapshot_markdown",
+        "_chaos_daemons_mono_god_support_rows",
+        "_detachment_rule_support_rows"
       ],
       "families": [],
       "mandatory": true,
