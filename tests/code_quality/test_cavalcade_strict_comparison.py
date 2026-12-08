@@ -11,6 +11,20 @@ from tools.performance_policy import canonical_digest, object_value
 from warhammer40k_core.engine.event_log import JsonValue, canonical_json
 
 
+def test_strict_policy_preserves_the_retained_predecessor_and_rejects_drift() -> None:
+    from tools.performance_cavalcade_comparison import strict_comparison_policy_predecessor
+
+    root = Path(__file__).resolve().parents[2]
+    raw = (root / "tools/performance_policy.py").read_bytes()
+    retained = strict_comparison_policy_predecessor(raw)
+    assert sha256(retained).hexdigest() == (
+        "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
+    )
+    assert strict_comparison_policy_predecessor(retained) == retained
+    with pytest.raises(ValueError, match="policy successor drifted"):
+        strict_comparison_policy_predecessor(raw + b"# unreviewed policy change\\n")
+
+
 def _arm(audit: dict[str, JsonValue]) -> tuple[dict[str, object], dict[str, object]]:
     lifecycle: dict[str, object] = {
         "runtime_content_audit": audit,

@@ -12,6 +12,28 @@ SCHEMA = "cavalcade-exact-provenance-comparison-v1"
 COMPARATOR = "scripts/compare_cavalcade_full_game.py"
 REGISTRATION = {"driver": COMPARATOR, "schema": SCHEMA}
 ARMS = ("base", "head")
+_POLICY_BEFORE = "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d"
+_POLICY_AFTER = "a21a58d666ad495774c7ecd6141d276f69b9a7b9751c731ce6dba848aa8aeb46"
+_POLICY_ADDITION = (
+    b'    if family == "cavalcade-authority-comparison":\n'
+    b"        from tools.performance_cavalcade_comparison import budget_report\n\n"
+    b"        report = budget_report(\n"
+    b"            Path(__file__).resolve().parents[1], report, base=base, "
+    b"specification=specification\n"
+    b"        )\n\n"
+)
+
+
+def strict_comparison_policy_predecessor(raw: bytes) -> bytes:
+    """Recover the exact policy used by the retained historical comparisons."""
+    if b"from tools.performance_cavalcade_comparison import budget_report" not in raw:
+        return raw
+    if digest(raw) != _POLICY_AFTER or raw.count(_POLICY_ADDITION) != 1:
+        raise ValueError("Cavalcade strict comparison policy successor drifted.")
+    retained = raw.replace(_POLICY_ADDITION, b"", 1)
+    if digest(retained) != _POLICY_BEFORE:
+        raise ValueError("Cavalcade strict comparison policy predecessor drifted.")
+    return retained
 
 
 def _hex(value: object, length: int) -> str:

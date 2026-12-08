@@ -45,6 +45,9 @@ def paid_fall_back_smoke_operations(
 
 def paid_fall_back_policy_predecessor(raw: bytes) -> bytes:
     """Recover the preceding policy for its existing historical validation."""
+    from tools.performance_cavalcade_comparison import strict_comparison_policy_predecessor
+
+    raw = strict_comparison_policy_predecessor(raw)
     if _IMPORT not in raw and _CALL not in raw:
         return raw
     if _sha(raw) != _POLICY_AFTER or raw.count(_IMPORT) != 1 or raw.count(_CALL) != 1:

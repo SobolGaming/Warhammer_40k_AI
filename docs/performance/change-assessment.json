@@ -88,7 +88,7 @@
     },
     "tests/code_quality/test_cavalcade_strict_comparison.py": {
       "before_sha256": null,
-      "after_sha256": "c210e099b2eed0ad06762009f7d5c9e6a9666e47baeadd31b098622d87c80fd3",
+      "after_sha256": "5bcbd67669ba2d4c87f5ba8447ccf889338444c8bffb2cae38dc2062cfb9b7bf",
       "owners": {
         "@module": {
           "before": null,
@@ -137,16 +137,20 @@
         "test_registered_gameplay_requires_the_unprojected_checkpoint_hash": {
           "before": null,
           "after": "ef5e0a4e922125a861550776f96ba49dba6cd427c93e89ed90d3de0094aee541"
+        },
+        "test_strict_policy_preserves_the_retained_predecessor_and_rejects_drift": {
+          "before": null,
+          "after": "7641b1b132f59907dbf3736e57db46e38f68ae310bf666567fd97e8daa4a4299"
         }
       }
     },
     "tools/performance_cavalcade_comparison.py": {
       "before_sha256": null,
-      "after_sha256": "35c73fd7eb4d03a7d77e58aa6b422b197af5fb3d4cef6d886124608560f1ea76",
+      "after_sha256": "57ff5017cce9ba033bdde100d806ffb2ba6236c12fba31867feb2fead095f3a8",
       "owners": {
         "@module": {
           "before": null,
-          "after": "97373b4e8600fb88b6b5101c938107b768b5fc4c8f35228c9cd7a0d67c9bcfba"
+          "after": "9186655622728ba8814cf21be73090b6568ae2b9353b28392f95279b823337a0"
         },
         "_hex": {
           "before": null,
@@ -163,6 +167,20 @@
         "budget_report": {
           "before": null,
           "after": "33921f6cd50c0a23920685e967a65bdaf069657b9d9ca8795d9b73db38e11b9a"
+        },
+        "strict_comparison_policy_predecessor": {
+          "before": null,
+          "after": "f8583b635f01223d511e36b40ad16ef0ca703e342cb2437eb8acab5fbbdd9790"
+        }
+      }
+    },
+    "tools/performance_paid_fall_back.py": {
+      "before_sha256": "63b6eb70063e5e30d212b52914afd995211dc82b9a8f364a737b58737a241979",
+      "after_sha256": "1258df14b0915365514b0ca231a4790f5fb21e0282885eb73a768a3d22a8c9c0",
+      "owners": {
+        "paid_fall_back_policy_predecessor": {
+          "before": "dc15f4f1345c78c9765c69b3850c1958e17568ecde180cbdc921d8bfcd50d2b6",
+          "after": "f9e6a12fdf7fc6bd1d96275fd750c32d1a5b59b4cacaf7af844edf944f205b46"
         }
       }
     },
@@ -222,6 +240,16 @@
       "category": "rule_semantics",
       "operations": [
         "cavalcade-exact-revision-comparison"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
+    },
+    "tools/performance_paid_fall_back.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
       "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
