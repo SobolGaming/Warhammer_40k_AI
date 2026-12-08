@@ -657,6 +657,15 @@ def test_current_smoke_is_in_the_required_serial_ci_lane() -> None:
     )
     assert "--base-ref" in quality
     assert "performance-smoke.json" in quality
+    main_push_token = (
+        "PERFORMANCE_SQUASH_TOKEN: ${{ github.event_name == 'push' && "
+        "github.ref == 'refs/heads/main' && github.token || '' }}"
+    )
+    assert quality.count(main_push_token) == 2
+    for step in ("Current performance assessment and serial smoke", "Code-quality shard 2"):
+        step_yaml = quality.split(f"- name: {step}\n", 1)[1].split("- name:", 1)[0]
+        assert main_push_token in step_yaml
+    assert workflow.count("PERFORMANCE_SQUASH_TOKEN:") == 2
     assert "quality-fast" in workflow
     assert "needs: [ci-preflight, lint, contract-conformance, code-quality" in workflow
 

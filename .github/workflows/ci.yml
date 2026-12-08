@@ -363,6 +363,8 @@ jobs:
 
       - name: Code-quality shard 2
         timeout-minutes: 10
+        env:
+          PERFORMANCE_SQUASH_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.token || '' }}
         run: >-
           uv run --no-sync python -B -m scripts.quality_runner run --shard 2
           --scratch "$RUNNER_TEMP/quality-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-2"

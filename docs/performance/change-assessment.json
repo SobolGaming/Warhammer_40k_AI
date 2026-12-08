@@ -6,11 +6,11 @@
   "changes": {
     ".github/workflows/ci.yml": {
       "before_sha256": "0c8c245bf5f115bbfa3d52ed7f8804020030735bd198cd0a00ddff1b60d84e66",
-      "after_sha256": "f520f7b489405af47f972c01f212dc09687257a8ba0ace01cb39026db95689e5",
+      "after_sha256": "b8fc05bf2185cfbd30f507a138a73f14cb839ccd3bbe4c261de961dc27b4aff2",
       "owners": {
         "@document": {
           "before": "0c8c245bf5f115bbfa3d52ed7f8804020030735bd198cd0a00ddff1b60d84e66",
-          "after": "f520f7b489405af47f972c01f212dc09687257a8ba0ace01cb39026db95689e5"
+          "after": "b8fc05bf2185cfbd30f507a138a73f14cb839ccd3bbe4c261de961dc27b4aff2"
         }
       }
     },
@@ -36,11 +36,15 @@
     },
     "tests/code_quality/test_performance_policy.py": {
       "before_sha256": "65fc5636bb40cc4956f5d915f143ea7e0d009ce6b19709e0f45a9677ac8e5f33",
-      "after_sha256": "527c0bc7e5e26c5a88dc8315b889d06608dc1fc15e3c5b07ef07b88aa2582f96",
+      "after_sha256": "56ac51c33719b9470a0d87a07978a69d44175bb4269ad67e968cd0a6f00437f3",
       "owners": {
         "cavalcade_receipt": {
           "before": null,
           "after": "662b93e1e4a26f99cf6acd83fd7c5e05f70803f777d62bd8d31d444f26ba1980"
+        },
+        "test_current_smoke_is_in_the_required_serial_ci_lane": {
+          "before": "c7efc94249a7ed612c23711e0b4b079921bcf3602fa6cf4078b181652cb20d76",
+          "after": "77178493453f0042850a545e241e2fc50a3b5dd1b4cf56a0804229d9dba0826c"
         },
         "test_policy_requires_authenticated_exact_squash_handoff": {
           "before": null,
@@ -138,6 +142,8 @@
     "tests/code_quality/test_performance_policy.py": {
       "category": "rule_semantics",
       "operations": [
+        "ci64-provenance-c8a1c41e8f12a86f5176cb3116bad5fc710ca45c9bc40c0f0a8e9230613ff960",
+        "ci67-transaction-c8a1c41e8f12a86f5176cb3116bad5fc710ca45c9bc40c0f0a8e9230613ff960",
         "speedup-test-admission"
       ],
       "selected_families": [],
