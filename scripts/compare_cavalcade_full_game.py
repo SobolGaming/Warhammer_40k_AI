@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import cast
 
 from tests.support.cavalcade_native_fight import view_evidence
 from tools.performance_policy import canonical_digest, digest, git, object_value, read_object
@@ -27,7 +28,7 @@ from scripts.measure_cavalcade_full_game import (
 from scripts.measure_order65 import _host_inventory
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.build_identity import verified_engine_build_identity
-from warhammer40k_core.engine.event_log import canonical_json, validate_json_value
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.phase import BattlePhase
 
 SCHEMA = "cavalcade-exact-provenance-comparison-v1"
@@ -97,7 +98,7 @@ def gameplay_evidence(
     return {"checkpoint": gameplay, "terminal": terminal}
 
 
-def _first_difference(left: object, right: object, path: str) -> str | None:
+def _first_difference(left: JsonValue, right: JsonValue, path: str) -> str | None:
     if type(left) is not type(right):
         return path
     if isinstance(left, dict) and isinstance(right, dict):
@@ -123,7 +124,7 @@ def _first_difference(left: object, right: object, path: str) -> str | None:
 def require_matching_gameplay(base: dict[str, object], head: dict[str, object]) -> str:
     left, right = canonical_digest(base), canonical_digest(head)
     if left != right:
-        path = _first_difference(base, head, "gameplay")
+        path = _first_difference(cast(JsonValue, base), cast(JsonValue, head), "gameplay")
         raise ValueError(f"Cavalcade terminal gameplay differs at {path}.")
     return left
 
@@ -302,7 +303,7 @@ def _measure(roots: dict[str, Path], pins: dict[str, str], output: Path) -> None
             for side in ARM_NAMES
         },
     )
-    gameplay = {}
+    gameplay: dict[str, dict[str, object]] = {}
     for side in ARM_NAMES:
         destination = output / side
         destination.mkdir()

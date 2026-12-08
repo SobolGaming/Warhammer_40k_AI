@@ -3,6 +3,7 @@ from __future__ import annotations
 # pyright: reportPrivateUsage=false
 from hashlib import sha256
 from pathlib import Path
+from typing import cast
 
 import pytest
 from scripts.compare_cavalcade_full_game import gameplay_evidence, require_matching_gameplay
@@ -68,7 +69,9 @@ def _replace(root: dict[str, object], path: str, value: object) -> None:
     owner: object = root
     *parts, field = path.split(".")
     for part in parts:
-        owner = owner[int(part)] if isinstance(owner, list) else object_value(owner)[part]
+        owner = (
+            cast(list[object], owner)[int(part)] if part.isdecimal() else object_value(owner)[part]
+        )
     object_value(owner)[field] = value
 
 
@@ -201,7 +204,7 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(tmp_path: Path)
     comparator = tmp_path / COMPARATOR
     comparator.parent.mkdir()
     comparator.write_bytes(b"# exact comparator\n")
-    spec = {
+    spec: dict[str, object] = {
         "terminal_comparison": REGISTRATION,
         "registered_full_game_fixture": "scripts/fixtures/cavalcade_full_game_v1.json",
         "driver": "scripts/measure_cavalcade_full_game.py",
@@ -215,7 +218,7 @@ def test_policy_reuses_legacy_budget_only_after_registered_proof(tmp_path: Path)
     head = commit("Measured runtime")
 
     report = _receipt(base, head, digest(comparator.read_bytes()))
-    legacy = {"base": {"completed": True}, "head": {"completed": True}}
+    legacy: dict[str, object] = {"base": {"completed": True}, "head": {"completed": True}}
     assert budget_report(tmp_path, legacy, base=legacy_base, specification=spec) == legacy
     assert budget_report(tmp_path, report, base=base, specification=spec) == legacy
     with pytest.raises(ValueError, match="registered on the comparison base"):
