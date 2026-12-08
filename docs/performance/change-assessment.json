@@ -1,33 +1,379 @@
 {
-  "base": "b887b2d9a866aa077845356e2c2b0967e3e10178",
+  "policy": "rules-engine-performance-v3",
+  "base": "7cfaf081520aa5ddb72db8532d53a393154ff19d",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c0ac52e0a4504b8d6c92fdc9d1b013fb74e834aea112c895327a5b24908662a0",
+  "operation_map_sha256": "a3526523aa80bcb58fc9c415e05585011f0f3798577e9b85ba5aa25e8673705f",
   "changes": {
-    "scripts/fixtures/cavalcade_full_game_v1.json": {
-      "after_sha256": "d92e771e281ef6ac88e93d493033921b7db02f14f066a6c1869ada85835536fa",
-      "before_sha256": "930e74087ff77de425873dfec5f397c7b3cc7b3837b5971983cc463552fd8593",
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "7236816a5b1f4261a521e81edf57a249b6f078741fe841c2be374fc08ccdc105",
+      "after_sha256": "2e8c1774a7501e5cca1102a5a706afeb617001bb79fe8088598d91f3f2706b3b",
       "owners": {
         "@document": {
-          "after": "d92e771e281ef6ac88e93d493033921b7db02f14f066a6c1869ada85835536fa",
-          "before": "930e74087ff77de425873dfec5f397c7b3cc7b3837b5971983cc463552fd8593"
+          "before": "7236816a5b1f4261a521e81edf57a249b6f078741fe841c2be374fc08ccdc105",
+          "after": "2e8c1774a7501e5cca1102a5a706afeb617001bb79fe8088598d91f3f2706b3b"
+        }
+      }
+    },
+    "ci/quality_shards/shard-2.txt": {
+      "before_sha256": "b32739f0cca65db2999a729b07cb354e8b664b2e21188d99f505c4c2a95c8aaf",
+      "after_sha256": "edd6d14567f38c15bb223cb680403811a2f6379abf91e805692ff8b52f4a136a",
+      "owners": {
+        "@document": {
+          "before": "b32739f0cca65db2999a729b07cb354e8b664b2e21188d99f505c4c2a95c8aaf",
+          "after": "edd6d14567f38c15bb223cb680403811a2f6379abf91e805692ff8b52f4a136a"
+        }
+      }
+    },
+    "docs/performance/PERFORMANCE_POLICY.md": {
+      "before_sha256": "e25b45a3b93542931e1d9cfa48b46a80426cd2f2a4b9de2fbc6787d76f1ba416",
+      "after_sha256": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595",
+      "owners": {
+        "@document": {
+          "before": "e25b45a3b93542931e1d9cfa48b46a80426cd2f2a4b9de2fbc6787d76f1ba416",
+          "after": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595"
+        }
+      }
+    },
+    "docs/performance/policy-v3/operation-map.json": {
+      "before_sha256": "491b0c30656ff08e053268a4eceb6c2cfe8b17395783e58849a3993c24371c99",
+      "after_sha256": "672166a5c5a99fa24b2857baf0f192b79eeb9e5fea161df2d5e5ae2e0071daeb",
+      "owners": {
+        "@document": {
+          "before": "491b0c30656ff08e053268a4eceb6c2cfe8b17395783e58849a3993c24371c99",
+          "after": "672166a5c5a99fa24b2857baf0f192b79eeb9e5fea161df2d5e5ae2e0071daeb"
+        }
+      }
+    },
+    "scripts/compare_cavalcade_full_game.py": {
+      "before_sha256": null,
+      "after_sha256": "03221c3b4f95088c16714b2283219174364098bc5d9f9e91050954c1ff68021e",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "6ee0ac4bd9c8ca701ff8735f955581281d87ec3400f3aea0a00ac415e493fd1f"
+        },
+        "_capture": {
+          "before": null,
+          "after": "bef6d4af9003c36a14a10ca1b92945168cf89231eddbb34cdb4f398cac1779ec"
+        },
+        "_first_difference": {
+          "before": null,
+          "after": "fb62af8eca0aa722ed3646dfd8620e72bf148ff202ae00b9f98e9f1c9922b643"
+        },
+        "_gameplay_events": {
+          "before": null,
+          "after": "38ff4eb9742e8d267ab77997f51e2dd66e2db27f82f494476d758e632d0197b9"
+        },
+        "_gameplay_lifecycle": {
+          "before": null,
+          "after": "959e1cbcb41697e86448f29839bd843818c5336cc66ac593a2a5075a9f34f222"
+        },
+        "_measure": {
+          "before": null,
+          "after": "bfd063a3268d5d19f1382838c09b7e6e8278cd6fd94211e5e4c263e4002312db"
+        },
+        "_native_hook_ids": {
+          "before": null,
+          "after": "3b7a24deaaaa7fd20417c6920b72c76aa4764c38f4310d3cb9f1ccc8378a67b2"
+        },
+        "_payload_hash": {
+          "before": null,
+          "after": "cfd8e9bf29d821e84ff7bbc19fbc5479e89074169e264032d7877c80c4d65c11"
+        },
+        "_require_registered_terminal": {
+          "before": null,
+          "after": "3e2b304c3c0728a53440a6f50e8bcb790301213ec6a3ba614a93bcd69a34e1e9"
+        },
+        "_revision": {
+          "before": null,
+          "after": "56dd398c0f3666b13717dd254e0103c9efe5d767736d3891a8eb88333f28a03a"
+        },
+        "_run_arm": {
+          "before": null,
+          "after": "4e1311f0fe0b67fcf910d2c655927dde404824547c82f8bed308e6ad317ddcd9"
+        },
+        "_sha256": {
+          "before": null,
+          "after": "aec3c37472d153615a1184bd01518a6c03e3959778c35979c94610642c32935f"
+        },
+        "_terminal": {
+          "before": null,
+          "after": "aab3f19ceabf0ee72ddc7447e58b331a3c09b7f211e47319ddcdc817542d3f36"
+        },
+        "_verify": {
+          "before": null,
+          "after": "4c3f3a8a1c41e02bca9e3a04bb269e15c6fce08c508181be96169dedb6940b64"
+        },
+        "gameplay_evidence": {
+          "before": null,
+          "after": "a02d0ce5403bbfc48cf5d14b7a1e5b89f14b6b151cd6e5446b21aad360cfdcea"
+        },
+        "main": {
+          "before": null,
+          "after": "f6336b61892189aa795fbb363fb385044119856de7a9de7d1c34872f83dac283"
+        },
+        "require_matching_arms": {
+          "before": null,
+          "after": "a24e6096003b1eb30956209a215ce4f106729a2a003cecfda2e11bc1f8e40459"
+        },
+        "require_matching_gameplay": {
+          "before": null,
+          "after": "d7eb7b6d765d0d8bd8112ebedaf382ef6e39da20e53cfed361b5546320f931ec"
+        },
+        "verify_checkpoint": {
+          "before": null,
+          "after": "f2d8cfa63f28fb218cda496763a70e473f7ca2fe1de3fca71dc7130715bc7391"
+        }
+      }
+    },
+    "tests/code_quality/test_performance_policy.py": {
+      "before_sha256": "d14b9aa7b06687d75fbc2e2273ead17f741a54dc3a8231ad46a0931a0eb82b9c",
+      "after_sha256": "65fc5636bb40cc4956f5d915f143ea7e0d009ce6b19709e0f45a9677ac8e5f33",
+      "owners": {
+        "@module": {
+          "before": "132c34fdde99d59e7cffaccf002fb3a78f10fe916fbceae64ec76b8e4bf01fda",
+          "after": "cae30f556674d93d8c9893a5cc088c46fb897bcb700e9683f27670f4df2de009"
+        },
+        "_arm": {
+          "before": null,
+          "after": "dbf65f3d44b83d7990c918956c54d49fa327cca812ae7295af16f9544188539f"
+        },
+        "_audit": {
+          "before": null,
+          "after": "18e4f072dcc33795a2823d185b04b6172ee43f863ced4edc18c532810ed59402"
+        },
+        "_observed_arm": {
+          "before": null,
+          "after": "4f190bba43e122349fb6d01e846129d0849b97b8b4c882fb5d4e70c19b6e720b"
+        },
+        "_observed_gameplay": {
+          "before": null,
+          "after": "8a70d8ca6bdf684c4027f14fb70f9067d4105abc761b8bec4373b5c032b78ab3"
+        },
+        "_receipt": {
+          "before": null,
+          "after": "0b87092e051ea32916b9d02776199b87088005939ea6a1f0b1a90d854bf24841"
+        },
+        "_replace": {
+          "before": null,
+          "after": "4b223d23c562f24f590907e4438983ebb25a553bc8fb7cf67e8534c23dcf6f95"
+        },
+        "_seal": {
+          "before": null,
+          "after": "2d86ebe38b0b1c7511d9466dffb0d634f06c9e9374ea613aa94c750420f3116b"
+        },
+        "test_checkpoint_move_registry_never_comes_from_its_own_audit": {
+          "before": null,
+          "after": "949f063ff30c0bf217d234286532a3fd0a7188bd7fddc6dad334386b4c8284bc"
+        },
+        "test_empty_observation_rejects_tampered_ordered_registry": {
+          "before": null,
+          "after": "3169f89668f9d770da8e6fab1de585933d5707b3b4bb2b85b0ebfee3b14c665d"
+        },
+        "test_empty_observations_allow_only_verified_appended_registry_members": {
+          "before": null,
+          "after": "da8c85b4c1b7c64958fff47c46207c7905a9fb66aacb39c768fd5aee925d4216"
+        },
+        "test_equal_nonempty_participants_still_require_matching_hook_fields": {
+          "before": null,
+          "after": "e0ab5224b50be28f8e33788be49500f8629a7cc8280bf505f8a2bd6dedf347d6"
+        },
+        "test_history_loads_original_policy_blob_without_using_live_validator_bytes": {
+          "before": null,
+          "after": "ff65bf45b2f1da6b7ab265a2676301923e88546d439940f5f12818bb8e818408"
+        },
+        "test_matching_revisions_reject_removal_rename_and_reorder": {
+          "before": null,
+          "after": "0eb748cbf91c9605d14a434bb1161a9ec34e2b7cee86967670e9e07c3e2d2f35"
+        },
+        "test_policy_rejects_invalid_terminal_proof": {
+          "before": null,
+          "after": "175f05a1acfa95cea0e7cfbc48ed062a4bbd612efd6dca488177663c4afbe4da"
+        },
+        "test_policy_reuses_legacy_budget_only_after_registered_proof": {
+          "before": null,
+          "after": "d0ea60e43b17d2b3d72e337022a884c7378deff5fba0158c82be17e4eb870a49"
+        },
+        "test_raw_event_log_hash_cannot_be_forged_with_resealed_content": {
+          "before": null,
+          "after": "009a20c59783991ca97ba83d33ff53f911151ad8142f435c43431a33bf9380c1"
+        },
+        "test_registered_gameplay_allows_exact_per_arm_provenance": {
+          "before": null,
+          "after": "94b839c8868ccd4911d84818c7eea6a316a62bcc2effa2dea580a2d6ea49c269"
+        },
+        "test_registered_gameplay_rejects_nonprovenance_drift": {
+          "before": null,
+          "after": "3971422bceb0f6db5e916dd78919270ee0e47edd87f8a5da77180a2c9c4878df"
+        },
+        "test_registered_gameplay_rejects_unexpected_provenance": {
+          "before": null,
+          "after": "bdb9ef703e118087d7489e13c510446d6ab9ab7833d161faf65fc4363a9665b8"
+        },
+        "test_registered_gameplay_requires_the_unprojected_checkpoint_hash": {
+          "before": null,
+          "after": "34aac271c68e6e3f56d81f2e8347edc7e3ae482ecc291b5a74c544d4fac2a341"
+        },
+        "test_shared_event_checks_still_require_trigger_payload_and_identity_equality": {
+          "before": null,
+          "after": "7770afd707ed6e48436a80f1fbbe56dc91d5e3680f2d6631d936dfb02ae463fd"
+        }
+      }
+    },
+    "tools/performance_cavalcade_comparison.py": {
+      "before_sha256": null,
+      "after_sha256": "124972e7a1fb4af52dc8e48f114e87d82ea549f6ae440f1ba0172267e6796579",
+      "owners": {
+        "@module": {
+          "before": null,
+          "after": "4295d9bce362a596f9d923bbdd8c96b4bb6d64ca00c7654e84de2bb8f3f29ee5"
+        },
+        "_hex": {
+          "before": null,
+          "after": "b377b09913cbc713029e28b57ddf0ae5677f9148d8a4b87304bcdd28f034309c"
+        },
+        "_require_keys": {
+          "before": null,
+          "after": "c84a06b672149865242f01fab2d86b8dd16cdf283e7c4c153ad01accd7f5014b"
+        },
+        "_terminal_proof": {
+          "before": null,
+          "after": "d488b19892cd57df82597d6c599b107b7ee278a7566b48421ac8e66a379b4a48"
+        },
+        "budget_report": {
+          "before": null,
+          "after": "85e6718e3a3f52e4282973d368adc60e4db74d0d4480fae655a2b0d25aff22d6"
+        },
+        "registered_hook_ids": {
+          "before": null,
+          "after": "b11c10bff9fdf00467ad1aafda334ea51b9880e7a1b1550a3aae17f08b723874"
+        },
+        "require_ordered_registry_extension": {
+          "before": null,
+          "after": "b53df6380dc57a6e3047552610db3706b0d1ec919f19097bbaf9d0da44d97628"
+        }
+      }
+    },
+    "tools/performance_paid_fall_back.py": {
+      "before_sha256": "63b6eb70063e5e30d212b52914afd995211dc82b9a8f364a737b58737a241979",
+      "after_sha256": "d09f8fd87f942c99ffe5d4b9511c02c6c715db735a0923ee33c6eab447ff15bb",
+      "owners": {
+        "@module": {
+          "before": "422d1ae6dfaf16ca3f9bdbca59f8fe14896aa051fb13d92823268224e11e3424",
+          "after": "22870a1aafadcf8c31987fbccf725541bbe230dbaf04a87cb420a324e663a827"
+        },
+        "paid_fall_back_policy_predecessor": {
+          "before": "dc15f4f1345c78c9765c69b3850c1958e17568ecde180cbdc921d8bfcd50d2b6",
+          "after": "0b185f86219db76bff73f94f0b4104a89016865a004b8a68d7c3bbd9f4b5332f"
+        }
+      }
+    },
+    "tools/performance_policy.py": {
+      "before_sha256": "2423f8e097d903b1c0b79561b3ec3b8c1b43759923f1d4f22388e6be1191083d",
+      "after_sha256": "a21a58d666ad495774c7ecd6141d276f69b9a7b9751c731ce6dba848aa8aeb46",
+      "owners": {
+        "validate_comparison": {
+          "before": "bb77936241350961e8970e2e53ae893c814c01a047bf5c94382b77a21c6c3fe8",
+          "after": "ce330a62754a9b805e8cd08ca94fbfa86f11db231de303e95c0cbe4892f6243b"
         }
       }
     }
   },
-  "comparisons": {},
-  "full_game": null,
-  "milestone": "ordinary",
-  "operation_map_sha256": "1cc8518fbb404a43a5730c598268af99234bc3778e85adbe35e505baadb5fa49",
-  "policy": "rules-engine-performance-v3",
   "rows": {
-    "scripts/fixtures/cavalcade_full_game_v1.json": {
-      "category": "measured_workload",
-      "operations": [
-        "cavalcade-full-game-measurement"
-      ],
-      "rationale": "Refresh the stale captured trace for the current ordinary engine decisions while retaining the exact measurement driver, setup, seed and strict terminal verification.",
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
       "selected_families": [],
-      "source_obligation": "Current main includes native mortal-wound destruction routing and full-phase Fight Stratagem windows that postdate the retained November trace.",
-      "unchanged_work": "No runtime, driver, threshold, policy, comparison disposition or skip classifier changes. The existing registered workload operation selects no detailed comparison family; exact-base serial smoke remains required."
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-2.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/PERFORMANCE_POLICY.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "docs/performance/policy-v3/operation-map.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "berzerkers-v995-finite-scope-control-operation-map",
+        "favoured-native-and-exact-source-evidence",
+        "paid-fall-back-reaction-source",
+        "skulls-exact-source-and-native-qualification",
+        "world-eaters-fight-qualification"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
+    },
+    "scripts/compare_cavalcade_full_game.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-exact-revision-comparison"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
+    },
+    "tests/code_quality/test_performance_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci64-provenance-c8a1c41e8f12a86f5176cb3116bad5fc710ca45c9bc40c0f0a8e9230613ff960",
+        "ci67-transaction-c8a1c41e8f12a86f5176cb3116bad5fc710ca45c9bc40c0f0a8e9230613ff960",
+        "speedup-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
+    },
+    "tools/performance_cavalcade_comparison.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-exact-revision-comparison"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
+    },
+    "tools/performance_paid_fall_back.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
+    },
+    "tools/performance_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-comparison-fixture-binding",
+        "ci64-provenance-1504c891c8d333f3c62a63c7948e98ffbf88e3f7ed520168c4d3861cdcbac334",
+        "ci67-transaction-1504c891c8d333f3c62a63c7948e98ffbf88e3f7ed520168c4d3861cdcbac334"
+      ],
+      "selected_families": [],
+      "rationale": "Require registered exact-revision Cavalcade provenance before applying its existing performance budget.",
+      "source_obligation": "Authenticate each revision's full checkpoint and runtime-content provenance and compare one exact shared terminal workload.",
+      "unchanged_work": "The registered trace, runtime algorithms, board setup, sample counts and budget profile apply to the same workload. This change acts in measurement evidence and per-revision validation outside the recorded game clock."
     }
   },
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c0ac52e0a4504b8d6c92fdc9d1b013fb74e834aea112c895327a5b24908662a0"
+  "milestone": "ordinary",
+  "comparisons": {},
+  "full_game": null
 }

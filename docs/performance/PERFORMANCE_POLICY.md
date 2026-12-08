@@ -485,3 +485,44 @@ still requires at least three serial samples and its existing absolute targets.
 This registration supports an operator-run in-process baseline for the roadmap.
 Transport, inference and search measurements have their own later scope.
 The standard serial CI smoke and required coverage and quality gates still apply.
+
+### Exact-revision Cavalcade comparison
+
+Use `scripts/compare_cavalcade_full_game.py measure` when both revisions
+register this comparator. Supply both clean checkout roots, an independently
+established expected `runtime_content_audit` digest for each exact revision,
+and a fresh output directory. The native lifecycle at the registered setup
+is one source of the expected audit. Retain the pins before timing with
+their source evidence.
+
+Both arms execute the registered v1 fixture and driver with the same bytes.
+The v1 `measure` and `verify` commands use the original exact workload
+expectations. The comparison authenticates the audit in the current
+lifecycle, the two replay-origin copies, and the serialized psychic history
+origin when present. It verifies each unmodified checkpoint envelope and
+raw event-log hash. The base event log must also match the registered fixture.
+
+Each revision loads its own native move-completion rule registry. Every
+`move_rule_candidates_observed` record must carry that revision's full
+ordered registry. The registry can add hooks while preserving all earlier
+IDs and their order. Cross-revision comparison substitutes an empty hook list
+only for observations with no participants. It compares the exact remaining
+event payload, trigger identity, stable event ID and order, including the
+full records for non-empty observations. Every other checkpoint field,
+terminal result, decision, RNG value, viewer projection and viewer event
+stream is checked. The unmodified content, lifecycle and event-log hashes
+remain authenticated per revision.
+
+The public persistence owner natively restores and replays both full raw
+checkpoints, including the registry and audit, before the comparison can
+qualify. The game clock excludes evidence export and native verification.
+
+Retain the two raw checkpoints, viewer evidence, sample receipts, and native
+verification outputs. For the normal performance report, add `terminal_comparison` to each arm.
+Its `comparator_sha256` comes from that arm's `sample.json`, `expected`
+comes from that arm's pre-run pin in `expected-arms.json`, and `verified`
+is the full `verification.json` receipt. The gate verifies the comparator bytes on both revisions,
+the exact base and measured head inputs, the pinned audits, and both
+native verification receipts before applying the existing sample count
+and relative budget. Base revisions that predate the registration continue
+to use the historical evidence routes.
