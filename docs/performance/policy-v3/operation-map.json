@@ -281,6 +281,42 @@
     }
   },
   "operations": {
+    "queue8-starfang-predecessor-test": {
+      "paths": [
+        "tests/code_quality/test_starfang_source_policy.py"
+      ],
+      "owners": [
+        "test_starfang_source_smoke_binding_and_predecessor_are_exact"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-replay-verification-lifetime-test": {
+      "paths": [
+        "tests/infrastructure/lifecycle/unit/test_replay_verification_lifetime.py"
+      ],
+      "owners": [
+        "@module",
+        "test_replay_verification_scope_releases_handlers_on_exception"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-section07-decline-driver": {
+      "paths": [
+        "tests/rules/section07/test_facade.py"
+      ],
+      "owners": [
+        "_RoundOrderSession",
+        "_RoundOrderSession.advance_until_decision_or_terminal",
+        "boundary_session"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
     "queue8-model-feel-no-pain-query": {
       "paths": [
         "src/warhammer40k_core/engine/game_state_queries.py"
