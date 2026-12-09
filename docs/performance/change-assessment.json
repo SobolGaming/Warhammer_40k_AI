@@ -2,7 +2,7 @@
   "policy": "rules-engine-performance-v3",
   "base": "334aa879ba3621d5368f86e6f6b550d211529896",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
-  "operation_map_sha256": "2f6f3f9427c2eeb52f870d099c7f4616006193f3745db641b16f2e21cb29c5b7",
+  "operation_map_sha256": "9ecef3a1c241d1c1f995398c7e406526c0236b76234f4208caf4158dae421b44",
   "changes": {
     "FACTION_INTEGRATION.md": {
       "before_sha256": "f3a88523956627934aefbd59e8b5dc4e1779ca6bc937b2a095ed63da5681ed5c",
@@ -14,7 +14,7 @@
         }
       }
     },
-    "ci/test_shards/focused-hosted-timing-hints.json": {
+    "ci/behavioral-hosted-timing-hints.json": {
       "before_sha256": null,
       "after_sha256": "5b225eea5332910e2a570e9cda490a9e2c58ce35f8c30be56b33dfc7a0b252d3",
       "owners": {
@@ -236,137 +236,137 @@
     },
     "docs/performance/current/queue6-334aa879-dice.json": {
       "before_sha256": null,
-      "after_sha256": "5c6f5ff94d5aee30ae41eab4ed31e797bf9277f2b8540402484ecd8088ba9113",
+      "after_sha256": "210d3c93523be5b67040ad5cb81e410b6be4436ae829ebb0f284901d5082c959",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5c6f5ff94d5aee30ae41eab4ed31e797bf9277f2b8540402484ecd8088ba9113"
+          "after": "210d3c93523be5b67040ad5cb81e410b6be4436ae829ebb0f284901d5082c959"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "506344cd86115e85ba2b0ed2271aa97e3098d2c2747a5e30ede842585d965878",
+      "after_sha256": "7c6b958da963ec832a0c81adfbb8286d26ee9573b2bdf06b66724b4017122300",
       "owners": {
         "@document": {
           "before": null,
-          "after": "506344cd86115e85ba2b0ed2271aa97e3098d2c2747a5e30ede842585d965878"
+          "after": "7c6b958da963ec832a0c81adfbb8286d26ee9573b2bdf06b66724b4017122300"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "40e5e5dd5ab0290014cd7aafaaffe66d0b172c37f4a2d50ad8c0b0329cbaebd9",
+      "after_sha256": "70589e3bf8ea6872b3db703c1fc34c5d5efc9ed2b14c04204068b8f23e23bae1",
       "owners": {
         "@document": {
           "before": null,
-          "after": "40e5e5dd5ab0290014cd7aafaaffe66d0b172c37f4a2d50ad8c0b0329cbaebd9"
+          "after": "70589e3bf8ea6872b3db703c1fc34c5d5efc9ed2b14c04204068b8f23e23bae1"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-fight.json": {
       "before_sha256": null,
-      "after_sha256": "52d1be140905f9930d9bbda64e808627f72f23bc24c03dd83a5082bcc014f2c5",
+      "after_sha256": "476198a070e5122caa51b0bfcd951c61e39a07f3ae91dc75e66602609a4643c4",
       "owners": {
         "@document": {
           "before": null,
-          "after": "52d1be140905f9930d9bbda64e808627f72f23bc24c03dd83a5082bcc014f2c5"
+          "after": "476198a070e5122caa51b0bfcd951c61e39a07f3ae91dc75e66602609a4643c4"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-movement.json": {
       "before_sha256": null,
-      "after_sha256": "586fee92debc1c7b0fb54d1962c741e17b77ce18e0ec34178fde608b8128a49e",
+      "after_sha256": "f9ee4c79dbcdca0d1a8dae7e86548348f93180416769d2c9b004f80373dc4485",
       "owners": {
         "@document": {
           "before": null,
-          "after": "586fee92debc1c7b0fb54d1962c741e17b77ce18e0ec34178fde608b8128a49e"
+          "after": "f9ee4c79dbcdca0d1a8dae7e86548348f93180416769d2c9b004f80373dc4485"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "05c0ba800edc8e788767e80d5b5bef2fae2753357eb6768a036f345c95b6a1c0",
+      "after_sha256": "5d1a72b23cebd96d39a523ebab5d72c1236df71fc0879365afa89b72f2fafaf8",
       "owners": {
         "@document": {
           "before": null,
-          "after": "05c0ba800edc8e788767e80d5b5bef2fae2753357eb6768a036f345c95b6a1c0"
+          "after": "5d1a72b23cebd96d39a523ebab5d72c1236df71fc0879365afa89b72f2fafaf8"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-player_boundary.json": {
       "before_sha256": null,
-      "after_sha256": "8fe5c208a993dc9f7a5f8f8f328d5d88f778dd0de89dc0a51979e3825a1773c2",
+      "after_sha256": "0871a7503727da57452d7fbc65c2e2363fd57f8ffeca6058bf4b2e0e37f7b704",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8fe5c208a993dc9f7a5f8f8f328d5d88f778dd0de89dc0a51979e3825a1773c2"
+          "after": "0871a7503727da57452d7fbc65c2e2363fd57f8ffeca6058bf4b2e0e37f7b704"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-precision_grouping.json": {
       "before_sha256": null,
-      "after_sha256": "4bdc394655b9f838c197a6bc7f81b8bdbf88334ac7e193483927e9633dd5bb26",
+      "after_sha256": "f6a816d1b9d578ac06876aeccfad0b9fd2c3f885556852f00a00fe8c0f6a133a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "4bdc394655b9f838c197a6bc7f81b8bdbf88334ac7e193483927e9633dd5bb26"
+          "after": "f6a816d1b9d578ac06876aeccfad0b9fd2c3f885556852f00a00fe8c0f6a133a"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "e935bd54b3b3bab94718c4efac8fa6f820d3b13aac27b28e43ca14a9d4c7d18e",
+      "after_sha256": "1a05e666bb0f590375008b04ba080d8b4b743923e8b2c0512c267308706d65a8",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e935bd54b3b3bab94718c4efac8fa6f820d3b13aac27b28e43ca14a9d4c7d18e"
+          "after": "1a05e666bb0f590375008b04ba080d8b4b743923e8b2c0512c267308706d65a8"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-setup.json": {
       "before_sha256": null,
-      "after_sha256": "41b1b2b4220b20cfd2a9a4810483f447bd12819ce96c19fdb9faedd0ac52a880",
+      "after_sha256": "6902279dd471e3030b8968fa456b04671009cfd5a36a704613b5b56e03aed37c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "41b1b2b4220b20cfd2a9a4810483f447bd12819ce96c19fdb9faedd0ac52a880"
+          "after": "6902279dd471e3030b8968fa456b04671009cfd5a36a704613b5b56e03aed37c"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "333c26e54d15c58c6a2955d286932e9a489466c7136befd9d90d16f3c11f06e2",
+      "after_sha256": "9fa2a92f62905501c135852a2616d5e6dc48665b19407227e39c41360f61759f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "333c26e54d15c58c6a2955d286932e9a489466c7136befd9d90d16f3c11f06e2"
+          "after": "9fa2a92f62905501c135852a2616d5e6dc48665b19407227e39c41360f61759f"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "9272623c47d005a00812c6cd307eab31051ba05eb806aad99f859105f47e8bb1",
+      "after_sha256": "e6ebbb9428f2490eaa24312f75cc96daedbc399b10f12c9f23dea394cc9a460a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "9272623c47d005a00812c6cd307eab31051ba05eb806aad99f859105f47e8bb1"
+          "after": "e6ebbb9428f2490eaa24312f75cc96daedbc399b10f12c9f23dea394cc9a460a"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-      "after_sha256": "d28d4ade2b854cb8ea18c81e40bddda08b1efb33ace599fcd2ee3e29bef7ee6d",
+      "after_sha256": "ed9d3fe8f5e3ce1cc5ee891aabb5a9c1bf01a5e1fede35dc731c8c4244ff805a",
       "owners": {
         "@document": {
           "before": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-          "after": "d28d4ade2b854cb8ea18c81e40bddda08b1efb33ace599fcd2ee3e29bef7ee6d"
+          "after": "ed9d3fe8f5e3ce1cc5ee891aabb5a9c1bf01a5e1fede35dc731c8c4244ff805a"
         }
       }
     },
     "scripts/live_behavioral_shards.py": {
       "before_sha256": "c02c94918f231d32ccf8c8b22c80c610208f194cf81d2cdb5ee65bcc6409d70c",
-      "after_sha256": "fc6e2be201885b10a825bd03c1fbcfb3fb65db500fc06cdf0c85369482c35ad5",
+      "after_sha256": "0faf594d5aad139cd9b8648fc47b38f51e49ea11cfaee2d8c73b2a6b2f27ac8e",
       "owners": {
         "@module": {
           "before": "eab703ddc9b96fc4ae9b2602aea4761a2f5edc8f67e0b7d38d91cea8d23c6798",
@@ -374,7 +374,7 @@
         },
         "build_plan": {
           "before": "d90f731d90af8b840ad762b32af36003f7196c428331f9890881edf2b921de4f",
-          "after": "a7cdd1631247d958df08b46c2fcfb8d8031a7db4cb478a3bf26ff8c53c7a33d0"
+          "after": "ee37a1f5e54282706d5ec4e7671800fb0b3faf9fe7ba6bd5fd5799b978f87567"
         }
       }
     },
@@ -1686,6 +1686,16 @@
         }
       }
     },
+    "tests/code_quality/test_order61_embark.py": {
+      "before_sha256": "349536f6d5acd6e7c10fc666a6318173356416c0dfac6b24e28bef512236505b",
+      "after_sha256": "795f92b481c8544c2beecb48a354bd5b9825dff74a73ec012bd8b8720affe634",
+      "owners": {
+        "test_every_embark_consumer_supplies_history_and_actual_turn": {
+          "before": "921c57762af89b5452667b1a9d1966320bc40068c7b1f482f4697368506846c9",
+          "after": "d5496b47aab3b37b73304a844f528a739670401aafe884dfcc700f197526a66b"
+        }
+      }
+    },
     "tests/disembark_eligibility_helpers.py": {
       "before_sha256": "0ccea51566da65bcd7e8d9d18f341047c57a4ea18f400cc620b3ca8d3d3ff01c",
       "after_sha256": "70ac0dc220e0d4b341e9d8fde6f7bd75e12e847369c7a8a7657ece7819260dfc",
@@ -1988,15 +1998,15 @@
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
     },
-    "ci/test_shards/focused-hosted-timing-hints.json": {
+    "ci/behavioral-hosted-timing-hints.json": {
       "category": "rule_semantics",
       "operations": [
-        "mfm-current-behavior-profile"
+        "queue6-behavioral-hosted-timing-hints"
       ],
       "selected_families": [],
-      "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
-      "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
-      "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
+      "rationale": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
+      "source_obligation": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "conformance/typescript/src/contract.ts": {
       "category": "rule_semantics",
@@ -3109,6 +3119,14 @@
       "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
+    },
+    "tests/code_quality/test_order61_embark.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact current Queue 6 operation inventory and measured qualification evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "tests/disembark_eligibility_helpers.py": {
       "category": "rule_semantics",
