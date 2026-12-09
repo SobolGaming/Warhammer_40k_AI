@@ -1,7 +1,7 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
-  "fingerprint": "662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
+  "fingerprint": "9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
   "resource_count": 3424,
   "resources": [
     {
@@ -1065,9 +1065,9 @@
       "sha256": "58f11f20218b2408ff86146efb096366aecec4c37a2d0b7665badd21bbbb3ac2"
     },
     {
-      "byte_length": 2718,
+      "byte_length": 3778,
       "path": "warhammer40k_core/engine/assault_disembark.py",
-      "sha256": "257b99fbf2ef06d41298cb35d7790a7bbe6a5669db38b0a28fad16d0b934a5df"
+      "sha256": "4c8c12f95bad99ba8587a8df44717cedcdc8724b48a7392eda870167b65323e3"
     },
     {
       "byte_length": 5673,
@@ -2255,9 +2255,9 @@
       "sha256": "82eeea16180b658446f0d47b354a5d2b1834dee9a0db634ff8dd5f2921f56cd9"
     },
     {
-      "byte_length": 3893,
+      "byte_length": 5664,
       "path": "warhammer40k_core/engine/command_abilities.py",
-      "sha256": "e6ff5c71823d3b83ce3713b8a1e246f882090396f9265c4ea7a52226228a9e45"
+      "sha256": "ece35adb81a972285342957e8f8215e02571d21c16fe88ce3303c6f2489a4ef7"
     },
     {
       "byte_length": 7194,
@@ -12005,9 +12005,9 @@
       "sha256": "9edef23968d5ace96dd174761c7189e1d9708b1bb57358c2772a96c10fb228d9"
     },
     {
-      "byte_length": 5229,
+      "byte_length": 6805,
       "path": "warhammer40k_core/engine/paid_transport_disembark.py",
-      "sha256": "2b6fc372c928fdb1663faea883448a23ac65d0e6100fae206a71eca915f152fe"
+      "sha256": "d36a13cb8bc4042acfc2eabf3c7de5790067612c941dadf44e069f6a4ff80f67"
     },
     {
       "byte_length": 10299,
@@ -12060,9 +12060,9 @@
       "sha256": "9090677872cf4ea63f5daf9492516125198b5525ce4c39fc790332c30fc1aa9d"
     },
     {
-      "byte_length": 62109,
+      "byte_length": 61162,
       "path": "warhammer40k_core/engine/phases/command.py",
-      "sha256": "7ea1b26e785fa0fdc75d00874154b8733ccd13ebafb3d39bcbdc5dc9c1258102"
+      "sha256": "60afda0f2777590a4fae6aae31a3c4706b9aa2c9bdac4d4dfe86e78969866300"
     },
     {
       "byte_length": 16669,
@@ -12205,9 +12205,9 @@
       "sha256": "6c7fb5cb7d2057db51490225e53795b172d7bbfb31be31e6dc3b674149f63752"
     },
     {
-      "byte_length": 32304,
+      "byte_length": 32001,
       "path": "warhammer40k_core/engine/phases/movement_transports.py",
-      "sha256": "f111fa052d099f28cb3452f97990b0e75cbe5b28277493e46b7ca5f5292b4c4d"
+      "sha256": "315654725599e77a51fa60f9831170d28b4b2bf4be6b7c9204bee16d86c37f76"
     },
     {
       "byte_length": 62428,
@@ -13715,9 +13715,9 @@
       "sha256": "1a7115ec1131b04a9d52dcb89585d3af35992798020079ad64105cb813469306"
     },
     {
-      "byte_length": 69598,
+      "byte_length": 68302,
       "path": "warhammer40k_core/engine/stratagems_eligibility.py",
-      "sha256": "865396deeb52cb1e6305df4fc75f90e9c65a13eaf10847ed68ae1afd035fab19"
+      "sha256": "d3b703926903232d4219f9e3e5cc802038fb01fafeecf02ead27237a39d9d965"
     },
     {
       "byte_length": 3659,
@@ -13980,9 +13980,9 @@
       "sha256": "15fdfa2a4a77b0ce598f2bedeaa2b7c6b1dea3cbf19f05b6f70beedec2f5eb5d"
     },
     {
-      "byte_length": 7459,
+      "byte_length": 8402,
       "path": "warhammer40k_core/engine/transport_disembark_permissions.py",
-      "sha256": "8a0752da040a45934ee7ff0e7dc3c8424bf2a37a4b99fe76b002bcedfec74777"
+      "sha256": "a6a6173931701df85d0362f7bfc74f252c9979ea1d56d5d272b2e2fa47166265"
     },
     {
       "byte_length": 25563,
@@ -14000,9 +14000,9 @@
       "sha256": "385e2556d7fc4d31524be6bd12a716b222e97366c4a4c5fbbcd5113541efa2ea"
     },
     {
-      "byte_length": 5494,
+      "byte_length": 5532,
       "path": "warhammer40k_core/engine/transport_embark_groups.py",
-      "sha256": "9115bda64fce8df2be7d99bbe38752c097e0ad8dc84e720c586a1b447e8f639b"
+      "sha256": "53fbb10723a41ee4364461d932bb2ebf8cb4d8b4ec2a1368fe72bc780f6d6b82"
     },
     {
       "byte_length": 3959,
@@ -14020,9 +14020,9 @@
       "sha256": "2d7d3e582b6e7ac90c98a331a402d5287496cca67a5e7875fe1aa5ecc30744e1"
     },
     {
-      "byte_length": 13661,
+      "byte_length": 16788,
       "path": "warhammer40k_core/engine/transport_embark_validation.py",
-      "sha256": "e0f6f3db44c6b04366b55a948d1df741c6aec272c7568cb343c67434fc8797cc"
+      "sha256": "d00482e46c64339a0d58b059ca60dc261e8f818e413b5d965e90e4b34bb2d9c4"
     },
     {
       "byte_length": 13124,
@@ -14050,9 +14050,9 @@
       "sha256": "6e9e6922b54b9fcde048b4a0ac9407a4ec816e74e6af76aeeaaa637a1758a29d"
     },
     {
-      "byte_length": 103365,
+      "byte_length": 103436,
       "path": "warhammer40k_core/engine/transports.py",
-      "sha256": "9d28edb443d44008487c21a8b67085901aac2cfe05637399f7f81b49fd1728ab"
+      "sha256": "a2b2dd44643defaeffb9330d1c0e8a0061e4af9ad083e77a9c0963d06a4c8880"
     },
     {
       "byte_length": 55840,

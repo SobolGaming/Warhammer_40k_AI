@@ -660,42 +660,18 @@ def _generic_rule_ir_stratagem_unavailable_reason(
         ):
             return "command_engagement_target_snapshot_drift"
     if target_binding is not None:
-        from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_profile
+        from warhammer40k_core.engine.paid_transport_disembark import (
+            paid_disembark_unavailable_reason,
+        )
 
-        profile = paid_disembark_profile(effect_payload)
-        if profile is not None:
-            from warhammer40k_core.engine.battlefield_presence import (
-                rules_unit_has_placed_alive_model,
-            )
-            from warhammer40k_core.engine.reactive_transport_disembark import (
-                eligible_reactive_cargo,
-            )
-            from warhammer40k_core.engine.transport_cargo_membership import (
-                transport_cargo_for_phase,
-            )
-
-            transport_id = target_binding.target_unit_instance_id
-            cargo = (
-                None
-                if transport_id is None
-                else state.transport_cargo_state_for_transport(transport_id)
-            )
-            if transport_id is None or cargo is None or cargo.player_id != context.player_id:
-                return "missing_paid_disembark_transport"
-            transport = rules_unit_view_by_id(state=state, unit_instance_id=transport_id)
-            if not rules_unit_has_placed_alive_model(state=state, rules_unit=transport):
-                return "paid_disembark_transport_not_alive_on_battlefield"
-            phase_cargo = transport_cargo_for_phase(
-                state=state,
-                cargo=cargo,
-                phase=context.phase,
-                active_player_id=context.active_player_id,
-                battle_round=context.battle_round,
-            )
-            if not eligible_reactive_cargo(
-                state, phase_cargo, profile.cargo_keyword, require_phase_start=True
-            ):
-                return "paid_disembark_has_no_eligible_passengers"
+        paid_error = paid_disembark_unavailable_reason(
+            state=state,
+            context=context,
+            effect_payload=effect_payload,
+            transport_id=target_binding.target_unit_instance_id,
+        )
+        if paid_error is not None:
+            return paid_error
     if _optional_generic_metadata_bool(effect_payload, key="requires_objective_marker"):
         from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 

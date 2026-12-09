@@ -103,7 +103,9 @@ from warhammer40k_core.engine.transport_embark_types import (
 from warhammer40k_core.engine.transport_embark_types import (
     EmbarkSelectionPayload as EmbarkSelectionPayload,
 )
-from warhammer40k_core.engine.transport_embark_validation import resolve_embark as resolve_embark
+from warhammer40k_core.engine.transport_embark_validation import (
+    resolve_embark_with_source_permission,
+)
 from warhammer40k_core.engine.transport_firing_deck import (
     FiringDeckResolution as FiringDeckResolution,
 )
@@ -133,6 +135,9 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.phases.movement_rules_unit_disembark import (
         RulesUnitCombatDisembarkResolution,
     )
+
+
+resolve_embark = resolve_embark_with_source_permission
 
 
 transport_restriction_override_kind_from_token = (

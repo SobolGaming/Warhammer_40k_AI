@@ -74,13 +74,39 @@ def transport_disembark_restriction_overrides(
     label: str,
     only_grants_rapid_disembark_charge: bool = False,
 ) -> tuple[TransportRestrictionOverride, ...]:
+    permission = matching_disembark_permission(
+        state=state,
+        effect_kind=effect_kind,
+        override_kind=override_kind,
+        player_id=player_id,
+        battle_round=battle_round,
+        rules_unit_instance_id=rules_unit_instance_id,
+        transport_unit_instance_id=transport_unit_instance_id,
+        label=label,
+        only_grants_rapid_disembark_charge=only_grants_rapid_disembark_charge,
+    )
+    return () if permission is None else (permission[0],)
+
+
+def matching_disembark_permission(
+    *,
+    state: GameState,
+    effect_kind: str,
+    override_kind: TransportRestrictionOverrideKind,
+    player_id: str,
+    battle_round: int,
+    rules_unit_instance_id: str,
+    transport_unit_instance_id: str,
+    label: str,
+    only_grants_rapid_disembark_charge: bool = False,
+) -> tuple[TransportRestrictionOverride, bool] | None:
     requested_effect_kind = _validate_identifier("effect_kind", effect_kind)
     requested_player_id = _validate_identifier("player_id", player_id)
     requested_unit_id = _validate_identifier("rules_unit_instance_id", rules_unit_instance_id)
     transport_id = _validate_identifier("transport_unit_instance_id", transport_unit_instance_id)
     if type(battle_round) is not int or battle_round < 1:
         raise GameLifecycleError("battle_round must be a positive integer.")
-    source_rule_ids: list[str] = []
+    permissions: list[tuple[str, bool]] = []
     for effect in state.persisting_effects_for_unit(transport_id):
         payload = effect.effect_payload
         if not isinstance(payload, dict) or payload.get("effect_kind") != requested_effect_kind:
@@ -103,24 +129,21 @@ def transport_disembark_restriction_overrides(
             )
         ):
             continue
-        if (
-            only_grants_rapid_disembark_charge
-            and payload.get("grants_rapid_disembark_charge") is not True
+        grants_rapid_charge = payload.get("grants_rapid_disembark_charge") is True
+        if requested_unit_id in eligible_ids and (
+            grants_rapid_charge or not only_grants_rapid_disembark_charge
         ):
-            continue
-        if requested_unit_id in eligible_ids:
-            source_rule_ids.append(effect.source_rule_id)
-    if len(source_rule_ids) > 1:
+            permissions.append((effect.source_rule_id, grants_rapid_charge))
+    if len(permissions) > 1:
         raise GameLifecycleError(
             f"{label} eligibility must have one unambiguous permitting source."
         )
-    if not source_rule_ids:
-        return ()
+    if not permissions:
+        return None
+    ((source_rule_id, grants_rapid_charge),) = permissions
     return (
-        TransportRestrictionOverride(
-            override_kind=override_kind,
-            source_rule_id=source_rule_ids[0],
-        ),
+        TransportRestrictionOverride(override_kind=override_kind, source_rule_id=source_rule_id),
+        grants_rapid_charge,
     )
 
 

@@ -15,7 +15,7 @@ from warhammer40k_core.engine.transport_disembark_state import (
 if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.game_state import GameState
-    from warhammer40k_core.engine.stratagems import StratagemUseRecord
+    from warhammer40k_core.engine.stratagems import StratagemEligibilityContext, StratagemUseRecord
 
 PAID_DISEMBARK_KEY = "paid_transport_disembark"
 PAID_DISEMBARK_ABILITY = "paid_transport_disembark"
@@ -55,6 +55,44 @@ def paid_disembark_profile(effect_payload: JsonValue) -> PaidDisembarkProfile | 
     if surge is not None and (type(surge) is not int or surge < 0):
         raise GameLifecycleError("Paid Disembark Surge bonus must be nonnegative.")
     return PaidDisembarkProfile(keyword, within, surge)
+
+
+def paid_disembark_unavailable_reason(
+    *,
+    state: GameState,
+    context: StratagemEligibilityContext,
+    effect_payload: JsonValue,
+    transport_id: str | None,
+) -> str | None:
+    profile = paid_disembark_profile(effect_payload)
+    if profile is None:
+        return None
+
+    from warhammer40k_core.engine.battlefield_presence import rules_unit_has_placed_alive_model
+    from warhammer40k_core.engine.reactive_transport_disembark import eligible_reactive_cargo
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+    from warhammer40k_core.engine.transport_cargo_membership import transport_cargo_for_phase
+
+    if transport_id is None:
+        return "missing_paid_disembark_transport"
+    cargo = state.transport_cargo_state_for_transport(transport_id)
+    if cargo is None or cargo.player_id != context.player_id:
+        return "missing_paid_disembark_transport"
+    transport = rules_unit_view_by_id(state=state, unit_instance_id=transport_id)
+    if not rules_unit_has_placed_alive_model(state=state, rules_unit=transport):
+        return "paid_disembark_transport_not_alive_on_battlefield"
+    phase_cargo = transport_cargo_for_phase(
+        state=state,
+        cargo=cargo,
+        phase=context.phase,
+        active_player_id=context.active_player_id,
+        battle_round=context.battle_round,
+    )
+    if not eligible_reactive_cargo(
+        state, phase_cargo, profile.cargo_keyword, require_phase_start=True
+    ):
+        return "paid_disembark_has_no_eligible_passengers"
+    return None
 
 
 def request_paid_disembark_surge(

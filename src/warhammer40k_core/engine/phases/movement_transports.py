@@ -156,19 +156,19 @@ def _disembark_candidates_for_movement_unit(
         ordinary_mode = DisembarkModeKind.RAPID_DISEMBARK
     else:
         ordinary_mode = None
-    if ordinary_mode is not None:
-        rapid_charge_permission = (
-            assault_disembark_restriction_overrides(
-                state=state,
-                player_id=movement_state.active_player_id,
-                battle_round=state.battle_round,
-                rules_unit_instance_id=unit_id,
-                transport_unit_instance_id=transport_id,
-                only_grants_rapid_disembark_charge=True,
-            )
-            if ordinary_mode is DisembarkModeKind.RAPID_DISEMBARK
-            else ()
+    assault, rapid_charge_permission = (
+        assault_disembark_restriction_overrides(
+            state=state,
+            player_id=movement_state.active_player_id,
+            battle_round=state.battle_round,
+            rules_unit_instance_id=unit_id,
+            transport_unit_instance_id=transport_id,
+            include_rapid_charge=True,
         )
+        if assault_disembark_transport_movement_is_eligible(movement_status)
+        else ((), ())
+    )
+    if ordinary_mode is not None:
         candidates.append(
             DisembarkCandidate(
                 player_id=movement_state.active_player_id,
@@ -177,29 +177,25 @@ def _disembark_candidates_for_movement_unit(
                 transport_unit_instance_id=transport_id,
                 disembark_mode=ordinary_mode,
                 transport_movement_status=movement_status,
-                restriction_overrides=rapid_charge_permission,
+                restriction_overrides=(
+                    rapid_charge_permission
+                    if ordinary_mode is DisembarkModeKind.RAPID_DISEMBARK
+                    else ()
+                ),
             )
         )
-    if assault_disembark_transport_movement_is_eligible(movement_status):
-        assault = assault_disembark_restriction_overrides(
-            state=state,
-            player_id=movement_state.active_player_id,
-            battle_round=state.battle_round,
-            rules_unit_instance_id=unit_id,
-            transport_unit_instance_id=transport_id,
-        )
-        if assault:
-            candidates.append(
-                DisembarkCandidate(
-                    player_id=movement_state.active_player_id,
-                    battle_round=state.battle_round,
-                    unit_instance_id=unit_id,
-                    transport_unit_instance_id=transport_id,
-                    disembark_mode=DisembarkModeKind.ASSAULT_DISEMBARK,
-                    transport_movement_status=movement_status,
-                    restriction_overrides=assault,
-                )
+    if assault:
+        candidates.append(
+            DisembarkCandidate(
+                player_id=movement_state.active_player_id,
+                battle_round=state.battle_round,
+                unit_instance_id=unit_id,
+                transport_unit_instance_id=transport_id,
+                disembark_mode=DisembarkModeKind.ASSAULT_DISEMBARK,
+                transport_movement_status=movement_status,
+                restriction_overrides=assault,
             )
+        )
     shock = shock_disembark_restriction_overrides(
         state=state,
         player_id=movement_state.active_player_id,

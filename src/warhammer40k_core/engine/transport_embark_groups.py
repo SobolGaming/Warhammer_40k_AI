@@ -54,8 +54,8 @@ def embark_transition_batch_for_rules_unit(
     rules_unit_placement: RulesUnitPlacement,
     transport_unit_instance_id: str,
     source_rule_id: str,
-    source_phase: BattlePhase,
-    source_step: str,
+    source_phase: BattlePhase = BattlePhase.MOVEMENT,
+    source_step: str = "move_units",
 ) -> BattlefieldTransitionBatch:
     if type(rules_unit_placement) is not RulesUnitPlacement:
         raise GameLifecycleError("Embark transition requires RulesUnitPlacement.")

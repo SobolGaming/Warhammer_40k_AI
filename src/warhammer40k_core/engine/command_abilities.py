@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from warhammer40k_core.core.army_catalog import ArmyCatalog
 from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.engine.decision_controller import DecisionController
@@ -19,6 +21,15 @@ from warhammer40k_core.engine.timing_windows import (
     TimingWindow,
     TimingWindowDescriptor,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from warhammer40k_core.engine.abilities import AbilityCatalogIndex
+    from warhammer40k_core.engine.battle_shock_hooks import BattleShockHookRegistry
+    from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
+    from warhammer40k_core.engine.stratagems import StratagemCatalogIndex
+
 
 COMMAND_ABILITIES_SOURCE_RULE_ID = "rule:08:08.04:1"
 COMMAND_ABILITIES_SOURCE_STEP = "command_abilities"
@@ -85,10 +96,43 @@ def resolve_command_abilities(
     state: GameState,
     decisions: DecisionController,
     index: RuntimeContentEventIndex,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+    ability_indexes_by_player_id: Mapping[str, AbilityCatalogIndex],
+    battle_shock_hooks: BattleShockHookRegistry,
     runtime_modifier_registry: RuntimeModifierRegistry,
     ruleset_descriptor: RulesetDescriptor | None,
     army_catalog: ArmyCatalog | None,
 ) -> LifecycleStatus | None:
+    from warhammer40k_core.engine.battle_shock_test_service import BattleShockTestRuntime
+    from warhammer40k_core.engine.command_engagement_stratagems import (
+        advance_command_engagement_stratagems,
+    )
+    from warhammer40k_core.engine.stratagems_requests import (
+        request_before_command_abilities_stratagem,
+    )
+
+    before_abilities = request_before_command_abilities_stratagem(
+        state=state,
+        decisions=decisions,
+        stratagem_index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+    )
+    if before_abilities is not None:
+        return before_abilities
+    engagement_stratagem = advance_command_engagement_stratagems(
+        state=state,
+        decisions=decisions,
+        index=stratagem_index,
+        cost_modifiers=cost_modifiers,
+        battle_shock_runtime=BattleShockTestRuntime(
+            ability_indexes_by_player_id=ability_indexes_by_player_id,
+            runtime_modifier_registry=runtime_modifier_registry,
+            battle_shock_hook_registry=battle_shock_hooks,
+        ),
+    )
+    if engagement_stratagem is not None:
+        return engagement_stratagem
     return resolve_runtime_timing_window(
         state=state,
         decisions=decisions,
