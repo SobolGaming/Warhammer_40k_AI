@@ -302,91 +302,91 @@
       }
     },
     "docs/performance/current/queue8-21e155c2-dice-sustained.json": {
-      "after_sha256": "d8cac00a91b64b891fd6183fecccc3f8cf70543b744cbacd24e3e65bd9706576",
+      "after_sha256": "4fede8d50fdce5af133a65b0544e7ac78c80726f06286629c26901de96b4a1eb",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "d8cac00a91b64b891fd6183fecccc3f8cf70543b744cbacd24e3e65bd9706576",
+          "after": "4fede8d50fdce5af133a65b0544e7ac78c80726f06286629c26901de96b4a1eb",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-dice.json": {
-      "after_sha256": "544d09e50838404bf7211b63c8c99ac34d746c0267ba19ca8f1b72dd9aa02331",
+      "after_sha256": "d7f2c9b77444713315ba81c7f5e333d5b103dd22641ecdc218f50ff6c2935f5c",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "544d09e50838404bf7211b63c8c99ac34d746c0267ba19ca8f1b72dd9aa02331",
+          "after": "d7f2c9b77444713315ba81c7f5e333d5b103dd22641ecdc218f50ff6c2935f5c",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-external-contract-source-reuse.json": {
-      "after_sha256": "7c2a57d1d6134e50d9a172b1480907e922885988890777c88c6ff864d80e7c05",
+      "after_sha256": "ed650bc3ef8fc60663da2e31e3935a82d3842cfb2332cdf5bd73a506c39ecfed",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7c2a57d1d6134e50d9a172b1480907e922885988890777c88c6ff864d80e7c05",
+          "after": "ed650bc3ef8fc60663da2e31e3935a82d3842cfb2332cdf5bd73a506c39ecfed",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-fight.json": {
-      "after_sha256": "7ecd64cad89f5d34e312599b680d9f290c7e98e9f41146e7d528d086c8ac5c6b",
+      "after_sha256": "f909ca1e788caf1101322b48dfa1ef359fce630c90459f8e0f7b3e76630be9ff",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7ecd64cad89f5d34e312599b680d9f290c7e98e9f41146e7d528d086c8ac5c6b",
+          "after": "f909ca1e788caf1101322b48dfa1ef359fce630c90459f8e0f7b3e76630be9ff",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-objective-control.json": {
-      "after_sha256": "190ac64ebe6ef6d5f89e6579cdc61e0c26ffb8fd55e8c5ddb36325c6feb88998",
+      "after_sha256": "afb13a4dc16d2c3ff13f3ef445bcf2f7f90571eea312e4047cea36813e8eb039",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "190ac64ebe6ef6d5f89e6579cdc61e0c26ffb8fd55e8c5ddb36325c6feb88998",
+          "after": "afb13a4dc16d2c3ff13f3ef445bcf2f7f90571eea312e4047cea36813e8eb039",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-player-boundary.json": {
-      "after_sha256": "7d58c0354dffaec25d03789774f2df585d5ff60d6def10acc1e016c3d87c6f15",
+      "after_sha256": "e18558f7f3af6b91ccd07d3449443a40db4ae841e6887fd1f5cac01aa2aa54b5",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "7d58c0354dffaec25d03789774f2df585d5ff60d6def10acc1e016c3d87c6f15",
+          "after": "e18558f7f3af6b91ccd07d3449443a40db4ae841e6887fd1f5cac01aa2aa54b5",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-reconstruction.json": {
-      "after_sha256": "9c10252137a54d33a5c4c88682dba8f3de66446f495c4186c88e7a2bc1b927a1",
+      "after_sha256": "5846fd69d8936420cfe0ad222c7fd6a63754c4941bc0b3af87007a4ac353998b",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "9c10252137a54d33a5c4c88682dba8f3de66446f495c4186c88e7a2bc1b927a1",
+          "after": "5846fd69d8936420cfe0ad222c7fd6a63754c4941bc0b3af87007a4ac353998b",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-shock-reconstruction.json": {
-      "after_sha256": "4d2024d50649dc1732612df0f59451917ba170fff6dc5ffedd417bdd072ca899",
+      "after_sha256": "927951196688ac99963ddd01c0aef7c2d90c417b7965cf728df04c92b8b84a92",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4d2024d50649dc1732612df0f59451917ba170fff6dc5ffedd417bdd072ca899",
+          "after": "927951196688ac99963ddd01c0aef7c2d90c417b7965cf728df04c92b8b84a92",
           "before": null
         }
       }
     },
     "docs/performance/current/queue8-21e155c2-visibility.json": {
-      "after_sha256": "4388e72b4b8263eb796722ad8ad595a9d1ef0386c6d87a48df7706e42393cbac",
+      "after_sha256": "7b4fd026679c091be22d4ddc03c48d858e602ef10a35779276db427bf0807885",
       "before_sha256": null,
       "owners": {
         "@document": {
-          "after": "4388e72b4b8263eb796722ad8ad595a9d1ef0386c6d87a48df7706e42393cbac",
+          "after": "7b4fd026679c091be22d4ddc03c48d858e602ef10a35779276db427bf0807885",
           "before": null
         }
       }
@@ -482,11 +482,11 @@
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
-      "after_sha256": "f02929816fddb0f04062b10b3329ecc5ffbe93bbd0169475cca2399c613fac9a",
+      "after_sha256": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
       "before_sha256": "c4a5a4e6fa32b6f9e4e616de3b78ed91d14d2ed62549e876c46fc53625503d82",
       "owners": {
         "@document": {
-          "after": "f02929816fddb0f04062b10b3329ecc5ffbe93bbd0169475cca2399c613fac9a",
+          "after": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
           "before": "c4a5a4e6fa32b6f9e4e616de3b78ed91d14d2ed62549e876c46fc53625503d82"
         }
       }
@@ -2163,6 +2163,16 @@
         }
       }
     },
+    "tests/code_quality/test_starfang_source_policy.py": {
+      "after_sha256": "75591303175c00ba6a28e50b632bd45dbb7c9b9b5aa1c21734a8a86f0c15dbdc",
+      "before_sha256": "f6d97ebf2e34acb8102d77357b90344a6b53319e5f74a5dad35dba990c9117de",
+      "owners": {
+        "test_starfang_source_smoke_binding_and_predecessor_are_exact": {
+          "after": "ffdbcc964aa28c286038cc46174c5fd91cc9989322a8262328d9d5e11430b0cf",
+          "before": "11754432700349fe9c2dd8d5fd8de3c47ab89dea23d2281557b74b34ee3dca39"
+        }
+      }
+    },
     "tests/factions/emperors_children/court_spectacle_v995.py": {
       "after_sha256": "9d7877db0e3e280907d64109c00eaa1346ccfbc23e330c156cc6caa35f8f877d",
       "before_sha256": "002879df947e33a17e2174c586733cef9c9e1e5e48ff61fd5fbca66982e3dcf7",
@@ -2415,17 +2425,17 @@
         }
       }
     },
-    "tests/infrastructure/lifecycle/unit/test_lifecycle.py": {
-      "after_sha256": "a22cdb681d11570b4f8a752676d4890cf485473ded665debc2bc20185f603b7a",
-      "before_sha256": "b40dfbbafbb98d758a0549b56304291347720c2e562ac743e0d4f72168efa0dd",
+    "tests/infrastructure/lifecycle/unit/test_replay_verification_lifetime.py": {
+      "after_sha256": "26dc13b23b011ba32a867f98229113897e8981e960b416dc6202269332b98d48",
+      "before_sha256": null,
       "owners": {
         "@module": {
-          "after": "d4d60c9edb3bf48ce9b24ecf7ae15983b5b303de23b65a85fd4301ed2ac94d67",
-          "before": "a20201815573a7179650013698199f56c774b1eeb9621695a837be1b3830c403"
+          "after": "ae1063ce48fb3a2e2cc7579703bee0b96a5c122d6da919a3282967d80364a17d",
+          "before": null
         },
-        "test_descriptor_hash_is_recorded_in_lifecycle_replay_payloads": {
-          "after": "73799a88177ce757bdce0c870a13ec01dbb2a69923be838c4964de9d52ecf1c5",
-          "before": "11c3d1d1ae7a7ba7e38e7b045029120bcef15bb700582155c25b48a0888ec80a"
+        "test_replay_verification_scope_releases_handlers_on_exception": {
+          "after": "52c8562c2c8e1738cd5dc5136b65ea01cc6851fbf814a8e53d111d4c207fc389",
+          "before": null
         }
       }
     },
@@ -2440,16 +2450,24 @@
       }
     },
     "tests/rules/section07/test_facade.py": {
-      "after_sha256": "447e1fac5e98a38624df2ee56abbf12f5cd84efdbb774438279fe9c1feacd4e5",
+      "after_sha256": "fd82aa6a6280df7e6bfd360a27e3c1b6208b9be9c7cb23ce7f85fa01d86c7edb",
       "before_sha256": "7f7e4322b11b422638344e062024db3ab8a1b38789c37e30e64abf7f471180ae",
       "owners": {
         "@module": {
-          "after": "b5a1c5dcde1356f26698d4fe555c1ffd045bc28fa907c88b8c234e51a2b5eeeb",
+          "after": "56a8702da5f880adabf2f316dbc15afbe980748aee3d0dab4696869ffdd62fc7",
           "before": "13bd4e7f71ed508003fabaa44ddc475918d860fefbbb4dc9a54daa081e092b7b"
         },
-        "test_public_two_round_order_fixed_first_player_and_boundary_recurrence": {
-          "after": "9d9cd1960e4d9d2d3c7d6b416db5317e888ee3f1f0bc57bd3ffc480cd1efcd70",
-          "before": "e9f5284325fb58bc672fe97eae5440473bdc0ecf6e284b06b3f4962e233abb5f"
+        "_RoundOrderSession": {
+          "after": "a4561d0149f7cf8ababe534f327539d26f41dec5211f951da0f4a3eb4f405f06",
+          "before": null
+        },
+        "_RoundOrderSession.advance_until_decision_or_terminal": {
+          "after": "5eeeef66a8eef5a07412a013fdf7ae828ac01b2991ca6fa5dcb0493e33ed0710",
+          "before": null
+        },
+        "boundary_session": {
+          "after": "e55ba049b87cafa44538448336bfe30cb6ea2490c24846c72f999b25c443adb1",
+          "before": null
         }
       }
     },
@@ -2497,7 +2515,7 @@
   },
   "full_game": null,
   "milestone": "ordinary",
-  "operation_map_sha256": "2c4efd128a9eb47d84710bd05714d9d0e1d0edd6abbbd2593f6ce26eb8511591",
+  "operation_map_sha256": "0189599e4591b94ff36412450f73853020f0935510f09eadaf07c034aa9ed4d9",
   "policy": "rules-engine-performance-v3",
   "rows": {
     "FACTION_INTEGRATION.md": {
@@ -2975,7 +2993,7 @@
         "skulls-exact-source-and-native-qualification",
         "world-eaters-fight-qualification"
       ],
-      "rationale": "Keep existing Queue 8 operation registrations and classify the two affected replay artifact methods as serialization and replay.",
+      "rationale": "Keep the replay registrations and match each changed native test companion to its exact owner.",
       "selected_families": [],
       "source_obligation": "Register replay capture and artifact validation under their real owner without altering thresholds or workloads.",
       "unchanged_work": "Keep the registered fixture, existing workload parameters, sample counts and semantic checks for this operation. The rule-specific paths use the same native dispatch surfaces."
@@ -4043,6 +4061,16 @@
       "source_obligation": null,
       "unchanged_work": null
     },
+    "tests/code_quality/test_starfang_source_policy.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "queue8-starfang-predecessor-test"
+      ],
+      "rationale": "Reconstruct the exact predecessor map and require the intentional replay owner additions.",
+      "selected_families": [],
+      "source_obligation": "Retain authenticated owner checks for serialization and replay without changing their budgets.",
+      "unchanged_work": "The test companions preserve registered benchmark fixtures, workloads, sample counts, and qualification checks."
+    },
     "tests/factions/emperors_children/court_spectacle_v995.py": {
       "category": "rule_semantics",
       "operations": [
@@ -4085,15 +4113,15 @@
       "source_obligation": "Verify native combat, Pledge state, casualty scoring and history replay semantics.",
       "unchanged_work": "Keep the registered fixture, existing workload parameters, sample counts and semantic checks for this operation. The rule-specific paths use the same native dispatch surfaces."
     },
-    "tests/infrastructure/lifecycle/unit/test_lifecycle.py": {
+    "tests/infrastructure/lifecycle/unit/test_replay_verification_lifetime.py": {
       "category": "rule_semantics",
       "operations": [
-        "ci-restructure-tests-infrastructure-lifecycle-unit-test_lifecycle.py"
+        "queue8-replay-verification-lifetime-test"
       ],
-      "rationale": "Exercise exceptional release of verification dispatch bindings and preserve the original lifecycle descriptor and native dispatch.",
+      "rationale": "Exercise exceptional replay handler cleanup independently of the authenticated lifecycle fixtures.",
       "selected_families": [],
-      "source_obligation": "Preserve selected catalog authority and authenticate the native replay initial state, tails, and endpoint.",
-      "unchanged_work": "Keeps registered fixtures, workloads, time boundaries, and validation checks."
+      "source_obligation": "Preserve verification lifetime coverage and the original private RNG fixture evidence.",
+      "unchanged_work": "The test companions preserve registered benchmark fixtures, workloads, sample counts, and qualification checks."
     },
     "tests/rules/rules24/unit/test_return_on_death.py": {
       "category": "rule_semantics",
@@ -4108,12 +4136,13 @@
     "tests/rules/section07/test_facade.py": {
       "category": "rule_semantics",
       "operations": [
-        "qualification40-exact-4b5ba0325aa3943e"
+        "qualification40-exact-4b5ba0325aa3943e",
+        "queue8-section07-decline-driver"
       ],
-      "rationale": "Decline registered optional Stratagem windows while retaining exact public two-round boundary assertions.",
+      "rationale": "Decline the legal optional Stratagem choices through the native adapter in round-order evidence.",
       "selected_families": [],
-      "source_obligation": "Decline registered optional Stratagem windows while retaining exact public two-round boundary assertions.",
-      "unchanged_work": "Keep the registered fixture, existing workload parameters, sample counts and semantic checks for this operation. The rule-specific paths use the same native dispatch surfaces."
+      "source_obligation": "Keep the authenticated two-round assertion, including the order of scoring and other rules.",
+      "unchanged_work": "The test companions preserve registered benchmark fixtures, workloads, sample counts, and qualification checks."
     },
     "tools/cross_source_semantic_equivalence.py": {
       "category": "rule_semantics",
