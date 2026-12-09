@@ -1,8 +1,8 @@
 {
   "policy": "rules-engine-performance-v3",
   "base": "334aa879ba3621d5368f86e6f6b550d211529896",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
-  "operation_map_sha256": "31a0eecd8f49b60f3e65f99d2417911a7b5ca07467e34da31212429fb9fd5826",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
+  "operation_map_sha256": "2f6f3f9427c2eeb52f870d099c7f4616006193f3745db641b16f2e21cb29c5b7",
   "changes": {
     "FACTION_INTEGRATION.md": {
       "before_sha256": "f3a88523956627934aefbd59e8b5dc4e1779ca6bc937b2a095ed63da5681ed5c",
@@ -11,6 +11,16 @@
         "@document": {
           "before": "f3a88523956627934aefbd59e8b5dc4e1779ca6bc937b2a095ed63da5681ed5c",
           "after": "b5f808007f18f865f31c74442d2634b162073a2cecb9f860b8cebb15f9d3fa39"
+        }
+      }
+    },
+    "ci/test_shards/focused-hosted-timing-hints.json": {
+      "before_sha256": null,
+      "after_sha256": "5b225eea5332910e2a570e9cda490a9e2c58ce35f8c30be56b33dfc7a0b252d3",
+      "owners": {
+        "@document": {
+          "before": null,
+          "after": "5b225eea5332910e2a570e9cda490a9e2c58ce35f8c30be56b33dfc7a0b252d3"
         }
       }
     },
@@ -226,141 +236,155 @@
     },
     "docs/performance/current/queue6-334aa879-dice.json": {
       "before_sha256": null,
-      "after_sha256": "e2f3cb5f930845bd8c064776e5a445cf5f7e6a3f40bcf33e1733ce92c090d8df",
+      "after_sha256": "5c6f5ff94d5aee30ae41eab4ed31e797bf9277f2b8540402484ecd8088ba9113",
       "owners": {
         "@document": {
           "before": null,
-          "after": "e2f3cb5f930845bd8c064776e5a445cf5f7e6a3f40bcf33e1733ce92c090d8df"
+          "after": "5c6f5ff94d5aee30ae41eab4ed31e797bf9277f2b8540402484ecd8088ba9113"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "ef98b421f082e56bb4636a30fc8791ff8f633bd10287ac6906eb61a7c83e0e0a",
+      "after_sha256": "506344cd86115e85ba2b0ed2271aa97e3098d2c2747a5e30ede842585d965878",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ef98b421f082e56bb4636a30fc8791ff8f633bd10287ac6906eb61a7c83e0e0a"
+          "after": "506344cd86115e85ba2b0ed2271aa97e3098d2c2747a5e30ede842585d965878"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "2cf593be322d4b733753229a78be65de32827e708534a84384ecb992f62e8208",
+      "after_sha256": "40e5e5dd5ab0290014cd7aafaaffe66d0b172c37f4a2d50ad8c0b0329cbaebd9",
       "owners": {
         "@document": {
           "before": null,
-          "after": "2cf593be322d4b733753229a78be65de32827e708534a84384ecb992f62e8208"
+          "after": "40e5e5dd5ab0290014cd7aafaaffe66d0b172c37f4a2d50ad8c0b0329cbaebd9"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-fight.json": {
       "before_sha256": null,
-      "after_sha256": "a6106facad033c8c2dc55faa95985873609e3b5ddc6f5191eba689733334a59f",
+      "after_sha256": "52d1be140905f9930d9bbda64e808627f72f23bc24c03dd83a5082bcc014f2c5",
       "owners": {
         "@document": {
           "before": null,
-          "after": "a6106facad033c8c2dc55faa95985873609e3b5ddc6f5191eba689733334a59f"
+          "after": "52d1be140905f9930d9bbda64e808627f72f23bc24c03dd83a5082bcc014f2c5"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-movement.json": {
       "before_sha256": null,
-      "after_sha256": "5df0785bbebb6b11e86dc5d4475af73dc09bf91809b5f0cf40511e89c8eb6735",
+      "after_sha256": "586fee92debc1c7b0fb54d1962c741e17b77ce18e0ec34178fde608b8128a49e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5df0785bbebb6b11e86dc5d4475af73dc09bf91809b5f0cf40511e89c8eb6735"
+          "after": "586fee92debc1c7b0fb54d1962c741e17b77ce18e0ec34178fde608b8128a49e"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "95af51073e06b3539e9ee7fbedb1c503752e511b04e58188ec950fa6c5ee171c",
+      "after_sha256": "05c0ba800edc8e788767e80d5b5bef2fae2753357eb6768a036f345c95b6a1c0",
       "owners": {
         "@document": {
           "before": null,
-          "after": "95af51073e06b3539e9ee7fbedb1c503752e511b04e58188ec950fa6c5ee171c"
+          "after": "05c0ba800edc8e788767e80d5b5bef2fae2753357eb6768a036f345c95b6a1c0"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-player_boundary.json": {
       "before_sha256": null,
-      "after_sha256": "53dc684140353772868bcd0b40f25b81912b2a90f6fc555a85f7a59fb1aec6bd",
+      "after_sha256": "8fe5c208a993dc9f7a5f8f8f328d5d88f778dd0de89dc0a51979e3825a1773c2",
       "owners": {
         "@document": {
           "before": null,
-          "after": "53dc684140353772868bcd0b40f25b81912b2a90f6fc555a85f7a59fb1aec6bd"
+          "after": "8fe5c208a993dc9f7a5f8f8f328d5d88f778dd0de89dc0a51979e3825a1773c2"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-precision_grouping.json": {
       "before_sha256": null,
-      "after_sha256": "5104d738ea12711ea1d681d2ca1cc7f821f10d471f980d0ae6f19638df08227b",
+      "after_sha256": "4bdc394655b9f838c197a6bc7f81b8bdbf88334ac7e193483927e9633dd5bb26",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5104d738ea12711ea1d681d2ca1cc7f821f10d471f980d0ae6f19638df08227b"
+          "after": "4bdc394655b9f838c197a6bc7f81b8bdbf88334ac7e193483927e9633dd5bb26"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "67933debc960a5257395aa96c849ab95c8a65c29958aa84b16dedf0101c2b7cc",
+      "after_sha256": "e935bd54b3b3bab94718c4efac8fa6f820d3b13aac27b28e43ca14a9d4c7d18e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "67933debc960a5257395aa96c849ab95c8a65c29958aa84b16dedf0101c2b7cc"
+          "after": "e935bd54b3b3bab94718c4efac8fa6f820d3b13aac27b28e43ca14a9d4c7d18e"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-setup.json": {
       "before_sha256": null,
-      "after_sha256": "7e0276a771bf9f56d74574fb97849e8724d7078772dcda852443b1e109bb5346",
+      "after_sha256": "41b1b2b4220b20cfd2a9a4810483f447bd12819ce96c19fdb9faedd0ac52a880",
       "owners": {
         "@document": {
           "before": null,
-          "after": "7e0276a771bf9f56d74574fb97849e8724d7078772dcda852443b1e109bb5346"
+          "after": "41b1b2b4220b20cfd2a9a4810483f447bd12819ce96c19fdb9faedd0ac52a880"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "274011a5f9b689e6a7559eef517522ead3d4416cf0d76da389e9d7e11f52db1f",
+      "after_sha256": "333c26e54d15c58c6a2955d286932e9a489466c7136befd9d90d16f3c11f06e2",
       "owners": {
         "@document": {
           "before": null,
-          "after": "274011a5f9b689e6a7559eef517522ead3d4416cf0d76da389e9d7e11f52db1f"
+          "after": "333c26e54d15c58c6a2955d286932e9a489466c7136befd9d90d16f3c11f06e2"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "d0ad028cf165a78ec4f686aee32ee21571b20c11e32c59693b2b038ea828c007",
+      "after_sha256": "9272623c47d005a00812c6cd307eab31051ba05eb806aad99f859105f47e8bb1",
       "owners": {
         "@document": {
           "before": null,
-          "after": "d0ad028cf165a78ec4f686aee32ee21571b20c11e32c59693b2b038ea828c007"
+          "after": "9272623c47d005a00812c6cd307eab31051ba05eb806aad99f859105f47e8bb1"
         }
       }
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-      "after_sha256": "5a80486fd4afca100a2eb5b15976300dbd0e9f8ee1451556360071438a2fe7e3",
+      "after_sha256": "d28d4ade2b854cb8ea18c81e40bddda08b1efb33ace599fcd2ee3e29bef7ee6d",
       "owners": {
         "@document": {
           "before": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-          "after": "5a80486fd4afca100a2eb5b15976300dbd0e9f8ee1451556360071438a2fe7e3"
+          "after": "d28d4ade2b854cb8ea18c81e40bddda08b1efb33ace599fcd2ee3e29bef7ee6d"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "before_sha256": "c02c94918f231d32ccf8c8b22c80c610208f194cf81d2cdb5ee65bcc6409d70c",
+      "after_sha256": "fc6e2be201885b10a825bd03c1fbcfb3fb65db500fc06cdf0c85369482c35ad5",
+      "owners": {
+        "@module": {
+          "before": "eab703ddc9b96fc4ae9b2602aea4761a2f5edc8f67e0b7d38d91cea8d23c6798",
+          "after": "9faec4fa6761f982b58e417634a956375ced753e7c6b2de5182c1a258d12bde2"
+        },
+        "build_plan": {
+          "before": "d90f731d90af8b840ad762b32af36003f7196c428331f9890881edf2b921de4f",
+          "after": "a7cdd1631247d958df08b46c2fcfb8d8031a7db4cb478a3bf26ff8c53c7a33d0"
         }
       }
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "before_sha256": "df628a46135e393dab4885e844143ed9816b8e6223ad3a1b86de271f651720d1",
-      "after_sha256": "71beb9c3ff8f8ae219c2526e3008c18dd3efaf996e31573081020ef5dc9c6ec4",
+      "after_sha256": "f1b4018e59b1233f27bfdb7bb6fbc236b01ce46cdf617eebca3501994b5faa63",
       "owners": {
         "@document": {
           "before": "df628a46135e393dab4885e844143ed9816b8e6223ad3a1b86de271f651720d1",
-          "after": "71beb9c3ff8f8ae219c2526e3008c18dd3efaf996e31573081020ef5dc9c6ec4"
+          "after": "f1b4018e59b1233f27bfdb7bb6fbc236b01ce46cdf617eebca3501994b5faa63"
         }
       }
     },
@@ -404,15 +428,19 @@
     },
     "src/warhammer40k_core/engine/assault_disembark.py": {
       "before_sha256": "d0366eb3c739c51b5e1174d49f54902a6181fee76efc5c089e0e8e3269ef8120",
-      "after_sha256": "257b99fbf2ef06d41298cb35d7790a7bbe6a5669db38b0a28fad16d0b934a5df",
+      "after_sha256": "4c8c12f95bad99ba8587a8df44717cedcdc8724b48a7392eda870167b65323e3",
       "owners": {
+        "@module": {
+          "before": "da9ef919d79e7dd4e16382cd1f681e7b80d857c7929da57d4ff51b79ea2e988a",
+          "after": "0a4d3185cd0327a25e0d34ef5427f6ddcb5c7d3feb33c31854cb248677dd1f86"
+        },
         "assault_disembark_permission_effect": {
           "before": "aabcdbeae6f17fd2e6e154f27a9302cef921f2ed0524b1b5537a6e7e0cf8339b",
           "after": "0462ee455050347cb95c436ab9512c8cb5de682590d36fe6b84e8127498fb2a1"
         },
         "assault_disembark_restriction_overrides": {
           "before": "4924590cc7ad2f5062abbe8009ac18ebe0e3987d059bb604d0be9546faf7928b",
-          "after": "3d72d54aa31e0aeeb77a3aab63479a3953b6eb566bb92a2a10f386404e8702df"
+          "after": "183e2ffe744cd7570137da36a60097ad6f49334416e4a79457b70e9aced69c44"
         }
       }
     },
@@ -469,6 +497,20 @@
         "replay_combat_disembark_battle_shock": {
           "before": "2bee08dc646d0864864a3329133325b315c21387a69760ffdd3af5bea6799a56",
           "after": "f8d4060da0ad1911f83a7d2f47f857ab96c6ae65bcd51ff3ed228f069959df0f"
+        }
+      }
+    },
+    "src/warhammer40k_core/engine/command_abilities.py": {
+      "before_sha256": "e6ff5c71823d3b83ce3713b8a1e246f882090396f9265c4ea7a52226228a9e45",
+      "after_sha256": "ece35adb81a972285342957e8f8215e02571d21c16fe88ce3303c6f2489a4ef7",
+      "owners": {
+        "@module": {
+          "before": "c794bea81cca538564aa7095c4ff30f025d5e8d9b2b68c76f3ef694c3c2223c8",
+          "after": "e7522bd9f451200911447963047ed7349da2104eb11b7cac65c03415f6c23dec"
+        },
+        "resolve_command_abilities": {
+          "before": "a1b3ffc8a2bbf9a26acf41997107843fa619886fbdcc273db2d667c5b312f28f",
+          "after": "90893ba75b97dd1264d7d662701dada4d323d2b19dc287432d003159f7a356f1"
         }
       }
     },
@@ -856,11 +898,11 @@
     },
     "src/warhammer40k_core/engine/paid_transport_disembark.py": {
       "before_sha256": null,
-      "after_sha256": "2b6fc372c928fdb1663faea883448a23ac65d0e6100fae206a71eca915f152fe",
+      "after_sha256": "d36a13cb8bc4042acfc2eabf3c7de5790067612c941dadf44e069f6a4ff80f67",
       "owners": {
         "@module": {
           "before": null,
-          "after": "08da4aede3de83c2d166c8ce875d97d676ac3ea0afce9c8083c4c3fa4df0c9ea"
+          "after": "14310160987fbfa97cef4676672bb290183f29a013614318bd61f72bcb92fbe4"
         },
         "PaidDisembarkProfile": {
           "before": null,
@@ -874,6 +916,10 @@
           "before": null,
           "after": "132def98f6527e7c2a4ab115f43319bd402301301b8e7bb77a8e66b2b8953597"
         },
+        "paid_disembark_unavailable_reason": {
+          "before": null,
+          "after": "4167d044f1edfd107ed424ece6e074f060f9c403e283dcc537982f6b111cebdb"
+        },
         "request_paid_disembark_surge": {
           "before": null,
           "after": "7f3ca6f4f10b7f46c42617473fa329c967f1c77e1a233dd1ea73eb946ee5842f"
@@ -882,11 +928,15 @@
     },
     "src/warhammer40k_core/engine/phases/command.py": {
       "before_sha256": "f31a363ecac2c57cc06740a5410167aeec46ed26f96eaba51cc88b79aa67ea20",
-      "after_sha256": "7ea1b26e785fa0fdc75d00874154b8733ccd13ebafb3d39bcbdc5dc9c1258102",
+      "after_sha256": "60afda0f2777590a4fae6aae31a3c4706b9aa2c9bdac4d4dfe86e78969866300",
       "owners": {
+        "@module": {
+          "before": "f8d0e83dd74cfea6900bc6cc2c07f0cffc90eb2bc7e955146210a6cfc6f70993",
+          "after": "137891ad961b42ff3fed99fe449332454629cd60d7c794d3b114591ff59b752a"
+        },
         "CommandPhaseHandler.begin_phase": {
           "before": "d8ca62cc1a44354545cd083ff075fba1d1f54c6040ca83ddf6cd105fdfa140a8",
-          "after": "98a2fc3e8cb9ef281f17a5159bdcbc8549531a80af37609a32e5cb6ca0d133c9"
+          "after": "4d525f16260d81b5bff96708a7e24f7e005ed45109155e900babab41eb08168c"
         }
       }
     },
@@ -912,7 +962,7 @@
     },
     "src/warhammer40k_core/engine/phases/movement_transports.py": {
       "before_sha256": "614572e832fb047a081e3797bf692d5a277ea98a62fece9d42b3ccf63865a6f6",
-      "after_sha256": "f111fa052d099f28cb3452f97990b0e75cbe5b28277493e46b7ca5f5292b4c4d",
+      "after_sha256": "315654725599e77a51fa60f9831170d28b4b2bf4be6b7c9204bee16d86c37f76",
       "owners": {
         "@module": {
           "before": "88a14b1dcd7ca1d6736fd787a940ae9f9bbe8b700d9ad2bc330b952bc63ad255",
@@ -920,7 +970,7 @@
         },
         "_disembark_candidates_for_movement_unit": {
           "before": "c848b2799df386f4b7b1caae1b6d3f98796a945efefdc381c5449e982969ada8",
-          "after": "5bb42218fdc0b22215279bff55ff729da63cf103fa2d24f87b27b0b6346487a5"
+          "after": "7443fdeda0f21ac48f4f51594299eadf6b2689b5472b550ae91e01477519efbc"
         },
         "_resolve_disembark_placement_submission": {
           "before": "f0c1bb0ac564305472166a2db2c4be9094fe3f6d9193744ce9597711e29787db",
@@ -1138,7 +1188,7 @@
     },
     "src/warhammer40k_core/engine/stratagems_eligibility.py": {
       "before_sha256": "b32e9561017c8d4d91cd40ca0353e653eb97990dff26444e499729f38898c7e8",
-      "after_sha256": "865396deeb52cb1e6305df4fc75f90e9c65a13eaf10847ed68ae1afd035fab19",
+      "after_sha256": "d3b703926903232d4219f9e3e5cc802038fb01fafeecf02ead27237a39d9d965",
       "owners": {
         "@module": {
           "before": "26e7fec533e71251feaf9b91597e517c78f192451562de23252a3423648548a8",
@@ -1146,7 +1196,7 @@
         },
         "_generic_rule_ir_stratagem_unavailable_reason": {
           "before": "5514204011cb0f7a87bce3491c411c16788a54b3d9efb2adc712c498666f072e",
-          "after": "bf0637358e11803eea25df128b2f90d76d8178fa0ca420a45a9a6b8f7826f65b"
+          "after": "16ceefd8d6f8c7336040803939561e8df53256b4d4ed580bc1d084aa3e6c564c"
         },
         "_handler_unavailable_reason": {
           "before": "be1565491d48db4c998c5d510242b2654cc6a68b2b770b2d87f075bfabbff8c4",
@@ -1308,11 +1358,15 @@
     },
     "src/warhammer40k_core/engine/transport_disembark_permissions.py": {
       "before_sha256": "febcf0d2004fb68ec0fe31e0b7bc5194caed8bae9be532f4818e99ccb64bd115",
-      "after_sha256": "8a0752da040a45934ee7ff0e7dc3c8424bf2a37a4b99fe76b002bcedfec74777",
+      "after_sha256": "a6a6173931701df85d0362f7bfc74f252c9979ea1d56d5d272b2e2fa47166265",
       "owners": {
         "_eligible_ids": {
           "before": "2f0c25948cacfedb18a7107ba584d5e191236532af66fe76a95a27d007310c36",
           "after": "a650bbcc9b8b1f60bdfea9084fa70e863910d9579a33518b6413e2bec5718ca4"
+        },
+        "matching_disembark_permission": {
+          "before": null,
+          "after": "e5154661f5e5c20ad2d752d444204b4dd5fb0a9921a9b8536dae97a85b8f0957"
         },
         "transport_disembark_permission_effect": {
           "before": "a2441433dbbfaa7d9ec64cbb94f27201bf47068a5b5f19f123a66099d4e87ebd",
@@ -1320,7 +1374,7 @@
         },
         "transport_disembark_restriction_overrides": {
           "before": "f4ab99aa205ced24850ca72f8d91176066061525473530631cd5d4df2afbad51",
-          "after": "6e8f597f17bdf10d9b9a8e84ad358dbf3e2e9fc6b9c46d1a77823537fb449ec9"
+          "after": "19ab1f80e26c55d8ca420cde0e3da4e74e031804773ceb544473e6524c2b9707"
         }
       }
     },
@@ -1394,25 +1448,21 @@
     },
     "src/warhammer40k_core/engine/transport_embark_groups.py": {
       "before_sha256": "4ce9928d69c74f1cda31437326088b200c9a9a44faab921decbd8a75fc3df9e2",
-      "after_sha256": "9115bda64fce8df2be7d99bbe38752c097e0ad8dc84e720c586a1b447e8f639b",
+      "after_sha256": "53fbb10723a41ee4364461d932bb2ebf8cb4d8b4ec2a1368fe72bc780f6d6b82",
       "owners": {
         "embark_transition_batch_for_rules_unit": {
           "before": "99beb57dedbde492992aee7f83e3bcb5803dd663759b4fd3a69321352d9d503a",
-          "after": "d61573a497365f6f9b4009a83bc6b672fcec4935fb4d13afcb255d32d2a343ca"
+          "after": "f394bbd2058ea9edb3fd812948ab3318a374988d193aea8c07e1918491ac4166"
         }
       }
     },
     "src/warhammer40k_core/engine/transport_embark_validation.py": {
       "before_sha256": "7ad4d98e7bed11803f0ff20458a52bb08b0bb3383514b9977747ab98baa64d34",
-      "after_sha256": "e0f6f3db44c6b04366b55a948d1df741c6aec272c7568cb343c67434fc8797cc",
+      "after_sha256": "d00482e46c64339a0d58b059ca60dc261e8f818e413b5d965e90e4b34bb2d9c4",
       "owners": {
-        "@module": {
-          "before": "14f6ea28b005ed7b6f5b5602a8cd6bf4cd97ec584ba4694327d200173edb60ae",
-          "after": "f37c56f58c6ee196f36ec77cfb40c0f0ebaa97353b07e99738d4d4e950f05462"
-        },
-        "resolve_embark": {
-          "before": "485564e25860436eccb952825de38b649eb78ac858c69f3d3b886a338b66a445",
-          "after": "adad4e779df318c538fbd3629de18783331b6ab424534a5e210872149b4961a5"
+        "resolve_embark_with_source_permission": {
+          "before": null,
+          "after": "d4a7380c8830bd55ab54dc448194144447eb6ac3b10e1f40717ce97326cfd0c6"
         }
       }
     },
@@ -1432,8 +1482,12 @@
     },
     "src/warhammer40k_core/engine/transports.py": {
       "before_sha256": "745364609dac93d294b152526d9e388f547e2fc6564a227836aaf458d97f5286",
-      "after_sha256": "9d28edb443d44008487c21a8b67085901aac2cfe05637399f7f81b49fd1728ab",
+      "after_sha256": "a2b2dd44643defaeffb9330d1c0e8a0061e4af9ad083e77a9c0963d06a4c8880",
       "owners": {
+        "@module": {
+          "before": "443d9e6376beb0fce8d6f15cf6659d8f2c648bd1f6fb7f7166b82ae03d00ee5c",
+          "after": "0025a0411ca354a61f029265cc44e1766100de70b3338e05b4465a12ff21dc4f"
+        },
         "TransportCargoState": {
           "before": "deb4654259b51eca9ac75060c2aeb2dd0bcb5ae1c1c421e10665d28218d5ca2f",
           "after": "ad4ff00b836aab17829e12981088829ddf6f1dbf6977bdb843983b3d6d13cae3"
@@ -1934,6 +1988,16 @@
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
     },
+    "ci/test_shards/focused-hosted-timing-hints.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "mfm-current-behavior-profile"
+      ],
+      "selected_families": [],
+      "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
+      "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
+      "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
+    },
     "conformance/typescript/src/contract.ts": {
       "category": "rule_semantics",
       "operations": [
@@ -2275,6 +2339,17 @@
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
     },
+    "scripts/live_behavioral_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors",
+        "queue6-live-behavioral-shards"
+      ],
+      "selected_families": [],
+      "rationale": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
+      "source_obligation": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
+    },
     "src/warhammer40k_core/_engine_build_manifest.json": {
       "category": "rule_semantics",
       "operations": [
@@ -2376,6 +2451,19 @@
       "category": "rule_semantics",
       "operations": [
         "d04-combat-direct-status"
+      ],
+      "selected_families": [
+        "reconstruction"
+      ],
+      "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
+      "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
+      "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
+    },
+    "src/warhammer40k_core/engine/command_abilities.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "order121-command-abilities-timing",
+        "source-based-command-and-fight-opportunities"
       ],
       "selected_families": [
         "reconstruction"
@@ -2588,9 +2676,12 @@
     "src/warhammer40k_core/engine/phases/command.py": {
       "category": "rule_semantics",
       "operations": [
-        "order121-command-abilities-timing"
+        "order121-command-abilities-timing",
+        "source-based-command-and-fight-opportunities"
       ],
-      "selected_families": [],
+      "selected_families": [
+        "reconstruction"
+      ],
       "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
@@ -2930,8 +3021,7 @@
     "src/warhammer40k_core/engine/transport_embark_validation.py": {
       "category": "rule_semantics",
       "operations": [
-        "d06-embark-distance-rule",
-        "order114-embark-permissions"
+        "transport-rule-branch"
       ],
       "selected_families": [],
       "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",

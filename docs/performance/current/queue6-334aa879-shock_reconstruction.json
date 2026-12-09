@@ -3,11 +3,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "0d53d4fbbea318ba85c0a6e1a97efb3b3d70bf845761187478807701b070db8f",
+    "fixture_sha256": "27472da2a1e81507ec19932fef9653b4714486f6e47caeeb15e2626e375ada74",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -16,24 +16,24 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:c3114ec3305fb853314306f2c6919702df6d5a803eb9d9923f1e4cf1acaa8dbd",
     "samples": {
       "active_shock/replay": [
-        0.14445375400009652,
-        0.1473457019997113,
-        0.14066334800008917
+        0.14341613500005224,
+        0.14443480399995678,
+        0.14185646900000393
       ],
       "active_shock/restore": [
-        0.6081245269997453,
-        0.5099891739996565,
-        0.5101141989998723
+        0.6090187740001056,
+        0.513299619999998,
+        0.5155266570000094
       ],
       "expired_shock/replay": [
-        0.6897293179999906,
-        0.6842927030002102,
-        0.6918407799998931
+        0.6892442769999434,
+        0.695155117000013,
+        0.7042031030000544
       ],
       "expired_shock/restore": [
-        1.3875311420001708,
-        1.401516958999764,
-        1.3894558789997973
+        1.390789046000009,
+        1.413043072000164,
+        1.3970218730000852
       ]
     },
     "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5"
@@ -45,43 +45,43 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "0d53d4fbbea318ba85c0a6e1a97efb3b3d70bf845761187478807701b070db8f",
+    "fixture_sha256": "27472da2a1e81507ec19932fef9653b4714486f6e47caeeb15e2626e375ada74",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359371264,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
     },
     "lock_sha256": "99d6a1f6b640e1f75a617937c8d3f97c84c2071290d0365f34db8231eadc3e3b",
-    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
+    "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
     "samples": {
       "active_shock/replay": [
-        0.14638587099943834,
-        0.14376788800018403,
-        0.1461994199999026
+        0.14406338300000243,
+        0.14212537599996722,
+        0.14253570699997908
       ],
       "active_shock/restore": [
-        0.6188952749998862,
-        0.5227226360002533,
-        0.5286687950001578
+        0.6082267740000589,
+        0.5168502950000402,
+        0.5137710029998743
       ],
       "expired_shock/replay": [
-        0.6973366679994797,
-        0.7026237000000037,
-        0.6974499830002969
+        0.6791377920001196,
+        0.6859500279997519,
+        0.6813724530002219
       ],
       "expired_shock/restore": [
-        1.4042864659995757,
-        1.399006935000216,
-        1.4066500740000265
+        1.3869813989999784,
+        1.3774354150000363,
+        1.3706874710001102
       ]
     },
     "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5"
   },
-  "head_input_digest": "41064f4374164b193fc2e99c21fc4da391a7e15521178d680b724723a764a7da",
-  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
+  "head_input_digest": "36e3bd81d66c5d5453a3e2eee1087f2ea98225e7f58ed68420f7c3726683112f",
+  "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",
   "workload_id": "v963-shock-reconstruction-v1"
