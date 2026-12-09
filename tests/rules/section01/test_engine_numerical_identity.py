@@ -355,7 +355,9 @@ def test_movement_facade_rejects_precision_labels_before_queue_or_state_mutation
     assert accepted.status_kind is not LifecycleStatusKind.INVALID
 
 
-@pytest.mark.parametrize("change", ["root", "nested", "missing", "provenance"])
+@pytest.mark.parametrize(
+    "change", ["root", "nested", "missing", "provenance", "cargo_wrong_turn", "cargo_missing"]
+)
 def test_numerical_reconstruction_rejects_forged_identity_bindings(change: str) -> None:
     from tests.support.a32_recovery import historical_checkpoint_bytes, recovered_payload
     from warhammer40k_core.adapters.numerical_checkpoint_reconstruction import (
@@ -373,7 +375,17 @@ def test_numerical_reconstruction_rejects_forged_identity_bindings(change: str) 
         else cast(dict[str, JsonValue], lifecycle["modifier_evaluation_history_origin"])
     )
     state = cast(dict[str, JsonValue], anchor["state"])
-    if change == "missing":
+    if change == "cargo_wrong_turn":
+        origin = cast(dict[str, JsonValue], lifecycle["psychic_modifier_history_origin"])
+        origin_state = cast(dict[str, JsonValue], origin["state"])
+        cargo = cast(list[dict[str, JsonValue]], origin_state["transport_cargo_states"])[0]
+        cargo["phase_start_window_id"] = (
+            "timing-window:audit-d04-native-emergency-1:round-01:turn:player-a:phase:movement:start"
+        )
+    elif change == "cargo_missing":
+        cargo = cast(list[dict[str, JsonValue]], state["transport_cargo_states"])[0]
+        del cargo["phase_start_window_id"]
+    elif change == "missing":
         del state["numerical_identity"]
     elif change == "provenance":
         provenance = cast(dict[str, JsonValue], package["provenance"])
