@@ -101,6 +101,46 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         timing_hints(hint)
 
 
+@pytest.mark.parametrize(
+    ("smoke", "neighbor"),
+    [
+        (
+            "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py"
+            "::test_berzerkers_plays_two_rounds_on_official_meatgrinder_layout",
+            "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py"
+            "::test_court_spectacle_plays_two_rounds_on_official_layout",
+        ),
+        (
+            "tests/factions/aeldari/integration/test_anvanth_two_rounds.py"
+            "::test_anvanth_plays_two_rounds_on_official_reconnaissance_layout",
+            "tests/infrastructure/adapters/test_preserve_scenario.py"
+            "::test_preserve_prefix_persists_replays_and_rejects_changed_closed_evidence",
+        ),
+    ],
+)
+def test_full_roster_smokes_are_separated_from_contending_workloads(
+    smoke: str, neighbor: str
+) -> None:
+    cohort = covered_native_checkpoint_cohort()
+    checkpoints = (
+        SERIAL_BEHAVIORAL_CASE,
+        *(f"{owner}::test_checkpoint" for owner in sorted(cohort - {SERIAL_BEHAVIORAL_CASE})),
+    )
+    durations = {
+        **dict.fromkeys(checkpoints, 200.0),
+        "tests/factions/test_a.py::test_game": 160.0,
+        "tests/factions/test_b.py::test_game": 120.0,
+        smoke: 100.0,
+        neighbor: 25.0,
+    }
+
+    plan = assign_nodes(tuple(durations), durations, 4)
+
+    assert sorted(node for _, members in plan for node in members) == sorted(durations)
+    assert sum(cohort <= set(selectors) for selectors, _ in plan) == 1
+    assert all(not {smoke, neighbor} <= set(members) for _, members in plan)
+
+
 def _performance_checkout(checkout: Path) -> Path:
     checkout.mkdir()
     _git(checkout, "init", "-q")

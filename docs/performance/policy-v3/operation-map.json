@@ -47017,6 +47017,7 @@
         "scripts/live_behavioral_shards.py"
       ],
       "owners": [
+        "_separate_contending_smokes",
         "build_plan"
       ],
       "families": [],

@@ -2,7 +2,7 @@
   "policy": "rules-engine-performance-v3",
   "base": "334aa879ba3621d5368f86e6f6b550d211529896",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
-  "operation_map_sha256": "9ecef3a1c241d1c1f995398c7e406526c0236b76234f4208caf4158dae421b44",
+  "operation_map_sha256": "d7dec164c5206fdfe7a5323313f0a7e07cc9fba5aaad451b938a23166ab189f9",
   "changes": {
     ".github/workflows/ci.yml": {
       "before_sha256": "b8fc05bf2185cfbd30f507a138a73f14cb839ccd3bbe4c261de961dc27b4aff2",
@@ -366,21 +366,29 @@
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-      "after_sha256": "ed9d3fe8f5e3ce1cc5ee891aabb5a9c1bf01a5e1fede35dc731c8c4244ff805a",
+      "after_sha256": "19a7b0c37330c66f324d800e888dffbe473d411c878d115bd5af60f018cd6684",
       "owners": {
         "@document": {
           "before": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-          "after": "ed9d3fe8f5e3ce1cc5ee891aabb5a9c1bf01a5e1fede35dc731c8c4244ff805a"
+          "after": "19a7b0c37330c66f324d800e888dffbe473d411c878d115bd5af60f018cd6684"
         }
       }
     },
     "scripts/live_behavioral_shards.py": {
       "before_sha256": "c02c94918f231d32ccf8c8b22c80c610208f194cf81d2cdb5ee65bcc6409d70c",
-      "after_sha256": "0faf594d5aad139cd9b8648fc47b38f51e49ea11cfaee2d8c73b2a6b2f27ac8e",
+      "after_sha256": "34e36299d69005ec95439bb6d1a0673cede050462c8bac986ed4fae31a999bc1",
       "owners": {
         "@module": {
           "before": "eab703ddc9b96fc4ae9b2602aea4761a2f5edc8f67e0b7d38d91cea8d23c6798",
-          "after": "9faec4fa6761f982b58e417634a956375ced753e7c6b2de5182c1a258d12bde2"
+          "after": "92d1213417750198c749f7202f706c65ebe44a16d1f19737bdf4afb017190c60"
+        },
+        "_separate_contending_smokes": {
+          "before": null,
+          "after": "5aaa55b8ed56e4ad4f3eb58d904d13959b6d04cea2747417d0f6bb80f668a690"
+        },
+        "assign_nodes": {
+          "before": "34c5e084c72fc430546da0191528f83300d71bc0bb51d757430adbc372b30841",
+          "after": "80c29904b23c41dd43e59fed3d8422268b3db953b328506e1a116b76ebba9735"
         },
         "build_plan": {
           "before": "d90f731d90af8b840ad762b32af36003f7196c428331f9890881edf2b921de4f",
@@ -1706,6 +1714,16 @@
         }
       }
     },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "before_sha256": "0bc3f7a3fca3f02a89d046c8137f8e2918bc1ba722b14e47d594f6b3b5fc1f9d",
+      "after_sha256": "d43fa6bea2400b77df95d8d192671f356234a5e7c2fb59e43788612b8f7242f3",
+      "owners": {
+        "test_full_roster_smokes_are_separated_from_contending_workloads": {
+          "before": null,
+          "after": "e0acc41991754efd2fb28cfa2ba8acf3b6d01ee8b5367496459b92a6f5c7b491"
+        }
+      }
+    },
     "tests/disembark_eligibility_helpers.py": {
       "before_sha256": "0ccea51566da65bcd7e8d9d18f341047c57a4ea18f400cc620b3ca8d3d3ff01c",
       "after_sha256": "70ac0dc220e0d4b341e9d8fde6f7bd75e12e847369c7a8a7657ece7819260dfc",
@@ -2005,9 +2023,9 @@
         "covered-shard-workload"
       ],
       "selected_families": [],
-      "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
-      "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
-      "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
+      "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "FACTION_INTEGRATION.md": {
       "category": "rule_semantics",
@@ -2025,8 +2043,8 @@
         "queue6-behavioral-hosted-timing-hints"
       ],
       "selected_families": [],
-      "rationale": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
-      "source_obligation": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
+      "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
       "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "conformance/typescript/src/contract.ts": {
@@ -2377,8 +2395,8 @@
         "queue6-live-behavioral-shards"
       ],
       "selected_families": [],
-      "rationale": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
-      "source_obligation": "Use observed hosted case timings when the scheduled cache lacks them, and assign the two Queue 6 integration cases independently.",
+      "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
       "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
@@ -3142,6 +3160,14 @@
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
     },
     "tests/code_quality/test_order61_embark.py": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact current Queue 6 operation inventory and measured qualification evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
       "category": "governance",
       "operations": [],
       "selected_families": [],

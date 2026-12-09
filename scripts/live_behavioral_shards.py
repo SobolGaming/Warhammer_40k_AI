@@ -27,6 +27,17 @@ CANONICAL_REFERENCE_CASE_PREFIX = (
     f"{CANONICAL_DEPLOYMENT_COVERAGE_MODULE}::"
     "test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps["
 )
+# These selectors contended in covered runs with a full-roster smoke.
+CONTENDING_SMOKE_SELECTORS = (
+    (
+        "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py",
+        "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py",
+    ),
+    (
+        "tests/factions/aeldari/integration/test_anvanth_two_rounds.py",
+        "tests/infrastructure/adapters/test_preserve_scenario.py",
+    ),
+)
 # Keep the existing long-running modules divisible between jobs.
 SPLIT_MODULES = frozenset(
     {
@@ -62,6 +73,45 @@ def case_weights(nodes: tuple[str, ...], hints: dict[str, float]) -> dict[str, f
     return {node: hints.get(node, DEFAULT_CASE_SECONDS) for node in nodes}
 
 
+def _separate_contending_smokes(
+    assignments: list[list[str]],
+    selector_seconds: dict[str, float],
+    selector_peaks: dict[str, float],
+) -> None:
+    """Move only the neighbor of a smoke when they share a covered runner."""
+    for smoke, neighbor in CONTENDING_SMOKE_SELECTORS:
+        source = next(
+            (
+                selectors
+                for selectors in assignments
+                if smoke in selectors and neighbor in selectors
+            ),
+            None,
+        )
+        if source is None:
+            continue
+        destinations = [
+            selectors
+            for selectors in assignments
+            if selectors is not source
+            and SERIAL_BEHAVIORAL_CASE not in selectors
+            and not any(
+                selector.partition("::")[0].endswith("_two_rounds.py") for selector in selectors
+            )
+        ]
+        if not destinations:
+            continue
+
+        def workload(selectors: list[str]) -> tuple[float, float]:
+            return (
+                max(selector_peaks[name] for name in selectors),
+                math.fsum(selector_seconds[name] for name in selectors),
+            )
+
+        source.remove(neighbor)
+        min(destinations, key=workload).append(neighbor)
+
+
 def assign_nodes(
     nodes: tuple[str, ...], hints: dict[str, float], shard_count: int
 ) -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
@@ -89,11 +139,16 @@ def assign_nodes(
         for selector, members in groups.items()
     }
     shards = _balanced_shards(durations=seconds, case_seconds=weights, shard_count=shard_count)
+    assignments = [list(shard.test_files) for shard in shards]
+    peaks = {
+        selector: max(weights[node] for node in members) for selector, members in groups.items()
+    }
+    _separate_contending_smokes(assignments, seconds, peaks)
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
-    for shard in shards:
+    for assignment in assignments:
         selectors: list[str] = []
         members: list[str] = []
-        for selector in shard.test_files:
+        for selector in sorted(assignment):
             members.extend(groups[selector])
             if selector == CANONICAL_DEPLOYMENT_COVERAGE_MODULE:
                 # Keep the other cases together without selecting the split variants again.
