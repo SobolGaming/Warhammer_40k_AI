@@ -4,6 +4,16 @@
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
   "operation_map_sha256": "9ecef3a1c241d1c1f995398c7e406526c0236b76234f4208caf4158dae421b44",
   "changes": {
+    ".github/workflows/ci.yml": {
+      "before_sha256": "b8fc05bf2185cfbd30f507a138a73f14cb839ccd3bbe4c261de961dc27b4aff2",
+      "after_sha256": "e521efc488169b42b1f22a6fccfd17aaedec88e217637681b711172afe94fcbd",
+      "owners": {
+        "@document": {
+          "before": "b8fc05bf2185cfbd30f507a138a73f14cb839ccd3bbe4c261de961dc27b4aff2",
+          "after": "e521efc488169b42b1f22a6fccfd17aaedec88e217637681b711172afe94fcbd"
+        }
+      }
+    },
     "FACTION_INTEGRATION.md": {
       "before_sha256": "f3a88523956627934aefbd59e8b5dc4e1779ca6bc937b2a095ed63da5681ed5c",
       "after_sha256": "b5f808007f18f865f31c74442d2634b162073a2cecb9f860b8cebb15f9d3fa39",
@@ -16,11 +26,11 @@
     },
     "ci/behavioral-hosted-timing-hints.json": {
       "before_sha256": null,
-      "after_sha256": "94e307ca45ed9246cb734a7ea1acef0b5baba69730bd47a7a4354d12c834e258",
+      "after_sha256": "1cc42766fd2fd6ebe3b32c545b55312fdb37e41b356edfee8f42c11f974ac77a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "94e307ca45ed9246cb734a7ea1acef0b5baba69730bd47a7a4354d12c834e258"
+          "after": "1cc42766fd2fd6ebe3b32c545b55312fdb37e41b356edfee8f42c11f974ac77a"
         }
       }
     },
@@ -1988,6 +1998,17 @@
     }
   },
   "rows": {
+    ".github/workflows/ci.yml": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-worker-progress",
+        "covered-shard-workload"
+      ],
+      "selected_families": [],
+      "rationale": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
+      "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
+      "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
+    },
     "FACTION_INTEGRATION.md": {
       "category": "rule_semantics",
       "operations": [
