@@ -48,19 +48,19 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
     "samples": {
       "finite": [
-        1.658826793000003,
-        1.609973926000066,
-        1.6301782289999664
+        1.6836161720002565,
+        1.6347397259996796,
+        1.6504070620003404
       ],
       "parameterized": [
-        1.431323175999978,
-        1.434342073000039,
-        1.429030930999943
+        1.4782085090000692,
+        1.4553339849999247,
+        1.4721533350002574
       ]
     },
     "workload_sha256": "1af0bb7fa3733e4e31b8fa73f35839956e2ef5d2e952e6e378c2639ea9dd0427"
   },
-  "head_input_digest": "a2529d7cacda2dd79bc20eeadfeed19d0070e1a1fcf4fac835bddfb03aea5404",
+  "head_input_digest": "41064f4374164b193fc2e99c21fc4da391a7e15521178d680b724723a764a7da",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",

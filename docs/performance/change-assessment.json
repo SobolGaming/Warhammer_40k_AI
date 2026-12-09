@@ -226,121 +226,121 @@
     },
     "docs/performance/current/queue6-334aa879-dice.json": {
       "before_sha256": null,
-      "after_sha256": "7fd2e7467cb2c079546a0726f9c5d80b830d8efbaf8a60d7ac0a73f1510eb655",
+      "after_sha256": "e2f3cb5f930845bd8c064776e5a445cf5f7e6a3f40bcf33e1733ce92c090d8df",
       "owners": {
         "@document": {
           "before": null,
-          "after": "7fd2e7467cb2c079546a0726f9c5d80b830d8efbaf8a60d7ac0a73f1510eb655"
+          "after": "e2f3cb5f930845bd8c064776e5a445cf5f7e6a3f40bcf33e1733ce92c090d8df"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "785bdb63c82b009b93cbd01ea7379c0ac797dcba0840df79c07890cc4a1b19e3",
+      "after_sha256": "ef98b421f082e56bb4636a30fc8791ff8f633bd10287ac6906eb61a7c83e0e0a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "785bdb63c82b009b93cbd01ea7379c0ac797dcba0840df79c07890cc4a1b19e3"
+          "after": "ef98b421f082e56bb4636a30fc8791ff8f633bd10287ac6906eb61a7c83e0e0a"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "2d31773bbe6555bce9f0a46d8bfc9c95cd3311e787f22cce911996d03a74dcab",
+      "after_sha256": "2cf593be322d4b733753229a78be65de32827e708534a84384ecb992f62e8208",
       "owners": {
         "@document": {
           "before": null,
-          "after": "2d31773bbe6555bce9f0a46d8bfc9c95cd3311e787f22cce911996d03a74dcab"
+          "after": "2cf593be322d4b733753229a78be65de32827e708534a84384ecb992f62e8208"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-fight.json": {
       "before_sha256": null,
-      "after_sha256": "5bf8ccda311beeea49e8afcdb0733027171988aaabcab8aa672752d4789c5043",
+      "after_sha256": "a6106facad033c8c2dc55faa95985873609e3b5ddc6f5191eba689733334a59f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5bf8ccda311beeea49e8afcdb0733027171988aaabcab8aa672752d4789c5043"
+          "after": "a6106facad033c8c2dc55faa95985873609e3b5ddc6f5191eba689733334a59f"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-movement.json": {
       "before_sha256": null,
-      "after_sha256": "365f9e11dec71c4033f5d9121ef6c582f35a234e12c11edd41997f0329aa151e",
+      "after_sha256": "5df0785bbebb6b11e86dc5d4475af73dc09bf91809b5f0cf40511e89c8eb6735",
       "owners": {
         "@document": {
           "before": null,
-          "after": "365f9e11dec71c4033f5d9121ef6c582f35a234e12c11edd41997f0329aa151e"
+          "after": "5df0785bbebb6b11e86dc5d4475af73dc09bf91809b5f0cf40511e89c8eb6735"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "feb7f01ed686c786882f164b6cc9d60a253a9a27a2ae8a7709e8993cb45d0c45",
+      "after_sha256": "95af51073e06b3539e9ee7fbedb1c503752e511b04e58188ec950fa6c5ee171c",
       "owners": {
         "@document": {
           "before": null,
-          "after": "feb7f01ed686c786882f164b6cc9d60a253a9a27a2ae8a7709e8993cb45d0c45"
+          "after": "95af51073e06b3539e9ee7fbedb1c503752e511b04e58188ec950fa6c5ee171c"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-player_boundary.json": {
       "before_sha256": null,
-      "after_sha256": "41f6a0770227566fd694a386758f2f91e6f8ef0788c8a7b4ce24082d996a2f27",
+      "after_sha256": "53dc684140353772868bcd0b40f25b81912b2a90f6fc555a85f7a59fb1aec6bd",
       "owners": {
         "@document": {
           "before": null,
-          "after": "41f6a0770227566fd694a386758f2f91e6f8ef0788c8a7b4ce24082d996a2f27"
+          "after": "53dc684140353772868bcd0b40f25b81912b2a90f6fc555a85f7a59fb1aec6bd"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-precision_grouping.json": {
       "before_sha256": null,
-      "after_sha256": "d17c7d04496fccc1bfa93185d06e87556a8f77a879f9e1aa7c9ab4037319a808",
+      "after_sha256": "5104d738ea12711ea1d681d2ca1cc7f821f10d471f980d0ae6f19638df08227b",
       "owners": {
         "@document": {
           "before": null,
-          "after": "d17c7d04496fccc1bfa93185d06e87556a8f77a879f9e1aa7c9ab4037319a808"
+          "after": "5104d738ea12711ea1d681d2ca1cc7f821f10d471f980d0ae6f19638df08227b"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "5b8d4be74b467de8e736d892b5bad29f4b4a0f3d25b74c8f66214b4dc7903073",
+      "after_sha256": "67933debc960a5257395aa96c849ab95c8a65c29958aa84b16dedf0101c2b7cc",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5b8d4be74b467de8e736d892b5bad29f4b4a0f3d25b74c8f66214b4dc7903073"
+          "after": "67933debc960a5257395aa96c849ab95c8a65c29958aa84b16dedf0101c2b7cc"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-setup.json": {
       "before_sha256": null,
-      "after_sha256": "dbc4e6bd438e9ee9d8df475eaefcb361c9e9d7cfe9a31086756b02c8fedc18c0",
+      "after_sha256": "7e0276a771bf9f56d74574fb97849e8724d7078772dcda852443b1e109bb5346",
       "owners": {
         "@document": {
           "before": null,
-          "after": "dbc4e6bd438e9ee9d8df475eaefcb361c9e9d7cfe9a31086756b02c8fedc18c0"
+          "after": "7e0276a771bf9f56d74574fb97849e8724d7078772dcda852443b1e109bb5346"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "2380668b4debb859d6bae885cea539fca14bc8076a0609b02bbd70bcb1d1b736",
+      "after_sha256": "274011a5f9b689e6a7559eef517522ead3d4416cf0d76da389e9d7e11f52db1f",
       "owners": {
         "@document": {
           "before": null,
-          "after": "2380668b4debb859d6bae885cea539fca14bc8076a0609b02bbd70bcb1d1b736"
+          "after": "274011a5f9b689e6a7559eef517522ead3d4416cf0d76da389e9d7e11f52db1f"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "8e2ee22200eeb28ddba81f07f2f08254e1b47a800bc12bc954537b5bd70a63df",
+      "after_sha256": "d0ad028cf165a78ec4f686aee32ee21571b20c11e32c59693b2b038ea828c007",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8e2ee22200eeb28ddba81f07f2f08254e1b47a800bc12bc954537b5bd70a63df"
+          "after": "d0ad028cf165a78ec4f686aee32ee21571b20c11e32c59693b2b038ea828c007"
         }
       }
     },
@@ -1911,6 +1911,16 @@
           "after": "a39cf7bfdd7df83f2dea5fada068b1adee3bb36523cf9a9c4f868c6164a395f5"
         }
       }
+    },
+    "tools/source_scope_provenance.py": {
+      "before_sha256": "d76816472aba8e979a9b0edb75ca429a52a9f2559cd3fbc1d7c884c4d1ad7b76",
+      "after_sha256": "59a30df19e7078f777827600b60d6e9a510ca5cc6e9cadb9a22a9ef10d171dcb",
+      "owners": {
+        "registered_provenance_text": {
+          "before": "4d1b750c416496031b9e1b26becc46a7eac95efe3c034340f4b43d87b07bf686",
+          "after": "eaa027080666465b2c2725b477b8ae0f413dae54efd31a70afe489b3fd9518a0"
+        }
+      }
     }
   },
   "rows": {
@@ -3116,6 +3126,18 @@
       "rationale": "Build the pinned Queue 6 catalog and verify the native 2,000-point rosters, phase permissions, model authority and exact restore and replay.",
       "source_obligation": "Build the pinned Queue 6 catalog and verify the native 2,000-point rosters, phase permissions, model authority and exact restore and replay.",
       "unchanged_work": "The assessment measures the registered base and head workloads using their existing case inventories, dependencies, assertion boundaries and sample counts."
+    },
+    "tools/source_scope_provenance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "registered-source-provenance-projection"
+      ],
+      "selected_families": [
+        "external_contract_source_reuse"
+      ],
+      "rationale": "Register the exact Queue 6 external-contract receipt with the established path-and-hash authentication of retained historical inputs.",
+      "source_obligation": "Register the exact Queue 6 external-contract receipt with the established path-and-hash authentication of retained historical inputs.",
+      "unchanged_work": "Authenticate the full path and hash inventory before projecting those verified references, using the original contract workload, fixtures and sample counts."
     }
   },
   "milestone": "ordinary",

@@ -58,29 +58,29 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
     "samples": {
       "active_shock/replay": [
-        0.14032012399991345,
-        0.13927990699994552,
-        0.14003686000000926
+        0.14638587099943834,
+        0.14376788800018403,
+        0.1461994199999026
       ],
       "active_shock/restore": [
-        0.5916699069999822,
-        0.5018905570000243,
-        0.49979781899992304
+        0.6188952749998862,
+        0.5227226360002533,
+        0.5286687950001578
       ],
       "expired_shock/replay": [
-        0.6714804629999662,
-        0.6750002019999783,
-        0.6726129579999451
+        0.6973366679994797,
+        0.7026237000000037,
+        0.6974499830002969
       ],
       "expired_shock/restore": [
-        1.3561323769999944,
-        1.3458824879999156,
-        1.3493309090000594
+        1.4042864659995757,
+        1.399006935000216,
+        1.4066500740000265
       ]
     },
     "workload_sha256": "f9a750bddeacecac6dca0a3d3e4c5c03a3ac6347596fa4d8ae827d0b5f5638d5"
   },
-  "head_input_digest": "a2529d7cacda2dd79bc20eeadfeed19d0070e1a1fcf4fac835bddfb03aea5404",
+  "head_input_digest": "41064f4374164b193fc2e99c21fc4da391a7e15521178d680b724723a764a7da",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:662b139e05b151099df46d1e44c7d52e993611930b432b1bf661d2c06616dc76",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",
