@@ -137,6 +137,12 @@ def test_starfang_source_smoke_binding_and_predecessor_are_exact() -> None:
                 *cast(list[str], expected_operation["owners"]),
                 "record_catalog_static_rule_effects",
             ]
+        if name == "serialization-replay":
+            expected_operation["owners"] = [
+                "ReplayArtifact.__post_init__",
+                "ReplayArtifact.capture",
+                *cast(list[str], expected_operation["owners"]),
+            ]
         assert object_value(mapping["operations"])[name] == expected_operation
 
 

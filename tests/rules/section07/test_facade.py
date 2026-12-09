@@ -1,20 +1,49 @@
 """Public adapter progression starts at the rule boundary, without setup or replay."""
 
-from typing import cast
+from typing import cast, override
 
 import pytest
 
 from tests.support.section02_fixtures import Section02Definitions
-from tests.support.section07_fixtures import boundary_session, boundary_state, payloads
+from tests.support.section07_fixtures import boundary_session as native_boundary_session
+from tests.support.section07_fixtures import boundary_state, payloads
 from warhammer40k_core.adapters.event_stream import EventStreamCursor
+from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.engine.event_log import JsonValue
+from warhammer40k_core.engine.game_state import GameState
 from warhammer40k_core.engine.mission_setup import MissionSetup
-from warhammer40k_core.engine.phase import LifecycleStatusKind
+from warhammer40k_core.engine.phase import LifecycleStatus, LifecycleStatusKind
 from warhammer40k_core.engine.stratagems_model import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
     STRATAGEM_DECISION_TYPE,
 )
 from warhammer40k_core.engine.stratagems_requests import stratagem_decline_payload
+
+
+class _RoundOrderSession(LocalGameSession):
+    """Choose to pass optional Stratagems while observing native round boundaries."""
+
+    @override
+    def advance_until_decision_or_terminal(self) -> LifecycleStatus:
+        for _ in range(70):
+            status = super().advance_until_decision_or_terminal()
+            request = status.decision_request
+            if request is None or request.decision_type != STRATAGEM_DECISION_TYPE:
+                return status
+            result = self.submit_option(
+                request_id=request.request_id,
+                result_id=f"s07-decline-{request.request_id}",
+                option_id=DECLINE_STRATAGEM_WINDOW_OPTION_ID,
+            )
+            assert result.status_kind not in {
+                LifecycleStatusKind.INVALID,
+                LifecycleStatusKind.UNSUPPORTED,
+            }
+        pytest.fail("Optional Stratagem decisions did not finish")
+
+
+def boundary_session(definitions: Section02Definitions, state: GameState) -> LocalGameSession:
+    return _RoundOrderSession(native_boundary_session(definitions, state).lifecycle)
 
 
 @pytest.mark.parametrize("first", ["owner", "opponent"])
@@ -45,9 +74,7 @@ def test_public_two_round_order_fixed_first_player_and_boundary_recurrence(
                 or option.option_id in {"remain_stationary", "continue_to_shooting", "decline"}
                 or option.option_id.endswith(":decline")
             )
-            if request.decision_type == STRATAGEM_DECISION_TYPE:
-                options = (request.option_by_id(DECLINE_STRATAGEM_WINDOW_OPTION_ID),)
-            elif request.decision_type == "select_movement_unit":
+            if request.decision_type == "select_movement_unit":
                 options = request.options[:1]
             assert options, request
             status = session.submit_option(
