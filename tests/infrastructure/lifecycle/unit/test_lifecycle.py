@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from typing import cast
-from weakref import ref
+from weakref import ReferenceType, ref
 
 from tests.shared.category_migration.phase9b_lifecycle import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
@@ -267,6 +267,7 @@ def test_descriptor_hash_is_recorded_in_lifecycle_replay_payloads() -> None:
     assert payload["state"]["ruleset_descriptor_hash"] == config.ruleset_descriptor.descriptor_hash
     assert GameLifecycle.from_payload(payload).to_payload() == lifecycle.to_payload()
     pending = lifecycle.pending_decision_request()
+    handler: ReferenceType[object] | None = None
     with (
         pytest.raises(RuntimeError, match="verification stopped"),
         GameLifecycle.replay_verification_scope(payload) as verification,
@@ -277,6 +278,7 @@ def test_descriptor_hash_is_recorded_in_lifecycle_replay_payloads() -> None:
         assert handler() is not None
         del registry
         raise RuntimeError("verification stopped")
+    assert handler is not None
     assert handler() is None
     assert lifecycle.pending_decision_request() == pending
 

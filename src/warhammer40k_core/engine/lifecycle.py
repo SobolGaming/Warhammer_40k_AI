@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Iterator, Mapping
+from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from typing import NotRequired, Self, TypedDict, cast
@@ -628,7 +628,7 @@ class GameLifecycle:
 
     @classmethod
     @contextmanager
-    def replay_verification_scope(cls, payload: GameLifecyclePayload) -> Iterator[Self]:
+    def replay_verification_scope(cls, payload: GameLifecyclePayload) -> Generator[Self]:
         """Own a fresh, private replay lifecycle until synchronous verification finishes."""
         lifecycle = cls.from_payload(payload)
         try:
