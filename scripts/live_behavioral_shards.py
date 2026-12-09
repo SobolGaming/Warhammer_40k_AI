@@ -30,6 +30,7 @@ CANONICAL_REFERENCE_CASE_PREFIX = (
 # Keep the existing long-running modules divisible between jobs.
 SPLIT_MODULES = frozenset(
     {
+        "tests/factions/world_eaters/integration/test_queue6_two_rounds.py",
         "tests/infrastructure/adapters/test_canonical_coverage_preflight.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_b.py",
@@ -126,7 +127,10 @@ def build_plan(hint_path: Path, shard_count: int, output: Path | None) -> None:
         raise ValueError(
             f"Behavioral collection differs from selected files: {sorted(differing_files)}"
         )
-    hints = timing_hints(hint_path)
+    # A newly collected long case can have an observed hosted time before the
+    # next complete scheduled run records it. Prefer scheduled observations.
+    focused_hints = ROOT / "ci" / "test_shards" / "focused-hosted-timing-hints.json"
+    hints = timing_hints(focused_hints) | timing_hints(hint_path)
     plan = assign_nodes(collection.nodes, hints, shard_count)
     if output is not None:
         output.mkdir(parents=True, exist_ok=False)

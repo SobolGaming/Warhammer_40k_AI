@@ -1,0 +1,14 @@
+{
+  "case_seconds": {
+    "tests/factions/aeldari/integration/test_anvanth_two_rounds.py::test_anvanth_plays_two_rounds_on_official_reconnaissance_layout": 371.22,
+    "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py::test_daemon_engine_terminator_strike_force_plays_two_rounds": 175.43,
+    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py::test_queue6_plays_two_rounds_with_each_legal_strike_force[eightbound-strike-force]": 841.55,
+    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py::test_queue6_plays_two_rounds_with_each_legal_strike_force[rhino-rush]": 898.34
+  },
+  "observations": {
+    "tests/factions/aeldari/integration/test_anvanth_two_rounds.py::test_anvanth_plays_two_rounds_on_official_reconnaissance_layout": "https://github.com/SobolGaming/Warhammer_40k_AI/actions/runs/48298588194/job/148285622488",
+    "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py::test_daemon_engine_terminator_strike_force_plays_two_rounds": "https://github.com/SobolGaming/Warhammer_40k_AI/actions/runs/48298588194/job/148285622482",
+    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py::test_queue6_plays_two_rounds_with_each_legal_strike_force[eightbound-strike-force]": "https://github.com/SobolGaming/Warhammer_40k_AI/actions/runs/48370068320/job/148542097121",
+    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py::test_queue6_plays_two_rounds_with_each_legal_strike_force[rhino-rush]": "https://github.com/SobolGaming/Warhammer_40k_AI/actions/runs/48370068320/job/148542097121"
+  }
+}
