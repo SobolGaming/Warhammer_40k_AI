@@ -46601,6 +46601,416 @@
       "families": [],
       "mandatory": true,
       "sensitive": false
+    },
+    "queue6-attack-sequence-completion-hooks": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_sequence_completion_hooks.py"
+      ],
+      "owners": [
+        "AttackSequenceCompletedHookRegistry.shooting_completion_option"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-battle-shock-stratagem-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_shock_stratagem_authority.py"
+      ],
+      "owners": [
+        "_generic_additional_modifier_applications"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-command-engagement-stratagems": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_engagement_stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_resume_engagement_tests",
+        "advance_command_engagement_stratagems"
+      ],
+      "families": [
+        "dice",
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-deadly-demise-modifiers": {
+      "paths": [
+        "src/warhammer40k_core/engine/deadly_demise_modifiers.py"
+      ],
+      "owners": [
+        "@module",
+        "DeadlyDemiseModifier",
+        "DeadlyDemiseModifier.__post_init__",
+        "_modifier_from_persisting_effect",
+        "_validate_modifier_conditions",
+        "deadly_demise_modifier_condition_is_met",
+        "record_deadly_demise_modifier_condition"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-enhancements": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_bearer_effect",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-infernal-infusion": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/infernal_infusion.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidates",
+        "_resolve",
+        "infernal_infusion_binding"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "_disembarked_goretrack_unit",
+        "_grant_charge_bonus",
+        "_grant_lance",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-stratagems": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_aggressive_disembarkation_record",
+        "_apply_endless_pursuit",
+        "_apply_full_throttle_assault",
+        "_endless_pursuit_record",
+        "_full_throttle_assault_record",
+        "_fury_unleashed_record",
+        "_paid_disembark_record",
+        "_unrelenting_advance_record",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-unleash-hell": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/goretrack_onslaught/unleash_hell.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply_start",
+        "_apply_suppression",
+        "_completion_candidates",
+        "_eligible_models",
+        "_hit_modifier",
+        "_start_candidates",
+        "_start_request",
+        "unleash_hell_completion_binding",
+        "unleash_hell_hit_modifier",
+        "unleash_hell_start_binding"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-possessed-slaughterband-enhancements": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/possessed_slaughterband/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_killing_clarity_candidates",
+        "_malicious_vigour_effect",
+        "_resolve_killing_clarity",
+        "_rule_ir_enhancement_effect",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-possessed-slaughterband-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/possessed_slaughterband/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "_brazen_fury_grants",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-possessed-slaughterband-stratagems": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/world_eaters/detachments/possessed_slaughterband/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_daemonic_strength_damage",
+        "_rapid_manifestation_distance",
+        "_record",
+        "runtime_contribution"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-fire-overwatch": {
+      "paths": [
+        "src/warhammer40k_core/engine/fire_overwatch.py"
+      ],
+      "owners": [
+        "@module",
+        "_target_protected_from_overwatch",
+        "fire_overwatch_target_unit_ids"
+      ],
+      "families": [
+        "visibility"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-lifecycle-shooting-prevalidation": {
+      "paths": [
+        "src/warhammer40k_core/engine/lifecycle_shooting_prevalidation.py"
+      ],
+      "owners": [
+        "@module",
+        "pre_validate_shooting_decision"
+      ],
+      "families": [
+        "player_boundary",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-physical-proposal-context": {
+      "paths": [
+        "src/warhammer40k_core/engine/physical_proposal_context.py"
+      ],
+      "owners": [
+        "_transport_cargo_spatial_payload",
+        "physical_proposal_context_hash"
+      ],
+      "families": [
+        "dice",
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-primary-battlefield-departure-integrity": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_battlefield_departure_integrity.py"
+      ],
+      "owners": [
+        "_validate_embark_cargo"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-retained-attack-grants": {
+      "paths": [
+        "src/warhammer40k_core/engine/retained_attack_grants.py"
+      ],
+      "owners": [
+        "retained_attack_descriptor_for_clause"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-scout-abilities": {
+      "paths": [
+        "src/warhammer40k_core/engine/scout_abilities.py"
+      ],
+      "owners": [
+        "@module",
+        "_starting_transport_scout_instances",
+        "scout_ability_instances_for_rules_unit"
+      ],
+      "families": [
+        "setup"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-shooting-surge-passive-distance": {
+      "paths": [
+        "src/warhammer40k_core/engine/shooting_surge_passive_distance.py"
+      ],
+      "owners": [
+        "@module",
+        "PassiveShootingSurgeDistance",
+        "_distance_from_effect",
+        "passive_distance_for_surge",
+        "validate_passive_shooting_surge_distance"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-stratagems-generic-rule-ir-runtime": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagems_generic_rule_ir_runtime.py"
+      ],
+      "owners": [
+        "_generic_battle_shock_modifiers",
+        "_resolve_battle_shock_test",
+        "resolve_generic_rule_ir_battle_shock_target",
+        "resolve_generic_rule_ir_context_battle_shock",
+        "resolve_generic_rule_ir_selected_battle_shock"
+      ],
+      "families": [
+        "shock_reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-surge-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/surge_authority.py"
+      ],
+      "owners": [
+        "_validate_paid_disembark_surge_occurrence"
+      ],
+      "families": [
+        "movement",
+        "reconstruction"
+      ],
+      "sensitive": true,
+      "mandatory": true
+    },
+    "queue6-test-queue6-two-rounds": {
+      "paths": [
+        "tests/factions/world_eaters/integration/test_queue6_two_rounds.py"
+      ],
+      "owners": [
+        "@module",
+        "_deployment_pose",
+        "_finish_native_deployment",
+        "_native_deployment_payload",
+        "test_queue6_plays_two_rounds_with_each_legal_strike_force"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-queue6-rosters": {
+      "paths": [
+        "tests/factions/world_eaters/queue6_rosters.py"
+      ],
+      "owners": [
+        "@module",
+        "_bridge_with_master",
+        "_eightbound_strike_force",
+        "_focused_enhancement_roster",
+        "_queue6_catalog",
+        "_rhino_rush",
+        "_with_enhancement",
+        "_with_master_of_executions",
+        "queue6_game_config"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-test-queue6-detachments": {
+      "paths": [
+        "tests/factions/world_eaters/unit/test_queue6_detachments.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance_to_native_choice",
+        "_assert_stratagem_can_be_declined",
+        "_continue_stationary_until",
+        "_rhino_disembarkation",
+        "_targeted_stratagem_options",
+        "test_aggressive_deployment_only_grants_scouts_to_the_starting_transport",
+        "test_brazen_fury_native_distance_roll_and_replay",
+        "test_daemonic_strength_uses_the_allocated_models_keywords",
+        "test_endless_pursuit_embarks_the_paired_infantry_at_fight_end",
+        "test_fight_end_embark_is_starting_cargo_in_the_other_players_movement",
+        "test_frenzied_focus_uses_the_native_hit_threshold",
+        "test_full_throttle_needs_a_normal_move_by_the_selected_rhino",
+        "test_horrifying_violence_tests_every_enemy_in_engagement_range",
+        "test_infernal_infusion_grants_fights_first_to_the_bearers_whole_unit",
+        "test_killing_clarity_resolves_only_the_bearers_attributed_destruction",
+        "test_malicious_vigour_preserves_source_scope_through_restore",
+        "test_murderous_onslaught_filters_only_current_turn_fire_overwatch",
+        "test_paid_rhino_disembark_places_one_passenger_unit_and_replays",
+        "test_paid_terrain_and_enemy_model_transit_have_distinct_rules",
+        "test_queue6_musters_strict_2000_point_rosters_and_loads_bindings",
+        "test_rapid_manifestation_uses_committed_deep_strike_and_prevents_charging",
+        "test_reactive_rhino_passenger_eligibility_uses_each_actual_phase_start",
+        "test_slaughterband_applies_only_the_paid_targeted_fight_reaction",
+        "test_unleash_hell_suppresses_only_a_unit_hit_by_the_selected_vehicle_model",
+        "test_unrelenting_advance_offers_only_the_hit_vehicle_a_fixed_normal_move",
+        "test_violent_demise_uses_its_bearers_native_reaction",
+        "test_warp_stalkers_resolves_normal_paths_against_the_physical_enemy"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "queue6-generate-berzerkers-development-catalog": {
+      "paths": [
+        "tools/generate_berzerkers_development_catalog.py"
+      ],
+      "owners": [
+        "_core_stratagem_definitions"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
     }
   },
   "qualification": "An unlisted runtime/workload owner requires a reviewed map addition. Ordinary rule branches require explicit source and unchanged-work assessment. Critical selectors cannot be downgraded. This initial current-comparison set reuses ten existing representative drivers; a rules-complete review must assess and extend coverage for every supported operation before claiming comprehensive profiling.",
