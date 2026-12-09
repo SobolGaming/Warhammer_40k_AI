@@ -289,6 +289,7 @@ _FINITE_INTERACTION_SPECS = MappingProxyType(
             ("target_unit",),
         ),
         "select_secondary_missions": InteractionSpec(InteractionKind.FINITE_OPTION_LIST),
+        "select_shooting_completion_option": InteractionSpec(InteractionKind.FINITE_OPTION_LIST),
         "select_shooting_type": InteractionSpec(InteractionKind.FINITE_OPTION_LIST),
         "select_shooting_unit": InteractionSpec(
             InteractionKind.ENTITY_SELECTION,

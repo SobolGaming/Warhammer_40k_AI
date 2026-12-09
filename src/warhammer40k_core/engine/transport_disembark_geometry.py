@@ -55,6 +55,7 @@ def append_disembark_endpoint_violations(
     terrain_features: tuple[TerrainFeatureDefinition, ...],
     objective_markers: tuple[ObjectiveMarker, ...],
     disembark_mode: DisembarkModeKind,
+    source_allows_engaged_placement: bool = False,
 ) -> None:
     mode = disembark_mode_kind_from_token(disembark_mode)
     placed_models = _placed_geometry_models(scenario)
@@ -95,9 +96,13 @@ def append_disembark_endpoint_violations(
             transport_models=transport_models,
             distance_inches=distance_inches,
         )
-        oversized = not ordinary_distance and not any(
-            base_fits_disembark_distance(model.base, transport.base, distance_inches)
-            for transport in transport_models
+        oversized = (
+            not source_allows_engaged_placement
+            and not ordinary_distance
+            and not any(
+                base_fits_disembark_distance(model.base, transport.base, distance_inches)
+                for transport in transport_models
+            )
         )
         if not ordinary_distance and not (
             oversized
@@ -110,8 +115,10 @@ def append_disembark_endpoint_violations(
                 TransportOperationViolation(
                     violation_code=TransportOperationViolationCode.DISEMBARK_DISTANCE,
                     message=(
-                        "Disembark needs ordinary containment or proven oversized "
-                        "placement within one inch."
+                        f"Disembark requires placement wholly within {distance_inches:g} inches."
+                        if source_allows_engaged_placement
+                        else "Disembark needs ordinary containment or proven oversized placement "
+                        "within one inch."
                     ),
                     source_rule_id=DISEMBARK_POLICY.source_rule_id,
                     model_instance_id=model.model_id,
@@ -142,7 +149,8 @@ def append_disembark_endpoint_violations(
                     ),
                 ).unit_instance_id
                 if not oversized and (
-                    mode is DisembarkModeKind.EMERGENCY_DISEMBARK
+                    source_allows_engaged_placement
+                    or mode is DisembarkModeKind.EMERGENCY_DISEMBARK
                     or enemy_unit_id in allowed_engagement_units
                 ):
                     continue

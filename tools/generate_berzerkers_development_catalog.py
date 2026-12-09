@@ -35,7 +35,14 @@ from warhammer40k_core.core.model_geometry_catalog import (
     ModelHeightDefinition,
 )
 from warhammer40k_core.engine.army_points import catalog_with_mfm_points
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.goretrack_onslaught.stratagems import (  # noqa: E501
+    runtime_contribution as goretrack_stratagem_contribution,
+)
+from warhammer40k_core.engine.faction_content.warhammer_40000_11th.world_eaters.detachments.possessed_slaughterband.stratagems import (  # noqa: E501
+    runtime_contribution as slaughterband_stratagem_contribution,
+)
 from warhammer40k_core.engine.player_army_list import PlayerArmyList, load_player_army_list
+from warhammer40k_core.engine.stratagems import StratagemCatalogRecord
 from warhammer40k_core.rules.catalog_generation import build_canonical_catalog_report
 from warhammer40k_core.rules.catalog_package import CanonicalCatalogPackage
 from warhammer40k_core.rules.data_package import CatalogVersion, DataPackageId
@@ -48,6 +55,8 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_brazen_butchers_v995,
     world_eaters_faction_pack_2026_09,
     world_eaters_favoured_of_khorne_v995,
+    world_eaters_goretrack_v995,
+    world_eaters_slaughterband_v995,
     world_eaters_vessels_enhancements_2026_09,
 )
 from warhammer40k_core.rules.wahapedia_bridge import build_wahapedia_canonical_bridge_artifacts
@@ -291,7 +300,7 @@ def build_catalog_package(
     }
     # The shared activation inventory also contains the superseded Vessels and
     # legacy Berzerker Warband timings. Only admit independently pinned rules.
-    adopted_stratagem_ids = {
+    adopted_stratagem_ids: dict[str, tuple[str, ...]] = {
         pack.BERZERKER_WARBAND_ID: (
             pack.APOPLECTIC_FRENZY_STRATAGEM_ID,
             pack.BERZERKERS_WRATH_STRATAGEM_ID,
@@ -385,6 +394,28 @@ def build_catalog_package(
         if detachment_id in detachment_ids
         for card in cards
     )
+    additional_rule_sources: dict[str, tuple[str, ...]] = {}
+    for detachment_id, enhancements, contribution, rule_source in (
+        (
+            world_eaters_goretrack_v995.DETACHMENT_ID,
+            world_eaters_goretrack_v995.enhancement_definitions,
+            goretrack_stratagem_contribution,
+            world_eaters_goretrack_v995.RUSH_TO_THE_FRAY_SOURCE_ID,
+        ),
+        (
+            world_eaters_slaughterband_v995.DETACHMENT_ID,
+            world_eaters_slaughterband_v995.enhancement_definitions,
+            slaughterband_stratagem_contribution,
+            world_eaters_slaughterband_v995.BRAZEN_FURY_SOURCE_ID,
+        ),
+    ):
+        if detachment_id not in detachment_ids:
+            continue
+        enhancements_by_detachment[detachment_id] = enhancements()
+        native_cards = _core_stratagem_definitions(contribution().stratagem_records)
+        adopted_stratagem_ids[detachment_id] = tuple(card.stratagem_id for card in native_cards)
+        additional_rule_sources[detachment_id] = (rule_source,)
+        stratagems += native_cards
     detachments = tuple(
         DetachmentDefinition(
             canonical_detachment_id=row.detachment_id,
@@ -405,7 +436,7 @@ def build_catalog_package(
                 if row.detachment_id == pack.BUTCHERS_OF_KHORNE_ID
                 else (pair.RAMPAGING_TERRORS_SOURCE_ID,)
                 if row.detachment_id == pack.BRAZEN_ENGINES_ID
-                else row.source_ids
+                else additional_rule_sources.get(row.detachment_id, row.source_ids)
             ),
             stratagem_ids=adopted_stratagem_ids[row.detachment_id],
             source_ids=(
@@ -451,6 +482,34 @@ def build_catalog_package(
             ),
         ),
     )
+
+
+def _core_stratagem_definitions(
+    records: tuple[StratagemCatalogRecord, ...],
+) -> tuple[StratagemDefinition, ...]:
+    first_by_card = {record.definition.stratagem_id: record.definition for record in records}
+    definitions: list[StratagemDefinition] = []
+    for stratagem_id, card in sorted(first_by_card.items()):
+        phases = tuple(
+            sorted(
+                {
+                    definition.timing.phase.value
+                    for record in records
+                    if (definition := record.definition).stratagem_id == stratagem_id
+                    and definition.timing.phase is not None
+                }
+            )
+        )
+        definitions.append(
+            StratagemDefinition(
+                stratagem_id=stratagem_id,
+                name=card.name,
+                source_id=card.source_id,
+                command_point_cost=card.command_point_cost,
+                timing_tags=phases,
+            )
+        )
+    return tuple(definitions)
 
 
 def _lord_of_skulls_geometry(

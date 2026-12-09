@@ -67,7 +67,12 @@ def closest_surge_targets(
     )
 
 
-def surge_ineligibility(state: GameState, unit_instance_id: str) -> str | None:
+def surge_ineligibility(
+    state: GameState,
+    unit_instance_id: str,
+    *,
+    granted_after_setup_event_id: str | None = None,
+) -> str | None:
     from warhammer40k_core.engine.battlefield_presence import rules_unit_has_placed_alive_model
 
     view = rules_unit_view_by_id(state=state, unit_instance_id=unit_instance_id)
@@ -77,7 +82,13 @@ def surge_ineligibility(state: GameState, unit_instance_id: str) -> str | None:
         state.battle_shocked_unit_ids
     ):
         return "battle_shocked_surge_forbidden"
-    if current_unit_moves(state, view.unit_instance_id):
+    from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
+
+    if any(
+        row.event_id != granted_after_setup_event_id
+        or row.setup_kind is not BattlefieldPlacementKind.DISEMBARK
+        for row in current_unit_moves(state, view.unit_instance_id)
+    ):
         return "surge_prior_move_this_phase"
     scenario = battlefield_scenario_for_state(state=state)
     if scenario_physically_engaged_enemy_rules_unit_ids(

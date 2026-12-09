@@ -1020,11 +1020,12 @@ def _validate_embark_cargo(
     departure: PrimaryBattlefieldDepartureState,
     transport_id: str,
 ) -> None:
-    cargo = _closed_json_object(
-        payload,
-        field_name="Embark updated_cargo_state",
-        expected_keys=_CARGO_KEYS,
-    )
+    cargo = _json_object(payload, field_name="Embark updated_cargo_state")
+    keys = _CARGO_KEYS
+    if "phase_start_window_id" in cargo:
+        _required_string(cargo, "phase_start_window_id", event_name="Embark cargo")
+        keys = keys | {"phase_start_window_id"}
+    _require_exact_keys(cargo, field_name="Embark updated_cargo_state", expected_keys=keys)
     embarked_ids = set(
         _string_list(
             cargo.get("embarked_unit_instance_ids"),

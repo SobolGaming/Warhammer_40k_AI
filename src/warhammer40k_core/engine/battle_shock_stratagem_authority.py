@@ -232,11 +232,15 @@ def _generic_additional_modifier_applications(
     request: BattleShockTestRequest,
     effect_payload: dict[str, JsonValue],
 ) -> tuple[BattleShockModifierApplication, ...]:
-    operand = _optional_int_parameter(effect_payload, "modifier_if_destroyed_target")
-    if operand is None or request.unit_instance_id not in destroyed_target_unit_ids_from_context(
-        _history_context(history)
-    ):
-        return ()
+    operand = _optional_int_parameter(effect_payload, "battle_shock_delta")
+    if operand is None:
+        operand = _optional_int_parameter(effect_payload, "modifier_if_destroyed_target")
+        if (
+            operand is None
+            or request.unit_instance_id
+            not in destroyed_target_unit_ids_from_context(_history_context(history))
+        ):
+            return ()
     source_id = effect_payload.get("source_id")
     if type(source_id) is not str or not source_id:
         raise GameLifecycleError("Stratagem Battle-shock modifier source is invalid.")

@@ -96,9 +96,9 @@ Stratagem in this scope. Prince datasheet coverage is tracked separately.
 | Brazen Engines | Murder-forged Entity (Upgrade)<br>Talons of Butchery (Upgrade) | None | None |
 | Butchers of Khorne | Gore-stained Veterans (Upgrade)<br>Sanctified in Slaughter (Upgrade) | None | None |
 | Cult of Blood | None | None | Brazen Form<br>Butcher Lord<br>Chosen of the Blood God<br>Strategic Slaughter |
-| Goretrack Onslaught | None | None | Aggressive Deployment<br>Infernal Infusion<br>Murderous Onslaught<br>Unleash Hell |
+| Goretrack Onslaught | Aggressive Deployment<br>Infernal Infusion<br>Murderous Onslaught<br>Unleash Hell | None | None |
 | Khorne Daemonkin | None | None | Blade of Endless Bloodshed<br>Blood-Forged Armour<br>Disciple of Khorne<br>Icon of War |
-| Possessed Slaughterband | None | None | Frenzied Focus<br>Killing Clarity<br>Malicious Vigour<br>Violent Demise |
+| Possessed Slaughterband | Frenzied Focus<br>Killing Clarity<br>Malicious Vigour<br>Violent Demise | None | None |
 | Vessels of Wrath | Archslaughterer<br>Gateways to Glory | None | None |
 
 ### Stratagems
@@ -119,9 +119,9 @@ Skulls for the Skull Throne! costs 1 CP in either Fight phase after a friendly W
 | Brazen Engines | Apoplectic Clarity<br>Goaded to Fury<br>Trail of Destruction | None | None |
 | Butchers of Khorne | A Trophy for the Throne<br>Focused Ferocity<br>Wrath Beyond Reason | None | None |
 | Cult of Blood | None | None | BLOODTHIRSTY HORDE<br>BLOODY VENGEANCE<br>BRAZEN IDOL<br>DRAWN TO THE SLAUGHTER<br>FAIL NOT THE BLOOD GOD<br>IN THE SHADOW OF BRASS IDOLS |
-| Goretrack Onslaught | None | None | AGGRESSIVE DISEMBARKATION<br>ENDLESS PURSUIT OF VIOLENCE<br>FULL-THROTTLE ASSAULT<br>FURY UNLEASHED<br>SMASH THROUGH<br>UNRELENTING ADVANCE |
+| Goretrack Onslaught | AGGRESSIVE DISEMBARKATION<br>ENDLESS PURSUIT OF VIOLENCE<br>FULL-THROTTLE ASSAULT<br>FURY UNLEASHED<br>SMASH THROUGH<br>UNRELENTING ADVANCE | None | None |
 | Khorne Daemonkin | None | None | A WORTHY SKULL<br>BLESSING OF BURNING BLOOD<br>DAEMONIC FURY<br>DAEMONTIDE<br>MURDER-CALL<br>SUMMONED BY SLAUGHTER |
-| Possessed Slaughterband | None | None | DAEMONIC RESISTANCE<br>DAEMONIC STRENGTH<br>HORRIFYING VIOLENCE<br>IMMORTAL FURY<br>RAPID MANIFESTATION<br>WARP STALKERS |
+| Possessed Slaughterband | DAEMONIC RESISTANCE<br>DAEMONIC STRENGTH<br>HORRIFYING VIOLENCE<br>IMMORTAL FURY<br>RAPID MANIFESTATION<br>WARP STALKERS | None | None |
 | Vessels of Wrath | Aspire to Infamy<br>Punish the Craven<br>Scorn the Witch | None | None |
 
 ### Unit Datasheets

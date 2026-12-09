@@ -888,7 +888,11 @@ class MovementLegalityContext:
         may_transit_enemy_engagement = (
             self.engagement_policy.may_transit_enemy_engagement
             or fly_transit_applies
-            or self.capabilities.can_transit_enemy_engagement_range
+            # A model-limited grant uses the model-scoped transit check in path validation.
+            or (
+                self.capabilities.can_transit_enemy_engagement_range
+                and not enemy_model_transit_blocker_ids
+            )
         )
         friendly_vehicle_monster_blockers = friendly_vehicle_monster_model_ids
         if (

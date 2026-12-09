@@ -32,7 +32,13 @@ def transport_disembark_permission_effect(
     started_battle_round: int,
     expiration: EffectExpiration,
     started_phase: BattlePhaseKind | None = None,
+    requires_transport_normal_move: bool = False,
+    grants_rapid_disembark_charge: bool = False,
 ) -> PersistingEffect:
+    if type(requires_transport_normal_move) is not bool:
+        raise GameLifecycleError("Disembark permission Normal move requirement must be boolean.")
+    if type(grants_rapid_disembark_charge) is not bool:
+        raise GameLifecycleError("Rapid Disembark Charge permission must be boolean.")
     kind = _validate_identifier("effect_kind", effect_kind)
     transport_id = _validate_identifier("transport_unit_instance_id", transport_unit_instance_id)
     eligible_ids = _validate_identifier_tuple(
@@ -50,6 +56,8 @@ def transport_disembark_permission_effect(
             "effect_kind": kind,
             "transport_unit_instance_id": transport_id,
             "eligible_rules_unit_instance_ids": list(eligible_ids),
+            **({"requires_transport_normal_move": True} if requires_transport_normal_move else {}),
+            **({"grants_rapid_disembark_charge": True} if grants_rapid_disembark_charge else {}),
         },
     )
 
@@ -64,6 +72,7 @@ def transport_disembark_restriction_overrides(
     rules_unit_instance_id: str,
     transport_unit_instance_id: str,
     label: str,
+    only_grants_rapid_disembark_charge: bool = False,
 ) -> tuple[TransportRestrictionOverride, ...]:
     requested_effect_kind = _validate_identifier("effect_kind", effect_kind)
     requested_player_id = _validate_identifier("player_id", player_id)
@@ -85,6 +94,20 @@ def transport_disembark_restriction_overrides(
             transport_unit_instance_id=transport_id,
             label=label,
         )
+        if payload.get("requires_transport_normal_move") is True and not (
+            state.normal_move_states_for_unit_phase(
+                player_id=requested_player_id,
+                battle_round=battle_round,
+                phase=BattlePhaseKind.MOVEMENT,
+                unit_instance_id=transport_id,
+            )
+        ):
+            continue
+        if (
+            only_grants_rapid_disembark_charge
+            and payload.get("grants_rapid_disembark_charge") is not True
+        ):
+            continue
         if requested_unit_id in eligible_ids:
             source_rule_ids.append(effect.source_rule_id)
     if len(source_rule_ids) > 1:
@@ -111,7 +134,12 @@ def _eligible_ids(
     transport_unit_instance_id: str,
     label: str,
 ) -> tuple[str, ...]:
-    if set(payload).symmetric_difference(_PERMISSION_PAYLOAD_KEYS):
+    required_keys = _PERMISSION_PAYLOAD_KEYS
+    allowed_flags = {"requires_transport_normal_move", "grants_rapid_disembark_charge"}
+    flags = frozenset(payload) - required_keys
+    if not required_keys <= payload.keys() or not flags <= allowed_flags or any(
+        payload[flag] is not True for flag in flags
+    ):
         raise GameLifecycleError(f"{label} permission payload fields are invalid.")
     if payload["effect_kind"] != effect_kind:
         raise GameLifecycleError(f"{label} permission effect kind drift.")

@@ -195,6 +195,7 @@ class TransportCargoStatePayload(TypedDict):
     capacity_profile: TransportCapacityProfilePayload
     embarked_unit_instance_ids: list[str]
     phase_battle_round: int | None
+    phase_start_window_id: NotRequired[str]
     started_phase_embarked_unit_instance_ids: list[str]
     disembarked_this_phase_unit_instance_ids: list[str]
 
@@ -434,6 +435,7 @@ class TransportCargoState:
     phase_battle_round: int | None = None
     started_phase_embarked_unit_instance_ids: tuple[str, ...] = ()
     disembarked_this_phase_unit_instance_ids: tuple[str, ...] = ()
+    phase_start_window_id: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -485,6 +487,12 @@ class TransportCargoState:
                 self.disembarked_this_phase_unit_instance_ids,
             ),
         )
+        if self.phase_start_window_id is not None:
+            _validate_identifier(
+                "TransportCargoState phase_start_window_id", self.phase_start_window_id
+            )
+            if self.phase_battle_round is None:
+                raise GameLifecycleError("Transport cargo phase-start window requires a round.")
         if self.transport_unit_instance_id in self.embarked_unit_instance_ids:
             raise GameLifecycleError("TransportCargoState cannot embark itself.")
 
@@ -495,6 +503,7 @@ class TransportCargoState:
         return replace(
             self,
             phase_battle_round=requested_round,
+            phase_start_window_id=None,
             started_phase_embarked_unit_instance_ids=self.embarked_unit_instance_ids,
             disembarked_this_phase_unit_instance_ids=(),
         )
@@ -539,7 +548,7 @@ class TransportCargoState:
         )
 
     def to_payload(self) -> TransportCargoStatePayload:
-        return {
+        payload: TransportCargoStatePayload = {
             "player_id": self.player_id,
             "transport_unit_instance_id": self.transport_unit_instance_id,
             "capacity_profile": self.capacity_profile.to_payload(),
@@ -552,6 +561,9 @@ class TransportCargoState:
                 self.disembarked_this_phase_unit_instance_ids
             ),
         }
+        if self.phase_start_window_id is not None:
+            payload["phase_start_window_id"] = self.phase_start_window_id
+        return payload
 
     @classmethod
     def from_payload(cls, payload: TransportCargoStatePayload) -> Self:
@@ -561,6 +573,7 @@ class TransportCargoState:
             capacity_profile=TransportCapacityProfile.from_payload(payload["capacity_profile"]),
             embarked_unit_instance_ids=tuple(payload["embarked_unit_instance_ids"]),
             phase_battle_round=payload["phase_battle_round"],
+            phase_start_window_id=payload.get("phase_start_window_id"),
             started_phase_embarked_unit_instance_ids=tuple(
                 payload["started_phase_embarked_unit_instance_ids"]
             ),
@@ -2057,7 +2070,20 @@ def _resolve_disembark(
     features = _validate_terrain_feature_tuple("terrain_features", terrain_features)
     markers = _validate_objective_marker_tuple("objective_markers", objective_markers)
     disembark_mode = selection.disembark_mode
-    distance_inches = _disembark_distance_inches(disembark_mode)
+    source_ranges = tuple(
+        override.wholly_within_inches
+        for override in selection.restriction_overrides
+        if override.override_kind
+        is TransportRestrictionOverrideKind.ALLOW_ENGAGED_DISEMBARK_PLACEMENT
+    )
+    if source_ranges and (
+        disembark_mode is not DisembarkModeKind.TACTICAL_DISEMBARK or len(source_ranges) != 1
+    ):
+        raise GameLifecycleError("Engaged Disembark placement requires one Tactical permission.")
+    source_range = source_ranges[0] if source_ranges else None
+    distance_inches = (
+        _disembark_distance_inches(disembark_mode) if source_range is None else float(source_range)
+    )
     allow_partial = disembark_mode is DisembarkModeKind.EMERGENCY_DISEMBARK
     active_cargo = cargo_state.for_movement_phase(battle_round=selection.battle_round)
     transport = scenario.unit_instance_for_placement(transport_placement)
@@ -2152,6 +2178,7 @@ def _resolve_disembark(
         terrain_features=features,
         objective_markers=markers,
         disembark_mode=disembark_mode,
+        source_allows_engaged_placement=source_range is not None,
     )
     if disembark_mode is DisembarkModeKind.EMERGENCY_DISEMBARK:
         from warhammer40k_core.engine.emergency_disembark_placement import (

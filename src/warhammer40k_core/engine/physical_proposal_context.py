@@ -146,7 +146,7 @@ def physical_proposal_context_hash(
             )
         ],
         transport_cargo_states=[
-            cargo_state.to_payload()
+            _transport_cargo_spatial_payload(cargo_state)
             for cargo_state in sorted(
                 transport_cargo_states,
                 key=lambda value: (value.player_id, value.transport_unit_instance_id),
@@ -223,6 +223,17 @@ def invalid_physical_proposal_spatial_context_status(
         proposal_validation=spatial_validation,
         message="Physical proposal spatial context is stale.",
     )
+
+
+def _transport_cargo_spatial_payload(
+    cargo_state: TransportCargoState,
+) -> TransportCargoStatePayload:
+    # Phase-specific permissions validate the occurrence separately. Keep the
+    # spatial hash bound to the cargo values without mixing the occurrence stamp
+    # into the dice history of otherwise unchanged physical proposals.
+    payload = cargo_state.to_payload()
+    payload.pop("phase_start_window_id", None)
+    return payload
 
 
 def _source_backed_rules_geometry(

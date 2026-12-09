@@ -11,14 +11,16 @@ from warhammer40k_core.engine.catalog_conditional_leader_queries import (
     conditional_granted_ability_effects_for_unit,
 )
 from warhammer40k_core.engine.game_state import GameState
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStage
 from warhammer40k_core.engine.rules_units import RulesUnitView
 from warhammer40k_core.engine.unit_abilities import (
     scouts_ability_descriptors_for_unit,
     scouts_distance_inches_from_descriptor,
 )
+from warhammer40k_core.engine.unit_keyword_queries import unit_has_keyword
 
 CORE_SCOUTS_SOURCE_RULE_ID = "core_rules:scouts"
+STARTING_TRANSPORT_SCOUTS_EFFECT_KIND = "starting_transport_scouts"
 
 
 class ScoutAbilityInstancePayload(TypedDict):
@@ -78,7 +80,8 @@ def scout_ability_instances_for_rules_unit(
         raise GameLifecycleError("Scouts ability lookup requires a RulesUnitView.")
     if type(army_catalog) is not ArmyCatalog:
         raise GameLifecycleError("Scouts ability lookup requires an ArmyCatalog.")
-    instances: list[ScoutAbilityInstance] = []
+    transport_instances = _starting_transport_scout_instances(state=state, view=view)
+    instances: list[ScoutAbilityInstance] = list(transport_instances)
     for component in view.components:
         descriptors = scouts_ability_descriptors_for_unit(component.unit)
         conditional_effects = conditional_granted_ability_effects_for_unit(
@@ -94,7 +97,7 @@ def scout_ability_instances_for_rules_unit(
                 raise GameLifecycleError(
                     "Scouts keyword requires a structured datasheet ability descriptor."
                 )
-            return ()
+            return transport_instances
         for model in component.unit.alive_own_models():
             instances.extend(
                 ScoutAbilityInstance(
@@ -121,6 +124,53 @@ def scout_ability_instances_for_rules_unit(
                 instance.source_id,
             ),
         )
+    )
+
+
+def _starting_transport_scout_instances(
+    *, state: GameState, view: RulesUnitView
+) -> tuple[ScoutAbilityInstance, ...]:
+    if state.stage is not GameLifecycleStage.SETUP or not any(
+        unit_has_keyword(component.unit, "DEDICATED TRANSPORT") for component in view.components
+    ):
+        return ()
+    cargo = state.transport_cargo_state_for_transport(view.unit_instance_id)
+    army = state.army_definition_for_player(view.owner_player_id)
+    if cargo is None or army is None or cargo.player_id != view.owner_player_id:
+        return ()
+    manifest = next(
+        (
+            entry
+            for entry in army.dedicated_transport_manifests
+            if entry.transport_unit_instance_id(army_id=army.army_id) == view.unit_instance_id
+        ),
+        None,
+    )
+    if manifest is None:
+        return ()
+    effects: list[tuple[str, float]] = []
+    for unit_id in manifest.embarked_unit_instance_ids(army_id=army.army_id):
+        if not cargo.contains_unit(unit_id):
+            continue
+        for effect in state.persisting_effects_for_unit(unit_id):
+            payload = effect.effect_payload
+            if not isinstance(payload, dict) or payload.get("effect_kind") != (
+                STARTING_TRANSPORT_SCOUTS_EFFECT_KIND
+            ):
+                continue
+            bearer_id = payload.get("source_model_instance_id")
+            if (
+                effect.owner_player_id != view.owner_player_id
+                or not isinstance(bearer_id, str)
+                or bearer_id not in army.unit_by_id(unit_id).own_model_ids()
+            ):
+                raise GameLifecycleError("Starting Transport Scouts bearer authority drifted.")
+            distance = _validate_positive_number("Transport Scout distance", payload.get("inches"))
+            effects.append((effect.source_rule_id, distance))
+    return tuple(
+        ScoutAbilityInstance(model.model_instance_id, distance, source_id)
+        for source_id, distance in sorted(set(effects))
+        for model in view.alive_models()
     )
 
 

@@ -1040,10 +1040,9 @@ def _active_movement_selection(state: GameState) -> MovementUnitSelection:
 
 
 def _ensure_transport_cargo_phase_states(state: GameState) -> None:
-    for cargo_state in tuple(state.transport_cargo_states):
-        active_cargo_state = cargo_state.for_movement_phase(battle_round=state.battle_round)
-        if active_cargo_state != cargo_state:
-            state.replace_transport_cargo_state(active_cargo_state)
+    from warhammer40k_core.engine.transport_cargo_membership import snapshot_movement_phase_cargo
+
+    snapshot_movement_phase_cargo(state)
 
 
 def _unit_instance_by_id(*, state: GameState, unit_instance_id: str) -> UnitInstance:

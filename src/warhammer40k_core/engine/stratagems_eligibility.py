@@ -28,9 +28,14 @@ from warhammer40k_core.engine.stratagems_generic_metadata import (
     TARGET_FORBIDDEN_IF_SELECTED_TO_FIGHT_KEY,
     TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY,
     TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY,
+    TARGET_EXCLUSIVE_WITH_STRATAGEM_KEY,
     TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY,
     TARGET_REQUIRES_CHARGE_MOVE_THIS_TURN_KEY,
     TARGET_REQUIRES_SURGE_ELIGIBILITY_KEY,
+    COMPANION_EMBARK_WHOLLY_WITHIN_KEY,
+    command_engagement_stratagem,
+    command_engagement_target_ids,
+    companion_embark_unavailable,
     companion_selection_error,
     companion_stratagem_target_id,
     companion_unit_id_or_none,
@@ -179,6 +184,19 @@ def _handler_unavailable_reason(
         )
     ):
         return "target_requires_engagement_range"
+    if (
+        target_binding is not None
+        and isinstance(definition.effect_payload, dict)
+        and COMPANION_EMBARK_WHOLLY_WITHIN_KEY in definition.effect_payload
+        and companion_embark_unavailable(
+            state=state,
+            definition=definition,
+            context=context,
+            target_binding=target_binding,
+            companion_unit_id=companion_unit_id_or_none(effect_selection),
+        )
+    ):
+        return "companion_embark_unavailable"
     if definition.handler_id == CORE_COMMAND_REROLL_HANDLER_ID:
         return _command_reroll_context_error(
             state=state,
@@ -499,6 +517,15 @@ def _stratagem_affected_unit_ids(
     companion_unit_id = companion_unit_id_or_none(effect_selection)
     if companion_unit_id is not None:
         raw_unit_ids.append(companion_unit_id)
+    if (
+        command_engagement_stratagem(definition.effect_payload)
+        and target_binding is not None
+        and (source_id := target_binding.target_unit_instance_id) is not None
+    ):
+        engaged_ids = command_engagement_target_ids(context, source_id)
+        if engaged_ids is None:
+            raise GameLifecycleError("Command engagement affected units lack a target snapshot.")
+        raw_unit_ids.extend(engaged_ids)
     if not raw_unit_ids:
         return ()
     return _validate_stratagem_affected_unit_ids(
@@ -620,6 +647,55 @@ def _generic_rule_ir_stratagem_unavailable_reason(
     )
     if trigger_context_error is not None:
         return trigger_context_error
+    if command_engagement_stratagem(effect_payload) and target_binding is not None:
+        from warhammer40k_core.engine.physical_engagement import (
+            current_physically_engaged_enemy_rules_unit_ids,
+        )
+
+        source_id = target_binding.target_unit_instance_id
+        if source_id is None or command_engagement_target_ids(
+            context, source_id
+        ) != current_physically_engaged_enemy_rules_unit_ids(
+            state=state, unit_instance_id=source_id
+        ):
+            return "command_engagement_target_snapshot_drift"
+    if target_binding is not None:
+        from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_profile
+
+        profile = paid_disembark_profile(effect_payload)
+        if profile is not None:
+            from warhammer40k_core.engine.battlefield_presence import (
+                rules_unit_has_placed_alive_model,
+            )
+            from warhammer40k_core.engine.reactive_transport_disembark import (
+                eligible_reactive_cargo,
+            )
+            from warhammer40k_core.engine.transport_cargo_membership import (
+                transport_cargo_for_phase,
+            )
+
+            transport_id = target_binding.target_unit_instance_id
+            cargo = (
+                None
+                if transport_id is None
+                else state.transport_cargo_state_for_transport(transport_id)
+            )
+            if transport_id is None or cargo is None or cargo.player_id != context.player_id:
+                return "missing_paid_disembark_transport"
+            transport = rules_unit_view_by_id(state=state, unit_instance_id=transport_id)
+            if not rules_unit_has_placed_alive_model(state=state, rules_unit=transport):
+                return "paid_disembark_transport_not_alive_on_battlefield"
+            phase_cargo = transport_cargo_for_phase(
+                state=state,
+                cargo=cargo,
+                phase=context.phase,
+                active_player_id=context.active_player_id,
+                battle_round=context.battle_round,
+            )
+            if not eligible_reactive_cargo(
+                state, phase_cargo, profile.cargo_keyword, require_phase_start=True
+            ):
+                return "paid_disembark_has_no_eligible_passengers"
     if _optional_generic_metadata_bool(effect_payload, key="requires_objective_marker"):
         from warhammer40k_core.engine.objective_geometry_sources import mission_objective_geometries
 
@@ -638,6 +714,23 @@ def _generic_rule_ir_stratagem_unavailable_reason(
     if turn_error is not None:
         return turn_error
     target_unit_id = target_binding.target_unit_instance_id if target_binding is not None else None
+    exclusive_stratagem = _optional_generic_metadata_identifier(
+        effect_payload, key=TARGET_EXCLUSIVE_WITH_STRATAGEM_KEY
+    )
+    if (
+        target_unit_id is not None
+        and exclusive_stratagem is not None
+        and any(
+            use.stratagem_id == exclusive_stratagem
+            and use.player_id == context.player_id
+            and use.battle_round == context.battle_round
+            and use.active_player_id == context.active_player_id
+            and use.phase is context.phase
+            and target_unit_id in use.targeted_unit_instance_ids
+            for use in state.stratagem_use_records
+        )
+    ):
+        return "target_used_exclusive_stratagem_this_phase"
     if (
         _optional_generic_metadata_bool(
             effect_payload,
@@ -1369,7 +1462,7 @@ def _enumerated_target_bindings(
     elif target_spec.target_policy_id in {
         CANONICAL_FRIENDLY_RULES_UNIT_TARGET_POLICY_ID,
         CONTROLLED_OBJECTIVE_UNIT_TARGET_POLICY_ID,
-    }:
+        }:
         unit_candidates = (
             (view.owner_player_id, view.unit_instance_id)
             for view in rules_unit_views_for_state(state=state)

@@ -166,6 +166,13 @@ class BattleRoundFlow:
         if current_phase is None:
             raise GameLifecycleError("BattleRoundFlow requires a current battle phase.")
 
+        if current_phase is BattlePhase.MOVEMENT and state.transport_cargo_states:
+            from warhammer40k_core.engine.transport_cargo_membership import (
+                snapshot_movement_phase_cargo,
+            )
+
+            snapshot_movement_phase_cargo(state)
+
         from warhammer40k_core.engine.turn_start_modifier_boundary import (
             complete_turn_start_modifier_boundary,
         )

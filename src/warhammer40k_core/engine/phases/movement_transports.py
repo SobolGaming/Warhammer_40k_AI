@@ -16,7 +16,10 @@ from warhammer40k_core.engine.assault_disembark import (
 from warhammer40k_core.engine.shock_disembark import (
     shock_disembark_restriction_overrides,
 )
-from warhammer40k_core.engine.transport_cargo_membership import rules_unit_retains_phase_start_cargo
+from warhammer40k_core.engine.transport_cargo_membership import (
+    rules_unit_retains_phase_start_cargo,
+    transport_cargo_for_phase,
+)
 from warhammer40k_core.engine.transport_disembark_state import (
     assault_disembark_transport_movement_is_eligible,
 )
@@ -67,7 +70,13 @@ def _disembark_candidates_for_movement_unit(
     cargo_state = state.transport_cargo_state_for_transport(transport_id)
     if cargo_state is None or cargo_state.player_id != movement_state.active_player_id:
         return ()
-    active_cargo = cargo_state.for_movement_phase(battle_round=state.battle_round)
+    active_cargo = transport_cargo_for_phase(
+        state=state,
+        cargo=cargo_state,
+        phase=BattlePhase.MOVEMENT,
+        active_player_id=movement_state.active_player_id,
+        battle_round=state.battle_round,
+    )
     rules_unit = rules_unit_view_from_armies(
         armies=tuple(state.army_definitions),
         unit_instance_id=unit_id,
@@ -148,6 +157,18 @@ def _disembark_candidates_for_movement_unit(
     else:
         ordinary_mode = None
     if ordinary_mode is not None:
+        rapid_charge_permission = (
+            assault_disembark_restriction_overrides(
+                state=state,
+                player_id=movement_state.active_player_id,
+                battle_round=state.battle_round,
+                rules_unit_instance_id=unit_id,
+                transport_unit_instance_id=transport_id,
+                only_grants_rapid_disembark_charge=True,
+            )
+            if ordinary_mode is DisembarkModeKind.RAPID_DISEMBARK
+            else ()
+        )
         candidates.append(
             DisembarkCandidate(
                 player_id=movement_state.active_player_id,
@@ -156,6 +177,7 @@ def _disembark_candidates_for_movement_unit(
                 transport_unit_instance_id=transport_id,
                 disembark_mode=ordinary_mode,
                 transport_movement_status=movement_status,
+                restriction_overrides=rapid_charge_permission,
             )
         )
     if assault_disembark_transport_movement_is_eligible(movement_status):
@@ -357,6 +379,13 @@ def _resolve_disembark_placement_submission(
     cargo_state = state.transport_cargo_state_for_transport(transport_unit_instance_id)
     if cargo_state is None:
         raise GameLifecycleError("Disembark placement requires TransportCargoState.")
+    cargo_state = transport_cargo_for_phase(
+        state=state,
+        cargo=cargo_state,
+        phase=BattlePhase.MOVEMENT,
+        active_player_id=active_player_id,
+        battle_round=state.battle_round,
+    )
     scenario = _battlefield_scenario(state)
     transport_placement = scenario.battlefield_state.unit_placement_by_id(
         transport_unit_instance_id

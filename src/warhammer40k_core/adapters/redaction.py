@@ -204,6 +204,7 @@ _INTERNAL_MODEL_DESTRUCTION_AUTHORITY_KEYS = frozenset(
         "parent_model_destruction_cause_id",
         "cause_id",
         "logical_death_event_id",
+        "attack_sequence_completed_event_id",
         "retention_sha256",
     }
 )

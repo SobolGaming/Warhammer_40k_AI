@@ -126,6 +126,18 @@ def _apply_generic_rule_ir_stratagem_handler(
             records=decisions.records,
         )
         start_interrupted_charge(state=state, decisions=decisions, use=use_record, source=source)
+    from warhammer40k_core.engine.paid_transport_disembark import PAID_DISEMBARK_ABILITY
+
+    if _rule_execution_result_grants_ability(
+        effect_payloads=rule_result.effect_payloads, ability=PAID_DISEMBARK_ABILITY
+    ):
+        from warhammer40k_core.engine.reactive_transport_disembark import (
+            request_paid_transport_disembark,
+        )
+
+        request_paid_transport_disembark(
+            state=state, decisions=decisions, context=context, use=use_record
+        )
     if _rule_execution_result_grants_out_of_phase_shoot(rule_result.effect_payloads):
         _request_generic_out_of_phase_shooting(
             runtime_modifier_registry=runtime_modifier_registry,
@@ -360,6 +372,9 @@ def _record_generic_rule_ir_stratagem_runtime_effects(
                     effect_payload=effect_payload,
                 )
             elif status == "force_battle_shock_test":
+                if _meta.command_engagement_stratagem(use_record.effect_payload):
+                    # Its Command window serializes all captured units and nested outcomes.
+                    continue
                 if (
                     _optional_rule_effect_string_parameter(
                         effect_payload,
@@ -1145,11 +1160,14 @@ def _generic_triggered_move_distance_roll(
     moving_unit_id: str,
 ) -> tuple[JsonValue, int]:
     fixed_distance = _optional_rule_effect_int_parameter(effect_payload, "fixed_distance_inches")
-    roll_sides = _optional_rule_effect_int_parameter(effect_payload, "roll_sides")
     if fixed_distance is not None:
-        if fixed_distance <= 0 or roll_sides is not None:
-            raise GameLifecycleError("Triggered movement requires one positive distance policy.")
+        if fixed_distance <= 0 or any(
+            _rule_effect_parameter(effect_payload, parameter) is not None
+            for parameter in ("roll_sides", "roll_quantity", "distance_bonus", "roll_type")
+        ):
+            raise GameLifecycleError("Fixed Stratagem movement requires one positive distance.")
         return None, fixed_distance
+    roll_sides = _optional_rule_effect_int_parameter(effect_payload, "roll_sides")
     if roll_sides is None:
         d3_result = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll_d3(
             reason=f"{definition.stratagem_id} triggered normal move for {moving_unit_id}",

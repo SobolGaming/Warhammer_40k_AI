@@ -779,13 +779,18 @@ def phase17e_coverage_package() -> Phase17ECoveragePackage:
     from .faction_daemons_mono_god_current_coverage import promote_mono_god_rows
     from .faction_emperors_children_current_coverage import promote_emperors_children_rows
     from .faction_world_eaters_current_coverage import promote_world_eaters_rows
+    from .faction_world_eaters_transport_and_possessed_coverage import (
+        promote_goretrack_and_slaughterband_rows,
+    )
 
     pdf_records = faction_pdf_records()
     return Phase17ECoveragePackage(
         pdf_records=(*pdf_records, *_current_pdf_records()),
         coverage_rows=promote_mono_god_rows(
             promote_emperors_children_rows(
-                promote_world_eaters_rows(_archive_coverage_rows(pdf_records))
+                promote_goretrack_and_slaughterband_rows(
+                    promote_world_eaters_rows(_archive_coverage_rows(pdf_records))
+                )
             )
         ),
     )

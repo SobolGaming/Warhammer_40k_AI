@@ -2,6 +2,10 @@
 # pyright: reportUnusedImport=false
 from __future__ import annotations
 
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE,
+)
+
 from warhammer40k_core.engine.attack_sequence_selection import target_has_character_for_attack_group
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 
@@ -974,6 +978,15 @@ class ShootingPhaseHandler:
                 decisions=decisions,
                 result=result,
             )
+        if result.decision_type == SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE:
+            context, handler = self.attack_sequence_completed_hooks.shooting_completion_option(
+                state=state,
+                decisions=decisions,
+                request=decisions.record_for_result(result).request,
+                runtime_modifiers=self.runtime_modifier_registry,
+            )
+            handler(context, result)
+            return None
         if result.decision_type == SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE:
             return apply_catalog_post_shoot_hit_target_effect_result(
                 state=state,

@@ -42,6 +42,10 @@ from warhammer40k_core.engine.shooting_surge_distance import (
     fixed_shooting_surge_distance,
     shooting_surge_distance_offer,
 )
+from warhammer40k_core.engine.shooting_surge_passive_distance import (
+    PASSIVE_DISTANCE_EFFECT_KEY,
+    passive_distance_for_surge,
+)
 from warhammer40k_core.engine.stratagem_cost_modifiers import StratagemCostModifierRegistry
 from warhammer40k_core.engine.stratagems import StratagemCatalogIndex
 from warhammer40k_core.engine.timing_rule_candidates import TimingRuleCandidate
@@ -179,7 +183,19 @@ def _activate(
         if len(grants) == 1 and grants[0].movement_kind is TriggeredMovementKind.SURGE
         else None
     )
-    if use is None:
+    passive = (
+        passive_distance_for_surge(
+            state=state,
+            unit_id=grants[0].unit_instance_id,
+            player_id=reacting_player_id,
+            source_rule_id=grants[0].source_id,
+        )
+        if use is None
+        and len(grants) == 1
+        and grants[0].movement_kind is TriggeredMovementKind.SURGE
+        else None
+    )
+    if use is None and passive is None:
         roll_state = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll(
             reactions._shooting_end_surge_distance_roll_spec(
                 source_rule_id=grants[0].source_id,
@@ -189,7 +205,12 @@ def _activate(
             )
         )
         max_distance_inches = float(roll_state.current_total + max_distance_bonus_inches)
+    elif passive is not None:
+        roll_state = None
+        max_distance_bonus_inches = 0
+        max_distance_inches = float(passive.inches)
     else:
+        assert use is not None
         distance = fixed_shooting_surge_distance(use.effect_payload)
         if distance is None:
             raise GameLifecycleError("Shooting Surge use lacks a fixed distance.")
@@ -237,6 +258,7 @@ def _activate(
                 "hit_target_unit_instance_ids": list(hit_target_ids),
                 "surge_distance_roll": None if roll_state is None else roll_state.to_payload(),
                 **({} if use is None else {DISTANCE_USE_KEY: use.use_id}),
+                **({} if passive is None else {PASSIVE_DISTANCE_EFFECT_KEY: passive.effect_id}),
                 "max_distance_bonus_inches": max_distance_bonus_inches,
                 "descriptor": descriptor.to_payload(),
                 "grants": [grant.to_payload() for grant in grants],

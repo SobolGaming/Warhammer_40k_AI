@@ -8,6 +8,10 @@ from typing import TYPE_CHECKING, cast
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.rule_execution import scoped_rule_ir_from_execution_payload
+from warhammer40k_core.engine.shooting_surge_passive_distance import (
+    PASSIVE_DISTANCE_EFFECT_KEY,
+    validate_passive_shooting_surge_distance,
+)
 from warhammer40k_core.engine.stratagems import (
     JUST_SHOT_UNIT_CONTEXT_KEY,
     StratagemCatalogIndex,
@@ -172,7 +176,7 @@ def shooting_surge_distance_offer(
 def validate_fixed_shooting_surge_request(
     *, state: GameState, decisions: DecisionController, request: DecisionRequest
 ) -> None:
-    """Close the fixed cap over the native trigger, paid finite choice, and CP ledger."""
+    """Authenticate the fixed cap against its native trigger and source grant."""
     from warhammer40k_core.engine.stratagem_use_history_authority import (
         validate_finite_stratagem_use_history,
     )
@@ -220,9 +224,30 @@ def validate_fixed_shooting_surge_request(
         if event.event_type == "shooting_end_surge_triggered"
         and isinstance(event.payload, dict)
         and event.payload.get("request_id") == request.request_id
-        and (DISTANCE_USE_KEY in event.payload or uses)
+        and (
+            DISTANCE_USE_KEY in event.payload
+            or PASSIVE_DISTANCE_EFFECT_KEY in event.payload
+            or event.payload.get("surge_distance_roll") is None
+            or uses
+        )
     )
     if not uses and not evidence:
+        return
+    if len(evidence) == 1 and PASSIVE_DISTANCE_EFFECT_KEY in (movement := evidence[0][1]):
+        if uses or DISTANCE_USE_KEY in movement or movement.get("descriptor") != raw_descriptor:
+            raise GameLifecycleError(
+                "Passive Shooting Surge conflicts with another distance grant."
+            )
+        validate_passive_shooting_surge_distance(
+            state=state,
+            decisions=decisions,
+            movement=movement,
+            event_index=evidence[0][0],
+            descriptor=descriptor,
+            eligible=eligible,
+            player_id=player_id,
+            event_id=event_id,
+        )
         return
     if len(eligible) != 1 or len(uses) != 1 or len(evidence) != 1:
         raise GameLifecycleError("Fixed Shooting Surge lost its paid distance occurrence.")
@@ -274,10 +299,19 @@ def validate_restored_shooting_surge_distances(
 
     if not any(
         fixed_shooting_surge_distance(use.effect_payload) for use in state.stratagem_use_records
+    ) and not any(
+        event.event_type == "shooting_end_surge_triggered"
+        and isinstance(event.payload, dict)
+        and (
+            PASSIVE_DISTANCE_EFFECT_KEY in event.payload
+            or event.payload.get("surge_distance_roll") is None
+        )
+        for event in decisions.event_log.records
     ):
         return
-    for record in decisions.records:
-        if record.request.decision_type == SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE:
-            validate_fixed_shooting_surge_request(
-                state=state, decisions=decisions, request=record.request
-            )
+    for request in (
+        *(record.request for record in decisions.records),
+        *decisions.queue.pending_requests,
+    ):
+        if request.decision_type == SELECT_TRIGGERED_MOVEMENT_DECISION_TYPE:
+            validate_fixed_shooting_surge_request(state=state, decisions=decisions, request=request)

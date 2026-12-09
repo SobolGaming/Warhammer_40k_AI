@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING, Self, cast
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.attack_sequence import AttackSequence, AttackSequenceStep
 from warhammer40k_core.engine.decision_controller import DecisionController
+from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import EventRecord, JsonValue
 from warhammer40k_core.engine.generic_rule_attack_completion import (
@@ -25,6 +27,9 @@ from warhammer40k_core.engine.unit_destroyed_hooks import UnitDestroyedHookRegis
 
 if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
+
+
+SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE = "select_shooting_completion_option"
 
 
 _EMPTY_DESTRUCTION_HOOKS = UnitDestroyedHookRegistry.empty()
@@ -94,6 +99,7 @@ class AttackSequenceCompletedHookBinding:
     candidate_handler: AttackSequenceCompletedCandidateHandler | None = None
     requires_attacks: bool = True
     supports_model_completion: bool = False
+    result_handler: Callable[[AttackSequenceCompletedContext, DecisionResult], None] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -106,6 +112,10 @@ class AttackSequenceCompletedHookBinding:
             raise GameLifecycleError("Attack sequence completion hook handler is not callable.")
         if self.candidate_handler is not None and not callable(self.candidate_handler):
             raise GameLifecycleError("Attack completion candidate handler must be callable.")
+        if self.result_handler is not None and (
+            not callable(self.result_handler) or self.candidate_handler is None
+        ):
+            raise GameLifecycleError("Attack completion options require a candidate and a handler.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -165,6 +175,67 @@ class AttackSequenceCompletedHookRegistry:
                 raise GameLifecycleError("Attack completion discovery requires typed candidates.")
             candidates.extend(discovered)
         return tuple(candidates)
+
+    def shooting_completion_option(
+        self,
+        *,
+        state: GameState,
+        decisions: DecisionController,
+        request: DecisionRequest,
+        runtime_modifiers: RuntimeModifierRegistry,
+    ) -> tuple[
+        AttackSequenceCompletedContext,
+        Callable[[AttackSequenceCompletedContext, DecisionResult], None],
+    ]:
+        from warhammer40k_core.engine.attack_completion_sequencing import (
+            attack_completion_timing_context,
+        )
+        from warhammer40k_core.engine.attack_completion_triggers import attack_context_for_trigger
+        from warhammer40k_core.engine.rule_trigger_state import (
+            RuleTriggerKind,
+            rule_trigger_history,
+        )
+        from warhammer40k_core.engine.timing_request_candidates import (
+            selected_timing_request_is_current,
+        )
+
+        payload = request.payload
+        if (
+            request.decision_type != SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE
+            or state.current_battle_phase is not BattlePhase.SHOOTING
+            or not isinstance(payload, dict)
+            or type(hook_id := payload.get("hook_id")) is not str
+            or type(event_id := payload.get("attack_sequence_completed_event_id")) is not str
+        ):
+            raise GameLifecycleError("Shooting completion option source has drifted.")
+        bindings = tuple(binding for binding in self.bindings if binding.hook_id == hook_id)
+        if len(bindings) != 1 or (handler := bindings[0].result_handler) is None:
+            raise GameLifecycleError("Shooting completion option has no loaded handler.")
+        ready = tuple(
+            trigger
+            for trigger in rule_trigger_history(decisions).ready()
+            if trigger.kind is RuleTriggerKind.ATTACK_COMPLETION
+            and isinstance(trigger.context, dict)
+            and trigger.context.get("trigger_event_id") == event_id
+        )
+        if len(ready) != 1:
+            raise GameLifecycleError("Shooting completion option lacks a live source occurrence.")
+        context = attack_context_for_trigger(
+            state=state, decisions=decisions, trigger=ready[0], runtime_modifiers=runtime_modifiers
+        )
+        if (
+            context.source_phase is not BattlePhase.SHOOTING
+            or not selected_timing_request_is_current(
+                decisions=decisions,
+                context=attack_completion_timing_context(context),
+                request=request,
+                candidates=self.candidates_for(context),
+            )
+        ):
+            raise GameLifecycleError(
+                "Shooting completion option does not match its timing authority."
+            )
+        return context, handler
 
     def resolve_completed_sequence(
         self,

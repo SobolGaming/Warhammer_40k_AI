@@ -5,9 +5,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.decision_request import DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.phase import LifecycleStatus
+from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phases.shooting import (
     SELECT_SHOOTING_TYPE_DECISION_TYPE,
     SELECT_SHOOTING_UNIT_DECISION_TYPE,
@@ -80,6 +83,22 @@ def pre_validate_shooting_decision(
         )
         if invalid_status is not None:
             return invalid_status
+    if request.decision_type == SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE:
+        result.validate_for_request(request)
+        handler = lifecycle._shooting_phase_handler
+        try:
+            handler.attack_sequence_completed_hooks.shooting_completion_option(
+                state=state,
+                decisions=lifecycle.decision_controller,
+                request=request,
+                runtime_modifiers=handler.runtime_modifier_registry,
+            )
+        except GameLifecycleError as error:
+            return LifecycleStatus.invalid(
+                stage=state.stage,
+                message=str(error),
+                payload={"invalid_reason": "shooting_completion_option_drift"},
+            )
     invalid_status = invalid_post_shoot_status(state=state, request=request, result=result)
     if invalid_status is not None:
         return invalid_status

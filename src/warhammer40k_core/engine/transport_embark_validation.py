@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from warhammer40k_core.engine.battlefield_state import BattlefieldScenario, UnitPlacement
 from warhammer40k_core.engine.effects import PersistingEffect
-from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
 from warhammer40k_core.engine.phase_movement_history import PhaseMovementRecord
 
 # Shared transport geometry remains owned by transports during this focused extraction.
@@ -202,20 +202,36 @@ def resolve_embark(
         scenario=scenario,
         unit_placement=transport_placement,
     )
+    distance = (
+        None if selection.source_context is None else selection.source_context.wholly_within_inches
+    )
     for model in rules_unit_placement.geometry_models(scenario):
-        if not _model_within_any_transport_model(
-            model,
-            transport_models=transport_models,
-            distance_inches=_EMBARK_DISTANCE_INCHES,
-        ):
+        if distance is None:
+            in_range = _model_within_any_transport_model(
+                model, transport_models=transport_models, distance_inches=_EMBARK_DISTANCE_INCHES
+            )
+            message = "Embark requires every model to end within 3 inches of the Transport."
+            source_id = _CORE_TRANSPORT_RULE_ID
+        else:
+            from warhammer40k_core.engine.transport_disembark_geometry import (
+                _model_wholly_within_any_transport_model,
+            )
+
+            in_range = _model_wholly_within_any_transport_model(
+                model, transport_models=transport_models, distance_inches=distance
+            )
+            message = f"Source Embark requires every model wholly within {distance} inches."
+            assert selection.source_context is not None
+            source_id = selection.source_context.source_rule_id
+        if not in_range:
             violations.append(
                 TransportOperationViolation(
                     violation_code=TransportOperationViolationCode.EMBARK_DISTANCE,
-                    message="Embark requires every model to end within 3 inches of the Transport.",
+                    message=message,
                     unit_instance_id=rules_unit.unit_instance_id,
                     model_instance_id=model.model_id,
                     blocker_id=transport_placement.unit_instance_id,
-                    source_rule_id=_CORE_TRANSPORT_RULE_ID,
+                    source_rule_id=source_id,
                 )
             )
     if violations:
@@ -228,6 +244,7 @@ def resolve_embark(
     updated_cargo = active_cargo
     for component_id in rules_unit_placement.component_unit_instance_ids:
         updated_cargo = updated_cargo.with_embarked_unit(component_id)
+    source_context = selection.source_context
     return EmbarkResolution(
         selection=selection,
         violations=(),
@@ -236,6 +253,8 @@ def resolve_embark(
             rules_unit_placement=rules_unit_placement,
             transport_unit_instance_id=transport_placement.unit_instance_id,
             source_rule_id=_CORE_TRANSPORT_RULE_ID,
+            source_phase=BattlePhase.MOVEMENT if source_context is None else source_context.phase,
+            source_step="move_units" if source_context is None else "source_embark",
         ),
     )
 

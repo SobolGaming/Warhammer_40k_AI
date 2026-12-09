@@ -316,6 +316,24 @@ class CommandPhaseHandler:
         )
         if before_abilities is not None:
             return before_abilities
+
+        from warhammer40k_core.engine.command_engagement_stratagems import (
+            advance_command_engagement_stratagems,
+        )
+
+        engagement_stratagem = advance_command_engagement_stratagems(
+            state=state,
+            decisions=decisions,
+            index=self.stratagem_index,
+            cost_modifiers=self.stratagem_cost_modifier_registry,
+            battle_shock_runtime=BattleShockTestRuntime(
+                ability_indexes_by_player_id=self.ability_indexes_by_player_id,
+                runtime_modifier_registry=self.runtime_modifier_registry,
+                battle_shock_hook_registry=self.battle_shock_hooks,
+            ),
+        )
+        if engagement_stratagem is not None:
+            return engagement_stratagem
         abilities_status = resolve_command_abilities(
             state=state,
             decisions=decisions,

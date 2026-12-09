@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Self, TypedDict, cast
+from typing import NotRequired, Self, TypedDict, cast
 
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.event_log import validate_json_value
@@ -35,6 +35,7 @@ class TransportRestrictionOverrideKind(StrEnum):
     ALLOW_DISEMBARK_AFTER_ADVANCE_OR_FALL_BACK = "allow_disembark_after_advance_or_fall_back"
     ALLOW_ASSAULT_DISEMBARK = "allow_assault_disembark"
     ALLOW_SHOCK_DISEMBARK = "allow_shock_disembark"
+    ALLOW_ENGAGED_DISEMBARK_PLACEMENT = "allow_engaged_disembark_placement"
 
 
 class DisembarkModeKind(StrEnum):
@@ -50,6 +51,7 @@ class DisembarkModeKind(StrEnum):
 class TransportRestrictionOverridePayload(TypedDict):
     override_kind: str
     source_rule_id: str
+    wholly_within_inches: NotRequired[int]
 
 
 class DisembarkedUnitStatePayload(TypedDict):
@@ -72,6 +74,7 @@ class DisembarkedUnitStatePayload(TypedDict):
 class TransportRestrictionOverride:
     override_kind: TransportRestrictionOverrideKind
     source_rule_id: str
+    wholly_within_inches: int | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -87,17 +90,28 @@ class TransportRestrictionOverride:
             ),
         )
 
+        if self.override_kind is TransportRestrictionOverrideKind.ALLOW_ENGAGED_DISEMBARK_PLACEMENT:
+            if type(self.wholly_within_inches) is not int or self.wholly_within_inches < 1:
+                raise GameLifecycleError("Engaged Disembark placement requires a positive range.")
+        elif self.wholly_within_inches is not None:
+            raise GameLifecycleError("Disembark range requires its placement permission.")
+
     def to_payload(self) -> TransportRestrictionOverridePayload:
-        return {
+        payload: TransportRestrictionOverridePayload = {
             "override_kind": self.override_kind.value,
             "source_rule_id": self.source_rule_id,
         }
+
+        if self.wholly_within_inches is not None:
+            payload["wholly_within_inches"] = self.wholly_within_inches
+        return payload
 
     @classmethod
     def from_payload(cls, payload: TransportRestrictionOverridePayload) -> Self:
         return cls(
             override_kind=transport_restriction_override_kind_from_token(payload["override_kind"]),
             source_rule_id=payload["source_rule_id"],
+            wholly_within_inches=payload.get("wholly_within_inches"),
         )
 
 
@@ -332,7 +346,7 @@ class DisembarkedUnitState:
                 disembark_mode=mode,
                 can_move_further=False,
                 can_choose_remain_stationary=False,
-                can_declare_charge=False,
+                can_declare_charge=assault_permission is not None,
                 battle_shocked_until=None,
                 source_rule_id=_RAPID_DISEMBARK_RULE_ID,
             )

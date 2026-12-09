@@ -161,7 +161,7 @@ def test_october_points_and_catalog_inventory(
         )
 
 
-@pytest.mark.parametrize("unreviewed", ["goretrack-onslaught", "cult-of-blood"])
+@pytest.mark.parametrize("unreviewed", ["khorne-daemonkin", "cult-of-blood"])
 def test_development_catalog_rejects_unreviewed_selected_detachment(unreviewed: str) -> None:
     roster, _ = roster_and_catalog()
     selection = replace(

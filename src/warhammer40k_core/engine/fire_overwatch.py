@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 
+FIRE_OVERWATCH_FORBIDDEN_AFTER_DISEMBARK = "fire_overwatch_forbidden_after_disembark"
+
+
 def fire_overwatch_target_unit_ids(*, state: GameState, player_id: str) -> tuple[str, ...]:
     """Return present enemy rules units permitted by source-owned Overwatch effects.
 
@@ -39,15 +42,38 @@ def fire_overwatch_target_unit_ids(*, state: GameState, player_id: str) -> tuple
                 for component in unit.components
                 for model in component.unit.own_models
             )
-            and not fire_overwatch_forbidden_by_effects(
-                tuple(
-                    effect
-                    for _, effect in rules_unit_persisting_effects(state, unit.unit_instance_id)
-                ),
-                owner_player_id=unit.owner_player_id,
-            )
+            and not _target_protected_from_overwatch(state=state, unit=unit)
         )
     )
+
+
+def _target_protected_from_overwatch(*, state: GameState, unit: RulesUnitView) -> bool:
+    effects = tuple(
+        effect for _, effect in rules_unit_persisting_effects(state, unit.unit_instance_id)
+    )
+    if fire_overwatch_forbidden_by_effects(effects, owner_player_id=unit.owner_player_id):
+        return True
+    for effect in effects:
+        payload = effect.effect_payload
+        if (
+            effect.owner_player_id != unit.owner_player_id
+            or not isinstance(payload, dict)
+            or payload.get("effect_kind") != FIRE_OVERWATCH_FORBIDDEN_AFTER_DISEMBARK
+        ):
+            continue
+        bearer_id = payload.get("source_model_instance_id")
+        if not isinstance(bearer_id, str):
+            raise GameLifecycleError("Fire Overwatch disembark effect requires its bearer model.")
+        if not any(model.model_instance_id == bearer_id for model in unit.alive_models()):
+            continue
+        disembark = state.disembarked_unit_state_for_unit(
+            player_id=unit.owner_player_id,
+            battle_round=state.battle_round,
+            unit_instance_id=unit.unit_instance_id,
+        )
+        if disembark is not None and disembark.turn_player_id == state.active_player_id:
+            return True
+    return False
 
 
 def fire_overwatch_shooter_ineligibility_reason(

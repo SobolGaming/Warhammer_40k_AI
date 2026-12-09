@@ -68,6 +68,7 @@ def validate_source_embark_selection(
         or effect.started_battle_round != context.battle_round
         or effect.started_phase is not context.phase
         or context.turn_player_id != turn_player_id
+        or context.transport_unit_instance_id not in (None, selection.transport_unit_instance_id)
         or type(payload["allow_after_disembark"]) is not bool
     ):
         raise GameLifecycleError("Source Embark permission/context authority drift.")
@@ -190,6 +191,40 @@ def _options(
         movement_phase_action=TransportMovementStatus.NOT_MOVED,
         source_context=context,
         restriction_overrides=overrides,
+    )
+
+
+def paired_source_embark_is_available(
+    *,
+    state: GameState,
+    context: NoMovementEmbarkContext,
+    owner_player_id: str,
+) -> bool:
+    from warhammer40k_core.engine.phases.movement_fall_back_embark import (
+        _post_move_embark_options,
+    )
+    from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
+
+    if (
+        context.transport_unit_instance_id is None
+        or state.current_battle_phase is not context.phase
+        or state.active_player_id != context.turn_player_id
+        or state.battle_round != context.battle_round
+    ):
+        return False
+    unit = rules_unit_view_by_id(state=state, unit_instance_id=context.unit_instance_id)
+    if unit.owner_player_id != owner_player_id or not unit.alive_models():
+        return False
+    return bool(
+        _post_move_embark_options(
+            state=state,
+            unit_instance_id=context.unit_instance_id,
+            movement_phase_action=TransportMovementStatus.NOT_MOVED,
+            source_context=context,
+            prospective_source_permission=no_movement_embark_permission_effect(
+                context=context, owner_player_id=owner_player_id, allow_after_disembark=False
+            ),
+        )
     )
 
 
