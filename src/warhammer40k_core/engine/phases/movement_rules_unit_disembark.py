@@ -792,10 +792,7 @@ def apply_rules_unit_combat_disembark_to_state(
         ):
             raise GameLifecycleError("Rules-unit Combat Disembark requires its movement selection.")
     else:
-        if (
-            turn_player_id is None
-            or turn_player_id == disembark.selection.player_id
-        ):
+        if turn_player_id is None or turn_player_id == disembark.selection.player_id:
             raise GameLifecycleError("Reactive Combat Disembark requires an opposing turn.")
         if (
             state.current_battle_phase is BattlePhase.SHOOTING

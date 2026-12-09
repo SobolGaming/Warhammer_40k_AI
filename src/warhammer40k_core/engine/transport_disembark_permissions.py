@@ -137,8 +137,10 @@ def _eligible_ids(
     required_keys = _PERMISSION_PAYLOAD_KEYS
     allowed_flags = {"requires_transport_normal_move", "grants_rapid_disembark_charge"}
     flags = frozenset(payload) - required_keys
-    if not required_keys <= payload.keys() or not flags <= allowed_flags or any(
-        payload[flag] is not True for flag in flags
+    if (
+        not required_keys <= payload.keys()
+        or not flags <= allowed_flags
+        or any(payload[flag] is not True for flag in flags)
     ):
         raise GameLifecycleError(f"{label} permission payload fields are invalid.")
     if payload["effect_kind"] != effect_kind:

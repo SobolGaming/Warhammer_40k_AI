@@ -2131,12 +2131,15 @@ def test_reactive_rhino_passenger_eligibility_uses_each_actual_phase_start() -> 
     assert cargo is not None
     assert cargo.contains_unit(passenger_id)
     assert cargo.unit_started_phase_embarked(passenger_id)
-    assert cargo.phase_start_window_id == phase_start_window(
-        game_id=state.game_id,
-        battle_round=state.battle_round,
-        active_player_id="player-a",
-        phase=BattlePhase.MOVEMENT,
-    ).window_id
+    assert (
+        cargo.phase_start_window_id
+        == phase_start_window(
+            game_id=state.game_id,
+            battle_round=state.battle_round,
+            active_player_id="player-a",
+            phase=BattlePhase.MOVEMENT,
+        ).window_id
+    )
     request = shooting_request(session, shooter_id)
     weapon = next(
         row for row in weapon_rows(request) if str(row["wargear_id"]).endswith(":hades-autocannon")
