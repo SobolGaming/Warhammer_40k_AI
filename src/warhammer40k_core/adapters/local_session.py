@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+from contextlib import ExitStack
 from dataclasses import dataclass, field
 from typing import Self, TypedDict, cast
 
@@ -708,78 +709,82 @@ def _verify_persistence_replay(
 ) -> None:
     from warhammer40k_core.engine.replay_continuation import advance_recorded_automatic_progress
 
-    try:
-        initial_lifecycle = GameLifecycle.from_payload(
-            copy.deepcopy(artifact.initial_lifecycle_payload)
-        )
-        replay_session = LocalGameSession(lifecycle=initial_lifecycle)
-        initial_decision_count = len(initial_lifecycle.decision_controller.records)
-        initial_event_count = len(initial_lifecycle.decision_controller.event_log.records)
-        if (
-            len(expected_lifecycle.decision_controller.records) < initial_decision_count
-            or len(expected_lifecycle.decision_controller.event_log.records) < initial_event_count
-        ):
-            raise LocalGameSessionPersistenceError(
-                "LocalGameSession persistence replay endpoint history predates its origin."
+    with ExitStack() as verification:
+        try:
+            initial_lifecycle = verification.enter_context(
+                GameLifecycle.replay_verification_scope(
+                    copy.deepcopy(artifact.initial_lifecycle_payload)
+                )
             )
-        expected_decision_tail = tuple(
-            expected_lifecycle.decision_controller.records[initial_decision_count:]
-        )
-        expected_event_tail = tuple(
-            expected_lifecycle.decision_controller.event_log.records[initial_event_count:]
-        )
-        if not _payloads_match_exactly(
-            cast(JsonValue, [record.to_payload() for record in artifact.decision_records]),
-            cast(JsonValue, [record.to_payload() for record in expected_decision_tail]),
-        ):
-            raise LocalGameSessionPersistenceError(
-                "LocalGameSession persistence replay decision tail drifted."
+            replay_session = LocalGameSession(lifecycle=initial_lifecycle)
+            initial_decision_count = len(initial_lifecycle.decision_controller.records)
+            initial_event_count = len(initial_lifecycle.decision_controller.event_log.records)
+            expected_event_count = len(expected_lifecycle.decision_controller.event_log.records)
+            if (
+                len(expected_lifecycle.decision_controller.records) < initial_decision_count
+                or expected_event_count < initial_event_count
+            ):
+                raise LocalGameSessionPersistenceError(
+                    "LocalGameSession persistence replay endpoint history predates its origin."
+                )
+            expected_decision_tail = tuple(
+                expected_lifecycle.decision_controller.records[initial_decision_count:]
             )
-        if not _payloads_match_exactly(
-            cast(JsonValue, [record.to_payload() for record in artifact.event_records]),
-            cast(JsonValue, [record.to_payload() for record in expected_event_tail]),
-        ):
-            raise LocalGameSessionPersistenceError(
-                "LocalGameSession persistence replay event tail drifted."
+            expected_event_tail = tuple(
+                expected_lifecycle.decision_controller.event_log.records[initial_event_count:]
             )
-        for record_offset, record in enumerate(artifact.decision_records):
+            if not _payloads_match_exactly(
+                cast(JsonValue, [record.to_payload() for record in artifact.decision_records]),
+                cast(JsonValue, [record.to_payload() for record in expected_decision_tail]),
+            ):
+                raise LocalGameSessionPersistenceError(
+                    "LocalGameSession persistence replay decision tail drifted."
+                )
+            if not _payloads_match_exactly(
+                cast(JsonValue, [record.to_payload() for record in artifact.event_records]),
+                cast(JsonValue, [record.to_payload() for record in expected_event_tail]),
+            ):
+                raise LocalGameSessionPersistenceError(
+                    "LocalGameSession persistence replay event tail drifted."
+                )
+            for record_offset, record in enumerate(artifact.decision_records):
+                advance_recorded_automatic_progress(
+                    lifecycle=replay_session.lifecycle,
+                    expected_events=expected_event_tail,
+                    initial_event_count=initial_event_count,
+                )
+                absolute_record_index = initial_decision_count + record_offset
+                if _persistence_replay_record_already_reproduced(
+                    lifecycle=replay_session.lifecycle,
+                    expected_record=record,
+                    absolute_record_index=absolute_record_index,
+                ):
+                    continue
+                submit_replay_record(session=replay_session, record=record)
+                if not _persistence_replay_record_already_reproduced(
+                    lifecycle=replay_session.lifecycle,
+                    expected_record=record,
+                    absolute_record_index=absolute_record_index,
+                ):
+                    raise LocalGameSessionPersistenceError(
+                        "LocalGameSession persistence replay did not reproduce its decision record."
+                    )
             advance_recorded_automatic_progress(
                 lifecycle=replay_session.lifecycle,
                 expected_events=expected_event_tail,
                 initial_event_count=initial_event_count,
             )
-            absolute_record_index = initial_decision_count + record_offset
-            if _persistence_replay_record_already_reproduced(
-                lifecycle=replay_session.lifecycle,
-                expected_record=record,
-                absolute_record_index=absolute_record_index,
-            ):
-                continue
-            submit_replay_record(session=replay_session, record=record)
-            if not _persistence_replay_record_already_reproduced(
-                lifecycle=replay_session.lifecycle,
-                expected_record=record,
-                absolute_record_index=absolute_record_index,
-            ):
-                raise LocalGameSessionPersistenceError(
-                    "LocalGameSession persistence replay did not reproduce its decision record."
-                )
-        advance_recorded_automatic_progress(
-            lifecycle=replay_session.lifecycle,
-            expected_events=expected_event_tail,
-            initial_event_count=initial_event_count,
-        )
-    except (DecisionError, GameLifecycleError) as exc:
-        raise LocalGameSessionPersistenceError(
-            "LocalGameSession persistence replay submission failed."
-        ) from exc
-    if not _payloads_match_exactly(
-        cast(JsonValue, replay_session.lifecycle.to_payload()),
-        cast(JsonValue, expected_lifecycle.to_payload()),
-    ):
-        raise LocalGameSessionPersistenceError(
-            "LocalGameSession persistence replay lifecycle drifted."
-        )
+        except (DecisionError, GameLifecycleError) as exc:
+            raise LocalGameSessionPersistenceError(
+                "LocalGameSession persistence replay submission failed."
+            ) from exc
+        if not _payloads_match_exactly(
+            cast(JsonValue, replay_session.lifecycle.to_payload()),
+            cast(JsonValue, expected_lifecycle.to_payload()),
+        ):
+            raise LocalGameSessionPersistenceError(
+                "LocalGameSession persistence replay lifecycle drifted."
+            )
 
 
 def _persistence_replay_record_already_reproduced(

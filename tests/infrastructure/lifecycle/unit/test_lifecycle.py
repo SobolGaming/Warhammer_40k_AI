@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import cast
+from weakref import ref
 
 from tests.shared.category_migration.phase9b_lifecycle import (
     DECLINE_STRATAGEM_WINDOW_OPTION_ID,
@@ -265,6 +266,19 @@ def test_descriptor_hash_is_recorded_in_lifecycle_replay_payloads() -> None:
     )
     assert payload["state"]["ruleset_descriptor_hash"] == config.ruleset_descriptor.descriptor_hash
     assert GameLifecycle.from_payload(payload).to_payload() == lifecycle.to_payload()
+    pending = lifecycle.pending_decision_request()
+    with (
+        pytest.raises(RuntimeError, match="verification stopped"),
+        GameLifecycle.replay_verification_scope(payload) as verification,
+    ):
+        assert verification.pending_decision_request() == pending
+        registry = verification._decision_dispatch_registry  # pyright: ignore[reportPrivateUsage]
+        handler = ref(registry.handler_for(SECONDARY_MISSION_DECISION_TYPE).pre_validator)
+        assert handler() is not None
+        del registry
+        raise RuntimeError("verification stopped")
+    assert handler() is None
+    assert lifecycle.pending_decision_request() == pending
 
 
 def test_lifecycle_transition_guard_is_recorded_in_config_provenance() -> None:

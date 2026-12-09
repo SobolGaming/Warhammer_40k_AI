@@ -4283,6 +4283,8 @@
         "src/warhammer40k_core/engine/game_state.py"
       ],
       "owners": [
+        "ReplayArtifact.__post_init__",
+        "ReplayArtifact.capture",
         "*to_payload",
         "*from_payload",
         "*to_persistence_payload",

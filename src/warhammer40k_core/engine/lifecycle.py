@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from typing import NotRequired, Self, TypedDict, cast
 
@@ -624,6 +625,17 @@ class GameLifecycle:
                 validate_json_value(self._runtime_content_bundle.to_summary_payload()),
             )
         self._decision_dispatch_registry = self._build_decision_dispatch_registry()
+
+    @classmethod
+    @contextmanager
+    def replay_verification_scope(cls, payload: GameLifecyclePayload) -> Iterator[Self]:
+        """Own a fresh, private replay lifecycle until synchronous verification finishes."""
+        lifecycle = cls.from_payload(payload)
+        try:
+            yield lifecycle
+        finally:
+            # The bound dispatch handlers otherwise keep the discarded lifecycle alive.
+            del lifecycle._decision_dispatch_registry
 
     @property
     def config(self) -> GameConfig:
