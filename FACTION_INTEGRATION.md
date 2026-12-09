@@ -116,7 +116,7 @@ coverage package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17e-faction-coverage-v3`
 - source-payload SHA-256 checksum:
-  `deacbeb6002cd95d5fa03171665fe567afc2ea0f4c9da2ca363c57e98a5df43b`
+  `2a5d50b34f0a7c50b070beae76772e5121bd918b7fe6c64c77d6d1c17b4e8563`
 
 The checksum above identifies the current generated coverage payload. The
 archive preserves 28 July faction-pack PDF manifest records. The current
@@ -153,10 +153,12 @@ Aeldari Corsair Coterie and Path of the Outcast add nine generic-supported
 Stratagem rows. Chaos Daemons Warptide adds a generic-supported detachment rule,
 two Enhancements, and three Stratagem rows. Chaos Daemons Lords of the Warp adds
 a generic-supported detachment rule, one Enhancement, and four Stratagem rows,
-and Emperor's Children Mercurial Host adds a generic-supported Quicksilver Grace
-detachment rule. All 29 exact incoming-AP modifier Stratagem rows, including
+and Emperor's Children Mercurial Host adds Quicksilver Grace and three
+Enhancements through generic IR. Current coverage also records all native
+Mercurial Host and Coterie of the Conceited bindings at the October MFM point
+costs and force dispositions. All 29 exact incoming-AP modifier Stratagem rows, including
 the 15 Space Marines Armour of Contempt rows and their cross-faction semantic
-equivalents, add source-backed incoming AP modification. Phase 17E has 139
+equivalents, add source-backed incoming AP modification. Phase 17E has 142
 generic-supported rows;
 exact rows outside generic IR with existing runtime consumers are marked
 implemented. The World Eaters coverage overlay links current rules to their
@@ -192,17 +194,18 @@ Phase 17E coverage row. The execution package is:
 - source edition: `11th`
 - schema version: `core-v2-phase17f-faction-execution-v3`
 - source-payload SHA-256 checksum:
-  `4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d`
+  `19013e3c913ff761c773617ddaa5a5937e83244fd033af8b5e1ce69a341c42a3`
 - upstream Phase 17E checksum:
-  `deacbeb6002cd95d5fa03171665fe567afc2ea0f4c9da2ca363c57e98a5df43b`
+  `2a5d50b34f0a7c50b070beae76772e5121bd918b7fe6c64c77d6d1c17b4e8563`
 
 The current package emits 2078 execution records, one for every Phase 17E coverage row:
-1824 rows are blocked as `structured_rule_semantics_required`, 28 rows are
-blocked as `approved_phase17e_source_gap`, 139 rows are executable generic IR
-rows, and 25 rows are executable named-handler rows. A further 62 rows execute
+1804 rows are blocked as `structured_rule_semantics_required`, 28 rows are
+blocked as `approved_phase17e_source_gap`, 142 rows are executable generic IR
+rows, and 25 rows are executable named-handler rows. A further 79 rows execute
 through native runtime bindings for Berzerker Warband and the September 1-DP
 Vessels of Wrath, Brazen Engines, and Butchers of Khorne for World Eaters,
-and Legion of Excess, Plague Legion, and Scintillating Legion for Chaos Daemons.
+Legion of Excess, Plague Legion, and Scintillating Legion for Chaos Daemons,
+and Mercurial Host and Coterie of the Conceited for Emperor's Children.
 These records link to
 the active rule, Enhancement, and Stratagem consumers. Standalone execution
 returns a typed diagnostic requiring the native timing window.
@@ -464,15 +467,15 @@ WS14 step 1 is implemented as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-blocked-row-classification-v1`
 - source-payload SHA-256 checksum:
-  `d1f120ea94ea45e9e5cc0f6085a2650f15dae5b62c9546ecf325191ab741a01d`
+  `b5d9676771ccab646e07a5284eb847c8bb1ce4186b6e6a6b7352314cd5642b79`
 - upstream Phase 17F checksum:
-  `4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d`
+  `19013e3c913ff761c773617ddaa5a5937e83244fd033af8b5e1ce69a341c42a3`
 - bridge source version: `10th-edition-2026-06-14`
 - bridge JSON source:
   `data/source_snapshots/wahapedia/10th-edition/2026-06-14/json`
 
-The report emits 1824 classification rows, one for every Phase 17F row blocked
-as `blocked_structured_semantics_required`. It compiles 1728 rows from Wahapedia
+The report emits 1804 classification rows, one for every Phase 17F row blocked
+as `blocked_structured_semantics_required`. It compiles 1708 rows from Wahapedia
 bridge descriptions through Phase 17C and marks 96 rows as
 `source_text_not_available` metadata-only rows. Each row records the existing
 Phase 17C template IDs and template families that can already express clauses,
@@ -506,9 +509,9 @@ WS14 step 3 is enforced as a deterministic Phase 17I source package artifact:
 - source edition: `11th`
 - schema version: `core-v2-phase17i-named-handler-budget-v1`
 - source-payload SHA-256 checksum:
-  `56df831a422f646ef0f853b2b36c7be080fcf780ee055ba9e36f0140e2f26e58`
+  `6bddb04d4ba9f450f89ceeb3c4263c2fec11a1b68aa981bd56756d41a556a1f0`
 - upstream Phase 17F checksum:
-  `4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d`
+  `19013e3c913ff761c773617ddaa5a5937e83244fd033af8b5e1ce69a341c42a3`
 
 The budget report tracks 25 executable named-handler Phase 17F rows and 25
 approved entries. The current approved reason is
@@ -733,12 +736,15 @@ already engine-consumed named handlers.
 | Covered item family | Rows | Execution status | Engine result | Source block |
 |---|---:|---|---|---|
 | Army rule | 1 | `executable_named_handler` | `applied` | `none` |
-| Detachment rules | 7 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 6 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
 | Detachment rules | 3 | `executable_generic_ir` | `applied` | `none` |
-| Enhancements | 20 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
-| Enhancements | 6 | `executable_generic_ir` | `applied` | `none` |
-| Stratagems | 29 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Detachment rules | 1 | `executable_runtime_binding` | `native_timing` | `none` |
+| Enhancements | 12 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
+| Enhancements | 9 | `executable_generic_ir` | `applied` | `none` |
+| Enhancements | 5 | `executable_runtime_binding` | `native_timing` | `none` |
+| Stratagems | 18 | `blocked_structured_semantics_required` | `unsupported` | `structured_rule_semantics_required` |
 | Stratagems | 10 | `executable_generic_ir` | `applied` | `none` |
+| Stratagems | 11 | `executable_runtime_binding` | `native_timing` | `none` |
 | Datasheet intake | 1 | `blocked_approved_unsupported_source_gap` | `unsupported` | `approved_phase17e_source_gap:datasheet_intake_requires_generated_source_rows` |
 
 ### Death Guard Execution Status

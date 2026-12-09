@@ -41,6 +41,7 @@ from warhammer40k_core.engine.lethal_hits import lethal_hit_wound_choice
 from warhammer40k_core.engine.dice_result_overrides import (
     request_dice_result_override_if_available,
 )
+from warhammer40k_core.engine.enhancement_dice_overrides import enhancement_roll_owner_evidence
 
 # fmt: off
 if TYPE_CHECKING:
@@ -295,6 +296,12 @@ def _roll_hit_step(
                 payload=validate_json_value(
                     {
                         **hit_roll.to_payload(),
+                        **enhancement_roll_owner_evidence(
+                            decisions=decisions,
+                            roll_state=hit_roll.roll_state,
+                            unit_id=attack_sequence.attacking_unit_instance_id,
+                            model_id=pool.attacker_model_instance_id,
+                        ),
                         **(
                             {"psychic_modifier_selection": psychic_modifier_selection.to_payload()}
                             if psychic_modifier_selection is not None
@@ -532,6 +539,12 @@ def _roll_hit_and_wound(
             payload=validate_json_value(
                 {
                     **wound_roll.to_payload(),
+                    **enhancement_roll_owner_evidence(
+                        decisions=decisions,
+                        roll_state=wound_roll.roll_state,
+                        unit_id=attack_sequence.attacking_unit_instance_id,
+                        model_id=pool.attacker_model_instance_id,
+                    ),
                     "weapon_profile_id": pool.weapon_profile_id,
                     "is_psychic_attack": is_psychic_attack,
                     "selected_weapon_ability_ids": list(pool.selected_weapon_ability_ids),

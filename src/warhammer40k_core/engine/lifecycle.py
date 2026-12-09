@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Generator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from typing import NotRequired, Self, TypedDict, cast
 
@@ -111,7 +112,7 @@ from warhammer40k_core.engine.decision_dispatch import (
     build_decision_dispatch_registry,
 )
 from warhammer40k_core.engine.decision_record import DecisionRecord
-from warhammer40k_core.engine.decision_request import DecisionRequest
+from warhammer40k_core.engine.decision_request import DecisionError, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.deployment import (
     SELECT_DEPLOYMENT_UNIT_DECISION_TYPE,
@@ -499,11 +500,13 @@ _BATTLE_ROUND_DECISION_TYPES = frozenset(
     (
         SELECT_CATALOG_ANY_PHASE_ONCE_PER_BATTLE_DECISION_TYPE,
         _br.SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
+        _br.SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
         SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE,
     )
 )
 _PARAMETERIZED_DISPATCH_DECISION_TYPES = frozenset(
     (
+        _br.SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
         DICE_REROLL_COMPONENTS_DECISION_TYPE,
         SUBMIT_CULT_AMBUSH_MARKER_PLACEMENT_DECISION_TYPE,
         SUBMIT_DEPLOYMENT_PLACEMENT_DECISION_TYPE,
@@ -622,6 +625,17 @@ class GameLifecycle:
                 validate_json_value(self._runtime_content_bundle.to_summary_payload()),
             )
         self._decision_dispatch_registry = self._build_decision_dispatch_registry()
+
+    @classmethod
+    @contextmanager
+    def replay_verification_scope(cls, payload: GameLifecyclePayload) -> Generator[Self]:
+        """Own a fresh, private replay lifecycle until synchronous verification finishes."""
+        lifecycle = cls.from_payload(payload)
+        try:
+            yield lifecycle
+        finally:
+            # The bound dispatch handlers otherwise keep the discarded lifecycle alive.
+            del lifecycle._decision_dispatch_registry
 
     @property
     def config(self) -> GameConfig:
@@ -1100,6 +1114,10 @@ class GameLifecycle:
             handler=lifecycle._charge_phase_handler,
         )
         refreshed_bundle = lifecycle._runtime_content_bundle
+        if refreshed_bundle is not None:
+            refreshed_bundle.battle_round_start_hook_registry.validate_history(
+                state=lifecycle._require_state(), decisions=lifecycle.decision_controller
+            )
         from warhammer40k_core.engine.stratagems_generic_persisted import (
             validate_restored_mortal_feel_no_pain_effects,
         )
@@ -1570,6 +1588,23 @@ class GameLifecycle:
                 decisions=self.decision_controller,
                 request=request,
                 result=result,
+            )
+        if request.decision_type == _br.SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE:
+            state = self._require_state()
+            try:
+                result.validate_for_request(request)
+                _br.battle_round_submitted_quantity(result)
+                if self._require_battle_round_flow().quantity_request_is_current(
+                    state=state, decisions=self.decision_controller, request=request
+                ):
+                    return None
+                message = "Round-start request differs from its selected source."
+            except (DecisionError, GameLifecycleError) as exc:
+                message = str(exc)
+            return LifecycleStatus.invalid(
+                stage=state.stage,
+                message=message,
+                payload={"invalid_reason": "invalid_faction_rule_battle_round_quantity"},
             )
         if request.decision_type == _br.SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE:
             return _invalid_finite_decision_status(
@@ -3003,6 +3038,9 @@ class GameLifecycle:
         from warhammer40k_core.engine.mortal_wound_stratagems import MortalWoundStratagemRuntime
 
         self._runtime_content_bundle = bundle
+        self.decision_controller.enhancement_dice_override_bindings = (
+            bundle.enhancement_dice_override_bindings
+        )
         self.decision_controller.mortal_wound_stratagem_runtime = MortalWoundStratagemRuntime(
             bundle.stratagem_indexes_by_player_id, bundle.stratagem_cost_modifier_registry
         )

@@ -136,3 +136,100 @@ def enemy_fall_back_move_stratagem_candidates(
             requested_event_type="move_completed_stratagem_window_opened",
         )
     )
+
+
+def enemy_move_range_stratagem_candidates(
+    context: UnitMoveCompletedContext,
+    *,
+    stratagem_index: StratagemCatalogIndex,
+    cost_modifiers: StratagemCostModifierRegistry,
+) -> tuple[TimingRuleCandidate, ...]:
+    """Offer paid reactions whose targets are near the enemy after its move."""
+    from warhammer40k_core.engine.rules_unit_geometry import (
+        placed_alive_geometry_models_for_rules_unit,
+    )
+    from warhammer40k_core.engine.rules_units import rules_unit_views_from_armies
+    from warhammer40k_core.engine.stratagem_timing_candidates import stratagem_timing_candidates
+    from warhammer40k_core.engine.stratagems import (
+        StratagemCatalogIndex,
+        StratagemEligibilityContext,
+    )
+    from warhammer40k_core.engine.stratagems_generic_metadata import (
+        ENEMY_MOVE_REACTION_RANGE_KEY,
+        UNITS_WITHIN_ENEMY_MOVE_RANGE_KEY,
+    )
+
+    state = context.state
+    if (
+        context.completed_phase is not BattlePhase.MOVEMENT
+        or context.movement_action not in {"normal_move", "advance", "fall_back"}
+        or context.triggering_player_id != state.active_player_id
+    ):
+        return ()
+    trigger = TimingTriggerKind.AFTER_ENEMY_UNIT_ENDS_MOVE
+    candidates: list[TimingRuleCandidate] = []
+    enemies = None
+    for record in stratagem_index.records_for(trigger):
+        payload = record.definition.effect_payload
+        if (
+            record.disabled
+            or not isinstance(payload, dict)
+            or ENEMY_MOVE_REACTION_RANGE_KEY not in payload
+        ):
+            continue
+        radius = payload[ENEMY_MOVE_REACTION_RANGE_KEY]
+        if not isinstance(radius, int | float) or type(radius) is bool or radius <= 0:
+            raise GameLifecycleError("Enemy move Stratagem radius must be positive.")
+        decisions = context.decisions
+        if decisions is None:
+            raise GameLifecycleError("Enemy move Stratagem requires decisions.")
+        for player_id in state.player_ids:
+            if player_id == context.triggering_player_id:
+                continue
+            army = state.army_definition_for_player(player_id)
+            if army is None or (
+                record.detachment_id is not None
+                and record.detachment_id not in army.detachment_selection.detachment_ids
+            ):
+                continue
+            if enemies is None:
+                enemies = placed_alive_geometry_models_for_rules_unit(
+                    state=state, unit_instance_id=context.triggering_unit_instance_id
+                )
+            if not enemies:
+                return ()
+            targets: list[JsonValue] = [
+                unit.unit_instance_id
+                for unit in rules_unit_views_from_armies(armies=tuple(state.army_definitions))
+                if unit.owner_player_id == player_id
+                and any(
+                    model.range_to(enemy) <= radius
+                    for model in placed_alive_geometry_models_for_rules_unit(
+                        state=state, unit_instance_id=unit.unit_instance_id
+                    )
+                    for enemy in enemies
+                )
+            ]
+            if not targets:
+                continue
+            candidates.extend(
+                stratagem_timing_candidates(
+                    state=state,
+                    decisions=decisions,
+                    index=StratagemCatalogIndex.from_records((record,)),
+                    context=StratagemEligibilityContext.from_state(
+                        state=state,
+                        player_id=player_id,
+                        trigger_kind=trigger,
+                        timing_window_id=f"enemy-move-completed:{context.trigger_event_id}",
+                        trigger_payload={
+                            "trigger_event_id": context.trigger_event_id,
+                            "triggering_unit_instance_id": context.triggering_unit_instance_id,
+                            UNITS_WITHIN_ENEMY_MOVE_RANGE_KEY: targets,
+                        },
+                    ),
+                    cost_modifiers=cost_modifiers,
+                    requested_event_type="move_completed_stratagem_window_opened",
+                )
+            )
+    return tuple(candidates)

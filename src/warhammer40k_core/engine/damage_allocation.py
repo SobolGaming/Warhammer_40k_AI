@@ -97,7 +97,6 @@ from warhammer40k_core.engine.mortal_wound_logical_death import (
     validate_mortal_wound_logical_death_progress,
 )
 from warhammer40k_core.engine.mortal_wound_target_lineage import (
-    FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY,
     MortalWoundTargetLineage,
 )
 from warhammer40k_core.engine.phase import GameLifecycleError
@@ -1321,17 +1320,14 @@ class MortalWoundApplicationProgress:
             raise GameLifecycleError(
                 "MortalWoundApplicationProgress logical-death binding is invalid."
             )
-        if (
-            self.target_lineage is not None
-            and self.target_lineage.policy == FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY
-        ):
+        if self.target_lineage is not None and self.target_lineage.is_unplaced:
             if self.destruction_evidence is not None:
                 raise GameLifecycleError(
-                    "Embarked mortal-wound progress cannot use battlefield destruction evidence."
+                    "Unplaced mortal-wound progress cannot use battlefield destruction evidence."
                 )
             if self.destroyed_model_placements or self.logical_death_events:
                 raise GameLifecycleError(
-                    "Embarked mortal-wound progress cannot contain placed-model death evidence."
+                    "Unplaced mortal-wound progress cannot contain placed-model death evidence."
                 )
         else:
             object.__setattr__(
@@ -1523,24 +1519,28 @@ class MortalWoundApplicationProgress:
             state=state,
             model_instance_id=model_instance_id,
         )
-        embedded_target = target_lineage.policy == FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY
+        unplaced_target = target_lineage.is_unplaced
         binding = self.logical_death_cause_binding
         recorder: MortalWoundLogicalDeathRecorder | None
-        if embedded_target:
+        if unplaced_target:
             if remove_destroyed_model:
                 raise GameLifecycleError(
-                    "Embarked mortal-wound destruction must retain off-battlefield placement."
+                    "Unplaced mortal-wound destruction must retain off-battlefield placement."
                 )
             if self.destruction_evidence is not None:
                 raise GameLifecycleError(
-                    "Embarked mortal-wound destruction cannot use battlefield evidence."
+                    "Unplaced mortal-wound destruction cannot use battlefield evidence."
                 )
             expected_binding = MortalWoundLogicalDeathCauseBinding.fixed(
-                cause_kind=ModelDestructionCauseKind.MORTAL_WOUND,
+                cause_kind=(
+                    ModelDestructionCauseKind.RULE_EFFECT
+                    if target_lineage.is_unplaced_rule
+                    else ModelDestructionCauseKind.MORTAL_WOUND
+                ),
                 producer_id=self.application_id,
             )
             if binding != expected_binding:
-                raise GameLifecycleError("Embarked mortal wound destruction binding drift.")
+                raise GameLifecycleError("Unplaced mortal wound destruction binding drift.")
             recorder = None
         elif remove_destroyed_model:
             expected_binding = MortalWoundLogicalDeathCauseBinding.fixed(
@@ -1569,7 +1569,7 @@ class MortalWoundApplicationProgress:
         if resolution.remaining_wounds > 0:
             pre_removal_placement = (
                 None
-                if embedded_target
+                if unplaced_target
                 else pre_removal_model_placement_for_mortal_wound_destruction(
                     state=state,
                     model_instance_id=model_instance_id,
@@ -1596,11 +1596,11 @@ class MortalWoundApplicationProgress:
                     source_context=self.source_context,
                     model_instance_id=model_instance_id,
                 )
-                if embedded_target:
+                if unplaced_target:
                     battlefield = state.battlefield_state
                     if battlefield is None:
                         raise GameLifecycleError(
-                            "Embarked mortal-wound destruction requires battlefield state."
+                            "Unplaced mortal-wound destruction requires battlefield state."
                         )
                     try:
                         state.replace_battlefield_state(
@@ -1608,7 +1608,7 @@ class MortalWoundApplicationProgress:
                         )
                     except PlacementError as exc:
                         raise GameLifecycleError(
-                            "Embarked mortal-wound destruction removal failed."
+                            "Unplaced mortal-wound destruction removal failed."
                         ) from exc
                 else:
                     if recorder is None or pre_removal_placement is None or binding is None:

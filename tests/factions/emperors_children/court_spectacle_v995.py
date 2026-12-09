@@ -242,7 +242,7 @@ def faction_option_id(request: DecisionRequest) -> str:
     return matches[0]
 
 
-def _submit(
+def submit_standard_smoke_decision(
     session: LocalGameSession, status: LifecycleStatus, request: DecisionRequest
 ) -> LifecycleStatus:
     result_id = f"court-smoke:{request.request_id}"
@@ -332,13 +332,18 @@ def play_court_spectacle(
             return
         assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION, status.to_payload()
         assert status.decision_request is not None
-        result = _submit(session, status, status.decision_request)
+        result = submit_standard_smoke_decision(session, status, status.decision_request)
         if result.status_kind in {LifecycleStatusKind.INVALID, LifecycleStatusKind.UNSUPPORTED}:
             raise RuntimeError(result.to_payload())
     raise RuntimeError("The native Court and Spectacle smoke exceeded its decision budget.")
 
 
-def phase_progression_evidence(session: LocalGameSession, rounds: int) -> dict[str, object]:
+def phase_progression_evidence(
+    session: LocalGameSession,
+    rounds: int,
+    *,
+    expected_enhancements: tuple[int, int] = (5, 5),
+) -> dict[str, object]:
     state = session.lifecycle.state
     assert state is not None
     events = session.lifecycle.decision_controller.event_log.records
@@ -369,13 +374,14 @@ def phase_progression_evidence(session: LocalGameSession, rounds: int) -> dict[s
     ]
     assert moved, "Expected witnessed Normal movement."
     assert tuple(army.player_id for army in state.army_definitions) == PLAYERS
-    for army in state.army_definitions:
+    for army, enhancement_count in zip(state.army_definitions, expected_enhancements, strict=True):
         assert army.roster_legality_report.is_legal
         assert len(army.units) == 13
         assert len(army.attached_units) == 4
-        assert len(army.enhancement_assignments) == 5
+        assert len(army.enhancement_assignments) == enhancement_count
+    assert state.mission_setup is not None
     return {
-        "layout": LAYOUT,
+        "layout": state.mission_setup.terrain_layout_id,
         "completed_rounds": rounds,
         "scope": "setup_movement_and_phase_progression",
         "completed_player_phases": len(expected),

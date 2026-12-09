@@ -13,6 +13,7 @@ from warhammer40k_core.engine.scoring import (
     SecondaryMissionCardMode,
     SecondaryMissionCardState,
     SecondaryMissionCardStatus,
+    SecondaryUnitDestructionState,
     TacticalSecondaryAchievementContext,
     VictoryPointAward,
     VictoryPointSourceKind,
@@ -179,7 +180,9 @@ def expected_tactical_secondary_award_from_state(
         hidden=False,
         record=record,
         mission_setup=state.mission_setup,
-        unit_destruction_states=tuple(state.secondary_unit_destruction_states),
+        unit_destruction_states=cast(
+            tuple[SecondaryUnitDestructionState, ...], context.unit_destruction_states
+        ),
         objective_cleanse_states=tuple(state.secondary_objective_cleanse_states),
         terrain_plunder_states=tuple(state.secondary_terrain_plunder_states),
         enemy_unit_ids_in_player_deployment_zone=context.enemy_unit_ids_in_player_deployment_zone,

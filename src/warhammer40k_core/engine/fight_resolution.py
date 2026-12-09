@@ -1838,12 +1838,20 @@ def _melee_target_unit_ids_for_model(
         model_instance_id=model_instance_id,
         target_ids=tuple(sorted({*engaged, *extended})),
     )
+    from warhammer40k_core.engine.engaged_attack_target_restriction import (
+        restrict_compelled_attack_targets,
+    )
     from warhammer40k_core.engine.fight_activation_target_history import (
         current_fight_attack_targets_after_activation_restrictions,
     )
 
-    return current_fight_attack_targets_after_activation_restrictions(
+    legal_targets = current_fight_attack_targets_after_activation_restrictions(
         state=state, unit_instance_id=unit_instance_id, target_ids=targets
+    )
+    return restrict_compelled_attack_targets(
+        state=state,
+        attacking_model_instance_id=model_instance_id,
+        legal_target_ids=legal_targets,
     )
 
 

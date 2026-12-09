@@ -969,6 +969,8 @@ def _apply_damage_application(
     expected_presences = {expected_presence}
     if expected_presence == "embarked":
         expected_presences.add("off_battlefield")
+    elif expected_presence == "unplaced":
+        expected_presences.update(("embarked", "reserves", "off_battlefield"))
     if prior is not None and (
         prior.wounds_remaining == damage.final_wounds_remaining
         and prior.presence

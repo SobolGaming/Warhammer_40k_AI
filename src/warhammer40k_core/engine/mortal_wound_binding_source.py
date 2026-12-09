@@ -44,6 +44,8 @@ def validate_initial_binding_source(
         if binding != progress.logical_death_cause_binding:
             raise GameLifecycleError("Rule mortal wound application start binding drift.")
         return
+    if progress.target_lineage is not None and progress.target_lineage.is_unplaced_rule:
+        raise GameLifecycleError("Unplaced rule damage requires rule destruction evidence.")
     if source_kind == "hazardous":
         from warhammer40k_core.engine.hazardous_retention import (
             validate_retained_hazardous_progress,

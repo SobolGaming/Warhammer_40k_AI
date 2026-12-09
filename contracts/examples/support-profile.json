@@ -632,6 +632,13 @@
         "submission_kind": "parameterized"
       },
       {
+        "decision_type": "submit_faction_rule_battle_round_quantity",
+        "interaction_kinds": [
+          "quantity_selection"
+        ],
+        "submission_kind": "parameterized"
+      },
+      {
         "decision_type": "submit_healing_revival_placement",
         "interaction_kinds": [
           "model_pose_placement"
@@ -1169,7 +1176,7 @@
         "identity_id": "phase9a-canonical"
       },
       "contract_schema": {
-        "contract_version": "49.1.0",
+        "contract_version": "49.2.0",
         "identity_hash": "906ac27ffc6c6fa969dfa48b99b1d7b56fa514122cde358f2a4ba4741c8a853d",
         "identity_id": "https://warhammer40k-core.local/contracts/v5/capability-manifest.schema.json"
       },
@@ -4099,6 +4106,13 @@
       "decision_type": "submit_dice_reroll_components",
       "interaction_kinds": [
         "dice_selection"
+      ],
+      "submission_kind": "parameterized"
+    },
+    {
+      "decision_type": "submit_faction_rule_battle_round_quantity",
+      "interaction_kinds": [
+        "quantity_selection"
       ],
       "submission_kind": "parameterized"
     },

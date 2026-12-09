@@ -776,6 +776,10 @@ def _world_eaters_native_enhancement_points() -> dict[str, int | None]:
 def _execution_semantic_context(
     record: Phase17FExecutionRecord,
 ) -> Mapping[str, object]:
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_emperors_children_current_coverage as emperors_children,
+    )
+
     context: dict[str, object] = {}
     if record.coverage_kind is Phase17ECoverageKind.DETACHMENT_ENHANCEMENT:
         if record.source_pdf_package_id == mono_god_daemons.OFFICIAL_PACK_SOURCE_ID:
@@ -809,6 +813,22 @@ def _execution_semantic_context(
             raise CrossSourceSemanticGeneratorError(
                 "Enhancement semantic context requires one exact source row."
             )
+        if (
+            record.faction_id == emperors_children.FACTION_ID
+            and record.detachment_id in emperors_children.DETACHMENT_IDS
+        ):
+            points_matches = tuple(
+                enhancement.points
+                for detachment in mfm_2026_10.faction_record(record.faction_id).detachments
+                if detachment.detachment_id == record.detachment_id
+                for enhancement in detachment.enhancements
+                if enhancement.raw_name == record.rule_name
+            )
+            if len(points_matches) != 1:
+                raise CrossSourceSemanticGeneratorError(
+                    "Current Emperor's Children points are missing."
+                )
+            return {"points": points_matches[0]}
         context["points"] = enhancement_matches[0].points
     elif record.coverage_kind is Phase17ECoverageKind.DETACHMENT_STRATAGEM:
         if (

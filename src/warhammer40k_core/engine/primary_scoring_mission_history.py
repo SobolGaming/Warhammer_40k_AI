@@ -5,7 +5,9 @@ from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatePayload
 from warhammer40k_core.engine.event_log import EventRecord
+from warhammer40k_core.engine.objective_control import ObjectiveControlTiming
 from warhammer40k_core.engine.phase import GameLifecycleError
+from warhammer40k_core.engine.primary_historical_events import primary_casualty_receipt_ids
 from warhammer40k_core.engine.primary_marker_history import primary_marker_removal_event_index
 from warhammer40k_core.engine.primary_mission_state import (
     PrimaryConsecrationDesignationState,
@@ -28,6 +30,25 @@ def validate_primary_mission_history_at_commit(
     commit_index: int,
 ) -> None:
     """Bind mission state to the chosen commit, including changes later in the same turn end."""
+    if (
+        evidence.timing is ObjectiveControlTiming.TURN_END
+        and evidence.scoring_boundary_kind.value == "ordinary"
+    ):
+        prior_events = events[:commit_index]
+        if frozenset(
+            row.departure_id for row in evidence.primary_battlefield_departure_states
+        ) != primary_casualty_receipt_ids(prior_events, departures=True):
+            raise GameLifecycleError(
+                "Primary scoring battlefield departure history is incomplete or out of "
+                "order at its commit event."
+            )
+        if frozenset(evidence.primary_unit_destruction_state_ids) != primary_casualty_receipt_ids(
+            prior_events, departures=False
+        ):
+            raise GameLifecycleError(
+                "Primary scoring destruction history is incomplete or out of order at its "
+                "commit event."
+            )
     indexes = {event.event_id: index for index, event in enumerate(events)}
 
     def before_commit(event_id: str) -> bool:

@@ -358,6 +358,16 @@ def _restriction_violation(
 ) -> str | None:
     policy = definition.restriction_policy
     previous_uses = state.stratagem_use_records_for_player(player_id)
+    payload = definition.effect_payload
+    if (
+        isinstance(payload, dict)
+        and _optional_generic_metadata_bool(payload, key="once_per_battle_round")
+        and any(
+            use.stratagem_id == definition.stratagem_id and use.battle_round == context.battle_round
+            for use in previous_uses
+        )
+    ):
+        return "once_per_battle_round"
     if policy.same_stratagem_per_phase:
         phase_use_violation = phase_use_exception_restriction_violation(
             state=state,

@@ -436,6 +436,82 @@ def test_generated_manifest_covers_every_executable_detachment_subrule() -> None
         assert set(record.source_ids) <= set(row.source_ids)
 
 
+def test_queue8_execution_and_semantic_coverage_match_the_runtime() -> None:
+    from tools.cross_source_semantic_equivalence import (
+        _execution_semantic_context,  # pyright: ignore[reportPrivateUsage]
+    )
+    from tools.generate_ability_support_matrix import runtime_content_semantic_coverage_payload
+
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited import (  # noqa: E501
+        manifest as coterie,
+    )
+    from warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.mercurial_host import (  # noqa: E501
+        manifest as mercurial,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_coverage_2026_27 as coverage,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_emperors_children_current_coverage as source,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_mercurial_host_ir_support_2026_27 as mercurial_ir,
+    )
+
+    archived = coverage.phase17e_archived_coverage_package()
+    current = coverage.phase17e_coverage_package()
+    historical_rows = {row.descriptor_id: row for row in archived.coverage_rows}
+    current_rows = {row.descriptor_id: row for row in current.coverage_rows}
+    execution = faction_execution_2026_27.execution_records()
+    (faction,) = (
+        row
+        for row in runtime_content_semantic_coverage_payload()["factions"]
+        if row["faction_id"] == source.FACTION_ID
+    )
+    semantic_by_id = {row["detachment_id"]: row for row in faction["detachments"]}
+    for detachment_id, runtime, dp, disposition, archived_disposition in (
+        (
+            source.MERCURIAL_HOST_ID,
+            mercurial.runtime_contribution(),
+            2,
+            "reconnaissance",
+            "reconnaissance",
+        ),
+        (source.COTERIE_ID, coterie.runtime_contribution(), 3, "priority-assets", "purge-the-foe"),
+    ):
+        owned = tuple(
+            row
+            for row in execution
+            if row.faction_id == source.FACTION_ID and row.detachment_id == detachment_id
+        )
+        assert len(owned) == semantic_by_id[detachment_id]["execution_record_count"] == 11
+        assert semantic_by_id[detachment_id]["semantic_status"] == "implemented"
+        assert all(not row.is_blocked for row in owned)
+        bindings: dict[str, set[str]] = {}
+        for card in runtime.stratagem_records:
+            bindings.setdefault(card.definition.stratagem_id, set()).add(card.record_id)
+        assert len(bindings) == 6
+        for row in owned:
+            historical = historical_rows[row.coverage_descriptor_id]
+            active = current_rows[row.coverage_descriptor_id]
+            assert (active.source_ids, active.source_pdf_package_id) == (
+                historical.source_ids,
+                historical.source_pdf_package_id,
+            )
+            assert (active.detachment_point_cost, active.force_disposition_id) == (dp, disposition)
+            assert historical.force_disposition_id == archived_disposition
+            if row.coverage_kind is coverage.Phase17ECoverageKind.DETACHMENT_STRATAGEM:
+                assert row.rule_id is not None
+                assert set(row.runtime_consumer_ids) == bindings[row.rule_id]
+            if (
+                row.coverage_descriptor_id.removeprefix("phase17e:")
+                in mercurial_ir.PASSIVE_ENHANCEMENT_SOURCE_ROW_IDS
+            ):
+                assert historical.rule_ir_hash is None
+                assert active.rule_ir_hash is not None
+                assert _execution_semantic_context(row)["points"] in (10, 20)
+
+
 def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -> None:
     import hashlib
     import json
@@ -460,6 +536,9 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         faction_coverage_2026_27,
         faction_subrules_2026_27,
+    )
+    from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+        faction_emperors_children_current_coverage as emperors_children,
     )
     from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
         world_eaters_brazen_butchers_v995 as pair,
@@ -527,8 +606,17 @@ def test_world_eaters_execution_rows_match_current_runtime_stratagem_sources() -
         ),
         *(card.stratagem_id for cards in pair.STRATAGEMS_BY_DETACHMENT.values() for card in cards),
     }
+    current_successor_ids = {
+        row.descriptor_id
+        for row in archived_rows.values()
+        if row.faction_id == emperors_children.FACTION_ID
+        and row.detachment_id in emperors_children.DETACHMENT_IDS
+    }
     for descriptor_id, row in archived_rows.items():
-        if row.faction_id == source.WORLD_EATERS_FACTION_ID:
+        if (
+            row.faction_id == source.WORLD_EATERS_FACTION_ID
+            or descriptor_id in current_successor_ids
+        ):
             continue
         current_row = current_rows[descriptor_id]
         if current_row.source_pdf_package_id != daemons_pdf.package_id:

@@ -445,31 +445,31 @@ class ReplayArtifact:
         if type(self.source_identity) is not ReplaySourceIdentity:
             raise ReplayArtifactError("ReplayArtifact source_identity is invalid.")
         initial_payload = _lifecycle_payload(self.initial_lifecycle_payload)
-        initial_lifecycle = GameLifecycle.from_payload(initial_payload)
-        if ReplaySourceIdentity.from_lifecycle(initial_lifecycle) != self.source_identity:
-            raise ReplayArtifactError("ReplayArtifact source identity drifted from snapshot.")
-        object.__setattr__(self, "initial_lifecycle_payload", initial_payload)
+        with GameLifecycle.replay_verification_scope(initial_payload) as initial_lifecycle:
+            if ReplaySourceIdentity.from_lifecycle(initial_lifecycle) != self.source_identity:
+                raise ReplayArtifactError("ReplayArtifact source identity drifted from snapshot.")
+            object.__setattr__(self, "initial_lifecycle_payload", initial_payload)
 
-        rng_state = _rng_state_payload(self.initial_rng_state)
-        if canonical_json(cast(JsonValue, rng_state)) != canonical_json(
-            cast(JsonValue, _initial_rng_state_payload(initial_lifecycle))
-        ):
-            raise ReplayArtifactError("ReplayArtifact initial_rng_state drifted from snapshot.")
-        object.__setattr__(self, "initial_rng_state", rng_state)
+            rng_state = _rng_state_payload(self.initial_rng_state)
+            if canonical_json(cast(JsonValue, rng_state)) != canonical_json(
+                cast(JsonValue, _initial_rng_state_payload(initial_lifecycle))
+            ):
+                raise ReplayArtifactError("ReplayArtifact initial_rng_state drifted from snapshot.")
+            object.__setattr__(self, "initial_rng_state", rng_state)
 
-        records = _validate_decision_record_tuple(self.decision_records)
-        events = _validate_event_record_tuple(self.event_records)
-        checkpoints = _validate_projection_checkpoint_tuple(self.projection_checkpoints)
-        _validate_tail_record_ids(
-            initial_lifecycle=initial_lifecycle,
-            decision_records=records,
-            event_records=events,
-        )
-        _validate_checkpoints(
-            checkpoints=checkpoints,
-            decision_count=len(records),
-            initial_event_count=len(initial_lifecycle.decision_controller.event_log.records),
-        )
+            records = _validate_decision_record_tuple(self.decision_records)
+            events = _validate_event_record_tuple(self.event_records)
+            checkpoints = _validate_projection_checkpoint_tuple(self.projection_checkpoints)
+            _validate_tail_record_ids(
+                initial_lifecycle=initial_lifecycle,
+                decision_records=records,
+                event_records=events,
+            )
+            _validate_checkpoints(
+                checkpoints=checkpoints,
+                decision_count=len(records),
+                initial_event_count=len(initial_lifecycle.decision_controller.event_log.records),
+            )
         object.__setattr__(self, "decision_records", records)
         object.__setattr__(self, "event_records", events)
         object.__setattr__(self, "projection_checkpoints", checkpoints)
@@ -486,22 +486,28 @@ class ReplayArtifact:
         if type(final_lifecycle) is not GameLifecycle:
             raise ReplayArtifactError("ReplayArtifact capture requires a final GameLifecycle.")
         initial_payload = _lifecycle_payload(initial_lifecycle_payload)
-        initial_lifecycle = GameLifecycle.from_payload(initial_payload)
-        source_identity = ReplaySourceIdentity.from_lifecycle(initial_lifecycle)
-        if ReplaySourceIdentity.from_lifecycle(final_lifecycle) != source_identity:
-            raise ReplayArtifactError("ReplayArtifact final lifecycle source identity drifted.")
-        initial_record_count = len(initial_lifecycle.decision_controller.records)
-        initial_event_count = len(initial_lifecycle.decision_controller.event_log.records)
-        final_records = final_lifecycle.decision_controller.records
-        final_events = final_lifecycle.decision_controller.event_log.records
-        if len(final_records) < initial_record_count:
-            raise ReplayArtifactError("ReplayArtifact final record stream is shorter than start.")
-        if len(final_events) < initial_event_count:
-            raise ReplayArtifactError("ReplayArtifact final event stream is shorter than start.")
+        with GameLifecycle.replay_verification_scope(initial_payload) as initial_lifecycle:
+            source_identity = ReplaySourceIdentity.from_lifecycle(initial_lifecycle)
+            if ReplaySourceIdentity.from_lifecycle(final_lifecycle) != source_identity:
+                raise ReplayArtifactError("ReplayArtifact final lifecycle source identity drifted.")
+            initial_record_count = len(initial_lifecycle.decision_controller.records)
+            initial_event_count = len(initial_lifecycle.decision_controller.event_log.records)
+            final_records = final_lifecycle.decision_controller.records
+            final_events = final_lifecycle.decision_controller.event_log.records
+            if len(final_records) < initial_record_count:
+                raise ReplayArtifactError(
+                    "ReplayArtifact final record stream is shorter than start."
+                )
+            if len(final_events) < initial_event_count:
+                raise ReplayArtifactError(
+                    "ReplayArtifact final event stream is shorter than start."
+                )
+            initial_rng_state = _initial_rng_state_payload(initial_lifecycle)
+        del initial_lifecycle
         return cls(
             artifact_id=artifact_id,
             source_identity=source_identity,
-            initial_rng_state=_initial_rng_state_payload(initial_lifecycle),
+            initial_rng_state=initial_rng_state,
             initial_lifecycle_payload=initial_payload,
             decision_records=tuple(final_records[initial_record_count:]),
             event_records=tuple(final_events[initial_event_count:]),

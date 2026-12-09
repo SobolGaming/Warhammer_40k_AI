@@ -313,7 +313,9 @@ def mission_turn_end_candidates(
     for card in state.secondary_mission_card_states:
         if card.status is not SecondaryMissionCardStatus.ACTIVE:
             continue
-        discovered = secondary_card_boundary_award(state=state, record=record, card=card)
+        discovered = secondary_card_boundary_award(
+            state=state, record=record, card=card, event_log=decisions.event_log
+        )
         if discovered is None:
             continue
         _, award = discovered

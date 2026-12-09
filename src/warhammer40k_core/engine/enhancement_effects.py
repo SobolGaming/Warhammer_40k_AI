@@ -530,15 +530,15 @@ def apply_enhancement_effects(
     )
 
 
-def restore_mustered_enhancement_keyword_grants(
+def restore_mustered_enhancement_grants(
     *,
     state: GameState,
     config: GameConfig,
     armies: tuple[ArmyDefinition, ...],
     event_records: tuple[EventRecord, ...],
 ) -> tuple[ArmyDefinition, ...]:
-    """Replay deterministic keyword grants onto their original mustered bearers."""
-    recorded: list[JsonValue] = []
+    """Rebuild roster-backed keyword and datasheet ability grants in muster order."""
+    recorded: list[dict[str, JsonValue]] = []
     for event in event_records:
         if event.event_type != "enhancement_effects_applied":
             continue
@@ -551,7 +551,7 @@ def restore_mustered_enhancement_keyword_grants(
         for effect in effects:
             if not isinstance(effect, dict):
                 raise GameLifecycleError("Enhancement installation effect must be an object.")
-            if "keyword" in effect:
+            if "keyword" in effect or "datasheet_ability" in effect:
                 recorded.append(effect)
     if not recorded and not any(army.enhancement_assignments for army in armies):
         return armies
@@ -568,7 +568,7 @@ def restore_mustered_enhancement_keyword_grants(
         muster_state.record_army_definition(army)
     bundle = build_runtime_content_bundle_for_armies(config=config, armies=armies)
     registry = bundle.enhancement_effect_registry
-    reconstructed: list[JsonValue] = []
+    reconstructed: list[dict[str, JsonValue]] = []
     restored: list[ArmyDefinition] = []
     for army in armies:
         updated = army
@@ -580,13 +580,18 @@ def restore_mustered_enhancement_keyword_grants(
                 target_unit=_unit_for_assignment(updated, assignment=assignment),
             )
             for grant in registry.effects_for(context):
-                if type(grant) is not EnhancementUnitKeywordGrant:
+                if type(grant) is EnhancementUnitKeywordGrant:
+                    updated, payload = _apply_unit_keyword_grant(army=updated, effect=grant)
+                elif type(grant) is EnhancementDatasheetAbilityGrant:
+                    updated, payload = _apply_datasheet_ability_grant(army=updated, effect=grant)
+                else:
                     continue
-                updated, payload = _apply_unit_keyword_grant(army=updated, effect=grant)
                 if payload is not None:
                     reconstructed.append(payload)
         restored.append(updated)
     if reconstructed != recorded:
+        if any("datasheet_ability" in receipt for receipt in (*reconstructed, *recorded)):
+            raise GameLifecycleError("Enhancement army grant differs from its muster authority.")
         raise GameLifecycleError("Enhancement keyword grant differs from its muster authority.")
     return tuple(restored)
 

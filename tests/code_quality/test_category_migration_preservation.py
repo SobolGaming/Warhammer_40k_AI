@@ -701,13 +701,15 @@ def _assert_content_comparison_provenance_preserves_active_identity_and_hash_che
             ROOT, path, json.dumps(report).encode(), lambda: historical
         )
 
-    for filename in (
-        "court-spectacle-v995-requalified-external_contract_source_reuse.json",
-        "pre-wave2-hygiene-external-contract-source-reuse.json",
-        "queue5-world-eaters-external-contract-source-reuse.json",
-        "queue10-daemons-external_contract_source_reuse.json",
+    for report_path in (
+        "current/court-spectacle-v995-requalified-external_contract_source_reuse.json",
+        "current/pre-wave2-hygiene-external-contract-source-reuse.json",
+        "current/queue5-world-eaters-external-contract-source-reuse.json",
+        "current/queue10-daemons-external_contract_source_reuse.json",
+        "historical/queue8-b887b2d9/queue8-470a7cd5-external-contract-source-reuse.json",
+        "current/queue8-21e155c2-external-contract-source-reuse.json",
     ):
-        path = ROOT / "docs/performance/current" / filename
+        path = ROOT / "docs/performance" / report_path
         raw = path.read_bytes()
         report = json.loads(raw)
         binding = report["input_binding"]

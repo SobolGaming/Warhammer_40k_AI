@@ -34,7 +34,7 @@
       }
     ]
   },
-  "content_hash": "23b2b66a5ea1526265bc8791917e8db6e023cc868fc86103b644a428b887f8c1",
+  "content_hash": "a1d28e9b651e157e513ad577de456a8e0e9a8d43b7a36d2cb7023b834a383e11",
   "cursor_codec": {
     "cursors": [
       {
@@ -106,7 +106,7 @@
   "sessions": [
     {
       "adapter_session": {
-        "content_hash": "8a6440700f648db8498a1f742602b6ead08573dac0555a2f9ef9773a8e6e9bbc",
+        "content_hash": "4db64d35a28cabba1677e86e755368194f729ccceb0a52b8978befc6d9ddcf11",
         "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "event_log_hash": "0d15f64d60e629fbb38e466e875b4859668f00c0a15e034b5574b19969d829fa",
         "initial_replay_lifecycle": {
@@ -5214,7 +5214,7 @@
             "battle_shock_hook_ids": [
               "catalog-ir:selected-target-test-roll-modifier"
             ],
-            "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+            "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
             "charge_declaration_hook_ids": [],
             "charge_roll_modifier_ids": [],
             "charge_target_restriction_hook_ids": [],
@@ -5282,7 +5282,8 @@
             },
             "turn_end_hook_ids": [
               "core-rules:fight-end-boundary-providers",
-              "core-rules:movement-end-providers"
+              "core-rules:movement-end-providers",
+              "core-rules:phase-end-edge-band-stratagems"
             ],
             "unit_characteristic_modifier_ids": [],
             "unit_destroyed_hook_ids": [],
@@ -12763,7 +12764,7 @@
             "battle_shock_hook_ids": [
               "catalog-ir:selected-target-test-roll-modifier"
             ],
-            "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+            "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
             "charge_declaration_hook_ids": [],
             "charge_roll_modifier_ids": [],
             "charge_target_restriction_hook_ids": [],
@@ -12831,7 +12832,8 @@
             },
             "turn_end_hook_ids": [
               "core-rules:fight-end-boundary-providers",
-              "core-rules:movement-end-providers"
+              "core-rules:movement-end-providers",
+              "core-rules:phase-end-edge-band-stratagems"
             ],
             "unit_characteristic_modifier_ids": [],
             "unit_destroyed_hook_ids": [],
@@ -15207,7 +15209,7 @@
             ]
           }
         },
-        "lifecycle_hash": "e90eceaacf08a7f16ef75154a578ad15d11b299eee13681159847b69f2eb1667",
+        "lifecycle_hash": "8be61a3ab84e39c54ee76dbd1253222fd18fb1fbcc99ed535654557f52811a99",
         "replay_artifact": {
           "artifact_id": "session-persistence:phase18l-contract-persistence",
           "decision_records": [],
@@ -20317,7 +20319,7 @@
               "battle_shock_hook_ids": [
                 "catalog-ir:selected-target-test-roll-modifier"
               ],
-              "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+              "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
               "charge_declaration_hook_ids": [],
               "charge_roll_modifier_ids": [],
               "charge_target_restriction_hook_ids": [],
@@ -20385,7 +20387,8 @@
               },
               "turn_end_hook_ids": [
                 "core-rules:fight-end-boundary-providers",
-                "core-rules:movement-end-providers"
+                "core-rules:movement-end-providers",
+                "core-rules:phase-end-edge-band-stratagems"
               ],
               "unit_characteristic_modifier_ids": [],
               "unit_destroyed_hook_ids": [],
@@ -22905,7 +22908,7 @@
                 "version": "core-v2-setup-prebattle-ui-smoke"
               },
               "schema_version": "session-metadata-v47-contract",
-              "server_contract_version": "49.1.0",
+              "server_contract_version": "49.2.0",
               "session_id": "session-phase18l-contract-persistence",
               "session_revision": 1,
               "session_state": "active",
@@ -22929,7 +22932,7 @@
       "cursor_registry_finalized": false,
       "event_retention_limit": 4096,
       "game_id": "phase18l-contract-persistence",
-      "history_head": "623145390ef4b9d63241ec1097149ab7af151267bdb7612fc2378d0b7963a5a5",
+      "history_head": "c5748a49a5bc90f5402783145d953dca05886a43804af1dddd7af445c6d087fd",
       "last_activity_at": "2026-08-21T16:00:00Z",
       "lifecycle_status": {
         "decision_request": {
@@ -23031,8 +23034,8 @@
         },
         {
           "authoritative_session_hash": "8635775287d84aa963eb2c53bf0424b848dd9e8d1b5eb3e40fdc719f1dbb1ceb",
-          "authoritative_state_hash": "e90eceaacf08a7f16ef75154a578ad15d11b299eee13681159847b69f2eb1667",
-          "checkpoint_hash": "4edf76bb51bf87573501f470c0c7a9a707cb1006c3af195689de803336afac21",
+          "authoritative_state_hash": "8be61a3ab84e39c54ee76dbd1253222fd18fb1fbcc99ed535654557f52811a99",
+          "checkpoint_hash": "7a6b8868d2cc1256043ffee50b89069a6bb70f442a9e2a5d418515e985612df1",
           "closed": false,
           "decision_count": 0,
           "decision_records_hash": "bb1abcdc69a9d832cbef84467ab747b2f5f0fff5460be869066cfb1a6949990a",
@@ -23051,7 +23054,7 @@
             },
             "token": "k9X2Vf4pj8WfT3NRiiscBE4O7730Y6dN0-Fr-kDbFH2ixk7IQcyDvuPI-YuPUVoF"
           },
-          "journal_entry_hash": "ab9444bca466362af76b9aace75bc4b4927c01e41f4a09bf8011c4e9bce363b7",
+          "journal_entry_hash": "cbf28b3cf194deb52a59e6eb7c36c15a07467663a3b71b65652d7672e104e8f0",
           "origin": {
             "command_envelope": {
               "command_id": "phase18l-contract-start-000001",
@@ -23069,8 +23072,8 @@
             "origin_kind": "protocol_command"
           },
           "previous_revision_commitment": "07c217bb963d9cafb06f079e8092c286a33b5d97aa9dcab190ed52d943916b68",
-          "response_hash": "c036786f3bbbf11ee120d906d06ceee38244f97c61153ec2761bf938015a7414",
-          "revision_commitment": "623145390ef4b9d63241ec1097149ab7af151267bdb7612fc2378d0b7963a5a5",
+          "response_hash": "7438c2a4d8af291dcf276d31da581a7b904869ef1bccc78bdcf0eadab48ce70d",
+          "revision_commitment": "c5748a49a5bc90f5402783145d953dca05886a43804af1dddd7af445c6d087fd",
           "rng_draw_count": 0,
           "rng_history_count": 10,
           "rng_history_hash": "1a9ee08fc21e8e69edf35eb06fa2eac2c747d6b450f272be600aa2fdebca3305",
@@ -28110,7 +28113,7 @@
         },
         {
           "adapter_session": {
-            "content_hash": "8a6440700f648db8498a1f742602b6ead08573dac0555a2f9ef9773a8e6e9bbc",
+            "content_hash": "4db64d35a28cabba1677e86e755368194f729ccceb0a52b8978befc6d9ddcf11",
             "decision_records_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
             "event_log_hash": "0d15f64d60e629fbb38e466e875b4859668f00c0a15e034b5574b19969d829fa",
             "initial_replay_lifecycle": {
@@ -33218,7 +33221,7 @@
                 "battle_shock_hook_ids": [
                   "catalog-ir:selected-target-test-roll-modifier"
                 ],
-                "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+                "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
                 "charge_declaration_hook_ids": [],
                 "charge_roll_modifier_ids": [],
                 "charge_target_restriction_hook_ids": [],
@@ -33286,7 +33289,8 @@
                 },
                 "turn_end_hook_ids": [
                   "core-rules:fight-end-boundary-providers",
-                  "core-rules:movement-end-providers"
+                  "core-rules:movement-end-providers",
+                  "core-rules:phase-end-edge-band-stratagems"
                 ],
                 "unit_characteristic_modifier_ids": [],
                 "unit_destroyed_hook_ids": [],
@@ -40767,7 +40771,7 @@
                 "battle_shock_hook_ids": [
                   "catalog-ir:selected-target-test-roll-modifier"
                 ],
-                "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+                "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
                 "charge_declaration_hook_ids": [],
                 "charge_roll_modifier_ids": [],
                 "charge_target_restriction_hook_ids": [],
@@ -40835,7 +40839,8 @@
                 },
                 "turn_end_hook_ids": [
                   "core-rules:fight-end-boundary-providers",
-                  "core-rules:movement-end-providers"
+                  "core-rules:movement-end-providers",
+                  "core-rules:phase-end-edge-band-stratagems"
                 ],
                 "unit_characteristic_modifier_ids": [],
                 "unit_destroyed_hook_ids": [],
@@ -43211,7 +43216,7 @@
                 ]
               }
             },
-            "lifecycle_hash": "e90eceaacf08a7f16ef75154a578ad15d11b299eee13681159847b69f2eb1667",
+            "lifecycle_hash": "8be61a3ab84e39c54ee76dbd1253222fd18fb1fbcc99ed535654557f52811a99",
             "replay_artifact": {
               "artifact_id": "session-persistence:phase18l-contract-persistence",
               "decision_records": [],
@@ -48321,7 +48326,7 @@
                   "battle_shock_hook_ids": [
                     "catalog-ir:selected-target-test-roll-modifier"
                   ],
-                  "bundle_summary_hash": "7e678f9df7c0c78ac5f8d1d9d2c63efd3ed21a295a48457d9c2f3c03b2ff010a",
+                  "bundle_summary_hash": "2ae8340a635f3bb2e5d9e08ac30f36e4f0bc0ea1b453d0fe1645ce36674edf4b",
                   "charge_declaration_hook_ids": [],
                   "charge_roll_modifier_ids": [],
                   "charge_target_restriction_hook_ids": [],
@@ -48389,7 +48394,8 @@
                   },
                   "turn_end_hook_ids": [
                     "core-rules:fight-end-boundary-providers",
-                    "core-rules:movement-end-providers"
+                    "core-rules:movement-end-providers",
+                    "core-rules:phase-end-edge-band-stratagems"
                   ],
                   "unit_characteristic_modifier_ids": [],
                   "unit_destroyed_hook_ids": [],

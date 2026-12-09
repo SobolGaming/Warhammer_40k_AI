@@ -492,7 +492,12 @@ def supported_characteristic_modification_enhancement_source_row_ids() -> tuple[
 
 
 def supported_dice_roll_modification_enhancement_source_row_ids() -> tuple[str, ...]:
-    return tuple(sorted(_SUPPORTED_DICE_ROLL_MODIFICATION_ENHANCEMENT_SOURCE_ROW_IDS))
+    return tuple(
+        sorted(
+            _SUPPORTED_DICE_ROLL_MODIFICATION_ENHANCEMENT_SOURCE_ROW_IDS
+            | mercurial_host_ir.DICE_MODIFIER_ENHANCEMENT_SOURCE_ROW_IDS
+        )
+    )
 
 
 def supported_aura_weapon_ability_enhancement_source_row_ids() -> tuple[str, ...]:
@@ -604,6 +609,10 @@ def _validate_supported_enhancement_ir(
             effect_kind=RuleEffectKind.MODIFY_CHARACTERISTIC,
             effect_family_name="characteristic modifier",
             expected_effect_count=expected_effect_count,
+        )
+    elif source_row.source_row_id in mercurial_host_ir.PASSIVE_ENHANCEMENT_SOURCE_ROW_IDS:
+        enhancement_validation.validate_mercurial_host_passive_enhancement_ir(
+            rule_ir=rule_ir, source_row=source_row
         )
     elif source_row.source_row_id in _SUPPORTED_DICE_ROLL_MODIFICATION_ENHANCEMENT_SOURCE_ROW_IDS:
         enhancement_validation.validate_supported_effect_family_ir(
@@ -1470,6 +1479,7 @@ def _supported_enhancement_source_row_ids() -> frozenset[str]:
         | _SUPPORTED_GRANT_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS
         | _SUPPORTED_CHARACTERISTIC_MODIFICATION_ENHANCEMENT_SOURCE_ROW_IDS
         | _SUPPORTED_DICE_ROLL_MODIFICATION_ENHANCEMENT_SOURCE_ROW_IDS
+        | mercurial_host_ir.PASSIVE_ENHANCEMENT_SOURCE_ROW_IDS
         | _SUPPORTED_AURA_WEAPON_ABILITY_ENHANCEMENT_SOURCE_ROW_IDS
         | frozenset({blood_legion_ir.FURYS_CAGE_SOURCE_ROW_ID})
         | _SUPPORTED_MOVEMENT_DISTANCE_ENHANCEMENT_SOURCE_ROW_IDS

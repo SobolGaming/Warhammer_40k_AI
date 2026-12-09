@@ -8,11 +8,11 @@ This page separates source data from executable rules. An `Implemented` row has 
 
 | Content | Total source rows | Implemented / executable | Partial | Source-only |
 | --- | ---: | ---: | ---: | ---: |
-| Detachment rules | 10 | 2 | 1 | 7 |
-| Enhancements | 26 | 6 | 0 | 20 |
-| Stratagems | 39 | 10 | 0 | 29 |
+| Detachment rules | 10 | 4 | 0 | 6 |
+| Enhancements | 26 | 14 | 0 | 12 |
+| Stratagems | 39 | 21 | 0 | 18 |
 
-Across army, detachment, Enhancement, and Stratagem records, 20 exact source rows currently have engine consumers.
+Across army, detachment, Enhancement, and Stratagem records, 40 exact source rows currently have engine consumers.
 
 **This is not a full-game support claim.** Roster legality, selected units, model geometry, mission scoring, network safety, and replay certification are separate Phase 17O capabilities. Query the selected game's `capability_manifest` before presenting a roster or matchup as playable or certified.
 
@@ -91,16 +91,16 @@ This generated snapshot separates source review from semantic execution. Detachm
 
 | Implemented detachment rules | Still needs semantic support |
 | --- | --- |
-| Court of the Phoenician<br>Spectacle of Slaughter | Carnival of Excess<br>Coterie of the Conceited<br>Elegant Brutes<br>Frenzied Host<br>Mercurial Host<br>Peerless Bladesmen<br>Rapid Evisceration<br>Slaanesh's Chosen |
+| Coterie of the Conceited<br>Court of the Phoenician<br>Mercurial Host<br>Spectacle of Slaughter | Carnival of Excess<br>Elegant Brutes<br>Frenzied Host<br>Peerless Bladesmen<br>Rapid Evisceration<br>Slaanesh's Chosen |
 
 ### Enhancements
 
 | Detachment | Runtime supported / executable | Still source-only / blocked |
 | --- | --- | --- |
 | Carnival of Excess | None | Dark Blessings<br>Empyric Suffusion<br>Possessed Blade<br>Warp Walker |
-| Coterie of the Conceited | None | Pledge of Dark Glory<br>Pledge of Eternal Servitude<br>Pledge of Mortal Pain<br>Pledge of Unholy Fortune |
+| Coterie of the Conceited | Pledge of Dark Glory<br>Pledge of Eternal Servitude<br>Pledge of Mortal Pain<br>Pledge of Unholy Fortune | None |
 | Court of the Phoenician | Exalted Patron<br>Soulstain Made Manifest<br>Spiritsliver<br>Tears of the Phoenix | None |
-| Mercurial Host | None | Intoxicating Musk<br>Loathsome Dexterity<br>Steeped in Suffering<br>Tactical Perfection |
+| Mercurial Host | Intoxicating Musk<br>Loathsome Dexterity<br>Steeped in Suffering<br>Tactical Perfection | None |
 | Peerless Bladesmen | None | Blinding Speed<br>Distortion<br>Faultless Opportunist<br>Rise to the Challenge |
 | Rapid Evisceration | None | Accomplished Tactician<br>Heretek Adept<br>Spearhead Striker<br>Sublime Prescience |
 | Spectacle of Slaughter | Beguiling Grotesquerie (Upgrade)<br>Eager Patrons (Upgrade) | None |
@@ -110,9 +110,9 @@ This generated snapshot separates source review from semantic execution. Detachm
 | Detachment | Runtime supported / executable | Still source-only / blocked |
 | --- | --- | --- |
 | Carnival of Excess | None | DARK APPARITIONS<br>ECSTATIC SLAUGHTER<br>SUSTAINED BY AGONY<br>SYCOPHANTIC SURGE<br>UNCANNY REACTIONS<br>VIOLENT CRESCENDO |
-| Coterie of the Conceited | ARMOUR OF ABHORRENCE | EMBRACE THE PAIN<br>MARTIAL PERFECTION<br>PROTECTION OF THE DARK PRINCE<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS |
+| Coterie of the Conceited | ARMOUR OF ABHORRENCE<br>EMBRACE THE PAIN<br>MARTIAL PERFECTION<br>PROTECTION OF THE DARK PRINCE<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS | None |
 | Court of the Phoenician | CATALYTIC STIMULUS<br>CLOSE-QUARTERS EXCRUCIATION<br>CONTEMPTUOUS DISREGARD<br>EUPHORIC INSPIRATION<br>PRIDEFUL SUPERIORITY<br>SINUOUS BREACH | None |
-| Mercurial Host | None | CAPRICIOUS REACTIONS<br>COMBAT STIMMS<br>CRUEL RAIDERS<br>DARK VIGOUR<br>HONOUR THE PRINCE<br>VIOLENT EXCESS |
+| Mercurial Host | CAPRICIOUS REACTIONS<br>COMBAT STIMMS<br>CRUEL RAIDERS<br>DARK VIGOUR<br>HONOUR THE PRINCE<br>VIOLENT EXCESS | None |
 | Peerless Bladesmen | None | CRUEL BLADESMAN<br>CUT DOWN THE WEAK<br>DEATH ECSTASY<br>DEFT PARRY<br>INCESSANT VIOLENCE<br>TERRIFYING SPECTACLE |
 | Rapid Evisceration | None | ADVANCE AND CLAIM<br>CEASELESS ONSLAUGHT<br>DYNAMIC BREAKTHROUGH<br>ONTO THE NEXT<br>OUTFLANKING STRIKE<br>REACTIVE DISEMBARKATION |
 | Spectacle of Slaughter | HONOUR IS FOR FOOLS<br>INTOXICATED BY TRIUMPH<br>SINGLE-MINDED STRIKE | None |
@@ -124,11 +124,11 @@ This table reports rule execution, not whether an entire detachment or army can 
 | Detachment | Rule status | Runtime evidence | Focused tests | What remains / notes |
 | --- | --- | --- | --- | --- |
 | Carnival of Excess | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Legions of Excess mustering limits, reciprocal six-inch Empowered states, Sustained Hits 1 grants, and the upgraded Critical Hit threshold for weapons that already have Sustained Hits. |
-| Coterie of the Conceited | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: battle-round pledge selection, a replay-safe Pact point ledger, failed-pledge mortal wounds, and the cumulative Hit, Wound, weapon-keyword, and Critical Hit threshold bonuses. |
+| Coterie of the Conceited | **Implemented** | Round-start pledge, end-of-round settlement, and Pact point bonuses | Pledge settlement, damage allocation, Fight targeting, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
 | Court of the Phoenician | **Implemented** | Static RuleIR runtime bundle for two detachment rules, four enhancement bindings, and six Stratagem records | Lifecycle bundle, runtime-modifier, ability-hook, Stratagem lifecycle, replay, and runtime-boundary tests | Covers Sensational Performance target restrictions and melee Strength/AP bonuses, Master of the Pageant CP reduction, all four Enhancements, and all six Stratagems through the shared generic RuleIR runtime. |
 | Elegant Brutes | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: a setup-completion hook that gives the arriving Emperor's Children Terminator unit +1 to Charge rolls until the end of the turn. |
 | Frenzied Host | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Battleline Advance/Fall Back selection must grant +1 Strength to the unit's attacks until turn end, and mustering must enforce the exclusive HOST tag. |
-| Mercurial Host | **Partial** | Static RuleIR for the Quicksilver Grace army-wide Advance-roll reroll | Movement lifecycle, replay, target-scope, and runtime-boundary tests | Quicksilver Grace is executable through the shared Advance-roll reroll path. The detachment's four Enhancements and six Stratagems remain source-only. |
+| Mercurial Host | **Implemented** | Quicksilver Grace uses the shared Advance-roll reroll | Movement, redeploy, Fight, shooting reactions, and replay | The detachment rule, four Enhancements, and six Stratagems have runtime coverage. |
 | Peerless Bladesmen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: after charging, a unit selected to fight must choose between Lethal Hits and Sustained Hits 1 for its melee weapons while resolving those attacks. |
 | Rapid Evisceration | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Transport models and models that disembarked this turn must reroll Hit rolls of 1 and Wound rolls of 1, using the Faction Pack's updated Mechanised Murder text. |
 | Slaanesh's Chosen | **Source-only** | Generated scaffold only | Source-row/catalog coverage | IR still needed: Character movement-modifier immunity, deterministic Favoured Champions ownership transfers after destruction, and Favoured Champions Wound-roll rerolls. |
@@ -315,7 +315,7 @@ This section is generated from the repository-wide semantic audit. It audits por
 
 | Source members | Structured RuleIR | Equivalent groups |
 | ---: | ---: | ---: |
-| 119 | 53 | 19 |
+| 119 | 56 | 19 |
 
 | Group | Kind / surface | Basis | Equivalent source rules | Execution conclusion |
 | --- | --- | --- | --- | --- |

@@ -8,6 +8,7 @@ from warhammer40k_core.core.ruleset_descriptor import RulesetDescriptor
 from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.battle_round_hooks import (
     SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
+    SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
     BattleRoundStartHookRegistry,
     BattleRoundStartRequestContext,
     BattleRoundStartResultContext,
@@ -421,6 +422,13 @@ class BattleRoundFlow:
                 )
                 if round_status is not None:
                     return round_status
+                # Runtime effects journal their own casualties before the phase advances.
+                departure_ids_before_advance = tuple(
+                    value.departure_id for value in state.primary_battlefield_departure_states
+                )
+                destruction_ids_before_advance = tuple(
+                    value.destruction_id for value in state.primary_unit_destruction_states
+                )
         completed_phase = state.advance_to_next_battle_phase(
             decisions=decisions,
             runtime_modifier_registry=self._runtime_modifier_registry,
@@ -508,6 +516,13 @@ class BattleRoundFlow:
             },
         )
 
+    def quantity_request_is_current(
+        self, *, state: GameState, decisions: DecisionController, request: DecisionRequest
+    ) -> bool:
+        return self._battle_round_start_hooks.quantity_request_is_current(
+            BattleRoundStartRequestContext(state=state, decisions=decisions), request
+        )
+
     def apply_decision(
         self,
         *,
@@ -523,7 +538,10 @@ class BattleRoundFlow:
                 result=result,
             )
             return
-        if result.decision_type != SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE:
+        if result.decision_type not in (
+            SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE,
+            SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE,
+        ):
             if result.decision_type != SELECT_FACTION_RULE_TURN_END_OPTION_DECISION_TYPE:
                 raise GameLifecycleError("BattleRoundFlow received unsupported decision_type.")
             if self._turn_end_hooks.apply_result(

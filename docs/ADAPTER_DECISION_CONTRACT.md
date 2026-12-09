@@ -3458,6 +3458,16 @@ Required Phase 17G setup faction-rule tests:
 - live placed model liveness gates later faction-rule consumers;
 - viewer-scoped projection/event redaction for any future hidden faction-rule setup selections.
 
+### Round-Start Faction-Rule Quantity
+
+The Coterie of the Conceited Pledge uses the parameterized decision
+`submit_faction_rule_battle_round_quantity` at the start of the battle round.
+The request payload carries game, round, rule, hook, and Warlord model context
+as top-level fields. Its public interaction exposes the
+`battle_round_quantity` proposal. Submit the matching `submission_kind`
+and a non-negative integer `quantity` through the pending request. The engine
+rejects malformed or stale submissions before consuming the request.
+
 ## Phase 17G Fight-Start Faction-Rule Decisions
 
 Phase 17G adds opt-in Fight-start decisions for faction runtime content and generic catalog RuleIR consumers. These decisions are emitted only when the current battle phase is Fight, before the normal `FightPhaseState` opens, and only when a registered Fight-start hook has at least one legal source-backed option. Current implemented hooks include Chaos Daemons Shadow Legion Malice Made Manifest, catalog RuleIR selected-target effects such as The Masque of Slaanesh's Eternal Dance, and optional once-per-battle RuleIR activations such as Finest Hour.

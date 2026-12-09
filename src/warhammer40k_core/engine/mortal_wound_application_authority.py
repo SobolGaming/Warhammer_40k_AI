@@ -25,7 +25,6 @@ from warhammer40k_core.engine.mortal_wound_logical_death import (
     MortalWoundLogicalDeathCauseBindingPayload,
 )
 from warhammer40k_core.engine.mortal_wound_target_lineage import (
-    FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY,
     MortalWoundTargetLineage,
     MortalWoundTargetLineagePayload,
 )
@@ -649,10 +648,7 @@ def _direct_mortal_wound_progress_from_event(
     return (
         progress
         if progress.destruction_evidence is not None
-        or (
-            progress.target_lineage is not None
-            and progress.target_lineage.policy == FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY
-        )
+        or (progress.target_lineage is not None and progress.target_lineage.is_unplaced)
         else None
     )
 
@@ -1079,10 +1075,10 @@ def _validate_completed_logical_death_order(
     )
     if len(destroyed_model_ids) != len(set(destroyed_model_ids)):
         raise GameLifecycleError("Mortal-wound completed logical-death models are duplicated.")
-    if authority.target_lineage.policy == FROZEN_EMBARKED_RULES_UNIT_COMPONENTS_POLICY:
+    if authority.target_lineage.is_unplaced:
         battlefield = state.battlefield_state
         if battlefield is None:
-            raise GameLifecycleError("Embarked mortal-wound completion requires battlefield state.")
+            raise GameLifecycleError("Unplaced mortal-wound completion requires battlefield state.")
         removed_model_ids = set(battlefield.removed_model_ids)
         for model_instance_id in destroyed_model_ids:
             if (
@@ -1090,7 +1086,7 @@ def _validate_completed_logical_death_order(
                 or battlefield.model_placement_or_none(model_instance_id) is not None
                 or model_instance_id not in removed_model_ids
             ):
-                raise GameLifecycleError("Embarked mortal-wound completion casualty state drift.")
+                raise GameLifecycleError("Unplaced mortal-wound completion casualty state drift.")
         if any(
             event.event_type == "model_logical_death_recorded"
             and isinstance(event.payload, dict)
@@ -1098,7 +1094,7 @@ def _validate_completed_logical_death_order(
             for event in event_records
         ):
             raise GameLifecycleError(
-                "Embarked mortal-wound completion cannot claim placed logical death."
+                "Unplaced mortal-wound completion cannot claim placed logical death."
             )
         return
     _validate_owned_logical_death_order(

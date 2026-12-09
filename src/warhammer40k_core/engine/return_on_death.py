@@ -42,6 +42,7 @@ from warhammer40k_core.geometry.pose import Pose
 if TYPE_CHECKING:
     from warhammer40k_core.engine.decision_controller import DecisionController
     from warhammer40k_core.engine.game_state import GameState
+    from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 
 
 SUBMIT_RETURN_ON_DEATH_PLACEMENT_DECISION_TYPE = "submit_return_on_death_placement"
@@ -64,6 +65,7 @@ class ReturnDestroyedTargetScope(StrEnum):
 class ReturnRestoreWoundsMode(StrEnum):
     FIXED_REMAINING = "fixed_remaining"
     FULL_HEALTH = "full_health"
+    D6_CAPPED = "d6_capped"
 
 
 class PendingReturnOnDeathPayload(TypedDict):
@@ -82,7 +84,7 @@ class PendingReturnOnDeathPayload(TypedDict):
     resolution_timing: str
     roll_expression: str
     roll_count: int
-    success_threshold: int
+    success_threshold: int | None
     placement_anchor: str
     placement_preference: str
     engagement_range_restriction: bool
@@ -108,7 +110,7 @@ class PendingReturnOnDeath:
     resolution_timing: str
     roll_expression: str
     roll_count: int
-    success_threshold: int
+    success_threshold: int | None
     placement_anchor: str
     placement_preference: str
     engagement_range_restriction: bool
@@ -189,18 +191,26 @@ class PendingReturnOnDeath:
         object.__setattr__(
             self,
             "roll_expression",
-            _validate_supported_token("roll_expression", self.roll_expression, supported=("D6",)),
+            _validate_supported_token(
+                "roll_expression", self.roll_expression, supported=("D6", "2D6")
+            ),
         )
         object.__setattr__(
             self,
             "roll_count",
             _validate_positive_int("roll_count", self.roll_count),
         )
-        object.__setattr__(
-            self,
-            "success_threshold",
-            _validate_d6_threshold("success_threshold", self.success_threshold),
-        )
+        if self.roll_expression == "D6":
+            object.__setattr__(
+                self,
+                "success_threshold",
+                _validate_d6_threshold("success_threshold", self.success_threshold),
+            )
+        elif (
+            self.success_threshold is not None
+            or self.target_scope is not ReturnDestroyedTargetScope.DESTROYED_MODEL
+        ):
+            raise GameLifecycleError("A revival Leadership test requires the destroyed model.")
         object.__setattr__(
             self,
             "placement_anchor",
@@ -235,7 +245,14 @@ class PendingReturnOnDeath:
                 _validate_positive_int("wounds_remaining", self.wounds_remaining),
             )
         elif self.wounds_remaining is not None:
-            raise GameLifecycleError("Return-on-death full_health must not set wounds remaining.")
+            raise GameLifecycleError(
+                "Return-on-death rolled or full wounds require no fixed value."
+            )
+        if (
+            self.restore_wounds_mode is ReturnRestoreWoundsMode.D6_CAPPED
+            and self.target_scope is not ReturnDestroyedTargetScope.DESTROYED_MODEL
+        ):
+            raise GameLifecycleError("Return-on-death capped wounds apply to one destroyed model.")
         if type(self.resolved) is not bool:
             raise GameLifecycleError("Return-on-death resolved must be bool.")
 
@@ -314,6 +331,7 @@ def resolve_return_on_death_occurrence(
     decisions: DecisionController,
     pending: PendingReturnOnDeath,
     dice_manager: DiceRollManager | None = None,
+    runtime_modifiers: RuntimeModifierRegistry | None = None,
 ) -> DecisionRequest | None:
     if state.pending_return_on_death_by_id(pending.pending_id) != pending or pending.resolved:
         raise GameLifecycleError("Return-on-death source occurrence drift.")
@@ -329,8 +347,25 @@ def resolve_return_on_death_occurrence(
         if dice_manager is None
         else dice_manager
     )
+    threshold = pending.success_threshold
+    if threshold is None:
+        from warhammer40k_core.engine.abilities import AbilityCatalogIndex
+        from warhammer40k_core.engine.leadership_evaluation import evaluate_leadership_test_target
+        from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
+
+        threshold = evaluate_leadership_test_target(
+            state=state,
+            decisions=decisions,
+            unit_instance_id=pending.destroyed_unit_instance_id,
+            scope_id=pending.pending_id,
+            model_instance_id=pending.destroyed_model_instance_id,
+            ability_index=AbilityCatalogIndex.from_records(()),
+            runtime_modifier_registry=(
+                RuntimeModifierRegistry.empty() if runtime_modifiers is None else runtime_modifiers
+            ),
+        )
     roll_state = manager.roll(_return_on_death_roll_spec(state=state, pending=pending))
-    success = roll_state.current_total >= pending.success_threshold
+    success = roll_state.current_total >= threshold
     decisions.event_log.append(
         RETURN_ON_DEATH_ROLL_RESOLVED_EVENT_TYPE,
         {
@@ -339,7 +374,7 @@ def resolve_return_on_death_occurrence(
             "phase": pending.trigger_phase,
             "pending_id": pending.pending_id,
             "roll_state": roll_state.to_payload(),
-            "success_threshold": pending.success_threshold,
+            "success_threshold": threshold,
             "success": success,
         },
     )
@@ -447,7 +482,9 @@ def apply_return_on_death_placement_decision(
         raise GameLifecycleError("Return-on-death setup requires the current turn owner.")
     view = rules_unit_view_by_id(state=state, unit_instance_id=pending.destroyed_unit_instance_id)
     unit_set_up = not view.alive_models()
-    _restore_returned_target(state=state, pending=pending, placement=unit_placement)
+    _restore_returned_target(
+        state=state, decisions=decisions, pending=pending, placement=unit_placement
+    )
     resolved = state.resolve_pending_return_on_death(pending.pending_id)
     event = decisions.event_log.append(
         RETURN_ON_DEATH_SET_BACK_UP_COMPLETED_EVENT_TYPE,
@@ -755,6 +792,7 @@ def _placement_within_enemy_engagement_range(
 def _restore_returned_target(
     *,
     state: GameState,
+    decisions: DecisionController,
     pending: PendingReturnOnDeath,
     placement: UnitPlacement,
 ) -> None:
@@ -769,7 +807,17 @@ def _restore_returned_target(
             else _model_by_id(state=state, model_instance_id=model_id).initial_wounds
         )
         if wounds_remaining is None:
-            raise GameLifecycleError("Return-on-death fixed wounds are missing.")
+            raise GameLifecycleError("Return-on-death wound restoration requires a model value.")
+        if pending.restore_wounds_mode is ReturnRestoreWoundsMode.D6_CAPPED:
+            rolled = DiceRollManager(state.private_rng_seed, event_log=decisions.event_log).roll(
+                DiceRollSpec(
+                    expression=DiceExpression(quantity=1, sides=6),
+                    reason=f"return_on_death_wounds:{pending.pending_id}",
+                    roll_type="return_on_death_wounds",
+                    actor_id=pending.owner_player_id,
+                )
+            )
+            wounds_remaining = min(wounds_remaining, rolled.current_total)
         state.replace_army_definitions(
             list(
                 _army_definitions_with_model_wounds(
@@ -838,12 +886,13 @@ def _return_on_death_roll_spec(
     state: GameState,
     pending: PendingReturnOnDeath,
 ) -> DiceRollSpec:
-    if pending.roll_expression != "D6" or pending.roll_count != 1:
-        raise GameLifecycleError("Return-on-death currently supports exactly one D6.")
+    if pending.roll_count != 1:
+        raise GameLifecycleError("Return-on-death requires a single roll occurrence.")
+    leadership = pending.roll_expression == "2D6"
     return DiceRollSpec(
-        expression=DiceExpression(quantity=1, sides=6),
+        expression=DiceExpression(quantity=2 if leadership else 1, sides=6),
         reason="return_on_death_phase_end_gate",
-        roll_type="return_on_death",
+        roll_type="leadership_test" if leadership else "return_on_death",
         actor_id=pending.owner_player_id,
         reroll_forbidden_rule_ids=(pending.source_rule_id,),
     )

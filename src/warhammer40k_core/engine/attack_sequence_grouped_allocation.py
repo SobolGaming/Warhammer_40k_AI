@@ -8,10 +8,11 @@ from warhammer40k_core.engine.random_weapon_profiles import evaluate_attack_weap
 
 from typing import TYPE_CHECKING
 
+
 from warhammer40k_core.engine.attack_sequence_imports import *
 from warhammer40k_core.engine.failed_save_damage_timing import (
     FAILED_SAVE_DAMAGE_REPLACED_EVENT_TYPE,
-    TIMING_POLICY,
+    FAILED_SAVE_DAMAGE_TO_ZERO_SOURCE_ID,
     unused_failed_save_damage_replacement,
 )
 
@@ -490,6 +491,10 @@ def _resolve_grouped_damage_from(
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry | None = None,
     runtime_modifier_registry: RuntimeModifierRegistry | None = None,
 ) -> tuple[AttackSequence | None, tuple[str, ...], LifecycleStatus | None]:
+    from warhammer40k_core.engine.attack_allocation_reaction import (
+        offer_attack_allocation_stratagem,
+    )
+
     if attack_sequence.pending_grouped_damage is None:
         raise GameLifecycleError("Grouped damage resume requires pending grouped damage.")
     runtime_modifiers = _runtime_modifier_registry(runtime_modifier_registry)
@@ -610,6 +615,20 @@ def _resolve_grouped_damage_from(
                 "save_options": [],
             },
         )
+        allocation_status = offer_attack_allocation_stratagem(
+            state=state,
+            decisions=decisions,
+            index=stratagem_index,
+            costs=stratagem_cost_modifier_registry,
+            model_id=current_model_id,
+            save_die=save_die,
+        )
+        if allocation_status is not None:
+            return (
+                attack_sequence.with_pending_grouped_damage(current_pending),
+                current_pending.allocated_model_ids,
+                allocation_status,
+            )
         save_options = _save_options_for_allocation(
             state=state,
             decisions=decisions,
@@ -628,6 +647,39 @@ def _resolve_grouped_damage_from(
                 },
             )
         roll_state = DiceRollState.from_payload(save_die["roll_state"])
+        if save_options and decisions.enhancement_dice_override_bindings:
+            from warhammer40k_core.engine.dice_roll_history import latest_roll_state
+            from warhammer40k_core.engine.enhancement_dice_overrides import (
+                EnhancementDiceOverrideOccurrence,
+                enhancement_dice_override_request,
+            )
+
+            roll_state = latest_roll_state(
+                decisions=decisions, roll_id=roll_state.original_result.roll_id
+            )
+            override = enhancement_dice_override_request(
+                state=state,
+                decisions=decisions,
+                occurrence=EnhancementDiceOverrideOccurrence(
+                    "save",
+                    save_attack_sequence.sequence_id,
+                    attack_context["attack_context_id"],
+                    attack_context["target_unit_instance_id"],
+                    current_model_id,
+                    roll_state,
+                ),
+            )
+            if override is not None:
+                decisions.request_decision(override)
+                return (
+                    attack_sequence.with_pending_grouped_damage(current_pending),
+                    current_pending.allocated_model_ids,
+                    LifecycleStatus.waiting_for_decision(
+                        stage=state.stage,
+                        decision_request=override,
+                        payload={"phase_body_status": "attack_save_dice_result_override_pending"},
+                    ),
+                )
         saving_throw = (
             None
             if not save_options
@@ -728,7 +780,7 @@ def _resolve_grouped_damage_from(
                         "attacker_model_instance_id": pool.attacker_model_instance_id,
                         "attack_context_id": damage_attack_context["attack_context_id"],
                         "replacement_damage": replacement.replacement_damage,
-                        "timing_source_rule_id": TIMING_POLICY.source_rule_id,
+                        "timing_source_rule_id": FAILED_SAVE_DAMAGE_TO_ZERO_SOURCE_ID,
                     },
                 )
                 if retained:
@@ -1151,7 +1203,15 @@ def _emit_grouped_save_die_event(
     allocation_group: AllocationGroup,
     allocated_model_id: str,
 ) -> None:
+    from warhammer40k_core.engine.enhancement_dice_overrides import enhancement_roll_owner_evidence
+
     save_option_payloads = [option.to_payload() for option in save_options]
+    owner = enhancement_roll_owner_evidence(
+        decisions=decisions,
+        roll_state=roll_state,
+        unit_id=attack_context["target_unit_instance_id"],
+        model_id=allocated_model_id,
+    )
     if saving_throw is None:
         payload = validate_json_value(
             {
@@ -1166,12 +1226,14 @@ def _emit_grouped_save_die_event(
                 "weapon_profile_id": attack_context["weapon_profile_id"],
                 "allocation_group_id": allocation_group.group_id,
                 "allocated_model_id": allocated_model_id,
+                **owner,
             }
         )
     else:
         payload = validate_json_value(
             {
                 **saving_throw.to_payload(),
+                **owner,
                 "save_options": save_option_payloads,
                 "weapon_profile_id": attack_context["weapon_profile_id"],
                 "allocation_group_id": allocation_group.group_id,

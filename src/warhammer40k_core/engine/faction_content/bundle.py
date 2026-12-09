@@ -69,6 +69,7 @@ from warhammer40k_core.engine.command_phase_start_hooks import (
     CommandPhaseStartHookRegistry,
 )
 from warhammer40k_core.engine.damaged_effects import CatalogDamagedEffectRuntime
+from warhammer40k_core.engine.enhancement_dice_overrides import EnhancementDiceOverrideBinding
 from warhammer40k_core.engine.enhancement_effects import (
     EnhancementEffectBinding,
     EnhancementEffectRegistry,
@@ -264,6 +265,7 @@ class RuntimeContentContribution:
     event_subscriptions: tuple[RuntimeContentEventSubscription, ...] = ()
     event_handler_bindings: tuple[RuntimeContentEventHandlerBinding, ...] = ()
     hook_bindings: tuple[AnyHookBinding, ...] = ()
+    enhancement_dice_override_bindings: tuple[EnhancementDiceOverrideBinding, ...] = ()
     enhancement_effect_bindings: tuple[EnhancementEffectBinding, ...] = ()
     enhancement_allocated_damage_modifiers: tuple[EnhancementAllocatedDamageModifier, ...] = ()
     stratagem_cost_modifier_bindings: tuple[StratagemCostModifierBinding, ...] = ()
@@ -348,6 +350,7 @@ class RuntimeContentContribution:
             ...,
         ] = (),
         stratagem_cost_choice_hook_bindings: tuple[StratagemCostChoiceHookBinding, ...] = (),
+        enhancement_dice_override_bindings: tuple[EnhancementDiceOverrideBinding, ...] = (),
         enhancement_effect_bindings: tuple[EnhancementEffectBinding, ...] = (),
         enhancement_allocated_damage_modifiers: tuple[EnhancementAllocatedDamageModifier, ...] = (),
         stratagem_cost_modifier_bindings: tuple[StratagemCostModifierBinding, ...] = (),
@@ -579,6 +582,15 @@ class RuntimeContentContribution:
             self,
             "hook_bindings",
             validate_any_hook_bindings((*validated_hook_bindings, *legacy_hook_bindings)),
+        )
+        object.__setattr__(
+            self,
+            "enhancement_dice_override_bindings",
+            _validate_contribution_tuple(
+                "enhancement_dice_override_bindings",
+                enhancement_dice_override_bindings,
+                EnhancementDiceOverrideBinding,
+            ),
         )
         object.__setattr__(
             self,
@@ -967,6 +979,7 @@ class RuntimeContentBundle:
     stratagem_cost_modifier_registry: StratagemCostModifierRegistry
     runtime_modifier_registry: RuntimeModifierRegistry
     contribution_ids: tuple[str, ...] = ()
+    enhancement_dice_override_bindings: tuple[EnhancementDiceOverrideBinding, ...] = ()
     hook_bindings_by_event: RuntimeHookBindingsByEvent = EMPTY_HOOK_BINDINGS_BY_EVENT
     native_catalog_consumer_ids: frozenset[str] = frozenset()
 
@@ -1215,9 +1228,14 @@ class RuntimeContentBundle:
         named_handlers = _bundle_validation.merge_named_handlers(
             tuple(contribution.faction_named_handlers for contribution in validated_contributions)
         )
-        available_records = (
-            _xrecords() if faction_execution_records is None else faction_execution_records
-        )
+        available_records = faction_execution_records
+        if available_records is None:
+            available_records = (
+                _xrecords()
+                if include_unselected_faction_execution_records
+                or activation.selected_execution_record_ids
+                else ()
+            )
         records = (
             available_records
             if include_unselected_faction_execution_records
@@ -1660,6 +1678,9 @@ class RuntimeContentBundle:
                 ),
             )
         )
+        unit_destroyed_hook_registry = replace(
+            unit_destroyed_hook_registry, stratagem_cost_modifiers=stratagem_cost_modifier_registry
+        )
         damaged_runtime = CatalogDamagedEffectRuntime(armies=validated_armies)
         runtime_modifier_registry = RuntimeModifierRegistry.from_bindings(
             modifier_permission_indexes=tuple(sorted(ability_indexes_by_player_id.items())),
@@ -1780,6 +1801,7 @@ class RuntimeContentBundle:
         )
         from warhammer40k_core.engine.stratagem_boundary_registries import (
             with_command_start_objective_stratagems,
+            with_fight_start_stratagems,
             with_stratagem_boundary_rules,
         )
 
@@ -1810,6 +1832,11 @@ class RuntimeContentBundle:
         )
         command_phase_start_hook_registry = with_command_start_objective_stratagems(
             command_phase_start_hook_registry,
+            stratagems=stratagem_indexes,
+            costs=stratagem_cost_modifier_registry,
+        )
+        fight_phase_start_hook_registry = with_fight_start_stratagems(
+            fight_phase_start_hook_registry,
             stratagems=stratagem_indexes,
             costs=stratagem_cost_modifier_registry,
         )
@@ -1870,6 +1897,9 @@ class RuntimeContentBundle:
             stratagem_cost_modifier_registry=stratagem_cost_modifier_registry,
             runtime_modifier_registry=runtime_modifier_registry,
             contribution_ids=contribution_ids,
+            enhancement_dice_override_bindings=_contribution_values(
+                validated_contributions, lambda item: item.enhancement_dice_override_bindings
+            ),
             native_catalog_consumer_ids=frozenset(
                 record.record_id
                 for contribution in validated_contributions

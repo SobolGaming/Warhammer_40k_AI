@@ -105,6 +105,7 @@ def primary_unit_destruction_state_ids_for_boundary(
     state: GameState,
     record: ObjectiveControlRecord,
     end_of_battle: bool,
+    same_context_ordinary_ids: frozenset[str] | None = None,
 ) -> tuple[str, ...]:
     """Freeze destruction rows that can authoritatively precede one scoring boundary."""
     from warhammer40k_core.engine.game_state import GameState
@@ -140,14 +141,19 @@ def primary_unit_destruction_state_ids_for_boundary(
         )
         if row_key > record_key:
             continue
-        if (
-            row_key == record_key
-            and not end_of_battle
-            and destruction.unattributed_cause
-            is PrimaryUnattributedDestructionCause.RESERVE_DEADLINE
-        ):
-            # The reserve deadline is resolved after ordinary turn-end Primary scoring.
-            continue
+        if row_key == record_key:
+            if (
+                destruction.unattributed_cause
+                is PrimaryUnattributedDestructionCause.RESERVE_DEADLINE
+            ):
+                # The reserve deadline is resolved after ordinary turn-end scoring.
+                if not end_of_battle:
+                    continue
+            elif (
+                same_context_ordinary_ids is not None
+                and destruction.destruction_id not in same_context_ordinary_ids
+            ):
+                continue
         included.append(destruction.destruction_id)
     return validate_primary_unit_destruction_state_ids(tuple(sorted(included)))
 
@@ -193,6 +199,7 @@ def validate_primary_scoring_destruction_history_authority(
     record: ObjectiveControlRecord,
     destruction_state_ids: tuple[str, ...],
     end_of_battle: bool,
+    same_context_is_historical: bool = False,
 ) -> None:
     """Bind frozen membership to complete earlier history and valid same-context rows."""
     from warhammer40k_core.engine.game_state import GameState
@@ -231,8 +238,11 @@ def validate_primary_scoring_destruction_history_authority(
             row_key == record_key
             and (
                 end_of_battle
-                or destruction.unattributed_cause
-                is not PrimaryUnattributedDestructionCause.RESERVE_DEADLINE
+                or (
+                    not same_context_is_historical
+                    and destruction.unattributed_cause
+                    is not PrimaryUnattributedDestructionCause.RESERVE_DEADLINE
+                )
             )
         ):
             required_ids.add(destruction.destruction_id)

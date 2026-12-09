@@ -483,7 +483,7 @@ def validate_objective_control_record_authority_lifecycle_integrity(
         authorities=tuple(state.objective_control_record_authorities),
     )
     boundary_indices = {
-        record.record_id: _objective_control_boundary_event_index_or_none(
+        record.record_id: objective_control_boundary_event_index_or_none(
             event_records=event_records, record=record
         )
         for record in state.objective_control_records
@@ -549,6 +549,20 @@ def validate_objective_control_record_authority_lifecycle_integrity(
                     "boundary event."
                 )
             continue
+        if (
+            record.timing is ObjectiveControlTiming.TURN_END
+            and checkpoint.has_secondary_scoring_authority_witnesses
+        ):
+            from warhammer40k_core.engine.secondary_scoring_state_evidence_authority import (
+                validate_secondary_scoring_casualty_event_history,
+            )
+
+            validate_secondary_scoring_casualty_event_history(
+                state=state,
+                record=record,
+                checkpoint=checkpoint,
+                prior_events=event_records[:boundary_index],
+            )
         validate_primary_mission_boundary_physical_authority(
             state=state,
             event_records=event_records,
@@ -607,7 +621,7 @@ def objective_control_record_hash(record: ObjectiveControlRecord) -> str:
     return canonical_payload_sha256(record.to_payload())
 
 
-def _objective_control_boundary_event_index_or_none(
+def objective_control_boundary_event_index_or_none(
     *,
     event_records: tuple[EventRecord, ...],
     record: ObjectiveControlRecord,
@@ -1406,6 +1420,7 @@ __all__ = (
     "ObjectiveControlRecordAuthority",
     "ObjectiveControlRecordAuthorityPayload",
     "capture_objective_control_record_authority",
+    "objective_control_boundary_event_index_or_none",
     "objective_control_record_hash",
     "validate_objective_control_record_authorities",
     "validate_objective_control_record_authority",

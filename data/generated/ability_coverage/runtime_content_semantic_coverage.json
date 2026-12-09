@@ -1,7 +1,7 @@
 {
   "detachment_status_counts": {
-    "implemented": 18,
-    "partial": 43,
+    "implemented": 20,
+    "partial": 41,
     "placeholder": 205
   },
   "faction_status_counts": {
@@ -4360,8 +4360,8 @@
     },
     {
       "detachment_status_counts": {
-        "implemented": 2,
-        "partial": 2,
+        "implemented": 4,
+        "partial": 0,
         "placeholder": 6
       },
       "detachments": [
@@ -4444,7 +4444,7 @@
           "detachment_name": "Coterie of the Conceited",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.coterie_of_the_conceited.manifest",
-          "semantic_status": "partial",
+          "semantic_status": "implemented",
           "source_ids": [
             "gw-11e-faction-detachments-2026-27:detachment:emperors-children:coterie-of-the-conceited",
             "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000010014002",
@@ -4509,7 +4509,7 @@
           "detachment_name": "Mercurial Host",
           "execution_record_count": 11,
           "module_path": "warhammer40k_core.engine.faction_content.warhammer_40000_11th.emperors_children.detachments.mercurial_host.manifest",
-          "semantic_status": "partial",
+          "semantic_status": "implemented",
           "source_ids": [
             "gw-11e-faction-detachments-2026-27:detachment:emperors-children:mercurial-host",
             "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Enhancements:000009998002",
@@ -6978,6 +6978,6 @@
     }
   ],
   "schema_version": "runtime-content-semantic-coverage-v1",
-  "source_package_hash": "4533e91cf9f6676f10aaf646c1fca30281c87c6c68356b9e34016c5ac6dc7d4d",
+  "source_package_hash": "19013e3c913ff761c773617ddaa5a5937e83244fd033af8b5e1ce69a341c42a3",
   "source_package_id": "gw-11e-phase17f-faction-execution-2026-07"
 }

@@ -50,4 +50,5 @@ def _activate_capture(
         state=context.state,
         decisions=context.decisions,
         pending=pending,
+        runtime_modifiers=context.runtime_modifier_registry,
     )

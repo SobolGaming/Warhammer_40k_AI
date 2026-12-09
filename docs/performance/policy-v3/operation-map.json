@@ -281,6 +281,922 @@
     }
   },
   "operations": {
+    "queue8-starfang-predecessor-test": {
+      "paths": [
+        "tests/code_quality/test_starfang_source_policy.py"
+      ],
+      "owners": [
+        "test_starfang_source_smoke_binding_and_predecessor_are_exact"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-replay-verification-lifetime-test": {
+      "paths": [
+        "tests/infrastructure/lifecycle/unit/test_replay_verification_lifetime.py"
+      ],
+      "owners": [
+        "@module",
+        "test_replay_verification_scope_releases_handlers_on_exception"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-section07-decline-driver": {
+      "paths": [
+        "tests/rules/section07/test_facade.py"
+      ],
+      "owners": [
+        "_RoundOrderSession",
+        "_RoundOrderSession.advance_until_decision_or_terminal",
+        "boundary_session"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-model-feel-no-pain-query": {
+      "paths": [
+        "src/warhammer40k_core/engine/game_state_queries.py"
+      ],
+      "owners": [
+        "@module",
+        "feel_no_pain_sources_for_model"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-round-quantity-submission-example": {
+      "paths": [
+        "contracts/examples/decisions/parameterized/submit_faction_rule_battle_round_quantity.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-round-quantity-proposal-example": {
+      "paths": [
+        "contracts/examples/decisions/proposals/submit_faction_rule_battle_round_quantity.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-round-quantity-proposal-schema": {
+      "paths": [
+        "contracts/schemas/proposal-payload.schema.json"
+      ],
+      "owners": [
+        "@document"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-round-quantity-contract-generation": {
+      "paths": [
+        "scripts/build_external_contract.py"
+      ],
+      "owners": [
+        "_interaction_proposal_kind",
+        "_interaction_variant_id",
+        "_parameterized_decision_type",
+        "_supplemental_proposal_examples"
+      ],
+      "families": [
+        "external_contract_source_reuse"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-attack-allocation-paid-reaction": {
+      "paths": [
+        "src/warhammer40k_core/engine/attack_allocation_reaction.py"
+      ],
+      "owners": [
+        "@module",
+        "_context",
+        "_request",
+        "current_attack_allocation",
+        "is_attack_allocation_stratagem_request",
+        "offer_attack_allocation_stratagem",
+        "validate_attack_allocation_stratagem_request"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "player_boundary",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-round-quantity-hook-and-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/battle_round_hooks.py"
+      ],
+      "owners": [
+        "BattleRoundStartHookBinding.__post_init__",
+        "BattleRoundStartHookRegistry.quantity_request_is_current",
+        "BattleRoundStartHookRegistry.validate_history",
+        "battle_round_submitted_quantity"
+      ],
+      "families": [
+        "player_boundary",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-catalog-return-sequencing": {
+      "paths": [
+        "src/warhammer40k_core/engine/catalog_return_on_death_sequencing.py"
+      ],
+      "owners": [
+        "_activate_capture"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-command-start-stratagem-dispatch": {
+      "paths": [
+        "src/warhammer40k_core/engine/command_stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidates",
+        "resolve_command_boundary_stratagem",
+        "resolve_command_stratagems"
+      ],
+      "families": [
+        "player_boundary",
+        "shock_reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-mortal-wound-progress-invariants": {
+      "paths": [
+        "src/warhammer40k_core/engine/damage_allocation.py"
+      ],
+      "owners": [
+        "MortalWoundApplicationProgress.__post_init__"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-engaged-model-target-restriction": {
+      "paths": [
+        "src/warhammer40k_core/engine/engaged_attack_target_restriction.py"
+      ],
+      "owners": [
+        "@module",
+        "compelled_attack_target_ids",
+        "restrict_compelled_attack_targets"
+      ],
+      "families": [
+        "fight",
+        "dice",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-enhancement-die-override-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/enhancement_dice_overrides.py"
+      ],
+      "owners": [
+        "@module",
+        "EnhancementDiceOverrideBinding",
+        "EnhancementDiceOverrideBinding.__post_init__",
+        "EnhancementDiceOverrideOccurrence",
+        "EnhancementDiceOverrideOccurrence.payload",
+        "_current_occurrence",
+        "_historical_turn",
+        "_physical_roll_matches_step",
+        "_request_data",
+        "_resolution_event",
+        "apply_enhancement_dice_override",
+        "enhancement_dice_override_request",
+        "enhancement_roll_owner_evidence",
+        "is_enhancement_dice_override_request",
+        "validate_enhancement_dice_override_history",
+        "validate_enhancement_dice_override_request"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-roster-grant-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/enhancement_effects.py"
+      ],
+      "owners": [
+        "restore_mustered_enhancement_grants"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-detachment-stratagem-contributions": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/activation.py"
+      ],
+      "owners": [
+        "@module",
+        "_incoming_roll_modifier",
+        "stratagem_record"
+      ],
+      "families": [
+        "dice"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-coterie-engaged-model-source-rule": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/embrace_the_pain.py"
+      ],
+      "owners": [
+        "@module",
+        "_shooting_target_restriction",
+        "record",
+        "shooting_binding"
+      ],
+      "families": [
+        "fight",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-coterie-leader-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_dark_glory_applies",
+        "_historical_leadership",
+        "_leadership",
+        "_living_bearer_is_leading",
+        "_objective_control",
+        "runtime_contribution"
+      ],
+      "families": [
+        "objective_control",
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-coterie-physical-return-binding": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/eternal_servitude.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidates",
+        "phase_end_binding"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-coterie-shooting-mortal-wounds": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/mortal_pain.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidates",
+        "_continue_mortal_wounds",
+        "_recognize_target_selection",
+        "_resolve_test",
+        "_waiting_status",
+        "mortal_wound_binding",
+        "shooting_start_binding"
+      ],
+      "families": [
+        "visibility",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-coterie-pledge-lifecycle": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/rule.py"
+      ],
+      "owners": [
+        "@module",
+        "_apply_penalty",
+        "_attacking_points",
+        "_continue_penalty",
+        "_coterie_army",
+        "_critical_hit_effects",
+        "_enemy_destructions",
+        "_history_positions",
+        "_living_warlord",
+        "_melee_abilities",
+        "_next_request",
+        "_pledge_candidates",
+        "_pledge_templates",
+        "_present_warlord",
+        "_record_pledge",
+        "_record_quantity",
+        "_reroll_ones",
+        "_round_record",
+        "_settle_pledge",
+        "_settlement_candidates",
+        "_unbound_use",
+        "_validate_history",
+        "_validate_settlement_boundary",
+        "pact_points",
+        "runtime_contribution"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "player_boundary",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-coterie-stratagem-records": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_protection_record",
+        "_unshakeable_opponents_record",
+        "runtime_contribution"
+      ],
+      "families": [
+        "dice",
+        "fight"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-coterie-destruction-reaction": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/coterie_of_the_conceited/unbound_arrogance.py"
+      ],
+      "owners": [
+        "@module",
+        "_candidates",
+        "_record",
+        "binding",
+        "records"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-mercurial-grant-declaration": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/mercurial_host/enhancements.py"
+      ],
+      "owners": [
+        "@module",
+        "_tactical_perfection",
+        "runtime_contribution"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-mercurial-stratagem-timing": {
+      "paths": [
+        "src/warhammer40k_core/engine/faction_content/warhammer_40000_11th/emperors_children/detachments/mercurial_host/stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_cruel_raiders_record",
+        "_dark_vigour_record",
+        "_honour_the_prince_fixed_advance",
+        "_honour_the_prince_record",
+        "runtime_contribution"
+      ],
+      "families": [
+        "fight",
+        "player_boundary"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-edge-band-opportunity-selection": {
+      "paths": [
+        "src/warhammer40k_core/engine/geometric_phase_end_stratagems.py"
+      ],
+      "owners": [
+        "@module",
+        "_edge_band_target_ids",
+        "phase_end_edge_band_stratagem_candidates"
+      ],
+      "families": [
+        "player_boundary",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-allocated-mortal-wound-permissions": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_allocation_permissions.py"
+      ],
+      "owners": [
+        "stratagem_attack_feel_no_pain_sources"
+      ],
+      "families": [
+        "dice",
+        "dice_sustained"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-direct-mortal-wound-authority": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_application_authority.py"
+      ],
+      "owners": [
+        "_direct_mortal_wound_progress_from_event",
+        "_validate_completed_logical_death_order"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-mortal-wound-source-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_binding_source.py"
+      ],
+      "owners": [
+        "validate_initial_binding_source"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-rule-wound-destruction-continuation": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_destruction_routing.py"
+      ],
+      "owners": [
+        "@module",
+        "_resume_destructions",
+        "continue_rule_mortal_wound_application",
+        "pending_rule_mortal_wound_destructions",
+        "validate_rule_mortal_wound_progress"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-physical-wound-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_physical_history.py"
+      ],
+      "owners": [
+        "physical_mortal_wound_damage_snapshot_from_event"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-mortal-wound-allocation-request": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_stratagems.py"
+      ],
+      "owners": [
+        "MortalWoundStratagemAllocation",
+        "MortalWoundStratagemAllocation.from_request",
+        "MortalWoundStratagemAllocation.to_payload",
+        "authenticated_mortal_wound_stratagem_allocation"
+      ],
+      "families": [
+        "dice",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-unplaced-wound-target-lineage": {
+      "paths": [
+        "src/warhammer40k_core/engine/mortal_wound_target_lineage.py"
+      ],
+      "owners": [
+        "@module",
+        "MortalWoundTargetLineage.__post_init__",
+        "MortalWoundTargetLineage.alive_models_for_policy",
+        "MortalWoundTargetLineage.freeze_for_unplaced_rule",
+        "MortalWoundTargetLineage.is_unplaced",
+        "MortalWoundTargetLineage.is_unplaced_rule"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-enemy-movement-reaction-candidates": {
+      "paths": [
+        "src/warhammer40k_core/engine/move_completed_stratagem_candidates.py"
+      ],
+      "owners": [
+        "enemy_move_range_stratagem_candidates"
+      ],
+      "families": [
+        "player_boundary",
+        "visibility"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-historical-control-event-boundary": {
+      "paths": [
+        "src/warhammer40k_core/engine/objective_control_record_authority.py"
+      ],
+      "owners": [
+        "objective_control_boundary_event_index_or_none"
+      ],
+      "families": [
+        "objective_control",
+        "fight",
+        "shock_reconstruction",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-primary-casualty-history-integrity": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_historical_event_integrity.py"
+      ],
+      "owners": [
+        "_model_destroyed_departure_source",
+        "_validate_attributed_destruction_events",
+        "_validate_no_omitted_event_backed_departures"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-primary-casualty-receipt-lookup": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_historical_events.py"
+      ],
+      "owners": [
+        "primary_casualty_receipt_ids"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-primary-physical-damage-boundary": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_mission_boundary_physical_authority.py"
+      ],
+      "owners": [
+        "_apply_damage_application"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-primary-destruction-evidence": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_scoring_history_evidence.py"
+      ],
+      "owners": [
+        "primary_unit_destruction_state_ids_for_boundary",
+        "validate_primary_scoring_destruction_history_authority"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-primary-mission-history-validation": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_scoring_mission_history.py"
+      ],
+      "owners": [
+        "@module",
+        "validate_primary_mission_history_at_commit"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-primary-restore-evidence-integrity": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_scoring_state_evidence_integrity.py"
+      ],
+      "owners": [
+        "@module",
+        "_validate_authoritative_departures",
+        "validate_primary_scoring_state_evidence_restore_authority"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-return-on-death-placement-and-replay": {
+      "paths": [
+        "src/warhammer40k_core/engine/return_on_death.py"
+      ],
+      "owners": [
+        "@module",
+        "PendingReturnOnDeath",
+        "PendingReturnOnDeath.__post_init__",
+        "PendingReturnOnDeathPayload",
+        "ReturnRestoreWoundsMode",
+        "_restore_returned_target",
+        "_return_on_death_roll_spec",
+        "apply_return_on_death_placement_decision"
+      ],
+      "families": [
+        "fight",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-secondary-boundary-award": {
+      "paths": [
+        "src/warhammer40k_core/engine/secondary_scoring_boundary.py"
+      ],
+      "owners": [
+        "secondary_card_boundary_award"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-secondary-casualty-history": {
+      "paths": [
+        "src/warhammer40k_core/engine/secondary_scoring_state_evidence_authority.py"
+      ],
+      "owners": [
+        "validate_secondary_scoring_casualty_event_history"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-secondary-achievement-evidence": {
+      "paths": [
+        "src/warhammer40k_core/engine/secondary_tactical_achievement.py"
+      ],
+      "owners": [
+        "@module",
+        "expected_tactical_secondary_award_from_state"
+      ],
+      "families": [
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-fight-start-stratagem-registration": {
+      "paths": [
+        "src/warhammer40k_core/engine/stratagem_boundary_registries.py"
+      ],
+      "owners": [
+        "_fight_start_candidates",
+        "_is_fight_start_stratagem",
+        "with_fight_start_stratagems",
+        "with_stratagem_boundary_rules"
+      ],
+      "families": [
+        "fight",
+        "player_boundary"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-rule-unit-destruction-aggregation": {
+      "paths": [
+        "src/warhammer40k_core/engine/unit_destroyed_hooks.py"
+      ],
+      "owners": [
+        "_round_no_trigger_casualties",
+        "battle_round_unit_destruction_events"
+      ],
+      "families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-unplaced-casualty-finalization": {
+      "paths": [
+        "src/warhammer40k_core/engine/unplaced_rule_mortal_wound_casualty.py"
+      ],
+      "owners": [
+        "@module",
+        "_complete_unarrived_reserve_casualty",
+        "finalize_unplaced_rule_mortal_wound_casualty",
+        "unplaced_rule_mortal_wound_casualty_payload"
+      ],
+      "families": [
+        "fight",
+        "objective_control",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue8-faction-smoke-dispatch-control": {
+      "paths": [
+        "tests/factions/emperors_children/court_spectacle_v995.py"
+      ],
+      "owners": [
+        "submit_standard_smoke_decision"
+      ],
+      "families": [
+        "player_boundary"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-faction-native-round-and-restore-controls": {
+      "paths": [
+        "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
+      ],
+      "owners": [
+        "@module",
+        "_assert_tactical_perfection_rejects_altered_receipts",
+        "_noise_marine_pose",
+        "test_mercurial_and_coterie_play_two_rounds_on_official_layout",
+        "test_tactical_perfection_restores_after_muster_and_replays_setup"
+      ],
+      "families": [
+        "player_boundary",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-faction-muster-controls": {
+      "paths": [
+        "tests/factions/emperors_children/mercurial_coterie_v995.py"
+      ],
+      "owners": [
+        "@module",
+        "_catalog",
+        "_roster",
+        "mercurial_coterie_config"
+      ],
+      "families": [
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue8-faction-combat-and-history-controls": {
+      "paths": [
+        "tests/factions/emperors_children/unit/test_mercurial_coterie.py"
+      ],
+      "owners": [
+        "@module",
+        "_advance_cargo_scoring_round",
+        "_assert_cargo_scoring_round",
+        "_assert_coterie_pact_point_effects",
+        "_assert_unholy_fortune_next_turn",
+        "_assert_unholy_fortune_owning_turn",
+        "_cargo_casualty_timing_index",
+        "_complete_fixture_melee_declaration",
+        "_exercise_native_cargo_destruction",
+        "_finish_protected_attack",
+        "_inject_early_cargo_fight",
+        "_native_coterie_session",
+        "_phase_fixture",
+        "_rewrite_unholy_fortune_history",
+        "_single_fulgrim_rosters",
+        "_start_native_cargo_warlord_session",
+        "_submit_coterie_fight_declaration",
+        "_submit_coterie_overwatch_declaration",
+        "test_active_stratagem_variants_load_at_the_printed_timing",
+        "test_coterie_critical_hits_restore_requires_earned_pact_points",
+        "test_coterie_critical_hits_survive_restore_after_a_real_seven_point_pledge",
+        "test_coterie_restore_rejects_eventless_pact_points_during_setup",
+        "test_coterie_round_pledge_validates_and_settles_after_restore",
+        "test_cruel_raiders_uses_opponents_fight_boundary_and_places_reserve",
+        "test_dark_glory_leadership_stays_with_the_assigned_leader",
+        "test_dark_vigour_opens_only_for_an_enemy_move_and_grants_six_inches",
+        "test_defensive_stratagem_affects_the_printed_roll_or_characteristic",
+        "test_embrace_the_pain_compels_only_the_engaged_model",
+        "test_embrace_the_pain_native_fight_and_fire_overwatch_declarations",
+        "test_eternal_servitude_uses_exact_bearer_leadership_and_restores_once",
+        "test_fight_stratagem_grants_only_the_selected_unit_its_attack_effect",
+        "test_honour_the_prince_sets_only_the_selected_units_advance",
+        "test_mercurial_attack_enhancements_reach_the_native_dice_modifiers",
+        "test_mercurial_redeploy_and_movement_enhancements_have_live_consumers",
+        "test_mortal_pain_uses_bearer_geometry_and_resumes_the_native_selection",
+        "test_native_turn_end_scoring_freezes_cargo_casualties",
+        "test_paid_attack_allocation_and_unholy_save_use_the_native_attack_frontier",
+        "test_protection_reacts_only_after_the_mortal_wound_model_choice",
+        "test_strike_force_passes_october_mfm_muster",
+        "test_unbound_arrogance_is_paid_by_the_unit_that_destroys_the_enemy",
+        "test_unholy_fortune_replaces_one_bearer_unit_die_per_turn",
+        "test_unplaced_rule_wounds_destroy_a_warlord_in_native_cargo_after_restore",
+        "test_unshakeable_opponents_grants_only_selected_units_attack_permissions",
+        "wave2_runtime"
+      ],
+      "families": [
+        "dice",
+        "fight",
+        "objective_control",
+        "player_boundary",
+        "reconstruction"
+      ],
+      "mandatory": true,
+      "sensitive": false
+    },
     "world-eaters-brazen-butchers-roster": {
       "families": [],
       "mandatory": true,
@@ -3403,6 +4319,8 @@
         "src/warhammer40k_core/engine/game_state.py"
       ],
       "owners": [
+        "ReplayArtifact.__post_init__",
+        "ReplayArtifact.capture",
         "*to_payload",
         "*from_payload",
         "*to_persistence_payload",

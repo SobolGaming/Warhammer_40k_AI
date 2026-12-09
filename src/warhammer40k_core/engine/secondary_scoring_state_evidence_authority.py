@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 from warhammer40k_core.core.missions import MissionActionDefinition
 from warhammer40k_core.engine.actions import MissionActionState, MissionActionStatus
+from warhammer40k_core.engine.event_log import EventRecord
 from warhammer40k_core.engine.mission_scoring_evidence_validation import (
     validate_secondary_objective_cleanse_action_link,
     validate_secondary_terrain_plunder_action_link,
@@ -21,6 +22,7 @@ from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.primary_destruction_evidence import (
     PrimaryUnattributedDestructionCause,
 )
+from warhammer40k_core.engine.primary_historical_events import primary_casualty_receipt_ids
 from warhammer40k_core.engine.primary_mission_boundary_checkpoint import (
     active_secondary_mission_card_states_from_checkpoint,
     completed_mission_action_states_from_checkpoint,
@@ -135,16 +137,20 @@ def validate_secondary_scoring_state_evidence_authority(
             model_placements=placements,
         )
     )
-    ordinary_destruction_ids = primary_unit_destruction_state_ids_for_boundary(
-        state=state,
-        record=record,
-        end_of_battle=False,
-    )
     checkpoint_primary_destructions = primary_unit_destruction_states_from_checkpoint(
         authority.boundary_checkpoint
     )
     checkpoint_destruction_ids = tuple(
         destruction.destruction_id for destruction in checkpoint_primary_destructions
+    )
+    # Native restore authenticates same-context membership at the control event ordinal.
+    # Earlier turns and phases must still be complete in the state-backed witness.
+    checkpoint_id_set = frozenset(checkpoint_destruction_ids)
+    ordinary_destruction_ids = primary_unit_destruction_state_ids_for_boundary(
+        state=state,
+        record=record,
+        end_of_battle=False,
+        same_context_ordinary_ids=checkpoint_id_set,
     )
     current_checkpoint_destructions = primary_unit_destruction_states_for_evidence(
         state=state,
@@ -158,6 +164,7 @@ def validate_secondary_scoring_state_evidence_authority(
         state=state,
         record=record,
         end_of_battle=True,
+        same_context_ordinary_ids=checkpoint_id_set,
     )
     all_current_primary_destructions = primary_unit_destruction_states_for_evidence(
         state=state,
@@ -282,6 +289,35 @@ def validate_secondary_scoring_state_evidence_authority(
         raise GameLifecycleError(
             "Secondary scoring state evidence drifted from authoritative boundary state."
         )
+
+
+def validate_secondary_scoring_casualty_event_history(
+    *,
+    state: GameState,
+    record: ObjectiveControlRecord,
+    checkpoint: PrimaryMissionBoundaryCheckpoint,
+    prior_events: tuple[EventRecord, ...],
+) -> None:
+    """Authenticate the frozen casualties against the journal at the control event."""
+    checkpoint_ids = frozenset(
+        row.destruction_id for row in primary_unit_destruction_states_from_checkpoint(checkpoint)
+    )
+    if checkpoint_ids != primary_casualty_receipt_ids(prior_events, departures=False):
+        raise GameLifecycleError("Secondary destruction checkpoint drifted from its boundary.")
+    evidence_records = tuple(
+        evidence
+        for evidence in state.secondary_scoring_state_evidence_records
+        if evidence.objective_control_record_id == record.record_id
+    )
+    if evidence_records:
+        departure_ids = primary_casualty_receipt_ids(prior_events, departures=True)
+        for evidence in evidence_records:
+            validate_secondary_model_destruction_boundary_history(
+                state=state,
+                record=record,
+                history=evidence.model_destruction_states,
+                boundary_departure_ids=departure_ids,
+            )
 
 
 def validate_secondary_scoring_state_evidence_records_authority(
@@ -728,6 +764,7 @@ def _source_kind(mode: SecondaryMissionCardMode) -> VictoryPointSourceKind:
 
 
 __all__ = (
+    "validate_secondary_scoring_casualty_event_history",
     "validate_secondary_scoring_state_evidence_authority",
     "validate_secondary_scoring_state_evidence_records_authority",
 )

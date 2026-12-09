@@ -766,6 +766,24 @@ def _continue_mortal_wound_application_for_model(
     from warhammer40k_core.engine.mortal_wound_allocation_triggers import (
         record_mortal_wound_allocation_occurrence,
     )
+    from warhammer40k_core.engine.mortal_wound_stratagems import (
+        MortalWoundStratagemAllocation,
+        mortal_wound_stratagem_window_was_resolved,
+    )
+
+    runtime = decisions.mortal_wound_stratagem_runtime
+    if runtime is not None:
+        allocation = MortalWoundStratagemAllocation(
+            model_id=model_instance_id,
+            model_request_id=None if model_decision is None else model_decision.request_id,
+        )
+        request = runtime.request(
+            state=state, request_id=request_id, progress=progress, allocation=allocation
+        )
+        if request is not None and not mortal_wound_stratagem_window_was_resolved(
+            decisions=decisions, progress=progress, allocation=allocation
+        ):
+            return MortalWoundRoutingResult(progress=progress, request=request)
 
     occurrence, sources, decline_allowed = record_mortal_wound_allocation_occurrence(
         state=state,
@@ -1131,6 +1149,42 @@ def resolve_mortal_wound_decision(
     from warhammer40k_core.engine.mortal_wound_stratagems import is_mortal_wound_stratagem_request
 
     if is_mortal_wound_stratagem_request(request):
+        from warhammer40k_core.engine.mortal_wound_stratagems import (
+            MortalWoundStratagemAllocation,
+            authenticated_mortal_wound_stratagem_allocation,
+        )
+
+        allocation = MortalWoundStratagemAllocation.from_request(request)
+        if allocation is not None:
+            progress = mortal_wound_resolution_progress(request)
+            (entry,) = tuple(
+                event
+                for event in decisions.event_log.records
+                if event.event_type == "decision_requested"
+                and event.payload == request.to_payload()
+            )
+            legal_model_ids, priority_tier, model_decision = (
+                authenticated_mortal_wound_stratagem_allocation(
+                    state=state,
+                    decisions=decisions,
+                    progress=progress,
+                    allocation=allocation,
+                    before_event=entry,
+                )
+            )
+            return _continue_mortal_wound_application_for_model(
+                state=state,
+                decisions=decisions,
+                request_id=next_request_id,
+                progress=progress,
+                model_instance_id=allocation.model_id,
+                legal_model_ids=legal_model_ids,
+                priority_tier=priority_tier,
+                model_decision=model_decision,
+                dice_manager=dice_manager,
+                remove_destroyed_models=remove_destroyed_models,
+                logical_death_recorder=logical_death_recorder,
+            )
         return continue_mortal_wound_application(
             state=state,
             decisions=decisions,

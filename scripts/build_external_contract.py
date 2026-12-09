@@ -133,6 +133,7 @@ _SPECIAL_PARAMETERIZED_PAYLOAD_KINDS = frozenset(
         "cult_ambush_marker_placement",
         "cult_ambush_no_marker",
         "dice_reroll_components",
+        "submit_faction_rule_battle_round_quantity",
         "submit_return_on_death_placement",
     }
 )
@@ -944,8 +945,11 @@ def _parameterized_decision_type(payload_kind: str) -> str:
         return "submit_placement_proposal"
     if payload_kind in {"cult_ambush_marker_placement", "cult_ambush_no_marker"}:
         return "submit_cult_ambush_marker_placement"
-    if payload_kind == "submit_return_on_death_placement":
-        return "submit_return_on_death_placement"
+    if payload_kind in {
+        "submit_faction_rule_battle_round_quantity",
+        "submit_return_on_death_placement",
+    }:
+        return payload_kind
     if payload_kind == "dice_reroll_components":
         return "submit_dice_reroll_components"
     raise ExternalContractError(
@@ -956,6 +960,8 @@ def _parameterized_decision_type(payload_kind: str) -> str:
 def _interaction_proposal_kind(*, payload_kind: str, proposal_payload: JsonValue) -> str:
     if payload_kind in {"cult_ambush_marker_placement", "cult_ambush_no_marker"}:
         return "cult_ambush_marker_placement"
+    if payload_kind == "submit_faction_rule_battle_round_quantity":
+        return "battle_round_quantity"
     if payload_kind == "submit_return_on_death_placement":
         return "return_on_death_placement"
     if payload_kind == "dice_reroll_components":
@@ -968,6 +974,8 @@ def _interaction_variant_id(*, payload_kind: str) -> str:
         return "place_marker"
     if payload_kind == "cult_ambush_no_marker":
         return "no_marker"
+    if payload_kind == "submit_faction_rule_battle_round_quantity":
+        return "battle_round_quantity"
     if payload_kind == "submit_return_on_death_placement":
         return "return_on_death_placement"
     return payload_kind
@@ -1175,6 +1183,10 @@ def _supplemental_proposal_examples() -> dict[str, JsonValue]:
             "movement_phase_action": "surge_move",
             "movement_mode": "surge_move",
             "witness": empty_witness,
+        },
+        "submit_faction_rule_battle_round_quantity": {
+            "submission_kind": "submit_faction_rule_battle_round_quantity",
+            "quantity": 2,
         },
         "submit_return_on_death_placement": {
             "submission_kind": "submit_return_on_death_placement",

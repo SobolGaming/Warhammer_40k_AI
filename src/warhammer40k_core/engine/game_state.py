@@ -1835,8 +1835,9 @@ class GameState:
         *,
         model_instance_id: str,
     ) -> tuple[FeelNoPainSource, ...]:
-        model_id = _validate_identifier("model_instance_id", model_instance_id)
-        return self.feel_no_pain_sources_by_model_id.get(model_id, ())
+        return _queries.feel_no_pain_sources_for_model(
+            state=self, model_instance_id=model_instance_id
+        )
 
     def feel_no_pain_decline_allowed_for_model(
         self,

@@ -13,6 +13,7 @@ from warhammer40k_core.engine.lifecycle_hooks import LifecycleHookEvent, validat
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError, GameLifecycleStage
 from warhammer40k_core.engine.sequencing import SequencingConflictContext
 from warhammer40k_core.engine.timing_batch_runtime import timing_batches_for_context
+from warhammer40k_core.engine.timing_request_candidates import selected_timing_request_is_current
 from warhammer40k_core.engine.timing_rule_candidates import (
     TimingRuleCandidate,
     resolve_timing_rule_candidates,
@@ -32,6 +33,9 @@ if TYPE_CHECKING:
 
 
 SELECT_FACTION_RULE_BATTLE_ROUND_OPTION_DECISION_TYPE = "select_faction_rule_battle_round_option"
+SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE = (
+    "submit_faction_rule_battle_round_quantity"
+)
 
 
 type BattleRoundStartRequestHandler = Callable[
@@ -109,6 +113,7 @@ class BattleRoundStartHookBinding:
         ]
         | None
     ) = None
+    history_validator: Callable[[GameState, DecisionController], None] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "hook_id", _validate_identifier("hook_id", self.hook_id))
@@ -121,6 +126,8 @@ class BattleRoundStartHookBinding:
             )
         if self.result_handler is not None and not callable(self.result_handler):
             raise GameLifecycleError("BattleRoundStartHookBinding result_handler must be callable.")
+        if self.history_validator is not None and not callable(self.history_validator):
+            raise GameLifecycleError("Battle-round history validator must be callable.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -140,6 +147,11 @@ class BattleRoundStartHookRegistry:
 
     def all_bindings(self) -> tuple[BattleRoundStartHookBinding, ...]:
         return self.bindings
+
+    def validate_history(self, *, state: GameState, decisions: DecisionController) -> None:
+        for binding in self.bindings:
+            if binding.history_validator is not None:
+                binding.history_validator(state, decisions)
 
     def next_request_for(
         self,
@@ -242,6 +254,22 @@ class BattleRoundStartHookRegistry:
             raise GameLifecycleError("Round-start continuation candidate owner drifted.")
         return candidates
 
+    def quantity_request_is_current(
+        self,
+        context: BattleRoundStartRequestContext,
+        request: DecisionRequest,
+    ) -> bool:
+        timing = _battle_round_sequencing_context(context)
+        batches = timing_batches_for_context(context.decisions, timing)
+        if not batches or batches[-1].selected_participant_id is None:
+            return False
+        return selected_timing_request_is_current(
+            decisions=context.decisions,
+            context=timing,
+            request=request,
+            candidates=self.candidates_for(context),
+        )
+
     def apply_result(
         self,
         context: BattleRoundStartResultContext,
@@ -285,6 +313,20 @@ def _validate_start_battle_round(state: GameState) -> None:
         raise GameLifecycleError("Battle-round start hooks require turn order.")
     if state.active_player_id != state.turn_order[0]:
         raise GameLifecycleError("Battle-round start hooks require first player turn.")
+
+
+def battle_round_submitted_quantity(result: DecisionResult) -> int:
+    payload = result.payload
+    if (
+        not isinstance(payload, dict)
+        or set(payload) != {"submission_kind", "quantity"}
+        or payload["submission_kind"] != SUBMIT_FACTION_RULE_BATTLE_ROUND_QUANTITY_DECISION_TYPE
+    ):
+        raise GameLifecycleError("Round-start quantity submission has invalid fields.")
+    quantity = payload["quantity"]
+    if type(quantity) is not int or quantity < 0:
+        raise GameLifecycleError("Round-start quantity must be a non-negative integer.")
+    return quantity
 
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)

@@ -601,7 +601,7 @@ def test_return_on_death_decision_and_restore_defensive_paths() -> None:
         return_on_death_module._destroyed_model_placement_from_pending(  # pyright: ignore[reportPrivateUsage]
             replace(pending, destroyed_position_payload=malformed_pose_payload)
         )
-    with pytest.raises(GameLifecycleError, match="currently supports exactly one D6"):
+    with pytest.raises(GameLifecycleError, match="requires a single roll occurrence"):
         return_on_death_module._return_on_death_roll_spec(  # pyright: ignore[reportPrivateUsage]
             state=state,
             pending=replace(pending, roll_count=2),

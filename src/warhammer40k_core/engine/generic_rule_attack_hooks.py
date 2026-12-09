@@ -883,8 +883,11 @@ def _generic_effect_context_applies(
         and effect.source_model_instance_id != attacker_model_instance_id
     ):
         return False
+    bearer_unit_id = (
+        target_unit_instance_id if effect.role == "target" else attacking_unit_instance_id
+    )
     if not generic_effect_living_source_model_applies(
-        state=state, effect=effect, unit_id=attacking_unit_instance_id
+        state=state, effect=effect, unit_id=bearer_unit_id
     ):
         return False
     if not generic_effect_fight_activation_applies(state=state, effect=effect):

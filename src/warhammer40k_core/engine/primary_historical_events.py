@@ -40,6 +40,38 @@ PRIMARY_UNIT_DESTRUCTION_RECORDED_EVENT = "primary_unit_destruction_recorded"
 PRIMARY_CONSECRATION_UNIT_DESIGNATED_EVENT = "primary_consecration_unit_designated"
 
 
+def primary_casualty_receipt_ids(
+    event_records: tuple[EventRecord, ...],
+    *,
+    departures: bool,
+) -> frozenset[str]:
+    """Read exact casualty membership from an already selected history prefix."""
+    event_type, state_key, id_key = (
+        (
+            PRIMARY_BATTLEFIELD_DEPARTURE_RECORDED_EVENT,
+            "primary_battlefield_departure_state",
+            "departure_id",
+        )
+        if departures
+        else (
+            PRIMARY_UNIT_DESTRUCTION_RECORDED_EVENT,
+            "primary_unit_destruction_state",
+            "destruction_id",
+        )
+    )
+    ids: set[str] = set()
+    for event in event_records:
+        if event.event_type != event_type:
+            continue
+        payload = event.payload
+        row = payload.get(state_key) if isinstance(payload, dict) else None
+        identity = row.get(id_key) if isinstance(row, dict) else None
+        if type(identity) is not str or identity in ids:
+            raise GameLifecycleError("Primary casualty receipt identity is missing or ambiguous.")
+        ids.add(identity)
+    return frozenset(ids)
+
+
 def primary_destruction_recorded_state_payload(
     raw_state: JsonValue,
 ) -> PrimaryUnitDestructionStatePayload:
@@ -481,6 +513,7 @@ __all__ = (
     "PRIMARY_RESERVE_ENTRY_SOURCE_BINDINGS_KEY",
     "PRIMARY_TURN_START_EVIDENCE_RECORDED_EVENT",
     "PRIMARY_UNIT_DESTRUCTION_RECORDED_EVENT",
+    "primary_casualty_receipt_ids",
     "primary_destruction_recorded_state_payload",
     "primary_reserve_entry_source_terminal_bindings_payload",
     "record_new_primary_battlefield_departure_events",

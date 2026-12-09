@@ -77,11 +77,28 @@ def _invalid_override_request_status(
     request: DecisionRequest,
     just_recorded: bool = False,
 ) -> LifecycleStatus | None:
+    from warhammer40k_core.engine.enhancement_dice_overrides import (
+        is_enhancement_dice_override_request,
+        validate_enhancement_dice_override_request,
+    )
     from warhammer40k_core.engine.gathered_dice_occurrence import unresolved_dice_occurrence
     from warhammer40k_core.engine.lifecycle_state_queries import active_attack_sequence_for_state
 
     if request.decision_type != DICE_RESULT_OVERRIDE_DECISION_TYPE:
         raise GameLifecycleError("Dice result override validator received another decision type.")
+    if is_enhancement_dice_override_request(request):
+        try:
+            validate_enhancement_dice_override_request(
+                state=state, decisions=decisions, request=request, just_recorded=just_recorded
+            )
+        except (
+            DiceError,
+            GameLifecycleError,
+            KeyError,
+            TypeError,
+        ):
+            return _invalid_status(state, field="enhancement_source")
+        return None
     try:
         payload = _request_payload(request)
     except GameLifecycleError:

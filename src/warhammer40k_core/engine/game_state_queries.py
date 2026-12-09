@@ -22,6 +22,7 @@ from warhammer40k_core.engine.runtime_modifiers import RuntimeModifierRegistry
 from warhammer40k_core.engine.transports import TransportCargoState
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.damage_allocation import FeelNoPainSource
     from warhammer40k_core.engine.game_state import GameState
 
 _validate_identifier = IdentifierValidator(GameLifecycleError)
@@ -34,6 +35,21 @@ def effective_opposing_player_ids(state: GameState) -> tuple[str, ...]:
     return tuple(
         player_id for player_id in state.player_ids if player_id != effective_active_player_id
     )
+
+
+def feel_no_pain_sources_for_model(
+    *, state: GameState, model_instance_id: str
+) -> tuple[FeelNoPainSource, ...]:
+    from warhammer40k_core.engine.mortal_wound_allocation_permissions import (
+        stratagem_attack_feel_no_pain_sources,
+    )
+
+    model_id = _validate_identifier("model_instance_id", model_instance_id)
+    innate = state.feel_no_pain_sources_by_model_id.get(model_id, ())
+    grants = stratagem_attack_feel_no_pain_sources(state=state, model_instance_id=model_id)
+    if not grants:
+        return innate
+    return tuple(sorted((*innate, *grants), key=lambda source: source.source_id))
 
 
 def transport_cargo_state_for_embarked_unit(

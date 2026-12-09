@@ -33,10 +33,19 @@ if TYPE_CHECKING:
 def validate_dice_result_override_history(
     *, state: GameState, decisions: DecisionController
 ) -> None:
+    from warhammer40k_core.engine.enhancement_dice_overrides import (
+        is_enhancement_dice_override_request,
+        validate_enhancement_dice_override_history,
+    )
+
+    validate_enhancement_dice_override_history(state=state, decisions=decisions)
     events = decisions.event_log.records
     for record in decisions.records:
         request, result = record.request, record.result
-        if request.decision_type != DICE_RESULT_OVERRIDE_DECISION_TYPE:
+        if (
+            request.decision_type != DICE_RESULT_OVERRIDE_DECISION_TYPE
+            or is_enhancement_dice_override_request(request)
+        ):
             continue
         payload = _request_payload(request)
         if payload["context_fingerprint"] != _context_fingerprint_without_stored(payload):

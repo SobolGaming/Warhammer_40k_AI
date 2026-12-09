@@ -12,6 +12,7 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.event_log import EventLog, EventRecordPayload
 
 if TYPE_CHECKING:
+    from warhammer40k_core.engine.enhancement_dice_overrides import EnhancementDiceOverrideBinding
     from warhammer40k_core.engine.mortal_wound_stratagems import MortalWoundStratagemRuntime
 
 
@@ -39,6 +40,9 @@ class DecisionController:
     _records: list[DecisionRecord] = field(default_factory=_new_decision_records)
     mortal_wound_stratagem_runtime: MortalWoundStratagemRuntime | None = field(
         default=None, init=False, repr=False, compare=False
+    )
+    enhancement_dice_override_bindings: tuple[EnhancementDiceOverrideBinding, ...] = field(
+        default=(), init=False, repr=False, compare=False
     )
     _prepared_movement: _PreparedMovementResult | None = field(
         default=None, init=False, repr=False, compare=False

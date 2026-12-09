@@ -4,6 +4,10 @@ from __future__ import annotations
 # pyright: reportPrivateUsage=false
 from typing import TYPE_CHECKING
 
+from warhammer40k_core.engine.attack_allocation_reaction import (
+    is_attack_allocation_stratagem_request,
+    validate_attack_allocation_stratagem_request,
+)
 from warhammer40k_core.engine.battlefield_state import BattlefieldPlacementKind
 from warhammer40k_core.engine.charge_move_start_stratagems import (
     is_charge_move_start_stratagem_request,
@@ -155,6 +159,16 @@ def validate_loaded_stratagem_request(lifecycle: GameLifecycle, request: Decisio
             handler=lifecycle._charge_phase_handler,
         )
     bundle = lifecycle._require_runtime_content_bundle()
+    if is_attack_allocation_stratagem_request(request):
+        if request.actor_id is None:
+            raise GameLifecycleError("Attack allocation requires its defending player.")
+        validate_attack_allocation_stratagem_request(
+            state=lifecycle._require_state(),
+            decisions=lifecycle.decision_controller,
+            request=request,
+            index=bundle.stratagem_indexes_by_player_id[request.actor_id],
+            costs=bundle.stratagem_cost_modifier_registry,
+        )
     batch = validate_pending_timing_stratagem_request(
         decisions=lifecycle.decision_controller,
         request=request,
@@ -180,8 +194,17 @@ def validate_restored_stratagem_timing(lifecycle: GameLifecycle) -> None:
     request = lifecycle._pending_decision_request()
     if request is None:
         return
-    if is_charge_move_start_stratagem_request(request) or (
-        isinstance(request.payload, dict) and SURGE_PARTICIPANT_KEY in request.payload
+    if is_mortal_wound_stratagem_request(request):
+        validate_mortal_wound_stratagem_request(
+            state=lifecycle._require_state(),
+            decisions=lifecycle.decision_controller,
+            request=request,
+        )
+    if (
+        is_charge_move_start_stratagem_request(request)
+        or is_attack_allocation_stratagem_request(request)
+        or is_mortal_wound_stratagem_request(request)
+        or (isinstance(request.payload, dict) and SURGE_PARTICIPANT_KEY in request.payload)
     ):
         validate_loaded_stratagem_request(lifecycle, request)
     else:
