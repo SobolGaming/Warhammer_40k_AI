@@ -199,6 +199,7 @@ def registered_provenance_text(
         "docs/performance/historical/queue8-b887b2d9/"
         "queue8-470a7cd5-external-contract-source-reuse.json",
         "docs/performance/current/queue8-21e155c2-external-contract-source-reuse.json",
+        "docs/performance/current/queue6-334aa879-external_contract_source_reuse.json",
     }:
         if path.is_symlink():
             raise ValueError("Registered provenance must be a regular file.")
