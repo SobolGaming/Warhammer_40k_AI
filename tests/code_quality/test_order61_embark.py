@@ -46,6 +46,7 @@ def test_every_embark_consumer_supplies_history_and_actual_turn() -> None:
     assert sorted(calls) == [
         "movement_fall_back_embark.py",
         "movement_fall_back_embark.py",
+        "transport_embark_validation.py",
         "transport_source_embark.py",
     ]
     owner = (engine / "transport_embark_validation.py").read_text(encoding="utf-8")

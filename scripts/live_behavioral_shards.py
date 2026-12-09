@@ -129,7 +129,7 @@ def build_plan(hint_path: Path, shard_count: int, output: Path | None) -> None:
         )
     # A newly collected long case can have an observed hosted time before the
     # next complete scheduled run records it. Prefer scheduled observations.
-    focused_hints = ROOT / "ci" / "test_shards" / "focused-hosted-timing-hints.json"
+    focused_hints = ROOT / "ci" / "behavioral-hosted-timing-hints.json"
     hints = timing_hints(focused_hints) | timing_hints(hint_path)
     plan = assign_nodes(collection.nodes, hints, shard_count)
     if output is not None:
