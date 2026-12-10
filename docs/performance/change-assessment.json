@@ -266,121 +266,121 @@
     },
     "docs/performance/current/queue6-334aa879-dice.json": {
       "before_sha256": null,
-      "after_sha256": "3767cffd51e92c74b548046f8da01aae1a94401151821ce365159fd83164fd9f",
+      "after_sha256": "23c6afff62b8022f5d8dc7059b047086ffa58b8a253ab9278d4c38612ac9e49b",
       "owners": {
         "@document": {
           "before": null,
-          "after": "3767cffd51e92c74b548046f8da01aae1a94401151821ce365159fd83164fd9f"
+          "after": "23c6afff62b8022f5d8dc7059b047086ffa58b8a253ab9278d4c38612ac9e49b"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-dice_sustained.json": {
       "before_sha256": null,
-      "after_sha256": "75eb03eac14552b565fd9227c7810d167571cbdacf897a0695fb67fc2149e12c",
+      "after_sha256": "2232f1d6e6ce905b0696aa96cd430a11cde8b9b3e148faa4c6f3bf047bfbcade",
       "owners": {
         "@document": {
           "before": null,
-          "after": "75eb03eac14552b565fd9227c7810d167571cbdacf897a0695fb67fc2149e12c"
+          "after": "2232f1d6e6ce905b0696aa96cd430a11cde8b9b3e148faa4c6f3bf047bfbcade"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-external_contract_source_reuse.json": {
       "before_sha256": null,
-      "after_sha256": "df47b579a579d94771e16cfdabb5ea85a5ebe22f5387e00764c91ddc5af234fc",
+      "after_sha256": "0392ade1130b091aeb669120058418e4f85f07285c2fd62272120cc7ac6f0a0b",
       "owners": {
         "@document": {
           "before": null,
-          "after": "df47b579a579d94771e16cfdabb5ea85a5ebe22f5387e00764c91ddc5af234fc"
+          "after": "0392ade1130b091aeb669120058418e4f85f07285c2fd62272120cc7ac6f0a0b"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-fight.json": {
       "before_sha256": null,
-      "after_sha256": "5186ebbc15838554a80e1aa5a9bf32958090df3095484230d6375589555a0a9d",
+      "after_sha256": "3184964450684b9ccc40657753330daabcaa2dfe32d946c10c3652804341b2c5",
       "owners": {
         "@document": {
           "before": null,
-          "after": "5186ebbc15838554a80e1aa5a9bf32958090df3095484230d6375589555a0a9d"
+          "after": "3184964450684b9ccc40657753330daabcaa2dfe32d946c10c3652804341b2c5"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-movement.json": {
       "before_sha256": null,
-      "after_sha256": "f79a35fab1f427d0670f392f5db6af982f5f6484eb6e92e9552064b0e5c1b9b0",
+      "after_sha256": "eac6acb49bb6b63caf75bb648f21756f9bcbaf1786d4de408086df83d8662818",
       "owners": {
         "@document": {
           "before": null,
-          "after": "f79a35fab1f427d0670f392f5db6af982f5f6484eb6e92e9552064b0e5c1b9b0"
+          "after": "eac6acb49bb6b63caf75bb648f21756f9bcbaf1786d4de408086df83d8662818"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-objective_control.json": {
       "before_sha256": null,
-      "after_sha256": "b6d4659ffb9969419363f4c17b52a873bc4ab4a3792e062eb4c2e6a52c2086a8",
+      "after_sha256": "c10a1522f316fc2c3549b06a287af0d993830a6faeb85cc87cd11b1ec4f084b0",
       "owners": {
         "@document": {
           "before": null,
-          "after": "b6d4659ffb9969419363f4c17b52a873bc4ab4a3792e062eb4c2e6a52c2086a8"
+          "after": "c10a1522f316fc2c3549b06a287af0d993830a6faeb85cc87cd11b1ec4f084b0"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-player_boundary.json": {
       "before_sha256": null,
-      "after_sha256": "ac492e48f4da4c8ab62aae76b5f857cb437e514e49a002c523ef92ac4a2a1cca",
+      "after_sha256": "35411ab31b1fdb70ca9fcf8c71b8929f9f84fbd129cb8ec910a5f9865bc7d256",
       "owners": {
         "@document": {
           "before": null,
-          "after": "ac492e48f4da4c8ab62aae76b5f857cb437e514e49a002c523ef92ac4a2a1cca"
+          "after": "35411ab31b1fdb70ca9fcf8c71b8929f9f84fbd129cb8ec910a5f9865bc7d256"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-precision_grouping.json": {
       "before_sha256": null,
-      "after_sha256": "8adb1258a8ea685dcde6954f7f7b0b63520a382b59a89139d69fc1519c05d19b",
+      "after_sha256": "a07c13b0a02d6b4d384453c3c243102986b6653c7f946956350a7b7197d60f23",
       "owners": {
         "@document": {
           "before": null,
-          "after": "8adb1258a8ea685dcde6954f7f7b0b63520a382b59a89139d69fc1519c05d19b"
+          "after": "a07c13b0a02d6b4d384453c3c243102986b6653c7f946956350a7b7197d60f23"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "6ff90502cac3ce4a305ffe06cb3ce622b0b00846c7c4741a8e8f37f2312a779f",
+      "after_sha256": "69b43ca9bfdf060f3f9ea6e52cba5895b92d6ed09ead2a88796e4a3158a6195a",
       "owners": {
         "@document": {
           "before": null,
-          "after": "6ff90502cac3ce4a305ffe06cb3ce622b0b00846c7c4741a8e8f37f2312a779f"
+          "after": "69b43ca9bfdf060f3f9ea6e52cba5895b92d6ed09ead2a88796e4a3158a6195a"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-setup.json": {
       "before_sha256": null,
-      "after_sha256": "4ae37f1938a690a368c6a9dd39352314f8908aa62ac5109922111f4f5fb5c3c4",
+      "after_sha256": "be8595f800c491950dae134687e63439239419022939acbc10e0170eb7cd4ba6",
       "owners": {
         "@document": {
           "before": null,
-          "after": "4ae37f1938a690a368c6a9dd39352314f8908aa62ac5109922111f4f5fb5c3c4"
+          "after": "be8595f800c491950dae134687e63439239419022939acbc10e0170eb7cd4ba6"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-shock_reconstruction.json": {
       "before_sha256": null,
-      "after_sha256": "d24cfb34dd103044ff326cebbc2b1573fefba952477468940b8b181cbacf0425",
+      "after_sha256": "d2bbedacc584d4a65eee2cdaa274c43f4f1753f45006a65dd0ca1ab4efc5b4c5",
       "owners": {
         "@document": {
           "before": null,
-          "after": "d24cfb34dd103044ff326cebbc2b1573fefba952477468940b8b181cbacf0425"
+          "after": "d2bbedacc584d4a65eee2cdaa274c43f4f1753f45006a65dd0ca1ab4efc5b4c5"
         }
       }
     },
     "docs/performance/current/queue6-334aa879-visibility.json": {
       "before_sha256": null,
-      "after_sha256": "61b993b173ac5aa7a4b28a2731a37a45ae8d467556b90a849f8ed2585d879f47",
+      "after_sha256": "a5c654758ba9679e5b21d30151d4db11753b3e8bd8d0d9d342bb9ccd39078625",
       "owners": {
         "@document": {
           "before": null,
-          "after": "61b993b173ac5aa7a4b28a2731a37a45ae8d467556b90a849f8ed2585d879f47"
+          "after": "a5c654758ba9679e5b21d30151d4db11753b3e8bd8d0d9d342bb9ccd39078625"
         }
       }
     },
@@ -2014,6 +2014,48 @@
         }
       }
     },
+    "tests/infrastructure/adapters/test_matched_attack_scenario.py": {
+      "before_sha256": "08adc52f5440a638181c13070b3afff5f8009c05b8700fd21c6af825e87d5c8f",
+      "after_sha256": "868af1280e5576344e0b9ed27d22f2ca8d1fd2f32dd87d1e131af0cf9a199b65",
+      "owners": {
+        "@module": {
+          "before": "392551ed66eec2a05e16fa6bf9b107ed8fcd7ae497972daa1db54df21d335a6c",
+          "after": "171dfe02321f6db393321ab162f0a210075d502374e534606b5314dabffabc6c"
+        },
+        "_ComparisonFixture": {
+          "before": null,
+          "after": "b5d77e51adc1afd156bae007320a1a699253282d0022227c62fcee0ff1345a1b"
+        },
+        "_ComparisonFixture.restore_pair": {
+          "before": null,
+          "after": "a9aab17094105eece6eacd327e93a850a9fdbf315f6c498afebc96912df49ee2"
+        },
+        "_player_views": {
+          "before": null,
+          "after": "d9b46c34848fe4b2a5b5d13469a00e4443f6eeaf50ce8cfb113f340eaa320b37"
+        },
+        "comparison": {
+          "before": "58407ef25c96a6af617b25a7dfe2789a0bd38414dcfd63c379e9581142583a38",
+          "after": "97d798a7a13f098cdf17608d9c7d6d9c92173f44d57751bec52691aff1f20242"
+        },
+        "test_both_ordinary_attacks_have_matched_timing_cooperation_and_local_outcomes": {
+          "before": "a0c4f69965309526d140dd77d6db17e454bd00d270e690bdc5a473187297f5c1",
+          "after": "7f90df6ad9d2dcc0803cf7ab17e14c0930441cad7627de35e4d0bfdf99f9765b"
+        },
+        "test_matched_report_rejects_same_count_endpoint_drift": {
+          "before": "76b2c8c00aa4626c0e4d7c6d250a6f6925e656882972822136031f4ec7fdda64",
+          "after": "171a4193cd7575f7d15df705bb482ce69c2fcc9947b60c699b9b08502f96c7fb"
+        },
+        "test_matched_report_rejects_wrong_config_unreached_and_extra_ordinary_decisions": {
+          "before": "23e87328a3f0c41deb10f88da6ce5ebbd2527a37ce9b3e772998cae96431b53f",
+          "after": "31fabdc4541fa191aac4732903ecc4c0595ea4b3e8a496119e15d351e5c54256"
+        },
+        "test_matched_report_replays_both_branches_and_stays_export_only": {
+          "before": "150aa9476e78326deb3c25420dcb6a894445cd1a7577ab37b08229a5b11adf03",
+          "after": "494cfff649dfdc214f77c811b6f777540b1a6152d1bfab81e342e542ed1e0da4"
+        }
+      }
+    },
     "tests/rules/section01/test_engine_numerical_identity.py": {
       "before_sha256": "6b2e93976853a65c05ecf4443685b91782436c4b235452c18255d3a55942251c",
       "after_sha256": "9941aba140c275fa1b219e3488085acae86f65395b1d340b2f844616a8309a74",
@@ -3353,6 +3395,16 @@
       "category": "rule_semantics",
       "operations": [
         "queue6-test-queue6-detachments"
+      ],
+      "selected_families": [],
+      "rationale": "Build the pinned Queue 6 catalog and verify the native 2,000-point rosters, phase permissions, model authority and exact restore and replay.",
+      "source_obligation": "Build the pinned Queue 6 catalog and verify the native 2,000-point rosters, phase permissions, model authority and exact restore and replay.",
+      "unchanged_work": "The assessment measures the registered base and head workloads using their existing case inventories, dependencies, assertion boundaries and sample counts."
+    },
+    "tests/infrastructure/adapters/test_matched_attack_scenario.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "matched-opposing-attack-comparison"
       ],
       "selected_families": [],
       "rationale": "Build the pinned Queue 6 catalog and verify the native 2,000-point rosters, phase permissions, model authority and exact restore and replay.",
