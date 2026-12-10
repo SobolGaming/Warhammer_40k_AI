@@ -57,6 +57,8 @@ ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
         *QUEUE6_FULL_ROSTER_SMOKE_CASES,
         BERZERKERS_MEATGRINDER_SMOKE_CASE,
+        "tests/factions/world_eaters/integration/test_brazen_butchers_two_rounds.py"
+        "::test_daemon_engine_terminator_strike_force_plays_two_rounds",
         COURT_SPECTACLE_SMOKE_CASE,
         PRESERVE_SCENARIO_REPLAY_CASE,
         "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
