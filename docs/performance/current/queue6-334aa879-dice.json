@@ -3,11 +3,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "1f6a0b64939f8d92f03025f8f18a7414c628d17d9fc2fe7cecdbe630c56311af",
+    "fixture_sha256": "f9ada8978fb8f5038bf82a44739d760f39c997cf15ba375415451faa500109a5",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359350784,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -53,11 +53,11 @@
     "completed": true,
     "concurrency": 1,
     "coverage": false,
-    "fixture_sha256": "1f6a0b64939f8d92f03025f8f18a7414c628d17d9fc2fe7cecdbe630c56311af",
+    "fixture_sha256": "f9ada8978fb8f5038bf82a44739d760f39c997cf15ba375415451faa500109a5",
     "host": {
       "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
       "logical_cpus": 64,
-      "memory_bytes": 67359354880,
+      "memory_bytes": 67359350784,
       "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
       "python": "3.14.5",
       "role": "provisional"
@@ -66,37 +66,37 @@
     "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
     "samples": {
       "fight/false": [
-        1.1790202509999972,
-        1.1818458809999584,
-        1.163634510999941,
-        1.1711057060000485,
-        1.1730845029999273
+        1.1550398809999933,
+        1.1533760909999273,
+        1.1530797749999238,
+        1.1505058299999291,
+        1.1528907740000705
       ],
       "fight/true": [
-        1.2060527119999733,
-        1.2072090839999419,
-        1.224808607,
-        1.2113639170000852,
-        1.2113115490000155
+        1.1935362279999708,
+        1.198288424999987,
+        1.1821531419999474,
+        1.19544738400009,
+        1.1918266619999258
       ],
       "shooting/false": [
-        1.7904727869999988,
-        1.7164222059999474,
-        1.7139843139999584,
-        1.714679298999954,
-        1.7192684610000697
+        1.7593883920000053,
+        1.6672365970000556,
+        1.673317558000008,
+        1.6551980409999487,
+        1.6727133980000417
       ],
       "shooting/true": [
-        1.768370936999986,
-        1.7792123560000164,
-        1.7677039209999066,
-        1.775557393999975,
-        1.7658544729999903
+        1.7228695019999805,
+        1.718508423000003,
+        1.7225374449999435,
+        1.7296501569999236,
+        1.7463838090000081
       ]
     },
     "workload_sha256": "fc4fe1423d4864d251bf8f5b2c1eaf305b4f21a358cc668c8b5a20c166f75daf"
   },
-  "head_input_digest": "7d8fbaa32ecbd178b4d1d86b2d2dbaaa2d5ef9229d3cf48c12e0246b831f65ab",
+  "head_input_digest": "ea53d67370ec300b991e5dd18f5f8e658fcd4e15eef69ec1c3f312cfebace255",
   "head_runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
   "historical_failures": [],
   "policy": "rules-engine-performance-v3",
