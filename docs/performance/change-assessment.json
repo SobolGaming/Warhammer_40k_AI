@@ -34,6 +34,26 @@
         }
       }
     },
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "701430bd8fd14c2b48491af71dfee6e2fd51b9aecfa7e8883cfd5d090a01743d",
+      "after_sha256": "5268224c502360b034f3f4598c74d0a5461dbcd49020389ae8b8468e522727fb",
+      "owners": {
+        "@document": {
+          "before": "701430bd8fd14c2b48491af71dfee6e2fd51b9aecfa7e8883cfd5d090a01743d",
+          "after": "5268224c502360b034f3f4598c74d0a5461dbcd49020389ae8b8468e522727fb"
+        }
+      }
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "before_sha256": "e5502bb119a80cf25a8dcd7d910d35c9fd93018e4d33194a865bf9e2bf416763",
+      "after_sha256": "7a599da8b7176ccf1c7c6075a1309e9902332d0668f926548d0e97eb2e4be6bc",
+      "owners": {
+        "@document": {
+          "before": "e5502bb119a80cf25a8dcd7d910d35c9fd93018e4d33194a865bf9e2bf416763",
+          "after": "7a599da8b7176ccf1c7c6075a1309e9902332d0668f926548d0e97eb2e4be6bc"
+        }
+      }
+    },
     "conformance/typescript/src/contract.ts": {
       "before_sha256": "5e38ca881839d822e07fe887ac4a25c1f7e05548f62c26742d94e0b717f8eaa5",
       "after_sha256": "a7e2ee45f8001fd85a32a1d8e2af7ee0412047b00c35f3e22b7bdc148466f0e7",
@@ -2046,6 +2066,22 @@
       "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
       "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
       "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
+    },
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact current Queue 6 operation inventory and measured qualification evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Record the exact current Queue 6 operation inventory and measured qualification evidence.",
+      "source_obligation": null,
+      "unchanged_work": null
     },
     "conformance/typescript/src/contract.ts": {
       "category": "rule_semantics",
