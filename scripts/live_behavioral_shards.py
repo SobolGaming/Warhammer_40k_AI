@@ -32,8 +32,13 @@ COURT_SPECTACLE_SMOKE_CASE = (
     "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py"
     "::test_court_spectacle_plays_two_rounds_on_official_layout"
 )
+BERZERKERS_MEATGRINDER_SMOKE_CASE = (
+    "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py"
+    "::test_berzerkers_plays_two_rounds_on_official_meatgrinder_layout"
+)
 ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
+        BERZERKERS_MEATGRINDER_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
         "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
         "::test_mercurial_and_coterie_play_two_rounds_on_official_layout",
@@ -42,10 +47,21 @@ ISOLATED_TIMED_SMOKE_CASES = frozenset(
 ISOLATED_TIMED_SMOKE_MODULES = frozenset(
     node.partition("::")[0] for node in ISOLATED_TIMED_SMOKE_CASES
 )
+# These full-roster games pass on their own but can dominate a covered shard.
+QUEUE6_TWO_ROUND_TEST = (
+    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py"
+    "::test_queue6_plays_two_rounds_with_each_legal_strike_force"
+)
+DEDICATED_FULL_ROSTER_SMOKE_CASES = frozenset(
+    {
+        f"{QUEUE6_TWO_ROUND_TEST}[eightbound-strike-force]",
+        f"{QUEUE6_TWO_ROUND_TEST}[rhino-rush]",
+    }
+)
 # These selectors contended in covered runs with a full-roster smoke.
 CONTENDING_SMOKE_SELECTORS = (
     (
-        "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py",
+        BERZERKERS_MEATGRINDER_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
     ),
     (
@@ -132,10 +148,13 @@ def assign_nodes(
 ) -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
     if shard_count < 1 or len(nodes) != len(set(nodes)):
         raise ValueError("Behavioral sharding requires unique nodes and a positive shard count.")
+    dedicated = DEDICATED_FULL_ROSTER_SMOKE_CASES.intersection(nodes)
+    if len(dedicated) >= shard_count:
+        raise ValueError("Behavioral sharding requires room for the ordinary test cases.")
     groups: dict[str, list[str]] = defaultdict(list)
     # Ensure that zero-second observations still distribute across nonempty jobs.
     weights = {node: max(1e-9, seconds) for node, seconds in case_weights(nodes, hints).items()}
-    for node in sorted(nodes):
+    for node in sorted(set(nodes) - dedicated):
         owner, separator, _ = node.partition("::")
         if not separator or "\n" in node or "\r" in node:
             raise ValueError(f"Invalid pytest node ID: {node!r}")
@@ -157,7 +176,7 @@ def assign_nodes(
     shards = _balanced_shards(
         durations=seconds,
         case_seconds=weights,
-        shard_count=shard_count,
+        shard_count=shard_count - len(dedicated),
         additional_serial_cases=ISOLATED_TIMED_SMOKE_CASES,
     )
     assignments = [list(shard.test_files) for shard in shards]
@@ -180,6 +199,7 @@ def assign_nodes(
             else:
                 selectors.append(selector)
         plan.append((tuple(selectors), tuple(sorted(members))))
+    plan.extend(((node,), (node,)) for node in sorted(dedicated))
     if sorted(node for _, members in plan for node in members) != sorted(nodes):
         raise ValueError("Behavioral shard plan does not cover every collected node exactly once.")
     return tuple(plan)

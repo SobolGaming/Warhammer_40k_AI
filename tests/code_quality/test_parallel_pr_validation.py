@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 from scripts.build_test_shards import SERIAL_BEHAVIORAL_CASE, covered_native_checkpoint_cohort
 from scripts.live_behavioral_shards import (
+    DEDICATED_FULL_ROSTER_SMOKE_CASES,
     ISOLATED_TIMED_SMOKE_CASES,
     ISOLATED_TIMED_SMOKE_MODULES,
     assign_nodes,
@@ -87,6 +88,7 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         *native_nodes,
         *canonical_nodes,
         *timed_and_peer_nodes,
+        *sorted(DEDICATED_FULL_ROSTER_SMOKE_CASES),
         *(f"tests/factions/test_{i:02d}.py::test_game" for i in range(30)),
     )
     hint = tmp_path / "durations.json"
@@ -102,6 +104,7 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     assert sum(cohort <= set(selectors) for selectors, _ in measured) == 1
     selectors = tuple(selector for batch, _ in measured for selector in batch)
     assert canonical_module not in selectors
+    assert all(((node,), (node,)) in measured for node in DEDICATED_FULL_ROSTER_SMOKE_CASES)
     assert all(selectors.count(node) == 1 for node in (*canonical_nodes, *timed_and_peer_nodes))
     assert ISOLATED_TIMED_SMOKE_MODULES.isdisjoint(selectors)
     retained = set(retained_canonical_nodes)
