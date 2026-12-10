@@ -2,15 +2,17 @@
 set -euo pipefail
 mkdir -p reports
 capture_resources() {
+  phase="$1"
+  shift
   if ! uv run --no-sync python -B -m scripts.ci_resource_diagnostics \
-    --phase "$1" --output "reports/resource-${1}.json"; then
-    echo "Resource diagnostic capture failed for phase $1; workload status is unchanged." >&2
+    --phase "$phase" --output "reports/resource-${phase}.json" --workload-pid "$$" "$@"; then
+    echo "Resource diagnostic capture failed for phase $phase; workload status is unchanged." >&2
   fi
 }
 finish_resources() {
   workload_status=$?
   trap - EXIT
-  capture_resources after
+  capture_resources after --before reports/resource-before.json --workload-status "$workload_status"
   exit "$workload_status"
 }
 trap finish_resources EXIT
