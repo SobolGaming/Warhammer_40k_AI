@@ -26,11 +26,11 @@
     },
     "ci/behavioral-hosted-timing-hints.json": {
       "before_sha256": null,
-      "after_sha256": "57c4266159331b30832490787fc66b5f392a55d55b777189a6d2a088379eb461",
+      "after_sha256": "b66a8b8d9ffe3b43523fa46edaa9fdbda7c6cad3d18c3a927225919cf372afe5",
       "owners": {
         "@document": {
           "before": null,
-          "after": "57c4266159331b30832490787fc66b5f392a55d55b777189a6d2a088379eb461"
+          "after": "b66a8b8d9ffe3b43523fa46edaa9fdbda7c6cad3d18c3a927225919cf372afe5"
         }
       }
     },
