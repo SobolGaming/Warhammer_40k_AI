@@ -77,6 +77,14 @@ CONTENDING_SMOKE_SELECTORS = (
     (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_MODULE),
     (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_REPLAY_CASE),
 )
+# Covered runs exceeded shard budgets when these workloads shared a runner.
+EXPENSIVE_SELECTOR_PAIRS = (
+    (COURT_SPECTACLE_SMOKE_CASE, "tests/infrastructure/adapters/test_training_admission.py"),
+    (
+        CANONICAL_DEPLOYMENT_COVERAGE_MODULE,
+        "tests/infrastructure/adapters/test_normal_move_scenario.py",
+    ),
+)
 # Keep the existing long-running modules divisible between jobs.
 SPLIT_MODULES = frozenset(
     {
@@ -134,6 +142,10 @@ def _separate_contending_smokes(
             for selectors in assignments
             if selectors is not source
             and SERIAL_BEHAVIORAL_CASE not in selectors
+            and (
+                neighbor not in ISOLATED_TIMED_SMOKE_CASES
+                or ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
+            )
             and not any(
                 selector.partition("::")[0].endswith("_two_rounds.py") for selector in selectors
             )
@@ -183,6 +195,7 @@ def assign_nodes(
         case_seconds=weights,
         shard_count=shard_count,
         additional_serial_cases=ISOLATED_TIMED_SMOKE_CASES,
+        separate_selectors=EXPENSIVE_SELECTOR_PAIRS,
     )
     assignments = [list(shard.test_files) for shard in shards]
     peaks = {

@@ -1099,6 +1099,7 @@ def _balanced_shards(
     cohorts: tuple[Cohort, ...] = (),
     scope: ScopedEvidence | None = None,
     additional_serial_cases: frozenset[str] = frozenset(),
+    separate_selectors: tuple[tuple[str, str], ...] = (),
 ) -> tuple[Shard, ...]:
     if cohorts:
         from scripts.shard_execution_model import allocate
@@ -1122,6 +1123,10 @@ def _balanced_shards(
     for selector in additional_serial_cases.intersection(weights) - {SERIAL_BEHAVIORAL_CASE}:
         weights[selector] *= BEHAVIORAL_CI_WORKERS
     serial_cases = additional_serial_cases | {SERIAL_BEHAVIORAL_CASE}
+    separated: dict[str, set[str]] = {}
+    for left, right in separate_selectors:
+        separated.setdefault(left, set()).add(right)
+        separated.setdefault(right, set()).add(left)
     peaks = _selector_case_peaks(durations, case_seconds)
     parallel_totals = [0.0] * shard_count
     serial_totals = [0.0] * shard_count
@@ -1153,7 +1158,11 @@ def _balanced_shards(
             )
             for index in range(shard_count)
         ]
-        shard_index = 0 if paired and test_file in cohort else min(scores)[2]
+        conflicts = separated.get(test_file, set())
+        eligible = [score for score in scores if conflicts.isdisjoint(assignments[score[2]])]
+        # A serial case adds its full duration to the runner's parallel phase.
+        idle = [score for score in eligible if not serial_totals[score[2]]] if serial else []
+        shard_index = 0 if paired and test_file in cohort else min(idle or eligible or scores)[2]
         assignments[shard_index].append(test_file)
         totals[shard_index] += duration
         if serial:

@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 from scripts.build_test_shards import SERIAL_BEHAVIORAL_CASE, covered_native_checkpoint_cohort
 from scripts.live_behavioral_shards import (
+    COURT_SPECTACLE_SMOKE_CASE,
     ISOLATED_TIMED_SMOKE_CASES,
     ISOLATED_TIMED_SMOKE_MODULES,
     assign_nodes,
@@ -87,6 +88,8 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
         *native_nodes,
         *canonical_nodes,
         *timed_and_peer_nodes,
+        "tests/infrastructure/adapters/test_training_admission.py::test_early_terminal",
+        "tests/infrastructure/adapters/test_normal_move_scenario.py::test_exact_replay",
         *(f"tests/factions/test_{i:02d}.py::test_game" for i in range(30)),
     )
     hint = tmp_path / "durations.json"
@@ -107,6 +110,13 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     retained = set(retained_canonical_nodes)
     assert sum(retained <= set(batch) for batch, _ in measured) == 1
     assert len(measured) == 12
+    serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+    for batch, _ in measured:
+        assert len(serial_cases.intersection(batch)) <= 1
+        if COURT_SPECTACLE_SMOKE_CASE in batch:
+            assert "tests/infrastructure/adapters/test_training_admission.py" not in batch
+        if retained.intersection(batch):
+            assert "tests/infrastructure/adapters/test_normal_move_scenario.py" not in batch
     with pytest.raises(ValueError, match="unique nodes"):
         assign_nodes((*nodes, nodes[0]), hints, 12)
     hint.write_text('{"case_seconds":{"test.py::test":true}}', encoding="utf-8")
