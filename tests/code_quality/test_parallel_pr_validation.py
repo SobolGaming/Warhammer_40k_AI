@@ -387,7 +387,7 @@ def test_weekly_timing_refresh_requires_the_complete_collected_nodes(tmp_path: P
     timed_shards = dict(enumerate(sorted(ISOLATED_TIMED_SMOKE_CASES), 1))
     for index in range(1, 13):
         node = f"tests/factions/test_rule_{index}.py::test_current"
-        planned = []
+        planned: list[str] = []
         if index != 2:
             planned.append(node)
             nodes[node] = float(index)
