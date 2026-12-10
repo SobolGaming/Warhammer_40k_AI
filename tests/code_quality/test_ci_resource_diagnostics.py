@@ -157,18 +157,34 @@ def test_bounded_setup_lane_preserves_selection_coverage_and_failure(
     selectors.sort()  # Real manifests put the native filename before the mirror node.
     serial_selectors = set(mirror_selectors + timed_selectors)
     parallel_selectors = [item for item in selectors if item not in serial_selectors]
+    selector_nodes = {
+        mirror_owner: [SERIAL_BEHAVIORAL_CASE, f"{mirror_owner}::test_neighbor"],
+        NATIVE_PREFIX_OWNER: sorted(
+            node for node in NEW_NODES if node.split("::", 1)[0] == NATIVE_PREFIX_OWNER
+        ),
+    }
+    expected_nodes = {
+        node
+        for selector in selectors
+        for node in selector_nodes.get(
+            selector, [selector if "::" in selector else f"{selector}::test_case"]
+        )
+    }
+    expected_manifest = tmp_path / "expected.json"
+    expected_manifest.write_text(json.dumps(sorted(expected_nodes)), encoding="utf-8")
     executable = tmp_path / "uv"
     executable.write_text(
         f"#!{sys.executable}\n"
         "import json, os, sys\n"
         "from pathlib import Path\n"
         "args = sys.argv[1:]\n"
-        "if any('ISOLATED_TIMED_SMOKE_CASES' in arg for arg in args):\n"
-        "    print(os.environ['TIMED_SMOKE_CASES'])\n"
-        "    sys.exit(0)\n"
+        "if '-c' in args:\n"
+        "    os.execv(sys.executable, [sys.executable, '-B', *args[args.index('-c'):]])\n"
         "if 'pytest' in args:\n"
+        "    expected = Path(os.environ['BEHAVIORAL_EXPECTED_NODES'])\n"
         "    with Path('pytest-calls.jsonl').open('a') as stream:\n"
         "        stream.write(json.dumps({'args': args, "
+        "'expected': json.loads(expected.read_bytes()), "
         "'timing': os.environ['TEST_TIMING_DIR'], "
         "'mirror': os.environ.get('BEHAVIORAL_ISOLATED_MIRROR'), "
         "'fixture_root': os.environ['WH40K_COVERED_FIXTURE_CACHE'], "
@@ -192,7 +208,8 @@ def test_bounded_setup_lane_preserves_selection_coverage_and_failure(
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "SERIAL_STATUS": str(serial_status),
-            "TIMED_SMOKE_CASES": "\n".join(sorted(ISOLATED_TIMED_SMOKE_CASES)),
+            "BEHAVIORAL_EXPECTED_NODES": str(expected_manifest),
+            "PYTHONPATH": str(ROOT),
             "PARALLEL_STATUS": str(parallel_status),
             "SHARD_MANIFEST": str(manifest),
             "SHARD_ID": "2",
@@ -233,6 +250,7 @@ def test_bounded_setup_lane_preserves_selection_coverage_and_failure(
     assert len({str(call["fixture_run"]) for call in calls}) == 1
     assert all(call["fixture_run"] for call in calls)
     observed_selection: list[str] = []
+    observed_authorized_nodes: list[str] = []
     for index, (call, (lane, expected_selection)) in enumerate(
         zip(calls, expected_lanes, strict=True)
     ):
@@ -250,8 +268,21 @@ def test_bounded_setup_lane_preserves_selection_coverage_and_failure(
         assert "--cov-fail-under=0" in args
         assert "--dist=worksteal" in args
         assert call["mirror"] == ("1" if lane == "isolated-mirror" else None)
+        authorized = set(cast(list[str], call["expected"]))
+        if lane == "isolated-mirror":
+            assert authorized == expected_nodes
+            authorized.intersection_update({SERIAL_BEHAVIORAL_CASE})
+        elif lane == "parallel":
+            assert authorized == expected_nodes.difference(timed_selectors)
+            authorized.discard(SERIAL_BEHAVIORAL_CASE)
+        else:
+            assert authorized == set(timed_selectors)
+        observed_authorized_nodes.extend(authorized)
         if lane == "parallel":
-            assert args[args.index("--deselect") + 1] == SERIAL_BEHAVIORAL_CASE
+            assert {args[i + 1] for i, arg in enumerate(args) if arg == "--deselect"} == {
+                SERIAL_BEHAVIORAL_CASE,
+                *timed_selectors,
+            }
             assert call["timing"] == (
                 "reports/timing/remainder" if serial_selectors else "reports/timing"
             )
@@ -259,6 +290,8 @@ def test_bounded_setup_lane_preserves_selection_coverage_and_failure(
             assert call["timing"] == f"reports/timing/{lane}"
             assert f"--junitxml=reports/behavior-shard-2-{lane}.xml" in args
     assert sorted(observed_selection) == sorted(selectors)
+    assert sorted(observed_authorized_nodes) == sorted(expected_nodes)
+    assert json.loads(expected_manifest.read_bytes()) == sorted(expected_nodes)
     # Expand the one file that must keep all six real cases together. The mirror
     # node is selected only in the serial lane and deselected from its owner file.
     native_nodes = {node for node in NEW_NODES if node.split("::", 1)[0] == NATIVE_PREFIX_OWNER}

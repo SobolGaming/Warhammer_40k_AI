@@ -83,6 +83,34 @@ for native_owner in "${native_owners[@]}"; do
     exit 1
   fi
 done
+parallel_expected_nodes="${BEHAVIORAL_EXPECTED_NODES:-}"
+if (( ${#timed_selectors[@]} )); then
+  # Give each pytest worker the exact subset it is responsible for checking.
+  lane_manifests=$(mktemp -d "${RUNNER_TEMP:-$PWD/reports}/lane-nodes.XXXXXX")
+  uv run --no-sync python -B -c '
+import json
+import sys
+from pathlib import Path
+
+from scripts.live_behavioral_shards import ISOLATED_TIMED_SMOKE_CASES
+
+expected, target = map(Path, sys.argv[1:3])
+nodes = json.loads(expected.read_bytes())
+if not isinstance(nodes, list) or any(not isinstance(node, str) for node in nodes):
+    raise ValueError("Behavioral preflight must contain a list of node IDs.")
+if len(nodes) != len(set(nodes)):
+    raise ValueError("Behavioral preflight contains duplicate node IDs.")
+timed = ISOLATED_TIMED_SMOKE_CASES.intersection(nodes)
+if sorted(timed) != sorted(sys.argv[3:]):
+    raise ValueError("Timed smoke selectors differ from the behavioral preflight.")
+(target / "timed.json").write_text(json.dumps(sorted(timed)), encoding="utf-8")
+(target / "parallel.json").write_text(
+    json.dumps([node for node in nodes if node not in timed]), encoding="utf-8"
+)
+' "${BEHAVIORAL_EXPECTED_NODES:?Expected preflight nodes are required}" \
+    "$lane_manifests" "${timed_selectors[@]}"
+  parallel_expected_nodes="$lane_manifests/parallel.json"
+fi
 export WH40K_COVERED_FIXTURE_CACHE
 WH40K_COVERED_FIXTURE_CACHE=$(mktemp -d "${RUNNER_TEMP:-$PWD/reports}/fixture-checkpoints.XXXXXX")
 export WH40K_COVERED_FIXTURE_RUN_ID="${WH40K_COVERED_FIXTURE_CACHE##*/}"
@@ -118,17 +146,22 @@ if (( ${#isolated_selectors[@]} )); then
 fi
 if (( ${#timed_selectors[@]} )); then
   finish_source_index_build
-  if run_covered_isolated_cases isolated-smokes "${timed_selectors[@]}"; then
+  if BEHAVIORAL_EXPECTED_NODES="$lane_manifests/timed.json" \
+    run_covered_isolated_cases isolated-smokes "${timed_selectors[@]}"; then
     echo "Isolated timed smoke cases passed."
   else
     isolated_status=$?
   fi
   coverage_append=(--cov-append)
   parallel_timing_dir="$TEST_TIMING_DIR/remainder"
+  for selector in "${timed_selectors[@]}"; do
+    isolation_args+=(--deselect "$selector")
+  done
 fi
 parallel_status=0
 if (( ${#parallel_paths[@]} )); then
   if TEST_TIMING_DIR="$parallel_timing_dir" \
+    BEHAVIORAL_EXPECTED_NODES="$parallel_expected_nodes" \
     uv run --no-sync python -m pytest "${parallel_paths[@]}" "${isolation_args[@]}" "${coverage_append[@]}" \
     "${source_index_args[@]}" \
     -n auto \
