@@ -2,7 +2,7 @@
   "policy": "rules-engine-performance-v3",
   "base": "334aa879ba3621d5368f86e6f6b550d211529896",
   "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
-  "operation_map_sha256": "d7dec164c5206fdfe7a5323313f0a7e07cc9fba5aaad451b938a23166ab189f9",
+  "operation_map_sha256": "685f270c7d3d80015ce1df29c7d5a8da582377cba67fe8d1e9a70d23abaa99b9",
   "changes": {
     ".github/workflows/ci.yml": {
       "before_sha256": "b8fc05bf2185cfbd30f507a138a73f14cb839ccd3bbe4c261de961dc27b4aff2",
@@ -26,31 +26,31 @@
     },
     "ci/behavioral-hosted-timing-hints.json": {
       "before_sha256": null,
-      "after_sha256": "1cc42766fd2fd6ebe3b32c545b55312fdb37e41b356edfee8f42c11f974ac77a",
+      "after_sha256": "26845d40c2133525c0782c94254c94f7a6207362a90c6309660f1ae083fd912e",
       "owners": {
         "@document": {
           "before": null,
-          "after": "1cc42766fd2fd6ebe3b32c545b55312fdb37e41b356edfee8f42c11f974ac77a"
+          "after": "26845d40c2133525c0782c94254c94f7a6207362a90c6309660f1ae083fd912e"
         }
       }
     },
     "ci/quality_shards/all.txt": {
       "before_sha256": "701430bd8fd14c2b48491af71dfee6e2fd51b9aecfa7e8883cfd5d090a01743d",
-      "after_sha256": "5268224c502360b034f3f4598c74d0a5461dbcd49020389ae8b8468e522727fb",
+      "after_sha256": "db82aad21a32229017a4e7fa4117388003fb907c9617c84b24c70173a0183d8f",
       "owners": {
         "@document": {
           "before": "701430bd8fd14c2b48491af71dfee6e2fd51b9aecfa7e8883cfd5d090a01743d",
-          "after": "5268224c502360b034f3f4598c74d0a5461dbcd49020389ae8b8468e522727fb"
+          "after": "db82aad21a32229017a4e7fa4117388003fb907c9617c84b24c70173a0183d8f"
         }
       }
     },
     "ci/quality_shards/shard-4.txt": {
       "before_sha256": "e5502bb119a80cf25a8dcd7d910d35c9fd93018e4d33194a865bf9e2bf416763",
-      "after_sha256": "7a599da8b7176ccf1c7c6075a1309e9902332d0668f926548d0e97eb2e4be6bc",
+      "after_sha256": "8fa34a8b23f2f0acd3a5765fe47dd3f57a01856f3a0017aa54f3af992aed4806",
       "owners": {
         "@document": {
           "before": "e5502bb119a80cf25a8dcd7d910d35c9fd93018e4d33194a865bf9e2bf416763",
-          "after": "7a599da8b7176ccf1c7c6075a1309e9902332d0668f926548d0e97eb2e4be6bc"
+          "after": "8fa34a8b23f2f0acd3a5765fe47dd3f57a01856f3a0017aa54f3af992aed4806"
         }
       }
     },
@@ -386,21 +386,31 @@
     },
     "docs/performance/policy-v3/operation-map.json": {
       "before_sha256": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-      "after_sha256": "19a7b0c37330c66f324d800e888dffbe473d411c878d115bd5af60f018cd6684",
+      "after_sha256": "9f8f7690b071c540faab0173d513a086780f371e349330d52a25c04024683e79",
       "owners": {
         "@document": {
           "before": "eff8ff53e8650142fbab89497a0228909a42fc015698e4b6757fd967c5075910",
-          "after": "19a7b0c37330c66f324d800e888dffbe473d411c878d115bd5af60f018cd6684"
+          "after": "9f8f7690b071c540faab0173d513a086780f371e349330d52a25c04024683e79"
+        }
+      }
+    },
+    "scripts/build_test_shards.py": {
+      "before_sha256": "aac0e585f9a40fcf3850286665d8697bee7408dac3ac21c4f206aee4b52a60ea",
+      "after_sha256": "bec8d47ef9d80fc16af4ca5088fc807672954b3fd016965a3fe3ef8b8b6e593f",
+      "owners": {
+        "_balanced_shards": {
+          "before": "2ba84d4025483ae86337b9c5d8ecbd32fee2e58be1ba78f2057613eee0606107",
+          "after": "ffa37ec73a02e974785210a249c440d215649be6a1f4fb9c3196ed8c69d336fe"
         }
       }
     },
     "scripts/live_behavioral_shards.py": {
       "before_sha256": "c02c94918f231d32ccf8c8b22c80c610208f194cf81d2cdb5ee65bcc6409d70c",
-      "after_sha256": "34e36299d69005ec95439bb6d1a0673cede050462c8bac986ed4fae31a999bc1",
+      "after_sha256": "d266512e1f407ed772f52487e8dfbdf1dd07fa4b692b61b872354492acb967f9",
       "owners": {
         "@module": {
           "before": "eab703ddc9b96fc4ae9b2602aea4761a2f5edc8f67e0b7d38d91cea8d23c6798",
-          "after": "92d1213417750198c749f7202f706c65ebe44a16d1f19737bdf4afb017190c60"
+          "after": "1af945b9af8cc699f8c2878342515ea3db755ca45c0ed57fff1312f6e0158516"
         },
         "_separate_contending_smokes": {
           "before": null,
@@ -408,11 +418,25 @@
         },
         "assign_nodes": {
           "before": "34c5e084c72fc430546da0191528f83300d71bc0bb51d757430adbc372b30841",
-          "after": "80c29904b23c41dd43e59fed3d8422268b3db953b328506e1a116b76ebba9735"
+          "after": "cfc618d95614510aeb408d0beada338f525e97aca18785f112a41999f27cd9a2"
         },
         "build_plan": {
           "before": "d90f731d90af8b840ad762b32af36003f7196c428331f9890881edf2b921de4f",
           "after": "ee37a1f5e54282706d5ec4e7671800fb0b3faf9fe7ba6bd5fd5799b978f87567"
+        },
+        "refresh_hints": {
+          "before": "59eb5921ee53299c1704734b0b85e5a3e2d8888eef2a13f5f73888ea7315ad1b",
+          "after": "9bea7b1def6f40fc2be1c3616be2be9ee5319452eccc3ea8b82e170edee1ceaa"
+        }
+      }
+    },
+    "scripts/run_behavioral_coverage.sh": {
+      "before_sha256": "a71293ec646fc1d0591ba5d4d2e640d1b0fb3a789f40700316ecf9ba448c75fb",
+      "after_sha256": "af71cbcec5e9bb323edf002077007a87c5315ac755914c5171f1264bea3fba1c",
+      "owners": {
+        "@document": {
+          "before": "a71293ec646fc1d0591ba5d4d2e640d1b0fb3a789f40700316ecf9ba448c75fb",
+          "after": "af71cbcec5e9bb323edf002077007a87c5315ac755914c5171f1264bea3fba1c"
         }
       }
     },
@@ -1724,6 +1748,20 @@
         }
       }
     },
+    "tests/code_quality/test_ci_resource_diagnostics.py": {
+      "before_sha256": "a61c958b4b863eef33c61ebad9ada1224dd3d3742b4bb96f3def63adb45b0076",
+      "after_sha256": "c30579f92cfff9217b32f8b57a7d2c3ef9a31707722f35ec84b71a55bab92e9f",
+      "owners": {
+        "test_bounded_setup_lane_preserves_selection_coverage_and_failure": {
+          "before": "44f8a5a00e89a7a49f26a6676c1f592092ca1a957e14eb9615500bfeb51b2c24",
+          "after": "9e69773852d1652a5ac9ee0c06620cc1fa5622971ad75261040d464fd6bc28db"
+        },
+        "test_diagnostic_failure_never_masks_inner_workload_status": {
+          "before": "36689af65c94957dd0fc55493ede74e43f088b8751bf881753a759aac02234b1",
+          "after": "27f421188b48d70ebde77e3804a076c4ceab7ec0a3dc104158209c5c0d5f0c3a"
+        }
+      }
+    },
     "tests/code_quality/test_order61_embark.py": {
       "before_sha256": "349536f6d5acd6e7c10fc666a6318173356416c0dfac6b24e28bef512236505b",
       "after_sha256": "795f92b481c8544c2beecb48a354bd5b9825dff74a73ec012bd8b8720affe634",
@@ -1736,11 +1774,23 @@
     },
     "tests/code_quality/test_parallel_pr_validation.py": {
       "before_sha256": "0bc3f7a3fca3f02a89d046c8137f8e2918bc1ba722b14e47d594f6b3b5fc1f9d",
-      "after_sha256": "d43fa6bea2400b77df95d8d192671f356234a5e7c2fb59e43788612b8f7242f3",
+      "after_sha256": "580e9c3bef2a7d2dd02b7dbdb2def5705ac2878e8f85d279c628a07470de9bd3",
       "owners": {
+        "@module": {
+          "before": "3d5d524eed40b3af0824acd8ae29f9e051fc02ebf96d0a4ee93be9527db1bad2",
+          "after": "46db262087cdebef325e21c00b1388bd9b5097fd7b46b20e71f42b4d3b190b0d"
+        },
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "before": "e79d68832b1ed6bb20501376fda6417b18a37770f0034d82b1accb520d4722b5",
+          "after": "06d8de6efbe7a64996dc18b58803e6ff3a7d83d71dec5fd094477f9f7663dc6b"
+        },
         "test_full_roster_smokes_are_separated_from_contending_workloads": {
           "before": null,
           "after": "e0acc41991754efd2fb28cfa2ba8acf3b6d01ee8b5367496459b92a6f5c7b491"
+        },
+        "test_weekly_timing_refresh_requires_the_complete_collected_nodes": {
+          "before": "3682fa88985293eb8b01bd2479a01f50f6309c49ea0939aa3b6be3fe510557da",
+          "after": "52bfb904ef7f474b6552efb9e994b95841f5f6e703ec2dbad9b817d1d81d91e7"
         }
       }
     },
@@ -2043,8 +2093,8 @@
         "covered-shard-workload"
       ],
       "selected_families": [],
-      "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
-      "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
       "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "FACTION_INTEGRATION.md": {
@@ -2063,8 +2113,8 @@
         "queue6-behavioral-hosted-timing-hints"
       ],
       "selected_families": [],
-      "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
-      "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
       "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "ci/quality_shards/all.txt": {
@@ -2424,6 +2474,17 @@
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
     },
+    "scripts/build_test_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-worksteal-dispatch",
+        "covered-native-checkpoint-cohort"
+      ],
+      "selected_families": [],
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
+    },
     "scripts/live_behavioral_shards.py": {
       "category": "rule_semantics",
       "operations": [
@@ -2431,8 +2492,19 @@
         "queue6-live-behavioral-shards"
       ],
       "selected_families": [],
-      "rationale": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
-      "source_obligation": "Use observed hosted case timings, assign the Queue 6 integration cases separately, and relocate only documented contenders when they share a smoke shard.",
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
+    },
+    "scripts/run_behavioral_coverage.sh": {
+      "category": "rule_semantics",
+      "operations": [
+        "covered-resource-diagnostics",
+        "covered-shard-workload"
+      ],
+      "selected_families": [],
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
       "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "src/warhammer40k_core/_engine_build_manifest.json": {
@@ -3195,6 +3267,16 @@
       "source_obligation": "Implement the v995 Goretrack Onslaught and Possessed Slaughterband phase, transport, Eightbound, enhancement and Stratagem effects through native engine authority.",
       "unchanged_work": "Use the registered workloads and existing samples and semantic assertions. The new source-specific branches preserve ordinary eligibility, dice and replay paths."
     },
+    "tests/code_quality/test_ci_resource_diagnostics.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "covered-resource-diagnostics"
+      ],
+      "selected_families": [],
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
+    },
     "tests/code_quality/test_order61_embark.py": {
       "category": "governance",
       "operations": [],
@@ -3204,12 +3286,15 @@
       "unchanged_work": null
     },
     "tests/code_quality/test_parallel_pr_validation.py": {
-      "category": "governance",
-      "operations": [],
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors",
+        "queue6-live-behavioral-shards"
+      ],
       "selected_families": [],
-      "rationale": "Record the exact current Queue 6 operation inventory and measured qualification evidence.",
-      "source_obligation": null,
-      "unchanged_work": null
+      "rationale": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "source_obligation": "Use observed hosted case timings, reserve one-worker covered phases for timed smokes, and assign each case and protected checkpoint cohort exactly once.",
+      "unchanged_work": "The revised plan keeps every selected test once in twelve shards, honors the existing checkpoint cohort, and uses the same execution and coverage gates."
     },
     "tests/disembark_eligibility_helpers.py": {
       "category": "rule_semantics",

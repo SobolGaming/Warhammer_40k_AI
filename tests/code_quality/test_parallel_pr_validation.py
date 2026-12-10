@@ -9,7 +9,14 @@ from pathlib import Path
 
 import pytest
 from scripts.build_test_shards import SERIAL_BEHAVIORAL_CASE, covered_native_checkpoint_cohort
-from scripts.live_behavioral_shards import assign_nodes, case_weights, refresh_hints, timing_hints
+from scripts.live_behavioral_shards import (
+    ISOLATED_TIMED_SMOKE_CASES,
+    ISOLATED_TIMED_SMOKE_MODULES,
+    assign_nodes,
+    case_weights,
+    refresh_hints,
+    timing_hints,
+)
 from scripts.performance_scope import skip_receipt
 from scripts.quality_evidence import EvidenceError, validate_performance
 from tools import performance_tool_inputs_content as content
@@ -71,10 +78,15 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
             for case_id in ("deep-scout-vehicle", "vehicle-scout-deep", "scout-deep-vehicle")
         ),
     )
+    timed_and_peer_nodes = (
+        *sorted(ISOLATED_TIMED_SMOKE_CASES),
+        *(f"{module}::test_setup_control" for module in sorted(ISOLATED_TIMED_SMOKE_MODULES)),
+    )
     nodes = (
         SERIAL_BEHAVIORAL_CASE,
         *native_nodes,
         *canonical_nodes,
+        *timed_and_peer_nodes,
         *(f"tests/factions/test_{i:02d}.py::test_game" for i in range(30)),
     )
     hint = tmp_path / "durations.json"
@@ -90,7 +102,8 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     assert sum(cohort <= set(selectors) for selectors, _ in measured) == 1
     selectors = tuple(selector for batch, _ in measured for selector in batch)
     assert canonical_module not in selectors
-    assert all(selectors.count(node) == 1 for node in canonical_nodes)
+    assert all(selectors.count(node) == 1 for node in (*canonical_nodes, *timed_and_peer_nodes))
+    assert ISOLATED_TIMED_SMOKE_MODULES.isdisjoint(selectors)
     retained = set(retained_canonical_nodes)
     assert sum(retained <= set(batch) for batch, _ in measured) == 1
     assert len(measured) == 12
@@ -371,16 +384,32 @@ def test_current_comparison_binds_generated_contracts_compactly_without_scope_re
 
 def test_weekly_timing_refresh_requires_the_complete_collected_nodes(tmp_path: Path) -> None:
     nodes = {}
+    timed_shards = dict(enumerate(sorted(ISOLATED_TIMED_SMOKE_CASES), 1))
     for index in range(1, 13):
         node = f"tests/factions/test_rule_{index}.py::test_current"
-        nodes[node] = float(index)
-        _write(tmp_path, f"plan/shard-{index}.json", json.dumps([node]))
-        _write(
-            tmp_path,
-            f"reports/behavior-shard-{index}.xml",
-            f'<testsuite tests="1"><testcase classname="tests.factions.test_rule_{index}" '
-            f'name="test_current" time="{index}"/></testsuite>',
-        )
+        planned = []
+        if index != 2:
+            planned.append(node)
+            nodes[node] = float(index)
+            _write(
+                tmp_path,
+                f"reports/behavior-shard-{index}.xml",
+                f'<testsuite tests="1"><testcase classname="tests.factions.test_rule_{index}" '
+                f'name="test_current" time="{index}"/></testsuite>',
+            )
+        if index in timed_shards:
+            timed = timed_shards[index]
+            module, _, test = timed.partition("::")
+            namespace = module.removesuffix(".py").replace("/", ".")
+            planned.append(timed)
+            nodes[timed] = float(index + 20)
+            _write(
+                tmp_path,
+                f"reports/behavior-shard-{index}-isolated-smokes.xml",
+                f'<testsuite tests="1"><testcase classname="{namespace}" '
+                f'name="{test}" time="{index + 20}"/></testsuite>',
+            )
+        _write(tmp_path, f"plan/shard-{index}.json", json.dumps(planned))
     output = tmp_path / "durations.json"
     refresh_hints(tmp_path / "reports", tmp_path / "plan", output, "trusted scheduled fixture")
     assert timing_hints(output) == nodes

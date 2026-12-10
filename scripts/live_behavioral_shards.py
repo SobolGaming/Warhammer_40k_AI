@@ -27,11 +27,26 @@ CANONICAL_REFERENCE_CASE_PREFIX = (
     f"{CANONICAL_DEPLOYMENT_COVERAGE_MODULE}::"
     "test_reference_case_ordinary_prefixes_geometry_and_feasible_gaps["
 )
+# These games have short internal deadlines and timed out under worker contention.
+COURT_SPECTACLE_SMOKE_CASE = (
+    "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py"
+    "::test_court_spectacle_plays_two_rounds_on_official_layout"
+)
+ISOLATED_TIMED_SMOKE_CASES = frozenset(
+    {
+        COURT_SPECTACLE_SMOKE_CASE,
+        "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
+        "::test_mercurial_and_coterie_play_two_rounds_on_official_layout",
+    }
+)
+ISOLATED_TIMED_SMOKE_MODULES = frozenset(
+    node.partition("::")[0] for node in ISOLATED_TIMED_SMOKE_CASES
+)
 # These selectors contended in covered runs with a full-roster smoke.
 CONTENDING_SMOKE_SELECTORS = (
     (
         "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py",
-        "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py",
+        COURT_SPECTACLE_SMOKE_CASE,
     ),
     (
         "tests/factions/aeldari/integration/test_anvanth_two_rounds.py",
@@ -127,6 +142,7 @@ def assign_nodes(
         selector = owner
         if (
             node == SERIAL_BEHAVIORAL_CASE
+            or node in ISOLATED_TIMED_SMOKE_CASES
             or owner in SPLIT_MODULES
             or node.startswith(CANONICAL_REFERENCE_CASE_PREFIX)
         ):
@@ -138,7 +154,12 @@ def assign_nodes(
         selector: math.fsum(weights[node] for node in members)
         for selector, members in groups.items()
     }
-    shards = _balanced_shards(durations=seconds, case_seconds=weights, shard_count=shard_count)
+    shards = _balanced_shards(
+        durations=seconds,
+        case_seconds=weights,
+        shard_count=shard_count,
+        additional_serial_cases=ISOLATED_TIMED_SMOKE_CASES,
+    )
     assignments = [list(shard.test_files) for shard in shards]
     peaks = {
         selector: max(weights[node] for node in members) for selector, members in groups.items()
@@ -150,8 +171,11 @@ def assign_nodes(
         members: list[str] = []
         for selector in sorted(assignment):
             members.extend(groups[selector])
-            if selector == CANONICAL_DEPLOYMENT_COVERAGE_MODULE:
-                # Keep the other cases together without selecting the split variants again.
+            if (
+                selector == CANONICAL_DEPLOYMENT_COVERAGE_MODULE
+                or selector in ISOLATED_TIMED_SMOKE_MODULES
+            ):
+                # Preserve grouping while allowing the runner to select each case once.
                 selectors.extend(groups[selector])
             else:
                 selectors.append(selector)
@@ -219,9 +243,14 @@ def refresh_hints(junit: Path, plan: Path, output: Path, source: str) -> None:
         nodes = cast(list[str], json.loads(member.read_bytes()))
         if not nodes or len(nodes) != len(set(nodes)) or case_seconds.keys() & set(nodes):
             raise ValueError("Weekly timing inventory must have disjoint nonempty shards.")
-        report_names = [f"behavior-shard-{index}.xml"]
+        timed_smokes = ISOLATED_TIMED_SMOKE_CASES.intersection(nodes)
+        report_names = []
+        if set(nodes) - timed_smokes - {SERIAL_BEHAVIORAL_CASE}:
+            report_names.append(f"behavior-shard-{index}.xml")
         if SERIAL_BEHAVIORAL_CASE in nodes:
             report_names.append(f"behavior-shard-{index}-isolated-mirror.xml")
+        if timed_smokes:
+            report_names.append(f"behavior-shard-{index}-isolated-smokes.xml")
         expected_reports.update(report_names)
         files = frozenset(node.split("::", 1)[0] for node in nodes)
         observed: dict[str, float] = {}

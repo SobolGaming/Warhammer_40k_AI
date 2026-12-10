@@ -47014,11 +47014,15 @@
     },
     "queue6-live-behavioral-shards": {
       "paths": [
-        "scripts/live_behavioral_shards.py"
+        "scripts/live_behavioral_shards.py",
+        "tests/code_quality/test_parallel_pr_validation.py"
       ],
       "owners": [
         "_separate_contending_smokes",
-        "build_plan"
+        "build_plan",
+        "refresh_hints",
+        "test_full_roster_smokes_are_separated_from_contending_workloads",
+        "test_weekly_timing_refresh_requires_the_complete_collected_nodes"
       ],
       "families": [],
       "sensitive": false,

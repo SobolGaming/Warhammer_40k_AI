@@ -49,11 +49,20 @@ fi
 isolated_status=0
 parallel_timing_dir="$TEST_TIMING_DIR"
 isolated_case="tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py::test_exact_mirror_deploys_all_78_models_and_replays_to_battle"
+timed_cases=$(uv run --no-sync python -B -c '
+from scripts.live_behavioral_shards import ISOLATED_TIMED_SMOKE_CASES
+
+print("\n".join(sorted(ISOLATED_TIMED_SMOKE_CASES)))
+')
+timed_cases=$'\n'"$timed_cases"$'\n'
 isolated_selectors=()
+timed_selectors=()
 parallel_paths=()
 for selector in "${shard_paths[@]}"; do
   if [[ "$selector" == "$isolated_case" ]]; then
     isolated_selectors+=("$selector")
+  elif [[ "$timed_cases" == *$'\n'"$selector"$'\n'* ]]; then
+    timed_selectors+=("$selector")
   else
     parallel_paths+=("$selector")
   fi
@@ -78,12 +87,12 @@ export WH40K_COVERED_FIXTURE_CACHE
 WH40K_COVERED_FIXTURE_CACHE=$(mktemp -d "${RUNNER_TEMP:-$PWD/reports}/fixture-checkpoints.XXXXXX")
 export WH40K_COVERED_FIXTURE_RUN_ID="${WH40K_COVERED_FIXTURE_CACHE##*/}"
 isolation_args=(--deselect "$isolated_case")
-if (( ${#isolated_selectors[@]} )); then
-  # Keep bounded full-roster setup separate from concurrent coverage work.
-  # The isolated mirror publishes the ordinary setup checkpoint for the native modules.
-  if BEHAVIORAL_ISOLATED_MIRROR=1 TEST_TIMING_DIR="$TEST_TIMING_DIR/isolated-mirror" \
-    uv run --no-sync python -m pytest "${isolated_selectors[@]}" \
-        "${source_index_args[@]}" \
+coverage_append=()
+run_covered_isolated_cases() {
+  local lane=$1
+  shift
+  TEST_TIMING_DIR="$TEST_TIMING_DIR/$lane" \
+    uv run --no-sync python -m pytest "$@" "${source_index_args[@]}" "${coverage_append[@]}" \
       -n 1 \
       --dist=worksteal \
       -o faulthandler_timeout=180 \
@@ -94,19 +103,33 @@ if (( ${#isolated_selectors[@]} )); then
       --cov-fail-under=0 \
       --durations=100 \
       --durations-min=0.1 \
-      --junitxml="reports/behavior-shard-${SHARD_ID}-isolated-mirror.xml"; then
+      --junitxml="reports/behavior-shard-${SHARD_ID}-$lane.xml"
+}
+if (( ${#isolated_selectors[@]} )); then
+  # The isolated mirror publishes the ordinary setup checkpoint for the native modules.
+  if BEHAVIORAL_ISOLATED_MIRROR=1 run_covered_isolated_cases isolated-mirror "${isolated_selectors[@]}"; then
     echo "Isolated covered setup cases passed."
   else
     isolated_status=$?
   fi
-  isolation_args=(--deselect "$isolated_case" --cov-append)
+  coverage_append=(--cov-append)
   parallel_timing_dir="$TEST_TIMING_DIR/remainder"
   finish_source_index_build
+fi
+if (( ${#timed_selectors[@]} )); then
+  finish_source_index_build
+  if run_covered_isolated_cases isolated-smokes "${timed_selectors[@]}"; then
+    echo "Isolated timed smoke cases passed."
+  else
+    isolated_status=$?
+  fi
+  coverage_append=(--cov-append)
+  parallel_timing_dir="$TEST_TIMING_DIR/remainder"
 fi
 parallel_status=0
 if (( ${#parallel_paths[@]} )); then
   if TEST_TIMING_DIR="$parallel_timing_dir" \
-    uv run --no-sync python -m pytest "${parallel_paths[@]}" "${isolation_args[@]}" \
+    uv run --no-sync python -m pytest "${parallel_paths[@]}" "${isolation_args[@]}" "${coverage_append[@]}" \
     "${source_index_args[@]}" \
     -n auto \
     --dist=worksteal \
