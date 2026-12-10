@@ -80,7 +80,25 @@ jobs:
         run: |
           hints="$RUNNER_TEMP/behavioral-timing-hints/durations.json"
           if [ ! -f "$hints" ]; then
-            hints="ci/test_shards/durations.json"
+            hints="$RUNNER_TEMP/behavioral-fallback.json"
+            uv run --no-sync python -B - "$hints" <<'PYTHON'
+          import json
+          import sys
+          from pathlib import Path
+
+          from scripts.live_behavioral_shards import timing_hints
+
+          checked_in = timing_hints(Path("ci/test_shards/durations.json"))
+          observed = timing_hints(Path("ci/behavioral-hosted-timing-hints.json"))
+          weights = checked_in | {
+              case: max(checked_in.get(case, seconds), seconds)
+              for case, seconds in observed.items()
+          }
+          Path(sys.argv[1]).write_text(
+              json.dumps({"case_seconds": weights}, sort_keys=True) + "\n",
+              encoding="utf-8",
+          )
+          PYTHON
           fi
           uv run --no-sync python -B scripts/build_test_shards.py --check --shard-count 12 \
             --hint-path "$hints" --write-live-plan "$RUNNER_TEMP/behavioral-plan"

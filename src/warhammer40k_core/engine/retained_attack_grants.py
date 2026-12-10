@@ -36,19 +36,20 @@ _identifier = IdentifierValidator(GameLifecycleError)
 @dataclass(frozen=True, slots=True)
 class RetainedAttackGrant:
     reaction_kind: DestructionReactionKind
-    trigger_roll_threshold: int
+    trigger_roll_threshold: int | None
     requires_not_shot_or_fought_this_phase: bool
     shooting_hazardous_tests_automatically_pass: bool
     requires_destroyed_by_melee_attack: bool
 
     def source_payload(self) -> dict[str, JsonValue]:
         payload: dict[str, JsonValue] = {
-            "trigger_roll_threshold": self.trigger_roll_threshold,
             "requires_not_shot_or_fought_this_phase": self.requires_not_shot_or_fought_this_phase,
             "shooting_hazardous_tests_automatically_pass": (
                 self.shooting_hazardous_tests_automatically_pass
             ),
         }
+        if self.trigger_roll_threshold is not None:
+            payload["trigger_roll_threshold"] = self.trigger_roll_threshold
         if self.requires_destroyed_by_melee_attack:
             payload["requires_destroyed_by_melee_attack"] = True
         return payload
@@ -61,11 +62,10 @@ def retained_attack_grant_for_effect(effect: RuleEffectSpec) -> RetainedAttackGr
         or parameters.get("ability") != RETAINED_ATTACK_ABILITY
     ):
         return None
-    if parameters.keys() - {"requires_destroyed_by_melee_attack"} != {
+    if parameters.keys() - {"requires_destroyed_by_melee_attack", "trigger_roll_threshold"} != {
         "ability",
         "actions",
         "optional",
-        "trigger_roll_threshold",
         "requires_not_shot_or_fought_this_phase",
         "shooting_hazardous_tests_automatically_pass",
     }:
@@ -78,21 +78,29 @@ def retained_attack_grant_for_effect(effect: RuleEffectSpec) -> RetainedAttackGr
     actions = parameters["actions"]
     if not isinstance(actions, tuple) or actions not in kinds:
         raise GameLifecycleError("Retained attack grant action combination is unsupported.")
-    threshold = parameters["trigger_roll_threshold"]
+    threshold = parameters.get("trigger_roll_threshold")
     previous = parameters["requires_not_shot_or_fought_this_phase"]
     hazardous = parameters["shooting_hazardous_tests_automatically_pass"]
     melee_only = parameters.get("requires_destroyed_by_melee_attack", False)
     if (
         parameters["optional"] is not True
-        or type(threshold) is not int
-        or not 2 <= threshold <= 6
+        or (
+            "trigger_roll_threshold" in parameters
+            and (type(threshold) is not int or not 2 <= threshold <= 6)
+        )
         or type(previous) is not bool
         or type(hazardous) is not bool
         or type(melee_only) is not bool
         or (hazardous and "shoot" not in actions)
     ):
         raise GameLifecycleError("Retained attack grant permissions are invalid.")
-    return RetainedAttackGrant(kinds[actions], threshold, previous, hazardous, melee_only)
+    return RetainedAttackGrant(
+        kinds[actions],
+        threshold if type(threshold) is int else None,
+        previous,
+        hazardous,
+        melee_only,
+    )
 
 
 def retained_attack_descriptor_for_clause(clause: RuleClause) -> RetainedAttackGrant | None:
@@ -116,8 +124,10 @@ def retained_attack_descriptor_for_clause(clause: RuleClause) -> RetainedAttackG
     ):
         raise GameLifecycleError("Retained attack catalog clause shape is unsupported.")
     descriptor = retained_attack_grant_for_effect(clause.effects[0])
-    if descriptor is None:
-        raise GameLifecycleError("Retained attack catalog clause must grant retained attacks.")
+    if descriptor is None or descriptor.trigger_roll_threshold is None:
+        raise GameLifecycleError(
+            "Retained attack catalog clause must grant a rolled retained attack."
+        )
     return descriptor
 
 

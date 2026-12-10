@@ -7000,7 +7000,7 @@
     }
   ],
   "equivalent_group_count": 321,
-  "exact_text_only_member_count": 3114,
+  "exact_text_only_member_count": 3110,
   "generated_by": "uv run python tools/generate_ability_support_matrix.py",
   "member_count": 4099,
   "members": [
@@ -88102,7 +88102,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "8d35fef8cc66c0c7ea383c35c7dfe86215311cfd6f9255f1eb39b22c36d8b876",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:goretrack-onslaught:000010086002",
@@ -88112,7 +88112,9 @@
       "rule_id": "000010086002",
       "rule_name": "Murderous Onslaught",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:murderous-onslaught"
+      ],
       "semantic_context_hash": "121c3831d29746c7f0c922894d6ad9bb0eeb7bcffda362271aa36a531fda9d18",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88130,7 +88132,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "0653e0fa8f73a6dc951dee75987c51303673a3240c897186482703ea2b4d4486",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:goretrack-onslaught:000010086003",
@@ -88140,7 +88142,9 @@
       "rule_id": "000010086003",
       "rule_name": "Aggressive Deployment",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:aggressive-deployment"
+      ],
       "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88158,7 +88162,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "f4f90211d29b778a87c21535fc780a540e37c2ab2ec049ebb610a6e4f2cf112c",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:goretrack-onslaught:000010086004",
@@ -88168,7 +88172,11 @@
       "rule_id": "000010086004",
       "rule_name": "Unleash Hell",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:unleash-hell:hit",
+        "40k.app:world-eaters:goretrack-onslaught:unleash-hell:suppression",
+        "40k.app:world-eaters:goretrack-onslaught:unleash-hell:vehicle"
+      ],
       "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88186,7 +88194,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "ae50299dd3e3390962bb1bb3fe8363888248f9824845fca14297c3829f1f5fd2",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:goretrack-onslaught:000010086005",
@@ -88196,7 +88204,9 @@
       "rule_id": "000010086005",
       "rule_name": "Infernal Infusion",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:infernal-infusion"
+      ],
       "semantic_context_hash": "365b7d9ef0a7b91c0f5e36cfc93cc95ec0e139d598c89ac7bd45bc5d60ec8f97",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88326,7 +88336,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "716f14a9acf9b32b35b982df8f17d502b53dde1cd8d393ba7e0534271091fafc",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:possessed-slaughterband:000010082002",
@@ -88336,7 +88346,9 @@
       "rule_id": "000010082002",
       "rule_name": "Malicious Vigour",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:malicious-vigour"
+      ],
       "semantic_context_hash": "23a6b6d96c5d81b04cf61e6a6ca4a7abbcf383d27eb9b2f07c6ff4b52a520418",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88354,7 +88366,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "6135f22e30530ae59c9d9625af3931dfbc0fb3bedef189259e15c7d475fd4a10",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:possessed-slaughterband:000010082003",
@@ -88364,7 +88376,9 @@
       "rule_id": "000010082003",
       "rule_name": "Killing Clarity",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:killing-clarity"
+      ],
       "semantic_context_hash": "52610b2cb2c9f63ca093f0d647113b8ba728307c66b109984b7ad156927c5ae1",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88382,7 +88396,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "72283e64acb8a906ca8df56d43bc04a1801eebc74f047be6af79262f615bf2e7",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:possessed-slaughterband:000010082004",
@@ -88392,7 +88406,9 @@
       "rule_id": "000010082004",
       "rule_name": "Frenzied Focus",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:frenzied-focus"
+      ],
       "semantic_context_hash": "95d00321e27a8f1a04e8767791d715b6ea58bfa6e3c9b43f02ea35dbf11e1600",
       "semantic_hash": null,
       "source_row_ids": [
@@ -88410,7 +88426,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "d7b7cc4ac2a3b5794306d0613377c56d79bf01c3fa978441e06917e5e043b7eb",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:enhancement:world-eaters:possessed-slaughterband:000010082005",
@@ -88420,7 +88436,9 @@
       "rule_id": "000010082005",
       "rule_name": "Violent Demise",
       "rules_surface": "enhancement",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:violent-demise"
+      ],
       "semantic_context_hash": "3c40f8b20f5f268aacf351339803f9d01f99a4100f655683b29fbc7c657e48f4",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120531,8 +120549,8 @@
         "unsupported_language"
       ],
       "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "8e822f6bb48648d40b1cb25897599ad83d55b5226160fcdce159e43c45a37e91",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_hash": "1755313a413992f26f66c7996f99eddea075713391f306798eee56b278963981",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:goretrack-onslaught:000010087002",
@@ -120542,8 +120560,10 @@
       "rule_id": "000010087002",
       "rule_name": "ENDLESS PURSUIT OF VIOLENCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
-      "semantic_context_hash": "0da9f1a5ce01e6a33aa45c522cd154964ac454ac96ce1b1a376c9785aebaedfe",
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:endless-pursuit-of-violence:apply"
+      ],
+      "semantic_context_hash": "d589e85b30cf8672d873bd63b947c0e0cd8f026bcb15c650eaf7b2d00d9872b0",
       "semantic_hash": null,
       "source_row_ids": [
         "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010087002"
@@ -120560,7 +120580,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "a0c060078ed33c58b5b194f50cf38dc9e019fada4aee4aaf3dbe9e60a37c26ef",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:goretrack-onslaught:000010087003",
@@ -120570,7 +120590,9 @@
       "rule_id": "000010087003",
       "rule_name": "SMASH THROUGH",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:smash-through"
+      ],
       "semantic_context_hash": "65643d4c1773300034605471ec54d17a06d4dd26005b9aaa5776aed521819242",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120588,7 +120610,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "e0b088bc23419e7142f8f40b0c66a00f49ee0349805dac59e80029a7952933ea",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:goretrack-onslaught:000010087004",
@@ -120598,7 +120620,9 @@
       "rule_id": "000010087004",
       "rule_name": "AGGRESSIVE DISEMBARKATION",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:aggressive-disembarkation"
+      ],
       "semantic_context_hash": "65643d4c1773300034605471ec54d17a06d4dd26005b9aaa5776aed521819242",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120616,7 +120640,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "db48877c0515529ea011d494dad8cccf8cf6ab26794d608507193913f6e6bc25",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:goretrack-onslaught:000010087005",
@@ -120626,7 +120650,9 @@
       "rule_id": "000010087005",
       "rule_name": "FULL-THROTTLE ASSAULT",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:full-throttle-assault:apply"
+      ],
       "semantic_context_hash": "65643d4c1773300034605471ec54d17a06d4dd26005b9aaa5776aed521819242",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120644,7 +120670,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "047f42cc13d25451f9e00110281180b2ce1fa2ee02d929a40f09264024e8e2cb",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:goretrack-onslaught:000010087006",
@@ -120654,7 +120680,9 @@
       "rule_id": "000010087006",
       "rule_name": "UNRELENTING ADVANCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:unrelenting-advance"
+      ],
       "semantic_context_hash": "deb206b24c69a8abb25e072e4f167b5536ee22c9fbb706a84e2fd5a671b52266",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120668,29 +120696,33 @@
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "b680563a4322271abb5964f8bc61438e37ef6494084d32caf27e30cc0c9b41ab",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:goretrack-onslaught:000010087007",
-      "normalized_text_hash": "a35d3ab26468cf65ce9b1c95ff214f5d408e8b71bffc8cc09c006f2464f859d8",
+      "normalized_text_hash": null,
       "owner_id": "goretrack-onslaught",
       "owner_name": "Goretrack Onslaught",
       "rule_id": "000010087007",
       "rule_name": "FURY UNLEASHED",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:fury-unleashed"
+      ],
       "semantic_context_hash": "deb206b24c69a8abb25e072e4f167b5536ee22c9fbb706a84e2fd5a671b52266",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010087007"
+        "gw-11e-faction-detachments-2026-27:detachment:world-eaters:goretrack-onslaught",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010087007",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:goretrack-onslaught:000010087007",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters",
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:fury-unleashed"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010087007:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -120868,7 +120900,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "132bc758fb4f12e85a63e12f6e905bf41e8f3b8aacdbf4309b01b3a824d8a27e",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:possessed-slaughterband:000010083002",
@@ -120878,7 +120910,9 @@
       "rule_id": "000010083002",
       "rule_name": "DAEMONIC RESISTANCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:daemonic-resistance"
+      ],
       "semantic_context_hash": "8a6248a609b58385490936904a0d76d234c1663cd66c15a7095229514343473c",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120896,7 +120930,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "797dc59d1d634405fac236cf82a52109902af83ce96cee5bdb3920ff6351cf96",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:possessed-slaughterband:000010083003",
@@ -120906,7 +120940,10 @@
       "rule_id": "000010083003",
       "rule_name": "DAEMONIC STRENGTH",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:daemonic-strength",
+        "40k.app:world-eaters:possessed-slaughterband:daemonic-strength:allocated-damage"
+      ],
       "semantic_context_hash": "314aa6f4104a907f4b9786dee5201e8be3ea91bfd955abea0a1720a8a12488a3",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120924,7 +120961,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "7b8ae49b899cbcb8ee1f2660ebf8e0d6f2ba490616f67f4a7d9a6678f39cde81",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:possessed-slaughterband:000010083004",
@@ -120934,7 +120971,9 @@
       "rule_id": "000010083004",
       "rule_name": "IMMORTAL FURY",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:immortal-fury"
+      ],
       "semantic_context_hash": "bfe64fb165be40b1c2e11463f53bbaecc52fc7005c1f5d1c50c0568c8a02d85b",
       "semantic_hash": null,
       "source_row_ids": [
@@ -120948,57 +120987,65 @@
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "70b365aa0776248cd1d8fa965a5939ac6c254b7dd2e96ae7eee150282e7f9c5e",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:possessed-slaughterband:000010083005",
-      "normalized_text_hash": "849fef772449eb8e85aef2eca3e2f518715495244a483858745436f8f500185e",
+      "normalized_text_hash": null,
       "owner_id": "possessed-slaughterband",
       "owner_name": "Possessed Slaughterband",
       "rule_id": "000010083005",
       "rule_name": "RAPID MANIFESTATION",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:rapid-manifestation"
+      ],
       "semantic_context_hash": "aac81b96d9c3a681d9166178d3a68e94d8216ca7e77e0f72cb544bb64020f5cd",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010083005"
+        "gw-11e-faction-detachments-2026-27:detachment:world-eaters:possessed-slaughterband",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010083005",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:possessed-slaughterband:000010083005",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters",
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:rapid-manifestation"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010083005:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
       "content_kind": "stratagem",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "8fbca0564d44d0d713d2f22cc8f4f8f22b1e9580e92d62f9b60c3dab5f61841c",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:possessed-slaughterband:000010083006",
-      "normalized_text_hash": "f361012b1d1ebe69c015e2bf51126e5a203ad9a23b9a934c2be62151385530d6",
+      "normalized_text_hash": null,
       "owner_id": "possessed-slaughterband",
       "owner_name": "Possessed Slaughterband",
       "rule_id": "000010083006",
       "rule_name": "WARP STALKERS",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:warp-stalkers"
+      ],
       "semantic_context_hash": "dc84ed2221d29af00cb6ad57dd2eee1dbdc749c3ea763e9bd205abbb2433585d",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010083006"
+        "gw-11e-faction-detachments-2026-27:detachment:world-eaters:possessed-slaughterband",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:bridge-source-row:Stratagems:000010083006",
+        "gw-11e-phase17e-exact-faction-subrules-2026-27:stratagem:world-eaters:possessed-slaughterband:000010083006",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters",
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:warp-stalkers"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Stratagems:000010083006:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -121008,7 +121055,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "220fa5f6809cb7e5d2d273235e9135b03e54a30a1f56161af5f90707b0b7b97e",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:stratagem:world-eaters:possessed-slaughterband:000010083007",
@@ -121018,7 +121065,9 @@
       "rule_id": "000010083007",
       "rule_name": "HORRIFYING VIOLENCE",
       "rules_surface": "stratagem",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:possessed-slaughterband:horrifying-violence"
+      ],
       "semantic_context_hash": "0675a7da9bf02a74413d9ec1b21ce6e0c1846dd05e4a2761a0b9d68865a15ac7",
       "semantic_hash": null,
       "source_row_ids": [
@@ -122095,7 +122144,7 @@
       ],
       "equivalence_basis": "exact_normalized_text",
       "equivalence_hash": "b163a116a3022fa6e4ac37565362f519b9c176cf8fe9aaec2168df65d95258fb",
-      "execution_status": "blocked_structured_semantics",
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:world-eaters:goretrack-onslaught:rule",
@@ -122105,7 +122154,10 @@
       "rule_id": "phase17e:world-eaters:goretrack-onslaught:rule",
       "rule_name": "Goretrack Onslaught detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "40k.app:world-eaters:goretrack-onslaught:rush-to-the-fray:charge",
+        "40k.app:world-eaters:goretrack-onslaught:rush-to-the-fray:lance"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
@@ -122147,29 +122199,31 @@
     {
       "content_kind": "detachment_rule",
       "diagnostic_reasons": [
-        "unsupported_language"
+        "source_text_unavailable"
       ],
-      "equivalence_basis": "exact_normalized_text",
-      "equivalence_hash": "f75da5c948f19ca687c296bcc320b27a542a91f5af47258b644a110b5e1037db",
-      "execution_status": "blocked_structured_semantics",
+      "equivalence_basis": "source_text_unavailable",
+      "equivalence_hash": null,
+      "execution_status": "engine_consumed",
       "faction_id": "world-eaters",
       "faction_name": "World Eaters",
       "member_id": "runtime-content:phase17f:phase17e:world-eaters:possessed-slaughterband:rule",
-      "normalized_text_hash": "e605774cb2066ac942a78d389ebc22f3c7359e7ce757e43e0fb5b10659de83a2",
+      "normalized_text_hash": null,
       "owner_id": "possessed-slaughterband",
       "owner_name": "Possessed Slaughterband",
       "rule_id": "phase17e:world-eaters:possessed-slaughterband:rule",
       "rule_name": "Possessed Slaughterband detachment rule",
       "rules_surface": "detachment_rule",
-      "runtime_consumer_ids": [],
+      "runtime_consumer_ids": [
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:brazen-fury"
+      ],
       "semantic_context_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "semantic_hash": null,
       "source_row_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000010081"
+        "gw-11e-faction-detachments-2026-27:detachment:world-eaters:possessed-slaughterband",
+        "gw-11e-phase17e-faction-coverage-2026-07:source-pdf:world-eaters",
+        "gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:brazen-fury"
       ],
-      "source_text_ids": [
-        "data-package:wahapedia:source-mirror:10th-edition-2026-06-14:Detachment_abilities:000010081:description"
-      ],
+      "source_text_ids": [],
       "support_transfer": "none"
     },
     {
@@ -122215,8 +122269,8 @@
     "Source": "be71483d32107f42173bc13bf191f2769a8d17279ebdb2bb24d2fca372a1826c",
     "Stratagems": "b13ffe800908d95adcb221fb28b653ae319b0a84bb88d17b0585bceb3d939958"
   },
-  "source_payload_checksum_sha256": "bf1a39c6fa7ca217d44b0d5446a1644462485949239a8e11a6d28ba4087b886e",
-  "source_text_unavailable_member_count": 154,
+  "source_payload_checksum_sha256": "95b9e313007d1f7babb45e8303ade2c82757b35c11e0390ad970d597cd65e8ab",
+  "source_text_unavailable_member_count": 158,
   "structured_member_count": 831,
-  "upstream_execution_checksum_sha256": "19013e3c913ff761c773617ddaa5a5937e83244fd033af8b5e1ce69a341c42a3"
+  "upstream_execution_checksum_sha256": "26757e3e16438c768fd1bbb0b0ae0d6216d0419922e32e84d1eacff5a1d2fbf1"
 }

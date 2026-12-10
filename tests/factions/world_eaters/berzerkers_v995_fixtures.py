@@ -38,7 +38,10 @@ from warhammer40k_core.engine.player_army_list import (
     army_muster_request_from_player_army_list,
     load_player_army_list,
 )
+from warhammer40k_core.engine.reserve_arrival_requirements import reposition_destruction_policy
+from warhammer40k_core.engine.reserves import ReserveState
 from warhammer40k_core.geometry.pose import Pose
+from warhammer40k_core.geometry.terrain import TerrainFeatureDefinition
 from warhammer40k_core.rules.mission_pack_import import (
     warhammer_event_companion_2026_07_mission_pack,
 )
@@ -96,6 +99,9 @@ def staged_mirror_fight(
     fixture_id: str,
     positions: dict[str, tuple[tuple[float, float], ...]],
     command_points: dict[str, int],
+    reserves: tuple[ReserveState, ...] = (),
+    terrain_features: tuple[TerrainFeatureDefinition, ...] = (),
+    elevation_by_unit: dict[str, float] | None = None,
     phase: BattlePhase = BattlePhase.FIGHT,
     active_player: str = "player-a",
 ) -> LocalGameSession:
@@ -110,17 +116,21 @@ def staged_mirror_fight(
         battlefield_layout_id=None,
         battlefield_width_inches=120.0,
         terrain_areas=(),
-        terrain_features=(),
+        terrain_features=terrain_features,
         objective_terrain_areas=(),
         deployment_map_id=f"constructed:{fixture_id}-deployment",
         terrain_layout_id=f"constructed:{fixture_id}-terrain",
     )
-    board = replace(state.battlefield_state, battlefield_width_inches=120.0, terrain_features=())
+    board = replace(
+        state.battlefield_state, battlefield_width_inches=120.0, terrain_features=terrain_features
+    )
+    elevations = elevation_by_unit or {}
     embarked = set(state.embarked_model_ids())
+    reserve_ids = {record.unit_instance_id for record in reserves}
     for army in state.army_definitions:
         offset = 7.0 if army.player_id == "player-a" else 80.0
         for index, unit in enumerate(army.units):
-            if set(unit.own_model_ids()) <= embarked:
+            if unit.unit_instance_id in reserve_ids or set(unit.own_model_ids()) <= embarked:
                 continue
             x, y = offset + 9 * (index % 4), 5.0 + 14 * (index // 4)
             fixed = positions.get(unit.unit_instance_id)
@@ -138,7 +148,7 @@ def staged_mirror_fight(
                             army.player_id,
                             unit.unit_instance_id,
                             model.model_instance_id,
-                            Pose.at(*location),
+                            Pose.at(*location, elevations.get(unit.unit_instance_id, 0.0)),
                         )
                         for model, location in zip(unit.own_models, locations, strict=True)
                     ),
@@ -156,6 +166,23 @@ def staged_mirror_fight(
     for event in lifecycle.decision_controller.event_log.records:
         if event.event_type == "enhancement_effects_applied":
             decisions.event_log.append(event.event_type, event.payload)
+    for row in reserves:
+        reserve = replace(
+            row,
+            destruction_deadline_policy=reposition_destruction_policy(
+                mission_setup=mission, destruction_deadline_policy=None
+            ),
+        )
+        state.record_reserve_state(reserve)
+        decisions.event_log.append(
+            "reserve_unit_declared",
+            {
+                "game_id": state.game_id,
+                "player_id": reserve.player_id,
+                "unit_instance_id": reserve.unit_instance_id,
+                "reserve_state": reserve.to_payload(),
+            },
+        )
     for player in state.player_ids:
         state.record_secondary_mission_choice(
             SecondaryMissionChoice(

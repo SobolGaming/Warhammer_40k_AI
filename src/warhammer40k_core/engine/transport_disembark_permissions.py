@@ -32,7 +32,13 @@ def transport_disembark_permission_effect(
     started_battle_round: int,
     expiration: EffectExpiration,
     started_phase: BattlePhaseKind | None = None,
+    requires_transport_normal_move: bool = False,
+    grants_rapid_disembark_charge: bool = False,
 ) -> PersistingEffect:
+    if type(requires_transport_normal_move) is not bool:
+        raise GameLifecycleError("Disembark permission Normal move requirement must be boolean.")
+    if type(grants_rapid_disembark_charge) is not bool:
+        raise GameLifecycleError("Rapid Disembark Charge permission must be boolean.")
     kind = _validate_identifier("effect_kind", effect_kind)
     transport_id = _validate_identifier("transport_unit_instance_id", transport_unit_instance_id)
     eligible_ids = _validate_identifier_tuple(
@@ -50,6 +56,8 @@ def transport_disembark_permission_effect(
             "effect_kind": kind,
             "transport_unit_instance_id": transport_id,
             "eligible_rules_unit_instance_ids": list(eligible_ids),
+            **({"requires_transport_normal_move": True} if requires_transport_normal_move else {}),
+            **({"grants_rapid_disembark_charge": True} if grants_rapid_disembark_charge else {}),
         },
     )
 
@@ -64,14 +72,41 @@ def transport_disembark_restriction_overrides(
     rules_unit_instance_id: str,
     transport_unit_instance_id: str,
     label: str,
+    only_grants_rapid_disembark_charge: bool = False,
 ) -> tuple[TransportRestrictionOverride, ...]:
+    permission = matching_disembark_permission(
+        state=state,
+        effect_kind=effect_kind,
+        override_kind=override_kind,
+        player_id=player_id,
+        battle_round=battle_round,
+        rules_unit_instance_id=rules_unit_instance_id,
+        transport_unit_instance_id=transport_unit_instance_id,
+        label=label,
+        only_grants_rapid_disembark_charge=only_grants_rapid_disembark_charge,
+    )
+    return () if permission is None else (permission[0],)
+
+
+def matching_disembark_permission(
+    *,
+    state: GameState,
+    effect_kind: str,
+    override_kind: TransportRestrictionOverrideKind,
+    player_id: str,
+    battle_round: int,
+    rules_unit_instance_id: str,
+    transport_unit_instance_id: str,
+    label: str,
+    only_grants_rapid_disembark_charge: bool = False,
+) -> tuple[TransportRestrictionOverride, bool] | None:
     requested_effect_kind = _validate_identifier("effect_kind", effect_kind)
     requested_player_id = _validate_identifier("player_id", player_id)
     requested_unit_id = _validate_identifier("rules_unit_instance_id", rules_unit_instance_id)
     transport_id = _validate_identifier("transport_unit_instance_id", transport_unit_instance_id)
     if type(battle_round) is not int or battle_round < 1:
         raise GameLifecycleError("battle_round must be a positive integer.")
-    source_rule_ids: list[str] = []
+    permissions: list[tuple[str, bool]] = []
     for effect in state.persisting_effects_for_unit(transport_id):
         payload = effect.effect_payload
         if not isinstance(payload, dict) or payload.get("effect_kind") != requested_effect_kind:
@@ -85,19 +120,30 @@ def transport_disembark_restriction_overrides(
             transport_unit_instance_id=transport_id,
             label=label,
         )
-        if requested_unit_id in eligible_ids:
-            source_rule_ids.append(effect.source_rule_id)
-    if len(source_rule_ids) > 1:
+        if payload.get("requires_transport_normal_move") is True and not (
+            state.normal_move_states_for_unit_phase(
+                player_id=requested_player_id,
+                battle_round=battle_round,
+                phase=BattlePhaseKind.MOVEMENT,
+                unit_instance_id=transport_id,
+            )
+        ):
+            continue
+        grants_rapid_charge = payload.get("grants_rapid_disembark_charge") is True
+        if requested_unit_id in eligible_ids and (
+            grants_rapid_charge or not only_grants_rapid_disembark_charge
+        ):
+            permissions.append((effect.source_rule_id, grants_rapid_charge))
+    if len(permissions) > 1:
         raise GameLifecycleError(
             f"{label} eligibility must have one unambiguous permitting source."
         )
-    if not source_rule_ids:
-        return ()
+    if not permissions:
+        return None
+    ((source_rule_id, grants_rapid_charge),) = permissions
     return (
-        TransportRestrictionOverride(
-            override_kind=override_kind,
-            source_rule_id=source_rule_ids[0],
-        ),
+        TransportRestrictionOverride(override_kind=override_kind, source_rule_id=source_rule_id),
+        grants_rapid_charge,
     )
 
 
@@ -111,7 +157,14 @@ def _eligible_ids(
     transport_unit_instance_id: str,
     label: str,
 ) -> tuple[str, ...]:
-    if set(payload).symmetric_difference(_PERMISSION_PAYLOAD_KEYS):
+    required_keys = _PERMISSION_PAYLOAD_KEYS
+    allowed_flags = {"requires_transport_normal_move", "grants_rapid_disembark_charge"}
+    flags = frozenset(payload) - required_keys
+    if (
+        not required_keys <= payload.keys()
+        or not flags <= allowed_flags
+        or any(payload[flag] is not True for flag in flags)
+    ):
         raise GameLifecycleError(f"{label} permission payload fields are invalid.")
     if payload["effect_kind"] != effect_kind:
         raise GameLifecycleError(f"{label} permission effect kind drift.")

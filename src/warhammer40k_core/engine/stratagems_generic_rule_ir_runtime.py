@@ -13,6 +13,7 @@ from warhammer40k_core.engine.battle_shock_hooks import (
 from warhammer40k_core.engine.battle_shock_resolution import BattleShockPassedStatePolicy
 from warhammer40k_core.engine.battle_shock_test_service import (
     STRATAGEM_BATTLE_SHOCK_SOURCE_KIND,
+    BattleShockTestExecution,
     BattleShockTestRuntime,
     resolve_battle_shock_test,
 )
@@ -192,7 +193,7 @@ def resolve_generic_rule_ir_context_battle_shock(
             "target_unit_context_key",
         ),
     )
-    _resolve_battle_shock_test(
+    resolve_generic_rule_ir_battle_shock_target(
         state=state,
         decisions=decisions,
         context=context,
@@ -212,7 +213,7 @@ def resolve_generic_rule_ir_selected_battle_shock(
     effect_payload: dict[str, JsonValue],
     battle_shock_runtime: BattleShockTestRuntime | None,
 ) -> None:
-    _resolve_battle_shock_test(
+    resolve_generic_rule_ir_battle_shock_target(
         state=state,
         decisions=decisions,
         context=context,
@@ -979,7 +980,7 @@ def _context_target_mortal_wounds(
     return 0
 
 
-def _resolve_battle_shock_test(
+def resolve_generic_rule_ir_battle_shock_target(
     *,
     state: GameState,
     decisions: DecisionController,
@@ -988,7 +989,7 @@ def _resolve_battle_shock_test(
     effect_payload: dict[str, JsonValue],
     target_unit_id: str,
     battle_shock_runtime: BattleShockTestRuntime | None,
-) -> None:
+) -> BattleShockTestExecution:
     if type(battle_shock_runtime) is not BattleShockTestRuntime:
         raise GameLifecycleError("Generic Battle-shock requires loaded runtime authority.")
     target_rules_unit = rules_unit_view_by_id(state=state, unit_instance_id=target_unit_id)
@@ -1002,7 +1003,7 @@ def _resolve_battle_shock_test(
     active_player_id = state.active_player_id
     if active_player_id is None:
         raise GameLifecycleError("Generic Battle-shock requires an active player.")
-    resolve_battle_shock_test(
+    return resolve_battle_shock_test(
         runtime=battle_shock_runtime,
         state=state,
         decisions=decisions,
@@ -1034,12 +1035,15 @@ def _generic_battle_shock_modifiers(
     effect_payload: dict[str, JsonValue],
     target_unit_id: str,
 ) -> tuple[RollModifier, ...]:
-    modifier = _optional_rule_effect_int_parameter(
-        effect_payload,
-        "modifier_if_destroyed_target",
-    )
-    if modifier is None or target_unit_id not in destroyed_target_unit_ids_from_context(context):
-        return ()
+    modifier = _optional_rule_effect_int_parameter(effect_payload, "battle_shock_delta")
+    if modifier is None:
+        modifier = _optional_rule_effect_int_parameter(
+            effect_payload, "modifier_if_destroyed_target"
+        )
+        if modifier is None or target_unit_id not in destroyed_target_unit_ids_from_context(
+            context
+        ):
+            return ()
     source_suffix = _optional_rule_effect_string_parameter(
         effect_payload,
         "modifier_source_suffix",

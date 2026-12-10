@@ -101,6 +101,24 @@ IMPLEMENTED_CONTRIBUTION_IDS_BY_MODULE_PATH = {
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.butchers_of_khorne.stratagems": (
         "warhammer_40000_11th:world_eaters:detachment:butchers_of_khorne:stratagems"
     ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.goretrack_onslaught.enhancements": (
+        "warhammer_40000_11th:world_eaters:detachment:goretrack_onslaught:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.goretrack_onslaught.rule": (
+        "warhammer_40000_11th:world_eaters:detachment:goretrack_onslaught:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.goretrack_onslaught.stratagems": (
+        "warhammer_40000_11th:world_eaters:detachment:goretrack_onslaught:stratagems"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.possessed_slaughterband.enhancements": (
+        "warhammer_40000_11th:world_eaters:detachment:possessed_slaughterband:enhancements"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.possessed_slaughterband.rule": (
+        "warhammer_40000_11th:world_eaters:detachment:possessed_slaughterband:rule"
+    ),
+    f"{BASE_IMPORT_PATH}.world_eaters.detachments.possessed_slaughterband.stratagems": (
+        "warhammer_40000_11th:world_eaters:detachment:possessed_slaughterband:stratagems"
+    ),
     f"{BASE_IMPORT_PATH}.world_eaters.detachments.vessels_of_wrath.enhancements": (
         "warhammer_40000_11th:world_eaters:detachment:vessels_of_wrath:enhancements"
     ),

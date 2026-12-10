@@ -27,7 +27,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Family | Placeholder | Partial | Implemented |
 | --- | ---: | ---: | ---: |
 | Faction | 5 | 23 | 0 |
-| Detachment | 205 | 41 | 20 |
+| Detachment | 203 | 41 | 22 |
 
 | Faction | Faction semantic status | Placeholder detachments | Partial detachments | Implemented detachments |
 | --- | --- | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Load support and semantic execution support are distinct. A row with `support_st
 | Deathwatch | `placeholder` | 1 | 0 | 0 |
 | Grey Knights | `partial` | 9 | 0 | 0 |
 | Chaos Space Marines | `partial` | 13 | 4 | 0 |
-| World Eaters | `partial` | 4 | 0 | 4 |
+| World Eaters | `partial` | 2 | 0 | 6 |
 | Emperor's Children | `partial` | 6 | 0 | 4 |
 | Death Guard | `partial` | 9 | 0 | 0 |
 | Thousand Sons | `partial` | 8 | 1 | 0 |
@@ -209,7 +209,7 @@ Faction-specific Detachment Rule, Enhancement, and Stratagem rows are split into
 | Deathwatch | 1 | 0 | 0 | 1 | 0 | [deathwatch](factions/deathwatch.md) |
 | Grey Knights | 9 | 0 | 0 | 9 | 1 | [grey-knights](factions/grey-knights.md) |
 | Chaos Space Marines | 17 | 0 | 0 | 17 | 5 | [chaos-space-marines](factions/chaos-space-marines.md) |
-| World Eaters | 8 | 0 | 0 | 8 | 30 | [world-eaters](factions/world-eaters.md) |
+| World Eaters | 8 | 0 | 0 | 8 | 52 | [world-eaters](factions/world-eaters.md) |
 | Emperor's Children | 10 | 4 | 0 | 6 | 40 | [emperors-children](factions/emperors-children.md) |
 | Death Guard | 9 | 0 | 0 | 9 | 1 | [death-guard](factions/death-guard.md) |
 | Thousand Sons | 9 | 0 | 0 | 9 | 2 | [thousand-sons](factions/thousand-sons.md) |
@@ -270,6 +270,18 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `40k.app:995:world-eaters:berzerker-warband:blood-offering` | Blood Offering |
 | `40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne` | Skulls For The Skull Throne |
 | `40k.app:995:world-eaters:berzerker-warband:skulls-for-the-skull-throne:additional-blessings-roll` | Skulls for the Skull Throne! |
+| `40k.app:world-eaters:goretrack-onslaught:aggressive-deployment` | Aggressive Deployment |
+| `40k.app:world-eaters:goretrack-onslaught:endless-pursuit-of-violence:apply` | Endless Pursuit of Violence |
+| `40k.app:world-eaters:goretrack-onslaught:full-throttle-assault:apply` | Full-Throttle Assault |
+| `40k.app:world-eaters:goretrack-onslaught:murderous-onslaught` | Murderous Onslaught |
+| `40k.app:world-eaters:goretrack-onslaught:rush-to-the-fray:charge` | Charge |
+| `40k.app:world-eaters:goretrack-onslaught:rush-to-the-fray:lance` | Lance |
+| `40k.app:world-eaters:goretrack-onslaught:unleash-hell:hit` | Hit |
+| `40k.app:world-eaters:goretrack-onslaught:unleash-hell:suppression` | Suppression |
+| `40k.app:world-eaters:possessed-slaughterband:frenzied-focus` | Frenzied Focus |
+| `40k.app:world-eaters:possessed-slaughterband:killing-clarity` | Killing Clarity |
+| `40k.app:world-eaters:possessed-slaughterband:malicious-vigour` | Malicious Vigour |
+| `40k.app:world-eaters:possessed-slaughterband:violent-demise` | Violent Demise |
 | `army-mustering:required-datasheet-option` | No current generated rows |
 | `catalog-ir:action-battle-shock-permission` | No current generated rows |
 | `catalog-ir:advance-roll-reroll` | Superlative Strategist |
@@ -448,7 +460,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `descriptor:prebattle:scouts` | Scouts |
 | `descriptor:reserve-declaration:deep-strike` | Deep Strike |
 | `descriptor:shooting-target:lone-operative` | Lone Operative |
-| `generic:rule-ir` | A Trophy for the Throne<br>ARCHAGONISTS<br>ARMOUR OF ABHORRENCE<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CAPRICIOUS REACTIONS<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>COMBAT STIMMS<br>CONTEMPTUOUS DISREGARD<br>CRUEL RAIDERS<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DARK VIGOUR<br>DEATH DENIED<br>DELIRIUM UNMADE<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Denizens of the Warp<br>Draught of Terror<br>EMBRACE THE PAIN<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FATEBORNE NIGHTMARES<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HONOUR THE PRINCE<br>HUGE SHOW-OFFS<br>Hack and Slash<br>INTOXICATED BY TRIUMPH<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>MARTIAL PERFECTION<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>OVERWHELMING EXCESS<br>One Head Looks Back<br>Outcast Ambush<br>PHANTASMAL LONGING<br>PRIDEFUL SUPERIORITY<br>PROTECTION OF THE DARK PRINCE<br>Pirates' Due<br>Punish the Craven<br>ROT AND RENEWAL<br>SEEPING VIRULENCE<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS<br>VIOLENT EXCESS<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
+| `generic:rule-ir` | A Trophy for the Throne<br>ARCHAGONISTS<br>ARMOUR OF ABHORRENCE<br>Aggressive Disembarkation<br>Apoplectic Clarity<br>Apoplectic Frenzy<br>Archslaughterer<br>Aspire to Infamy<br>BINDING SHADOW<br>Battle-lust<br>Berzerker's Wrath<br>Bilious Blessing<br>Blood Offering<br>CALL DAT DAKKA?<br>CAPRICIOUS REACTIONS<br>CATALYTIC STIMULUS<br>CHANNELLED WRATH<br>CLOSE-QUARTERS EXCRUCIATION<br>COMBAT STIMMS<br>CONTEMPTUOUS DISREGARD<br>CRUEL RAIDERS<br>Call to Murder<br>Casting Back the Veil<br>Cloak and Shadow<br>Corrupt Realspace<br>DARK VIGOUR<br>DEATH DENIED<br>DELIRIUM UNMADE<br>Daemonic Infestation<br>Daemonic Invulnerability<br>Daemonic Resistance<br>Daemonic Strength<br>Denizens of the Warp<br>Draught of Terror<br>EMBRACE THE PAIN<br>ENCROACHING DARKNESS<br>EUPHORIC INSPIRATION<br>Eldritch Suppression<br>FATEBORNE NIGHTMARES<br>FOOLS' FLIGHT<br>Fluxmaster<br>Focused Ferocity<br>Frenzied Resilience<br>From Beyond the Veil<br>Fury Unleashed<br>GET STUCK IN, LADZ!<br>GORE-HUNGRY ONSLAUGHT<br>Goaded to Fury<br>HONOUR IS FOR FOOLS<br>HONOUR THE PRINCE<br>HUGE SHOW-OFFS<br>Hack and Slash<br>Horrifying Violence<br>INTOXICATED BY TRIUMPH<br>Immortal Fury<br>Incorporeal Entities<br>Inescapable Manifestations<br>Into the Breach<br>LONG, UNCONTROLLED BURSTS<br>Lethal Ruse<br>MARTIAL PERFECTION<br>Nomads of the Hidden Way<br>ORKS IS STILL ORKS<br>OVERWHELMING EXCESS<br>One Head Looks Back<br>Outcast Ambush<br>PHANTASMAL LONGING<br>PRIDEFUL SUPERIORITY<br>PROTECTION OF THE DARK PRINCE<br>Pirates' Due<br>Punish the Craven<br>ROT AND RENEWAL<br>Rapid Manifestation<br>SEEPING VIRULENCE<br>SHADE PATH<br>SINGLE-MINDED STRIKE<br>SINUOUS BREACH<br>SKULLS BEGET BLOOD<br>SPESHUL SHELLS<br>SPITEFUL DEMISE<br>Scorn the Witch<br>Skirling Magicks<br>Smash Through<br>Smokescreen<br>Soulseeing<br>Soulstain Made Manifest<br>Terror of Khorne<br>The Realm of Chaos<br>Trail of Destruction<br>UNBOUND ARROGANCE<br>UNSHAKEABLE OPPONENTS<br>Unrelenting Advance<br>VIOLENT EXCESS<br>Vengeful Sorrow<br>WRATH UNDENIABLE<br>Warp Stalkers<br>Warp Surge<br>Warp-Riders<br>Wrath Beyond Reason |
 | `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:infernal-puppeteer:selected-to-shoot` | Selected To Shoot |
 | `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade:hit-roll` | Hit Roll |
 | `gw-11e-chaos-daemons-faction-pack-2026-09-v1.2:p125:neverblade:melee-profile` | Melee Profile |
@@ -496,6 +508,7 @@ This bottom inventory lists the hook, modifier, effect, handler, and runtime con
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:gateways-to-glory:movement-keyword` | 000009847005 |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:ap` | AP |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p4:wrath-of-khorne:choice:cleave` | Cleave |
+| `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:brazen-fury` | Brazen Fury |
 | `gw-11e-world-eaters-faction-pack-2026-09-v1.3:p7:relentless-rage:weapon-profile` | Weapon Profile |
 | `phase17g:space-marines:space-marine-chapters` | Space Marine Chapters |
 | `record_only` | MURKSHADOWS |

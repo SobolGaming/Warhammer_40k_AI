@@ -20,6 +20,7 @@ from warhammer40k_core.engine.normal_move_history import (
     normal_move_turn_player_id,
 )
 from warhammer40k_core.engine.objective_movement_constraint import objective_approach_choice
+from warhammer40k_core.engine.paid_transport_disembark import AFTER_SOURCE_DISEMBARK_STEP
 from warhammer40k_core.engine.phase import (
     GameLifecycleError,
     GameLifecycleStage,
@@ -105,7 +106,15 @@ def request_from_state(
         raise GameLifecycleError(lock)
     require_surge_trigger(state=state, decisions=decisions, descriptor=descriptor)
     if descriptor.movement_kind is TriggeredMovementKind.SURGE:
-        reason = surge_ineligibility(state, unit_instance_id)
+        reason = surge_ineligibility(
+            state,
+            unit_instance_id,
+            granted_after_setup_event_id=(
+                descriptor.trigger_timing.source_event_id
+                if descriptor.trigger_timing.source_step == AFTER_SOURCE_DISEMBARK_STEP
+                else None
+            ),
+        )
         if reason is not None:
             raise GameLifecycleError(reason)
     candidate_witness_tuple = _validate_path_witness_tuple(candidate_witnesses)

@@ -240,6 +240,111 @@ def resolve_embark(
     )
 
 
+def resolve_embark_with_source_permission(
+    *,
+    scenario: BattlefieldScenario,
+    movement_history: tuple[PhaseMovementRecord, ...],
+    turn_player_id: str,
+    cargo_state: TransportCargoState,
+    selection: EmbarkSelection,
+    unit_placement: UnitPlacement,
+    transport_placement: UnitPlacement,
+    persisting_effects: tuple[PersistingEffect, ...] = (),
+) -> EmbarkResolution:
+    """Apply authenticated source geometry while retaining Core Embark validation."""
+    resolution = resolve_embark(
+        scenario=scenario,
+        movement_history=movement_history,
+        turn_player_id=turn_player_id,
+        cargo_state=cargo_state,
+        selection=selection,
+        unit_placement=unit_placement,
+        transport_placement=transport_placement,
+        persisting_effects=persisting_effects,
+    )
+    context = selection.source_context
+    if context is None:
+        return resolution
+    if context.wholly_within_inches is None:
+        batch = resolution.transition_batch
+        if batch is None:
+            return resolution
+        return replace(
+            resolution,
+            transition_batch=replace(
+                batch,
+                removals=tuple(
+                    replace(removal, source_phase=context.phase.value, source_step="source_embark")
+                    for removal in batch.removals
+                ),
+            ),
+        )
+
+    from warhammer40k_core.engine.transport_disembark_geometry import (
+        _model_wholly_within_any_transport_model,
+        geometry_models_for_unit_placement,
+    )
+    from warhammer40k_core.engine.transports import (
+        _CORE_TRANSPORT_RULE_ID,
+        EmbarkResolution,
+        TransportOperationViolation,
+        TransportOperationViolationCode,
+    )
+
+    # Core already validated the current source permission, placement, ownership,
+    # setup history and capacity. Only the ordinary distance has a source substitute.
+    violations = [
+        violation
+        for violation in resolution.violations
+        if violation.violation_code is not TransportOperationViolationCode.EMBARK_DISTANCE
+    ]
+    rules_unit, placement = embarking_rules_unit_placement(
+        scenario=scenario, selected_unit_placement=unit_placement
+    )
+    transport_models = geometry_models_for_unit_placement(
+        scenario=scenario, unit_placement=transport_placement
+    )
+    distance = context.wholly_within_inches
+    for model in placement.geometry_models(scenario):
+        if not _model_wholly_within_any_transport_model(
+            model, transport_models=transport_models, distance_inches=distance
+        ):
+            violations.append(
+                TransportOperationViolation(
+                    violation_code=TransportOperationViolationCode.EMBARK_DISTANCE,
+                    message=f"Source Embark requires every model wholly within {distance} inches.",
+                    unit_instance_id=rules_unit.unit_instance_id,
+                    model_instance_id=model.model_id,
+                    blocker_id=transport_placement.unit_instance_id,
+                    source_rule_id=context.source_rule_id,
+                )
+            )
+    if violations:
+        return EmbarkResolution(
+            selection=selection,
+            violations=tuple(violations),
+            updated_cargo_state=None,
+            transition_batch=None,
+        )
+    updated_cargo = resolution.updated_cargo_state
+    if updated_cargo is None:
+        updated_cargo = cargo_state.for_movement_phase(battle_round=selection.battle_round)
+        for component_id in placement.component_unit_instance_ids:
+            updated_cargo = updated_cargo.with_embarked_unit(component_id)
+    return EmbarkResolution(
+        selection=selection,
+        violations=(),
+        updated_cargo_state=updated_cargo,
+        transition_batch=embark_transition_batch_for_rules_unit(
+            rules_unit_placement=placement,
+            transport_unit_instance_id=transport_placement.unit_instance_id,
+            source_rule_id=_CORE_TRANSPORT_RULE_ID,
+            source_phase=context.phase,
+            source_step="source_embark",
+        ),
+    )
+
+
 def embark_after_setup_forbidden(
     *,
     rules_unit: RulesUnitView,

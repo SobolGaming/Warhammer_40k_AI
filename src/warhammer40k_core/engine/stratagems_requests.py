@@ -9,6 +9,8 @@ from typing import TYPE_CHECKING
 from warhammer40k_core.engine.stratagem_effect_modes import EFFECT_MODE_SELECTION_KIND, effect_modes
 from warhammer40k_core.engine.stratagems_imports import *
 from warhammer40k_core.engine.stratagems_generic_metadata import (
+    COMPANION_EMBARK_WHOLLY_WITHIN_KEY,
+    COMPANION_UNIT_CONTEXT_KEY,
     CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND,
     DECLARE_ANY_PHASE_STRATAGEM_WINDOW,
     OBJECTIVE_MARKER_CONTEXT_KEY,
@@ -668,6 +670,13 @@ def _record_can_enumerate_targets(
         context=context,
         target_binding=None,
     )
+    payload = record.definition.effect_payload
+    if (
+        unavailable == f"{COMPANION_UNIT_CONTEXT_KEY}_required"
+        and isinstance(payload, dict)
+        and COMPANION_EMBARK_WHOLLY_WITHIN_KEY in payload
+    ):
+        return True
     # A concrete objective is supplied by effect enumeration for each legal binding.
     return unavailable in (
         None,

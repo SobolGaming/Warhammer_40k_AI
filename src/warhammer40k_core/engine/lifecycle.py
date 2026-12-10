@@ -56,6 +56,9 @@ from warhammer40k_core.engine.attack_sequence import (
     invalid_destroyed_transport_disembark_proposal_status,
     is_destroyed_transport_disembark_proposal_request,
 )
+from warhammer40k_core.engine.attack_sequence_completion_hooks import (
+    SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE,
+)
 from warhammer40k_core.engine.battle_round_flow import BattleRoundFlow
 from warhammer40k_core.engine.battle_shock_test_service import (
     is_stratagem_battle_shock_reroll_request,
@@ -409,6 +412,7 @@ _CERTIFIED_MOVEMENT_DECISION_TYPES = frozenset(
 _SHOOTING_DECISION_TYPES = frozenset(
     (
         SELECT_SHOOTING_UNIT_DECISION_TYPE,
+        SELECT_SHOOTING_COMPLETION_OPTION_DECISION_TYPE,
         SELECT_FACTION_RULE_SHOOTING_PHASE_START_OPTION_DECISION_TYPE,
         SELECT_CATALOG_POST_SHOOT_HIT_TARGET_STATUS_DECISION_TYPE,
         SELECT_CATALOG_POST_SHOOT_HIT_TARGET_EFFECT_DECISION_TYPE,

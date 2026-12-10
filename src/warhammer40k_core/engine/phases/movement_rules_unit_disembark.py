@@ -782,6 +782,7 @@ def apply_rules_unit_combat_disembark_to_state(
     updated_cargo = disembark.updated_cargo_state
     movement_state = state.movement_phase_state
     turn_player_id = state.active_player_id
+    phase = BattlePhase.MOVEMENT
     if reaction_authority is None:
         if (
             movement_state is None
@@ -791,12 +792,16 @@ def apply_rules_unit_combat_disembark_to_state(
         ):
             raise GameLifecycleError("Rules-unit Combat Disembark requires its movement selection.")
     else:
+        if turn_player_id is None or turn_player_id == disembark.selection.player_id:
+            raise GameLifecycleError("Reactive Combat Disembark requires an opposing turn.")
         if (
-            turn_player_id is None
-            or turn_player_id == disembark.selection.player_id
-            or state.current_battle_phase is not BattlePhase.MOVEMENT
+            state.current_battle_phase is BattlePhase.SHOOTING
+            and reaction_authority.get("phase") == BattlePhase.SHOOTING.value
+            and type(reaction_authority.get("stratagem_use_id")) is str
         ):
-            raise GameLifecycleError("Reactive Combat Disembark requires opponent Movement.")
+            phase = BattlePhase.SHOOTING
+        elif state.current_battle_phase is not BattlePhase.MOVEMENT:
+            raise GameLifecycleError("Reactive Combat Disembark has no recorded phase authority.")
         # The hazard receipt retains the intrinsic mode resolution. Only the
         # accepted occurrence and turn-scoped unit state use the opposing turn.
         disembarked_state = replace(disembarked_state, turn_player_id=turn_player_id)
@@ -829,7 +834,7 @@ def apply_rules_unit_combat_disembark_to_state(
             "game_id": state.game_id,
             "battle_round": state.battle_round,
             "active_player_id": disembarked_state.turn_player_id,
-            "phase": BattlePhase.MOVEMENT.value,
+            "phase": phase.value,
             "unit_instance_id": disembark.selection.unit_instance_id,
             "transport_unit_instance_id": (disembark.selection.transport_unit_instance_id),
             "disembark_mode": disembark.selection.disembark_mode.value,

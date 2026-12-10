@@ -21,6 +21,7 @@ from warhammer40k_core.engine.movement_proposals import (
     ProposalKind,
 )
 from warhammer40k_core.engine.objective_movement_constraint import objective_approach_context
+from warhammer40k_core.engine.paid_transport_disembark import AFTER_SOURCE_DISEMBARK_STEP
 from warhammer40k_core.engine.phase import GameLifecycleError, GameLifecycleStage, LifecycleStatus
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.surge_choices import surge_choice_context
@@ -156,7 +157,16 @@ def _eligible_units_after_normal_move_restriction(
         and movement_lock_reason(state, unit.unit_instance_id) is None
         and (
             descriptor.movement_kind is not TriggeredMovementKind.SURGE
-            or surge_ineligibility(state, unit.unit_instance_id) is None
+            or surge_ineligibility(
+                state,
+                unit.unit_instance_id,
+                granted_after_setup_event_id=(
+                    descriptor.trigger_timing.source_event_id
+                    if descriptor.trigger_timing.source_step == AFTER_SOURCE_DISEMBARK_STEP
+                    else None
+                ),
+            )
+            is None
         )
         and triggered_movement_unit_has_placed_living_source(
             state=state,

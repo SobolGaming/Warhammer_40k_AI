@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from warhammer40k_core.engine.game_state import GameState
 
 DEADLY_DEMISE_MODIFIER_ABILITY = "deadly_demise_modifier"
+DEADLY_DEMISE_UNCONDITIONAL = "always"
 DEADLY_DEMISE_DESTROYED_ENEMY_UNIT_CONDITION = "source_model_destroyed_enemy_unit_this_battle"
 DEADLY_DEMISE_MODIFIER_CONDITION_EFFECT_KIND = "deadly_demise_modifier_condition_achieved"
 
@@ -44,6 +45,7 @@ class DeadlyDemiseModifier:
     trigger_roll_threshold: int
     conditional_mortal_wounds_kind: str
     conditional_mortal_wounds_modifier: int
+    condition: str
 
     def __post_init__(self) -> None:
         for field_name in (
@@ -58,6 +60,11 @@ class DeadlyDemiseModifier:
                 field_name,
                 _validate_identifier(field_name, getattr(self, field_name)),
             )
+        if self.condition not in (
+            DEADLY_DEMISE_DESTROYED_ENEMY_UNIT_CONDITION,
+            DEADLY_DEMISE_UNCONDITIONAL,
+        ):
+            raise GameLifecycleError("Deadly Demise modifier condition is unsupported.")
         if type(self.trigger_roll_threshold) is not int or not (
             1 <= self.trigger_roll_threshold <= 6
         ):
@@ -132,6 +139,8 @@ def deadly_demise_modifier_condition_is_met(
         raise GameLifecycleError("Deadly Demise modifier condition requires EventLog.")
     if type(modifier) is not DeadlyDemiseModifier:
         raise GameLifecycleError("Deadly Demise modifier condition requires a modifier.")
+    if modifier.condition == DEADLY_DEMISE_UNCONDITIONAL:
+        return True
     condition_effect_id = _condition_effect_id(modifier)
     stored = tuple(
         effect for effect in state.persisting_effects if effect.effect_id == condition_effect_id
@@ -173,6 +182,8 @@ def record_deadly_demise_modifier_condition(
         )
     if type(modifier) is not DeadlyDemiseModifier:
         raise GameLifecycleError("Deadly Demise modifier condition recording requires a modifier.")
+    if modifier.condition == DEADLY_DEMISE_UNCONDITIONAL:
+        return False
     if not _destruction_matches_modifier(
         state=context.state,
         modifier=modifier,
@@ -281,12 +292,12 @@ def _modifier_from_persisting_effect(
         raise GameLifecycleError("Deadly Demise modifier parameters are invalid.")
     if parameters["ability"] != DEADLY_DEMISE_MODIFIER_ABILITY:
         raise GameLifecycleError("Deadly Demise modifier ability identity drift.")
-    if parameters["condition"] != DEADLY_DEMISE_DESTROYED_ENEMY_UNIT_CONDITION:
-        raise GameLifecycleError("Deadly Demise modifier condition is unsupported.")
+    condition = _string(parameters["condition"], field_name="condition")
     if parameters["replaces_existing_deadly_demise"] is not True:
         raise GameLifecycleError("Deadly Demise modifier must replace the existing ability.")
-    _validate_modifier_conditions(effect_payload)
+    _validate_modifier_conditions(effect_payload, condition=condition)
     return DeadlyDemiseModifier(
+        condition=condition,
         effect_id=persisting_effect.effect_id,
         source_rule_id=persisting_effect.source_rule_id,
         owner_player_id=persisting_effect.owner_player_id,
@@ -307,12 +318,18 @@ def _modifier_from_persisting_effect(
     )
 
 
-def _validate_modifier_conditions(effect_payload: dict[str, JsonValue]) -> None:
+def _validate_modifier_conditions(effect_payload: dict[str, JsonValue], *, condition: str) -> None:
     from warhammer40k_core.engine.generic_rule_attack_conditions import (
         generic_rule_conditions_from_payload,
     )
 
     conditions = generic_rule_conditions_from_payload(effect_payload)
+    if condition == DEADLY_DEMISE_UNCONDITIONAL:
+        if conditions:
+            raise GameLifecycleError("Unconditional Deadly Demise cannot have conditions.")
+        return
+    if condition != DEADLY_DEMISE_DESTROYED_ENEMY_UNIT_CONDITION:
+        raise GameLifecycleError("Deadly Demise modifier condition is unsupported.")
     if len(conditions) != 1 or conditions[0].get("kind") != "target_constraint":
         raise GameLifecycleError("Deadly Demise modifier requires one target_constraint condition.")
     parameters = _payload_object(conditions[0].get("parameters"), "condition parameters")

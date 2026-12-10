@@ -7,7 +7,11 @@ from warhammer40k_core.core.validation import IdentifierValidator
 from warhammer40k_core.engine.event_log import JsonValue
 from warhammer40k_core.engine.phase import GameLifecycleError
 from warhammer40k_core.engine.reserves import ReserveStatus
-from warhammer40k_core.engine.rules_units import RulesUnitView, rules_unit_view_by_id
+from warhammer40k_core.engine.rules_units import (
+    RulesUnitView,
+    rules_unit_is_battle_shocked,
+    rules_unit_view_by_id,
+)
 from warhammer40k_core.engine.stratagem_effect_modes import (
     COMPANION_UNIT_CONTEXT_KEY as COMPANION_UNIT_CONTEXT_KEY,
 )
@@ -28,6 +32,7 @@ SELECTED_FRIENDLY_COMPANION_UNIT_EFFECT_SELECTION_KIND = "selected_friendly_comp
 CONTROLLED_OBJECTIVE_MARKER_EFFECT_SELECTION_KIND = "controlled_objective_marker"
 OBJECTIVE_MARKER_CONTEXT_KEY = "objective_marker_id"
 COMPANION_OPTIONAL_KEY = "companion_optional"
+COMPANION_EMBARK_WHOLLY_WITHIN_KEY = "companion_embark_wholly_within_inches"
 COMPANION_FORBIDDEN_IF_WITHIN_ENGAGEMENT_RANGE_KEY = (
     "companion_forbidden_if_within_engagement_range"
 )
@@ -46,6 +51,8 @@ TARGET_FORBIDDEN_IF_FELL_BACK_THIS_TURN_KEY = "target_forbidden_if_fell_back_thi
 DECLARE_ANY_PHASE_STRATAGEM_WINDOW = "declare_any_phase_stratagem_window"
 DECLARE_FIGHT_END_STRATAGEM_WINDOW = "declare_fight_end_stratagem_window"
 EFFECT_SELECTION_KIND_KEY = "effect_selection_kind"
+FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY = "forces_engaged_enemy_battle_shock"
+COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY = "command_engagement_targets_by_source"
 TARGET_REQUIRED_CONTEXTUAL_STATUS_KEY = "target_required_contextual_status"
 TARGET_CONTEXTUAL_STATUS_SHADOW_OF_CHAOS = (
     "warhammer_40000_11th:chaos_daemons:army_rule:shadow_of_chaos"
@@ -53,6 +60,7 @@ TARGET_CONTEXTUAL_STATUS_SHADOW_OF_CHAOS = (
 TARGET_REQUIRED_REINFORCEMENT_ARRIVAL_THIS_TURN_KEY = (
     "target_required_reinforcement_arrival_this_turn"
 )
+TARGET_EXCLUSIVE_WITH_STRATAGEM_KEY = "target_exclusive_with_stratagem"
 TARGET_REQUIRED_TRIGGER_CONTEXT_LIST_KEY = "target_required_trigger_context_list_key"
 ENEMY_MOVE_REACTION_RANGE_KEY = "enemy_move_reaction_range_inches"
 UNITS_WITHIN_ENEMY_MOVE_RANGE_KEY = "units_within_enemy_move_range"
@@ -97,6 +105,29 @@ def visible_enemy_requires_unengaged(effect_payload: dict[str, JsonValue]) -> bo
     if type(required) is not bool:
         raise GameLifecycleError("Visible enemy engagement restriction must be a bool.")
     return required
+
+
+def command_engagement_stratagem(effect_payload: JsonValue) -> bool:
+    return (
+        isinstance(effect_payload, dict)
+        and effect_payload.get(FORCES_ENGAGED_ENEMY_BATTLE_SHOCK_KEY) is True
+    )
+
+
+def command_engagement_target_ids(
+    context: StratagemEligibilityContext, source_unit_id: str
+) -> tuple[str, ...] | None:
+    payload = context.trigger_payload
+    if not isinstance(payload, dict) or not isinstance(
+        targets := payload.get(COMMAND_ENGAGEMENT_TARGETS_CONTEXT_KEY), dict
+    ):
+        return None
+    ids = targets.get(source_unit_id)
+    if ids is None:
+        return None
+    if not isinstance(ids, list) or any(type(unit_id) is not str for unit_id in ids):
+        raise GameLifecycleError("Command engagement targets require a list of unit IDs.")
+    return tuple(_validate_identifier("engaged enemy unit", unit_id) for unit_id in ids)
 
 
 def companion_unit_effect_selection(unit_instance_id: str) -> JsonValue:
@@ -264,8 +295,59 @@ def companion_effect_selections_for_binding(
             status=companion_status,
         ):
             continue
+        if companion_embark_unavailable(
+            state=state,
+            definition=definition,
+            context=context,
+            target_binding=target_binding,
+            companion_unit_id=unit_id,
+        ):
+            continue
         selections.append(companion_unit_effect_selection(unit_id))
     return tuple(selections)
+
+
+def companion_embark_unavailable(
+    *,
+    state: GameState,
+    definition: StratagemDefinition,
+    context: StratagemEligibilityContext,
+    target_binding: StratagemTargetBinding | None,
+    companion_unit_id: str | None,
+) -> bool:
+    payload = _payload_object(definition.effect_payload)
+    distance = payload.get(COMPANION_EMBARK_WHOLLY_WITHIN_KEY)
+    if distance is None:
+        return False
+    if type(distance) is not int or distance < 1:
+        raise GameLifecycleError("Companion Embark distance must be positive.")
+    if (
+        target_binding is None
+        or target_binding.target_unit_instance_id is None
+        or companion_unit_id is None
+        or context.active_player_id is None
+        or context.timing_window_id is None
+        or state.transport_cargo_state_for_transport(companion_unit_id) is None
+        or rules_unit_is_battle_shocked(state=state, unit_instance_id=companion_unit_id)
+    ):
+        return True
+    from warhammer40k_core.engine.transport_embark_context import NoMovementEmbarkContext
+    from warhammer40k_core.engine.transport_source_embark import paired_source_embark_is_available
+
+    permission = NoMovementEmbarkContext(
+        source_rule_id=definition.source_id,
+        permission_effect_id=f"{definition.source_id}:prospective-embark:{companion_unit_id}",
+        occasion_id=context.timing_window_id,
+        battle_round=context.battle_round,
+        turn_player_id=context.active_player_id,
+        phase=context.phase,
+        unit_instance_id=target_binding.target_unit_instance_id,
+        transport_unit_instance_id=companion_unit_id,
+        wholly_within_inches=distance,
+    )
+    return not paired_source_embark_is_available(
+        state=state, context=permission, owner_player_id=context.player_id
+    )
 
 
 def controlled_objective_effect_selections_for_binding(

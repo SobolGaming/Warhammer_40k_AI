@@ -62,6 +62,12 @@ from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_favoured_of_khorne_v995 as favoured,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_goretrack_v995 as goretrack,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
+    world_eaters_slaughterband_v995 as slaughterband,
+)
+from warhammer40k_core.rules.source_packages.warhammer_40000_11th import (
     world_eaters_vessels_enhancements_2026_09 as vessels,
 )
 from warhammer40k_core.rules.source_packages.warhammer_40000_11th.faction_coverage_2026_27 import (
@@ -144,12 +150,24 @@ _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST = {
     world_eaters.ASPIRE_TO_INFAMY_SOURCE_ID: world_eaters.ASPIRE_TO_INFAMY_CP,
     world_eaters.PUNISH_THE_CRAVEN_SOURCE_ID: world_eaters.PUNISH_THE_CRAVEN_CP,
     world_eaters.SCORN_THE_WITCH_SOURCE_ID: world_eaters.SCORN_THE_WITCH_CP,
+    goretrack.FURY_UNLEASHED_SOURCE_ID: 1,
+    slaughterband.RAPID_MANIFESTATION_SOURCE_ID: 1,
+    slaughterband.WARP_STALKERS_SOURCE_ID: 1,
     **{
         card.source_id: card.command_point_cost
         for cards in pair.STRATAGEMS_BY_DETACHMENT.values()
         for card in cards
     },
 }
+
+_REVIEWED_WORLD_EATERS_REPRINT_SOURCE_IDS = frozenset(
+    {
+        goretrack.FURY_UNLEASHED_SOURCE_ID,
+        slaughterband.BRAZEN_FURY_SOURCE_ID,
+        slaughterband.RAPID_MANIFESTATION_SOURCE_ID,
+        slaughterband.WARP_STALKERS_SOURCE_ID,
+    }
+)
 
 
 class CrossSourceSemanticGeneratorError(ValueError):
@@ -266,6 +284,9 @@ class _SourceInventory:
             ):
                 # The runtime retains reviewed mechanics and a PDF locator for this pair.
                 # Earlier bridge text and runtime descriptions cannot attest the reprint.
+                return None
+            if not _REVIEWED_WORLD_EATERS_REPRINT_SOURCE_IDS.isdisjoint(record.source_ids):
+                # Retained review mechanics and PDF locators do not supply full reprint text.
                 return None
             source_id = record.source_ids[0]
             full_text = _WORLD_EATERS_COMPLETE_NATIVE_TEXT.get(source_id)
@@ -766,6 +787,8 @@ def _world_eaters_native_enhancement_points() -> dict[str, int | None]:
         world_eaters_warband.helm_of_brazen_ire_definition(),
         favoured.favoured_of_khorne_definition(),
         world_eaters_warband.battle_lust_definition(),
+        *goretrack.enhancement_definitions(),
+        *slaughterband.enhancement_definitions(),
         *vessels.vessels_enhancement_definitions(),
         *pair.upgrade_definitions(world_eaters.BRAZEN_ENGINES_ID),
         *pair.upgrade_definitions(world_eaters.BUTCHERS_OF_KHORNE_ID),
@@ -835,11 +858,17 @@ def _execution_semantic_context(
             record.execution_status is Phase17FExecutionStatus.EXECUTABLE_RUNTIME_BINDING
             and record.source_pdf_package_id == world_eaters.SOURCE_PACKAGE_ID
         ):
-            cost = _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST.get(record.source_ids[0])
-            if cost is None or record.timing_descriptor is None or record.rule_category is None:
-                raise CrossSourceSemanticGeneratorError("September stratagem metadata is missing.")
+            costs = tuple(
+                _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST[source_id]
+                for source_id in record.source_ids
+                if source_id in _WORLD_EATERS_SEPTEMBER_STRATAGEM_COST
+            )
+            if len(costs) != 1 or record.timing_descriptor is None or record.rule_category is None:
+                raise CrossSourceSemanticGeneratorError(
+                    "September stratagem requires exactly one retained cost and timing record."
+                )
             return {
-                "command_point_cost": cost,
+                "command_point_cost": costs[0],
                 "timing": record.timing_descriptor,
                 "category": record.rule_category,
             }

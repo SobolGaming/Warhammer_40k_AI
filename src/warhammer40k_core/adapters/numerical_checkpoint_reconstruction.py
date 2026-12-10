@@ -100,6 +100,41 @@ def _source_identity(original: dict[str, JsonValue]) -> dict[str, JsonValue]:
     }
 
 
+# The authenticated original contains this exact Movement start in its event log.
+# Current execution persists that occurrence on the carrier and in the Shooting anchor.
+_CARGO_PHASE_START_WINDOW = (
+    "timing-window:audit-d04-native-emergency-1:round-01:turn:player-b:phase:movement:start"
+)
+_CARGO_PHASE_START_ANCHORS = ((), ("psychic_modifier_history_origin",))
+
+
+def _verify_cargo_phase_start_mapping(lifecycle: dict[str, JsonValue]) -> dict[str, JsonValue]:
+    paths: list[JsonValue] = []
+    for path in _CARGO_PHASE_START_ANCHORS:
+        anchor = lifecycle
+        for key in path:
+            anchor = retained._object(anchor[key])
+        state = retained._object(anchor["state"])
+        rows = retained._array(state["transport_cargo_states"])
+        if len(rows) != 1:
+            raise CheckpointReconstructionError("Reconstructed Transport cargo inventory drifted.")
+        cargo = retained._object(rows[0])
+        if (
+            cargo.get("transport_unit_instance_id") != "army-alpha:transport"
+            or cargo.get("phase_battle_round") != 1
+            or cargo.get("phase_start_window_id") != _CARGO_PHASE_START_WINDOW
+        ):
+            raise CheckpointReconstructionError(
+                "Reconstructed Transport phase-start cargo drifted."
+            )
+        # The retained verifier compares all remaining cargo and gameplay evidence.
+        del cargo["phase_start_window_id"]
+        paths.append(
+            "/" + "/".join((*path, "state", "transport_cargo_states", "0", "phase_start_window_id"))
+        )
+    return {"final_lifecycle_paths": paths, "phase_start_window_id": _CARGO_PHASE_START_WINDOW}
+
+
 def _mapping(
     original: dict[str, JsonValue], checkpoint: dict[str, JsonValue]
 ) -> dict[str, JsonValue]:
@@ -111,6 +146,9 @@ def _mapping(
         normalized["initial_replay_lifecycle"], final=False
     )
     normalized["source_identity"] = retained._mapped_source_identity(original)
+    cargo_phase_start_mapping = _verify_cargo_phase_start_mapping(
+        retained._object(normalized["lifecycle"])
+    )
     # This verifies retained events, decisions, RNG and outcomes against the
     # unchanged original recipe. It is not execution or v3 format qualification.
     provenance = retained._validate_mapping(original, normalized)
@@ -118,6 +156,7 @@ def _mapping(
         {
             "recipe_version": RECIPE_VERSION,
             "reconstructed_checkpoint_hash": retained._hash(checkpoint),
+            "cargo_phase_start_mapping": cargo_phase_start_mapping,
             "replay_schema_mapping": {
                 "original": retained._SOURCE_REPLAY_SCHEMA,
                 "reconstructed": REPLAY_ARTIFACT_SCHEMA_VERSION,

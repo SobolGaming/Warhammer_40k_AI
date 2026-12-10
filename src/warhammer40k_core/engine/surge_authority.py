@@ -12,6 +12,7 @@ from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.dice import DiceRollManager
 from warhammer40k_core.engine.event_log import EventLog, EventRecord, JsonValue, validate_json_value
 from warhammer40k_core.engine.movement_proposals import MovementProposalRequest
+from warhammer40k_core.engine.paid_transport_disembark import AFTER_SOURCE_DISEMBARK_STEP
 from warhammer40k_core.engine.phase import GameLifecycleError, LifecycleStatus
 from warhammer40k_core.engine.phase_movement_history import surge_locked
 from warhammer40k_core.engine.shooting_surge_distance import (
@@ -81,6 +82,10 @@ def validate_surge_trigger_occurrence(
     if len(matches) != 1 or not isinstance(matches[0].payload, dict):
         raise GameLifecycleError("Surge requires its recorded granting trigger.")
     payload = matches[0].payload
+    if descriptor.trigger_timing.source_step == AFTER_SOURCE_DISEMBARK_STEP:
+        _validate_paid_disembark_surge_occurrence(
+            events=events, event=matches[0], descriptor=descriptor
+        )
     if matches[0].event_type == "attack_sequence_completed":
         payload = _completed_shooting_phase_evidence(events=events, completion=matches[0])
     if (
@@ -90,6 +95,54 @@ def validate_surge_trigger_occurrence(
         raise GameLifecycleError("Surge granting trigger escaped its phase occurrence.")
     if payload.get("active_player_id") != turn_player_id:
         raise GameLifecycleError("Surge granting trigger belongs to another turn.")
+
+
+def _validate_paid_disembark_surge_occurrence(
+    *, events: tuple[EventRecord, ...], event: EventRecord, descriptor: TriggeredMovementDescriptor
+) -> None:
+    from warhammer40k_core.core.dice import DiceExpression, DiceRollResult, DiceRollResultPayload
+    from warhammer40k_core.engine.paid_transport_disembark import paid_disembark_profile
+
+    payload = event.payload
+    if (
+        event.event_type != "unit_disembarked"
+        or not isinstance(payload, dict)
+        or payload.get("source_rule_id") != descriptor.source_rule_id
+        or type(use_id := payload.get("stratagem_use_id")) is not str
+    ):
+        raise GameLifecycleError("Post-Disembark Surge lacks its recorded paid placement.")
+    use_records = tuple(
+        earlier.payload
+        for earlier in events[: events.index(event)]
+        if earlier.event_type == "stratagem_used"
+        and isinstance(earlier.payload, dict)
+        and earlier.payload.get("use_id") == use_id
+        and earlier.payload.get("source_id") == descriptor.source_rule_id
+        and earlier.payload.get("effects_resolved") is True
+        and earlier.payload.get("phase") == payload.get("phase")
+    )
+    if len(use_records) != 1 or (
+        (profile := paid_disembark_profile(use_records[0].get("effect_payload"))) is None
+        or profile.surge_bonus_inches is None
+    ):
+        raise GameLifecycleError("Post-Disembark Surge has no paying source.")
+    reason = f"Surge distance after Disembark {event.event_id}"
+    rolls = tuple(
+        DiceRollResult.from_payload(cast(DiceRollResultPayload, later.payload))
+        for later in events[events.index(event) + 1 :]
+        if later.event_type == "dice_rolled"
+        and isinstance(later.payload, dict)
+        and isinstance(spec := later.payload.get("spec"), dict)
+        and spec.get("reason") == reason
+        and spec.get("roll_type") == "paid_disembark_surge_distance"
+    )
+    if (
+        len(rolls) != 1
+        or rolls[0].spec.expression != DiceExpression(quantity=1, sides=6)
+        or rolls[0].spec.actor_id != use_records[0].get("player_id")
+        or descriptor.max_distance_inches != rolls[0].total + profile.surge_bonus_inches
+    ):
+        raise GameLifecycleError("Post-Disembark Surge distance lacks its recorded D6 authority.")
 
 
 def _completed_shooting_phase_evidence(
@@ -182,7 +235,22 @@ def validate_surge_request(
         unit_id = selection.get("unit_instance_id")
         if not isinstance(unit_id, str):
             raise GameLifecycleError("Surge selection has no source unit.")
-        reason = surge_ineligibility(state, unit_id)
+        if descriptor.trigger_timing.source_step == AFTER_SOURCE_DISEMBARK_STEP and not any(
+            event.event_id == descriptor.trigger_timing.source_event_id
+            and isinstance(event.payload, dict)
+            and event.payload.get("unit_instance_id") == unit_id
+            for event in decisions.event_log.records
+        ):
+            raise GameLifecycleError("Post-Disembark Surge requires the paid passenger unit.")
+        reason = surge_ineligibility(
+            state,
+            unit_id,
+            granted_after_setup_event_id=(
+                descriptor.trigger_timing.source_event_id
+                if descriptor.trigger_timing.source_step == AFTER_SOURCE_DISEMBARK_STEP
+                else None
+            ),
+        )
         if reason is not None:
             raise GameLifecycleError(reason)
         validate_surge_target(

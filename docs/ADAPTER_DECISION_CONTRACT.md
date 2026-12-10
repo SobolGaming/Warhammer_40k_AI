@@ -891,6 +891,12 @@ executable external coverage. Parameterized proposal-kind examples remain
 schema coverage. `docs/api/` and test-local fixture directories are not
 alternate schema authorities.
 
+The finite `select_shooting_completion_option` family is issued after the engine
+records the attack sequence's completion. It offers the acting player only
+engine-issued options and validates the choice against that completion and its
+timing participant. The viewer projection omits the internal completion authority.
+Save, restore, and replay use the full authoritative request and result.
+
 Every external request or response declares its payload-family version. The
 reference server currently requires:
 

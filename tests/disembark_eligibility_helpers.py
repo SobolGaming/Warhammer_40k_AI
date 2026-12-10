@@ -184,12 +184,13 @@ def disembark_session(
     assert lifecycle.state is not None
     state = lifecycle.state
     for mode in modes:
-        if mode is DisembarkModeKind.ASSAULT_DISEMBARK:
-            factory = assault_disembark_permission_effect
-        elif mode is DisembarkModeKind.SHOCK_DISEMBARK:
-            factory = shock_disembark_permission_effect
-        else:
+        if mode not in (DisembarkModeKind.ASSAULT_DISEMBARK, DisembarkModeKind.SHOCK_DISEMBARK):
             raise AssertionError("Only source-permitted modes have grant fixtures.")
+        factory = (
+            assault_disembark_permission_effect
+            if mode is DisembarkModeKind.ASSAULT_DISEMBARK
+            else shock_disembark_permission_effect
+        )
         state.record_persisting_effect(
             factory(
                 effect_id=f"test:order38:{mode.value}",

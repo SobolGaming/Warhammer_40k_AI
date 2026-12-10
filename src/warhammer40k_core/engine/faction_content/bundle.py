@@ -30,6 +30,7 @@ from warhammer40k_core.engine.advance_eligibility_hooks import (
 )
 from warhammer40k_core.engine.advance_hooks import AdvanceMoveHookBinding, AdvanceMoveHookRegistry
 from warhammer40k_core.engine.allocated_attack_damage_modifiers import (
+    AllocatedAttackDamageModifierBinding,
     EnhancementAllocatedDamageModifier,
 )
 from warhammer40k_core.engine.army_mustering import ArmyDefinition
@@ -268,6 +269,7 @@ class RuntimeContentContribution:
     enhancement_dice_override_bindings: tuple[EnhancementDiceOverrideBinding, ...] = ()
     enhancement_effect_bindings: tuple[EnhancementEffectBinding, ...] = ()
     enhancement_allocated_damage_modifiers: tuple[EnhancementAllocatedDamageModifier, ...] = ()
+    allocated_attack_damage_modifier_bindings: tuple[AllocatedAttackDamageModifierBinding, ...] = ()
     stratagem_cost_modifier_bindings: tuple[StratagemCostModifierBinding, ...] = ()
     unit_characteristic_modifier_bindings: tuple[UnitCharacteristicModifierBinding, ...] = ()
     hit_roll_modifier_bindings: tuple[HitRollModifierBinding, ...] = ()
@@ -353,6 +355,9 @@ class RuntimeContentContribution:
         enhancement_dice_override_bindings: tuple[EnhancementDiceOverrideBinding, ...] = (),
         enhancement_effect_bindings: tuple[EnhancementEffectBinding, ...] = (),
         enhancement_allocated_damage_modifiers: tuple[EnhancementAllocatedDamageModifier, ...] = (),
+        allocated_attack_damage_modifier_bindings: tuple[
+            AllocatedAttackDamageModifierBinding, ...
+        ] = (),
         stratagem_cost_modifier_bindings: tuple[StratagemCostModifierBinding, ...] = (),
         unit_characteristic_modifier_bindings: tuple[UnitCharacteristicModifierBinding, ...] = (),
         hit_roll_modifier_bindings: tuple[HitRollModifierBinding, ...] = (),
@@ -615,6 +620,11 @@ class RuntimeContentContribution:
                 "enhancement_allocated_damage_modifiers",
                 enhancement_allocated_damage_modifiers,
                 EnhancementAllocatedDamageModifier,
+            ),
+            (
+                "allocated_attack_damage_modifier_bindings",
+                allocated_attack_damage_modifier_bindings,
+                AllocatedAttackDamageModifierBinding,
             ),
             (
                 "unit_characteristic_modifier_bindings",
@@ -1708,6 +1718,10 @@ class RuntimeContentBundle:
             ),
             allocated_attack_damage_modifier_bindings=(
                 *catalog_rules.allocated_attack_damage_modifier_bindings(),
+                *_contribution_values(
+                    validated_contributions,
+                    lambda contribution: contribution.allocated_attack_damage_modifier_bindings,
+                ),
                 *(
                     binding
                     for contribution in validated_contributions

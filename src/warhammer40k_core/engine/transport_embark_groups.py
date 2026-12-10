@@ -54,6 +54,8 @@ def embark_transition_batch_for_rules_unit(
     rules_unit_placement: RulesUnitPlacement,
     transport_unit_instance_id: str,
     source_rule_id: str,
+    source_phase: BattlePhase = BattlePhase.MOVEMENT,
+    source_step: str = "move_units",
 ) -> BattlefieldTransitionBatch:
     if type(rules_unit_placement) is not RulesUnitPlacement:
         raise GameLifecycleError("Embark transition requires RulesUnitPlacement.")
@@ -62,8 +64,8 @@ def embark_transition_batch_for_rules_unit(
             ModelRemovalRecord(
                 model_instance_id=model_placement.model_instance_id,
                 removal_kind=BattlefieldRemovalKind.EMBARK,
-                source_phase=BattlePhase.MOVEMENT.value,
-                source_step="move_units",
+                source_phase=source_phase.value,
+                source_step=source_step,
                 source_rule_id=source_rule_id,
                 source_event_id=None,
                 destination_id=transport_unit_instance_id,

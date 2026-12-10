@@ -519,6 +519,13 @@
         "submission_kind": "finite"
       },
       {
+        "decision_type": "select_shooting_completion_option",
+        "interaction_kinds": [
+          "finite_option_list"
+        ],
+        "submission_kind": "finite"
+      },
+      {
         "decision_type": "select_shooting_type",
         "interaction_kinds": [
           "finite_option_list"
@@ -846,7 +853,7 @@
         "identity_id": "phase9a-canonical"
       },
       "contract_schema": {
-        "contract_version": "49.2.0",
+        "contract_version": "49.3.0",
         "identity_hash": "906ac27ffc6c6fa969dfa48b99b1d7b56fa514122cde358f2a4ba4741c8a853d",
         "identity_id": "https://warhammer40k-core.local/contracts/v5/capability-manifest.schema.json"
       },
@@ -2532,6 +2539,13 @@
     },
     {
       "decision_type": "select_secondary_missions",
+      "interaction_kinds": [
+        "finite_option_list"
+      ],
+      "submission_kind": "finite"
+    },
+    {
+      "decision_type": "select_shooting_completion_option",
       "interaction_kinds": [
         "finite_option_list"
       ],

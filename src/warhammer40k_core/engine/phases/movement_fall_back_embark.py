@@ -745,6 +745,7 @@ def _post_move_embark_options(
     movement_phase_action: TransportMovementStatus,
     source_context: NoMovementEmbarkContext | None = None,
     restriction_overrides: tuple[TransportRestrictionOverride, ...] = (),
+    prospective_source_permission: PersistingEffect | None = None,
 ) -> tuple[DecisionOption, ...]:
     if state.active_player_id is None:
         raise GameLifecycleError("Embark requires the current turn owner.")
@@ -772,7 +773,11 @@ def _post_move_embark_options(
     unit_placement = representative_movement_placement(rules_unit_placement)
     options: list[DecisionOption] = []
     for cargo_state in state.transport_cargo_states:
-        if cargo_state.player_id != unit_placement.player_id:
+        if cargo_state.player_id != unit_placement.player_id or (
+            source_context is not None
+            and source_context.transport_unit_instance_id
+            not in (None, cargo_state.transport_unit_instance_id)
+        ):
             continue
         transport_placement = scenario.battlefield_state.unit_placement_or_none(
             cargo_state.transport_unit_instance_id
@@ -796,9 +801,9 @@ def _post_move_embark_options(
             selection=selection,
             unit_placement=unit_placement,
             transport_placement=transport_placement,
-            persisting_effects=_embark_persisting_effects(
-                state=state,
-                unit_instance_id=unit_instance_id,
+            persisting_effects=(
+                *_embark_persisting_effects(state=state, unit_instance_id=unit_instance_id),
+                *((prospective_source_permission,) if prospective_source_permission else ()),
             ),
         )
         if not resolution.is_valid:

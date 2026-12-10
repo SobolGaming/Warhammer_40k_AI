@@ -138,7 +138,7 @@ def replay_combat_disembark_battle_shock(
         or proposal.actor_id != placement.selection.player_id
         or proposal.game_id != expected_base["game_id"]
         or proposal.battle_round != expected_base["battle_round"]
-        or proposal.phase != BattlePhase.MOVEMENT.value
+        or proposal.phase != _object(source.payload).get("phase")
         or (proposal.context or {}).get(REACTIVE_DISEMBARK_AUTHORITY_KEY)
         != _object(source.payload).get(REACTIVE_DISEMBARK_AUTHORITY_KEY)
         or submitted.transport_unit_instance_id != placement.selection.transport_unit_instance_id
@@ -284,12 +284,20 @@ def _occurrence_payload(
 
     payload = _object(source.payload)
     disembarked = _object(payload.get("disembarked_unit_state"))
-    is_reactive = isinstance(payload.get(REACTIVE_DISEMBARK_AUTHORITY_KEY), dict)
+    authority = payload.get(REACTIVE_DISEMBARK_AUTHORITY_KEY)
+    is_reactive = isinstance(authority, dict)
+    phase = payload.get("phase")
+    paid_shooting = (
+        phase == BattlePhase.SHOOTING.value
+        and isinstance(authority, dict)
+        and authority.get("phase") == phase
+        and type(authority.get("stratagem_use_id")) is str
+    )
     if (
         payload.get("game_id") != state.game_id
         or disembarked.get("source_rule_id") != COMBAT_DISEMBARK_SOURCE_RULE_ID
         or disembarked.get("disembark_mode") != DisembarkModeKind.COMBAT_DISEMBARK.value
-        or payload.get("phase") != BattlePhase.MOVEMENT.value
+        or (phase != BattlePhase.MOVEMENT.value and not paid_shooting)
         or payload.get("battle_round") != disembarked.get("battle_round")
         or payload.get("unit_instance_id") != disembarked.get("unit_instance_id")
         or payload.get("transport_unit_instance_id")
