@@ -14,6 +14,26 @@
         }
       }
     },
+    "ci/quality_shards/all.txt": {
+      "before_sha256": "db82aad21a32229017a4e7fa4117388003fb907c9617c84b24c70173a0183d8f",
+      "after_sha256": "64195867c051d84db5fb771d6da9b422dc292e79fe6227a0d1e359c3b9d7e8c5",
+      "owners": {
+        "@document": {
+          "before": "db82aad21a32229017a4e7fa4117388003fb907c9617c84b24c70173a0183d8f",
+          "after": "64195867c051d84db5fb771d6da9b422dc292e79fe6227a0d1e359c3b9d7e8c5"
+        }
+      }
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "before_sha256": "8fa34a8b23f2f0acd3a5765fe47dd3f57a01856f3a0017aa54f3af992aed4806",
+      "after_sha256": "11a987e56b84584abecf6a6cab64352e7129807de8ce2a13f1eb1a37f2b484ca",
+      "owners": {
+        "@document": {
+          "before": "8fa34a8b23f2f0acd3a5765fe47dd3f57a01856f3a0017aa54f3af992aed4806",
+          "after": "11a987e56b84584abecf6a6cab64352e7129807de8ce2a13f1eb1a37f2b484ca"
+        }
+      }
+    },
     "docs/factions/world-eaters.md": {
       "before_sha256": "0dafae92ca64399e53746ab333d92876f5b43d33f0f78878b95d5c593895e445",
       "after_sha256": "bf2500a67f850629e47f937ece08891922543cef9f7b280dfbccf75dd50bee7f",
@@ -121,7 +141,23 @@
       "operations": [],
       "selected_families": [],
       "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
+      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+    },
+    "ci/quality_shards/all.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Register exactly the ten added CPU-diagnostic cases in their existing quality shard's pytest declaration order and the sorted complete inventory; remove no tests and preserve all old nodes, module assignments and deferrals.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
+      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+    },
+    "ci/quality_shards/shard-4.txt": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Register exactly the ten added CPU-diagnostic cases in their existing quality shard's pytest declaration order and the sorted complete inventory; remove no tests and preserve all old nodes, module assignments and deferrals.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     },
     "docs/factions/world-eaters.md": {
@@ -132,7 +168,7 @@
       ],
       "selected_families": [],
       "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     },
     "scripts/ci_resource_diagnostics.py": {
@@ -142,7 +178,7 @@
       ],
       "selected_families": [],
       "rationale": "Read the same inner shell's cumulative user/system and waited-child CPU counters at the existing before/after boundaries; isolate by PID/start/boot/clock identity and report incomplete data explicitly.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     },
     "scripts/run_behavioral_coverage.sh": {
@@ -153,7 +189,7 @@
       ],
       "selected_families": [],
       "rationale": "Read the same inner shell's cumulative user/system and waited-child CPU counters at the existing before/after boundaries; isolate by PID/start/boot/clock identity and report incomplete data explicitly.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     },
     "tests/code_quality/test_ci_resource_diagnostics.py": {
@@ -163,7 +199,7 @@
       ],
       "selected_families": [],
       "rationale": "Read the same inner shell's cumulative user/system and waited-child CPU counters at the existing before/after boundaries; isolate by PID/start/boot/clock identity and report incomplete data explicitly.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     },
     "tests/code_quality/test_generated_faction_docs.py": {
@@ -175,7 +211,7 @@
       ],
       "selected_families": [],
       "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     },
     "tools/generate_ability_support_matrix.py": {
@@ -185,7 +221,7 @@
       ],
       "selected_families": [],
       "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI and the bounded correction of two already implemented detachment documentation entries.",
+      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
       "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
     }
   },

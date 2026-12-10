@@ -47,6 +47,16 @@ tests/code_quality/test_ci_lookup_history.py::test_lookup_predecessor_preserves_
 tests/code_quality/test_ci_lookup_history.py::test_lookup_predecessor_rejects_unrelated_caller_bytes[historical]
 tests/code_quality/test_ci_lookup_history.py::test_lookup_predecessor_rejects_unrelated_caller_bytes[extra_bytes]
 tests/code_quality/test_ci_lookup_history.py::test_lookup_predecessor_rereads_physical_bytes_after_success
+tests/code_quality/test_ci_resource_diagnostics.py::test_cpu_totals_include_waited_descendants_and_bind_process_identity
+tests/code_quality/test_ci_resource_diagnostics.py::test_cpu_missing_malformed_or_reset_counters_are_unavailable[user_ticks]
+tests/code_quality/test_ci_resource_diagnostics.py::test_cpu_missing_malformed_or_reset_counters_are_unavailable[system_ticks]
+tests/code_quality/test_ci_resource_diagnostics.py::test_cpu_missing_malformed_or_reset_counters_are_unavailable[child_user_ticks]
+tests/code_quality/test_ci_resource_diagnostics.py::test_cpu_missing_malformed_or_reset_counters_are_unavailable[child_system_ticks]
+tests/code_quality/test_ci_resource_diagnostics.py::test_malformed_process_cpu_sample_is_rejected[]
+tests/code_quality/test_ci_resource_diagnostics.py::test_malformed_process_cpu_sample_is_rejected[123 (shell) S]
+tests/code_quality/test_ci_resource_diagnostics.py::test_malformed_process_cpu_sample_is_rejected[123 (shell ) name) S 0 0 0 0 0 0 0 0 0 0 bad 20 30 40 0 0 0 0 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+tests/code_quality/test_ci_resource_diagnostics.py::test_malformed_process_cpu_sample_is_rejected[123 (shell ) name) S 0 0 0 0 0 0 0 0 0 0 10 20 -1 40 0 0 0 0 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+tests/code_quality/test_ci_resource_diagnostics.py::test_inner_entry_point_accounts_for_reaped_worker_grandchildren
 tests/code_quality/test_ci_resource_diagnostics.py::test_resource_snapshots_are_read_only_and_label_counter_scope
 tests/code_quality/test_ci_resource_diagnostics.py::test_unavailable_or_unsupported_resource_scope_is_explicit[None]
 tests/code_quality/test_ci_resource_diagnostics.py::test_unavailable_or_unsupported_resource_scope_is_explicit[4:memory:/job\n]
