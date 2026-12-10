@@ -28,7 +28,8 @@ from warhammer40k_core.engine.replay import ReplayArtifactPayload, ReplayRunner
 
 
 @dataclass(frozen=True, slots=True)
-class _StartingPair:
+class _ComparisonFixture:
+    report: MatchedAttackComparison
     checkpoints: tuple[str, str]
     record_counts: tuple[int, ...]
     player_views: tuple[str, ...]
@@ -51,30 +52,36 @@ def _player_views(sessions: tuple[LocalGameSession, LocalGameSession]) -> tuple[
 
 
 @pytest.fixture(scope="module")
-def starting_pair(
+def comparison(
     tmp_path_factory: pytest.TempPathFactory,
     pytestconfig: pytest.Config,
-) -> _StartingPair:
+) -> _ComparisonFixture:
     def _build() -> JsonValue:
-        stationary, moved = reproduce_followthrough_pair()
-        sessions = (stationary, moved)
+        sessions = reproduce_followthrough_pair()
+        checkpoints = [canonical_json(item.to_persistence_payload()) for item in sessions]
+        report = MatchedAttackComparison.from_sessions(*sessions)
+        assert checkpoints == [canonical_json(item.to_persistence_payload()) for item in sessions]
+        # Report readers need the authentic endpoint observations without
+        # restoring two sessions and replaying their starting decisions.
         return {
-            "stationary": canonical_json(stationary.to_persistence_payload()),
-            "moved": canonical_json(moved.to_persistence_payload()),
+            "stationary": checkpoints[0],
+            "moved": checkpoints[1],
             "record_counts": [item.decision_record_count() for item in sessions],
             "player_views": list(_player_views(sessions)),
+            "report": report.to_payload(),
         }
 
-    def _restore(raw: JsonValue) -> _StartingPair:
+    def _restore(raw: JsonValue) -> _ComparisonFixture:
         data = cast(dict[str, JsonValue], raw)
-        return _StartingPair(
+        return _ComparisonFixture(
+            report=rehydrate_payload_receipt(MatchedAttackComparison, data["report"]),
             checkpoints=(cast(str, data["stationary"]), cast(str, data["moved"])),
             record_counts=tuple(cast(list[int], data["record_counts"])),
             player_views=tuple(cast(list[str], data["player_views"])),
         )
 
     return load_or_build_json_fixture(
-        key="matched-attack-starting-pair-v1",
+        key="matched-attack-comparison-v3",
         source_files=(Path(__file__),),
         tmp_path_factory=tmp_path_factory,
         pytestconfig=pytestconfig,
@@ -83,35 +90,10 @@ def starting_pair(
     )
 
 
-@pytest.fixture(scope="module")
-def comparison(
-    starting_pair: _StartingPair,
-    tmp_path_factory: pytest.TempPathFactory,
-    pytestconfig: pytest.Config,
-) -> MatchedAttackComparison:
-    def _build() -> JsonValue:
-        sessions = starting_pair.restore_pair()
-        report = MatchedAttackComparison.from_sessions(*sessions)
-        assert starting_pair.checkpoints == tuple(
-            canonical_json(item.to_persistence_payload()) for item in sessions
-        )
-        assert starting_pair.player_views == _player_views(sessions)
-        return report.to_payload()
-
-    return load_or_build_json_fixture(
-        key="matched-attack-comparison-v2",
-        source_files=(Path(__file__),),
-        tmp_path_factory=tmp_path_factory,
-        pytestconfig=pytestconfig,
-        build_payload=_build,
-        restore_value=lambda raw: rehydrate_payload_receipt(MatchedAttackComparison, raw),
-    )
-
-
 def test_both_ordinary_attacks_have_matched_timing_cooperation_and_local_outcomes(
-    comparison: MatchedAttackComparison,
+    comparison: _ComparisonFixture,
 ) -> None:
-    payload = comparison.to_payload()
+    payload = comparison.report.to_payload()
     assert payload["definition_hash"] == payload_digest(matched_attack_definition())
     branches = cast(dict[str, dict[str, JsonValue]], payload["branches"])
     for name, count in (("stationary", 65), ("normal_move", 66)):
@@ -205,25 +187,22 @@ def test_both_ordinary_attacks_have_matched_timing_cooperation_and_local_outcome
 
 
 def test_matched_report_replays_both_branches_and_stays_export_only(
-    comparison: MatchedAttackComparison,
-    starting_pair: _StartingPair,
+    comparison: _ComparisonFixture,
 ) -> None:
-    report = comparison
+    report = comparison.report
     payload = report.to_payload()
     assert json.loads(canonical_json(payload)) == payload
     assert report.content_hash == payload_digest(payload)
     branches = cast(dict[str, dict[str, JsonValue]], payload["branches"])
-    for name, checkpoint in zip(
-        ("stationary", "normal_move"), starting_pair.checkpoints, strict=True
-    ):
+    for name, checkpoint in zip(("stationary", "normal_move"), comparison.checkpoints, strict=True):
         branch = branches[name]
         assert payload_digest(json.loads(checkpoint)) == branch["initial_checkpoint_hash"]
         artifact = cast(ReplayArtifactPayload, branch["replay_artifact"])
         assert payload_digest(artifact) == branch["replay_artifact_hash"]
         assert ReplayRunner.from_payload(artifact).run().reproduced_exactly
-    assert starting_pair.record_counts == (22, 23)
-    assert len(starting_pair.player_views) == 4
-    for view in starting_pair.player_views:
+    assert comparison.record_counts == (22, 23)
+    assert len(comparison.player_views) == 4
+    for view in comparison.player_views:
         assert "matched-attack-comparison" not in view
         assert "same_final_exploiter" not in view
     assert opposing_shooter_definition()["attack_branch"] == "stationary-only"
@@ -238,7 +217,7 @@ def test_matched_report_replays_both_branches_and_stays_export_only(
 
 
 def test_matched_report_rejects_wrong_config_unreached_and_extra_ordinary_decisions(
-    starting_pair: _StartingPair,
+    comparison: _ComparisonFixture,
 ) -> None:
     with pytest.raises(TrainingAdmissionError, match="exact ordinary sessions"):
         MatchedAttackComparison()
@@ -250,7 +229,8 @@ def test_matched_report_rejects_wrong_config_unreached_and_extra_ordinary_decisi
         MatchedAttackComparison.from_sessions(other, fresh)
     with pytest.raises(TrainingAdmissionError, match="22/23-record endpoints"):
         MatchedAttackComparison.from_sessions(fresh, fresh)
-    stationary, extra = starting_pair.restore_pair()
+    stationary, extra = comparison.restore_pair()
+    assert comparison.player_views == _player_views((stationary, extra))
     context = PlayerDecisionContext.from_view(
         extra.view(viewer_player_id="player-b"), choice_seed=7
     )
@@ -267,9 +247,9 @@ def test_matched_report_rejects_wrong_config_unreached_and_extra_ordinary_decisi
 
 
 def test_matched_report_rejects_same_count_endpoint_drift(
-    starting_pair: _StartingPair,
+    comparison: _ComparisonFixture,
 ) -> None:
-    stationary, drifted = starting_pair.restore_pair()
+    stationary, drifted = comparison.restore_pair()
     assert drifted.lifecycle.state is not None
     # Explicit endpoint trust-boundary control; this edit is not normal gameplay.
     drifted.lifecycle.state.battle_round = 2
