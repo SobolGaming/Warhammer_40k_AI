@@ -36,10 +36,29 @@ BERZERKERS_MEATGRINDER_SMOKE_CASE = (
     "tests/factions/world_eaters/integration/test_berzerkers_two_rounds.py"
     "::test_berzerkers_plays_two_rounds_on_official_meatgrinder_layout"
 )
+# These games have matched observations from a runner with no overlapping test cases.
+QUEUE6_TWO_ROUND_TEST = (
+    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py"
+    "::test_queue6_plays_two_rounds_with_each_legal_strike_force"
+)
+QUEUE6_FULL_ROSTER_SMOKE_CASES = frozenset(
+    {
+        f"{QUEUE6_TWO_ROUND_TEST}[eightbound-strike-force]",
+        f"{QUEUE6_TWO_ROUND_TEST}[rhino-rush]",
+    }
+)
+PRESERVE_SCENARIO_MODULE = "tests/infrastructure/adapters/test_preserve_scenario.py"
+PRESERVE_SCENARIO_REPLAY_CASE = (
+    f"{PRESERVE_SCENARIO_MODULE}"
+    "::test_preserve_prefix_persists_replays_and_rejects_changed_closed_evidence"
+)
+ANVANTH_SMOKE_MODULE = "tests/factions/aeldari/integration/test_anvanth_two_rounds.py"
 ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
+        *QUEUE6_FULL_ROSTER_SMOKE_CASES,
         BERZERKERS_MEATGRINDER_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
+        PRESERVE_SCENARIO_REPLAY_CASE,
         "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
         "::test_mercurial_and_coterie_play_two_rounds_on_official_layout",
     }
@@ -47,27 +66,14 @@ ISOLATED_TIMED_SMOKE_CASES = frozenset(
 ISOLATED_TIMED_SMOKE_MODULES = frozenset(
     node.partition("::")[0] for node in ISOLATED_TIMED_SMOKE_CASES
 )
-# These full-roster games pass on their own but can dominate a covered shard.
-QUEUE6_TWO_ROUND_TEST = (
-    "tests/factions/world_eaters/integration/test_queue6_two_rounds.py"
-    "::test_queue6_plays_two_rounds_with_each_legal_strike_force"
-)
-DEDICATED_FULL_ROSTER_SMOKE_CASES = frozenset(
-    {
-        f"{QUEUE6_TWO_ROUND_TEST}[eightbound-strike-force]",
-        f"{QUEUE6_TWO_ROUND_TEST}[rhino-rush]",
-    }
-)
 # These selectors contended in covered runs with a full-roster smoke.
 CONTENDING_SMOKE_SELECTORS = (
     (
         BERZERKERS_MEATGRINDER_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
     ),
-    (
-        "tests/factions/aeldari/integration/test_anvanth_two_rounds.py",
-        "tests/infrastructure/adapters/test_preserve_scenario.py",
-    ),
+    (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_MODULE),
+    (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_REPLAY_CASE),
 )
 # Keep the existing long-running modules divisible between jobs.
 SPLIT_MODULES = frozenset(
@@ -148,13 +154,10 @@ def assign_nodes(
 ) -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
     if shard_count < 1 or len(nodes) != len(set(nodes)):
         raise ValueError("Behavioral sharding requires unique nodes and a positive shard count.")
-    dedicated = DEDICATED_FULL_ROSTER_SMOKE_CASES.intersection(nodes)
-    if len(dedicated) >= shard_count:
-        raise ValueError("Behavioral sharding requires room for the ordinary test cases.")
     groups: dict[str, list[str]] = defaultdict(list)
     # Ensure that zero-second observations still distribute across nonempty jobs.
     weights = {node: max(1e-9, seconds) for node, seconds in case_weights(nodes, hints).items()}
-    for node in sorted(set(nodes) - dedicated):
+    for node in sorted(nodes):
         owner, separator, _ = node.partition("::")
         if not separator or "\n" in node or "\r" in node:
             raise ValueError(f"Invalid pytest node ID: {node!r}")
@@ -176,7 +179,7 @@ def assign_nodes(
     shards = _balanced_shards(
         durations=seconds,
         case_seconds=weights,
-        shard_count=shard_count - len(dedicated),
+        shard_count=shard_count,
         additional_serial_cases=ISOLATED_TIMED_SMOKE_CASES,
     )
     assignments = [list(shard.test_files) for shard in shards]
@@ -199,7 +202,6 @@ def assign_nodes(
             else:
                 selectors.append(selector)
         plan.append((tuple(selectors), tuple(sorted(members))))
-    plan.extend(((node,), (node,)) for node in sorted(dedicated))
     if sorted(node for _, members in plan for node in members) != sorted(nodes):
         raise ValueError("Behavioral shard plan does not cover every collected node exactly once.")
     return tuple(plan)
@@ -228,8 +230,16 @@ def build_plan(hint_path: Path, shard_count: int, output: Path | None) -> None:
         )
     # A newly collected long case can have an observed hosted time before the
     # next complete scheduled run records it. Prefer scheduled observations.
-    focused_hints = ROOT / "ci" / "behavioral-hosted-timing-hints.json"
-    hints = timing_hints(focused_hints) | timing_hints(hint_path)
+    focused_hints = timing_hints(ROOT / "ci" / "behavioral-hosted-timing-hints.json")
+    hints = focused_hints | timing_hints(hint_path)
+    # The exact full-roster cases now run in an isolated lane, as measured in these observations.
+    # Cached timings can include a previous run where other workers were active during the game.
+    hints.update(
+        {
+            node: focused_hints[node]
+            for node in QUEUE6_FULL_ROSTER_SMOKE_CASES.intersection(focused_hints)
+        }
+    )
     plan = assign_nodes(collection.nodes, hints, shard_count)
     if output is not None:
         output.mkdir(parents=True, exist_ok=False)
