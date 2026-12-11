@@ -38,7 +38,7 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 
 | Supported | Partial | Missing |
 | --- | --- | --- |
-| Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Vessels of Wrath | None | Cult of Blood<br>Goretrack Onslaught<br>Khorne Daemonkin<br>Possessed Slaughterband |
+| Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Goretrack Onslaught<br>Possessed Slaughterband<br>Vessels of Wrath | None | Cult of Blood<br>Khorne Daemonkin |
 
 ### Detachment rules
 
@@ -48,9 +48,9 @@ The status here covers each detachment rule. The separate Enhancement and Strata
 | Brazen Engines | Rampaging Terrors | None | None |
 | Butchers of Khorne | Adamantine Avalanche | None | None |
 | Cult of Blood | None | None | Keywords<br>Idols of Khorne |
-| Goretrack Onslaught | None | None | Rush to the Fray |
+| Goretrack Onslaught | Rush to the Fray | None | None |
 | Khorne Daemonkin | None | None | Restrictions<br>Blood Tithe |
-| Possessed Slaughterband | None | None | Brazen Fury |
+| Possessed Slaughterband | Brazen Fury | None | None |
 | Vessels of Wrath | Wrath of Khorne | None | None |
 
 ### Enhancements
@@ -143,9 +143,9 @@ The focused World Eaters cases cover Relentless Rage, Adamantine Avalanche, and 
 | Brazen Engines | **Supported** | Daemon Vehicles force Battle-shock at -1 against an engaged enemy at Fight start. | Two eligible Daemon Vehicles, optional use, one test per target, and replay. | The September pack tags Brazen Engines ONSLAUGHT. The retained October capture does not establish a second World Eaters ONSLAUGHT tag. |
 | Butchers of Khorne | **Supported** | A separate Fight-start Blessings pool grants one Blessing to friendly Terminator Squads through that phase. | Stock Warband and Butchers gameplay with round-start and Skulls coexistence, engagement control, scoped expiry, and replay. | Evidence covers the default Terminator kit in the v995 development catalog. |
 | Cult of Blood | **Missing** | None recorded. | Source review only. | Verify the keyword grants and Idol effects. |
-| Goretrack Onslaught | **Missing** | None recorded. | Source review only. | Verify the transport-dependent rule through native movement and combat. |
+| Goretrack Onslaught | **Supported** | Eligible World Eaters Infantry gain +1 to Charge rolls and Lance after disembarking this turn. | [`test_paid_rhino_disembark_places_one_passenger_unit_and_replays`](../../tests/factions/world_eaters/unit/test_queue6_detachments.py) verifies the passenger's source-bound +1 Charge and Lance after native disembark/restore, an ineligible-unit control, and exact replay. | Evidence covers the pinned v995 development catalog only. |
 | Khorne Daemonkin | **Missing** | None recorded. | Source review only. | Reconcile Blood Legions eligibility and implement the Blood Tithe lifecycle. |
-| Possessed Slaughterband | **Missing** | None recorded. | Source review only. | Bind the September casualty-triggered Surge to the detachment. |
+| Possessed Slaughterband | **Supported** | The casualty-triggered optional Surge uses the detachment's native distance roll. | [`test_brazen_fury_native_distance_roll_and_replay`](../../tests/factions/world_eaters/unit/test_queue6_detachments.py) verifies the native D6, Malicious Vigour's fixed 6 inches, source binding, invalid-target rejection, restore and exact replay. | Evidence covers the pinned v995 development catalog only. |
 | Vessels of Wrath | **Supported** | Eligible non-Epic Characters can choose Cleave 1 or improved AP in Fight. | Native Slaughterbound attacks with both choices, bodyguard and Epic Hero controls, and Reborn in Blood sequencing. | Evidence covers the v995 development catalog. |
 
 ## Datasheet Source Review

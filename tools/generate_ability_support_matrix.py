@@ -3278,10 +3278,14 @@ def _world_eaters_support_markdown(
         ),
         "goretrack-onslaught": (
             ("Rush to the Fray",),
-            "Missing",
-            "None recorded.",
-            "Source review only.",
-            "Verify the transport-dependent rule through native movement and combat.",
+            "Supported",
+            "Eligible World Eaters Infantry gain +1 to Charge rolls and Lance after "
+            "disembarking this turn.",
+            "[`test_paid_rhino_disembark_places_one_passenger_unit_and_replays`]"
+            "(../../tests/factions/world_eaters/unit/test_queue6_detachments.py) verifies "
+            "the passenger's source-bound +1 Charge and Lance after native disembark/restore, "
+            "an ineligible-unit control, and exact replay.",
+            "Evidence covers the pinned v995 development catalog only.",
         ),
         "khorne-daemonkin": (
             ("Restrictions", "Blood Tithe"),
@@ -3292,10 +3296,13 @@ def _world_eaters_support_markdown(
         ),
         "possessed-slaughterband": (
             ("Brazen Fury",),
-            "Missing",
-            "None recorded.",
-            "Source review only.",
-            "Bind the September casualty-triggered Surge to the detachment.",
+            "Supported",
+            "The casualty-triggered optional Surge uses the detachment's native distance roll.",
+            "[`test_brazen_fury_native_distance_roll_and_replay`]"
+            "(../../tests/factions/world_eaters/unit/test_queue6_detachments.py) verifies "
+            "the native D6, Malicious Vigour's fixed 6 inches, source binding, invalid-target "
+            "rejection, restore and exact replay.",
+            "Evidence covers the pinned v995 development catalog only.",
         ),
         "vessels-of-wrath": (
             ("Wrath of Khorne",),

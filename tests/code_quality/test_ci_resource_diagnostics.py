@@ -8,9 +8,114 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from scripts.ci_resource_diagnostics import snapshot
+from scripts.ci_resource_diagnostics import cpu_delta, parse_process_cpu, snapshot
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def process_stat(*, user: str = "10", child_user: str = "30", start: str = "100") -> str:
+    fields = ["S"] + ["0"] * 49
+    fields[11:15] = [user, "20", child_user, "40"]
+    fields[19] = start
+    return "123 (shell ) name) " + " ".join(fields)
+
+
+def test_cpu_totals_include_waited_descendants_and_bind_process_identity() -> None:
+    before = parse_process_cpu(process_stat(), boot_id="boot", ticks_per_second=100)
+    after = parse_process_cpu(
+        process_stat(user="60", child_user="180"), boot_id="boot", ticks_per_second=100
+    )
+    total = cpu_delta(before, after, workload_status=0)
+    assert total["available"] is True
+    assert total["user_seconds"] == 2.0
+    assert total["system_seconds"] == 0.0
+    assert total["total_seconds"] == 2.0
+    assert total["complete"] is True
+    assert cpu_delta(before, after, workload_status=143)["complete"] is False
+    for field in ("pid", "start_ticks", "boot_id", "ticks_per_second"):
+        changed = {**after, field: "different"}
+        assert cpu_delta(before, changed, workload_status=0)["available"] is False
+
+
+@pytest.mark.parametrize(
+    "field", ["user_ticks", "system_ticks", "child_user_ticks", "child_system_ticks"]
+)
+def test_cpu_missing_malformed_or_reset_counters_are_unavailable(field: str) -> None:
+    before = parse_process_cpu(process_stat(), boot_id="boot", ticks_per_second=100)
+    for invalid in (None, "bad", -1, True):
+        assert (
+            cpu_delta(before, {**before, field: invalid}, workload_status=0)["available"] is False
+        )
+    assert cpu_delta(before, {**before, field: 0}, workload_status=0)["available"] is False
+    assert cpu_delta(None, before, workload_status=0)["available"] is False
+
+
+@pytest.mark.parametrize(
+    "text", ["", "123 (shell) S", process_stat(user="bad"), process_stat(child_user="-1")]
+)
+def test_malformed_process_cpu_sample_is_rejected(text: str) -> None:
+    with pytest.raises(ValueError, match=r"Missing|Negative|invalid literal"):
+        parse_process_cpu(text, boot_id="boot", ticks_per_second=100)
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux process accounting smoke.")
+def test_inner_entry_point_accounts_for_reaped_worker_grandchildren(tmp_path: Path) -> None:
+    # Only the expensive source/selection setup is substituted. Diagnostics,
+    # shell, pytest, xdist worker and its waited subprocess tree execute for real.
+    executable = tmp_path / "uv"
+    executable.write_text(
+        f"#!{sys.executable}\n"
+        "import os, sys\n"
+        "args = sys.argv[1:]\n"
+        "if 'scripts.validate_source_history' in args: sys.exit(0)\n"
+        "if 'pytest' in args:\n"
+        "    args = ['-m', 'pytest', 'test_cpu.py', '-q', '-n', '1', '--no-cov']\n"
+        "else:\n"
+        "    args = args[args.index('python') + 1:]\n"
+        "os.execv(sys.executable, [sys.executable, *args])\n",
+        encoding="utf-8",
+    )
+    executable.chmod(0o755)
+    (tmp_path / "test_cpu.py").write_text(
+        "import subprocess, sys\n"
+        "def test_waited_tree():\n"
+        "    burn = 'import time\\nend=time.process_time()+0.25\\n' "
+        "+ 'while time.process_time()<end: pass'\n"
+        "    parent = 'import subprocess,sys; subprocess.run([sys.executable, ' "
+        "+ repr('-c') + ', ' + repr(burn) + '], check=True)'\n"
+        "    subprocess.run([sys.executable, '-c', parent], check=True)\n",
+        encoding="utf-8",
+    )
+    manifest = tmp_path / "shard.txt"
+    manifest.write_text("test_cpu.py\n", encoding="utf-8")
+    result = subprocess.run(
+        ["bash", str(ROOT / "scripts/run_behavioral_coverage.sh")],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "PYTHONPATH": str(ROOT),
+            "SHARD_MANIFEST": str(manifest),
+            "SHARD_ID": "smoke",
+            "SELECTED_INDEX_CACHE_HIT": "true",
+            "SELECTED_ARMY_SOURCE_INDEX": "unused.json",
+            "BEHAVIOR_EXECUTION_DEADLINE": "1800",
+            "TEST_TIMING_DIR": "reports/timing",
+            "PYTHONDONTWRITEBYTECODE": "1",
+        },
+        text=True,
+        capture_output=True,
+        check=False,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    receipt = json.loads((tmp_path / "reports/resource-after.json").read_text())
+    total = receipt["cpu_time"]
+    assert total["available"] is True, total
+    assert total["complete"] is True
+    assert total["user_seconds"] + total["system_seconds"] >= 0.25
+    assert total["total_seconds"] == total["user_seconds"] + total["system_seconds"]
+    assert receipt["cpu_sample"]["child_user_ticks"] > 0
 
 
 def test_resource_snapshots_are_read_only_and_label_counter_scope(tmp_path: Path) -> None:

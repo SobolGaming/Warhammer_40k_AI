@@ -1118,6 +1118,21 @@ cannot identify a worker's death cause by themselves. Diagnostic capture failure
 preserves the workload's original exit status and does not change supervisor clocks,
 cleanup, approval or execution limits.
 
+`resource-after.json` also reports diagnostic `cpu_time` user, system and total
+CPU seconds, summed across cores. Two Linux `/proc/<shell-pid>/stat` snapshots
+measure the same inner shell and its waited-for descendants, including reaped
+pytest worker grandchildren. PID, process start ticks, boot ID and clock rate
+must match; missing, malformed or reset counters make the total unavailable.
+The interval includes source validation/index construction, the isolated mirror,
+pytest and its reporting, and before-snapshot collection overhead. After-snapshot
+collection, the supervisor and unrelated host/session processes are excluded.
+Linux propagates descendant CPU usage only when each parent waits: detached or
+un-reaped descendants are excluded. Abnormal/unknown exits label available sums
+partial; missing after snapshots are incomplete. Even a normal-exit CPU receipt
+requires the supervisor's termination and surviving-descendant checks for complete
+shard evidence. No cgroup-wide CPU counter is attributed to the shard, and no
+polling, per-test instrumentation or CPU approval gate is added.
+
 Four-worker behavioral CI reads the current run's timing hints to distribute
 collected cases across xdist's initial worker chunks. Invalid supplied weights
 fail validation. Missing weights use the 2.5-second default. Shard allocation

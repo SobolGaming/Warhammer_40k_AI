@@ -288,7 +288,8 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert len(detachments) == 8
     assert set(_item_names(overview[1])) == set(detachments.values())
     assert overview[1][:2] == [
-        "Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Vessels of Wrath",
+        "Berzerker Warband<br>Brazen Engines<br>Butchers of Khorne<br>Goretrack Onslaught"
+        "<br>Possessed Slaughterband<br>Vessels of Wrath",
         "None",
     ]
 
@@ -302,6 +303,8 @@ def test_world_eaters_snapshot_matches_the_reviewed_inventory(
     assert rules["Berzerker Warband"] == ["Relentless Rage", "None", "None"]
     assert rules["Brazen Engines"] == ["Rampaging Terrors", "None", "None"]
     assert rules["Butchers of Khorne"] == ["Adamantine Avalanche", "None", "None"]
+    assert rules["Goretrack Onslaught"] == ["Rush to the Fray", "None", "None"]
+    assert rules["Possessed Slaughterband"] == ["Brazen Fury", "None", "None"]
     assert rules["Vessels of Wrath"] == ["Wrath of Khorne", "None", "None"]
     assert rules["Khorne Daemonkin"] == ["None", "None", "Restrictions<br>Blood Tithe"]
 
