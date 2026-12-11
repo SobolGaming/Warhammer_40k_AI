@@ -89,6 +89,8 @@ EXPENSIVE_SELECTOR_PAIRS = (
 SPLIT_MODULES = frozenset(
     {
         "tests/factions/world_eaters/integration/test_queue6_two_rounds.py",
+        # Whole-module packing exceeds the 1,620s covered approval budget (~2.5ks observed).
+        "tests/factions/world_eaters/unit/test_queue6_detachments.py",
         "tests/infrastructure/adapters/test_canonical_coverage_preflight.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_b.py",
