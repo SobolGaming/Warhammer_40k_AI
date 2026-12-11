@@ -277,7 +277,7 @@
     "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py::test_tears_of_the_phoenix_native_fight_modifier_choice_replays[ignore]": 45.804,
     "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py::test_tears_of_the_phoenix_native_fight_modifier_choice_replays[keep]": 49.353,
     "tests/factions/emperors_children/integration/test_court_spectacle_two_rounds.py::test_court_spectacle_plays_two_rounds_on_official_layout": 284.57,
-    "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py::test_mercurial_and_coterie_play_two_rounds_on_official_layout": 564.41,
+    "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py::test_mercurial_and_coterie_play_two_rounds_on_official_layout": 650.0,
     "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py::test_tactical_perfection_restores_after_muster_and_replays_setup[control-roster]": 56.471077757999865,
     "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py::test_tactical_perfection_restores_after_muster_and_replays_setup[tactical-perfection]": 201.63463771799996,
     "tests/factions/emperors_children/test_selected_consumers.py::test_catalog_static_effects_expire_and_stay_expired_in_terminal_restore": 9.298,
