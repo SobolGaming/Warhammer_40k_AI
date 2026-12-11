@@ -53,6 +53,9 @@ PRESERVE_SCENARIO_REPLAY_CASE = (
     "::test_preserve_prefix_persists_replays_and_rejects_changed_closed_evidence"
 )
 ANVANTH_SMOKE_MODULE = "tests/factions/aeldari/integration/test_anvanth_two_rounds.py"
+_ANVANTH_SMOKE_CASE = (
+    f"{ANVANTH_SMOKE_MODULE}::test_anvanth_plays_two_rounds_on_official_reconnaissance_layout"
+)
 ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
         *QUEUE6_FULL_ROSTER_SMOKE_CASES,
@@ -74,27 +77,124 @@ CONTENDING_SMOKE_SELECTORS = (
         BERZERKERS_MEATGRINDER_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
     ),
-    (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_MODULE),
-    (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_REPLAY_CASE),
+    (_ANVANTH_SMOKE_CASE, PRESERVE_SCENARIO_MODULE),
+    (_ANVANTH_SMOKE_CASE, PRESERVE_SCENARIO_REPLAY_CASE),
 )
 # Covered runs exceeded shard budgets when these workloads shared a runner.
+# After SPLIT_MODULES expansion, pairs must name concrete selectors (nodes or
+# unsplittable modules), not split module paths that no longer exist as groups.
+_COMPLETE_CANONICAL_COVERAGE_CASE = (
+    f"{CANONICAL_DEPLOYMENT_COVERAGE_MODULE}::"
+    "test_complete_canonical_coverage_reconciles_reproduces_and_rejects_false_denominator"
+)
+_MATCHED_REPORT_CASE = (
+    "tests/infrastructure/adapters/test_matched_attack_scenario.py"
+    "::test_matched_report_replays_both_branches_and_stays_export_only"
+)
+_MATCHED_BOTH_ATTACKS_CASE = (
+    "tests/infrastructure/adapters/test_matched_attack_scenario.py"
+    "::test_both_ordinary_attacks_have_matched_timing_cooperation_and_local_outcomes"
+)
+_CANONICAL_PREFLIGHT_TAMPER_CASE = (
+    "tests/infrastructure/adapters/test_canonical_coverage_preflight.py"
+    "::test_consistent_tampering_still_reproduces_the_real_engine"
+)
+_MONO_GOD_PLAGUE_CASE = (
+    "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+    "::test_mono_god_legions_play_two_rounds_on_official_layout[plague-vs-excess]"
+)
+_MONO_GOD_SCINTILLATING_CASE = (
+    "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+    "::test_mono_god_legions_play_two_rounds_on_official_layout[scintillating-vs-excess]"
+)
+_NORMAL_MOVE_REPLAY_CASE = (
+    "tests/infrastructure/adapters/test_normal_move_scenario.py"
+    "::test_normal_move_json_restore_exact_replay_and_closed_receipt"
+)
+_OPPOSING_SHOOTER_CASE = (
+    "tests/infrastructure/adapters/test_opposing_shooter_scenario.py"
+    "::test_exact_pair_shooter_diagnostics_and_ordinary_opposing_attack_replay"
+)
+# Keep multi-hundred-second cases from stacking on one covered runner.
+_MEGA_CASE_SEPARATION_CLIQUE = (
+    _MATCHED_REPORT_CASE,
+    _MONO_GOD_PLAGUE_CASE,
+    _COMPLETE_CANONICAL_COVERAGE_CASE,
+    _CANONICAL_PREFLIGHT_TAMPER_CASE,
+    _MATCHED_BOTH_ATTACKS_CASE,
+    _MONO_GOD_SCINTILLATING_CASE,
+    _ANVANTH_SMOKE_CASE,
+    _NORMAL_MOVE_REPLAY_CASE,
+    _OPPOSING_SHOOTER_CASE,
+)
+
+
+def _pairwise_expensive_pairs(cases: tuple[str, ...]) -> tuple[tuple[str, str], ...]:
+    return tuple((left, right) for index, left in enumerate(cases) for right in cases[index + 1 :])
+
+
 EXPENSIVE_SELECTOR_PAIRS = (
-    (COURT_SPECTACLE_SMOKE_CASE, "tests/infrastructure/adapters/test_training_admission.py"),
     (
-        CANONICAL_DEPLOYMENT_COVERAGE_MODULE,
-        "tests/infrastructure/adapters/test_normal_move_scenario.py",
+        COURT_SPECTACLE_SMOKE_CASE,
+        "tests/infrastructure/adapters/test_training_admission.py"
+        "::test_target_rejects_unverified_value_evidence_producer_and_horizon[evidence]",
     ),
+    (
+        _MONO_GOD_SCINTILLATING_CASE,
+        "tests/factions/aeldari/unit/test_lhykhis.py"
+        "::test_later_native_ranged_attacks_use_mark_and_resume_pending_work",
+    ),
+    *_pairwise_expensive_pairs(_MEGA_CASE_SEPARATION_CLIQUE),
 )
 # Keep the existing long-running modules divisible between jobs.
+# Whole-module packing of these workloads has exceeded the 1,620s covered approval
+# budget when LPT leaves the blob on one runner with other heavy selectors.
 SPLIT_MODULES = frozenset(
     {
+        "tests/factions/aeldari/integration/test_anvanth_two_rounds.py",
+        "tests/factions/aeldari/unit/test_battle_focus_consumers.py",
+        "tests/factions/aeldari/unit/test_lhykhis.py",
+        "tests/factions/aeldari/unit/test_wave1_detachments.py",
+        # cavalcade_native_screen_prefix stays whole-module: covered checkpoint cohort key.
+        "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py",
+        "tests/factions/chaos_daemons/integration/test_dark_master.py",
+        "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py",
+        "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py",
+        "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py",
+        "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py",
+        "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py",
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py",
+        "tests/factions/emperors_children/test_selected_consumers.py",
+        "tests/factions/emperors_children/test_shared_attack_consumers.py",
         "tests/factions/world_eaters/integration/test_queue6_two_rounds.py",
-        # Whole-module packing exceeds the 1,620s covered approval budget (~2.5ks observed).
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+        "tests/factions/world_eaters/unit/test_brazen_butchers_v995.py",
+        "tests/factions/world_eaters/unit/test_favoured_of_khorne.py",
         "tests/factions/world_eaters/unit/test_queue6_detachments.py",
+        "tests/factions/world_eaters/unit/test_v995_detachments.py",
+        "tests/factions/world_eaters/unit/test_vessels_enhancements.py",
         "tests/infrastructure/adapters/test_canonical_coverage_preflight.py",
+        "tests/infrastructure/adapters/test_canonical_deployment.py",
+        "tests/infrastructure/adapters/test_canonical_deployment_coverage.py",
+        "tests/infrastructure/adapters/test_finite_candidates.py",
+        "tests/infrastructure/adapters/test_followthrough_scenario.py",
+        "tests/infrastructure/adapters/test_matched_attack_scenario.py",
+        "tests/infrastructure/adapters/test_normal_move_scenario.py",
+        "tests/infrastructure/adapters/test_opposing_shooter_scenario.py",
+        "tests/infrastructure/adapters/test_runner_accounting.py",
+        "tests/infrastructure/adapters/test_training_admission.py",
+        "tests/infrastructure/adapters/unit/test_linux_authority.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_b.py",
+        "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_c.py",
+        "tests/infrastructure/source/unit/test_core_catalog_descriptions.py",
+        "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py",
+        "tests/infrastructure/source/unit/test_starfang_deep_strike.py",
         "tests/rules/rules04/unit/test_s25_permission_relevance.py",
+        "tests/rules/rules24/unit/test_facade_evidence.py",
+        "tests/rules/section07/test_mission_boundary.py",
+        "tests/rules/section09/test_fortification_engagement.py",
+        "tests/rules/section09/test_native_ordered_retreat.py",
     }
 )
 
