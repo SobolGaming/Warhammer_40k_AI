@@ -526,8 +526,8 @@ def _lighten_serial_runners(
     """Move ordinary selectors off smoke/serial runners that still model over budget."""
     # Pack smoke remainders against contended walls; non-smoke rem/4 still
     # overestimates hosted finish times enough to absorb the drained work.
-    target_wall = 1550.0
-    non_smoke_cap = 2200.0
+    target_wall = 1480.0
+    non_smoke_cap = 2300.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _HEAVY_CASES_OFF_ISOLATED_SMOKE
@@ -594,10 +594,10 @@ def _rebalance_parallel_runners(
     """Drain smoke remainders, then equalize parallel-only runners among themselves."""
     # Pack smoke against contended rem/4; non-smoke rem/4 still overestimates enough
     # to absorb drained work when composition stays off mega/daemon cliques.
-    smoke_target = 1550.0
+    smoke_target = 1480.0
     # Mega placement can already leave parallel-only runners above rem/4 of 1,850;
     # still allow smoke drains onto them because hosted non-smoke finishes lower.
-    non_smoke_cap = 2200.0
+    non_smoke_cap = 2300.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _HEAVY_CASES_OFF_ISOLATED_SMOKE
@@ -1043,6 +1043,7 @@ def assign_nodes(
     banned_pairs = (
         (_MONO_GOD_PLAGUE_CASE, _DAEMONS_MONSTER_MASH_CAVALCADE_CASE),
         (_MONO_GOD_PLAGUE_CASE, _FOLLOWTHROUGH_PAIR_JSON_CASE),
+        *_pairwise_expensive_pairs(_MEGA_CASE_SEPARATION_CLIQUE),
         *_pairwise_expensive_pairs(_MID_MEGA_SEPARATION_CASES),
     )
     # Expensive pairs can recombine during rem drains; force them apart again.
@@ -1068,10 +1069,12 @@ def assign_nodes(
     _separate_megas_from_isolated_smokes(assignments, seconds, peaks)
     _cap_s25_permission_load(assignments, seconds, peaks)
     _separate_selector_pairs(assignments, seconds, peaks, banned_pairs)
-    # Mid-mega cap last so pair splits cannot restack three mid-megas.
-    _cap_mid_megas_per_runner(assignments, seconds, peaks)
-    # Final smoke drain after mirror/s25/mid moves.
+    # Re-split mega clique mates that recombined on parallel-only runners.
+    _separate_selector_pairs(assignments, seconds, peaks, banned_pairs)
+    # Final smoke drain after mirror/s25/pair moves.
     _lighten_serial_runners(assignments, seconds, peaks)
+    # Mid-mega cap absolutely last so later pair splits cannot restack them.
+    _cap_mid_megas_per_runner(assignments, seconds, peaks)
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
         selectors: list[str] = []
