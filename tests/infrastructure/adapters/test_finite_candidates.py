@@ -15,6 +15,12 @@ from tests.shared.category_migration.phase18f_session_commands import (
 from warhammer40k_core.adapters.access_control import ViewerContext
 from warhammer40k_core.adapters.local_session import LocalGameSession
 from warhammer40k_core.adapters.setup_smoke import canonical_setup_prebattle_smoke_config
+from warhammer40k_core.ai.artifact_provenance import (
+    AIArtifactIdentity,
+    AIArtifactKind,
+    create_ai_artifact_manifest,
+    require_ai_artifact_payload,
+)
 from warhammer40k_core.ai.finite_candidates import FiniteCandidate, FiniteCandidateSet
 from warhammer40k_core.ai.player_policy import (
     CandidateExhaustedError,
@@ -26,10 +32,12 @@ from warhammer40k_core.ai.policy_contracts import (
     TRAINING_ROW_SCHEMA_VERSION,
     PolicyArtifactKind,
     PolicyProvenance,
+    PolicyProvenanceError,
     TrainingFeature,
     TrainingFeatureSourceKind,
     TrainingRow,
 )
+from warhammer40k_core.ai.rollout_snapshot import RolloutSnapshot
 from warhammer40k_core.ai.semantic_features import (
     FINITE_FEATURE_REGISTRY,
     FeatureInformationScope,
@@ -64,7 +72,7 @@ from warhammer40k_core.core.ruleset_descriptor import (
     RulesetDescriptor,
 )
 from warhammer40k_core.engine.decision_result import DecisionResult
-from warhammer40k_core.engine.event_log import JsonValue, canonical_json
+from warhammer40k_core.engine.event_log import JsonValue, canonical_json, validate_json_value
 from warhammer40k_core.engine.phase import LifecycleStatusKind
 from warhammer40k_core.engine.replay import ReplayRunner
 
@@ -1368,3 +1376,263 @@ def test_recorded_invalid_movement_is_outside_parameterized_admission_scope() ->
             trajectory_id="unsupported-recorded-attempt",
             perspective_player_id="player-a",
         )
+
+
+_SYNTHETIC_PIN = AIArtifactIdentity(
+    ruleset_id="synthetic-rules",
+    ruleset_descriptor_sha256="1" * 64,
+    app_data_id="synthetic-app-v1",
+    app_data_sha256="2" * 64,
+    mfm_id="synthetic-mfm-v1",
+    mfm_sha256="3" * 64,
+    companion_id="synthetic-companion-v1",
+    companion_sha256="4" * 64,
+    layout_id="synthetic-layout",
+    canonical_geometry_sha256="5" * 64,
+    engine_build_sha256="6" * 64,
+    feature_schema="features-v1",
+    action_schema="actions-v1",
+    reward_schema="rewards-v1",
+)
+_PAYLOAD = b"synthetic test payload"
+_KIND = AIArtifactKind.RANKER_WEIGHTS
+
+
+@pytest.mark.parametrize("kind", tuple(AIArtifactKind))
+def test_matching_pin_and_kind_release_verified_bytes(kind: AIArtifactKind) -> None:
+    manifest = create_ai_artifact_manifest(_PAYLOAD, kind=kind, identity=_SYNTHETIC_PIN)
+    assert manifest == create_ai_artifact_manifest(_PAYLOAD, kind=kind, identity=_SYNTHETIC_PIN)
+    assert (
+        require_ai_artifact_payload(
+            manifest, _PAYLOAD, expected_kind=kind, expected_identity=_SYNTHETIC_PIN
+        )
+        == _PAYLOAD
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("ruleset_id", "other-rules"),
+        ("ruleset_descriptor_sha256", "0" * 64),
+        ("app_data_id", "synthetic-app-v2"),
+        ("app_data_sha256", "0" * 64),
+        ("mfm_id", "synthetic-mfm-v2"),
+        ("mfm_sha256", "0" * 64),
+        ("companion_id", "synthetic-companion-v2"),
+        ("companion_sha256", "0" * 64),
+        ("layout_id", "other-layout"),
+        ("canonical_geometry_sha256", "0" * 64),
+        ("engine_build_sha256", "0" * 64),
+        ("feature_schema", "features-v2"),
+        ("action_schema", "actions-v2"),
+        ("reward_schema", "rewards-v2"),
+    ],
+)
+def test_cross_pin_artifact_fails_closed(field: str, value: str) -> None:
+    manifest = create_ai_artifact_manifest(_PAYLOAD, kind=_KIND, identity=_SYNTHETIC_PIN)
+    with pytest.raises(PolicyProvenanceError, match=f"identity mismatch: {field}"):
+        require_ai_artifact_payload(
+            manifest,
+            _PAYLOAD,
+            expected_kind=_KIND,
+            expected_identity=replace(_SYNTHETIC_PIN, **{field: value}),
+        )
+
+
+@pytest.mark.parametrize(
+    ("payload", "kind", "error"),
+    [
+        (b"other bytes", _KIND, "payload digest mismatch"),
+        (_PAYLOAD, AIArtifactKind.OBSERVATIONS, "kind mismatch"),
+    ],
+)
+def test_swapped_artifact_payload_or_kind_is_rejected(
+    payload: bytes, kind: AIArtifactKind, error: str
+) -> None:
+    manifest = create_ai_artifact_manifest(_PAYLOAD, kind=_KIND, identity=_SYNTHETIC_PIN)
+    with pytest.raises(PolicyProvenanceError, match=error):
+        require_ai_artifact_payload(
+            manifest, payload, expected_kind=kind, expected_identity=_SYNTHETIC_PIN
+        )
+
+
+@pytest.mark.parametrize(
+    ("manifest", "error"),
+    [
+        (b"", "valid JSON"),
+        (b"{}", "missing or unknown fields"),
+        (b'{"identity":{},"identity":{}}', "Duplicate"),
+    ],
+)
+def test_malformed_or_legacy_manifest_is_rejected(manifest: bytes, error: str) -> None:
+    with pytest.raises(PolicyProvenanceError, match=error):
+        require_ai_artifact_payload(
+            manifest, _PAYLOAD, expected_kind=_KIND, expected_identity=_SYNTHETIC_PIN
+        )
+
+
+@pytest.mark.parametrize(
+    ("section", "field", "value", "error"),
+    [
+        ("manifest", "schema", "old", "manifest schema"),
+        ("identity", "layout_id", "", "layout_id"),
+        ("identity", "app_data_id", 1008, "app_data_id"),
+        ("identity", "engine_build_sha256", "not-a-hash", "engine_build_sha256"),
+        ("identity", "unknown_field", "unexpected", "missing or unknown fields"),
+        ("identity", "mfm_id", None, "missing or unknown fields"),
+    ],
+)
+def test_malformed_pin_fails_closed(
+    section: str, field: str, value: str | int | None, error: str
+) -> None:
+    manifest = create_ai_artifact_manifest(_PAYLOAD, kind=_KIND, identity=_SYNTHETIC_PIN)
+    decoded = json.loads(manifest)
+    row = decoded if section == "manifest" else decoded["identity"]
+    if value is None:
+        del row[field]
+    else:
+        row[field] = value
+    with pytest.raises(PolicyProvenanceError, match=error):
+        require_ai_artifact_payload(
+            json.dumps(decoded).encode(),
+            _PAYLOAD,
+            expected_kind=_KIND,
+            expected_identity=_SYNTHETIC_PIN,
+        )
+
+
+def _rollout_snapshot_advance_boundary() -> tuple[LocalGameSession, PlayerDecisionContext]:
+    # Current-baseline lifecycle control. Stop at the first Advance decision.
+    compact = _compact_terminal_config(game_id="rollout-snapshot-baseline")
+    config = replace(
+        compact,
+        ruleset_descriptor=replace(
+            compact.ruleset_descriptor,
+            descriptor_hash="",
+            battle_phase_sequence=BattlePhaseSequenceDescriptor(
+                phases=(BattlePhaseKind.COMMAND, BattlePhaseKind.MOVEMENT, BattlePhaseKind.FIGHT)
+            ),
+        ),
+    )
+    session = LocalGameSession()
+    session.start(config)
+    for index in range(16):
+        status = session.advance_until_decision_or_terminal()
+        assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+        request = status.decision_request
+        assert request is not None
+        assert request.actor_id is not None
+        view = session.view(viewer_player_id=request.actor_id)
+        context = PlayerDecisionContext.from_view(view, choice_seed=7)
+        if request.decision_type == "select_movement_action":
+            return session, context
+        viewer = ViewerContext.for_player(request.actor_id)
+        if request.is_parameterized_submission_request():
+            assert request.decision_type == "submit_deployment_placement"
+            session.submit_viewer_parameterized_payload(
+                viewer=viewer,
+                request_id=context.request["request_id"],
+                payload=_deployment_payload_from_proposal(view["pending_proposal"]),
+                result_id=f"snapshot-setup-placement-{index}",
+            )
+        else:
+            chosen = (
+                context.request["options"][0]["option_id"]
+                if request.decision_type == "select_movement_unit"
+                else _terminal_progress_option_id(cast(dict[str, JsonValue], context.request))
+            )
+            session.submit_viewer_option(
+                viewer=viewer,
+                request_id=context.request["request_id"],
+                option_id=chosen,
+                result_id=f"snapshot-setup-option-{index}",
+            )
+    pytest.fail("Compact snapshot fixture exceeded its setup decision budget.")
+
+
+def _submit_snapshot_advance(
+    session: LocalGameSession, action_context: PlayerDecisionContext
+) -> None:
+    action = FiniteCandidateSet.from_context(action_context).select(action_context, "advance")
+    status = session.submit_viewer_option(
+        viewer=ViewerContext.for_player(action.actor_id),
+        request_id=action.request_id,
+        option_id="advance",
+        result_id="snapshot-native-advance",
+    )
+    assert status.status_kind is LifecycleStatusKind.WAITING_FOR_DECISION
+
+
+def test_rollout_snapshot_matches_native_fork_restore_and_replay() -> None:
+    source, context = _rollout_snapshot_advance_boundary()
+    baseline = source.lifecycle.to_payload()
+    baseline_views = [source.view(viewer_player_id=player) for player in ("player-a", "player-b")]
+    origin_history = source.authoritative_history_payload()
+    saved = json.dumps(source.to_persistence_payload())
+
+    snapshot = RolloutSnapshot.capture(source)
+    branch = snapshot.branch()
+    sibling = snapshot.branch()
+    fork = source.fork()
+    restored = LocalGameSession.from_persistence_payload(validate_json_value(json.loads(saved)))
+    for session in (branch, fork, restored):
+        assert session.lifecycle.to_payload() == baseline
+        assert [
+            session.view(viewer_player_id=player) for player in ("player-a", "player-b")
+        ] == baseline_views
+        _submit_snapshot_advance(session, context)
+
+    replay = branch.replay_artifact(artifact_id="snapshot-exact-replay")
+    history = branch.authoritative_history_payload()
+    assert history["rng_draw_count"] > origin_history["rng_draw_count"]
+    assert history["rng_history"] != origin_history["rng_history"]
+    assert history["decision_records"] != origin_history["decision_records"]
+    assert history["event_records"] != origin_history["event_records"]
+    for session in (fork, restored):
+        assert session.lifecycle.to_payload() == branch.lifecycle.to_payload()
+        assert session.authoritative_history_payload() == history
+        assert session.replay_artifact(artifact_id="snapshot-exact-replay") == replay
+    # Exercise the AI artifact boundary with a native replay and synthetic source pins.
+    # The expected identity comes from the control fixture, independently of the manifest.
+    identity = replace(
+        _SYNTHETIC_PIN,
+        ruleset_descriptor_sha256=source.lifecycle.config.ruleset_descriptor.descriptor_hash,
+    )
+    encoded = json.dumps(replay, sort_keys=True).encode()
+    manifest = create_ai_artifact_manifest(encoded, kind=AIArtifactKind.REPLAY, identity=identity)
+    with pytest.raises(PolicyProvenanceError, match="canonical_geometry_sha256"):
+        require_ai_artifact_payload(
+            manifest,
+            encoded,
+            expected_kind=AIArtifactKind.REPLAY,
+            expected_identity=replace(identity, canonical_geometry_sha256="0" * 64),
+        )
+    verified = require_ai_artifact_payload(
+        manifest, encoded, expected_kind=AIArtifactKind.REPLAY, expected_identity=identity
+    )
+    assert ReplayRunner.from_payload(json.loads(verified)).run().reproduced_exactly
+
+    # A nested, already recorded event in a discarded sibling must be detached.
+    for record in sibling.lifecycle.decision_controller.event_log.records:
+        if isinstance(record.payload, dict):
+            containers = [
+                item for item in record.payload.values() if isinstance(item, (dict, list))
+            ]
+            if containers:
+                containers[0].clear()
+                break
+    else:
+        pytest.fail("Snapshot sibling unexpectedly has no nested native event payload.")
+    assert sibling.lifecycle.to_payload() != baseline
+    assert source.lifecycle.to_payload() == baseline
+    assert snapshot.branch().lifecycle.to_payload() == baseline
+
+    _submit_snapshot_advance(source, context)
+    assert source.authoritative_history_payload() == history
+    assert snapshot.branch().lifecycle.to_payload() == baseline
+
+
+def test_rollout_snapshot_rejects_unstarted_session() -> None:
+    with pytest.raises(PolicyError, match="pending decision or completed game"):
+        RolloutSnapshot.capture(LocalGameSession())

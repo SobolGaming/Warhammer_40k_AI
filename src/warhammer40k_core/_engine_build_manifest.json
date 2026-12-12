@@ -1,8 +1,8 @@
 {
   "algorithm": "runtime-tree-sha256-v1",
-  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:280178f2db3f62d130d865c0481c4daad62bf08b34916587bc219e1a2d90c378",
-  "fingerprint": "280178f2db3f62d130d865c0481c4daad62bf08b34916587bc219e1a2d90c378",
-  "resource_count": 3424,
+  "build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:64ee66947db02581c515c0a2e845207501204326e264df4e588c4f4535f78c77",
+  "fingerprint": "64ee66947db02581c515c0a2e845207501204326e264df4e588c4f4535f78c77",
+  "resource_count": 3426,
   "resources": [
     {
       "byte_length": 113,
@@ -235,6 +235,11 @@
       "sha256": "c6eb79f7ec3c0e728e027f7d75da05fb029f2613b4fbe193b43631562bc7b532"
     },
     {
+      "byte_length": 5512,
+      "path": "warhammer40k_core/ai/artifact_provenance.py",
+      "sha256": "b94ca90b6fd80e23fdb26c849edabd375fc313eb6d8bf0b4e57a6551a8b2ae00"
+    },
+    {
       "byte_length": 17556,
       "path": "warhammer40k_core/ai/canonical_deployment.py",
       "sha256": "5e25062327a4f0680d3ed53fe252b8df26bc7d9d8e7732015c38f3e92406f5e5"
@@ -388,6 +393,11 @@
       "byte_length": 15211,
       "path": "warhammer40k_core/ai/preserve_scenario.py",
       "sha256": "a43bf9856a4b5a13b3df01beddca36a0a0e17878f297c6920d858b68c55490c3"
+    },
+    {
+      "byte_length": 4852,
+      "path": "warhammer40k_core/ai/rollout_snapshot.py",
+      "sha256": "8a04996001d1dd9e1ea547356ee991be91c5837bf396b8ef8fb01bee623e27ee"
     },
     {
       "byte_length": 18030,
