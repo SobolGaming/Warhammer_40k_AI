@@ -356,8 +356,7 @@ def _lighten_serial_runners(
 ) -> None:
     """Move ordinary selectors off smoke/serial runners that still model over budget."""
     # Leave headroom under the 1,620s covered approval budget for startup/variance.
-    # Hosted smoke remainders have run ~60s over the rem/workers model.
-    target_wall = 1450.0
+    target_wall = 1500.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
@@ -377,18 +376,14 @@ def _lighten_serial_runners(
             return
         source = max(overloaded, key=wall)
         source_wall = wall(source)
-        candidates = sorted(
+        movable = sorted(
             (
                 name
                 for name in source
                 if name not in pinned and name.partition("::")[0] not in cohort
             ),
             key=lambda name: (-selector_seconds[name], name),
-        )
-        # Near the LPT plateau only mid-weight selectors fit the destination slack.
-        movable = [name for name in candidates if selector_seconds[name] <= 180.0][:40]
-        if not movable:
-            movable = candidates[:40]
+        )[:24]
         if not movable:
             return
         best: tuple[float, float, float, list[str], str] | None = None
@@ -400,10 +395,9 @@ def _lighten_serial_runners(
                     continue
                 grown = [*destination, candidate]
                 new_dest_wall = wall(grown)
-                # Before megas are parked, every runner sits near the LPT plateau.
-                # Allow destinations up to the approval budget so smoke remainders
-                # can shed work in small steps.
-                if new_source_wall >= source_wall or new_dest_wall > 1620.0:
+                # Allow the destination to rise toward the approval budget while the
+                # smoke/serial runner drops under the headroom target.
+                if new_source_wall >= source_wall or new_dest_wall > 1600.0:
                     continue
                 score = (new_source_wall, new_dest_wall, -selector_seconds[candidate])
                 if best is None or score < best[:3]:
@@ -421,7 +415,7 @@ def _rebalance_parallel_runners(
     selector_peaks: dict[str, float],
 ) -> None:
     """Spread ordinary work across non-smoke runners after megas are placed."""
-    target_wall = 1480.0
+    target_wall = 1520.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
@@ -561,12 +555,12 @@ def build_plan(hint_path: Path, shard_count: int, output: Path | None) -> None:
     # next complete scheduled run records it. Prefer scheduled observations.
     focused_hints = timing_hints(ROOT / "ci" / "behavioral-hosted-timing-hints.json")
     hints = focused_hints | timing_hints(hint_path)
-    # Isolated timed smokes run alone; prefer hosted isolated-lane observations over
-    # cached timings that include worker contention from an older packing.
+    # The exact full-roster cases now run in an isolated lane, as measured in these observations.
+    # Cached timings can include a previous run where other workers were active during the game.
     hints.update(
         {
             node: focused_hints[node]
-            for node in ISOLATED_TIMED_SMOKE_CASES.intersection(focused_hints)
+            for node in QUEUE6_FULL_ROSTER_SMOKE_CASES.intersection(focused_hints)
         }
     )
     plan = assign_nodes(collection.nodes, hints, shard_count)
