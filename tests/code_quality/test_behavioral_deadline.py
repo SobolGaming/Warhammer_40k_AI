@@ -166,8 +166,8 @@ def test_successful_short_workload_is_approved(tmp_path: Path) -> None:
     assert receipt["approved"]
     assert receipt["reason"] == "passed"
     assert receipt["workload_exit_code"] == 0
-    assert receipt["approval_seconds"] == 1620
-    assert receipt["execution_seconds"] == 1800
+    assert receipt["approval_seconds"] == 2100
+    assert receipt["execution_seconds"] == 2400
 
 
 def test_hosted_workload_uses_supervisor_and_preserves_diagnostics() -> None:
@@ -176,9 +176,12 @@ def test_hosted_workload_uses_supervisor_and_preserves_diagnostics() -> None:
     step = workflow.split("- name: Run behavioral coverage shard", 1)[1].split(
         "- name: Upload shard test report", 1
     )[0]
-    assert "timeout-minutes: 32" in step
+    assert "timeout-minutes: 42" in step
+    behavior = workflow.split("  behavior-tests:\n", 1)[1].split("  coverage-gate:\n", 1)[0]
+    assert "    timeout-minutes: 50" in behavior
+    assert 'shard_id: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]' in behavior
     assert "scripts.behavioral_deadline" in step
-    assert "--approval-seconds 1620 --execution-seconds 1800" in step
+    assert "--approval-seconds 2100 --execution-seconds 2400" in step
     assert "-- bash scripts/run_behavioral_coverage.sh" in step
     upload = workflow.split("- name: Upload shard test report", 1)[1].split(
         "- name: Upload shard coverage", 1
@@ -262,13 +265,34 @@ def test_cancellation_after_workload_exit_fails_approval(
         (1800.001, False, True),
     ],
 )
-def test_current_27_minute_approval_preserves_strict_30_minute_stop(
+def test_historical_27_minute_approval_preserves_strict_30_minute_stop(
+    elapsed: float, passes: bool, terminate: bool
+) -> None:
+    assert approved(elapsed, exit_code=0, terminated=False, approval_seconds=1620) is passes
+    assert termination_due(elapsed, running=True, execution_seconds=1800) is terminate
+    assert not termination_due(elapsed, running=False, execution_seconds=1800)
+    assert not approved(elapsed, exit_code=1, terminated=False, approval_seconds=1620)
+    assert not approved(elapsed, exit_code=0, terminated=True, approval_seconds=1620)
+
+
+@pytest.mark.parametrize(
+    ("elapsed", "passes", "terminate"),
+    [
+        (2099.999, True, False),
+        (2100.0, True, False),
+        (2100.001, False, False),
+        (2399.999, False, False),
+        (2400.0, False, False),
+        (2400.001, False, True),
+    ],
+)
+def test_temporary_35_minute_approval_preserves_strict_40_minute_stop(
     elapsed: float, passes: bool, terminate: bool
 ) -> None:
     from scripts.behavioral_deadline import APPROVAL_SECONDS, EXECUTION_SECONDS
 
-    assert APPROVAL_SECONDS == 1620
-    assert EXECUTION_SECONDS == 1800
+    assert APPROVAL_SECONDS == 2100
+    assert EXECUTION_SECONDS == 2400
     assert (
         approved(elapsed, exit_code=0, terminated=False, approval_seconds=APPROVAL_SECONDS)
         is passes
@@ -279,10 +303,11 @@ def test_current_27_minute_approval_preserves_strict_30_minute_stop(
     assert not approved(elapsed, exit_code=0, terminated=True, approval_seconds=APPROVAL_SECONDS)
 
 
-def test_cli_defaults_use_current_approval_and_unchanged_execution(
+def test_cli_defaults_use_temporary_policy_limits(
     monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
-    from scripts import behavioral_deadline
+    from scripts import behavioral_deadline, run_complete_covered_profile
 
     seen: list[tuple[list[str], Path, float, float]] = []
 
@@ -297,4 +322,22 @@ def test_cli_defaults_use_current_approval_and_unchanged_execution(
     with pytest.raises(SystemExit) as stopped:
         behavioral_deadline.main()
     assert stopped.value.code == 0
-    assert seen == [(["workload"], Path("reports"), 1620, 1800)]
+    assert seen == [(["workload"], Path("reports"), 2100, 2400)]
+    monkeypatch.setattr(run_complete_covered_profile, "supervise", capture)
+    output = tmp_path / "fresh-profile"
+    monkeypatch.setattr(sys, "argv", ["profile", "--output", str(output)])
+    assert run_complete_covered_profile.main() == 0
+    assert seen[-1] == (
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "scripts.run_complete_covered_profile",
+            "--worker",
+            "--output",
+            str(output.resolve()),
+        ],
+        output.resolve() / "supervisor",
+        2100,
+        2400,
+    )

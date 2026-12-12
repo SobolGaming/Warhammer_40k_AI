@@ -577,6 +577,8 @@ jobs:
 
   behavior-tests:
     name: behavior-shard-${{ matrix.shard_id }}
+    # Includes setup, the covered cap, process cleanup and diagnostic uploads.
+    timeout-minutes: 50
     needs: [ci-preflight]
     if: >-
       ${{
@@ -639,9 +641,9 @@ jobs:
 
       - name: Run behavioral coverage shard
         id: behavior
-        # Controller owns 27-minute approval and strict >30-minute termination.
+        # Temporary 35-minute approval and strict >40-minute termination (Q7/Q9 review).
         # Outer guard leaves cleanup/reporting grace; it is not the approval gate.
-        timeout-minutes: 32
+        timeout-minutes: 42
         env:
           TEST_TIMING_DIR: reports/behavior-timing
           TEST_TIMING_PROGRESS: "1"
@@ -656,7 +658,7 @@ jobs:
           WH40K_SOURCE_HISTORY_PREVALIDATED: "1"
         run: >-
           uv run --no-sync python -B -m scripts.behavioral_deadline
-          --approval-seconds 1620 --execution-seconds 1800
+          --approval-seconds 2100 --execution-seconds 2400
           -- bash scripts/run_behavioral_coverage.sh
 
       - name: Upload shard test report

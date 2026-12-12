@@ -1,4 +1,4 @@
-"""One cold complete local profile, supervised at the unchanged 1620/1800 limits.
+"""One cold complete local profile, supervised at the current behavioral limits.
 
 This measures all selected behavior once with coverage: one cold mirror producer,
 then 32 work-stealing workers sharing its source-bound command checkpoint.
@@ -17,7 +17,7 @@ import time
 import uuid
 from pathlib import Path
 
-from scripts.behavioral_deadline import supervise
+from scripts.behavioral_deadline import APPROVAL_SECONDS, EXECUTION_SECONDS, supervise
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -254,8 +254,8 @@ def main() -> int:
             str(output),
         ],
         report_dir=output / "supervisor",
-        approval_seconds=1620,
-        execution_seconds=1800,
+        approval_seconds=APPROVAL_SECONDS,
+        execution_seconds=EXECUTION_SECONDS,
     )
 
 

@@ -16,8 +16,9 @@ from types import FrameType
 
 from scripts.ci_attribution_supervisor import cleanup
 
-APPROVAL_SECONDS = 27 * 60
-EXECUTION_SECONDS = 30 * 60
+# Owner-approved temporary limits; revisit after Q7/Q9 faction closure.
+APPROVAL_SECONDS = 35 * 60
+EXECUTION_SECONDS = 40 * 60
 
 
 def termination_due(elapsed: float, *, running: bool, execution_seconds: float) -> bool:

@@ -185,14 +185,18 @@ An unresolved computation or timeout must never become a visibility/rules answer
 
 Stubs are allowed only for pure functions and must be marked `stubbed`.
 
-Covered behavioral CI approval requires successful completion within 27 minutes
-(1,620 seconds inclusive). Timing alone must not terminate a workload until elapsed
-time exceeds 30 minutes (1,800 seconds). Preserve complete results for late passing
-workloads but fail approval; preserve available partial diagnostics on termination.
+Covered behavioral CI approval temporarily requires successful completion within
+35 minutes (2,100 seconds inclusive). Timing alone must not terminate a workload
+until elapsed time exceeds 40 minutes (2,400 seconds). Preserve complete results
+for late passing workloads but fail approval; preserve available partial diagnostics on termination.
 The controller includes source history, index construction, mirror, parallel tests
 and test reporting. A longer outer safety guard is cleanup grace, not approval.
 Keep twelve shards, existing tests, the 69% branch floor, mirror 120-second bound,
 serial smoke 180-second bound and quality 600-second limits unchanged.
+The owner approved this temporary timing policy on 12 December 2026. Revisit it
+after World Eaters and Emperor’s Children faction closure (Q7/Q9). The covered
+step allows 42 minutes for cleanup/reporting, and the job allows 50 minutes for
+setup and diagnostic uploads; neither outer guard is an approval allowance.
 
 Before opening a draft, record focused regression, type, static and applicable
 performance results for the committed diff. Faction-content, RuleIR/catalog and

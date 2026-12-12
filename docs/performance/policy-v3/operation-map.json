@@ -39954,7 +39954,11 @@
         "test_cancellation_after_workload_exit_fails_approval.cancel_after_cleanup",
         "test_current_27_minute_approval_preserves_strict_30_minute_stop",
         "test_cli_defaults_use_current_approval_and_unchanged_execution",
-        "test_cli_defaults_use_current_approval_and_unchanged_execution.capture"
+        "test_cli_defaults_use_current_approval_and_unchanged_execution.capture",
+        "test_historical_27_minute_approval_preserves_strict_30_minute_stop",
+        "test_temporary_35_minute_approval_preserves_strict_40_minute_stop",
+        "test_cli_defaults_use_temporary_policy_limits",
+        "test_cli_defaults_use_temporary_policy_limits.capture"
       ],
       "families": [],
       "sensitive": false,
@@ -46090,7 +46094,11 @@
       "owners": [
         "@module",
         "assign_nodes",
-        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints"
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints",
+        "_estimated_parallel_wall",
+        "_final_assignments",
+        "_validate_assignments",
+        "_check_final_planner_constraints"
       ],
       "families": [],
       "mandatory": true,
@@ -47034,6 +47042,28 @@
       ],
       "owners": [
         "@document"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "covered-source-history-guard-regression": {
+      "paths": [
+        "tests/code_quality/test_section08_native_mission_source.py"
+      ],
+      "owners": [
+        "test_source_history_guard_precedes_index_and_covered_pytest"
+      ],
+      "families": [],
+      "sensitive": false,
+      "mandatory": true
+    },
+    "live-shard-inventory-regression": {
+      "paths": [
+        "tests/code_quality/test_speedup_shard_governance.py"
+      ],
+      "owners": [
+        "test_shard_directory_is_free_of_historical_calibration_bloat"
       ],
       "families": [],
       "sensitive": false,
