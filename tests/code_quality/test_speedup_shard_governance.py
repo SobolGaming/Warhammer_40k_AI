@@ -32,7 +32,7 @@ SHARD_DIR = ROOT / "ci/test_shards"
 MAX_SHARD_DIRECTORY_BYTES = 5 * 1024 * 1024
 
 
-def test_shard_directory_is_free_of_historical_calibration_bloat() -> None:
+def test_shard_directory_is_free_of_historical_calibration_bloat(tmp_path: Path) -> None:
     files = {
         p.relative_to(SHARD_DIR).as_posix(): p.stat().st_size
         for p in SHARD_DIR.rglob("*")
@@ -53,13 +53,61 @@ def test_shard_directory_is_free_of_historical_calibration_bloat() -> None:
     ]
     assert sum(cohort <= names for names in memberships) == 1
     completed = subprocess.run(
-        [sys.executable, "-B", "scripts/build_test_shards.py", "--check", "--shard-count", "12"],
+        [
+            sys.executable,
+            "-B",
+            "scripts/build_test_shards.py",
+            "--check",
+            "--shard-count",
+            "12",
+            "--write-live-plan",
+            str(tmp_path / "plan"),
+        ],
         cwd=ROOT,
         capture_output=True,
         text=True,
         check=False,
     )
     assert completed.returncode == 0, completed.stdout + completed.stderr
+    # Exercise the published CLI and its real collection, then independently
+    # collect its emitted selectors to catch node/module overlap in manifests.
+    members = [
+        node
+        for index in range(1, 13)
+        for node in json.loads((tmp_path / "plan" / f"shard-{index}.json").read_bytes())
+    ]
+    assert len(members) == len(set(members))
+    selectors = [
+        selector
+        for index in range(1, 13)
+        for selector in (tmp_path / "plan" / f"shard-{index}.txt").read_text().splitlines()
+    ]
+    arguments = tmp_path / "selectors.txt"
+    arguments.write_text("\n".join(selectors) + "\n", encoding="utf-8")
+    collection = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "pytest",
+            "--collect-only",
+            "-q",
+            "-n0",
+            "--no-cov",
+            "@" + str(arguments),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert collection.returncode == 0, collection.stdout + collection.stderr
+    collected = [
+        line
+        for line in collection.stdout.splitlines()
+        if line.startswith("tests/") and "::" in line
+    ]
+    assert sorted(collected) == sorted(members)
 
 
 def test_ci_workflow_has_preflight_caches_and_adaptive_runner_label() -> None:

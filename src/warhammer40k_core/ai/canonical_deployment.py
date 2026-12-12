@@ -432,11 +432,15 @@ class CanonicalDeploymentAdmission:
         cls, payload: object, *, session: LocalGameSession
     ) -> CanonicalDeploymentAdmission:
         expected = cls.from_session(session)
+        expected._validate_payload(payload)
+        return expected
+
+    def _validate_payload(self, payload: object) -> None:
+        """Compare closed evidence against this immutable, already authenticated receipt."""
         _require(
-            canonical_json(validate_json_value(payload)) == expected._payload_json,
+            canonical_json(validate_json_value(payload)) == self._payload_json,
             "Canonical deployment admission payload drifted.",
         )
-        return expected
 
     def to_payload(self) -> dict[str, JsonValue]:
         return cast(dict[str, JsonValue], json.loads(self._payload_json))

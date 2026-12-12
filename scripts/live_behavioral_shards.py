@@ -11,8 +11,8 @@ from typing import cast
 import pytest
 
 from scripts.build_test_shards import (
+    BEHAVIORAL_CI_WORKERS,
     SERIAL_BEHAVIORAL_CASE,
-    _balanced_shards,
     _parse_junit_profiles,
     behavioral_selection,
     covered_native_checkpoint_cohort,
@@ -53,6 +53,13 @@ PRESERVE_SCENARIO_REPLAY_CASE = (
     "::test_preserve_prefix_persists_replays_and_rejects_changed_closed_evidence"
 )
 ANVANTH_SMOKE_MODULE = "tests/factions/aeldari/integration/test_anvanth_two_rounds.py"
+_ANVANTH_SMOKE_CASE = (
+    f"{ANVANTH_SMOKE_MODULE}::test_anvanth_plays_two_rounds_on_official_reconnaissance_layout"
+)
+MERCURIAL_COTERIE_SMOKE_CASE = (
+    "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
+    "::test_mercurial_and_coterie_play_two_rounds_on_official_layout"
+)
 ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
         *QUEUE6_FULL_ROSTER_SMOKE_CASES,
@@ -61,8 +68,7 @@ ISOLATED_TIMED_SMOKE_CASES = frozenset(
         "::test_daemon_engine_terminator_strike_force_plays_two_rounds",
         COURT_SPECTACLE_SMOKE_CASE,
         PRESERVE_SCENARIO_REPLAY_CASE,
-        "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
-        "::test_mercurial_and_coterie_play_two_rounds_on_official_layout",
+        MERCURIAL_COTERIE_SMOKE_CASE,
     }
 )
 ISOLATED_TIMED_SMOKE_MODULES = frozenset(
@@ -74,25 +80,176 @@ CONTENDING_SMOKE_SELECTORS = (
         BERZERKERS_MEATGRINDER_SMOKE_CASE,
         COURT_SPECTACLE_SMOKE_CASE,
     ),
-    (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_MODULE),
-    (ANVANTH_SMOKE_MODULE, PRESERVE_SCENARIO_REPLAY_CASE),
+    (_ANVANTH_SMOKE_CASE, PRESERVE_SCENARIO_MODULE),
+    (_ANVANTH_SMOKE_CASE, PRESERVE_SCENARIO_REPLAY_CASE),
+    # Hosted mercurial smoke cleared approval by <1s with these neighbors present.
+    (
+        MERCURIAL_COTERIE_SMOKE_CASE,
+        "tests/rules/section07/test_mission_boundary.py"
+        "::test_fixed_secondary_keeps_native_menu_ownership[secure-asset]",
+    ),
+    (
+        MERCURIAL_COTERIE_SMOKE_CASE,
+        "tests/factions/world_eaters/unit/test_queue6_detachments.py"
+        "::test_paid_rhino_disembark_places_one_passenger_unit_and_replays[fury-tactical]",
+    ),
+    (
+        MERCURIAL_COTERIE_SMOKE_CASE,
+        "tests/infrastructure/adapters/test_deployment_experiment.py"
+        "::test_runner_dataset_joins_ranked_choice_and_keeps_failed_run_rows_excluded[False]",
+    ),
 )
 # Covered runs exceeded shard budgets when these workloads shared a runner.
+# After SPLIT_MODULES expansion, pairs must name concrete selectors (nodes or
+# unsplittable modules), not split module paths that no longer exist as groups.
+_COMPLETE_CANONICAL_COVERAGE_CASE = (
+    f"{CANONICAL_DEPLOYMENT_COVERAGE_MODULE}::"
+    "test_complete_canonical_coverage_reconciles_reproduces_and_rejects_false_denominator"
+)
+_MATCHED_REPORT_CASE = (
+    "tests/infrastructure/adapters/test_matched_attack_scenario.py"
+    "::test_matched_report_replays_both_branches_and_stays_export_only"
+)
+_MATCHED_BOTH_ATTACKS_CASE = (
+    "tests/infrastructure/adapters/test_matched_attack_scenario.py"
+    "::test_both_ordinary_attacks_have_matched_timing_cooperation_and_local_outcomes"
+)
+_CANONICAL_PREFLIGHT_TAMPER_CASE = (
+    "tests/infrastructure/adapters/test_canonical_coverage_preflight.py"
+    "::test_consistent_tampering_still_reproduces_the_real_engine"
+)
+_MONO_GOD_PLAGUE_CASE = (
+    "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+    "::test_mono_god_legions_play_two_rounds_on_official_layout[plague-vs-excess]"
+)
+_MONO_GOD_SCINTILLATING_CASE = (
+    "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py"
+    "::test_mono_god_legions_play_two_rounds_on_official_layout[scintillating-vs-excess]"
+)
+_NORMAL_MOVE_REPLAY_CASE = (
+    "tests/infrastructure/adapters/test_normal_move_scenario.py"
+    "::test_normal_move_json_restore_exact_replay_and_closed_receipt"
+)
+_OPPOSING_SHOOTER_CASE = (
+    "tests/infrastructure/adapters/test_opposing_shooter_scenario.py"
+    "::test_exact_pair_shooter_diagnostics_and_ordinary_opposing_attack_replay"
+)
+_DAEMONS_MONSTER_MASH_CAVALCADE_CASE = (
+    "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py"
+    "::test_monster_mash_and_cavalcade_play_two_rounds"
+)
+_FOLLOWTHROUGH_PAIR_JSON_CASE = (
+    "tests/infrastructure/adapters/test_followthrough_scenario.py"
+    "::test_pair_json_replay_closed_receipt_and_declined_reaction_continuation"
+)
+# Four costly fixture families fit the four parallel lanes left after the mirror
+# and seven isolated smokes. The two coverage consumers share an existing cache;
+# matched-attack cases share a module fixture. Keep their measured weights intact.
+MATCHED_ATTACK_MODULE = "tests/infrastructure/adapters/test_matched_attack_scenario.py"
+FIXTURE_REUSE_GROUPS = (
+    frozenset(
+        {
+            _MATCHED_REPORT_CASE,
+            _MATCHED_BOTH_ATTACKS_CASE,
+            f"{MATCHED_ATTACK_MODULE}::test_matched_report_rejects_wrong_config_unreached_and_extra_ordinary_decisions",
+            f"{MATCHED_ATTACK_MODULE}::test_matched_report_rejects_same_count_endpoint_drift",
+        }
+    ),
+    frozenset({_COMPLETE_CANONICAL_COVERAGE_CASE, _CANONICAL_PREFLIGHT_TAMPER_CASE}),
+)
+_MEGA_FAMILIES = (
+    FIXTURE_REUSE_GROUPS[0],
+    FIXTURE_REUSE_GROUPS[1],
+    frozenset({_MONO_GOD_PLAGUE_CASE}),
+    frozenset({_MONO_GOD_SCINTILLATING_CASE}),
+)
+_MID_CASES = frozenset(
+    {
+        _ANVANTH_SMOKE_CASE,
+        _OPPOSING_SHOOTER_CASE,
+        _NORMAL_MOVE_REPLAY_CASE,
+        _DAEMONS_MONSTER_MASH_CAVALCADE_CASE,
+        _FOLLOWTHROUGH_PAIR_JSON_CASE,
+    }
+)
+_HEAVY_CASES = frozenset(name for family in (*_MEGA_FAMILIES, _MID_CASES) for name in family)
+# Retain named exclusions from the covered-run investigation and separate four
+# costly fixture families. A six-case mid-sized clique cannot fit four lanes;
+# co-location alone does not establish the cause of a timeout.
 EXPENSIVE_SELECTOR_PAIRS = (
-    (COURT_SPECTACLE_SMOKE_CASE, "tests/infrastructure/adapters/test_training_admission.py"),
     (
-        CANONICAL_DEPLOYMENT_COVERAGE_MODULE,
-        "tests/infrastructure/adapters/test_normal_move_scenario.py",
+        COURT_SPECTACLE_SMOKE_CASE,
+        "tests/infrastructure/adapters/test_training_admission.py"
+        "::test_target_rejects_unverified_value_evidence_producer_and_horizon[evidence]",
+    ),
+    (
+        _MONO_GOD_SCINTILLATING_CASE,
+        "tests/factions/aeldari/unit/test_lhykhis.py"
+        "::test_later_native_ranged_attacks_use_mark_and_resume_pending_work",
+    ),
+    (_MONO_GOD_PLAGUE_CASE, _DAEMONS_MONSTER_MASH_CAVALCADE_CASE),
+    (_MONO_GOD_PLAGUE_CASE, _FOLLOWTHROUGH_PAIR_JSON_CASE),
+    (_MATCHED_BOTH_ATTACKS_CASE, _OPPOSING_SHOOTER_CASE),
+    (_ANVANTH_SMOKE_CASE, _DAEMONS_MONSTER_MASH_CAVALCADE_CASE),
+    (_COMPLETE_CANONICAL_COVERAGE_CASE, _NORMAL_MOVE_REPLAY_CASE),
+    *(
+        (left, right)
+        for index, family in enumerate(_MEGA_FAMILIES)
+        for other in _MEGA_FAMILIES[index + 1 :]
+        for left in sorted(family)
+        for right in sorted(other)
     ),
 )
 # Keep the existing long-running modules divisible between jobs.
+# Whole-module packing of these workloads has exceeded the 1,620s covered approval
+# budget when LPT leaves the blob on one runner with other heavy selectors.
 SPLIT_MODULES = frozenset(
     {
+        "tests/factions/aeldari/integration/test_anvanth_two_rounds.py",
+        "tests/factions/aeldari/unit/test_battle_focus_consumers.py",
+        "tests/factions/aeldari/unit/test_lhykhis.py",
+        "tests/factions/aeldari/unit/test_wave1_detachments.py",
+        # cavalcade_native_screen_prefix stays whole-module: covered checkpoint cohort key.
+        "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py",
+        "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py",
+        "tests/factions/chaos_daemons/integration/test_dark_master.py",
+        "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py",
+        "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py",
+        "tests/factions/chaos_daemons/integration/test_mono_god_legions_two_rounds.py",
+        "tests/factions/chaos_daemons/integration/test_post_shoot_movement_status.py",
+        "tests/factions/chaos_daemons/unit/test_mono_god_legion_bindings.py",
+        "tests/factions/emperors_children/integration/test_court_spectacle_baseline.py",
+        "tests/factions/emperors_children/test_selected_consumers.py",
+        "tests/factions/emperors_children/test_shared_attack_consumers.py",
         "tests/factions/world_eaters/integration/test_queue6_two_rounds.py",
+        "tests/factions/world_eaters/unit/test_berzerkers_v995_roster_source.py",
+        "tests/factions/world_eaters/unit/test_brazen_butchers_v995.py",
+        "tests/factions/world_eaters/unit/test_favoured_of_khorne.py",
+        "tests/factions/world_eaters/unit/test_queue6_detachments.py",
+        "tests/factions/world_eaters/unit/test_v995_detachments.py",
+        "tests/factions/world_eaters/unit/test_vessels_enhancements.py",
         "tests/infrastructure/adapters/test_canonical_coverage_preflight.py",
+        "tests/infrastructure/adapters/test_canonical_deployment.py",
+        "tests/infrastructure/adapters/test_canonical_deployment_coverage.py",
+        "tests/infrastructure/adapters/test_finite_candidates.py",
+        "tests/infrastructure/adapters/test_followthrough_scenario.py",
+        MATCHED_ATTACK_MODULE,
+        "tests/infrastructure/adapters/test_normal_move_scenario.py",
+        "tests/infrastructure/adapters/test_opposing_shooter_scenario.py",
+        "tests/infrastructure/adapters/test_runner_accounting.py",
+        "tests/infrastructure/adapters/test_training_admission.py",
+        "tests/infrastructure/adapters/unit/test_linux_authority.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification.py",
         "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_b.py",
+        "tests/infrastructure/missions/unit/test_step5g_pairing_certification_layout_c.py",
+        "tests/infrastructure/source/unit/test_core_catalog_descriptions.py",
+        "tests/infrastructure/source/unit/test_deadly_demise_descriptions.py",
+        "tests/infrastructure/source/unit/test_starfang_deep_strike.py",
         "tests/rules/rules04/unit/test_s25_permission_relevance.py",
+        "tests/rules/rules24/unit/test_facade_evidence.py",
+        "tests/rules/section07/test_mission_boundary.py",
+        "tests/rules/section09/test_fortification_engagement.py",
+        "tests/rules/section09/test_native_ordered_retreat.py",
     }
 )
 
@@ -120,47 +277,162 @@ def case_weights(nodes: tuple[str, ...], hints: dict[str, float]) -> dict[str, f
     return {node: hints.get(node, DEFAULT_CASE_SECONDS) for node in nodes}
 
 
-def _separate_contending_smokes(
-    assignments: list[list[str]],
+# Retain the observed smoke-remainder allowance as a planning estimate only.
+_SMOKE_REMAINDER_CONTENTION = 1.35
+
+
+def _estimated_parallel_wall(
+    selectors: list[str],
     selector_seconds: dict[str, float],
     selector_peaks: dict[str, float],
-) -> None:
-    """Move only the neighbor of a smoke when they share a covered runner."""
-    for smoke, neighbor in CONTENDING_SMOKE_SELECTORS:
-        source = next(
-            (
-                selectors
-                for selectors in assignments
-                if smoke in selectors and neighbor in selectors
-            ),
-            None,
+    *,
+    serial_cases: frozenset[str],
+    contention: float = 1.0,
+) -> float:
+    serial = math.fsum(selector_seconds[name] for name in selectors if name in serial_cases)
+    parallel = [name for name in selectors if name not in serial_cases]
+    if not parallel:
+        return serial
+    return serial + contention * max(
+        math.fsum(selector_seconds[name] for name in parallel) / BEHAVIORAL_CI_WORKERS,
+        max(selector_peaks[name] for name in parallel),
+    )
+
+
+def _validate_assignments(assignments: list[list[str]], expected: set[str]) -> None:
+    flattened = [name for batch in assignments for name in batch]
+    if (
+        len(flattened) != len(expected)
+        or set(flattened) != expected
+        or any(not batch for batch in assignments)
+    ):
+        raise ValueError(
+            "Behavioral plan requires every selector exactly once and nonempty shards."
         )
-        if source is None:
-            continue
-        destinations = [
-            selectors
-            for selectors in assignments
-            if selectors is not source
-            and SERIAL_BEHAVIORAL_CASE not in selectors
-            and (
-                neighbor not in ISOLATED_TIMED_SMOKE_CASES
-                or ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
-            )
-            and not any(
-                selector.partition("::")[0].endswith("_two_rounds.py") for selector in selectors
-            )
-        ]
-        if not destinations:
-            continue
+    cohort = covered_native_checkpoint_cohort()
+    serial = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+    pairs = (*EXPENSIVE_SELECTOR_PAIRS, *CONTENDING_SMOKE_SELECTORS)
+    for batch in assignments:
+        names = set(batch)
+        if len(serial.intersection(names)) > 1:
+            raise ValueError("Behavioral plan combined isolated serial cases.")
+        if SERIAL_BEHAVIORAL_CASE in names and not cohort <= names:
+            raise ValueError("Behavioral mirror must own its complete checkpoint cohort.")
+        if not serial.isdisjoint(names) and not _HEAVY_CASES.isdisjoint(names):
+            raise ValueError("Behavioral heavy case shares an isolated smoke runner.")
+        if len(_MID_CASES.intersection(names)) > 2:
+            raise ValueError("Behavioral plan stacked more than two mid-sized heavy cases.")
+        if sum(name.startswith(CANONICAL_REFERENCE_CASE_PREFIX) for name in names) > 1:
+            raise ValueError("Behavioral plan stacked canonical reference cases.")
+        if any(left in names and right in names for left, right in pairs):
+            raise ValueError("Behavioral plan combined an expensive selector pair.")
+    if not any(cohort <= set(batch) for batch in assignments):
+        raise ValueError("Behavioral plan split the covered checkpoint cohort.")
+    for reuse in FIXTURE_REUSE_GROUPS:
+        present = reuse.intersection(expected)
+        if present and not any(present <= set(batch) for batch in assignments):
+            raise ValueError("Behavioral plan split a shared fixture group.")
 
-        def workload(selectors: list[str]) -> tuple[float, float]:
-            return (
-                max(selector_peaks[name] for name in selectors),
-                math.fsum(selector_seconds[name] for name in selectors),
-            )
 
-        source.remove(neighbor)
-        min(destinations, key=workload).append(neighbor)
+def _final_assignments(
+    groups: dict[str, list[str]],
+    seconds: dict[str, float],
+    peaks: dict[str, float],
+    shard_count: int,
+) -> list[list[str]]:
+    """Place constrained bundles once, then LPT-fill without breaking constraints."""
+    cohort = covered_native_checkpoint_cohort()
+    smokes = sorted(ISOLATED_TIMED_SMOKE_CASES.intersection(groups), key=lambda n: (-seconds[n], n))
+    families = sum(not family.isdisjoint(groups) for family in _MEGA_FAMILIES)
+    if shard_count < 1 + len(smokes) + families:
+        raise ValueError(
+            "Not enough behavioral shards for the mirror, isolated smokes and heavy families."
+        )
+    assignments = [sorted(cohort), *([name] for name in smokes)]
+    assignments.extend([] for _ in range(shard_count - len(assignments)))
+    pinned = cohort | set(smokes)
+    bundles: list[tuple[str, ...]] = [(name,) for name in sorted(groups.keys() - pinned)]
+    for reuse in FIXTURE_REUSE_GROUPS:
+        present = reuse.intersection(groups)
+        if present:
+            bundles = [bundle for bundle in bundles if present.isdisjoint(bundle)]
+            bundles.append(tuple(sorted(present)))
+    serial = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+    pairs = (*EXPENSIVE_SELECTOR_PAIRS, *CONTENDING_SMOKE_SELECTORS)
+
+    def allowed(bundle: tuple[str, ...], index: int) -> bool:
+        names = set(assignments[index]).union(bundle)
+        # Leave room for the mirror's covered startup and contended consumers;
+        # this planning cushion does not change either execution deadline.
+        if index == 0 and (
+            not _HEAVY_CASES.isdisjoint(names)
+            or _estimated_parallel_wall(
+                [*assignments[index], *bundle],
+                seconds,
+                peaks,
+                serial_cases=serial,
+                contention=_SMOKE_REMAINDER_CONTENTION,
+            )
+            > 1300.0
+        ):
+            return False
+        return (
+            (serial.isdisjoint(names) or _HEAVY_CASES.isdisjoint(names))
+            and len(_MID_CASES.intersection(names)) <= 2
+            and sum(name.startswith(CANONICAL_REFERENCE_CASE_PREFIX) for name in names) <= 1
+            and not any(left in names and right in names for left, right in pairs)
+        )
+
+    def score(bundle: tuple[str, ...], index: int) -> tuple[float, float, int]:
+        names = [*assignments[index], *bundle]
+        contention = _SMOKE_REMAINDER_CONTENTION if not serial.isdisjoint(names) else 1.0
+        return (
+            _estimated_parallel_wall(
+                names, seconds, peaks, serial_cases=serial, contention=contention
+            ),
+            math.fsum(seconds[name] for name in names),
+            index,
+        )
+
+    constrained_names = _HEAVY_CASES | frozenset(name for pair in pairs for name in pair)
+    constrained = [bundle for bundle in bundles if not constrained_names.isdisjoint(bundle)]
+    ordinary = [bundle for bundle in bundles if constrained_names.isdisjoint(bundle)]
+
+    def order(bundle: tuple[str, ...]) -> tuple[float, tuple[str, ...]]:
+        return (-math.fsum(seconds[name] for name in bundle), bundle)
+
+    # Search only the small constrained set. Backtrack on infeasibility instead
+    # of silently accepting a collision; ties and traversal are deterministic.
+    constrained.sort(key=order)
+
+    def place(position: int) -> bool:
+        if position == len(constrained):
+            return True
+        bundle = constrained[position]
+        eligible = sorted(
+            (index for index in range(shard_count) if allowed(bundle, index)),
+            key=lambda index: score(bundle, index),
+        )
+        seen: set[tuple[str, ...]] = set()
+        for index in eligible:
+            signature = tuple(assignments[index])
+            if signature in seen:
+                continue
+            seen.add(signature)
+            assignments[index].extend(bundle)
+            if place(position + 1):
+                return True
+            del assignments[index][-len(bundle) :]
+        return False
+
+    if not place(0):
+        raise ValueError("No feasible behavioral plan for the constrained selectors.")
+    for bundle in sorted(ordinary, key=order):
+        eligible = [index for index in range(shard_count) if allowed(bundle, index)]
+        if not eligible:
+            raise ValueError("No feasible behavioral shard for " + repr(bundle))
+        assignments[min(eligible, key=lambda index: score(bundle, index))].extend(bundle)
+    return assignments
 
 
 def assign_nodes(
@@ -190,18 +462,11 @@ def assign_nodes(
         selector: math.fsum(weights[node] for node in members)
         for selector, members in groups.items()
     }
-    shards = _balanced_shards(
-        durations=seconds,
-        case_seconds=weights,
-        shard_count=shard_count,
-        additional_serial_cases=ISOLATED_TIMED_SMOKE_CASES,
-        separate_selectors=EXPENSIVE_SELECTOR_PAIRS,
-    )
-    assignments = [list(shard.test_files) for shard in shards]
     peaks = {
         selector: max(weights[node] for node in members) for selector, members in groups.items()
     }
-    _separate_contending_smokes(assignments, seconds, peaks)
+    assignments = _final_assignments(groups, seconds, peaks, shard_count)
+    _validate_assignments(assignments, set(groups))
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
         selectors: list[str] = []

@@ -405,7 +405,7 @@ PATH="${HOME}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:
 Choose a new output path for each qualification; the controller refuses to overwrite
 an earlier run. It performs cold source-history/index checks, the isolated mirror,
 all remaining cases on 32 workers, combined branch-enabled coverage and the
-1,620/1,800-second supervisor.
+current temporary 2,400/2,700-second supervisor.
 
 The `PATH` prefix exposes the Node.js runtime bundled with Codex desktop to the executable
 viewer-renderer regressions. It is safe when that directory is absent: an independently installed
@@ -418,11 +418,14 @@ and architecture checks also run in the configured `pre-push` hook, alongside a
 local code-quality check, when that hook is installed and triggered. Commit-time
 hooks run Ruff check and format.
 
-Each covered behavioral shard must finish successfully within 27 minutes
-(1,620 seconds, inclusive) for approval. Timing alone does not terminate it then:
-the supervisor permits execution through exactly 30 minutes and terminates the
-workload process group only after 1,800 seconds. A passing workload that finishes
-after 27 minutes still fails the gate while retaining its complete results.
+Each covered behavioral shard must temporarily finish successfully within 40 minutes
+(2,400 seconds, inclusive) for approval. Timing alone does not terminate it then:
+the supervisor permits execution through exactly 45 minutes and terminates the
+workload process group only after 2,700 seconds. A passing workload that finishes
+after 40 minutes still fails the gate while retaining its complete results.
+The owner approved this temporary policy on 12 December 2026; revisit it after
+World Eaters and Emperor’s Children faction closure (Q7/Q9). It does not reclassify
+older runs or their original limits and outcomes.
 Source-history validation, cold index construction, the isolated mirror, parallel
 tests and their report finalization all run inside the same supervisor clock.
 The 27-minute amendment took effect only after hosted run `43105204846` and its
@@ -432,7 +435,8 @@ Approval uses observed workload completion; later supervisor log replay and
 diagnostic copying have a separately recorded elapsed time. Abnormal exit or
 controller cancellation also cleans up the owned process group and fails approval.
 
-The workflow's 32-minute outer safety guard leaves cleanup/reporting grace beyond
+The workflow's 47-minute covered-step guard and 50-minute job guard leave
+cleanup/reporting and setup/upload grace beyond
 the controller's execution allowance; it is not an approval threshold. Reports
 always include the supervisor's elapsed time, exit status and termination reason,
 the covered-work log, available JUnit and timing journals. On termination or workload failure, available
@@ -478,8 +482,14 @@ commit, or PR.
 Grouped LPT keeps the isolated mirror and both native checkpoint consumers in
 one shard. The mirror runs first under the original 42-decision and 120-second
 limits, and the consumers require its source-bound checkpoint. Covered shards
-retain the existing 1,620-second approval and 1,800-second execution limits.
+use the temporary 2,400-second approval and 2,700-second execution limits.
 Preflight validates fixed source history and builds the selected-source index.
+
+The live planner keeps timed smokes on separate runners and validates the final
+assignment against checkpoint grouping, fixture reuse and named expensive-pair
+exclusions. Infeasible placement fails before manifests are written. Related
+canonical coverage and matched-attack consumers share their existing fixture
+caches on one runner; their measured planning weights remain intact.
 
 The historical calibration and committed manifests below document prior
 qualification and can be reproduced from their recorded inputs.
@@ -1022,8 +1032,8 @@ owned by its first test. Function-scoped setup can increase with relocated case 
 overlapping groups can double-charge dependencies. Observed phase-to-supervisor role
 residuals are included; unobserved overhead, work stealing and future host variance
 are not bounded by this estimate. It is not an upper bound or
-timing qualification. Every actual covered shard must pass within the current
-1,620-second inclusive approval limit.
+timing qualification. At the time, every actual covered shard had to pass within
+the then-current 1,620-second inclusive approval limit.
 
 The three original complete JUnit sources, hashes and medians remain unchanged.
 The calibration retains its original 627 reports and 78,763 observation tuples as
@@ -1136,12 +1146,12 @@ polling, per-test instrumentation or CPU approval gate is added.
 Four-worker behavioral CI reads the current run's timing hints to distribute
 collected cases across xdist's initial worker chunks. Invalid supplied weights
 fail validation. Missing weights use the 2.5-second default. Shard allocation
-charges the isolated mirror separately and the 27-minute approval deadline
-continues to apply to all twelve jobs.
+charges the isolated mirror separately and the temporary 40-minute approval
+deadline applies to all twelve jobs.
 
 Behavioral lanes log keyed cold-index start/completion and elapsed construction time.
 A case exceeding three minutes emits thread stacks and continues under the existing
-thirty-minute execution allowance.
+temporary forty-five-minute execution allowance.
 
 Both Python CI lanes upload JUnit, slowest-test output, and per-worker JSON timing
 artifacts containing collection node IDs, collection time, setup/call/teardown times,

@@ -1,228 +1,495 @@
 {
   "policy": "rules-engine-performance-v3",
-  "base": "7879a1e0e52eba2e7b1b636000015b8735c35f77",
-  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:9bbacff8039ff0beed1163e90016f6b2658eff4cf35152f7fc10e59f1f88333c",
-  "operation_map_sha256": "685f270c7d3d80015ce1df29c7d5a8da582377cba67fe8d1e9a70d23abaa99b9",
+  "base": "794873f1106afd2ab535a9c750d572108eaa6777",
+  "runtime_build_id": "warhammer40k-core-v2:runtime-tree-sha256-v1:280178f2db3f62d130d865c0481c4daad62bf08b34916587bc219e1a2d90c378",
+  "operation_map_sha256": "c42ac6f2ab7c91ec14e335a23e052705d2497d7ead7a2aba029032368f887f6a",
   "changes": {
-    "README.md": {
-      "before_sha256": "7dd410d1e8ff7e11e73d8c736f74a44b17cc605829ecc56742f3a0d12e694802",
-      "after_sha256": "b322f17751c2d139a7ebcf141b7fdd2ba2c8be9452f738722a522ab771eb915f",
+    ".github/workflows/ci.yml": {
+      "before_sha256": "e521efc488169b42b1f22a6fccfd17aaedec88e217637681b711172afe94fcbd",
+      "after_sha256": "3dd40e0173f6236d95350e50c65e2bc65fe0f61376788e1c8be39c415d37e157",
       "owners": {
         "@document": {
-          "before": "7dd410d1e8ff7e11e73d8c736f74a44b17cc605829ecc56742f3a0d12e694802",
-          "after": "b322f17751c2d139a7ebcf141b7fdd2ba2c8be9452f738722a522ab771eb915f"
+          "before": "e521efc488169b42b1f22a6fccfd17aaedec88e217637681b711172afe94fcbd",
+          "after": "3dd40e0173f6236d95350e50c65e2bc65fe0f61376788e1c8be39c415d37e157"
+        }
+      }
+    },
+    "AGENTS.md": {
+      "before_sha256": "397326e3e16a773614e89aa0d1eaf7040ccaa5e41a8af71cafccd5464f8365fe",
+      "after_sha256": "bc2adfc93cc01be3e092a73294168675a3c4079eddda474517c6fed191ac0c27",
+      "owners": {
+        "@document": {
+          "before": "397326e3e16a773614e89aa0d1eaf7040ccaa5e41a8af71cafccd5464f8365fe",
+          "after": "bc2adfc93cc01be3e092a73294168675a3c4079eddda474517c6fed191ac0c27"
+        }
+      }
+    },
+    "README.md": {
+      "before_sha256": "b322f17751c2d139a7ebcf141b7fdd2ba2c8be9452f738722a522ab771eb915f",
+      "after_sha256": "a0edbfbdc0d715228370bb9348ad6712a88fb229b7d7be30695992d0a5f0637f",
+      "owners": {
+        "@document": {
+          "before": "b322f17751c2d139a7ebcf141b7fdd2ba2c8be9452f738722a522ab771eb915f",
+          "after": "a0edbfbdc0d715228370bb9348ad6712a88fb229b7d7be30695992d0a5f0637f"
         }
       }
     },
     "ci/quality_shards/all.txt": {
-      "before_sha256": "db82aad21a32229017a4e7fa4117388003fb907c9617c84b24c70173a0183d8f",
-      "after_sha256": "64195867c051d84db5fb771d6da9b422dc292e79fe6227a0d1e359c3b9d7e8c5",
+      "before_sha256": "64195867c051d84db5fb771d6da9b422dc292e79fe6227a0d1e359c3b9d7e8c5",
+      "after_sha256": "51f7b839ba49a0bcdffeb720501870145ebc121dc04a4a2b375a9e8623d9c529",
       "owners": {
         "@document": {
-          "before": "db82aad21a32229017a4e7fa4117388003fb907c9617c84b24c70173a0183d8f",
-          "after": "64195867c051d84db5fb771d6da9b422dc292e79fe6227a0d1e359c3b9d7e8c5"
+          "before": "64195867c051d84db5fb771d6da9b422dc292e79fe6227a0d1e359c3b9d7e8c5",
+          "after": "51f7b839ba49a0bcdffeb720501870145ebc121dc04a4a2b375a9e8623d9c529"
         }
       }
     },
     "ci/quality_shards/shard-4.txt": {
-      "before_sha256": "8fa34a8b23f2f0acd3a5765fe47dd3f57a01856f3a0017aa54f3af992aed4806",
-      "after_sha256": "11a987e56b84584abecf6a6cab64352e7129807de8ce2a13f1eb1a37f2b484ca",
+      "before_sha256": "11a987e56b84584abecf6a6cab64352e7129807de8ce2a13f1eb1a37f2b484ca",
+      "after_sha256": "9dbded516451a701e9f214cfe77d75672007909faf1c055216d71c64f2c215d7",
       "owners": {
         "@document": {
-          "before": "8fa34a8b23f2f0acd3a5765fe47dd3f57a01856f3a0017aa54f3af992aed4806",
-          "after": "11a987e56b84584abecf6a6cab64352e7129807de8ce2a13f1eb1a37f2b484ca"
+          "before": "11a987e56b84584abecf6a6cab64352e7129807de8ce2a13f1eb1a37f2b484ca",
+          "after": "9dbded516451a701e9f214cfe77d75672007909faf1c055216d71c64f2c215d7"
         }
       }
     },
-    "docs/factions/world-eaters.md": {
-      "before_sha256": "0dafae92ca64399e53746ab333d92876f5b43d33f0f78878b95d5c593895e445",
-      "after_sha256": "bf2500a67f850629e47f937ece08891922543cef9f7b280dfbccf75dd50bee7f",
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
+      "before_sha256": "de901abd24e66128c8981a819edd5880a5317549f8c2b98c059894a141840d6b",
+      "after_sha256": "e6c9bce4337fbb216519a19832a5ad39e9d9f7905913f7f5bf649b7624d5c5c1",
       "owners": {
         "@document": {
-          "before": "0dafae92ca64399e53746ab333d92876f5b43d33f0f78878b95d5c593895e445",
-          "after": "bf2500a67f850629e47f937ece08891922543cef9f7b280dfbccf75dd50bee7f"
+          "before": "de901abd24e66128c8981a819edd5880a5317549f8c2b98c059894a141840d6b",
+          "after": "e6c9bce4337fbb216519a19832a5ad39e9d9f7905913f7f5bf649b7624d5c5c1"
         }
       }
     },
-    "scripts/ci_resource_diagnostics.py": {
-      "before_sha256": "9f9ed6261adb77787a1720ac439736f9c96a66ae5d3fc0783c0bc5f069b85057",
-      "after_sha256": "5501daaefbf0e432977101b58b181d45e3fec94180c652bb20f2069ccc6cb866",
+    "docs/performance/PERFORMANCE_POLICY.md": {
+      "before_sha256": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595",
+      "after_sha256": "e06e6b0997aa9b477e4ed4d745bb7fd639d367da947486adb227314a74d545cb",
+      "owners": {
+        "@document": {
+          "before": "6d8579522b6221138bbeea11e1d97d52033ffc4c6279104b8eb4da80af1f0595",
+          "after": "e06e6b0997aa9b477e4ed4d745bb7fd639d367da947486adb227314a74d545cb"
+        }
+      }
+    },
+    "docs/performance/policy-v3/operation-map.json": {
+      "before_sha256": "9f8f7690b071c540faab0173d513a086780f371e349330d52a25c04024683e79",
+      "after_sha256": "b33eaf8a30c1c58ae692ae9edd7f87cff294c0e674f0cd61731bf7aeac7ccff4",
+      "owners": {
+        "@document": {
+          "before": "9f8f7690b071c540faab0173d513a086780f371e349330d52a25c04024683e79",
+          "after": "b33eaf8a30c1c58ae692ae9edd7f87cff294c0e674f0cd61731bf7aeac7ccff4"
+        }
+      }
+    },
+    "scripts/behavioral_deadline.py": {
+      "before_sha256": "42264251ef9beabee1734483011809b4cbf2933cb00cc4cf90f86e07dce0c580",
+      "after_sha256": "11592fa06b6f7cc2999dfe12d5b5017e7ddbfbf6fa9a98803d5a50d8fc311929",
       "owners": {
         "@module": {
-          "before": "675f3c37b2e21f6847d24818ef1495dc57fe50ec355073996fd3cae0e2008028",
-          "after": "c437034652e622509df416818816a18009bf7b936b7261e9b6f3e500088d2072"
+          "before": "45f7bc90d90a65935f374e87d30ee0ef53d63aa9ee33d9f1d2b5aaf9b605cf1e",
+          "after": "df3b742a32d610f6e012595d3cdad41abe332a3cec49e69122a69b8478b09036"
+        }
+      }
+    },
+    "scripts/live_behavioral_shards.py": {
+      "before_sha256": "0d1805dcb24ce7bfbfc78433acc3cc70d9c5d3618af9c5a746ce3505118e93a0",
+      "after_sha256": "b672f5b4d748a3feb741a31642b64683e3553308689ed1db02eb6ebc3c4470a0",
+      "owners": {
+        "@module": {
+          "before": "96f6ccf4827bb90b1c5482f714a34388a97b670b6a773532243c083be244b469",
+          "after": "6a12f1b8eceace8f4c2fe7fe97f8af9826502d7ea8d761c466160c7730c81849"
         },
-        "cpu_delta": {
+        "_estimated_parallel_wall": {
           "before": null,
-          "after": "437ff6efc72c0bfd148d4e8cd956e960b23dc212ec069211675de83ca8eff2bc"
+          "after": "c13a355e9ab01622cc6ca0878d0e268e5698b338557fcb79c48dadabc37506c0"
+        },
+        "_final_assignments": {
+          "before": null,
+          "after": "fb0e2bbbbcaca22d10fe1f3f929ddc26f4122c2261a7852174f54552d169196b"
+        },
+        "_separate_contending_smokes": {
+          "before": "37635c6aefcce08bf57582b066500bf8cdf6cc06b7fce22f8f7ba8944e92a0e0",
+          "after": null
+        },
+        "_validate_assignments": {
+          "before": null,
+          "after": "5563294314429c02a99ee88e768be1c88eae1aeca7bd847d458fb5fd0fde3079"
+        },
+        "assign_nodes": {
+          "before": "dd4295f1f4361804352f45c4839f2ea061d4caf3f738ab7c2512706e52e537f6",
+          "after": "10c2c593cebae6b486fcc9782a347ef534812ffeef44f03014b10be484bee8fd"
+        }
+      }
+    },
+    "scripts/run_complete_covered_profile.py": {
+      "before_sha256": "678a6c21413e740eeaca36f7824240488e0b0fdfe9b217c21e0de1b332cc547c",
+      "after_sha256": "de19f0307c7cc11dbef567eb2f95720004e52a43b46520c0022263f5622ddf01",
+      "owners": {
+        "@module": {
+          "before": "f332279cae5c536ab67c5bc62b36c145c68c9c3b1c3ce7567b11374e46f23c4a",
+          "after": "8de5304e8f2f71dc381c5648924b14af95514308bb22482dc59ec2897aa47ade"
         },
         "main": {
-          "before": "14e5bbe1ac53887a053d6899c45bc316660eeeea8bc13fdd0d0e95582a82391d",
-          "after": "c0d4818fd406174c3fd883c83ce2f9fe6dcc69ab12b07e7bbd435ba74d97b115"
-        },
-        "parse_process_cpu": {
-          "before": null,
-          "after": "92d31a934028f474453c96fdded60e76a18c9be78143f69b4ba38607ea71743f"
-        },
-        "process_cpu": {
-          "before": null,
-          "after": "dddb6d473e58249a508c4a18d4e8ea97fdd417b5ae13973499f189764bec014f"
-        },
-        "snapshot": {
-          "before": "7c065644b2e50d3a689e021df35c44abbd806a007a245770020a7d81f02866fb",
-          "after": "49d4db270be2dd3801a4ae11f6b2cdc93722cb2add81ba66f24bf470ef427a8c"
+          "before": "692b88ae35f456e6b93345e1961e4e850ffd33112f041315204e7c62f390819b",
+          "after": "986b4de5ac3166c285435e72ef264a207d50f278d3f9e699033d3b7d71e69b25"
         }
       }
     },
-    "scripts/run_behavioral_coverage.sh": {
-      "before_sha256": "6f379293c62eda58953e5ecea74df50523b740ec87d4b2507cfb4f42efa05ca4",
-      "after_sha256": "597d4fddb0ab67100486aaba77043b1c81a64cb3d8648037cce57edd69707af4",
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "before_sha256": "f1b4018e59b1233f27bfdb7bb6fbc236b01ce46cdf617eebca3501994b5faa63",
+      "after_sha256": "df831e7b08cad53e264e72eafecd09adce1761053bb922e6146584871b6765ac",
       "owners": {
         "@document": {
-          "before": "6f379293c62eda58953e5ecea74df50523b740ec87d4b2507cfb4f42efa05ca4",
-          "after": "597d4fddb0ab67100486aaba77043b1c81a64cb3d8648037cce57edd69707af4"
+          "before": "f1b4018e59b1233f27bfdb7bb6fbc236b01ce46cdf617eebca3501994b5faa63",
+          "after": "df831e7b08cad53e264e72eafecd09adce1761053bb922e6146584871b6765ac"
         }
       }
     },
-    "tests/code_quality/test_ci_resource_diagnostics.py": {
-      "before_sha256": "b34009a1f8ea3013fa3ceba94be75c2b4956ea21229d82a86241cb61c162216c",
-      "after_sha256": "4249594184861035ea75d047575a0db052bbcb24d824d7b9cda4b1dc360c3fde",
+    "src/warhammer40k_core/ai/canonical_deployment.py": {
+      "before_sha256": "5ee879f492bf46722e406f42057a2ac5f55965fa37cf5a9d55882e4f3bc564f8",
+      "after_sha256": "5e25062327a4f0680d3ed53fe252b8df26bc7d9d8e7732015c38f3e92406f5e5",
+      "owners": {
+        "CanonicalDeploymentAdmission._validate_payload": {
+          "before": null,
+          "after": "edc5fa31649d1d84c49644b0963a85e468a6e03dc5637d13765e3841a026d9ea"
+        },
+        "CanonicalDeploymentAdmission.from_payload": {
+          "before": "d562c29b2421c5159a05ad56a84c7132731201ded09e636ae27a4795926b1881",
+          "after": "dd36c02e84891d6960e01e81cbffcb0a0555728e0f01b179f48134832141fb18"
+        }
+      }
+    },
+    "tests/code_quality/test_behavioral_deadline.py": {
+      "before_sha256": "ad04cd23e78aa88b3abe2116a6a13516bc7f99866c5814d519324589fe4fbf55",
+      "after_sha256": "976b4df6223bf87107f21178ea9234aeaf47dc4a8c542d493a51555852aaa1c4",
+      "owners": {
+        "test_cli_defaults_use_current_approval_and_unchanged_execution": {
+          "before": "7255403a71a02fbd4f5565a4fd748a30b775578dd28e20e3074b594a0da701cd",
+          "after": null
+        },
+        "test_cli_defaults_use_temporary_policy_limits": {
+          "before": null,
+          "after": "28d2bca8b8b42cd4c66ddc452b497831afcb18baa685b182ac2ea64c90e227bc"
+        },
+        "test_current_27_minute_approval_preserves_strict_30_minute_stop": {
+          "before": "abaeff4ea9a7f1d072e4760da6568f614474a367b193690cd0dc2b6d8ab84c5d",
+          "after": null
+        },
+        "test_historical_27_minute_approval_preserves_strict_30_minute_stop": {
+          "before": null,
+          "after": "6a0b08efbd1ff116886bc20a0f70058154dbde48b250c02f00758851416a932e"
+        },
+        "test_historical_35_minute_approval_preserves_strict_40_minute_stop": {
+          "before": null,
+          "after": "6fd46776ed1b9d59b661789125756105aa551d982634cb94098195c34673f28c"
+        },
+        "test_hosted_workload_uses_supervisor_and_preserves_diagnostics": {
+          "before": "b508117af6c3e7920fe1d608a1a3c34032cdfe268a66e57b24713cc670cbbe44",
+          "after": "aa668675b9d25d5e9d83adcb26786a5b3b01d774e0ed96b934eadf7a5a77fa5e"
+        },
+        "test_successful_short_workload_is_approved": {
+          "before": "6b335bfe28700abc9bd2bfc6992c7f39d15a5a416a5339ba458dcadbc660f86a",
+          "after": "91e8df5b6257fed702138d04b5f6e2240398e813f7d55bd33ec6273a7b525e87"
+        },
+        "test_temporary_40_minute_approval_preserves_strict_45_minute_stop": {
+          "before": null,
+          "after": "f917dae87b9a090af4111c36de78701331b9723dc59869d6bde18596b118db9e"
+        }
+      }
+    },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "before_sha256": "e8e76e9b25fa482eeb628388c93a3075e9b4bfa4e671a854860da7fc44355de1",
+      "after_sha256": "2acdb24337a3f028cd7d95a89a1a3f835735e284c94607ef9148614ffeb51b7b",
+      "owners": {
+        "test_cold_source_index_overlaps_startup_inside_the_unchanged_deadline": {
+          "before": "d9f6a7208caaac59a42e419252bfac60e183780879c76e06687ea8d643321c32",
+          "after": "295591676f37f4b2623166222cd18b78c5c0e63ebe76d227b53da1ba43564236"
+        }
+      }
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "before_sha256": "da133581d367e60271bf82c54e32f14dd23e1da4bd28b1906c8cbe0894aa7f35",
+      "after_sha256": "4e9325a535232e8e4eb10fa02afd3772c1620734393bb69acb4648bbe57c59ed",
       "owners": {
         "@module": {
-          "before": "14375577caf81c4d7568061a953e60017125f611def9b246799daa192269f92a",
-          "after": "1980e67f0cdeef9242f81bc93fbadb7e6fcdfeb914c0fbf81cddbfe532966b86"
+          "before": "1b883bdded1c4e423a3c4e0e2e47bbdbff2ccff81d5fa3c0adaa31a7df861050",
+          "after": "4af611c5817f4c94b84d5d389f1a7dc22cb95506abb651347922c29c0452208f"
         },
-        "process_stat": {
+        "_check_final_planner_constraints": {
           "before": null,
-          "after": "5cb43c24dae740e5ceb387e75867664eafbb8bc6a83c31ad62d4f9117daa2bcd"
+          "after": "bd58a041a5b3121e97e702f80c5c45c6db4b57666804d89433b3e1b2d65c28a7"
         },
-        "test_cpu_missing_malformed_or_reset_counters_are_unavailable": {
-          "before": null,
-          "after": "f083e95d7e3af683a6d482c13c46b0ac898ccb40617842a1a3b8dccc40bdf134"
-        },
-        "test_cpu_totals_include_waited_descendants_and_bind_process_identity": {
-          "before": null,
-          "after": "aab5a62dea07aca69f5afd89a89685f95ab25ad64b43f0f72068bb890cc3fa46"
-        },
-        "test_inner_entry_point_accounts_for_reaped_worker_grandchildren": {
-          "before": null,
-          "after": "bf0e5b1f90f126a7613129485183290b8e37888b42470a3b1c99eef9fa4277f9"
-        },
-        "test_malformed_process_cpu_sample_is_rejected": {
-          "before": null,
-          "after": "95c08d2cb522ef58487a77a4a8db77bf7083de00831f35070575b363a91e1b0a"
+        "test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hints": {
+          "before": "66320940bccb234c036e712fd320c780f6b04dc5b8ed8c0ea645bbfcdcb8a060",
+          "after": "ce101d8d1035f26d46b19023ac19fd5eb077623c23fb70138e4c4b0dc97fb2f0"
         }
       }
     },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "before_sha256": "2166295b9709ea2f1eb2310afa440efcb1e2b5e53bed6140ea7b3cb636413b0a",
-      "after_sha256": "9c10f7ea837e2d0dd937c8d0b1584a1de9a638eef98ae51e41c91415b5ae99d7",
+    "tests/code_quality/test_quality_runtime.py": {
+      "before_sha256": "7e21ffabf225d85573a9f4d3d57c0fc5f418612bd2295dd2707727bbdcd1f6ec",
+      "after_sha256": "50a7a5598b0343889b07017b1ca63d8c372d533c6a769e72843cd17f65a7431d",
       "owners": {
-        "test_world_eaters_snapshot_matches_the_reviewed_inventory": {
-          "before": "0c659942420549d3ecee1a816a252f0504c6949ba8b316abd9fd5adb86534daa",
-          "after": "1a5e105226c800bb5578463d249175799f41cac7573a2f7516a194010a744de4"
+        "test_live_workflow_preserves_required_names_and_all_four_producer_controls": {
+          "before": "aeafea1201235178fd974d1968f25cb1934bd488b01262938cea15e415912047",
+          "after": "7ecaea32112f975465f051f144c578a1e3c0d73cc8402d90853a0868fc8caf64"
         }
       }
     },
-    "tools/generate_ability_support_matrix.py": {
-      "before_sha256": "bd56fad8e28cf83fe31cc3f595769bcdeef8f7a996993ccf1977b322dec54bf0",
-      "after_sha256": "c79429282ae97b2892b96b07432a123273a2cea85c8232445d0e174f58281b44",
+    "tests/code_quality/test_section08_native_mission_source.py": {
+      "before_sha256": "7b9051ec479f41172350e843ae9799c1560799f0677aa595ac83b782a82192b7",
+      "after_sha256": "73432920e3141b0f5213e9027cdfed70eef6ee6a8da968d8a68520a01ce0f186",
       "owners": {
-        "_world_eaters_support_markdown": {
-          "before": "f5759bdfc0b062073f84f1d1409e808802e02a979912638bbaf41e26200a8eaa",
-          "after": "0c8109ed1fd77eefa2eba7212bec245441b54b5daa96d9322c2051446fe5e308"
+        "test_source_history_guard_precedes_index_and_covered_pytest": {
+          "before": "6e292f530b2c3881a12adfa631cbd5eace5fbf9dce34f905617babe149a7f4e8",
+          "after": "b80e573056af91378f4b7d38eec957acf2ef7a44299c0bfaae857be3b4cafb3c"
+        }
+      }
+    },
+    "tests/code_quality/test_speedup_shard_governance.py": {
+      "before_sha256": "23c77fa1dde22d2d567739e607477abdecfdd20ae744de927a94b12b6f1fcfdc",
+      "after_sha256": "f4632cc71d23c80c0a81761ec26cb9728eb2c5d091f3fac56022293725570e57",
+      "owners": {
+        "test_shard_directory_is_free_of_historical_calibration_bloat": {
+          "before": "c09d5c3c0e030f5cb534e571a2509a73159e0410debd4521f4ad59bb4ff391db",
+          "after": "72014c4fbffb4a41aeadb83d5922486439cb4c05c11d69e63ac29953e9d8ecd9"
+        }
+      }
+    },
+    "tests/infrastructure/adapters/test_canonical_deployment.py": {
+      "before_sha256": "3dcc8f0433797ac4775f23c861b885f96fa3249c315171c72c6d9dfd13b8c518",
+      "after_sha256": "fcf8940ed8ce94515c22721a48080f7a9d409d55ce25ae0d6d634cf0a98bf016",
+      "owners": {
+        "@module": {
+          "before": "1dd717f7e2c4292911b7d4fce4fcf9e4eec08e3580a08d89e24e2f3290d7d7b6",
+          "after": "8adbb8cec8038311b6f29880d896552d74f25ac55c9f2dbee858acab48ad2e3c"
+        },
+        "canonical": {
+          "before": "8a4fba0a7bb5df80d057fada1fa7eaf6fa3f4da71381345f9d67f26be94a4dad",
+          "after": "9c9232f2de0fcd85229ba3bb479e71f0de8649fa1c82854ce36672608f162617"
+        },
+        "test_canonical_endpoint_roundtrips_json_save_and_exact_replay": {
+          "before": "c16f19fe814c0ad12585096c9ef4dd5339817b11e4047370c495a4eee2738122",
+          "after": "6eafdabb7cd499822f5616f8f03e1ae98ade86d30e347a8ad9fa19e30648ac0b"
+        },
+        "test_canonical_receipt_loader_rejects_closed_evidence_drift": {
+          "before": "2472d096cdf560152188a47d92a60b2874df2639622f1690426d43a915ccf258",
+          "after": "7002042295d65a57dc788475d952c27ce0510f1e88d051f55f45c6bd6860a329"
+        },
+        "test_canonical_recipe_reconciles_exact_accepted_routes_and_endpoint": {
+          "before": "5d4207bcba796320b9d50f14a717f9803797109da4a35fe45341ae758d3c72cc",
+          "after": "515192be091ae2ac15521ab8a69b9fe0c585d5ce289a83d0b35549f59d81e34f"
+        },
+        "test_fixture_discloses_roster_geometry_and_scoring_exceptions": {
+          "before": "28f5a4808b7ecca020958d986229b84bdec0a9cf23edf72af9f5125c87eefa13",
+          "after": "541137d0810d32e03fc04e844d078609c290c295e4e4c275a3031185b2c250bc"
         }
       }
     }
   },
   "rows": {
+    ".github/workflows/ci.yml": {
+      "category": "rule_semantics",
+      "operations": [
+        "behavioral-worker-progress",
+        "covered-shard-workload"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "AGENTS.md": {
+      "category": "governance",
+      "operations": [],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
     "README.md": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     },
     "ci/quality_shards/all.txt": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Register exactly the ten added CPU-diagnostic cases in their existing quality shard's pytest declaration order and the sorted complete inventory; remove no tests and preserve all old nodes, module assignments and deferrals.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     },
     "ci/quality_shards/shard-4.txt": {
       "category": "governance",
       "operations": [],
       "selected_families": [],
-      "rationale": "Register exactly the ten added CPU-diagnostic cases in their existing quality shard's pytest declaration order and the sorted complete inventory; remove no tests and preserve all old nodes, module assignments and deferrals.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     },
-    "docs/factions/world-eaters.md": {
-      "category": "rule_semantics",
-      "operations": [
-        "hack-and-slash-source-and-qualification",
-        "world-eaters-fight-source-and-audit"
-      ],
+    "docs/SEQUENTIAL_REMEDIATION_REVIEW_POLICY.md": {
+      "category": "governance",
+      "operations": [],
       "selected_families": [],
-      "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     },
-    "scripts/ci_resource_diagnostics.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "covered-resource-diagnostics"
-      ],
+    "docs/performance/PERFORMANCE_POLICY.md": {
+      "category": "governance",
+      "operations": [],
       "selected_families": [],
-      "rationale": "Read the same inner shell's cumulative user/system and waited-child CPU counters at the existing before/after boundaries; isolate by PID/start/boot/clock identity and report incomplete data explicitly.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     },
-    "scripts/run_behavioral_coverage.sh": {
+    "docs/performance/policy-v3/operation-map.json": {
       "category": "rule_semantics",
       "operations": [
-        "covered-shard-workload",
-        "covered-resource-diagnostics"
-      ],
-      "selected_families": [],
-      "rationale": "Read the same inner shell's cumulative user/system and waited-child CPU counters at the existing before/after boundaries; isolate by PID/start/boot/clock identity and report incomplete data explicitly.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
-    },
-    "tests/code_quality/test_ci_resource_diagnostics.py": {
-      "category": "rule_semantics",
-      "operations": [
-        "covered-resource-diagnostics"
-      ],
-      "selected_families": [],
-      "rationale": "Read the same inner shell's cumulative user/system and waited-child CPU counters at the existing before/after boundaries; isolate by PID/start/boot/clock identity and report incomplete data explicitly.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
-    },
-    "tests/code_quality/test_generated_faction_docs.py": {
-      "category": "rule_semantics",
-      "operations": [
+        "favoured-native-and-exact-source-evidence",
         "skulls-exact-source-and-native-qualification",
-        "world-eaters-fight-source-and-audit",
-        "speedup-test-admission"
+        "world-eaters-fight-qualification",
+        "berzerkers-v995-finite-scope-control-operation-map",
+        "paid-fall-back-reaction-source"
       ],
       "selected_families": [],
-      "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     },
-    "tools/generate_ability_support_matrix.py": {
+    "scripts/behavioral_deadline.py": {
       "category": "rule_semantics",
       "operations": [
-        "world-eaters-support-report"
+        "covered-shard-deadline-controller"
       ],
       "selected_families": [],
-      "rationale": "Correct only the two v995 World Eaters detachment support statuses and their source-bound native-test evidence; generate only the faction Markdown and align its existing inventory assertions.",
-      "source_obligation": "The owner approved shard CPU diagnostics for future CI, registration of their exact required quality cases and the bounded correction of two already implemented detachment documentation entries.",
-      "unchanged_work": "No runtime Python or packaged data changes, worker/selector changes, coverage changes or deadline changes. Two existing diagnostic invocations read process counters once each; normal tests and original cleanup/reporting remain authoritative."
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "scripts/live_behavioral_shards.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors",
+        "queue6-live-behavioral-shards"
+      ],
+      "selected_families": [],
+      "rationale": "Retain the existing PR implementation: canonical receipt comparison extraction and test fixture reuse, deterministic constrained scheduling, exact node membership and final assignment validation. No further allocator or runtime change in the timing-policy follow-up.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "scripts/run_complete_covered_profile.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "scoped-shard-allocation"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "src/warhammer40k_core/_engine_build_manifest.json": {
+      "category": "rule_semantics",
+      "operations": [
+        "cavalcade-authority-admission",
+        "source-record",
+        "order108-terrain-semantics",
+        "order109-unit-control-semantics",
+        "order110-action-battle-shock-semantics",
+        "phase-end-healing-source-and-report",
+        "paid-fall-back-reaction-source"
+      ],
+      "selected_families": [],
+      "rationale": "Retain the existing PR implementation: canonical receipt comparison extraction and test fixture reuse, deterministic constrained scheduling, exact node membership and final assignment validation. No further allocator or runtime change in the timing-policy follow-up.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "src/warhammer40k_core/ai/canonical_deployment.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Retain the existing PR implementation: canonical receipt comparison extraction and test fixture reuse, deterministic constrained scheduling, exact node membership and final assignment validation. No further allocator or runtime change in the timing-policy follow-up.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/code_quality/test_behavioral_deadline.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "covered-shard-deadline-regression"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/code_quality/test_ci_performance_gates.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci-source-index-deadline-guard",
+        "milli-inch-test-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/code_quality/test_parallel_pr_validation.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-behavioral-shard-selectors"
+      ],
+      "selected_families": [],
+      "rationale": "Retain the existing PR implementation: canonical receipt comparison extraction and test fixture reuse, deterministic constrained scheduling, exact node membership and final assignment validation. No further allocator or runtime change in the timing-policy follow-up.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/code_quality/test_quality_runtime.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "ci69-qualification-791593bfe3358a4b2494de163105067ce4a8b0311cd0f91b15629ec6395d030a"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/code_quality/test_section08_native_mission_source.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "covered-source-history-guard-regression"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/code_quality/test_speedup_shard_governance.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "live-shard-inventory-regression"
+      ],
+      "selected_families": [],
+      "rationale": "Document and validate the temporary 40/45-minute behavioral policy; preserve the existing collection, runtime inputs, source checks and all other delivery gates.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
+    },
+    "tests/infrastructure/adapters/test_canonical_deployment.py": {
+      "category": "rule_semantics",
+      "operations": [
+        "canonical-deployment-admission"
+      ],
+      "selected_families": [],
+      "rationale": "Retain the existing PR implementation: canonical receipt comparison extraction and test fixture reuse, deterministic constrained scheduling, exact node membership and final assignment validation. No further allocator or runtime change in the timing-policy follow-up.",
+      "source_obligation": "Owner approval on 12 December 2026 permits temporary behavioral approval at 2400 seconds inclusive and termination strictly above 2700 seconds; revisit after World Eaters and Emperor\u2019s Children closure (Q7/Q9). All selected tests, twelve shards, 69% coverage and fresh trust checks remain required.",
+      "unchanged_work": "Only the two approved behavioral timing limits and associated outer diagnostic grace change in this follow-up. Source history, index barrier, mirror/smoke validation, subprocess cleanup, CPU/wall telemetry, coverage combination, skip classifier, 120-second mirror, 180-second serial performance and 600-second quality budgets remain unchanged. Prior PR runtime/test implementation is preserved; no new runtime, allocator, AI or migration optimization."
     }
   },
   "milestone": "ordinary",

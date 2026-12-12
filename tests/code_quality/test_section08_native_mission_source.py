@@ -241,7 +241,7 @@ def test_source_history_guard_precedes_index_and_covered_pytest() -> None:
         "- name: Upload shard test report", 1
     )[0]
     assert "scripts.behavioral_deadline" in step
-    assert "timeout-minutes: 32" in step
+    assert "timeout-minutes: 47" in step
     step = (ROOT / "scripts/run_behavioral_coverage.sh").read_text()
     assert (
         step.index("scripts.validate_source_history")

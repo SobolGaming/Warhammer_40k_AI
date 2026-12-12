@@ -9,6 +9,27 @@ expand an order's authorized implementation scope, authorize prohibited content,
 or present load-only faction content as implemented gameplay.
 
 
+## Temporary covered-workload timing policy - 12 December 2026
+
+The owner approved temporary behavioral approval within 40 minutes (2,400 seconds
+inclusive) and execution through exactly 45 minutes, with process-group termination
+only when elapsed time exceeds 2,700 seconds. This supersedes the earlier timing
+amendments, including the temporary 35/40-minute policy, for current execution.
+Revisit these limits after World Eaters and Emperor’s Children faction closure
+(Q7/Q9).
+
+The same monotonic clock includes source/history/index setup, isolated cases,
+parallel tests and report finalization. Late passing, failed and incomplete workloads
+still fail approval; retain complete or available partial diagnostics truthfully.
+The covered step has a 47-minute cleanup/reporting guard; the 50-minute job guard
+also leaves setup and upload time. Neither is an approval allowance.
+
+Keep all selected cases, twelve shards, the 69% combined full-package branch floor,
+fixture/trust checks, subprocess cleanup, CPU/wall telemetry, the 120-second mirror,
+180-second serial performance smoke and 600-second quality limits unchanged.
+Historical observations, receipts and their original budgets remain unchanged;
+this amendment does not turn an earlier failed run into a pass.
+
 CI discovers behavioral tests from the current checkout and assigns each
 collected node exactly once to twelve jobs. Weekly successful default-branch
 runs publish timing hints. New nodes can merge using the default weight, and

@@ -1549,7 +1549,7 @@ def test_cold_source_index_overlaps_startup_inside_the_unchanged_deadline() -> N
     step = workflow.split("- name: Run behavioral coverage shard", 1)[1].split(
         "- name: Upload shard test report", 1
     )[0]
-    assert "timeout-minutes: 32" in step
+    assert "timeout-minutes: 47" in step
     step = (ROOT / "scripts/run_behavioral_coverage.sh").read_text()
     assert "BEHAVIOR_EXECUTION_DEADLINE" in step
     assert step.index("scripts.validate_source_history") < step.index("scripts.ci_source_index")
