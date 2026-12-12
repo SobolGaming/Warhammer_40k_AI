@@ -520,9 +520,9 @@ def _rebalance_parallel_runners(
             old_span = source_wall - dest_wall
             if new_source_wall >= source_wall or new_span >= old_span:
                 continue
-            score = (new_span, max(new_source_wall, new_dest_wall), candidate)
-            if best_move is None or score[:2] < best_move[:2]:
-                best_move = score
+            move_score = (new_span, max(new_source_wall, new_dest_wall), candidate)
+            if best_move is None or move_score[:2] < best_move[:2]:
+                best_move = move_score
         if best_move is None:
             return
         _span, _peak, candidate = best_move
