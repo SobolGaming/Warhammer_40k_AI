@@ -481,6 +481,12 @@ limits, and the consumers require its source-bound checkpoint. Covered shards
 retain the existing 1,620-second approval and 1,800-second execution limits.
 Preflight validates fixed source history and builds the selected-source index.
 
+The live planner keeps timed smokes on separate runners and validates the final
+assignment against checkpoint grouping, fixture reuse and named expensive-pair
+exclusions. Infeasible placement fails before manifests are written. Related
+canonical coverage and matched-attack consumers share their existing fixture
+caches on one runner; their measured planning weights remain intact.
+
 The historical calibration and committed manifests below document prior
 qualification and can be reproduced from their recorded inputs.
 Every exact-head shard and combined coverage gate must pass in GitHub.

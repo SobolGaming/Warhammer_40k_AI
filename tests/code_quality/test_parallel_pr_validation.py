@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from scripts import live_behavioral_shards as planner
 from scripts.build_test_shards import SERIAL_BEHAVIORAL_CASE, covered_native_checkpoint_cohort
 from scripts.live_behavioral_shards import (
     COURT_SPECTACLE_SMOKE_CASE,
@@ -133,6 +134,71 @@ def test_current_shard_partition_is_exact_deterministic_and_accepts_optional_hin
     hint.write_text('{"case_seconds":{"test.py::test":true}}', encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid behavioral scheduling weight"):
         timing_hints(hint)
+
+    _check_final_planner_constraints(nodes)
+
+
+def _check_final_planner_constraints(nodes: tuple[str, ...]) -> None:
+    # Reproduce the full seven-smoke/four-heavy-lane shape, including both
+    # reuse families. The former five- and six-case cliques could not fit it.
+    extras = {
+        name
+        for pair in (*planner.EXPENSIVE_SELECTOR_PAIRS, *planner.CONTENDING_SMOKE_SELECTORS)
+        for name in pair
+        if "::" in name
+    } | {name for reuse in planner.FIXTURE_REUSE_GROUPS for name in reuse}
+    inventory = tuple(sorted(set(nodes) | extras))
+    root = Path(__file__).resolve().parents[2]
+    observed = timing_hints(root / "ci/test_shards/durations.json") | timing_hints(
+        root / "ci/behavioral-hosted-timing-hints.json"
+    )
+    for hints in ({}, dict.fromkeys(inventory, 0.0), observed):
+        plan = assign_nodes(inventory, hints, 12)
+        assert plan == assign_nodes(
+            tuple(reversed(inventory)), dict(reversed(tuple(hints.items()))), 12
+        )
+        assert sorted(node for _, members in plan for node in members) == list(inventory)
+        assignments = [list(selectors) for selectors, _ in plan]
+        expected = {name for batch in assignments for name in batch}
+        planner._validate_assignments(assignments, expected)  # pyright: ignore[reportPrivateUsage]
+        for left, right in (*planner.EXPENSIVE_SELECTOR_PAIRS, *planner.CONTENDING_SMOKE_SELECTORS):
+            assert not any(left in batch and right in batch for batch in assignments)
+        for reuse in planner.FIXTURE_REUSE_GROUPS:
+            assert any(reuse <= set(batch) for batch in assignments)
+        serial = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+        assert all(len(serial.intersection(batch)) <= 1 for batch in assignments)
+        cohort = covered_native_checkpoint_cohort()
+        assert sum(cohort <= set(batch) for batch in assignments) == 1
+        # Deliberately corrupt the completed plan: inventory alone used to
+        # accept late pair swaps, smoke collisions and split checkpoint groups.
+        for left, right in (
+            planner.EXPENSIVE_SELECTOR_PAIRS[2],
+            (COURT_SPECTACLE_SMOKE_CASE, planner.EXPENSIVE_SELECTOR_PAIRS[2][0]),
+            tuple(sorted(name for name in inventory if "feasible_gaps[" in name))[:2],
+            tuple(sorted(ISOLATED_TIMED_SMOKE_CASES))[:2],
+            (next(iter(cohort - {SERIAL_BEHAVIORAL_CASE})), SERIAL_BEHAVIORAL_CASE),
+        ):
+            broken = [batch.copy() for batch in assignments]
+            source = next(batch for batch in broken if right in batch)
+            destination = next(batch for batch in broken if left in batch)
+            if source is destination:
+                destination = next(batch for batch in broken if batch is not source)
+            source.remove(right)
+            destination.append(right)
+            with pytest.raises(ValueError, match="Behavioral"):
+                planner._validate_assignments(broken, expected)  # pyright: ignore[reportPrivateUsage]
+        split = [batch.copy() for batch in assignments]
+        consumer = sorted(planner.FIXTURE_REUSE_GROUPS[1])[0]
+        next(batch for batch in split if consumer in batch).remove(consumer)
+        split.append([consumer])
+        with pytest.raises(ValueError, match="split a shared fixture group"):
+            planner._validate_assignments(split, expected)  # pyright: ignore[reportPrivateUsage]
+        duplicated = [batch.copy() for batch in assignments]
+        duplicated[0].append(duplicated[0][0])
+        with pytest.raises(ValueError, match="exactly once"):
+            planner._validate_assignments(duplicated, expected)  # pyright: ignore[reportPrivateUsage]
+    with pytest.raises(ValueError, match="Not enough behavioral shards"):
+        assign_nodes(inventory, observed, 11)
 
 
 @pytest.mark.parametrize(
