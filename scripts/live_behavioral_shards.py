@@ -57,6 +57,10 @@ ANVANTH_SMOKE_MODULE = "tests/factions/aeldari/integration/test_anvanth_two_roun
 _ANVANTH_SMOKE_CASE = (
     f"{ANVANTH_SMOKE_MODULE}::test_anvanth_plays_two_rounds_on_official_reconnaissance_layout"
 )
+MERCURIAL_COTERIE_SMOKE_CASE = (
+    "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
+    "::test_mercurial_and_coterie_play_two_rounds_on_official_layout"
+)
 ISOLATED_TIMED_SMOKE_CASES = frozenset(
     {
         *QUEUE6_FULL_ROSTER_SMOKE_CASES,
@@ -65,8 +69,7 @@ ISOLATED_TIMED_SMOKE_CASES = frozenset(
         "::test_daemon_engine_terminator_strike_force_plays_two_rounds",
         COURT_SPECTACLE_SMOKE_CASE,
         PRESERVE_SCENARIO_REPLAY_CASE,
-        "tests/factions/emperors_children/integration/test_mercurial_coterie_two_rounds.py"
-        "::test_mercurial_and_coterie_play_two_rounds_on_official_layout",
+        MERCURIAL_COTERIE_SMOKE_CASE,
     }
 )
 ISOLATED_TIMED_SMOKE_MODULES = frozenset(
@@ -80,6 +83,17 @@ CONTENDING_SMOKE_SELECTORS = (
     ),
     (_ANVANTH_SMOKE_CASE, PRESERVE_SCENARIO_MODULE),
     (_ANVANTH_SMOKE_CASE, PRESERVE_SCENARIO_REPLAY_CASE),
+    # Hosted mercurial smoke cleared approval by <1s with these neighbors present.
+    (
+        MERCURIAL_COTERIE_SMOKE_CASE,
+        "tests/rules/section07/test_mission_boundary.py"
+        "::test_fixed_secondary_keeps_native_menu_ownership[secure-asset]",
+    ),
+    (
+        MERCURIAL_COTERIE_SMOKE_CASE,
+        "tests/factions/world_eaters/unit/test_queue6_detachments.py"
+        "::test_paid_rhino_disembark_places_one_passenger_unit_and_replays[fury-tactical]",
+    ),
 )
 # Covered runs exceeded shard budgets when these workloads shared a runner.
 # After SPLIT_MODULES expansion, pairs must name concrete selectors (nodes or
@@ -289,19 +303,22 @@ def _separate_megas_from_isolated_smokes(
             parked.append(mega)
     if not parked:
         return
-    # The serial mirror runner is eligible: it is not an isolated timed smoke, and
-    # excluding it leaves only four parallel-only shards for nine mega cases.
-    non_smoke = [
-        selectors for selectors in assignments if ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
+    # Keep megas off isolated smokes and the serial mirror: mirror already burns
+    # exclusive lane time, and hosted variance near approval cannot absorb a mega.
+    parallel_only = [
+        selectors
+        for selectors in assignments
+        if ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
+        and SERIAL_BEHAVIORAL_CASE not in selectors
     ]
-    if not non_smoke:
+    if not parallel_only:
         # No legal parallel-only runner remains; restore in place.
         assignments[0].extend(parked)
         return
     for mega in sorted(parked, key=lambda name: (-selector_seconds[name], name)):
         without_clique_mate = [
             selectors
-            for selectors in non_smoke
+            for selectors in parallel_only
             if mega not in clique or clique.isdisjoint(selectors)
         ]
         without_other_megas = [
@@ -310,25 +327,21 @@ def _separate_megas_from_isolated_smokes(
             if _MEGA_CASES_OFF_ISOLATED_SMOKE.isdisjoint(selectors)
         ]
 
-        def mega_cap(selectors: list[str]) -> int:
-            # The serial mirror already owns exclusive lane time; keep it to one mega.
-            return 1 if SERIAL_BEHAVIORAL_CASE in selectors else 2
-
+        # Four parallel-only runners absorb the mega set without the mirror lane.
+        mega_cap = 3
         under_cap = [
             selectors
-            for selectors in (without_other_megas or without_clique_mate or non_smoke)
-            if len(_MEGA_CASES_OFF_ISOLATED_SMOKE.intersection(selectors)) < mega_cap(selectors)
+            for selectors in (without_other_megas or without_clique_mate or parallel_only)
+            if len(_MEGA_CASES_OFF_ISOLATED_SMOKE.intersection(selectors)) < mega_cap
         ]
-        destinations = under_cap or without_other_megas or without_clique_mate or non_smoke
+        destinations = under_cap or without_other_megas or without_clique_mate or parallel_only
         # Prefer total work, then peak. Peak-first scoring piles every trailing mega
         # onto the runner whose current peak is merely the smallest mega.
-        # Prefer non-serial runners when totals tie.
         min(
             destinations,
             key=lambda selectors: (
                 math.fsum(selector_seconds[name] for name in [*selectors, mega]),
                 max(selector_peaks[name] for name in [*selectors, mega]),
-                SERIAL_BEHAVIORAL_CASE in selectors,
             ),
         ).append(mega)
 
@@ -355,8 +368,11 @@ def _lighten_serial_runners(
     selector_peaks: dict[str, float],
 ) -> None:
     """Move ordinary selectors off smoke/serial runners that still model over budget."""
-    # Leave headroom under the 1,620s covered approval budget for startup/variance.
-    target_wall = 1500.0
+    # Hosted smoke+remainder walls are variance-fragile near 1,620s. Drain smoke
+    # runners toward a deeper cushion; non-smoke modeled walls historically finish
+    # under rem/4, but not enough to absorb unbounded overflow.
+    target_wall = 1520.0
+    non_smoke_cap = 1720.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
@@ -383,7 +399,7 @@ def _lighten_serial_runners(
                 if name not in pinned and name.partition("::")[0] not in cohort
             ),
             key=lambda name: (-selector_seconds[name], name),
-        )[:24]
+        )[:40]
         if not movable:
             return
         best: tuple[float, float, float, list[str], str] | None = None
@@ -395,9 +411,7 @@ def _lighten_serial_runners(
                     continue
                 grown = [*destination, candidate]
                 new_dest_wall = wall(grown)
-                # Allow the destination to rise toward the approval budget while the
-                # smoke/serial runner drops under the headroom target.
-                if new_source_wall >= source_wall or new_dest_wall > 1600.0:
+                if new_source_wall >= source_wall or new_dest_wall > non_smoke_cap:
                     continue
                 score = (new_source_wall, new_dest_wall, -selector_seconds[candidate])
                 if best is None or score < best[:3]:
@@ -414,8 +428,12 @@ def _rebalance_parallel_runners(
     selector_seconds: dict[str, float],
     selector_peaks: dict[str, float],
 ) -> None:
-    """Spread ordinary work across non-smoke runners after megas are placed."""
-    target_wall = 1520.0
+    """Drain smoke remainders, then equalize parallel-only runners among themselves."""
+    # Same packing has both cleared and flaked near approval; keep smoke remainders
+    # light. Non-smoke rem/4 overestimates hosted walls, but a two-mega runner still
+    # needs ordinary rem drained onto its peers.
+    smoke_target = 1520.0
+    non_smoke_cap = 1720.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
@@ -425,43 +443,89 @@ def _rebalance_parallel_runners(
             selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
         )
 
-    for _ in range(len(selector_seconds)):
-        parallel_sources = [
-            selectors for selectors in assignments if serial_cases.isdisjoint(selectors)
-        ]
-        if not parallel_sources:
-            return
-        source = max(parallel_sources, key=wall)
-        source_wall = wall(source)
-        if source_wall <= target_wall:
-            return
-        movable = sorted(
+    def has_serial(selectors: list[str]) -> bool:
+        return not serial_cases.isdisjoint(selectors)
+
+    def movable_names(source: list[str]) -> list[str]:
+        candidates = sorted(
             (
                 name
                 for name in source
                 if name not in pinned and name.partition("::")[0] not in cohort
             ),
             key=lambda name: (-selector_seconds[name], name),
-        )[:24]
+        )
+        preferred = [name for name in candidates if selector_seconds[name] <= 220.0][:40]
+        return preferred or candidates[:40]
+
+    # Phase 1: drain smoke/serial runners onto parallel-only destinations.
+    for _ in range(len(selector_seconds)):
+        smoke_over = [
+            selectors
+            for selectors in assignments
+            if has_serial(selectors) and wall(selectors) > smoke_target
+        ]
+        if not smoke_over:
+            break
+        source = max(smoke_over, key=wall)
+        source_wall = wall(source)
+        movable = movable_names(source)
         if not movable:
-            return
+            break
         best: tuple[float, float, float, list[str], str] | None = None
         for candidate in movable:
             shrunk = [name for name in source if name != candidate]
             new_source_wall = wall(shrunk)
             for destination in assignments:
-                if destination is source:
+                if destination is source or has_serial(destination):
                     continue
                 grown = [*destination, candidate]
                 new_dest_wall = wall(grown)
-                if new_source_wall >= source_wall or new_dest_wall > 1580.0:
+                if new_source_wall >= source_wall or new_dest_wall > non_smoke_cap:
                     continue
                 score = (new_source_wall, new_dest_wall, -selector_seconds[candidate])
                 if best is None or score < best[:3]:
                     best = (*score, destination, candidate)
         if best is None:
-            return
+            break
         _max_wall, _dest_wall, _neg_weight, destination, candidate = best
+        source.remove(candidate)
+        destination.append(candidate)
+
+    # Phase 2: equalize parallel-only runners so a multi-mega shard sheds rem.
+    parallel_only = [selectors for selectors in assignments if not has_serial(selectors)]
+    for _ in range(len(selector_seconds)):
+        if len(parallel_only) < 2:
+            return
+        source = max(parallel_only, key=wall)
+        destination = min(parallel_only, key=wall)
+        source_wall = wall(source)
+        dest_wall = wall(destination)
+        if source_wall - dest_wall < 40.0:
+            return
+        movable = movable_names(source)
+        if not movable:
+            return
+        best_move: tuple[float, float, str] | None = None
+        for candidate in movable:
+            if candidate in _MEGA_CASES_OFF_ISOLATED_SMOKE and (
+                len(_MEGA_CASES_OFF_ISOLATED_SMOKE.intersection(destination)) >= 1
+            ):
+                continue
+            shrunk = [name for name in source if name != candidate]
+            grown = [*destination, candidate]
+            new_source_wall = wall(shrunk)
+            new_dest_wall = wall(grown)
+            new_span = abs(new_source_wall - new_dest_wall)
+            old_span = source_wall - dest_wall
+            if new_source_wall >= source_wall or new_span >= old_span:
+                continue
+            score = (new_span, max(new_source_wall, new_dest_wall), candidate)
+            if best_move is None or score[:2] < best_move[:2]:
+                best_move = score
+        if best_move is None:
+            return
+        _span, _peak, candidate = best_move
         source.remove(candidate)
         destination.append(candidate)
 
@@ -510,6 +574,8 @@ def assign_nodes(
     _lighten_serial_runners(assignments, seconds, peaks)
     _separate_megas_from_isolated_smokes(assignments, seconds, peaks)
     _rebalance_parallel_runners(assignments, seconds, peaks)
+    # Contending neighbors must stay off smoke runners after rebalance drains.
+    _separate_contending_smokes(assignments, seconds, peaks)
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
         selectors: list[str] = []
