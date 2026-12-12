@@ -641,9 +641,9 @@ jobs:
 
       - name: Run behavioral coverage shard
         id: behavior
-        # Temporary 35-minute approval and strict >40-minute termination (Q7/Q9 review).
+        # Temporary 40-minute approval and strict >45-minute termination (Q7/Q9 review).
         # Outer guard leaves cleanup/reporting grace; it is not the approval gate.
-        timeout-minutes: 42
+        timeout-minutes: 47
         env:
           TEST_TIMING_DIR: reports/behavior-timing
           TEST_TIMING_PROGRESS: "1"
@@ -658,7 +658,7 @@ jobs:
           WH40K_SOURCE_HISTORY_PREVALIDATED: "1"
         run: >-
           uv run --no-sync python -B -m scripts.behavioral_deadline
-          --approval-seconds 2100 --execution-seconds 2400
+          --approval-seconds 2400 --execution-seconds 2700
           -- bash scripts/run_behavioral_coverage.sh
 
       - name: Upload shard test report

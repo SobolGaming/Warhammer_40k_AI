@@ -39958,7 +39958,9 @@
         "test_historical_27_minute_approval_preserves_strict_30_minute_stop",
         "test_temporary_35_minute_approval_preserves_strict_40_minute_stop",
         "test_cli_defaults_use_temporary_policy_limits",
-        "test_cli_defaults_use_temporary_policy_limits.capture"
+        "test_cli_defaults_use_temporary_policy_limits.capture",
+        "test_historical_35_minute_approval_preserves_strict_40_minute_stop",
+        "test_temporary_40_minute_approval_preserves_strict_45_minute_stop"
       ],
       "families": [],
       "sensitive": false,

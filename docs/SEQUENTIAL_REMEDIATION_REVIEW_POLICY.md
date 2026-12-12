@@ -11,16 +11,17 @@ or present load-only faction content as implemented gameplay.
 
 ## Temporary covered-workload timing policy - 12 December 2026
 
-The owner approved temporary behavioral approval within 35 minutes (2,100 seconds
-inclusive) and execution through exactly 40 minutes, with process-group termination
-only when elapsed time exceeds 2,400 seconds. This supersedes the earlier timing
-amendments below for current execution. Revisit these limits after World Eaters
-and Emperor’s Children faction closure (Q7/Q9).
+The owner approved temporary behavioral approval within 40 minutes (2,400 seconds
+inclusive) and execution through exactly 45 minutes, with process-group termination
+only when elapsed time exceeds 2,700 seconds. This supersedes the earlier timing
+amendments, including the temporary 35/40-minute policy, for current execution.
+Revisit these limits after World Eaters and Emperor’s Children faction closure
+(Q7/Q9).
 
 The same monotonic clock includes source/history/index setup, isolated cases,
 parallel tests and report finalization. Late passing, failed and incomplete workloads
 still fail approval; retain complete or available partial diagnostics truthfully.
-The covered step has a 42-minute cleanup/reporting guard; the 50-minute job guard
+The covered step has a 47-minute cleanup/reporting guard; the 50-minute job guard
 also leaves setup and upload time. Neither is an approval allowance.
 
 Keep all selected cases, twelve shards, the 69% combined full-package branch floor,
