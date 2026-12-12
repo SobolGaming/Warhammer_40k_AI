@@ -157,6 +157,11 @@ _MEGA_CASE_SEPARATION_CLIQUE = (
 # multi-minute cases may share a light smoke runner; forcing all of them onto the
 # five non-smoke shards overfills those jobs.
 _MEGA_CASES_OFF_ISOLATED_SMOKE = frozenset(_MEGA_CASE_SEPARATION_CLIQUE)
+# Hosted court-spectacle smoke + monster/cavalcade two-round exceeded approval.
+_HEAVY_CASES_OFF_ISOLATED_SMOKE = _MEGA_CASES_OFF_ISOLATED_SMOKE | {
+    _DAEMONS_MONSTER_MASH_CAVALCADE_CASE,
+    _FOLLOWTHROUGH_PAIR_JSON_CASE,
+}
 
 
 def _pairwise_expensive_pairs(cases: tuple[str, ...]) -> tuple[tuple[str, str], ...]:
@@ -300,7 +305,7 @@ def _separate_selector_pairs(
                 or ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
             )
             and not (
-                right in _MEGA_CASES_OFF_ISOLATED_SMOKE
+                right in _HEAVY_CASES_OFF_ISOLATED_SMOKE
                 and not ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
             )
         ]
@@ -360,8 +365,12 @@ def _separate_megas_from_isolated_smokes(
     """Keep multi-hundred-second cases off isolated-smoke runners."""
     clique = frozenset(_MEGA_CASE_SEPARATION_CLIQUE)
     parked: list[str] = []
+    # Only pull heavies off smoke/serial runners. Re-parking from parallel-only
+    # runners recombines banned pairs onto one destination.
     for source in assignments:
-        for mega in sorted(_MEGA_CASES_OFF_ISOLATED_SMOKE.intersection(source)):
+        if ISOLATED_TIMED_SMOKE_CASES.isdisjoint(source) and SERIAL_BEHAVIORAL_CASE not in source:
+            continue
+        for mega in sorted(_HEAVY_CASES_OFF_ISOLATED_SMOKE.intersection(source)):
             source.remove(mega)
             parked.append(mega)
     if not parked:
@@ -387,15 +396,15 @@ def _separate_megas_from_isolated_smokes(
         without_other_megas = [
             selectors
             for selectors in without_clique_mate
-            if _MEGA_CASES_OFF_ISOLATED_SMOKE.isdisjoint(selectors)
+            if _HEAVY_CASES_OFF_ISOLATED_SMOKE.isdisjoint(selectors)
         ]
 
-        # Four parallel-only runners absorb the mega set without the mirror lane.
+        # Four parallel-only runners absorb megas/heavies without the mirror lane.
         mega_cap = 3
         under_cap = [
             selectors
             for selectors in (without_other_megas or without_clique_mate or parallel_only)
-            if len(_MEGA_CASES_OFF_ISOLATED_SMOKE.intersection(selectors)) < mega_cap
+            if len(_HEAVY_CASES_OFF_ISOLATED_SMOKE.intersection(selectors)) < mega_cap
         ]
         destinations = under_cap or without_other_megas or without_clique_mate or parallel_only
         # Prefer total work, then peak. Peak-first scoring piles every trailing mega
@@ -443,7 +452,7 @@ def _strip_mirror_to_cohort(
     # approval over even when plain rem/4 looked safe.
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
-    pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
+    pinned = serial_cases | cohort | _HEAVY_CASES_OFF_ISOLATED_SMOKE
     mirror = next(
         (selectors for selectors in assignments if SERIAL_BEHAVIORAL_CASE in selectors),
         None,
@@ -512,7 +521,7 @@ def _lighten_serial_runners(
     non_smoke_cap = 2200.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
-    pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
+    pinned = serial_cases | cohort | _HEAVY_CASES_OFF_ISOLATED_SMOKE
 
     def wall(selectors: list[str]) -> float:
         if serial_cases.isdisjoint(selectors):
@@ -582,7 +591,7 @@ def _rebalance_parallel_runners(
     non_smoke_cap = 2200.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
-    pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
+    pinned = serial_cases | cohort | _HEAVY_CASES_OFF_ISOLATED_SMOKE
 
     def has_serial(selectors: list[str]) -> bool:
         return not serial_cases.isdisjoint(selectors)
@@ -662,8 +671,8 @@ def _rebalance_parallel_runners(
             return
         best_move: tuple[float, float, str] | None = None
         for candidate in movable:
-            if candidate in _MEGA_CASES_OFF_ISOLATED_SMOKE and (
-                len(_MEGA_CASES_OFF_ISOLATED_SMOKE.intersection(destination)) >= 1
+            if candidate in _HEAVY_CASES_OFF_ISOLATED_SMOKE and (
+                len(_HEAVY_CASES_OFF_ISOLATED_SMOKE.intersection(destination)) >= 1
             ):
                 continue
             shrunk = [name for name in source if name != candidate]
@@ -680,6 +689,130 @@ def _rebalance_parallel_runners(
         if best_move is None:
             return
         _span, _peak, candidate = best_move
+        source.remove(candidate)
+        destination.append(candidate)
+
+
+def _spread_canonical_reference_cases(
+    assignments: list[list[str]],
+    selector_seconds: dict[str, float],
+    selector_peaks: dict[str, float],
+) -> None:
+    """Keep at most one heavy canonical reference case per runner."""
+    serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+
+    def wall(selectors: list[str]) -> float:
+        return _estimated_parallel_wall(
+            selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
+        )
+
+    for _ in range(len(selector_seconds)):
+        overloaded = [
+            selectors
+            for selectors in assignments
+            if sum(1 for name in selectors if name.startswith(CANONICAL_REFERENCE_CASE_PREFIX)) > 1
+        ]
+        if not overloaded:
+            return
+        source = max(
+            overloaded,
+            key=lambda selectors: sum(
+                selector_seconds[name]
+                for name in selectors
+                if name.startswith(CANONICAL_REFERENCE_CASE_PREFIX)
+            ),
+        )
+        refs = sorted(
+            (name for name in source if name.startswith(CANONICAL_REFERENCE_CASE_PREFIX)),
+            key=lambda name: (-selector_seconds[name], name),
+        )
+        # Keep the heaviest reference; move the rest.
+        for candidate in refs[1:]:
+            destinations = [
+                selectors
+                for selectors in assignments
+                if selectors is not source
+                and SERIAL_BEHAVIORAL_CASE not in selectors
+                and not any(name.startswith(CANONICAL_REFERENCE_CASE_PREFIX) for name in selectors)
+            ]
+            if not destinations:
+                return
+            source.remove(candidate)
+            min(destinations, key=wall).append(candidate)
+
+
+def _lighten_heavy_parallel_runners(
+    assignments: list[list[str]],
+    selector_seconds: dict[str, float],
+    selector_peaks: dict[str, float],
+) -> None:
+    """Drain ordinary rem off mega/heavy parallel runners past a plain-wall cap."""
+    target_wall = 2100.0
+    dest_cap = 2300.0
+    serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+    cohort = covered_native_checkpoint_cohort()
+    pinned = serial_cases | cohort | _HEAVY_CASES_OFF_ISOLATED_SMOKE
+
+    def wall(selectors: list[str]) -> float:
+        return _estimated_parallel_wall(
+            selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
+        )
+
+    def has_heavy(selectors: list[str]) -> bool:
+        return not _HEAVY_CASES_OFF_ISOLATED_SMOKE.isdisjoint(selectors)
+
+    for _ in range(len(selector_seconds)):
+        heavy_sources = [
+            selectors
+            for selectors in assignments
+            if has_heavy(selectors)
+            and serial_cases.isdisjoint(selectors)
+            and wall(selectors) > target_wall
+        ]
+        if not heavy_sources:
+            return
+        source = max(heavy_sources, key=wall)
+        source_wall = wall(source)
+        movable = sorted(
+            (
+                name
+                for name in source
+                if name not in pinned and name.partition("::")[0] not in cohort
+            ),
+            key=lambda name: (-selector_seconds[name], name),
+        )[:40]
+        if not movable:
+            return
+        best: tuple[float, float, float, list[str], str] | None = None
+        for candidate in movable:
+            shrunk = [name for name in source if name != candidate]
+            new_source_wall = wall(shrunk)
+            for destination in assignments:
+                if destination is source or not serial_cases.isdisjoint(destination):
+                    continue
+                if candidate in _HEAVY_CASES_OFF_ISOLATED_SMOKE and (
+                    len(_HEAVY_CASES_OFF_ISOLATED_SMOKE.intersection(destination)) >= 1
+                ):
+                    continue
+                if candidate.startswith(CANONICAL_REFERENCE_CASE_PREFIX) and any(
+                    name.startswith(CANONICAL_REFERENCE_CASE_PREFIX) for name in destination
+                ):
+                    continue
+                grown = [*destination, candidate]
+                new_dest_wall = wall(grown)
+                if new_source_wall >= source_wall or new_dest_wall > dest_cap:
+                    continue
+                # Prefer destinations without heavies when walls tie.
+                score = (
+                    new_source_wall,
+                    new_dest_wall,
+                    1.0 if has_heavy(destination) else 0.0,
+                )
+                if best is None or score < best[:3]:
+                    best = (*score, destination, candidate)
+        if best is None:
+            return
+        _src, _dst, _heavy_flag, destination, candidate = best
         source.remove(candidate)
         destination.append(candidate)
 
@@ -743,6 +876,15 @@ def assign_nodes(
     _separate_contending_smokes(assignments, seconds, peaks)
     _separate_selector_pairs(assignments, seconds, peaks, plague_neighbors)
     _strip_mirror_to_cohort(assignments, seconds, peaks)
+    _spread_canonical_reference_cases(assignments, seconds, peaks)
+    _lighten_heavy_parallel_runners(assignments, seconds, peaks)
+    # Keep invariants after rem drains. Re-park heavies off smoke only after drains.
+    _separate_megas_from_isolated_smokes(assignments, seconds, peaks)
+    _lighten_heavy_parallel_runners(assignments, seconds, peaks)
+    _separate_selector_pairs(assignments, seconds, peaks, plague_neighbors)
+    _separate_contending_smokes(assignments, seconds, peaks)
+    _strip_mirror_to_cohort(assignments, seconds, peaks)
+    _separate_megas_from_isolated_smokes(assignments, seconds, peaks)
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
         selectors: list[str] = []
