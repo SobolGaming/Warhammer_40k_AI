@@ -94,6 +94,11 @@ CONTENDING_SMOKE_SELECTORS = (
         "tests/factions/world_eaters/unit/test_queue6_detachments.py"
         "::test_paid_rhino_disembark_places_one_passenger_unit_and_replays[fury-tactical]",
     ),
+    (
+        MERCURIAL_COTERIE_SMOKE_CASE,
+        "tests/infrastructure/adapters/test_deployment_experiment.py"
+        "::test_runner_dataset_joins_ranked_choice_and_keeps_failed_run_rows_excluded[False]",
+    ),
 )
 # Covered runs exceeded shard budgets when these workloads shared a runner.
 # After SPLIT_MODULES expansion, pairs must name concrete selectors (nodes or
@@ -130,6 +135,10 @@ _OPPOSING_SHOOTER_CASE = (
     "tests/infrastructure/adapters/test_opposing_shooter_scenario.py"
     "::test_exact_pair_shooter_diagnostics_and_ordinary_opposing_attack_replay"
 )
+_DAEMONS_MONSTER_MASH_CAVALCADE_CASE = (
+    "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py"
+    "::test_monster_mash_and_cavalcade_play_two_rounds"
+)
 # Top cases that must not share a non-smoke runner with each other. Kept to five
 # so the twelve-shard plan still has an empty parallel lane per case after the
 # seven isolated timed smokes claim their own runners.
@@ -161,6 +170,11 @@ EXPENSIVE_SELECTOR_PAIRS = (
         "tests/factions/aeldari/unit/test_lhykhis.py"
         "::test_later_native_ranged_attacks_use_mark_and_resume_pending_work",
     ),
+    # Hosted plague mega + monster/cavalcade two-round blew a parallel-only shard.
+    (
+        _MONO_GOD_PLAGUE_CASE,
+        _DAEMONS_MONSTER_MASH_CAVALCADE_CASE,
+    ),
     *_pairwise_expensive_pairs(_MEGA_CASE_SEPARATION_CLIQUE),
 )
 # Keep the existing long-running modules divisible between jobs.
@@ -174,6 +188,7 @@ SPLIT_MODULES = frozenset(
         "tests/factions/aeldari/unit/test_wave1_detachments.py",
         # cavalcade_native_screen_prefix stays whole-module: covered checkpoint cohort key.
         "tests/factions/chaos_daemons/integration/test_cavalcade_v995_roster.py",
+        "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py",
         "tests/factions/chaos_daemons/integration/test_dark_master.py",
         "tests/factions/chaos_daemons/integration/test_disease_of_mirth.py",
         "tests/factions/chaos_daemons/integration/test_horrifying_beauty.py",
@@ -346,12 +361,17 @@ def _separate_megas_from_isolated_smokes(
         ).append(mega)
 
 
+# Hosted smoke remainders have finished at ~1.3x rem/4 under worker contention.
+_SMOKE_REMAINDER_CONTENTION = 1.35
+
+
 def _estimated_parallel_wall(
     selectors: list[str],
     selector_seconds: dict[str, float],
     selector_peaks: dict[str, float],
     *,
     serial_cases: frozenset[str],
+    contention: float = 1.0,
 ) -> float:
     serial = math.fsum(selector_seconds[name] for name in selectors if name in serial_cases)
     parallel = [name for name in selectors if name not in serial_cases]
@@ -359,7 +379,10 @@ def _estimated_parallel_wall(
         return serial
     parallel_sum = math.fsum(selector_seconds[name] for name in parallel)
     parallel_peak = max(selector_peaks[name] for name in parallel)
-    return serial + max(parallel_sum / BEHAVIORAL_CI_WORKERS, parallel_peak)
+    parallel_wall = max(parallel_sum / BEHAVIORAL_CI_WORKERS, parallel_peak)
+    if contention == 1.0:
+        return serial + parallel_wall
+    return serial + contention * parallel_wall
 
 
 def _lighten_serial_runners(
@@ -368,18 +391,25 @@ def _lighten_serial_runners(
     selector_peaks: dict[str, float],
 ) -> None:
     """Move ordinary selectors off smoke/serial runners that still model over budget."""
-    # Hosted smoke+remainder walls are variance-fragile near 1,620s. Drain smoke
-    # runners toward a deeper cushion; non-smoke modeled walls historically finish
-    # under rem/4, but not enough to absorb unbounded overflow.
-    target_wall = 1520.0
-    non_smoke_cap = 1720.0
+    # Pack smoke remainders against contended walls; non-smoke rem/4 still
+    # overestimates hosted finish times enough to absorb the drained work.
+    target_wall = 1550.0
+    non_smoke_cap = 2200.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
 
     def wall(selectors: list[str]) -> float:
+        if serial_cases.isdisjoint(selectors):
+            return _estimated_parallel_wall(
+                selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
+            )
         return _estimated_parallel_wall(
-            selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
+            selectors,
+            selector_seconds,
+            selector_peaks,
+            serial_cases=serial_cases,
+            contention=_SMOKE_REMAINDER_CONTENTION,
         )
 
     for _ in range(len(selector_seconds)):
@@ -429,22 +459,31 @@ def _rebalance_parallel_runners(
     selector_peaks: dict[str, float],
 ) -> None:
     """Drain smoke remainders, then equalize parallel-only runners among themselves."""
-    # Same packing has both cleared and flaked near approval; keep smoke remainders
-    # light. Non-smoke rem/4 overestimates hosted walls, but a two-mega runner still
-    # needs ordinary rem drained onto its peers.
-    smoke_target = 1520.0
-    non_smoke_cap = 1720.0
+    # Pack smoke against contended rem/4; non-smoke rem/4 still overestimates enough
+    # to absorb drained work when composition stays off mega/daemon cliques.
+    smoke_target = 1550.0
+    # Mega placement can already leave parallel-only runners above rem/4 of 1,850;
+    # still allow smoke drains onto them because hosted non-smoke finishes lower.
+    non_smoke_cap = 2200.0
     serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
     cohort = covered_native_checkpoint_cohort()
     pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
 
+    def has_serial(selectors: list[str]) -> bool:
+        return not serial_cases.isdisjoint(selectors)
+
     def wall(selectors: list[str]) -> float:
+        if has_serial(selectors):
+            return _estimated_parallel_wall(
+                selectors,
+                selector_seconds,
+                selector_peaks,
+                serial_cases=serial_cases,
+                contention=_SMOKE_REMAINDER_CONTENTION,
+            )
         return _estimated_parallel_wall(
             selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
         )
-
-    def has_serial(selectors: list[str]) -> bool:
-        return not serial_cases.isdisjoint(selectors)
 
     def movable_names(source: list[str]) -> list[str]:
         candidates = sorted(
