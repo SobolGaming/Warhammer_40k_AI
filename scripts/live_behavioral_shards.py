@@ -139,6 +139,10 @@ _DAEMONS_MONSTER_MASH_CAVALCADE_CASE = (
     "tests/factions/chaos_daemons/integration/test_daemons_two_rounds.py"
     "::test_monster_mash_and_cavalcade_play_two_rounds"
 )
+_FOLLOWTHROUGH_PAIR_JSON_CASE = (
+    "tests/infrastructure/adapters/test_followthrough_scenario.py"
+    "::test_pair_json_replay_closed_receipt_and_declined_reaction_continuation"
+)
 # Top cases that must not share a non-smoke runner with each other. Kept to five
 # so the twelve-shard plan still has an empty parallel lane per case after the
 # seven isolated timed smokes claim their own runners.
@@ -174,6 +178,11 @@ EXPENSIVE_SELECTOR_PAIRS = (
     (
         _MONO_GOD_PLAGUE_CASE,
         _DAEMONS_MONSTER_MASH_CAVALCADE_CASE,
+    ),
+    # Plague mega + followthrough pair-json pushed a parallel-only shard over approval.
+    (
+        _MONO_GOD_PLAGUE_CASE,
+        _FOLLOWTHROUGH_PAIR_JSON_CASE,
     ),
     *_pairwise_expensive_pairs(_MEGA_CASE_SEPARATION_CLIQUE),
 )
@@ -263,6 +272,45 @@ def _assignment_workload(
         max(selector_peaks[name] for name in selectors),
         math.fsum(selector_seconds[name] for name in selectors),
     )
+
+
+def _separate_selector_pairs(
+    assignments: list[list[str]],
+    selector_seconds: dict[str, float],
+    selector_peaks: dict[str, float],
+    pairs: tuple[tuple[str, str], ...],
+) -> None:
+    """Move the right-hand selector when a banned pair shares a runner."""
+    for left, right in pairs:
+        source = next(
+            (selectors for selectors in assignments if left in selectors and right in selectors),
+            None,
+        )
+        if source is None:
+            continue
+        destinations = [
+            selectors
+            for selectors in assignments
+            if selectors is not source
+            and right not in selectors
+            and left not in selectors
+            and SERIAL_BEHAVIORAL_CASE not in selectors
+            and (
+                right not in ISOLATED_TIMED_SMOKE_CASES
+                or ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
+            )
+            and not (
+                right in _MEGA_CASES_OFF_ISOLATED_SMOKE
+                and not ISOLATED_TIMED_SMOKE_CASES.isdisjoint(selectors)
+            )
+        ]
+        if not destinations:
+            continue
+        source.remove(right)
+        min(
+            destinations,
+            key=lambda selectors: _assignment_workload(selectors, selector_seconds, selector_peaks),
+        ).append(right)
 
 
 def _separate_contending_smokes(
@@ -383,6 +431,73 @@ def _estimated_parallel_wall(
     if contention == 1.0:
         return serial + parallel_wall
     return serial + contention * parallel_wall
+
+
+def _strip_mirror_to_cohort(
+    assignments: list[list[str]],
+    selector_seconds: dict[str, float],
+    selector_peaks: dict[str, float],
+) -> None:
+    """Keep the serial mirror runner to checkpoint cohort work only."""
+    # Hosted mirror+cohort rem finished at ~1.4x rem/4; non-cohort neighbors pushed
+    # approval over even when plain rem/4 looked safe.
+    serial_cases = ISOLATED_TIMED_SMOKE_CASES | {SERIAL_BEHAVIORAL_CASE}
+    cohort = covered_native_checkpoint_cohort()
+    pinned = serial_cases | cohort | _MEGA_CASES_OFF_ISOLATED_SMOKE
+    mirror = next(
+        (selectors for selectors in assignments if SERIAL_BEHAVIORAL_CASE in selectors),
+        None,
+    )
+    if mirror is None:
+        return
+
+    def wall(selectors: list[str]) -> float:
+        if serial_cases.isdisjoint(selectors):
+            return _estimated_parallel_wall(
+                selectors, selector_seconds, selector_peaks, serial_cases=serial_cases
+            )
+        return _estimated_parallel_wall(
+            selectors,
+            selector_seconds,
+            selector_peaks,
+            serial_cases=serial_cases,
+            contention=_SMOKE_REMAINDER_CONTENTION,
+        )
+
+    mirror_target = 1350.0
+    for _ in range(len(selector_seconds)):
+        if wall(mirror) <= mirror_target:
+            return
+        movable = sorted(
+            (
+                name
+                for name in mirror
+                if name not in pinned and name.partition("::")[0] not in cohort
+            ),
+            key=lambda name: (-selector_seconds[name], name),
+        )
+        if not movable:
+            return
+        candidate = movable[0]
+        # Prefer parallel-only runners, but spill onto smoke remainders that still
+        # keep a contended cushion under approval after the move.
+        smoke_cap = 1580.0
+        candidates: list[tuple[float, float, list[str]]] = []
+        for destination in assignments:
+            if destination is mirror:
+                continue
+            grown = [*destination, candidate]
+            new_dest_wall = wall(grown)
+            is_smoke = not serial_cases.isdisjoint(destination)
+            if is_smoke and new_dest_wall > smoke_cap:
+                continue
+            # Parallel-only first (0), then smoke (1); lightest wall within class.
+            candidates.append((1.0 if is_smoke else 0.0, new_dest_wall, destination))
+        if not candidates:
+            return
+        _class, _dest_wall, destination = min(candidates, key=lambda item: (item[0], item[1]))
+        mirror.remove(candidate)
+        destination.append(candidate)
 
 
 def _lighten_serial_runners(
@@ -615,6 +730,19 @@ def assign_nodes(
     _rebalance_parallel_runners(assignments, seconds, peaks)
     # Contending neighbors must stay off smoke runners after rebalance drains.
     _separate_contending_smokes(assignments, seconds, peaks)
+    plague_neighbors = (
+        (_MONO_GOD_PLAGUE_CASE, _DAEMONS_MONSTER_MASH_CAVALCADE_CASE),
+        (_MONO_GOD_PLAGUE_CASE, _FOLLOWTHROUGH_PAIR_JSON_CASE),
+    )
+    # Expensive pairs can recombine during rem drains; force them apart again.
+    _separate_selector_pairs(assignments, seconds, peaks, plague_neighbors)
+    # Mirror+cohort rem is pinned; strip every other neighbor after rebalance.
+    _strip_mirror_to_cohort(assignments, seconds, peaks)
+    # Re-equalize parallel-only runners after the mirror dump, then re-split pairs.
+    _rebalance_parallel_runners(assignments, seconds, peaks)
+    _separate_contending_smokes(assignments, seconds, peaks)
+    _separate_selector_pairs(assignments, seconds, peaks, plague_neighbors)
+    _strip_mirror_to_cohort(assignments, seconds, peaks)
     plan: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     for assignment in assignments:
         selectors: list[str] = []
