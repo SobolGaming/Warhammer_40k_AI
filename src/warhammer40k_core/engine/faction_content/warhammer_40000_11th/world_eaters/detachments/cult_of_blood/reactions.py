@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from warhammer40k_core.core.detachment import StratagemDefinition as Card
 from warhammer40k_core.core.dice import RerollComponentSelectionPolicy, RerollPermission
+from warhammer40k_core.engine.destroyed_stratagem_targets import destroyed_bodyguard_id
 from warhammer40k_core.engine.destruction_provenance import ModelDestructionAttribution
 from warhammer40k_core.engine.effects import EffectExpiration, PersistingEffect
 from warhammer40k_core.engine.event_log import JsonValue, validate_json_value
@@ -18,12 +19,9 @@ from warhammer40k_core.engine.mortal_wound_allocation_permissions import (
     mortal_wound_allocation_permission_effect,
 )
 from warhammer40k_core.engine.phase import BattlePhase, GameLifecycleError
-from warhammer40k_core.engine.replacement_units import replacement_unit_for_destroyed_unit
-from warhammer40k_core.engine.reserves import (
-    ReserveDestructionTimingPolicy,
-    ReserveKind,
-    ReserveOrigin,
-    ReserveState,
+from warhammer40k_core.engine.replacement_units import (
+    replacement_reserve,
+    replacement_unit_for_destroyed_unit,
 )
 from warhammer40k_core.engine.rules_units import rules_unit_view_by_id
 from warhammer40k_core.engine.runtime_modifiers import AttackRerollPermissionContext
@@ -67,13 +65,16 @@ def _destruction(context: UnitDestroyedContext, card: Card) -> tuple[TimingRuleC
     army = state.army_definition_for_player(actor)
     if army is None or source.DETACHMENT not in army.detachment_selection.detachment_ids:
         return ()
-    unit_id = context.destroyed_unit_instance_id
+    unit_id = destroyed_bodyguard_id(state, actor, context.destroyed_unit_instance_id)
+    if unit_id is None:
+        return ()
     unit = next((u for u in army.units if u.unit_instance_id == unit_id), None)
     if unit is None or unit.alive_own_models():
         return ()
     payload: dict[str, JsonValue] = {
         DESTROYED_TARGET_UNIT_CONTEXT_KEY: [unit_id],
         "destruction_event_id": context.model_destroyed_event_id,
+        "destroyed_rules_unit_instance_id": context.destroyed_unit_instance_id,
     }
     if card == source.VENGEANCE:
         if context.destroying_player_id == actor:
@@ -230,18 +231,7 @@ def _replace(context: StratagemHandlerContext, target: str) -> StratagemHandlerE
     new = replacement_unit_for_destroyed_unit(
         state, destroyed, identity_tag=source.DRAWN.stratagem_id
     )
-    reserve = ReserveState.entered_during_battle(
-        player_id=use.player_id,
-        unit_instance_id=new.unit_instance_id,
-        reserve_kind=ReserveKind.STRATEGIC_RESERVES,
-        battle_round=state.battle_round,
-        phase=use.phase,
-        reserve_origin=ReserveOrigin.DURING_BATTLE_ABILITY,
-        destruction_deadline_policy=ReserveDestructionTimingPolicy.from_mission_policy(
-            state.runtime_ruleset_descriptor().mission_policy
-        ),
-        source_rule_ids=(use.source_id,),
-    )
+    reserve = replacement_reserve(state, use, new.unit_instance_id)
     strength = state.add_unit_to_army(
         player_id=use.player_id,
         unit=new,
@@ -253,6 +243,7 @@ def _replace(context: StratagemHandlerContext, target: str) -> StratagemHandlerE
         handler_id=use.handler_id,
         replay_payload=validate_json_value(
             {
+                "use_id": use.use_id,
                 "destroyed_unit_instance_id": target,
                 "reserve_state": reserve.to_payload(),
                 "starting_strength_record": strength.to_payload(),

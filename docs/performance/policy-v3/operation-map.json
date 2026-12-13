@@ -48275,11 +48275,7 @@
       ],
       "owners": [
         "@module",
-        "_assert_exact_replay",
         "_assert_idol_boundaries",
-        "_pose",
-        "config_for_cult",
-        "play_cult",
         "test_butcher_lord_bearer_and_mfm_attachment",
         "test_cult_command_and_exact_replay",
         "test_cult_muster_is_local_to_the_selected_detachment",
@@ -48335,6 +48331,7 @@
       ],
       "owners": [
         "@module",
+        "destroyed_bodyguard_id",
         "destroyed_component_error"
       ],
       "families": [
@@ -48430,6 +48427,9 @@
         "@module",
         "_next_replacement_unit_id",
         "army_with_added_unit",
+        "projected_army_with_unit",
+        "replacement_component",
+        "replacement_reserve",
         "replacement_unit_for_destroyed_unit",
         "replacement_unit_points"
       ],
@@ -48474,23 +48474,87 @@
         "@module",
         "assign_for_mechanic",
         "attack",
+        "check_attached_replacement",
         "destroy",
         "fight",
         "move_one",
         "opening",
         "options",
         "pay",
+        "pay_request",
         "state",
         "test_brazen_idol_independent_of_army_history",
         "test_chosen_extends_idol_but_not_printed_distance",
         "test_destruction_windows_require_attribution_and_correct_component",
         "test_drawn_replacement_has_new_identity_and_full_strength",
+        "test_drawn_waits_for_last_attached_model",
         "test_fail_and_horde_reject_unengaged",
         "test_form_monster_effects_only",
         "test_horde_measures_individual_models_against_engaged_enemy",
         "test_redeploy_shares_three_choices_across_both_keywords",
         "test_shadow_requires_selection_and_rejects_own_shooting",
         "test_vengeance_tracks_only_killer"
+      ],
+      "families": [],
+      "mandatory": true,
+      "sensitive": false
+    },
+    "queue7-cult-muster-integrity": {
+      "paths": [
+        "src/warhammer40k_core/engine/army_muster_consistency.py"
+      ],
+      "owners": [
+        "validate_mustered_army_consistency"
+      ],
+      "families": [
+        "reconstruction",
+        "roster"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-reserve-occurrence": {
+      "paths": [
+        "src/warhammer40k_core/engine/primary_reserve_entry_provider_defaults.py"
+      ],
+      "owners": [
+        "@module"
+      ],
+      "families": [
+        "reconstruction",
+        "objective_control"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-replacement-restore": {
+      "paths": [
+        "src/warhammer40k_core/engine/replacement_integrity.py"
+      ],
+      "owners": [
+        "@module",
+        "ReplacementEntry",
+        "_entries",
+        "authenticated_replacement_armies",
+        "validated_primary_reserve_entry_occurrences"
+      ],
+      "families": [
+        "reconstruction",
+        "objective_control"
+      ],
+      "mandatory": true,
+      "sensitive": true
+    },
+    "queue7-cult-battle-helper": {
+      "paths": [
+        "tests/factions/world_eaters/cult_of_blood_battle_smoke.py"
+      ],
+      "owners": [
+        "@module",
+        "_pose",
+        "assert_exact_replay",
+        "config_for_cult",
+        "play_cult"
       ],
       "families": [],
       "mandatory": true,

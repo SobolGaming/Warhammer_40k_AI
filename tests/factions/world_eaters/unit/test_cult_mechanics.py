@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 import pytest
-from tests.factions.world_eaters.integration.test_cult_of_blood_two_rounds import (
+from tests.factions.world_eaters.cult_of_blood_battle_smoke import (
     config_for_cult,
     play_cult,
 )
@@ -11,7 +11,7 @@ from tests.factions.world_eaters.integration.test_cult_of_blood_two_rounds impor
 from warhammer40k_core.core.detachment import StratagemDefinition as Card
 from warhammer40k_core.engine.command_points import CommandPointSourceKind
 from warhammer40k_core.engine.decision_controller import DecisionController
-from warhammer40k_core.engine.decision_request import DecisionOption
+from warhammer40k_core.engine.decision_request import DecisionOption, DecisionRequest
 from warhammer40k_core.engine.decision_result import DecisionResult
 from warhammer40k_core.engine.effects import EffectExpirationBoundary
 from warhammer40k_core.engine.event_log import JsonValue
@@ -84,12 +84,21 @@ def options(
 
 
 def pay(state: GameState, card: Card, token: str, trigger: JsonValue = None) -> StratagemUseRecord:
+    context, choices = options(state, card, trigger)
+    request = create_stratagem_use_decision_request(state=state, context=context, options=choices)
+    return pay_request(state, card, token, request, DecisionController())
+
+
+def pay_request(
+    state: GameState,
+    card: Card,
+    token: str,
+    request: DecisionRequest,
+    decisions: DecisionController,
+) -> StratagemUseRecord:
     config = config_for_cult()
     assert config.army_catalog is not None
-    context, choices = options(state, card, trigger)
-    (choice,) = (option for option in choices if token in option.option_id)
-    decisions = DecisionController()
-    request = create_stratagem_use_decision_request(state=state, context=context, options=choices)
+    (choice,) = (option for option in request.options if token in option.option_id)
     decisions.request_decision(request)
     result = DecisionResult(
         f"result:{card.stratagem_id}",
@@ -449,3 +458,158 @@ def test_destruction_windows_require_attribution_and_correct_component(state: Ga
     (offer,) = reactions.drawn_candidates(destruction(J, J, A))
     assert offer.request_template is not None
     assert len(offer.request_template.options) == 2
+
+
+def test_drawn_waits_for_last_attached_model() -> None:
+    opening_session = play_cult(stop_after_first_choice=True, attached_jakhals=True)
+    state = opening_session.lifecycle.state
+    assert state is not None
+    from warhammer40k_core.engine.primary_turn_start_event_integrity import (
+        validate_turn_start_recorded_events,
+    )
+
+    # The casualty scenario has its own queue. Preserve native setup history for
+    # muster and turn-start authentication without changing the live facade.
+    history = opening_session.lifecycle.decision_controller.to_payload()
+    decisions = DecisionController.from_payload(
+        {
+            "queue": DecisionController().queue.to_payload(),
+            "event_log": history["event_log"],
+            "records": history["records"],
+        }
+    )
+    state = GameState.from_payload(state.to_payload())
+    check_attached_replacement(state, decisions)
+    validate_turn_start_recorded_events(
+        state=state, event_records=decisions.event_log.records, decision_records=decisions.records
+    )
+
+
+def check_attached_replacement(state: GameState, decisions: DecisionController) -> None:
+    from tests.generic_modifier_helpers import generic_effect
+
+    from warhammer40k_core.engine.rule_model_destruction import destroy_model_with_rule_reactions
+    from warhammer40k_core.engine.unit_destroyed_hooks import (
+        UnitDestroyedContext,
+        unit_destruction_completion_events_for_phase,
+    )
+
+    state.battle_phase_index = state.battle_phase_sequence.index(BattlePhase.SHOOTING)
+    state.gain_command_points(
+        player_id=A,
+        amount=2,
+        source_id="test:budget",
+        source_kind=CommandPointSourceKind.OTHER,
+        cap_exempt=True,
+    )
+    state.command_step_state = None
+    completed: tuple[tuple[str, dict[str, JsonValue]], ...] = ()
+    formation = next(r for r in state.starting_attached_unit_records if r.player_id == A)
+    members = dict(formation.starting_model_instance_ids_by_component)
+    unit_id = formation.attached_unit_instance_id
+    (leader,) = formation.leader_unit_instance_ids
+    for model_id in (*members[J], *members[leader]):
+        effect_id = f"constructed:cult:{model_id}"
+        state.record_persisting_effect(
+            generic_effect(
+                effect_id=effect_id,
+                owner_player_id=B,
+                target_unit_instance_ids=(unit_id,),
+                target_kind="selected_unit",
+                effect_kind="set_contextual_status",
+                parameters={"status": "s19_destruction_liability"},
+            )
+        )
+        result = destroy_model_with_rule_reactions(
+            state=state,
+            decisions=decisions,
+            model_instance_id=model_id,
+            rules_unit_instance_id=unit_id,
+            destroying_player_id=B,
+            source_rule_id="constructed:cult:destruction",
+            source_effect_ids=(effect_id,),
+            source_phase=BattlePhase.SHOOTING,
+            source_step="cult:rule-casualty",
+            source_result_id=effect_id,
+            completion_event_type="cult_casualty_completed",
+            completion_event_payload={},
+        )
+        assert result.status is None
+        completed = unit_destruction_completion_events_for_phase(
+            state=state, event_log=decisions.event_log, completed_phase=BattlePhase.SHOOTING
+        )
+        if model_id in members[J]:
+            assert not completed
+            assert not options(
+                state,
+                cult.DRAWN,
+                {DESTROYED_TARGET_UNIT_CONTEXT_KEY: [J], "destruction_event_id": effect_id},
+            )[1]
+    assert len(completed) == 1
+    event_id, payload = completed[0]
+    assert payload["target_unit_instance_id"] == unit_id
+    context = UnitDestroyedContext(
+        state, decisions, BattlePhase.SHOOTING, event_id, payload, B, unit_id, A, A
+    )
+    from warhammer40k_core.engine.timing_rule_candidates import resolve_timing_rule_candidates
+    from warhammer40k_core.engine.unit_destruction_sequencing import unit_destruction_timing_context
+
+    request = resolve_timing_rule_candidates(
+        decisions=decisions,
+        context=unit_destruction_timing_context(context),
+        discover=lambda: reactions.drawn_candidates(context),
+        next_request_id=state.next_decision_request_id,
+    )
+    assert isinstance(request, DecisionRequest)
+    before = state.army_definitions[0].units
+    pay_request(state, cult.DRAWN, J, request, decisions)
+    (new,) = (u for u in state.army_definitions[0].units if u not in before)
+    assert len(new.alive_own_models()) == len(members[J])
+    assert "BATTLELINE" in new.keywords
+    assert "CHARACTER" not in new.keywords
+    assert "ATTACHED_UNIT" not in new.keywords
+    for model in new.own_models:
+        assert "runtime-attached-unit:bodyguard" not in model.source_ids
+        assert "runtime-attached-unit:bodyguard" not in model.keyword_assignment.source_ids
+    assert set(new.own_model_ids()).isdisjoint((*members[J], *members[leader]))
+    restored = GameState.from_payload(state.to_payload())
+    assert restored.reserve_state_for_unit(new.unit_instance_id) is not None
+
+    from warhammer40k_core.engine.army_muster_consistency import validate_mustered_army_consistency
+    from warhammer40k_core.engine.faction_content.runtime import build_runtime_content_bundle
+    from warhammer40k_core.engine.primary_reserve_entry_lifecycle_integrity import (
+        validate_primary_reserve_entry_lifecycle_integrity,
+    )
+
+    config = config_for_cult(bodyguard="jakhals")
+    bundle = build_runtime_content_bundle(config)
+    events = decisions.event_log.records
+    records = decisions.records
+    validate_mustered_army_consistency(
+        state=restored, config=config, event_records=events, decision_records=records
+    )
+    validate_primary_reserve_entry_lifecycle_integrity(
+        state=restored,
+        event_records=events,
+        decision_records=records,
+        stratagem_indexes_by_player_id=bundle.stratagem_indexes_by_player_id,
+    )
+
+    restored.battle_round += 1
+    validate_primary_reserve_entry_lifecycle_integrity(
+        state=restored,
+        event_records=events,
+        decision_records=records,
+        stratagem_indexes_by_player_id=bundle.stratagem_indexes_by_player_id,
+    )
+    from warhammer40k_core.engine.phase import GameLifecycleError
+
+    with pytest.raises(GameLifecycleError, match="one applied handler"):
+        validate_mustered_army_consistency(
+            state=restored,
+            config=config,
+            event_records=tuple(
+                ev for ev in events if ev.event_type != "stratagem_handler_applied"
+            ),
+            decision_records=records,
+        )

@@ -64,6 +64,7 @@ def record(card: Card) -> StratagemCatalogRecord:
             REQUIRED_TRIGGER_CONTEXT_KEYS_KEY: ["destruction_event_id"],
         }
         if card == source.DRAWN:
+            data["replacement_in_strategic_reserves"] = True
             any_keywords = ("JAKHALS",)
             effect = "Create a full-strength Jakhal replacement in Strategic Reserves."
         else:

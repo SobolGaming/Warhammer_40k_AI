@@ -12,6 +12,24 @@ if TYPE_CHECKING:
     )
 
 
+def destroyed_bodyguard_id(state: GameState, player_id: str, logical_id: str) -> str | None:
+    """Core 19.02 resolves the frozen formation only when its final model dies."""
+    for record in state.starting_attached_unit_records:
+        if record.player_id != player_id:
+            continue
+        if logical_id in record.component_unit_instance_ids:
+            return None
+        if logical_id == record.attached_unit_instance_id:
+            army = state.army_definition_for_player(player_id)
+            if army is None or any(
+                army.source_unit_by_id(uid).alive_own_models()
+                for uid in record.component_unit_instance_ids
+            ):
+                return None
+            return record.bodyguard_unit_instance_id
+    return logical_id
+
+
 def destroyed_component_error(
     state: GameState,
     unit_id: str,
@@ -28,6 +46,12 @@ def destroyed_component_error(
         or context.trigger_payload.get(DESTROYED_TARGET_UNIT_CONTEXT_KEY) != [unit_id]
     ):
         return "target_not_in_destruction_context"
+    logical = context.trigger_payload.get("destroyed_rules_unit_instance_id", unit_id)
+    if (
+        not isinstance(logical, str)
+        or destroyed_bodyguard_id(state, context.player_id, logical) != unit_id
+    ):
+        return "target_not_destroyed_component"
     army = state.army_definition_for_player(context.player_id)
     if army is None:
         return "unknown_target_unit"

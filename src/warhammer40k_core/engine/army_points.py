@@ -786,10 +786,7 @@ def enhancement_leader_target(
                     )
                 ):
                     continue
-                try:
-                    unit = _mfm_unit_for_datasheet(faction=faction, datasheet=bodyguard)
-                except ArmyPointsError:
-                    return None
+                unit = _mfm_unit_for_datasheet(faction=faction, datasheet=bodyguard)
                 if unit.unit_id in allowance.allowed_bodyguard_unit_ids:
                     return AttachmentTargetEligibility(
                         bodyguard.datasheet_id, (allowance.source_id,)
